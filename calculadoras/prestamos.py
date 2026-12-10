@@ -1,0 +1,221 @@
+CALCULADORAS = [
+    {
+        "slug": "hipoteca",
+        "titulo": "Calculadora de hipoteca",
+        "titulo_seo": "Calculadora de hipoteca: cuota mensual e intereses",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.",
+        "palabras": ["hipoteca", "cuota", "prestamo hipotecario", "piso", "casa"],
+        "intro": "Introduce el precio de la vivienda, lo que aportas de entrada, el tipo de interés y los años. Verás la cuota mensual y cuánto pagarás en intereses.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la vivienda", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "entrada", "etiqueta": "Ahorro que aportas (entrada)", "valor": 40000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "interes", "etiqueta": "Tipo de interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+        ],
+        "calculo": r"""
+var P = v.precio - v.entrada;
+if (P <= 0) return "La entrada cubre todo el precio: no necesitas hipoteca.";
+if (v.anios <= 0) return "El plazo tiene que ser mayor que 0.";
+var i = v.interes / 100 / 12, m = Math.round(v.anios * 12);
+var cuota = i === 0 ? P / m : P * i / (1 - Math.pow(1 + i, -m));
+return [
+  ["Cuota mensual", cuota, "eur"],
+  ["Importe de la hipoteca", P, "eur0"],
+  ["Intereses totales", cuota * m - P, "eur"],
+  ["Total a devolver", cuota * m, "eur"],
+  ["Porcentaje financiado", P / v.precio * 100, "pct"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la cuota de una hipoteca</h2>
+<p>En España casi todas las hipotecas usan el sistema francés: pagas la misma cuota cada mes, pero al principio la mayor parte son intereses y al final casi todo es capital.</p>
+<code class="formula">Cuota = P · i / (1 − (1 + i)<sup>−n</sup>)</code>
+<p><strong>P</strong> es el importe prestado, <strong>i</strong> el TIN anual entre 12 y <strong>n</strong> el número de cuotas.</p>
+<h2>Lo que no incluye</h2>
+<p>Los bancos suelen financiar como máximo el 80 % del valor de tasación. Además del 20 % de entrada, cuenta con los impuestos y gastos de compra, que pueden sumar un 10-12 % más del precio según la comunidad. Tampoco incluye seguros vinculados.</p>
+""",
+        "faq": [
+            ("¿Cuánto tengo que tener ahorrado para comprar un piso?", "Normalmente alrededor del 30 % del precio: un 20 % de entrada y un 10 % de impuestos y gastos."),
+            ("¿Qué diferencia hay entre TIN y TAE?", "El TIN es el interés puro del préstamo. La TAE incluye además comisiones y la frecuencia de pago, y sirve para comparar ofertas."),
+            ("¿Vale para hipotecas variables?", "Sirve para calcular la cuota con el tipo actual (euríbor más diferencial). Si el euríbor cambia, la cuota cambiará en la siguiente revisión."),
+        ],
+        "relacionadas": ["cuanta-hipoteca-puedo-pagar", "amortizacion-anticipada", "tae"],
+    },
+    {
+        "slug": "cuanta-hipoteca-puedo-pagar",
+        "titulo": "Calculadora de cuánta hipoteca puedo pagar",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.",
+        "palabras": ["cuanto me prestan", "hipoteca maxima", "endeudamiento"],
+        "intro": "Los bancos no suelen aceptar que la cuota supere el 30-35 % de tus ingresos netos. Calcula hasta dónde llegas.",
+        "campos": [
+            {"id": "ingresos", "etiqueta": "Ingresos netos mensuales (del hogar)", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "deudas", "etiqueta": "Otras cuotas que ya pagas", "valor": 0, "unidad": "€/mes", "min": 0, "paso": 50},
+            {"id": "limite", "etiqueta": "Endeudamiento máximo", "valor": 35, "unidad": "%", "min": 1, "max": 100, "paso": 1},
+            {"id": "ahorro", "etiqueta": "Ahorro disponible", "valor": 50000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "interes", "etiqueta": "Tipo de interés anual", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var cuota = v.ingresos * v.limite / 100 - v.deudas;
+if (cuota <= 0) return "Con estas deudas no queda margen para una cuota de hipoteca.";
+var i = v.interes / 100 / 12, m = Math.round(v.anios * 12);
+var prestamo = i === 0 ? cuota * m : cuota * (1 - Math.pow(1 + i, -m)) / i;
+// el banco suele financiar el 80 % y hay que pagar ~10 % de gastos con ahorro
+var porPrestamo = prestamo / 0.8;
+var porAhorro = v.ahorro / 0.3;
+var precio = Math.min(porPrestamo, porAhorro);
+return [
+  ["Precio máximo de vivienda", precio, "eur0"],
+  ["Cuota máxima", cuota, "eur"],
+  ["Hipoteca máxima por ingresos", prestamo, "eur0"],
+  ["Lo que te limita", porAhorro < porPrestamo ? "Tu ahorro" : "Tus ingresos", "texto"]
+];
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Primero calculamos la cuota máxima: tus ingresos netos por el porcentaje de endeudamiento, menos lo que ya pagas en otros préstamos. Con esa cuota, el tipo y el plazo obtenemos el préstamo máximo.</p>
+<p>Después tenemos en cuenta que el banco suele financiar el 80 % del precio y que necesitas en torno a un 30 % en ahorro (20 % de entrada y 10 % de gastos). El precio máximo es el menor de los dos límites.</p>
+""",
+        "faq": [
+            ("¿Por qué el 35 %?", "Es el límite que aplican muchas entidades para considerar que la cuota es asumible. Algunas aceptan hasta el 40 % con ingresos altos."),
+            ("¿Cuentan las pagas extra?", "Muchos bancos usan los ingresos netos anuales divididos entre 12, así que las pagas extra sí suelen contar."),
+        ],
+        "relacionadas": ["hipoteca", "ahorro-objetivo"],
+    },
+    {
+        "slug": "prestamo-personal",
+        "titulo": "Calculadora de préstamo personal",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.",
+        "palabras": ["credito", "prestamo coche", "financiacion"],
+        "intro": "Comprueba cuánto pagarás al mes y cuánto te cuesta realmente un préstamo antes de firmarlo.",
+        "campos": [
+            {"id": "importe", "etiqueta": "Importe solicitado", "valor": 12000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "interes", "etiqueta": "Tipo de interés anual (TIN)", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 60, "unidad": "meses", "min": 1, "paso": 6},
+            {"id": "comision", "etiqueta": "Comisión de apertura", "valor": 1, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+if (v.meses <= 0) return "El plazo tiene que ser mayor que 0.";
+var P = v.importe, i = v.interes / 100 / 12, m = Math.round(v.meses);
+var cuota = i === 0 ? P / m : P * i / (1 - Math.pow(1 + i, -m));
+var com = P * v.comision / 100;
+return [
+  ["Cuota mensual", cuota, "eur"],
+  ["Intereses totales", cuota * m - P, "eur"],
+  ["Comisión de apertura", com, "eur"],
+  ["Coste total del préstamo", cuota * m - P + com, "eur"],
+  ["Total a pagar", cuota * m + com, "eur"]
+];
+""",
+        "explicacion": """
+<h2>El coste real de un préstamo</h2>
+<p>Además de los intereses, muchos préstamos cobran una comisión de apertura al principio. Sumando las dos cosas ves cuánto te cuesta de verdad pedir el dinero.</p>
+<code class="formula">Cuota = P · i / (1 − (1 + i)<sup>−n</sup>)</code>
+<p>Cuanto más largo es el plazo, menor es la cuota pero más intereses pagas en total.</p>
+""",
+        "faq": [
+            ("¿Es mejor un plazo corto o largo?", "Un plazo corto ahorra intereses; uno largo deja más margen cada mes. Elige la cuota más alta que puedas pagar con comodidad."),
+            ("¿Qué es la comisión de apertura?", "Un pago único que cobra la entidad al conceder el préstamo, normalmente entre el 0 % y el 3 % del importe."),
+        ],
+        "relacionadas": ["tae", "deuda-tarjeta", "hipoteca"],
+    },
+    {
+        "slug": "amortizacion-anticipada",
+        "titulo": "Calculadora de amortización anticipada",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.",
+        "palabras": ["amortizar", "adelantar hipoteca", "reducir plazo", "reducir cuota"],
+        "intro": "Si vas a adelantar dinero de tu préstamo, mira cuánto ahorras en intereses con cada opción.",
+        "campos": [
+            {"id": "pendiente", "etiqueta": "Capital pendiente", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "interes", "etiqueta": "Tipo de interés anual", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Años que quedan", "valor": 25, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "extra", "etiqueta": "Dinero que vas a adelantar", "valor": 10000, "unidad": "€", "min": 0, "paso": 500},
+        ],
+        "calculo": r"""
+var P = v.pendiente, i = v.interes / 100 / 12, m = Math.round(v.anios * 12);
+if (v.extra >= P) return "Con esa cantidad cancelas el préstamo entero.";
+var cuotaDe = function (cap, meses) { return i === 0 ? cap / meses : cap * i / (1 - Math.pow(1 + i, -meses)); };
+var c = cuotaDe(P, m), P2 = P - v.extra;
+var interesesAntes = c * m - P;
+var c2 = cuotaDe(P2, m);
+var ahorroCuota = interesesAntes - (c2 * m - P2);
+var m2 = i === 0 ? P2 / c : -Math.log(1 - P2 * i / c) / Math.log(1 + i);
+var ahorroPlazo = interesesAntes - (c * m2 - P2);
+return [
+  ["Ahorro reduciendo plazo", ahorroPlazo, "eur"],
+  ["Ahorro reduciendo cuota", ahorroCuota, "eur"],
+  ["Cuota actual", c, "eur"],
+  ["Nueva cuota (si reduces cuota)", c2, "eur"],
+  ["Meses que te quitas (si reduces plazo)", m - m2, "meses"]
+];
+""",
+        "explicacion": """
+<h2>¿Reducir cuota o reducir plazo?</h2>
+<p><strong>Reducir plazo</strong> mantiene la cuota y acorta los años: es la opción que más intereses ahorra. <strong>Reducir cuota</strong> mantiene los años y baja lo que pagas cada mes: ahorras menos, pero ganas margen mensual.</p>
+<p>Ten en cuenta que algunos préstamos cobran una comisión por amortización anticipada; réstala del ahorro.</p>
+""",
+        "faq": [
+            ("¿Siempre conviene amortizar?", "No siempre. Si tienes otras deudas más caras o no tienes un fondo de emergencia, suele ser mejor resolver eso primero."),
+        ],
+        "relacionadas": ["hipoteca", "prestamo-personal"],
+    },
+    {
+        "slug": "tae",
+        "titulo": "Calculadora de TAE a partir del TIN",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.",
+        "palabras": ["tin", "tae", "tasa anual equivalente"],
+        "intro": "Pon el TIN y cada cuánto se pagan o cobran los intereses. Te damos la TAE equivalente (sin comisiones).",
+        "campos": [
+            {"id": "tin", "etiqueta": "TIN anual", "valor": 3, "unidad": "%", "paso": 0.05},
+            {"id": "periodos", "etiqueta": "Frecuencia de liquidación", "tipo": "opciones", "valor": 12,
+             "opciones": [(12, "Mensual"), (4, "Trimestral"), (2, "Semestral"), (1, "Anual")]},
+        ],
+        "calculo": r"""
+var tae = (Math.pow(1 + v.tin / 100 / v.periodos, v.periodos) - 1) * 100;
+return [["TAE", tae, "pct"], ["Diferencia con el TIN", tae - v.tin, "pct"]];
+""",
+        "explicacion": """
+<h2>TIN y TAE</h2>
+<p>El TIN es el tipo de interés nominal. La TAE expresa lo que realmente se paga o se cobra en un año teniendo en cuenta que los intereses se liquidan varias veces. Esta calculadora no incluye comisiones, que en una TAE oficial también se suman.</p>
+<code class="formula">TAE = (1 + TIN / f)<sup>f</sup> − 1</code>
+""",
+        "faq": [
+            ("¿Por qué la TAE es mayor que el TIN?", "Porque al liquidar intereses varias veces al año, cada liquidación se acumula sobre la anterior."),
+        ],
+        "relacionadas": ["prestamo-personal", "interes-compuesto"],
+    },
+    {
+        "slug": "deuda-tarjeta",
+        "titulo": "Calculadora de deuda de tarjeta de crédito",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuántos meses tardarás en pagar la deuda de tu tarjeta revolving y cuántos intereses pagarás según tu pago mensual.",
+        "palabras": ["revolving", "tarjeta credito", "deuda"],
+        "intro": "Las tarjetas revolving tienen intereses muy altos. Mira cuánto tardarás en salir de la deuda con lo que pagas cada mes.",
+        "campos": [
+            {"id": "deuda", "etiqueta": "Deuda actual", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "interes", "etiqueta": "Interés anual", "valor": 20, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "pago", "etiqueta": "Pago mensual", "valor": 100, "unidad": "€", "min": 1, "paso": 10},
+        ],
+        "calculo": r"""
+var i = v.interes / 100 / 12;
+if (v.pago <= v.deuda * i) return "Con ese pago no cubres ni los intereses: la deuda nunca se termina de pagar. Sube el pago mensual por encima de " + (v.deuda * i).toFixed(2).replace(".", ",") + " €.";
+var meses = i === 0 ? v.deuda / v.pago : -Math.log(1 - v.deuda * i / v.pago) / Math.log(1 + i);
+var n = Math.ceil(meses);
+return [["Tiempo para pagarla", n, "meses"], ["Intereses totales", v.pago * meses - v.deuda, "eur"], ["Total pagado", v.pago * meses, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo funciona una deuda revolving</h2>
+<p>Cada mes se suman intereses al saldo pendiente y tu pago se resta. Si el pago es pequeño, la mayor parte se va en intereses y la deuda baja muy despacio.</p>
+<p>Si la cuota no supera los intereses del mes, la deuda no baja nunca. Subir un poco el pago mensual suele recortar muchos meses y mucho dinero.</p>
+""",
+        "faq": [
+            ("¿Cómo salgo antes de una revolving?", "Aumenta la cuota mensual todo lo que puedas o cambia el pago a una modalidad de plazo fijo. Si los intereses son abusivos, consulta a una asociación de consumidores."),
+        ],
+        "relacionadas": ["prestamo-personal", "tae"],
+    },
+]

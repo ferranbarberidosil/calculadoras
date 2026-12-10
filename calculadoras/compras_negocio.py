@@ -1,0 +1,165 @@
+CALCULADORAS = [
+    {
+        "slug": "iva",
+        "titulo": "Calculadora de IVA",
+        "titulo_seo": "Calculadora de IVA: añadir o quitar el IVA de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.",
+        "palabras": ["iva", "impuesto", "precio sin iva", "base imponible", "21"],
+        "intro": "Elige si quieres sumar el IVA a una base o sacar la base de un precio con IVA incluido.",
+        "campos": [
+            {"id": "importe", "etiqueta": "Importe", "valor": 100, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "tipo", "etiqueta": "Tipo de IVA", "valor": 21, "unidad": "%", "min": 0, "paso": 1, "ayuda": "En España: 21 % general, 10 % reducido y 4 % superreducido."},
+            {"id": "modo", "etiqueta": "¿Qué quieres hacer?", "tipo": "opciones", "valor": "sumar",
+             "opciones": [("sumar", "Añadir IVA (el importe es sin IVA)"), ("quitar", "Quitar IVA (el importe ya lleva IVA)")]},
+        ],
+        "calculo": r"""
+var t = v.tipo / 100, base, total;
+if (v.modo === "quitar") { total = v.importe; base = total / (1 + t); } else { base = v.importe; total = base * (1 + t); }
+return [[v.modo === "quitar" ? "Precio sin IVA" : "Precio con IVA", v.modo === "quitar" ? base : total, "eur"], ["Base imponible", base, "eur"], ["Cuota de IVA", total - base, "eur"], ["Total con IVA", total, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo calcular el IVA</h2>
+<p><strong>Añadir IVA:</strong> multiplica la base por 1 más el tipo. Con el 21 %: base × 1,21.</p>
+<p><strong>Quitar IVA:</strong> divide el precio final entre 1 más el tipo. Con el 21 %: precio ÷ 1,21. Un error frecuente es restar el 21 % del precio final, lo que da una base demasiado baja.</p>
+<code class="formula">Total = Base · (1 + IVA) · Base = Total / (1 + IVA)</code>
+""",
+        "faq": [
+            ("¿Por qué no se resta simplemente el 21 %?", "Porque el 21 % se calcula sobre la base, no sobre el total. Si el total es 121 €, la base es 100 € y el IVA 21 €; restar el 21 % de 121 daría 95,59 €, que es incorrecto."),
+            ("¿Qué productos llevan IVA reducido?", "Depende de la normativa vigente. En general, alimentos básicos, libros y medicamentos llevan tipos reducidos. Consulta la web de la Agencia Tributaria para tu caso."),
+        ],
+        "relacionadas": ["descuento", "margen-beneficio", "porcentaje"],
+    },
+    {
+        "slug": "descuento",
+        "titulo": "Calculadora de descuentos",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.",
+        "palabras": ["rebajas", "oferta", "precio rebajado", "black friday"],
+        "intro": "Pon el precio original y el descuento. Si hay un segundo descuento encima, añádelo también.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio original", "valor": 80, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "d1", "etiqueta": "Descuento", "valor": 20, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "d2", "etiqueta": "Descuento adicional (opcional)", "valor": 0, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+var final = v.precio * (1 - v.d1 / 100) * (1 - v.d2 / 100);
+return [["Precio final", final, "eur"], ["Te ahorras", v.precio - final, "eur"], ["Descuento total real", v.precio > 0 ? (1 - final / v.precio) * 100 : 0, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se aplica un descuento</h2>
+<p>El precio final es el precio original por (1 − descuento). Cuando hay dos descuentos seguidos, el segundo se aplica sobre el precio ya rebajado, no sobre el original. Por eso un 20 % + 10 % no es un 30 %, sino un 28 %.</p>
+<code class="formula">Precio final = Precio · (1 − d1) · (1 − d2)</code>
+""",
+        "faq": [
+            ("¿Un 50 % + 20 % es un 70 %?", "No: es un 60 %. Tras el 50 % el producto vale la mitad, y el 20 % se aplica sobre esa mitad."),
+        ],
+        "relacionadas": ["porcentaje", "iva"],
+    },
+    {
+        "slug": "porcentaje",
+        "titulo": "Calculadora de porcentajes",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.",
+        "palabras": ["tanto por ciento", "porcentaje de", "calcular porcentaje"],
+        "intro": "Escribe un porcentaje y una cantidad: te decimos cuánto es, y también qué porcentaje representa el primer número sobre el segundo.",
+        "campos": [
+            {"id": "a", "etiqueta": "Número A", "valor": 15, "paso": "any"},
+            {"id": "b", "etiqueta": "Número B", "valor": 200, "paso": "any"},
+        ],
+        "calculo": r"""
+return [["El A % de B es", v.a / 100 * v.b, "num"], ["A es este % de B", v.b !== 0 ? v.a / v.b * 100 : NaN, "pct"], ["B más el A %", v.b * (1 + v.a / 100), "num"], ["B menos el A %", v.b * (1 - v.a / 100), "num"]];
+""",
+        "explicacion": """
+<h2>Las operaciones con porcentajes más comunes</h2>
+<p><strong>El A % de B:</strong> A ÷ 100 × B. Por ejemplo, el 15 % de 200 es 30.</p>
+<p><strong>Qué porcentaje es A de B:</strong> A ÷ B × 100. Por ejemplo, 15 es el 7,5 % de 200.</p>
+<p><strong>Sumar o restar un porcentaje:</strong> B × (1 ± A ÷ 100).</p>
+""",
+        "faq": [
+            ("¿Cómo calculo un porcentaje de cabeza?", "Calcula el 10 % moviendo la coma un lugar a la izquierda y ajusta desde ahí: el 15 % es el 10 % más la mitad del 10 %."),
+        ],
+        "relacionadas": ["variacion-porcentual", "descuento"],
+    },
+    {
+        "slug": "variacion-porcentual",
+        "titulo": "Calculadora de variación porcentual",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el porcentaje de aumento o disminución entre dos valores: precios, ventas, visitas o cualquier dato.",
+        "palabras": ["incremento", "aumento porcentual", "crecimiento", "diferencia porcentual"],
+        "intro": "Pon el valor inicial y el final para saber cuánto ha subido o bajado en porcentaje.",
+        "campos": [
+            {"id": "inicial", "etiqueta": "Valor inicial", "valor": 80, "paso": "any"},
+            {"id": "final", "etiqueta": "Valor final", "valor": 100, "paso": "any"},
+        ],
+        "calculo": r"""
+if (v.inicial === 0) return "El valor inicial no puede ser 0.";
+var p = (v.final - v.inicial) / Math.abs(v.inicial) * 100;
+return [[p >= 0 ? "Aumento" : "Disminución", Math.abs(p), "pct"], ["Diferencia", v.final - v.inicial, "num"], ["El final es este % del inicial", v.final / v.inicial * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Fórmula de la variación porcentual</h2>
+<code class="formula">Variación = (Final − Inicial) / Inicial · 100</code>
+<p>Ojo: subir un 25 % y luego bajar un 25 % no te deja igual. De 80 a 100 es un +25 %, pero de 100 a 80 es un −20 %, porque cada porcentaje se calcula sobre un valor de partida distinto.</p>
+""",
+        "faq": [
+            ("¿Y si el resultado es negativo?", "Significa que el valor ha bajado. La calculadora lo muestra como disminución."),
+        ],
+        "relacionadas": ["porcentaje", "rentabilidad-inversion"],
+    },
+    {
+        "slug": "margen-beneficio",
+        "titulo": "Calculadora de margen de beneficio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.",
+        "palabras": ["margen", "markup", "precio de venta", "beneficio", "negocio"],
+        "intro": "Pon lo que te cuesta un producto y el precio al que lo vendes. Te damos el margen y el beneficio, y el precio que necesitarías para el margen que buscas.",
+        "campos": [
+            {"id": "coste", "etiqueta": "Coste del producto", "valor": 30, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "venta", "etiqueta": "Precio de venta (sin IVA)", "valor": 50, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "objetivo", "etiqueta": "Margen que te gustaría tener", "valor": 50, "unidad": "%", "min": 0, "max": 99, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.venta <= 0) return "El precio de venta tiene que ser mayor que 0.";
+var b = v.venta - v.coste;
+return [["Margen de beneficio", b / v.venta * 100, "pct"], ["Beneficio por unidad", b, "eur"], ["Markup (sobre el coste)", v.coste > 0 ? b / v.coste * 100 : NaN, "pct"], ["Precio para el margen deseado", v.coste / (1 - v.objetivo / 100), "eur"]];
+""",
+        "explicacion": """
+<h2>Margen y markup no son lo mismo</h2>
+<p>El <strong>margen</strong> es el beneficio dividido entre el precio de venta. El <strong>markup</strong> es el beneficio dividido entre el coste. Comprar a 30 € y vender a 50 € es un margen del 40 % pero un markup del 66,67 %.</p>
+<code class="formula">Margen = (Venta − Coste) / Venta · Precio para un margen = Coste / (1 − margen)</code>
+""",
+        "faq": [
+            ("¿Incluyo el IVA?", "No. Calcula el margen con precios sin IVA, porque el IVA no es tuyo: lo ingresas a Hacienda."),
+        ],
+        "relacionadas": ["punto-equilibrio", "iva"],
+    },
+    {
+        "slug": "punto-equilibrio",
+        "titulo": "Calculadora de punto de equilibrio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.",
+        "palabras": ["break even", "umbral de rentabilidad", "emprender"],
+        "intro": "Introduce tus costes fijos mensuales, el precio de venta y el coste de cada unidad.",
+        "campos": [
+            {"id": "fijos", "etiqueta": "Costes fijos al mes", "valor": 3000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Alquiler, sueldos, cuota de autónomo, software…"},
+            {"id": "precio", "etiqueta": "Precio de venta por unidad", "valor": 25, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "variable", "etiqueta": "Coste variable por unidad", "valor": 10, "unidad": "€", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var mc = v.precio - v.variable;
+if (mc <= 0) return "El precio tiene que ser mayor que el coste por unidad: si no, cada venta pierde dinero.";
+var u = v.fijos / mc;
+return [["Unidades al mes para no perder", Math.ceil(u), "int"], ["Facturación mínima al mes", Math.ceil(u) * v.precio, "eur"], ["Margen de contribución por unidad", mc, "eur"], ["Unidades al día (30 días)", u / 30, "num"]];
+""",
+        "explicacion": """
+<h2>Qué es el punto de equilibrio</h2>
+<p>Es el número de ventas a partir del cual tu negocio deja de perder dinero. Cada unidad vendida aporta su margen de contribución (precio menos coste variable) para pagar los costes fijos.</p>
+<code class="formula">Unidades = Costes fijos / (Precio − Coste variable)</code>
+""",
+        "faq": [
+            ("¿Qué son los costes variables?", "Los que aumentan con cada venta: materia prima, envío, comisiones de pago, etc."),
+        ],
+        "relacionadas": ["margen-beneficio"],
+    },
+]

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de inflación y poder adquisitivo online y gratis | CalculaYa</title>
+<meta name="description" content="Calcula cuánto valdrá tu dinero en el futuro con la inflación y cuánto costará mañana lo que hoy cuesta una cantidad.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/inflacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de inflación y poder adquisitivo online y gratis | CalculaYa">
+<meta property="og:description" content="Calcula cuánto valdrá tu dinero en el futuro con la inflación y cuánto costará mañana lo que hoy cuesta una cantidad.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/inflacion/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de inflación y poder adquisitivo", "url": "https://ferranbarberidosil.github.io/calculadoras/inflacion/", "description": "Calcula cuánto valdrá tu dinero en el futuro con la inflación y cuánto costará mañana lo que hoy cuesta una cantidad.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué inflación pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Para el largo plazo, un 2-3 % es una estimación razonable en la zona euro. Para el pasado, usa el IPC publicado por el INE."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CalculaYa", "item": "https://ferranbarberidosil.github.io/calculadoras/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://ferranbarberidosil.github.io/calculadoras/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de inflación y poder adquisitivo", "item": "https://ferranbarberidosil.github.io/calculadoras/inflacion/"}]}]}</script>
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de inflación y poder adquisitivo</span></nav>
+  <h1>Calculadora de inflación y poder adquisitivo</h1>
+  <p class="intro">Comprueba cómo la inflación se come el valor de tu dinero con el paso de los años.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cantidad"><span class="et">Cantidad de hoy</span><div class="con-unidad"><input type="number" inputmode="decimal" step="50" min="0" id="cantidad" name="cantidad" value="1000"><span>€</span></div></label><label class="campo" for="inflacion"><span class="et">Inflación media anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" id="inflacion" name="inflacion" value="2.5"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Años</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="anios" name="anios" value="10"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué significa cada resultado</h2>
+<p><strong>Valor real</strong>: lo que podrás comprar en el futuro con el dinero de hoy, expresado en euros de hoy. <strong>Lo que costará lo mismo</strong>: el precio futuro de algo que hoy vale la cantidad introducida.</p>
+<code class="formula">Valor real = Cantidad / (1 + inflación)<sup>años</sup></code>
+<p>El objetivo del Banco Central Europeo es una inflación cercana al 2 % anual, aunque en algunos años ha sido bastante mayor.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué inflación pongo?</summary><p>Para el largo plazo, un 2-3 % es una estimación razonable en la zona euro. Para el pasado, usa el IPC publicado por el INE.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../subida-salarial/"><strong>Calculadora de subida salarial</strong><span>Calcula el porcentaje de tu subida de sueldo y si compensa la inflación: subida nominal y subida real.</span></a><a class="tarjeta" href="../regla-del-72/"><strong>Calculadora de la regla del 72</strong><span>Calcula en cuántos años se duplica tu dinero según la rentabilidad anual con la regla del 72 y con el cálculo exacto.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cantidad", "tipo": "numero"}, {"id": "inflacion", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = Math.pow(1 + v.inflacion / 100, v.anios);
+return [["Valor real dentro de " + v.anios + " años", v.cantidad / f, "eur"], ["Lo que costará lo mismo", v.cantidad * f, "eur"], ["Pérdida de poder de compra", (1 - 1 / f) * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

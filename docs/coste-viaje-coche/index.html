@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de gasolina: coste de un viaje en coche | CalculaYa</title>
+<meta name="description" content="Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/coste-viaje-coche/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de gasolina: coste de un viaje en coche | CalculaYa">
+<meta property="og:description" content="Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/coste-viaje-coche/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de gasolina para un viaje", "url": "https://ferranbarberidosil.github.io/calculadoras/coste-viaje-coche/", "description": "Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto consume un coche normal?", "acceptedAnswer": {"@type": "Answer", "text": "Un turismo de gasolina medio gasta entre 5 y 8 litros cada 100 km; un diésel, algo menos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CalculaYa", "item": "https://ferranbarberidosil.github.io/calculadoras/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://ferranbarberidosil.github.io/calculadoras/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de gasolina para un viaje", "item": "https://ferranbarberidosil.github.io/calculadoras/coste-viaje-coche/"}]}]}</script>
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de gasolina para un viaje</span></nav>
+  <h1>Calculadora de gasolina para un viaje</h1>
+  <p class="intro">Pon los kilómetros, el consumo de tu coche y el precio del litro para saber cuánto te costará el viaje.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="km"><span class="et">Distancia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="km" name="km" value="300"><span>km</span></div></label><label class="campo" for="consumo"><span class="et">Consumo del coche</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="consumo" name="consumo" value="6.5"><span>l/100 km</span></div></label><label class="campo" for="precio"><span class="et">Precio del litro</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.01" min="0" id="precio" name="precio" value="1.6"><span>€/l</span></div></label><label class="campo" for="vuelta"><span class="et">Trayecto</span><select id="vuelta" name="vuelta"><option value="1" selected>Solo ida</option><option value="2">Ida y vuelta</option></select></label><label class="campo" for="personas"><span class="et">Personas que pagan</span><input type="number" inputmode="decimal" step="1" min="1" id="personas" name="personas" value="1"></label><label class="campo" for="peajes"><span class="et">Peajes y parking (total)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="peajes" name="peajes" value="0"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo calcular el gasto de gasolina</h2>
+<code class="formula">Coste = km · consumo / 100 · precio del litro</code>
+<p>El consumo real suele ser mayor que el que indica el fabricante, sobre todo a velocidades altas, con el coche cargado o en ciudad. Si sabes tu consumo real (lo marca el ordenador de a bordo), úsalo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto consume un coche normal?</summary><p>Un turismo de gasolina medio gasta entre 5 y 8 litros cada 100 km; un diésel, algo menos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../dividir-cuenta/"><strong>Calculadora para dividir la cuenta y la propina</strong><span>Divide la cuenta del restaurante entre varias personas con o sin propina. Saber cuánto paga cada uno nunca fue tan fácil.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../edad/"><strong>Calculadora de edad</strong><span>Calcula tu edad exacta en años, meses y días a partir de tu fecha de nacimiento, y cuántos días faltan para tu cumpleaños.</span></a><a class="tarjeta" href="../dias-entre-fechas/"><strong>Calculadora de días entre fechas</strong><span>Calcula cuántos días, semanas y días laborables hay entre dos fechas. Útil para plazos, contratos y cuentas atrás.</span></a><a class="tarjeta" href="../imc/"><strong>Calculadora de IMC (índice de masa corporal)</strong><span>Calcula tu índice de masa corporal (IMC) a partir del peso y la altura y mira en qué rango de la OMS se encuentra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "km", "tipo": "numero"}, {"id": "consumo", "tipo": "numero"}, {"id": "precio", "tipo": "numero"}, {"id": "vuelta", "tipo": "opciones"}, {"id": "personas", "tipo": "numero"}, {"id": "peajes", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var km = v.km * v.vuelta;
+var litros = km * v.consumo / 100;
+var total = litros * v.precio + v.peajes;
+var p = Math.max(1, Math.round(v.personas));
+return [["Coste total", total, "eur"], ["Por persona", total / p, "eur"], ["Litros de combustible", litros, "num"], ["Coste por km", km > 0 ? litros * v.precio / km : 0, "eur"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de hipoteca: cuota mensual e intereses | CalculaYa</title>
+<meta name="description" content="Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/hipoteca/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de hipoteca: cuota mensual e intereses | CalculaYa">
+<meta property="og:description" content="Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/hipoteca/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de hipoteca", "url": "https://ferranbarberidosil.github.io/calculadoras/hipoteca/", "description": "Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto tengo que tener ahorrado para comprar un piso?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente alrededor del 30 % del precio: un 20 % de entrada y un 10 % de impuestos y gastos."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre TIN y TAE?", "acceptedAnswer": {"@type": "Answer", "text": "El TIN es el interés puro del préstamo. La TAE incluye además comisiones y la frecuencia de pago, y sirve para comparar ofertas."}}, {"@type": "Question", "name": "¿Vale para hipotecas variables?", "acceptedAnswer": {"@type": "Answer", "text": "Sirve para calcular la cuota con el tipo actual (euríbor más diferencial). Si el euríbor cambia, la cuota cambiará en la siguiente revisión."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CalculaYa", "item": "https://ferranbarberidosil.github.io/calculadoras/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://ferranbarberidosil.github.io/calculadoras/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de hipoteca", "item": "https://ferranbarberidosil.github.io/calculadoras/hipoteca/"}]}]}</script>
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Calculadora de hipoteca</span></nav>
+  <h1>Calculadora de hipoteca</h1>
+  <p class="intro">Introduce el precio de la vivienda, lo que aportas de entrada, el tipo de interés y los años. Verás la cuota mensual y cuánto pagarás en intereses.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="precio"><span class="et">Precio de la vivienda</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="precio" name="precio" value="200000"><span>€</span></div></label><label class="campo" for="entrada"><span class="et">Ahorro que aportas (entrada)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="entrada" name="entrada" value="40000"><span>€</span></div></label><label class="campo" for="interes"><span class="et">Tipo de interés anual (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="interes" name="interes" value="3"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="40" id="anios" name="anios" value="30"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la cuota de una hipoteca</h2>
+<p>En España casi todas las hipotecas usan el sistema francés: pagas la misma cuota cada mes, pero al principio la mayor parte son intereses y al final casi todo es capital.</p>
+<code class="formula">Cuota = P · i / (1 − (1 + i)<sup>−n</sup>)</code>
+<p><strong>P</strong> es el importe prestado, <strong>i</strong> el TIN anual entre 12 y <strong>n</strong> el número de cuotas.</p>
+<h2>Lo que no incluye</h2>
+<p>Los bancos suelen financiar como máximo el 80 % del valor de tasación. Además del 20 % de entrada, cuenta con los impuestos y gastos de compra, que pueden sumar un 10-12 % más del precio según la comunidad. Tampoco incluye seguros vinculados.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto tengo que tener ahorrado para comprar un piso?</summary><p>Normalmente alrededor del 30 % del precio: un 20 % de entrada y un 10 % de impuestos y gastos.</p></details><details><summary>¿Qué diferencia hay entre TIN y TAE?</summary><p>El TIN es el interés puro del préstamo. La TAE incluye además comisiones y la frecuencia de pago, y sirve para comparar ofertas.</p></details><details><summary>¿Vale para hipotecas variables?</summary><p>Sirve para calcular la cuota con el tipo actual (euríbor más diferencial). Si el euríbor cambia, la cuota cambiará en la siguiente revisión.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a><a class="tarjeta" href="../amortizacion-anticipada/"><strong>Calculadora de amortización anticipada</strong><span>Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.</span></a><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a><a class="tarjeta" href="../deuda-tarjeta/"><strong>Calculadora de deuda de tarjeta de crédito</strong><span>Calcula cuántos meses tardarás en pagar la deuda de tu tarjeta revolving y cuántos intereses pagarás según tu pago mensual.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "precio", "tipo": "numero"}, {"id": "entrada", "tipo": "numero"}, {"id": "interes", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = v.precio - v.entrada;
+if (P <= 0) return "La entrada cubre todo el precio: no necesitas hipoteca.";
+if (v.anios <= 0) return "El plazo tiene que ser mayor que 0.";
+var i = v.interes / 100 / 12, m = Math.round(v.anios * 12);
+var cuota = i === 0 ? P / m : P * i / (1 - Math.pow(1 + i, -m));
+return [
+  ["Cuota mensual", cuota, "eur"],
+  ["Importe de la hipoteca", P, "eur0"],
+  ["Intereses totales", cuota * m - P, "eur"],
+  ["Total a devolver", cuota * m, "eur"],
+  ["Porcentaje financiado", P / v.precio * 100, "pct"]
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

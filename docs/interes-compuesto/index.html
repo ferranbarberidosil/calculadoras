@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de interés compuesto con aportaciones mensuales | CalculaYa</title>
+<meta name="description" content="Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/interes-compuesto/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de interés compuesto con aportaciones mensuales | CalculaYa">
+<meta property="og:description" content="Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/interes-compuesto/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de interés compuesto", "url": "https://ferranbarberidosil.github.io/calculadoras/interes-compuesto/", "description": "Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué rentabilidad anual pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del producto. Una cuenta remunerada puede dar entre un 1 % y un 3 %, mientras que la bolsa mundial ha dado históricamente alrededor de un 6-7 % anual a largo plazo, con años malos y buenos."}}, {"@type": "Question", "name": "¿Incluye impuestos y comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "No. Para una estimación más realista, resta las comisiones anuales a la rentabilidad que introduces."}}, {"@type": "Question", "name": "¿Qué diferencia hay con el interés simple?", "acceptedAnswer": {"@type": "Answer", "text": "En el interés simple los intereses no se reinvierten, así que solo el capital inicial genera rendimiento. Con el compuesto, los intereses también generan intereses."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CalculaYa", "item": "https://ferranbarberidosil.github.io/calculadoras/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://ferranbarberidosil.github.io/calculadoras/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de interés compuesto", "item": "https://ferranbarberidosil.github.io/calculadoras/interes-compuesto/"}]}]}</script>
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de interés compuesto</span></nav>
+  <h1>Calculadora de interés compuesto</h1>
+  <p class="intro">Pon cuánto tienes, cuánto añadirás cada mes y la rentabilidad que esperas. Verás al instante cuánto tendrás al final del plazo y cuánto viene solo de los intereses.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="capital"><span class="et">Capital inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="capital" name="capital" value="10000"><span>€</span></div></label><label class="campo" for="aportacion"><span class="et">Aportación mensual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="aportacion" name="aportacion" value="200"><span>€</span></div></label><label class="campo" for="interes"><span class="et">Rentabilidad anual esperada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" id="interes" name="interes" value="6"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="anios" name="anios" value="20"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>¿Qué es el interés compuesto?</h2>
+<p>El interés compuesto consiste en que los intereses que ganas se suman al capital y, a partir de ese momento, también generan intereses. Por eso el dinero no crece en línea recta, sino cada vez más rápido: cuanto más tiempo lo dejas, mayor es el efecto.</p>
+<p>Esta calculadora capitaliza los intereses cada mes y suma tu aportación mensual al final de cada mes, que es como funcionan la mayoría de planes de ahorro periódico y fondos indexados.</p>
+<h2>Fórmula que usamos</h2>
+<code class="formula">Capital final = C · (1 + i)<sup>n</sup> + A · ((1 + i)<sup>n</sup> − 1) / i</code>
+<p>Donde <strong>C</strong> es el capital inicial, <strong>A</strong> la aportación mensual, <strong>i</strong> la rentabilidad anual dividida entre 12 y <strong>n</strong> el número de meses.</p>
+<h2>Consejos para interpretar el resultado</h2>
+<p>La rentabilidad real de una inversión varía cada año, así que el resultado es una estimación. Tampoco descuenta comisiones, impuestos ni inflación: si quieres ver el valor en dinero de hoy, usa la calculadora de inflación con el resultado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué rentabilidad anual pongo?</summary><p>Depende del producto. Una cuenta remunerada puede dar entre un 1 % y un 3 %, mientras que la bolsa mundial ha dado históricamente alrededor de un 6-7 % anual a largo plazo, con años malos y buenos.</p></details><details><summary>¿Incluye impuestos y comisiones?</summary><p>No. Para una estimación más realista, resta las comisiones anuales a la rentabilidad que introduces.</p></details><details><summary>¿Qué diferencia hay con el interés simple?</summary><p>En el interés simple los intereses no se reinvierten, así que solo el capital inicial genera rendimiento. Con el compuesto, los intereses también generan intereses.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../inflacion/"><strong>Calculadora de inflación y poder adquisitivo</strong><span>Calcula cuánto valdrá tu dinero en el futuro con la inflación y cuánto costará mañana lo que hoy cuesta una cantidad.</span></a><a class="tarjeta" href="../regla-del-72/"><strong>Calculadora de la regla del 72</strong><span>Calcula en cuántos años se duplica tu dinero según la rentabilidad anual con la regla del 72 y con el cálculo exacto.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../dividendos/"><strong>Calculadora de dividendos</strong><span>Calcula cuánto cobrarás en dividendos al año y al mes, en bruto y en neto tras la retención, según tu capital y la rentabilidad.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "capital", "tipo": "numero"}, {"id": "aportacion", "tipo": "numero"}, {"id": "interes", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.anios <= 0) return "El plazo tiene que ser mayor que 0.";
+var i = v.interes / 100 / 12, m = Math.round(v.anios * 12);
+var f = Math.pow(1 + i, m);
+var fin = i === 0 ? v.capital + v.aportacion * m : v.capital * f + v.aportacion * (f - 1) / i;
+var aportado = v.capital + v.aportacion * m;
+return [
+  ["Capital final", fin, "eur"],
+  ["Total aportado", aportado, "eur"],
+  ["Intereses generados", fin - aportado, "eur"],
+  ["Parte que son intereses", fin > 0 ? (fin - aportado) / fin * 100 : 0, "pct"]
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

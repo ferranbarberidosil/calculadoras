@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de edad online y gratis | CalculaYa</title>
+<meta name="description" content="Calcula tu edad exacta en años, meses y días a partir de tu fecha de nacimiento, y cuántos días faltan para tu cumpleaños.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/edad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de edad online y gratis | CalculaYa">
+<meta property="og:description" content="Calcula tu edad exacta en años, meses y días a partir de tu fecha de nacimiento, y cuántos días faltan para tu cumpleaños.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/edad/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de edad", "url": "https://ferranbarberidosil.github.io/calculadoras/edad/", "description": "Calcula tu edad exacta en años, meses y días a partir de tu fecha de nacimiento, y cuántos días faltan para tu cumpleaños.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Y si nací un 29 de febrero?", "acceptedAnswer": {"@type": "Answer", "text": "En los años no bisiestos, la calculadora toma el 1 de marzo como fecha del cumpleaños."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CalculaYa", "item": "https://ferranbarberidosil.github.io/calculadoras/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://ferranbarberidosil.github.io/calculadoras/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de edad", "item": "https://ferranbarberidosil.github.io/calculadoras/edad/"}]}]}</script>
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de edad</span></nav>
+  <h1>Calculadora de edad</h1>
+  <p class="intro">Elige la fecha de nacimiento y la fecha en la que quieres calcular la edad (por defecto, hoy).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="nac"><span class="et">Fecha de nacimiento</span><input type="date" id="nac" name="nac" value="1995-06-15" data-hoy=""></label><label class="campo" for="ref"><span class="et">Calcular la edad a fecha de</span><input type="date" id="ref" name="ref" value="2026-12-10" data-hoy="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la edad exacta</h2>
+<p>Se cuentan los años completos desde la fecha de nacimiento y, después, los meses y días que sobran. También te mostramos los días totales vividos y cuánto falta para el próximo cumpleaños.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Y si nací un 29 de febrero?</summary><p>En los años no bisiestos, la calculadora toma el 1 de marzo como fecha del cumpleaños.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../dias-entre-fechas/"><strong>Calculadora de días entre fechas</strong><span>Calcula cuántos días, semanas y días laborables hay entre dos fechas. Útil para plazos, contratos y cuentas atrás.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../dividir-cuenta/"><strong>Calculadora para dividir la cuenta y la propina</strong><span>Divide la cuenta del restaurante entre varias personas con o sin propina. Saber cuánto paga cada uno nunca fue tan fácil.</span></a><a class="tarjeta" href="../imc/"><strong>Calculadora de IMC (índice de masa corporal)</strong><span>Calcula tu índice de masa corporal (IMC) a partir del peso y la altura y mira en qué rango de la OMS se encuentra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "nac", "tipo": "fecha"}, {"id": "ref", "tipo": "fecha"}]};
+window.CALC.calcular = function (v) {
+var a = new Date(v.nac + "T00:00:00"), b = new Date(v.ref + "T00:00:00");
+if (isNaN(a) || isNaN(b)) return "Elige las dos fechas.";
+if (b < a) return "La fecha de referencia es anterior al nacimiento.";
+var y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+if (m < 0) { y--; m += 12; }
+var prox = new Date(b.getFullYear(), a.getMonth(), a.getDate());
+if (prox < b) prox = new Date(b.getFullYear() + 1, a.getMonth(), a.getDate());
+var faltan = Math.round((prox - b) / 86400000);
+return [["Edad", y + " años", "texto"], ["Edad exacta", y + " años, " + m + " meses y " + d + " días", "texto"], ["Días vividos", Math.round((b - a) / 86400000), "int"], ["Días para tu cumpleaños", faltan, "dias"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

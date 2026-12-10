@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ferranbarberidosil.github.io/calculadoras/sitemap.xml
