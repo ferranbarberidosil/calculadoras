@@ -14,7 +14,7 @@ SITE_DESCRIPTION = (
 )
 
 # Opcional: código de verificación de Google Search Console (solo el valor de content="...").
-GOOGLE_VERIFICATION = ""
+GOOGLE_VERIFICATION = "Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU"
 
 # Opcional: fragmento HTML de analítica (por ejemplo GoatCounter, que es gratis).
 ANALYTICS_HTML = ""
