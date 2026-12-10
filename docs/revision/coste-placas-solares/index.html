@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de amortización de placas solares online y gratis | CalculaYa</title>
+<meta name="description" content="Calcula cuánto ahorras con placas solares en casa y en cuántos años se amortizan, según tu consumo, la producción y el precio de la luz.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/coste-placas-solares/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de amortización de placas solares online y gratis | CalculaYa">
+<meta property="og:description" content="Calcula cuánto ahorras con placas solares en casa y en cuántos años se amortizan, según tu consumo, la producción y el precio de la luz.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/coste-placas-solares/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilos.css">
+<meta name="robots" content="noindex, nofollow">
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../../categoria/compras-y-negocio/">Compras y negocio</a><a href="../../categoria/dia-a-dia/">Día a día</a><a href="../../categoria/matematicas/">Matemáticas</a><a href="../../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <div class="borrador">📝 <strong>Borrador pendiente de revisar.</strong> Esta calculadora todavía no está publicada: no sale en la web ni en Google.</div><nav class="migas"><a href="../../">Inicio</a> › <a href="../../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de amortización de placas solares</span></nav>
+  <h1>Calculadora de amortización de placas solares</h1>
+  <p class="intro">Pon lo que cuesta la instalación, su potencia, tu consumo y lo que pagas por la luz. Te decimos el ahorro anual y los años para recuperar la inversión.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="coste"><span class="et">Coste de la instalación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="coste" name="coste" value="6000"><span>€</span></div></label><label class="campo" for="ayudas"><span class="et">Ayudas o deducciones que recibes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="ayudas" name="ayudas" value="0"><span>€</span></div></label><label class="campo" for="kwp"><span class="et">Potencia de las placas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="kwp" name="kwp" value="4"><span>kWp</span></div></label><label class="campo" for="hsp"><span class="et">Producción anual por kWp</span><div class="con-unidad"><input type="number" inputmode="decimal" step="50" min="0" id="hsp" name="hsp" value="1500"><span>kWh/kWp</span></div><small>En España, entre unos 1.100 kWh en el norte y 1.700 kWh en el sur, con buena orientación.</small></label><label class="campo" for="consumo"><span class="et">Tu consumo de luz al año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="consumo" name="consumo" value="4000"><span>kWh</span></div><small>Lo encontrarás en tu factura o en la web de tu distribuidora.</small></label><label class="campo" for="auto"><span class="et">Parte de la producción que consumes en el momento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" max="100" id="auto" name="auto" value="50"><span>%</span></div><small>Sin baterías suele estar entre el 30 % y el 60 %.</small></label><label class="campo" for="precio"><span class="et">Precio de la luz que compras</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.01" min="0" id="precio" name="precio" value="0.15"><span>€/kWh</span></div></label><label class="campo" for="exc"><span class="et">Compensación por excedentes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.01" min="0" id="exc" name="exc" value="0.06"><span>€/kWh</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula el ahorro</h2>
+<p>La producción anual es la potencia de las placas por lo que produce cada kWp al año en tu zona. Una parte la consumes en el momento: esa energía la dejas de comprar y te ahorras su precio entero. El resto, los <strong>excedentes</strong>, se vierte a la red y tu comercializadora te lo descuenta de la factura a un precio más bajo, sin que el descuento pueda superar lo que pagas por la energía que compras.</p>
+<code class="formula">Ahorro = energía autoconsumida × precio de compra + excedentes × compensación</code>
+<p>Los años de amortización son el coste de la instalación, menos ayudas, dividido entre el ahorro anual. Para el beneficio a 25 años suponemos que las placas pierden un 0,5 % de rendimiento cada año y que el precio de la luz no cambia. La producción real depende de la orientación, la inclinación y las sombras.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos años tardan en amortizarse?</summary><p>En España, una instalación doméstica bien dimensionada suele amortizarse en 5 a 9 años. Si consumes mucha energía de día, antes.</p></details><details><summary>¿Merece la pena una batería?</summary><p>Sube la parte de la producción que aprovechas, pero encarece mucho la instalación. Prueba a subir el porcentaje de autoconsumo y el coste para comparar.</p></details><details><summary>¿Cuántos kWp necesito?</summary><p>Como orientación, divide tu consumo anual entre la producción por kWp de tu zona. Hacer la instalación mucho más grande que tu consumo suele alargar la amortización.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../../dividir-cuenta/"><strong>Calculadora para dividir la cuenta y la propina</strong><span>Divide la cuenta del restaurante entre varias personas con o sin propina. Saber cuánto paga cada uno nunca fue tan fácil.</span></a><a class="tarjeta" href="../../edad/"><strong>Calculadora de edad</strong><span>Calcula tu edad exacta en años, meses y días a partir de tu fecha de nacimiento, y cuántos días faltan para tu cumpleaños.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "coste", "tipo": "numero"}, {"id": "ayudas", "tipo": "numero"}, {"id": "kwp", "tipo": "numero"}, {"id": "hsp", "tipo": "numero"}, {"id": "consumo", "tipo": "numero"}, {"id": "auto", "tipo": "numero"}, {"id": "precio", "tipo": "numero"}, {"id": "exc", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var prod = v.kwp * v.hsp;
+var auto = Math.min(prod * v.auto / 100, v.consumo), exced = prod - auto;
+var compensa = Math.min(exced * v.exc, (v.consumo - auto) * v.precio);
+var ahorro = auto * v.precio + compensa, neto = v.coste - v.ayudas;
+if (ahorro <= 0) return "Con estos datos las placas no ahorran nada. Revisa la potencia y la producción.";
+var a25 = 0;
+for (var k = 0; k < 25; k++) a25 += ahorro * Math.pow(0.995, k);
+return [["Ahorro al año", ahorro, "eur"], ["Años para amortizar", neto / ahorro, "anios"], ["Producción anual (kWh)", prod, "int"], ["Energía que consumes de tus placas (kWh)", auto, "int"], ["Beneficio en 25 años", a25 - neto, "eur0"]];
+};</script>
+<script src="../../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

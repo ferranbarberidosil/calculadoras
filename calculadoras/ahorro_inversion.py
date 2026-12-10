@@ -289,4 +289,104 @@ return [["Rentabilidad neta", (ingresos - v.ganual) / inversion * 100, "pct"], [
         ],
         "relacionadas": ["hipoteca", "actualizacion-alquiler", "rentabilidad-inversion"],
     },
+    {
+        "slug": "alquilar-o-comprar",
+        "titulo": "¿Alquilar o comprar vivienda? Calculadora",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Compara cuánto patrimonio tendrás si compras una vivienda con hipoteca o si alquilas e inviertes la diferencia, a los años que elijas.",
+        "palabras": ["alquilar o comprar", "comprar piso", "alquiler", "vivienda", "hipoteca o alquiler"],
+        "intro": "Compara dos caminos con el mismo dinero: comprar con hipoteca o alquilar e invertir lo que no gastas en la entrada y en la cuota.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la vivienda", "valor": 250000, "unidad": "€", "min": 0, "paso": 5000},
+            {"id": "entrada", "etiqueta": "Entrada", "valor": 20, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "gcompra", "etiqueta": "Impuestos y gastos de compra", "valor": 10, "unidad": "%", "min": 0, "paso": 0.5, "ayuda": "ITP o IVA, notaría, registro y gestoría. En España suelen ser entre el 8 % y el 13 %."},
+            {"id": "interes", "etiqueta": "Interés de la hipoteca", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "plazo", "etiqueta": "Plazo de la hipoteca", "valor": 30, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "gprop", "etiqueta": "Gastos anuales del propietario", "valor": 1, "unidad": "% del precio", "min": 0, "paso": 0.1, "ayuda": "IBI, comunidad, seguro y mantenimiento."},
+            {"id": "alquiler", "etiqueta": "Alquiler mensual de una vivienda parecida", "valor": 950, "unidad": "€", "min": 0, "paso": 25},
+            {"id": "subida", "etiqueta": "Subida anual del alquiler", "valor": 3, "unidad": "%", "paso": 0.5},
+            {"id": "reval", "etiqueta": "Revalorización anual de la vivienda", "valor": 2, "unidad": "%", "paso": 0.5},
+            {"id": "rentab", "etiqueta": "Rentabilidad anual de lo que inviertes", "valor": 4, "unidad": "%", "paso": 0.5},
+            {"id": "anios", "etiqueta": "Años que vas a vivir allí", "valor": 15, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.precio > 0)) return "Pon el precio de la vivienda.";
+var P = v.precio * (1 - v.entrada / 100), n = Math.round(v.plazo * 12), r = v.interes / 1200;
+var cuota = P <= 0 ? 0 : r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+var cartera = v.precio * (v.entrada + v.gcompra) / 100, saldo = P, alq = v.alquiler, pagadoAlq = 0;
+var rm = Math.pow(1 + v.rentab / 100, 1 / 12) - 1, meses = Math.round(v.anios * 12);
+for (var m = 1; m <= meses; m++) {
+  var c = 0;
+  if (m <= n && saldo > 0) { c = cuota; saldo = saldo * (1 + r) - cuota; if (saldo < 0.01) saldo = 0; }
+  var comprar = c + v.precio * v.gprop / 1200;
+  cartera = cartera * (1 + rm) + comprar - alq;
+  pagadoAlq += alq;
+  if (m % 12 === 0) alq *= 1 + v.subida / 100;
+}
+var valor = v.precio * Math.pow(1 + v.reval / 100, v.anios);
+var pc = valor - saldo, pa = cartera, d = pc - pa;
+return [["Sale mejor", d >= 0 ? "Comprar, por " + Math.round(d).toLocaleString("es-ES") + " €" : "Alquilar, por " + Math.round(-d).toLocaleString("es-ES") + " €", "texto"],
+  ["Patrimonio si compras", pc, "eur0"], ["Patrimonio si alquilas e inviertes", pa, "eur0"],
+  ["Cuota de la hipoteca", cuota, "eur"], ["Alquiler total pagado", pagadoAlq, "eur0"], ["Deuda pendiente al final", saldo, "eur0"]];
+""",
+        "explicacion": """
+<h2>Cómo hacemos la comparación</h2>
+<p>Partimos de la misma situación para los dos casos:</p>
+<ul>
+<li><strong>Si compras</strong>, pagas la entrada y los gastos de compra, la cuota de la hipoteca y los gastos anuales del propietario. Al final tienes la vivienda revalorizada menos lo que aún debas al banco.</li>
+<li><strong>Si alquilas</strong>, inviertes el dinero de la entrada y los gastos. Cada mes, si comprar te costaría más que el alquiler, inviertes la diferencia; si te costaría menos, la sacas de la inversión. Al final tienes lo acumulado.</li>
+</ul>
+<code class="formula">Comprar: valor de la vivienda − deuda pendiente · Alquilar: inversión acumulada</code>
+<p>Es una estimación antes de impuestos y sin los gastos de una posible venta. Las variables que más cambian el resultado son los años que vas a quedarte, la revalorización de la vivienda y la rentabilidad de la inversión: prueba escenarios prudentes.</p>
+""",
+        "faq": [
+            ("¿A partir de cuántos años compensa comprar?", "Depende de los precios de tu zona, pero como los gastos de compra se pagan al principio, comprar suele compensar solo si vas a quedarte bastantes años. Cambia el campo de años para ver dónde está el punto de equilibrio en tu caso."),
+            ("¿Por qué se cuenta la inversión del inquilino?", "Porque el dinero de la entrada no desaparece si alquilas: puede invertirse. Si no lo invirtieras, pon una rentabilidad del 0 %."),
+        ],
+        "relacionadas": ["hipoteca", "rentabilidad-alquiler", "interes-compuesto"],
+        "revisar": True,
+    },
+    {
+        "slug": "plan-pensiones-ahorro-fiscal",
+        "titulo": "Calculadora de ahorro fiscal del plan de pensiones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto te ahorras en el IRPF por aportar a un plan de pensiones según tu sueldo, con los límites de aportación vigentes.",
+        "palabras": ["plan de pensiones", "desgravar", "irpf", "ahorro fiscal", "aportacion", "reduccion base imponible"],
+        "intro": "Pon tu sueldo bruto y lo que quieres aportar. Te decimos cuánto IRPF dejarías de pagar este año.",
+        "campos": [
+            {"id": "bruto", "etiqueta": "Sueldo bruto anual", "valor": 40000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "aport", "etiqueta": "Aportación al plan este año", "valor": 1500, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "plan", "etiqueta": "Tipo de plan", "tipo": "opciones", "valor": 1500,
+             "opciones": [(1500, "Plan individual (límite 1.500 €)"), (10000, "Plan de empleo o de autónomos (límite conjunto 10.000 €)")]},
+        ],
+        "calculo": r"""
+if (!(v.bruto > 0)) return "Pon tu sueldo bruto anual.";
+var rnt = v.bruto - Math.min(v.bruto, 61214.40) * 0.065;
+var red = rnt <= 14852 ? 7302 : rnt <= 17673.52 ? 7302 - 1.75 * (rnt - 14852) : rnt < 19747.5 ? 2364.34 - 1.14 * (rnt - 17673.52) : 0;
+var base = Math.max(0, rnt - Math.min(2000, rnt) - red);
+var esc = function (x) {
+  var t = [[0, 0.19], [12450, 0.24], [20200, 0.30], [35200, 0.37], [60000, 0.45], [300000, 0.47]], c = 0;
+  for (var i = 0; i < t.length; i++) { var hasta = i + 1 < t.length ? t[i + 1][0] : Infinity; if (x > t[i][0]) c += (Math.min(x, hasta) - t[i][0]) * t[i][1]; }
+  return c;
+};
+var cuota = function (b) { return Math.max(0, esc(b) - esc(5550)); };
+var deducible = Math.min(v.aport, v.plan, 0.3 * rnt, base);
+var ahorro = cuota(base) - cuota(base - deducible);
+return [["Ahorro en el IRPF", ahorro, "eur"], ["Aportación que reduce la base", deducible, "eur"], ["Ahorro por cada 100 € aportados", deducible > 0 ? ahorro / deducible * 100 : 0, "eur"], ["Base liquidable aproximada", base, "eur0"]];
+""",
+        "explicacion": """
+<h2>Cómo desgrava un plan de pensiones</h2>
+<p>Lo que aportas a un plan de pensiones se resta de tu base imponible general del IRPF (artículo 51 y 52 de la Ley del IRPF). El ahorro es el impuesto que dejas de pagar por esa parte de la base, así que depende de tu <strong>tipo marginal</strong>: cuanto más ganas, más ahorras por cada euro aportado.</p>
+<p><strong>Límites:</strong> la reducción no puede superar el 30 % de tus rendimientos netos del trabajo y de actividades económicas, ni 1.500 € al año en planes individuales. Ese límite sube en 8.500 € para las contribuciones de la empresa a planes de empleo y para los planes de autónomos, hasta 10.000 € en total. Fuente: Agencia Tributaria, Manual práctico de Renta (reducciones por aportaciones a sistemas de previsión social).</p>
+<code class="formula">Ahorro = impuesto sin aportar − impuesto restando la aportación de la base</code>
+<p>Estimamos la base a partir del sueldo con los mismos pasos que el cálculo de retenciones y usamos la escala general, que combina la parte estatal y una escala autonómica media. Tu comunidad puede tener tipos algo distintos. Además, el ahorro no es gratis: cuando rescates el plan, lo que cobres tributará como rendimiento del trabajo.</p>
+""",
+        "faq": [
+            ("¿Cuándo se nota el ahorro?", "En la declaración de la renta del año siguiente: te sale menos a pagar o más a devolver."),
+            ("¿Merece la pena con un sueldo bajo?", "Menos. Con un tipo marginal del 19 % o del 24 % el ahorro es pequeño, y al rescatar el plan podrías tributar a un tipo parecido o mayor."),
+            ("¿Puedo aportar más de 1.500 €?", "Puedes, pero lo que pase de 1.500 € en un plan individual no desgrava. Solo la parte que no puedas reducir por falta de base o por el límite del 30 % se puede aplicar en los cinco años siguientes."),
+        ],
+        "relacionadas": ["interes-compuesto", "independencia-financiera", "sueldo-neto-espana"],
+        "revisar": True,
+    },
 ]

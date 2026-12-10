@@ -321,4 +321,82 @@ return [["Fecha probable de parto", fpp.toLocaleDateString("es-ES", { day: "nume
         ],
         "relacionadas": ["dias-entre-fechas", "edad"],
     },
+    {
+        "slug": "coste-coche-electrico-vs-gasolina",
+        "titulo": "Coche eléctrico o de gasolina: calculadora de costes",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara el coste por kilómetro de un coche eléctrico y uno de gasolina, el ahorro al año y en cuántos años recuperas la diferencia de precio.",
+        "palabras": ["coche electrico", "gasolina", "coste por km", "ahorro coche electrico", "recarga"],
+        "intro": "Pon los kilómetros que haces, lo que consume cada coche y lo que pagas por la electricidad y la gasolina.",
+        "campos": [
+            {"id": "km", "etiqueta": "Kilómetros al año", "valor": 15000, "unidad": "km", "min": 0, "paso": 500},
+            {"id": "ce", "etiqueta": "Consumo del eléctrico", "valor": 16, "unidad": "kWh/100 km", "min": 0, "paso": 0.5},
+            {"id": "pe", "etiqueta": "Precio de la electricidad al cargar", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": 0.01, "ayuda": "En casa con tarifa nocturna suele estar entre 0,10 y 0,20 €/kWh; en cargadores rápidos, bastante más."},
+            {"id": "cg", "etiqueta": "Consumo del de gasolina", "valor": 6.5, "unidad": "l/100 km", "min": 0, "paso": 0.1},
+            {"id": "pg", "etiqueta": "Precio de la gasolina", "valor": 1.55, "unidad": "€/l", "min": 0, "paso": 0.01},
+            {"id": "me", "etiqueta": "Mantenimiento anual del eléctrico", "valor": 250, "unidad": "€", "min": 0, "paso": 25},
+            {"id": "mg", "etiqueta": "Mantenimiento anual del de gasolina", "valor": 450, "unidad": "€", "min": 0, "paso": 25},
+            {"id": "dif", "etiqueta": "Cuánto más cuesta el eléctrico al comprarlo", "valor": 6000, "unidad": "€", "min": 0, "paso": 500, "ayuda": "Diferencia de precio ya descontadas las ayudas. Pon 0 si cuestan lo mismo."},
+        ],
+        "calculo": r"""
+var kmE = v.ce / 100 * v.pe, kmG = v.cg / 100 * v.pg;
+var anualE = kmE * v.km + v.me, anualG = kmG * v.km + v.mg, ahorro = anualG - anualE;
+return [["Ahorro al año con el eléctrico", ahorro, "eur"], ["Coste cada 100 km del eléctrico", kmE * 100, "eur"], ["Coste cada 100 km de gasolina", kmG * 100, "eur"],
+  ["Años para recuperar la diferencia de precio", ahorro > 0 ? (v.dif > 0 ? v.dif / ahorro : 0) : "No se recupera con estos datos", ahorro > 0 ? "anios" : "texto"],
+  ["Coste anual del eléctrico", anualE, "eur0"], ["Coste anual del de gasolina", anualG, "eur0"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste de energía por kilómetro es el consumo cada 100 km por el precio de la energía, dividido entre 100. Al año le sumamos el mantenimiento: un eléctrico no necesita cambios de aceite, filtros ni embrague y frena menos con las pastillas.</p>
+<code class="formula">Coste por km = consumo cada 100 km × precio / 100</code>
+<p>Con el ahorro anual vemos cuántos años tardas en recuperar lo que el eléctrico cuesta de más al comprarlo. No incluimos el seguro, el impuesto de circulación (en muchas ciudades es más barato para eléctricos) ni el valor de reventa.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un coche eléctrico cada 100 km?", "Un turismo eléctrico normal consume entre 14 y 20 kWh cada 100 km. Mira el dato homologado de tu modelo y súmale un 10-15 % por las pérdidas al cargar."),
+            ("¿Sale a cuenta si no puedo cargar en casa?", "Mucho menos: en los cargadores rápidos públicos el kWh puede costar varias veces más que en casa, y el ahorro por kilómetro se reduce o desaparece."),
+        ],
+        "relacionadas": ["consumo-combustible", "coste-viaje-coche", "consumo-electrico"],
+        "revisar": True,
+    },
+    {
+        "slug": "coste-placas-solares",
+        "titulo": "Calculadora de amortización de placas solares",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto ahorras con placas solares en casa y en cuántos años se amortizan, según tu consumo, la producción y el precio de la luz.",
+        "palabras": ["placas solares", "autoconsumo", "fotovoltaica", "amortizacion", "paneles solares", "excedentes"],
+        "intro": "Pon lo que cuesta la instalación, su potencia, tu consumo y lo que pagas por la luz. Te decimos el ahorro anual y los años para recuperar la inversión.",
+        "campos": [
+            {"id": "coste", "etiqueta": "Coste de la instalación", "valor": 6000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "ayudas", "etiqueta": "Ayudas o deducciones que recibes", "valor": 0, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "kwp", "etiqueta": "Potencia de las placas", "valor": 4, "unidad": "kWp", "min": 0, "paso": 0.1},
+            {"id": "hsp", "etiqueta": "Producción anual por kWp", "valor": 1500, "unidad": "kWh/kWp", "min": 0, "paso": 50, "ayuda": "En España, entre unos 1.100 kWh en el norte y 1.700 kWh en el sur, con buena orientación."},
+            {"id": "consumo", "etiqueta": "Tu consumo de luz al año", "valor": 4000, "unidad": "kWh", "min": 0, "paso": 100, "ayuda": "Lo encontrarás en tu factura o en la web de tu distribuidora."},
+            {"id": "auto", "etiqueta": "Parte de la producción que consumes en el momento", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "Sin baterías suele estar entre el 30 % y el 60 %."},
+            {"id": "precio", "etiqueta": "Precio de la luz que compras", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": 0.01},
+            {"id": "exc", "etiqueta": "Compensación por excedentes", "valor": 0.06, "unidad": "€/kWh", "min": 0, "paso": 0.01},
+        ],
+        "calculo": r"""
+var prod = v.kwp * v.hsp;
+var auto = Math.min(prod * v.auto / 100, v.consumo), exced = prod - auto;
+var compensa = Math.min(exced * v.exc, (v.consumo - auto) * v.precio);
+var ahorro = auto * v.precio + compensa, neto = v.coste - v.ayudas;
+if (ahorro <= 0) return "Con estos datos las placas no ahorran nada. Revisa la potencia y la producción.";
+var a25 = 0;
+for (var k = 0; k < 25; k++) a25 += ahorro * Math.pow(0.995, k);
+return [["Ahorro al año", ahorro, "eur"], ["Años para amortizar", neto / ahorro, "anios"], ["Producción anual (kWh)", prod, "int"], ["Energía que consumes de tus placas (kWh)", auto, "int"], ["Beneficio en 25 años", a25 - neto, "eur0"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el ahorro</h2>
+<p>La producción anual es la potencia de las placas por lo que produce cada kWp al año en tu zona. Una parte la consumes en el momento: esa energía la dejas de comprar y te ahorras su precio entero. El resto, los <strong>excedentes</strong>, se vierte a la red y tu comercializadora te lo descuenta de la factura a un precio más bajo, sin que el descuento pueda superar lo que pagas por la energía que compras.</p>
+<code class="formula">Ahorro = energía autoconsumida × precio de compra + excedentes × compensación</code>
+<p>Los años de amortización son el coste de la instalación, menos ayudas, dividido entre el ahorro anual. Para el beneficio a 25 años suponemos que las placas pierden un 0,5 % de rendimiento cada año y que el precio de la luz no cambia. La producción real depende de la orientación, la inclinación y las sombras.</p>
+""",
+        "faq": [
+            ("¿Cuántos años tardan en amortizarse?", "En España, una instalación doméstica bien dimensionada suele amortizarse en 5 a 9 años. Si consumes mucha energía de día, antes."),
+            ("¿Merece la pena una batería?", "Sube la parte de la producción que aprovechas, pero encarece mucho la instalación. Prueba a subir el porcentaje de autoconsumo y el coste para comparar."),
+            ("¿Cuántos kWp necesito?", "Como orientación, divide tu consumo anual entre la producción por kWp de tu zona. Hacer la instalación mucho más grande que tu consumo suele alargar la amortización."),
+        ],
+        "relacionadas": ["consumo-electrico", "rentabilidad-inversion", "coste-coche-electrico-vs-gasolina"],
+        "revisar": True,
+    },
 ]

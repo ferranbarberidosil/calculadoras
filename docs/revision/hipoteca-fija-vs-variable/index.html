@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipoteca fija o variable: calculadora para comparar online y gratis | CalculaYa</title>
+<meta name="description" content="Compara una hipoteca a tipo fijo con una variable según el euríbor que esperas: cuotas, intereses totales y el euríbor a partir del cual conviene la fija.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/hipoteca-fija-vs-variable/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hipoteca fija o variable: calculadora para comparar online y gratis | CalculaYa">
+<meta property="og:description" content="Compara una hipoteca a tipo fijo con una variable según el euríbor que esperas: cuotas, intereses totales y el euríbor a partir del cual conviene la fija.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/hipoteca-fija-vs-variable/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilos.css">
+<meta name="robots" content="noindex, nofollow">
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../../categoria/compras-y-negocio/">Compras y negocio</a><a href="../../categoria/dia-a-dia/">Día a día</a><a href="../../categoria/matematicas/">Matemáticas</a><a href="../../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <div class="borrador">📝 <strong>Borrador pendiente de revisar.</strong> Esta calculadora todavía no está publicada: no sale en la web ni en Google.</div><nav class="migas"><a href="../../">Inicio</a> › <a href="../../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Hipoteca fija o variable: calculadora para comparar</span></nav>
+  <h1>Hipoteca fija o variable: calculadora para comparar</h1>
+  <p class="intro">Pon el importe, el plazo y las dos ofertas del banco. Elige el euríbor medio que esperas para los próximos años y verás cuál sale más barata.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="capital"><span class="et">Importe de la hipoteca</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="capital" name="capital" value="200000"><span>€</span></div></label><label class="campo" for="anios"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="2" max="40" id="anios" name="anios" value="30"><span>años</span></div></label><label class="campo" for="fijo"><span class="et">Interés de la hipoteca fija</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="fijo" name="fijo" value="2.6"><span>%</span></div></label><label class="campo" for="inicial"><span class="et">Interés de la variable el primer año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="inicial" name="inicial" value="2.2"><span>%</span></div><small>Casi todas las variables tienen un tipo fijo los primeros 6 o 12 meses.</small></label><label class="campo" for="dif"><span class="et">Diferencial de la variable (euríbor +)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="dif" name="dif" value="0.6"><span>%</span></div></label><label class="campo" for="euribor"><span class="et">Euríbor medio que esperas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" id="euribor" name="euribor" value="2.3"><span>%</span></div><small>Nadie sabe cómo evolucionará. Prueba varios valores para ver el riesgo.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo comparamos las dos hipotecas</h2>
+<p>En la <strong>hipoteca fija</strong> la cuota no cambia nunca. En la <strong>variable</strong>, tras un primer año a tipo fijo, el interés pasa a ser el euríbor más un diferencial, y la cuota se recalcula cada vez que se revisa.</p>
+<p>Como nadie sabe qué hará el euríbor, suponemos que se mantiene en la media que tú elijas durante toda la vida del préstamo. Con eso calculamos lo que pagarías en total con cada opción y el <strong>euríbor de equilibrio</strong>: si el euríbor medio acaba por encima de esa cifra, la fija habrá salido más barata.</p>
+<code class="formula">Cuota = C · r / (1 − (1 + r)^−n), con r = interés anual / 12</code>
+<p>El Banco de España publica cada mes el valor oficial del euríbor a un año. Ten en cuenta también las comisiones y los productos vinculados que exija cada banco: pueden cambiar mucho el coste real.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es mejor ahora, fija o variable?</summary><p>Depende de cuánto riesgo puedas asumir. La fija da tranquilidad; la variable suele empezar más barata, pero si el euríbor sube tu cuota subirá. Mira el euríbor de equilibrio y pregúntate si podrías pagar la cuota con un euríbor 2 o 3 puntos más alto.</p></details><details><summary>¿Y las hipotecas mixtas?</summary><p>Tienen un tipo fijo varios años y luego pasan a variable. Puedes aproximarlas con esta calculadora, aunque aquí el tramo fijo de la variable dura solo el primer año.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a><a class="tarjeta" href="../../amortizacion-anticipada/"><strong>Calculadora de amortización anticipada</strong><span>Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.</span></a><a class="tarjeta" href="../../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a><a class="tarjeta" href="../../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../../deuda-tarjeta/"><strong>Calculadora de deuda de tarjeta de crédito</strong><span>Calcula cuántos meses tardarás en pagar la deuda de tu tarjeta revolving y cuántos intereses pagarás según tu pago mensual.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "capital", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "fijo", "tipo": "numero"}, {"id": "inicial", "tipo": "numero"}, {"id": "dif", "tipo": "numero"}, {"id": "euribor", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = Math.round(v.anios * 12), P = v.capital;
+if (!(P > 0) || n < 13) return "Pon un importe y un plazo de al menos 2 años.";
+var cuota = function (C, tasa, m) { var r = tasa / 1200; return r === 0 ? C / m : C * r / (1 - Math.pow(1 + r, -m)); };
+var cf = cuota(P, v.fijo, n), totalFija = cf * n;
+var variable = function (eur) {
+  var c1 = cuota(P, v.inicial, n), s = P, r = v.inicial / 1200;
+  for (var i = 0; i < 12; i++) s = s * (1 + r) - c1;
+  var c2 = cuota(s, eur + v.dif, n - 12);
+  return {c2: c2, total: 12 * c1 + (n - 12) * c2};
+};
+var va = variable(v.euribor);
+var lo = -3, hi = 20;
+for (var k = 0; k < 60; k++) { var mid = (lo + hi) / 2; if (variable(mid).total < totalFija) lo = mid; else hi = mid; }
+var dif = va.total - totalFija;
+return [["Sale más barata", dif > 0 ? "La fija, por " + Math.round(dif).toLocaleString("es-ES") + " €" : "La variable, por " + Math.round(-dif).toLocaleString("es-ES") + " €", "texto"],
+  ["Cuota de la fija", cf, "eur"], ["Cuota de la variable (desde el 2.º año)", va.c2, "eur"],
+  ["Intereses totales con la fija", totalFija - P, "eur0"], ["Intereses totales con la variable", va.total - P, "eur0"],
+  ["Euríbor medio a partir del cual conviene la fija", lo, "pct"]];
+};</script>
+<script src="../../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

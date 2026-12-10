@@ -7,11 +7,6 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] hipoteca-fija-vs-variable — comparar hipoteca fija y variable con un euríbor estimado (prestamos-e-hipotecas)
-- [ ] alquilar-o-comprar — comparar el coste de alquilar o comprar vivienda a largo plazo (ahorro-e-inversion)
-- [ ] plan-pensiones-ahorro-fiscal — ahorro fiscal de una aportación a plan de pensiones (ahorro-e-inversion)
-- [ ] coste-coche-electrico-vs-gasolina — comparar el coste por km de un coche eléctrico y uno de gasolina (dia-a-dia)
-- [ ] coste-placas-solares — amortización de placas solares según consumo y producción (dia-a-dia)
 - [ ] potencia-contratada-luz — qué potencia de luz contratar según los aparatos que usas a la vez (dia-a-dia)
 - [ ] calorias-diarias — calorías diarias orientativas según edad, peso, altura y actividad (dia-a-dia)
 - [ ] agua-diaria — litros de agua recomendados al día según peso y actividad (dia-a-dia)
@@ -67,3 +62,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] indemnizacion-despido — borrador para revisar desde el 2026-12-10
 - [x] paro-prestacion — borrador para revisar desde el 2026-12-10
 - [x] cuota-autonomo — borrador para revisar desde el 2026-12-10
+- [x] hipoteca-fija-vs-variable — borrador para revisar desde el 2026-12-10
+- [x] alquilar-o-comprar — borrador para revisar desde el 2026-12-10
+- [x] plan-pensiones-ahorro-fiscal — borrador para revisar desde el 2026-12-10
+- [x] coste-coche-electrico-vs-gasolina — borrador para revisar desde el 2026-12-10
+- [x] coste-placas-solares — borrador para revisar desde el 2026-12-10

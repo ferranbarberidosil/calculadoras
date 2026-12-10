@@ -218,4 +218,53 @@ return [["Tiempo para pagarla", n, "meses"], ["Intereses totales", v.pago * mese
         ],
         "relacionadas": ["prestamo-personal", "tae"],
     },
+    {
+        "slug": "hipoteca-fija-vs-variable",
+        "titulo": "Hipoteca fija o variable: calculadora para comparar",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara una hipoteca a tipo fijo con una variable según el euríbor que esperas: cuotas, intereses totales y el euríbor a partir del cual conviene la fija.",
+        "palabras": ["hipoteca fija", "hipoteca variable", "euribor", "comparar hipotecas", "diferencial"],
+        "intro": "Pon el importe, el plazo y las dos ofertas del banco. Elige el euríbor medio que esperas para los próximos años y verás cuál sale más barata.",
+        "campos": [
+            {"id": "capital", "etiqueta": "Importe de la hipoteca", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 2, "max": 40, "paso": 1},
+            {"id": "fijo", "etiqueta": "Interés de la hipoteca fija", "valor": 2.6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "inicial", "etiqueta": "Interés de la variable el primer año", "valor": 2.2, "unidad": "%", "min": 0, "paso": 0.05, "ayuda": "Casi todas las variables tienen un tipo fijo los primeros 6 o 12 meses."},
+            {"id": "dif", "etiqueta": "Diferencial de la variable (euríbor +)", "valor": 0.6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "euribor", "etiqueta": "Euríbor medio que esperas", "valor": 2.3, "unidad": "%", "paso": 0.05, "ayuda": "Nadie sabe cómo evolucionará. Prueba varios valores para ver el riesgo."},
+        ],
+        "calculo": r"""
+var n = Math.round(v.anios * 12), P = v.capital;
+if (!(P > 0) || n < 13) return "Pon un importe y un plazo de al menos 2 años.";
+var cuota = function (C, tasa, m) { var r = tasa / 1200; return r === 0 ? C / m : C * r / (1 - Math.pow(1 + r, -m)); };
+var cf = cuota(P, v.fijo, n), totalFija = cf * n;
+var variable = function (eur) {
+  var c1 = cuota(P, v.inicial, n), s = P, r = v.inicial / 1200;
+  for (var i = 0; i < 12; i++) s = s * (1 + r) - c1;
+  var c2 = cuota(s, eur + v.dif, n - 12);
+  return {c2: c2, total: 12 * c1 + (n - 12) * c2};
+};
+var va = variable(v.euribor);
+var lo = -3, hi = 20;
+for (var k = 0; k < 60; k++) { var mid = (lo + hi) / 2; if (variable(mid).total < totalFija) lo = mid; else hi = mid; }
+var dif = va.total - totalFija;
+return [["Sale más barata", dif > 0 ? "La fija, por " + Math.round(dif).toLocaleString("es-ES") + " €" : "La variable, por " + Math.round(-dif).toLocaleString("es-ES") + " €", "texto"],
+  ["Cuota de la fija", cf, "eur"], ["Cuota de la variable (desde el 2.º año)", va.c2, "eur"],
+  ["Intereses totales con la fija", totalFija - P, "eur0"], ["Intereses totales con la variable", va.total - P, "eur0"],
+  ["Euríbor medio a partir del cual conviene la fija", lo, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo comparamos las dos hipotecas</h2>
+<p>En la <strong>hipoteca fija</strong> la cuota no cambia nunca. En la <strong>variable</strong>, tras un primer año a tipo fijo, el interés pasa a ser el euríbor más un diferencial, y la cuota se recalcula cada vez que se revisa.</p>
+<p>Como nadie sabe qué hará el euríbor, suponemos que se mantiene en la media que tú elijas durante toda la vida del préstamo. Con eso calculamos lo que pagarías en total con cada opción y el <strong>euríbor de equilibrio</strong>: si el euríbor medio acaba por encima de esa cifra, la fija habrá salido más barata.</p>
+<code class="formula">Cuota = C · r / (1 − (1 + r)^−n), con r = interés anual / 12</code>
+<p>El Banco de España publica cada mes el valor oficial del euríbor a un año. Ten en cuenta también las comisiones y los productos vinculados que exija cada banco: pueden cambiar mucho el coste real.</p>
+""",
+        "faq": [
+            ("¿Qué es mejor ahora, fija o variable?", "Depende de cuánto riesgo puedas asumir. La fija da tranquilidad; la variable suele empezar más barata, pero si el euríbor sube tu cuota subirá. Mira el euríbor de equilibrio y pregúntate si podrías pagar la cuota con un euríbor 2 o 3 puntos más alto."),
+            ("¿Y las hipotecas mixtas?", "Tienen un tipo fijo varios años y luego pasan a variable. Puedes aproximarlas con esta calculadora, aunque aquí el tramo fijo de la variable dura solo el primer año."),
+        ],
+        "relacionadas": ["hipoteca", "cuanta-hipoteca-puedo-pagar", "amortizacion-anticipada"],
+        "revisar": True,
+    },
 ]
