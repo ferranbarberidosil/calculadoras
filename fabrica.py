@@ -153,8 +153,9 @@ def campo_html(c):
     return f'<label class="campo" for="{cid}"{segun}><span class="et">{etiqueta}</span>{control}{ayuda}</label>'
 
 
-def pagina_calculadora(c, todas):
-    prefijo = "../"
+def pagina_calculadora(c, todas, borrador=False):
+    # todas = calculadoras publicadas (las relacionadas solo enlazan a esas)
+    prefijo = "../../" if borrador else "../"
     url = f"{config.BASE_URL}/{c['slug']}/"
     cat_nombre = config.CATEGORIAS[c["categoria"]][0]
     titulo_seo = c.get("titulo_seo") or f"{c['titulo']} online y gratis"
@@ -191,12 +192,14 @@ def pagina_calculadora(c, todas):
         ],
     }
     extra = f'<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>'
+    if borrador:
+        extra = '<meta name="robots" content="noindex, nofollow">'
 
     campos = "".join(campo_html(x) for x in c["campos"])
     faq = "".join(f"<details><summary>{esc(p)}</summary><p>{esc(r)}</p></details>" for p, r in c["faq"])
 
     por_slug = {x["slug"]: x for x in todas}
-    rel_slugs = list(c.get("relacionadas", []))
+    rel_slugs = [s for s in c.get("relacionadas", []) if s in por_slug]
     for x in todas:  # completa con otras de la misma categoría
         if len(rel_slugs) >= 6:
             break
@@ -216,10 +219,12 @@ def pagina_calculadora(c, todas):
         + f'<script src="{prefijo}assets/app.js"></script>'
     )
 
+    aviso_borrador = ('<div class="borrador">📝 <strong>Borrador pendiente de revisar.</strong> '
+                      'Esta calculadora todavía no está publicada: no sale en la web ni en Google.</div>') if borrador else ""
     return (
         cabecera(titulo_pag, c["descripcion"], url, prefijo, extra)
         + f"""<main class="contenedor">
-  <nav class="migas"><a href="{prefijo}">Inicio</a> › <a href="{prefijo}categoria/{c['categoria']}/">{esc(cat_nombre)}</a> › <span>{esc(c['titulo'])}</span></nav>
+  {aviso_borrador}<nav class="migas"><a href="{prefijo}">Inicio</a> › <a href="{prefijo}categoria/{c['categoria']}/">{esc(cat_nombre)}</a> › <span>{esc(c['titulo'])}</span></nav>
   <h1>{esc(c['titulo'])}</h1>
   <p class="intro">{esc(c['intro'])}</p>
   <section class="calc">
@@ -315,7 +320,9 @@ def escribir(ruta, contenido):
     ruta.write_text(contenido, encoding="utf-8")
 
 
-def generar(calcs):
+def generar(todas):
+    calcs = [c for c in todas if not c.get("revisar")]
+    borradores = [c for c in todas if c.get("revisar")]
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()
@@ -338,7 +345,9 @@ def generar(calcs):
     sitemap += "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{HOY}</lastmod></url>\n" for u in urls)
     sitemap += "</urlset>\n"
     escribir(SALIDA / "sitemap.xml", sitemap)
-    generar_panel(calcs, RAIZ, SALIDA)
+    for c in borradores:
+        escribir(SALIDA / "revision" / c["slug"] / "index.html", pagina_calculadora(c, calcs, borrador=True))
+    generar_panel(calcs, RAIZ, SALIDA, borradores)
     escribir(SALIDA / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {config.BASE_URL}/sitemap.xml\n")
     return len(urls)
 
@@ -355,7 +364,10 @@ def main():
     if "--check" in sys.argv:
         return
     n = generar(calcs)
-    print(f"Web generada en docs/ con {n} páginas (sitemap incluido).")
+    pendientes = [c["slug"] for c in calcs if c.get("revisar")]
+    print(f"Web generada en docs/ con {n} páginas publicadas (sitemap incluido).")
+    if pendientes:
+        print(f"{len(pendientes)} calculadoras esperando revisión en docs/revision/: " + ", ".join(pendientes))
 
 
 if __name__ == "__main__":

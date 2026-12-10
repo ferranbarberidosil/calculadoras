@@ -38,7 +38,7 @@ def leer_registro(ruta):
     return filas
 
 
-def generar_panel(calcs, raiz, salida):
+def generar_panel(calcs, raiz, salida, borradores=()):
     pendientes, hechas = leer_cola(raiz / "cola.md")
     registro = leer_registro(raiz / "registro.md")
     cats = config.CATEGORIAS
@@ -57,6 +57,7 @@ def generar_panel(calcs, raiz, salida):
         "hora": getattr(config, "FABRICA_HORA", "03:17"),
         "web": config.BASE_URL + "/",
         "repo": getattr(config, "REPO_URL", ""),
+        "revisar": [{"titulo": c["titulo"], "slug": c["slug"], "url": f"../revision/{c['slug']}/", "cat": cats[c["categoria"]][0]} for c in borradores],
         "actualizado": datetime.datetime.now().strftime("%d/%m/%Y %H:%M"),
     }
     destino = salida / "fabrica" / "index.html"
@@ -135,6 +136,9 @@ main{max-width:1240px;margin:0 auto;padding:28px}
 .orden:hover{border-color:var(--rosa)}
 .orden span{margin-left:auto;color:var(--suave);font-size:.78rem}
 .boton{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px;box-shadow:0 8px 26px rgba(255,46,126,.35)}
+.rev{border-color:rgba(255,138,31,.5)}.ayuda{color:var(--suave);margin:-6px 0 12px;font-size:.9rem}
+.rev .boton{margin-top:12px;border:0;cursor:pointer;font:inherit;font-weight:700}
+a.item{text-decoration:none;color:inherit}.item .abrir{margin-left:auto;font-size:.8rem;color:#ffb27a;white-space:nowrap}
 .pie{color:var(--suave);font-size:.8rem;text-align:center;padding:24px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#241d28;border:1px solid var(--borde);padding:10px 16px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none}
 .toast.ver{opacity:1}
@@ -148,7 +152,8 @@ main{max-width:1240px;margin:0 auto;padding:28px}
     <div class="paso on"><i>1</i>Mira datos</div><div class="raya"></div>
     <div class="paso on"><i>2</i>Elige de la cola</div><div class="raya"></div>
     <div class="paso on"><i>3</i>Crea y prueba</div><div class="raya"></div>
-    <div class="paso on"><i>4</i>Publica</div>
+    <div class="paso on"><i>4</i>Tú revisas</div><div class="raya"></div>
+    <div class="paso on"><i>5</i>Publica</div>
   </div>
   <div class="chips">
     <span class="chip"><span class="punto"></span>Automática</span>
@@ -159,7 +164,7 @@ main{max-width:1240px;margin:0 auto;padding:28px}
 <main>
   <section class="heroe">
     <h1>De una idea a <span>calculadoras en Google</span></h1>
-    <p>Cada noche la fábrica mira qué funciona, coge ideas de la cola, crea las calculadoras, las prueba y las publica en tu web. Tú solo miras cómo crece.</p>
+    <p>Cada noche la fábrica mira qué funciona, coge ideas de la cola, crea las calculadoras y las prueba. Tú las revisas y, cuando las apruebas, se publican en tu web.</p>
   </section>
 
   <div class="proxima">
@@ -172,11 +177,17 @@ main{max-width:1240px;margin:0 auto;padding:28px}
     <div class="kpi"><small>Publicadas</small><b class="grad" id="k-total">0</b><span>calculadoras en tu web</span></div>
     <div class="kpi"><small>En cola</small><b id="k-cola">0</b><span>ideas esperando</span></div>
     <div class="kpi"><small>Tandas hechas</small><b id="k-tandas">0</b><span id="k-ult">—</span></div>
-    <div class="kpi"><small>Categorías</small><b id="k-cats">0</b><span>temas distintos</span></div>
+    <div class="kpi"><small>Para revisar</small><b id="k-rev">0</b><span>esperando tu visto bueno</span></div>
   </section>
 
   <div class="rej">
     <div class="col">
+      <section class="caja rev" id="caja-rev">
+        <h2>📝 Para revisar <span class="num" id="n-rev"></span></h2>
+        <p class="ayuda">Ábrelas, pruébalas y dile a Claude cuáles apruebas. Hasta entonces no salen en tu web ni en Google.</p>
+        <div class="lista" id="rev"></div>
+        <button class="boton" id="aprobar" type="button">✅ Copiar "apruebo todas"</button>
+      </section>
       <section class="caja">
         <h2>Cola de la fábrica <span class="num" id="n-cola"></span></h2>
         <div class="lista" id="cola"></div>
@@ -210,9 +221,19 @@ var $ = function (id) { return document.getElementById(id); };
 var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
 $("l-web").href = D.web; if (D.repo) $("l-repo").href = D.repo; else $("l-repo").remove();
 $("hora").textContent = D.hora; $("act").textContent = D.actualizado;
-$("prox-txt").textContent = "Hará " + Math.min(D.tanda, D.cola.length) + " calculadoras nuevas de la cola";
+$("prox-txt").textContent = "Hará " + Math.min(D.tanda, D.cola.length) + " calculadoras nuevas y te las dejará para revisar";
 $("k-total").textContent = D.total; $("k-cola").textContent = D.cola.length;
-$("k-tandas").textContent = D.registro.length; $("k-cats").textContent = D.porCat.filter(function (c) { return c.n; }).length;
+$("k-tandas").textContent = D.registro.length; $("k-rev").textContent = D.revisar.length;
+$("n-rev").textContent = D.revisar.length;
+$("rev").innerHTML = D.revisar.map(function (c, i) {
+  return '<a class="item" href="' + c.url + '" target="_blank"><span class="n">' + (i + 1) + '</span><p>' + esc(c.titulo) + '<em>' + esc(c.cat) + '</em></p><span class="abrir">Abrir y probar ↗</span></a>';
+}).join("") || '<p class="ayuda" style="margin:0">No hay nada pendiente. Las nuevas aparecerán aquí después de cada tanda.</p>';
+$("aprobar").hidden = !D.revisar.length;
+$("aprobar").addEventListener("click", function () {
+  var t = "En la fábrica de calculadoras (ferranbarberidosil/calculadoras), apruebo todas las calculadoras pendientes de revisar: publícalas.";
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { window.prompt("Copia esta orden:", t); });
+  $("toast").classList.add("ver"); setTimeout(function () { $("toast").classList.remove("ver"); }, 1800);
+});
 if (D.registro.length) { var u = D.registro[D.registro.length - 1]; $("k-ult").textContent = "última: +" + u.nuevas + " el " + u.fecha.split("-").reverse().join("/"); }
 $("n-cola").textContent = D.cola.length;
 $("cola").innerHTML = D.cola.map(function (c, i) {
@@ -228,6 +249,7 @@ $("graf").innerHTML = D.registro.slice(-12).map(function (r) {
 }).join("");
 $("ult").innerHTML = D.ultimas.map(function (c) { return '<a href="' + c.url + '" target="_blank">' + esc(c.titulo) + '<span>' + esc(c.cat) + '</span></a>'; }).join("");
 var ordenes = [
+  ["✏️ Pedir cambios en una calculadora", "En la fábrica de calculadoras (ferranbarberidosil/calculadoras), en la calculadora pendiente de revisar ___ quiero cambiar: "],
   ["⚡ Hacer una tanda ahora", "Sigue FABRICA.md del repositorio ferranbarberidosil/calculadoras y haz una tanda ahora."],
   ["🎯 Priorizar un tema", "En la fábrica de calculadoras (ferranbarberidosil/calculadoras), sube a lo alto de cola.md calculadoras sobre: "],
   ["🌎 Calculadoras para otro país", "En la fábrica de calculadoras (ferranbarberidosil/calculadoras), añade a la cola versiones para México de las calculadoras que dependen del país, con fuentes oficiales."],

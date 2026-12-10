@@ -1,6 +1,6 @@
 # La fábrica: instrucciones para Claude
 
-Estas son las instrucciones para Claude (o para cualquier IA que trabaje en este proyecto). Úsalas cuando el usuario pida "sigue la fábrica", "añade calculadoras" o algo parecido, o cuando se ejecute la tarea programada de la fábrica.
+Estas son las instrucciones para Claude (o para cualquier IA que trabaje en este proyecto). **Importante:** las calculadoras nuevas nunca se publican directamente. Primero las revisa Ferran (ver "Revisión y aprobación"). Úsalas cuando el usuario pida "sigue la fábrica", "añade calculadoras" o algo parecido, o cuando se ejecute la tarea programada de la fábrica.
 
 ## Objetivo
 
@@ -22,13 +22,21 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
    - `titulo` claro; `descripcion` de menos de 160 caracteres; `palabras` para el buscador;
    - `intro`, `explicacion` (qué hace, la fórmula y cómo se interpretan los resultados) y de 2 a 4 `faq` reales;
    - `calculo` en JavaScript. Recibe `v` con los valores de los campos y devuelve una lista `[etiqueta, valor, formato]`, o un texto de aviso si los datos no sirven. Formatos: `eur`, `eur0`, `pct`, `num`, `int`, `anios`, `meses`, `dias`, `horas` y `texto`. Tipos de campo: `numero`, `fecha` (valor `"hoy"` para la fecha actual) y `opciones`;
-   - `relacionadas`: de 2 a 4 slugs que ya existan.
+   - `relacionadas`: de 2 a 4 slugs que ya existan;
+   - **siempre `"revisar": True`**. Así la calculadora queda como borrador en `docs/revision/` y no se publica hasta que Ferran la apruebe.
    Para calculadoras de otros países, pon la moneda local en `unidad` (MXN, ARS, COP…). Si hace falta una categoría nueva, añádela en `config.py`.
 6. **Revisar.** Ejecuta `python3 probar.py`: todas tienen que salir `ok`. De cada calculadora nueva, calcula a mano un resultado y comprueba que coincide. Si alguna falla y no la puedes arreglar, quítala y déjala en la cola.
-7. **Publicar.** Ejecuta `python3 fabrica.py`, mueve las hechas a "Hechas" en `cola.md` (formato `- [x] slug — publicada el AAAA-MM-DD`), añade una línea a `registro.md` y sube los cambios a GitHub en la rama `main`:
+7. **Dejar para revisar.** Ejecuta `python3 fabrica.py`, mueve las hechas a "Hechas" en `cola.md` (formato `- [x] slug — publicada el AAAA-MM-DD`), añade una línea a `registro.md` y sube los cambios a GitHub en la rama `main`:
    `git add -A && git commit -m "Fábrica: N calculadoras nuevas" && git push`
-   GitHub Pages publica la web sola en uno o dos minutos, y el `sitemap.xml` se actualiza para que Google encuentre las nuevas páginas.
-8. **Informar.** Resume qué calculadoras has añadido y cuántas hay ahora en total.
+   Los borradores aparecen en el panel (`/fabrica/`), en el apartado "Para revisar". No salen en la web, ni en el sitemap, ni en Google.
+8. **Informar.** Resume qué calculadoras has dejado para revisar, con el enlace al panel: https://ferranbarberidosil.github.io/calculadoras/fabrica/
+
+## Revisión y aprobación (solo cuando Ferran lo pida)
+
+- **Aprobar**: cuando Ferran diga que aprueba una o todas, quita `"revisar": True` de esas calculadoras, ejecuta `probar.py` y `fabrica.py`, y súbelo. Entonces se publican en la web y en el sitemap.
+- **Cambios**: si pide cambios, aplícalos y deja la calculadora con `"revisar": True` para que la vuelva a mirar.
+- **Rechazar**: si no la quiere, bórrala del archivo de su categoría y apúntala en `cola.md` como `- [x] slug — descartada`.
+- Nunca quites `"revisar": True` sin su aprobación expresa.
 
 ## Reglas de calidad
 

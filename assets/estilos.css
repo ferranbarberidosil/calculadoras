@@ -72,3 +72,4 @@ h2 { font-size: 1.35rem; margin-top: 32px; }
 
 .pie { border-top: 1px solid var(--borde); background: #fff; padding: 20px 0; font-size: .9rem; }
 .pie .nota { color: var(--suave); font-size: .82rem; margin: 4px 0; }
+.borrador { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; border-radius: var(--radio); padding: 12px 16px; margin-bottom: 14px; }
