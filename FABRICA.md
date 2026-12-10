@@ -35,5 +35,6 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
 - No copies textos de otras webs: escribe siempre desde cero.
 - Ninguna cifra legal sin una fuente oficial vigente.
 - Nada de relleno: cada calculadora tiene que responder a una pregunta concreta.
+- Cada campo tiene que tener un nombre que cualquiera entienda ("Radio", "Altura", "Sueldo bruto anual"); nunca "Medida A" ni "Valor 1". Si el significado de un campo cambia según una opción, usa `"segun"`. Por ejemplo, `"segun": {"fig": {"cilindro": "Radio", "cubo": None}}` cambia el nombre del campo, y `None` lo oculta. Si hay unidades, deja elegirlas o indícalas en `unidad`.
 - No publiques nada si `probar.py` falla.
 - Gasta pocos recursos: no vuelvas a leer archivos que no necesitas y no regeneres lo que ya está bien.
