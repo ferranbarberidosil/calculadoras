@@ -6,12 +6,7 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
-- [ ] sueldo-neto-espana — sueldo bruto a neto con IRPF y Seguridad Social del año vigente (trabajo-y-sueldo)
-- [ ] finiquito — finiquito: días de sueldo pendientes, vacaciones no disfrutadas y pagas prorrateadas (trabajo-y-sueldo)
-- [ ] indemnizacion-despido — indemnización por despido improcedente u objetivo según antigüedad (trabajo-y-sueldo)
-- [ ] paro-prestacion — cuánto cobro de paro y durante cuánto tiempo (trabajo-y-sueldo)
-- [ ] cuota-autonomo — cuota de autónomos según rendimientos netos, con la tabla vigente (trabajo-y-sueldo)
-- [ ] gastos-compraventa-vivienda — ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
+- [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] hipoteca-fija-vs-variable — comparar hipoteca fija y variable con un euríbor estimado (prestamos-e-hipotecas)
 - [ ] alquilar-o-comprar — comparar el coste de alquilar o comprar vivienda a largo plazo (ahorro-e-inversion)
 - [ ] plan-pensiones-ahorro-fiscal — ahorro fiscal de una aportación a plan de pensiones (ahorro-e-inversion)
@@ -67,3 +62,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] precio-por-kilo — publicada el 2026-12-10
 - [x] rentabilidad-alquiler — publicada el 2026-12-10
 - [x] tarifa-freelance — publicada el 2026-12-10
+- [x] sueldo-neto-espana — borrador para revisar desde el 2026-12-10
+- [x] finiquito — borrador para revisar desde el 2026-12-10
+- [x] indemnizacion-despido — borrador para revisar desde el 2026-12-10
+- [x] paro-prestacion — borrador para revisar desde el 2026-12-10
+- [x] cuota-autonomo — borrador para revisar desde el 2026-12-10

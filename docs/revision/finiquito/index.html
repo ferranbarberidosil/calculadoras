@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de finiquito online y gratis | CalculaYa</title>
+<meta name="description" content="Calcula tu finiquito: días de sueldo del último mes, vacaciones no disfrutadas y la parte de las pagas extra que has generado.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/finiquito/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de finiquito online y gratis | CalculaYa">
+<meta property="og:description" content="Calcula tu finiquito: días de sueldo del último mes, vacaciones no disfrutadas y la parte de las pagas extra que has generado.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/finiquito/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilos.css">
+<meta name="robots" content="noindex, nofollow">
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../../categoria/compras-y-negocio/">Compras y negocio</a><a href="../../categoria/dia-a-dia/">Día a día</a><a href="../../categoria/matematicas/">Matemáticas</a><a href="../../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <div class="borrador">📝 <strong>Borrador pendiente de revisar.</strong> Esta calculadora todavía no está publicada: no sale en la web ni en Google.</div><nav class="migas"><a href="../../">Inicio</a> › <a href="../../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Calculadora de finiquito</span></nav>
+  <h1>Calculadora de finiquito</h1>
+  <p class="intro">Pon tu sueldo, la fecha de tu último día y las vacaciones que te quedan. Te damos una estimación del finiquito en bruto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="anual"><span class="et">Sueldo bruto anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="500" min="0" id="anual" name="anual" value="24000"><span>€</span></div></label><label class="campo" for="pagas"><span class="et">Número de pagas</span><select id="pagas" name="pagas"><option value="14" selected>14 pagas</option><option value="12">12 pagas (extras prorrateadas)</option></select></label><label class="campo" for="baja"><span class="et">Último día de trabajo</span><input type="date" id="baja" name="baja" value="2026-12-10" data-hoy="1"></label><label class="campo" for="vacaciones"><span class="et">Días de vacaciones pendientes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="vacaciones" name="vacaciones" value="5"><span>días</span></div><small>Días naturales generados y no disfrutados. Si no lo sabes, usa la calculadora de vacaciones proporcionales.</small></label><label class="campo" for="devengo" data-segun="{&quot;pagas&quot;: {&quot;14&quot;: &quot;Cómo se generan las pagas extra&quot;, &quot;12&quot;: null}}"><span class="et">Cómo se generan las pagas extra</span><select id="devengo" name="devengo"><option value="semestral" selected>Cada paga en su semestre (lo más habitual)</option><option value="anual">Las dos a lo largo de todo el año</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué incluye el finiquito</h2>
+<p>Cuando termina un contrato, la empresa tiene que pagarte lo que has generado y todavía no has cobrado (artículo 49.2 del Estatuto de los Trabajadores):</p>
+<ul>
+<li><strong>Los días trabajados del último mes</strong>: tu sueldo mensual por los días del mes hasta tu baja.</li>
+<li><strong>Las vacaciones no disfrutadas</strong>: cada día pendiente se paga a razón de sueldo anual / 365.</li>
+<li><strong>La parte de las pagas extra</strong> que has generado y no has cobrado. Si cobras en 12 pagas, ya las recibes cada mes y no hay nada pendiente.</li>
+</ul>
+<code class="formula">Finiquito = días del mes + vacaciones pendientes + parte de pagas extra</code>
+<p>El resultado es bruto: se le restan las cotizaciones y la retención de IRPF. El finiquito no es lo mismo que la indemnización por despido, que solo se cobra en algunos casos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Me corresponde finiquito si me voy yo?</summary><p>Sí. El finiquito se paga siempre que termina el contrato, también en la baja voluntaria. Lo que no hay en ese caso es indemnización.</p></details><details><summary>¿Cuándo se generan las pagas extra?</summary><p>Depende del convenio. Lo más habitual es que la paga de verano se genere de enero a junio y la de Navidad de julio a diciembre, pero algunos convenios reparten las dos a lo largo de todo el año.</p></details><details><summary>¿Tengo que firmar el finiquito?</summary><p>Puedes firmarlo como «recibí» o añadir «no conforme» si no estás de acuerdo con las cantidades. Tienes derecho a que un representante de los trabajadores esté presente.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../../vacaciones-proporcionales/"><strong>Calculadora de vacaciones proporcionales</strong><span>Calcula los días de vacaciones que te corresponden según el tiempo trabajado en el año y los que te quedan por disfrutar.</span></a><a class="tarjeta" href="../../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a><a class="tarjeta" href="../../subida-salarial/"><strong>Calculadora de subida salarial</strong><span>Calcula el porcentaje de tu subida de sueldo y si compensa la inflación: subida nominal y subida real.</span></a><a class="tarjeta" href="../../descuento-huelga/"><strong>Calculadora de descuento por huelga</strong><span>Calcula aproximadamente cuánto te descuentan de la nómina por cada día de huelga según tu sueldo bruto anual.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "anual", "tipo": "numero"}, {"id": "pagas", "tipo": "opciones"}, {"id": "baja", "tipo": "fecha"}, {"id": "vacaciones", "tipo": "numero"}, {"id": "devengo", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var p = String(v.baja).split("-");
+if (p.length !== 3) return "Elige la fecha de tu último día.";
+var d = new Date(+p[0], p[1] - 1, +p[2]);
+if (isNaN(d)) return "Elige la fecha de tu último día.";
+var y = d.getFullYear();
+var mensual = v.anual / v.pagas;
+var diasMes = new Date(y, d.getMonth() + 1, 0).getDate();
+var sueldo = mensual * d.getDate() / diasMes;
+var vac = v.anual / 365 * v.vacaciones;
+var extras = 0;
+if (v.pagas === 14) {
+  var extra = v.anual / 14, ini, fin;
+  if (v.devengo === "anual") { ini = new Date(y, 0, 1); fin = new Date(y, 11, 31); }
+  else if (d.getMonth() < 6) { ini = new Date(y, 0, 1); fin = new Date(y, 5, 30); }
+  else { ini = new Date(y, 6, 1); fin = new Date(y, 11, 31); }
+  var hechos = Math.round((d - ini) / 86400000) + 1, total = Math.round((fin - ini) / 86400000) + 1;
+  extras = (v.devengo === "anual" ? 2 : 1) * extra * hechos / total;
+}
+return [["Finiquito estimado (bruto)", sueldo + vac + extras, "eur"], ["Sueldo de los días del último mes", sueldo, "eur"], ["Vacaciones no disfrutadas", vac, "eur"], ["Parte proporcional de pagas extra", extras, "eur"]];
+};</script>
+<script src="../../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>

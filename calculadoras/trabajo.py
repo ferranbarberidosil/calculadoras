@@ -192,4 +192,249 @@ return [["Tarifa por hora mínima", tarifa, "eur"], ["Tarifa por día (8 h)", ta
         ],
         "relacionadas": ["sueldo-por-hora", "margen-beneficio"],
     },
+    {
+        "slug": "sueldo-neto-espana",
+        "titulo": "Calculadora de sueldo neto en España 2026",
+        "titulo_seo": "Sueldo bruto a neto 2026: calculadora de nómina con IRPF",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Pasa tu sueldo bruto anual a neto en 2026: cotizaciones a la Seguridad Social y retención de IRPF según el algoritmo de la Agencia Tributaria.",
+        "palabras": ["bruto a neto", "sueldo neto", "nomina", "irpf 2026", "retencion", "salario neto"],
+        "intro": "Pon tu sueldo bruto anual, el tipo de contrato y tus hijos. Te decimos cuánto cobrarás limpio al mes y qué retención de IRPF te corresponde.",
+        "campos": [
+            {"id": "bruto", "etiqueta": "Sueldo bruto anual", "valor": 30000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "pagas", "etiqueta": "Número de pagas", "tipo": "opciones", "valor": 14, "opciones": [(14, "14 pagas"), (12, "12 pagas (extras prorrateadas)")]},
+            {"id": "contrato", "etiqueta": "Tipo de contrato", "tipo": "opciones", "valor": "indefinido", "opciones": [("indefinido", "Indefinido"), ("temporal", "Temporal")]},
+            {"id": "hijos", "etiqueta": "Hijos menores de 25 años que viven contigo", "tipo": "opciones", "valor": 0,
+             "opciones": [(0, "Ninguno"), (1, "1"), (2, "2"), (3, "3"), (4, "4 o más")]},
+        ],
+        "calculo": r"""
+var b = v.bruto;
+if (!(b > 0)) return "Pon tu sueldo bruto anual.";
+var cot = Math.min(b, 61214.40) * (v.contrato === "temporal" ? 0.0655 : 0.065);
+var rnt = b - cot;
+var red = rnt <= 14852 ? 7302 : rnt <= 17673.52 ? 7302 - 1.75 * (rnt - 14852) : rnt < 19747.5 ? 2364.34 - 1.14 * (rnt - 17673.52) : 0;
+var base = Math.max(0, rnt - Math.min(2000, rnt) - red - (v.hijos >= 3 ? 600 : 0));
+var esc = function (x) {
+  var t = [[0, 0.19], [12450, 0.24], [20200, 0.30], [35200, 0.37], [60000, 0.45], [300000, 0.47]], c = 0;
+  for (var i = 0; i < t.length; i++) { var hasta = i + 1 < t.length ? t[i + 1][0] : Infinity; if (x > t[i][0]) c += (Math.min(x, hasta) - t[i][0]) * t[i][1]; }
+  return c;
+};
+var minimo = 5550 + [0, 2400, 5100, 9100, 13600][v.hijos];
+var cuota = Math.max(0, esc(base) - esc(minimo));
+var limite = [15876, 16342, 16867, 16867, 16867][v.hijos];
+if (b <= limite) cuota = 0;
+else if (b <= 35200) cuota = Math.min(cuota, (b - limite) * 0.43);
+var tipo = Math.floor(cuota / b * 10000) / 100;
+var ret = b * tipo / 100;
+var neto = b - cot - ret;
+return [["Sueldo neto al mes", neto / v.pagas, "eur"], ["Sueldo neto al año", neto, "eur"], ["Retención de IRPF", tipo, "pct"], ["IRPF retenido al año", ret, "eur"], ["Seguridad Social al año", cot, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo pasamos de bruto a neto</h2>
+<p>Del sueldo bruto se restan dos cosas: las <strong>cotizaciones a la Seguridad Social</strong> que paga el trabajador y la <strong>retención de IRPF</strong>.</p>
+<p><strong>Seguridad Social (2026):</strong> 4,70 % de contingencias comunes, 1,55 % de desempleo (1,60 % si el contrato es temporal), 0,10 % de formación profesional y 0,15 % del mecanismo de equidad intergeneracional. En total, un 6,50 % (6,55 % con contrato temporal), con una base máxima de 5.101,20 € al mes. Fuente: Orden PJC/297/2026 (BOE de 31 de marzo de 2026).</p>
+<p><strong>IRPF:</strong> seguimos el algoritmo de retenciones 2026 de la Agencia Tributaria: al sueldo menos cotizaciones le restamos 2.000 € de gastos y la reducción por rendimientos del trabajo; aplicamos la escala de retención (19 %, 24 %, 30 %, 37 %, 45 % y 47 %) y descontamos la parte que corresponde al mínimo personal (5.550 €) y por hijos. Los sueldos por debajo del límite exento (15.876 € sin hijos) no tienen retención.</p>
+<code class="formula">Neto = Bruto − Seguridad Social − Retención de IRPF</code>
+<p>La retención es un adelanto: lo que pagas de verdad se ajusta en la declaración de la renta y depende de tu comunidad autónoma y de tu situación familiar. No incluimos la cotización adicional de solidaridad, que solo afecta a sueldos por encima de 61.214 € y supone pocas decenas de euros al año para el trabajador.</p>
+""",
+        "faq": [
+            ("¿Por qué mi nómina tiene otra retención?", "La empresa tiene en cuenta datos que aquí no pedimos: si tu pareja tiene ingresos, la edad de tus hijos, una discapacidad, la movilidad geográfica o si pediste un tipo más alto. Usa el resultado como referencia."),
+            ("¿Cobro lo mismo en 12 que en 14 pagas?", "Al año, sí. Con 14 pagas cada mensualidad es más pequeña, pero en junio y diciembre cobras una paga extra."),
+            ("¿Qué pasa si me retienen de más?", "Lo recuperas en la declaración de la renta del año siguiente. Si te retienen de menos, te tocará pagar la diferencia."),
+        ],
+        "relacionadas": ["sueldo-pagas", "sueldo-por-hora", "subida-salarial"],
+        "revisar": True,
+    },
+    {
+        "slug": "finiquito",
+        "titulo": "Calculadora de finiquito",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula tu finiquito: días de sueldo del último mes, vacaciones no disfrutadas y la parte de las pagas extra que has generado.",
+        "palabras": ["finiquito", "liquidacion", "baja voluntaria", "vacaciones no disfrutadas", "pagas extra"],
+        "intro": "Pon tu sueldo, la fecha de tu último día y las vacaciones que te quedan. Te damos una estimación del finiquito en bruto.",
+        "campos": [
+            {"id": "anual", "etiqueta": "Sueldo bruto anual", "valor": 24000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "pagas", "etiqueta": "Número de pagas", "tipo": "opciones", "valor": 14, "opciones": [(14, "14 pagas"), (12, "12 pagas (extras prorrateadas)")]},
+            {"id": "baja", "etiqueta": "Último día de trabajo", "tipo": "fecha", "valor": "hoy"},
+            {"id": "vacaciones", "etiqueta": "Días de vacaciones pendientes", "valor": 5, "unidad": "días", "min": 0, "paso": 1, "ayuda": "Días naturales generados y no disfrutados. Si no lo sabes, usa la calculadora de vacaciones proporcionales."},
+            {"id": "devengo", "etiqueta": "Cómo se generan las pagas extra", "tipo": "opciones", "valor": "semestral",
+             "opciones": [("semestral", "Cada paga en su semestre (lo más habitual)"), ("anual", "Las dos a lo largo de todo el año")],
+             "segun": {"pagas": {"14": "Cómo se generan las pagas extra", "12": None}}},
+        ],
+        "calculo": r"""
+var p = String(v.baja).split("-");
+if (p.length !== 3) return "Elige la fecha de tu último día.";
+var d = new Date(+p[0], p[1] - 1, +p[2]);
+if (isNaN(d)) return "Elige la fecha de tu último día.";
+var y = d.getFullYear();
+var mensual = v.anual / v.pagas;
+var diasMes = new Date(y, d.getMonth() + 1, 0).getDate();
+var sueldo = mensual * d.getDate() / diasMes;
+var vac = v.anual / 365 * v.vacaciones;
+var extras = 0;
+if (v.pagas === 14) {
+  var extra = v.anual / 14, ini, fin;
+  if (v.devengo === "anual") { ini = new Date(y, 0, 1); fin = new Date(y, 11, 31); }
+  else if (d.getMonth() < 6) { ini = new Date(y, 0, 1); fin = new Date(y, 5, 30); }
+  else { ini = new Date(y, 6, 1); fin = new Date(y, 11, 31); }
+  var hechos = Math.round((d - ini) / 86400000) + 1, total = Math.round((fin - ini) / 86400000) + 1;
+  extras = (v.devengo === "anual" ? 2 : 1) * extra * hechos / total;
+}
+return [["Finiquito estimado (bruto)", sueldo + vac + extras, "eur"], ["Sueldo de los días del último mes", sueldo, "eur"], ["Vacaciones no disfrutadas", vac, "eur"], ["Parte proporcional de pagas extra", extras, "eur"]];
+""",
+        "explicacion": """
+<h2>Qué incluye el finiquito</h2>
+<p>Cuando termina un contrato, la empresa tiene que pagarte lo que has generado y todavía no has cobrado (artículo 49.2 del Estatuto de los Trabajadores):</p>
+<ul>
+<li><strong>Los días trabajados del último mes</strong>: tu sueldo mensual por los días del mes hasta tu baja.</li>
+<li><strong>Las vacaciones no disfrutadas</strong>: cada día pendiente se paga a razón de sueldo anual / 365.</li>
+<li><strong>La parte de las pagas extra</strong> que has generado y no has cobrado. Si cobras en 12 pagas, ya las recibes cada mes y no hay nada pendiente.</li>
+</ul>
+<code class="formula">Finiquito = días del mes + vacaciones pendientes + parte de pagas extra</code>
+<p>El resultado es bruto: se le restan las cotizaciones y la retención de IRPF. El finiquito no es lo mismo que la indemnización por despido, que solo se cobra en algunos casos.</p>
+""",
+        "faq": [
+            ("¿Me corresponde finiquito si me voy yo?", "Sí. El finiquito se paga siempre que termina el contrato, también en la baja voluntaria. Lo que no hay en ese caso es indemnización."),
+            ("¿Cuándo se generan las pagas extra?", "Depende del convenio. Lo más habitual es que la paga de verano se genere de enero a junio y la de Navidad de julio a diciembre, pero algunos convenios reparten las dos a lo largo de todo el año."),
+            ("¿Tengo que firmar el finiquito?", "Puedes firmarlo como «recibí» o añadir «no conforme» si no estás de acuerdo con las cantidades. Tienes derecho a que un representante de los trabajadores esté presente."),
+        ],
+        "relacionadas": ["vacaciones-proporcionales", "indemnizacion-despido", "sueldo-pagas"],
+        "revisar": True,
+    },
+    {
+        "slug": "indemnizacion-despido",
+        "titulo": "Calculadora de indemnización por despido",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la indemnización por despido improcedente, objetivo o fin de contrato temporal según tu antigüedad y tu sueldo, con los topes legales.",
+        "palabras": ["despido improcedente", "despido objetivo", "indemnizacion", "33 dias", "20 dias", "45 dias"],
+        "intro": "Elige el tipo de despido, tus fechas de alta y de baja y tu sueldo. Calculamos los días de indemnización y el importe con los topes del Estatuto de los Trabajadores.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de despido", "tipo": "opciones", "valor": "improcedente",
+             "opciones": [("improcedente", "Improcedente (33 días por año)"), ("objetivo", "Objetivo o ERE (20 días por año)"), ("temporal", "Fin de contrato temporal (12 días por año)")]},
+            {"id": "alta", "etiqueta": "Fecha de inicio en la empresa", "tipo": "fecha", "valor": "2018-03-01"},
+            {"id": "baja", "etiqueta": "Fecha del despido", "tipo": "fecha", "valor": "hoy"},
+            {"id": "anual", "etiqueta": "Sueldo bruto anual (con pagas extra)", "valor": 26000, "unidad": "€", "min": 0, "paso": 500},
+        ],
+        "calculo": r"""
+var fecha = function (s) { var p = String(s).split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
+var a = fecha(v.alta), b = fecha(v.baja);
+if (isNaN(a) || isNaN(b)) return "Elige las dos fechas.";
+b = new Date(b.getFullYear(), b.getMonth(), b.getDate() + 1);
+if (b <= a) return "La fecha del despido tiene que ser posterior a la de inicio.";
+var meses = function (x, y) {
+  if (y <= x) return 0;
+  var m = (y.getFullYear() - x.getFullYear()) * 12 + y.getMonth() - x.getMonth();
+  var z = new Date(x.getFullYear(), x.getMonth() + m, x.getDate());
+  if (z > y) { m--; z = new Date(x.getFullYear(), x.getMonth() + m, x.getDate()); }
+  return z < y ? m + 1 : m;
+};
+var diario = v.anual / 365, total = meses(a, b), dias;
+if (v.tipo === "objetivo") dias = Math.min(20 * total / 12, 360);
+else if (v.tipo === "temporal") dias = 12 * total / 12;
+else {
+  var corte = new Date(2012, 1, 12);
+  var d45 = 45 * meses(a, b < corte ? b : corte) / 12;
+  var d33 = 33 * meses(a > corte ? a : corte, b) / 12;
+  dias = d45 > 720 ? Math.min(d45, 1260) : Math.min(d45 + d33, 720);
+}
+return [["Indemnización", dias * diario, "eur"], ["Días de salario", dias, "num"], ["Salario diario", diario, "eur"], ["Antigüedad computada", total, "meses"]];
+""",
+        "explicacion": """
+<h2>Cuánto se cobra según el despido</h2>
+<ul>
+<li><strong>Improcedente:</strong> 33 días de salario por año trabajado, con un máximo de 24 mensualidades (720 días). El tiempo trabajado antes del 12 de febrero de 2012 se paga a 45 días por año (artículo 56 y disposición transitoria undécima del Estatuto de los Trabajadores). Si solo ese tramo ya supera los 720 días, el tope sube hasta lo que salga de ese tramo, con un máximo de 42 mensualidades.</li>
+<li><strong>Objetivo o colectivo:</strong> 20 días por año, con un máximo de 12 mensualidades (artículo 53).</li>
+<li><strong>Fin de contrato temporal:</strong> 12 días por año (artículo 49.1.c).</li>
+</ul>
+<code class="formula">Indemnización = salario diario × días por año × años trabajados</code>
+<p>Los periodos de menos de un año se prorratean por meses, y un mes empezado cuenta como mes completo. El salario diario es el sueldo bruto anual, con pagas extra, dividido entre 365. Fuente: Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015), texto consolidado en el BOE.</p>
+""",
+        "faq": [
+            ("¿La indemnización tributa en el IRPF?", "La indemnización obligatoria por despido está exenta hasta la cuantía que fija la ley, con un límite de 180.000 €. Lo que cobres por encima de lo legal sí tributa."),
+            ("¿Tengo derecho a indemnización si me voy yo?", "No, salvo casos especiales como una modificación sustancial de tus condiciones. En una baja voluntaria solo cobras el finiquito."),
+            ("¿Qué salario se usa?", "El último salario real, con la parte proporcional de pagas extra y los complementos fijos. Si cobrabas variables, puede ser más alto que tu sueldo base."),
+        ],
+        "relacionadas": ["finiquito", "paro-prestacion", "dias-entre-fechas"],
+        "revisar": True,
+    },
+    {
+        "slug": "paro-prestacion",
+        "titulo": "Calculadora del paro: cuánto cobro y durante cuánto tiempo",
+        "titulo_seo": "Calculadora del paro 2026: cuánto cobro de desempleo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrarás de paro al mes y cuántos días, según tus bases de cotización, los días cotizados y tus hijos. Topes de 2026.",
+        "palabras": ["paro", "prestacion por desempleo", "sepe", "cuanto cobro de paro", "desempleo"],
+        "intro": "Pon la media de tus bases de cotización de los últimos 6 meses, los días cotizados en los últimos 6 años y si tienes hijos a cargo.",
+        "campos": [
+            {"id": "base", "etiqueta": "Base de cotización media mensual (últimos 180 días)", "valor": 1800, "unidad": "€", "min": 0, "paso": 50,
+             "ayuda": "La encuentras en tus nóminas como «base de contingencias profesionales» o «base de desempleo», sin horas extra."},
+            {"id": "dias", "etiqueta": "Días cotizados en los últimos 6 años", "valor": 1100, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "hijos", "etiqueta": "Hijos a tu cargo", "tipo": "opciones", "valor": 0, "opciones": [(0, "Ninguno"), (1, "1"), (2, "2 o más")]},
+        ],
+        "calculo": r"""
+if (v.dias < 360) return "Necesitas al menos 360 días cotizados en los últimos 6 años para cobrar el paro contributivo.";
+var dur = Math.min(720, 120 + Math.floor((v.dias - 360) / 180) * 60);
+var iprem = 600 * 7 / 6;
+var max = [1.75, 2, 2.25][v.hijos] * iprem, min = (v.hijos > 0 ? 1.07 : 0.80) * iprem;
+var tope = function (x) { return Math.max(min, Math.min(max, x)); };
+var p1 = tope(v.base * 0.70), p2 = tope(v.base * 0.60);
+var total = p1 / 30 * Math.min(180, dur) + p2 / 30 * Math.max(0, dur - 180);
+return [["Al mes los primeros 180 días", p1, "eur"], ["Al mes a partir del día 181", p2, "eur"], ["Duración del paro", dur, "dias"], ["Total bruto a cobrar", total, "eur0"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el paro</h2>
+<p>La <strong>base reguladora</strong> es la media de tus bases de cotización por desempleo de los últimos 180 días trabajados. Sobre ella se aplica el 70 % durante los primeros 180 días y el 60 % a partir del día 181 (artículo 270 de la Ley General de la Seguridad Social).</p>
+<p><strong>Topes en 2026:</strong> se calculan con el IPREM mensual (600 €) más la parte de las pagas extra, es decir, 700 €. El máximo es el 175 % sin hijos (1.225 €), el 200 % con un hijo (1.400 €) y el 225 % con dos o más (1.575 €). El mínimo es el 80 % sin hijos (560 €) y el 107 % con hijos (749 €).</p>
+<p><strong>Duración:</strong> por cada 180 días cotizados en los últimos 6 años cobras 60 días de paro, empezando por 120 días con 360 cotizados y hasta un máximo de 720 días con 2.160 o más (artículo 269).</p>
+<code class="formula">Paro mensual = base reguladora × 70 % (después, 60 %), entre el mínimo y el máximo</code>
+<p>Las cantidades son brutas: el SEPE descuenta tu parte de la cotización a la Seguridad Social y, si corresponde, la retención de IRPF.</p>
+""",
+        "faq": [
+            ("¿Cuánto tengo que haber cotizado para cobrar el paro?", "Al menos 360 días en los últimos 6 años, sin contar los ya usados para un paro anterior. Además, tienes que haber perdido el empleo de forma involuntaria."),
+            ("¿Qué es el IPREM?", "Es el indicador público de rentas de efectos múltiples. En 2026 sigue en 600 € al mes, porque se mantienen prorrogados los presupuestos del Estado."),
+            ("¿Se cobra paro si me voy voluntariamente?", "No. La baja voluntaria no da derecho a paro, salvo en casos concretos como el traslado o la modificación sustancial de condiciones."),
+        ],
+        "relacionadas": ["indemnizacion-despido", "finiquito", "sueldo-pagas"],
+        "revisar": True,
+    },
+    {
+        "slug": "cuota-autonomo",
+        "titulo": "Calculadora de cuota de autónomos 2026",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula tu cuota de autónomos en 2026 según tus rendimientos netos, con la tabla oficial de tramos y bases de cotización de la Seguridad Social.",
+        "palabras": ["autonomo", "cuota autonomos", "reta", "tramos", "base de cotizacion", "seguridad social"],
+        "intro": "Pon lo que ganas al mes con tu actividad (ingresos menos gastos) y te decimos en qué tramo estás y la cuota mínima que pagarás en 2026.",
+        "campos": [
+            {"id": "rend", "etiqueta": "Rendimientos netos mensuales", "valor": 1500, "unidad": "€", "min": 0, "paso": 50,
+             "ayuda": "Ingresos menos gastos deducibles del negocio, sin restar la propia cuota de autónomo. Si varían, usa la media del año."},
+            {"id": "clase", "etiqueta": "Tipo de autónomo", "tipo": "opciones", "valor": "fisica",
+             "opciones": [("fisica", "Autónomo persona física (se descuenta un 7 %)"), ("societario", "Autónomo societario (se descuenta un 3 %)")]},
+        ],
+        "calculo": r"""
+var r = v.rend * (v.clase === "societario" ? 0.97 : 0.93);
+var t = [[670, 653.59, 718.94, "1 de la tabla reducida"], [900, 718.95, 900, "2 de la tabla reducida"], [1166.69, 849.67, 1166.70, "3 de la tabla reducida"],
+  [1300, 950.98, 1300, "1 de la tabla general"], [1500, 960.78, 1500, "2 de la tabla general"], [1700, 960.78, 1700, "3 de la tabla general"],
+  [1850, 1143.79, 1850, "4 de la tabla general"], [2030, 1209.15, 2030, "5 de la tabla general"], [2330, 1274.51, 2330, "6 de la tabla general"],
+  [2760, 1356.21, 2760, "7 de la tabla general"], [3190, 1437.91, 3190, "8 de la tabla general"], [3620, 1519.61, 3620, "9 de la tabla general"],
+  [4050, 1601.31, 4050, "10 de la tabla general"], [6000, 1732.03, 5101.20, "11 de la tabla general"], [Infinity, 1928.10, 5101.20, "12 de la tabla general"]];
+var i = 0;
+while (r > t[i][0]) i++;
+var tipo = 0.315;
+return [["Cuota mensual mínima", t[i][1] * tipo, "eur"], ["Tramo", t[i][3], "texto"], ["Base de cotización mínima", t[i][1], "eur"], ["Cuota anual mínima", t[i][1] * tipo * 12, "eur0"], ["Cuota máxima en tu tramo", t[i][2] * tipo, "eur"], ["Rendimiento computable", r, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la cuota de autónomos</h2>
+<p>Desde 2023 los autónomos cotizan según sus <strong>rendimientos netos</strong>. A lo que ganas (ingresos menos gastos, sin restar la cuota) se le descuenta un 7 % de gastos genéricos, o un 3 % si eres autónomo societario. Con esa cifra mensual buscamos tu tramo y su base mínima de cotización.</p>
+<p>En 2026 el tipo total es del <strong>31,50 %</strong>: 28,30 % por contingencias comunes, 1,30 % por contingencias profesionales, 0,90 % por cese de actividad, 0,10 % de formación profesional y 0,90 % del mecanismo de equidad intergeneracional.</p>
+<code class="formula">Cuota = base de cotización elegida × 31,50 %</code>
+<p>Puedes elegir cualquier base entre la mínima y la máxima de tu tramo: si eliges una más alta pagas más, pero también tendrás más pensión y más prestación si te das de baja. Fuente: Orden PJC/297/2026 de cotización (BOE de 31 de marzo de 2026), tablas del artículo 15.</p>
+""",
+        "faq": [
+            ("¿Y si me equivoco de tramo?", "La Seguridad Social regulariza la cuota al año siguiente con los datos de Hacienda: si ganaste más, te reclamará la diferencia; si ganaste menos, te devolverá lo que pagaste de más."),
+            ("¿Existe la tarifa plana?", "Sí. Quien se da de alta por primera vez, o no ha sido autónomo en los dos últimos años, puede pagar una cuota reducida durante el primer año. Esta calculadora no la tiene en cuenta: consulta el importe vigente en la Seguridad Social."),
+            ("¿Puedo cambiar de base durante el año?", "Sí, hasta seis veces al año, desde el portal Import@ss de la Seguridad Social."),
+        ],
+        "relacionadas": ["tarifa-freelance", "sueldo-neto-espana", "iva"],
+        "revisar": True,
+    },
 ]
