@@ -7,11 +7,6 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] potencia-contratada-luz — qué potencia de luz contratar según los aparatos que usas a la vez (dia-a-dia)
-- [ ] calorias-diarias — calorías diarias orientativas según edad, peso, altura y actividad (dia-a-dia)
-- [ ] agua-diaria — litros de agua recomendados al día según peso y actividad (dia-a-dia)
-- [ ] horas-de-sueno — a qué hora acostarse según ciclos de sueño (dia-a-dia)
-- [ ] dias-laborables-hasta — cuántos días laborables quedan hasta una fecha (dia-a-dia)
 - [ ] sumar-dias-fecha — sumar o restar días, semanas o meses a una fecha (dia-a-dia)
 - [ ] calculadora-horas — sumar y restar horas y minutos (dia-a-dia)
 - [ ] dia-de-la-semana — qué día de la semana fue o será una fecha (dia-a-dia)
@@ -67,3 +62,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] plan-pensiones-ahorro-fiscal — borrador para revisar desde el 2026-12-10
 - [x] coste-coche-electrico-vs-gasolina — borrador para revisar desde el 2026-12-10
 - [x] coste-placas-solares — borrador para revisar desde el 2026-12-10
+- [x] potencia-contratada-luz — borrador para revisar desde el 2026-12-10
+- [x] calorias-diarias — borrador para revisar desde el 2026-12-10
+- [x] agua-diaria — borrador para revisar desde el 2026-12-10
+- [x] horas-de-sueno — borrador para revisar desde el 2026-12-10
+- [x] dias-laborables-hasta — borrador para revisar desde el 2026-12-10

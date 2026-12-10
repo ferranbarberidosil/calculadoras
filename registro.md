@@ -6,3 +6,4 @@
 | 2026-12-10 | 20 (matemáticas, conversores y otras) | 53 |
 | 2026-12-10 | 5 (para revisar: sueldo neto, finiquito, despido, paro y autónomos) | 58 |
 | 2026-12-10 | 5 (para revisar: hipoteca fija o variable, alquilar o comprar, plan de pensiones, coche eléctrico y placas solares) | 63 |
+| 2026-12-10 | 5 (para revisar: potencia de luz, calorías, agua, sueño y días laborables) | 68 |

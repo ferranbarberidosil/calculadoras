@@ -399,4 +399,195 @@ return [["Ahorro al año", ahorro, "eur"], ["Años para amortizar", neto / ahorr
         "relacionadas": ["consumo-electrico", "rentabilidad-inversion", "coste-coche-electrico-vs-gasolina"],
         "revisar": True,
     },
+    {
+        "slug": "potencia-contratada-luz",
+        "titulo": "Calculadora de potencia de luz a contratar",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula qué potencia eléctrica contratar en casa sumando los aparatos que usas a la vez, para que no salte el limitador ni pagues de más.",
+        "palabras": ["potencia contratada", "kw", "salta el limitador", "potencia luz", "icp", "bajar potencia"],
+        "intro": "Pon la potencia de los aparatos que pueden estar encendidos a la vez en el peor momento del día. Pon 0 en los que nunca coinciden con los demás.",
+        "campos": [
+            {"id": "coc", "etiqueta": "Placa de inducción o vitrocerámica", "valor": 2500, "unidad": "W", "min": 0, "paso": 100, "ayuda": "Cuenta solo los fuegos que usas a la vez: cada uno gasta entre 1.200 y 2.500 W."},
+            {"id": "horno", "etiqueta": "Horno", "valor": 0, "unidad": "W", "min": 0, "paso": 100, "ayuda": "Suele estar entre 2.000 y 3.500 W."},
+            {"id": "lav", "etiqueta": "Lavadora", "valor": 2000, "unidad": "W", "min": 0, "paso": 100},
+            {"id": "lavav", "etiqueta": "Lavavajillas", "valor": 0, "unidad": "W", "min": 0, "paso": 100},
+            {"id": "sec", "etiqueta": "Secadora", "valor": 0, "unidad": "W", "min": 0, "paso": 100},
+            {"id": "clima", "etiqueta": "Aire acondicionado o bomba de calor", "valor": 1200, "unidad": "W", "min": 0, "paso": 100},
+            {"id": "termo", "etiqueta": "Termo eléctrico de agua caliente", "valor": 0, "unidad": "W", "min": 0, "paso": 100},
+            {"id": "micro", "etiqueta": "Microondas", "valor": 800, "unidad": "W", "min": 0, "paso": 100},
+            {"id": "otros", "etiqueta": "Resto: nevera, luces, televisión, ordenador…", "valor": 500, "unidad": "W", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var w = v.coc + v.horno + v.lav + v.lavav + v.sec + v.clima + v.termo + v.micro + v.otros;
+var kw = w / 1000;
+var amp = [5, 7.5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 63], i = 0;
+while (i < amp.length - 1 && amp[i] * 0.23 < kw) i++;
+if (amp[i] * 0.23 < kw) return "Necesitas más de 14,49 kW: en ese caso lo normal es una instalación trifásica. Consulta a un instalador.";
+var rec = amp[i] * 0.23;
+return [["Potencia recomendada", rec.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " kW", "texto"], ["Potencia que usas a la vez", kw.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kW", "texto"], ["Intensidad del limitador", amp[i].toLocaleString("es-ES") + " A", "texto"], ["Margen que te queda", (rec - kw).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kW", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo elegir la potencia</h2>
+<p>La potencia contratada es la cantidad de electricidad que puedes usar <strong>a la vez</strong>. Si la superas, el contador corta la luz. Por eso no hay que sumar todos los aparatos de la casa, sino solo los que coinciden en el peor momento del día (por ejemplo, cocinando con la lavadora puesta).</p>
+<p>Sumamos esas potencias y te proponemos la potencia normalizada inmediatamente superior para una instalación monofásica de 230 V. Cada una corresponde a la intensidad de un interruptor de control:</p>
+<code class="formula">Potencia (kW) = intensidad (A) × 230 V / 1.000</code>
+<p>Las habituales son 3,45 kW (15 A), 4,6 kW (20 A), 5,75 kW (25 A), 6,9 kW (30 A) y 8,05 kW (35 A). La potencia también fija una parte de tu factura: cada kW de más se paga todos los meses aunque no lo uses.</p>
+""",
+        "faq": [
+            ("¿Cuánta potencia necesita una casa normal?", "Un piso sin calefacción eléctrica suele ir bien con 3,45 o 4,6 kW. Con inducción, aire acondicionado o termo eléctrico, lo normal es entre 4,6 y 6,9 kW."),
+            ("¿Puedo bajar la potencia?", "Sí, lo pides a tu comercializadora. Antes, organiza el uso de los aparatos grandes para que no coincidan. La distribuidora puede cobrar derechos de enganche al cambiarla."),
+            ("¿Puedo contratar una potencia distinta en horas valle?", "Sí. Con la tarifa con discriminación horaria puedes contratar una potencia para las horas punta y otra mayor para las horas valle, por ejemplo para cargar un coche eléctrico de noche."),
+        ],
+        "relacionadas": ["consumo-electrico", "coste-placas-solares"],
+        "revisar": True,
+    },
+    {
+        "slug": "calorias-diarias",
+        "titulo": "Calculadora de calorías diarias",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula las calorías orientativas que gasta tu cuerpo al día según tu edad, sexo, peso, altura y actividad física, con la fórmula de Mifflin-St Jeor.",
+        "palabras": ["calorias", "kcal", "metabolismo basal", "gasto energetico", "mifflin"],
+        "intro": "Una estimación del gasto energético diario de un adulto sano, a partir de su metabolismo basal y su nivel de actividad.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "mujer", "opciones": [("mujer", "Mujer"), ("hombre", "Hombre")]},
+            {"id": "edad", "etiqueta": "Edad", "valor": 35, "unidad": "años", "min": 18, "max": 100, "paso": 1},
+            {"id": "peso", "etiqueta": "Peso", "valor": 65, "unidad": "kg", "min": 30, "paso": 0.5},
+            {"id": "altura", "etiqueta": "Altura", "valor": 165, "unidad": "cm", "min": 120, "paso": 1},
+            {"id": "act", "etiqueta": "Actividad física", "tipo": "opciones", "valor": 1.375,
+             "opciones": [(1.2, "Sedentaria (poco o nada de ejercicio)"), (1.375, "Ligera (ejercicio 1-3 días por semana)"), (1.55, "Moderada (3-5 días por semana)"), (1.725, "Alta (6-7 días por semana)"), (1.9, "Muy alta (trabajo físico o entrenos dobles)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0) || !(v.altura > 0) || !(v.edad > 0)) return "Rellena la edad, el peso y la altura.";
+if (v.edad < 18) return "Esta fórmula es para adultos. Para menores, consulta con su pediatra.";
+var mb = 10 * v.peso + 6.25 * v.altura - 5 * v.edad + (v.sexo === "hombre" ? 5 : -161);
+return [["Calorías diarias para mantener tu peso (kcal)", mb * v.act, "int"], ["Metabolismo basal (kcal)", mb, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero estimamos tu <strong>metabolismo basal</strong>: la energía que gasta el cuerpo en reposo para respirar, mantener la temperatura y hacer funcionar los órganos. Usamos la ecuación de Mifflin-St Jeor (1990), una de las más utilizadas en nutrición:</p>
+<code class="formula">Mujeres: 10 × peso + 6,25 × altura − 5 × edad − 161 · Hombres: … + 5</code>
+<p>Después lo multiplicamos por un factor según tu actividad física, de 1,2 (sedentaria) a 1,9 (muy alta), para obtener las calorías que gastas en un día normal.</p>
+<p>Es una estimación media con un margen de error de alrededor del 10 %. No sirve para embarazadas, deportistas de élite ni personas con enfermedades que afecten al metabolismo. Para cambiar tu alimentación, consulta con un profesional sanitario o un dietista-nutricionista.</p>
+""",
+        "faq": [
+            ("¿Qué nivel de actividad elijo?", "Si tienes un trabajo de oficina y no haces deporte, sedentaria. Si caminas mucho o entrenas algunos días, ligera o moderada. La mayoría de la gente sobreestima su actividad: ante la duda, elige el nivel inferior."),
+            ("¿Es exacto?", "No. Dos personas con los mismos datos pueden gastar cantidades distintas. Úsalo como punto de partida y fíjate en cómo responde tu cuerpo."),
+        ],
+        "relacionadas": ["imc", "agua-diaria"],
+        "revisar": True,
+    },
+    {
+        "slug": "agua-diaria",
+        "titulo": "Calculadora de agua que beber al día",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos litros de agua necesitas al día según tu peso y el ejercicio que haces, y compáralo con la referencia de la EFSA.",
+        "palabras": ["agua al dia", "litros de agua", "hidratacion", "cuanta agua beber", "vasos de agua"],
+        "intro": "Una estimación orientativa del agua que necesita un adulto sano al día, contando la que tomas con la comida y la bebida.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "mujer", "opciones": [("mujer", "Mujer"), ("hombre", "Hombre")]},
+            {"id": "peso", "etiqueta": "Peso", "valor": 65, "unidad": "kg", "min": 30, "paso": 0.5},
+            {"id": "ejercicio", "etiqueta": "Ejercicio al día", "valor": 0.5, "unidad": "horas", "min": 0, "paso": 0.25},
+            {"id": "calor", "etiqueta": "¿Hace calor o sudas mucho?", "tipo": "opciones", "valor": 0, "opciones": [(0, "No"), (0.5, "Sí")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+var total = v.peso * 0.033 + v.ejercicio * 0.5 + v.calor;
+var bebida = total * 0.8;
+return [["Agua total al día", total.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " litros", "texto"], ["Agua en bebidas (aprox.)", bebida.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " litros", "texto"], ["Vasos de 250 ml", Math.round(bebida / 0.25), "int"], ["Referencia de la EFSA para tu sexo", v.sexo === "hombre" ? "2,5 litros" : "2 litros", "texto"]];
+""",
+        "explicacion": """
+<h2>Cuánta agua necesitamos</h2>
+<p>La Autoridad Europea de Seguridad Alimentaria (EFSA) fijó en 2010 una ingesta adecuada de agua total de <strong>2 litros al día para las mujeres</strong> y <strong>2,5 litros para los hombres</strong> adultos, sumando bebidas y alimentos. Alrededor del 20 % suele venir de la comida, así que el resto, un 80 %, se toma bebiendo.</p>
+<p>Para ajustarlo a cada persona usamos una regla muy común en nutrición: unos 33 ml por kilo de peso, más medio litro por cada hora de ejercicio y otro medio litro si hace calor o sudas mucho.</p>
+<code class="formula">Agua total ≈ 0,033 × peso + 0,5 × horas de ejercicio (+ 0,5 con calor)</code>
+<p>Es una orientación para adultos sanos. Si tienes una enfermedad renal o cardiaca, o te han indicado limitar los líquidos, sigue las indicaciones de tu médico.</p>
+""",
+        "faq": [
+            ("¿Cuentan el café, la leche o las infusiones?", "Sí. Todas las bebidas hidratan, aunque lo más recomendable es que la mayor parte sea agua."),
+            ("¿Es malo beber demasiada agua?", "En personas sanas es raro tener problemas, pero beber muchísima agua en poco tiempo puede ser peligroso. No hace falta forzarse: la sed y el color de la orina son buenas guías."),
+        ],
+        "relacionadas": ["calorias-diarias", "imc"],
+        "revisar": True,
+    },
+    {
+        "slug": "horas-de-sueno",
+        "titulo": "Calculadora de sueño: a qué hora acostarse",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula a qué hora acostarte para despertar al final de un ciclo de sueño, o a qué hora poner el despertador si te acuestas ahora.",
+        "palabras": ["ciclos de sueño", "hora de dormir", "a que hora acostarme", "despertador", "dormir 8 horas"],
+        "intro": "Dormimos en ciclos de unos 90 minutos. Despertar al final de uno, y no en mitad de un sueño profundo, ayuda a levantarse menos cansado.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres saber?", "tipo": "opciones", "valor": "acostar",
+             "opciones": [("acostar", "A qué hora acostarme (sé a qué hora me levanto)"), ("levantar", "A qué hora levantarme (sé a qué hora me acuesto)")]},
+            {"id": "hora", "etiqueta": "Hora a la que te levantas", "valor": 7, "unidad": "h", "min": 0, "max": 23, "paso": 1,
+             "segun": {"modo": {"acostar": "Hora a la que te levantas", "levantar": "Hora a la que te acuestas"}}},
+            {"id": "min", "etiqueta": "Minutos", "valor": 0, "unidad": "min", "min": 0, "max": 59, "paso": 5},
+            {"id": "dormirse", "etiqueta": "Minutos que tardas en dormirte", "valor": 15, "unidad": "min", "min": 0, "max": 120, "paso": 5},
+        ],
+        "calculo": r"""
+if (v.hora < 0 || v.hora > 23 || v.min < 0 || v.min > 59) return "Pon una hora entre 0 y 23 y unos minutos entre 0 y 59.";
+var t = v.hora * 60 + v.min, s = v.modo === "levantar" ? 1 : -1;
+var fmt = function (m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+var r = [];
+[6, 5, 4].forEach(function (c) {
+  var h = c * 1.5;
+  r.push([(s > 0 ? "Levántate a las" : "Acuéstate a las") + " (" + String(h).replace(".", ",") + " h de sueño, " + c + " ciclos)", fmt(t + s * (c * 90 + v.dormirse)), "texto"]);
+});
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funcionan los ciclos de sueño</h2>
+<p>Durante la noche pasamos varias veces por las fases de sueño ligero, profundo y REM. Cada vuelta completa dura de media unos 90 minutos, aunque varía entre personas y a lo largo de la noche. Si suena el despertador en plena fase profunda, es más fácil levantarse aturdido.</p>
+<code class="formula">Hora de acostarse = hora de levantarse − ciclos × 90 min − tiempo en dormirte</code>
+<p>Te proponemos horas para dormir 6 ciclos (9 h), 5 ciclos (7 h 30 min) o 4 ciclos (6 h). Las recomendaciones médicas para adultos son de 7 a 9 horas cada noche, así que lo ideal es elegir 5 o 6 ciclos.</p>
+""",
+        "faq": [
+            ("¿Es mejor dormir 7,5 horas que 8?", "No necesariamente. Los 90 minutos son una media; lo importante es dormir lo suficiente y con horarios regulares. Prueba y fíjate en cómo te levantas."),
+            ("¿Cuánto tarda la gente en dormirse?", "Lo normal es entre 10 y 20 minutos. Si sueles tardar más, cámbialo en el campo correspondiente."),
+        ],
+        "relacionadas": ["edad", "dias-entre-fechas"],
+        "revisar": True,
+    },
+    {
+        "slug": "dias-laborables-hasta",
+        "titulo": "Calculadora de días laborables hasta una fecha",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos días laborables quedan desde hoy hasta una fecha, sin contar fines de semana y restando los festivos que indiques.",
+        "palabras": ["dias laborables", "dias habiles", "cuantos dias quedan", "dias de trabajo", "festivos"],
+        "intro": "Elige las fechas y, si quieres, cuántos festivos caen entre medias. Te decimos los días laborables de lunes a viernes.",
+        "campos": [
+            {"id": "desde", "etiqueta": "Desde", "tipo": "fecha", "valor": "hoy"},
+            {"id": "hasta", "etiqueta": "Hasta (incluido)", "tipo": "fecha", "valor": "2027-06-30"},
+            {"id": "hoy", "etiqueta": "¿Cuento el primer día?", "tipo": "opciones", "valor": 0, "opciones": [(0, "No, empiezo a contar al día siguiente"), (1, "Sí, también cuenta")]},
+            {"id": "sab", "etiqueta": "¿Trabajas los sábados?", "tipo": "opciones", "valor": 0, "opciones": [(0, "No, de lunes a viernes"), (1, "Sí, de lunes a sábado")]},
+            {"id": "festivos", "etiqueta": "Festivos entre las dos fechas (que no caigan en fin de semana)", "valor": 0, "unidad": "días", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var f = function (s) { var p = String(s).split("-"); return Date.UTC(+p[0], p[1] - 1, +p[2]); };
+var a = f(v.desde), b = f(v.hasta);
+if (isNaN(a) || isNaN(b)) return "Elige las dos fechas.";
+if (!v.hoy) a += 86400000;
+if (b < a) return "La fecha final tiene que ser posterior a la inicial.";
+var lab = 0, nat = 0;
+for (var t = a; t <= b; t += 86400000) {
+  nat++;
+  var d = new Date(t).getUTCDay();
+  if (d !== 0 && (d !== 6 || v.sab)) lab++;
+}
+lab = Math.max(0, lab - v.festivos);
+return [["Días laborables", lab, "int"], ["Días naturales", nat, "int"], ["Semanas", nat / 7, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo contamos los días</h2>
+<p>Recorremos cada día entre las dos fechas y contamos los que caen de lunes a viernes (o de lunes a sábado, si lo eliges). Al final restamos los festivos que nos digas, porque cambian según tu país, tu comunidad y tu municipio.</p>
+<code class="formula">Días laborables = días de lunes a viernes − festivos</code>
+<p>Para plazos legales o administrativos, comprueba qué días se consideran hábiles: en los trámites con la Administración en España, por ejemplo, los sábados, domingos y festivos no cuentan.</p>
+""",
+        "faq": [
+            ("¿Cuántos días laborables tiene un año?", "Un año tiene unos 260 días de lunes a viernes. Restando los festivos nacionales, autonómicos y locales de España (hasta 14 al año), quedan unos 246-248."),
+            ("¿Por qué no restáis los festivos automáticamente?", "Porque cada comunidad autónoma y cada municipio tiene los suyos. Mira el calendario laboral de tu zona y pon cuántos caen entre semana."),
+        ],
+        "relacionadas": ["dias-entre-fechas", "edad", "vacaciones-proporcionales"],
+        "revisar": True,
+    },
 ]
