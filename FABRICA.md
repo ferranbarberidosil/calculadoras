@@ -1,37 +1,39 @@
 # La fábrica: instrucciones para Claude
 
-Estas son instrucciones para Claude (o para cualquier IA que trabaje en este proyecto). Úsalas cuando el usuario pida "sigue la fábrica", "añade calculadoras" o algo similar.
+Estas son las instrucciones para Claude (o para cualquier IA que trabaje en este proyecto). Úsalas cuando el usuario pida "sigue la fábrica", "añade calculadoras" o algo parecido, o cuando se ejecute la tarea programada de la fábrica.
 
 ## Objetivo
 
 Hay que ampliar la web con calculadoras útiles que la gente busque en Google, sin perder calidad. Es mejor tener pocas calculadoras correctas que muchas con errores.
 
-## El proceso (repítelo en cada tanda)
+## El ciclo automático (una tanda)
 
-1. **Mirar qué funciona.** Si en la carpeta `datos/` hay exportaciones de Google Search Console (CSV de "Páginas" y "Consultas"), léelas. Busca:
+1. **Mirar qué funciona.** Si en `datos/` hay exportaciones de Google Search Console (CSV de "Páginas" y "Consultas"), léelas. Fíjate en:
    - las páginas con más clics e impresiones;
-   - las búsquedas con muchas impresiones pero sin una calculadora exacta para ellas.
-   Si no hay datos, empieza por las calculadoras más buscadas de cada categoría.
-2. **Pensar calculadoras parecidas.** Por cada calculadora que funcione, piensa en:
-   - variantes por país hispanohablante (España, México, Argentina, Colombia, Chile, Perú…) cuando la normativa cambie de un país a otro;
-   - variantes por caso concreto ("hipoteca a 40 años", "sueldo neto con 14 pagas"…);
-   - calculadoras complementarias que respondan a la siguiente pregunta del usuario.
-   Descarta lo que ya existe: revisa los `slug` de `calculadoras/`.
-3. **Comprobar los datos oficiales.** Si una calculadora depende de leyes, tramos fiscales, tipos o cotizaciones, busca la fuente oficial vigente (agencia tributaria, seguridad social, banco central del país). Cita la fuente y el año en el texto. Si no encuentras una fuente oficial, no hagas la calculadora.
-4. **Escribirlas.** Añádelas en el archivo de su categoría dentro de `calculadoras/`, con el mismo formato que las demás:
+   - las búsquedas con muchas impresiones que no tienen una calculadora exacta.
+2. **Rellenar la cola.** Abre `cola.md`. Si quedan menos de 15 pendientes, añade al final ideas nuevas:
+   - variantes de las que más funcionan (otros países hispanohablantes, casos concretos, calculadoras complementarias);
+   - si todavía no hay datos, lo que más se busca en cada categoría.
+   Si una búsqueda de los datos encaja mejor que lo que hay en la cola, súbela arriba. No repitas ningún `slug` que ya exista en `calculadoras/`.
+3. **Elegir la tanda.** Coge las **15 primeras** pendientes de la cola.
+4. **Comprobar los datos oficiales.** Si una calculadora depende de leyes, tramos fiscales, tipos o cotizaciones, busca la fuente oficial vigente: agencia tributaria, seguridad social o banco central del país. Pon en el texto la fuente y el año. Si no encuentras una fuente oficial, sáltala, déjala en la cola con la nota `(sin fuente)` y pasa a la siguiente.
+5. **Escribirlas.** Añádelas al final de la lista del archivo de su categoría, en `calculadoras/`, con el mismo formato que las demás:
    - `slug` en minúsculas con guiones, con las palabras que la gente busca (`sueldo-neto-mexico`);
-   - `titulo` claro; `descripcion` de menos de 160 caracteres;
-   - `intro`, `explicacion` (que diga qué hace, la fórmula y cómo se interpretan los resultados) y entre 2 y 4 `faq` reales;
-   - `calculo` en JavaScript: recibe `v` con los valores de los campos y devuelve una lista `[etiqueta, valor, formato]` o, si los datos no sirven, un texto de aviso. Los formatos posibles son: `eur`, `eur0`, `pct`, `num`, `int`, `anios`, `meses`, `dias`, `horas` y `texto`;
+   - `titulo` claro; `descripcion` de menos de 160 caracteres; `palabras` para el buscador;
+   - `intro`, `explicacion` (qué hace, la fórmula y cómo se interpretan los resultados) y de 2 a 4 `faq` reales;
+   - `calculo` en JavaScript. Recibe `v` con los valores de los campos y devuelve una lista `[etiqueta, valor, formato]`, o un texto de aviso si los datos no sirven. Formatos: `eur`, `eur0`, `pct`, `num`, `int`, `anios`, `meses`, `dias`, `horas` y `texto`. Tipos de campo: `numero`, `fecha` (valor `"hoy"` para la fecha actual) y `opciones`;
    - `relacionadas`: de 2 a 4 slugs que ya existan.
-   Para otros países, añade un campo de moneda o ajusta la `unidad` (MXN, ARS, COP…).
-5. **Revisar.** Ejecuta `python3 probar.py`. Todas las calculadoras tienen que salir `ok`. Calcula a mano uno de los resultados de cada calculadora nueva y comprueba que coincide.
-6. **Publicar.** Ejecuta `python3 fabrica.py` y sube los cambios a GitHub (`git add -A && git commit -m "Nuevas calculadoras" && git push`). El `sitemap.xml` se actualiza solo; Google lo vuelve a leer por su cuenta.
-7. **Informar.** Resume al usuario qué calculadoras has añadido y por qué.
+   Para calculadoras de otros países, pon la moneda local en `unidad` (MXN, ARS, COP…). Si hace falta una categoría nueva, añádela en `config.py`.
+6. **Revisar.** Ejecuta `python3 probar.py`: todas tienen que salir `ok`. De cada calculadora nueva, calcula a mano un resultado y comprueba que coincide. Si alguna falla y no la puedes arreglar, quítala y déjala en la cola.
+7. **Publicar.** Ejecuta `python3 fabrica.py`, mueve las hechas a "Hechas" en `cola.md` con la fecha, añade una línea a `registro.md` y sube los cambios a GitHub en la rama `main`:
+   `git add -A && git commit -m "Fábrica: N calculadoras nuevas" && git push`
+   GitHub Pages publica la web sola en uno o dos minutos, y el `sitemap.xml` se actualiza para que Google encuentre las nuevas páginas.
+8. **Informar.** Resume qué calculadoras has añadido y cuántas hay ahora en total.
 
 ## Reglas de calidad
 
-- No copies textos de otras webs: escribe siempre los textos desde cero.
-- Ninguna cifra legal sin fuente oficial vigente.
-- Nada de relleno: cada calculadora tiene que resolver una pregunta concreta.
-- Tandas de 10 a 30 calculadoras. Que `probar.py` pase antes de publicar.
+- No copies textos de otras webs: escribe siempre desde cero.
+- Ninguna cifra legal sin una fuente oficial vigente.
+- Nada de relleno: cada calculadora tiene que responder a una pregunta concreta.
+- No publiques nada si `probar.py` falla.
+- Gasta pocos recursos: no vuelvas a leer archivos que no necesitas y no regeneres lo que ya está bien.
