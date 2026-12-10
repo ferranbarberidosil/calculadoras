@@ -258,4 +258,35 @@ return [["Capital necesario", objetivo, "eur0"], ["Tiempo hasta conseguirlo", is
         ],
         "relacionadas": ["interes-compuesto", "dividendos", "ahorro-objetivo"],
     },
+    {
+        "slug": "rentabilidad-alquiler",
+        "titulo": "Calculadora de rentabilidad de un piso en alquiler",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad bruta y neta de comprar un piso para alquilar, con gastos de compra, gastos anuales y meses vacíos.",
+        "palabras": ["inversion inmobiliaria", "rentabilidad piso", "alquilar piso", "rentabilidad bruta", "rentabilidad neta"],
+        "intro": "Pon lo que cuesta el piso, lo que cobrarás de alquiler y los gastos para saber cuánto rinde tu dinero.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de compra", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "gcompra", "etiqueta": "Gastos de compra y reforma", "valor": 18000, "unidad": "€", "min": 0, "paso": 500, "ayuda": "Impuestos, notaría, registro, agencia, reforma…"},
+            {"id": "renta", "etiqueta": "Alquiler mensual", "valor": 750, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "ganual", "etiqueta": "Gastos anuales", "valor": 1500, "unidad": "€", "min": 0, "paso": 50, "ayuda": "IBI, comunidad, seguro, mantenimiento…"},
+            {"id": "meses", "etiqueta": "Meses alquilado al año", "valor": 11, "min": 0, "max": 12, "paso": 1},
+        ],
+        "calculo": r"""
+var inversion = v.precio + v.gcompra;
+if (inversion <= 0) return "Pon el precio de compra.";
+var ingresos = v.renta * v.meses;
+return [["Rentabilidad neta", (ingresos - v.ganual) / inversion * 100, "pct"], ["Rentabilidad bruta", v.renta * 12 / v.precio * 100, "pct"], ["Beneficio anual antes de impuestos", ingresos - v.ganual, "eur"], ["Años para recuperar la inversión", ingresos - v.ganual > 0 ? inversion / (ingresos - v.ganual) : NaN, "anios"]];
+""",
+        "explicacion": """
+<h2>Rentabilidad bruta y neta</h2>
+<p>La <strong>bruta</strong> compara el alquiler de un año con el precio del piso. Es la que suelen anunciar los portales, pero se queda corta. La <strong>neta</strong> resta los gastos anuales y los meses vacíos, y suma a la inversión los gastos de compra: es la que de verdad importa.</p>
+<code class="formula">Neta = (alquiler × meses alquilado − gastos anuales) / (precio + gastos de compra)</code>
+<p>Se calcula sin hipoteca y antes de impuestos sobre la renta del alquiler.</p>
+""",
+        "faq": [
+            ("¿Qué rentabilidad es buena?", "Depende de la ciudad y del riesgo, pero muchas personas buscan una rentabilidad neta por encima del 4-5 % para que compense frente a otras inversiones."),
+        ],
+        "relacionadas": ["hipoteca", "actualizacion-alquiler", "rentabilidad-inversion"],
+    },
 ]

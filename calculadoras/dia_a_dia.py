@@ -204,4 +204,121 @@ return [["IMC", imc, "num"], ["Rango según la OMS", cat, "texto"], ["Peso norma
         ],
         "relacionadas": ["edad"],
     },
+    {
+        "slug": "ritmo-carrera",
+        "titulo": "Calculadora de ritmo de carrera",
+        "titulo_seo": "Calculadora de ritmo de carrera (min/km) y tiempos",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula tu ritmo en minutos por kilómetro y tu velocidad a partir de la distancia y el tiempo. Con estimación para 5K, 10K y maratón.",
+        "palabras": ["running", "correr", "min/km", "ritmo", "maraton", "pace"],
+        "intro": "Pon la distancia que has corrido y el tiempo que has tardado.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia", "valor": 10, "unidad": "km", "min": 0.1, "paso": 0.1},
+            {"id": "h", "etiqueta": "Horas", "valor": 0, "min": 0, "paso": 1},
+            {"id": "m", "etiqueta": "Minutos", "valor": 55, "min": 0, "max": 59, "paso": 1},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "min": 0, "max": 59, "paso": 1},
+        ],
+        "calculo": r"""
+var seg = v.h * 3600 + v.m * 60 + v.s;
+if (v.km <= 0 || seg <= 0) return "Pon una distancia y un tiempo mayores que 0.";
+var ritmo = seg / v.km;
+var mmss = function (t) { t = Math.round(t); var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
+return [["Ritmo", mmss(ritmo) + " min/km", "texto"], ["Velocidad media", v.km / seg * 3600, "num"], ["Tiempo en 5 km a este ritmo", mmss(ritmo * 5), "texto"], ["Tiempo en 10 km", mmss(ritmo * 10), "texto"], ["Media maratón (21,1 km)", mmss(ritmo * 21.0975), "texto"], ["Maratón (42,2 km)", mmss(ritmo * 42.195), "texto"]];
+""",
+        "explicacion": """
+<h2>Ritmo y velocidad</h2>
+<p>El ritmo es el tiempo que tardas en recorrer un kilómetro (min/km) y es como se mide en running. La velocidad es lo contrario: kilómetros por hora. El segundo resultado es la velocidad en km/h.</p>
+<code class="formula">Ritmo = tiempo / distancia · Velocidad = distancia / tiempo</code>
+<p>Las estimaciones para otras distancias suponen que mantienes el mismo ritmo. En distancias largas lo normal es ir algo más lento.</p>
+""",
+        "faq": [
+            ("¿Qué ritmo necesito para bajar de 50 minutos en 10K?", "Un ritmo de 5:00 min/km o más rápido."),
+        ],
+        "relacionadas": ["velocidad-media", "km-millas"],
+    },
+    {
+        "slug": "velocidad-media",
+        "titulo": "Calculadora de velocidad media",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la velocidad media en km/h y m/s a partir de la distancia y el tiempo de un trayecto.",
+        "palabras": ["velocidad", "km/h", "m/s", "distancia tiempo"],
+        "intro": "Pon la distancia recorrida y el tiempo empleado.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia", "valor": 120, "unidad": "km", "min": 0, "paso": "any"},
+            {"id": "h", "etiqueta": "Horas", "valor": 1, "min": 0, "paso": 1},
+            {"id": "m", "etiqueta": "Minutos", "valor": 30, "min": 0, "max": 59, "paso": 1},
+        ],
+        "calculo": r"""
+var horas = v.h + v.m / 60;
+if (horas <= 0) return "El tiempo tiene que ser mayor que 0.";
+var kmh = v.km / horas;
+return [["Velocidad media", kmh.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " km/h", "texto"], ["En metros por segundo", (kmh / 3.6).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m/s", "texto"], ["En millas por hora", (kmh / 1.609344).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " mph", "texto"]];
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">Velocidad media = distancia / tiempo</code>
+<p>Para pasar de km/h a m/s se divide entre 3,6. La velocidad media incluye las paradas y los tramos lentos, así que suele ser más baja que la velocidad a la que vas la mayor parte del tiempo.</p>
+""",
+        "faq": [
+            ("¿Cuánto tardo en hacer 300 km a 100 km/h de media?", "3 horas. Para calcular el tiempo, divide la distancia entre la velocidad."),
+        ],
+        "relacionadas": ["ritmo-carrera", "coste-viaje-coche"],
+    },
+    {
+        "slug": "actualizacion-alquiler",
+        "titulo": "Calculadora de actualización del alquiler",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto sube tu alquiler al aplicar el IPC u otro porcentaje de actualización, al mes y al año.",
+        "palabras": ["subida alquiler", "ipc alquiler", "renta", "actualizar alquiler"],
+        "intro": "Pon lo que pagas ahora y el porcentaje de actualización que marca tu contrato (normalmente el IPC o un índice oficial).",
+        "campos": [
+            {"id": "renta", "etiqueta": "Alquiler mensual actual", "valor": 800, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "pct", "etiqueta": "Porcentaje de actualización", "valor": 3, "unidad": "%", "paso": 0.1},
+        ],
+        "calculo": r"""
+var nueva = v.renta * (1 + v.pct / 100);
+return [["Nuevo alquiler mensual", nueva, "eur"], ["Subida al mes", nueva - v.renta, "eur"], ["Subida al año", (nueva - v.renta) * 12, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se actualiza un alquiler</h2>
+<p>La renta se multiplica por 1 más el porcentaje de actualización. El índice que se aplica (IPC, otro índice oficial o una cifra fija) lo indica el contrato.</p>
+<code class="formula">Nueva renta = renta actual × (1 + porcentaje)</code>
+<p>En España la ley ha puesto en algunos años límites a estas subidas. Antes de aplicar la actualización, comprueba el índice y el límite vigentes en la web del INE o del Ministerio de Vivienda.</p>
+""",
+        "faq": [
+            ("¿Cuándo se puede actualizar el alquiler?", "Normalmente una vez al año, en la fecha en que se cumple cada anualidad del contrato, y solo si el contrato lo prevé."),
+        ],
+        "relacionadas": ["inflacion", "rentabilidad-alquiler"],
+    },
+    {
+        "slug": "fecha-parto",
+        "titulo": "Calculadora de fecha probable de parto",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la fecha probable de parto y las semanas de embarazo a partir de la fecha de la última regla.",
+        "palabras": ["embarazo", "semanas de embarazo", "fecha de parto", "fpp", "ultima regla"],
+        "intro": "Introduce el primer día de la última regla y la duración habitual de tu ciclo.",
+        "campos": [
+            {"id": "fur", "etiqueta": "Primer día de la última regla", "tipo": "fecha", "valor": "2026-09-01"},
+            {"id": "ciclo", "etiqueta": "Duración del ciclo", "valor": 28, "unidad": "días", "min": 20, "max": 45, "paso": 1},
+        ],
+        "calculo": r"""
+var a = new Date(v.fur + "T00:00:00");
+if (isNaN(a)) return "Elige la fecha de la última regla.";
+var fpp = new Date(a); fpp.setDate(fpp.getDate() + 280 + (v.ciclo - 28));
+var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+var dias = Math.round((hoy - a) / 86400000) - (v.ciclo - 28);
+var sem = dias >= 0 ? Math.floor(dias / 7) + " semanas y " + (dias % 7) + " días" : "—";
+var tri = dias < 0 ? "—" : dias < 98 ? "Primer trimestre" : dias < 189 ? "Segundo trimestre" : "Tercer trimestre";
+return [["Fecha probable de parto", fpp.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }), "texto"], ["Semanas de embarazo hoy", sem, "texto"], ["Trimestre", tri, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa la regla de Naegele: la fecha probable de parto es 280 días (40 semanas) después del primer día de la última regla, con un ajuste si tu ciclo no dura 28 días.</p>
+<p>Es una estimación: solo una pequeña parte de los partos ocurre justo ese día, y la fecha que dé la ecografía del primer trimestre es más fiable. Tu matrona o tu ginecólogo te confirmarán las fechas.</p>
+""",
+        "faq": [
+            ("¿Las semanas se cuentan desde la concepción?", "No. Se cuentan desde el primer día de la última regla, unas dos semanas antes de la concepción."),
+        ],
+        "relacionadas": ["dias-entre-fechas", "edad"],
+    },
 ]

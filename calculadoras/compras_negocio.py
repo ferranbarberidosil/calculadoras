@@ -162,4 +162,36 @@ return [["Unidades al mes para no perder", Math.ceil(u), "int"], ["Facturación 
         ],
         "relacionadas": ["margen-beneficio"],
     },
+    {
+        "slug": "precio-por-kilo",
+        "titulo": "Calculadora de precio por kilo",
+        "titulo_seo": "Calculadora de precio por kilo: compara qué producto sale más barato",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Compara dos productos por su precio por kilo o por litro y descubre cuál sale más barato y cuánto ahorras.",
+        "palabras": ["precio por litro", "comparar precios", "supermercado", "oferta"],
+        "intro": "Pon el precio y el peso (o el volumen) de dos productos. Te decimos cuál sale más barato de verdad.",
+        "campos": [
+            {"id": "p1", "etiqueta": "Precio del producto A", "valor": 2.49, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "g1", "etiqueta": "Peso o volumen del producto A", "valor": 750, "unidad": "g o ml", "min": 0, "paso": 1},
+            {"id": "p2", "etiqueta": "Precio del producto B", "valor": 3.19, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "g2", "etiqueta": "Peso o volumen del producto B", "valor": 1000, "unidad": "g o ml", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.g1 <= 0 || v.g2 <= 0) return "Pon el peso o volumen de los dos productos.";
+var k1 = v.p1 / v.g1 * 1000, k2 = v.p2 / v.g2 * 1000;
+var mejor = k1 === k2 ? "Salen igual" : (k1 < k2 ? "El producto A" : "El producto B");
+var dif = Math.abs(k1 - k2) / Math.max(k1, k2) * 100;
+return [["Sale más barato", mejor, "texto"], ["Precio por kg o litro de A", k1, "eur"], ["Precio por kg o litro de B", k2, "eur"], ["Diferencia", dif, "pct"]];
+""",
+        "explicacion": """
+<h2>Por qué comparar el precio por kilo</h2>
+<p>Los envases grandes no siempre son los más baratos, y las ofertas de tipo "3x2" o los formatos raros despistan. Dividir el precio entre el peso permite comparar de verdad.</p>
+<code class="formula">Precio por kg = precio / gramos × 1.000</code>
+<p>En España, los supermercados están obligados a mostrar el precio por unidad de medida en la etiqueta, pero a veces la letra es muy pequeña.</p>
+""",
+        "faq": [
+            ("¿Sirve para líquidos?", "Sí: pon los mililitros en lugar de los gramos y el resultado será el precio por litro."),
+        ],
+        "relacionadas": ["descuento", "porcentaje"],
+    },
 ]

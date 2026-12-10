@@ -162,4 +162,34 @@ return [["Descuento estimado", diario * v.dias, "eur"], ["Descuento por día", d
         ],
         "relacionadas": ["sueldo-pagas", "vacaciones-proporcionales"],
     },
+    {
+        "slug": "tarifa-freelance",
+        "titulo": "Calculadora de tarifa por hora para freelance",
+        "titulo_seo": "Cuánto cobrar por hora como freelance o autónomo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por hora o por día como autónomo o freelance para llegar a los ingresos que quieres y cubrir tus gastos.",
+        "palabras": ["autonomo", "freelance", "tarifa", "precio hora", "cuanto cobrar"],
+        "intro": "Pon lo que quieres ganar al año, tus gastos del negocio y las horas que de verdad puedes facturar.",
+        "campos": [
+            {"id": "ingresos", "etiqueta": "Ingresos anuales que quieres (antes de impuestos)", "valor": 30000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "gastos", "etiqueta": "Gastos anuales del negocio", "valor": 6000, "unidad": "€", "min": 0, "paso": 500, "ayuda": "Cuota de autónomo, gestoría, software, equipo, local…"},
+            {"id": "semanas", "etiqueta": "Semanas de trabajo al año", "valor": 46, "min": 1, "max": 52, "paso": 1},
+            {"id": "horas", "etiqueta": "Horas facturables a la semana", "valor": 25, "unidad": "h", "min": 1, "paso": 1, "ayuda": "Sin contar emails, comerciales ni administración."},
+        ],
+        "calculo": r"""
+var h = v.semanas * v.horas;
+var tarifa = (v.ingresos + v.gastos) / h;
+return [["Tarifa por hora mínima", tarifa, "eur"], ["Tarifa por día (8 h)", tarifa * 8, "eur"], ["Facturación anual necesaria", v.ingresos + v.gastos, "eur0"], ["Horas facturables al año", h, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo calcular tu tarifa</h2>
+<p>Un freelance no factura todas las horas que trabaja: parte del tiempo se va en buscar clientes, en administración y en formación. Por eso hay que dividir lo que necesitas facturar entre las horas que de verdad puedes cobrar.</p>
+<code class="formula">Tarifa = (ingresos deseados + gastos) / (semanas × horas facturables)</code>
+<p>El resultado no incluye IVA ni el IRPF que pagarás sobre tus beneficios.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas se facturan normalmente?", "Muchos freelance facturan entre el 50 % y el 70 % de las horas que trabajan."),
+        ],
+        "relacionadas": ["sueldo-por-hora", "margen-beneficio"],
+    },
 ]

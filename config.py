@@ -26,4 +26,6 @@ CATEGORIAS = {
     "trabajo-y-sueldo": ("Trabajo y sueldo", "Sueldo por hora, pagas, horas extra, vacaciones y subidas salariales."),
     "compras-y-negocio": ("Compras y negocio", "IVA, descuentos, porcentajes, márgenes y punto de equilibrio."),
     "dia-a-dia": ("Día a día", "Gasolina, electricidad, fechas, edad, propinas y otras cuentas cotidianas."),
+    "matematicas": ("Matemáticas", "Regla de tres, fracciones, ecuaciones, áreas, volúmenes y notas medias."),
+    "conversores": ("Conversores", "Convierte temperaturas, distancias, pesos, pulgadas y tamaños de archivo."),
 }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ritmo de carrera (min/km) y tiempos | CalculaYa</title>
+<meta name="description" content="Calcula tu ritmo en minutos por kilómetro y tu velocidad a partir de la distancia y el tiempo. Con estimación para 5K, 10K y maratón.">
+<link rel="canonical" href="https://ferranbarberidosil.github.io/calculadoras/ritmo-carrera/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ritmo de carrera (min/km) y tiempos | CalculaYa">
+<meta property="og:description" content="Calcula tu ritmo en minutos por kilómetro y tu velocidad a partir de la distancia y el tiempo. Con estimación para 5K, 10K y maratón.">
+<meta property="og:url" content="https://ferranbarberidosil.github.io/calculadoras/ritmo-carrera/">
+<meta property="og:site_name" content="CalculaYa">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de ritmo de carrera", "url": "https://ferranbarberidosil.github.io/calculadoras/ritmo-carrera/", "description": "Calcula tu ritmo en minutos por kilómetro y tu velocidad a partir de la distancia y el tiempo. Con estimación para 5K, 10K y maratón.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué ritmo necesito para bajar de 50 minutos en 10K?", "acceptedAnswer": {"@type": "Answer", "text": "Un ritmo de 5:00 min/km o más rápido."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CalculaYa", "item": "https://ferranbarberidosil.github.io/calculadoras/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://ferranbarberidosil.github.io/calculadoras/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de ritmo de carrera", "item": "https://ferranbarberidosil.github.io/calculadoras/ritmo-carrera/"}]}]}</script>
+
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>CalculaYa</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de ritmo de carrera</span></nav>
+  <h1>Calculadora de ritmo de carrera</h1>
+  <p class="intro">Pon la distancia que has corrido y el tiempo que has tardado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="km"><span class="et">Distancia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0.1" id="km" name="km" value="10"><span>km</span></div></label><label class="campo" for="h"><span class="et">Horas</span><input type="number" inputmode="decimal" step="1" min="0" id="h" name="h" value="0"></label><label class="campo" for="m"><span class="et">Minutos</span><input type="number" inputmode="decimal" step="1" min="0" max="59" id="m" name="m" value="55"></label><label class="campo" for="s"><span class="et">Segundos</span><input type="number" inputmode="decimal" step="1" min="0" max="59" id="s" name="s" value="0"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Ritmo y velocidad</h2>
+<p>El ritmo es el tiempo que tardas en recorrer un kilómetro (min/km) y es como se mide en running. La velocidad es lo contrario: kilómetros por hora. El segundo resultado es la velocidad en km/h.</p>
+<code class="formula">Ritmo = tiempo / distancia · Velocidad = distancia / tiempo</code>
+<p>Las estimaciones para otras distancias suponen que mantienes el mismo ritmo. En distancias largas lo normal es ir algo más lento.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué ritmo necesito para bajar de 50 minutos en 10K?</summary><p>Un ritmo de 5:00 min/km o más rápido.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../velocidad-media/"><strong>Calculadora de velocidad media</strong><span>Calcula la velocidad media en km/h y m/s a partir de la distancia y el tiempo de un trayecto.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../dividir-cuenta/"><strong>Calculadora para dividir la cuenta y la propina</strong><span>Divide la cuenta del restaurante entre varias personas con o sin propina. Saber cuánto paga cada uno nunca fue tan fácil.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "km", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "m", "tipo": "numero"}, {"id": "s", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var seg = v.h * 3600 + v.m * 60 + v.s;
+if (v.km <= 0 || seg <= 0) return "Pon una distancia y un tiempo mayores que 0.";
+var ritmo = seg / v.km;
+var mmss = function (t) { t = Math.round(t); var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
+return [["Ritmo", mmss(ritmo) + " min/km", "texto"], ["Velocidad media", v.km / seg * 3600, "num"], ["Tiempo en 5 km a este ritmo", mmss(ritmo * 5), "texto"], ["Tiempo en 10 km", mmss(ritmo * 10), "texto"], ["Media maratón (21,1 km)", mmss(ritmo * 21.0975), "texto"], ["Maratón (42,2 km)", mmss(ritmo * 42.195), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>CalculaYa</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 CalculaYa</p>
+  </div>
+</footer>
+</body>
+</html>
