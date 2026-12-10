@@ -314,6 +314,22 @@ def pagina_404():
     )
 
 
+# ---------------------------------------------------------------- estado (para el panel)
+def guardar_estado(trabajando):
+    """Guarda si la fábrica está trabajando. El panel lo lee para cambiar la cuenta atrás por "Trabajando ahora"."""
+    ahora = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    ruta = RAIZ / "estado.json"
+    previo = json.loads(ruta.read_text()) if ruta.exists() else {}
+    estado = {
+        "trabajando": trabajando,
+        "inicio": ahora if trabajando and not previo.get("trabajando") else previo.get("inicio", ahora),
+        "latido": ahora,
+    }
+    ruta.write_text(json.dumps(estado, ensure_ascii=False, indent=1))
+    if SALIDA.exists():
+        shutil.copy(ruta, SALIDA / "estado.json")
+
+
 # ---------------------------------------------------------------- generar
 def escribir(ruta, contenido):
     ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -329,6 +345,8 @@ def generar(todas):
     shutil.copytree(ASSETS, SALIDA / "assets")
     (SALIDA / ".nojekyll").write_text("")
 
+    if (RAIZ / "estado.json").exists():
+        shutil.copy(RAIZ / "estado.json", SALIDA / "estado.json")
     escribir(SALIDA / "index.html", pagina_portada(calcs))
     escribir(SALIDA / "404.html", pagina_404())
     urls = [config.BASE_URL + "/"]
@@ -353,6 +371,10 @@ def generar(todas):
 
 
 def main():
+    if "--empezar" in sys.argv or "--terminar" in sys.argv:
+        guardar_estado("--empezar" in sys.argv)
+        print("Estado: trabajando" if "--empezar" in sys.argv else "Estado: parada")
+        return
     calcs = cargar_calculadoras()
     errores = revisar(calcs)
     if errores:
@@ -363,6 +385,8 @@ def main():
     print(f"OK: {len(calcs)} calculadoras revisadas.")
     if "--check" in sys.argv:
         return
+    if (RAIZ / "estado.json").exists() and json.loads((RAIZ / "estado.json").read_text()).get("trabajando"):
+        guardar_estado(True)  # sigue trabajando: actualiza el latido
     n = generar(calcs)
     pendientes = [c["slug"] for c in calcs if c.get("revisar")]
     print(f"Web generada en docs/ con {n} páginas publicadas (sitemap incluido).")

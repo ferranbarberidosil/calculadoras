@@ -8,6 +8,7 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
 
 ## El ciclo automático (una tanda)
 
+0. **Avisar de que empiezas.** Ejecuta `python3 fabrica.py --empezar`, haz commit y push. Así el panel muestra "Trabajando ahora". Al terminar la tanda, haz el paso 8.
 1. **Mirar qué funciona.** Si en `datos/` hay exportaciones de Google Search Console (CSV de "Páginas" y "Consultas"), léelas. Fíjate en:
    - las páginas con más clics e impresiones;
    - las búsquedas con muchas impresiones que no tienen una calculadora exacta.
@@ -29,7 +30,8 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
 7. **Dejar para revisar.** Ejecuta `python3 fabrica.py`, mueve las hechas a "Hechas" en `cola.md` (formato `- [x] slug — publicada el AAAA-MM-DD`), añade una línea a `registro.md` y sube los cambios a GitHub en la rama `main`:
    `git add -A && git commit -m "Fábrica: N calculadoras nuevas" && git push`
    Los borradores aparecen en el panel (`/fabrica/`), en el apartado "Para revisar". No salen en la web, ni en el sitemap, ni en Google.
-8. **Informar.** Resume qué calculadoras has dejado para revisar, con el enlace al panel: https://ferranbarberidosil.github.io/calculadoras/fabrica/
+8. **Avisar de que terminas.** Ejecuta `python3 fabrica.py --terminar`, haz commit y push, aunque la tanda haya acabado con errores.
+9. **Informar.** Resume qué calculadoras has dejado para revisar, con el enlace al panel: https://ferranbarberidosil.github.io/calculadoras/fabrica/
 
 ## Revisión y aprobación (solo cuando Ferran lo pida)
 

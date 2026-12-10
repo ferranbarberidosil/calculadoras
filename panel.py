@@ -111,6 +111,11 @@ main{max-width:1240px;margin:0 auto;padding:28px}
 .proxima{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,rgba(255,46,126,.15),rgba(255,138,31,.1));border:1px solid rgba(255,46,126,.35);border-radius:16px;padding:14px 18px;margin-bottom:18px}
 .proxima .reloj{font-size:1.8rem}
 .proxima b{display:block}.proxima span{color:var(--suave);font-size:.9rem}
+.proxima[hidden]{display:none}
+.trabajando{border-color:rgba(61,220,132,.5);background:linear-gradient(90deg,rgba(61,220,132,.14),rgba(255,138,31,.08))}
+.engranaje{font-size:1.8rem;animation:gira 2.5s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.puntos{display:flex;gap:6px}.puntos i{width:10px;height:10px;border-radius:50%;background:var(--verde);animation:late 1.2s infinite}
+.puntos i:nth-child(2){animation-delay:.2s}.puntos i:nth-child(3){animation-delay:.4s}@keyframes late{0%,100%{opacity:.2}50%{opacity:1}}
 .cuenta{margin-left:auto;font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:800}
 .lista{display:grid;gap:8px;max-height:430px;overflow:auto;padding-right:4px}
 .item{display:flex;align-items:center;gap:12px;background:#120f15;border:1px solid var(--borde);border-radius:12px;padding:10px 12px}
@@ -167,7 +172,12 @@ a.item{text-decoration:none;color:inherit}.item .abrir{margin-left:auto;font-siz
     <p>Cada noche la fábrica mira qué funciona, coge ideas de la cola, crea las calculadoras y las prueba. Tú las revisas y, cuando las apruebas, se publican en tu web.</p>
   </section>
 
-  <div class="proxima">
+  <div class="proxima trabajando" id="trabajando" hidden>
+    <div class="engranaje">⚙️</div>
+    <div><b>Trabajando ahora…</b><span id="trab-txt">La fábrica está creando calculadoras nuevas.</span></div>
+    <div class="cuenta"><span class="puntos"><i></i><i></i><i></i></span></div>
+  </div>
+  <div class="proxima" id="proxima">
     <div class="reloj">⏰</div>
     <div><b>Próxima tanda: esta noche a las <span id="hora"></span></b><span id="prox-txt"></span></div>
     <div class="cuenta" id="cuenta">--:--:--</div>
@@ -269,6 +279,18 @@ function tic() {
   $("cuenta").textContent = [h, m, x].map(function (n) { return String(n).padStart(2, "0"); }).join(":");
 }
 tic(); setInterval(tic, 1000);
+// ¿Está trabajando la fábrica? Se mira estado.json cada 30 s. Si lleva más de 90 min sin señales, se da por parada.
+function mirarEstado() {
+  fetch("../estado.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (e) {
+    var activa = e && e.trabajando && (Date.now() - new Date(e.latido).getTime()) < 90 * 60 * 1000;
+    $("trabajando").hidden = !activa; $("proxima").hidden = !!activa;
+    if (activa) {
+      var h = new Date(e.inicio).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+      $("trab-txt").textContent = "Ha empezado a las " + h + ". Las calculadoras irán apareciendo en «Para revisar» de 5 en 5 (recarga la página para verlas).";
+    }
+  }).catch(function () {});
+}
+mirarEstado(); setInterval(mirarEstado, 30000);
 </script>
 </body>
 </html>
