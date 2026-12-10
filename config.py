@@ -29,3 +29,8 @@ CATEGORIAS = {
     "matematicas": ("Matemáticas", "Regla de tres, fracciones, ecuaciones, áreas, volúmenes y notas medias."),
     "conversores": ("Conversores", "Convierte temperaturas, distancias, pesos, pulgadas y tamaños de archivo."),
 }
+
+# Panel de la fábrica (docs/fabrica/)
+FABRICA_HORA = "03:17"   # hora a la que se ejecuta la tanda automática
+FABRICA_TANDA = 15       # calculadoras por tanda
+REPO_URL = "https://github.com/ferranbarberidosil/calculadoras"

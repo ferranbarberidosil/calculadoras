@@ -25,7 +25,7 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
    - `relacionadas`: de 2 a 4 slugs que ya existan.
    Para calculadoras de otros países, pon la moneda local en `unidad` (MXN, ARS, COP…). Si hace falta una categoría nueva, añádela en `config.py`.
 6. **Revisar.** Ejecuta `python3 probar.py`: todas tienen que salir `ok`. De cada calculadora nueva, calcula a mano un resultado y comprueba que coincide. Si alguna falla y no la puedes arreglar, quítala y déjala en la cola.
-7. **Publicar.** Ejecuta `python3 fabrica.py`, mueve las hechas a "Hechas" en `cola.md` con la fecha, añade una línea a `registro.md` y sube los cambios a GitHub en la rama `main`:
+7. **Publicar.** Ejecuta `python3 fabrica.py`, mueve las hechas a "Hechas" en `cola.md` (formato `- [x] slug — publicada el AAAA-MM-DD`), añade una línea a `registro.md` y sube los cambios a GitHub en la rama `main`:
    `git add -A && git commit -m "Fábrica: N calculadoras nuevas" && git push`
    GitHub Pages publica la web sola en uno o dos minutos, y el `sitemap.xml` se actualiza para que Google encuentre las nuevas páginas.
 8. **Informar.** Resume qué calculadoras has añadido y cuántas hay ahora en total.

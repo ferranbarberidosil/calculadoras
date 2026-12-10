@@ -16,6 +16,7 @@ import shutil
 import sys
 
 import config
+from panel import generar_panel
 
 RAIZ = pathlib.Path(__file__).parent
 CARPETA_CALC = RAIZ / "calculadoras"
@@ -333,6 +334,7 @@ def generar(calcs):
     sitemap += "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{HOY}</lastmod></url>\n" for u in urls)
     sitemap += "</urlset>\n"
     escribir(SALIDA / "sitemap.xml", sitemap)
+    generar_panel(calcs, RAIZ, SALIDA)
     escribir(SALIDA / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {config.BASE_URL}/sitemap.xml\n")
     return len(urls)
 

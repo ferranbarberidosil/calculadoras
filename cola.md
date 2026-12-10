@@ -45,4 +45,25 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
-(La fábrica mueve aquí las que publica, con la fecha.)
+(La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
+
+- [x] regla-de-tres — publicada el 2026-12-10
+- [x] fracciones — publicada el 2026-12-10
+- [x] ecuacion-segundo-grado — publicada el 2026-12-10
+- [x] mcd-mcm — publicada el 2026-12-10
+- [x] area-figuras — publicada el 2026-12-10
+- [x] volumen — publicada el 2026-12-10
+- [x] nota-media — publicada el 2026-12-10
+- [x] celsius-fahrenheit — publicada el 2026-12-10
+- [x] km-millas — publicada el 2026-12-10
+- [x] kg-libras — publicada el 2026-12-10
+- [x] cm-pulgadas — publicada el 2026-12-10
+- [x] pulgadas-pantalla — publicada el 2026-12-10
+- [x] mb-gb — publicada el 2026-12-10
+- [x] ritmo-carrera — publicada el 2026-12-10
+- [x] velocidad-media — publicada el 2026-12-10
+- [x] actualizacion-alquiler — publicada el 2026-12-10
+- [x] fecha-parto — publicada el 2026-12-10
+- [x] precio-por-kilo — publicada el 2026-12-10
+- [x] rentabilidad-alquiler — publicada el 2026-12-10
+- [x] tarifa-freelance — publicada el 2026-12-10
