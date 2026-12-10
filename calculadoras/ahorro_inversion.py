@@ -344,7 +344,6 @@ return [["Sale mejor", d >= 0 ? "Comprar, por " + Math.round(d).toLocaleString("
             ("¿Por qué se cuenta la inversión del inquilino?", "Porque el dinero de la entrada no desaparece si alquilas: puede invertirse. Si no lo invirtieras, pon una rentabilidad del 0 %."),
         ],
         "relacionadas": ["hipoteca", "rentabilidad-alquiler", "interes-compuesto"],
-        "revisar": True,
     },
     {
         "slug": "plan-pensiones-ahorro-fiscal",
@@ -387,6 +386,5 @@ return [["Ahorro en el IRPF", ahorro, "eur"], ["Aportación que reduce la base",
             ("¿Puedo aportar más de 1.500 €?", "Puedes, pero lo que pase de 1.500 € en un plan individual no desgrava. Solo la parte que no puedas reducir por falta de base o por el límite del 30 % se puede aplicar en los cinco años siguientes."),
         ],
         "relacionadas": ["interes-compuesto", "independencia-financiera", "sueldo-neto-espana"],
-        "revisar": True,
     },
 ]

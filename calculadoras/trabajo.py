@@ -243,7 +243,6 @@ return [["Sueldo neto al mes", neto / v.pagas, "eur"], ["Sueldo neto al año", n
             ("¿Qué pasa si me retienen de más?", "Lo recuperas en la declaración de la renta del año siguiente. Si te retienen de menos, te tocará pagar la diferencia."),
         ],
         "relacionadas": ["sueldo-pagas", "sueldo-por-hora", "subida-salarial"],
-        "revisar": True,
     },
     {
         "slug": "finiquito",
@@ -299,7 +298,6 @@ return [["Finiquito estimado (bruto)", sueldo + vac + extras, "eur"], ["Sueldo d
             ("¿Tengo que firmar el finiquito?", "Puedes firmarlo como «recibí» o añadir «no conforme» si no estás de acuerdo con las cantidades. Tienes derecho a que un representante de los trabajadores esté presente."),
         ],
         "relacionadas": ["vacaciones-proporcionales", "indemnizacion-despido", "sueldo-pagas"],
-        "revisar": True,
     },
     {
         "slug": "indemnizacion-despido",
@@ -355,7 +353,6 @@ return [["Indemnización", dias * diario, "eur"], ["Días de salario", dias, "nu
             ("¿Qué salario se usa?", "El último salario real, con la parte proporcional de pagas extra y los complementos fijos. Si cobrabas variables, puede ser más alto que tu sueldo base."),
         ],
         "relacionadas": ["finiquito", "paro-prestacion", "dias-entre-fechas"],
-        "revisar": True,
     },
     {
         "slug": "paro-prestacion",
@@ -395,7 +392,6 @@ return [["Al mes los primeros 180 días", p1, "eur"], ["Al mes a partir del día
             ("¿Se cobra paro si me voy voluntariamente?", "No. La baja voluntaria no da derecho a paro, salvo en casos concretos como el traslado o la modificación sustancial de condiciones."),
         ],
         "relacionadas": ["indemnizacion-despido", "finiquito", "sueldo-pagas"],
-        "revisar": True,
     },
     {
         "slug": "cuota-autonomo",
@@ -435,6 +431,5 @@ return [["Cuota mensual mínima", t[i][1] * tipo, "eur"], ["Tramo", t[i][3], "te
             ("¿Puedo cambiar de base durante el año?", "Sí, hasta seis veces al año, desde el portal Import@ss de la Seguridad Social."),
         ],
         "relacionadas": ["tarifa-freelance", "sueldo-neto-espana", "iva"],
-        "revisar": True,
     },
 ]

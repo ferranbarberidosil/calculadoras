@@ -265,6 +265,5 @@ return [["Sale más barata", dif > 0 ? "La fija, por " + Math.round(dif).toLocal
             ("¿Y las hipotecas mixtas?", "Tienen un tipo fijo varios años y luego pasan a variable. Puedes aproximarlas con esta calculadora, aunque aquí el tramo fijo de la variable dura solo el primer año."),
         ],
         "relacionadas": ["hipoteca", "cuanta-hipoteca-puedo-pagar", "amortizacion-anticipada"],
-        "revisar": True,
     },
 ]

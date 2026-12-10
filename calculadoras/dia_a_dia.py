@@ -356,7 +356,6 @@ return [["Ahorro al año con el eléctrico", ahorro, "eur"], ["Coste cada 100 km
             ("¿Sale a cuenta si no puedo cargar en casa?", "Mucho menos: en los cargadores rápidos públicos el kWh puede costar varias veces más que en casa, y el ahorro por kilómetro se reduce o desaparece."),
         ],
         "relacionadas": ["consumo-combustible", "coste-viaje-coche", "consumo-electrico"],
-        "revisar": True,
     },
     {
         "slug": "coste-placas-solares",
@@ -397,7 +396,6 @@ return [["Ahorro al año", ahorro, "eur"], ["Años para amortizar", neto / ahorr
             ("¿Cuántos kWp necesito?", "Como orientación, divide tu consumo anual entre la producción por kWp de tu zona. Hacer la instalación mucho más grande que tu consumo suele alargar la amortización."),
         ],
         "relacionadas": ["consumo-electrico", "rentabilidad-inversion", "coste-coche-electrico-vs-gasolina"],
-        "revisar": True,
     },
     {
         "slug": "potencia-contratada-luz",
@@ -439,7 +437,6 @@ return [["Potencia recomendada", rec.toLocaleString("es-ES", { maximumFractionDi
             ("¿Puedo contratar una potencia distinta en horas valle?", "Sí. Con la tarifa con discriminación horaria puedes contratar una potencia para las horas punta y otra mayor para las horas valle, por ejemplo para cargar un coche eléctrico de noche."),
         ],
         "relacionadas": ["consumo-electrico", "coste-placas-solares"],
-        "revisar": True,
     },
     {
         "slug": "calorias-diarias",
@@ -474,7 +471,6 @@ return [["Calorías diarias para mantener tu peso (kcal)", mb * v.act, "int"], [
             ("¿Es exacto?", "No. Dos personas con los mismos datos pueden gastar cantidades distintas. Úsalo como punto de partida y fíjate en cómo responde tu cuerpo."),
         ],
         "relacionadas": ["imc", "agua-diaria"],
-        "revisar": True,
     },
     {
         "slug": "agua-diaria",
@@ -507,7 +503,6 @@ return [["Agua total al día", total.toLocaleString("es-ES", { maximumFractionDi
             ("¿Es malo beber demasiada agua?", "En personas sanas es raro tener problemas, pero beber muchísima agua en poco tiempo puede ser peligroso. No hace falta forzarse: la sed y el color de la orina son buenas guías."),
         ],
         "relacionadas": ["calorias-diarias", "imc"],
-        "revisar": True,
     },
     {
         "slug": "horas-de-sueno",
@@ -546,7 +541,6 @@ return r;
             ("¿Cuánto tarda la gente en dormirse?", "Lo normal es entre 10 y 20 minutos. Si sueles tardar más, cámbialo en el campo correspondiente."),
         ],
         "relacionadas": ["edad", "dias-entre-fechas"],
-        "revisar": True,
     },
     {
         "slug": "dias-laborables-hasta",
@@ -588,6 +582,5 @@ return [["Días laborables", lab, "int"], ["Días naturales", nat, "int"], ["Sem
             ("¿Por qué no restáis los festivos automáticamente?", "Porque cada comunidad autónoma y cada municipio tiene los suyos. Mira el calendario laboral de tu zona y pon cuántos caen entre semana."),
         ],
         "relacionadas": ["dias-entre-fechas", "edad", "vacaciones-proporcionales"],
-        "revisar": True,
     },
 ]
