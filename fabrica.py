@@ -146,7 +146,11 @@ def campo_html(c):
         control = f'<input {attrs} id="{cid}" name="{cid}" value="{esc(c.get("valor", ""))}">'
         if c.get("unidad"):
             control = f'<div class="con-unidad">{control}<span>{esc(c["unidad"])}</span></div>'
-    return f'<label class="campo" for="{cid}"><span class="et">{etiqueta}</span>{control}{ayuda}</label>'
+    # "segun": cambia la etiqueta (o oculta el campo con None) según el valor de otro campo de opciones
+    segun = ""
+    if c.get("segun"):
+        segun = f' data-segun="{esc(json.dumps(c["segun"], ensure_ascii=False))}"'
+    return f'<label class="campo" for="{cid}"{segun}><span class="et">{etiqueta}</span>{control}{ayuda}</label>'
 
 
 def pagina_calculadora(c, todas):

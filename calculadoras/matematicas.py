@@ -154,10 +154,12 @@ return [["MCD (máximo común divisor)", g, "int"], ["mcm (mínimo común múlti
         "palabras": ["area", "perimetro", "metros cuadrados", "circulo", "rectangulo", "triangulo"],
         "intro": "Elige la figura e introduce sus medidas. Si mides en metros, el área sale en metros cuadrados.",
         "campos": [
-            {"id": "fig", "etiqueta": "Figura", "tipo": "opciones", "valor": "rectangulo",
-             "opciones": [("rectangulo", "Rectángulo (A = largo, B = ancho)"), ("cuadrado", "Cuadrado (A = lado)"), ("circulo", "Círculo (A = radio)"), ("triangulo", "Triángulo (A = base, B = altura)")]},
-            {"id": "a", "etiqueta": "Medida A", "valor": 5, "min": 0, "paso": "any"},
-            {"id": "b", "etiqueta": "Medida B", "valor": 4, "min": 0, "paso": "any", "ayuda": "Solo para rectángulo y triángulo."},
+            {"id": "fig", "etiqueta": "¿Qué forma tiene?", "tipo": "opciones", "valor": "rectangulo",
+             "opciones": [("rectangulo", "Rectángulo"), ("cuadrado", "Cuadrado"), ("circulo", "Círculo"), ("triangulo", "Triángulo")]},
+            {"id": "a", "etiqueta": "Largo", "valor": 5, "min": 0, "paso": "any",
+             "segun": {"fig": {"rectangulo": "Largo", "cuadrado": "Lado", "circulo": "Radio (la mitad del diámetro)", "triangulo": "Base"}}},
+            {"id": "b", "etiqueta": "Ancho", "valor": 4, "min": 0, "paso": "any",
+             "segun": {"fig": {"rectangulo": "Ancho", "cuadrado": None, "circulo": None, "triangulo": "Altura (del vértice a la base, en línea recta)"}}},
         ],
         "calculo": r"""
 if (v.fig === "cuadrado") return [["Área", v.a * v.a, "num"], ["Perímetro", 4 * v.a, "num"]];
@@ -181,13 +183,17 @@ return [["Área", v.a * v.b, "num"], ["Perímetro", 2 * (v.a + v.b), "num"], ["D
         "categoria": "matematicas",
         "descripcion": "Calcula el volumen de un cubo, prisma, cilindro, esfera o cono, y conviértelo a litros si mides en centímetros.",
         "palabras": ["volumen", "litros", "cilindro", "esfera", "capacidad"],
-        "intro": "Elige el cuerpo geométrico y pon sus medidas. Si mides en centímetros, te damos también los litros.",
+        "intro": "Elige la forma y pon sus medidas, todas en la misma unidad (por ejemplo, todo en centímetros). Te damos el volumen y cuántos litros caben.",
         "campos": [
-            {"id": "fig", "etiqueta": "Cuerpo", "tipo": "opciones", "valor": "prisma",
-             "opciones": [("prisma", "Caja o prisma (A largo, B ancho, C alto)"), ("cubo", "Cubo (A = lado)"), ("cilindro", "Cilindro (A radio, B altura)"), ("esfera", "Esfera (A = radio)"), ("cono", "Cono (A radio, B altura)")]},
-            {"id": "a", "etiqueta": "Medida A", "valor": 40, "min": 0, "paso": "any"},
-            {"id": "b", "etiqueta": "Medida B", "valor": 30, "min": 0, "paso": "any"},
-            {"id": "c", "etiqueta": "Medida C", "valor": 20, "min": 0, "paso": "any"},
+            {"id": "fig", "etiqueta": "¿Qué forma tiene?", "tipo": "opciones", "valor": "prisma",
+             "opciones": [("prisma", "Caja o prisma rectangular"), ("cubo", "Cubo"), ("cilindro", "Cilindro (lata, depósito, piscina redonda)"), ("esfera", "Esfera (pelota)"), ("cono", "Cono")]},
+            {"id": "a", "etiqueta": "Largo", "valor": 40, "min": 0, "paso": "any",
+             "segun": {"fig": {"prisma": "Largo", "cubo": "Lado", "cilindro": "Radio (la mitad del diámetro)", "esfera": "Radio (la mitad del diámetro)", "cono": "Radio de la base (la mitad del diámetro)"}}},
+            {"id": "b", "etiqueta": "Ancho", "valor": 30, "min": 0, "paso": "any",
+             "segun": {"fig": {"prisma": "Ancho", "cubo": None, "cilindro": "Altura", "esfera": None, "cono": "Altura"}}},
+            {"id": "c", "etiqueta": "Alto", "valor": 20, "min": 0, "paso": "any",
+             "segun": {"fig": {"prisma": "Alto", "cubo": None, "cilindro": None, "esfera": None, "cono": None}}},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("cm", "Centímetros"), ("m", "Metros")]},
         ],
         "calculo": r"""
 var V;
@@ -196,7 +202,9 @@ else if (v.fig === "cilindro") V = Math.PI * v.a * v.a * v.b;
 else if (v.fig === "esfera") V = 4 / 3 * Math.PI * Math.pow(v.a, 3);
 else if (v.fig === "cono") V = Math.PI * v.a * v.a * v.b / 3;
 else V = v.a * v.b * v.c;
-return [["Volumen", V, "num"], ["Litros (si mediste en cm)", V / 1000, "num"], ["Litros (si mediste en m)", V * 1000, "num"]];
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var litros = v.u === "cm" ? V / 1000 : V * 1000;
+return [["Caben", f(litros) + " litros", "texto"], ["Volumen", f(V) + (v.u === "cm" ? " cm³" : " m³"), "texto"], [v.u === "cm" ? "En metros cúbicos" : "En centímetros cúbicos", v.u === "cm" ? f(V / 1e6) + " m³" : f(V * 1e6) + " cm³", "texto"]];
 """,
         "explicacion": """
 <h2>Fórmulas de volumen</h2>

@@ -31,6 +31,7 @@ h2 { font-size: 1.35rem; margin-top: 32px; }
 .campos, .resultados { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 20px; }
 .campos { display: grid; gap: 14px; }
 .campo { display: grid; gap: 6px; }
+.campo[hidden] { display: none; }
 .campo .et { font-weight: 600; font-size: .95rem; }
 .campo small { color: var(--suave); font-size: .82rem; }
 .campo input, .campo select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }

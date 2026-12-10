@@ -19,10 +19,24 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
+  // Campos cuyo nombre cambia según otra opción (por ejemplo, la figura elegida).
+  function etiquetas() {
+    document.querySelectorAll("label[data-segun]").forEach(function (lab) {
+      var reglas = JSON.parse(lab.getAttribute("data-segun"));
+      Object.keys(reglas).forEach(function (campo) {
+        var valor = document.getElementById(campo).value;
+        var texto = reglas[campo][valor];
+        lab.hidden = texto === null;
+        if (texto) lab.querySelector(".et").textContent = texto;
+      });
+    });
+  }
+
   function leer() {
     var v = {};
     CALC.campos.forEach(function (c) {
       var el = document.getElementById(c.id);
+      if (el.closest("label").hidden) { v[c.id] = 0; return; }
       if (c.tipo === "numero") {
         var n = parseFloat(String(el.value).replace(",", "."));
         v[c.id] = isFinite(n) ? n : NaN;
@@ -59,6 +73,7 @@
   }
 
   function recalcular() {
+    etiquetas();
     var v = leer();
     var faltan = CALC.campos.some(function (c) { return c.tipo === "numero" && !isFinite(v[c.id]); });
     if (faltan) { pintar("Rellena todos los campos con números para ver el resultado."); return; }
