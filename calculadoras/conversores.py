@@ -165,4 +165,87 @@ return [["En MB", f(2) + " MB", "texto"], ["En KB", f(1) + " KB", "texto"], ["En
         ],
         "relacionadas": ["cm-pulgadas"],
     },
+{
+        "slug": "tiempo-descarga",
+        "titulo": "Calculadora de tiempo de descarga",
+        "titulo_seo": "¿Cuánto tarda en descargarse? Calculadora de tiempo de descarga",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuánto tarda en descargarse un archivo, juego o película según su tamaño y la velocidad de tu fibra o de tus datos móviles.",
+        "palabras": ["descarga", "tiempo de descarga", "megas", "mbps", "fibra", "velocidad internet", "cuanto tarda", "gb"],
+        "intro": "Escribe el tamaño del archivo y la velocidad de tu conexión (la que pone en tu tarifa o en un test de velocidad).",
+        "campos": [
+            {"id": "t", "etiqueta": "Tamaño del archivo", "valor": 50, "min": 0, "paso": "any"},
+            {"id": "ut", "etiqueta": "Unidad del tamaño", "tipo": "opciones", "valor": "gb", "opciones": [("mb", "MB"), ("gb", "GB"), ("tb", "TB")]},
+            {"id": "vel", "etiqueta": "Velocidad de la conexión", "valor": 300, "min": 0, "paso": "any"},
+            {"id": "uv", "etiqueta": "Unidad de la velocidad", "tipo": "opciones", "valor": "mbps", "opciones": [("mbps", "Mbps (megabits por segundo, como en las tarifas)"), ("mbs", "MB/s (megabytes por segundo, como en los navegadores)"), ("gbps", "Gbps")]},
+        ],
+        "calculo": r"""
+if (!(v.vel > 0)) return "Escribe una velocidad mayor que cero.";
+var mb = v.t * (v.ut === "mb" ? 1 : v.ut === "gb" ? 1000 : 1000000);
+var mbs = v.uv === "mbps" ? v.vel / 8 : v.uv === "mbs" ? v.vel : v.vel * 1000 / 8;
+var fmt = function (s) {
+  s = Math.round(s);
+  var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + " h " : "") + (h || m ? m + " min " : "") + x + " s";
+};
+var seg = mb / mbs;
+return [["Tiempo de descarga (teórico)", fmt(seg), "texto"], ["Tiempo real aproximado (al 85 % de la velocidad)", fmt(seg / 0.85), "texto"], ["Velocidad en MB/s", mbs, "num"], ["Tamaño en MB", mb, "num"]];
+""",
+        "explicacion": """
+<h2>Megabits y megabytes</h2>
+<p>Las tarifas de internet se miden en <strong>megabits por segundo (Mbps)</strong>, pero los archivos se miden en <strong>megabytes (MB)</strong>. Un byte tiene 8 bits, así que una fibra de 300 Mbps descarga como mucho 37,5 MB por segundo.</p>
+<code class="formula">tiempo (s) = tamaño en MB / (velocidad en Mbps / 8)</code>
+<p>El tiempo teórico supone que la conexión va siempre a tope. En la práctica, el wifi, otros dispositivos conectados y el servidor de descarga la reducen, por eso damos también un tiempo realista al 85 % de la velocidad. Tomamos 1 GB = 1.000 MB, como hacen las tiendas de juegos y los fabricantes.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en descargarse 1 GB con fibra de 300 Mb?", "Unos 27 segundos en teoría (1.000 MB / 37,5 MB/s), y algo más de medio minuto en la práctica."),
+            ("¿Por qué mi descarga va más lenta que mi tarifa?", "Por el wifi, por otros aparatos conectados o porque el servidor limita la velocidad. Con cable suele ir más cerca de lo contratado."),
+            ("¿Qué diferencia hay entre Mbps y MB/s?", "Mbps son megabits y MB/s megabytes. Para pasar de Mbps a MB/s, divide entre 8."),
+        ],
+        "relacionadas": ["mb-gb", "datos-moviles", "velocidad-media"],
+    },
+    {
+        "slug": "datos-moviles",
+        "titulo": "Calculadora de consumo de datos móviles",
+        "titulo_seo": "¿Cuántos datos móviles gasto? Calculadora de gigas al mes",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuántos gigas de datos móviles gastas al mes viendo vídeos, en redes sociales, con música y en videollamadas, y qué tarifa te conviene.",
+        "palabras": ["datos moviles", "gigas", "consumo de datos", "tarifa movil", "cuantos gb necesito", "megas", "videollamada"],
+        "intro": "Indica cuántos minutos al día usas cada cosa con datos móviles (sin contar el tiempo con wifi).",
+        "campos": [
+            {"id": "vid", "etiqueta": "Vídeo (YouTube, Netflix…)", "valor": 30, "min": 0, "paso": 5, "unidad": "min/día"},
+            {"id": "cal", "etiqueta": "Calidad del vídeo", "tipo": "opciones", "valor": "sd", "opciones": [("bj", "Baja (360p)"), ("sd", "Normal (480p)"), ("hd", "HD (720p)"), ("fhd", "Full HD (1080p)")]},
+            {"id": "red", "etiqueta": "Redes sociales con vídeo (Instagram, TikTok…)", "valor": 60, "min": 0, "paso": 5, "unidad": "min/día"},
+            {"id": "mus", "etiqueta": "Música o pódcast en streaming", "valor": 30, "min": 0, "paso": 5, "unidad": "min/día"},
+            {"id": "vc", "etiqueta": "Videollamadas", "valor": 10, "min": 0, "paso": 5, "unidad": "min/día"},
+            {"id": "web", "etiqueta": "Navegar, correo y mensajería", "valor": 60, "min": 0, "paso": 5, "unidad": "min/día"},
+        ],
+        "calculo": r"""
+var q = { bj: 0.3, sd: 0.7, hd: 1.5, fhd: 3 }[v.cal];
+var gbDia = (v.vid * q + v.red * 0.7 + v.mus * 0.07 + v.vc * 0.5 + v.web * 0.06) / 60;
+var mes = gbDia * 30;
+var tarifas = [5, 10, 20, 30, 50, 100], rec = "Datos ilimitados";
+for (var i = 0; i < tarifas.length; i++) if (mes * 1.2 <= tarifas[i]) { rec = tarifas[i] + " GB al mes o más"; break; }
+return [["Datos al mes", mes.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " GB", "texto"], ["Datos al día", (gbDia * 1000).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " MB", "texto"], ["Tarifa recomendada (con un 20 % de margen)", rec, "texto"], ["Lo que más gasta", [["vídeo", v.vid * q], ["redes sociales", v.red * 0.7], ["música", v.mus * 0.07], ["videollamadas", v.vc * 0.5], ["navegar y mensajería", v.web * 0.06]].sort(function (a, b) { return b[1] - a[1]; })[0][0], "texto"]];
+""",
+        "explicacion": """
+<h2>Cuántos datos gasta cada cosa</h2>
+<p>Usamos estos consumos medios por hora de uso:</p>
+<ul>
+<li><strong>Vídeo:</strong> 0,3 GB en calidad baja, 0,7 GB en 480p, 1,5 GB en HD y unos 3 GB en Full HD.</li>
+<li><strong>Redes sociales con vídeo</strong> (TikTok, Instagram, Reels): unos 0,7 GB.</li>
+<li><strong>Videollamadas:</strong> unos 0,5 GB.</li>
+<li><strong>Música o pódcast:</strong> unos 70 MB.</li>
+<li><strong>Navegar, correo y mensajería:</strong> unos 60 MB.</li>
+</ul>
+<code class="formula">GB al mes = Σ (minutos al día / 60 × GB por hora) × 30</code>
+<p>Son medias: cada app comprime de forma distinta y muchas suben la calidad si la conexión es buena. Para gastar menos, baja la calidad del vídeo en los ajustes de la app, activa el ahorro de datos y descarga series y música con wifi. Tu móvil te dice lo que has gastado en Ajustes → Datos móviles.</p>
+""",
+        "faq": [
+            ("¿Cuántos datos gasta una hora de YouTube?", "En 480p, unos 0,7 GB; en HD (720p), alrededor de 1,5 GB, y en 1080p unos 3 GB."),
+            ("¿Cuántos datos gasta TikTok?", "Es de las apps que más gastan: alrededor de 0,7 GB por hora, porque carga vídeos sin parar."),
+            ("¿Cuántos gigas necesito al mes?", "Si usas el móvil sobre todo para mensajería y redes con wifi en casa, 10-20 GB suelen bastar. Si ves vídeo a diario fuera de casa, mejor 50 GB o ilimitados."),
+        ],
+        "relacionadas": ["mb-gb", "tiempo-descarga", "consumo-electrico"],
+    },
 ]

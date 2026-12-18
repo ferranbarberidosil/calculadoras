@@ -7,7 +7,6 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] raiz-cuadrada — raíz cuadrada, cúbica y enésima (matematicas)
 - [ ] potencias — potencias y notación científica (matematicas)
 - [ ] pitagoras — teorema de Pitágoras: hipotenusa o cateto (matematicas)
 - [ ] numeros-romanos — convertir números a romanos y al revés (conversores)
@@ -87,3 +86,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] zonas-frecuencia-cardiaca — publicada el 2026-12-18
 - [x] cuenta-atras — publicada el 2026-12-18
 - [x] edad-en-el-ano — publicada el 2026-12-18
+- [x] dias-para-jubilacion — publicada el 2026-12-19
+- [x] tiempo-descarga — publicada el 2026-12-19
+- [x] datos-moviles — publicada el 2026-12-19
+- [x] ganancias-youtube-tiktok — publicada el 2026-12-19
+- [x] raiz-cuadrada — publicada el 2026-12-19

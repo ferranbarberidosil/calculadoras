@@ -446,4 +446,49 @@ return res;
         ],
         "relacionadas": ["nota-media", "nota-media-expediente", "regla-de-tres"],
     },
+{
+        "slug": "raiz-cuadrada",
+        "titulo": "Calculadora de raíz cuadrada, cúbica y enésima",
+        "titulo_seo": "Calculadora de raíces: raíz cuadrada, cúbica y enésima",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la raíz cuadrada, cúbica o de cualquier índice de un número, con decimales, y te dice si es una raíz exacta.",
+        "palabras": ["raiz", "raiz cuadrada", "raiz cubica", "raiz enesima", "radical", "cuadrado perfecto"],
+        "intro": "Escribe el número y elige el índice de la raíz: 2 para la raíz cuadrada, 3 para la cúbica o cualquier otro.",
+        "campos": [
+            {"id": "x", "etiqueta": "Número (radicando)", "valor": 50, "paso": "any"},
+            {"id": "n", "etiqueta": "Índice de la raíz", "valor": 2, "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), x = v.x;
+if (!(n >= 2)) return "El índice tiene que ser un número entero de 2 o más.";
+if (x < 0 && n % 2 === 0) return "Un número negativo no tiene raíz real de índice par.";
+var r = (x < 0 ? -1 : 1) * Math.pow(Math.abs(x), 1 / n);
+var ent = Math.round(r), exacta = Math.abs(Math.pow(ent, n) - x) < 1e-9 * Math.max(1, Math.abs(x));
+if (exacta) r = ent;
+var out = [["Raíz de índice " + n, r, "num"], ["Con más decimales", r.toLocaleString("es-ES", { maximumFractionDigits: 8 }), "texto"], ["¿Es exacta?", exacta ? "Sí: " + (ent < 0 ? "(" + ent + ")" : ent) + (n === 2 ? "² = " : n === 3 ? "³ = " : "^" + n + " = ") + x.toLocaleString("es-ES") : "No, es un número irracional (decimales infinitos)", "texto"]];
+if (!exacta && Number.isInteger(x) && x > 0) {
+  var a = Math.floor(r);
+  out.push(["Está entre", a + " y " + (a + 1) + " (porque " + Math.pow(a, n).toLocaleString("es-ES") + " < " + x.toLocaleString("es-ES") + " < " + Math.pow(a + 1, n).toLocaleString("es-ES") + ")", "texto"]);
+  if (n === 2) {
+    var k = 1;
+    for (var i = Math.floor(Math.sqrt(x)); i > 1; i--) if (x % (i * i) === 0) { k = i; break; }
+    if (k > 1) out.push(["Simplificada", k + "√" + (x / (k * k)), "texto"]);
+  }
+}
+return out;
+""",
+        "explicacion": """
+<h2>Qué es una raíz</h2>
+<p>La raíz de índice <em>n</em> de un número <em>x</em> es el número que, multiplicado por sí mismo <em>n</em> veces, da <em>x</em>. La raíz cuadrada de 49 es 7 porque 7 × 7 = 49, y la raíz cúbica de 27 es 3 porque 3 × 3 × 3 = 27.</p>
+<code class="formula">ⁿ√x = x^(1/n)</code>
+<p>Si el resultado es un número entero, la raíz es <strong>exacta</strong> (49 es un cuadrado perfecto). Si no, tiene infinitos decimales y te damos una aproximación. En las raíces cuadradas no exactas también te damos la forma simplificada: por ejemplo, √50 = 5√2, porque 50 = 25 × 2.</p>
+<p>Los números negativos tienen raíz cúbica (∛−8 = −2), pero no raíz cuadrada real, porque ningún número multiplicado por sí mismo da un resultado negativo.</p>
+""",
+        "faq": [
+            ("¿Cuál es la raíz cuadrada de 2?", "Aproximadamente 1,41421356. Es un número irracional: sus decimales no terminan nunca ni se repiten."),
+            ("¿Cómo se simplifica una raíz cuadrada?", "Se busca el mayor cuadrado perfecto que divide al número y se saca fuera: √72 = √(36 × 2) = 6√2."),
+            ("¿Tiene raíz cuadrada un número negativo?", "No en los números reales. Su raíz pertenece a los números complejos: √−9 = 3i."),
+        ],
+        "relacionadas": ["ecuacion-segundo-grado", "area-figuras", "fracciones"],
+    },
 ]

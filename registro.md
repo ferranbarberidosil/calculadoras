@@ -12,3 +12,4 @@
 | 2026-12-18 | 5 (publicadas directamente: repartir gastos de viaje, litros de pintura, baldosas y laminado, gasto de calefacción y gasto del aire acondicionado) | 83 |
 | 2026-12-18 | 5 (publicadas directamente: piso compartido, nota de la PAU, nota media del expediente, nota del examen final y días fértiles) | 88 |
 | 2026-12-18 | 5 (publicadas directamente: grasa corporal, calorías quemadas, zonas de frecuencia cardíaca, cuenta atrás y edad en un año) | 93 |
+| 2026-12-19 | 5 (publicadas directamente: días para la jubilación, tiempo de descarga, datos móviles, ganancias de YouTube y TikTok, y raíz cuadrada) | 98 |

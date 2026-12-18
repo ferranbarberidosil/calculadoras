@@ -560,4 +560,108 @@ return [["Antigüedad", y + " años, " + m + " meses y " + d + " días", "texto"
         ],
         "relacionadas": ["indemnizacion-despido", "finiquito", "edad"],
     },
+{
+        "slug": "dias-para-jubilacion",
+        "titulo": "Calculadora de cuánto me falta para jubilarme",
+        "titulo_seo": "¿Cuánto me falta para jubilarme? Edad de jubilación en España",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula a qué edad te jubilas en España (65 o 67 años según lo cotizado), en qué fecha y cuántos años, meses y días te faltan.",
+        "palabras": ["jubilacion", "jubilarme", "edad de jubilacion", "cuanto me falta", "pension", "67 años", "65 años", "seguridad social"],
+        "intro": "Pon tu fecha de nacimiento y los años que llevas cotizados (los ves en tu informe de vida laboral). Te decimos tu edad ordinaria de jubilación, la fecha y cuánto te falta.",
+        "campos": [
+            {"id": "nac", "etiqueta": "Fecha de nacimiento", "tipo": "fecha", "valor": "1970-05-20"},
+            {"id": "ca", "etiqueta": "Años cotizados hasta hoy", "valor": 25, "min": 0, "max": 60, "paso": 1, "unidad": "años"},
+            {"id": "cm", "etiqueta": "Meses cotizados además de los años", "valor": 0, "min": 0, "max": 11, "paso": 1, "unidad": "meses"},
+            {"id": "sigue", "etiqueta": "¿Seguirás cotizando hasta jubilarte?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí, sin interrupciones"), ("no", "No, ya no cotizo")]},
+        ],
+        "calculo": r"""
+var nac = new Date(v.nac + "T00:00:00");
+if (isNaN(nac)) return "Elige tu fecha de nacimiento.";
+if (nac.getFullYear() < 1960) return "Esta calculadora sirve para nacidos desde 1960, que se jubilan a partir de 2025. Si naciste antes, consulta tu caso en la Seguridad Social.";
+var h = new Date(), hoy = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+var mes = 365.25 / 12 * 86400000;
+var cotHoy = v.ca * 12 + v.cm;
+var cot = function (d) { return v.sigue === "si" ? cotHoy + Math.max(0, (d - hoy) / mes) : cotHoy; };
+var mas = function (meses) { return new Date(nac.getFullYear(), nac.getMonth() + meses, nac.getDate()); };
+var req = function (y) { return y <= 2025 ? [66 * 12 + 8, 38 * 12 + 3] : y === 2026 ? [66 * 12 + 10, 38 * 12 + 3] : [67 * 12, 38 * 12 + 6]; };
+var d65 = mas(65 * 12), edad, fecha;
+if (cot(d65) >= req(d65.getFullYear())[1]) { edad = 65 * 12; fecha = d65; }
+else {
+  var y = d65.getFullYear();
+  for (var i = 0; i < 5; i++) { edad = req(y)[0]; fecha = mas(edad); if (fecha.getFullYear() === y) break; y = fecha.getFullYear(); }
+}
+var txtEdad = Math.floor(edad / 12) + " años" + (edad % 12 ? " y " + (edad % 12) + " meses" : "");
+var fTxt = fecha.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+var cj = Math.floor(cot(fecha)), cTxt = Math.floor(cj / 12) + " años y " + (cj % 12) + " meses";
+if (fecha <= hoy) return [["Edad ordinaria de jubilación", txtEdad, "texto"], ["Fecha", fTxt + " (ya la has alcanzado)", "texto"], ["Años cotizados", cTxt, "texto"]];
+var a = hoy.getFullYear(), yy = fecha.getFullYear() - a, m = fecha.getMonth() - hoy.getMonth(), d = fecha.getDate() - hoy.getDate();
+if (d < 0) { m--; d += new Date(fecha.getFullYear(), fecha.getMonth(), 0).getDate(); }
+if (m < 0) { yy--; m += 12; }
+var pl = function (k, a, b) { return k + " " + (k === 1 ? a : b); };
+var r = [["Te faltan", pl(yy, "año", "años") + ", " + pl(m, "mes", "meses") + " y " + pl(d, "día", "días"), "texto"], ["Fecha de jubilación ordinaria", fTxt, "texto"], ["Edad de jubilación", txtEdad, "texto"], ["Días que faltan", Math.round((fecha - hoy) / 86400000), "dias"], ["Años cotizados al jubilarte", cTxt, "texto"]];
+if (cj < 180) r.push(["Aviso", "Necesitas al menos 15 años cotizados para cobrar la pensión contributiva de jubilación.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Edad de jubilación en España</h2>
+<p>La edad ordinaria de jubilación depende del año en que te jubilas y de los años que tengas cotizados. Según la Seguridad Social (tabla de la Ley 27/2011, consultada en 2026):</p>
+<ul>
+<li><strong>2025:</strong> 65 años con 38 años y 3 meses cotizados o más; si no, 66 años y 8 meses.</li>
+<li><strong>2026:</strong> 65 años con 38 años y 3 meses cotizados o más; si no, 66 años y 10 meses.</li>
+<li><strong>Desde 2027:</strong> 65 años con 38 años y 6 meses cotizados o más; si no, <strong>67 años</strong>.</li>
+</ul>
+<p>La calculadora mira primero si al cumplir 65 años tendrás cotizado lo suficiente para jubilarte a esa edad. Si no, busca la edad que corresponde al año en que te jubilarías. Si has dicho que seguirás cotizando, suma el tiempo que queda hasta esa fecha a lo que ya llevas.</p>
+<p>Para cobrar la pensión contributiva hacen falta al menos <strong>15 años cotizados</strong>, dos de ellos en los últimos 15 años. Es un cálculo orientativo de la jubilación ordinaria: no incluye la jubilación anticipada, la parcial ni las profesiones con coeficientes reductores. Para tu caso exacto, usa el simulador de jubilación de la Seguridad Social.</p>
+<p>Fuente: Seguridad Social, «Edad de jubilación ordinaria» (2026).</p>
+""",
+        "faq": [
+            ("¿A qué edad me jubilo si nací en 1970?", "Te jubilarás a partir de 2027, así que a los 67 años, o a los 65 si a esa edad tienes 38 años y 6 meses cotizados."),
+            ("¿Dónde veo cuántos años he cotizado?", "En el informe de vida laboral, que puedes descargar en la sede electrónica de la Seguridad Social con certificado digital, Cl@ve o SMS."),
+            ("¿Puedo jubilarme antes de la edad ordinaria?", "Sí, con la jubilación anticipada (voluntaria o involuntaria), pero exige más años cotizados y la pensión se reduce. Esta calculadora solo muestra la edad ordinaria."),
+        ],
+        "relacionadas": ["plan-pensiones-ahorro-fiscal", "antiguedad-empresa", "independencia-financiera", "edad"],
+    },
+    {
+        "slug": "ganancias-youtube-tiktok",
+        "titulo": "Calculadora de cuánto gana un youtuber o tiktoker",
+        "titulo_seo": "¿Cuánto gana un youtuber o tiktoker por visitas? Calculadora",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Estima cuánto dinero ganas con YouTube, YouTube Shorts o TikTok según tus visitas al mes y el RPM típico de cada plataforma.",
+        "palabras": ["youtube", "tiktok", "youtuber", "tiktoker", "shorts", "rpm", "cuanto paga youtube", "ganar dinero", "visitas"],
+        "intro": "Elige la plataforma, escribe cuántas visitas tienes al mes y el nivel de tu nicho. Te damos una estimación de lo que cobrarías por anuncios o por el programa de creadores.",
+        "campos": [
+            {"id": "p", "etiqueta": "Plataforma", "tipo": "opciones", "valor": "yt", "opciones": [("yt", "YouTube (vídeos normales)"), ("sh", "YouTube Shorts"), ("tt", "TikTok (programa de creadores)")]},
+            {"id": "vis", "etiqueta": "Visitas al mes", "valor": 100000, "min": 0, "paso": 1000},
+            {"id": "n", "etiqueta": "Nivel de ingresos de tu nicho", "tipo": "opciones", "valor": "m", "opciones": [("b", "Bajo (entretenimiento, humor, gaming)"), ("m", "Medio (estilo de vida, viajes, cocina)"), ("a", "Alto (finanzas, tecnología, negocios)")]},
+        ],
+        "calculo": r"""
+var t = { yt: { b: 0.6, m: 1.5, a: 4 }, sh: { b: 0.03, m: 0.06, a: 0.12 }, tt: { b: 0.3, m: 0.6, a: 1 } };
+var rpm = t[v.p][v.n];
+if (v.vis < 0) return "Escribe un número de visitas válido.";
+var mesE = v.vis / 1000 * rpm;
+var r = [["Ingresos estimados al mes", mesE, "eur"], ["Ingresos estimados al año", mesE * 12, "eur"], ["RPM usado (euros por 1.000 visitas)", rpm, "eur"], ["Por cada visita", rpm / 1000, "num"]];
+if (v.p === "yt") r.push(["Requisito para cobrar", "Programa de socios: 1.000 suscriptores y 4.000 horas de visualización en 12 meses (o 10 millones de visitas de Shorts en 90 días).", "texto"]);
+if (v.p === "sh") r.push(["Requisito para cobrar", "Programa de socios: 1.000 suscriptores y 10 millones de visitas de Shorts en 90 días.", "texto"]);
+if (v.p === "tt") r.push(["Requisito para cobrar", "Programa de creadores: 18 años, 10.000 seguidores, 100.000 visitas en 30 días y vídeos de más de 1 minuto.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las plataformas pagan según el <strong>RPM</strong>: lo que gana el creador por cada 1.000 visitas, después de que la plataforma se quede su parte.</p>
+<code class="formula">ingresos = visitas / 1.000 × RPM</code>
+<p>Usamos estos RPM orientativos para público de España (en euros por cada 1.000 visitas):</p>
+<ul>
+<li><strong>YouTube, vídeos normales:</strong> 0,60 (nicho bajo), 1,50 (medio) y 4 (alto).</li>
+<li><strong>YouTube Shorts:</strong> 0,03, 0,06 y 0,12.</li>
+<li><strong>TikTok:</strong> 0,30, 0,60 y 1 (solo cuentan las visitas válidas de vídeos de más de 1 minuto).</li>
+</ul>
+<p>Son valores aproximados. El RPM real cambia mucho según el país de tu público, la época del año (en diciembre los anunciantes pagan más), la duración de los vídeos y la temática. Tu RPM exacto aparece en YouTube Studio o en el panel de creadores de TikTok. Además de los anuncios, muchos creadores ganan más con patrocinios, afiliados y membresías. Recuerda que estos ingresos hay que declararlos en el IRPF.</p>
+""",
+        "faq": [
+            ("¿Cuánto paga YouTube por 1.000 visitas?", "Depende del nicho y del país del público. En España, un RPM típico está entre 0,50 y 4 € por cada 1.000 visitas en vídeos normales, y mucho menos en Shorts."),
+            ("¿Cuánto gana un youtuber con 1 millón de visitas?", "Con un RPM medio de 1,50 €, unos 1.500 €. En un nicho de finanzas podría acercarse a 4.000 €, y en Shorts serían solo unos 60 €."),
+            ("¿Cuánto paga TikTok por visitas?", "Con el programa de creadores, entre unos 0,30 y 1 € por cada 1.000 visitas válidas de vídeos de más de un minuto."),
+        ],
+        "relacionadas": ["tarifa-freelance", "sueldo-por-hora", "cuota-autonomo"],
+    },
 ]
