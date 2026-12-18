@@ -432,4 +432,135 @@ return [["Cuota mensual mínima", t[i][1] * tipo, "eur"], ["Tramo", t[i][3], "te
         ],
         "relacionadas": ["tarifa-freelance", "sueldo-neto-espana", "iva"],
     },
+    {
+        "slug": "baja-por-enfermedad",
+        "titulo": "Calculadora de la baja por enfermedad",
+        "titulo_seo": "Cuánto cobro de baja por enfermedad común o accidente laboral",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrarás durante una baja médica (incapacidad temporal) según los días y tu base de cotización: 60 % y 75 %.",
+        "palabras": ["baja medica", "incapacidad temporal", "baja laboral", "cuanto cobro de baja", "enfermedad comun", "accidente laboral"],
+        "intro": "Pon la base de cotización de tu última nómina, los días de baja y el motivo. Te decimos cuánto cobrarás y quién te lo paga.",
+        "campos": [
+            {"id": "base", "etiqueta": "Base de cotización del mes anterior a la baja", "valor": 1800, "unidad": "€", "min": 0, "paso": 10,
+             "ayuda": "Es la «base de contingencias comunes» de tu nómina. Ya incluye la parte proporcional de las pagas extra."},
+            {"id": "dias", "etiqueta": "Días de baja", "valor": 30, "unidad": "días", "min": 1, "paso": 1},
+            {"id": "tipo", "etiqueta": "Motivo de la baja", "tipo": "opciones", "valor": "comun",
+             "opciones": [("comun", "Enfermedad común o accidente no laboral"), ("laboral", "Accidente de trabajo o enfermedad profesional")]},
+        ],
+        "calculo": r"""
+if (!(v.base > 0)) return "Pon tu base de cotización.";
+var n = Math.round(v.dias);
+if (!(n >= 1)) return "Pon los días de baja.";
+var br = v.base / 30;
+var total = 0, empresa = 0, d60 = 0, d75 = 0, d0 = 0;
+for (var d = 1; d <= n; d++) {
+  var p = 0;
+  if (v.tipo === "comun") { p = d <= 3 ? 0 : d <= 20 ? 0.6 : 0.75; }
+  else { p = d === 1 ? 0 : 0.75; }
+  if (p === 0) d0++; else if (p === 0.6) d60++; else d75++;
+  total += br * p;
+  if (v.tipo === "comun" && d >= 4 && d <= 15) empresa += br * p;
+}
+var normal = br * n;
+var sinCobro = v.tipo === "comun" ? d0 + " días (los 3 primeros)" : "Ninguno: el día de la baja la empresa te paga el sueldo entero";
+return [["Subsidio total de la baja", total, "eur"], ["Base reguladora diaria", br, "eur"], ["Al 60 %", d60 + " días × " + (br * 0.6).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €", "texto"], ["Al 75 %", d75 + " días × " + (br * 0.75).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €", "texto"], ["Días sin subsidio", sinCobro, "texto"], ["Lo paga la empresa a su cargo (días 4 a 15)", empresa, "eur"], ["Lo paga la Seguridad Social o la mutua", total - empresa, "eur"], ["Diferencia con tu base de esos días", normal - total, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la baja</h2>
+<p>La prestación por incapacidad temporal se calcula sobre la <strong>base reguladora diaria</strong>: la base de cotización del mes anterior a la baja dividida entre 30 si cobras un sueldo mensual.</p>
+<ul>
+<li><strong>Enfermedad común o accidente no laboral:</strong> los 3 primeros días no se cobra subsidio; del día 4 al 20, el 60 % de la base reguladora, y desde el día 21, el 75 %. Los días 4 a 15 los paga la empresa a su cargo; desde el 16, la Seguridad Social o la mutua (normalmente a través de la empresa, en la nómina).</li>
+<li><strong>Accidente de trabajo o enfermedad profesional:</strong> el 75 % desde el día siguiente a la baja. El día de la baja la empresa paga el sueldo completo.</li>
+</ul>
+<code class="formula">subsidio = (base de cotización / 30) × porcentaje × días</code>
+<p>Muchos convenios colectivos obligan a la empresa a completar la prestación hasta el 100 % del sueldo, a veces desde el primer día. Revisa el tuyo. Al subsidio también se le aplican la retención de IRPF y las cotizaciones del trabajador, como a la nómina.</p>
+<p>Fuente: Seguridad Social, información sobre la incapacidad temporal, y Ley General de la Seguridad Social (arts. 169 a 173). Datos vigentes en 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto cobro por una baja de 30 días con una base de 1.800 €?", "La base diaria es de 60 €. Por enfermedad común cobras 17 días al 60 % (612 €) y 10 días al 75 % (450 €): 1.062 € en total. Los 3 primeros días no se cobran, salvo que tu convenio diga otra cosa."),
+            ("¿Se cobran los tres primeros días de baja?", "Por ley, no hay subsidio en los tres primeros días de una baja por enfermedad común, pero muchos convenios obligan a la empresa a pagarlos."),
+            ("¿Dónde veo mi base de cotización?", "En tu nómina, en el apartado de bases de cotización: es la «base de contingencias comunes» (o «base CC»)."),
+        ],
+        "relacionadas": ["sueldo-neto-espana", "paro-prestacion", "finiquito"],
+        "revisar": True,
+    },
+    {
+        "slug": "paga-extra",
+        "titulo": "Calculadora de la paga extra",
+        "titulo_seo": "Cuánto cobro de paga extra en junio o en Navidad",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrarás de paga extra de verano o de Navidad según el tiempo que has trabajado en el periodo en que se genera.",
+        "palabras": ["paga extra", "paga extraordinaria", "paga de navidad", "paga de verano", "paga de junio", "prorrata"],
+        "intro": "Pon cuánto es la paga extra completa (normalmente un mes de sueldo base y complementos fijos) y los días que has trabajado en el periodo en que se genera.",
+        "campos": [
+            {"id": "paga", "etiqueta": "Importe de la paga extra completa (bruto)", "valor": 1500, "unidad": "€", "min": 0, "paso": 10,
+             "ayuda": "Lo dice tu convenio. Suele ser el salario base más algunos complementos, como la antigüedad."},
+            {"id": "periodo", "etiqueta": "Periodo en que se genera", "tipo": "opciones", "valor": "anual",
+             "opciones": [("anual", "Un año (365 días)"), ("semestral", "Medio año (6 meses, unos 182 días)")]},
+            {"id": "dias", "etiqueta": "Días trabajados en ese periodo", "valor": 120, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "jornada", "etiqueta": "Jornada", "valor": 100, "unidad": "%", "min": 1, "max": 100, "paso": 5, "ayuda": "100 % si trabajas a jornada completa."},
+        ],
+        "calculo": r"""
+var total = v.periodo === "anual" ? 365 : 182.5;
+if (v.dias > total) return "Los días trabajados no pueden superar los del periodo (" + (v.periodo === "anual" ? 365 : 182) + ").";
+if (!(v.paga >= 0) || !(v.dias >= 0)) return "Revisa los datos.";
+var parte = v.paga * (v.jornada / 100) * v.dias / total;
+var diaria = v.paga * (v.jornada / 100) / total;
+return [["Paga extra que te corresponde (bruto)", parte, "eur"], ["Porcentaje de la paga completa", v.dias / total * 100, "pct"], ["Se genera por cada día trabajado", diaria, "eur"], ["Prorrateada en 12 pagas (al mes)", v.paga * (v.jornada / 100) * (v.periodo === "anual" ? 1 : 2) / 12, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la paga extra</h2>
+<p>El Estatuto de los Trabajadores (artículo 31) da derecho a <strong>dos pagas extraordinarias al año</strong>, una en Navidad y otra en el mes que fije el convenio (normalmente junio o julio). El convenio decide cuánto vale cada una y en qué periodo se genera.</p>
+<p>Si no has trabajado todo ese periodo, cobras la parte proporcional a los días trabajados:</p>
+<code class="formula">paga que te corresponde = paga completa × días trabajados / días del periodo</code>
+<p>Lo habitual es que la paga de Navidad se genere de enero a diciembre y la de verano, de julio a junio (en ambos casos, un año). Algunos convenios usan periodos de seis meses. Si trabajas a tiempo parcial, la paga se reduce en la misma proporción que tu jornada.</p>
+<p>La paga extra es bruta: también lleva retención de IRPF y cotizaciones. Si cobras las pagas prorrateadas, ya las recibes cada mes en la nómina y no hay paga aparte.</p>
+""",
+        "faq": [
+            ("Entré en la empresa el 1 de septiembre, ¿cuánto cobro de paga de Navidad?", "Si se genera de enero a diciembre, del 1 de septiembre al 31 de diciembre son 122 días: cobras 122/365, es decir, un 33,4 % de la paga completa."),
+            ("¿La baja médica descuenta de la paga extra?", "Depende del convenio: muchos mantienen la paga extra entera durante la baja y otros la reducen. Mira lo que dice el tuyo."),
+            ("¿Qué pasa con la paga extra si me voy de la empresa?", "Te pagan la parte generada hasta tu último día en el finiquito."),
+        ],
+        "relacionadas": ["finiquito", "sueldo-pagas", "sueldo-neto-espana"],
+        "revisar": True,
+    },
+    {
+        "slug": "antiguedad-empresa",
+        "titulo": "Calculadora de antigüedad en la empresa",
+        "titulo_seo": "Calcular la antigüedad en la empresa en años, meses y días",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula tu antigüedad en la empresa en años, meses y días, y cuántos trienios o quinquenios llevas cumplidos.",
+        "palabras": ["antiguedad", "antigüedad laboral", "trienios", "quinquenios", "años trabajados", "fecha de alta"],
+        "intro": "Elige la fecha en que empezaste en la empresa y la fecha a la que quieres calcular la antigüedad (por defecto, hoy).",
+        "campos": [
+            {"id": "ini", "etiqueta": "Fecha de alta en la empresa", "tipo": "fecha", "valor": "2018-03-01"},
+            {"id": "fin", "etiqueta": "Calcular la antigüedad a fecha de", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var a = new Date(v.ini + "T00:00:00"), b = new Date(v.fin + "T00:00:00");
+if (isNaN(a) || isNaN(b)) return "Elige las dos fechas.";
+if (b < a) return "La segunda fecha es anterior a la fecha de alta.";
+var y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+if (m < 0) { y--; m += 12; }
+var dias = Math.round((b - a) / 86400000) + 1;
+var anios = y + m / 12 + d / 365;
+var ma = new Date(a.getFullYear() + y + 1, a.getMonth(), a.getDate());
+var hasta = Math.round((ma - b) / 86400000);
+return [["Antigüedad", y + " años, " + m + " meses y " + d + " días", "texto"], ["En años (con decimales)", anios, "anios"], ["Días naturales en la empresa", dias, "int"], ["Trienios cumplidos", Math.floor(y / 3), "int"], ["Quinquenios cumplidos", Math.floor(y / 5), "int"], ["Días para el próximo aniversario", hasta, "dias"]];
+""",
+        "explicacion": """
+<h2>Cómo se cuenta la antigüedad</h2>
+<p>La antigüedad es el tiempo que llevas trabajando en la empresa desde tu fecha de alta. Se cuentan los años completos y, después, los meses y días que sobran, igual que la edad. Los <strong>días naturales</strong> incluyen el primer día de trabajo y el último.</p>
+<p>Los <strong>trienios</strong> (cada 3 años) y los <strong>quinquenios</strong> (cada 5) son los periodos que usan muchos convenios para pagar el complemento de antigüedad. Cuánto se cobra por cada uno lo fija tu convenio.</p>
+<p>Si has tenido varios contratos seguidos en la misma empresa, para la indemnización por despido suele contar la antigüedad desde el primero, siempre que no haya interrupciones largas. En caso de duda, consulta tu vida laboral o a un asesor laboral.</p>
+""",
+        "faq": [
+            ("¿Dónde veo mi fecha de alta?", "En tu contrato, en la nómina (suele aparecer como «antigüedad» o «fecha de alta») y en el informe de vida laboral de la Seguridad Social."),
+            ("¿Cuántos trienios tengo si llevo 8 años?", "Dos trienios cumplidos (6 años). El tercero lo cumples a los 9 años."),
+            ("¿Cuenta la antigüedad para el despido?", "Sí. La indemnización se calcula con los años trabajados. Puedes usar nuestra calculadora de indemnización por despido."),
+        ],
+        "relacionadas": ["indemnizacion-despido", "finiquito", "edad"],
+        "revisar": True,
+    },
 ]

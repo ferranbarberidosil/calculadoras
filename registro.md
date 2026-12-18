@@ -8,3 +8,4 @@
 | 2026-12-10 | 5 (para revisar: hipoteca fija o variable, alquilar o comprar, plan de pensiones, coche eléctrico y placas solares) | 63 |
 | 2026-12-10 | 5 (para revisar: potencia de luz, calorías, agua, sueño y días laborables) | 68 |
 | 2026-12-18 | 5 (para revisar: sumar días a una fecha, calculadora de horas, día de la semana, edad del perro y media/mediana/moda) | 73 |
+| 2026-12-18 | 5 (para revisar: baja por enfermedad, paga extra, antigüedad, coste del coche al año y gasto en tabaco) | 78 |

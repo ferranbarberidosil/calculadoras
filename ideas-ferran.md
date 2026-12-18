@@ -5,11 +5,11 @@ Estas calculadoras las ha pedido Ferran: la fábrica las hace **antes** que las 
 ## Pendientes
 
 - [ ] renta-irpf — declaración de la renta: si sale a pagar o a devolver, con los tramos vigentes (trabajo-y-sueldo)
-- [ ] baja-por-enfermedad — cuánto cobro de baja por enfermedad común según días y base de cotización (trabajo-y-sueldo)
-- [ ] paga-extra — cuánto cobro de paga extra en junio o diciembre según el tiempo trabajado (trabajo-y-sueldo)
-- [ ] antiguedad-empresa — antigüedad en la empresa en años, meses y días (trabajo-y-sueldo)
-- [ ] coste-coche-al-ano — coste real de tener un coche al año: seguro, combustible, ITV, mantenimiento, aparcamiento (dia-a-dia)
-- [ ] cuanto-cuesta-fumar — cuánto dinero gasto fumando al mes, al año y en 10 años (dia-a-dia)
+- [x] baja-por-enfermedad — cuánto cobro de baja por enfermedad común según días y base de cotización (trabajo-y-sueldo)
+- [x] paga-extra — cuánto cobro de paga extra en junio o diciembre según el tiempo trabajado (trabajo-y-sueldo)
+- [x] antiguedad-empresa — antigüedad en la empresa en años, meses y días (trabajo-y-sueldo)
+- [x] coste-coche-al-ano — coste real de tener un coche al año: seguro, combustible, ITV, mantenimiento, aparcamiento (dia-a-dia)
+- [x] cuanto-cuesta-fumar — cuánto dinero gasto fumando al mes, al año y en 10 años (dia-a-dia)
 - [ ] repartir-gastos-viaje — repartir gastos de un viaje entre amigos: quién debe cuánto a quién (dia-a-dia)
 - [ ] litros-pintura — cuántos litros de pintura necesito para una habitación (dia-a-dia)
 - [ ] baldosas-suelo — cuántas baldosas o metros de suelo laminado necesito, con margen de cortes (dia-a-dia)

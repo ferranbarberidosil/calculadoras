@@ -754,4 +754,87 @@ return [["Edad en años humanos", h, "num"], ["Etapa de vida", etapa, "texto"], 
         "relacionadas": ["edad", "dias-entre-fechas"],
         "revisar": True,
     },
+    {
+        "slug": "coste-coche-al-ano",
+        "titulo": "Calculadora del coste de tener un coche al año",
+        "titulo_seo": "Cuánto cuesta mantener un coche al año: calculadora de gastos",
+        "categoria": "dia-a-dia",
+        "descripcion": "Suma lo que te cuesta de verdad tu coche: combustible, seguro, impuesto, ITV, mantenimiento, aparcamiento y pérdida de valor.",
+        "palabras": ["coste coche", "mantener un coche", "gastos coche", "cuanto cuesta un coche al año", "coste por kilometro"],
+        "intro": "Rellena los gastos de tu coche. Pon 0 en los que no tengas. Las cifras que vienen por defecto son solo un ejemplo.",
+        "campos": [
+            {"id": "km", "etiqueta": "Kilómetros que haces al año", "valor": 12000, "unidad": "km", "min": 0, "paso": 500},
+            {"id": "cons", "etiqueta": "Consumo medio", "valor": 6, "unidad": "l/100 km", "min": 0, "paso": "any", "ayuda": "Si es eléctrico, pon los kWh/100 km y el precio del kWh abajo."},
+            {"id": "precio", "etiqueta": "Precio del combustible", "valor": 1.5, "unidad": "€/litro", "min": 0, "paso": "any"},
+            {"id": "seguro", "etiqueta": "Seguro al año", "valor": 450, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "ivtm", "etiqueta": "Impuesto de circulación al año", "valor": 90, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "mant", "etiqueta": "Mantenimiento, revisiones y neumáticos al año", "valor": 500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "itv", "etiqueta": "ITV (prorrateada al año)", "valor": 40, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "park", "etiqueta": "Aparcamiento y peajes al mes", "valor": 40, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "compra", "etiqueta": "Precio que pagaste por el coche", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "anios", "etiqueta": "Años que piensas tenerlo", "valor": 10, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "resid", "etiqueta": "Lo que valdrá al venderlo", "valor": 4000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "fin", "etiqueta": "Intereses del préstamo al año", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+if (!(v.anios >= 1)) return "Pon cuántos años vas a tener el coche.";
+var comb = v.km * v.cons / 100 * v.precio;
+var fijos = v.seguro + v.ivtm + v.mant + v.itv + v.park * 12 + v.fin;
+var amort = Math.max(0, v.compra - v.resid) / v.anios;
+var total = comb + fijos + amort;
+return [["Coste total al año", total, "eur"], ["Al mes", total / 12, "eur"], ["Por kilómetro", v.km > 0 ? total / v.km : 0, "eur"], ["Combustible al año", comb, "eur"], ["Gastos fijos al año (seguro, impuesto, ITV, mantenimiento, aparcamiento e intereses)", fijos, "eur"], ["Pérdida de valor al año", amort, "eur"]];
+""",
+        "explicacion": """
+<h2>Qué gastos se suman</h2>
+<p>Un coche cuesta mucho más que la gasolina. La calculadora suma tres tipos de gasto:</p>
+<ul>
+<li><strong>Combustible:</strong> kilómetros al año × consumo / 100 × precio del litro.</li>
+<li><strong>Gastos fijos:</strong> seguro, impuesto de circulación (lo fija tu ayuntamiento), ITV, mantenimiento, neumáticos, aparcamiento, peajes e intereses si lo pagas a plazos.</li>
+<li><strong>Pérdida de valor (amortización):</strong> lo que pagaste menos lo que valdrá cuando lo vendas, repartido entre los años que lo tengas. Es el gasto que más se olvida y uno de los más grandes.</li>
+</ul>
+<code class="formula">coste anual = combustible + gastos fijos + (precio − valor de venta) / años</code>
+<p>El <strong>coste por kilómetro</strong> te sirve para comparar con otras opciones, como el transporte público, el renting o el coche compartido.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta de media tener un coche?", "Depende mucho del coche y del uso. Con los datos de ejemplo (12.000 km al año y un coche de 20.000 €), sale por unos 4.240 € al año, unos 353 € al mes, y casi 1.600 € de eso es lo que pierde de valor."),
+            ("¿Cada cuánto se pasa la ITV?", "En turismos particulares, la primera a los 4 años, después cada 2 años hasta los 10 y, a partir de ahí, cada año. Divide su precio entre los años para prorratearla."),
+            ("¿Y si mi coche es eléctrico?", "Pon el consumo en kWh/100 km y el precio del kWh en lugar del litro. El resto de gastos se calcula igual."),
+        ],
+        "relacionadas": ["consumo-combustible", "coste-coche-electrico-vs-gasolina", "coste-viaje-coche"],
+        "revisar": True,
+    },
+    {
+        "slug": "cuanto-cuesta-fumar",
+        "titulo": "Calculadora de cuánto gastas en tabaco",
+        "titulo_seo": "Cuánto dinero gasto fumando: calculadora del gasto en tabaco",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto dinero gastas fumando al mes, al año y en 10 años, y cuánto ahorrarías si lo dejas.",
+        "palabras": ["tabaco", "fumar", "dejar de fumar", "gasto tabaco", "cajetillas", "cigarrillos", "ahorro"],
+        "intro": "Pon cuántos cigarrillos fumas al día y lo que te cuesta el paquete. Mira cuánto dinero se va en humo.",
+        "campos": [
+            {"id": "cig", "etiqueta": "Cigarrillos al día", "valor": 10, "min": 0, "paso": 1},
+            {"id": "precio", "etiqueta": "Precio del paquete", "valor": 5.5, "unidad": "€", "min": 0, "paso": "any", "ayuda": "Pon el precio de tu marca."},
+            {"id": "porpaq", "etiqueta": "Cigarrillos por paquete", "valor": 20, "min": 1, "paso": 1},
+            {"id": "anios", "etiqueta": "Años que llevas fumando", "valor": 10, "unidad": "años", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.porpaq >= 1)) return "Pon cuántos cigarrillos trae el paquete.";
+var dia = v.cig / v.porpaq * v.precio;
+var anio = dia * 365;
+var fmt = function (x) { return Math.round(x).toLocaleString("es-ES"); };
+return [["Gasto al mes", anio / 12, "eur"], ["Gasto al año", anio, "eur"], ["En los próximos 10 años", anio * 10, "eur0"], ["Lo que llevas gastado hasta hoy (aprox.)", anio * v.anios, "eur0"], ["Paquetes al año", fmt(v.cig * 365 / v.porpaq) + " paquetes", "texto"], ["Cigarrillos al año", v.cig * 365, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">gasto diario = cigarrillos al día / cigarrillos por paquete × precio del paquete</code>
+<p>A partir del gasto diario sacamos el del mes, el del año (365 días) y el de los próximos 10 años, sin contar posibles subidas del precio del tabaco, que suelen hacer que el gasto real sea mayor. Lo que llevas gastado es una estimación con el precio actual.</p>
+<p>Dejar de fumar es una de las mejores decisiones para tu salud, y también para tu bolsillo. Si quieres dejarlo, tu centro de salud puede ayudarte: en España, algunos tratamientos para dejar de fumar están financiados con receta.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasto al año si fumo un paquete al día?", "Con un paquete de 5,50 €, unos 2.008 € al año (167 € al mes)."),
+            ("¿Y si fumo tabaco de liar?", "Calcula cuántos cigarrillos te salen de una bolsa y pon el precio de la bolsa (más el papel y los filtros) como «precio del paquete»."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "interes-compuesto", "dividir-cuenta"],
+        "revisar": True,
+    },
 ]

@@ -67,3 +67,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] dia-de-la-semana — borrador para revisar desde 2026-12-18
 - [x] edad-perro — borrador para revisar desde 2026-12-18
 - [x] media-mediana-moda — borrador para revisar desde 2026-12-18
+- [x] baja-por-enfermedad — borrador para revisar desde 2026-12-18
+- [x] paga-extra — borrador para revisar desde 2026-12-18
+- [x] antiguedad-empresa — borrador para revisar desde 2026-12-18
+- [x] coste-coche-al-ano — borrador para revisar desde 2026-12-18
+- [x] cuanto-cuesta-fumar — borrador para revisar desde 2026-12-18
