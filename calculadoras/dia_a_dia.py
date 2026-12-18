@@ -831,4 +831,250 @@ return [["Gasto al mes", anio / 12, "eur"], ["Gasto al año", anio, "eur"], ["En
         ],
         "relacionadas": ["ahorro-objetivo", "interes-compuesto", "dividir-cuenta"],
     },
+    {
+        "slug": "repartir-gastos-viaje",
+        "titulo": "Calculadora para repartir gastos de un viaje entre amigos",
+        "titulo_seo": "Repartir gastos de un viaje: quién debe cuánto a quién",
+        "categoria": "dia-a-dia",
+        "descripcion": "Apunta lo que ha pagado cada uno en el viaje y te decimos quién debe dinero a quién, con el mínimo de pagos posible.",
+        "palabras": ["repartir gastos", "gastos viaje", "quien debe a quien", "cuentas amigos", "dividir gastos", "bote"],
+        "intro": "Escribe el nombre de cada persona y lo que ha pagado en total, separados por punto y coma. Quien no haya pagado nada, con un 0.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Quién ha pagado cuánto", "tipo": "texto", "valor": "Ana 120; Luis 45; Marta 0; Pedro 75", "ejemplo": "Por ejemplo: Ana 120; Luis 45,50; Marta 0"},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").split(/[;\n]+/), gente = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].trim();
+  if (t === "") continue;
+  var m = t.match(/^(.*?)[\s:=]+(-?[\d.]*\d(?:,\d+)?)\s*€?$/);
+  if (!m || m[1].trim() === "") return "No entiendo «" + t + "». Escribe el nombre y la cantidad, por ejemplo: Ana 120";
+  var num = parseFloat(m[2].indexOf(",") >= 0 ? m[2].replace(/\./g, "").replace(",", ".") : m[2]);
+  if (!(num >= 0)) return "La cantidad de «" + t + "» no es válida.";
+  gente.push({ n: m[1].trim(), p: num });
+}
+if (gente.length < 2) return "Escribe al menos dos personas, separadas por punto y coma.";
+var total = 0;
+gente.forEach(function (g) { total += g.p; });
+var parte = total / gente.length;
+var deben = [], cobran = [];
+gente.forEach(function (g) {
+  var s = Math.round((g.p - parte) * 100);
+  if (s < 0) deben.push({ n: g.n, s: -s }); else if (s > 0) cobran.push({ n: g.n, s: s });
+});
+deben.sort(function (a, b) { return b.s - a.s; });
+cobran.sort(function (a, b) { return b.s - a.s; });
+var res = [["Gasto total del viaje", total, "eur"], ["Le toca pagar a cada uno", parte, "eur"]];
+var i2 = 0, j = 0, pagos = 0;
+while (i2 < deben.length && j < cobran.length) {
+  var x = Math.min(deben[i2].s, cobran[j].s);
+  if (x > 0) { res.push([deben[i2].n + " paga a " + cobran[j].n, x / 100, "eur"]); pagos++; }
+  deben[i2].s -= x; cobran[j].s -= x;
+  if (deben[i2].s === 0) i2++;
+  if (cobran[j].s === 0) j++;
+}
+if (pagos === 0) res.push(["Pagos pendientes", "Ninguno: estáis en paz", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se reparten los gastos</h2>
+<p>Primero se suma todo lo que ha pagado el grupo y se divide entre el número de personas: eso es lo que le toca poner a cada uno.</p>
+<code class="formula">saldo de cada persona = lo que ha pagado − (gasto total / personas)</code>
+<p>Quien tiene saldo positivo ha puesto de más y tiene que cobrar; quien lo tiene negativo, debe dinero. Después se emparejan: el que más debe paga al que más tiene que cobrar, y así sucesivamente. De esta forma salen muy pocos pagos (como mucho, uno menos que el número de personas) y nadie tiene que hacer transferencias de ida y vuelta.</p>
+<p>Los importes se redondean al céntimo. Si alguna vez sobra o falta un céntimo por el redondeo, no merece la pena discutirlo.</p>
+""",
+        "faq": [
+            ("¿Y si alguien no ha pagado nada?", "Escríbelo con un 0, por ejemplo «Marta 0». Si no lo pones, no se le cuenta en el reparto y los demás pagarán de más."),
+            ("¿Puedo poner varios pagos de la misma persona?", "Suma antes lo que ha pagado cada uno (gasolina, cenas, alojamiento…) y escribe solo el total por persona."),
+            ("¿Qué pasa si alguien no participó en un gasto?", "Esta calculadora reparte todo a partes iguales. Si un gasto es solo de algunos, repártelo aparte entre ellos y suma el resultado al final."),
+        ],
+        "relacionadas": ["dividir-cuenta", "coste-viaje-coche"],
+    },
+    {
+        "slug": "litros-pintura",
+        "titulo": "Calculadora de pintura: cuántos litros necesito",
+        "titulo_seo": "Cuántos litros de pintura necesito para una habitación",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los litros de pintura que necesitas para pintar una habitación según sus medidas, puertas, ventanas y número de manos.",
+        "palabras": ["pintura", "litros de pintura", "pintar habitacion", "metros cuadrados pared", "rendimiento pintura", "botes de pintura"],
+        "intro": "Mide el largo, el ancho y el alto de la habitación. Descontamos puertas y ventanas y te decimos cuánta pintura comprar.",
+        "campos": [
+            {"id": "largo", "etiqueta": "Largo de la habitación", "valor": 4, "unidad": "m", "min": 0, "paso": "any"},
+            {"id": "ancho", "etiqueta": "Ancho de la habitación", "valor": 3, "unidad": "m", "min": 0, "paso": "any"},
+            {"id": "alto", "etiqueta": "Altura de las paredes", "valor": 2.5, "unidad": "m", "min": 0, "paso": "any"},
+            {"id": "puertas", "etiqueta": "Número de puertas", "valor": 1, "min": 0, "paso": 1, "ayuda": "Se descuentan 1,6 m² por puerta (0,8 × 2 m)."},
+            {"id": "ventanas", "etiqueta": "Número de ventanas", "valor": 1, "min": 0, "paso": 1, "ayuda": "Se descuentan 1,5 m² por ventana."},
+            {"id": "techo", "etiqueta": "¿Pintas también el techo?", "tipo": "opciones", "valor": 0, "opciones": [(0, "No, solo las paredes"), (1, "Sí, paredes y techo")]},
+            {"id": "manos", "etiqueta": "Número de manos", "valor": 2, "min": 1, "paso": 1},
+            {"id": "rend", "etiqueta": "Rendimiento de la pintura", "valor": 10, "unidad": "m²/litro", "min": 1, "paso": "any", "ayuda": "Viene en el bote. Las pinturas plásticas suelen cubrir de 8 a 12 m² por litro y mano."},
+        ],
+        "calculo": r"""
+if (!(v.rend > 0)) return "Pon el rendimiento de la pintura (m² por litro).";
+var paredes = 2 * (v.largo + v.ancho) * v.alto - v.puertas * 1.6 - v.ventanas * 1.5;
+if (paredes < 0) paredes = 0;
+var techo = v.techo == 1 ? v.largo * v.ancho : 0;
+var sup = paredes + techo;
+var litros = sup * v.manos / v.rend;
+var conMargen = litros * 1.1;
+return [["Pintura necesaria", litros.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " litros", "texto"], ["Recomendado comprar (con un 10 % de margen)", Math.ceil(conMargen) + " litros", "texto"], ["Superficie de paredes a pintar", paredes.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"], ["Superficie del techo", techo.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"], ["Superficie total por mano", sup.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La superficie de las paredes es el perímetro de la habitación por su altura. A eso se le restan las puertas y las ventanas, y se le suma el techo si también lo vas a pintar:</p>
+<code class="formula">paredes = 2 × (largo + ancho) × alto − puertas × 1,6 − ventanas × 1,5</code>
+<code class="formula">litros = superficie × manos / rendimiento (m² por litro)</code>
+<p>Recomendamos comprar un <strong>10 % más</strong> para retoques, pérdidas en el rodillo y paredes porosas. Si la pared es nueva, de yeso sin imprimar, o vas a cambiar de un color oscuro a uno claro, puede que necesites una mano más.</p>
+""",
+        "faq": [
+            ("¿Cuánta pintura hace falta para una habitación de 12 m²?", "Una habitación de 4 × 3 m con paredes de 2,5 m, una puerta y una ventana tiene unos 31,9 m² de pared. Con dos manos y una pintura de 10 m²/l, necesitas unos 6,4 litros: compra 8 litros (por ejemplo, un bote de 4 l y dos de 2 l) o un bote de 15 l si vas a pintar más."),
+            ("¿Cuántas manos de pintura hay que dar?", "Normalmente dos. Una sola mano solo suele bastar si repintas del mismo color con una pintura de buena calidad."),
+            ("¿Dónde veo el rendimiento de la pintura?", "En la etiqueta del bote, en m²/l o en m² por envase. Ten en cuenta que es por mano."),
+        ],
+        "relacionadas": ["baldosas-suelo", "area-figuras", "regla-de-tres"],
+    },
+    {
+        "slug": "baldosas-suelo",
+        "titulo": "Calculadora de baldosas y suelo laminado",
+        "titulo_seo": "Cuántas baldosas o metros de suelo laminado necesito",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas baldosas, azulejos o cajas de suelo laminado necesitas para una habitación, con margen para los cortes.",
+        "palabras": ["baldosas", "azulejos", "suelo laminado", "tarima", "metros cuadrados", "cajas", "porcelanico", "cuantas baldosas necesito"],
+        "intro": "Pon las medidas de la habitación y el tamaño de la baldosa o los m² que trae cada caja de laminado.",
+        "campos": [
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "b", "opciones": [("b", "Baldosas o azulejos"), ("l", "Suelo laminado, vinílico o tarima")]},
+            {"id": "largo", "etiqueta": "Largo de la habitación", "valor": 4, "unidad": "m", "min": 0, "paso": "any"},
+            {"id": "ancho", "etiqueta": "Ancho de la habitación", "valor": 3.5, "unidad": "m", "min": 0, "paso": "any"},
+            {"id": "pl", "etiqueta": "Largo de la baldosa", "valor": 60, "unidad": "cm", "min": 0, "paso": "any", "segun": {"mat": {"b": "Largo de la baldosa", "l": None}}},
+            {"id": "pa", "etiqueta": "Ancho de la baldosa", "valor": 60, "unidad": "cm", "min": 0, "paso": "any", "segun": {"mat": {"b": "Ancho de la baldosa", "l": None}}},
+            {"id": "caja", "etiqueta": "Baldosas por caja", "valor": 4, "min": 0, "paso": 1, "ayuda": "Si no lo sabes, pon 0.", "segun": {"mat": {"b": "Baldosas por caja", "l": "m² que trae cada caja"}}},
+            {"id": "margen", "etiqueta": "Margen para cortes y roturas", "valor": 10, "unidad": "%", "min": 0, "paso": 1, "ayuda": "10 % en colocación recta; 15 % en diagonal o espiga."},
+        ],
+        "calculo": r"""
+var area = v.largo * v.ancho;
+if (!(area > 0)) return "Pon el largo y el ancho de la habitación.";
+var total = area * (1 + v.margen / 100);
+var f2 = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²"; };
+var res = [];
+if (v.mat === "b") {
+  var pieza = v.pl * v.pa / 10000;
+  if (!(pieza > 0)) return "Pon el tamaño de la baldosa en centímetros.";
+  var n = Math.ceil(total / pieza - 1e-9);
+  res.push(["Baldosas necesarias", n, "int"]);
+  if (v.caja > 0) res.push(["Cajas", Math.ceil(n / v.caja - 1e-9), "int"]);
+  res.push(["Superficie de cada baldosa", f2(pieza), "texto"]);
+} else {
+  if (!(v.caja > 0)) return "Pon los m² que trae cada caja (viene en la etiqueta).";
+  var c = Math.ceil(total / v.caja - 1e-9);
+  res.push(["Cajas necesarias", c, "int"]);
+  res.push(["m² que compras", f2(c * v.caja), "texto"]);
+}
+res.push(["Superficie de la habitación", f2(area), "texto"]);
+res.push(["Superficie con margen", f2(total), "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica el largo por el ancho de la habitación y se añade un margen para los cortes junto a las paredes y las piezas que se rompen:</p>
+<code class="formula">superficie a comprar = largo × ancho × (1 + margen / 100)</code>
+<p>Con <strong>baldosas</strong>, esa superficie se divide entre la de una baldosa (largo × ancho en cm / 10.000) y se redondea hacia arriba. Con <strong>suelo laminado</strong> o vinílico, se divide entre los m² de cada caja.</p>
+<p>Lo habitual es un 10 % de margen si colocas en recto y un 15 % si colocas en diagonal o en espiga, o si la habitación tiene muchas esquinas. Guarda las piezas que sobren: si un día se rompe una, será difícil encontrar el mismo lote.</p>
+<p>Si la habitación no es rectangular, divídela en rectángulos, calcula cada uno y suma los resultados.</p>
+""",
+        "faq": [
+            ("¿Cuántas baldosas de 60 × 60 entran en un metro cuadrado?", "Una baldosa de 60 × 60 cm mide 0,36 m², así que entran 2,78 baldosas por m² (sin contar el margen)."),
+            ("¿Cuánto margen dejo para los cortes?", "Un 10 % en colocación recta y un 15 % en diagonal, en espiga o en habitaciones con muchos recovecos."),
+            ("¿Se descuentan las juntas?", "No hace falta: con juntas finas la diferencia es muy pequeña y queda cubierta por el margen."),
+        ],
+        "relacionadas": ["litros-pintura", "area-figuras", "precio-por-kilo"],
+    },
+    {
+        "slug": "gasto-calefaccion",
+        "titulo": "Calculadora del gasto de calefacción: gas, eléctrica o bomba de calor",
+        "titulo_seo": "Gasto de calefacción: gas, radiadores eléctricos o bomba de calor",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara cuánto cuesta al mes calentar tu casa con caldera de gas, radiadores eléctricos o bomba de calor (aerotermia o aire acondicionado).",
+        "palabras": ["calefaccion", "gasto calefaccion", "bomba de calor", "aerotermia", "caldera de gas", "radiador electrico", "gas natural"],
+        "intro": "Pon los metros de tu casa, cuánto tiempo funciona la calefacción y lo que pagas por el gas y la luz. Las cifras por defecto son solo un ejemplo: usa las de tu factura.",
+        "campos": [
+            {"id": "m2", "etiqueta": "Superficie que calientas", "valor": 80, "unidad": "m²", "min": 0, "paso": 1},
+            {"id": "wm2", "etiqueta": "Aislamiento de la vivienda", "tipo": "opciones", "valor": 80, "opciones": [(60, "Bueno (casa moderna o reformada)"), (80, "Normal"), (110, "Malo (casa antigua, ventanas sin doble cristal)")]},
+            {"id": "horas", "etiqueta": "Horas al día que funciona", "valor": 5, "unidad": "h", "min": 0, "max": 24, "paso": "any", "ayuda": "Solo el tiempo que está calentando de verdad: con termostato, suele ser la mitad del tiempo que la tienes encendida."},
+            {"id": "dias", "etiqueta": "Días al mes", "valor": 30, "min": 0, "max": 31, "paso": 1},
+            {"id": "pgas", "etiqueta": "Precio del gas", "valor": 0.07, "unidad": "€/kWh", "min": 0, "paso": "any", "ayuda": "Término de energía de tu factura de gas, con impuestos."},
+            {"id": "pluz", "etiqueta": "Precio de la luz", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": "any", "ayuda": "Precio medio del kWh en tu factura de luz, con impuestos."},
+            {"id": "rcal", "etiqueta": "Rendimiento de la caldera de gas", "valor": 90, "unidad": "%", "min": 1, "paso": 1, "ayuda": "Caldera de condensación: 95-105 %; caldera estándar: 80-90 %."},
+            {"id": "scop", "etiqueta": "Eficiencia de la bomba de calor (SCOP)", "valor": 3.5, "min": 1, "paso": "any", "ayuda": "Viene en la etiqueta energética. Lo normal es entre 3 y 4,5."},
+        ],
+        "calculo": r"""
+var calor = v.m2 * v.wm2 / 1000 * v.horas * v.dias;
+if (!(calor >= 0)) return "Revisa los datos.";
+var gas = calor / (v.rcal / 100) * v.pgas;
+var elec = calor * v.pluz;
+var bomba = calor / v.scop * v.pluz;
+var op = [["bomba de calor", bomba], ["caldera de gas", gas], ["radiadores eléctricos", elec]].sort(function (a, b) { return a[1] - b[1]; });
+return [["Opción más barata", op[0][0].charAt(0).toUpperCase() + op[0][0].slice(1), "texto"], ["Caldera de gas al mes", gas, "eur"], ["Radiadores eléctricos al mes", elec, "eur"], ["Bomba de calor al mes", bomba, "eur"], ["Calor que necesita la casa al mes", Math.round(calor).toLocaleString("es-ES") + " kWh", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero estimamos el calor que necesita tu casa: la potencia de calefacción por metro cuadrado (unos 60 W/m² si está bien aislada, 80 W/m² si es normal y 110 W/m² si está mal aislada) por los metros, las horas y los días:</p>
+<code class="formula">calor (kWh) = m² × W/m² / 1000 × horas al día × días</code>
+<p>Después vemos cuánta energía hace falta comprar para producir ese calor con cada sistema:</p>
+<ul>
+<li><strong>Caldera de gas:</strong> calor / rendimiento × precio del gas. Una caldera al 90 % convierte en calor 90 de cada 100 kWh de gas.</li>
+<li><strong>Radiadores eléctricos</strong> (y acumuladores, emisores térmicos o estufas): cada kWh de luz da 1 kWh de calor.</li>
+<li><strong>Bomba de calor</strong> (aerotermia o aire acondicionado con bomba de calor): saca calor del aire exterior y da de 3 a 4,5 kWh de calor por cada kWh de luz (eso es el SCOP).</li>
+</ul>
+<p>Es una estimación: el clima de tu zona, la temperatura del termostato y la orientación de la casa cambian mucho el gasto. Para afinar, ajusta las horas hasta que el resultado se parezca a una factura tuya de invierno.</p>
+""",
+        "faq": [
+            ("¿Qué calefacción es más barata?", "Casi siempre la bomba de calor, porque da 3 o 4 veces más calor del que consume en electricidad. Después suele ir el gas natural, y los radiadores eléctricos son lo más caro de usar."),
+            ("¿Cuánto gasta la calefacción de un piso de 80 m²?", "Con los datos de ejemplo (aislamiento normal, 5 horas de funcionamiento al día y 30 días), unos 75 € al mes con gas, 144 € con radiadores eléctricos y 41 € con bomba de calor."),
+            ("¿A qué temperatura pongo el termostato?", "Entre 19 y 21 °C de día es suficiente para la mayoría. Cada grado de más puede subir el gasto alrededor de un 7 %."),
+        ],
+        "relacionadas": ["consumo-electrico", "potencia-contratada-luz", "gasto-aire-acondicionado"],
+    },
+    {
+        "slug": "gasto-aire-acondicionado",
+        "titulo": "Calculadora del gasto del aire acondicionado",
+        "titulo_seo": "Cuánto gasta el aire acondicionado al mes: calculadora",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto gasta tu aire acondicionado en luz al día y al mes según su potencia, su eficiencia (SEER) y las horas de uso.",
+        "palabras": ["aire acondicionado", "gasto aire acondicionado", "consumo aire acondicionado", "frigorias", "seer", "split", "cuanto gasta"],
+        "intro": "Pon la potencia de frío de tu aparato (en kW o en frigorías) y su SEER, que vienen en la etiqueta energética. Si ya sabes lo que consume en vatios, elige la otra opción.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué dato tienes", "tipo": "opciones", "valor": "kw", "opciones": [("kw", "Potencia de frío en kW y SEER"), ("fr", "Potencia en frigorías y SEER"), ("w", "Consumo eléctrico en vatios")]},
+            {"id": "pot", "etiqueta": "Potencia de frío", "valor": 3.5, "min": 0, "paso": "any", "segun": {"modo": {"kw": "Potencia de frío (kW)", "fr": "Potencia de frío (frigorías/hora)", "w": "Consumo eléctrico mientras enfría (W)"}}},
+            {"id": "seer", "etiqueta": "Eficiencia (SEER)", "valor": 6, "min": 1, "paso": "any", "ayuda": "En la etiqueta energética. Un equipo A++ tiene un SEER de 6,1 o más.", "segun": {"modo": {"kw": "Eficiencia (SEER)", "fr": "Eficiencia (SEER)", "w": None}}},
+            {"id": "horas", "etiqueta": "Horas al día", "valor": 8, "unidad": "h", "min": 0, "max": 24, "paso": "any"},
+            {"id": "dias", "etiqueta": "Días al mes", "valor": 30, "min": 0, "max": 31, "paso": 1},
+            {"id": "pluz", "etiqueta": "Precio de la luz", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": "any", "ayuda": "Precio medio del kWh en tu factura, con impuestos."},
+        ],
+        "calculo": r"""
+var kwElec;
+if (v.modo === "w") kwElec = v.pot / 1000;
+else {
+  if (!(v.seer > 0)) return "Pon el SEER del aparato.";
+  var kwFrio = v.modo === "fr" ? v.pot / 860 : v.pot;
+  kwElec = kwFrio / v.seer;
+}
+if (!(kwElec >= 0)) return "Pon la potencia del aparato.";
+var kwhDia = kwElec * v.horas;
+var kwhMes = kwhDia * v.dias;
+return [["Gasto al mes", kwhMes * v.pluz, "eur"], ["Gasto al día", kwhDia * v.pluz, "eur"], ["Por hora de uso", kwElec * v.pluz, "eur"], ["Consumo al mes", kwhMes.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " kWh", "texto"], ["Potencia eléctrica media", Math.round(kwElec * 1000).toLocaleString("es-ES") + " W", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un aire acondicionado no consume su potencia de frío: gracias a la bomba de calor, por cada kWh de electricidad saca varios kWh de calor de la casa. Esa relación es el <strong>SEER</strong> (eficiencia estacional):</p>
+<code class="formula">consumo (kW) = potencia de frío (kW) / SEER</code>
+<code class="formula">gasto = consumo × horas × días × precio del kWh</code>
+<p>Si tu aparato viene en frigorías, se pasan a kW dividiendo entre 860 (1 kW ≈ 860 frigorías/hora). Por ejemplo, un split de 3.000 frigorías tiene unos 3,5 kW de frío.</p>
+<p>El SEER es una media de toda la temporada: en los días más calurosos el aparato gasta algo más, y cuando la casa ya está fresca, menos. Para ahorrar, pon el termostato a 25-26 °C, cierra persianas en las horas de sol y limpia los filtros.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un aire acondicionado de 3.000 frigorías?", "Con un SEER de 6, unos 0,58 kW mientras funciona. Ocho horas al día durante un mes son unos 140 kWh: unos 21 € con la luz a 0,15 €/kWh."),
+            ("¿Qué gasta más, el aire acondicionado o un ventilador?", "El aire acondicionado, con diferencia: un ventilador consume de 30 a 70 W, unas diez veces menos. Pero el ventilador no baja la temperatura, solo mueve el aire."),
+            ("¿Es mejor dejarlo encendido todo el día?", "Con equipos inverter, mantener una temperatura razonable gasta menos que apagarlo y encenderlo a tope cuando la casa está muy caliente. Si vas a estar fuera muchas horas, apágalo."),
+        ],
+        "relacionadas": ["consumo-electrico", "gasto-calefaccion", "potencia-contratada-luz"],
+    },
 ]

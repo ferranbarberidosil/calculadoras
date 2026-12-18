@@ -4,17 +4,17 @@ Estas calculadoras las ha pedido Ferran: la fábrica las hace **antes** que las 
 
 ## Pendientes
 
-- [ ] renta-irpf — declaración de la renta: si sale a pagar o a devolver, con los tramos vigentes (trabajo-y-sueldo)
+- [ ] renta-irpf — (saltada por ahora: necesita las escalas autonómicas de las 15 comunidades y deducciones; mejor con revisión de Ferran) declaración de la renta: si sale a pagar o a devolver, con los tramos vigentes (trabajo-y-sueldo)
 - [x] baja-por-enfermedad — cuánto cobro de baja por enfermedad común según días y base de cotización (trabajo-y-sueldo)
 - [x] paga-extra — cuánto cobro de paga extra en junio o diciembre según el tiempo trabajado (trabajo-y-sueldo)
 - [x] antiguedad-empresa — antigüedad en la empresa en años, meses y días (trabajo-y-sueldo)
 - [x] coste-coche-al-ano — coste real de tener un coche al año: seguro, combustible, ITV, mantenimiento, aparcamiento (dia-a-dia)
 - [x] cuanto-cuesta-fumar — cuánto dinero gasto fumando al mes, al año y en 10 años (dia-a-dia)
-- [ ] repartir-gastos-viaje — repartir gastos de un viaje entre amigos: quién debe cuánto a quién (dia-a-dia)
-- [ ] litros-pintura — cuántos litros de pintura necesito para una habitación (dia-a-dia)
-- [ ] baldosas-suelo — cuántas baldosas o metros de suelo laminado necesito, con margen de cortes (dia-a-dia)
-- [ ] gasto-calefaccion — gasto de calefacción: gas, eléctrica o bomba de calor (dia-a-dia)
-- [ ] gasto-aire-acondicionado — cuánto gasta el aire acondicionado al mes (dia-a-dia)
+- [x] repartir-gastos-viaje — repartir gastos de un viaje entre amigos: quién debe cuánto a quién (dia-a-dia)
+- [x] litros-pintura — cuántos litros de pintura necesito para una habitación (dia-a-dia)
+- [x] baldosas-suelo — cuántas baldosas o metros de suelo laminado necesito, con margen de cortes (dia-a-dia)
+- [x] gasto-calefaccion — gasto de calefacción: gas, eléctrica o bomba de calor (dia-a-dia)
+- [x] gasto-aire-acondicionado — cuánto gasta el aire acondicionado al mes (dia-a-dia)
 - [ ] gastos-piso-compartido — reparto de gastos de un piso compartido por habitación (dia-a-dia)
 - [ ] nota-selectividad — nota de acceso y de admisión de la PAU con ponderaciones (matematicas)
 - [ ] nota-media-expediente — nota media del expediente para becas (matematicas)

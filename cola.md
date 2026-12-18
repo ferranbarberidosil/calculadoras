@@ -72,3 +72,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] antiguedad-empresa — borrador para revisar desde 2026-12-18
 - [x] coste-coche-al-ano — borrador para revisar desde 2026-12-18
 - [x] cuanto-cuesta-fumar — borrador para revisar desde 2026-12-18
+- [x] repartir-gastos-viaje — publicada el 2026-12-18
+- [x] litros-pintura — publicada el 2026-12-18
+- [x] baldosas-suelo — publicada el 2026-12-18
+- [x] gasto-calefaccion — publicada el 2026-12-18
+- [x] gasto-aire-acondicionado — publicada el 2026-12-18
