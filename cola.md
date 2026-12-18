@@ -77,3 +77,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] baldosas-suelo — publicada el 2026-12-18
 - [x] gasto-calefaccion — publicada el 2026-12-18
 - [x] gasto-aire-acondicionado — publicada el 2026-12-18
+- [x] gastos-piso-compartido — publicada el 2026-12-18
+- [x] nota-selectividad — publicada el 2026-12-18
+- [x] nota-media-expediente — publicada el 2026-12-18
+- [x] nota-examen-final — publicada el 2026-12-18
+- [x] ovulacion-dias-fertiles — publicada el 2026-12-18

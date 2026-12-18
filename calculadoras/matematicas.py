@@ -302,4 +302,148 @@ return [["Media", media, "num"], ["Mediana", mediana, "num"], ["Moda", moda, "te
         ],
         "relacionadas": ["nota-media", "porcentaje", "regla-de-tres"],
     },
+    {
+        "slug": "nota-selectividad",
+        "titulo": "Calculadora de nota de selectividad (PAU): acceso y admisión",
+        "titulo_seo": "Calculadora nota PAU (selectividad): nota de acceso y de admisión sobre 14",
+        "categoria": "matematicas",
+        "descripcion": "Calcula tu nota de acceso a la universidad (sobre 10) y tu nota de admisión con ponderaciones (sobre 14), según el Real Decreto 534/2024.",
+        "palabras": ["selectividad", "pau", "nota de corte", "nota de admision", "ponderaciones", "evau", "ebau", "nota sobre 14"],
+        "intro": "Pon tu media de bachillerato, las notas de los exámenes de la fase de acceso y, si te has presentado a la fase de admisión, las dos materias que más te ponderan.",
+        "campos": [
+            {"id": "bach", "etiqueta": "Nota media de bachillerato", "valor": 7.5, "min": 0, "max": 10, "paso": "any"},
+            {"id": "e1", "etiqueta": "Lengua Castellana y Literatura II", "valor": 6.5, "min": 0, "max": 10, "paso": "any"},
+            {"id": "e2", "etiqueta": "Historia de España o Historia de la Filosofía", "valor": 7, "min": 0, "max": 10, "paso": "any"},
+            {"id": "e3", "etiqueta": "Lengua extranjera II", "valor": 8, "min": 0, "max": 10, "paso": "any"},
+            {"id": "e4", "etiqueta": "Materia específica de modalidad", "valor": 6, "min": 0, "max": 10, "paso": "any", "ayuda": "Por ejemplo, Matemáticas II, Latín II o Dibujo Artístico II."},
+            {"id": "cooficial", "etiqueta": "¿Tienes examen de lengua cooficial?", "tipo": "opciones", "valor": 0, "opciones": [(0, "No"), (1, "Sí (catalán, gallego, euskera, valenciano…)")]},
+            {"id": "e5", "etiqueta": "Lengua cooficial y Literatura II", "valor": 7, "min": 0, "max": 10, "paso": "any", "segun": {"cooficial": {"0": None, "1": "Lengua cooficial y Literatura II"}}},
+            {"id": "m1", "etiqueta": "Fase de admisión: nota de la 1.ª materia", "valor": 7, "min": 0, "max": 10, "paso": "any", "ayuda": "Pon 0 si no tienes. También vale la materia de modalidad de la fase de acceso si pondera para tu grado."},
+            {"id": "p1", "etiqueta": "Ponderación de la 1.ª materia", "tipo": "opciones", "valor": 0.2, "opciones": [(0.2, "0,2"), (0.1, "0,1"), (0, "No pondera")]},
+            {"id": "m2", "etiqueta": "Fase de admisión: nota de la 2.ª materia", "valor": 6, "min": 0, "max": 10, "paso": "any"},
+            {"id": "p2", "etiqueta": "Ponderación de la 2.ª materia", "tipo": "opciones", "valor": 0.2, "opciones": [(0.2, "0,2"), (0.1, "0,1"), (0, "No pondera")]},
+        ],
+        "calculo": r"""
+var notas = [v.e1, v.e2, v.e3, v.e4];
+if (v.cooficial == 1) notas.push(v.e5);
+for (var i = 0; i < notas.length; i++) if (!(notas[i] >= 0 && notas[i] <= 10)) return "Las notas tienen que estar entre 0 y 10.";
+if (!(v.bach >= 5 && v.bach <= 10)) return "La nota media de bachillerato tiene que estar entre 5 y 10 (hace falta tener el bachillerato aprobado).";
+var s = 0;
+notas.forEach(function (x) { s += x; });
+var cfa = Math.round(s / notas.length * 1000) / 1000;
+var f3 = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); };
+if (cfa < 4) return "La media de la fase de acceso es " + f3(cfa) + ". Necesitas al menos un 4 de media en la fase de acceso para que cuente: con menos, no se supera la prueba.";
+var cau = Math.round((0.6 * v.bach + 0.4 * cfa) * 1000) / 1000;
+if (cau < 5) return "Tu nota de acceso es " + f3(cau) + ": hace falta al menos un 5 para aprobar la PAU.";
+var extra = 0;
+if (v.m1 >= 5) extra += v.m1 * v.p1;
+if (v.m2 >= 5) extra += v.m2 * v.p2;
+var adm = Math.round((cau + extra) * 1000) / 1000;
+return [["Nota de admisión (sobre 14)", f3(adm), "texto"], ["Nota de acceso (sobre 10)", f3(cau), "texto"], ["Media de la fase de acceso", f3(cfa), "texto"], ["Puntos que suman las ponderaciones", f3(extra), "texto"], ["Resultado", "Apto: has superado la PAU", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la nota de la PAU</h2>
+<p>Desde 2025, la Prueba de Acceso a la Universidad se rige por el <strong>Real Decreto 534/2024, de 11 de junio</strong> (BOE del 12 de junio de 2024). Tiene dos partes:</p>
+<p><strong>1. Nota de acceso (sobre 10).</strong> Es el 60 % de la media de bachillerato más el 40 % de la media de los exámenes de la fase de acceso (cuatro, o cinco si tu comunidad tiene lengua cooficial). Para que cuente, la media de la fase de acceso tiene que ser al menos un 4, y la nota de acceso, al menos un 5.</p>
+<code class="formula">nota de acceso = 0,6 × media de bachillerato + 0,4 × media de la fase de acceso</code>
+<p><strong>2. Nota de admisión (sobre 14).</strong> Se suman las dos materias aprobadas (con un 5 o más) que más te ponderen para el grado que quieres, multiplicadas por su ponderación, que es 0,1 o 0,2. Cada materia puede sumar como máximo 2 puntos.</p>
+<code class="formula">nota de admisión = nota de acceso + a × materia 1 + b × materia 2</code>
+<p>Las <strong>ponderaciones cambian según la universidad y el grado</strong>: consúltalas en la web de la universidad donde quieras estudiar. Esa nota de admisión es la que se compara con la nota de corte. Fuente: Real Decreto 534/2024 y guías oficiales de las universidades para la PAU 2026.</p>
+""",
+        "faq": [
+            ("¿Cuál es la nota máxima de la PAU?", "Un 10 de nota de acceso y un 14 de nota de admisión: los 4 puntos extra salen de dos materias con un 10 que ponderen 0,2 cada una."),
+            ("¿Qué nota necesito para aprobar la selectividad?", "Una nota de acceso de 5 o más, y además al menos un 4 de media en los exámenes de la fase de acceso."),
+            ("¿La materia de modalidad de la fase de acceso puede ponderar?", "Sí. Si la apruebas y pondera para el grado que quieres, puede usarse también en la nota de admisión, aunque no te hayas presentado a la fase de admisión."),
+            ("¿Cuánto tiempo valen las notas de la fase de admisión?", "Las materias de la fase de admisión sirven para los dos cursos siguientes a haberlas aprobado. La nota de acceso no caduca."),
+        ],
+        "relacionadas": ["nota-media", "nota-media-expediente", "nota-examen-final"],
+    },
+    {
+        "slug": "nota-media-expediente",
+        "titulo": "Calculadora de nota media del expediente (ponderada por créditos)",
+        "titulo_seo": "Nota media del expediente universitario por créditos (para becas)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la nota media ponderada por créditos de tu expediente universitario, la que piden las becas, másteres y Erasmus.",
+        "palabras": ["nota media expediente", "media ponderada", "creditos ects", "nota media beca", "expediente academico", "media universidad"],
+        "intro": "Escribe cada asignatura como «nota créditos», separadas por punto y coma. Para una matrícula de honor, escribe MH.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Notas y créditos de cada asignatura", "tipo": "texto", "valor": "7,5 6; 8 6; 5,2 4,5; 9 6; MH 3", "ejemplo": "Por ejemplo: 7,5 6; 8 6; MH 3"},
+            {"id": "mh", "etiqueta": "Una matrícula de honor cuenta como", "tipo": "opciones", "valor": 10, "opciones": [(10, "10 puntos"), (11, "11 puntos (en algunas universidades)")]},
+        ],
+        "calculo": r"""
+var t = String(v.datos || "").split(/[;\n]+/), sn = 0, sc = 0, simple = 0, n = 0, susp = 0;
+for (var i = 0; i < t.length; i++) {
+  var p = t[i].trim();
+  if (p === "") continue;
+  var m = p.split(/\s+/);
+  if (m.length !== 2) return "No entiendo «" + p + "». Escribe la nota y los créditos separados por un espacio, por ejemplo: 7,5 6";
+  var nota = /^mh$/i.test(m[0]) ? v.mh : parseFloat(m[0].replace(",", "."));
+  var cr = parseFloat(m[1].replace(",", "."));
+  if (!(nota >= 0 && nota <= 11) || !(cr > 0)) return "Revisa «" + p + "»: la nota va de 0 a 10 y los créditos tienen que ser mayores que 0.";
+  sn += nota * cr; sc += cr; simple += nota; n++;
+  if (nota < 5) susp++;
+}
+if (n === 0) return "Escribe al menos una asignatura.";
+var media = sn / sc;
+var f2 = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var cal = media >= 9 ? "Sobresaliente" : media >= 7 ? "Notable" : media >= 5 ? "Aprobado" : "Suspenso";
+return [["Nota media ponderada", f2(media), "texto"], ["Calificación", cal, "texto"], ["Créditos contados", sc, "num"], ["Asignaturas", n, "int"], ["Media simple (sin tener en cuenta los créditos)", f2(simple / n), "texto"], ["Asignaturas suspensas incluidas", susp, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la media del expediente</h2>
+<p>En la universidad, cada asignatura pesa según sus créditos ECTS: una asignatura de 9 créditos cuenta el triple que una de 3. La nota media es una <strong>media ponderada</strong>:</p>
+<code class="formula">nota media = Σ (nota × créditos) / Σ créditos</code>
+<p>Así es como se calcula la nota media en el Suplemento Europeo al Título y la que se usa, en general, para becas, másteres y programas de movilidad, en una escala de 0 a 10.</p>
+<p>Cada convocatoria tiene sus propias reglas: algunas cuentan los suspensos, otras solo las asignaturas aprobadas, y en algunas las matrículas de honor valen más de 10. Las convalidaciones y los reconocimientos de créditos sin nota a veces no cuentan. Comprueba las bases de tu beca y, ante la duda, pide un certificado académico a tu secretaría.</p>
+""",
+        "faq": [
+            ("¿Cuentan los suspensos en la nota media?", "En el expediente oficial, por lo general sí cuentan todas las calificaciones de cada convocatoria. Pero algunas becas y másteres solo cuentan la nota final de cada asignatura. Si quieres calcularla sin suspensos, no los escribas."),
+            ("¿Cuánto vale una matrícula de honor?", "Normalmente 10 puntos en la escala de 0 a 10. Algunas universidades y convocatorias la cuentan como 11 o le dan otro valor: elige la opción que corresponda."),
+            ("¿Qué diferencia hay con la media simple?", "La media simple suma las notas y divide entre el número de asignaturas, sin tener en cuenta los créditos. Sale distinta si tus mejores notas son en asignaturas con muchos o pocos créditos."),
+        ],
+        "relacionadas": ["nota-media", "nota-selectividad", "media-mediana-moda"],
+    },
+    {
+        "slug": "nota-examen-final",
+        "titulo": "Calculadora de qué nota necesito en el examen final",
+        "titulo_seo": "Qué nota necesito en el examen final para aprobar",
+        "categoria": "matematicas",
+        "descripcion": "Calcula qué nota necesitas sacar en el examen final para aprobar o llegar a la nota que quieres, según lo que pesa el examen.",
+        "palabras": ["nota examen final", "que nota necesito", "aprobar", "evaluacion continua", "peso examen", "nota final"],
+        "intro": "Pon tu nota media hasta ahora, cuánto pesa el examen final en la nota de la asignatura y la nota que quieres sacar.",
+        "campos": [
+            {"id": "actual", "etiqueta": "Tu nota media hasta ahora (sin el final)", "valor": 6, "min": 0, "max": 10, "paso": "any", "ayuda": "La media de prácticas, trabajos y parciales."},
+            {"id": "peso", "etiqueta": "Lo que pesa el examen final", "valor": 60, "unidad": "%", "min": 1, "max": 100, "paso": "any"},
+            {"id": "obj", "etiqueta": "Nota final que quieres", "valor": 5, "min": 0, "max": 10, "paso": "any"},
+            {"id": "minimo", "etiqueta": "Nota mínima exigida en el examen", "valor": 0, "min": 0, "max": 10, "paso": "any", "ayuda": "Si tu profesor exige, por ejemplo, un 4 en el final para hacer media. Si no, déjalo en 0."},
+        ],
+        "calculo": r"""
+var p = v.peso / 100;
+if (!(p > 0 && p <= 1)) return "El peso del examen tiene que estar entre 1 y 100 %.";
+var nec = (v.obj - v.actual * (1 - p)) / p;
+var exigida = Math.max(nec, v.minimo, 0);
+var f2 = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var res;
+if (exigida > 10) res = [["Nota necesaria en el final", "Imposible: harías falta un " + f2(nec), "texto"]];
+else res = [["Nota necesaria en el final", f2(exigida), "texto"]];
+res.push(["Lo que ya llevas asegurado", f2(v.actual * (1 - p)) + " puntos", "texto"]);
+res.push(["Nota final si sacas un 10", f2(v.actual * (1 - p) + 10 * p), "texto"]);
+res.push(["Nota final si sacas un 5", f2(v.actual * (1 - p) + 5 * p), "texto"]);
+if (v.minimo > 0 && v.minimo > nec) res.push(["Aviso", "Manda la nota mínima del examen (" + f2(v.minimo) + ")", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La nota final es una media ponderada entre lo que llevas (evaluación continua, prácticas, parciales) y el examen final:</p>
+<code class="formula">nota final = nota actual × (1 − peso del final) + nota del final × peso del final</code>
+<p>Despejando, la nota que necesitas en el examen es:</p>
+<code class="formula">nota necesaria = (nota objetivo − nota actual × (1 − peso)) / peso</code>
+<p>Si sale más de 10, no puedes llegar a esa nota solo con el examen. Si sale menos de 0, ya la tienes asegurada (salvo que te exijan un mínimo en el final). Muchas asignaturas exigen una nota mínima en el examen, a menudo un 4 o un 5, para hacer media: si es tu caso, ponla y la tendremos en cuenta.</p>
+""",
+        "faq": [
+            ("Tengo un 6 y el final vale el 60 %. ¿Qué necesito para aprobar?", "Un 4,33: 6 × 0,4 = 2,4 puntos asegurados, y te faltan 2,6 puntos, que con un peso del 60 % son 2,6 / 0,6 = 4,33."),
+            ("¿Y si el final vale el 100 %?", "Entonces solo cuenta el examen: necesitas sacar directamente la nota que quieres."),
+        ],
+        "relacionadas": ["nota-media", "nota-media-expediente", "regla-de-tres"],
+    },
 ]

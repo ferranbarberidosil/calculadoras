@@ -1077,4 +1077,97 @@ return [["Gasto al mes", kwhMes * v.pluz, "eur"], ["Gasto al día", kwhDia * v.p
         ],
         "relacionadas": ["consumo-electrico", "gasto-calefaccion", "potencia-contratada-luz"],
     },
+    {
+        "slug": "gastos-piso-compartido",
+        "titulo": "Calculadora para repartir el alquiler y los gastos de un piso compartido",
+        "titulo_seo": "Repartir el alquiler de un piso compartido por habitación",
+        "categoria": "dia-a-dia",
+        "descripcion": "Reparte el alquiler de un piso compartido según el tamaño de cada habitación y divide los gastos de luz, agua e internet a partes iguales.",
+        "palabras": ["piso compartido", "repartir alquiler", "compañeros de piso", "gastos piso", "habitacion", "alquiler por habitacion"],
+        "intro": "Pon el alquiler, los gastos comunes del mes y los metros de cada habitación. Una parte del alquiler (las zonas comunes) se paga a partes iguales y el resto según el tamaño.",
+        "campos": [
+            {"id": "alq", "etiqueta": "Alquiler mensual del piso", "valor": 1200, "unidad": "€", "min": 0, "paso": "any"},
+            {"id": "gastos", "etiqueta": "Gastos comunes al mes (luz, agua, gas, internet…)", "valor": 150, "unidad": "€", "min": 0, "paso": "any"},
+            {"id": "hab", "etiqueta": "Metros de cada habitación", "tipo": "texto", "valor": "14 10 9", "ejemplo": "Por ejemplo: 14 10 9", "ayuda": "Separados por espacios. Una cifra por habitación, en m²."},
+            {"id": "comun", "etiqueta": "Parte del alquiler que se paga a partes iguales", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "Lo que corresponde a cocina, salón y baños. Pon 100 para repartir todo a partes iguales y 0 para repartir todo por metros."},
+        ],
+        "calculo": r"""
+var t = String(v.hab || "").trim().split(/[\s;]+/), m = [];
+for (var i = 0; i < t.length; i++) {
+  if (t[i] === "") continue;
+  var x = parseFloat(t[i].replace(",", "."));
+  if (!(x > 0)) return "«" + t[i] + "» no es un tamaño válido. Escribe los m² de cada habitación separados por espacios.";
+  m.push(x);
+}
+if (m.length < 2) return "Escribe los metros de al menos dos habitaciones.";
+if (!(v.comun >= 0 && v.comun <= 100)) return "La parte a partes iguales tiene que estar entre 0 y 100 %.";
+var n = m.length, suma = 0;
+m.forEach(function (x) { suma += x; });
+var igual = v.alq * v.comun / 100 / n, resto = v.alq * (1 - v.comun / 100);
+var res = [];
+m.forEach(function (x, k) {
+  var a = igual + resto * x / suma;
+  res.push(["Habitación " + (k + 1) + " (" + x.toLocaleString("es-ES") + " m²): total al mes", a + v.gastos / n, "eur"]);
+});
+res.push(["De eso, gastos comunes por persona", v.gastos / n, "eur"]);
+res.push(["Alquiler a partes iguales (sin tener en cuenta los metros)", v.alq / n, "eur"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se reparte</h2>
+<p>Repartir el alquiler a partes iguales no es justo si una habitación es el doble de grande que otra. Pero tampoco lo es repartirlo solo por metros, porque la cocina, el salón y el baño los usan todos por igual. Por eso dividimos el alquiler en dos partes:</p>
+<code class="formula">alquiler de cada habitación = alquiler × % común / habitaciones + alquiler × (1 − % común) × m² de la habitación / m² de todas las habitaciones</code>
+<p>Los <strong>gastos comunes</strong> (luz, agua, gas, internet, comunidad si la pagáis vosotros) se dividen a partes iguales, porque los usa todo el mundo.</p>
+<p>Si alguna habitación tiene baño propio, balcón o es para dos personas, podéis ajustarlo añadiendo metros «de mentira» a esa habitación o acordando un extra fijo.</p>
+""",
+        "faq": [
+            ("¿Cómo se reparte el alquiler si las habitaciones son distintas?", "Lo más habitual es pagar a partes iguales una parte (las zonas comunes) y el resto según los metros de cada habitación, que es lo que hace esta calculadora."),
+            ("¿Qué porcentaje pongo para las zonas comunes?", "Un 50 % es un punto de partida razonable. Si el salón y la cocina son muy grandes, podéis subirlo; si casi todo el piso son habitaciones, bajarlo."),
+            ("¿Y si una habitación la comparten dos personas?", "Esa habitación paga su parte del alquiler entre las dos. Para los gastos comunes, cuenta a cada persona: suma su parte a mano."),
+        ],
+        "relacionadas": ["dividir-cuenta", "repartir-gastos-viaje", "actualizacion-alquiler"],
+    },
+    {
+        "slug": "ovulacion-dias-fertiles",
+        "titulo": "Calculadora de ovulación y días fértiles",
+        "titulo_seo": "Calculadora de ovulación: tus días fértiles y próxima regla",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula tu día de ovulación, tus días fértiles y la fecha de tu próxima regla a partir de tu última menstruación y la duración de tu ciclo.",
+        "palabras": ["ovulacion", "dias fertiles", "calendario fertil", "quedarse embarazada", "proxima regla", "ciclo menstrual"],
+        "intro": "Pon el primer día de tu última regla y cuántos días suele durar tu ciclo (de una regla a la siguiente).",
+        "campos": [
+            {"id": "fur", "etiqueta": "Primer día de la última regla", "tipo": "fecha", "valor": "2026-12-01"},
+            {"id": "ciclo", "etiqueta": "Duración del ciclo", "valor": 28, "unidad": "días", "min": 21, "max": 45, "paso": 1, "ayuda": "Si varía, pon la media de los últimos meses."},
+        ],
+        "calculo": r"""
+var a = new Date(v.fur + "T12:00:00");
+if (isNaN(a)) return "Elige la fecha de tu última regla.";
+if (!(v.ciclo >= 21 && v.ciclo <= 45)) return "La duración del ciclo tiene que estar entre 21 y 45 días.";
+var mas = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
+var f = function (d) { return d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); };
+var fc = function (d) { return d.toLocaleDateString("es-ES", { day: "numeric", month: "long" }); };
+var res = [];
+for (var k = 0; k < 3; k++) {
+  var ini = mas(a, k * v.ciclo), ov = mas(ini, v.ciclo - 14);
+  var titulo = k === 0 ? "" : " (ciclo " + (k + 1) + ")";
+  res.push(["Ovulación" + titulo, f(ov), "texto"]);
+  res.push(["Días fértiles" + titulo, "del " + fc(mas(ov, -5)) + " al " + fc(mas(ov, 1)), "texto"]);
+  res.push(["Próxima regla" + titulo, f(mas(ini, v.ciclo)), "texto"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La ovulación suele ocurrir unos <strong>14 días antes de la siguiente regla</strong>. Es la segunda mitad del ciclo (la fase lútea) la que dura más o menos siempre lo mismo; lo que cambia de una mujer a otra es la primera mitad. Por eso:</p>
+<code class="formula">día de ovulación = primer día de la regla + duración del ciclo − 14</code>
+<p>Los <strong>días fértiles</strong> van de 5 días antes de la ovulación hasta el día siguiente: los espermatozoides pueden sobrevivir hasta 5 días y el óvulo, alrededor de un día. Las probabilidades de embarazo son mayores en los 2 o 3 días anteriores a la ovulación.</p>
+<p>Es una estimación basada en ciclos regulares. El estrés, una enfermedad o los cambios de rutina pueden adelantar o retrasar la ovulación. <strong>No sirve como método anticonceptivo.</strong> Para afinar más, los test de ovulación o la temperatura basal ayudan, y tu ginecólogo o tu matrona pueden orientarte.</p>
+""",
+        "faq": [
+            ("¿Cuándo ovulo si mi ciclo es de 28 días?", "Alrededor del día 14 contando desde el primer día de la regla, y tus días fértiles irían del día 9 al 15."),
+            ("¿Y si mi ciclo es irregular?", "La calculadora será menos precisa. Pon la media de tus últimos ciclos y ten en cuenta que la ovulación puede variar varios días. Los test de ovulación de farmacia son más fiables."),
+            ("¿Puedo usarla para evitar un embarazo?", "No. Los métodos basados en el calendario fallan con frecuencia. Si quieres evitar un embarazo, consulta en tu centro de salud qué método anticonceptivo te conviene."),
+        ],
+        "relacionadas": ["fecha-parto", "dias-entre-fechas", "sumar-dias-fecha"],
+    },
 ]

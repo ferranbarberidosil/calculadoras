@@ -10,3 +10,4 @@
 | 2026-12-18 | 5 (para revisar: sumar días a una fecha, calculadora de horas, día de la semana, edad del perro y media/mediana/moda) | 73 |
 | 2026-12-18 | 5 (para revisar: baja por enfermedad, paga extra, antigüedad, coste del coche al año y gasto en tabaco) | 78 |
 | 2026-12-18 | 5 (publicadas directamente: repartir gastos de viaje, litros de pintura, baldosas y laminado, gasto de calefacción y gasto del aire acondicionado) | 83 |
+| 2026-12-18 | 5 (publicadas directamente: piso compartido, nota de la PAU, nota media del expediente, nota del examen final y días fértiles) | 88 |
