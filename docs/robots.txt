@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ferranbarberidosil.github.io/calculadoras/sitemap.xml
+Sitemap: https://todocalcula.es/sitemap.xml

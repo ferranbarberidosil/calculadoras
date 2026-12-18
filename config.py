@@ -1,11 +1,11 @@
 # Configuración de la web. Cambia estos valores antes de publicar.
 
 # Nombre que aparece en la cabecera y en los títulos de Google.
-SITE_NAME = "CalculaYa"
+SITE_NAME = "TodoCalcula"
 
 # Dirección donde estará publicada la web, SIN barra final.
 # En GitHub Pages suele ser: https://TU-USUARIO.github.io/NOMBRE-DEL-REPO
-BASE_URL = "https://ferranbarberidosil.github.io/calculadoras"
+BASE_URL = "https://todocalcula.es"
 
 # Frase corta que describe la web (portada y Google).
 SITE_DESCRIPTION = (
@@ -17,7 +17,24 @@ SITE_DESCRIPTION = (
 GOOGLE_VERIFICATION = "Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU"
 
 # Opcional: fragmento HTML de analítica (por ejemplo GoatCounter, que es gratis).
-ANALYTICS_HTML = ""
+ANALYTICS_HTML = """<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>"""
+
+# Dominio propio: la fábrica crea el archivo CNAME en docs/ con este valor.
+DOMINIO = "todocalcula.es"
+
+# Contenido de ads.txt (AdSense). La fábrica lo copia a docs/ads.txt.
+ADS_TXT = "google.com, pub-5716834931644496, DIRECT, f08c47fec0942fa0"
 
 # Categorías: clave -> (nombre visible, descripción)
 CATEGORIAS = {

@@ -31,7 +31,7 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
    `git add -A && git commit -m "Fábrica: N calculadoras nuevas" && git push`
    Los borradores aparecen en el panel (`/fabrica/`), en el apartado "Para revisar". No salen en la web, ni en el sitemap, ni en Google.
 8. **Avisar de que terminas.** Ejecuta `python3 fabrica.py --terminar`, haz commit y push, aunque la tanda haya acabado con errores.
-9. **Informar.** Resume qué calculadoras has dejado para revisar, con el enlace al panel: https://ferranbarberidosil.github.io/calculadoras/fabrica/
+9. **Informar.** Resume qué calculadoras has dejado para revisar, con el enlace al panel: https://todocalcula.es/fabrica/
 
 ## Revisión y aprobación (solo cuando Ferran lo pida)
 
@@ -41,6 +41,8 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
 - Nunca quites `"revisar": True` sin su aprobación expresa.
 
 ## Reglas de calidad
+
+- **No edites nunca la carpeta `docs/` a mano**: `fabrica.py` la borra y la crea de nuevo cada vez. El dominio, el ads.txt y los códigos de AdSense y Analytics se configuran en `config.py` (`DOMINIO`, `ADS_TXT` y `ANALYTICS_HTML`).
 
 - No copies textos de otras webs: escribe siempre desde cero.
 - Ninguna cifra legal sin una fuente oficial vigente.

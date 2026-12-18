@@ -344,6 +344,11 @@ def generar(todas):
     SALIDA.mkdir()
     shutil.copytree(ASSETS, SALIDA / "assets")
     (SALIDA / ".nojekyll").write_text("")
+    # Estos archivos los regenera siempre la fábrica: no editar docs/ a mano, se borra en cada tanda.
+    if getattr(config, "DOMINIO", ""):
+        (SALIDA / "CNAME").write_text(config.DOMINIO + "\n")
+    if getattr(config, "ADS_TXT", ""):
+        (SALIDA / "ads.txt").write_text(config.ADS_TXT.strip() + "\n")
 
     if (RAIZ / "estado.json").exists():
         shutil.copy(RAIZ / "estado.json", SALIDA / "estado.json")
