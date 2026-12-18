@@ -1170,4 +1170,235 @@ return res;
         ],
         "relacionadas": ["fecha-parto", "dias-entre-fechas", "sumar-dias-fecha"],
     },
+    {
+        "slug": "grasa-corporal",
+        "titulo": "Calculadora de grasa corporal (método de la Marina de EE. UU.)",
+        "titulo_seo": "Calculadora de porcentaje de grasa corporal con cinta métrica",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula tu porcentaje de grasa corporal con una cinta métrica: cuello, cintura y cadera, con la fórmula de la Marina de EE. UU.",
+        "palabras": ["grasa corporal", "porcentaje de grasa", "indice de grasa", "us navy", "marina", "cintura", "composicion corporal"],
+        "intro": "Solo necesitas una cinta métrica. Mide el cuello por debajo de la nuez, la cintura a la altura del ombligo y, si eres mujer, la cadera por la parte más ancha.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "altura", "etiqueta": "Altura", "valor": 175, "unidad": "cm", "min": 100, "max": 250, "paso": "any"},
+            {"id": "peso", "etiqueta": "Peso", "valor": 78, "unidad": "kg", "min": 20, "paso": "any"},
+            {"id": "cuello", "etiqueta": "Contorno del cuello", "valor": 38, "unidad": "cm", "min": 10, "paso": "any"},
+            {"id": "cintura", "etiqueta": "Contorno de la cintura (a la altura del ombligo)", "valor": 88, "unidad": "cm", "min": 30, "paso": "any"},
+            {"id": "cadera", "etiqueta": "Contorno de la cadera", "valor": 98, "unidad": "cm", "min": 30, "paso": "any", "segun": {"sexo": {"h": None, "m": "Contorno de la cadera (la parte más ancha)"}}},
+        ],
+        "calculo": r"""
+var L = Math.log10, g;
+if (v.sexo === "h") {
+  if (!(v.cintura > v.cuello)) return "La cintura tiene que medir más que el cuello.";
+  g = 495 / (1.0324 - 0.19077 * L(v.cintura - v.cuello) + 0.15456 * L(v.altura)) - 450;
+} else {
+  if (!(v.cintura + v.cadera > v.cuello)) return "Revisa las medidas.";
+  g = 495 / (1.29579 - 0.35004 * L(v.cintura + v.cadera - v.cuello) + 0.221 * L(v.altura)) - 450;
+}
+if (!(g > 0 && g < 70)) return "Con estas medidas no sale un resultado razonable. Revisa que estén en centímetros.";
+var t = v.sexo === "h" ? [6, 14, 18, 25] : [14, 21, 25, 32];
+var cat = g < t[0] ? "Grasa esencial (muy baja)" : g < t[1] ? "Atlético" : g < t[2] ? "En forma" : g < t[3] ? "Normal" : "Obesidad";
+var kg = v.peso * g / 100;
+return [["Grasa corporal", g, "pct"], ["Categoría", cat, "texto"], ["Kilos de grasa", kg.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " kg", "texto"], ["Masa magra (todo lo demás)", (v.peso - kg).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " kg", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Usamos la fórmula de la Marina de Estados Unidos (Hodgdon y Beckett, 1984), que estima la grasa a partir de unos pocos contornos y la altura, en centímetros:</p>
+<code class="formula">hombres: % grasa = 495 / (1,0324 − 0,19077 × log(cintura − cuello) + 0,15456 × log(altura)) − 450</code>
+<code class="formula">mujeres: % grasa = 495 / (1,29579 − 0,35004 × log(cintura + cadera − cuello) + 0,221 × log(altura)) − 450</code>
+<p>Las categorías son las del American Council on Exercise (ACE):</p>
+<ul>
+<li><strong>Hombres:</strong> esencial 2-5 %, atlético 6-13 %, en forma 14-17 %, normal 18-24 %, obesidad 25 % o más.</li>
+<li><strong>Mujeres:</strong> esencial 10-13 %, atlético 14-20 %, en forma 21-24 %, normal 25-31 %, obesidad 32 % o más.</li>
+</ul>
+<p>Suele acertar con un margen de unos 3 o 4 puntos. Mide siempre igual: por la mañana, en ayunas, con la cinta ajustada sin apretar. Es más útil para ver cómo evolucionas que como cifra exacta.</p>
+""",
+        "faq": [
+            ("¿Es fiable el método de la Marina?", "Es una buena estimación casera, con un error típico de 3 o 4 puntos. Una báscula de bioimpedancia o un DEXA dan otra cifra, pero todos los métodos tienen margen de error."),
+            ("¿Qué porcentaje de grasa es saludable?", "Según el ACE, entre un 14 % y un 24 % en hombres y entre un 21 % y un 31 % en mujeres es lo habitual en personas sanas."),
+            ("¿Por qué no me sale lo mismo que el IMC?", "El IMC solo mira el peso y la altura, y no distingue músculo de grasa. El porcentaje de grasa dice cuánta parte de tu peso es grasa."),
+        ],
+        "relacionadas": ["imc", "calorias-diarias", "calorias-quemadas"],
+    },
+    {
+        "slug": "calorias-quemadas",
+        "titulo": "Calculadora de calorías quemadas corriendo, andando o en bici",
+        "titulo_seo": "Calorías quemadas corriendo, caminando, en bici o nadando",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas calorías quemas al correr, caminar, montar en bici o nadar según tu peso, el tiempo y la intensidad.",
+        "palabras": ["calorias quemadas", "quemar calorias", "correr", "caminar", "andar", "bicicleta", "natacion", "kcal"],
+        "intro": "Elige la actividad y su ritmo, y pon tu peso y cuánto tiempo la haces.",
+        "campos": [
+            {"id": "act", "etiqueta": "Actividad", "tipo": "opciones", "valor": "c2", "opciones": [
+                ("a1", "Andar despacio (4 km/h)"), ("a2", "Andar a paso normal (5 km/h)"), ("a3", "Andar rápido (5,6 km/h)"), ("a4", "Andar muy rápido (6,4 km/h)"),
+                ("c1", "Correr a 8 km/h (7:30 min/km)"), ("c2", "Correr a 9,7 km/h (6:12 min/km)"), ("c3", "Correr a 11,3 km/h (5:20 min/km)"), ("c4", "Correr a 12,9 km/h (4:40 min/km)"), ("c5", "Correr a 16 km/h (3:45 min/km)"),
+                ("b1", "Bici de paseo (menos de 16 km/h)"), ("b2", "Bici a ritmo moderado (16-19 km/h)"), ("b3", "Bici a buen ritmo (19-22 km/h)"), ("b4", "Bici rápida (22-25 km/h)"),
+                ("n1", "Nadar a crol, ritmo suave o moderado"), ("n2", "Nadar a crol, ritmo rápido")]},
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "unidad": "kg", "min": 20, "paso": "any"},
+            {"id": "min", "etiqueta": "Tiempo", "valor": 45, "unidad": "minutos", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+var MET = { a1: 3.0, a2: 3.5, a3: 4.3, a4: 5.0, c1: 8.3, c2: 9.8, c3: 11.0, c4: 11.8, c5: 14.5, b1: 4.0, b2: 6.8, b3: 8.0, b4: 10.0, n1: 5.8, n2: 9.8 }[v.act];
+if (!MET) return "Elige una actividad.";
+var h = v.min / 60;
+var kcal = MET * v.peso * h;
+var netas = (MET - 1) * v.peso * h;
+return [["Calorías quemadas", Math.round(kcal).toLocaleString("es-ES") + " kcal", "texto"], ["Calorías extra por el ejercicio (sin contar las que gastarías en reposo)", Math.round(netas).toLocaleString("es-ES") + " kcal", "texto"], ["Por hora a este ritmo", Math.round(MET * v.peso).toLocaleString("es-ES") + " kcal", "texto"], ["Intensidad (MET)", MET, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada actividad tiene un valor <strong>MET</strong> (equivalente metabólico): cuántas veces más energía gasta que estar sentado en reposo. Los valores salen del <em>Compendium of Physical Activities</em> (Ainsworth y otros, 2011), la referencia más usada en ciencias del deporte.</p>
+<code class="formula">calorías = MET × peso (kg) × horas</code>
+<p>Por ejemplo, correr a 9,7 km/h tiene un MET de 9,8: una persona de 70 kg que corre 45 minutos quema unas 9,8 × 70 × 0,75 ≈ 515 kcal.</p>
+<p>El primer resultado incluye lo que gastarías igualmente sin moverte (1 MET). El segundo resta esa parte y muestra solo lo que añade el ejercicio. Son estimaciones: la forma física, la técnica, las cuestas o el viento cambian el gasto real.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman andando una hora?", "A paso normal (5 km/h), una persona de 70 kg quema unas 245 kcal en una hora. A paso muy rápido (6,4 km/h), unas 350."),
+            ("¿Qué quema más, correr o montar en bici?", "A intensidades habituales, correr: a 9,7 km/h son 9,8 MET y en bici a ritmo moderado, 6,8 MET. Pero en bici se suele aguantar más tiempo."),
+            ("¿Son fiables las calorías del reloj deportivo?", "Los relojes usan tu frecuencia cardíaca y suelen acercarse más a tu caso, pero también pueden equivocarse un 20 % o más. Toma cualquier cifra como orientación."),
+        ],
+        "relacionadas": ["calorias-diarias", "ritmo-carrera", "imc"],
+    },
+    {
+        "slug": "zonas-frecuencia-cardiaca",
+        "titulo": "Calculadora de zonas de frecuencia cardíaca",
+        "titulo_seo": "Zonas de frecuencia cardíaca para entrenar: calculadora por edad",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula tu frecuencia cardíaca máxima y tus 5 zonas de entrenamiento por edad, con la fórmula de Karvonen si sabes tus pulsaciones en reposo.",
+        "palabras": ["frecuencia cardiaca", "zonas de entrenamiento", "pulsaciones", "fc maxima", "karvonen", "zona 2", "ppm"],
+        "intro": "Pon tu edad. Si sabes tus pulsaciones en reposo (mídelas nada más despertarte), las zonas saldrán más ajustadas a ti.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Edad", "valor": 35, "unidad": "años", "min": 10, "max": 100, "paso": 1},
+            {"id": "formula", "etiqueta": "Frecuencia cardíaca máxima", "tipo": "opciones", "valor": "tanaka", "opciones": [("tanaka", "Estimarla con la fórmula de Tanaka (208 − 0,7 × edad)"), ("clasica", "Estimarla con la fórmula clásica (220 − edad)"), ("propia", "La conozco (prueba de esfuerzo o reloj)")]},
+            {"id": "fcmax", "etiqueta": "Tu frecuencia cardíaca máxima", "valor": 185, "unidad": "ppm", "min": 100, "max": 230, "paso": 1, "segun": {"formula": {"tanaka": None, "clasica": None, "propia": "Tu frecuencia cardíaca máxima"}}},
+            {"id": "reposo", "etiqueta": "Pulsaciones en reposo", "valor": 0, "unidad": "ppm", "min": 0, "max": 120, "paso": 1, "ayuda": "Opcional. Déjalo en 0 si no la sabes."},
+        ],
+        "calculo": r"""
+var max = v.formula === "propia" ? v.fcmax : v.formula === "clasica" ? 220 - v.edad : 208 - 0.7 * v.edad;
+if (!(max > 80)) return "Revisa la edad o la frecuencia máxima.";
+var rep = v.reposo > 0 ? v.reposo : 0;
+if (rep >= max) return "Las pulsaciones en reposo tienen que ser menores que la máxima.";
+var fc = function (p) { return Math.round(rep + (max - rep) * p); };
+var z = function (a, b) { return fc(a) + " a " + fc(b) + " ppm"; };
+return [["Frecuencia cardíaca máxima", Math.round(max) + " ppm", "texto"],
+  ["Zona 1 · Recuperación (50-60 %)", z(0.5, 0.6), "texto"],
+  ["Zona 2 · Resistencia de base (60-70 %)", z(0.6, 0.7), "texto"],
+  ["Zona 3 · Aeróbica (70-80 %)", z(0.7, 0.8), "texto"],
+  ["Zona 4 · Umbral (80-90 %)", z(0.8, 0.9), "texto"],
+  ["Zona 5 · Máximo esfuerzo (90-100 %)", z(0.9, 1), "texto"],
+  ["Método", rep > 0 ? "Karvonen (con tus pulsaciones en reposo)" : "Porcentaje de la frecuencia máxima", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se estima tu <strong>frecuencia cardíaca máxima</strong>. La fórmula clásica es 220 − edad, pero la de Tanaka (208 − 0,7 × edad, publicada en 2001) se ajusta mejor a los adultos, sobre todo a partir de los 40. Si te has hecho una prueba de esfuerzo, usa tu dato real.</p>
+<p>Las zonas son porcentajes de esa frecuencia máxima. Si pones tus pulsaciones en reposo, usamos el <strong>método de Karvonen</strong>, que trabaja sobre la frecuencia de reserva (máxima − reposo) y se adapta mejor a tu forma física:</p>
+<code class="formula">pulsaciones objetivo = reposo + (máxima − reposo) × porcentaje</code>
+<ul>
+<li><strong>Zona 1:</strong> paseos y recuperación activa.</li>
+<li><strong>Zona 2:</strong> rodajes suaves en los que puedes hablar; es la base de la resistencia y donde más grasa se usa como combustible.</li>
+<li><strong>Zona 3:</strong> ritmo cómodo pero exigente.</li>
+<li><strong>Zona 4:</strong> ritmo de competición, cerca del umbral.</li>
+<li><strong>Zona 5:</strong> series cortas a tope.</li>
+</ul>
+<p>Las fórmulas por edad pueden fallar en 10 o más pulsaciones. Si tienes alguna enfermedad del corazón o tomas medicación que afecte al pulso, consulta con tu médico antes de entrenar por zonas.</p>
+""",
+        "faq": [
+            ("¿Cuál es mi frecuencia cardíaca máxima?", "Una estimación es 208 − 0,7 × tu edad: a los 35 años, unas 184 pulsaciones por minuto. La única forma de saberla con seguridad es una prueba de esfuerzo."),
+            ("¿Qué es entrenar en zona 2?", "Entrenar a un 60-70 % de tu frecuencia máxima, a un ritmo en el que puedes mantener una conversación. Mejora la resistencia y es la zona en la que más tiempo entrenan los deportistas de fondo."),
+            ("¿Cuántas pulsaciones en reposo son normales?", "En adultos, entre 60 y 100 por minuto. Las personas muy entrenadas pueden tener menos de 60."),
+        ],
+        "relacionadas": ["ritmo-carrera", "calorias-quemadas", "edad"],
+    },
+    {
+        "slug": "cuenta-atras",
+        "titulo": "Cuenta atrás: cuántos días faltan para Navidad o cualquier fecha",
+        "titulo_seo": "Cuánto falta para Navidad, Año Nuevo o cualquier fecha: cuenta atrás",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos días, semanas y horas faltan para Navidad, Año Nuevo, Reyes, el verano o la fecha que tú elijas.",
+        "palabras": ["cuenta atras", "cuantos dias faltan", "cuanto falta para navidad", "año nuevo", "reyes", "vacaciones", "dias que faltan"],
+        "intro": "Elige una fecha señalada o pon la tuya: unas vacaciones, un cumpleaños, una boda o un examen.",
+        "campos": [
+            {"id": "evento", "etiqueta": "¿Para qué quieres la cuenta atrás?", "tipo": "opciones", "valor": "navidad", "opciones": [("navidad", "Navidad (25 de diciembre)"), ("nochebuena", "Nochebuena (24 de diciembre)"), ("anonuevo", "Año Nuevo (1 de enero)"), ("reyes", "Reyes (6 de enero)"), ("verano", "Verano (21 de junio)"), ("otra", "Otra fecha")]},
+            {"id": "fecha", "etiqueta": "Fecha", "tipo": "fecha", "valor": "2027-08-01", "segun": {"evento": {"navidad": None, "nochebuena": None, "anonuevo": None, "reyes": None, "verano": None, "otra": "Fecha"}}},
+        ],
+        "calculo": r"""
+var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+var fijas = { navidad: [11, 25], nochebuena: [11, 24], anonuevo: [0, 1], reyes: [0, 6], verano: [5, 21] };
+var obj;
+if (v.evento === "otra") {
+  obj = new Date(v.fecha + "T00:00:00");
+  if (isNaN(obj)) return "Elige una fecha.";
+} else {
+  var f = fijas[v.evento];
+  obj = new Date(hoy.getFullYear(), f[0], f[1]);
+  if (obj < hoy) obj = new Date(hoy.getFullYear() + 1, f[0], f[1]);
+}
+var dias = Math.round((obj - hoy) / 86400000);
+var larga = obj.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+if (dias === 0) return [["Faltan", "¡Es hoy!", "texto"], ["Fecha", larga, "texto"]];
+if (dias < 0) return [["Esa fecha ya pasó hace", -dias, "dias"], ["Fecha", larga, "texto"]];
+var horas = Math.max(0, (obj - new Date()) / 3600000);
+return [["Faltan", dias, "dias"], ["En semanas", Math.floor(dias / 7) + (Math.floor(dias / 7) === 1 ? " semana y " : " semanas y ") + (dias % 7) + (dias % 7 === 1 ? " día" : " días"), "texto"], ["Horas que faltan (desde ahora)", Math.floor(horas), "int"], ["Fecha", larga, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Contamos los días que hay desde hoy hasta la fecha elegida, sin contar el día de hoy. Si la fecha señalada de este año ya ha pasado (por ejemplo, Reyes en febrero), calculamos la del año que viene.</p>
+<code class="formula">días que faltan = fecha elegida − fecha de hoy</code>
+<p>Las horas se cuentan desde este momento hasta las 00:00 del día elegido. El inicio del verano es aproximado: el solsticio cae el 20 o el 21 de junio según el año.</p>
+<p>La cuenta usa la fecha y la hora de tu dispositivo. Si vuelves a abrir la página otro día, se actualiza sola.</p>
+""",
+        "faq": [
+            ("¿Cuántos días faltan para Navidad?", "Depende del día en que lo mires: abre la calculadora y lo verás al momento, con las semanas y las horas que faltan."),
+            ("¿Se cuenta el día de hoy?", "No. Si hoy es 24 de diciembre, para Navidad falta 1 día."),
+            ("¿Puedo hacer una cuenta atrás para mis vacaciones?", "Sí: elige «Otra fecha» y pon el primer día de vacaciones."),
+        ],
+        "relacionadas": ["dias-entre-fechas", "dias-laborables-hasta", "edad-en-el-ano"],
+    },
+    {
+        "slug": "edad-en-el-ano",
+        "titulo": "Calculadora de qué edad tendré en un año concreto",
+        "titulo_seo": "¿Cuántos años tendré en 2030? Calculadora de edad en un año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula qué edad tendrás (o tenías) en cualquier año, qué día de la semana cae tu cumpleaños ese año y cuántos años faltan.",
+        "palabras": ["que edad tendre", "cuantos años tendre", "edad en un año", "edad en 2030", "cumpleaños", "que dia cae mi cumpleaños"],
+        "intro": "Pon tu fecha de nacimiento y el año que te interesa.",
+        "campos": [
+            {"id": "nac", "etiqueta": "Fecha de nacimiento", "tipo": "fecha", "valor": "1990-05-20"},
+            {"id": "anio", "etiqueta": "Año", "valor": 2030, "min": 1, "max": 9999, "paso": 1},
+        ],
+        "calculo": r"""
+var n = new Date(v.nac + "T12:00:00");
+if (isNaN(n)) return "Elige tu fecha de nacimiento.";
+var a = Math.floor(v.anio);
+if (!(a >= 1)) return "Pon un año válido.";
+var edad = a - n.getFullYear();
+if (edad < 0) return "En " + a + " todavía no habías nacido.";
+var bisiesto = (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0;
+var mes = n.getMonth(), dia = n.getDate(), nota = "";
+if (mes === 1 && dia === 29 && !bisiesto) { dia = 28; nota = " (ese año no es bisiesto)"; }
+var cumple = new Date(a, mes, dia, 12);
+cumple.setFullYear(a);
+var diaSem = cumple.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+var hoy = new Date().getFullYear();
+var res = [["Edad que cumples en " + a, edad + (edad === 1 ? " año" : " años"), "texto"]];
+res.push(["Tu cumpleaños de ese año cae en", diaSem + nota, "texto"]);
+res.push(["Edad el 1 de enero de " + a, mes === 0 && dia === 1 ? edad : Math.max(0, edad - 1), "int"]);
+res.push(["Edad el 31 de diciembre de " + a, edad, "int"]);
+res.push([a >= hoy ? "Años que faltan" : "Años que han pasado", Math.abs(a - hoy), "int"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La edad que cumples en un año es simplemente ese año menos el año en que naciste:</p>
+<code class="formula">edad que cumples = año elegido − año de nacimiento</code>
+<p>Antes de tu cumpleaños, ese mismo año todavía tendrás un año menos. Por eso te mostramos la edad que tendrás el 1 de enero y la del 31 de diciembre.</p>
+<p>También te decimos qué día de la semana cae tu cumpleaños ese año. Si naciste un 29 de febrero, en los años que no son bisiestos lo situamos el 28 de febrero, que es cuando se suele celebrar.</p>
+""",
+        "faq": [
+            ("¿Cuántos años tendré en 2030 si nací en 1990?", "Cumplirás 40 años en 2030. Hasta el día de tu cumpleaños tendrás 39."),
+            ("¿Qué día de la semana caerá mi cumpleaños?", "Pon el año que quieras: te decimos el día de la semana. Cada año avanza un día (dos si por medio hay un 29 de febrero)."),
+        ],
+        "relacionadas": ["edad", "dia-de-la-semana", "cuenta-atras"],
+    },
 ]

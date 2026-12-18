@@ -82,3 +82,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] nota-media-expediente — publicada el 2026-12-18
 - [x] nota-examen-final — publicada el 2026-12-18
 - [x] ovulacion-dias-fertiles — publicada el 2026-12-18
+- [x] grasa-corporal — publicada el 2026-12-18
+- [x] calorias-quemadas — publicada el 2026-12-18
+- [x] zonas-frecuencia-cardiaca — publicada el 2026-12-18
+- [x] cuenta-atras — publicada el 2026-12-18
+- [x] edad-en-el-ano — publicada el 2026-12-18
