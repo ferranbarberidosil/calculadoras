@@ -40,6 +40,9 @@ def leer_registro(ruta):
 
 def generar_panel(calcs, raiz, salida, borradores=()):
     pendientes, hechas = leer_cola(raiz / "cola.md")
+    ideas, _ = leer_cola(raiz / "ideas-ferran.md")
+    hechos = {h["slug"] for h in hechas}
+    pendientes = [i for i in ideas if i["slug"] not in hechos] + pendientes  # las ideas de Ferran van primero
     registro = leer_registro(raiz / "registro.md")
     cats = config.CATEGORIAS
     por_cat = [{"nombre": v[0], "n": sum(1 for c in calcs if c["categoria"] == k), "url": f"../categoria/{k}/"} for k, v in cats.items()]

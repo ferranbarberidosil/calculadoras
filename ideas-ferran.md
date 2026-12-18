@@ -1,0 +1,31 @@
+# Ideas de Ferran (prioritarias)
+
+Estas calculadoras las ha pedido Ferran: la fábrica las hace **antes** que las de `cola.md`, en este orden. Cuando una se hace, se tacha aquí (`- [x]`) y se apunta en "Hechas" de `cola.md`.
+
+## Pendientes
+
+- [ ] renta-irpf — declaración de la renta: si sale a pagar o a devolver, con los tramos vigentes (trabajo-y-sueldo)
+- [ ] baja-por-enfermedad — cuánto cobro de baja por enfermedad común según días y base de cotización (trabajo-y-sueldo)
+- [ ] paga-extra — cuánto cobro de paga extra en junio o diciembre según el tiempo trabajado (trabajo-y-sueldo)
+- [ ] antiguedad-empresa — antigüedad en la empresa en años, meses y días (trabajo-y-sueldo)
+- [ ] coste-coche-al-ano — coste real de tener un coche al año: seguro, combustible, ITV, mantenimiento, aparcamiento (dia-a-dia)
+- [ ] cuanto-cuesta-fumar — cuánto dinero gasto fumando al mes, al año y en 10 años (dia-a-dia)
+- [ ] repartir-gastos-viaje — repartir gastos de un viaje entre amigos: quién debe cuánto a quién (dia-a-dia)
+- [ ] litros-pintura — cuántos litros de pintura necesito para una habitación (dia-a-dia)
+- [ ] baldosas-suelo — cuántas baldosas o metros de suelo laminado necesito, con margen de cortes (dia-a-dia)
+- [ ] gasto-calefaccion — gasto de calefacción: gas, eléctrica o bomba de calor (dia-a-dia)
+- [ ] gasto-aire-acondicionado — cuánto gasta el aire acondicionado al mes (dia-a-dia)
+- [ ] gastos-piso-compartido — reparto de gastos de un piso compartido por habitación (dia-a-dia)
+- [ ] nota-selectividad — nota de acceso y de admisión de la PAU con ponderaciones (matematicas)
+- [ ] nota-media-expediente — nota media del expediente para becas (matematicas)
+- [ ] nota-examen-final — qué nota necesito en el examen final para aprobar (matematicas)
+- [ ] ovulacion-dias-fertiles — calendario de ovulación y días fértiles (dia-a-dia)
+- [ ] grasa-corporal — porcentaje de grasa corporal con el método de la Marina de EE. UU. (dia-a-dia)
+- [ ] calorias-quemadas — calorías quemadas corriendo, andando o en bici (dia-a-dia)
+- [ ] zonas-frecuencia-cardiaca — zonas de frecuencia cardíaca para entrenar (dia-a-dia)
+- [ ] cuenta-atras — cuenta atrás para Navidad, Año Nuevo, vacaciones o cualquier fecha (dia-a-dia)
+- [ ] edad-en-el-ano — qué edad tendré en un año concreto (dia-a-dia)
+- [ ] dias-para-jubilacion — cuánto me falta para jubilarme, con la edad legal vigente en España (trabajo-y-sueldo)
+- [ ] tiempo-descarga — cuánto tarda en descargarse un archivo según la velocidad de internet (conversores)
+- [ ] datos-moviles — cuántos datos móviles gasto con vídeos, redes y videollamadas (conversores)
+- [ ] ganancias-youtube-tiktok — cuánto gana un youtuber o tiktoker según sus visitas (trabajo-y-sueldo)

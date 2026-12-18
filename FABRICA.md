@@ -16,7 +16,7 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
    - variantes de las que más funcionan (otros países hispanohablantes, casos concretos, calculadoras complementarias);
    - si todavía no hay datos, lo que más se busca en cada categoría.
    Si una búsqueda de los datos encaja mejor que lo que hay en la cola, súbela arriba. No repitas ningún `slug` que ya exista en `calculadoras/`.
-3. **Elegir la tanda.** Coge las **15 primeras** pendientes de la cola.
+3. **Elegir la tanda.** Coge las **15 primeras** pendientes: primero las de `ideas-ferran.md`, que las ha pedido Ferran y tienen prioridad, y después las de `cola.md`. Al hacer una de `ideas-ferran.md`, táchala allí (`- [x]`) y apúntala también en "Hechas" de `cola.md`.
 4. **Comprobar los datos oficiales.** Si una calculadora depende de leyes, tramos fiscales, tipos o cotizaciones, busca la fuente oficial vigente: agencia tributaria, seguridad social o banco central del país. Pon en el texto la fuente y el año. Si no encuentras una fuente oficial, sáltala, déjala en la cola con la nota `(sin fuente)` y pasa a la siguiente.
 5. **Escribirlas.** Añádelas al final de la lista del archivo de su categoría, en `calculadoras/`, con el mismo formato que las demás:
    - `slug` en minúsculas con guiones, con las palabras que la gente busca (`sueldo-neto-mexico`);
