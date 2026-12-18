@@ -301,6 +301,5 @@ return [["Media", media, "num"], ["Mediana", mediana, "num"], ["Moda", moda, "te
             ("¿Qué pasa si dos valores se repiten lo mismo?", "Entonces hay dos modas (la serie es bimodal) y la calculadora te muestra las dos."),
         ],
         "relacionadas": ["nota-media", "porcentaje", "regla-de-tres"],
-        "revisar": True,
     },
 ]

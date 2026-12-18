@@ -482,7 +482,6 @@ return [["Subsidio total de la baja", total, "eur"], ["Base reguladora diaria", 
             ("¿Dónde veo mi base de cotización?", "En tu nómina, en el apartado de bases de cotización: es la «base de contingencias comunes» (o «base CC»)."),
         ],
         "relacionadas": ["sueldo-neto-espana", "paro-prestacion", "finiquito"],
-        "revisar": True,
     },
     {
         "slug": "paga-extra",
@@ -522,7 +521,6 @@ return [["Paga extra que te corresponde (bruto)", parte, "eur"], ["Porcentaje de
             ("¿Qué pasa con la paga extra si me voy de la empresa?", "Te pagan la parte generada hasta tu último día en el finiquito."),
         ],
         "relacionadas": ["finiquito", "sueldo-pagas", "sueldo-neto-espana"],
-        "revisar": True,
     },
     {
         "slug": "antiguedad-empresa",
@@ -561,6 +559,5 @@ return [["Antigüedad", y + " años, " + m + " meses y " + d + " días", "texto"
             ("¿Cuenta la antigüedad para el despido?", "Sí. La indemnización se calcula con los años trabajados. Puedes usar nuestra calculadora de indemnización por despido."),
         ],
         "relacionadas": ["indemnizacion-despido", "finiquito", "edad"],
-        "revisar": True,
     },
 ]

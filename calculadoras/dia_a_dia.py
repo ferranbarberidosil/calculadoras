@@ -633,7 +633,6 @@ return [["Fecha resultante", larga, "texto"], ["En formato corto", r.toLocaleDat
             ("¿Qué pasa si sumo un mes al 31 de enero?", "Como febrero no tiene 31 días, el resultado es el último día de febrero: el 28, o el 29 si el año es bisiesto."),
         ],
         "relacionadas": ["dias-entre-fechas", "dias-laborables-hasta", "edad"],
-        "revisar": True,
     },
     {
         "slug": "calculadora-horas",
@@ -672,7 +671,6 @@ return [["Resultado", txt, "texto"], ["En horas decimales", t / 60, "horas"], ["
             ("¿Puedo poner más de 59 minutos?", "Sí. La calculadora los convierte: 90 minutos cuentan como 1 h 30 min."),
         ],
         "relacionadas": ["sueldo-por-hora", "horas-extra", "dias-entre-fechas"],
-        "revisar": True,
     },
     {
         "slug": "dia-de-la-semana",
@@ -714,7 +712,6 @@ return [["Día de la semana", dias[f.getDay()], "texto"], ["Semana del año (ISO
             ("¿Cuándo es el próximo año bisiesto?", "Después de 2024, el siguiente es 2028."),
         ],
         "relacionadas": ["dias-entre-fechas", "sumar-dias-fecha", "edad"],
-        "revisar": True,
     },
     {
         "slug": "edad-perro",
@@ -752,7 +749,6 @@ return [["Edad en años humanos", h, "num"], ["Etapa de vida", etapa, "texto"], 
             ("¿Cuándo se considera sénior un perro?", "Depende del tamaño: los grandes, hacia los 6 o 7 años; los pequeños, hacia los 9 o 10. Tu veterinario te dirá cuándo conviene hacer revisiones más a menudo."),
         ],
         "relacionadas": ["edad", "dias-entre-fechas"],
-        "revisar": True,
     },
     {
         "slug": "coste-coche-al-ano",
@@ -801,7 +797,6 @@ return [["Coste total al año", total, "eur"], ["Al mes", total / 12, "eur"], ["
             ("¿Y si mi coche es eléctrico?", "Pon el consumo en kWh/100 km y el precio del kWh en lugar del litro. El resto de gastos se calcula igual."),
         ],
         "relacionadas": ["consumo-combustible", "coste-coche-electrico-vs-gasolina", "coste-viaje-coche"],
-        "revisar": True,
     },
     {
         "slug": "cuanto-cuesta-fumar",
@@ -835,6 +830,5 @@ return [["Gasto al mes", anio / 12, "eur"], ["Gasto al año", anio, "eur"], ["En
             ("¿Y si fumo tabaco de liar?", "Calcula cuántos cigarrillos te salen de una bolsa y pon el precio de la bolsa (más el papel y los filtros) como «precio del paquete»."),
         ],
         "relacionadas": ["ahorro-objetivo", "interes-compuesto", "dividir-cuenta"],
-        "revisar": True,
     },
 ]
