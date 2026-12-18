@@ -7,11 +7,6 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] potencias — potencias y notación científica (matematicas)
-- [ ] pitagoras — teorema de Pitágoras: hipotenusa o cateto (matematicas)
-- [ ] numeros-romanos — convertir números a romanos y al revés (conversores)
-- [ ] metros-pies — metros a pies y pies a metros (conversores)
-- [ ] litros-galones — litros a galones y al revés (conversores)
 - [ ] gramos-tazas-cocina — gramos a tazas y cucharadas para recetas (conversores)
 - [ ] km-h-a-nudos — velocidades: km/h, nudos y m/s (conversores)
 - [ ] hectareas-metros — hectáreas, metros cuadrados y fanegas (conversores)
@@ -91,3 +86,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] datos-moviles — publicada el 2026-12-19
 - [x] ganancias-youtube-tiktok — publicada el 2026-12-19
 - [x] raiz-cuadrada — publicada el 2026-12-19
+- [x] potencias — publicada el 2026-12-19
+- [x] pitagoras — publicada el 2026-12-19
+- [x] numeros-romanos — publicada el 2026-12-19
+- [x] metros-pies — publicada el 2026-12-19
+- [x] litros-galones — publicada el 2026-12-19

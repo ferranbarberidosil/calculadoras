@@ -248,4 +248,118 @@ return [["Datos al mes", mes.toLocaleString("es-ES", { maximumFractionDigits: 1 
         ],
         "relacionadas": ["mb-gb", "tiempo-descarga", "consumo-electrico"],
     },
+{
+        "slug": "numeros-romanos",
+        "titulo": "Conversor de números romanos",
+        "titulo_seo": "Convertir números romanos a arábigos (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte números normales a números romanos y números romanos a normales, del 1 al 3.999, con la explicación paso a paso.",
+        "palabras": ["numeros romanos", "romanos", "convertir romanos", "siglo", "mmxxvi", "numeracion romana"],
+        "intro": "Escribe un número (por ejemplo 2026) o un número romano (por ejemplo MMXXVI) y lo convertimos al otro sistema.",
+        "campos": [
+            {"id": "t", "etiqueta": "Número o número romano", "tipo": "texto", "valor": "2026", "ejemplo": "2026 o MMXXVI"},
+        ],
+        "calculo": r"""
+var s = String(v.t).trim().toUpperCase();
+if (!s) return "Escribe un número o un número romano.";
+var val = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1], sim = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"];
+var aRom = function (n) { var r = "", p = []; for (var i = 0; i < val.length; i++) while (n >= val[i]) { r += sim[i]; n -= val[i]; p.push(sim[i] + " (" + val[i] + ")"); } return [r, p.join(" + ")]; };
+if (/^\d+$/.test(s)) {
+  var n = parseInt(s, 10);
+  if (n < 1 || n > 3999) return "Los números romanos clásicos van del 1 al 3.999.";
+  var r = aRom(n);
+  return [["En números romanos", r[0], "texto"], ["Desglose", r[1], "texto"]];
+}
+if (!/^[MDCLXVI]+$/.test(s)) return "Solo se admiten cifras (0-9) o las letras romanas I, V, X, L, C, D y M.";
+var m = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }, tot = 0;
+for (var i = 0; i < s.length; i++) { var a = m[s[i]], b = m[s[i + 1]] || 0; tot += a < b ? -a : a; }
+if (tot < 1 || tot > 3999 || aRom(tot)[0] !== s) return "«" + s + "» no es un número romano bien escrito." + (tot >= 1 && tot <= 3999 ? " Quizá quisiste escribir " + aRom(tot)[0] + " (" + tot + ")." : "");
+return [["En números arábigos", tot, "int"], ["Desglose", aRom(tot)[1], "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se escriben los números romanos</h2>
+<p>Se usan siete letras: <strong>I</strong> (1), <strong>V</strong> (5), <strong>X</strong> (10), <strong>L</strong> (50), <strong>C</strong> (100), <strong>D</strong> (500) y <strong>M</strong> (1.000).</p>
+<ul>
+<li>Los símbolos se suman de izquierda a derecha, de mayor a menor: XVI = 10 + 5 + 1 = 16.</li>
+<li>Si un símbolo menor va delante de uno mayor, se resta: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400 y CM = 900.</li>
+<li>I, X, C y M se pueden repetir hasta tres veces seguidas; V, L y D nunca se repiten.</li>
+</ul>
+<p>Con estas reglas se llega hasta el 3.999 (MMMCMXCIX). Para números mayores se usaba una raya encima que multiplica por mil, pero hoy apenas se usa. La calculadora comprueba además que el número romano esté bien escrito: por ejemplo, IIII o VX no son correctos.</p>
+""",
+        "faq": [
+            ("¿Cómo se escribe 2026 en números romanos?", "MMXXVI: MM (2.000) + XX (20) + VI (6)."),
+            ("¿Qué siglo es el XXI?", "El siglo 21, que va del año 2001 al 2100."),
+            ("¿Por qué no existe el cero en números romanos?", "Los romanos no tenían un símbolo para el cero: su sistema servía para contar y no lo necesitaban."),
+        ],
+        "relacionadas": ["mb-gb", "potencias", "dia-de-la-semana"],
+    },
+    {
+        "slug": "metros-pies",
+        "titulo": "Conversor de metros a pies",
+        "titulo_seo": "Convertir metros a pies y pies a metros",
+        "categoria": "conversores",
+        "descripcion": "Convierte metros a pies y pies a metros al instante, con pies y pulgadas, yardas y metros cuadrados a pies cuadrados.",
+        "palabras": ["metros a pies", "pies a metros", "feet", "ft", "yardas", "altura en pies", "pies cuadrados"],
+        "intro": "Escribe la medida y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Medida", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "m", "opciones": [("m", "Metros"), ("ft", "Pies"), ("yd", "Yardas"), ("m2", "Metros cuadrados"), ("ft2", "Pies cuadrados")]},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d === undefined ? 3 : d }); };
+if (v.de === "m2") return [["En pies cuadrados", f(v.x / 0.09290304, 2) + " ft²", "texto"], ["En yardas cuadradas", f(v.x / 0.83612736, 2) + " yd²", "texto"]];
+if (v.de === "ft2") return [["En metros cuadrados", f(v.x * 0.09290304, 2) + " m²", "texto"], ["En yardas cuadradas", f(v.x / 9, 2) + " yd²", "texto"]];
+var m = v.de === "m" ? v.x : v.de === "ft" ? v.x * 0.3048 : v.x * 0.9144;
+var pies = m / 0.3048, ent = Math.floor(pies), pulg = (pies - ent) * 12;
+if (pulg >= 11.95) { ent++; pulg = 0; }
+return [["En metros", f(m) + " m", "texto"], ["En pies", f(pies) + " ft", "texto"], ["En pies y pulgadas", ent + " ft " + f(pulg, 1) + " in", "texto"], ["En yardas", f(m / 0.9144) + " yd", "texto"]];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>Desde el acuerdo internacional de 1959, un pie mide exactamente <strong>0,3048 metros</strong> (30,48 cm). Un pie tiene 12 pulgadas y una yarda, 3 pies (0,9144 m).</p>
+<code class="formula">pies = metros / 0,3048 · metros = pies × 0,3048</code>
+<p>Para superficies, un pie cuadrado son 0,09290304 m², así que 1 m² equivale a unos 10,76 ft². Es útil para entender anuncios de pisos en Estados Unidos o las alturas de vuelo de los aviones, que se dan en pies.</p>
+""",
+        "faq": [
+            ("¿Cuántos pies son 1 metro?", "Unos 3,281 pies (3 pies y 3,4 pulgadas)."),
+            ("¿Cuánto es 6 pies en metros?", "1,8288 m, es decir, casi 1,83 m."),
+            ("¿Cuántos metros son 30.000 pies de altura?", "9.144 m. Es una altura de crucero típica de un avión comercial."),
+        ],
+        "relacionadas": ["cm-pulgadas", "km-millas", "area-figuras"],
+    },
+    {
+        "slug": "litros-galones",
+        "titulo": "Conversor de litros a galones",
+        "titulo_seo": "Convertir litros a galones (EE. UU. e imperial) y al revés",
+        "categoria": "conversores",
+        "descripcion": "Convierte litros a galones estadounidenses e imperiales y al revés. También en onzas líquidas y cuartos.",
+        "palabras": ["litros a galones", "galones a litros", "galon", "gallon", "onzas liquidas", "galon americano", "galon imperial"],
+        "intro": "Escribe la cantidad y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "l", "opciones": [("l", "Litros"), ("us", "Galones de EE. UU."), ("uk", "Galones imperiales (Reino Unido)"), ("oz", "Onzas líquidas de EE. UU.")]},
+        ],
+        "calculo": r"""
+var US = 3.785411784, UK = 4.54609, OZ = 0.0295735295625;
+var l = v.de === "l" ? v.x : v.de === "us" ? v.x * US : v.de === "uk" ? v.x * UK : v.x * OZ;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 3 }); };
+return [["En litros", f(l) + " L", "texto"], ["En galones de EE. UU.", f(l / US) + " gal", "texto"], ["En galones imperiales", f(l / UK) + " gal", "texto"], ["En onzas líquidas de EE. UU.", f(l / OZ) + " fl oz", "texto"], ["En cuartos de galón de EE. UU.", f(l / US * 4) + " qt", "texto"]];
+""",
+        "explicacion": """
+<h2>Dos galones distintos</h2>
+<p>Hay dos galones y no miden lo mismo:</p>
+<ul>
+<li><strong>Galón de EE. UU.</strong>: 3,785411784 litros. Es el que se usa en Estados Unidos y en algunos países de Latinoamérica para la gasolina.</li>
+<li><strong>Galón imperial</strong>: 4,54609 litros. Se usa en Reino Unido, Canadá y otros países de la Commonwealth.</li>
+</ul>
+<code class="formula">galones EE. UU. = litros / 3,7854 · litros = galones × 3,7854</code>
+<p>Un galón de EE. UU. tiene 4 cuartos y 128 onzas líquidas (cada una, unos 29,57 ml).</p>
+""",
+        "faq": [
+            ("¿Cuántos litros tiene un galón?", "El galón de EE. UU. tiene 3,785 litros y el imperial, 4,546 litros."),
+            ("¿Cuántos galones son 20 litros?", "Unos 5,28 galones de EE. UU. o 4,4 galones imperiales."),
+            ("¿Cuántos litros son 5 galones?", "18,93 litros si son galones de EE. UU. y 22,73 litros si son imperiales."),
+        ],
+        "relacionadas": ["consumo-combustible", "kg-libras", "km-millas"],
+    },
 ]

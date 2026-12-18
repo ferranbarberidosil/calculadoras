@@ -491,4 +491,87 @@ return out;
         ],
         "relacionadas": ["ecuacion-segundo-grado", "area-figuras", "fracciones"],
     },
+{
+        "slug": "potencias",
+        "titulo": "Calculadora de potencias y notación científica",
+        "titulo_seo": "Calculadora de potencias y notación científica online",
+        "categoria": "matematicas",
+        "descripcion": "Calcula cualquier potencia (base y exponente, también negativos o decimales) y pasa el resultado a notación científica.",
+        "palabras": ["potencia", "exponente", "elevado a", "notacion cientifica", "al cuadrado", "al cubo", "base"],
+        "intro": "Escribe la base y el exponente. Por ejemplo, para calcular 2 elevado a 10, pon 2 y 10.",
+        "campos": [
+            {"id": "b", "etiqueta": "Base", "valor": 2, "paso": "any"},
+            {"id": "e", "etiqueta": "Exponente", "valor": 10, "paso": "any"},
+        ],
+        "calculo": r"""
+var b = v.b, e = v.e;
+if (b === 0 && e < 0) return "0 elevado a un exponente negativo no existe (sería dividir entre cero).";
+if (b < 0 && !Number.isInteger(e)) return "Una base negativa con exponente decimal no da un número real.";
+var r = Math.pow(b, e);
+if (!isFinite(r)) return "El resultado es demasiado grande para calcularlo.";
+var cien = function (x) {
+  if (x === 0) return "0";
+  var ex = Math.floor(Math.log10(Math.abs(x))), m = x / Math.pow(10, ex);
+  if (Math.abs(m) >= 9.9999999995) { m /= 10; ex++; }
+  return m.toLocaleString("es-ES", { maximumFractionDigits: 6 }) + " × 10^" + ex;
+};
+var out = [["Resultado", Math.abs(r) < 1e15 ? r.toLocaleString("es-ES", { maximumFractionDigits: 10 }) : cien(r), "texto"], ["En notación científica", cien(r), "texto"]];
+if (Number.isInteger(e) && e > 1 && e <= 6) out.push(["Desarrollo", Array(e).fill(b < 0 ? "(" + b + ")" : String(b)).join(" × "), "texto"]);
+if (e < 0) out.push(["Equivale a", "1 / " + Math.pow(b, -e).toLocaleString("es-ES", { maximumFractionDigits: 10 }), "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo funcionan las potencias</h2>
+<p>Una potencia es una multiplicación repetida: la <strong>base</strong> se multiplica por sí misma tantas veces como indica el <strong>exponente</strong>. Así, 2<sup>5</sup> = 2 × 2 × 2 × 2 × 2 = 32.</p>
+<ul>
+<li>Cualquier número (salvo 0) elevado a 0 da 1.</li>
+<li>Un exponente negativo es la inversa: 2<sup>−3</sup> = 1/2<sup>3</sup> = 1/8.</li>
+<li>Un exponente fraccionario es una raíz: 9<sup>0,5</sup> = √9 = 3.</li>
+<li>Una base negativa da un resultado positivo con exponente par y negativo con exponente impar.</li>
+</ul>
+<h2>Notación científica</h2>
+<p>Sirve para escribir números muy grandes o muy pequeños como un número entre 1 y 10 multiplicado por una potencia de 10. Por ejemplo, 1.024 = 1,024 × 10<sup>3</sup> y 0,00025 = 2,5 × 10<sup>−4</sup>.</p>
+""",
+        "faq": [
+            ("¿Cuánto es 2 elevado a 10?", "1.024. Por eso 1 KB binario son 1.024 bytes."),
+            ("¿Por qué un número elevado a 0 da 1?", "Porque al dividir potencias de la misma base se restan los exponentes: 5³ / 5³ = 5⁰, y cualquier número dividido entre sí mismo da 1."),
+            ("¿Cómo se escribe 3.000.000 en notación científica?", "3 × 10⁶: se mueve la coma seis posiciones a la izquierda."),
+        ],
+        "relacionadas": ["raiz-cuadrada", "interes-compuesto", "fracciones"],
+    },
+    {
+        "slug": "pitagoras",
+        "titulo": "Calculadora del teorema de Pitágoras",
+        "titulo_seo": "Teorema de Pitágoras: calcular la hipotenusa o un cateto",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la hipotenusa o un cateto de un triángulo rectángulo con el teorema de Pitágoras, además del área, el perímetro y los ángulos.",
+        "palabras": ["pitagoras", "hipotenusa", "cateto", "triangulo rectangulo", "teorema"],
+        "intro": "Elige qué lado quieres calcular y escribe los otros dos.",
+        "campos": [
+            {"id": "q", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "h", "opciones": [("h", "La hipotenusa (conozco los dos catetos)"), ("c", "Un cateto (conozco la hipotenusa y el otro cateto)")]},
+            {"id": "a", "etiqueta": "Cateto a", "valor": 3, "min": 0, "paso": "any", "segun": {"q": {"h": "Cateto a", "c": "Cateto conocido"}}},
+            {"id": "b", "etiqueta": "Cateto b", "valor": 4, "min": 0, "paso": "any", "segun": {"q": {"h": "Cateto b", "c": "Hipotenusa"}}},
+        ],
+        "calculo": r"""
+var a, b, c;
+if (!(v.a > 0) || !(v.b > 0)) return "Escribe dos longitudes mayores que cero.";
+if (v.q === "h") { a = v.a; b = v.b; c = Math.sqrt(a * a + b * b); }
+else { if (v.b <= v.a) return "La hipotenusa tiene que ser más larga que el cateto."; a = v.a; c = v.b; b = Math.sqrt(c * c - a * a); }
+var g = function (x) { return (Math.atan(x) * 180 / Math.PI).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "°"; };
+return [[v.q === "h" ? "Hipotenusa" : "Cateto que faltaba", v.q === "h" ? c : b, "num"], ["Área del triángulo", a * b / 2, "num"], ["Perímetro", a + b + c, "num"], ["Ángulos agudos", g(b / a) + " y " + g(a / b) + " (el otro es de 90°)", "texto"]];
+""",
+        "explicacion": """
+<h2>El teorema de Pitágoras</h2>
+<p>En un triángulo rectángulo (con un ángulo de 90°), el cuadrado de la <strong>hipotenusa</strong> (el lado más largo, opuesto al ángulo recto) es igual a la suma de los cuadrados de los <strong>catetos</strong> (los dos lados que forman el ángulo recto).</p>
+<code class="formula">c² = a² + b² · c = √(a² + b²) · a = √(c² − b²)</code>
+<p>Por ejemplo, con catetos de 3 y 4, la hipotenusa mide √(9 + 16) = √25 = 5. Usa siempre la misma unidad en los dos lados: el resultado sale en esa unidad (y el área, en esa unidad al cuadrado).</p>
+<p>Es muy útil en el día a día: para saber la diagonal de una habitación o de una pantalla, el largo de una escalera apoyada en la pared o comprobar si una esquina está a escuadra (regla del 3-4-5).</p>
+""",
+        "faq": [
+            ("¿Cómo sé cuál es la hipotenusa?", "Es el lado más largo y está enfrente del ángulo recto."),
+            ("¿Sirve para cualquier triángulo?", "No, solo para triángulos rectángulos. Para los demás se usa el teorema del coseno."),
+            ("¿Qué largo de escalera necesito para llegar a 4 m si la apoyo a 1 m de la pared?", "√(4² + 1²) = √17 ≈ 4,12 m."),
+        ],
+        "relacionadas": ["area-figuras", "raiz-cuadrada", "pulgadas-pantalla"],
+    },
 ]
