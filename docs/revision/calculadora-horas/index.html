@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumar y restar horas y minutos: calculadora de horas | TodoCalcula</title>
+<meta name="description" content="Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.">
+<link rel="canonical" href="https://todocalcula.es/calculadora-horas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sumar y restar horas y minutos: calculadora de horas | TodoCalcula">
+<meta property="og:description" content="Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.">
+<meta property="og:url" content="https://todocalcula.es/calculadora-horas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilos.css">
+<meta name="robots" content="noindex, nofollow">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../../categoria/compras-y-negocio/">Compras y negocio</a><a href="../../categoria/dia-a-dia/">Día a día</a><a href="../../categoria/matematicas/">Matemáticas</a><a href="../../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <div class="borrador">📝 <strong>Borrador pendiente de revisar.</strong> Esta calculadora todavía no está publicada: no sale en la web ni en Google.</div><nav class="migas"><a href="../../">Inicio</a> › <a href="../../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de horas y minutos</span></nav>
+  <h1>Calculadora de horas y minutos</h1>
+  <p class="intro">Escribe las dos cantidades de tiempo y elige si quieres sumarlas o restarlas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="h1"><span class="et">Primer tiempo: horas</span><input type="number" inputmode="decimal" step="1" min="0" id="h1" name="h1" value="7"></label><label class="campo" for="m1"><span class="et">Primer tiempo: minutos</span><input type="number" inputmode="decimal" step="1" min="0" id="m1" name="m1" value="45"></label><label class="campo" for="op"><span class="et">Operación</span><select id="op" name="op"><option value="1" selected>Sumar</option><option value="-1">Restar</option></select></label><label class="campo" for="h2"><span class="et">Segundo tiempo: horas</span><input type="number" inputmode="decimal" step="1" min="0" id="h2" name="h2" value="2"></label><label class="campo" for="m2"><span class="et">Segundo tiempo: minutos</span><input type="number" inputmode="decimal" step="1" min="0" id="m2" name="m2" value="30"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se suman las horas</h2>
+<p>Las horas no son decimales: una hora tiene 60 minutos. Por eso la calculadora pasa los dos tiempos a minutos, los suma o los resta y vuelve a convertir el resultado en horas y minutos.</p>
+<code class="formula">minutos totales = horas × 60 + minutos · horas decimales = minutos totales / 60</code>
+<p>Las <strong>horas decimales</strong> sirven para multiplicar por un precio por hora: 7 h 30 min son 7,5 horas. Si el resultado de una resta es negativo, el segundo tiempo era mayor que el primero.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto son 7 h 45 min más 2 h 30 min?</summary><p>10 h 15 min (615 minutos, o 10,25 horas decimales).</p></details><details><summary>¿Cómo paso 1 h 20 min a horas decimales?</summary><p>Divide los minutos entre 60: 20 / 60 = 0,33. Son 1,33 horas.</p></details><details><summary>¿Puedo poner más de 59 minutos?</summary><p>Sí. La calculadora los convierte: 90 minutos cuentan como 1 h 30 min.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a><a class="tarjeta" href="../../dias-entre-fechas/"><strong>Calculadora de días entre fechas</strong><span>Calcula cuántos días, semanas y días laborables hay entre dos fechas. Útil para plazos, contratos y cuentas atrás.</span></a><a class="tarjeta" href="../../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "h1", "tipo": "numero"}, {"id": "m1", "tipo": "numero"}, {"id": "op", "tipo": "opciones"}, {"id": "h2", "tipo": "numero"}, {"id": "m2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var a = v.h1 * 60 + v.m1, b = v.h2 * 60 + v.m2;
+var t = v.op < 0 ? a - b : a + b;
+var neg = t < 0, x = Math.abs(t);
+var h = Math.floor(x / 60), m = Math.round(x - h * 60);
+if (m === 60) { h++; m = 0; }
+var txt = (neg ? "−" : "") + h + " h " + (m < 10 ? "0" : "") + m + " min";
+var aviso = x >= 1440 ? Math.floor(x / 1440) + " días y " + (h % 24) + " h " + (m < 10 ? "0" : "") + m + " min" : "Menos de un día";
+return [["Resultado", txt, "texto"], ["En horas decimales", t / 60, "horas"], ["En minutos", t, "num"], ["En días y horas", aviso, "texto"]];
+};</script>
+<script src="../../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

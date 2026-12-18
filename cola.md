@@ -7,11 +7,6 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] sumar-dias-fecha — sumar o restar días, semanas o meses a una fecha (dia-a-dia)
-- [ ] calculadora-horas — sumar y restar horas y minutos (dia-a-dia)
-- [ ] dia-de-la-semana — qué día de la semana fue o será una fecha (dia-a-dia)
-- [ ] edad-perro — edad de un perro en años humanos según su tamaño (dia-a-dia)
-- [ ] media-mediana-moda — media, mediana y moda de una lista de números (matematicas)
 - [ ] raiz-cuadrada — raíz cuadrada, cúbica y enésima (matematicas)
 - [ ] potencias — potencias y notación científica (matematicas)
 - [ ] pitagoras — teorema de Pitágoras: hipotenusa o cateto (matematicas)
@@ -67,3 +62,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] agua-diaria — borrador para revisar desde el 2026-12-10
 - [x] horas-de-sueno — borrador para revisar desde el 2026-12-10
 - [x] dias-laborables-hasta — borrador para revisar desde el 2026-12-10
+- [x] sumar-dias-fecha — borrador para revisar desde 2026-12-18
+- [x] calculadora-horas — borrador para revisar desde 2026-12-18
+- [x] dia-de-la-semana — borrador para revisar desde 2026-12-18
+- [x] edad-perro — borrador para revisar desde 2026-12-18
+- [x] media-mediana-moda — borrador para revisar desde 2026-12-18

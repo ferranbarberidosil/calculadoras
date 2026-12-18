@@ -251,4 +251,56 @@ return [["Nota media", media, "num"], ["Suma de pesos", sp, "pct"], ["Aviso", sp
         ],
         "relacionadas": ["porcentaje", "regla-de-tres"],
     },
+    {
+        "slug": "media-mediana-moda",
+        "titulo": "Calculadora de media, mediana y moda",
+        "titulo_seo": "Calcular la media, la mediana y la moda de una lista de números",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media, la mediana, la moda, el rango y la desviación típica de una lista de números. Pega los datos y listo.",
+        "palabras": ["media aritmetica", "mediana", "moda", "promedio", "desviacion tipica", "estadistica", "rango"],
+        "intro": "Escribe o pega los números separados por espacios, punto y coma o saltos de línea. Para los decimales puedes usar coma o punto.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Lista de números", "tipo": "texto", "valor": "4 8 15 16 23 42 8", "ejemplo": "Por ejemplo: 4 8 15 16 23 42"},
+        ],
+        "calculo": r"""
+var txt = String(v.datos || "").trim();
+var trozos = txt.split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+if (xs.length === 0) return "Escribe al menos un número.";
+var s = xs.slice().sort(function (a, b) { return a - b; }), N = s.length;
+var suma = s.reduce(function (a, b) { return a + b; }, 0), media = suma / N;
+var mediana = N % 2 ? s[(N - 1) / 2] : (s[N / 2 - 1] + s[N / 2]) / 2;
+var cuenta = {}, max = 0;
+s.forEach(function (x) { cuenta[x] = (cuenta[x] || 0) + 1; if (cuenta[x] > max) max = cuenta[x]; });
+var modas = Object.keys(cuenta).filter(function (k) { return cuenta[k] === max; }).map(Number).sort(function (a, b) { return a - b; });
+var fmt = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var moda = max < 2 ? "No hay moda (ningún valor se repite)" : modas.map(fmt).join(" · ") + " (aparece " + max + " veces)";
+var sc = s.reduce(function (a, x) { return a + (x - media) * (x - media); }, 0);
+return [["Media", media, "num"], ["Mediana", mediana, "num"], ["Moda", moda, "texto"], ["Cantidad de números", N, "int"], ["Suma", suma, "num"], ["Mínimo y máximo", fmt(s[0]) + " y " + fmt(s[N - 1]), "texto"], ["Rango", s[N - 1] - s[0], "num"], ["Desviación típica (población)", Math.sqrt(sc / N), "num"], ["Desviación típica (muestra)", N > 1 ? fmt(Math.sqrt(sc / (N - 1))) : "Hacen falta al menos 2 números", "texto"], ["Datos ordenados", s.map(fmt).join(" · "), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es cada medida</h2>
+<p>La <strong>media</strong> (o promedio) es la suma de todos los valores dividida entre cuántos hay. La <strong>mediana</strong> es el valor que queda en el centro cuando los ordenas de menor a mayor; si hay un número par de datos, es la media de los dos centrales. La <strong>moda</strong> es el valor que más se repite; puede haber varias o ninguna.</p>
+<code class="formula">media = (x₁ + x₂ + … + xₙ) / n · desviación típica = √( Σ(x − media)² / n )</code>
+<p>El <strong>rango</strong> es la diferencia entre el valor más alto y el más bajo, y la <strong>desviación típica</strong> mide cuánto se alejan los datos de la media. Usa la de población si tienes todos los datos, y la de muestra (que divide entre n − 1) si son solo una parte.</p>
+<p>Cuando hay valores muy extremos, la mediana representa mejor el valor típico que la media. Por ejemplo, en los sueldos de una empresa, uno muy alto sube mucho la media, pero apenas mueve la mediana.</p>
+""",
+        "faq": [
+            ("¿Cuál es la media, la mediana y la moda de 4, 8, 15, 16, 23, 42 y 8?", "La media es 116 / 7 ≈ 16,57. Ordenados (4, 8, 8, 15, 16, 23, 42), la mediana es 15 y la moda es 8, que aparece dos veces."),
+            ("¿Cómo escribo los decimales?", "Con coma o con punto (2,5 o 2.5). Separa los números con espacios o punto y coma para que no se confundan con la coma decimal."),
+            ("¿Qué pasa si dos valores se repiten lo mismo?", "Entonces hay dos modas (la serie es bimodal) y la calculadora te muestra las dos."),
+        ],
+        "relacionadas": ["nota-media", "porcentaje", "regla-de-tres"],
+        "revisar": True,
+    },
 ]

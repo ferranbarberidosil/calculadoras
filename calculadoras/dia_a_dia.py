@@ -583,4 +583,175 @@ return [["Días laborables", lab, "int"], ["Días naturales", nat, "int"], ["Sem
         ],
         "relacionadas": ["dias-entre-fechas", "edad", "vacaciones-proporcionales"],
     },
+    {
+        "slug": "sumar-dias-fecha",
+        "titulo": "Calculadora para sumar o restar días a una fecha",
+        "titulo_seo": "Sumar o restar días, semanas o meses a una fecha",
+        "categoria": "dia-a-dia",
+        "descripcion": "Suma o resta días, días laborables, semanas, meses o años a una fecha y descubre qué día cae. Útil para plazos y vencimientos.",
+        "palabras": ["sumar dias", "restar dias", "fecha dentro de", "plazo", "vencimiento", "dias habiles"],
+        "intro": "Elige la fecha de partida, si quieres sumar o restar y cuánto tiempo. Te decimos la fecha que resulta y qué día de la semana es.",
+        "campos": [
+            {"id": "f", "etiqueta": "Fecha de partida", "tipo": "fecha", "valor": "hoy"},
+            {"id": "op", "etiqueta": "Operación", "tipo": "opciones", "valor": 1, "opciones": [(1, "Sumar"), (-1, "Restar")]},
+            {"id": "n", "etiqueta": "Cantidad", "valor": 30, "min": 0, "paso": 1},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "d",
+             "opciones": [("d", "Días naturales"), ("l", "Días laborables (lunes a viernes)"), ("s", "Semanas"), ("m", "Meses"), ("a", "Años")]},
+        ],
+        "calculo": r"""
+var p = String(v.f).split("-");
+if (p.length !== 3) return "Elige una fecha.";
+var y = +p[0], mo = +p[1] - 1, d = +p[2];
+var n = Math.round(v.n), s = v.op < 0 ? -1 : 1;
+if (!(n >= 0)) return "Escribe una cantidad válida.";
+var r;
+if (v.u === "d") r = new Date(y, mo, d + s * n);
+else if (v.u === "s") r = new Date(y, mo, d + s * 7 * n);
+else if (v.u === "m" || v.u === "a") {
+  var meses = v.u === "m" ? n : n * 12;
+  var tm = mo + s * meses, ty = y + Math.floor(tm / 12); tm = ((tm % 12) + 12) % 12;
+  var ult = new Date(ty, tm + 1, 0).getDate();
+  r = new Date(ty, tm, Math.min(d, ult));
+} else {
+  r = new Date(y, mo, d); var k = 0;
+  while (k < n) { r.setDate(r.getDate() + s); var w = r.getDay(); if (w !== 0 && w !== 6) k++; }
+}
+var ini = new Date(y, mo, d);
+var dias = Math.round((r - ini) / 86400000);
+var larga = r.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+return [["Fecha resultante", larga, "texto"], ["En formato corto", r.toLocaleDateString("es-ES"), "texto"], ["Días naturales de diferencia", Math.abs(dias), "dias"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con <strong>días naturales</strong> y <strong>semanas</strong> se cuentan todos los días del calendario (una semana son 7 días). Con <strong>días laborables</strong> solo se cuentan los días de lunes a viernes: se avanza día a día y se saltan los sábados y domingos.</p>
+<p>Con <strong>meses</strong> y <strong>años</strong> se mantiene el mismo día del mes. Si ese día no existe en el mes de destino (por ejemplo, 31 de enero más un mes), se toma el último día de ese mes (28 o 29 de febrero).</p>
+<p>La calculadora no descuenta los festivos, porque cambian según la comunidad autónoma y el municipio. Si tu plazo es en días hábiles, añade a mano los festivos que caigan entre medias.</p>
+""",
+        "faq": [
+            ("¿Qué día será dentro de 90 días?", "Elige la fecha de hoy, «Sumar», 90 y «Días naturales». La calculadora te da la fecha y el día de la semana."),
+            ("¿Los días hábiles incluyen los sábados?", "Depende del trámite. En los plazos administrativos de España los sábados son inhábiles, igual que los domingos y los festivos. Esta calculadora cuenta de lunes a viernes, sin festivos."),
+            ("¿Qué pasa si sumo un mes al 31 de enero?", "Como febrero no tiene 31 días, el resultado es el último día de febrero: el 28, o el 29 si el año es bisiesto."),
+        ],
+        "relacionadas": ["dias-entre-fechas", "dias-laborables-hasta", "edad"],
+        "revisar": True,
+    },
+    {
+        "slug": "calculadora-horas",
+        "titulo": "Calculadora de horas y minutos",
+        "titulo_seo": "Sumar y restar horas y minutos: calculadora de horas",
+        "categoria": "dia-a-dia",
+        "descripcion": "Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.",
+        "palabras": ["sumar horas", "restar horas", "horas y minutos", "horas decimales", "calcular horas trabajadas"],
+        "intro": "Escribe las dos cantidades de tiempo y elige si quieres sumarlas o restarlas.",
+        "campos": [
+            {"id": "h1", "etiqueta": "Primer tiempo: horas", "valor": 7, "min": 0, "paso": 1},
+            {"id": "m1", "etiqueta": "Primer tiempo: minutos", "valor": 45, "min": 0, "paso": 1},
+            {"id": "op", "etiqueta": "Operación", "tipo": "opciones", "valor": 1, "opciones": [(1, "Sumar"), (-1, "Restar")]},
+            {"id": "h2", "etiqueta": "Segundo tiempo: horas", "valor": 2, "min": 0, "paso": 1},
+            {"id": "m2", "etiqueta": "Segundo tiempo: minutos", "valor": 30, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var a = v.h1 * 60 + v.m1, b = v.h2 * 60 + v.m2;
+var t = v.op < 0 ? a - b : a + b;
+var neg = t < 0, x = Math.abs(t);
+var h = Math.floor(x / 60), m = Math.round(x - h * 60);
+if (m === 60) { h++; m = 0; }
+var txt = (neg ? "−" : "") + h + " h " + (m < 10 ? "0" : "") + m + " min";
+var aviso = x >= 1440 ? Math.floor(x / 1440) + " días y " + (h % 24) + " h " + (m < 10 ? "0" : "") + m + " min" : "Menos de un día";
+return [["Resultado", txt, "texto"], ["En horas decimales", t / 60, "horas"], ["En minutos", t, "num"], ["En días y horas", aviso, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se suman las horas</h2>
+<p>Las horas no son decimales: una hora tiene 60 minutos. Por eso la calculadora pasa los dos tiempos a minutos, los suma o los resta y vuelve a convertir el resultado en horas y minutos.</p>
+<code class="formula">minutos totales = horas × 60 + minutos · horas decimales = minutos totales / 60</code>
+<p>Las <strong>horas decimales</strong> sirven para multiplicar por un precio por hora: 7 h 30 min son 7,5 horas. Si el resultado de una resta es negativo, el segundo tiempo era mayor que el primero.</p>
+""",
+        "faq": [
+            ("¿Cuánto son 7 h 45 min más 2 h 30 min?", "10 h 15 min (615 minutos, o 10,25 horas decimales)."),
+            ("¿Cómo paso 1 h 20 min a horas decimales?", "Divide los minutos entre 60: 20 / 60 = 0,33. Son 1,33 horas."),
+            ("¿Puedo poner más de 59 minutos?", "Sí. La calculadora los convierte: 90 minutos cuentan como 1 h 30 min."),
+        ],
+        "relacionadas": ["sueldo-por-hora", "horas-extra", "dias-entre-fechas"],
+        "revisar": True,
+    },
+    {
+        "slug": "dia-de-la-semana",
+        "titulo": "Qué día de la semana fue o será una fecha",
+        "titulo_seo": "¿Qué día de la semana fue? Calculadora de día de la semana",
+        "categoria": "dia-a-dia",
+        "descripcion": "Descubre qué día de la semana fue o será cualquier fecha, el número de semana, el día del año y si el año es bisiesto.",
+        "palabras": ["que dia fue", "que dia cae", "dia de la semana", "numero de semana", "bisiesto", "dia del año"],
+        "intro": "Elige una fecha, pasada o futura, y te decimos en qué día de la semana cae.",
+        "campos": [
+            {"id": "f", "etiqueta": "Fecha", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var p = String(v.f).split("-");
+if (p.length !== 3) return "Elige una fecha.";
+var y = +p[0], mo = +p[1] - 1, d = +p[2];
+var f = new Date(y, mo, d);
+var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+var doy = Math.round((Date.UTC(y, mo, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+var t = new Date(Date.UTC(y, mo, d)); var wd = t.getUTCDay() || 7;
+t.setUTCDate(t.getUTCDate() + 4 - wd);
+var iy = t.getUTCFullYear();
+var sem = Math.ceil(((t - Date.UTC(iy, 0, 1)) / 86400000 + 1) / 7);
+var bis = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+var dif = Math.round((f - hoy) / 86400000);
+var rel = dif === 0 ? "Es hoy" : dif > 0 ? "Dentro de " + dif.toLocaleString("es-ES") + " días" : "Hace " + (-dif).toLocaleString("es-ES") + " días";
+return [["Día de la semana", dias[f.getDay()], "texto"], ["Semana del año (ISO)", sem + (iy !== y ? " (de " + iy + ")" : ""), "texto"], ["Día del año", doy, "int"], ["¿Año bisiesto?", bis ? "Sí, " + y + " tiene 366 días" : "No, " + y + " tiene 365 días", "texto"], ["Respecto a hoy", rel, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>La calculadora usa el calendario gregoriano, el que se usa hoy en casi todo el mundo, y lo aplica también a fechas antiguas. Para fechas anteriores a 1582, cuando se adoptó este calendario, el día de la semana puede no coincidir con el que figura en documentos de la época.</p>
+<p>El <strong>número de semana</strong> sigue la norma ISO 8601, la habitual en Europa: las semanas empiezan en lunes y la semana 1 es la que contiene el primer jueves del año. Por eso los primeros días de enero pueden pertenecer a la última semana del año anterior.</p>
+<p>Un año es <strong>bisiesto</strong> si es divisible entre 4, salvo los que terminan en 00, que solo lo son si son divisibles entre 400 (2000 sí lo fue, 1900 no).</p>
+""",
+        "faq": [
+            ("¿Qué día de la semana nací?", "Elige tu fecha de nacimiento y verás el día de la semana en el primer resultado."),
+            ("¿Por qué el 1 de enero puede estar en la semana 52 o 53?", "Porque, según la norma ISO, la semana 1 es la que contiene el primer jueves del año. Si el 1 de enero cae en viernes, sábado o domingo, pertenece a la última semana del año anterior."),
+            ("¿Cuándo es el próximo año bisiesto?", "Después de 2024, el siguiente es 2028."),
+        ],
+        "relacionadas": ["dias-entre-fechas", "sumar-dias-fecha", "edad"],
+        "revisar": True,
+    },
+    {
+        "slug": "edad-perro",
+        "titulo": "Calculadora de la edad de un perro en años humanos",
+        "titulo_seo": "Edad de un perro en años humanos según su tamaño",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la edad de tu perro en años humanos según su tamaño. Mucho más realista que la vieja regla de multiplicar por 7.",
+        "palabras": ["edad perro", "años de perro", "años humanos", "edad canina", "cuantos años tiene mi perro"],
+        "intro": "Pon la edad de tu perro y su tamaño de adulto. Los perros grandes envejecen más deprisa que los pequeños.",
+        "campos": [
+            {"id": "a", "etiqueta": "Edad del perro", "valor": 5, "unidad": "años", "min": 0, "paso": "any", "ayuda": "Para cachorros, usa decimales: 6 meses son 0,5 años."},
+            {"id": "t", "etiqueta": "Tamaño de adulto", "tipo": "opciones", "valor": "m",
+             "opciones": [("p", "Pequeño (hasta 10 kg)"), ("m", "Mediano (10 a 25 kg)"), ("g", "Grande (25 a 45 kg)"), ("x", "Gigante (más de 45 kg)")]},
+        ],
+        "calculo": r"""
+var a = v.a;
+if (!(a >= 0)) return "Escribe la edad del perro.";
+var k = { p: 4, m: 5, g: 6, x: 7 }[v.t];
+var y1 = v.t === "x" ? 12 : 15, y2 = v.t === "x" ? 22 : 24;
+var h = a <= 1 ? a * y1 : a <= 2 ? y1 + (a - 1) * (y2 - y1) : y2 + (a - 2) * k;
+var etapa = a < 1 ? "Cachorro" : a < 3 ? "Joven" : h < 56 ? "Adulto" : "Sénior";
+var epi = a > 0 ? 16 * Math.log(a) + 31 : 0;
+return [["Edad en años humanos", h, "num"], ["Etapa de vida", etapa, "texto"], ["Con la vieja regla del ×7", a * 7, "num"], ["Con la fórmula epigenética (16·ln(edad) + 31)", a >= 1 ? epi.toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "Solo vale a partir de 1 año", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los perros maduran muy deprisa: al año ya son adultos jóvenes. Por eso el primer año equivale a unos 15 años humanos y el segundo, a unos 9 más (24 en total). A partir de ahí, cada año de perro suma de 4 a 7 años humanos según el tamaño: los perros pequeños viven más y envejecen más despacio que los grandes.</p>
+<code class="formula">a partir de 2 años: edad humana = 24 + (edad − 2) × (4 pequeño · 5 mediano · 6 grande · 7 gigante)</code>
+<p>En los perros gigantes, el primer año se cuenta como 12 y el segundo, como 10 más, porque maduran algo más tarde.</p>
+<p>También te mostramos la <strong>fórmula epigenética</strong> publicada en 2020 por investigadores de la Universidad de California en San Diego (16 × ln(edad) + 31), que se basa en cambios en el ADN de labradores. Todas son aproximaciones: la salud, la raza y los cuidados influyen mucho.</p>
+""",
+        "faq": [
+            ("¿Es verdad que un año de perro son siete humanos?", "No. Es una simplificación: el primer año equivale a unos 15 años humanos y después el ritmo depende del tamaño."),
+            ("¿Cuántos años humanos tiene un perro de 10 años?", "Con esta calculadora, unos 56 si es pequeño, 64 si es mediano, 72 si es grande y 78 si es gigante."),
+            ("¿Cuándo se considera sénior un perro?", "Depende del tamaño: los grandes, hacia los 6 o 7 años; los pequeños, hacia los 9 o 10. Tu veterinario te dirá cuándo conviene hacer revisiones más a menudo."),
+        ],
+        "relacionadas": ["edad", "dias-entre-fechas"],
+        "revisar": True,
+    },
 ]

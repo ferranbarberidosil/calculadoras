@@ -22,7 +22,7 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
    - `slug` en minúsculas con guiones, con las palabras que la gente busca (`sueldo-neto-mexico`);
    - `titulo` claro; `descripcion` de menos de 160 caracteres; `palabras` para el buscador;
    - `intro`, `explicacion` (qué hace, la fórmula y cómo se interpretan los resultados) y de 2 a 4 `faq` reales;
-   - `calculo` en JavaScript. Recibe `v` con los valores de los campos y devuelve una lista `[etiqueta, valor, formato]`, o un texto de aviso si los datos no sirven. Formatos: `eur`, `eur0`, `pct`, `num`, `int`, `anios`, `meses`, `dias`, `horas` y `texto`. Tipos de campo: `numero`, `fecha` (valor `"hoy"` para la fecha actual) y `opciones`;
+   - `calculo` en JavaScript. Recibe `v` con los valores de los campos y devuelve una lista `[etiqueta, valor, formato]`, o un texto de aviso si los datos no sirven. Formatos: `eur`, `eur0`, `pct`, `num`, `int`, `anios`, `meses`, `dias`, `horas` y `texto`. Tipos de campo: `numero`, `fecha` (valor `"hoy"` para la fecha actual), `opciones` y `texto` (texto libre, por ejemplo una lista de números o un número romano; admite `ejemplo` como texto de muestra);
    - `relacionadas`: de 2 a 4 slugs que ya existan;
    - **siempre `"revisar": True`**. Así la calculadora queda como borrador en `docs/revision/` y no se publica hasta que Ferran la apruebe.
    Para calculadoras de otros países, pon la moneda local en `unidad` (MXN, ARS, COP…). Si hace falta una categoría nueva, añádela en `config.py`.

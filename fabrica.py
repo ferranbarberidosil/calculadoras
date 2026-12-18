@@ -24,7 +24,7 @@ SALIDA = RAIZ / "docs"
 ASSETS = RAIZ / "assets"
 
 CLAVES_OBLIGATORIAS = ["slug", "titulo", "categoria", "descripcion", "intro", "campos", "calculo", "explicacion", "faq"]
-TIPOS_CAMPO = {"numero", "fecha", "opciones"}
+TIPOS_CAMPO = {"numero", "fecha", "opciones", "texto"}
 HOY = datetime.date.today().isoformat()
 
 
@@ -137,6 +137,9 @@ def campo_html(c):
     elif tipo == "fecha":
         valor = c.get("valor", "")
         control = f'<input type="date" id="{cid}" name="{cid}" value="{esc(valor if valor != "hoy" else HOY)}" data-hoy="{"1" if valor == "hoy" else ""}">'
+    elif tipo == "texto":
+        ph = f' placeholder="{esc(c["ejemplo"])}"' if c.get("ejemplo") else ""
+        control = f'<input type="text" autocomplete="off" id="{cid}" name="{cid}" value="{esc(c.get("valor", ""))}"{ph}>'
     else:
         attrs = f'type="number" inputmode="decimal" step="{esc(c.get("paso", "any"))}"'
         if "min" in c:
