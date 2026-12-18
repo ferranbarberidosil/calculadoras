@@ -1,6 +1,6 @@
 # La fábrica: instrucciones para Claude
 
-Estas son las instrucciones para Claude (o para cualquier IA que trabaje en este proyecto). **Importante:** las calculadoras nuevas nunca se publican directamente. Primero las revisa Ferran (ver "Revisión y aprobación"). Úsalas cuando el usuario pida "sigue la fábrica", "añade calculadoras" o algo parecido, o cuando se ejecute la tarea programada de la fábrica.
+Estas son las instrucciones para Claude (o para cualquier IA que trabaje en este proyecto). **Modo actual: publicación directa.** Desde el 18/12/2026 Ferran ha pedido publicar las calculadoras nuevas sin revisión previa: **no** les pongas `"revisar": True`. Para que no se cuele ningún error, `probar.py` tiene que salir bien y tienes que comprobar a mano al menos un resultado de cada calculadora. Si Ferran vuelve a pedir que se revisen, se usa el sistema de "Revisión y aprobación". Úsalas cuando el usuario pida "sigue la fábrica", "añade calculadoras" o algo parecido, o cuando se ejecute la tarea programada de la fábrica.
 
 ## Objetivo
 
@@ -24,7 +24,7 @@ Hay que ampliar la web con calculadoras útiles que la gente busque en Google, s
    - `intro`, `explicacion` (qué hace, la fórmula y cómo se interpretan los resultados) y de 2 a 4 `faq` reales;
    - `calculo` en JavaScript. Recibe `v` con los valores de los campos y devuelve una lista `[etiqueta, valor, formato]`, o un texto de aviso si los datos no sirven. Formatos: `eur`, `eur0`, `pct`, `num`, `int`, `anios`, `meses`, `dias`, `horas` y `texto`. Tipos de campo: `numero`, `fecha` (valor `"hoy"` para la fecha actual), `opciones` y `texto` (texto libre, por ejemplo una lista de números o un número romano; admite `ejemplo` como texto de muestra);
    - `relacionadas`: de 2 a 4 slugs que ya existan;
-   - **siempre `"revisar": True`**. Así la calculadora queda como borrador en `docs/revision/` y no se publica hasta que Ferran la apruebe.
+   - `"revisar": True` solo si el modo actual es de revisión (ahora **no**, ver arriba). Con esa marca, la calculadora queda como borrador en `docs/revision/`.
    Para calculadoras de otros países, pon la moneda local en `unidad` (MXN, ARS, COP…). Si hace falta una categoría nueva, añádela en `config.py`.
 6. **Revisar.** Ejecuta `python3 probar.py`: todas tienen que salir `ok`. De cada calculadora nueva, calcula a mano un resultado y comprueba que coincide. Si alguna falla y no la puedes arreglar, quítala y déjala en la cola.
 7. **Dejar para revisar.** Ejecuta `python3 fabrica.py`, mueve las hechas a "Hechas" en `cola.md` (formato `- [x] slug — publicada el AAAA-MM-DD`), añade una línea a `registro.md` y sube los cambios a GitHub en la rama `main`:
