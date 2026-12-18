@@ -7,15 +7,24 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] gramos-tazas-cocina — gramos a tazas y cucharadas para recetas (conversores)
-- [ ] km-h-a-nudos — velocidades: km/h, nudos y m/s (conversores)
-- [ ] hectareas-metros — hectáreas, metros cuadrados y fanegas (conversores)
-- [ ] precio-con-iva-mexico — IVA de México (16 %), con fuente oficial del SAT (compras-y-negocio)
-- [ ] iva-argentina — IVA de Argentina (21 % y reducidos), con fuente oficial de ARCA (compras-y-negocio)
 - [ ] iva-colombia — IVA de Colombia (19 %), con fuente oficial de la DIAN (compras-y-negocio)
 - [ ] precio-venta-amazon — precio de venta con comisiones de marketplace y envío (compras-y-negocio)
 - [ ] roi-marketing — ROI y ROAS de una campaña de publicidad (compras-y-negocio)
 - [ ] coste-empleado — coste total de un empleado para la empresa (trabajo-y-sueldo)
+- [ ] kw-a-cv — kilovatios a caballos de vapor (CV) y al revés, para coches y motores (conversores)
+- [ ] bar-psi — presión de neumáticos: bar, psi y kPa (conversores)
+- [ ] talla-zapatos — tallas de zapatos EU, US, UK y cm (conversores)
+- [ ] edad-gato — edad de un gato en años humanos (dia-a-dia)
+- [ ] peso-ideal — peso ideal según altura y sexo con varias fórmulas (dia-a-dia)
+- [ ] semanas-embarazo — de cuántas semanas estoy embarazada (dia-a-dia)
+- [ ] frigorias-aire-acondicionado — frigorías o BTU que necesita una habitación según sus m² (dia-a-dia)
+- [ ] diferencia-horaria — qué hora es en otra ciudad y diferencia horaria (dia-a-dia)
+- [ ] combinaciones-permutaciones — combinaciones, variaciones y permutaciones (matematicas)
+- [ ] probabilidad — probabilidad de sucesos simples, unión e intersección (matematicas)
+- [ ] escala-planos — medidas reales a partir de un plano o mapa a escala (matematicas)
+- [ ] horas-trabajadas-semana — sumar las horas trabajadas en la semana con descansos (trabajo-y-sueldo)
+- [ ] iva-peru — IGV de Perú (18 %), con fuente oficial de la SUNAT (compras-y-negocio)
+- [ ] iva-chile — IVA de Chile (19 %), con fuente oficial del SII (compras-y-negocio)
 
 ## Hechas
 
@@ -91,3 +100,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] numeros-romanos — publicada el 2026-12-19
 - [x] metros-pies — publicada el 2026-12-19
 - [x] litros-galones — publicada el 2026-12-19
+- [x] gramos-tazas-cocina — publicada el 2026-12-19
+- [x] km-h-a-nudos — publicada el 2026-12-19
+- [x] hectareas-metros — publicada el 2026-12-19
+- [x] precio-con-iva-mexico — publicada el 2026-12-19
+- [x] iva-argentina — publicada el 2026-12-19

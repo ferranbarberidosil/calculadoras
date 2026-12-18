@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular IVA en México: agregar o quitar el 16 % (o el 8 % fronterizo) | TodoCalcula</title>
+<meta name="description" content="Calcula el IVA de México: agrega el 16 % a un precio o desglosa el IVA de un precio con IVA incluido. También con la tasa del 8 % de la frontera.">
+<link rel="canonical" href="https://todocalcula.es/precio-con-iva-mexico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular IVA en México: agregar o quitar el 16 % (o el 8 % fronterizo) | TodoCalcula">
+<meta property="og:description" content="Calcula el IVA de México: agrega el 16 % a un precio o desglosa el IVA de un precio con IVA incluido. También con la tasa del 8 % de la frontera.">
+<meta property="og:url" content="https://todocalcula.es/precio-con-iva-mexico/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de IVA en México (16 % y 8 %)", "url": "https://todocalcula.es/precio-con-iva-mexico/", "description": "Calcula el IVA de México: agrega el 16 % a un precio o desglosa el IVA de un precio con IVA incluido. También con la tasa del 8 % de la frontera.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo saco el IVA de una cantidad en México?", "acceptedAnswer": {"@type": "Answer", "text": "Si la cantidad no lleva IVA, multiplica por 0,16 para saber el IVA, o por 1,16 para el total. Si ya lo lleva, divide entre 1,16 para obtener el subtotal."}}, {"@type": "Question", "name": "¿Cuánto es el IVA de 1000 pesos?", "acceptedAnswer": {"@type": "Answer", "text": "160 pesos con la tasa del 16 %, así que el total es 1160 pesos."}}, {"@type": "Question", "name": "¿Quién puede cobrar el 8 % de IVA?", "acceptedAnswer": {"@type": "Answer", "text": "Los contribuyentes con domicilio fiscal, sucursal o establecimiento en los municipios de la región fronteriza que se hayan inscrito en el estímulo ante el SAT."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de IVA en México (16 % y 8 %)", "item": "https://todocalcula.es/precio-con-iva-mexico/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora de IVA en México (16 % y 8 %)</span></nav>
+  <h1>Calculadora de IVA en México (16 % y 8 %)</h1>
+  <p class="intro">Escribe el importe en pesos, elige si ya lleva IVA o no y la tasa que corresponde.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x"><span class="et">Importe</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="1000"><span>MXN</span></div></label><label class="campo" for="modo"><span class="et">El importe es</span><select id="modo" name="modo"><option value="sin" selected>Sin IVA (quiero agregarlo)</option><option value="con">Con IVA incluido (quiero desglosarlo)</option></select></label><label class="campo" for="t"><span class="et">Tasa de IVA</span><select id="t" name="t"><option value="16" selected>16 % (tasa general)</option><option value="8">8 % (región fronteriza norte o sur, con estímulo fiscal)</option><option value="0">0 % (alimentos y medicinas, entre otros)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Tasas del IVA en México</h2>
+<ul>
+<li><strong>16 %</strong>: tasa general (artículo 1 de la Ley del IVA).</li>
+<li><strong>8 %</strong>: en la región fronteriza norte y sur, los contribuyentes inscritos en el estímulo fiscal aplican un crédito del 50 % del IVA, de modo que la tasa efectiva queda en el 8 %. Según el decreto publicado en el DOF en diciembre de 2025, el estímulo está vigente hasta el 31 de diciembre de 2026; comprueba en el SAT si se ha prorrogado.</li>
+<li><strong>0 %</strong>: alimentos no procesados, medicinas, agua no gaseosa y otros bienes del artículo 2-A de la ley.</li>
+</ul>
+<code class="formula">con IVA = subtotal × 1,16 · subtotal = total / 1,16 · IVA = total − subtotal</code>
+<p>Para desglosar el IVA de un precio que ya lo incluye no se resta el 16 % del total: se divide entre 1,16. Por ejemplo, de $1,160 con IVA, el subtotal es $1,000 y el IVA, $160.</p>
+<p>Fuentes: SAT (minisitio de estímulos fiscales de la región fronteriza) y Diario Oficial de la Federación, consultados en diciembre de 2026.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo saco el IVA de una cantidad en México?</summary><p>Si la cantidad no lleva IVA, multiplica por 0,16 para saber el IVA, o por 1,16 para el total. Si ya lo lleva, divide entre 1,16 para obtener el subtotal.</p></details><details><summary>¿Cuánto es el IVA de 1000 pesos?</summary><p>160 pesos con la tasa del 16 %, así que el total es 1160 pesos.</p></details><details><summary>¿Quién puede cobrar el 8 % de IVA?</summary><p>Los contribuyentes con domicilio fiscal, sucursal o establecimiento en los municipios de la región fronteriza que se hayan inscrito en el estímulo ante el SAT.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../iva-argentina/"><strong>Calculadora de IVA en Argentina (21 %, 10,5 % y 27 %)</strong><span>Calcula el IVA de Argentina: suma el 21 %, 10,5 % o 27 % a un precio neto o saca el IVA de un precio final con IVA incluido.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../variacion-porcentual/"><strong>Calculadora de variación porcentual</strong><span>Calcula el porcentaje de aumento o disminución entre dos valores: precios, ventas, visitas o cualquier dato.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}, {"id": "t", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var p = function (x) { return "$" + x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN"; };
+var base = v.modo === "sin" ? v.x : v.x / (1 + v.t / 100), iva = base * v.t / 100;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA (subtotal)", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (" + v.t + " %)", p(iva), "texto"], ["Subtotal sin IVA", p(base), "texto"], ["Total con IVA", p(base + iva), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

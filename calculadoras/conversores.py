@@ -362,4 +362,116 @@ return [["En litros", f(l) + " L", "texto"], ["En galones de EE. UU.", f(l / US)
         ],
         "relacionadas": ["consumo-combustible", "kg-libras", "km-millas"],
     },
+{
+        "slug": "gramos-tazas-cocina",
+        "titulo": "Conversor de gramos a tazas y cucharadas",
+        "titulo_seo": "Gramos a tazas y cucharadas: conversor para recetas",
+        "categoria": "conversores",
+        "descripcion": "Convierte gramos a tazas, cucharadas y cucharaditas (y al revés) para harina, azúcar, mantequilla, arroz, leche y otros ingredientes.",
+        "palabras": ["gramos a tazas", "tazas a gramos", "cucharadas", "cucharadita", "receta", "harina", "azucar", "medidas cocina", "cup"],
+        "intro": "Elige el ingrediente, escribe la cantidad y la unidad en la que está. Cada ingrediente pesa distinto, por eso una taza de harina no pesa lo mismo que una de azúcar.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingrediente", "tipo": "opciones", "valor": "harina", "opciones": [("harina", "Harina de trigo"), ("azucar", "Azúcar blanco"), ("glas", "Azúcar glas"), ("moreno", "Azúcar moreno"), ("mantequilla", "Mantequilla"), ("arroz", "Arroz crudo"), ("cacao", "Cacao en polvo"), ("avena", "Copos de avena"), ("almendra", "Almendra molida"), ("miel", "Miel"), ("aceite", "Aceite"), ("leche", "Leche o agua")]},
+            {"id": "x", "etiqueta": "Cantidad", "valor": 250, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "g", "opciones": [("g", "Gramos"), ("taza", "Tazas"), ("cs", "Cucharadas soperas"), ("cc", "Cucharaditas"), ("ml", "Mililitros")]},
+        ],
+        "calculo": r"""
+var gTaza = { harina: 125, azucar: 200, glas: 120, moreno: 220, mantequilla: 227, arroz: 185, cacao: 100, avena: 90, almendra: 100, miel: 340, aceite: 216, leche: 240 }[v.ing];
+var tazas = v.u === "g" ? v.x / gTaza : v.u === "taza" ? v.x : v.u === "cs" ? v.x / 16 : v.u === "cc" ? v.x / 48 : v.x / 240;
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var frac = function (t) {
+  var e = Math.floor(t), r = t - e, fr = [[0, ""], [0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"], [1, ""]], b = fr[0];
+  fr.forEach(function (p) { if (Math.abs(p[0] - r) < Math.abs(b[0] - r)) b = p; });
+  if (b[0] === 1) { e++; b = fr[0]; }
+  return (e || !b[1] ? e + " " : "") + b[1] + (Math.abs(b[0] - r) > 0.04 ? " (aprox.)" : "");
+};
+return [["En gramos", f(tazas * gTaza, 0) + " g", "texto"], ["En tazas", f(tazas, 2) + " tazas (≈ " + frac(tazas).trim() + ")", "texto"], ["En cucharadas soperas", f(tazas * 16, 1), "texto"], ["En cucharaditas", f(tazas * 48, 1), "texto"], ["En mililitros (volumen)", f(tazas * 240, 0) + " ml", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se convierte</h2>
+<p>Las tazas y las cucharas miden <strong>volumen</strong>, y los gramos miden <strong>peso</strong>. Para pasar de uno a otro hay que saber cuánto pesa una taza de cada ingrediente. Usamos la taza americana de recetas (240 ml), la cucharada sopera de 15 ml (16 por taza) y la cucharadita de 5 ml (48 por taza).</p>
+<p>Pesos aproximados de una taza: harina 125 g, azúcar blanco 200 g, azúcar glas 120 g, azúcar moreno (prensado) 220 g, mantequilla 227 g, arroz 185 g, cacao 100 g, avena 90 g, almendra molida 100 g, miel 340 g, aceite 216 g y leche o agua 240 g.</p>
+<code class="formula">tazas = gramos / gramos por taza</code>
+<p>Son valores medios: la harina pesa más si se aprieta en la taza y menos si se tamiza. Para repostería, donde la precisión importa, lo más fiable es pesar con una báscula de cocina.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de harina tiene una taza?", "Unos 125 g si se echa con cuchara y se enrasa sin apretar."),
+            ("¿Cuántos gramos son una taza de azúcar?", "Unos 200 g de azúcar blanco, 220 g de azúcar moreno y 120 g de azúcar glas."),
+            ("¿Cuántos gramos tiene una cucharada?", "Depende del ingrediente: una cucharada sopera rasa de azúcar pesa unos 12-13 g y una de harina, unos 8 g."),
+        ],
+        "relacionadas": ["kg-libras", "litros-galones", "regla-de-tres"],
+    },
+    {
+        "slug": "km-h-a-nudos",
+        "titulo": "Conversor de velocidad: km/h, nudos, m/s y mph",
+        "titulo_seo": "Convertir km/h a nudos, m/s y millas por hora",
+        "categoria": "conversores",
+        "descripcion": "Convierte velocidades entre kilómetros por hora, nudos, metros por segundo y millas por hora. Útil para el viento, barcos y aviones.",
+        "palabras": ["nudos", "km/h", "m/s", "mph", "velocidad del viento", "nudos a km/h", "metros por segundo"],
+        "intro": "Escribe la velocidad y elige la unidad en la que está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Velocidad", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "kmh", "opciones": [("kmh", "Kilómetros por hora (km/h)"), ("kn", "Nudos (kn)"), ("ms", "Metros por segundo (m/s)"), ("mph", "Millas por hora (mph)")]},
+        ],
+        "calculo": r"""
+var k = { kmh: 1, kn: 1.852, ms: 3.6, mph: 1.609344 }[v.de], kmh = v.x * k;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var bf = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118], b = 0;
+while (b < bf.length && kmh >= bf[b]) b++;
+return [["En km/h", f(kmh) + " km/h", "texto"], ["En nudos", f(kmh / 1.852) + " kn", "texto"], ["En m/s", f(kmh / 3.6) + " m/s", "texto"], ["En mph", f(kmh / 1.609344) + " mph", "texto"], ["Si es viento: escala Beaufort", "Fuerza " + b, "texto"]];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>Un <strong>nudo</strong> es una milla náutica por hora, y una milla náutica mide exactamente 1.852 m. Por eso 1 nudo = 1,852 km/h. Se usa en navegación, aviación y en los partes de viento.</p>
+<ul>
+<li>1 m/s = 3,6 km/h</li>
+<li>1 mph (milla terrestre por hora) = 1,609344 km/h</li>
+<li>1 nudo = 1,852 km/h ≈ 0,514 m/s</li>
+</ul>
+<code class="formula">nudos = km/h / 1,852 · m/s = km/h / 3,6</code>
+<p>Si la velocidad es la del viento, te indicamos también su fuerza en la escala de Beaufort (de 0, calma, a 12, huracán, a partir de 118 km/h).</p>
+""",
+        "faq": [
+            ("¿Cuántos km/h es un nudo?", "1,852 km/h."),
+            ("¿Cuántos km/h son 20 nudos?", "37,04 km/h, que en la escala Beaufort es fuerza 5 (brisa fresca)."),
+            ("¿Por qué se usan nudos en el mar?", "Porque la milla náutica equivale a un minuto de arco de latitud, lo que facilita los cálculos de navegación con cartas."),
+        ],
+        "relacionadas": ["velocidad-media", "km-millas", "ritmo-carrera"],
+    },
+    {
+        "slug": "hectareas-metros",
+        "titulo": "Conversor de hectáreas a metros cuadrados",
+        "titulo_seo": "Convertir hectáreas a metros cuadrados, áreas, acres y fanegas",
+        "categoria": "conversores",
+        "descripcion": "Convierte hectáreas a metros cuadrados, áreas, kilómetros cuadrados, acres y fanegas, y al revés. Para fincas, parcelas y terrenos.",
+        "palabras": ["hectareas", "metros cuadrados", "fanegas", "acres", "areas", "superficie terreno", "parcela", "finca"],
+        "intro": "Escribe la superficie y elige su unidad. Te la damos en todas las demás.",
+        "campos": [
+            {"id": "x", "etiqueta": "Superficie", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "ha", "opciones": [("ha", "Hectáreas"), ("m2", "Metros cuadrados"), ("a", "Áreas"), ("km2", "Kilómetros cuadrados"), ("ac", "Acres"), ("fan", "Fanegas (de Castilla)")]},
+        ],
+        "calculo": r"""
+var m = { ha: 10000, m2: 1, a: 100, km2: 1000000, ac: 4046.8564224, fan: 6439.56 }, m2 = v.x * m[v.u];
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+return [["En metros cuadrados", f(m2, 2) + " m²", "texto"], ["En hectáreas", f(m2 / 10000, 4) + " ha", "texto"], ["En áreas", f(m2 / 100, 2) + " a", "texto"], ["En kilómetros cuadrados", f(m2 / 1e6, 6) + " km²", "texto"], ["En acres", f(m2 / 4046.8564224, 4) + " acres", "texto"], ["En fanegas de Castilla", f(m2 / 6439.56, 4) + " fanegas", "texto"], ["En campos de fútbol (105 × 68 m)", f(m2 / 7140, 2), "texto"]];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<ul>
+<li>1 hectárea (ha) = 100 áreas = <strong>10.000 m²</strong> (un cuadrado de 100 × 100 m).</li>
+<li>1 área (a) = 100 m².</li>
+<li>1 km² = 100 hectáreas.</li>
+<li>1 acre = 4.046,86 m² (unas 0,405 ha).</li>
+<li>1 fanega de Castilla (marco real) = 6.439,56 m².</li>
+</ul>
+<code class="formula">m² = hectáreas × 10.000</code>
+<p><strong>Ojo con la fanega:</strong> es una medida tradicional que cambia de una comarca a otra. En muchos sitios mide entre unos 3.000 y 7.000 m², así que si tu escritura o tu catastro usan fanegas locales, consulta cuánto mide en tu zona. Las medidas oficiales (catastro y registro) se expresan en metros cuadrados o hectáreas.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros cuadrados tiene una hectárea?", "10.000 m²."),
+            ("¿Cuántas hectáreas son 1.000 m²?", "0,1 hectáreas."),
+            ("¿Cuántos metros tiene una fanega?", "La fanega de Castilla tiene 6.439,56 m², pero varía mucho según la región."),
+        ],
+        "relacionadas": ["area-figuras", "metros-pies", "rentabilidad-alquiler"],
+    },
 ]

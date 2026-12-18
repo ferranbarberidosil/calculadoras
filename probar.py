@@ -39,7 +39,8 @@ def main():
             f"}} catch (e) {{ fallos++; console.log('ERROR  {c['slug']}: ' + e.message); }}\n"
         )
     js += "process.exit(fallos ? 1 : 0);\n"
-    res = subprocess.run(["node", "-e", js], capture_output=True, text=True)
+    # El código va por la entrada estándar: con muchas calculadoras no cabe como argumento.
+    res = subprocess.run(["node", "-"], input=js, capture_output=True, text=True)
     print(res.stdout + res.stderr)
     sys.exit(res.returncode)
 

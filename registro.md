@@ -14,3 +14,4 @@
 | 2026-12-18 | 5 (publicadas directamente: grasa corporal, calorías quemadas, zonas de frecuencia cardíaca, cuenta atrás y edad en un año) | 93 |
 | 2026-12-19 | 5 (publicadas directamente: días para la jubilación, tiempo de descarga, datos móviles, ganancias de YouTube y TikTok, y raíz cuadrada) | 98 |
 | 2026-12-19 | 5 (publicadas directamente: potencias, teorema de Pitágoras, números romanos, metros a pies y litros a galones) | 103 |
+| 2026-12-19 | 5 (publicadas directamente: gramos a tazas, km/h a nudos, hectáreas a m², IVA de México e IVA de Argentina) | 108 |

@@ -194,4 +194,76 @@ return [["Sale más barato", mejor, "texto"], ["Precio por kg o litro de A", k1,
         ],
         "relacionadas": ["descuento", "porcentaje"],
     },
+{
+        "slug": "precio-con-iva-mexico",
+        "titulo": "Calculadora de IVA en México (16 % y 8 %)",
+        "titulo_seo": "Calcular IVA en México: agregar o quitar el 16 % (o el 8 % fronterizo)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de México: agrega el 16 % a un precio o desglosa el IVA de un precio con IVA incluido. También con la tasa del 8 % de la frontera.",
+        "palabras": ["iva mexico", "16 por ciento", "sacar iva", "precio con iva", "desglosar iva", "sat", "iva frontera", "8%"],
+        "intro": "Escribe el importe en pesos, elige si ya lleva IVA o no y la tasa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Importe", "valor": 1000, "min": 0, "paso": "any", "unidad": "MXN"},
+            {"id": "modo", "etiqueta": "El importe es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin IVA (quiero agregarlo)"), ("con", "Con IVA incluido (quiero desglosarlo)")]},
+            {"id": "t", "etiqueta": "Tasa de IVA", "tipo": "opciones", "valor": 16, "opciones": [(16, "16 % (tasa general)"), (8, "8 % (región fronteriza norte o sur, con estímulo fiscal)"), (0, "0 % (alimentos y medicinas, entre otros)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$" + x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN"; };
+var base = v.modo === "sin" ? v.x : v.x / (1 + v.t / 100), iva = base * v.t / 100;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA (subtotal)", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (" + v.t + " %)", p(iva), "texto"], ["Subtotal sin IVA", p(base), "texto"], ["Total con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>Tasas del IVA en México</h2>
+<ul>
+<li><strong>16 %</strong>: tasa general (artículo 1 de la Ley del IVA).</li>
+<li><strong>8 %</strong>: en la región fronteriza norte y sur, los contribuyentes inscritos en el estímulo fiscal aplican un crédito del 50 % del IVA, de modo que la tasa efectiva queda en el 8 %. Según el decreto publicado en el DOF en diciembre de 2025, el estímulo está vigente hasta el 31 de diciembre de 2026; comprueba en el SAT si se ha prorrogado.</li>
+<li><strong>0 %</strong>: alimentos no procesados, medicinas, agua no gaseosa y otros bienes del artículo 2-A de la ley.</li>
+</ul>
+<code class="formula">con IVA = subtotal × 1,16 · subtotal = total / 1,16 · IVA = total − subtotal</code>
+<p>Para desglosar el IVA de un precio que ya lo incluye no se resta el 16 % del total: se divide entre 1,16. Por ejemplo, de $1,160 con IVA, el subtotal es $1,000 y el IVA, $160.</p>
+<p>Fuentes: SAT (minisitio de estímulos fiscales de la región fronteriza) y Diario Oficial de la Federación, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el IVA de una cantidad en México?", "Si la cantidad no lleva IVA, multiplica por 0,16 para saber el IVA, o por 1,16 para el total. Si ya lo lleva, divide entre 1,16 para obtener el subtotal."),
+            ("¿Cuánto es el IVA de 1000 pesos?", "160 pesos con la tasa del 16 %, así que el total es 1160 pesos."),
+            ("¿Quién puede cobrar el 8 % de IVA?", "Los contribuyentes con domicilio fiscal, sucursal o establecimiento en los municipios de la región fronteriza que se hayan inscrito en el estímulo ante el SAT."),
+        ],
+        "relacionadas": ["iva", "iva-argentina", "descuento", "margen-beneficio"],
+    },
+    {
+        "slug": "iva-argentina",
+        "titulo": "Calculadora de IVA en Argentina (21 %, 10,5 % y 27 %)",
+        "titulo_seo": "Calcular IVA en Argentina: sumar o sacar el 21 %, 10,5 % o 27 %",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Argentina: suma el 21 %, 10,5 % o 27 % a un precio neto o saca el IVA de un precio final con IVA incluido.",
+        "palabras": ["iva argentina", "21%", "10,5%", "27%", "sacar iva", "precio neto", "arca", "afip", "precio final"],
+        "intro": "Escribí el importe en pesos, elegí si ya incluye IVA y la alícuota que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Importe", "valor": 10000, "min": 0, "paso": "any", "unidad": "ARS"},
+            {"id": "modo", "etiqueta": "El importe es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Neto, sin IVA (quiero sumarlo)"), ("con", "Final, con IVA incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Alícuota de IVA", "tipo": "opciones", "valor": 21, "opciones": [(21, "21 % (general)"), (10.5, "10,5 % (reducida)"), (27, "27 % (luz, gas, agua y telecomunicaciones fuera de viviendas)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var neto = v.modo === "sin" ? v.x : v.x / (1 + v.t / 100), iva = neto * v.t / 100;
+return [[v.modo === "sin" ? "Precio final con IVA" : "Precio neto sin IVA", p(v.modo === "sin" ? neto + iva : neto), "texto"], ["IVA (" + String(v.t).replace(".", ",") + " %)", p(iva), "texto"], ["Neto sin IVA", p(neto), "texto"], ["Total con IVA", p(neto + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>Alícuotas del IVA en Argentina</h2>
+<p>Según el artículo 28 de la Ley de Impuesto al Valor Agregado (texto actualizado consultado en argentina.gob.ar en diciembre de 2026):</p>
+<ul>
+<li><strong>21 %</strong>: alícuota general, la de la mayoría de bienes y servicios.</li>
+<li><strong>10,5 %</strong>: alícuota reducida (la mitad de la general) para, entre otros, carnes y animales vivos, frutas, verduras y hortalizas frescas, granos, harina de trigo, pan y productos de panadería sin envasar, intereses de préstamos y transporte de pasajeros.</li>
+<li><strong>27 %</strong>: venta de gas, energía eléctrica y agua por medidor, y algunos servicios de telecomunicaciones, cuando no son para una vivienda y el comprador es responsable inscripto o monotributista.</li>
+</ul>
+<code class="formula">final = neto × (1 + alícuota) · neto = final / (1 + alícuota)</code>
+<p>Para sacar el IVA de un precio final no se resta el 21 %: se divide entre 1,21. De $ 12.100 con IVA, el neto es $ 10.000 y el IVA, $ 2.100.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el IVA del 21 % de un precio final?", "Dividí el precio entre 1,21 para obtener el neto. La diferencia entre el precio final y el neto es el IVA."),
+            ("¿Qué productos tienen IVA del 10,5 %?", "Entre otros, la carne, las frutas y verduras frescas, el pan sin envasar, la harina de trigo y el transporte de pasajeros."),
+            ("¿Cuándo se aplica el 27 %?", "En la luz, el gas, el agua y ciertos servicios de telecomunicaciones que no son para viviendas, cuando el cliente es responsable inscripto o monotributista."),
+        ],
+        "relacionadas": ["iva", "precio-con-iva-mexico", "descuento", "margen-beneficio"],
+    },
 ]
