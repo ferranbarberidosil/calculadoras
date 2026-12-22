@@ -6,16 +6,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
-- [ ] hipoteca-mixta — cuota de una hipoteca mixta: tramo fijo y después euríbor más diferencial (prestamos-e-hipotecas)
-- [ ] cambiar-hipoteca-de-banco — si compensa cambiar la hipoteca de banco (subrogación): ahorro frente a gastos (prestamos-e-hipotecas)
-- [ ] prestamo-americano — préstamo americano: solo intereses y el capital al final (prestamos-e-hipotecas)
-- [ ] financiacion-cuota-final-coche — financiación de coche con cuota final o valor futuro garantizado (prestamos-e-hipotecas)
-- [ ] renting-o-comprar-coche — renting o comprar un coche financiado: qué sale más barato (prestamos-e-hipotecas)
+- [ ] intereses-poliza-credito — intereses y comisiones de una póliza o línea de crédito según lo dispuesto (prestamos-e-hipotecas)
 - [ ] porcentaje-financiacion-hipoteca — qué porcentaje del precio o de la tasación me financia el banco (LTV) (prestamos-e-hipotecas)
 - [ ] intereses-hipoteca-por-anio — capital e intereses que pago en un año concreto de la hipoteca (prestamos-e-hipotecas)
 - [ ] intereses-prestamo-por-dias — intereses de un préstamo o deuda por días con base 360 o 365 (prestamos-e-hipotecas)
 - [ ] cuanto-me-prestan-segun-cuota — cuánto dinero puedo pedir según la cuota que puedo pagar (prestamos-e-hipotecas)
-- [ ] subida-euribor-cuota — cuánto sube o baja mi cuota si el euríbor cambia (prestamos-e-hipotecas)
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
@@ -442,3 +437,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ampliar-plazo-hipoteca — publicada el 2026-12-22
 - [x] comision-amortizacion-anticipada — publicada el 2026-12-22
 - [x] reducir-cuota-o-plazo — descartada (ya la cubre amortizacion-anticipada)
+- [x] hipoteca-mixta — publicada el 2026-12-22
+- [x] cambiar-hipoteca-de-banco — publicada el 2026-12-22
+- [x] prestamo-americano — publicada el 2026-12-22
+- [x] financiacion-cuota-final-coche — publicada el 2026-12-22
+- [x] cuota-leasing — publicada el 2026-12-22
+- [x] subida-euribor-cuota — descartada (ya la cubre euribor-revision-hipoteca)

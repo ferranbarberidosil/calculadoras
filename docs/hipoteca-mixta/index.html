@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipoteca mixta: cuota en el tramo fijo y en el variable | TodoCalcula</title>
+<meta name="description" content="Calcula la cuota de una hipoteca mixta en los años a tipo fijo y después con euríbor más diferencial, y cuánto pagarás de intereses en total.">
+<link rel="canonical" href="https://todocalcula.es/hipoteca-mixta/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hipoteca mixta: cuota en el tramo fijo y en el variable | TodoCalcula">
+<meta property="og:description" content="Calcula la cuota de una hipoteca mixta en los años a tipo fijo y después con euríbor más diferencial, y cuánto pagarás de intereses en total.">
+<meta property="og:url" content="https://todocalcula.es/hipoteca-mixta/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de hipoteca mixta", "url": "https://todocalcula.es/hipoteca-mixta/", "description": "Calcula la cuota de una hipoteca mixta en los años a tipo fijo y después con euríbor más diferencial, y cuánto pagarás de intereses en total.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es una hipoteca mixta?", "acceptedAnswer": {"@type": "Answer", "text": "Una hipoteca con un interés fijo los primeros años (normalmente de 5 a 15) y variable el resto, con el euríbor más un diferencial."}}, {"@type": "Question", "name": "¿Me interesa una mixta o una fija?", "acceptedAnswer": {"@type": "Answer", "text": "La mixta suele tener un fijo inicial más bajo, pero después dependes del euríbor. Compara las dos con el mismo plazo y varios euríbor."}}, {"@type": "Question", "name": "¿Puedo amortizar durante el tramo fijo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, pero la comisión por amortizar en ese tramo puede ser la de tipo fijo. Revisa tu contrato."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de hipoteca mixta", "item": "https://todocalcula.es/hipoteca-mixta/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Calculadora de hipoteca mixta</span></nav>
+  <h1>Calculadora de hipoteca mixta</h1>
+  <p class="intro">Escribe el importe y el plazo, cuántos años tiene el tramo fijo y su interés, y el euríbor que esperas para después junto con tu diferencial.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="imp"><span class="et">Importe de la hipoteca</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="imp" name="imp" value="200000"><span>€</span></div></label><label class="campo" for="plazo"><span class="et">Plazo total</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="50" id="plazo" name="plazo" value="30"><span>años</span></div></label><label class="campo" for="af"><span class="et">Años a tipo fijo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="50" id="af" name="af" value="10"><span>años</span></div></label><label class="campo" for="tf"><span class="et">Interés del tramo fijo (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="tf" name="tf" value="2.5"><span>%</span></div></label><label class="campo" for="eur"><span class="et">Euríbor que esperas en el tramo variable</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="-1" id="eur" name="eur" value="2.5"><span>%</span></div></label><label class="campo" for="dif"><span class="et">Diferencial del tramo variable</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="dif" name="dif" value="0.8"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Durante el tramo fijo, la cuota se calcula como si toda la hipoteca fuera a ese interés, con el sistema francés:</p>
+<code class="formula">Cuota fija = Importe × i<sub>f</sub> ÷ (1 − (1 + i<sub>f</sub>)<sup>−n</sup>)</code>
+<p>Al acabar el tramo fijo, se calcula lo que queda por pagar y la cuota se recalcula para los años restantes con el interés variable (euríbor + diferencial):</p>
+<code class="formula">Cuota variable = Pendiente × i<sub>v</sub> ÷ (1 − (1 + i<sub>v</sub>)<sup>−(n − n<sub>f</sub>)</sup>)</code>
+<h2>Ejemplo</h2>
+<p>200.000 € a 30 años, 10 años al 2,5 % y después euríbor del 2,5 % + 0,8 %. La cuota del tramo fijo es de 790,24 €. Al cabo de 10 años quedan unos 149.100 € y, con un 3,3 %, la cuota sube a unos 850 €.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>Nadie sabe qué euríbor habrá dentro de 10 años: prueba un escenario bajo y uno alto.</li>
+<li>En el tramo variable la cuota se revisa cada 6 o 12 meses. Aquí se supone un euríbor constante.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es una hipoteca mixta?</summary><p>Una hipoteca con un interés fijo los primeros años (normalmente de 5 a 15) y variable el resto, con el euríbor más un diferencial.</p></details><details><summary>¿Me interesa una mixta o una fija?</summary><p>La mixta suele tener un fijo inicial más bajo, pero después dependes del euríbor. Compara las dos con el mismo plazo y varios euríbor.</p></details><details><summary>¿Puedo amortizar durante el tramo fijo?</summary><p>Sí, pero la comisión por amortizar en ese tramo puede ser la de tipo fijo. Revisa tu contrato.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../hipoteca-fija-vs-variable/"><strong>Hipoteca fija o variable: calculadora para comparar</strong><span>Compara una hipoteca a tipo fijo con una variable según el euríbor que esperas: cuotas, intereses totales y el euríbor a partir del cual conviene la fija.</span></a><a class="tarjeta" href="../euribor-revision-hipoteca/"><strong>Calculadora de revisión de la hipoteca variable por el euríbor</strong><span>Calcula cuánto sube o baja la cuota de tu hipoteca variable en la revisión según el euríbor anterior, el nuevo y tu diferencial.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../comision-amortizacion-anticipada/"><strong>Comisión por amortización anticipada de la hipoteca</strong><span>Calcula la comisión máxima por amortizar o cancelar tu hipoteca antes de tiempo según los límites legales de la Ley 5/2019 para tipo fijo y variable.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "imp", "tipo": "numero"}, {"id": "plazo", "tipo": "numero"}, {"id": "af", "tipo": "numero"}, {"id": "tf", "tipo": "numero"}, {"id": "eur", "tipo": "numero"}, {"id": "dif", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.imp), n = Math.round(Number(v.plazo) * 12), nf = Math.round(Number(v.af) * 12);
+var a = (Number(v.tf) || 0) / 1200, b = ((Number(v.eur) || 0) + (Number(v.dif) || 0)) / 1200;
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 12)) return "El plazo tiene que ser de al menos 1 año.";
+if (!(nf >= 1) || nf >= n) return "Los años a tipo fijo tienen que ser más de 0 y menos que el plazo total.";
+function cuota(cap, i, m) { return i === 0 ? cap / m : cap * i / (1 - Math.pow(1 + i, -m)); }
+var q1 = cuota(P, a, n);
+var pend = a === 0 ? P - q1 * nf : P * Math.pow(1 + a, nf) - q1 * (Math.pow(1 + a, nf) - 1) / a;
+var q2 = cuota(pend, b, n - nf);
+var tot = q1 * nf + q2 * (n - nf);
+return [
+  ["Cuota en el tramo fijo", q1, "eur"],
+  ["Cuota en el tramo variable", q2, "eur"],
+  ["Diferencia de cuota al pasar a variable", q2 - q1, "eur"],
+  ["Capital pendiente al acabar el tramo fijo", pend, "eur"],
+  ["Interés del tramo variable", (b * 1200), "pct"],
+  ["Intereses totales", tot - P, "eur"],
+  ["Total que pagarás", tot, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

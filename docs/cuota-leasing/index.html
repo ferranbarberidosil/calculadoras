@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuota de leasing: cuota mensual con IVA, valor residual e intereses | TodoCalcula</title>
+<meta name="description" content="Calcula la cuota mensual de un leasing de coche, maquinaria o equipos, con el valor residual de la opción de compra, el IVA y los intereses totales.">
+<link rel="canonical" href="https://todocalcula.es/cuota-leasing/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuota de leasing: cuota mensual con IVA, valor residual e intereses | TodoCalcula">
+<meta property="og:description" content="Calcula la cuota mensual de un leasing de coche, maquinaria o equipos, con el valor residual de la opción de compra, el IVA y los intereses totales.">
+<meta property="og:url" content="https://todocalcula.es/cuota-leasing/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de cuota de leasing", "url": "https://todocalcula.es/cuota-leasing/", "description": "Calcula la cuota mensual de un leasing de coche, maquinaria o equipos, con el valor residual de la opción de compra, el IVA y los intereses totales.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre leasing y renting?", "acceptedAnswer": {"@type": "Answer", "text": "En el leasing al final puedes comprar el bien por el valor residual y los gastos de mantenimiento son tuyos. En el renting no hay opción de compra y la cuota suele incluir seguro y mantenimiento."}}, {"@type": "Question", "name": "¿Qué es el valor residual?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que pagas al final si quieres quedarte el bien. Suele ser igual a una cuota o un porcentaje pequeño del precio."}}, {"@type": "Question", "name": "¿Por qué se paga al principio de mes?", "acceptedAnswer": {"@type": "Answer", "text": "Es lo habitual en el leasing: la primera cuota se paga al firmar. Eso hace la cuota algo más baja que si se pagara al final de mes."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de cuota de leasing", "item": "https://todocalcula.es/cuota-leasing/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Calculadora de cuota de leasing</span></nav>
+  <h1>Calculadora de cuota de leasing</h1>
+  <p class="intro">Escribe el precio sin IVA del bien, el interés, los meses y el valor residual de la opción de compra. Verás la cuota con y sin IVA y lo que pagarás en total.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="precio"><span class="et">Precio del bien sin IVA</span><div class="con-unidad"><input type="number" inputmode="decimal" step="500" min="0" id="precio" name="precio" value="30000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Interés anual (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="tin" name="tin" value="6"><span>%</span></div></label><label class="campo" for="n"><span class="et">Número de cuotas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="120" id="n" name="n" value="48"><span>meses</span></div></label><label class="campo" for="vr"><span class="et">Valor residual (opción de compra)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" max="100" id="vr" name="vr" value="2"><span>% del precio</span></div></label><label class="campo" for="pago"><span class="et">Las cuotas se pagan</span><select id="pago" name="pago"><option value="ant" selected>Al principio de cada mes (lo habitual)</option><option value="pos">Al final de cada mes</option></select></label><label class="campo" for="iva"><span class="et">IVA</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="iva" name="iva" value="21"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El leasing es un alquiler con opción de compra: pagas cuotas durante el plazo y al final puedes quedarte el bien pagando el valor residual. La cuota devuelve el precio menos el valor residual, más los intereses de todo:</p>
+<code class="formula">Cuota = (Precio − Residual × (1 + i)<sup>−n</sup>) × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>Si las cuotas se pagan al principio de cada mes, como es habitual en el leasing, la cuota se divide entre (1 + i). A cada cuota y al valor residual se les suma el IVA.</p>
+<h2>Ejemplo</h2>
+<p>Una furgoneta de 30.000 € sin IVA al 6 % en 48 cuotas, con un valor residual del 2 % (600 €) y cuotas al principio de mes. La cuota sin IVA es de unos 690 € y con el 21 % de IVA, de unos 835 €.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>El tipo general del IVA en España es el 21 % (Ley 37/1992 del IVA, artículo 90). Si el bien tiene otro tipo, cámbialo.</li>
+<li>Las empresas y autónomos pueden deducir el IVA y gastos del leasing si el bien se usa en la actividad; consulta los límites con tu asesor o en la Agencia Tributaria.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre leasing y renting?</summary><p>En el leasing al final puedes comprar el bien por el valor residual y los gastos de mantenimiento son tuyos. En el renting no hay opción de compra y la cuota suele incluir seguro y mantenimiento.</p></details><details><summary>¿Qué es el valor residual?</summary><p>Lo que pagas al final si quieres quedarte el bien. Suele ser igual a una cuota o un porcentaje pequeño del precio.</p></details><details><summary>¿Por qué se paga al principio de mes?</summary><p>Es lo habitual en el leasing: la primera cuota se paga al firmar. Eso hace la cuota algo más baja que si se pagara al final de mes.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../financiacion-cuota-final-coche/"><strong>Financiación de coche con cuota final</strong><span>Calcula la cuota de un coche financiado con cuota final o valor futuro garantizado, cuánto pagas en total y la TAE real de la financiación.</span></a><a class="tarjeta" href="../cuota-prestamo-coche/"><strong>Calculadora de préstamo para comprar un coche</strong><span>Calcula la cuota mensual de la financiación de un coche con entrada, comisión de apertura y cuota final (multiopción o PCP), y cuánto pagas de más.</span></a><a class="tarjeta" href="../renting-o-comprar-coche/"><strong>Calculadora de renting o comprar coche</strong><span>Compara cuánto te cuesta de verdad un coche con renting, comprado al contado o financiado, contando seguro, mantenimiento, impuestos y lo que vale al venderlo.</span></a><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "precio", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "vr", "tipo": "numero"}, {"id": "pago", "tipo": "opciones"}, {"id": "iva", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.precio), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.n)), VR = P * (Number(v.vr) || 0) / 100, t = (Number(v.iva) || 0) / 100;
+if (!(P > 0)) return "Escribe el precio del bien.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+if (VR >= P) return "El valor residual tiene que ser menor que el precio.";
+var d = Math.pow(1 + i, -n);
+var q = i === 0 ? (P - VR) / n : (P - VR * d) * i / (1 - d);
+if (v.pago === "ant") q = q / (1 + i);
+var tot = q * n + VR;
+return [
+  ["Cuota sin IVA", q, "eur"],
+  ["IVA de cada cuota", q * t, "eur"],
+  ["Cuota con IVA", q * (1 + t), "eur"],
+  ["Valor residual (sin IVA)", VR, "eur"],
+  ["Intereses totales", tot - P, "eur"],
+  ["Total pagado sin IVA (cuotas + residual)", tot, "eur"],
+  ["Total pagado con IVA", tot * (1 + t), "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

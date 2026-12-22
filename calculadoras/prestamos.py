@@ -1205,4 +1205,285 @@ return [
         ],
         "relacionadas": ["amortizacion-anticipada", "cuanto-me-queda-de-hipoteca", "hipoteca-fija-vs-variable", "hipoteca"],
     },
+    {
+        "slug": "hipoteca-mixta",
+        "titulo": "Calculadora de hipoteca mixta",
+        "titulo_seo": "Hipoteca mixta: cuota en el tramo fijo y en el variable",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de una hipoteca mixta en los años a tipo fijo y después con euríbor más diferencial, y cuánto pagarás de intereses en total.",
+        "palabras": ["hipoteca mixta", "calculadora hipoteca mixta", "cuota hipoteca mixta", "hipoteca mixta tramo fijo variable", "simulador hipoteca mixta", "hipoteca mixta euribor"],
+        "intro": "Escribe el importe y el plazo, cuántos años tiene el tramo fijo y su interés, y el euríbor que esperas para después junto con tu diferencial.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "plazo", "etiqueta": "Plazo total", "valor": 30, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "af", "etiqueta": "Años a tipo fijo", "valor": 10, "unidad": "años", "min": 0, "max": 50, "paso": 1},
+            {"id": "tf", "etiqueta": "Interés del tramo fijo (TIN)", "valor": 2.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "eur", "etiqueta": "Euríbor que esperas en el tramo variable", "valor": 2.5, "unidad": "%", "min": -1, "paso": 0.05},
+            {"id": "dif", "etiqueta": "Diferencial del tramo variable", "valor": 0.8, "unidad": "%", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), n = Math.round(Number(v.plazo) * 12), nf = Math.round(Number(v.af) * 12);
+var a = (Number(v.tf) || 0) / 1200, b = ((Number(v.eur) || 0) + (Number(v.dif) || 0)) / 1200;
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 12)) return "El plazo tiene que ser de al menos 1 año.";
+if (!(nf >= 1) || nf >= n) return "Los años a tipo fijo tienen que ser más de 0 y menos que el plazo total.";
+function cuota(cap, i, m) { return i === 0 ? cap / m : cap * i / (1 - Math.pow(1 + i, -m)); }
+var q1 = cuota(P, a, n);
+var pend = a === 0 ? P - q1 * nf : P * Math.pow(1 + a, nf) - q1 * (Math.pow(1 + a, nf) - 1) / a;
+var q2 = cuota(pend, b, n - nf);
+var tot = q1 * nf + q2 * (n - nf);
+return [
+  ["Cuota en el tramo fijo", q1, "eur"],
+  ["Cuota en el tramo variable", q2, "eur"],
+  ["Diferencia de cuota al pasar a variable", q2 - q1, "eur"],
+  ["Capital pendiente al acabar el tramo fijo", pend, "eur"],
+  ["Interés del tramo variable", (b * 1200), "pct"],
+  ["Intereses totales", tot - P, "eur"],
+  ["Total que pagarás", tot, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Durante el tramo fijo, la cuota se calcula como si toda la hipoteca fuera a ese interés, con el sistema francés:</p>
+<code class="formula">Cuota fija = Importe × i<sub>f</sub> ÷ (1 − (1 + i<sub>f</sub>)<sup>−n</sup>)</code>
+<p>Al acabar el tramo fijo, se calcula lo que queda por pagar y la cuota se recalcula para los años restantes con el interés variable (euríbor + diferencial):</p>
+<code class="formula">Cuota variable = Pendiente × i<sub>v</sub> ÷ (1 − (1 + i<sub>v</sub>)<sup>−(n − n<sub>f</sub>)</sup>)</code>
+<h2>Ejemplo</h2>
+<p>200.000 € a 30 años, 10 años al 2,5 % y después euríbor del 2,5 % + 0,8 %. La cuota del tramo fijo es de 790,24 €. Al cabo de 10 años quedan unos 149.100 € y, con un 3,3 %, la cuota sube a unos 850 €.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>Nadie sabe qué euríbor habrá dentro de 10 años: prueba un escenario bajo y uno alto.</li>
+<li>En el tramo variable la cuota se revisa cada 6 o 12 meses. Aquí se supone un euríbor constante.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué es una hipoteca mixta?", "Una hipoteca con un interés fijo los primeros años (normalmente de 5 a 15) y variable el resto, con el euríbor más un diferencial."),
+            ("¿Me interesa una mixta o una fija?", "La mixta suele tener un fijo inicial más bajo, pero después dependes del euríbor. Compara las dos con el mismo plazo y varios euríbor."),
+            ("¿Puedo amortizar durante el tramo fijo?", "Sí, pero la comisión por amortizar en ese tramo puede ser la de tipo fijo. Revisa tu contrato."),
+        ],
+        "relacionadas": ["hipoteca-fija-vs-variable", "euribor-revision-hipoteca", "hipoteca", "comision-amortizacion-anticipada"],
+    },
+    {
+        "slug": "cambiar-hipoteca-de-banco",
+        "titulo": "¿Compensa cambiar la hipoteca de banco?",
+        "titulo_seo": "Cambiar la hipoteca de banco (subrogación): ¿compensa?",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto ahorras al llevar tu hipoteca a otro banco con un interés más bajo, restando los gastos del cambio, y en cuántos meses los recuperas.",
+        "palabras": ["cambiar hipoteca de banco", "subrogacion hipoteca compensa", "mejorar hipoteca otro banco", "subrogacion acreedor", "cambiar hipoteca ahorro", "llevar hipoteca a otro banco"],
+        "intro": "Escribe lo que te queda por pagar, los años que faltan, tu interés actual, el que te ofrece el otro banco y lo que te costaría el cambio.",
+        "campos": [
+            {"id": "pend", "etiqueta": "Capital pendiente", "valor": 140000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "anios", "etiqueta": "Años que quedan", "valor": 22, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "t0", "etiqueta": "Interés actual (TIN)", "valor": 3.6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "t1", "etiqueta": "Interés del banco nuevo (TIN)", "valor": 2.6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "gastos", "etiqueta": "Gastos del cambio (comisión, tasación, notaría…)", "valor": 1500, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var P = Number(v.pend), n = Math.round(Number(v.anios) * 12), a = (Number(v.t0) || 0) / 1200, b = (Number(v.t1) || 0) / 1200, G = Number(v.gastos) || 0;
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los años que quedan.";
+function cuota(i) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var q0 = cuota(a), q1 = cuota(b), ah = (q0 - q1) * n, neto = ah - G;
+var f = function (x) { return Math.abs(x).toLocaleString("es-ES", {maximumFractionDigits: 0}); };
+var r = [
+  ["¿Compensa?", neto > 0 ? "Sí: ahorras " + f(neto) + " € netos" : "No: pierdes " + f(neto) + " €", "texto"],
+  ["Cuota actual", q0, "eur"],
+  ["Cuota en el banco nuevo", q1, "eur"],
+  ["Ahorro al mes", q0 - q1, "eur"],
+  ["Ahorro total en intereses", ah, "eur"],
+  ["Gastos del cambio", G, "eur"],
+];
+if (q0 > q1) r.push(["Meses para recuperar los gastos", Math.ceil(G / (q0 - q1)), "meses"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota de lo que te queda por pagar con tu interés y con el del banco nuevo, para los mismos años (sistema francés). La diferencia de cuota por el número de cuotas es lo que ahorras en intereses; a eso se le restan los gastos del cambio.</p>
+<code class="formula">Ahorro neto = (cuota actual − cuota nueva) × meses que quedan − gastos</code>
+<code class="formula">Meses para recuperar = gastos ÷ ahorro al mes</code>
+<h2>Ejemplo</h2>
+<p>Te quedan 140.000 € a 22 años al 3,6 % (cuota de unos 768 €). Otro banco te ofrece un 2,6 % (unos 697 €). Ahorras unos 72 € al mes, casi 19.000 € en total. Con 1.500 € de gastos, los recuperas en unos 21 meses.</p>
+<h2>Qué gastos hay</h2>
+<ul>
+<li>La compensación por reembolso anticipado que cobre tu banco actual, con los límites legales (mira la calculadora de comisión por amortización anticipada).</li>
+<li>Tasación y, según el caso, notaría y registro. En hipotecas firmadas desde junio de 2019, buena parte de los gastos de formalización los paga el banco.</li>
+<li>Seguros o productos vinculados que te pida el banco nuevo: si cuestan más que los actuales, súmalos a los gastos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué es la subrogación de acreedor?", "Llevar tu hipoteca a otro banco que mejora las condiciones. Tu banco actual tiene la opción de igualar la oferta antes de que te vayas."),
+            ("¿Merece la pena por pocas décimas?", "Depende de lo que debas y de los años que quedan. Con poco capital pendiente o pocos años, los gastos pueden comerse el ahorro."),
+            ("¿Y si el banco nuevo me obliga a contratar seguros?", "Suma su coste extra durante los años que quedan a los gastos, o usa la calculadora de hipoteca bonificada."),
+        ],
+        "relacionadas": ["comision-amortizacion-anticipada", "hipoteca-bonificada-compensa", "cuanto-me-queda-de-hipoteca", "hipoteca-fija-vs-variable"],
+    },
+    {
+        "slug": "prestamo-americano",
+        "titulo": "Calculadora de préstamo americano",
+        "titulo_seo": "Préstamo americano: cuota de solo intereses y pago final del capital",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula un préstamo americano, en el que pagas solo intereses y devuelves todo el capital al final, y compáralo con un préstamo francés de cuota fija.",
+        "palabras": ["prestamo americano", "sistema americano amortizacion", "prestamo solo intereses", "prestamo bullet", "amortizacion americana", "hipoteca solo intereses"],
+        "intro": "Escribe el importe, el interés y el plazo. Verás la cuota de intereses, el pago final y cuánto tendrías que ahorrar cada mes para devolver el capital.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 50000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 5, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "rent", "etiqueta": "Rentabilidad de lo que ahorras para devolverlo", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), r = (Number(v.rent) || 0) / 1200;
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var qi = P * i, Ia = qi * n;
+var qf = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)), If = qf * n - P;
+var ah = r === 0 ? P / n : P * r / (Math.pow(1 + r, n) - 1);
+return [
+  ["Cuota mensual (solo intereses)", qi, "eur"],
+  ["Pago final (capital + última cuota)", P + qi, "eur"],
+  ["Intereses totales (americano)", Ia, "eur"],
+  ["Cuota del mismo préstamo francés", qf, "eur"],
+  ["Intereses totales (francés)", If, "eur"],
+  ["Intereses de más con el americano", Ia - If, "eur"],
+  ["Ahorro al mes para reunir el capital", ah, "eur"],
+  ["Cuota más ahorro al mes", qi + ah, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>En un préstamo americano no devuelves capital durante el plazo: cada mes pagas solo los intereses y, al final, devuelves todo el importe de golpe.</p>
+<code class="formula">Cuota = Importe × TIN ÷ 12</code>
+<code class="formula">Intereses totales = Importe × TIN ÷ 12 × meses</code>
+<p>Para devolver el capital al final, lo normal es ir apartando dinero. La cantidad mensual necesaria, si ese ahorro rinde una rentabilidad r mensual, es:</p>
+<code class="formula">Ahorro al mes = Importe × r ÷ ((1 + r)<sup>n</sup> − 1)</code>
+<h2>Ejemplo</h2>
+<p>50.000 € al 5 % a 5 años: pagas 208,33 € al mes de intereses y 50.208,33 € el último mes. En total, 12.500 € de intereses, frente a unos 6.613 € con un préstamo francés de cuota fija (943,56 € al mes).</p>
+<h2>Cuándo se usa</h2>
+<ul>
+<li>Préstamos puente, financiación de empresas o inversores que esperan un ingreso grande al final (vender un piso, cobrar un proyecto).</li>
+<li>Siempre pagas más intereses que con un francés, porque debes todo el capital durante todo el plazo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué se paga más intereses?", "Porque la deuda no baja nunca hasta el final. En un préstamo francés, cada cuota devuelve algo de capital y los intereses van bajando."),
+            ("¿Qué pasa si no tengo el dinero al final?", "Es el gran riesgo: tendrías que refinanciar o vender lo que compraste. Por eso conviene ahorrar el capital mes a mes."),
+            ("¿Es lo mismo que un préstamo con carencia?", "Se parece: en la carencia de capital también pagas solo intereses, pero solo unos meses, y después empiezas a devolver capital."),
+        ],
+        "relacionadas": ["prestamo-personal", "hipoteca-carencia", "prestamo-cuota-capital-constante", "cuadro-amortizacion-prestamo"],
+    },
+    {
+        "slug": "financiacion-cuota-final-coche",
+        "titulo": "Financiación de coche con cuota final",
+        "titulo_seo": "Coche con cuota final (valor futuro garantizado): cuota y coste real",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un coche financiado con cuota final o valor futuro garantizado, cuánto pagas en total y la TAE real de la financiación.",
+        "palabras": ["cuota final coche", "valor futuro garantizado", "financiacion coche cuota final", "multiopcion coche", "pcp coche", "ultima cuota coche"],
+        "intro": "Escribe el precio al contado, la entrada, el interés, los meses y la cuota final que te proponen. Verás la cuota mensual, el coste total y la TAE.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del coche al contado", "valor": 25000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "ent", "etiqueta": "Entrada", "valor": 4000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 7.5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "n", "etiqueta": "Número de cuotas", "valor": 36, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "vf", "etiqueta": "Cuota final (valor futuro garantizado)", "valor": 11000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 3, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.precio) - (Number(v.ent) || 0), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.n)), F = Number(v.vf) || 0;
+var G = P * (Number(v.com) || 0) / 100;
+if (!(P > 0)) return "La entrada cubre todo el precio: no necesitas financiación.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+if (F >= P) return "La cuota final no puede ser igual o mayor que lo que financias.";
+var d = Math.pow(1 + i, -n);
+var q = i === 0 ? (P - F) / n : (P - F * d) * i / (1 - d);
+var qs = i === 0 ? P / n : P * i / (1 - d);
+var tot = (Number(v.ent) || 0) + q * n + F + G;
+function vp(j) { return j === 0 ? q * n + F : q * (1 - Math.pow(1 + j, -n)) / j + F * Math.pow(1 + j, -n); }
+var lo = 0, hi = 1, cap = P - G;
+if (vp(0) <= cap) { lo = hi = 0; } else { for (var k = 0; k < 200; k++) { var m = (lo + hi) / 2; if (vp(m) > cap) lo = m; else hi = m; } }
+return [
+  ["Cuota mensual", q, "eur"],
+  ["Cuota final", F, "eur"],
+  ["Cuota sin cuota final (préstamo normal)", qs, "eur"],
+  ["Total pagado si te quedas el coche", tot, "eur"],
+  ["Coste de la financiación (intereses + comisión)", tot - Number(v.precio), "eur"],
+  ["Intereses", q * n + F - P, "eur"],
+  ["TAE", (Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En la financiación con cuota final (también llamada multiopción o valor futuro garantizado), una parte del préstamo se deja para el final. Durante el plazo solo devuelves la diferencia, pero pagas intereses de todo:</p>
+<code class="formula">Cuota = (Financiado − Cuota final × (1 + i)<sup>−n</sup>) × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>La TAE es el interés que iguala lo que recibes (lo financiado menos la comisión) con todas las cuotas y la cuota final.</p>
+<h2>Ejemplo</h2>
+<p>Coche de 25.000 € con 4.000 € de entrada: financias 21.000 € al 7,5 % en 36 cuotas con una cuota final de 11.000 €. La cuota mensual es de unos 380 €, frente a unos 653 € de un préstamo normal. Si te quedas el coche, pagas en total unos 29.300 €, más de 4.300 € por encima del precio al contado.</p>
+<h2>Al final del plazo puedes</h2>
+<ul>
+<li>Pagar la cuota final y quedarte el coche (o refinanciarla, con más intereses).</li>
+<li>Devolver el coche, si cumple los kilómetros y el estado pactados, y no pagar la cuota final.</li>
+<li>Cambiarlo por otro coche y usar su valor para la cuota final.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué la cuota es tan baja?", "Porque una parte grande del préstamo se aplaza al final. Sigues pagando intereses por esa parte durante todo el plazo."),
+            ("¿Qué pasa si me paso de kilómetros?", "Si devuelves el coche, suelen cobrar una penalización por kilómetro extra o por daños. Revisa el contrato antes de firmar."),
+            ("¿Compensa frente a un préstamo normal?", "Si te vas a quedar el coche, casi siempre pagas más intereses. Compensa si piensas cambiar de coche al final del plazo."),
+        ],
+        "relacionadas": ["cuota-prestamo-coche", "financiar-compra-a-plazos", "tae", "cuota-leasing"],
+    },
+    {
+        "slug": "cuota-leasing",
+        "titulo": "Calculadora de cuota de leasing",
+        "titulo_seo": "Cuota de leasing: cuota mensual con IVA, valor residual e intereses",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota mensual de un leasing de coche, maquinaria o equipos, con el valor residual de la opción de compra, el IVA y los intereses totales.",
+        "palabras": ["cuota leasing", "calculadora leasing", "leasing coche empresa", "valor residual leasing", "leasing autonomo", "arrendamiento financiero cuota"],
+        "intro": "Escribe el precio sin IVA del bien, el interés, los meses y el valor residual de la opción de compra. Verás la cuota con y sin IVA y lo que pagarás en total.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del bien sin IVA", "valor": 30000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "n", "etiqueta": "Número de cuotas", "valor": 48, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "vr", "etiqueta": "Valor residual (opción de compra)", "valor": 2, "unidad": "% del precio", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "pago", "etiqueta": "Las cuotas se pagan", "tipo": "opciones", "valor": "ant", "opciones": [("ant", "Al principio de cada mes (lo habitual)"), ("pos", "Al final de cada mes")]},
+            {"id": "iva", "etiqueta": "IVA", "valor": 21, "unidad": "%", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.n)), VR = P * (Number(v.vr) || 0) / 100, t = (Number(v.iva) || 0) / 100;
+if (!(P > 0)) return "Escribe el precio del bien.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+if (VR >= P) return "El valor residual tiene que ser menor que el precio.";
+var d = Math.pow(1 + i, -n);
+var q = i === 0 ? (P - VR) / n : (P - VR * d) * i / (1 - d);
+if (v.pago === "ant") q = q / (1 + i);
+var tot = q * n + VR;
+return [
+  ["Cuota sin IVA", q, "eur"],
+  ["IVA de cada cuota", q * t, "eur"],
+  ["Cuota con IVA", q * (1 + t), "eur"],
+  ["Valor residual (sin IVA)", VR, "eur"],
+  ["Intereses totales", tot - P, "eur"],
+  ["Total pagado sin IVA (cuotas + residual)", tot, "eur"],
+  ["Total pagado con IVA", tot * (1 + t), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El leasing es un alquiler con opción de compra: pagas cuotas durante el plazo y al final puedes quedarte el bien pagando el valor residual. La cuota devuelve el precio menos el valor residual, más los intereses de todo:</p>
+<code class="formula">Cuota = (Precio − Residual × (1 + i)<sup>−n</sup>) × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>Si las cuotas se pagan al principio de cada mes, como es habitual en el leasing, la cuota se divide entre (1 + i). A cada cuota y al valor residual se les suma el IVA.</p>
+<h2>Ejemplo</h2>
+<p>Una furgoneta de 30.000 € sin IVA al 6 % en 48 cuotas, con un valor residual del 2 % (600 €) y cuotas al principio de mes. La cuota sin IVA es de unos 690 € y con el 21 % de IVA, de unos 835 €.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>El tipo general del IVA en España es el 21 % (Ley 37/1992 del IVA, artículo 90). Si el bien tiene otro tipo, cámbialo.</li>
+<li>Las empresas y autónomos pueden deducir el IVA y gastos del leasing si el bien se usa en la actividad; consulta los límites con tu asesor o en la Agencia Tributaria.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre leasing y renting?", "En el leasing al final puedes comprar el bien por el valor residual y los gastos de mantenimiento son tuyos. En el renting no hay opción de compra y la cuota suele incluir seguro y mantenimiento."),
+            ("¿Qué es el valor residual?", "Lo que pagas al final si quieres quedarte el bien. Suele ser igual a una cuota o un porcentaje pequeño del precio."),
+            ("¿Por qué se paga al principio de mes?", "Es lo habitual en el leasing: la primera cuota se paga al firmar. Eso hace la cuota algo más baja que si se pagara al final de mes."),
+        ],
+        "relacionadas": ["financiacion-cuota-final-coche", "cuota-prestamo-coche", "renting-o-comprar-coche", "tae"],
+    },
 ]
