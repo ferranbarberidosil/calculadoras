@@ -2819,4 +2819,261 @@ return res;
         ],
         "relacionadas": ["probabilidad", "ratio-riesgo-beneficio", "riesgo-cartera-dos-activos", "media-ponderada"],
     },
+{
+        "slug": "comparar-depositos",
+        "titulo": "Comparar dos depósitos o cuentas: cuál rinde más",
+        "titulo_seo": "Comparar depósitos a plazo fijo: qué depósito da más intereses netos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Compara dos depósitos o cuentas remuneradas con distinta TAE, plazo y saldo máximo, y descubre cuál te deja más intereses netos tras la retención del 19 %.",
+        "palabras": ["comparar depositos", "que deposito es mejor", "comparador depositos plazo fijo", "deposito 6 meses o 12 meses", "comparar cuentas remuneradas", "mejor deposito intereses", "tae deposito comparar"],
+        "intro": "Escribe el dinero que quieres colocar y los datos de los dos depósitos. Si un depósito es más corto, suponemos que al vencer reinviertes el dinero al tipo que indiques hasta completar el plazo del otro.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Dinero a invertir", "valor": 20000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "t1", "etiqueta": "TAE del depósito A", "valor": 2.5, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "m1", "etiqueta": "Plazo del depósito A", "valor": 6, "min": 1, "paso": 1, "unidad": "meses"},
+            {"id": "x1", "etiqueta": "Saldo máximo del depósito A (0 sin límite)", "valor": 0, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "t2", "etiqueta": "TAE del depósito B", "valor": 2.1, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "m2", "etiqueta": "Plazo del depósito B", "valor": 12, "min": 1, "paso": 1, "unidad": "meses"},
+            {"id": "x2", "etiqueta": "Saldo máximo del depósito B (0 sin límite)", "valor": 0, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "rein", "etiqueta": "TAE a la que reinviertes al vencer el más corto", "valor": 1.8, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var c = Number(v.cap), ri = (Number(v.rein) || 0) / 100;
+var d = [[Number(v.t1) / 100, Math.floor(Number(v.m1)), Number(v.x1) || 0], [Number(v.t2) / 100, Math.floor(Number(v.m2)), Number(v.x2) || 0]];
+if (!(c > 0)) return "Escribe el dinero a invertir.";
+for (var i = 0; i < 2; i++) if (!(d[i][0] >= 0 && d[i][1] >= 1)) return "Revisa la TAE y el plazo de los dos depósitos.";
+var H = Math.max(d[0][1], d[1][1]);
+var neto = function (k) {
+  var t = d[k][0], m = d[k][1], mx = d[k][2], rem = mx > 0 ? Math.min(c, mx) : c;
+  var g = rem * (Math.pow(1 + t, m / 12) - 1) * 0.81;
+  if (m < H) { var s = c + g; g += s * (Math.pow(1 + ri, (H - m) / 12) - 1) * 0.81; }
+  return g;
+};
+var a = neto(0), b = neto(1);
+return [
+  ["Mejor opción a " + H + " meses", a > b ? "Depósito A" : b > a ? "Depósito B" : "Empate", "texto"],
+  ["Intereses netos con A", a, "eur"],
+  ["Intereses netos con B", b, "eur"],
+  ["Diferencia", Math.abs(a - b), "eur"],
+  ["TAE neta equivalente de A", (Math.pow(1 + a / c, 12 / H) - 1) * 100, "pct"],
+  ["TAE neta equivalente de B", (Math.pow(1 + b / c, 12 / H) - 1) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo los comparamos</h2>
+<p>Para comparar de forma justa, miramos los dos depósitos durante el mismo tiempo: el plazo del más largo. Cuando vence el más corto, suponemos que reinviertes el capital y los intereses al tipo que pongas.</p>
+<code class="formula">Intereses netos = saldo remunerado × ((1 + TAE)<sup>meses ÷ 12</sup> − 1) × (1 − 0,19)</code>
+<p>Restamos la retención del 19 % que aplica el banco a los intereses en 2026, según el <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf" rel="nofollow">cuadro de retenciones de la Agencia Tributaria</a>.</p>
+<h2>Ejemplo</h2>
+<p>20.000 € en un depósito a 6 meses al 2,5 % o en uno a 12 meses al 2,1 %. Si al vencer el de 6 meses reinviertes al 1,8 %, al cabo de un año el de 6 meses deja unos 347 € netos y el de 12 meses, 340 €: casi igual. Si los tipos bajan más, gana el de 12 meses.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si cancelo un depósito antes de tiempo?", "Muchos permiten cancelarlo con una penalización sobre los intereses; algunos no lo permiten. Mira las condiciones antes de contratarlo."),
+            ("¿Está garantizado mi dinero?", "Los depósitos en bancos españoles están cubiertos por el Fondo de Garantía de Depósitos hasta 100.000 € por titular y entidad."),
+            ("¿Qué TAE de reinversión pongo?", "La que creas que habrá cuando venza el depósito corto. Si esperas bajadas de tipos, pon una más baja que la actual."),
+        ],
+        "relacionadas": ["interes-plazo-fijo", "intereses-cuenta-remunerada", "escalera-depositos", "rentabilidad-letras-del-tesoro"],
+    },
+{
+        "slug": "escalera-depositos",
+        "titulo": "Escalera de depósitos: reparto y vencimientos",
+        "titulo_seo": "Escalera de depósitos: cómo repartir el dinero en varios plazos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Reparte tu dinero en una escalera de depósitos a distintos plazos para tener liquidez periódica y calcula los intereses netos de cada escalón.",
+        "palabras": ["escalera de depositos", "estrategia escalera depositos", "repartir dinero depositos", "depositos escalonados", "liquidez depositos", "ladder depositos", "escalera letras del tesoro"],
+        "intro": "Escribe el dinero total, cuántos escalones quieres y cada cuántos meses vence uno. Pon la TAE del plazo más corto y del más largo; los intermedios se interpolan.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Dinero total", "valor": 30000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "n", "etiqueta": "Número de escalones", "valor": 4, "min": 2, "max": 12, "paso": 1},
+            {"id": "sep", "etiqueta": "Meses entre vencimientos", "valor": 3, "min": 1, "max": 24, "paso": 1, "unidad": "meses"},
+            {"id": "tmin", "etiqueta": "TAE del plazo más corto", "valor": 1.8, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "tmax", "etiqueta": "TAE del plazo más largo", "valor": 2.4, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var c = Number(v.cap), n = Math.floor(Number(v.n)), s = Math.floor(Number(v.sep)), a = Number(v.tmin) / 100, b = Number(v.tmax) / 100;
+if (!(c > 0)) return "Escribe el dinero total.";
+if (!(n >= 2 && n <= 12)) return "Pon entre 2 y 12 escalones.";
+if (!(s >= 1)) return "Escribe los meses entre vencimientos.";
+var parte = c / n, tot = 0, r = [["Dinero en cada escalón", parte, "eur0"]];
+for (var i = 1; i <= n; i++) {
+  var m = s * i, t = a + (b - a) * (i - 1) / (n - 1);
+  var g = parte * (Math.pow(1 + t, m / 12) - 1) * 0.81;
+  tot += g;
+  r.push(["Escalón " + i + ": " + m + " meses al " + (t * 100).toFixed(2).replace(".", ",") + " %", g, "eur"]);
+}
+r.push(["Intereses netos de la primera vuelta", tot, "eur"]);
+r.push(["Tendrás dinero disponible cada", s + " meses", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es una escalera de depósitos</h2>
+<p>En vez de meter todo el dinero en un solo depósito, lo repartes a partes iguales en varios con plazos escalonados (por ejemplo, 3, 6, 9 y 12 meses). Cada vez que vence uno, tienes dinero disponible; si no lo necesitas, lo vuelves a colocar al plazo más largo. Así combinas liquidez con los tipos más altos de los plazos largos.</p>
+<code class="formula">Intereses netos de cada escalón = parte × ((1 + TAE)<sup>meses ÷ 12</sup> − 1) × 0,81</code>
+<p>Descontamos la retención del 19 % de 2026. Las TAE intermedias se reparten en línea recta entre la más corta y la más larga; si conoces las reales, ajusta el resultado.</p>
+<h2>Ejemplo</h2>
+<p>30.000 € en 4 escalones de 7.500 € a 3, 6, 9 y 12 meses, del 1,8 % al 2,4 %: en la primera vuelta ganas unos 330 € netos y tienes 7.500 € disponibles cada 3 meses.</p>
+""",
+        "faq": [
+            ("¿Para qué sirve una escalera?", "Para no tener todo el dinero bloqueado mucho tiempo y para repartir el riesgo de que cambien los tipos de interés."),
+            ("¿Se puede hacer con Letras del Tesoro?", "Sí, es muy habitual: comprar Letras a 3, 6, 9 y 12 meses y renovar cada una al vencer."),
+            ("¿Qué hago cuando vence un escalón?", "Si no necesitas el dinero, colócalo al plazo más largo de la escalera para mantener la estructura."),
+        ],
+        "relacionadas": ["comparar-depositos", "interes-plazo-fijo", "rentabilidad-letras-del-tesoro", "fondo-de-emergencia"],
+    },
+{
+        "slug": "rentabilidad-airbnb",
+        "titulo": "Rentabilidad de un piso turístico o alquiler vacacional",
+        "titulo_seo": "Rentabilidad de un alquiler vacacional o piso turístico tipo Airbnb",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad de un piso turístico según el precio por noche, la ocupación, las comisiones de la plataforma, la limpieza y los gastos fijos.",
+        "palabras": ["rentabilidad airbnb", "rentabilidad piso turistico", "alquiler vacacional rentabilidad", "cuanto gana un piso turistico", "ocupacion alquiler vacacional", "airbnb o alquiler tradicional", "ingresos airbnb"],
+        "intro": "Escribe el precio por noche, la ocupación que esperas, las comisiones y los gastos. Comprueba antes que tu municipio y tu comunidad de vecinos permiten el uso turístico.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Valor del piso (o precio de compra con gastos)", "valor": 200000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "noche", "etiqueta": "Precio medio por noche", "valor": 90, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "ocup", "etiqueta": "Ocupación media del año", "valor": 60, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "estancia", "etiqueta": "Estancia media", "valor": 3, "min": 1, "paso": "any", "unidad": "noches"},
+            {"id": "com", "etiqueta": "Comisión de la plataforma y gestión", "valor": 18, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "limp", "etiqueta": "Coste de limpieza por estancia", "valor": 35, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "fijos", "etiqueta": "Gastos fijos al año (suministros, comunidad, IBI, seguro, wifi)", "valor": 3600, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "trad", "etiqueta": "Alquiler mensual en alquiler tradicional (para comparar)", "valor": 900, "min": 0, "paso": 10, "unidad": "€"},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), pn = Number(v.noche), o = Number(v.ocup) / 100, e = Number(v.estancia), c = Number(v.com) / 100, l = Number(v.limp) || 0, f = Number(v.fijos) || 0, t = Number(v.trad) || 0;
+if (!(P > 0 && pn > 0)) return "Escribe el valor del piso y el precio por noche.";
+if (!(o >= 0 && o <= 1 && e >= 1)) return "Revisa la ocupación y la estancia media.";
+var noches = 365 * o, ing = noches * pn, est = noches / e;
+var gastos = ing * c + est * l + f;
+var neto = ing - gastos;
+var r = [
+  ["Rentabilidad neta", neto / P * 100, "pct"],
+  ["Beneficio neto al año (antes de impuestos)", neto, "eur0"],
+  ["Ingresos brutos al año", ing, "eur0"],
+  ["Noches ocupadas", noches, "int"],
+  ["Gastos totales", gastos, "eur0"],
+  ["Ocupación mínima para cubrir gastos", f / (365 * (pn * (1 - c) - l / e)) * 100, "pct"],
+];
+if (t > 0) {
+  var tn = t * 12 - f * 0.6;
+  r.push(["Beneficio neto con alquiler tradicional (aprox.)", tn, "eur0"]);
+  r.push(["Diferencia a favor del " + (neto > tn ? "alquiler turístico" : "alquiler tradicional"), Math.abs(neto - tn), "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<code class="formula">Ingresos = 365 × ocupación × precio por noche</code>
+<code class="formula">Gastos = ingresos × comisión + estancias × limpieza + gastos fijos</code>
+<code class="formula">Rentabilidad neta = (ingresos − gastos) ÷ valor del piso</code>
+<p>Las estancias son las noches ocupadas divididas entre la estancia media. Para comparar con el alquiler tradicional suponemos que en ese caso pagarías alrededor del 60 % de los gastos fijos (sin suministros ni wifi, que paga el inquilino).</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 200.000 € a 90 € la noche con un 60 % de ocupación ingresa unos 19.700 € al año. Con un 18 % de comisiones, 35 € de limpieza cada 3 noches y 3.600 € de gastos fijos, quedan unos 10.000 €: una rentabilidad neta del 5 %. En alquiler tradicional a 900 € al mes quedarían unos 8.640 €.</p>
+<h2>Antes de lanzarte</h2>
+<p>Muchas ciudades limitan o prohíben las nuevas licencias turísticas, las comunidades de vecinos pueden vetarlas y hay que registrar el piso. El alquiler turístico exige además mucha más gestión. Estos ingresos tributan en la renta.</p>
+""",
+        "faq": [
+            ("¿Qué ocupación es realista?", "Depende muchísimo de la zona y la temporada: en ciudades turísticas puede superar el 70 %, y en zonas de playa con temporada corta, quedarse en el 40 %."),
+            ("¿Hace falta licencia?", "Sí, en la mayoría de comunidades hay que inscribir la vivienda en el registro turístico autonómico y, desde 2025, también obtener el número de registro único estatal."),
+            ("¿Es más rentable que el alquiler tradicional?", "Suele dar más ingresos brutos, pero con más gastos, trabajo, riesgo regulatorio y meses vacíos. La diferencia neta a veces es pequeña."),
+        ],
+        "relacionadas": ["rentabilidad-alquiler", "rentabilidad-con-hipoteca", "rentabilidad-alquiler-habitaciones", "periodo-de-recuperacion-inversion"],
+    },
+{
+        "slug": "rentabilidad-plaza-garaje",
+        "titulo": "Rentabilidad de una plaza de garaje o un trastero",
+        "titulo_seo": "Rentabilidad de comprar una plaza de garaje o un trastero para alquilar",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad bruta y neta de comprar una plaza de garaje o un trastero para alquilarlo, con impuestos de compra, gastos y meses vacía.",
+        "palabras": ["rentabilidad plaza de garaje", "invertir en plaza de garaje", "rentabilidad trastero", "alquilar plaza garaje", "comprar garaje para alquilar", "plaza de parking inversion", "rentabilidad neta garaje"],
+        "intro": "Escribe el precio, los impuestos y gastos de compra, el alquiler mensual y los gastos anuales (comunidad, IBI, seguro).",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de compra", "valor": 20000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "gc", "etiqueta": "Impuestos y gastos de compra", "valor": 10, "min": 0, "max": 30, "paso": "any", "unidad": "%"},
+            {"id": "alq", "etiqueta": "Alquiler mensual", "valor": 90, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "gastos", "etiqueta": "Gastos al año (comunidad, IBI, seguro)", "valor": 250, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "vacio", "etiqueta": "Meses vacía al año", "valor": 1, "min": 0, "max": 12, "paso": "any", "unidad": "meses"},
+        ],
+        "calculo": r"""
+var p = Number(v.precio), gc = Number(v.gc) / 100, a = Number(v.alq), g = Number(v.gastos) || 0, vac = Number(v.vacio) || 0;
+if (!(p > 0 && a > 0)) return "Escribe el precio y el alquiler.";
+if (!(vac >= 0 && vac <= 12)) return "Los meses vacía tienen que estar entre 0 y 12.";
+var inv = p * (1 + gc), ing = a * (12 - vac), neto = ing - g;
+return [
+  ["Rentabilidad neta", neto / inv * 100, "pct"],
+  ["Rentabilidad bruta (alquiler ÷ precio)", a * 12 / p * 100, "pct"],
+  ["Beneficio neto al año (antes de impuestos)", neto, "eur0"],
+  ["Inversión total con gastos", inv, "eur0"],
+  ["Años para recuperar la inversión", neto > 0 ? inv / neto : 0, "anios"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Rentabilidad bruta = alquiler × 12 ÷ precio</code>
+<code class="formula">Rentabilidad neta = (alquiler × meses alquilada − gastos) ÷ (precio + impuestos y gastos de compra)</code>
+<p>En la compra de una plaza de garaje o un trastero de segunda mano se paga el Impuesto de Transmisiones Patrimoniales de tu comunidad, más notaría y registro; si es nueva, IVA del 21 % (salvo que vaya con una vivienda, que lleva el 10 %).</p>
+<h2>Ejemplo</h2>
+<p>Una plaza de 20.000 € (22.000 € con gastos) alquilada a 90 € al mes, vacía un mes al año y con 250 € de gastos, deja 740 € netos: una rentabilidad neta del 3,4 % y una bruta del 5,4 %.</p>
+<p>Las plazas de garaje tienen pocos gastos y poco riesgo de impago, pero su precio depende mucho de la zona: en barrios con poco aparcamiento se alquilan enseguida; en otros pueden pasar meses vacías.</p>
+""",
+        "faq": [
+            ("¿Qué rentabilidad da una plaza de garaje?", "Suele estar entre el 3 y el 6 % neto, según la ciudad y el barrio."),
+            ("¿El alquiler de un garaje lleva IVA?", "Sí: el alquiler de plazas de garaje y trasteros que no van con una vivienda lleva un 21 % de IVA y retención si el inquilino es una empresa. Consulta tu caso con un asesor."),
+            ("¿Tributa en la renta?", "Sí, como rendimiento del capital inmobiliario. Puedes deducir gastos como el IBI, la comunidad, el seguro y la amortización, pero no se aplica la reducción de la vivienda habitual."),
+        ],
+        "relacionadas": ["rentabilidad-alquiler", "rentabilidad-airbnb", "periodo-de-recuperacion-inversion", "rentabilidad-inversion"],
+    },
+{
+        "slug": "rentabilidad-con-hipoteca",
+        "titulo": "Rentabilidad de comprar para alquilar con hipoteca",
+        "titulo_seo": "Rentabilidad de un piso para alquilar con hipoteca: apalancamiento y cash on cash",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad sobre el dinero que pones al comprar un piso para alquilar con hipoteca (cash on cash), con la cuota, los gastos y el flujo de caja.",
+        "palabras": ["rentabilidad con hipoteca", "cash on cash", "comprar para alquilar con hipoteca", "apalancamiento inmobiliario", "flujo de caja alquiler", "rentabilidad sobre capital aportado", "inversion inmobiliaria hipoteca"],
+        "intro": "Escribe el precio, el porcentaje que financia el banco, las condiciones de la hipoteca, el alquiler y los gastos del piso.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del piso", "valor": 150000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "gc", "etiqueta": "Impuestos y gastos de compra", "valor": 10, "min": 0, "max": 30, "paso": "any", "unidad": "%"},
+            {"id": "fin", "etiqueta": "Porcentaje financiado por el banco", "valor": 70, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "tin", "etiqueta": "Interés de la hipoteca (TIN)", "valor": 3, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "plazo", "etiqueta": "Plazo de la hipoteca", "valor": 25, "min": 1, "max": 40, "paso": 1, "unidad": "años"},
+            {"id": "alq", "etiqueta": "Alquiler mensual", "valor": 850, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "gastos", "etiqueta": "Gastos al año (comunidad, IBI, seguros, reparaciones, vacíos)", "valor": 1800, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), gc = Number(v.gc) / 100, f = Number(v.fin) / 100, i = Number(v.tin) / 100 / 12, n = Math.floor(Number(v.plazo)) * 12, a = Number(v.alq), g = Number(v.gastos) || 0;
+if (!(P > 0)) return "Escribe el precio del piso.";
+if (!(f >= 0 && f <= 1)) return "El porcentaje financiado tiene que estar entre 0 y 100.";
+if (!(n >= 12)) return "Escribe el plazo de la hipoteca.";
+var L = P * f, aport = P * (1 - f) + P * gc;
+var cuota = L === 0 ? 0 : i === 0 ? L / n : L * i / (1 - Math.pow(1 + i, -n));
+var intAnio = 0, s = L;
+for (var k = 0; k < 12; k++) { var int = s * i; intAnio += int; s -= cuota - int; }
+var noi = a * 12 - g, flujo = noi - cuota * 12, amort = cuota * 12 - intAnio;
+return [
+  ["Rentabilidad sobre tu dinero (cash on cash)", flujo / aport * 100, "pct"],
+  ["Rentabilidad contando lo que amortizas", (flujo + amort) / aport * 100, "pct"],
+  ["Rentabilidad neta sin hipoteca (para comparar)", noi / (P * (1 + gc)) * 100, "pct"],
+  ["Dinero que pones tú", aport, "eur0"],
+  ["Cuota mensual de la hipoteca", cuota, "eur"],
+  ["Flujo de caja al mes (alquiler − gastos − cuota)", flujo / 12, "eur"],
+  ["Capital que amortizas el primer año", amort, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con hipoteca pones menos dinero propio, así que la rentabilidad sobre ese dinero puede ser mayor que la del piso: es el <strong>apalancamiento</strong>.</p>
+<code class="formula">Flujo de caja = alquiler anual − gastos − cuotas de la hipoteca</code>
+<code class="formula">Cash on cash = flujo de caja ÷ dinero aportado (entrada + impuestos y gastos)</code>
+<p>Parte de la cuota es amortización de capital: no es un gasto, es patrimonio que ganas. Por eso también damos la rentabilidad sumando lo amortizado el primer año.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 150.000 € con un 70 % financiado al 3 % a 25 años: pones 60.000 € y pagas unos 498 € al mes. Con 850 € de alquiler y 1.800 € de gastos, el flujo de caja es de unos 202 € al mes: un 4 % sobre tu dinero, y un 8,8 % contando lo que amortizas. Sin hipoteca, la rentabilidad neta sería del 5,1 %.</p>
+<p>El apalancamiento funciona en los dos sentidos: si sube el tipo de interés o el piso queda vacío, tu rentabilidad baja más rápido.</p>
+""",
+        "faq": [
+            ("¿Cuánto financian los bancos para un piso de inversión?", "Para segunda vivienda o inversión suelen financiar como máximo el 60 o 70 % del valor."),
+            ("¿Es bueno un flujo de caja negativo?", "Significa que pones dinero cada mes. Puede compensar si esperas revalorización, pero aumenta el riesgo."),
+            ("¿Y los impuestos?", "Los alquileres tributan en la renta, pero puedes deducir los intereses de la hipoteca, los gastos y la amortización del inmueble, lo que reduce mucho la factura fiscal."),
+        ],
+        "relacionadas": ["rentabilidad-alquiler", "hipoteca", "rentabilidad-airbnb", "alquilar-o-comprar"],
+    },
 ]

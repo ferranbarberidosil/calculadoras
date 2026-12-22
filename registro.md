@@ -69,3 +69,4 @@
 | 2026-12-22 | 5 (publicadas directamente: ganancias en criptomonedas, satoshis a bitcoin, valor del oro, PER de una acción y fórmula de Graham) | 370 |
 | 2026-12-22 | 5 (publicadas directamente: rentabilidad total de una acción, dividendos reinvertidos, tamaño de posición, ratio riesgo/beneficio y precio y TIR de un bono) | 375 |
 | 2026-12-22 | 5 (publicadas directamente: duración de un bono, valoración por descuento de flujos, ratio de Sharpe, riesgo de una cartera de dos activos y rentabilidad esperada con escenarios) | 380 |
+| 2026-12-22 | 5 (publicadas directamente: comparar depósitos, escalera de depósitos, rentabilidad de un piso turístico, de una plaza de garaje y de comprar para alquilar con hipoteca) | 385 |

@@ -377,3 +377,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ratio-sharpe — publicada el 2026-12-22
 - [x] riesgo-cartera-dos-activos — publicada el 2026-12-22
 - [x] valor-esperado-escenarios — publicada el 2026-12-22
+- [x] comparar-depositos — publicada el 2026-12-22
+- [x] escalera-depositos — publicada el 2026-12-22
+- [x] rentabilidad-airbnb — publicada el 2026-12-22
+- [x] rentabilidad-plaza-garaje — publicada el 2026-12-22
+- [x] rentabilidad-con-hipoteca — publicada el 2026-12-22
