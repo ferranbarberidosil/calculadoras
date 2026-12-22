@@ -586,4 +586,176 @@ return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA", p(v.modo === "s
         ],
         "relacionadas": ["iva", "itbis-republica-dominicana", "precio-con-iva-mexico", "iva-colombia"],
     },
+    {
+        "slug": "iva-paraguay",
+        "titulo": "Calculadora de IVA en Paraguay (10 % y 5 %)",
+        "titulo_seo": "Calcular IVA en Paraguay: sumar o sacar el 10 % o el 5 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Paraguay: suma el 10 % o el 5 % a un precio, o sácalo de un monto en guaraníes que ya lo incluye (dividir entre 11 o 21).",
+        "palabras": ["iva paraguay", "10%", "5%", "dnit", "guaranies", "sacar iva", "dividir entre 11", "precio con iva"],
+        "intro": "Escribe el monto en guaraníes, elige si ya incluye IVA y la tasa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 110000, "min": 0, "paso": "any", "unidad": "PYG"},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "con", "opciones": [("con", "Con IVA incluido (quiero sacarlo)"), ("sin", "Sin IVA (quiero sumarlo)")]},
+            {"id": "t", "etiqueta": "Tasa de IVA", "tipo": "opciones", "valor": 10, "opciones": [(10, "10 % (tasa general)"), (5, "5 % (canasta básica, medicamentos, alquiler de vivienda, inmuebles…)"), (0, "0 % (exento)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "Gs. " + Math.round(x).toLocaleString("es-PY"); };
+var t = Number(v.t), base = v.modo === "sin" ? v.x : v.x / (1 + t / 100), iva = base * t / 100;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (" + t + " %)", p(iva), "texto"], ["Precio sin IVA", p(base), "texto"], ["Precio con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>Las tasas del IVA en Paraguay</h2>
+<ul>
+<li><strong>10 %</strong>: la tasa general, para la mayoría de bienes y servicios, incluido el alquiler de locales comerciales.</li>
+<li><strong>5 %</strong>: para el alquiler de vivienda, la venta de inmuebles, los productos de la canasta familiar (arroz, fideos, aceite, yerba mate, leche, huevos, harina, sal yodada), los productos agrícolas y pecuarios sin transformar y los medicamentos de uso humano.</li>
+</ul>
+<code class="formula">IVA incluido al 10 % = precio con IVA / 11 · IVA incluido al 5 % = precio con IVA / 21</code>
+<p>En Paraguay los precios y las facturas suelen llevar el IVA incluido. Para saber cuánto impuesto contiene un precio al 10 % se divide entre 11: de Gs. 110.000, el IVA es Gs. 10.000 y el precio sin IVA, Gs. 100.000. Al 5 % se divide entre 21. Los guaraníes no tienen decimales, así que los importes se redondean.</p>
+<p>Fuente: Ley 6380/2019, artículo 83 (tasas), y cartilla del IVA de la Dirección Nacional de Ingresos Tributarios (DNIT), consultadas en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula el IVA incluido en Paraguay?", "Al 10 %, divide el precio entre 11; al 5 %, entre 21. El resultado es el IVA que contiene el precio."),
+            ("¿Qué productos pagan el 5 % de IVA?", "Los de la canasta familiar, los productos agrícolas y pecuarios sin transformar, los medicamentos, el alquiler de vivienda y la venta de inmuebles."),
+            ("¿Cuánto IVA tiene una factura de 110.000 guaraníes?", "Gs. 10.000 si es al 10 %, y unos Gs. 5.238 si es al 5 %."),
+        ],
+        "relacionadas": ["iva", "iva-argentina", "iva-uruguay", "iva-chile"],
+    },
+    {
+        "slug": "iva-bolivia",
+        "titulo": "Calculadora de IVA en Bolivia (13 %)",
+        "titulo_seo": "Calcular IVA en Bolivia: el 13 % incluido en el precio de la factura",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Bolivia: el 13 % que va incluido en el precio facturado, el neto, o el precio a facturar para cobrar un neto concreto.",
+        "palabras": ["iva bolivia", "13%", "impuestos nacionales", "sin", "factura", "bolivianos", "14,94%", "debito fiscal"],
+        "intro": "Escribe el importe en bolivianos y elige si es el precio facturado (con IVA) o el neto que quieres recibir.",
+        "campos": [
+            {"id": "x", "etiqueta": "Importe", "valor": 1000, "min": 0, "paso": "any", "unidad": "BOB"},
+            {"id": "modo", "etiqueta": "El importe es", "tipo": "opciones", "valor": "con", "opciones": [("con", "Precio facturado (ya incluye el IVA)"), ("sin", "Neto sin IVA (quiero saber cuánto facturar)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "Bs " + x.toLocaleString("es-BO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var total = v.modo === "con" ? v.x : v.x / 0.87, iva = total * 0.13, neto = total - iva;
+return [[v.modo === "con" ? "IVA incluido (13 %)" : "Precio a facturar", p(v.modo === "con" ? iva : total), "texto"], ["IVA (13 % del precio)", p(iva), "texto"], ["Neto sin IVA", p(neto), "texto"], ["Precio facturado", p(total), "texto"], ["IVA sobre el neto (tasa efectiva)", "14,94 %", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo funciona el IVA en Bolivia</h2>
+<p>La alícuota del IVA en Bolivia es del <strong>13 %</strong> y, a diferencia de otros países, el impuesto <strong>forma parte del precio facturado</strong>: el 13 % se calcula sobre el importe total de la factura, no sobre un precio sin impuesto. Por eso el cálculo es distinto al de otros países.</p>
+<code class="formula">IVA = precio facturado × 0,13 · neto = precio facturado × 0,87 · precio a facturar = neto / 0,87</code>
+<p>De una factura de Bs 1.000, el IVA es Bs 130 y el neto, Bs 870. Si quieres recibir Bs 1.000 netos, tienes que facturar Bs 1.149,43, porque el 13 % de esa cifra es Bs 149,43. Medido sobre el neto, el IVA equivale a un 14,94 % (13 / 87).</p>
+<p>La venta de libros y el transporte internacional de carga tienen alícuota del 0 %. Esta calculadora no incluye el Impuesto a las Transacciones (IT), que se paga aparte.</p>
+<p>Fuente: Ley 843, Título I (artículo 15, alícuota), y guía del IVA del Servicio de Impuestos Nacionales (SIN), consultadas en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿El IVA en Bolivia es del 13 % o del 14,94 %?", "La alícuota es del 13 % del precio facturado. Si se mide sobre el precio sin impuesto, equivale al 14,94 %."),
+            ("¿Cuánto IVA tiene una factura de 1.000 bolivianos?", "Bs 130, y el neto es de Bs 870."),
+            ("¿Cuánto tengo que facturar para recibir 1.000 Bs netos?", "Bs 1.149,43: se divide el neto entre 0,87."),
+        ],
+        "relacionadas": ["iva", "iva-peru", "iva-chile", "iva-argentina"],
+    },
+    {
+        "slug": "iva-costa-rica",
+        "titulo": "Calculadora de IVA en Costa Rica (13 % y tarifas reducidas)",
+        "titulo_seo": "Calcular IVA en Costa Rica: 13 %, 4 %, 2 % y 1 %",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Costa Rica: suma o saca el 13 % general o las tarifas reducidas del 4 %, 2 % y 1 % de un precio en colones.",
+        "palabras": ["iva costa rica", "13%", "4%", "2%", "1%", "hacienda", "colones", "canasta basica", "sacar iva"],
+        "intro": "Escribe el monto en colones, elige si ya incluye IVA y la tarifa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 10000, "min": 0, "paso": "any", "unidad": "CRC"},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin IVA (quiero sumarlo)"), ("con", "Con IVA incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tarifa de IVA", "tipo": "opciones", "valor": 13, "opciones": [(13, "13 % (tarifa general)"), (4, "4 % (boletos de avión, servicios de salud privados)"), (2, "2 % (medicamentos, educación privada, seguros personales)"), (1, "1 % (canasta básica, productos agropecuarios)"), (0, "0 % (exento)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "₡" + x.toLocaleString("es-CR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var t = Number(v.t), base = v.modo === "sin" ? v.x : v.x / (1 + t / 100), iva = base * t / 100;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (" + t + " %)", p(iva), "texto"], ["Precio sin IVA", p(base), "texto"], ["Precio con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>Las tarifas del IVA en Costa Rica</h2>
+<ul>
+<li><strong>13 %</strong>: tarifa general para la venta de bienes y la prestación de servicios.</li>
+<li><strong>4 %</strong>: boletos de avión con origen o destino en Costa Rica y servicios de salud privados prestados por centros o profesionales autorizados.</li>
+<li><strong>2 %</strong>: medicamentos y sus insumos, servicios de educación privada y primas de seguros personales.</li>
+<li><strong>1 %</strong>: bienes de la canasta básica, productos agropecuarios y algunos insumos agrícolas y veterinarios.</li>
+</ul>
+<code class="formula">precio con IVA = precio sin IVA × (1 + tarifa) · precio sin IVA = precio con IVA / (1 + tarifa)</code>
+<p>Para sacar el IVA de un precio que ya lo incluye se divide entre 1,13 (o 1,04, 1,02, 1,01). De ₡11.300 con IVA, el precio sin IVA es ₡10.000 y el IVA, ₡1.300.</p>
+<p>Fuente: Ley 9635 de Fortalecimiento de las Finanzas Públicas, Título I (Ley del Impuesto al Valor Agregado), artículos 10 y 11, consultada en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el IVA en Costa Rica?", "La tarifa general es del 13 %. Hay tarifas reducidas del 4 %, 2 % y 1 % para algunos bienes y servicios."),
+            ("¿Cuánto IVA paga la canasta básica?", "Un 1 %."),
+            ("¿Cómo saco el IVA de un precio en Costa Rica?", "Divide el precio entre 1,13 para obtener el monto sin IVA; la diferencia es el impuesto."),
+        ],
+        "relacionadas": ["iva", "iva-guatemala", "itbis-republica-dominicana", "iva-colombia"],
+    },
+    {
+        "slug": "iva-el-salvador",
+        "titulo": "Calculadora de IVA en El Salvador (13 %)",
+        "titulo_seo": "Calcular IVA en El Salvador: sumar o sacar el 13 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de El Salvador: suma el 13 % a un precio en dólares o sácalo de un monto que ya lo incluye.",
+        "palabras": ["iva el salvador", "13%", "ministerio de hacienda", "dolares", "sacar iva", "precio con iva", "factura", "credito fiscal"],
+        "intro": "Escribe el monto en dólares y elige si ya incluye IVA o no.",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 100, "min": 0, "paso": "any", "unidad": "USD"},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin IVA (quiero sumarlo)"), ("con", "Con IVA incluido (quiero sacarlo)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$" + x.toLocaleString("es-SV", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var base = v.modo === "sin" ? v.x : v.x / 1.13, iva = base * 0.13;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (13 %)", p(iva), "texto"], ["Precio sin IVA", p(base), "texto"], ["Precio con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>El IVA en El Salvador</h2>
+<p>El Impuesto a la Transferencia de Bienes Muebles y a la Prestación de Servicios (IVA) tiene una <strong>tasa única del 13 %</strong> sobre la base imponible. Las exportaciones tienen una tasa del 0 %.</p>
+<code class="formula">precio con IVA = precio sin IVA × 1,13 · precio sin IVA = precio con IVA / 1,13</code>
+<p>Para sacar el IVA de un precio que ya lo incluye se divide entre 1,13, no se resta el 13 %. De $113 con IVA, el precio sin IVA es $100 y el IVA, $13. Restar el 13 % a $113 daría $98,31, que es incorrecto.</p>
+<p>Fuente: Ley de Impuesto a la Transferencia de Bienes Muebles y a la Prestación de Servicios, artículos 54 (tasa del 13 %) y 75 (exportaciones al 0 %), consultada en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el IVA en El Salvador?", "El 13 %, una tasa única para bienes y servicios. Las exportaciones van al 0 %."),
+            ("¿Cómo saco el IVA de un precio?", "Divide el precio entre 1,13 para obtener el precio sin IVA; la diferencia es el IVA."),
+            ("¿Cuánto es el IVA de 100 dólares?", "$13, con un total de $113. Si los $100 ya incluyen IVA, el impuesto es de $11,50."),
+        ],
+        "relacionadas": ["iva", "iva-guatemala", "iva-costa-rica", "itbis-republica-dominicana"],
+    },
+    {
+        "slug": "itbms-panama",
+        "titulo": "Calculadora de ITBMS en Panamá (7 %)",
+        "titulo_seo": "Calcular ITBMS en Panamá: sumar o sacar el 7 %, 10 % o 15 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ITBMS de Panamá: suma el 7 % (o el 10 % y el 15 %) a un precio en balboas o dólares, o sácalo de un monto que ya lo incluye.",
+        "palabras": ["itbms", "panama", "7%", "10%", "15%", "dgi", "iva panama", "balboas", "sacar itbms"],
+        "intro": "Escribe el monto en balboas o dólares, elige si ya incluye ITBMS y la tarifa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 100, "min": 0, "paso": "any", "unidad": "B/."},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin ITBMS (quiero sumarlo)"), ("con", "Con ITBMS incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tarifa de ITBMS", "tipo": "opciones", "valor": 7, "opciones": [(7, "7 % (tarifa general)"), (10, "10 % (bebidas alcohólicas y hospedaje)"), (15, "15 % (productos de tabaco)"), (0, "0 % (exento)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "B/. " + x.toLocaleString("es-PA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var t = Number(v.t), base = v.modo === "sin" ? v.x : v.x / (1 + t / 100), imp = base * t / 100;
+return [[v.modo === "sin" ? "Precio con ITBMS" : "Precio sin ITBMS", p(v.modo === "sin" ? base + imp : base), "texto"], ["ITBMS (" + t + " %)", p(imp), "texto"], ["Precio sin ITBMS", p(base), "texto"], ["Precio con ITBMS", p(base + imp), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es el ITBMS y cuánto es</h2>
+<p>El <strong>Impuesto de Transferencia de Bienes Corporales Muebles y la Prestación de Servicios (ITBMS)</strong> es el equivalente panameño del IVA. Tiene tres tarifas:</p>
+<ul>
+<li><strong>7 %</strong>: tarifa general desde el 1 de julio de 2010, también para la comida de restaurantes.</li>
+<li><strong>10 %</strong>: bebidas alcohólicas y servicios de hospedaje o alojamiento.</li>
+<li><strong>15 %</strong>: productos derivados del tabaco.</li>
+</ul>
+<code class="formula">precio con ITBMS = precio sin ITBMS × (1 + tarifa) · precio sin ITBMS = precio con ITBMS / (1 + tarifa)</code>
+<p>Para sacar el ITBMS de un precio que ya lo incluye se divide entre 1,07: de B/. 107, el precio sin impuesto es B/. 100 y el ITBMS, B/. 7. El balboa vale lo mismo que el dólar, así que sirve igual con importes en dólares.</p>
+<p>Fuente: Dirección General de Ingresos (DGI) de Panamá, generalidades del ITBMS, y Ley 8 de 2010, artículo 76, consultadas en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el ITBMS en Panamá?", "El 7 % con carácter general, el 10 % para bebidas alcohólicas y hospedaje, y el 15 % para productos de tabaco."),
+            ("¿Cómo saco el ITBMS de un precio?", "Divide el precio entre 1,07 (o 1,10 o 1,15). La diferencia con el total es el impuesto."),
+            ("¿Cuánto es el 7 % de 100 dólares?", "7 dólares, con un total de 107."),
+        ],
+        "relacionadas": ["iva", "iva-costa-rica", "itbis-republica-dominicana", "iva-guatemala"],
+    },
 ]

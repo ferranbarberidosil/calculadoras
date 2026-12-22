@@ -11,11 +11,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] vacaciones-colombia — días de vacaciones en Colombia (15 días hábiles por año) y su pago, con fuente del Código Sustantivo del Trabajo (trabajo-y-sueldo)
 - [ ] finiquito-mexico — finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] liquidacion-colombia — liquidación de un contrato en Colombia: cesantías, intereses, prima y vacaciones pendientes (trabajo-y-sueldo)
-- [ ] iva-paraguay — IVA de Paraguay (10 % y 5 %), con fuente oficial de la DNIT (compras-y-negocio)
-- [ ] iva-bolivia — IVA de Bolivia (13 %, incluido en el precio), con fuente oficial del SIN (compras-y-negocio)
-- [ ] iva-costa-rica — IVA de Costa Rica (13 % y tarifas reducidas), con fuente oficial del Ministerio de Hacienda (compras-y-negocio)
-- [ ] iva-el-salvador — IVA de El Salvador (13 %), con fuente oficial del Ministerio de Hacienda (compras-y-negocio)
-- [ ] itbms-panama — ITBMS de Panamá (7 %), con fuente oficial de la DGI (compras-y-negocio)
 - [ ] isv-honduras — ISV de Honduras (15 % y 18 %), con fuente oficial del SAR (compras-y-negocio)
 - [ ] iva-venezuela — IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] pasos-a-kilometros — cuántos kilómetros son X pasos según la altura, y al revés (conversores)
@@ -147,3 +142,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ptu-mexico — publicada el 2026-12-22
 - [x] presupuesto-boda — publicada el 2026-12-22
 - [x] salario-diario-integrado-mexico — publicada el 2026-12-22
+- [x] iva-paraguay — publicada el 2026-12-22
+- [x] iva-bolivia — publicada el 2026-12-22
+- [x] iva-costa-rica — publicada el 2026-12-22
+- [x] iva-el-salvador — publicada el 2026-12-22
+- [x] itbms-panama — publicada el 2026-12-22
