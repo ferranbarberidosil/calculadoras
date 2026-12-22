@@ -696,4 +696,96 @@ return [["Medida en el plano", p >= 1 ? f(p, 2) + " cm" : f(p * 10, 2) + " mm", 
         ],
         "relacionadas": ["regla-de-tres", "metros-pies", "area-figuras"],
     },
+{
+        "slug": "porcentaje-de-un-total",
+        "titulo": "Calculadora de porcentajes de un total y repartos proporcionales",
+        "titulo_seo": "Qué porcentaje es cada parte de un total y reparto proporcional",
+        "categoria": "matematicas",
+        "descripcion": "Calcula qué porcentaje del total representa cada cantidad de una lista y reparte un importe de forma proporcional: herencias, beneficios, gastos o votos.",
+        "palabras": ["porcentaje del total", "reparto proporcional", "proporcion", "repartir", "porcentaje de cada uno", "beneficios socios", "reparto de gastos", "distribuir"],
+        "intro": "Escribe cada parte con su nombre y su cantidad. Si quieres repartir un importe en la misma proporción, escríbelo abajo.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Partes y cantidades", "tipo": "texto", "valor": "Ana 5000; Luis 3000; Marta 2000", "ejemplo": "Por ejemplo: Ana 5000; Luis 3000; Marta 2000", "ayuda": "Separa cada parte con punto y coma. El nombre es opcional."},
+            {"id": "rep", "etiqueta": "Importe a repartir (opcional)", "valor": 1200, "min": 0, "paso": "any", "ayuda": "Pon 0 si solo quieres los porcentajes."},
+        ],
+        "calculo": r"""
+var partes = String(v.datos).split(/[;\n]+/), lista = [], suma = 0;
+for (var i = 0; i < partes.length; i++) {
+  var t = partes[i].trim(); if (!t) continue;
+  var m = t.match(/^(.*?)\s*(-?[\d.]*\d(?:,\d+)?)\s*$/);
+  if (!m) return "No entiendo «" + t + "». Escribe un nombre y una cantidad, por ejemplo: Ana 5000.";
+  var num = parseFloat(m[2].replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
+  if (!isFinite(num) || num < 0) return "La cantidad de «" + t + "» no es válida.";
+  lista.push([m[1] || ("Parte " + (lista.length + 1)), num]); suma += num;
+}
+if (lista.length < 2) return "Escribe al menos dos partes.";
+if (suma <= 0) return "La suma de las cantidades tiene que ser mayor que 0.";
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var r = [["Total", f(suma), "texto"]];
+for (var j = 0; j < lista.length; j++) {
+  var pc = lista[j][1] / suma * 100, txt = f(pc) + " %";
+  if (v.rep > 0) txt += " → " + f(v.rep * pc / 100);
+  r.push([lista[j][0], txt, "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se suman todas las cantidades. El porcentaje de cada parte es su cantidad dividida entre el total y multiplicada por 100. Para repartir un importe de forma proporcional, se multiplica ese importe por el porcentaje de cada parte.</p>
+<code class="formula">% de una parte = parte / total × 100 · lo que le toca = importe × parte / total</code>
+<p>Ejemplo: tres socios aportan 5.000, 3.000 y 2.000 €. El total es 10.000 €, así que tienen el 50 %, el 30 % y el 20 %. Si hay 1.200 € de beneficios, les tocan 600, 360 y 240 €.</p>
+<p>Sirve para repartir beneficios entre socios, gastos según el consumo, una herencia según cuotas, o para saber qué porcentaje de votos o de ventas tiene cada uno.</p>
+""",
+        "faq": [
+            ("¿Cómo sé qué porcentaje es una cantidad de un total?", "Divide la cantidad entre el total y multiplica por 100: 30 de 120 es el 25 %."),
+            ("¿Qué es un reparto proporcional directo?", "El que da más a quien tiene una cantidad mayor: cada uno recibe en proporción a lo que aportó, consumió o posee."),
+            ("¿Por qué la suma de los porcentajes no da exactamente 100?", "Por el redondeo a dos decimales. Las cantidades repartidas sí suman el total, salvo diferencias de céntimos."),
+        ],
+        "relacionadas": ["regla-de-tres", "porcentaje", "repartir-gastos-viaje", "gastos-piso-compartido"],
+    },
+    {
+        "slug": "area-terreno-irregular",
+        "titulo": "Calculadora del área de un terreno de cuatro lados",
+        "titulo_seo": "Calcular el área de un terreno irregular de 4 lados (m² y hectáreas)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la superficie de un terreno, una parcela o una habitación con cuatro lados distintos a partir de las medidas de los lados y una diagonal.",
+        "palabras": ["area terreno", "terreno irregular", "cuadrilatero", "superficie parcela", "metros cuadrados terreno", "formula de heron", "cuatro lados", "medir finca"],
+        "intro": "Mide los cuatro lados del terreno en orden (A-B, B-C, C-D y D-A) y, si puedes, la diagonal de A a C.",
+        "campos": [
+            {"id": "a", "etiqueta": "Lado A-B", "valor": 40, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "b", "etiqueta": "Lado B-C", "valor": 30, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "c", "etiqueta": "Lado C-D", "valor": 35, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "d", "etiqueta": "Lado D-A", "valor": 32, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "modo", "etiqueta": "¿Tienes la diagonal?", "tipo": "opciones", "valor": "diag", "opciones": [("diag", "Sí, he medido la diagonal A-C (exacto)"), ("no", "No, solo los cuatro lados (aproximado)")]},
+            {"id": "p", "etiqueta": "Diagonal A-C", "valor": 48, "min": 0, "paso": "any", "unidad": "m", "segun": {"modo": {"diag": "Diagonal A-C", "no": None}}},
+        ],
+        "calculo": r"""
+var heron = function (x, y, z) { var s = (x + y + z) / 2, q = s * (s - x) * (s - y) * (s - z); return q < 0 ? NaN : Math.sqrt(q); };
+var A;
+if (v.modo === "diag") {
+  var t1 = heron(v.a, v.b, v.p), t2 = heron(v.c, v.d, v.p);
+  if (!isFinite(t1) || !isFinite(t2) || t1 === 0 || t2 === 0) return "Con esas medidas no se pueden formar los dos triángulos: revisa los lados y la diagonal.";
+  A = t1 + t2;
+} else {
+  var s = (v.a + v.b + v.c + v.d) / 2, q = (s - v.a) * (s - v.b) * (s - v.c) * (s - v.d);
+  if (!(q > 0)) return "Con esas medidas no se puede cerrar un terreno de cuatro lados.";
+  A = Math.sqrt(q);
+}
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+return [["Superficie", f(A, 2) + " m²", "texto"], ["En hectáreas", f(A / 10000, 4) + " ha", "texto"], ["En áreas", f(A / 100, 2) + " a", "texto"], ["Perímetro", f(v.a + v.b + v.c + v.d, 2) + " m", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un terreno de cuatro lados distintos no queda definido solo con los lados: con las mismas medidas puede estar más o menos "aplastado". Por eso el método exacto es medir también una <strong>diagonal</strong>, que lo divide en dos triángulos. El área de cada triángulo se calcula con la <strong>fórmula de Herón</strong> y se suman:</p>
+<code class="formula">área de un triángulo = √(s (s − a)(s − b)(s − c)), con s = (a + b + c) / 2</code>
+<p>Ejemplo: lados de 40, 30, 35 y 32 m y una diagonal de 48 m. El primer triángulo (40, 30, 48) mide 598,0 m² y el segundo (35, 32, 48) 559,8 m², en total unos 1.157,8 m².</p>
+<p>Si solo tienes los lados, la calculadora usa la fórmula de Brahmagupta, que da el área máxima posible con esas medidas (la de un cuadrilátero cuyos vértices caben en un círculo). En terrenos casi rectangulares se acerca mucho a la real, pero puede quedar por encima. Para escrituras y compraventas, la superficie válida es la del catastro o la de un topógrafo.</p>
+""",
+        "faq": [
+            ("¿Por qué no sirve multiplicar la media de los lados?", "Multiplicar la media de los lados opuestos solo funciona en rectángulos; en terrenos irregulares da áreas mayores que la real."),
+            ("¿Qué diagonal tengo que medir?", "La que une el vértice donde empieza el primer lado (A) con el vértice opuesto (C), es decir, la que separa los lados A-B y B-C de los lados C-D y D-A."),
+            ("¿Y si el terreno tiene más de cuatro lados?", "Divídelo en triángulos con varias diagonales, calcula cada uno con la fórmula de Herón y suma las áreas."),
+        ],
+        "relacionadas": ["area-figuras", "hectareas-metros", "pitagoras", "escala-planos"],
+    },
 ]

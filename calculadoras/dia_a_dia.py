@@ -1672,4 +1672,47 @@ return [["Volumen de hormigón (con margen)", f(t, 3) + " m³", "texto"], ["Volu
         ],
         "relacionadas": ["volumen", "baldosas-suelo", "litros-pintura", "area-figuras"],
     },
+{
+        "slug": "consumo-electrodomesticos",
+        "titulo": "Calculadora del consumo de los electrodomésticos de casa",
+        "titulo_seo": "Cuánto gasta cada electrodoméstico al año: nevera, lavadora, horno…",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto gastan al año en luz la nevera, la lavadora, el lavavajillas, la secadora, el horno y otros aparatos de casa, y cuál pesa más en la factura.",
+        "palabras": ["consumo electrodomesticos", "gasto luz", "nevera", "lavadora", "secadora", "lavavajillas", "horno", "kwh al año"],
+        "intro": "Indica cuánto usas cada aparato y el precio del kWh de tu factura. Pon 0 en los que no tengas. Los consumos son medias de aparatos modernos.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del kWh", "valor": 0.15, "min": 0, "paso": 0.01, "unidad": "€/kWh"},
+            {"id": "nevera", "etiqueta": "Frigorífico (consumo de la etiqueta energética)", "valor": 250, "min": 0, "paso": 10, "unidad": "kWh/año", "ayuda": "Viene en la etiqueta. Un combi moderno gasta entre 150 y 300 kWh al año."},
+            {"id": "lav", "etiqueta": "Lavadoras a la semana", "valor": 4, "min": 0, "paso": 1, "ayuda": "Unos 0,9 kWh por lavado a 40 °C."},
+            {"id": "lavv", "etiqueta": "Lavavajillas a la semana", "valor": 4, "min": 0, "paso": 1, "ayuda": "Unos 1 kWh por lavado en programa normal."},
+            {"id": "sec", "etiqueta": "Secadora a la semana", "valor": 0, "min": 0, "paso": 1, "ayuda": "Unos 2,5 kWh por ciclo (1,2 kWh si es de bomba de calor)."},
+            {"id": "secbc", "etiqueta": "Tipo de secadora", "tipo": "opciones", "valor": "cond", "opciones": [("cond", "De condensación o evacuación"), ("bc", "Con bomba de calor")]},
+            {"id": "horno", "etiqueta": "Horas de horno a la semana", "valor": 2, "min": 0, "paso": 0.5, "ayuda": "Unos 1,2 kWh por hora de uso."},
+            {"id": "coc", "etiqueta": "Horas de vitrocerámica o inducción al día", "valor": 1, "min": 0, "paso": 0.25, "ayuda": "Unos 1,5 kWh por hora con un fuego medio-alto."},
+            {"id": "tv", "etiqueta": "Horas de televisión al día", "valor": 4, "min": 0, "max": 24, "paso": 0.5, "ayuda": "Unos 100 W."},
+            {"id": "pc", "etiqueta": "Horas de ordenador al día", "valor": 3, "min": 0, "max": 24, "paso": 0.5, "ayuda": "Unos 150 W un sobremesa y 50 W un portátil; tomamos 100 W."},
+        ],
+        "calculo": r"""
+var ap = [["Frigorífico", v.nevera], ["Lavadora", v.lav * 0.9 * 52], ["Lavavajillas", v.lavv * 1.0 * 52], ["Secadora", v.sec * (v.secbc === "bc" ? 1.2 : 2.5) * 52], ["Horno", v.horno * 1.2 * 52], ["Vitrocerámica o inducción", v.coc * 1.5 * 365], ["Televisión", v.tv * 0.1 * 365], ["Ordenador", v.pc * 0.1 * 365]];
+var tot = 0; ap.forEach(function (a) { tot += a[1]; });
+if (tot <= 0) return "Indica el uso de al menos un aparato.";
+var f = function (x, d) { return x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+var r = [["Total al año", tot * v.precio, "eur"], ["Total al mes", tot * v.precio / 12, "eur"], ["Consumo total", f(tot, 0) + " kWh/año", "texto"]];
+ap.filter(function (a) { return a[1] > 0; }).sort(function (x, y) { return y[1] - x[1]; }).forEach(function (a) { r.push([a[0], f(a[1] * v.precio, 2) + " €/año (" + f(a[1], 0) + " kWh, " + f(a[1] / tot * 100, 0) + " %)", "texto"]); });
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada aparato se estima la energía que gasta al año (en kWh) y se multiplica por el precio del kWh de tu factura. Los aparatos que funcionan por ciclos (lavadora, lavavajillas, secadora) se calculan por lavado; los demás, por horas de uso.</p>
+<code class="formula">coste al año = kWh al año × precio del kWh</code>
+<p>Consumos medios usados: lavadora 0,9 kWh por lavado a 40 °C, lavavajillas 1 kWh, secadora 2,5 kWh (1,2 kWh con bomba de calor), horno 1,2 kWh por hora, placa 1,5 kWh por hora, televisión 100 W y ordenador 100 W. El frigorífico se toma de su etiqueta energética, que ya indica el consumo anual.</p>
+<p>Con los valores de ejemplo y 0,15 €/kWh, el gasto ronda los 236 € al año. Para un aparato concreto con su potencia exacta, usa la calculadora de consumo eléctrico. No se incluyen la calefacción, el aire acondicionado ni el agua caliente eléctrica, que suelen ser los mayores consumos y tienen sus propias calculadoras.</p>
+""",
+        "faq": [
+            ("¿Qué electrodoméstico gasta más luz?", "Entre los de uso diario, el frigorífico (está siempre encendido), la placa de cocina y la secadora. Si tienes termo eléctrico o calefacción eléctrica, esos gastan aún más."),
+            ("¿Cómo ahorro con la lavadora?", "Lava a 30 o 40 °C, con la carga completa, y ponla en las horas valle si tienes tarifa con discriminación horaria: casi toda la energía se va en calentar el agua."),
+            ("¿Dónde veo el consumo de mi nevera?", "En la etiqueta energética, en kWh/año. Si no la tienes, búscala con el modelo en la base de datos europea EPREL."),
+        ],
+        "relacionadas": ["consumo-electrico", "potencia-contratada-luz", "gasto-calefaccion", "gasto-aire-acondicionado"],
+    },
 ]

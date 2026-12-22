@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué porcentaje es cada parte de un total y reparto proporcional | TodoCalcula</title>
+<meta name="description" content="Calcula qué porcentaje del total representa cada cantidad de una lista y reparte un importe de forma proporcional: herencias, beneficios, gastos o votos.">
+<link rel="canonical" href="https://todocalcula.es/porcentaje-de-un-total/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qué porcentaje es cada parte de un total y reparto proporcional | TodoCalcula">
+<meta property="og:description" content="Calcula qué porcentaje del total representa cada cantidad de una lista y reparte un importe de forma proporcional: herencias, beneficios, gastos o votos.">
+<meta property="og:url" content="https://todocalcula.es/porcentaje-de-un-total/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de porcentajes de un total y repartos proporcionales", "url": "https://todocalcula.es/porcentaje-de-un-total/", "description": "Calcula qué porcentaje del total representa cada cantidad de una lista y reparte un importe de forma proporcional: herencias, beneficios, gastos o votos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé qué porcentaje es una cantidad de un total?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la cantidad entre el total y multiplica por 100: 30 de 120 es el 25 %."}}, {"@type": "Question", "name": "¿Qué es un reparto proporcional directo?", "acceptedAnswer": {"@type": "Answer", "text": "El que da más a quien tiene una cantidad mayor: cada uno recibe en proporción a lo que aportó, consumió o posee."}}, {"@type": "Question", "name": "¿Por qué la suma de los porcentajes no da exactamente 100?", "acceptedAnswer": {"@type": "Answer", "text": "Por el redondeo a dos decimales. Las cantidades repartidas sí suman el total, salvo diferencias de céntimos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de porcentajes de un total y repartos proporcionales", "item": "https://todocalcula.es/porcentaje-de-un-total/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de porcentajes de un total y repartos proporcionales</span></nav>
+  <h1>Calculadora de porcentajes de un total y repartos proporcionales</h1>
+  <p class="intro">Escribe cada parte con su nombre y su cantidad. Si quieres repartir un importe en la misma proporción, escríbelo abajo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="datos"><span class="et">Partes y cantidades</span><input type="text" autocomplete="off" id="datos" name="datos" value="Ana 5000; Luis 3000; Marta 2000" placeholder="Por ejemplo: Ana 5000; Luis 3000; Marta 2000"><small>Separa cada parte con punto y coma. El nombre es opcional.</small></label><label class="campo" for="rep"><span class="et">Importe a repartir (opcional)</span><input type="number" inputmode="decimal" step="any" min="0" id="rep" name="rep" value="1200"><small>Pon 0 si solo quieres los porcentajes.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Primero se suman todas las cantidades. El porcentaje de cada parte es su cantidad dividida entre el total y multiplicada por 100. Para repartir un importe de forma proporcional, se multiplica ese importe por el porcentaje de cada parte.</p>
+<code class="formula">% de una parte = parte / total × 100 · lo que le toca = importe × parte / total</code>
+<p>Ejemplo: tres socios aportan 5.000, 3.000 y 2.000 €. El total es 10.000 €, así que tienen el 50 %, el 30 % y el 20 %. Si hay 1.200 € de beneficios, les tocan 600, 360 y 240 €.</p>
+<p>Sirve para repartir beneficios entre socios, gastos según el consumo, una herencia según cuotas, o para saber qué porcentaje de votos o de ventas tiene cada uno.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo sé qué porcentaje es una cantidad de un total?</summary><p>Divide la cantidad entre el total y multiplica por 100: 30 de 120 es el 25 %.</p></details><details><summary>¿Qué es un reparto proporcional directo?</summary><p>El que da más a quien tiene una cantidad mayor: cada uno recibe en proporción a lo que aportó, consumió o posee.</p></details><details><summary>¿Por qué la suma de los porcentajes no da exactamente 100?</summary><p>Por el redondeo a dos decimales. Las cantidades repartidas sí suman el total, salvo diferencias de céntimos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../repartir-gastos-viaje/"><strong>Calculadora para repartir gastos de un viaje entre amigos</strong><span>Apunta lo que ha pagado cada uno en el viaje y te decimos quién debe dinero a quién, con el mínimo de pagos posible.</span></a><a class="tarjeta" href="../gastos-piso-compartido/"><strong>Calculadora para repartir el alquiler y los gastos de un piso compartido</strong><span>Reparte el alquiler de un piso compartido según el tamaño de cada habitación y divide los gastos de luz, agua e internet a partes iguales.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "datos", "tipo": "texto"}, {"id": "rep", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var partes = String(v.datos).split(/[;\n]+/), lista = [], suma = 0;
+for (var i = 0; i < partes.length; i++) {
+  var t = partes[i].trim(); if (!t) continue;
+  var m = t.match(/^(.*?)\s*(-?[\d.]*\d(?:,\d+)?)\s*$/);
+  if (!m) return "No entiendo «" + t + "». Escribe un nombre y una cantidad, por ejemplo: Ana 5000.";
+  var num = parseFloat(m[2].replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
+  if (!isFinite(num) || num < 0) return "La cantidad de «" + t + "» no es válida.";
+  lista.push([m[1] || ("Parte " + (lista.length + 1)), num]); suma += num;
+}
+if (lista.length < 2) return "Escribe al menos dos partes.";
+if (suma <= 0) return "La suma de las cantidades tiene que ser mayor que 0.";
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var r = [["Total", f(suma), "texto"]];
+for (var j = 0; j < lista.length; j++) {
+  var pc = lista[j][1] / suma * 100, txt = f(pc) + " %";
+  if (v.rep > 0) txt += " → " + f(v.rep * pc / 100);
+  r.push([lista[j][0], txt, "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

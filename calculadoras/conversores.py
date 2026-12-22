@@ -584,4 +584,76 @@ return r;
         ],
         "relacionadas": ["cm-pulgadas", "metros-pies", "kg-libras"],
     },
+{
+        "slug": "pies-cuadrados-metros",
+        "titulo": "Conversor de pies cuadrados a metros cuadrados",
+        "titulo_seo": "Convertir pies cuadrados (sq ft) a metros cuadrados y al revés",
+        "categoria": "conversores",
+        "descripcion": "Convierte pies cuadrados (sq ft) a metros cuadrados y al revés, también yardas y pulgadas cuadradas. Para pisos, planos y anuncios de EE. UU.",
+        "palabras": ["pies cuadrados", "metros cuadrados", "sq ft", "ft2", "square feet", "yardas cuadradas", "superficie", "m2"],
+        "intro": "Escribe la superficie y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Superficie", "valor": 1000, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "ft2", "opciones": [("ft2", "Pies cuadrados (sq ft)"), ("m2", "Metros cuadrados (m²)"), ("yd2", "Yardas cuadradas (sq yd)"), ("in2", "Pulgadas cuadradas (sq in)")]},
+        ],
+        "calculo": r"""
+var k = { ft2: 0.09290304, m2: 1, yd2: 0.83612736, in2: 0.00064516 }, m2 = v.x * k[v.u];
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+return [["En metros cuadrados", f(m2, 2) + " m²", "texto"], ["En pies cuadrados", f(m2 / 0.09290304, 2) + " ft²", "texto"], ["En yardas cuadradas", f(m2 / 0.83612736, 2) + " yd²", "texto"], ["En pulgadas cuadradas", f(m2 / 0.00064516, 0) + " in²", "texto"]];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<ul>
+<li>1 pie = 0,3048 m exactos, así que <strong>1 pie cuadrado = 0,09290304 m²</strong>.</li>
+<li>1 m² = 10,7639 pies cuadrados.</li>
+<li>1 yarda cuadrada = 9 pies cuadrados = 0,8361 m².</li>
+<li>1 pulgada cuadrada = 6,4516 cm².</li>
+</ul>
+<code class="formula">m² = pies² × 0,0929 · pies² = m² × 10,7639</code>
+<p>Ejemplo: un apartamento de 1.000 sq ft en un anuncio de EE. UU. tiene unos 92,9 m². Un truco para calcularlo de cabeza: divide los pies cuadrados entre 10 y quita un 7 %.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros cuadrados son 1.000 pies cuadrados?", "92,90 m²."),
+            ("¿Cuántos pies cuadrados tiene un metro cuadrado?", "10,76 pies cuadrados."),
+            ("¿Por qué no basta con multiplicar por 0,3048?", "Porque 0,3048 es la equivalencia de longitud. En una superficie hay que elevarla al cuadrado: 0,3048 × 0,3048 = 0,0929."),
+        ],
+        "relacionadas": ["metros-pies", "hectareas-metros", "area-figuras", "cm-pulgadas"],
+    },
+    {
+        "slug": "onzas-gramos",
+        "titulo": "Conversor de onzas a gramos (y onzas líquidas a ml)",
+        "titulo_seo": "Convertir onzas a gramos, onzas troy y onzas líquidas a ml",
+        "categoria": "conversores",
+        "descripcion": "Convierte onzas a gramos y al revés: onza común, onza troy (oro y plata) y onzas líquidas de EE. UU. y Reino Unido a mililitros.",
+        "palabras": ["onzas", "gramos", "oz", "onza troy", "onzas liquidas", "fl oz", "ml", "libras"],
+        "intro": "Escribe la cantidad y elige su unidad. Las de peso se convierten entre sí, y las de volumen, entre sí.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 8, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "oz", "opciones": [("oz", "Onzas (oz, peso)"), ("ozt", "Onzas troy (oz t, metales preciosos)"), ("g", "Gramos"), ("lb", "Libras"), ("floz", "Onzas líquidas de EE. UU. (fl oz)"), ("flozuk", "Onzas líquidas del Reino Unido"), ("ml", "Mililitros")]},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var peso = { oz: 28.349523125, ozt: 31.1034768, g: 1, lb: 453.59237 }, vol = { floz: 29.5735295625, flozuk: 28.4130625, ml: 1 };
+if (peso[v.u]) { var g = v.x * peso[v.u]; return [["En gramos", f(g, 2) + " g", "texto"], ["En onzas", f(g / 28.349523125, 3) + " oz", "texto"], ["En onzas troy", f(g / 31.1034768, 3) + " oz t", "texto"], ["En libras", f(g / 453.59237, 4) + " lb", "texto"], ["En kilos", f(g / 1000, 4) + " kg", "texto"]]; }
+var ml = v.x * vol[v.u];
+return [["En mililitros", f(ml, 2) + " ml", "texto"], ["En onzas líquidas de EE. UU.", f(ml / 29.5735295625, 3) + " fl oz", "texto"], ["En onzas líquidas del Reino Unido", f(ml / 28.4130625, 3) + " fl oz (UK)", "texto"], ["En tazas de EE. UU. (8 fl oz)", f(ml / 236.5882365, 3), "texto"], ["En litros", f(ml / 1000, 4) + " l", "texto"]];
+""",
+        "explicacion": """
+<h2>Las distintas onzas</h2>
+<ul>
+<li><strong>Onza común (oz)</strong>, la de las recetas y los envases: 28,3495 g. Una libra tiene 16 onzas (453,59 g).</li>
+<li><strong>Onza troy (oz t)</strong>, la del precio del oro y la plata: 31,1035 g, un 10 % más que la común.</li>
+<li><strong>Onza líquida de EE. UU. (fl oz)</strong>, una medida de volumen: 29,5735 ml. Una taza estadounidense son 8 fl oz (236,6 ml).</li>
+<li><strong>Onza líquida del Reino Unido</strong>: 28,4131 ml.</li>
+</ul>
+<code class="formula">gramos = onzas × 28,3495 · ml = fl oz × 29,5735</code>
+<p>Las onzas de peso y las de volumen no se pueden convertir entre sí sin saber la densidad. Solo en el agua coinciden casi: una onza líquida de agua pesa unos 29,6 g.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos tiene una onza?", "28,35 gramos la onza común; 31,10 gramos la onza troy que se usa para el oro."),
+            ("¿Cuántos ml son 8 onzas líquidas?", "236,6 ml con la onza de EE. UU., que es una taza."),
+            ("¿Cuántas onzas tiene un kilo?", "35,27 onzas comunes."),
+        ],
+        "relacionadas": ["kg-libras", "gramos-tazas-cocina", "litros-galones", "precio-por-kilo"],
+    },
 ]
