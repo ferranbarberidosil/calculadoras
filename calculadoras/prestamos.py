@@ -624,4 +624,303 @@ return [
         ],
         "relacionadas": ["hipoteca", "amortizacion-anticipada", "cuadro-amortizacion-prestamo", "euribor-revision-hipoteca"],
     },
+    {
+        "slug": "hipoteca-carencia",
+        "titulo": "Calculadora de préstamo o hipoteca con carencia",
+        "titulo_seo": "Cuota de un préstamo o hipoteca con periodo de carencia parcial o total",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un préstamo o hipoteca con carencia: lo que pagas durante la carencia, la cuota después y cuántos intereses de más te cuesta.",
+        "palabras": ["hipoteca con carencia", "prestamo con carencia", "carencia de capital", "carencia total", "periodo de carencia cuota", "calcular carencia hipoteca"],
+        "intro": "Escribe el importe, el interés, el plazo total y los meses de carencia. En la carencia parcial solo pagas intereses; en la total no pagas nada y los intereses se suman a la deuda.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Tipo de interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "plazo", "etiqueta": "Plazo total (incluida la carencia)", "valor": 25, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "car", "etiqueta": "Meses de carencia", "valor": 24, "unidad": "meses", "min": 0, "paso": 1},
+            {"id": "tipo", "etiqueta": "Tipo de carencia", "tipo": "opciones", "valor": "parcial",
+             "opciones": [("parcial", "Parcial: solo pago intereses"), ("total", "Total: no pago nada")]},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 100 / 12, n = Math.round(Number(v.plazo) * 12), c = Math.round(Number(v.car) || 0), tot = String(v.tipo) === "total";
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el plazo total.";
+if (c < 0 || c >= n) return "La carencia tiene que ser menor que el plazo total (" + n + " meses).";
+function cuota(cap, m) { return i === 0 ? cap / m : cap * i / (1 - Math.pow(1 + i, -m)); }
+var qCar = tot ? 0 : P * i;
+var capFin = tot ? P * Math.pow(1 + i, c) : P;
+var resto = n - c, q = cuota(capFin, resto);
+var pagado = qCar * c + q * resto, intereses = pagado - P;
+var q0 = cuota(P, n), int0 = q0 * n - P;
+return [
+  ["Cuota durante la carencia", qCar, "eur"],
+  ["Cuota después de la carencia", q, "eur"],
+  ["Deuda al acabar la carencia", capFin, "eur"],
+  ["Intereses totales", intereses, "eur"],
+  ["Total pagado", pagado, "eur"],
+  ["Cuota sin carencia (mismo plazo)", q0, "eur"],
+  ["Intereses de más por la carencia", intereses - int0, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona la carencia</h2>
+<p>Durante la carencia no devuelves capital. Hay dos tipos:</p>
+<ul>
+<li><strong>Parcial</strong> (de capital): pagas solo los intereses. Cuota = deuda × TIN ÷ 12. La deuda no baja.</li>
+<li><strong>Total</strong>: no pagas nada y los intereses se suman a la deuda: deuda final = importe × (1 + i)<sup>meses de carencia</sup>.</li>
+</ul>
+<p>Al terminar, la deuda que queda se devuelve en los meses restantes con el sistema francés:</p>
+<code class="formula">Cuota = deuda × i ÷ (1 − (1 + i)<sup>−meses restantes</sup>)</code>
+<h2>Ejemplo</h2>
+<p>150.000 € a 25 años al 3 % con 2 años de carencia parcial: pagas 375 € al mes durante 24 meses y después 753,02 € durante 23 años. Sin carencia la cuota sería de 711,32 €, y la carencia te cuesta unos 3.440 € más de intereses.</p>
+<h2>Cuándo tiene sentido</h2>
+<ul>
+<li>En obras, autopromoción o negocios que aún no generan ingresos.</li>
+<li>Para aliviar unos meses difíciles; pero la cuota posterior sube y pagas más intereses en total.</li>
+<li>La carencia total es la más cara, porque pagas intereses sobre intereses.</li>
+</ul>
+""",
+        "faq": [
+            ("¿La carencia alarga el plazo?", "Depende de lo que pactes con el banco. Esta calculadora supone que el plazo total no cambia, así que la deuda se devuelve en menos meses y la cuota posterior sube."),
+            ("¿Qué es mejor, carencia parcial o total?", "La parcial sale más barata, porque la deuda no crece. La total solo tiene sentido si de verdad no puedes pagar nada durante esos meses."),
+            ("¿El banco cobra comisión por dar carencia?", "Puede cobrar una comisión por modificar el préstamo. Revisa tu contrato o pregunta antes de pedirla."),
+        ],
+        "relacionadas": ["hipoteca", "cuota-hipoteca-por-plazo", "cuadro-amortizacion-prestamo", "prestamo-personal"],
+    },
+    {
+        "slug": "coste-minicredito",
+        "titulo": "Calculadora del coste de un minicrédito",
+        "titulo_seo": "Coste real y TAE de un minicrédito o préstamo rápido",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto te cuesta de verdad un minicrédito o préstamo rápido: intereses y comisiones, coste por día y la TAE equivalente.",
+        "palabras": ["coste minicredito", "tae minicredito", "prestamo rapido coste", "minicreditos interes", "cuanto cuesta un minicredito", "credito rapido tae"],
+        "intro": "Escribe el dinero que te prestan, el total que tienes que devolver y en cuántos días. Verás el coste en euros y la TAE, para compararlo con otros préstamos.",
+        "campos": [
+            {"id": "rec", "etiqueta": "Dinero que te prestan", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "dev", "etiqueta": "Total que tienes que devolver", "valor": 360, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "dias", "etiqueta": "Plazo para devolverlo", "valor": 30, "unidad": "días", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var R = Number(v.rec), D = Number(v.dev), d = Number(v.dias);
+if (!(R > 0)) return "Escribe el dinero que te prestan.";
+if (!(D > 0)) return "Escribe el total que tienes que devolver.";
+if (!(d >= 1)) return "El plazo tiene que ser de al menos 1 día.";
+if (D < R) return "Si devuelves menos de lo que te prestan, no hay coste.";
+var coste = D - R, tae = Math.pow(D / R, 365 / d) - 1;
+var r = [
+  ["Coste del minicrédito", coste, "eur"],
+  ["Coste sobre lo prestado", coste / R * 100, "pct"],
+  ["Coste por día", coste / d, "eur"],
+];
+r.push(isFinite(tae) && tae < 1e9 ? ["TAE equivalente", tae * 100, "pct"] : ["TAE equivalente", "Más de mil millones %", "texto"]);
+r.push(["Interés anual simple (sin capitalizar)", coste / R * 365 / d * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste es todo lo que devuelves por encima de lo que te prestan: intereses y comisiones. Para compararlo con un préstamo normal se pasa a <strong>TAE</strong>, la tasa anual equivalente, suponiendo que repites el préstamo durante todo un año:</p>
+<code class="formula">TAE = (total a devolver ÷ dinero prestado)<sup>365 ÷ días</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Te prestan 300 € y devuelves 360 € a los 30 días. Pagas 60 € (un 20 % en un mes, 2 € al día). La TAE equivalente es de alrededor del 819 %: muchísimo más que un préstamo personal o incluso una tarjeta de crédito.</p>
+<h2>Antes de pedir uno</h2>
+<ul>
+<li>Si no devuelves a tiempo, las prórrogas y los intereses de demora disparan el coste.</li>
+<li>Compara con alternativas: adelanto de nómina, descubierto en cuenta, préstamo personal o pedir un aplazamiento del pago que tienes pendiente.</li>
+<li>La ley obliga al prestamista a informarte de la TAE antes de firmar; compárala con la que te sale aquí.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué la TAE de un minicrédito es tan alta?", "Porque el coste se paga en pocos días. Un 20 % en un mes, repetido cada mes durante un año con intereses sobre intereses, da una tasa anual enorme."),
+            ("¿Hay minicréditos gratis?", "Algunas empresas ofrecen el primero sin intereses como promoción. Si devuelves lo mismo que te prestan, el coste es 0; lee bien las condiciones de retraso."),
+            ("¿Qué pasa si no puedo devolverlo a tiempo?", "Se suelen cobrar comisiones por impago e intereses de demora, y pueden incluirte en un fichero de morosos. Habla con la empresa antes de la fecha de vencimiento."),
+        ],
+        "relacionadas": ["tae", "prestamo-personal", "deuda-tarjeta", "plan-pagar-deudas"],
+    },
+    {
+        "slug": "financiar-compra-a-plazos",
+        "titulo": "¿Cuánto cuesta comprar a plazos?",
+        "titulo_seo": "Calculadora de compra a plazos: coste real y TAE de financiar una compra",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagas de más al financiar una compra a plazos y su TAE real, contando la entrada, las cuotas y la comisión de apertura.",
+        "palabras": ["comprar a plazos", "financiar compra", "tae compra a plazos", "financiacion sin intereses comision", "cuanto pago de mas a plazos", "pagar a plazos coste"],
+        "intro": "Escribe el precio al contado, la entrada, cuántas cuotas pagarás y de cuánto, y la comisión de apertura si la hay. Verás el sobrecoste y la TAE de la financiación.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio al contado", "valor": 1200, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "ent", "etiqueta": "Entrada que pagas al comprar", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "n", "etiqueta": "Número de cuotas mensuales", "valor": 12, "min": 1, "max": 600, "paso": 1},
+            {"id": "cuota", "etiqueta": "Importe de cada cuota", "valor": 100, "unidad": "€", "min": 0, "paso": "any"},
+            {"id": "ap", "etiqueta": "Comisión de apertura", "valor": 36, "unidad": "€", "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var Pr = Number(v.precio), E = Number(v.ent) || 0, n = Math.round(Number(v.n)), C = Number(v.cuota), A = Number(v.ap) || 0;
+if (!(Pr > 0)) return "Escribe el precio al contado.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+if (!(C > 0)) return "Escribe el importe de cada cuota.";
+var fin = Pr - E;
+if (!(fin > 0)) return "La entrada tiene que ser menor que el precio.";
+var neto = fin - A;
+if (!(neto > 0)) return "La comisión de apertura no puede ser mayor que lo financiado.";
+var total = E + A + C * n, extra = total - Pr;
+function va(i) { return Math.abs(i) < 1e-12 ? C * n : C * (1 - Math.pow(1 + i, -n)) / i; }
+var lo = -0.99, hi = 10, i;
+if ((va(lo) - neto) * (va(hi) - neto) > 0) return "No se puede calcular la TAE con estos datos.";
+for (var it = 0; it < 300; it++) { var mid = (lo + hi) / 2; if ((va(lo) - neto) * (va(mid) - neto) <= 0) hi = mid; else lo = mid; }
+i = (lo + hi) / 2;
+return [
+  ["Pagas de más por financiar", extra, "eur"],
+  ["Total pagado", total, "eur"],
+  ["TAE de la financiación", (Math.pow(1 + i, 12) - 1) * 100, "pct"],
+  ["Tipo de interés nominal (TIN) equivalente", i * 12 * 100, "pct"],
+  ["Sobrecoste sobre el precio", extra / Pr * 100, "pct"],
+  ["Importe financiado", fin, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El sobrecoste es todo lo que pagas por encima del precio al contado: entrada + comisión + cuotas − precio. Para la TAE se busca el interés mensual i que iguala lo que realmente recibes financiado (precio − entrada − comisión) con el valor actual de las cuotas:</p>
+<code class="formula">Precio − entrada − comisión = cuota × (1 − (1 + i)<sup>−n</sup>) ÷ i</code>
+<code class="formula">TAE = (1 + i)<sup>12</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Un portátil de 1.200 € en 12 cuotas de 100 € «sin intereses», pero con 36 € de comisión de apertura. Pagas 1.236 €: 36 € de más, un 3 % del precio. Como la comisión se paga al principio, la TAE real es de alrededor del 5,8 %.</p>
+<h2>Cuidado con la financiación «sin intereses»</h2>
+<ul>
+<li>Un TIN del 0 % no significa coste 0: la comisión de apertura o un seguro obligatorio también son coste.</li>
+<li>Comprueba si te obligan a abrir una tarjeta de crédito: muchas financiaciones se convierten en crédito revolving al terminar la promoción.</li>
+<li>Compara la TAE con la de un préstamo personal o con esperar y ahorrar para pagar al contado.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué la TAE es mayor que el sobrecoste?", "Porque la TAE es anual y tiene en cuenta que vas devolviendo el dinero poco a poco. De media, solo debes la mitad del importe durante el plazo."),
+            ("¿Si me descuentan por pagar al contado cuenta?", "Sí. Pon como precio al contado el precio con descuento: la diferencia también es coste de financiar."),
+            ("¿Y si no hay comisión ni intereses?", "Entonces la TAE es 0 % y financiar no cuesta nada, siempre que pagues todas las cuotas a tiempo."),
+        ],
+        "relacionadas": ["tae", "prestamo-personal", "coste-minicredito", "deuda-tarjeta"],
+    },
+    {
+        "slug": "reunificar-deudas",
+        "titulo": "Calculadora para reunificar deudas",
+        "titulo_seo": "Reunificar deudas: cuota y coste total antes y después",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara lo que pagas por tus deudas ahora con un único préstamo de reunificación: cuota mensual, intereses y coste total de cada opción.",
+        "palabras": ["reunificar deudas", "reunificacion de deudas", "agrupar prestamos", "unificar deudas calculadora", "consolidar deudas", "juntar prestamos en uno"],
+        "intro": "Escribe hasta tres deudas con lo que debes, su interés y la cuota que pagas. Después, las condiciones del préstamo de reunificación. Verás si te baja la cuota y cuánto pagas en total.",
+        "campos": [
+            {"id": "s1", "etiqueta": "Deuda 1: lo que debes", "valor": 8000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t1", "etiqueta": "Deuda 1: interés anual (TIN)", "valor": 9, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "c1", "etiqueta": "Deuda 1: cuota mensual", "valor": 250, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "s2", "etiqueta": "Deuda 2: lo que debes", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t2", "etiqueta": "Deuda 2: interés anual (TIN)", "valor": 20, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "c2", "etiqueta": "Deuda 2: cuota mensual", "valor": 120, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "s3", "etiqueta": "Deuda 3: lo que debes (0 si no hay)", "valor": 0, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t3", "etiqueta": "Deuda 3: interés anual (TIN)", "valor": 0, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "c3", "etiqueta": "Deuda 3: cuota mensual", "valor": 0, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "tn", "etiqueta": "Préstamo nuevo: interés anual (TIN)", "valor": 8, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "pn", "etiqueta": "Préstamo nuevo: plazo", "valor": 6, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "gn", "etiqueta": "Préstamo nuevo: comisiones y gastos", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var S = 0, Cact = 0, Tact = 0, mx = 0;
+for (var k = 1; k <= 3; k++) {
+  var s = Number(v["s" + k]) || 0, i = (Number(v["t" + k]) || 0) / 100 / 12, c = Number(v["c" + k]) || 0;
+  if (s <= 0) continue;
+  if (c <= s * i) return "Con la cuota de la deuda " + k + " no llegas a pagar ni los intereses: súbela.";
+  var b = s, m = 0, pag = 0;
+  while (b > 0.005 && m < 1200) { b *= 1 + i; var p = Math.min(c, b); b -= p; pag += p; m++; }
+  S += s; Cact += c; Tact += pag; if (m > mx) mx = m;
+}
+if (S <= 0) return "Escribe al menos una deuda.";
+var G = Number(v.gn) || 0, j = (Number(v.tn) || 0) / 100 / 12, n = Math.round(Number(v.pn) * 12);
+if (!(n >= 1)) return "Escribe el plazo del préstamo nuevo.";
+var cap = S + G, Cn = j === 0 ? cap / n : cap * j / (1 - Math.pow(1 + j, -n)), Tn = Cn * n;
+return [
+  ["Cuota mensual ahora", Cact, "eur"],
+  ["Cuota mensual reunificando", Cn, "eur"],
+  ["Ahorro (o subida) en la cuota", Cact - Cn, "eur"],
+  ["Total que pagarás ahora", Tact, "eur"],
+  ["Total que pagarás reunificando", Tn, "eur"],
+  ["Diferencia en el coste total", Tn - Tact, "eur"],
+  ["Meses hasta acabar ahora", mx, "meses"],
+  ["Meses hasta acabar reunificando", n, "meses"],
+  ["Deuda total que reunificas", S, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para la situación actual, se simula cada deuda mes a mes: se suman los intereses y se resta la cuota hasta que queda en cero. Así se obtiene cuánto pagarás en total y cuándo acabarás.</p>
+<p>El préstamo de reunificación suma todo lo que debes más las comisiones y gastos, y se devuelve con cuota fija (sistema francés):</p>
+<code class="formula">Cuota nueva = (deudas + gastos) × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<h2>Ejemplo</h2>
+<p>Debes 8.000 € al 9 % pagando 250 € al mes y 3.000 € de una tarjeta al 20 % pagando 120 €. Pagas 370 € al mes. Si lo reúnes todo en un préstamo a 6 años al 8 % con 300 € de gastos, la cuota baja a unos 198 €, pero acabas pagando más en total porque alargas el plazo.</p>
+<h2>Cómo decidir</h2>
+<ul>
+<li>Si la cuota baja pero el coste total sube, estás pagando el alivio mensual con más intereses.</li>
+<li>Reunificar compensa sobre todo cuando cambias deudas caras (tarjetas, revolving) por un interés más bajo sin alargar mucho el plazo.</li>
+<li>Si reunificas con hipoteca, hay gastos de notaría, registro y tasación: inclúyelos en los gastos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Reunificar deudas siempre baja la cuota?", "Casi siempre, porque se alarga el plazo. Pero eso no significa que pagues menos: mira el coste total."),
+            ("¿Qué gastos tiene una reunificación?", "Comisión de apertura, a veces comisiones de cancelación de las deudas antiguas y, si es con garantía hipotecaria, tasación, notaría y registro."),
+            ("¿Y si una deuda es una tarjeta revolving?", "Pon lo que debes, su TIN y la cuota que pagas. Si la cuota apenas cubre los intereses, la calculadora te avisará."),
+        ],
+        "relacionadas": ["plan-pagar-deudas", "prestamo-personal", "deuda-tarjeta", "tae"],
+    },
+    {
+        "slug": "hipoteca-bonificada-compensa",
+        "titulo": "¿Compensa la hipoteca bonificada?",
+        "titulo_seo": "Hipoteca bonificada o sin bonificar: ¿compensan los seguros y la nómina?",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula si compensa contratar los seguros y productos que pide el banco para bonificar la hipoteca, comparando el ahorro en intereses con su coste.",
+        "palabras": ["hipoteca bonificada compensa", "bonificaciones hipoteca", "hipoteca con o sin bonificar", "seguros hipoteca compensa", "vinculacion hipoteca", "diferencial bonificado"],
+        "intro": "Escribe el importe y el plazo de la hipoteca, el interés sin bonificar y el bonificado, y lo que te cuestan al año los productos que exige el banco por encima de lo que pagarías por tu cuenta.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 180000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "plazo", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "t0", "etiqueta": "Interés sin bonificar (TIN)", "valor": 3.2, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "t1", "etiqueta": "Interés bonificado (TIN)", "valor": 2.4, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "coste", "etiqueta": "Coste extra al año de los productos vinculados", "valor": 600, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "sube", "etiqueta": "Subida anual de ese coste", "valor": 2, "unidad": "%", "paso": 0.5},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), n = Math.round(Number(v.plazo) * 12), a = (Number(v.t0) || 0) / 1200, b = (Number(v.t1) || 0) / 1200;
+var K = Number(v.coste) || 0, g = (Number(v.sube) || 0) / 100, Y = Math.round(Number(v.plazo));
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 12)) return "El plazo tiene que ser de al menos 1 año.";
+function cuota(i) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var q0 = cuota(a), q1 = cuota(b), ahorroInt = (q0 - q1) * n;
+var fac = 0; for (var y = 0; y < Y; y++) fac += Math.pow(1 + g, y);
+var prod = K * fac;
+var neto = ahorroInt - prod;
+return [
+  ["¿Compensa bonificar?", neto > 0 ? "Sí: ahorras " + neto.toLocaleString("es-ES", {maximumFractionDigits: 0}) + " € en total" : "No: pierdes " + (-neto).toLocaleString("es-ES", {maximumFractionDigits: 0}) + " € en total", "texto"],
+  ["Cuota sin bonificar", q0, "eur"],
+  ["Cuota bonificada", q1, "eur"],
+  ["Ahorro en cuotas al año", (q0 - q1) * 12, "eur"],
+  ["Coste de los productos el primer año", K, "eur"],
+  ["Ahorro total en intereses", ahorroInt, "eur"],
+  ["Coste total de los productos", prod, "eur"],
+  ["Coste anual máximo para que compense", ahorroInt / fac, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota con cada tipo de interés (sistema francés) y se compara el ahorro en cuotas durante toda la hipoteca con lo que cuestan los productos vinculados durante el mismo tiempo:</p>
+<code class="formula">Ahorro en intereses = (cuota sin bonificar − cuota bonificada) × número de cuotas</code>
+<code class="formula">Compensa si ahorro en intereses &gt; coste total de los productos</code>
+<p>En el coste de los productos pon solo lo que pagas <strong>de más</strong>: si ya tendrías un seguro de hogar por 200 € y el del banco cuesta 350 €, el coste extra es 150 €.</p>
+<h2>Ejemplo</h2>
+<p>180.000 € a 30 años: al 3,2 % la cuota es de 778,44 € y al 2,4 %, de 701,90 €. Ahorras unos 918 € al año. Si los seguros te cuestan 600 € más al año y suben un 2 % anual, en 30 años pagas unos 24.300 € frente a unos 27.600 € de ahorro: compensa, pero por poco.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>El seguro de vida suele encarecerse con la edad, aunque el capital pendiente baje. Si no sabes cuánto subirá, pon una subida anual prudente.</li>
+<li>Muchos bancos permiten quitar bonificaciones más adelante; entonces se aplica el interés sin bonificar.</li>
+<li>Domiciliar la nómina normalmente no cuesta nada: si es la única condición, casi siempre compensa.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué productos suelen pedir para bonificar?", "Domiciliar la nómina, un seguro de hogar, un seguro de vida, una tarjeta o un plan de pensiones. Cada uno rebaja el interés unas décimas."),
+            ("¿Puedo contratar los seguros fuera del banco?", "Sí, pero entonces pierdes esa bonificación. La calculadora te ayuda a ver si el ahorro en intereses compensa la diferencia de precio."),
+            ("¿Y si mi hipoteca es variable?", "Pon el tipo actual (euríbor más diferencial) con y sin bonificar. El resultado es orientativo, porque el euríbor cambiará."),
+        ],
+        "relacionadas": ["hipoteca", "hipoteca-fija-vs-variable", "cuanto-me-queda-de-hipoteca", "euribor-revision-hipoteca"],
+    },
 ]

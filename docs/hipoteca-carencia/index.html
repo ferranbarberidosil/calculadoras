@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuota de un préstamo o hipoteca con periodo de carencia parcial o total | TodoCalcula</title>
+<meta name="description" content="Calcula la cuota de un préstamo o hipoteca con carencia: lo que pagas durante la carencia, la cuota después y cuántos intereses de más te cuesta.">
+<link rel="canonical" href="https://todocalcula.es/hipoteca-carencia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuota de un préstamo o hipoteca con periodo de carencia parcial o total | TodoCalcula">
+<meta property="og:description" content="Calcula la cuota de un préstamo o hipoteca con carencia: lo que pagas durante la carencia, la cuota después y cuántos intereses de más te cuesta.">
+<meta property="og:url" content="https://todocalcula.es/hipoteca-carencia/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de préstamo o hipoteca con carencia", "url": "https://todocalcula.es/hipoteca-carencia/", "description": "Calcula la cuota de un préstamo o hipoteca con carencia: lo que pagas durante la carencia, la cuota después y cuántos intereses de más te cuesta.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La carencia alarga el plazo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de lo que pactes con el banco. Esta calculadora supone que el plazo total no cambia, así que la deuda se devuelve en menos meses y la cuota posterior sube."}}, {"@type": "Question", "name": "¿Qué es mejor, carencia parcial o total?", "acceptedAnswer": {"@type": "Answer", "text": "La parcial sale más barata, porque la deuda no crece. La total solo tiene sentido si de verdad no puedes pagar nada durante esos meses."}}, {"@type": "Question", "name": "¿El banco cobra comisión por dar carencia?", "acceptedAnswer": {"@type": "Answer", "text": "Puede cobrar una comisión por modificar el préstamo. Revisa tu contrato o pregunta antes de pedirla."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de préstamo o hipoteca con carencia", "item": "https://todocalcula.es/hipoteca-carencia/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Calculadora de préstamo o hipoteca con carencia</span></nav>
+  <h1>Calculadora de préstamo o hipoteca con carencia</h1>
+  <p class="intro">Escribe el importe, el interés, el plazo total y los meses de carencia. En la carencia parcial solo pagas intereses; en la total no pagas nada y los intereses se suman a la deuda.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="imp"><span class="et">Importe del préstamo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="imp" name="imp" value="150000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Tipo de interés anual (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="tin" name="tin" value="3"><span>%</span></div></label><label class="campo" for="plazo"><span class="et">Plazo total (incluida la carencia)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="50" id="plazo" name="plazo" value="25"><span>años</span></div></label><label class="campo" for="car"><span class="et">Meses de carencia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="car" name="car" value="24"><span>meses</span></div></label><label class="campo" for="tipo"><span class="et">Tipo de carencia</span><select id="tipo" name="tipo"><option value="parcial" selected>Parcial: solo pago intereses</option><option value="total">Total: no pago nada</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funciona la carencia</h2>
+<p>Durante la carencia no devuelves capital. Hay dos tipos:</p>
+<ul>
+<li><strong>Parcial</strong> (de capital): pagas solo los intereses. Cuota = deuda × TIN ÷ 12. La deuda no baja.</li>
+<li><strong>Total</strong>: no pagas nada y los intereses se suman a la deuda: deuda final = importe × (1 + i)<sup>meses de carencia</sup>.</li>
+</ul>
+<p>Al terminar, la deuda que queda se devuelve en los meses restantes con el sistema francés:</p>
+<code class="formula">Cuota = deuda × i ÷ (1 − (1 + i)<sup>−meses restantes</sup>)</code>
+<h2>Ejemplo</h2>
+<p>150.000 € a 25 años al 3 % con 2 años de carencia parcial: pagas 375 € al mes durante 24 meses y después 753,02 € durante 23 años. Sin carencia la cuota sería de 711,32 €, y la carencia te cuesta unos 3.440 € más de intereses.</p>
+<h2>Cuándo tiene sentido</h2>
+<ul>
+<li>En obras, autopromoción o negocios que aún no generan ingresos.</li>
+<li>Para aliviar unos meses difíciles; pero la cuota posterior sube y pagas más intereses en total.</li>
+<li>La carencia total es la más cara, porque pagas intereses sobre intereses.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿La carencia alarga el plazo?</summary><p>Depende de lo que pactes con el banco. Esta calculadora supone que el plazo total no cambia, así que la deuda se devuelve en menos meses y la cuota posterior sube.</p></details><details><summary>¿Qué es mejor, carencia parcial o total?</summary><p>La parcial sale más barata, porque la deuda no crece. La total solo tiene sentido si de verdad no puedes pagar nada durante esos meses.</p></details><details><summary>¿El banco cobra comisión por dar carencia?</summary><p>Puede cobrar una comisión por modificar el préstamo. Revisa tu contrato o pregunta antes de pedirla.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuota-hipoteca-por-plazo/"><strong>Hipoteca a 15, 20, 25 o 30 años: comparador de plazos</strong><span>Compara la cuota mensual y los intereses totales de una hipoteca a 15, 20, 25, 30 y 35 años con el mismo importe y tipo de interés.</span></a><a class="tarjeta" href="../cuadro-amortizacion-prestamo/"><strong>Cuadro de amortización de un préstamo (sistema francés)</strong><span>Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.</span></a><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a><a class="tarjeta" href="../amortizacion-anticipada/"><strong>Calculadora de amortización anticipada</strong><span>Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "imp", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "plazo", "tipo": "numero"}, {"id": "car", "tipo": "numero"}, {"id": "tipo", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 100 / 12, n = Math.round(Number(v.plazo) * 12), c = Math.round(Number(v.car) || 0), tot = String(v.tipo) === "total";
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el plazo total.";
+if (c < 0 || c >= n) return "La carencia tiene que ser menor que el plazo total (" + n + " meses).";
+function cuota(cap, m) { return i === 0 ? cap / m : cap * i / (1 - Math.pow(1 + i, -m)); }
+var qCar = tot ? 0 : P * i;
+var capFin = tot ? P * Math.pow(1 + i, c) : P;
+var resto = n - c, q = cuota(capFin, resto);
+var pagado = qCar * c + q * resto, intereses = pagado - P;
+var q0 = cuota(P, n), int0 = q0 * n - P;
+return [
+  ["Cuota durante la carencia", qCar, "eur"],
+  ["Cuota después de la carencia", q, "eur"],
+  ["Deuda al acabar la carencia", capFin, "eur"],
+  ["Intereses totales", intereses, "eur"],
+  ["Total pagado", pagado, "eur"],
+  ["Cuota sin carencia (mismo plazo)", q0, "eur"],
+  ["Intereses de más por la carencia", intereses - int0, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

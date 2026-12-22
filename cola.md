@@ -6,11 +6,6 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
-- [ ] hipoteca-carencia — cuota de un préstamo o hipoteca con periodo de carencia (solo intereses o total) (prestamos-e-hipotecas)
-- [ ] coste-minicredito — coste real y TAE de un minicrédito o préstamo rápido (prestamos-e-hipotecas)
-- [ ] financiar-compra-a-plazos — cuánto cuesta de verdad comprar a plazos o financiar una compra: TAE con comisiones (prestamos-e-hipotecas)
-- [ ] reunificar-deudas — reunificar deudas: cuota y coste total antes y después (prestamos-e-hipotecas)
-- [ ] hipoteca-bonificada-compensa — si compensa la hipoteca bonificada con seguros y nómina frente a la no bonificada (prestamos-e-hipotecas)
 - [ ] plazo-prestamo-segun-cuota — en cuánto tiempo pago un préstamo con una cuota que yo elijo (prestamos-e-hipotecas)
 - [ ] interes-prestamo-segun-cuota — qué interés me cobran según el importe, la cuota y el plazo (prestamos-e-hipotecas)
 - [ ] comparar-prestamos — comparar dos préstamos: cuota, intereses y coste total (prestamos-e-hipotecas)
@@ -431,3 +426,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] fondo-indexado-vs-gestionado — publicada el 2026-12-22
 - [x] valor-futuro-renta — publicada el 2026-12-22
 - [x] cuanto-me-queda-de-hipoteca — publicada el 2026-12-22
+- [x] hipoteca-carencia — publicada el 2026-12-22
+- [x] coste-minicredito — publicada el 2026-12-22
+- [x] financiar-compra-a-plazos — publicada el 2026-12-22
+- [x] reunificar-deudas — publicada el 2026-12-22
+- [x] hipoteca-bonificada-compensa — publicada el 2026-12-22
