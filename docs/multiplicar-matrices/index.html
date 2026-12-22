@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplicar matrices online: producto, suma y resta de matrices | TodoCalcula</title>
+<meta name="description" content="Multiplica, suma o resta dos matrices de cualquier tamaño y ve el resultado fila a fila, con la operación de cada elemento.">
+<link rel="canonical" href="https://todocalcula.es/multiplicar-matrices/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multiplicar matrices online: producto, suma y resta de matrices | TodoCalcula">
+<meta property="og:description" content="Multiplica, suma o resta dos matrices de cualquier tamaño y ve el resultado fila a fila, con la operación de cada elemento.">
+<meta property="og:url" content="https://todocalcula.es/multiplicar-matrices/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de matrices: multiplicar, sumar y restar", "url": "https://todocalcula.es/multiplicar-matrices/", "description": "Multiplica, suma o resta dos matrices de cualquier tamaño y ve el resultado fila a fila, con la operación de cada elemento.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué A × B no es igual que B × A?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el producto combina filas de la primera con columnas de la segunda; al cambiar el orden se combinan otras filas y columnas. A veces ni siquiera se puede hacer en el otro orden."}}, {"@type": "Question", "name": "¿Puedo escribir decimales?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con punto: 1.5 2.25; 3 4. La coma también sirve para separar números dentro de una fila."}}, {"@type": "Question", "name": "¿Cómo calculo el determinante o la inversa?", "acceptedAnswer": {"@type": "Answer", "text": "Con la calculadora de determinante e inversa de una matriz 2x2 o 3x3."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de matrices: multiplicar, sumar y restar", "item": "https://todocalcula.es/multiplicar-matrices/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de matrices: multiplicar, sumar y restar</span></nav>
+  <h1>Calculadora de matrices: multiplicar, sumar y restar</h1>
+  <p class="intro">Escribe las dos matrices fila a fila: los números de cada fila separados por espacios y las filas separadas por punto y coma. Elige la operación.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Matriz A (filas separadas por ;)</span><input type="text" autocomplete="off" id="a" name="a" value="1 2; 3 4" placeholder="Por ejemplo: 1 2 3; 4 5 6"></label><label class="campo" for="b"><span class="et">Matriz B (filas separadas por ;)</span><input type="text" autocomplete="off" id="b" name="b" value="5 6; 7 8" placeholder="Por ejemplo: 7 8; 9 10; 11 12"></label><label class="campo" for="op"><span class="et">Operación</span><select id="op" name="op"><option value="mul" selected>A × B (producto)</option><option value="sum">A + B (suma)</option><option value="res">A − B (resta)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se multiplican dos matrices</h2>
+<p>Solo se pueden multiplicar si las columnas de A son tantas como las filas de B. El resultado tiene las filas de A y las columnas de B. Cada elemento es la suma de los productos de una fila de A por una columna de B:</p>
+<code class="formula">C<sub>ij</sub> = A<sub>i1</sub>·B<sub>1j</sub> + A<sub>i2</sub>·B<sub>2j</sub> + … + A<sub>in</sub>·B<sub>nj</sub></code>
+<h2>Ejemplo</h2>
+<p>Con A = [1 2; 3 4] y B = [5 6; 7 8], el primer elemento es 1·5 + 2·7 = 19. El resultado completo es [19 22; 43 50].</p>
+<h2>Suma y resta</h2>
+<p>Para sumar o restar, las dos matrices tienen que tener el mismo tamaño, y se opera elemento a elemento: C<sub>ij</sub> = A<sub>ij</sub> ± B<sub>ij</sub>. A diferencia del producto, la suma es conmutativa: A + B = B + A, pero en general A × B no es igual que B × A.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué A × B no es igual que B × A?</summary><p>Porque el producto combina filas de la primera con columnas de la segunda; al cambiar el orden se combinan otras filas y columnas. A veces ni siquiera se puede hacer en el otro orden.</p></details><details><summary>¿Puedo escribir decimales?</summary><p>Sí, con punto: 1.5 2.25; 3 4. La coma también sirve para separar números dentro de una fila.</p></details><details><summary>¿Cómo calculo el determinante o la inversa?</summary><p>Con la calculadora de determinante e inversa de una matriz 2x2 o 3x3.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../determinante-matriz/"><strong>Calculadora de determinante e inversa de una matriz 2x2 o 3x3</strong><span>Calcula el determinante de una matriz 2x2 o 3x3 (regla de Sarrus) y su matriz inversa, si existe.</span></a><a class="tarjeta" href="../sistema-ecuaciones-2x2/"><strong>Calculadora de sistemas de dos ecuaciones con dos incógnitas</strong><span>Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.</span></a><a class="tarjeta" href="../producto-escalar-vectores/"><strong>Producto escalar, módulo y ángulo entre dos vectores</strong><span>Calcula el producto escalar de dos vectores en 2D o 3D, sus módulos, el ángulo que forman y el producto vectorial, y si son perpendiculares o paralelos.</span></a><a class="tarjeta" href="../calculadora-basica/"><strong>Calculadora básica online: sumar, restar, multiplicar y dividir</strong><span>Calculadora online sencilla: escribe la operación (sumas, restas, multiplicaciones, divisiones, paréntesis y porcentajes) y obtén el resultado al instante.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "texto"}, {"id": "b", "tipo": "texto"}, {"id": "op", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var leer = function (s) {
+  var f = String(s).split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x !== ""; })
+    .map(function (x) { return x.split(/[\s,]+/).filter(function (y) { return y !== ""; }).map(function (y) { return parseFloat(y); }); });
+  if (!f.length || f.some(function (r) { return r.length !== f[0].length || r.some(function (y) { return !isFinite(y); }); })) return null;
+  return f;
+};
+var A = leer(v.a), B = leer(v.b);
+if (!A || !B) return "Escribe las matrices con todas las filas del mismo tamaño, por ejemplo: 1 2; 3 4.";
+var fa = A.length, ca = A[0].length, fb = B.length, cb = B[0].length, C = [], det = "";
+if (fa > 10 || ca > 10 || fb > 10 || cb > 10) return "Usa matrices de 10x10 como máximo.";
+var f = function (x) { var y = Math.abs(x) < 1e-12 ? 0 : x; return y.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+if (v.op === "mul") {
+  if (ca !== fb) return "Para multiplicar A × B, las columnas de A (" + ca + ") tienen que ser tantas como las filas de B (" + fb + ").";
+  for (var i = 0; i < fa; i++) { C.push([]); for (var j = 0; j < cb; j++) { var s = 0; for (var k = 0; k < ca; k++) s += A[i][k] * B[k][j]; C[i].push(s); } }
+  det = A[0].map(function (x, k) { return f(x) + "·" + f(B[k][0]); }).join(" + ") + " = " + f(C[0][0]);
+} else {
+  if (fa !== fb || ca !== cb) return "Para sumar o restar, las dos matrices tienen que tener el mismo tamaño.";
+  var sg = v.op === "sum" ? 1 : -1;
+  C = A.map(function (r, i) { return r.map(function (x, j) { return x + sg * B[i][j]; }); });
+  det = f(A[0][0]) + (sg > 0 ? " + " : " − ") + f(B[0][0]) + " = " + f(C[0][0]);
+}
+var res = [["Tamaño del resultado", C.length + " × " + C[0].length, "texto"]];
+C.forEach(function (r, i) { res.push(["Fila " + (i + 1), r.map(f).join("   "), "texto"]); });
+res.push(["Cómo sale el primer elemento", det, "texto"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -2952,4 +2952,60 @@ return r;
         ],
         "relacionadas": ["porcentaje", "porcentaje-de-un-total", "nota-examen-final", "planificador-de-estudio"],
     },
+{
+        "slug": "multiplicar-matrices",
+        "titulo": "Calculadora de matrices: multiplicar, sumar y restar",
+        "titulo_seo": "Multiplicar matrices online: producto, suma y resta de matrices",
+        "categoria": "matematicas",
+        "descripcion": "Multiplica, suma o resta dos matrices de cualquier tamaño y ve el resultado fila a fila, con la operación de cada elemento.",
+        "palabras": ["multiplicar matrices", "producto de matrices", "suma de matrices", "resta de matrices", "calculadora de matrices", "matriz 3x3 por 3x3", "multiplicacion de matrices paso a paso"],
+        "intro": "Escribe las dos matrices fila a fila: los números de cada fila separados por espacios y las filas separadas por punto y coma. Elige la operación.",
+        "campos": [
+            {"id": "a", "etiqueta": "Matriz A (filas separadas por ;)", "tipo": "texto", "valor": "1 2; 3 4", "ejemplo": "Por ejemplo: 1 2 3; 4 5 6"},
+            {"id": "b", "etiqueta": "Matriz B (filas separadas por ;)", "tipo": "texto", "valor": "5 6; 7 8", "ejemplo": "Por ejemplo: 7 8; 9 10; 11 12"},
+            {"id": "op", "etiqueta": "Operación", "tipo": "opciones", "valor": "mul", "opciones": [("mul", "A × B (producto)"), ("sum", "A + B (suma)"), ("res", "A − B (resta)")]},
+        ],
+        "calculo": r"""
+var leer = function (s) {
+  var f = String(s).split(";").map(function (x) { return x.trim(); }).filter(function (x) { return x !== ""; })
+    .map(function (x) { return x.split(/[\s,]+/).filter(function (y) { return y !== ""; }).map(function (y) { return parseFloat(y); }); });
+  if (!f.length || f.some(function (r) { return r.length !== f[0].length || r.some(function (y) { return !isFinite(y); }); })) return null;
+  return f;
+};
+var A = leer(v.a), B = leer(v.b);
+if (!A || !B) return "Escribe las matrices con todas las filas del mismo tamaño, por ejemplo: 1 2; 3 4.";
+var fa = A.length, ca = A[0].length, fb = B.length, cb = B[0].length, C = [], det = "";
+if (fa > 10 || ca > 10 || fb > 10 || cb > 10) return "Usa matrices de 10x10 como máximo.";
+var f = function (x) { var y = Math.abs(x) < 1e-12 ? 0 : x; return y.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+if (v.op === "mul") {
+  if (ca !== fb) return "Para multiplicar A × B, las columnas de A (" + ca + ") tienen que ser tantas como las filas de B (" + fb + ").";
+  for (var i = 0; i < fa; i++) { C.push([]); for (var j = 0; j < cb; j++) { var s = 0; for (var k = 0; k < ca; k++) s += A[i][k] * B[k][j]; C[i].push(s); } }
+  det = A[0].map(function (x, k) { return f(x) + "·" + f(B[k][0]); }).join(" + ") + " = " + f(C[0][0]);
+} else {
+  if (fa !== fb || ca !== cb) return "Para sumar o restar, las dos matrices tienen que tener el mismo tamaño.";
+  var sg = v.op === "sum" ? 1 : -1;
+  C = A.map(function (r, i) { return r.map(function (x, j) { return x + sg * B[i][j]; }); });
+  det = f(A[0][0]) + (sg > 0 ? " + " : " − ") + f(B[0][0]) + " = " + f(C[0][0]);
+}
+var res = [["Tamaño del resultado", C.length + " × " + C[0].length, "texto"]];
+C.forEach(function (r, i) { res.push(["Fila " + (i + 1), r.map(f).join("   "), "texto"]); });
+res.push(["Cómo sale el primer elemento", det, "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se multiplican dos matrices</h2>
+<p>Solo se pueden multiplicar si las columnas de A son tantas como las filas de B. El resultado tiene las filas de A y las columnas de B. Cada elemento es la suma de los productos de una fila de A por una columna de B:</p>
+<code class="formula">C<sub>ij</sub> = A<sub>i1</sub>·B<sub>1j</sub> + A<sub>i2</sub>·B<sub>2j</sub> + … + A<sub>in</sub>·B<sub>nj</sub></code>
+<h2>Ejemplo</h2>
+<p>Con A = [1 2; 3 4] y B = [5 6; 7 8], el primer elemento es 1·5 + 2·7 = 19. El resultado completo es [19 22; 43 50].</p>
+<h2>Suma y resta</h2>
+<p>Para sumar o restar, las dos matrices tienen que tener el mismo tamaño, y se opera elemento a elemento: C<sub>ij</sub> = A<sub>ij</sub> ± B<sub>ij</sub>. A diferencia del producto, la suma es conmutativa: A + B = B + A, pero en general A × B no es igual que B × A.</p>
+""",
+        "faq": [
+            ("¿Por qué A × B no es igual que B × A?", "Porque el producto combina filas de la primera con columnas de la segunda; al cambiar el orden se combinan otras filas y columnas. A veces ni siquiera se puede hacer en el otro orden."),
+            ("¿Puedo escribir decimales?", "Sí, con punto: 1.5 2.25; 3 4. La coma también sirve para separar números dentro de una fila."),
+            ("¿Cómo calculo el determinante o la inversa?", "Con la calculadora de determinante e inversa de una matriz 2x2 o 3x3."),
+        ],
+        "relacionadas": ["determinante-matriz", "sistema-ecuaciones-2x2", "producto-escalar-vectores", "calculadora-basica"],
+    },
 ]

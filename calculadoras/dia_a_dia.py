@@ -5498,4 +5498,221 @@ return r;
         ],
         "relacionadas": ["diferencia-horaria", "cuenta-atras", "distancia-entre-coordenadas", "coordenadas-gms-a-decimal"],
     },
+{
+        "slug": "pasos-a-calorias",
+        "titulo": "Calorías según los pasos que das",
+        "titulo_seo": "¿Cuántas calorías quemo con 10.000 pasos? Pasos a calorías",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas calorías gastas andando según los pasos, tu altura, tu peso y el ritmo: kilómetros recorridos, tiempo y calorías.",
+        "palabras": ["pasos a calorias", "calorias 10000 pasos", "cuantas calorias quemo andando", "pasos calorias peso", "calorias caminar pasos", "kcal pasos al dia"],
+        "intro": "Escribe los pasos, tu altura, tu peso y el ritmo al que andas. Verás la distancia, el tiempo y las calorías aproximadas.",
+        "campos": [
+            {"id": "pasos", "etiqueta": "Pasos", "valor": 10000, "min": 0, "paso": 500},
+            {"id": "alt", "etiqueta": "Altura", "valor": 170, "unidad": "cm", "min": 100, "max": 230, "paso": 1},
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "peso", "etiqueta": "Peso", "valor": 70, "unidad": "kg", "min": 20, "max": 300, "paso": 1},
+            {"id": "ritmo", "etiqueta": "Ritmo", "tipo": "opciones", "valor": "4.8",
+             "opciones": [("3.2", "Paseo lento (3,2 km/h)"), ("4.8", "Normal (4,8 km/h)"), ("5.6", "Rápido (5,6 km/h)"), ("6.4", "Muy rápido (6,4 km/h)")]},
+        ],
+        "calculo": r"""
+var N = Number(v.pasos), h = Number(v.alt), w = Number(v.peso), s = Number(v.ritmo);
+if (!(N > 0)) return "Escribe los pasos.";
+if (!(h >= 100 && h <= 230)) return "Escribe una altura entre 100 y 230 cm.";
+if (!(w >= 20)) return "Escribe tu peso.";
+var met = { "3.2": 2.8, "4.8": 3.5, "5.6": 4.3, "6.4": 5.0 }[String(v.ritmo)] || 3.5;
+var z = h / 100 * (v.sexo === "m" ? 0.413 : 0.415), km = N * z / 1000, horas = km / s;
+return [
+  ["Calorías totales", met * w * horas, "int"],
+  ["Calorías extra por andar (sin contar las de reposo)", (met - 1) * w * horas, "int"],
+  ["Distancia (km)", km, "num"],
+  ["Tiempo andando (minutos)", horas * 60, "int"],
+  ["Longitud de tu paso (cm)", z * 100, "num"],
+  ["Calorías por cada 1.000 pasos", met * w * horas / N * 1000, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se estima la longitud del paso a partir de la altura (un 41,5 % en hombres y un 41,3 % en mujeres) y con ella la distancia. Con el ritmo se saca el tiempo, y las calorías se calculan con el gasto energético de andar a esa velocidad (MET), según el Compendio de Actividades Físicas:</p>
+<code class="formula">Calorías = MET × peso (kg) × horas</code>
+<p>Los MET usados son 2,8 para paseo lento, 3,5 para ritmo normal, 4,3 para rápido y 5 para muy rápido. Las «calorías extra» restan lo que gastarías igualmente en reposo (1 MET).</p>
+<h2>Ejemplo</h2>
+<p>Un hombre de 1,70 m y 70 kg que da 10.000 pasos a ritmo normal recorre unos 7,1 km en 88 minutos y gasta unas 360 kcal, de las que unas 257 son extra por andar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: el gasto real depende de la pendiente, el terreno, la forma física y de cada persona. Las pulseras y relojes usan fórmulas parecidas y también pueden equivocarse un 10-20 %.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías son 10.000 pasos?", "Para una persona de unos 70 kg, entre 300 y 450 kcal según el ritmo y la altura."),
+            ("¿Hay que dar 10.000 pasos al día?", "Es una cifra redonda que se popularizó, no un mínimo médico. La OMS recomienda al menos 150 minutos a la semana de actividad moderada, y andar a buen ritmo cuenta."),
+            ("¿Gasto más andando rápido?", "Sí, por minuto bastante más; por kilómetro algo más, porque andar deprisa es menos eficiente."),
+        ],
+        "relacionadas": ["pasos-a-kilometros", "calorias-quemadas", "calorias-diarias", "ritmo-carrera"],
+    },
+    {
+        "slug": "plazo-dias-habiles",
+        "titulo": "Calculadora de plazos en días hábiles o naturales",
+        "titulo_seo": "Calcular un plazo en días hábiles: fecha de vencimiento (administrativo y judicial)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la fecha en que vence un plazo en días hábiles o naturales, sin sábados, domingos ni festivos, para trámites administrativos o judiciales.",
+        "palabras": ["plazo dias habiles", "calcular dias habiles", "10 dias habiles", "fecha vencimiento plazo", "plazo administrativo", "plazo judicial agosto inhabil", "dias habiles desde notificacion"],
+        "intro": "Elige la fecha de la notificación, el número de días y el tipo de plazo. Añade los festivos de tu comunidad y tu localidad para que el resultado sea exacto.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Fecha de la notificación o publicación", "tipo": "fecha", "valor": "hoy"},
+            {"id": "n", "etiqueta": "Días de plazo", "valor": 10, "unidad": "días", "min": 1, "max": 365, "paso": 1},
+            {"id": "tipo", "etiqueta": "Tipo de plazo", "tipo": "opciones", "valor": "adm",
+             "opciones": [("adm", "Días hábiles administrativos (sin sábados, domingos ni festivos)"), ("jud", "Días hábiles judiciales (además sin agosto ni 24 y 31 de diciembre)"), ("nat", "Días naturales")]},
+            {"id": "fest", "etiqueta": "Festivos (dd/mm/aaaa, separados por comas)", "tipo": "texto",
+             "valor": "01/01/2026, 06/01/2026, 03/04/2026, 01/05/2026, 15/08/2026, 12/10/2026, 01/11/2026, 08/12/2026, 25/12/2026",
+             "ejemplo": "Vienen los festivos nacionales de 2026. Añade los de tu comunidad, tu localidad y 2027."},
+        ],
+        "calculo": r"""
+var p = String(v.ini).split("-").map(Number);
+if (p.length !== 3 || !p[0]) return "Elige la fecha de la notificación.";
+var n = Math.round(Number(v.n));
+if (!(n >= 1 && n <= 365)) return "Escribe un plazo entre 1 y 365 días.";
+var F = {}, malos = 0;
+String(v.fest).split(/[,;\s]+/).filter(function (x) { return x !== ""; }).forEach(function (x) {
+  var q = x.split(/[\/\-.]/).map(Number);
+  if (q.length === 3 && q[0] >= 1 && q[0] <= 31 && q[1] >= 1 && q[1] <= 12 && q[2] > 1900) F[q[2] + "-" + q[1] + "-" + q[0]] = 1; else malos++;
+});
+if (malos) return "Hay festivos mal escritos: usa el formato dd/mm/aaaa separados por comas.";
+var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+var habil = function (x) {
+  var w = x.getUTCDay(), m = x.getUTCMonth() + 1, dd = x.getUTCDate();
+  if (w === 0 || w === 6) return false;
+  if (F[x.getUTCFullYear() + "-" + m + "-" + dd]) return false;
+  if (v.tipo === "jud" && (m === 8 || (m === 12 && (dd === 24 || dd === 31)))) return false;
+  return true;
+};
+var sig = function () { d = new Date(d.getTime() + 864e5); };
+var inh = 0, cnt = 0;
+if (v.tipo === "nat") {
+  for (var k = 0; k < n; k++) sig();
+  while (!habil(d)) { sig(); inh++; }
+} else {
+  while (cnt < n) { sig(); if (habil(d)) cnt++; else inh++; }
+}
+var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+var ini = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+var total = Math.round((d - ini) / 864e5);
+return [
+  ["El plazo termina el", dias[d.getUTCDay()] + ", " + d.getUTCDate() + " de " + meses[d.getUTCMonth()] + " de " + d.getUTCFullYear(), "texto"],
+  ["Días naturales que pasan", total, "dias"],
+  [v.tipo === "nat" ? "Días añadidos por acabar en día inhábil" : "Días inhábiles que no cuentan", inh, "dias"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se cuenta un plazo</h2>
+<p>Los plazos en días empiezan a contar <strong>el día siguiente</strong> a la notificación o publicación. Según el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30" rel="nofollow">artículo 30 de la Ley 39/2015</a>, si la norma no dice otra cosa, los plazos administrativos son en días hábiles, y no cuentan los sábados, los domingos ni los festivos. Si el plazo es en días naturales y el último día es inhábil, se pasa al primer día hábil siguiente.</p>
+<p>En los juzgados, además, son inhábiles todo el mes de agosto y los días 24 y 31 de diciembre, según los <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666#a182" rel="nofollow">artículos 182 y 183 de la Ley Orgánica del Poder Judicial</a>, salvo para actuaciones urgentes.</p>
+<h2>Ejemplo</h2>
+<p>Una notificación recibida el lunes 7 de diciembre de 2026 con 10 días hábiles administrativos: empieza a contar el martes 8, que es festivo, así que el primer día es el miércoles 9. Quitando los fines de semana, el plazo termina el martes 22 de diciembre.</p>
+<h2>Los festivos</h2>
+<p>La lista trae los nueve festivos nacionales de 2026 que publicó el BOE (Resolución de la Dirección General de Trabajo de 17 de octubre de 2025). Añade los festivos de tu comunidad autónoma y de tu municipio, y los del año siguiente si el plazo cruza de año. Cuenta como festivo el del lugar donde está el órgano ante el que haces el trámite.</p>
+""",
+        "faq": [
+            ("¿Agosto es hábil para Hacienda o el ayuntamiento?", "Sí: agosto solo es inhábil en los juzgados. En los trámites administrativos cuenta como cualquier otro mes."),
+            ("¿Y los plazos en meses?", "Se cuentan de fecha a fecha: un mes desde el 15 de marzo termina el 15 de abril. Si ese mes no tiene ese día, termina el último día del mes."),
+            ("¿Hasta qué hora puedo presentar el último día?", "En el registro electrónico, hasta las 23:59 del último día. En los juzgados, el escrito puede presentarse hasta las 15:00 del día hábil siguiente al vencimiento."),
+        ],
+        "relacionadas": ["dias-laborables-hasta", "sumar-dias-fecha", "dias-entre-fechas", "dia-de-la-semana"],
+    },
+    {
+        "slug": "cuanto-ahorro-teletrabajo",
+        "titulo": "¿Cuánto ahorro teletrabajando?",
+        "titulo_seo": "Cuánto ahorro teletrabajando: transporte, comida y tiempo al mes",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto dinero y cuántas horas ahorras al mes y al año teletrabajando, contando transporte, comida y el gasto extra de luz y calefacción en casa.",
+        "palabras": ["cuanto ahorro teletrabajando", "ahorro teletrabajo", "teletrabajo gastos", "coste ir a la oficina", "ahorro trabajar desde casa", "teletrabajo luz calefaccion"],
+        "intro": "Escribe cuántos días a la semana teletrabajas y lo que te cuesta cada día ir a la oficina. Verás lo que ahorras en dinero y en tiempo.",
+        "campos": [
+            {"id": "dias", "etiqueta": "Días de teletrabajo a la semana", "valor": 2, "unidad": "días", "min": 0, "max": 7, "paso": 1},
+            {"id": "trans", "etiqueta": "Transporte de ida y vuelta por día", "valor": 6, "unidad": "€", "min": 0, "paso": 0.5, "ayuda": "Gasolina, aparcamiento o billetes. Si tienes abono mensual que pagarías igual, pon 0."},
+            {"id": "fuera", "etiqueta": "Comida y cafés fuera por día", "valor": 10, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "casa", "etiqueta": "Comida en casa por día", "valor": 4, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "min", "etiqueta": "Tiempo de trayecto ida y vuelta", "valor": 60, "unidad": "min", "min": 0, "paso": 5},
+            {"id": "extra", "etiqueta": "Gasto extra en casa por día (luz, calefacción)", "valor": 1.5, "unidad": "€", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var d = Number(v.dias);
+if (!(d > 0 && d <= 7)) return "Escribe cuántos días teletrabajas a la semana (de 1 a 7).";
+var dia = (Number(v.trans) || 0) + (Number(v.fuera) || 0) - (Number(v.casa) || 0) - (Number(v.extra) || 0);
+var dm = d * 52 / 12, hm = dm * (Number(v.min) || 0) / 60;
+return [
+  [dia >= 0 ? "Ahorras al mes" : "Gastas de más al mes", Math.abs(dia * dm), "eur"],
+  [dia >= 0 ? "Ahorras al año" : "Gastas de más al año", Math.abs(dia * d * 52), "eur"],
+  ["Ahorro por cada día de teletrabajo", dia, "eur"],
+  ["Horas de trayecto que ganas al mes", hm, "horas"],
+  ["Horas que ganas al año", hm * 12, "horas"],
+  ["Días de teletrabajo al mes", dm, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada día en casa te ahorras el transporte y la diferencia entre comer fuera y comer en casa, pero gastas algo más de luz, calefacción o aire acondicionado:</p>
+<code class="formula">Ahorro por día = transporte + comida fuera − comida en casa − gasto extra en casa</code>
+<p>Para pasarlo a meses se usan las 52 semanas del año entre 12 (unas 4,33 semanas por mes). Las vacaciones no se descuentan, así que la cifra anual es algo optimista.</p>
+<h2>Ejemplo</h2>
+<p>Con 2 días de teletrabajo a la semana, 6 € de transporte, 10 € de comida fuera, 4 € en casa y 1,5 € de gasto extra, ahorras 10,50 € por día: unos 91 € al mes y 1.092 € al año. Y ganas casi 9 horas al mes de trayecto.</p>
+<h2>¿Quién paga los gastos del teletrabajo?</h2>
+<p>Según la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472" rel="nofollow">Ley 10/2021 de trabajo a distancia</a>, la empresa debe compensar los gastos del trabajo a distancia cuando es regular (al menos el 30 % de la jornada en un periodo de tres meses). Cómo se calcula esa compensación lo fija el convenio o el acuerdo con la empresa.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta de luz un día de teletrabajo?", "Un portátil y la iluminación gastan muy poco, unos céntimos. Lo que más pesa es la calefacción o el aire acondicionado, que puede subir a 1-3 € al día."),
+            ("¿Me pueden quitar el plus de transporte si teletrabajo?", "Depende del convenio. Si el plus compensa el desplazamiento, muchos convenios lo reducen en proporción a los días sin ir."),
+            ("¿Puedo deducir los gastos en la renta?", "Los asalariados no pueden deducir gastos de suministros de casa. Los autónomos que trabajan en casa sí pueden deducir una parte."),
+        ],
+        "relacionadas": ["coste-viaje-coche", "gastos-hormiga", "presupuesto-mensual", "coste-por-kilometro-coche"],
+    },
+    {
+        "slug": "coste-calefaccion-pellets",
+        "titulo": "Coste de calentar la casa con pellets, leña, gasóleo o gas",
+        "titulo_seo": "Pellets, leña, gasóleo o gas: cuánto cuesta la calefacción al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara cuánto cuesta al año calentar tu casa con pellets, leña, gasóleo o gas natural, y cuántos sacos de pellets o litros de gasóleo necesitas.",
+        "palabras": ["calefaccion pellets coste", "pellets o gasoil", "cuantos sacos de pellets al año", "leña o pellets", "coste calefaccion gasoleo", "comparar calefaccion pellets gas"],
+        "intro": "Escribe el calor que necesita tu casa al año y el precio de cada combustible. Verás cuánto pagarías con cada uno y cuánto combustible necesitas.",
+        "campos": [
+            {"id": "dem", "etiqueta": "Calor que necesita la casa al año", "valor": 10000, "unidad": "kWh", "min": 0, "paso": 500, "ayuda": "Como orientación, entre 60 y 150 kWh por m² al año según el clima y el aislamiento."},
+            {"id": "pp", "etiqueta": "Precio de los pellets", "valor": 0.4, "unidad": "€/kg", "min": 0, "paso": 0.01},
+            {"id": "pl", "etiqueta": "Precio de la leña", "valor": 0.2, "unidad": "€/kg", "min": 0, "paso": 0.01},
+            {"id": "pg", "etiqueta": "Precio del gasóleo de calefacción", "valor": 1.05, "unidad": "€/l", "min": 0, "paso": 0.01},
+            {"id": "pn", "etiqueta": "Precio del gas natural (término de energía)", "valor": 0.09, "unidad": "€/kWh", "min": 0, "paso": 0.005},
+        ],
+        "calculo": r"""
+var D = Number(v.dem);
+if (!(D > 0)) return "Escribe el calor que necesita la casa.";
+var kp = D / (4.7 * 0.9), kl = D / (4.0 * 0.7), lg = D / (10 * 0.9), kn = D / 0.95;
+var op = [["Pellets", kp * (Number(v.pp) || 0)], ["Leña", kl * (Number(v.pl) || 0)], ["Gasóleo", lg * (Number(v.pg) || 0)], ["Gas natural", kn * (Number(v.pn) || 0)]];
+var m = op.filter(function (o) { return o[1] > 0; }).sort(function (a, b) { return a[1] - b[1]; })[0];
+if (!m) return "Escribe al menos un precio.";
+return [
+  ["La opción más barata", m[0], "texto"],
+  ["Coste al año con pellets", op[0][1], "eur0"],
+  ["Coste al año con leña", op[1][1], "eur0"],
+  ["Coste al año con gasóleo", op[2][1], "eur0"],
+  ["Coste al año con gas natural", op[3][1], "eur0"],
+  ["Pellets que necesitas (kg)", kp, "int"],
+  ["Sacos de pellets de 15 kg", Math.ceil(kp / 15), "int"],
+  ["Leña que necesitas (kg)", kl, "int"],
+  ["Gasóleo que necesitas (litros)", lg, "int"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada combustible da una cantidad de energía por kilo o por litro (su poder calorífico), y cada aparato aprovecha solo una parte (su rendimiento). La cantidad de combustible necesaria es:</p>
+<code class="formula">Combustible = calor necesario ÷ (poder calorífico × rendimiento)</code>
+<p>Se usan valores típicos: pellets de 4,7 kWh/kg con un 90 % de rendimiento; leña seca de 4 kWh/kg en una estufa cerrada con un 70 %; gasóleo de 10 kWh/l con un 90 %, y gas natural en caldera de condensación con un 95 %.</p>
+<h2>Ejemplo</h2>
+<p>Una casa que necesita 10.000 kWh al año gastaría unos 2.364 kg de pellets (158 sacos de 15 kg), unos 946 € al año a 0,40 €/kg. Con gasóleo a 1,05 €/l serían 1.111 litros y unos 1.167 €; con gas natural a 0,09 €/kWh, unos 947 €; y con leña a 0,20 €/kg, unos 714 €.</p>
+<h2>Lo que no incluye</h2>
+<p>El gas natural tiene además un término fijo mensual, y todas las opciones tienen mantenimiento (limpieza de la estufa o la caldera, revisión obligatoria). Tampoco cuenta el precio del aparato ni el espacio para almacenar el combustible. Si la leña está húmeda, da mucho menos calor y ensucia más.</p>
+""",
+        "faq": [
+            ("¿Cuántos sacos de pellets se gastan en un invierno?", "Una estufa en un salón suele gastar entre 1 y 2 sacos por semana. Una caldera que calienta toda la casa, de 100 a 200 sacos al año."),
+            ("¿Cómo sé cuánto calor necesita mi casa?", "Mira tus facturas: si gastas 1.000 litros de gasóleo, son unos 9.000 kWh útiles. También aparece en el certificado energético."),
+            ("¿Y la bomba de calor?", "Para compararla con la electricidad y el gas, usa la calculadora de gasto de calefacción."),
+        ],
+        "relacionadas": ["gasto-calefaccion", "duracion-bombona-butano", "precio-hora-luz", "consumo-electrico"],
+    },
 ]

@@ -12,15 +12,20 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] alcohol-en-sangre — tasa de alcohol orientativa (fórmula de Widmark) y tiempo hasta eliminarlo, con los límites de la DGT (dia-a-dia)
-- [ ] pasos-a-calorias — calorías que gasto según los pasos y mi peso (dia-a-dia)
-- [ ] coste-calefaccion-pellets — gasto en pellets o leña en invierno frente a gas o gasóleo (dia-a-dia)
-- [ ] plazo-dias-habiles — fecha final de un plazo en días hábiles o naturales (dia-a-dia)
-- [ ] multiplicar-matrices — multiplicación y suma de matrices paso a paso (matematicas)
 - [ ] talla-ropa-infantil — talla de ropa de niño o bebé según la edad y la altura (dia-a-dia)
 - [ ] multa-velocidad-dgt — multa y puntos por exceso de velocidad según la tabla de la DGT (dia-a-dia)
-- [ ] cuanto-ahorro-teletrabajo — cuánto ahorro al mes teletrabajando en transporte, comida y tiempo (dia-a-dia)
 - [ ] coste-cancelar-hipoteca-registro — gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
 - [ ] tasa-de-usura-prestamo — si el interés de un préstamo o una tarjeta podría ser usurario, comparado con el tipo medio del Banco de España (necesita fuente del Banco de España) (prestamos-e-hipotecas)
+- [ ] hipoteca-inversa — renta mensual orientativa de una hipoteca inversa según la edad y el valor de la vivienda (prestamos-e-hipotecas)
+- [ ] prestamo-estudios — préstamo para estudios o un máster con carencia mientras estudias (prestamos-e-hipotecas)
+- [ ] financiacion-sin-intereses-tae — TAE real de una financiación «al 0 %» con comisión de apertura o gastos (prestamos-e-hipotecas)
+- [ ] hipoteca-mas-prestamo-entrada — hipoteca del 80 % más un préstamo personal para la entrada: cuota total y coste (prestamos-e-hipotecas)
+- [ ] precio-maximo-vivienda-ahorros — qué precio de piso puedo comprar con mis ahorros contando entrada y gastos (prestamos-e-hipotecas)
+- [ ] seguro-vida-hipoteca-coste — cuánto encarece la hipoteca el seguro de vida vinculado, prima única o anual (prestamos-e-hipotecas)
+- [ ] deuda-sin-pagar-crecimiento — cuánto crece una deuda con intereses si no pagas nada (prestamos-e-hipotecas)
+- [ ] adelanto-nomina-coste — coste y TAE de un adelanto de nómina (prestamos-e-hipotecas)
+- [ ] hipoteca-autopromocion — intereses durante la construcción de una casa con disposiciones por certificaciones (prestamos-e-hipotecas)
+- [ ] tarjeta-credito-pago-aplazado — cuotas e intereses al aplazar una compra con la tarjeta de crédito (prestamos-e-hipotecas)
 
 ## Hechas
 
@@ -469,3 +474,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] seccion-cable-electrico — publicada el 2026-12-23
 - [x] capital-amortizado-por-anio — descartada (ya la cubre cuadro-amortizacion-prestamo con el resumen por años)
 - [x] prestamo-con-periodo-de-gracia-total — descartada (ya la cubre hipoteca-carencia con la opción de carencia total)
+- [x] pasos-a-calorias — publicada el 2026-12-23
+- [x] plazo-dias-habiles — publicada el 2026-12-23
+- [x] multiplicar-matrices — publicada el 2026-12-23
+- [x] cuanto-ahorro-teletrabajo — publicada el 2026-12-23
+- [x] coste-calefaccion-pellets — publicada el 2026-12-23
