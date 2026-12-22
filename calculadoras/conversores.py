@@ -2508,4 +2508,105 @@ return [
         ],
         "relacionadas": ["energia-cinetica-potencial", "metros-por-segundo-a-km-h", "velocidad-media", "newton-a-kilogramos"],
     },
+{
+        "slug": "distancia-rayo-trueno",
+        "titulo": "¿A qué distancia ha caído el rayo?",
+        "titulo_seo": "Distancia de un rayo según los segundos hasta el trueno",
+        "categoria": "conversores",
+        "descripcion": "Calcula a cuántos kilómetros ha caído un rayo contando los segundos entre el relámpago y el trueno, con la velocidad del sonido según la temperatura.",
+        "palabras": ["distancia rayo trueno", "a que distancia cae un rayo", "segundos relampago trueno", "contar segundos tormenta", "distancia tormenta", "velocidad del sonido trueno"],
+        "intro": "Cuenta los segundos desde que ves el relámpago hasta que oyes el trueno. Si quieres más precisión, indica la temperatura del aire.",
+        "campos": [
+            {"id": "s", "etiqueta": "Segundos entre el relámpago y el trueno", "valor": 6, "min": 0, "paso": "any", "unidad": "s"},
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 20, "min": -40, "max": 50, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+var s = Number(v.s), t = Number(v.t);
+if (!(s >= 0)) return "Escribe los segundos, 0 o más.";
+if (!(t >= -60 && t <= 60)) return "La temperatura tiene que estar entre −60 y 60 °C.";
+var c = 331.3 * Math.sqrt(1 + t / 273.15);
+var d = s * c;
+var aviso = s < 30 ? "Peligro: estás dentro del alcance de los rayos. Busca refugio en un edificio o en un coche cerrado." : s < 60 ? "La tormenta está cerca: prepárate para resguardarte." : "La tormenta está lejos, pero vigila si se acerca (los segundos bajan).";
+return [
+  ["Distancia del rayo", d / 1000, "num"],
+  ["En metros", Math.round(d), "int"],
+  ["Velocidad del sonido a esa temperatura", c.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " m/s", "texto"],
+  ["Regla rápida (segundos ÷ 3)", (s / 3).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " km", "texto"],
+  ["Qué hacer", aviso, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La luz del relámpago llega casi al instante, pero el sonido del trueno viaja a unos 343 metros por segundo. Por eso, cuantos más segundos pasan entre los dos, más lejos ha caído el rayo:</p>
+<code class="formula">Distancia = segundos × velocidad del sonido</code>
+<p>La velocidad del sonido en el aire depende de la temperatura: unos 331 m/s a 0 °C y 343 m/s a 20 °C. La calculamos con c = 331,3 × √(1 + T/273,15).</p>
+<p>La <strong>regla rápida</strong> es dividir los segundos entre 3 para tener los kilómetros (el sonido recorre más o menos 1 km cada 3 segundos).</p>
+<h2>Ejemplo</h2>
+<p>Si cuentas 6 segundos a 20 °C, el rayo ha caído a 6 × 343 ≈ <strong>2,06 km</strong>.</p>
+<h2>La regla del 30-30</h2>
+<p>Los rayos pueden caer a más de 10 km de la tormenta. Si pasan menos de 30 segundos entre el relámpago y el trueno, ya estás a su alcance: métete en un edificio o en un coche con el techo de metal y espera 30 minutos desde el último trueno antes de salir. Si oyes truenos, estás lo bastante cerca como para que te alcance un rayo.</p>
+""",
+        "faq": [
+            ("¿Cada cuántos segundos es un kilómetro?", "Unos 3 segundos. Es la regla rápida: divide los segundos entre 3 para tener los kilómetros."),
+            ("¿Por qué vemos el rayo antes de oír el trueno?", "Porque la luz viaja a casi 300.000 km por segundo y el sonido, a solo unos 0,34 km por segundo."),
+            ("¿Hasta qué distancia se oye un trueno?", "Normalmente hasta unos 15 o 20 km, según el viento, el relieve y el ruido de fondo."),
+        ],
+        "relacionadas": ["velocidad-media", "metros-por-segundo-a-km-h", "celsius-fahrenheit", "nudos-a-beaufort"],
+    },
+    {
+        "slug": "distancia-ideal-television",
+        "titulo": "Distancia ideal para ver la televisión",
+        "titulo_seo": "Distancia ideal para ver la tele según las pulgadas y la resolución (4K, Full HD)",
+        "categoria": "conversores",
+        "descripcion": "Calcula a qué distancia sentarte de la tele según sus pulgadas y su resolución, o cuántas pulgadas necesitas para la distancia de tu sofá.",
+        "palabras": ["distancia ideal television", "a que distancia ver la tele", "pulgadas tele distancia", "distancia tv 55 pulgadas", "tamaño tele segun distancia", "distancia 4k", "cuantas pulgadas necesito"],
+        "intro": "Escribe las pulgadas de la tele y su resolución. Si pones también la distancia a la que te sientas, te decimos qué tamaño de pantalla te conviene.",
+        "campos": [
+            {"id": "pul", "etiqueta": "Tamaño de la tele (diagonal)", "valor": 55, "min": 10, "max": 150, "paso": "any", "unidad": "pulgadas"},
+            {"id": "res", "etiqueta": "Resolución", "tipo": "opciones", "valor": 2160, "opciones": [(720, "HD (720p)"), (1080, "Full HD (1080p)"), (2160, "4K UHD (2160p)"), (4320, "8K (4320p)")]},
+            {"id": "sofa", "etiqueta": "Distancia a la que te sientas (opcional)", "valor": 250, "min": 0, "paso": "any", "unidad": "cm"},
+        ],
+        "calculo": r"""
+var pul = Number(v.pul), res = Number(v.res), sofa = Number(v.sofa) || 0;
+if (!(pul > 0)) return "Escribe las pulgadas de la tele.";
+var diag = pul * 2.54, ancho = diag * 16 / Math.sqrt(337), alto = diag * 9 / Math.sqrt(337);
+var thx = ancho / (2 * Math.tan(20 * Math.PI / 180)), smpte = ancho / (2 * Math.tan(15 * Math.PI / 180));
+var pix = alto / res / Math.tan(Math.PI / 10800);
+var m = function (x) { return (x / 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m"; };
+var r = [
+  ["Distancia recomendada", m(thx) + " a " + m(smpte), "texto"],
+  ["Distancia de cine (40°, recomendación THX)", m(thx), "texto"],
+  ["Distancia cómoda (30°, recomendación SMPTE)", m(smpte), "texto"],
+  ["A menos de esta distancia empiezas a ver los píxeles", m(pix), "texto"],
+  ["Ancho × alto de la pantalla", Math.round(ancho) + " × " + Math.round(alto) + " cm", "texto"],
+];
+if (sofa > 0) {
+  var k = 2.54 * 16 / Math.sqrt(337);
+  var pMin = sofa * 2 * Math.tan(15 * Math.PI / 180) / k, pMax = sofa * 2 * Math.tan(20 * Math.PI / 180) / k;
+  r.push(["Pulgadas ideales para tu distancia", Math.round(pMin) + " a " + Math.round(pMax) + " pulgadas", "texto"]);
+  r.push(["Tu tele a esa distancia", sofa < pix ? "Estás tan cerca que puedes notar los píxeles: mejor más resolución o alejarte" : sofa < thx ? "Muy inmersiva: ocupa más de 40° de tu vista" : sofa <= smpte ? "Distancia ideal" : "Algo pequeña para esa distancia: una tele más grande se vería mejor", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la distancia ideal</h2>
+<p>Lo que importa es el <strong>ángulo de visión</strong>: qué parte de tu campo visual ocupa la pantalla. Hay dos recomendaciones de referencia:</p>
+<ul>
+<li><strong>SMPTE</strong> (Sociedad de Ingenieros de Cine y Televisión): la pantalla debe ocupar unos <strong>30°</strong>. Es una distancia cómoda para ver la tele a diario.</li>
+<li><strong>THX</strong>: unos <strong>40°</strong>, más inmersivo, como en un buen cine.</li>
+</ul>
+<code class="formula">Distancia = ancho de la pantalla ÷ (2 × tan(ángulo ÷ 2))</code>
+<p>En una tele 16:9, el ancho es el 87 % de la diagonal. Así, la distancia SMPTE es unas 1,63 veces la diagonal y la THX, unas 1,2 veces.</p>
+<h2>La resolución</h2>
+<p>El ojo humano distingue detalles de un minuto de arco (1/60 de grado). Si te sientas más cerca de la distancia a la que cada píxel ocupa ese ángulo, empiezas a ver la trama de la imagen. Con 4K, esa distancia es la mitad que con Full HD: por eso permite pantallas más grandes o sentarse más cerca.</p>
+<h2>Ejemplo</h2>
+<p>Una tele de 55 pulgadas mide 122 × 68 cm. La distancia recomendada va de <strong>1,67 m</strong> (THX) a <strong>2,27 m</strong> (SMPTE). Si es 4K, no verás los píxeles a partir de 1,09 m; si es Full HD, a partir de 2,18 m.</p>
+""",
+        "faq": [
+            ("¿A qué distancia se ve una tele de 65 pulgadas?", "Entre unos 2 y 2,7 metros con las recomendaciones THX y SMPTE. Si es 4K, puedes acercarte hasta 1,3 m sin ver los píxeles."),
+            ("¿Cuántas pulgadas necesito si me siento a 3 metros?", "Entre unas 73 y 99 pulgadas para seguir las recomendaciones de 30° a 40°. Muchas casas usan algo menos, y también está bien."),
+            ("¿Merece la pena el 8K?", "Solo con pantallas muy grandes o sentándose muy cerca: a las distancias habituales, el ojo no distingue la diferencia con el 4K."),
+        ],
+        "relacionadas": ["pulgadas-pantalla", "relacion-de-aspecto", "cm-pulgadas", "pixeles-a-centimetros"],
+    },
 ]

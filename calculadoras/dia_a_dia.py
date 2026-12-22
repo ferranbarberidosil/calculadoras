@@ -4703,4 +4703,108 @@ return [
         ],
         "relacionadas": ["numero-aleatorio-sorteo", "elegir-al-azar", "contador-de-palabras", "letra-dni"],
     },
+{
+        "slug": "numero-de-semana",
+        "titulo": "¿En qué semana del año estamos?",
+        "titulo_seo": "Número de semana del año: qué semana es hoy o cualquier fecha (ISO 8601)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula el número de semana del año de cualquier fecha según la norma ISO 8601, con el lunes y el domingo de esa semana y cuántas semanas tiene el año.",
+        "palabras": ["numero de semana", "en que semana estamos", "semana del año", "semana iso", "que semana es hoy", "calendario semanas", "semana 52"],
+        "intro": "Elige una fecha (por defecto, hoy). Usamos la semana ISO 8601, la que se usa en España y en Europa: empieza en lunes y la semana 1 es la que contiene el primer jueves del año.",
+        "campos": [
+            {"id": "f", "etiqueta": "Fecha", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var p = String(v.f).split("-").map(Number);
+if (p.length !== 3 || !p[0]) return "Elige una fecha.";
+var DIA = 86400000;
+var d = Date.UTC(p[0], p[1] - 1, p[2]);
+var ds = (new Date(d).getUTCDay() + 6) % 7;
+var jue = d + (3 - ds) * DIA;
+var anio = new Date(jue).getUTCFullYear();
+var sem = Math.floor((jue - Date.UTC(anio, 0, 1)) / DIA / 7) + 1;
+var semanas = function (a) { var j = new Date(Date.UTC(a, 0, 1)).getUTCDay(), b = (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0; return j === 4 || (b && j === 3) ? 53 : 52; };
+var fmt = function (t) { return new Date(t).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+var finAnio = Date.UTC(p[0], 11, 31);
+return [
+  ["Número de semana", sem, "int"],
+  ["Año de la semana (ISO)", String(anio), "texto"],
+  ["La semana empieza el", fmt(d - ds * DIA), "texto"],
+  ["Y acaba el", fmt(d + (6 - ds) * DIA), "texto"],
+  ["Día de la semana", ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"][ds], "texto"],
+  ["Semanas que tiene el año " + anio, semanas(anio), "int"],
+  ["Días que quedan para acabar el año " + p[0], Math.round((finAnio - d) / DIA), "dias"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se numeran las semanas</h2>
+<p>La norma internacional <strong>ISO 8601</strong>, que siguen España y casi toda Europa, numera las semanas así:</p>
+<ul>
+<li>Las semanas empiezan en <strong>lunes</strong> y acaban en domingo.</li>
+<li>La <strong>semana 1</strong> es la que contiene el primer jueves del año (o, lo que es lo mismo, la que contiene el 4 de enero).</li>
+<li>Por eso un año puede tener <strong>52 o 53 semanas</strong>. Tiene 53 si empieza en jueves, o si es bisiesto y empieza en miércoles.</li>
+</ul>
+<p>Los primeros días de enero pueden pertenecer a la última semana del año anterior, y los últimos días de diciembre, a la semana 1 del año siguiente. Por eso mostramos también el «año ISO» de la semana.</p>
+<h2>Ejemplo</h2>
+<p>El 22 de diciembre de 2026 es martes y cae en la <strong>semana 52</strong>, que va del lunes 21 al domingo 27 de diciembre. Como 2026 empezó en jueves, tiene 53 semanas: el 1 de enero de 2027 todavía pertenece a la semana 53 de 2026.</p>
+<p>En Estados Unidos se usa otro sistema (las semanas empiezan en domingo y la semana 1 es la del 1 de enero), así que sus números pueden diferir en uno.</p>
+""",
+        "faq": [
+            ("¿Cuántas semanas tiene un año?", "52 semanas y uno o dos días. Según la norma ISO, unos años tienen 52 semanas y otros 53, como 2026 o 2032."),
+            ("¿La semana empieza en lunes o en domingo?", "En España y en la norma ISO 8601, en lunes. En Estados Unidos y algunos otros países, en domingo."),
+            ("¿Por qué el 1 de enero puede ser semana 53?", "Porque si el año empieza en viernes, sábado o domingo, esos días aún pertenecen a la última semana del año anterior."),
+        ],
+        "relacionadas": ["dia-de-la-semana", "dias-entre-fechas", "sumar-dias-fecha", "cuenta-atras"],
+    },
+    {
+        "slug": "dias-hasta-cumpleanos",
+        "titulo": "¿Cuántos días faltan para mi cumpleaños?",
+        "titulo_seo": "Cuántos días faltan para mi cumpleaños y qué día de la semana cae",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos días, semanas y meses faltan para tu próximo cumpleaños, qué día de la semana cae y cuántos años cumplirás.",
+        "palabras": ["cuantos dias faltan para mi cumpleaños", "dias para mi cumpleaños", "cuenta atras cumpleaños", "que dia cae mi cumpleaños", "proximo cumpleaños", "cuanto falta para mi cumple"],
+        "intro": "Escribe tu fecha de nacimiento. Contamos desde hoy, o desde la fecha que elijas.",
+        "campos": [
+            {"id": "nac", "etiqueta": "Fecha de nacimiento", "tipo": "fecha", "valor": "1995-06-15"},
+            {"id": "hoy", "etiqueta": "Contar desde", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var n = String(v.nac).split("-").map(Number), h = String(v.hoy).split("-").map(Number);
+if (n.length !== 3 || h.length !== 3 || !n[0] || !h[0]) return "Elige las dos fechas.";
+var DIA = 86400000, hoy = Date.UTC(h[0], h[1] - 1, h[2]);
+if (Date.UTC(n[0], n[1] - 1, n[2]) > hoy) return "La fecha de nacimiento no puede ser posterior a la fecha desde la que cuentas.";
+var bis = function (a) { return (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0; };
+var cumple = function (a) { return n[1] === 2 && n[2] === 29 && !bis(a) ? Date.UTC(a, 1, 28) : Date.UTC(a, n[1] - 1, n[2]); };
+var a = h[0], c = cumple(a);
+if (c < hoy) { a++; c = cumple(a); }
+var dias = Math.round((c - hoy) / DIA);
+var cd = new Date(c);
+var r = [
+  ["Días que faltan", dias === 0 ? "¡Es hoy! Feliz cumpleaños" : dias + (dias === 1 ? " día (es mañana)" : " días"), "texto"],
+  ["Fecha del próximo cumpleaños", cd.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), "texto"],
+  ["Cae en", cd.toLocaleDateString("es-ES", { weekday: "long", timeZone: "UTC" }), "texto"],
+  ["Años que cumplirás", a - n[0], "int"],
+  ["En semanas", Math.floor(dias / 7) + " semanas y " + (dias % 7) + " días", "texto"],
+  ["Horas que faltan (aprox.)", dias * 24, "int"],
+];
+if (n[1] === 2 && n[2] === 29 && !bis(a)) r.push(["Nota", "Naciste un 29 de febrero: en los años no bisiestos contamos el 28 de febrero", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Buscamos la próxima vez que se repite tu día y mes de nacimiento a partir de la fecha de hoy (si ya ha pasado este año, el del año que viene) y contamos los días que hay en medio.</p>
+<code class="formula">Días que faltan = fecha del próximo cumpleaños − fecha de hoy</code>
+<p>Los años que cumplirás son la diferencia entre el año del próximo cumpleaños y el de tu nacimiento.</p>
+<h2>Ejemplo</h2>
+<p>Si naciste el 15 de junio de 1995 y hoy es 22 de diciembre de 2026, tu próximo cumpleaños es el <strong>15 de junio de 2027</strong>, que cae en martes. Faltan <strong>175 días</strong> (25 semanas justas) y cumplirás 32 años.</p>
+<h2>Si naciste un 29 de febrero</h2>
+<p>En los años que no son bisiestos tomamos el 28 de febrero como día de celebración. Hay quien lo celebra el 1 de marzo: es cuestión de gustos.</p>
+""",
+        "faq": [
+            ("¿Cuenta el día de hoy?", "No: contamos los días que hay desde hoy hasta el cumpleaños. Si tu cumpleaños es mañana, falta 1 día."),
+            ("¿Por qué mi cumpleaños cambia de día de la semana cada año?", "Porque un año tiene 365 días, que son 52 semanas y 1 día: cada año tu cumpleaños se mueve un día de la semana, y dos si pasa un 29 de febrero por medio."),
+            ("¿Puedo usarla para el cumpleaños de otra persona?", "Claro: pon su fecha de nacimiento. Si no sabes el año, pon uno cualquiera y fíjate solo en los días que faltan."),
+        ],
+        "relacionadas": ["cuenta-atras", "edad", "dia-de-la-semana", "signo-zodiaco-por-fecha"],
+    },
 ]

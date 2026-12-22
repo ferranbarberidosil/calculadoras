@@ -860,4 +860,67 @@ return out;
         ],
         "relacionadas": ["valor-actual-neto-van", "rentabilidad-inversion", "crecimiento-anual-cagr", "coste-placas-solares"],
     },
+{
+        "slug": "cuanto-tardo-en-ser-millonario",
+        "titulo": "¿Cuánto tardo en ser millonario?",
+        "titulo_seo": "Cuántos años tardo en tener un millón de euros ahorrando cada mes",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántos años tardarás en llegar a un millón de euros (u otra cifra) ahorrando cada mes, y cuánto tendrías que ahorrar para llegar en el plazo que quieras.",
+        "palabras": ["cuanto tardo en ser millonario", "como llegar al millon", "ahorrar un millon de euros", "cuanto ahorrar para ser millonario", "un millon ahorrando", "interes compuesto millon"],
+        "intro": "Escribe lo que tienes ahorrado, lo que puedes aportar cada mes y la rentabilidad anual que esperas. Por defecto, el objetivo es un millón de euros.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Ahorro que ya tienes", "valor": 10000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "ap", "etiqueta": "Aportación mensual", "valor": 500, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "r", "etiqueta": "Rentabilidad anual esperada", "valor": 7, "min": -50, "max": 50, "paso": "any", "unidad": "%"},
+            {"id": "obj", "etiqueta": "Objetivo", "valor": 1000000, "min": 1, "paso": "any", "unidad": "€"},
+            {"id": "edad", "etiqueta": "Tu edad actual (opcional)", "valor": 30, "min": 0, "max": 120, "paso": 1, "unidad": "años"},
+            {"id": "plazo", "etiqueta": "Plazo en el que te gustaría conseguirlo", "valor": 25, "min": 1, "max": 80, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var ini = Number(v.ini) || 0, ap = Number(v.ap) || 0, R = Number(v.r) / 100, obj = Number(v.obj), edad = Number(v.edad) || 0, T = Number(v.plazo);
+if (!(obj > 0)) return "Escribe un objetivo mayor que 0.";
+if (ini < 0 || ap < 0) return "El ahorro y la aportación no pueden ser negativos.";
+if (!(R > -1)) return "La rentabilidad tiene que ser mayor que −100 %.";
+var i = Math.pow(1 + R, 1 / 12) - 1, s = ini, m = 0;
+while (s < obj && m < 1200) { s = s * (1 + i) + ap; m++; }
+var r = [];
+if (s < obj) r.push(["Tiempo hasta el objetivo", "Más de 100 años: con estos datos no llegas. Sube la aportación o el plazo.", "texto"]);
+else {
+  var a = Math.floor(m / 12), mm = m % 12;
+  r.push(["Tiempo hasta el objetivo", (a ? a + (a === 1 ? " año" : " años") : "") + (a && mm ? " y " : "") + (mm ? mm + (mm === 1 ? " mes" : " meses") : "") || "Ya lo tienes", "texto"]);
+  if (edad > 0) r.push(["Edad a la que lo conseguirías", edad + m / 12, "anios"]);
+  r.push(["Dinero que habrás aportado tú", ini + ap * m, "eur0"]);
+  r.push(["Ganado con la rentabilidad", Math.max(0, s - ini - ap * m), "eur0"]);
+}
+if (T > 0) {
+  var n = Math.round(T * 12), f = Math.pow(1 + i, n);
+  var falta = obj - ini * f;
+  var nec = falta <= 0 ? 0 : (i === 0 ? falta / n : falta * i / (f - 1));
+  r.push(["Aportación mensual para llegar en " + T + " años", nec, "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Simulamos tu ahorro mes a mes: cada mes el dinero acumulado crece con la rentabilidad y se suma tu aportación. Es el <strong>interés compuesto</strong>: los beneficios generan, a su vez, más beneficios.</p>
+<code class="formula">Saldo del mes = saldo anterior × (1 + i) + aportación</code>
+<p>donde <em>i</em> es la rentabilidad mensual equivalente: (1 + rentabilidad anual)<sup>1/12</sup> − 1. Para el plazo que eliges, la aportación necesaria sale de la fórmula de la renta:</p>
+<code class="formula">Aportación = (objetivo − ahorro × (1 + i)ⁿ) × i ÷ ((1 + i)ⁿ − 1)</code>
+<h2>Ejemplo</h2>
+<p>Empezando con 10.000 € y ahorrando 500 € al mes al 7 % anual, llegas al millón en <strong>35 años y 7 meses</strong>: habrás aportado unos 223.500 € y el resto, más de 780.000 €, lo pone el interés compuesto. Para llegar en 25 años necesitarías unos 1.210 € al mes.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>Un 7 % anual es una rentabilidad histórica aproximada de la bolsa mundial a largo plazo, pero no está garantizada: hay años con grandes caídas. Un depósito o una cuenta remunerada dan mucho menos.</li>
+<li>No descontamos impuestos ni comisiones, que reducen el resultado.</li>
+<li>Por la inflación, un millón dentro de 35 años valdrá bastante menos que hoy. Para verlo en dinero de hoy, resta la inflación a la rentabilidad (por ejemplo, 7 % − 2 % = 5 %).</li>
+</ul>
+<p>Esta calculadora es orientativa y no es una recomendación de inversión.</p>
+""",
+        "faq": [
+            ("¿Cuánto hay que ahorrar al mes para tener un millón?", "Depende del plazo y de la rentabilidad. Partiendo de cero y al 7 % anual, unos 1.280 € al mes durante 25 años o unos 585 € durante 35 años."),
+            ("¿Y sin invertir, solo guardando el dinero?", "Pon una rentabilidad del 0 %: con 500 € al mes tardarías más de 160 años, y con la inflación ese dinero valdría cada vez menos."),
+            ("¿Qué pesa más, aportar más o empezar antes?", "Empezar antes: con el interés compuesto, los primeros años de ahorro son los que más tiempo tienen para crecer."),
+        ],
+        "relacionadas": ["interes-compuesto", "ahorro-objetivo", "ahorro-mensual-jubilacion", "tasa-de-ahorro"],
+    },
 ]
