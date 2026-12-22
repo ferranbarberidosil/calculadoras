@@ -788,4 +788,79 @@ return [["Superficie", f(A, 2) + " m²", "texto"], ["En hectáreas", f(A / 10000
         ],
         "relacionadas": ["area-figuras", "hectareas-metros", "pitagoras", "escala-planos"],
     },
+    {
+        "slug": "media-ponderada",
+        "titulo": "Calculadora de media ponderada",
+        "titulo_seo": "Media ponderada: calcular la nota o el valor medio con pesos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media ponderada de notas, precios o cualquier valor con sus pesos en porcentaje, créditos o unidades, paso a paso.",
+        "palabras": ["media ponderada", "promedio ponderado", "nota ponderada", "pesos", "porcentaje de cada examen", "creditos", "precio medio ponderado"],
+        "intro": "Escribe cada valor con su peso, separados por punto y coma. El peso puede ser un porcentaje, créditos o unidades.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Valores y pesos", "tipo": "texto", "valor": "6,5 30; 8 50; 7 20", "ejemplo": "Valor y peso separados por un espacio: 6,5 30; 8 50; 7 20"},
+        ],
+        "calculo": r"""
+var pares = String(v.datos).split(/[;\n]/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+if (!pares.length) return "Escribe al menos un valor con su peso.";
+var sx = 0, sp = 0, n = 0, simple = 0;
+for (var k = 0; k < pares.length; k++) {
+  var t = pares[k].replace(/%/g, "").split(/\s+/);
+  if (t.length !== 2) return "Revisa «" + pares[k] + "»: pon el valor y el peso separados por un espacio.";
+  var x = parseFloat(t[0].replace(",", ".")), p = parseFloat(t[1].replace(",", "."));
+  if (!isFinite(x) || !isFinite(p) || p < 0) return "Revisa «" + pares[k] + "»: el valor y el peso tienen que ser números.";
+  sx += x * p; sp += p; n++; simple += x;
+}
+if (!(sp > 0)) return "La suma de los pesos tiene que ser mayor que 0.";
+return [["Media ponderada", sx / sp, "num"], ["Suma de los pesos", sp, "num"], ["Suma de valor × peso", sx, "num"], ["Media simple (sin pesos)", simple / n, "num"], ["Número de valores", n, "int"]];
+""",
+        "explicacion": """
+<h2>Qué es la media ponderada</h2>
+<p>En la media simple todos los valores cuentan igual. En la <strong>media ponderada</strong> cada valor tiene un <strong>peso</strong> que indica cuánto cuenta: el porcentaje de un examen en la nota final, los créditos de una asignatura o las unidades compradas a cada precio.</p>
+<code class="formula">media ponderada = (x₁·p₁ + x₂·p₂ + … + xₙ·pₙ) / (p₁ + p₂ + … + pₙ)</code>
+<p>Ejemplo: un 6,5 que vale un 30 %, un 8 que vale un 50 % y un 7 que vale un 20 %. Suma de valor × peso: 6,5 × 30 + 8 × 50 + 7 × 20 = 195 + 400 + 140 = 735. Suma de pesos: 100. Media: 735 / 100 = <strong>7,35</strong>.</p>
+<p>Los pesos no tienen que sumar 100: la fórmula divide entre su suma. Por eso sirve igual con créditos (6, 4,5, 9…) o con cantidades.</p>
+""",
+        "faq": [
+            ("¿Los pesos tienen que sumar 100?", "No. Se divide entre la suma de los pesos, sea la que sea."),
+            ("¿Cómo calculo el precio medio de unas acciones compradas a distintos precios?", "Pon cada precio con el número de acciones como peso: 10 50; 12 30."),
+            ("¿Qué diferencia hay con la media normal?", "En la media normal todos los pesos son iguales; si das el mismo peso a todos, salen igual."),
+        ],
+        "relacionadas": ["nota-media", "nota-media-expediente", "media-mediana-moda", "nota-examen-final"],
+    },
+    {
+        "slug": "porcentaje-de-error",
+        "titulo": "Calculadora de error absoluto y relativo",
+        "titulo_seo": "Porcentaje de error: error absoluto y relativo de una medida",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el error absoluto, el error relativo y el porcentaje de error entre un valor medido y el valor real o teórico.",
+        "palabras": ["porcentaje de error", "error relativo", "error absoluto", "error porcentual", "valor teorico", "valor experimental", "fisica", "laboratorio"],
+        "intro": "Escribe el valor que has medido o calculado y el valor real o teórico.",
+        "campos": [
+            {"id": "med", "etiqueta": "Valor medido o experimental", "valor": 9.6, "paso": "any"},
+            {"id": "real", "etiqueta": "Valor real o teórico", "valor": 9.81, "paso": "any"},
+        ],
+        "calculo": r"""
+if (!isFinite(v.med) || !isFinite(v.real)) return "Escribe los dos valores.";
+if (v.real === 0) return "El valor real no puede ser 0: el error relativo no se puede calcular.";
+var ea = Math.abs(v.med - v.real), er = ea / Math.abs(v.real);
+return [["Porcentaje de error", er * 100, "pct"], ["Error absoluto", ea, "num"], ["Error relativo", er.toLocaleString("es-ES", { maximumFractionDigits: 6 }), "texto"], ["Diferencia con signo (medido − real)", v.med - v.real, "num"], ["La medida es", v.med > v.real ? "mayor que el valor real (por exceso)" : v.med < v.real ? "menor que el valor real (por defecto)" : "exacta", "texto"]];
+""",
+        "explicacion": """
+<h2>Error absoluto, relativo y porcentual</h2>
+<ul>
+<li><strong>Error absoluto</strong>: cuánto se aleja la medida del valor real, en las mismas unidades.</li>
+<li><strong>Error relativo</strong>: el error absoluto dividido entre el valor real. No tiene unidades y permite comparar medidas de distinto tamaño.</li>
+<li><strong>Porcentaje de error</strong>: el error relativo multiplicado por 100.</li>
+</ul>
+<code class="formula">Eₐ = |medido − real| · Eᵣ = Eₐ / |real| · % error = Eᵣ × 100</code>
+<p>Ejemplo: en el laboratorio mides la gravedad y te sale 9,6 m/s², cuando el valor teórico es 9,81 m/s². Error absoluto: |9,6 − 9,81| = 0,21 m/s². Error relativo: 0,21 / 9,81 = 0,0214. Porcentaje de error: <strong>2,14 %</strong>.</p>
+<p>Un error de 1 cm es grande si mides un lápiz y despreciable si mides un campo de fútbol: por eso el error relativo dice más sobre la calidad de una medida.</p>
+""",
+        "faq": [
+            ("¿El porcentaje de error puede ser negativo?", "Normalmente se da en valor absoluto. La diferencia con signo indica si la medida se ha quedado corta o se ha pasado."),
+            ("¿Qué porcentaje de error es aceptable?", "Depende del experimento; en prácticas escolares, por debajo del 5 % se suele considerar bueno."),
+            ("¿Qué pasa si el valor real es 0?", "El error relativo no se puede calcular, porque habría que dividir entre 0."),
+        ],
+        "relacionadas": ["variacion-porcentual", "porcentaje", "media-mediana-moda", "regla-de-tres"],
+    },
 ]

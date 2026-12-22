@@ -459,4 +459,61 @@ return [["Necesidades (" + v.pn + " %)", v.neto * v.pn / 100, "eur"], ["Capricho
         ],
         "relacionadas": ["ahorro-objetivo", "interes-compuesto", "independencia-financiera", "sueldo-neto-espana"],
     },
+    {
+        "slug": "ahorro-mensual-jubilacion",
+        "titulo": "Cuánto ahorrar al mes para la jubilación",
+        "titulo_seo": "¿Cuánto tengo que ahorrar al mes para jubilarme? Calculadora",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ahorrar cada mes para reunir un capital al jubilarte, según tu edad, lo que ya tienes, la rentabilidad y la inflación.",
+        "palabras": ["ahorro jubilacion", "cuanto ahorrar al mes", "ahorrar para jubilarse", "capital jubilacion", "complementar pension", "inversion mensual", "plan de ahorro"],
+        "intro": "Escribe tu edad, cuándo te quieres jubilar y el capital que te gustaría tener, en euros de hoy.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Tu edad actual", "valor": 35, "unidad": "años", "min": 0, "paso": 1},
+            {"id": "jub", "etiqueta": "Edad a la que te quieres jubilar", "valor": 67, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "obj", "etiqueta": "Capital que quieres tener (en euros de hoy)", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "ya", "etiqueta": "Lo que ya tienes ahorrado para esto", "valor": 10000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "rent", "etiqueta": "Rentabilidad anual esperada", "valor": 5, "unidad": "%", "paso": 0.1, "ayuda": "Una cartera indexada mixta o de renta variable ha rendido históricamente más que un depósito, pero sin garantía."},
+            {"id": "inf", "etiqueta": "Inflación anual prevista", "valor": 2, "unidad": "%", "paso": 0.1, "ayuda": "Pon 0 si el capital objetivo ya está en euros del futuro."},
+        ],
+        "calculo": r"""
+var anios = v.jub - v.edad;
+if (!(anios > 0)) return "La edad de jubilación tiene que ser mayor que tu edad actual.";
+if (!(v.obj > 0)) return "Escribe el capital que quieres tener.";
+var n = Math.round(anios * 12), r = Math.pow(1 + v.rent / 100, 1 / 12) - 1;
+var objN = v.obj * Math.pow(1 + v.inf / 100, anios);
+var crece = Math.pow(1 + r, n), fvYa = v.ya * crece, falta = objN - fvYa;
+var res = [];
+if (falta <= 0) {
+  res.push(["Ahorro mensual necesario", 0, "eur"]);
+  res.push(["Aviso", "Con lo que ya tienes y esa rentabilidad llegarías al objetivo sin aportar más.", "texto"]);
+} else {
+  var cuota = r === 0 ? falta / n : falta * r / (crece - 1);
+  res.push(["Ahorro mensual necesario", cuota, "eur"]);
+  res.push(["Total que aportarás", cuota * n + v.ya, "eur0"]);
+  res.push(["Rentabilidad generada", objN - cuota * n - v.ya, "eur0"]);
+}
+res.push(["Capital objetivo en euros del futuro", objN, "eur0"]);
+res.push(["Años que quedan", anios, "anios"]);
+res.push(["Lo que ya tienes valdrá", fvYa, "eur0"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el ahorro mensual</h2>
+<p>La calculadora busca la aportación mensual fija que, junto con lo que ya tienes ahorrado y la rentabilidad de la inversión, te permite llegar al capital objetivo el día que te jubilas.</p>
+<ol>
+<li>Pasa el objetivo a euros del futuro con la inflación: <code>objetivo × (1 + inflación)<sup>años</sup></code>. Así, 200.000 € de hoy a 32 años vista con un 2 % de inflación son unos 377.000 €.</li>
+<li>Calcula cuánto valdrá lo que ya tienes: <code>ahorrado × (1 + rentabilidad)<sup>años</sup></code>.</li>
+<li>Lo que falta se cubre con aportaciones mensuales (fórmula del valor futuro de una renta):</li>
+</ol>
+<code class="formula">aportación = falta × r / ((1 + r)<sup>n</sup> − 1)</code>
+<p>donde r es la rentabilidad mensual equivalente y n el número de meses.</p>
+<p>La rentabilidad es neta de comisiones y antes de impuestos. Es una estimación: los mercados no rinden lo mismo cada año y cuanto más tarde empieces, más tendrás que aportar cada mes.</p>
+""",
+        "faq": [
+            ("¿Cuánto tengo que ahorrar al mes para tener 100.000 € en 20 años?", "Al 5 % anual y sin inflación, unos 246 € al mes; sin rentabilidad, 417 €."),
+            ("¿Por qué se tiene en cuenta la inflación?", "Porque 200.000 € dentro de 30 años comprarán bastante menos que hoy. Si pones 0, el objetivo se toma tal cual."),
+            ("¿Qué rentabilidad es realista?", "Depende de dónde inviertas: un depósito da poco y la bolsa, más a largo plazo pero con altibajos. Sé prudente al elegirla."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "interes-compuesto", "plan-pensiones-ahorro-fiscal", "independencia-financiera"],
+    },
 ]

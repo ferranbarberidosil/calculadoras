@@ -2053,4 +2053,93 @@ return [["Piezas necesarias (con margen)", total, "int"], ["Piezas por m²", por
         ],
         "relacionadas": ["metros-cubicos-hormigon", "baldosas-suelo", "litros-pintura", "area-figuras"],
     },
+    {
+        "slug": "dias-de-vida",
+        "titulo": "Cuántos días he vivido",
+        "titulo_seo": "¿Cuántos días he vivido? Días, horas y minutos desde que naciste",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos días, semanas, horas y minutos has vivido desde tu nacimiento y cuándo cumplirás tus próximos 10.000 o 20.000 días.",
+        "palabras": ["cuantos dias he vivido", "dias vividos", "horas vividas", "minutos vividos", "10000 dias", "dias desde que naci", "semanas de vida"],
+        "intro": "Elige tu fecha de nacimiento. Si quieres, cambia la fecha de cálculo (por defecto, hoy).",
+        "campos": [
+            {"id": "nac", "etiqueta": "Fecha de nacimiento", "tipo": "fecha", "valor": "1990-05-20"},
+            {"id": "ref", "etiqueta": "Contar hasta", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var a = new Date(v.nac + "T00:00:00Z"), b = new Date(v.ref + "T00:00:00Z");
+if (isNaN(a) || isNaN(b)) return "Elige las dos fechas.";
+if (b < a) return "La fecha de cálculo es anterior al nacimiento.";
+var d = Math.round((b - a) / 86400000);
+var prox = (Math.floor(d / 1000) + 1) * 1000;
+var hito = [10000, 15000, 20000, 25000, 30000].filter(function (x) { return x > d; })[0] || prox;
+var fecha = function (n) { var x = new Date(a.getTime() + n * 86400000); return x.getUTCDate() + "/" + (x.getUTCMonth() + 1) + "/" + x.getUTCFullYear(); };
+return [["Días vividos", d, "int"], ["Semanas", Math.floor(d / 7), "int"], ["Meses (aprox.)", Math.floor(d / 30.4375), "int"], ["Horas", d * 24, "int"], ["Minutos", d * 1440, "int"], ["Segundos", d * 86400, "int"], ["Próximo millar de días", prox.toLocaleString("es-ES") + " días: el " + fecha(prox) + " (faltan " + (prox - d) + ")", "texto"], ["Próximo gran hito", hito.toLocaleString("es-ES") + " días: el " + fecha(hito), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se cuentan los días vividos</h2>
+<p>La calculadora cuenta los días naturales que hay entre tu fecha de nacimiento y la fecha elegida, incluidos los 29 de febrero de los años bisiestos. A partir de ahí:</p>
+<code class="formula">semanas = días / 7 · horas = días × 24 · minutos = días × 1.440 · segundos = días × 86.400</code>
+<p>Ejemplo: una persona nacida el 20 de mayo de 1990 cumplió 10.000 días el 5 de octubre de 2017 y cumplirá 15.000 el 14 de junio de 2031.</p>
+<p>Las horas y los minutos se cuentan desde la medianoche del día en que naciste, sin tener en cuenta la hora exacta del parto. Los meses son aproximados (un mes medio tiene 30,44 días).</p>
+<p>Mucha gente celebra los <strong>10.000 días</strong> (unos 27 años y 4 meses) como un cumpleaños especial.</p>
+""",
+        "faq": [
+            ("¿A qué edad se cumplen 10.000 días?", "A los 27 años, 4 meses y entre 15 y 18 días, según los bisiestos que haya por medio."),
+            ("¿Cuántos días tiene un año?", "365, y 366 en los bisiestos; de media, 365,25."),
+            ("¿Cuenta la hora a la que nací?", "No: cuenta días completos desde la fecha de nacimiento."),
+        ],
+        "relacionadas": ["edad", "dias-entre-fechas", "cuenta-atras", "edad-en-el-ano"],
+    },
+    {
+        "slug": "consumo-agua-casa",
+        "titulo": "Calculadora de consumo de agua en casa",
+        "titulo_seo": "¿Cuánta agua gasto en casa? Litros al día por duchas, cisterna y lavadoras",
+        "categoria": "dia-a-dia",
+        "descripcion": "Estima los litros de agua que gasta tu casa al día y al mes en duchas, cisternas, grifos, lavadoras y lavavajillas, y cuánto cuesta.",
+        "palabras": ["consumo de agua", "litros de agua al dia", "cuanta agua gasto", "agua ducha", "cisterna litros", "lavadora litros", "factura del agua", "m3 al mes"],
+        "intro": "Indica cuántas personas viven en casa y vuestros hábitos. Los valores por defecto son medias orientativas.",
+        "campos": [
+            {"id": "pers", "etiqueta": "Personas en casa", "valor": 3, "min": 1, "paso": 1},
+            {"id": "duchas", "etiqueta": "Duchas por persona al día", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "mind", "etiqueta": "Minutos por ducha", "valor": 8, "unidad": "min", "min": 0, "paso": "any"},
+            {"id": "caudal", "etiqueta": "Caudal de la ducha", "valor": 9, "unidad": "L/min", "min": 0, "paso": "any", "ayuda": "Una alcachofa normal gasta de 9 a 12 litros por minuto; una de bajo consumo, de 5 a 7."},
+            {"id": "cist", "etiqueta": "Veces que se tira de la cisterna por persona al día", "valor": 5, "min": 0, "paso": 1},
+            {"id": "lcist", "etiqueta": "Litros por descarga de la cisterna", "valor": 6, "unidad": "L", "min": 0, "paso": "any", "ayuda": "Cisternas modernas: 3 a 6 L. Antiguas: 9 a 12 L."},
+            {"id": "grifo", "etiqueta": "Minutos de grifo por persona al día", "valor": 5, "unidad": "min", "min": 0, "paso": "any", "ayuda": "Lavarse las manos y los dientes, cocinar, fregar a mano... Un grifo gasta unos 6 a 10 L por minuto."},
+            {"id": "lav", "etiqueta": "Lavadoras a la semana", "valor": 4, "min": 0, "paso": 1},
+            {"id": "lvj", "etiqueta": "Lavavajillas a la semana", "valor": 5, "min": 0, "paso": 1},
+            {"id": "precio", "etiqueta": "Precio del agua por m³", "valor": 2, "unidad": "€", "min": 0, "paso": "any", "ayuda": "Mira tu factura: divide el total entre los m³ consumidos. Varía mucho según el municipio."},
+        ],
+        "calculo": r"""
+if (!(v.pers >= 1)) return "Indica cuántas personas viven en casa.";
+var ducha = v.pers * v.duchas * v.mind * v.caudal;
+var cist = v.pers * v.cist * v.lcist;
+var grifo = v.pers * v.grifo * 8;
+var lav = v.lav * 50 / 7, lvj = v.lvj * 12 / 7;
+var dia = ducha + cist + grifo + lav + lvj;
+if (!isFinite(dia)) return "Revisa los datos.";
+var mes = dia * 365 / 12;
+return [["Litros al día en casa", Math.round(dia), "int"], ["Litros por persona al día", Math.round(dia / v.pers), "int"], ["Metros cúbicos al mes", (mes / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " m³", "texto"], ["Coste aproximado al mes", mes / 1000 * v.precio, "eur"], ["Coste aproximado al año", dia * 365 / 1000 * v.precio, "eur0"], ["Duchas (litros al día)", Math.round(ducha), "int"], ["Cisterna (litros al día)", Math.round(cist), "int"], ["Grifos (litros al día)", Math.round(grifo), "int"], ["Lavadora (litros al día)", Math.round(lav), "int"], ["Lavavajillas (litros al día)", Math.round(lvj), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se estima el consumo de agua</h2>
+<p>La calculadora suma lo que gasta cada uso del agua en casa:</p>
+<ul>
+<li><strong>Duchas</strong>: personas × duchas al día × minutos × litros por minuto de la alcachofa.</li>
+<li><strong>Cisterna</strong>: personas × descargas al día × litros por descarga.</li>
+<li><strong>Grifos</strong>: personas × minutos al día × 8 litros por minuto (valor medio).</li>
+<li><strong>Lavadora</strong>: unos 50 litros por lavado, repartidos entre los 7 días de la semana.</li>
+<li><strong>Lavavajillas</strong>: unos 12 litros por lavado.</li>
+</ul>
+<code class="formula">m³ al mes = litros al día × 365 / 12 / 1.000 · coste = m³ × precio por m³</code>
+<p>Ejemplo con los valores por defecto (3 personas): duchas 216 L, cisterna 90 L, grifos 120 L, lavadora 29 L y lavavajillas 9 L. En total, unos 463 litros al día, 154 por persona, y unos 14,1 m³ al mes.</p>
+<p>Es una estimación: los litros de lavadoras y lavavajillas dependen del modelo (los eficientes gastan menos) y el precio del agua cambia mucho de un municipio a otro. Lo que más se puede recortar suele ser la ducha: una alcachofa de bajo consumo o un par de minutos menos ahorran decenas de litros al día.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros gasta una ducha?", "Una ducha de 8 minutos con una alcachofa de 9 L/min gasta unos 72 litros."),
+            ("¿Cuánta agua gasta la cisterna?", "Entre 3 y 6 litros por descarga en las modernas de doble pulsador, y hasta 12 en las antiguas."),
+            ("¿Gasta más una ducha o un baño?", "Un baño en bañera llena suele gastar de 150 a 200 litros, más que una ducha normal."),
+        ],
+        "relacionadas": ["agua-diaria", "litros-piscina", "metros-cubicos-litros", "gastos-piso-compartido"],
+    },
 ]

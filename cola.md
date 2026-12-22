@@ -10,11 +10,22 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] ahorro-mensual-jubilacion — cuánto ahorrar al mes para tener un capital al jubilarse con una rentabilidad dada (ahorro-e-inversion)
-- [ ] media-ponderada — media ponderada de notas o valores con sus pesos (matematicas)
-- [ ] porcentaje-de-error — error absoluto y relativo de una medida (matematicas)
-- [ ] dias-de-vida — cuántos días, horas y minutos has vivido (dia-a-dia)
-- [ ] consumo-agua-casa — litros de agua que gasta una casa al día por duchas, lavadoras y cisternas (dia-a-dia)
+- [ ] regla-de-tres-inversa — regla de tres inversa: más obreros, menos días (matematicas)
+- [ ] perimetro-figuras — perímetro de cuadrado, rectángulo, triángulo, círculo y polígonos regulares (matematicas)
+- [ ] notacion-cientifica — pasar números a notación científica y al revés (matematicas)
+- [ ] decimal-a-fraccion — convertir un número decimal en fracción simplificada (matematicas)
+- [ ] logaritmos — logaritmo en cualquier base, natural y decimal (matematicas)
+- [ ] pendiente-porcentaje-grados — pendiente de una rampa o un tejado en %, grados y desnivel (matematicas)
+- [ ] binario-decimal-hexadecimal — pasar números entre binario, decimal y hexadecimal (conversores)
+- [ ] yardas-a-metros — yardas a metros y al revés (conversores)
+- [ ] acres-a-hectareas — acres a hectáreas y metros cuadrados (conversores)
+- [ ] autonomia-bateria-mah — cuántas cargas da una batería externa según sus mAh (conversores)
+- [ ] crecimiento-anual-cagr — tasa de crecimiento anual compuesta (CAGR) de una inversión o unas ventas (ahorro-e-inversion)
+- [ ] tasa-de-ahorro — qué porcentaje de tus ingresos ahorras y cuánto tendrás en un año (ahorro-e-inversion)
+- [ ] comision-ventas — comisión de un comercial por ventas, fija o por tramos (compras-y-negocio)
+- [ ] beneficio-reventa — beneficio al revender un artículo descontando comisiones y envío (compras-y-negocio)
+- [ ] tiempo-carga-coche-electrico — cuánto tarda en cargarse un coche eléctrico y cuánto cuesta (dia-a-dia)
+- [ ] duracion-bombona-butano — cuántos días dura una bombona de butano según el uso (dia-a-dia)
 
 ## Hechas
 
@@ -165,3 +176,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] precio-unitario-oferta — publicada el 2026-12-22
 - [x] margen-vs-markup — publicada el 2026-12-22
 - [x] cuota-hipoteca-por-plazo — publicada el 2026-12-22
+- [x] ahorro-mensual-jubilacion — publicada el 2026-12-22
+- [x] media-ponderada — publicada el 2026-12-22
+- [x] porcentaje-de-error — publicada el 2026-12-22
+- [x] dias-de-vida — publicada el 2026-12-22
+- [x] consumo-agua-casa — publicada el 2026-12-22
