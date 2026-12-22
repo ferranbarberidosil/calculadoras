@@ -3607,4 +3607,274 @@ return r;
         ],
         "relacionadas": ["reto-ahorro-52-semanas", "reto-ahorro-365-dias", "ahorro-objetivo", "fondo-de-emergencia"],
     },
+{
+        "slug": "tiempo-ahorrar-compra",
+        "titulo": "Cuánto tardo en ahorrar para comprar algo",
+        "titulo_seo": "Cuánto tiempo tardo en ahorrar para una compra",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántos meses tardarás en ahorrar para un móvil, un coche, un viaje o cualquier compra, y en qué fecha lo tendrás.",
+        "palabras": ["cuanto tardo en ahorrar", "tiempo para ahorrar", "cuantos meses para ahorrar", "ahorrar para comprar", "cuando podre comprarlo", "calculadora ahorro compra"],
+        "intro": "Escribe lo que cuesta, lo que ya tienes y lo que puedes apartar cada mes. Si lo guardas en una cuenta remunerada o el precio va a subir, añádelo.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de lo que quieres comprar", "valor": 1200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "ya", "etiqueta": "Lo que ya tienes ahorrado", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "mes", "etiqueta": "Lo que apartas cada mes", "valor": 150, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "r", "etiqueta": "Rentabilidad anual del ahorro (opcional)", "valor": 0, "paso": "any", "unidad": "%"},
+            {"id": "sube", "etiqueta": "Subida anual del precio (opcional)", "valor": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), s = Number(v.ya) || 0, a = Number(v.mes) || 0, r = Number(v.r) / 100 || 0, g = Number(v.sube) / 100 || 0;
+if (!(P > 0)) return "Escribe el precio.";
+if (s >= P) return [["Ya puedes comprarlo", "sí, ya tienes el dinero", "texto"], ["Te sobra", s - P, "eur"]];
+if (!(a > 0)) return "Escribe cuánto apartas cada mes.";
+var rm = Math.pow(1 + r, 1 / 12) - 1, gm = Math.pow(1 + g, 1 / 12) - 1, k = 0, saldo = s, precio = P;
+while (saldo < precio && k < 1200) { k++; saldo = saldo * (1 + rm) + a; precio = precio * (1 + gm); }
+if (k >= 1200) return "Con ese ahorro no llegarías nunca: el precio sube más rápido.";
+var f = new Date(); f.setMonth(f.getMonth() + k);
+var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+return [
+  ["Meses que tardarás", k, "int"],
+  ["Lo tendrás en", meses[f.getMonth()] + " de " + f.getFullYear(), "texto"],
+  ["Precio en ese momento", precio, "eur"],
+  ["Lo que tendrás ahorrado", saldo, "eur"],
+  ["Para tenerlo en la mitad de tiempo, aparta al mes", Math.ceil(k / 2) > 0 ? (P - s) / Math.ceil(k / 2) : 0, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Meses = (precio − ahorrado) ÷ ahorro mensual</code>
+<p>Esa es la cuenta básica, redondeada hacia arriba. Si pones una rentabilidad, cada mes sumamos los intereses del saldo; si pones una subida del precio, el objetivo también crece cada mes. Vamos mes a mes hasta que lo ahorrado alcanza el precio.</p>
+<h2>Ejemplo</h2>
+<p>Para un móvil de 1.200 € con 200 € ahorrados y apartando 150 € al mes te faltan 1.000 €: tardarás 7 meses (6,7 redondeado hacia arriba). Para tenerlo en 4 meses tendrías que apartar 250 € al mes.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Programa una transferencia automática a una cuenta aparte el día que cobras.</li>
+<li>Antes de comprar a plazos, compara: financiar suele salir más caro que esperar unos meses.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Merece la pena guardar el dinero en una cuenta remunerada?", "Para plazos cortos el efecto es pequeño, pero suma: con un 2 % y unos cientos de euros, ganarás unos pocos euros. Lo importante es apartarlo para no gastarlo."),
+            ("¿Y si quiero pagarlo a plazos?", "Mira la TAE de la financiación: un 0 % TIN con comisión de apertura también tiene coste. Esperar unos meses y pagarlo al contado suele ser lo más barato."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "tasa-de-ahorro", "coste-oportunidad", "presupuesto-mensual"],
+    },
+{
+        "slug": "presupuesto-mensual",
+        "titulo": "Presupuesto mensual personal",
+        "titulo_seo": "Calculadora de presupuesto mensual personal por categorías",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Haz tu presupuesto mensual: escribe tus ingresos y gastos por categorías y mira cuánto te sobra, tu tasa de ahorro y cómo vas frente a la regla 50/30/20.",
+        "palabras": ["presupuesto mensual", "presupuesto personal", "hacer un presupuesto", "presupuesto familiar mensual", "control de gastos mensual", "plantilla presupuesto mensual"],
+        "intro": "Escribe tus ingresos netos del mes y lo que gastas en cada categoría. Verás cuánto te queda, qué parte de tus ingresos se lleva cada gasto y cómo se compara con la regla 50/30/20.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingresos netos al mes", "valor": 2200, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "viv", "etiqueta": "Vivienda (alquiler o hipoteca, comunidad)", "valor": 750, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "sum", "etiqueta": "Suministros (luz, agua, gas, internet, móvil)", "valor": 120, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "ali", "etiqueta": "Alimentación y compra de casa", "valor": 350, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "tra", "etiqueta": "Transporte (gasolina, abono, coche)", "valor": 150, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "seg", "etiqueta": "Seguros y salud", "valor": 60, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "deu", "etiqueta": "Préstamos y tarjetas (sin la hipoteca)", "valor": 0, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "oci", "etiqueta": "Ocio, restaurantes y suscripciones", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "otr", "etiqueta": "Otros gastos (ropa, regalos, imprevistos)", "valor": 150, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "aho", "etiqueta": "Ahorro e inversión que apartas", "valor": 300, "min": 0, "paso": 10, "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = function (x) { return Number(x) || 0; };
+var I = n(v.ing);
+if (!(I > 0)) return "Escribe tus ingresos netos.";
+var nec = n(v.viv) + n(v.sum) + n(v.ali) + n(v.tra) + n(v.seg) + n(v.deu), des = n(v.oci) + n(v.otr), ah = n(v.aho);
+var queda = I - nec - des - ah;
+var r = [
+  [queda >= 0 ? "Te sobra al mes" : "Te falta al mes", Math.abs(queda), "eur"],
+  ["Tasa de ahorro (ahorro + lo que sobra)", (ah + Math.max(0, queda)) / I * 100, "pct"],
+  ["Gastos totales (sin el ahorro)", nec + des, "eur"],
+  ["Necesidades: % de los ingresos (objetivo: 50 %)", nec / I * 100, "pct"],
+  ["Caprichos: % de los ingresos (objetivo: 30 %)", des / I * 100, "pct"],
+  ["Vivienda: % de los ingresos", n(v.viv) / I * 100, "pct"],
+  ["Gasto al año (sin el ahorro)", (nec + des) * 12, "eur0"],
+];
+if (queda < 0) r.push(["Aviso", "gastas más de lo que ingresas: recorta caprichos u otros gastos", "texto"]);
+else if (nec / I > 0.6) r.push(["Aviso", "las necesidades se llevan más del 60 % de tus ingresos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Lo que sobra = ingresos − gastos − ahorro</code>
+<code class="formula">Tasa de ahorro = (ahorro + lo que sobra) ÷ ingresos</code>
+<p>Agrupamos los gastos como en la regla 50/30/20: <strong>necesidades</strong> (vivienda, suministros, comida, transporte, seguros y deudas), <strong>caprichos</strong> (ocio y otros gastos) y <strong>ahorro</strong>. La regla propone dedicar como máximo un 50 % a necesidades, un 30 % a caprichos y al menos un 20 % al ahorro.</p>
+<h2>Ejemplo</h2>
+<p>Con 2.200 € de ingresos, 1.430 € de necesidades, 350 € de caprichos y 300 € de ahorro, te sobran 120 € al mes. Tu tasa de ahorro real es del 19,1 %, las necesidades son el 65 % y los caprichos el 15,9 %: la vivienda pesa mucho, pero lo compensas gastando poco en caprichos.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Revisa tus movimientos del banco de los últimos tres meses para poner cifras reales.</li>
+<li>Los gastos anuales (seguros, IBI, regalos) divídelos entre 12 y súmalos aquí.</li>
+<li>Aparta el ahorro al principio de mes, no lo que sobre al final.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué porcentaje del sueldo debe ir a la vivienda?", "Se suele recomendar que la vivienda no pase del 30-35 % de los ingresos netos. En las grandes ciudades es frecuente superarlo."),
+            ("¿Qué hago si me falta dinero?", "Empieza por los caprichos y las suscripciones que no usas, revisa las tarifas de luz, móvil y seguros, y busca alternativas más baratas para el transporte."),
+            ("¿Cuánto debería ahorrar?", "La regla 50/30/20 propone el 20 %. Si no llegas, empieza por un 5 o 10 % y ve subiendo; lo importante es el hábito."),
+        ],
+        "relacionadas": ["regla-50-30-20", "tasa-de-ahorro", "gastos-hormiga", "fondo-de-emergencia"],
+    },
+{
+        "slug": "ratio-endeudamiento",
+        "titulo": "Ratio de endeudamiento",
+        "titulo_seo": "Ratio de endeudamiento: qué parte de tus ingresos se va en deudas",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula tu ratio de endeudamiento: qué porcentaje de tus ingresos netos se va en cuotas de hipoteca y préstamos, con veredicto y margen disponible.",
+        "palabras": ["ratio de endeudamiento", "tasa de endeudamiento", "porcentaje de endeudamiento", "nivel de endeudamiento", "cuanto puedo endeudarme", "endeudamiento maximo recomendado"],
+        "intro": "Escribe tus ingresos netos al mes y las cuotas mensuales de todas tus deudas. Verás qué parte de tus ingresos se llevan y cuánto margen te queda.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingresos netos al mes (de todos los titulares)", "valor": 2500, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "hip", "etiqueta": "Cuota de la hipoteca", "valor": 700, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "coche", "etiqueta": "Cuota del préstamo del coche", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "pers", "etiqueta": "Otros préstamos personales", "valor": 0, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "tarj", "etiqueta": "Tarjetas de crédito y compras a plazos", "valor": 50, "min": 0, "paso": 10, "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = function (x) { return Number(x) || 0; };
+var I = n(v.ing), D = n(v.hip) + n(v.coche) + n(v.pers) + n(v.tarj);
+if (!(I > 0)) return "Escribe tus ingresos netos.";
+var p = D / I * 100;
+var ver = p <= 30 ? "saludable" : p <= 35 ? "en el límite recomendado" : p <= 40 ? "elevado" : "muy elevado: riesgo de no poder pagar";
+return [
+  ["Ratio de endeudamiento", p, "pct"],
+  ["Veredicto", ver, "texto"],
+  ["Total de cuotas al mes", D, "eur"],
+  ["Te queda tras pagar las deudas", I - D, "eur"],
+  ["Margen hasta el 35 % de tus ingresos", Math.max(0, I * 0.35 - D), "eur"],
+  ["Cuánto tendrías que reducir las cuotas para bajar al 30 %", Math.max(0, D - I * 0.3), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Ratio de endeudamiento = cuotas mensuales de todas las deudas ÷ ingresos netos mensuales × 100</code>
+<p>Cuenta todas las cuotas que pagas cada mes: hipoteca, préstamo del coche, préstamos personales, tarjetas de crédito y compras aplazadas. El alquiler no es una deuda, pero si lo pagas también reduce tu margen.</p>
+<h2>Cómo interpretarlo</h2>
+<ul>
+<li><strong>Hasta el 30 %:</strong> saludable.</li>
+<li><strong>Del 30 al 35 %:</strong> en el límite que suelen aceptar los bancos para conceder una hipoteca.</li>
+<li><strong>Del 35 al 40 %:</strong> elevado; cualquier imprevisto o subida de tipos aprieta.</li>
+<li><strong>Más del 40 %:</strong> muy elevado; conviene reducir deudas antes de pedir más.</li>
+</ul>
+<p>Estos umbrales son los criterios habituales de las entidades financieras; cada banco aplica los suyos.</p>
+<h2>Ejemplo</h2>
+<p>Con 2.500 € netos y cuotas de 700 € (hipoteca), 200 € (coche) y 50 € (tarjeta), pagas 950 € al mes: un ratio del 38 %, elevado. Para bajar al 30 % tendrías que reducir las cuotas en 200 €.</p>
+""",
+        "faq": [
+            ("¿Cuál es el endeudamiento máximo recomendado?", "Se suele recomendar que las cuotas de todas las deudas no pasen del 30-35 % de los ingresos netos. Los bancos lo miran antes de conceder una hipoteca."),
+            ("¿Cómo puedo bajar mi ratio?", "Pagando antes las deudas más caras (tarjetas y préstamos personales), alargando plazos con cuidado porque se pagan más intereses, o agrupando deudas en una con una cuota menor."),
+            ("¿Se cuentan los ingresos de la pareja?", "Si la deuda es común o vais a pedir la hipoteca juntos, sí: suma los ingresos y las deudas de los dos."),
+        ],
+        "relacionadas": ["cuanta-hipoteca-puedo-pagar", "plan-pagar-deudas", "deuda-tarjeta", "presupuesto-mensual"],
+    },
+{
+        "slug": "seguro-vida-capital",
+        "titulo": "Capital del seguro de vida que necesito",
+        "titulo_seo": "¿Cuánto capital de seguro de vida necesito? Calculadora",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula qué capital de seguro de vida necesitas para cubrir la hipoteca, las deudas y los ingresos de tu familia durante unos años.",
+        "palabras": ["capital seguro de vida", "cuanto seguro de vida necesito", "calcular seguro de vida", "capital asegurado vida", "seguro de vida hipoteca cuanto", "cobertura seguro de vida"],
+        "intro": "Escribe tus deudas, los ingresos que tu familia necesitaría reponer y durante cuántos años, otros gastos futuros y lo que ya tenéis ahorrado o asegurado.",
+        "campos": [
+            {"id": "hip", "etiqueta": "Hipoteca pendiente", "valor": 150000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "deu", "etiqueta": "Otras deudas pendientes", "valor": 10000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "ing", "etiqueta": "Tus ingresos netos al año", "valor": 30000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "pct", "etiqueta": "Parte de tus ingresos que habría que reponer", "valor": 70, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Durante cuántos años", "valor": 15, "min": 0, "max": 50, "paso": 1, "unidad": "años"},
+            {"id": "est", "etiqueta": "Estudios de los hijos y otros gastos futuros", "valor": 40000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "fin", "etiqueta": "Gastos finales (sepelio, trámites)", "valor": 5000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "aho", "etiqueta": "Ahorros e inversiones disponibles", "valor": 20000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "ya", "etiqueta": "Seguros de vida que ya tienes", "valor": 0, "min": 0, "paso": 1000, "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = function (x) { return Number(x) || 0; };
+var deudas = n(v.hip) + n(v.deu), rep = n(v.ing) * n(v.pct) / 100 * Math.floor(n(v.anios)), otros = n(v.est) + n(v.fin);
+var nec = deudas + rep + otros, tiene = n(v.aho) + n(v.ya), cap = Math.max(0, nec - tiene);
+if (!(nec > 0)) return "Escribe al menos una deuda, unos ingresos o un gasto que cubrir.";
+return [
+  ["Capital de seguro de vida recomendado", cap, "eur0"],
+  ["Necesidades totales", nec, "eur0"],
+  ["Para deudas", deudas, "eur0"],
+  ["Para reponer ingresos", rep, "eur0"],
+  ["Para estudios y gastos finales", otros, "eur0"],
+  ["Ya cubierto con ahorros y seguros", Math.min(tiene, nec), "eur0"],
+  ["Regla rápida: 10 veces tus ingresos anuales", n(v.ing) * 10, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Usamos el método de las necesidades: sumamos lo que tu familia tendría que pagar si faltaras y restamos lo que ya tenéis.</p>
+<code class="formula">Capital = deudas + ingresos × % a reponer × años + estudios y otros gastos + gastos finales − ahorros − seguros que ya tienes</code>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € de hipoteca, 10.000 € de otras deudas, 30.000 € de ingresos de los que habría que reponer el 70 % durante 15 años (315.000 €), 40.000 € para estudios y 5.000 € de gastos finales, las necesidades suman 520.000 €. Restando 20.000 € de ahorros, el capital recomendado es de 500.000 €.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>Las pensiones de viudedad y orfandad de la Seguridad Social pueden cubrir parte de los ingresos: si las conoces, baja el porcentaje a reponer.</li>
+<li>Si la hipoteca ya tiene un seguro de vida vinculado, súmalo en "Seguros de vida que ya tienes".</li>
+<li>Revisa el capital cada pocos años: con la hipoteca más amortizada y los hijos mayores, necesitarás menos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto seguro de vida necesito?", "Una regla rápida es entre 5 y 10 veces tus ingresos anuales, pero es mejor calcularlo según tus deudas y lo que tu familia necesitaría, como hace esta calculadora."),
+            ("¿Qué porcentaje de ingresos hay que reponer?", "Suele bastar con el 60-80 %, porque algunos gastos desaparecen. Si tu pareja tiene ingresos altos, puede ser menos."),
+            ("¿Necesito seguro de vida si no tengo hijos ni deudas?", "Probablemente no, o uno pequeño para los gastos finales. El seguro de vida protege a quien depende de tus ingresos."),
+        ],
+        "relacionadas": ["fondo-de-emergencia", "patrimonio-neto", "ahorro-estudios-hijos", "hipoteca"],
+    },
+{
+        "slug": "cambio-divisa-comision",
+        "titulo": "Cuánto pierdes al cambiar divisas",
+        "titulo_seo": "Comisión al cambiar divisas: cuánto pierdes con el banco o la casa de cambio",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto te cuesta de verdad cambiar euros a otra moneda: el margen escondido en el tipo de cambio más las comisiones del banco o la casa de cambio.",
+        "palabras": ["comision cambio divisa", "cuanto pierdo al cambiar dinero", "cambio de moneda comision", "tipo de cambio banco margen", "casa de cambio comision", "cambiar euros a dolares comision"],
+        "intro": "Escribe los euros que cambias, el tipo de cambio real (el que sale en Google o en el BCE), el tipo que te ofrecen y las comisiones.",
+        "campos": [
+            {"id": "eur", "etiqueta": "Euros que cambias", "valor": 500, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "real", "etiqueta": "Tipo de cambio real (unidades de la otra moneda por 1 €)", "valor": 1.08, "min": 0, "paso": "any"},
+            {"id": "ofr", "etiqueta": "Tipo de cambio que te ofrecen (por 1 €)", "valor": 1.03, "min": 0, "paso": "any"},
+            {"id": "fija", "etiqueta": "Comisión fija", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "pct", "etiqueta": "Comisión en porcentaje", "valor": 0, "min": 0, "max": 50, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var E = Number(v.eur), R = Number(v.real), O = Number(v.ofr), F = Number(v.fija) || 0, p = Number(v.pct) / 100 || 0;
+if (!(E > 0 && R > 0 && O > 0)) return "Escribe los euros y los dos tipos de cambio.";
+var neto = E - F - E * p;
+if (neto <= 0) return "Las comisiones superan el dinero que cambias.";
+var recibes = neto * O, ideal = E * R, perdida = (ideal - recibes) / R;
+return [
+  ["Recibes (en la otra moneda)", recibes, "num"],
+  ["Recibirías al tipo real", ideal, "num"],
+  ["Lo que pierdes en euros", perdida, "eur"],
+  ["Coste total del cambio", perdida / E * 100, "pct"],
+  ["Margen escondido en el tipo de cambio", (R - O) / R * 100, "pct"],
+  ["Comisiones cobradas", F + E * p, "eur"],
+  ["Tipo de cambio efectivo (por 1 €)", recibes / E, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al cambiar dinero pagas de dos formas: con comisiones visibles y con un <strong>margen</strong> escondido en el tipo de cambio, que es peor que el real.</p>
+<code class="formula">Recibes = (euros − comisión fija − euros × comisión %) × tipo ofrecido</code>
+<code class="formula">Pérdida en euros = (euros × tipo real − lo que recibes) ÷ tipo real</code>
+<p>El tipo real es el del mercado, el que publica el Banco Central Europeo cada día o el que ves en un buscador. El tipo efectivo resume todo: es lo que de verdad recibes por cada euro.</p>
+<h2>Ejemplo</h2>
+<p>Cambiando 500 € a dólares con un tipo real de 1,08 y un tipo ofrecido de 1,03, recibes 515 $ en lugar de 540 $. Aunque te digan "sin comisiones", pierdes unos 23 €: un 4,6 % del dinero.</p>
+<h2>Cómo pagar menos</h2>
+<ul>
+<li>Las casas de cambio de aeropuertos y hoteles suelen tener los peores tipos.</li>
+<li>Algunas tarjetas y cuentas aplican el tipo real o uno muy cercano sin comisión.</li>
+<li>Si un cajero o datáfono en el extranjero te ofrece cobrar en euros, elige pagar en la moneda local: la conversión del comercio suele ser peor.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Dónde veo el tipo de cambio real?", "En la web del Banco Central Europeo (tipos de referencia del euro) o en cualquier buscador o app financiera. Cambia a lo largo del día."),
+            ("¿Qué margen es normal?", "Las mejores tarjetas y cuentas aplican menos del 1 %. Los bancos tradicionales suelen estar entre el 2 y el 4 %, y las casas de cambio de aeropuerto pueden pasar del 10 %."),
+            ("¿Sirve para cambiar a euros?", "Sí, invirtiendo los papeles: pon como 'euros' la cantidad en la otra moneda y como tipos de cambio los euros que dan por cada unidad de esa moneda."),
+        ],
+        "relacionadas": ["rentabilidad-inversion", "presupuesto-viaje", "porcentaje", "comparar-depositos"],
+    },
 ]

@@ -392,3 +392,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ahorro-por-redondeo — publicada el 2026-12-22
 - [x] reto-ahorro-365-dias — publicada el 2026-12-22
 - [x] reto-100-sobres — publicada el 2026-12-22
+- [x] tiempo-ahorrar-compra — publicada el 2026-12-22
+- [x] presupuesto-mensual — publicada el 2026-12-22
+- [x] ratio-endeudamiento — publicada el 2026-12-22
+- [x] seguro-vida-capital — publicada el 2026-12-22
+- [x] cambio-divisa-comision — publicada el 2026-12-22

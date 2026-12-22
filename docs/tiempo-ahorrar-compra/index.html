@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto tiempo tardo en ahorrar para una compra | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos meses tardarás en ahorrar para un móvil, un coche, un viaje o cualquier compra, y en qué fecha lo tendrás.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-ahorrar-compra/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuánto tiempo tardo en ahorrar para una compra | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos meses tardarás en ahorrar para un móvil, un coche, un viaje o cualquier compra, y en qué fecha lo tendrás.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-ahorrar-compra/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cuánto tardo en ahorrar para comprar algo", "url": "https://todocalcula.es/tiempo-ahorrar-compra/", "description": "Calcula cuántos meses tardarás en ahorrar para un móvil, un coche, un viaje o cualquier compra, y en qué fecha lo tendrás.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Merece la pena guardar el dinero en una cuenta remunerada?", "acceptedAnswer": {"@type": "Answer", "text": "Para plazos cortos el efecto es pequeño, pero suma: con un 2 % y unos cientos de euros, ganarás unos pocos euros. Lo importante es apartarlo para no gastarlo."}}, {"@type": "Question", "name": "¿Y si quiero pagarlo a plazos?", "acceptedAnswer": {"@type": "Answer", "text": "Mira la TAE de la financiación: un 0 % TIN con comisión de apertura también tiene coste. Esperar unos meses y pagarlo al contado suele ser lo más barato."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Cuánto tardo en ahorrar para comprar algo", "item": "https://todocalcula.es/tiempo-ahorrar-compra/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Cuánto tardo en ahorrar para comprar algo</span></nav>
+  <h1>Cuánto tardo en ahorrar para comprar algo</h1>
+  <p class="intro">Escribe lo que cuesta, lo que ya tienes y lo que puedes apartar cada mes. Si lo guardas en una cuenta remunerada o el precio va a subir, añádelo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="precio"><span class="et">Precio de lo que quieres comprar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="precio" name="precio" value="1200"><span>€</span></div></label><label class="campo" for="ya"><span class="et">Lo que ya tienes ahorrado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="ya" name="ya" value="200"><span>€</span></div></label><label class="campo" for="mes"><span class="et">Lo que apartas cada mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="mes" name="mes" value="150"><span>€</span></div></label><label class="campo" for="r"><span class="et">Rentabilidad anual del ahorro (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="r" name="r" value="0"><span>%</span></div></label><label class="campo" for="sube"><span class="et">Subida anual del precio (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="sube" name="sube" value="0"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">Meses = (precio − ahorrado) ÷ ahorro mensual</code>
+<p>Esa es la cuenta básica, redondeada hacia arriba. Si pones una rentabilidad, cada mes sumamos los intereses del saldo; si pones una subida del precio, el objetivo también crece cada mes. Vamos mes a mes hasta que lo ahorrado alcanza el precio.</p>
+<h2>Ejemplo</h2>
+<p>Para un móvil de 1.200 € con 200 € ahorrados y apartando 150 € al mes te faltan 1.000 €: tardarás 7 meses (6,7 redondeado hacia arriba). Para tenerlo en 4 meses tendrías que apartar 250 € al mes.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Programa una transferencia automática a una cuenta aparte el día que cobras.</li>
+<li>Antes de comprar a plazos, compara: financiar suele salir más caro que esperar unos meses.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Merece la pena guardar el dinero en una cuenta remunerada?</summary><p>Para plazos cortos el efecto es pequeño, pero suma: con un 2 % y unos cientos de euros, ganarás unos pocos euros. Lo importante es apartarlo para no gastarlo.</p></details><details><summary>¿Y si quiero pagarlo a plazos?</summary><p>Mira la TAE de la financiación: un 0 % TIN con comisión de apertura también tiene coste. Esperar unos meses y pagarlo al contado suele ser lo más barato.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../tasa-de-ahorro/"><strong>Calculadora de tasa de ahorro</strong><span>Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.</span></a><a class="tarjeta" href="../coste-oportunidad/"><strong>Coste de oportunidad de un gasto</strong><span>Calcula el coste de oportunidad de una compra: cuánto dinero tendrías dentro de unos años si en vez de gastarlo lo invirtieras.</span></a><a class="tarjeta" href="../presupuesto-mensual/"><strong>Presupuesto mensual personal</strong><span>Haz tu presupuesto mensual: escribe tus ingresos y gastos por categorías y mira cuánto te sobra, tu tasa de ahorro y cómo vas frente a la regla 50/30/20.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "precio", "tipo": "numero"}, {"id": "ya", "tipo": "numero"}, {"id": "mes", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "sube", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.precio), s = Number(v.ya) || 0, a = Number(v.mes) || 0, r = Number(v.r) / 100 || 0, g = Number(v.sube) / 100 || 0;
+if (!(P > 0)) return "Escribe el precio.";
+if (s >= P) return [["Ya puedes comprarlo", "sí, ya tienes el dinero", "texto"], ["Te sobra", s - P, "eur"]];
+if (!(a > 0)) return "Escribe cuánto apartas cada mes.";
+var rm = Math.pow(1 + r, 1 / 12) - 1, gm = Math.pow(1 + g, 1 / 12) - 1, k = 0, saldo = s, precio = P;
+while (saldo < precio && k < 1200) { k++; saldo = saldo * (1 + rm) + a; precio = precio * (1 + gm); }
+if (k >= 1200) return "Con ese ahorro no llegarías nunca: el precio sube más rápido.";
+var f = new Date(); f.setMonth(f.getMonth() + k);
+var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+return [
+  ["Meses que tardarás", k, "int"],
+  ["Lo tendrás en", meses[f.getMonth()] + " de " + f.getFullYear(), "texto"],
+  ["Precio en ese momento", precio, "eur"],
+  ["Lo que tendrás ahorrado", saldo, "eur"],
+  ["Para tenerlo en la mitad de tiempo, aparta al mes", Math.ceil(k / 2) > 0 ? (P - s) / Math.ceil(k / 2) : 0, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
