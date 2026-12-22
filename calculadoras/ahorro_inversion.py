@@ -865,7 +865,7 @@ return out;
         "titulo": "¿Cuánto tardo en ser millonario?",
         "titulo_seo": "Cuántos años tardo en tener un millón de euros ahorrando cada mes",
         "categoria": "ahorro-e-inversion",
-        "descripcion": "Calcula cuántos años tardarás en llegar a un millón de euros (u otra cifra) ahorrando cada mes, y cuánto tendrías que ahorrar para llegar en el plazo que quieras.",
+        "descripcion": "Calcula cuántos años tardarás en tener un millón de euros ahorrando cada mes y cuánto ahorrar para llegar en el plazo que quieras.",
         "palabras": ["cuanto tardo en ser millonario", "como llegar al millon", "ahorrar un millon de euros", "cuanto ahorrar para ser millonario", "un millon ahorrando", "interes compuesto millon"],
         "intro": "Escribe lo que tienes ahorrado, lo que puedes aportar cada mes y la rentabilidad anual que esperas. Por defecto, el objetivo es un millón de euros.",
         "campos": [

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distancia de un rayo según los segundos hasta el trueno | TodoCalcula</title>
+<meta name="description" content="Calcula a cuántos kilómetros ha caído un rayo contando los segundos entre el relámpago y el trueno, con la velocidad del sonido según la temperatura.">
+<link rel="canonical" href="https://todocalcula.es/distancia-rayo-trueno/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Distancia de un rayo según los segundos hasta el trueno | TodoCalcula">
+<meta property="og:description" content="Calcula a cuántos kilómetros ha caído un rayo contando los segundos entre el relámpago y el trueno, con la velocidad del sonido según la temperatura.">
+<meta property="og:url" content="https://todocalcula.es/distancia-rayo-trueno/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "¿A qué distancia ha caído el rayo?", "url": "https://todocalcula.es/distancia-rayo-trueno/", "description": "Calcula a cuántos kilómetros ha caído un rayo contando los segundos entre el relámpago y el trueno, con la velocidad del sonido según la temperatura.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cada cuántos segundos es un kilómetro?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 3 segundos. Es la regla rápida: divide los segundos entre 3 para tener los kilómetros."}}, {"@type": "Question", "name": "¿Por qué vemos el rayo antes de oír el trueno?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la luz viaja a casi 300.000 km por segundo y el sonido, a solo unos 0,34 km por segundo."}}, {"@type": "Question", "name": "¿Hasta qué distancia se oye un trueno?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente hasta unos 15 o 20 km, según el viento, el relieve y el ruido de fondo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "¿A qué distancia ha caído el rayo?", "item": "https://todocalcula.es/distancia-rayo-trueno/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>¿A qué distancia ha caído el rayo?</span></nav>
+  <h1>¿A qué distancia ha caído el rayo?</h1>
+  <p class="intro">Cuenta los segundos desde que ves el relámpago hasta que oyes el trueno. Si quieres más precisión, indica la temperatura del aire.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="s"><span class="et">Segundos entre el relámpago y el trueno</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="s" name="s" value="6"><span>s</span></div></label><label class="campo" for="t"><span class="et">Temperatura del aire</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-40" max="50" id="t" name="t" value="20"><span>°C</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La luz del relámpago llega casi al instante, pero el sonido del trueno viaja a unos 343 metros por segundo. Por eso, cuantos más segundos pasan entre los dos, más lejos ha caído el rayo:</p>
+<code class="formula">Distancia = segundos × velocidad del sonido</code>
+<p>La velocidad del sonido en el aire depende de la temperatura: unos 331 m/s a 0 °C y 343 m/s a 20 °C. La calculamos con c = 331,3 × √(1 + T/273,15).</p>
+<p>La <strong>regla rápida</strong> es dividir los segundos entre 3 para tener los kilómetros (el sonido recorre más o menos 1 km cada 3 segundos).</p>
+<h2>Ejemplo</h2>
+<p>Si cuentas 6 segundos a 20 °C, el rayo ha caído a 6 × 343 ≈ <strong>2,06 km</strong>.</p>
+<h2>La regla del 30-30</h2>
+<p>Los rayos pueden caer a más de 10 km de la tormenta. Si pasan menos de 30 segundos entre el relámpago y el trueno, ya estás a su alcance: métete en un edificio o en un coche con el techo de metal y espera 30 minutos desde el último trueno antes de salir. Si oyes truenos, estás lo bastante cerca como para que te alcance un rayo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cada cuántos segundos es un kilómetro?</summary><p>Unos 3 segundos. Es la regla rápida: divide los segundos entre 3 para tener los kilómetros.</p></details><details><summary>¿Por qué vemos el rayo antes de oír el trueno?</summary><p>Porque la luz viaja a casi 300.000 km por segundo y el sonido, a solo unos 0,34 km por segundo.</p></details><details><summary>¿Hasta qué distancia se oye un trueno?</summary><p>Normalmente hasta unos 15 o 20 km, según el viento, el relieve y el ruido de fondo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../velocidad-media/"><strong>Calculadora de velocidad media</strong><span>Calcula la velocidad media en km/h y m/s a partir de la distancia y el tiempo de un trayecto.</span></a><a class="tarjeta" href="../metros-por-segundo-a-km-h/"><strong>Conversor de metros por segundo a km/h y millas por hora</strong><span>Convierte velocidades entre metros por segundo, kilómetros por hora, millas por hora y pies por segundo. Ideal para física, deporte y viento.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../nudos-a-beaufort/"><strong>Escala de Beaufort: velocidad del viento en km/h y nudos</strong><span>Convierte la velocidad del viento en km/h, nudos o m/s a la escala de Beaufort, con su nombre y cómo se nota en tierra y en el mar.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "s", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var s = Number(v.s), t = Number(v.t);
+if (!(s >= 0)) return "Escribe los segundos, 0 o más.";
+if (!(t >= -60 && t <= 60)) return "La temperatura tiene que estar entre −60 y 60 °C.";
+var c = 331.3 * Math.sqrt(1 + t / 273.15);
+var d = s * c;
+var aviso = s < 30 ? "Peligro: estás dentro del alcance de los rayos. Busca refugio en un edificio o en un coche cerrado." : s < 60 ? "La tormenta está cerca: prepárate para resguardarte." : "La tormenta está lejos, pero vigila si se acerca (los segundos bajan).";
+return [
+  ["Distancia del rayo", d / 1000, "num"],
+  ["En metros", Math.round(d), "int"],
+  ["Velocidad del sonido a esa temperatura", c.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " m/s", "texto"],
+  ["Regla rápida (segundos ÷ 3)", (s / 3).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " km", "texto"],
+  ["Qué hacer", aviso, "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
