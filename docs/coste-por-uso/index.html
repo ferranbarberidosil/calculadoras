@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coste por uso: cuánto te cuesta cada vez que usas lo que compras | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto te cuesta cada uso de algo que compras (ropa, una bici, una cafetera, el gimnasio) y cuántos usos necesitas para que compense.">
+<link rel="canonical" href="https://todocalcula.es/coste-por-uso/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coste por uso: cuánto te cuesta cada vez que usas lo que compras | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto te cuesta cada uso de algo que compras (ropa, una bici, una cafetera, el gimnasio) y cuántos usos necesitas para que compense.">
+<meta property="og:url" content="https://todocalcula.es/coste-por-uso/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del coste por uso de una compra", "url": "https://todocalcula.es/coste-por-uso/", "description": "Calcula cuánto te cuesta cada uso de algo que compras (ropa, una bici, una cafetera, el gimnasio) y cuántos usos necesitas para que compense.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé si me compensa el gimnasio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la cuota anual entre las veces que vas de verdad y compáralo con el precio de una entrada suelta o de una clase."}}, {"@type": "Question", "name": "¿Qué pongo si no lo voy a vender?", "acceptedAnswer": {"@type": "Answer", "text": "Un 0 en el valor de reventa. Así el coste por uso incluye todo lo que pagaste."}}, {"@type": "Question", "name": "¿Incluyo lo que gasto al usarlo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si es un gasto fijo anual (mantenimiento, seguro). Si se paga cada vez (cápsulas, gasolina), súmalo aparte al coste por uso."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del coste por uso de una compra", "item": "https://todocalcula.es/coste-por-uso/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora del coste por uso de una compra</span></nav>
+  <h1>Calculadora del coste por uso de una compra</h1>
+  <p class="intro">Escribe lo que cuesta, cuánto podrías sacar al venderlo, cuántas veces lo usarás y durante cuánto tiempo. Si quieres compararlo con otra opción (alquilar, pagar por sesión), pon su precio por uso.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="precio"><span class="et">Precio de compra</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="precio" name="precio" value="600"><span>€</span></div></label><label class="campo" for="reventa"><span class="et">Valor de reventa al final</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="reventa" name="reventa" value="150"><span>€</span></div><small>Pon 0 si no lo venderás.</small></label><label class="campo" for="mant"><span class="et">Mantenimiento al año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mant" name="mant" value="50"><span>€</span></div><small>Revisiones, recambios, cápsulas, tintorería…</small></label><label class="campo" for="usos"><span class="et">Veces que lo usarás</span><input type="number" inputmode="decimal" step="any" min="0" id="usos" name="usos" value="3"></label><label class="campo" for="frec"><span class="et">Cada</span><select id="frec" name="frec"><option value="52" selected>Semana</option><option value="12">Mes</option><option value="1">Año</option><option value="365">Día</option></select></label><label class="campo" for="anios"><span class="et">Años que lo usarás</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="anios" name="anios" value="4"><span>años</span></div></label><label class="campo" for="alt"><span class="et">Precio por uso de la alternativa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="alt" name="alt" value="2"><span>€</span></div><small>Lo que pagarías cada vez sin comprarlo (alquiler, entrada, bici compartida). Pon 0 si no quieres comparar.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el coste por uso</h2>
+<p>El coste por uso reparte todo lo que te cuesta una compra entre las veces que la usas. Sirve para comparar algo caro que usarás mucho con algo barato que apenas usarás, o para decidir entre comprar y alquilar:</p>
+<code class="formula">coste por uso = (precio − valor de reventa + mantenimiento anual × años) ÷ número de usos</code>
+<p>Ejemplo: una bici de 600 € que venderás por 150 € dentro de 4 años, con 50 € al año de mantenimiento y 3 usos por semana: (600 − 150 + 200) ÷ (3 × 52 × 4) = 650 ÷ 624 = <strong>1,04 € por uso</strong>. Si la alternativa es pagar 2 € por viaje en bici compartida, compensa a partir de 325 usos.</p>
+<p>Cuanto más lo uses, más bajo sale el coste por uso. Por eso un abrigo bueno de 200 € que te pones 100 días al año durante 5 años (0,40 € por puesta) puede salir más barato que uno de 40 € que solo aguanta un invierno.</p>
+<p>Sé realista con los usos: es el dato que más cambia el resultado y el que solemos sobrestimar al comprar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo sé si me compensa el gimnasio?</summary><p>Divide la cuota anual entre las veces que vas de verdad y compáralo con el precio de una entrada suelta o de una clase.</p></details><details><summary>¿Qué pongo si no lo voy a vender?</summary><p>Un 0 en el valor de reventa. Así el coste por uso incluye todo lo que pagaste.</p></details><details><summary>¿Incluyo lo que gasto al usarlo?</summary><p>Sí, si es un gasto fijo anual (mantenimiento, seguro). Si se paga cada vez (cápsulas, gasolina), súmalo aparte al coste por uso.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coste-coche-al-ano/"><strong>Calculadora del coste de tener un coche al año</strong><span>Suma lo que te cuesta de verdad tu coche: combustible, seguro, impuesto, ITV, mantenimiento, aparcamiento y pérdida de valor.</span></a><a class="tarjeta" href="../precio-por-kilo/"><strong>Calculadora de precio por kilo</strong><span>Compara dos productos por su precio por kilo o por litro y descubre cuál sale más barato y cuánto ahorras.</span></a><a class="tarjeta" href="../cuanto-cuesta-fumar/"><strong>Calculadora de cuánto gastas en tabaco</strong><span>Calcula cuánto dinero gastas fumando al mes, al año y en 10 años, y cuánto ahorrarías si lo dejas.</span></a><a class="tarjeta" href="../tasa-de-ahorro/"><strong>Calculadora de tasa de ahorro</strong><span>Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "precio", "tipo": "numero"}, {"id": "reventa", "tipo": "numero"}, {"id": "mant", "tipo": "numero"}, {"id": "usos", "tipo": "numero"}, {"id": "frec", "tipo": "opciones"}, {"id": "anios", "tipo": "numero"}, {"id": "alt", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.precio > 0)) return "Escribe el precio de compra.";
+if (!(v.usos > 0 && v.anios > 0)) return "Escribe cuántas veces lo usarás y durante cuántos años.";
+if (v.reventa > v.precio) return "El valor de reventa no debería ser mayor que el precio de compra.";
+var total = v.precio - v.reventa + v.mant * v.anios;
+var n = v.usos * Number(v.frec) * v.anios;
+var cpu = total / n;
+var r = [["Coste por uso", cpu, "eur"], ["Coste total real", total, "eur"], ["Usos en total", n, "int"], ["Coste al año", total / v.anios, "eur"]];
+if (v.alt > 0) {
+  var ahorro = v.alt * n - total;
+  r.push([ahorro >= 0 ? "Ahorro frente a la alternativa" : "Te costaría de más frente a la alternativa", Math.abs(ahorro), "eur"]);
+  r.push(["Usos necesarios para que compense", Math.ceil(total / v.alt), "int"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la media geométrica y la media armónica de una lista de números | TodoCalcula</title>
+<meta name="description" content="Calcula la media geométrica, la armónica y la aritmética de una lista de números, o la tasa media de crecimiento a partir de porcentajes.">
+<link rel="canonical" href="https://todocalcula.es/media-geometrica/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la media geométrica y la media armónica de una lista de números | TodoCalcula">
+<meta property="og:description" content="Calcula la media geométrica, la armónica y la aritmética de una lista de números, o la tasa media de crecimiento a partir de porcentajes.">
+<meta property="og:url" content="https://todocalcula.es/media-geometrica/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de media geométrica y media armónica", "url": "https://todocalcula.es/media-geometrica/", "description": "Calcula la media geométrica, la armónica y la aritmética de una lista de números, o la tasa media de crecimiento a partir de porcentajes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuándo se usa la media geométrica?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando los datos se multiplican entre sí: crecimiento de ventas, rentabilidades anuales, inflación o cualquier tasa que se acumula."}}, {"@type": "Question", "name": "¿Cómo calculo la rentabilidad media de varios años?", "acceptedAnswer": {"@type": "Answer", "text": "Elige la opción de variaciones en % y escribe la rentabilidad de cada año. El resultado es la tasa media anual equivalente."}}, {"@type": "Question", "name": "¿Se puede calcular con números negativos o cero?", "acceptedAnswer": {"@type": "Answer", "text": "No con valores sueltos: la media geométrica y la armónica necesitan números positivos. Los porcentajes negativos sí valen si eliges la opción de variaciones."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de media geométrica y media armónica", "item": "https://todocalcula.es/media-geometrica/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de media geométrica y media armónica</span></nav>
+  <h1>Calculadora de media geométrica y media armónica</h1>
+  <p class="intro">Escribe los números separados por espacios, punto y coma o saltos de línea. Si son variaciones en porcentaje (rentabilidades anuales, subidas de precio), elige la segunda opción.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="datos"><span class="et">Lista de números</span><input type="text" autocomplete="off" id="datos" name="datos" value="2 8 4" placeholder="Por ejemplo: 2 8 4 o 10; -5; 20"></label><label class="campo" for="tipo"><span class="et">Los números son</span><select id="tipo" name="tipo"><option value="num" selected>Valores positivos</option><option value="pct">Variaciones en % (por ejemplo, +10 %, −5 %)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Media geométrica, armónica y aritmética</h2>
+<p>Las tres son formas de resumir una lista de números en un valor central, pero cada una sirve para un tipo de datos:</p>
+<code class="formula">Geométrica = ⁿ√(x₁ × x₂ × … × xₙ) · Armónica = n ÷ (1/x₁ + 1/x₂ + … + 1/xₙ) · Aritmética = (x₁ + … + xₙ) ÷ n</code>
+<ul>
+<li><strong>Geométrica</strong>: para cantidades que se multiplican, como rentabilidades, tasas de crecimiento o índices. Ejemplo: la de 2, 8 y 4 es ∛64 = <strong>4</strong>.</li>
+<li><strong>Armónica</strong>: para promedios de velocidades o de precios con el mismo gasto. Si vas a 60 km/h y vuelves a 40 km/h la misma distancia, la velocidad media es la armónica: 48 km/h, no 50.</li>
+<li><strong>Aritmética</strong>: la media de toda la vida, para cantidades que se suman.</li>
+</ul>
+<p>Con números positivos siempre se cumple armónica ≤ geométrica ≤ aritmética.</p>
+<p>Para <strong>porcentajes de variación</strong>, la tasa media correcta es la geométrica de los factores (1 + r): si una inversión sube un 50 % y luego baja un 50 %, la media aritmética dice 0 %, pero en realidad has perdido un 25 %, y la tasa media es −13,4 % al año.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuándo se usa la media geométrica?</summary><p>Cuando los datos se multiplican entre sí: crecimiento de ventas, rentabilidades anuales, inflación o cualquier tasa que se acumula.</p></details><details><summary>¿Cómo calculo la rentabilidad media de varios años?</summary><p>Elige la opción de variaciones en % y escribe la rentabilidad de cada año. El resultado es la tasa media anual equivalente.</p></details><details><summary>¿Se puede calcular con números negativos o cero?</summary><p>No con valores sueltos: la media geométrica y la armónica necesitan números positivos. Los porcentajes negativos sí valen si eliges la opción de variaciones.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-mediana-moda/"><strong>Calculadora de media, mediana y moda</strong><span>Calcula la media, la mediana, la moda, el rango y la desviación típica de una lista de números. Pega los datos y listo.</span></a><a class="tarjeta" href="../media-ponderada/"><strong>Calculadora de media ponderada</strong><span>Calcula la media ponderada de notas, precios o cualquier valor con sus pesos en porcentaje, créditos o unidades, paso a paso.</span></a><a class="tarjeta" href="../crecimiento-anual-cagr/"><strong>Calculadora de CAGR (tasa de crecimiento anual compuesta)</strong><span>Calcula la tasa de crecimiento anual compuesta (CAGR o TACC) entre un valor inicial y uno final en varios años: inversiones, ventas o usuarios.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "datos", "tipo": "texto"}, {"id": "tipo", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var trozos = String(v.datos || "").replace(/%/g, " ").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", ".").replace(/^\+/, ""));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+var N = xs.length;
+if (N === 0) return "Escribe al menos un número.";
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+if (v.tipo === "pct") {
+  if (xs.some(function (x) { return x <= -100; })) return "Una variación no puede ser del −100 % o menos.";
+  var prod = xs.reduce(function (a, x) { return a * (1 + x / 100); }, 1);
+  var g = (Math.pow(prod, 1 / N) - 1) * 100;
+  var ar = xs.reduce(function (a, b) { return a + b; }, 0) / N;
+  return [["Tasa media (media geométrica)", f(g) + " %", "texto"], ["Variación total acumulada", f((prod - 1) * 100) + " %", "texto"],
+    ["Media aritmética (engañosa para porcentajes)", f(ar) + " %", "texto"], ["Número de periodos", N, "int"]];
+}
+if (xs.some(function (x) { return x <= 0; })) return "La media geométrica y la armónica solo se calculan con números positivos. Si son porcentajes de variación, elige la segunda opción.";
+var lg = xs.reduce(function (a, x) { return a + Math.log(x); }, 0) / N;
+var h = N / xs.reduce(function (a, x) { return a + 1 / x; }, 0);
+var m = xs.reduce(function (a, b) { return a + b; }, 0) / N;
+return [["Media geométrica", f(Math.exp(lg)), "texto"], ["Media armónica", f(h), "texto"], ["Media aritmética", f(m), "texto"], ["Cantidad de números", N, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1650,4 +1650,65 @@ return [["Área", f(area), "texto"], ["Lados a, b y c", f(a) + " · " + f(b) + "
         ],
         "relacionadas": ["pitagoras", "seno-coseno-tangente", "area-figuras", "perimetro-figuras"],
     },
+{
+        "slug": "media-geometrica",
+        "titulo": "Calculadora de media geométrica y media armónica",
+        "titulo_seo": "Calcular la media geométrica y la media armónica de una lista de números",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media geométrica, la armónica y la aritmética de una lista de números, o la tasa media de crecimiento a partir de porcentajes.",
+        "palabras": ["media geometrica", "media armonica", "tasa media de crecimiento", "promedio de porcentajes", "media de rentabilidades", "estadistica"],
+        "intro": "Escribe los números separados por espacios, punto y coma o saltos de línea. Si son variaciones en porcentaje (rentabilidades anuales, subidas de precio), elige la segunda opción.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Lista de números", "tipo": "texto", "valor": "2 8 4", "ejemplo": "Por ejemplo: 2 8 4 o 10; -5; 20"},
+            {"id": "tipo", "etiqueta": "Los números son", "tipo": "opciones", "valor": "num", "opciones": [("num", "Valores positivos"), ("pct", "Variaciones en % (por ejemplo, +10 %, −5 %)")]},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").replace(/%/g, " ").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", ".").replace(/^\+/, ""));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+var N = xs.length;
+if (N === 0) return "Escribe al menos un número.";
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+if (v.tipo === "pct") {
+  if (xs.some(function (x) { return x <= -100; })) return "Una variación no puede ser del −100 % o menos.";
+  var prod = xs.reduce(function (a, x) { return a * (1 + x / 100); }, 1);
+  var g = (Math.pow(prod, 1 / N) - 1) * 100;
+  var ar = xs.reduce(function (a, b) { return a + b; }, 0) / N;
+  return [["Tasa media (media geométrica)", f(g) + " %", "texto"], ["Variación total acumulada", f((prod - 1) * 100) + " %", "texto"],
+    ["Media aritmética (engañosa para porcentajes)", f(ar) + " %", "texto"], ["Número de periodos", N, "int"]];
+}
+if (xs.some(function (x) { return x <= 0; })) return "La media geométrica y la armónica solo se calculan con números positivos. Si son porcentajes de variación, elige la segunda opción.";
+var lg = xs.reduce(function (a, x) { return a + Math.log(x); }, 0) / N;
+var h = N / xs.reduce(function (a, x) { return a + 1 / x; }, 0);
+var m = xs.reduce(function (a, b) { return a + b; }, 0) / N;
+return [["Media geométrica", f(Math.exp(lg)), "texto"], ["Media armónica", f(h), "texto"], ["Media aritmética", f(m), "texto"], ["Cantidad de números", N, "int"]];
+""",
+        "explicacion": """
+<h2>Media geométrica, armónica y aritmética</h2>
+<p>Las tres son formas de resumir una lista de números en un valor central, pero cada una sirve para un tipo de datos:</p>
+<code class="formula">Geométrica = ⁿ√(x₁ × x₂ × … × xₙ) · Armónica = n ÷ (1/x₁ + 1/x₂ + … + 1/xₙ) · Aritmética = (x₁ + … + xₙ) ÷ n</code>
+<ul>
+<li><strong>Geométrica</strong>: para cantidades que se multiplican, como rentabilidades, tasas de crecimiento o índices. Ejemplo: la de 2, 8 y 4 es ∛64 = <strong>4</strong>.</li>
+<li><strong>Armónica</strong>: para promedios de velocidades o de precios con el mismo gasto. Si vas a 60 km/h y vuelves a 40 km/h la misma distancia, la velocidad media es la armónica: 48 km/h, no 50.</li>
+<li><strong>Aritmética</strong>: la media de toda la vida, para cantidades que se suman.</li>
+</ul>
+<p>Con números positivos siempre se cumple armónica ≤ geométrica ≤ aritmética.</p>
+<p>Para <strong>porcentajes de variación</strong>, la tasa media correcta es la geométrica de los factores (1 + r): si una inversión sube un 50 % y luego baja un 50 %, la media aritmética dice 0 %, pero en realidad has perdido un 25 %, y la tasa media es −13,4 % al año.</p>
+""",
+        "faq": [
+            ("¿Cuándo se usa la media geométrica?", "Cuando los datos se multiplican entre sí: crecimiento de ventas, rentabilidades anuales, inflación o cualquier tasa que se acumula."),
+            ("¿Cómo calculo la rentabilidad media de varios años?", "Elige la opción de variaciones en % y escribe la rentabilidad de cada año. El resultado es la tasa media anual equivalente."),
+            ("¿Se puede calcular con números negativos o cero?", "No con valores sueltos: la media geométrica y la armónica necesitan números positivos. Los porcentajes negativos sí valen si eliges la opción de variaciones."),
+        ],
+        "relacionadas": ["media-mediana-moda", "media-ponderada", "crecimiento-anual-cagr", "desviacion-tipica"],
+    },
 ]

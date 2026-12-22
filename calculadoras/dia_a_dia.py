@@ -2404,4 +2404,51 @@ return r;
         ],
         "relacionadas": ["minutos-a-horas", "calculadora-horas", "cuenta-atras", "tiempo-descarga"],
     },
+{
+        "slug": "coste-por-uso",
+        "titulo": "Calculadora del coste por uso de una compra",
+        "titulo_seo": "Coste por uso: cuánto te cuesta cada vez que usas lo que compras",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto te cuesta cada uso de algo que compras (ropa, una bici, una cafetera, el gimnasio) y cuántos usos necesitas para que compense.",
+        "palabras": ["coste por uso", "precio por uso", "merece la pena comprar", "cost per wear", "compensa comprar", "amortizar compra", "coste por puesta"],
+        "intro": "Escribe lo que cuesta, cuánto podrías sacar al venderlo, cuántas veces lo usarás y durante cuánto tiempo. Si quieres compararlo con otra opción (alquilar, pagar por sesión), pon su precio por uso.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de compra", "valor": 600, "min": 0, "unidad": "€"},
+            {"id": "reventa", "etiqueta": "Valor de reventa al final", "valor": 150, "min": 0, "unidad": "€", "ayuda": "Pon 0 si no lo venderás."},
+            {"id": "mant", "etiqueta": "Mantenimiento al año", "valor": 50, "min": 0, "unidad": "€", "ayuda": "Revisiones, recambios, cápsulas, tintorería…"},
+            {"id": "usos", "etiqueta": "Veces que lo usarás", "valor": 3, "min": 0},
+            {"id": "frec", "etiqueta": "Cada", "tipo": "opciones", "valor": "52", "opciones": [("52", "Semana"), ("12", "Mes"), ("1", "Año"), ("365", "Día")]},
+            {"id": "anios", "etiqueta": "Años que lo usarás", "valor": 4, "min": 0, "paso": "any", "unidad": "años"},
+            {"id": "alt", "etiqueta": "Precio por uso de la alternativa", "valor": 2, "min": 0, "unidad": "€", "ayuda": "Lo que pagarías cada vez sin comprarlo (alquiler, entrada, bici compartida). Pon 0 si no quieres comparar."},
+        ],
+        "calculo": r"""
+if (!(v.precio > 0)) return "Escribe el precio de compra.";
+if (!(v.usos > 0 && v.anios > 0)) return "Escribe cuántas veces lo usarás y durante cuántos años.";
+if (v.reventa > v.precio) return "El valor de reventa no debería ser mayor que el precio de compra.";
+var total = v.precio - v.reventa + v.mant * v.anios;
+var n = v.usos * Number(v.frec) * v.anios;
+var cpu = total / n;
+var r = [["Coste por uso", cpu, "eur"], ["Coste total real", total, "eur"], ["Usos en total", n, "int"], ["Coste al año", total / v.anios, "eur"]];
+if (v.alt > 0) {
+  var ahorro = v.alt * n - total;
+  r.push([ahorro >= 0 ? "Ahorro frente a la alternativa" : "Te costaría de más frente a la alternativa", Math.abs(ahorro), "eur"]);
+  r.push(["Usos necesarios para que compense", Math.ceil(total / v.alt), "int"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Qué es el coste por uso</h2>
+<p>El coste por uso reparte todo lo que te cuesta una compra entre las veces que la usas. Sirve para comparar algo caro que usarás mucho con algo barato que apenas usarás, o para decidir entre comprar y alquilar:</p>
+<code class="formula">coste por uso = (precio − valor de reventa + mantenimiento anual × años) ÷ número de usos</code>
+<p>Ejemplo: una bici de 600 € que venderás por 150 € dentro de 4 años, con 50 € al año de mantenimiento y 3 usos por semana: (600 − 150 + 200) ÷ (3 × 52 × 4) = 650 ÷ 624 = <strong>1,04 € por uso</strong>. Si la alternativa es pagar 2 € por viaje en bici compartida, compensa a partir de 325 usos.</p>
+<p>Cuanto más lo uses, más bajo sale el coste por uso. Por eso un abrigo bueno de 200 € que te pones 100 días al año durante 5 años (0,40 € por puesta) puede salir más barato que uno de 40 € que solo aguanta un invierno.</p>
+<p>Sé realista con los usos: es el dato que más cambia el resultado y el que solemos sobrestimar al comprar.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si me compensa el gimnasio?", "Divide la cuota anual entre las veces que vas de verdad y compáralo con el precio de una entrada suelta o de una clase."),
+            ("¿Qué pongo si no lo voy a vender?", "Un 0 en el valor de reventa. Así el coste por uso incluye todo lo que pagaste."),
+            ("¿Incluyo lo que gasto al usarlo?", "Sí, si es un gasto fijo anual (mantenimiento, seguro). Si se paga cada vez (cápsulas, gasolina), súmalo aparte al coste por uso."),
+        ],
+        "relacionadas": ["coste-coche-al-ano", "precio-por-kilo", "cuanto-cuesta-fumar", "tasa-de-ahorro"],
+    },
 ]

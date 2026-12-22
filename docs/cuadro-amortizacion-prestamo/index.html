@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadro de amortización de un préstamo o hipoteca mes a mes y por años | TodoCalcula</title>
+<meta name="description" content="Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.">
+<link rel="canonical" href="https://todocalcula.es/cuadro-amortizacion-prestamo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuadro de amortización de un préstamo o hipoteca mes a mes y por años | TodoCalcula">
+<meta property="og:description" content="Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.">
+<meta property="og:url" content="https://todocalcula.es/cuadro-amortizacion-prestamo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cuadro de amortización de un préstamo (sistema francés)", "url": "https://todocalcula.es/cuadro-amortizacion-prestamo/", "description": "Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué al principio pago casi todo intereses?", "acceptedAnswer": {"@type": "Answer", "text": "Porque los intereses se calculan sobre la deuda pendiente, que al principio es la más alta. A medida que la deuda baja, crece la parte de capital."}}, {"@type": "Question", "name": "¿Este cuadro sirve para una hipoteca variable?", "acceptedAnswer": {"@type": "Answer", "text": "Sirve para el periodo con el tipo actual. En cada revisión, el banco recalcula la cuota con el nuevo tipo sobre el capital pendiente."}}, {"@type": "Question", "name": "¿Qué es el capital pendiente?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que todavía debes al banco después de pagar esa cuota. Es la cantidad que tendrías que devolver para cancelar el préstamo, más las posibles comisiones."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Cuadro de amortización de un préstamo (sistema francés)", "item": "https://todocalcula.es/cuadro-amortizacion-prestamo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Cuadro de amortización de un préstamo (sistema francés)</span></nav>
+  <h1>Cuadro de amortización de un préstamo (sistema francés)</h1>
+  <p class="intro">Escribe cuánto pides, el tipo de interés nominal (TIN) y el plazo. Puedes ver el resumen año por año o el detalle de cada mes de un año concreto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c"><span class="et">Importe del préstamo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="20000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Interés nominal anual (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="tin" name="tin" value="6"><span>%</span></div></label><label class="campo" for="n"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" id="n" name="n" value="5"><span>años</span></div></label><label class="campo" for="ver"><span class="et">Mostrar</span><select id="ver" name="ver"><option value="anio" selected>Resumen por años</option><option value="mes">Mes a mes de un año</option></select></label><label class="campo" for="y" data-segun="{&quot;ver&quot;: {&quot;anio&quot;: null, &quot;mes&quot;: &quot;Año que quieres ver&quot;}}"><span class="et">Año que quieres ver</span><input type="number" inputmode="decimal" step="any" min="1" id="y" name="y" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funciona el cuadro de amortización</h2>
+<p>En el <strong>sistema francés</strong>, el que usan casi todos los préstamos personales e hipotecas en España, pagas siempre la misma cuota. Cada mes, una parte son intereses sobre lo que aún debes y el resto devuelve capital:</p>
+<code class="formula">cuota = C × i ÷ (1 − (1 + i)^−n) · intereses del mes = pendiente × i · capital del mes = cuota − intereses</code>
+<p>donde C es el importe prestado, i el tipo mensual (TIN ÷ 12) y n el número de cuotas.</p>
+<p>Ejemplo: 20.000 € al 6 % a 5 años dan una cuota de <strong>386,66 €</strong>. El primer mes pagas 100 € de intereses (20.000 × 0,005) y 286,66 € de capital; el último, apenas 1,92 € de intereses. En total pagas unos 3.199 € de intereses.</p>
+<p>Por eso, al principio del préstamo la cuota es sobre todo intereses y la deuda baja despacio, y al final ocurre lo contrario. Si amortizas por adelantado en los primeros años, el ahorro en intereses es mayor. Los importes pueden diferir unos céntimos de los del banco por el redondeo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué al principio pago casi todo intereses?</summary><p>Porque los intereses se calculan sobre la deuda pendiente, que al principio es la más alta. A medida que la deuda baja, crece la parte de capital.</p></details><details><summary>¿Este cuadro sirve para una hipoteca variable?</summary><p>Sirve para el periodo con el tipo actual. En cada revisión, el banco recalcula la cuota con el nuevo tipo sobre el capital pendiente.</p></details><details><summary>¿Qué es el capital pendiente?</summary><p>Lo que todavía debes al banco después de pagar esa cuota. Es la cantidad que tendrías que devolver para cancelar el préstamo, más las posibles comisiones.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../amortizacion-anticipada/"><strong>Calculadora de amortización anticipada</strong><span>Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.</span></a><a class="tarjeta" href="../interes-anual-a-mensual/"><strong>Conversor de interés anual a mensual (TIN, TAE y tipo mensual)</strong><span>Convierte un tipo de interés anual (TIN o TAE) en mensual, trimestral, semestral o diario, y al revés, con el interés nominal y el efectivo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "ver", "tipo": "opciones"}, {"id": "y", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.c > 0)) return "Escribe el importe del préstamo.";
+if (!(v.tin >= 0)) return "Escribe el tipo de interés (0 o más).";
+if (!(v.n > 0 && v.n <= 50)) return "El plazo tiene que estar entre 1 y 50 años.";
+var N = Math.round(v.n * 12), i = v.tin / 100 / 12;
+var cuota = i === 0 ? v.c / N : v.c * i / (1 - Math.pow(1 + i, -N));
+var e = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+var pend = v.c, filas = [], totInt = 0;
+for (var k = 1; k <= N; k++) {
+  var im = pend * i, cap = cuota - im;
+  if (k === N) cap = pend;
+  pend = Math.max(0, pend - cap); totInt += im;
+  filas.push({ k: k, im: im, cap: cap, pend: pend });
+}
+var r = [["Cuota mensual", e(cuota), "texto"], ["Total de intereses", e(totInt), "texto"], ["Total a pagar", e(v.c + totInt), "texto"]];
+if (v.ver === "mes") {
+  var Y = Math.round(v.y), anios = Math.ceil(N / 12);
+  if (!(Y >= 1 && Y <= anios)) return "El año que quieres ver tiene que estar entre 1 y " + anios + ".";
+  filas.slice((Y - 1) * 12, Y * 12).forEach(function (f) {
+    r.push(["Mes " + f.k, "Intereses " + e(f.im) + " · Capital " + e(f.cap) + " · Pendiente " + e(f.pend), "texto"]);
+  });
+} else {
+  for (var a = 0; a * 12 < N; a++) {
+    var tr = filas.slice(a * 12, a * 12 + 12);
+    var si = tr.reduce(function (s, f) { return s + f.im; }, 0), sc = tr.reduce(function (s, f) { return s + f.cap; }, 0);
+    r.push(["Año " + (a + 1), "Intereses " + e(si) + " · Capital " + e(sc) + " · Pendiente " + e(tr[tr.length - 1].pend), "texto"]);
+  }
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

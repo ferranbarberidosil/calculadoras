@@ -590,4 +590,109 @@ return r;
         ],
         "relacionadas": ["regla-50-30-20", "ahorro-objetivo", "interes-compuesto", "independencia-financiera"],
     },
+{
+        "slug": "valor-actual-neto-van",
+        "titulo": "Calculadora del VAN y la TIR de una inversión",
+        "titulo_seo": "Calcular el VAN y la TIR de una inversión con sus flujos de caja",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor actual neto (VAN), la tasa interna de rentabilidad (TIR) y el plazo de recuperación de una inversión a partir de sus flujos de caja.",
+        "palabras": ["van", "tir", "valor actual neto", "tasa interna de retorno", "tasa interna de rentabilidad", "flujos de caja", "payback", "evaluar inversion"],
+        "intro": "Escribe lo que inviertes al principio, la tasa de descuento (la rentabilidad que exiges o el coste de financiarte) y el dinero neto que genera la inversión cada año, separado por espacios o punto y coma.",
+        "campos": [
+            {"id": "i0", "etiqueta": "Inversión inicial", "valor": 10000, "min": 0, "unidad": "€"},
+            {"id": "k", "etiqueta": "Tasa de descuento", "valor": 5, "unidad": "%", "paso": "any"},
+            {"id": "flujos", "etiqueta": "Flujos de caja de cada año (€)", "tipo": "texto", "valor": "3000; 4000; 5000", "ejemplo": "Por ejemplo: 3000; 4000; 5000 (año 1; año 2; año 3)"},
+        ],
+        "calculo": r"""
+var trozos = String(v.flujos || "").replace(/€/g, " ").trim().split(/[\s;]+/), F = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i];
+  if (t === "") continue;
+  if (/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "");
+  var n = Number(t.replace(",", "."));
+  if (!isFinite(n)) return "No entiendo «" + trozos[i] + "». Escribe los flujos de cada año separados por punto y coma.";
+  F.push(n);
+}
+if (F.length === 0) return "Escribe el flujo de caja de al menos un año.";
+if (!(v.i0 >= 0)) return "Escribe la inversión inicial.";
+var k = v.k / 100;
+if (!(k > -1)) return "La tasa de descuento tiene que ser mayor que −100 %.";
+var van = function (r) { return F.reduce(function (a, x, t) { return a + x / Math.pow(1 + r, t + 1); }, -v.i0); };
+var V = van(k);
+var e = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+var tir = null, lo = -0.9999, hi = 100;
+if (van(lo) * van(hi) < 0) {
+  for (var it = 0; it < 300; it++) { var mid = (lo + hi) / 2; if (van(lo) * van(mid) <= 0) hi = mid; else lo = mid; }
+  tir = (lo + hi) / 2;
+}
+var acum = -v.i0, rec = null;
+for (var j = 0; j < F.length; j++) {
+  if (acum < 0 && acum + F[j] >= 0 && F[j] > 0) { rec = j + (-acum) / F[j]; break; }
+  acum += F[j];
+}
+if (v.i0 === 0) rec = 0;
+return [["VAN (valor actual neto)", e(V), "texto"],
+  ["Decisión", V > 0 ? "Conviene: gana más que la tasa exigida" : V < 0 ? "No conviene a esa tasa de descuento" : "Indiferente: rinde justo la tasa exigida", "texto"],
+  ["TIR (tasa interna de rentabilidad)", tir === null ? "No se puede calcular con estos flujos" : (tir * 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " %", "texto"],
+  ["Plazo de recuperación (sin descontar)", rec === null ? "No se recupera en el plazo indicado" : rec.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " años", "texto"],
+  ["Suma de flujos sin descontar", e(F.reduce(function (a, b) { return a + b; }, 0) - v.i0), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué son el VAN y la TIR</h2>
+<p>El <strong>valor actual neto (VAN)</strong> trae a hoy todo el dinero que generará una inversión, descontándolo con la rentabilidad que le exiges, y le resta lo que inviertes al principio:</p>
+<code class="formula">VAN = −I₀ + F₁ ÷ (1 + k) + F₂ ÷ (1 + k)² + … + Fₙ ÷ (1 + k)ⁿ</code>
+<p>donde I₀ es la inversión inicial, F₁…Fₙ los flujos netos de cada año y k la tasa de descuento. Si el VAN es positivo, la inversión rinde más que esa tasa; si es negativo, menos.</p>
+<p>La <strong>tasa interna de rentabilidad (TIR)</strong> es la tasa de descuento que hace el VAN igual a cero: la rentabilidad anual de la propia inversión. Se calcula por tanteo, como hace la calculadora.</p>
+<p>Ejemplo: invertir 10.000 € para recibir 3.000, 4.000 y 5.000 € en tres años, con una tasa del 5 %, da un VAN de 2.857,14 + 3.628,12 + 4.319,19 − 10.000 = <strong>804,45 €</strong>, y una TIR del 8,9 %.</p>
+<p>El <strong>plazo de recuperación</strong> (payback) es el tiempo que tardas en recuperar la inversión sumando los flujos sin descontar. Si un año hay pérdidas, escribe el flujo en negativo. Con flujos que cambian de signo varias veces, la TIR puede no ser única.</p>
+""",
+        "faq": [
+            ("¿Qué tasa de descuento pongo?", "La rentabilidad que podrías obtener con una alternativa de riesgo parecido, o lo que te cuesta financiarte. Para proyectos con riesgo se usan tasas más altas."),
+            ("¿Qué es mejor, el VAN o la TIR?", "Para decidir entre proyectos de distinto tamaño manda el VAN, porque mide euros ganados. La TIR es útil para comparar con la rentabilidad que exiges."),
+            ("¿Cómo pongo un año con pérdidas?", "Con el signo menos delante: por ejemplo, 3000; -500; 5000."),
+        ],
+        "relacionadas": ["rentabilidad-inversion", "interes-compuesto", "crecimiento-anual-cagr", "inflacion"],
+    },
+    {
+        "slug": "interes-anual-a-mensual",
+        "titulo": "Conversor de interés anual a mensual (TIN, TAE y tipo mensual)",
+        "titulo_seo": "Pasar un tipo de interés anual a mensual (nominal y efectivo) y al revés",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Convierte un tipo de interés anual (TIN o TAE) en mensual, trimestral, semestral o diario, y al revés, con el interés nominal y el efectivo.",
+        "palabras": ["interes anual a mensual", "tipo mensual", "tin a tae", "tae a tin", "interes efectivo", "interes nominal", "tasa mensual", "interes trimestral"],
+        "intro": "Escribe el tipo de interés, di si es nominal anual (TIN), efectivo anual (TAE) o el de cada periodo, y elige cada cuánto se pagan o se cobran los intereses.",
+        "campos": [
+            {"id": "x", "etiqueta": "Tipo de interés", "valor": 6, "unidad": "%", "paso": "any"},
+            {"id": "es", "etiqueta": "Ese tipo es", "tipo": "opciones", "valor": "tin", "opciones": [("tin", "Nominal anual (TIN)"), ("tae", "Efectivo anual (TAE)"), ("per", "El de cada periodo (por ejemplo, mensual)")]},
+            {"id": "m", "etiqueta": "Los intereses se liquidan", "tipo": "opciones", "valor": "12", "opciones": [("12", "Cada mes"), ("4", "Cada trimestre"), ("2", "Cada semestre"), ("365", "Cada día")]},
+        ],
+        "calculo": r"""
+var m = Number(v.m), x = v.x / 100, ip;
+if (v.es === "tin") ip = x / m;
+else if (v.es === "tae") { if (!(x > -1)) return "La TAE tiene que ser mayor que −100 %."; ip = Math.pow(1 + x, 1 / m) - 1; }
+else ip = x;
+if (!(ip > -1)) return "El tipo de cada periodo tiene que ser mayor que −100 %.";
+var nom = { 12: "mensual", 4: "trimestral", 2: "semestral", 365: "diario" }[m];
+var p = function (y) { return (y * 100).toLocaleString("es-ES", { maximumFractionDigits: 4 }) + " %"; };
+return [["Tipo " + nom, p(ip), "texto"], ["TIN (nominal anual)", p(ip * m), "texto"], ["TAE (efectivo anual)", p(Math.pow(1 + ip, m) - 1), "texto"],
+  ["Tipo " + nom + " si dividieras sin más la TAE", p((Math.pow(1 + ip, m) - 1) / m), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo pasar un interés anual a mensual</h2>
+<p>Hay dos formas de expresar un tipo anual, y por eso la conversión depende de cuál tengas:</p>
+<ul>
+<li>El <strong>TIN</strong> (tipo de interés nominal) es el que pone el contrato. El tipo de cada periodo es simplemente el TIN dividido entre el número de periodos del año.</li>
+<li>La <strong>TAE</strong> (tasa anual equivalente) tiene en cuenta que los intereses de cada periodo también generan intereses. Para pasarla a mensual hay que usar una raíz, no una división.</li>
+</ul>
+<code class="formula">mensual = TIN ÷ 12 · TAE = (1 + mensual)¹² − 1 · mensual = (1 + TAE)^(1/12) − 1</code>
+<p>Ejemplo: un préstamo al 6 % TIN con cuotas mensuales tiene un tipo mensual del 0,5 % y una TAE de (1,005)¹² − 1 = <strong>6,1678 %</strong>. Si lo que conoces es una TAE del 6 %, el tipo mensual es 0,4868 %, un poco menos que 6 ÷ 12.</p>
+<p>Esta TAE solo incluye el efecto de capitalizar los intereses. La TAE de un préstamo real también suma comisiones y algunos gastos, por eso suele ser algo mayor.</p>
+""",
+        "faq": [
+            ("¿El interés mensual es el anual entre 12?", "Solo si el anual es nominal (TIN). Si es una TAE o una rentabilidad efectiva, hay que hacer la raíz duodécima: (1 + TAE)^(1/12) − 1."),
+            ("¿Qué TAE tiene un 1 % mensual?", "(1,01)¹² − 1 = 12,68 %, no un 12 %."),
+            ("¿Qué tipo uso para calcular una cuota?", "El TIN dividido entre 12, que es el que aplican los bancos para calcular las cuotas mensuales."),
+        ],
+        "relacionadas": ["tae", "interes-compuesto", "cuadro-amortizacion-prestamo", "interes-plazo-fijo"],
+    },
 ]

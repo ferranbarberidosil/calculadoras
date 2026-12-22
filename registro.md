@@ -38,3 +38,4 @@
 | 2026-12-22 | 5 (publicadas directamente: ahorro con bombillas LED, tiempo de lectura, tallas de ropa, peso volumétrico y nota sobre 10) | 213 |
 | 2026-12-22 | 5 (publicadas directamente: vatios a amperios, ley de Ohm, píxeles a centímetros, relación de aspecto y metros por segundo a km/h) | 218 |
 | 2026-12-22 | 5 (publicadas directamente: desviación típica, tamaño de muestra, ecuaciones de primer grado, sistemas de ecuaciones 2x2 y resolver triángulos) | 223 |
+| 2026-12-22 | 5 (publicadas directamente: media geométrica y armónica, VAN y TIR, interés anual a mensual, cuadro de amortización de un préstamo y coste por uso) y cola rellenada | 228 |

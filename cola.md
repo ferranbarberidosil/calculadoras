@@ -10,12 +10,22 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] media-geometrica — media geométrica y media armónica de una lista de números (matematicas)
-- [ ] valor-actual-neto-van — VAN y TIR de una inversión con sus flujos de caja (ahorro-e-inversion)
-- [ ] interes-anual-a-mensual — pasar un tipo de interés anual a mensual (nominal y efectivo) y al revés (ahorro-e-inversion)
-- [ ] cuadro-amortizacion-prestamo — cuadro de amortización de un préstamo mes a mes, sistema francés (prestamos-e-hipotecas)
-- [ ] coste-por-uso — coste por uso de una compra: cuánto me cuesta cada vez que lo uso (dia-a-dia)
 - [ ] renting-o-comprar-coche — comparar el renting de un coche con comprarlo al contado o financiado (dia-a-dia)
+- [ ] grados-a-radianes — pasar grados a radianes y al revés, con grados, minutos y segundos (conversores)
+- [ ] hora-12h-a-24h — convertir la hora de formato 12 horas (a. m. / p. m.) a 24 horas y al revés (conversores)
+- [ ] newton-a-kilogramos — newtons a kilogramos-fuerza y al revés, peso en otros planetas (conversores)
+- [ ] wh-a-mah — pasar vatios hora (Wh) a miliamperios hora (mAh) según el voltaje, para baterías y vuelos (conversores)
+- [ ] tabla-de-multiplicar — tabla de multiplicar de cualquier número, para practicar (matematicas)
+- [ ] numero-aleatorio-sorteo — número aleatorio entre dos valores para sorteos, sin repetir (matematicas)
+- [ ] fraccion-a-porcentaje — pasar una fracción a porcentaje y a decimal (matematicas)
+- [ ] capacidad-deposito-litros — litros de un depósito cilíndrico o rectangular según sus medidas y nivel (dia-a-dia)
+- [ ] precio-por-metro-cuadrado — precio por metro cuadrado de un piso y comparar viviendas (dia-a-dia)
+- [ ] proporcion-cafe-agua — gramos de café y agua según el método (filtro, prensa francesa, espresso) (dia-a-dia)
+- [ ] tiempo-coccion-huevos — tiempo para cocer huevos pasados por agua, mollet o duros según tamaño (dia-a-dia)
+- [ ] macronutrientes — repartir las calorías diarias en proteínas, hidratos y grasas en gramos (dia-a-dia)
+- [ ] perdida-poder-adquisitivo — cuánto poder adquisitivo pierde tu sueldo con la inflación (el usuario pone el IPC) (trabajo-y-sueldo)
+- [ ] prestamo-cuota-capital-constante — préstamo con amortización de capital constante (sistema alemán) frente al francés (prestamos-e-hipotecas)
+- [ ] cuanto-gano-por-minuto — cuánto gano por minuto, por segundo y por día según mi sueldo (trabajo-y-sueldo)
 
 ## Hechas
 
@@ -211,3 +221,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ecuacion-primer-grado — publicada el 2026-12-22
 - [x] sistema-ecuaciones-2x2 — publicada el 2026-12-22
 - [x] resolver-triangulo — publicada el 2026-12-22
+- [x] media-geometrica — publicada el 2026-12-22
+- [x] valor-actual-neto-van — publicada el 2026-12-22
+- [x] interes-anual-a-mensual — publicada el 2026-12-22
+- [x] cuadro-amortizacion-prestamo — publicada el 2026-12-22
+- [x] coste-por-uso — publicada el 2026-12-22

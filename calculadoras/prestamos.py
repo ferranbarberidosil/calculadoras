@@ -390,4 +390,64 @@ return r;
         ],
         "relacionadas": ["hipoteca", "cuanta-hipoteca-puedo-pagar", "amortizacion-anticipada", "hipoteca-fija-vs-variable"],
     },
+{
+        "slug": "cuadro-amortizacion-prestamo",
+        "titulo": "Cuadro de amortización de un préstamo (sistema francés)",
+        "titulo_seo": "Cuadro de amortización de un préstamo o hipoteca mes a mes y por años",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.",
+        "palabras": ["cuadro de amortizacion", "tabla de amortizacion", "sistema frances", "amortizacion prestamo", "intereses y capital", "capital pendiente", "cuota mensual"],
+        "intro": "Escribe cuánto pides, el tipo de interés nominal (TIN) y el plazo. Puedes ver el resumen año por año o el detalle de cada mes de un año concreto.",
+        "campos": [
+            {"id": "c", "etiqueta": "Importe del préstamo", "valor": 20000, "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Interés nominal anual (TIN)", "valor": 6, "min": 0, "unidad": "%", "paso": "any"},
+            {"id": "n", "etiqueta": "Plazo", "valor": 5, "min": 1, "unidad": "años"},
+            {"id": "ver", "etiqueta": "Mostrar", "tipo": "opciones", "valor": "anio", "opciones": [("anio", "Resumen por años"), ("mes", "Mes a mes de un año")]},
+            {"id": "y", "etiqueta": "Año que quieres ver", "valor": 1, "min": 1, "segun": {"ver": {"anio": None, "mes": "Año que quieres ver"}}},
+        ],
+        "calculo": r"""
+if (!(v.c > 0)) return "Escribe el importe del préstamo.";
+if (!(v.tin >= 0)) return "Escribe el tipo de interés (0 o más).";
+if (!(v.n > 0 && v.n <= 50)) return "El plazo tiene que estar entre 1 y 50 años.";
+var N = Math.round(v.n * 12), i = v.tin / 100 / 12;
+var cuota = i === 0 ? v.c / N : v.c * i / (1 - Math.pow(1 + i, -N));
+var e = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+var pend = v.c, filas = [], totInt = 0;
+for (var k = 1; k <= N; k++) {
+  var im = pend * i, cap = cuota - im;
+  if (k === N) cap = pend;
+  pend = Math.max(0, pend - cap); totInt += im;
+  filas.push({ k: k, im: im, cap: cap, pend: pend });
+}
+var r = [["Cuota mensual", e(cuota), "texto"], ["Total de intereses", e(totInt), "texto"], ["Total a pagar", e(v.c + totInt), "texto"]];
+if (v.ver === "mes") {
+  var Y = Math.round(v.y), anios = Math.ceil(N / 12);
+  if (!(Y >= 1 && Y <= anios)) return "El año que quieres ver tiene que estar entre 1 y " + anios + ".";
+  filas.slice((Y - 1) * 12, Y * 12).forEach(function (f) {
+    r.push(["Mes " + f.k, "Intereses " + e(f.im) + " · Capital " + e(f.cap) + " · Pendiente " + e(f.pend), "texto"]);
+  });
+} else {
+  for (var a = 0; a * 12 < N; a++) {
+    var tr = filas.slice(a * 12, a * 12 + 12);
+    var si = tr.reduce(function (s, f) { return s + f.im; }, 0), sc = tr.reduce(function (s, f) { return s + f.cap; }, 0);
+    r.push(["Año " + (a + 1), "Intereses " + e(si) + " · Capital " + e(sc) + " · Pendiente " + e(tr[tr.length - 1].pend), "texto"]);
+  }
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona el cuadro de amortización</h2>
+<p>En el <strong>sistema francés</strong>, el que usan casi todos los préstamos personales e hipotecas en España, pagas siempre la misma cuota. Cada mes, una parte son intereses sobre lo que aún debes y el resto devuelve capital:</p>
+<code class="formula">cuota = C × i ÷ (1 − (1 + i)^−n) · intereses del mes = pendiente × i · capital del mes = cuota − intereses</code>
+<p>donde C es el importe prestado, i el tipo mensual (TIN ÷ 12) y n el número de cuotas.</p>
+<p>Ejemplo: 20.000 € al 6 % a 5 años dan una cuota de <strong>386,66 €</strong>. El primer mes pagas 100 € de intereses (20.000 × 0,005) y 286,66 € de capital; el último, apenas 1,92 € de intereses. En total pagas unos 3.199 € de intereses.</p>
+<p>Por eso, al principio del préstamo la cuota es sobre todo intereses y la deuda baja despacio, y al final ocurre lo contrario. Si amortizas por adelantado en los primeros años, el ahorro en intereses es mayor. Los importes pueden diferir unos céntimos de los del banco por el redondeo.</p>
+""",
+        "faq": [
+            ("¿Por qué al principio pago casi todo intereses?", "Porque los intereses se calculan sobre la deuda pendiente, que al principio es la más alta. A medida que la deuda baja, crece la parte de capital."),
+            ("¿Este cuadro sirve para una hipoteca variable?", "Sirve para el periodo con el tipo actual. En cada revisión, el banco recalcula la cuota con el nuevo tipo sobre el capital pendiente."),
+            ("¿Qué es el capital pendiente?", "Lo que todavía debes al banco después de pagar esa cuota. Es la cantidad que tendrías que devolver para cancelar el préstamo, más las posibles comisiones."),
+        ],
+        "relacionadas": ["prestamo-personal", "hipoteca", "amortizacion-anticipada", "interes-anual-a-mensual"],
+    },
 ]
