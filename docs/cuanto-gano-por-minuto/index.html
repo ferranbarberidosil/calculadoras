@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto gano por minuto, por segundo, por hora y por día con mi sueldo? | TodoCalcula</title>
+<meta name="description" content="Pasa tu sueldo anual o mensual a lo que ganas por día, por hora, por minuto y por segundo de trabajo, según tu jornada y tus vacaciones.">
+<link rel="canonical" href="https://todocalcula.es/cuanto-gano-por-minuto/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuánto gano por minuto, por segundo, por hora y por día con mi sueldo? | TodoCalcula">
+<meta property="og:description" content="Pasa tu sueldo anual o mensual a lo que ganas por día, por hora, por minuto y por segundo de trabajo, según tu jornada y tus vacaciones.">
+<meta property="og:url" content="https://todocalcula.es/cuanto-gano-por-minuto/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de cuánto gano por minuto", "url": "https://todocalcula.es/cuanto-gano-por-minuto/", "description": "Pasa tu sueldo anual o mensual a lo que ganas por día, por hora, por minuto y por segundo de trabajo, según tu jornada y tus vacaciones.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto gano por minuto con el salario mínimo?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe el SMI vigente en 14 pagas y tu jornada: con 40 horas a la semana suele salir entre 15 y 20 céntimos brutos por minuto."}}, {"@type": "Question", "name": "¿Cuántas horas se trabajan al año?", "acceptedAnswer": {"@type": "Answer", "text": "Con 40 horas semanales, 22 días de vacaciones y 14 festivos, unas 1.790 horas. Muchos convenios fijan una jornada anual máxima algo menor."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de cuánto gano por minuto", "item": "https://todocalcula.es/cuanto-gano-por-minuto/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Calculadora de cuánto gano por minuto</span></nav>
+  <h1>Calculadora de cuánto gano por minuto</h1>
+  <p class="intro">Escribe tu sueldo (bruto o neto, como prefieras), tus horas de trabajo a la semana y los días de vacaciones y festivos que libras al año.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="s"><span class="et">Sueldo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="s" name="s" value="24000"><span>€</span></div></label><label class="campo" for="per"><span class="et">Ese sueldo es</span><select id="per" name="per"><option value="anual" selected>Al año</option><option value="mes12">Al mes, en 12 pagas</option><option value="mes14">Al mes, en 14 pagas</option></select></label><label class="campo" for="h"><span class="et">Horas de trabajo a la semana</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="1" id="h" name="h" value="40"><span>h</span></div></label><label class="campo" for="dsem"><span class="et">Días de trabajo a la semana</span><input type="number" inputmode="decimal" step="1" min="1" max="7" id="dsem" name="dsem" value="5"></label><label class="campo" for="lib"><span class="et">Días laborables libres al año (vacaciones y festivos)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="lib" name="lib" value="36"><span>días</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula lo que ganas por minuto</h2>
+<p>Primero se calculan las horas que trabajas de verdad al año, quitando vacaciones y festivos, y después se divide el sueldo anual entre ellas:</p>
+<code class="formula">días trabajados = 52 × días por semana − días libres · €/hora = sueldo anual ÷ (días trabajados × horas por día) · €/minuto = €/hora ÷ 60</code>
+<p>Ejemplo: con 24.000 € al año, 40 horas semanales en 5 días y 36 días libres (22 laborables de vacaciones y 14 festivos), trabajas 224 días y 1.792 horas. Ganas 13,39 € por hora, <strong>0,223 € por minuto</strong> y unos 3,7 céntimos por segundo.</p>
+<p>Si pones el sueldo bruto, verás el coste de tu tiempo antes de impuestos; con el neto, lo que de verdad te llega al bolsillo. En España, los 30 días naturales de vacaciones suelen equivaler a 22 laborables, y hay hasta 14 festivos al año.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto gano por minuto con el salario mínimo?</summary><p>Escribe el SMI vigente en 14 pagas y tu jornada: con 40 horas a la semana suele salir entre 15 y 20 céntimos brutos por minuto.</p></details><details><summary>¿Cuántas horas se trabajan al año?</summary><p>Con 40 horas semanales, 22 días de vacaciones y 14 festivos, unas 1.790 horas. Muchos convenios fijan una jornada anual máxima algo menor.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../sueldo-neto-espana/"><strong>Calculadora de sueldo neto en España 2026</strong><span>Pasa tu sueldo bruto anual a neto en 2026: cotizaciones a la Seguridad Social y retención de IRPF según el algoritmo de la Agencia Tributaria.</span></a><a class="tarjeta" href="../horas-trabajadas-semana/"><strong>Calculadora de horas trabajadas en la semana</strong><span>Suma las horas trabajadas cada día de la semana con entrada, salida y descanso, y calcula el total, las horas extra y lo que cobras.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a><a class="tarjeta" href="../subida-salarial/"><strong>Calculadora de subida salarial</strong><span>Calcula el porcentaje de tu subida de sueldo y si compensa la inflación: subida nominal y subida real.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "s", "tipo": "numero"}, {"id": "per", "tipo": "opciones"}, {"id": "h", "tipo": "numero"}, {"id": "dsem", "tipo": "numero"}, {"id": "lib", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x, d) { return x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " €"; };
+var anual = v.per === "anual" ? v.s : v.s * (v.per === "mes12" ? 12 : 14);
+if (!(anual > 0 && v.h > 0 && v.dsem >= 1)) return "Escribe tu sueldo y tu jornada.";
+var dias = 52 * v.dsem - v.lib;
+if (!(dias > 0)) return "Los días libres no pueden superar los días de trabajo del año.";
+var horasDia = v.h / v.dsem, horas = dias * horasDia;
+var hora = anual / horas;
+return [
+  ["Por minuto trabajado", f(hora / 60, 3), "texto"],
+  ["Por segundo trabajado", f(hora / 3600, 4), "texto"],
+  ["Por hora trabajada", hora, "eur"],
+  ["Por día trabajado", anual / dias, "eur"],
+  ["Por día natural (contando todos los días del año)", anual / 365, "eur"],
+  ["Horas de trabajo al año", horas, "num"],
+  ["En una reunión de 1 hora con 5 personas como tú se van", hora * 5, "eur"]
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

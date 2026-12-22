@@ -2754,4 +2754,306 @@ return r;
         ],
         "relacionadas": ["calorias-diarias", "calorias-quemadas", "peso-ideal", "imc"],
     },
+    {
+        "slug": "amigo-invisible",
+        "titulo": "Sorteo de amigo invisible online",
+        "titulo_seo": "Sorteo de amigo invisible: quién regala a quién, con parejas que no se toquen",
+        "categoria": "dia-a-dia",
+        "descripcion": "Haz el sorteo del amigo invisible al momento: escribe los nombres, evita que las parejas se toquen entre sí y consulta a quién le regala cada uno.",
+        "palabras": ["amigo invisible", "sorteo amigo invisible", "amigo secreto", "sorteo regalos navidad", "amigo invisible online", "quien regala a quien", "sorteo amigo invisible gratis"],
+        "intro": "Escribe los nombres separados por comas. Si hay personas que no deben tocarse (por ejemplo, parejas), escríbelas en exclusiones. El mismo número de sorteo da siempre el mismo resultado; cámbialo si quieres repetir el sorteo.",
+        "campos": [
+            {"id": "nombres", "etiqueta": "Participantes (separados por comas)", "tipo": "texto", "valor": "Ana, Luis, Marta, Pedro, Lucía, Jorge", "ejemplo": "Por ejemplo: Ana, Luis, Marta, Pedro"},
+            {"id": "excl", "etiqueta": "Exclusiones: quién no puede tocar a quién (opcional)", "tipo": "texto", "valor": "Ana-Luis; Marta-Pedro", "ejemplo": "Por ejemplo: Ana-Luis; Marta-Pedro"},
+            {"id": "sorteo", "etiqueta": "Número de sorteo", "valor": 1, "min": 1, "paso": 1},
+            {"id": "ver", "etiqueta": "Ver solo el de esta persona (opcional, para que sea secreto)", "tipo": "texto", "valor": "", "ejemplo": "Por ejemplo: Marta"},
+            {"id": "precio", "etiqueta": "Precio máximo del regalo (opcional)", "valor": 20, "unidad": "€", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var limpia = function (s) { return s.trim().replace(/\s+/g, " "); };
+var nom = String(v.nombres || "").split(/[,;\n]/).map(limpia).filter(Boolean);
+var clave = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+var vistos = {};
+for (var i = 0; i < nom.length; i++) { if (vistos[clave(nom[i])]) return "El nombre «" + nom[i] + "» está repetido. Añade una inicial para distinguirlos."; vistos[clave(nom[i])] = 1; }
+if (nom.length < 3) return "Hacen falta al menos 3 participantes.";
+if (nom.length > 200) return "Como máximo, 200 participantes.";
+var prohib = {};
+String(v.excl || "").split(/[;\n]/).forEach(function (p) {
+  var par = p.split(/-|\/| y /).map(limpia).filter(Boolean);
+  if (par.length === 2) { prohib[clave(par[0]) + "|" + clave(par[1])] = 1; prohib[clave(par[1]) + "|" + clave(par[0])] = 1; }
+});
+var semilla = 2166136261;
+var txt = nom.join(",") + "#" + String(v.excl || "") + "#" + Math.round(v.sorteo || 1);
+for (var k = 0; k < txt.length; k++) { semilla ^= txt.charCodeAt(k); semilla = Math.imul(semilla, 16777619) >>> 0; }
+var azar = function () { semilla = (semilla + 0x6D2B79F5) >>> 0; var t = semilla; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+var n = nom.length, dest = null;
+for (var intento = 0; intento < 5000 && !dest; intento++) {
+  var p = nom.slice();
+  for (var j = n - 1; j > 0; j--) { var r = Math.floor(azar() * (j + 1)); var t = p[j]; p[j] = p[r]; p[r] = t; }
+  var ok = true;
+  for (var a = 0; a < n && ok; a++) { var b = p[(a + 1) % n]; if (prohib[clave(p[a]) + "|" + clave(b)]) ok = false; }
+  if (ok) { dest = {}; for (var c = 0; c < n; c++) dest[p[c]] = p[(c + 1) % n]; }
+}
+if (!dest) return "Con estas exclusiones no hay ningún reparto posible. Quita alguna.";
+var res = [];
+if (limpia(String(v.ver || ""))) {
+  var quien = nom.filter(function (x) { return clave(x) === clave(limpia(String(v.ver))); })[0];
+  if (!quien) return "«" + v.ver + "» no está en la lista de participantes.";
+  res.push([quien + " le regala a", dest[quien], "texto"]);
+} else {
+  nom.forEach(function (x) { res.push([x + " le regala a", dest[x], "texto"]); });
+}
+if (v.precio > 0) res.push(["Precio máximo del regalo", v.precio, "eur0"]);
+res.push(["Gasto total del grupo (como máximo)", (v.precio > 0 ? v.precio : 0) * n, "eur0"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo funciona el sorteo</h2>
+<p>La calculadora coloca a los participantes en un círculo en orden aleatorio y cada uno regala al siguiente. Así nadie se toca a sí mismo y todos regalan y reciben exactamente un regalo. Si pones exclusiones (por ejemplo, <em>Ana-Luis</em>), repite el sorteo internamente hasta que ninguna de esas parejas se toque, en ninguno de los dos sentidos.</p>
+<p>El resultado depende de los nombres, las exclusiones y el <strong>número de sorteo</strong>: con los mismos datos sale siempre lo mismo, así que puedes volver a consultarlo más tarde. Si no os gusta el reparto, cambia el número de sorteo y saldrá otro.</p>
+<h2>Cómo mantener el secreto</h2>
+<ul>
+<li>Si el organizador también participa, que no mire la lista completa: escribe un nombre en «Ver solo el de esta persona» y pásale el móvil a cada participante para que consulte solo el suyo.</li>
+<li>Otra opción: que cada uno abra esta página en su móvil con los mismos nombres, exclusiones y número de sorteo, y escriba solo su nombre. A todos les saldrá el mismo reparto.</li>
+<li>Escribid los nombres exactamente igual (mismo orden y misma ortografía): si cambia algo, cambia el sorteo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Puede tocarle a alguien su propio nombre?", "No. El sorteo forma un círculo en el que cada persona regala a la siguiente, así que nunca te tocas a ti mismo."),
+            ("¿Cómo evito que una pareja se regale entre sí?", "Escríbela en exclusiones con un guion, por ejemplo Ana-Luis. Puedes poner varias separadas por punto y coma."),
+            ("¿Cómo repito el sorteo?", "Cambia el número de sorteo (2, 3, 4…). Cada número da un reparto distinto."),
+            ("¿Se guardan los nombres en algún sitio?", "No. El sorteo se hace en tu navegador y no se envía a ningún servidor."),
+        ],
+        "relacionadas": ["elegir-al-azar", "hacer-equipos-aleatorios", "dividir-cuenta", "cuenta-atras"],
+    },
+    {
+        "slug": "hacer-equipos-aleatorios",
+        "titulo": "Generador de equipos aleatorios",
+        "titulo_seo": "Hacer equipos al azar con una lista de nombres (para fútbol, clase o juegos)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Reparte una lista de personas en equipos al azar, del tamaño más igualado posible. Para partidos, trabajos en grupo, juegos o concursos.",
+        "palabras": ["hacer equipos", "equipos aleatorios", "generador de equipos", "dividir en grupos", "hacer grupos al azar", "sorteo equipos futbol", "grupos aleatorios clase"],
+        "intro": "Escribe los nombres separados por comas y cuántos equipos quieres. Si hay capitanes o personas que deben ir en equipos distintos, ponlos en el segundo campo. Cambia el número de sorteo para hacer otro reparto.",
+        "campos": [
+            {"id": "nombres", "etiqueta": "Participantes (separados por comas)", "tipo": "texto", "valor": "Ana, Luis, Marta, Pedro, Lucía, Jorge, Sara, Pablo, Elena, David", "ejemplo": "Por ejemplo: Ana, Luis, Marta, Pedro"},
+            {"id": "eq", "etiqueta": "Número de equipos", "valor": 2, "min": 2, "paso": 1},
+            {"id": "cab", "etiqueta": "Capitanes o personas en equipos distintos (opcional)", "tipo": "texto", "valor": "", "ejemplo": "Por ejemplo: Ana, Pedro"},
+            {"id": "sorteo", "etiqueta": "Número de sorteo", "valor": 1, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var limpia = function (s) { return s.trim().replace(/\s+/g, " "); };
+var nom = String(v.nombres || "").split(/[,;\n]/).map(limpia).filter(Boolean);
+var cab = String(v.cab || "").split(/[,;\n]/).map(limpia).filter(Boolean);
+var e = Math.round(v.eq);
+if (!(e >= 2)) return "Elige al menos 2 equipos.";
+cab.forEach(function (c) { if (nom.indexOf(c) < 0) nom.push(c); });
+if (nom.length < e) return "Hay menos participantes (" + nom.length + ") que equipos.";
+if (cab.length > e) return "Hay más capitanes que equipos.";
+var semilla = 2166136261, txt = nom.join(",") + "#" + cab.join(",") + "#" + e + "#" + Math.round(v.sorteo || 1);
+for (var k = 0; k < txt.length; k++) { semilla ^= txt.charCodeAt(k); semilla = Math.imul(semilla, 16777619) >>> 0; }
+var azar = function () { semilla = (semilla + 0x6D2B79F5) >>> 0; var t = semilla; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+var resto = nom.filter(function (x) { return cab.indexOf(x) < 0; });
+for (var j = resto.length - 1; j > 0; j--) { var r = Math.floor(azar() * (j + 1)); var t = resto[j]; resto[j] = resto[r]; resto[r] = t; }
+var equipos = []; for (var i = 0; i < e; i++) equipos.push([]);
+cab.forEach(function (c, i) { equipos[i].push(c + " (C)"); });
+resto.forEach(function (x) { var menor = 0; for (var i = 1; i < e; i++) if (equipos[i].length < equipos[menor].length) menor = i; equipos[menor].push(x); });
+var out = equipos.map(function (g, i) { return ["Equipo " + (i + 1) + " (" + g.length + ")", g.join(", "), "texto"]; });
+out.push(["Total de participantes", nom.length, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se hacen los equipos</h2>
+<p>La calculadora baraja la lista de participantes y los va colocando uno a uno en el equipo que tenga menos gente. Así los equipos quedan lo más igualados posible en número: si no salen exactos, unos tendrán una persona más que otros.</p>
+<code class="formula">personas por equipo = participantes ÷ equipos (redondeando hacia arriba o hacia abajo)</code>
+<p>Ejemplo: 10 personas en 3 equipos quedan en equipos de 4, 3 y 3.</p>
+<p>Si pones <strong>capitanes</strong>, cada uno va a un equipo distinto (aparecen con «(C)») y el resto se reparte al azar. Sirve también para separar a dos personas que no deben coincidir o para repartir a los que mejor juegan.</p>
+<p>El reparto depende de los nombres y del número de sorteo: con los mismos datos sale siempre igual, así nadie puede decir que se ha repetido hasta que le ha gustado. Si queréis otro reparto, cambiad el número.</p>
+""",
+        "faq": [
+            ("¿Cómo hago equipos equilibrados?", "Pon a los mejores (o a los capitanes) en el campo de capitanes: cada uno irá a un equipo distinto y el resto se repartirá al azar."),
+            ("¿Qué pasa si no salen equipos iguales?", "Algunos equipos tendrán una persona más. La diferencia entre equipos nunca es mayor que una persona."),
+            ("¿Sirve para hacer grupos en clase?", "Sí: pega la lista de alumnos separada por comas y elige cuántos grupos quieres."),
+        ],
+        "relacionadas": ["amigo-invisible", "elegir-al-azar", "numero-aleatorio-sorteo"],
+    },
+    {
+        "slug": "elegir-al-azar",
+        "titulo": "Elegir al azar de una lista",
+        "titulo_seo": "Elegir al azar de una lista: quién paga, qué película vemos o dónde cenamos",
+        "categoria": "dia-a-dia",
+        "descripcion": "Escribe varias opciones y deja que el azar decida: quién paga, qué película vemos, dónde cenamos o a quién le toca fregar. También ordena la lista al azar.",
+        "palabras": ["elegir al azar", "ruleta aleatoria", "decidir al azar", "quien paga", "elegir nombre al azar", "ordenar lista al azar", "ruleta de nombres", "sorteo de nombres"],
+        "intro": "Escribe las opciones separadas por comas y cuántas quieres elegir. Cada vez que cambies el número de tirada saldrá otro resultado.",
+        "campos": [
+            {"id": "ops", "etiqueta": "Opciones (separadas por comas)", "tipo": "texto", "valor": "Pizza, Sushi, Hamburguesa, Tacos, Tortilla", "ejemplo": "Por ejemplo: Ana, Luis, Marta"},
+            {"id": "n", "etiqueta": "Cuántas elegir", "valor": 1, "min": 1, "paso": 1},
+            {"id": "tirada", "etiqueta": "Número de tirada", "valor": 1, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var ops = String(v.ops || "").split(/[,;\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (ops.length < 2) return "Escribe al menos dos opciones separadas por comas.";
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Elige al menos una opción.";
+if (n > ops.length) return "Solo hay " + ops.length + " opciones.";
+var semilla = 2166136261, txt = ops.join(",") + "#" + Math.round(v.tirada || 1);
+for (var k = 0; k < txt.length; k++) { semilla ^= txt.charCodeAt(k); semilla = Math.imul(semilla, 16777619) >>> 0; }
+var azar = function () { semilla = (semilla + 0x6D2B79F5) >>> 0; var t = semilla; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+var p = ops.slice();
+for (var j = p.length - 1; j > 0; j--) { var r = Math.floor(azar() * (j + 1)); var t = p[j]; p[j] = p[r]; p[r] = t; }
+var out = [[n === 1 ? "Ha salido" : "Han salido", p.slice(0, n).join(", "), "texto"]];
+out.push(["Toda la lista en orden aleatorio", p.map(function (x, i) { return (i + 1) + ". " + x; }).join("  "), "texto"]);
+out.push(["Probabilidad de cada opción", n / ops.length * 100, "pct"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo decide</h2>
+<p>La calculadora baraja las opciones como si fueran cartas y se queda con las primeras. Todas tienen la misma probabilidad de salir:</p>
+<code class="formula">probabilidad = opciones que se eligen ÷ total de opciones</code>
+<p>Ejemplo: con 5 restaurantes y una sola elección, cada uno tiene un 20 % de probabilidades.</p>
+<p>El resultado depende de la lista y del <strong>número de tirada</strong>. Con los mismos datos sale siempre lo mismo, así todos pueden comprobarlo en su móvil y nadie hace trampas. Para otra tirada, cambia el número.</p>
+<p>Ideas para usarla: quién paga los cafés, a quién le toca sacar la basura, el orden de exposición en clase, qué serie empezar o adónde ir de escapada. La lista completa en orden aleatorio sirve para turnos.</p>
+""",
+        "faq": [
+            ("¿Se puede repetir hasta que salga lo que quiero?", "Se puede cambiar el número de tirada, pero si acordáis antes qué número usar, el resultado es justo y cualquiera puede comprobarlo."),
+            ("¿Sirve para ordenar turnos?", "Sí: el resultado «Toda la lista en orden aleatorio» os da un orden para turnos o exposiciones."),
+        ],
+        "relacionadas": ["numero-aleatorio-sorteo", "amigo-invisible", "hacer-equipos-aleatorios"],
+    },
+    {
+        "slug": "cantidad-comida-fiesta",
+        "titulo": "Calculadora de comida y bebida para una fiesta",
+        "titulo_seo": "Cuánta comida, bebida y hielo comprar para una fiesta, cena o barbacoa",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánta comida, bebida, hielo, pan y vasos comprar para una fiesta, barbacoa, cena o picoteo según los invitados y las horas que dura.",
+        "palabras": ["cuanta comida para una fiesta", "cantidad comida por persona", "barbacoa cuanta carne por persona", "bebida por persona fiesta", "hielo por persona", "picoteo por persona", "cumpleaños comida"],
+        "intro": "Elige el tipo de fiesta y escribe cuántos invitados vienen y cuántas horas durará. Te damos una lista de la compra orientativa.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de fiesta", "tipo": "opciones", "valor": "barbacoa", "opciones": [("barbacoa", "Barbacoa"), ("picoteo", "Picoteo o aperitivo (sin cena)"), ("cena", "Cena o comida sentados"), ("cumple", "Cumpleaños infantil")]},
+            {"id": "ad", "etiqueta": "Adultos", "valor": 12, "min": 0, "paso": 1},
+            {"id": "ni", "etiqueta": "Niños", "valor": 4, "min": 0, "paso": 1},
+            {"id": "h", "etiqueta": "Duración", "valor": 4, "unidad": "horas", "min": 1, "paso": 0.5},
+            {"id": "calor", "etiqueta": "¿Hace calor?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí, en verano o al aire libre"), ("no", "No")]},
+            {"id": "alcohol", "etiqueta": "¿Habrá alcohol?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí"), ("no", "No")]},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var A = Math.max(0, Math.round(v.ad)), N = Math.max(0, Math.round(v.ni)), P = A + N;
+if (P < 1) return "Escribe cuántos invitados vienen.";
+if (!(v.h >= 1)) return "La fiesta tiene que durar al menos una hora.";
+var eq = A + N * 0.5;
+var r = [];
+if (v.tipo === "barbacoa") {
+  r.push(["Carne (cruda)", f(eq * 0.35, 1) + " kg (mezcla de chuletas, salchichas, panceta, pollo…)", "texto"]);
+  r.push(["Pan", f(Math.ceil(P / 4), 0) + " barras", "texto"]);
+  r.push(["Ensaladas y guarniciones", f(eq * 0.2, 1) + " kg", "texto"]);
+} else if (v.tipo === "picoteo") {
+  var piezas = Math.round(eq * (6 + 3 * Math.max(0, v.h - 1)));
+  r.push(["Piezas de picoteo (canapés, croquetas, minibocadillos…)", f(piezas, 0) + " piezas", "texto"]);
+  r.push(["Patatas, frutos secos y snacks", f(eq * 0.08, 1) + " kg", "texto"]);
+} else if (v.tipo === "cena") {
+  r.push(["Entrantes para compartir", f(eq * 0.15, 1) + " kg", "texto"]);
+  r.push(["Plato principal (carne o pescado, crudo)", f(eq * 0.25, 1) + " kg", "texto"]);
+  r.push(["Pan", f(Math.ceil(P / 5), 0) + " barras", "texto"]);
+  r.push(["Postre", f(P, 0) + " raciones", "texto"]);
+} else {
+  r.push(["Sándwiches o minibocadillos", f(N * 3 + A * 2, 0) + " unidades", "texto"]);
+  r.push(["Snacks y gominolas", f(N * 0.1 + A * 0.05, 1) + " kg", "texto"]);
+  r.push(["Tarta", "Para " + P + " raciones", "texto"]);
+}
+var horasExtra = Math.max(0, v.h - 1);
+var bebidas = A * (2 + horasExtra) + N * (1.5 + horasExtra * 0.75);
+var calor = v.calor === "si" ? 1.3 : 1;
+var aguaL = P * 0.5 * Math.ceil(v.h / 2) * calor;
+r.push(["Bebidas (latas o vasos)", f(Math.ceil(bebidas * calor), 0) + " en total", "texto"]);
+if (v.alcohol === "si" && A > 0) r.push(["De ellas, con alcohol (máximo)", f(Math.ceil(A * (2 + horasExtra) * 0.5 * calor), 0) + " (ten también opciones sin alcohol)", "texto"]);
+r.push(["Agua", f(Math.ceil(aguaL), 0) + " litros", "texto"]);
+r.push(["Hielo", f(Math.ceil(P * (v.calor === "si" ? 1 : 0.5)), 0) + " kg", "texto"]);
+r.push(["Vasos", f(P * 3, 0) + " (unos 3 por persona)", "texto"]);
+r.push(["Servilletas", f(P * 4, 0), "texto"]);
+if (v.tipo !== "picoteo") r.push(["Platos y cubiertos", f(Math.ceil(P * 1.5), 0) + " juegos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la compra</h2>
+<p>Se parte de raciones habituales por persona y se ajustan por la duración y el calor. Los niños cuentan como medio adulto para la comida:</p>
+<code class="formula">bebidas por adulto = 2 la primera hora + 1 por cada hora más · carne en barbacoa ≈ 350 g crudos por adulto · picoteo ≈ 6 piezas la primera hora + 3 por hora más</code>
+<p>Ejemplo: una barbacoa de 4 horas con 12 adultos y 4 niños necesita unos 14 × 0,35 = <strong>4,9 kg de carne</strong> y, con calor, unas 98 bebidas, 16 kg de hielo y 48 vasos.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Es mejor que sobre bebida sin abrir (se guarda) que quedarse corto. La comida perecedera, en cambio, ajústala.</li>
+<li>Si hay mucha variedad de platos, cada persona come algo menos de cada uno.</li>
+<li>Con calor, guarda la comida en frío y no la dejes más de 2 horas al sol.</li>
+<li>Ten siempre bebidas sin alcohol y agua para quien conduzca y para los niños.</li>
+</ul>
+<p>Son cantidades orientativas: cada grupo come y bebe distinto. Si conoces a tus invitados, ajusta sobre esta base.</p>
+""",
+        "faq": [
+            ("¿Cuánta carne por persona en una barbacoa?", "Entre 300 y 400 g de carne cruda por adulto si es el plato principal, y la mitad por niño."),
+            ("¿Cuánto hielo hace falta para una fiesta?", "Alrededor de medio kilo por persona, y un kilo si hace calor o las bebidas no están frías de antes."),
+            ("¿Cuántas bebidas por persona?", "Unas 2 la primera hora y 1 por cada hora siguiente, más con calor."),
+        ],
+        "relacionadas": ["dividir-cuenta", "repartir-gastos-viaje", "presupuesto-boda", "tiempo-coccion-pavo"],
+    },
+    {
+        "slug": "que-llevar-en-la-maleta",
+        "titulo": "Calculadora de ropa para la maleta",
+        "titulo_seo": "Qué llevar en la maleta: cuánta ropa meter según los días y el clima",
+        "categoria": "dia-a-dia",
+        "descripcion": "Te dice cuántas camisetas, pantalones, ropa interior, calcetines y zapatos meter en la maleta según los días de viaje, el clima y si podrás lavar.",
+        "palabras": ["que llevar en la maleta", "cuanta ropa llevar viaje", "lista maleta", "hacer la maleta", "maleta de cabina cuantos dias", "lista de viaje", "equipaje"],
+        "intro": "Escribe cuántos días dura el viaje, elige el clima y el tipo de viaje, y te damos una lista de ropa con las cantidades.",
+        "campos": [
+            {"id": "d", "etiqueta": "Días de viaje", "valor": 7, "min": 1, "paso": 1},
+            {"id": "clima", "etiqueta": "Clima", "tipo": "opciones", "valor": "templado", "opciones": [("calor", "Calor (más de 25 °C)"), ("templado", "Templado (12-25 °C)"), ("frio", "Frío (menos de 12 °C)")]},
+            {"id": "tipo", "etiqueta": "Tipo de viaje", "tipo": "opciones", "valor": "ciudad", "opciones": [("ciudad", "Ciudad o turismo"), ("playa", "Playa"), ("trabajo", "Trabajo"), ("montana", "Montaña o rural")]},
+            {"id": "lavar", "etiqueta": "¿Podrás lavar ropa?", "tipo": "opciones", "valor": "no", "opciones": [("no", "No"), ("si", "Sí, a mitad de viaje")]},
+        ],
+        "calculo": r"""
+var d = Math.round(v.d);
+if (!(d >= 1)) return "Escribe cuántos días dura el viaje.";
+var base = v.lavar === "si" ? Math.min(d, Math.ceil(d / 2) + 1) : d;
+var tope = function (x, m) { return Math.min(x, m); };
+var r = [];
+var interior = tope(base + 1, v.lavar === "si" ? 8 : 15);
+r.push(["Ropa interior", interior + " mudas", "texto"]);
+r.push(["Calcetines", (v.tipo === "playa" && v.clima === "calor" ? Math.ceil(interior / 2) : interior) + " pares", "texto"]);
+var arriba = v.clima === "calor" ? tope(base + 1, 12) : tope(base, 10);
+r.push([v.tipo === "trabajo" ? "Camisas o blusas" : "Camisetas o camisas", arriba + "", "texto"]);
+var pant = Math.max(1, Math.ceil(base / (v.clima === "calor" ? 2 : 3)));
+r.push(["Pantalones" + (v.clima === "calor" ? " (cortos y largos)" : ""), tope(pant, 5) + "", "texto"]);
+if (v.clima !== "calor") r.push(["Jerséis o sudaderas", (v.clima === "frio" ? Math.max(2, Math.ceil(base / 3)) : Math.max(1, Math.ceil(base / 4))) + "", "texto"]);
+r.push(["Abrigo o chaqueta", v.clima === "frio" ? "1 abrigo de invierno (llévalo puesto)" : v.clima === "templado" ? "1 chaqueta ligera" : "1 chaqueta fina para la noche o el avión", "texto"]);
+r.push(["Pijama", (d > 7 ? 2 : 1) + "", "texto"]);
+var zap = v.tipo === "playa" ? "Chanclas y 1 par de zapatillas" : v.tipo === "trabajo" ? "1 par de zapatos de vestir y 1 de zapatillas" : v.tipo === "montana" ? "Botas de montaña y 1 par de zapatillas" : "2 pares cómodos para andar";
+r.push(["Calzado", zap + " (lleva puesto el más pesado)", "texto"]);
+if (v.tipo === "playa") r.push(["Playa", (d > 4 ? 2 : 1) + " bañadores, toalla de playa, gafas de sol, crema solar y gorra", "texto"]);
+if (v.tipo === "trabajo") r.push(["Trabajo", (d > 3 ? 2 : 1) + " conjuntos formales, cargador del portátil y adaptador", "texto"]);
+if (v.tipo === "montana") r.push(["Montaña", "Chubasquero, mochila pequeña, gorro y linterna", "texto"]);
+if (v.clima === "frio") r.push(["Para el frío", "Gorro, guantes, bufanda y ropa térmica", "texto"]);
+var prendas = interior * 2 + arriba + pant;
+r.push(["Maleta recomendada", prendas <= 18 ? "Cabe en una maleta de cabina o mochila" : prendas <= 32 ? "Maleta mediana (60-65 cm) o cabina apretada" : "Maleta grande para facturar", "texto"]);
+r.push(["No olvides", "Documentación, cargadores, neceser, medicación habitual y tarjeta sanitaria", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la ropa</h2>
+<p>La lista parte de los días que necesitas cubrir. Si no puedes lavar, son todos los días del viaje; si puedes lavar a mitad, basta con algo más de la mitad. Luego se aplican reglas sencillas que usan los viajeros habituales:</p>
+<code class="formula">ropa interior = días + 1 · camisetas = 1 por día (más con calor) · pantalones = 1 cada 2-3 días · jerséis = 1 cada 3-4 días con frío</code>
+<p>Ejemplo: 7 días de ciudad con clima templado y sin lavar: 8 mudas, 8 pares de calcetines, 7 camisetas, 3 pantalones, 2 jerséis y una chaqueta ligera.</p>
+<h2>Trucos para que quepa todo</h2>
+<ul>
+<li>Elige prendas que combinen entre sí, en dos o tres colores base.</li>
+<li>Viaja con lo que más pesa y abulta puesto: abrigo, botas, jersey gordo.</li>
+<li>Enrolla la ropa en vez de doblarla y usa bolsas organizadoras.</li>
+<li>En viajes largos, lavar una vez en el alojamiento o en una lavandería ahorra media maleta.</li>
+</ul>
+<p>Antes de volar, revisa en la web de tu aerolínea las medidas y el peso máximo del equipaje de mano, porque cambian según la compañía y la tarifa.</p>
+""",
+        "faq": [
+            ("¿Cuántos días caben en una maleta de cabina?", "Sin lavar, unos 4 o 5 días con ropa normal; lavando a mitad de viaje, una o dos semanas."),
+            ("¿Cuánta ropa interior llevo para una semana?", "8 mudas: una por día más una de repuesto. Si puedes lavar, con 4 o 5 tienes de sobra."),
+            ("¿Qué es lo que más se olvida?", "Cargadores, adaptador de enchufe, medicación, gafas de sol y documentación como el DNI, el pasaporte o la tarjeta sanitaria."),
+        ],
+        "relacionadas": ["repartir-gastos-viaje", "peso-volumetrico", "diferencia-horaria", "coste-viaje-coche"],
+    },
 ]

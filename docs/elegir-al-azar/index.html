@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegir al azar de una lista: quién paga, qué película vemos o dónde cenamos | TodoCalcula</title>
+<meta name="description" content="Escribe varias opciones y deja que el azar decida: quién paga, qué película vemos, dónde cenamos o a quién le toca fregar. También ordena la lista al azar.">
+<link rel="canonical" href="https://todocalcula.es/elegir-al-azar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elegir al azar de una lista: quién paga, qué película vemos o dónde cenamos | TodoCalcula">
+<meta property="og:description" content="Escribe varias opciones y deja que el azar decida: quién paga, qué película vemos, dónde cenamos o a quién le toca fregar. También ordena la lista al azar.">
+<meta property="og:url" content="https://todocalcula.es/elegir-al-azar/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Elegir al azar de una lista", "url": "https://todocalcula.es/elegir-al-azar/", "description": "Escribe varias opciones y deja que el azar decida: quién paga, qué película vemos, dónde cenamos o a quién le toca fregar. También ordena la lista al azar.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se puede repetir hasta que salga lo que quiero?", "acceptedAnswer": {"@type": "Answer", "text": "Se puede cambiar el número de tirada, pero si acordáis antes qué número usar, el resultado es justo y cualquiera puede comprobarlo."}}, {"@type": "Question", "name": "¿Sirve para ordenar turnos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: el resultado «Toda la lista en orden aleatorio» os da un orden para turnos o exposiciones."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Elegir al azar de una lista", "item": "https://todocalcula.es/elegir-al-azar/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Elegir al azar de una lista</span></nav>
+  <h1>Elegir al azar de una lista</h1>
+  <p class="intro">Escribe las opciones separadas por comas y cuántas quieres elegir. Cada vez que cambies el número de tirada saldrá otro resultado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ops"><span class="et">Opciones (separadas por comas)</span><input type="text" autocomplete="off" id="ops" name="ops" value="Pizza, Sushi, Hamburguesa, Tacos, Tortilla" placeholder="Por ejemplo: Ana, Luis, Marta"></label><label class="campo" for="n"><span class="et">Cuántas elegir</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="1"></label><label class="campo" for="tirada"><span class="et">Número de tirada</span><input type="number" inputmode="decimal" step="1" min="1" id="tirada" name="tirada" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo decide</h2>
+<p>La calculadora baraja las opciones como si fueran cartas y se queda con las primeras. Todas tienen la misma probabilidad de salir:</p>
+<code class="formula">probabilidad = opciones que se eligen ÷ total de opciones</code>
+<p>Ejemplo: con 5 restaurantes y una sola elección, cada uno tiene un 20 % de probabilidades.</p>
+<p>El resultado depende de la lista y del <strong>número de tirada</strong>. Con los mismos datos sale siempre lo mismo, así todos pueden comprobarlo en su móvil y nadie hace trampas. Para otra tirada, cambia el número.</p>
+<p>Ideas para usarla: quién paga los cafés, a quién le toca sacar la basura, el orden de exposición en clase, qué serie empezar o adónde ir de escapada. La lista completa en orden aleatorio sirve para turnos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Se puede repetir hasta que salga lo que quiero?</summary><p>Se puede cambiar el número de tirada, pero si acordáis antes qué número usar, el resultado es justo y cualquiera puede comprobarlo.</p></details><details><summary>¿Sirve para ordenar turnos?</summary><p>Sí: el resultado «Toda la lista en orden aleatorio» os da un orden para turnos o exposiciones.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../numero-aleatorio-sorteo/"><strong>Generador de números aleatorios para sorteos</strong><span>Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.</span></a><a class="tarjeta" href="../amigo-invisible/"><strong>Sorteo de amigo invisible online</strong><span>Haz el sorteo del amigo invisible al momento: escribe los nombres, evita que las parejas se toquen entre sí y consulta a quién le regala cada uno.</span></a><a class="tarjeta" href="../hacer-equipos-aleatorios/"><strong>Generador de equipos aleatorios</strong><span>Reparte una lista de personas en equipos al azar, del tamaño más igualado posible. Para partidos, trabajos en grupo, juegos o concursos.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ops", "tipo": "texto"}, {"id": "n", "tipo": "numero"}, {"id": "tirada", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var ops = String(v.ops || "").split(/[,;\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (ops.length < 2) return "Escribe al menos dos opciones separadas por comas.";
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Elige al menos una opción.";
+if (n > ops.length) return "Solo hay " + ops.length + " opciones.";
+var semilla = 2166136261, txt = ops.join(",") + "#" + Math.round(v.tirada || 1);
+for (var k = 0; k < txt.length; k++) { semilla ^= txt.charCodeAt(k); semilla = Math.imul(semilla, 16777619) >>> 0; }
+var azar = function () { semilla = (semilla + 0x6D2B79F5) >>> 0; var t = semilla; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+var p = ops.slice();
+for (var j = p.length - 1; j > 0; j--) { var r = Math.floor(azar() * (j + 1)); var t = p[j]; p[j] = p[r]; p[r] = t; }
+var out = [[n === 1 ? "Ha salido" : "Han salido", p.slice(0, n).join(", "), "texto"]];
+out.push(["Toda la lista en orden aleatorio", p.map(function (x, i) { return (i + 1) + ". " + x; }).join("  "), "texto"]);
+out.push(["Probabilidad de cada opción", n / ops.length * 100, "pct"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

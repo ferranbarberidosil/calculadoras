@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacer equipos al azar con una lista de nombres (para fútbol, clase o juegos) | TodoCalcula</title>
+<meta name="description" content="Reparte una lista de personas en equipos al azar, del tamaño más igualado posible. Para partidos, trabajos en grupo, juegos o concursos.">
+<link rel="canonical" href="https://todocalcula.es/hacer-equipos-aleatorios/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hacer equipos al azar con una lista de nombres (para fútbol, clase o juegos) | TodoCalcula">
+<meta property="og:description" content="Reparte una lista de personas en equipos al azar, del tamaño más igualado posible. Para partidos, trabajos en grupo, juegos o concursos.">
+<meta property="og:url" content="https://todocalcula.es/hacer-equipos-aleatorios/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Generador de equipos aleatorios", "url": "https://todocalcula.es/hacer-equipos-aleatorios/", "description": "Reparte una lista de personas en equipos al azar, del tamaño más igualado posible. Para partidos, trabajos en grupo, juegos o concursos.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo hago equipos equilibrados?", "acceptedAnswer": {"@type": "Answer", "text": "Pon a los mejores (o a los capitanes) en el campo de capitanes: cada uno irá a un equipo distinto y el resto se repartirá al azar."}}, {"@type": "Question", "name": "¿Qué pasa si no salen equipos iguales?", "acceptedAnswer": {"@type": "Answer", "text": "Algunos equipos tendrán una persona más. La diferencia entre equipos nunca es mayor que una persona."}}, {"@type": "Question", "name": "¿Sirve para hacer grupos en clase?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: pega la lista de alumnos separada por comas y elige cuántos grupos quieres."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Generador de equipos aleatorios", "item": "https://todocalcula.es/hacer-equipos-aleatorios/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Generador de equipos aleatorios</span></nav>
+  <h1>Generador de equipos aleatorios</h1>
+  <p class="intro">Escribe los nombres separados por comas y cuántos equipos quieres. Si hay capitanes o personas que deben ir en equipos distintos, ponlos en el segundo campo. Cambia el número de sorteo para hacer otro reparto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="nombres"><span class="et">Participantes (separados por comas)</span><input type="text" autocomplete="off" id="nombres" name="nombres" value="Ana, Luis, Marta, Pedro, Lucía, Jorge, Sara, Pablo, Elena, David" placeholder="Por ejemplo: Ana, Luis, Marta, Pedro"></label><label class="campo" for="eq"><span class="et">Número de equipos</span><input type="number" inputmode="decimal" step="1" min="2" id="eq" name="eq" value="2"></label><label class="campo" for="cab"><span class="et">Capitanes o personas en equipos distintos (opcional)</span><input type="text" autocomplete="off" id="cab" name="cab" value="" placeholder="Por ejemplo: Ana, Pedro"></label><label class="campo" for="sorteo"><span class="et">Número de sorteo</span><input type="number" inputmode="decimal" step="1" min="1" id="sorteo" name="sorteo" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se hacen los equipos</h2>
+<p>La calculadora baraja la lista de participantes y los va colocando uno a uno en el equipo que tenga menos gente. Así los equipos quedan lo más igualados posible en número: si no salen exactos, unos tendrán una persona más que otros.</p>
+<code class="formula">personas por equipo = participantes ÷ equipos (redondeando hacia arriba o hacia abajo)</code>
+<p>Ejemplo: 10 personas en 3 equipos quedan en equipos de 4, 3 y 3.</p>
+<p>Si pones <strong>capitanes</strong>, cada uno va a un equipo distinto (aparecen con «(C)») y el resto se reparte al azar. Sirve también para separar a dos personas que no deben coincidir o para repartir a los que mejor juegan.</p>
+<p>El reparto depende de los nombres y del número de sorteo: con los mismos datos sale siempre igual, así nadie puede decir que se ha repetido hasta que le ha gustado. Si queréis otro reparto, cambiad el número.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo hago equipos equilibrados?</summary><p>Pon a los mejores (o a los capitanes) en el campo de capitanes: cada uno irá a un equipo distinto y el resto se repartirá al azar.</p></details><details><summary>¿Qué pasa si no salen equipos iguales?</summary><p>Algunos equipos tendrán una persona más. La diferencia entre equipos nunca es mayor que una persona.</p></details><details><summary>¿Sirve para hacer grupos en clase?</summary><p>Sí: pega la lista de alumnos separada por comas y elige cuántos grupos quieres.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../amigo-invisible/"><strong>Sorteo de amigo invisible online</strong><span>Haz el sorteo del amigo invisible al momento: escribe los nombres, evita que las parejas se toquen entre sí y consulta a quién le regala cada uno.</span></a><a class="tarjeta" href="../elegir-al-azar/"><strong>Elegir al azar de una lista</strong><span>Escribe varias opciones y deja que el azar decida: quién paga, qué película vemos, dónde cenamos o a quién le toca fregar. También ordena la lista al azar.</span></a><a class="tarjeta" href="../numero-aleatorio-sorteo/"><strong>Generador de números aleatorios para sorteos</strong><span>Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "nombres", "tipo": "texto"}, {"id": "eq", "tipo": "numero"}, {"id": "cab", "tipo": "texto"}, {"id": "sorteo", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var limpia = function (s) { return s.trim().replace(/\s+/g, " "); };
+var nom = String(v.nombres || "").split(/[,;\n]/).map(limpia).filter(Boolean);
+var cab = String(v.cab || "").split(/[,;\n]/).map(limpia).filter(Boolean);
+var e = Math.round(v.eq);
+if (!(e >= 2)) return "Elige al menos 2 equipos.";
+cab.forEach(function (c) { if (nom.indexOf(c) < 0) nom.push(c); });
+if (nom.length < e) return "Hay menos participantes (" + nom.length + ") que equipos.";
+if (cab.length > e) return "Hay más capitanes que equipos.";
+var semilla = 2166136261, txt = nom.join(",") + "#" + cab.join(",") + "#" + e + "#" + Math.round(v.sorteo || 1);
+for (var k = 0; k < txt.length; k++) { semilla ^= txt.charCodeAt(k); semilla = Math.imul(semilla, 16777619) >>> 0; }
+var azar = function () { semilla = (semilla + 0x6D2B79F5) >>> 0; var t = semilla; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+var resto = nom.filter(function (x) { return cab.indexOf(x) < 0; });
+for (var j = resto.length - 1; j > 0; j--) { var r = Math.floor(azar() * (j + 1)); var t = resto[j]; resto[j] = resto[r]; resto[r] = t; }
+var equipos = []; for (var i = 0; i < e; i++) equipos.push([]);
+cab.forEach(function (c, i) { equipos[i].push(c + " (C)"); });
+resto.forEach(function (x) { var menor = 0; for (var i = 1; i < e; i++) if (equipos[i].length < equipos[menor].length) menor = i; equipos[menor].push(x); });
+var out = equipos.map(function (g, i) { return ["Equipo " + (i + 1) + " (" + g.length + ")", g.join(", "), "texto"]; });
+out.push(["Total de participantes", nom.length, "int"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -10,7 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] cuanto-gano-por-minuto — cuánto gano por minuto, por segundo y por día según mi sueldo (trabajo-y-sueldo)
 - [ ] porcentaje-de-aumento-precio — cuánto ha subido un precio en porcentaje y precio final tras varias subidas (compras-y-negocio)
 - [ ] dias-de-vacaciones-que-quedan — días de vacaciones disfrutados y pendientes en el año, en laborables o naturales (trabajo-y-sueldo)
 - [ ] metros-cuadrados-habitacion — metros cuadrados de una habitación o casa con varias estancias (dia-a-dia)
@@ -237,3 +236,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] macronutrientes — publicada el 2026-12-22
 - [x] perdida-poder-adquisitivo — publicada el 2026-12-22
 - [x] prestamo-cuota-capital-constante — publicada el 2026-12-22
+- [x] amigo-invisible — publicada el 2026-12-22
+- [x] hacer-equipos-aleatorios — publicada el 2026-12-22
+- [x] elegir-al-azar — publicada el 2026-12-22
+- [x] cantidad-comida-fiesta — publicada el 2026-12-22
+- [x] que-llevar-en-la-maleta — publicada el 2026-12-22
+- [x] cuanto-gano-por-minuto — publicada el 2026-12-22

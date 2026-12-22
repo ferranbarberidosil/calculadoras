@@ -1148,4 +1148,50 @@ return [
         ],
         "relacionadas": ["subida-salarial", "inflacion", "sueldo-neto-espana", "actualizacion-alquiler"],
     },
+    {
+        "slug": "cuanto-gano-por-minuto",
+        "titulo": "Calculadora de cuánto gano por minuto",
+        "titulo_seo": "¿Cuánto gano por minuto, por segundo, por hora y por día con mi sueldo?",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Pasa tu sueldo anual o mensual a lo que ganas por día, por hora, por minuto y por segundo de trabajo, según tu jornada y tus vacaciones.",
+        "palabras": ["cuanto gano por minuto", "cuanto gano por segundo", "sueldo por minuto", "cuanto gano al dia", "salario por segundo", "contador de sueldo"],
+        "intro": "Escribe tu sueldo (bruto o neto, como prefieras), tus horas de trabajo a la semana y los días de vacaciones y festivos que libras al año.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo", "valor": 24000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "per", "etiqueta": "Ese sueldo es", "tipo": "opciones", "valor": "anual", "opciones": [("anual", "Al año"), ("mes12", "Al mes, en 12 pagas"), ("mes14", "Al mes, en 14 pagas")]},
+            {"id": "h", "etiqueta": "Horas de trabajo a la semana", "valor": 40, "unidad": "h", "min": 1, "paso": 0.5},
+            {"id": "dsem", "etiqueta": "Días de trabajo a la semana", "valor": 5, "min": 1, "max": 7, "paso": 1},
+            {"id": "lib", "etiqueta": "Días laborables libres al año (vacaciones y festivos)", "valor": 36, "unidad": "días", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) + " €"; };
+var anual = v.per === "anual" ? v.s : v.s * (v.per === "mes12" ? 12 : 14);
+if (!(anual > 0 && v.h > 0 && v.dsem >= 1)) return "Escribe tu sueldo y tu jornada.";
+var dias = 52 * v.dsem - v.lib;
+if (!(dias > 0)) return "Los días libres no pueden superar los días de trabajo del año.";
+var horasDia = v.h / v.dsem, horas = dias * horasDia;
+var hora = anual / horas;
+return [
+  ["Por minuto trabajado", f(hora / 60, 3), "texto"],
+  ["Por segundo trabajado", f(hora / 3600, 4), "texto"],
+  ["Por hora trabajada", hora, "eur"],
+  ["Por día trabajado", anual / dias, "eur"],
+  ["Por día natural (contando todos los días del año)", anual / 365, "eur"],
+  ["Horas de trabajo al año", horas, "num"],
+  ["En una reunión de 1 hora con 5 personas como tú se van", hora * 5, "eur"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula lo que ganas por minuto</h2>
+<p>Primero se calculan las horas que trabajas de verdad al año, quitando vacaciones y festivos, y después se divide el sueldo anual entre ellas:</p>
+<code class="formula">días trabajados = 52 × días por semana − días libres · €/hora = sueldo anual ÷ (días trabajados × horas por día) · €/minuto = €/hora ÷ 60</code>
+<p>Ejemplo: con 24.000 € al año, 40 horas semanales en 5 días y 36 días libres (22 laborables de vacaciones y 14 festivos), trabajas 224 días y 1.792 horas. Ganas 13,39 € por hora, <strong>0,223 € por minuto</strong> y unos 3,7 céntimos por segundo.</p>
+<p>Si pones el sueldo bruto, verás el coste de tu tiempo antes de impuestos; con el neto, lo que de verdad te llega al bolsillo. En España, los 30 días naturales de vacaciones suelen equivaler a 22 laborables, y hay hasta 14 festivos al año.</p>
+""",
+        "faq": [
+            ("¿Cuánto gano por minuto con el salario mínimo?", "Escribe el SMI vigente en 14 pagas y tu jornada: con 40 horas a la semana suele salir entre 15 y 20 céntimos brutos por minuto."),
+            ("¿Cuántas horas se trabajan al año?", "Con 40 horas semanales, 22 días de vacaciones y 14 festivos, unas 1.790 horas. Muchos convenios fijan una jornada anual máxima algo menor."),
+        ],
+        "relacionadas": ["sueldo-por-hora", "sueldo-pagas", "sueldo-neto-espana", "horas-trabajadas-semana"],
+    },
 ]

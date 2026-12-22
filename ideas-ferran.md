@@ -4,11 +4,11 @@ Estas calculadoras las ha pedido Ferran: la fábrica las hace **antes** que las 
 
 ## Pendientes
 
-- [ ] amigo-invisible — sorteo de amigo invisible con exclusiones (pedido el 2026-12-22: calculadoras que no sean solo cálculos matemáticos) (dia-a-dia)
-- [ ] hacer-equipos-aleatorios — hacer equipos al azar con una lista de nombres (dia-a-dia)
-- [ ] elegir-al-azar — elegir al azar de una lista: quién paga, qué película vemos (dia-a-dia)
-- [ ] cantidad-comida-fiesta — cuánta comida, bebida y hielo comprar para una fiesta o barbacoa (dia-a-dia)
-- [ ] que-llevar-en-la-maleta — cuánta ropa llevar en la maleta según los días y el clima (dia-a-dia)
+- [x] amigo-invisible — sorteo de amigo invisible con exclusiones (pedido el 2026-12-22: calculadoras que no sean solo cálculos matemáticos) (dia-a-dia)
+- [x] hacer-equipos-aleatorios — hacer equipos al azar con una lista de nombres (dia-a-dia)
+- [x] elegir-al-azar — elegir al azar de una lista: quién paga, qué película vemos (dia-a-dia)
+- [x] cantidad-comida-fiesta — cuánta comida, bebida y hielo comprar para una fiesta o barbacoa (dia-a-dia)
+- [x] que-llevar-en-la-maleta — cuánta ropa llevar en la maleta según los días y el clima (dia-a-dia)
 - [ ] reparto-tareas-casa — reparto de tareas de casa por turnos entre convivientes (dia-a-dia)
 - [ ] plan-pagar-deudas — plan para pagar varias deudas: método bola de nieve o avalancha (prestamos-e-hipotecas)
 - [ ] fondo-de-emergencia — cuánto fondo de emergencia necesito y cuándo lo tendré (ahorro-e-inversion)
