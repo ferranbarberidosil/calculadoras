@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ganancias de criptomonedas: bitcoin, ethereum y más | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto ganas o pierdes con bitcoin, ethereum u otra criptomoneda según lo invertido, el precio de compra y el de venta, con comisiones.">
+<link rel="canonical" href="https://todocalcula.es/ganancia-criptomonedas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ganancias de criptomonedas: bitcoin, ethereum y más | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto ganas o pierdes con bitcoin, ethereum u otra criptomoneda según lo invertido, el precio de compra y el de venta, con comisiones.">
+<meta property="og:url" content="https://todocalcula.es/ganancia-criptomonedas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ganancia o pérdida en criptomonedas", "url": "https://todocalcula.es/ganancia-criptomonedas/", "description": "Calcula cuánto ganas o pierdes con bitcoin, ethereum u otra criptomoneda según lo invertido, el precio de compra y el de venta, con comisiones.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cambiar bitcoin por otra cripto tributa?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: para Hacienda, cambiar una criptomoneda por otra es vender una y comprar otra, y la ganancia se declara aunque no hayas pasado a euros."}}, {"@type": "Question", "name": "¿Qué comisión cobran los exchanges?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de la plataforma y de cómo compres: desde menos del 0,1 % en las órdenes de mercado avanzadas hasta el 1 o 2 % en las compras rápidas con tarjeta."}}, {"@type": "Question", "name": "¿Sirve para cualquier criptomoneda?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: pon el precio de compra y de venta de 1 unidad de la moneda en euros."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Ganancia o pérdida en criptomonedas", "item": "https://todocalcula.es/ganancia-criptomonedas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Ganancia o pérdida en criptomonedas</span></nav>
+  <h1>Ganancia o pérdida en criptomonedas</h1>
+  <p class="intro">Escribe cuánto invertiste, el precio al que compraste y el precio actual o de venta. Las comisiones del exchange se descuentan al comprar y al vender.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="inv"><span class="et">Dinero invertido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="inv" name="inv" value="1000"><span>€</span></div></label><label class="campo" for="pc"><span class="et">Precio de compra de 1 moneda</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pc" name="pc" value="40000"><span>€</span></div></label><label class="campo" for="pv"><span class="et">Precio actual o de venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pv" name="pv" value="80000"><span>€</span></div></label><label class="campo" for="com"><span class="et">Comisión del exchange por operación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="50" id="com" name="com" value="0.5"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">Monedas = invertido × (1 − comisión) ÷ precio de compra</code>
+<code class="formula">Recibes = monedas × precio de venta × (1 − comisión)</code>
+<code class="formula">Ganancia = lo que recibes − lo invertido</code>
+<p>Las criptomonedas se pueden comprar en fracciones: no hace falta comprar un bitcoin entero.</p>
+<h2>Ejemplo</h2>
+<p>1.000 € en bitcoin a 40.000 €, con un 0,5 % de comisión, compran 0,024875 BTC. Si lo vendes a 80.000 €, recibes unos 1.980 €: ganas unos <strong>980 €</strong>, un 98 %.</p>
+<h2>Impuestos en España</h2>
+<p>La ganancia al vender (o al cambiar una cripto por otra) es una ganancia patrimonial que se declara en la renta, en la base del ahorro. Además, si tienes criptomonedas en exchanges extranjeros por más de 50.000 € puede que tengas que presentar el modelo 721. Las criptomonedas son muy volátiles: invierte solo lo que puedas permitirte perder.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cambiar bitcoin por otra cripto tributa?</summary><p>Sí: para Hacienda, cambiar una criptomoneda por otra es vender una y comprar otra, y la ganancia se declara aunque no hayas pasado a euros.</p></details><details><summary>¿Qué comisión cobran los exchanges?</summary><p>Depende de la plataforma y de cómo compres: desde menos del 0,1 % en las órdenes de mercado avanzadas hasta el 1 o 2 % en las compras rápidas con tarjeta.</p></details><details><summary>¿Sirve para cualquier criptomoneda?</summary><p>Sí: pon el precio de compra y de venta de 1 unidad de la moneda en euros.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../satoshis-a-bitcoin/"><strong>Satoshis a bitcoin y a euros</strong><span>Convierte satoshis a bitcoin y a euros, o euros a satoshis, con el precio del bitcoin que tú indiques. 1 BTC son 100 millones de satoshis.</span></a><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../precio-medio-acciones/"><strong>Precio medio de compra de acciones</strong><span>Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.</span></a><a class="tarjeta" href="../recuperar-perdidas/"><strong>Cuánto tiene que subir una inversión para recuperar una caída</strong><span>Calcula qué porcentaje tiene que subir una acción, un fondo o una cripto para recuperar una caída, y cuántos años tardaría con una rentabilidad anual.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "inv", "tipo": "numero"}, {"id": "pc", "tipo": "numero"}, {"id": "pv", "tipo": "numero"}, {"id": "com", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var inv = Number(v.inv), pc = Number(v.pc), pv = Number(v.pv), c = (Number(v.com) || 0) / 100;
+if (!(inv > 0 && pc > 0)) return "Escribe lo invertido y el precio de compra.";
+if (!(pv >= 0)) return "Escribe el precio de venta.";
+var monedas = inv * (1 - c) / pc;
+var venta = monedas * pv * (1 - c);
+var g = venta - inv;
+return [
+  [g >= 0 ? "Ganancia" : "Pérdida", Math.abs(g), "eur"],
+  ["Rentabilidad", g / inv * 100, "pct"],
+  ["Recibes al vender", venta, "eur"],
+  ["Monedas compradas", monedas.toLocaleString("es-ES", { maximumFractionDigits: 8 }), "texto"],
+  ["Comisiones pagadas", inv * c + monedas * pv * c, "eur"],
+  ["Precio de venta para no perder dinero", pc / Math.pow(1 - c, 2), "eur"],
+  ["Veces que se ha multiplicado tu dinero", venta / inv, "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

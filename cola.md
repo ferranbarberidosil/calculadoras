@@ -362,3 +362,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] rebalanceo-cartera — publicada el 2026-12-22
 - [x] cartera-por-edad — publicada el 2026-12-22
 - [x] rentabilidad-cartera — publicada el 2026-12-22
+- [x] ganancia-criptomonedas — publicada el 2026-12-22
+- [x] satoshis-a-bitcoin — publicada el 2026-12-22
+- [x] valor-oro-gramos — publicada el 2026-12-22
+- [x] per-acciones — publicada el 2026-12-22
+- [x] valor-intrinseco-graham — publicada el 2026-12-22

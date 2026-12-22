@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fórmula de Benjamin Graham: valor intrínseco y margen de seguridad | TodoCalcula</title>
+<meta name="description" content="Calcula el valor intrínseco de una acción con la fórmula de Benjamin Graham y el margen de seguridad frente a su precio actual.">
+<link rel="canonical" href="https://todocalcula.es/valor-intrinseco-graham/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fórmula de Benjamin Graham: valor intrínseco y margen de seguridad | TodoCalcula">
+<meta property="og:description" content="Calcula el valor intrínseco de una acción con la fórmula de Benjamin Graham y el margen de seguridad frente a su precio actual.">
+<meta property="og:url" content="https://todocalcula.es/valor-intrinseco-graham/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Valor intrínseco de una acción con la fórmula de Graham", "url": "https://todocalcula.es/valor-intrinseco-graham/", "description": "Calcula el valor intrínseco de una acción con la fórmula de Benjamin Graham y el margen de seguridad frente a su precio actual.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde veo la rentabilidad de los bonos AAA?", "acceptedAnswer": {"@type": "Answer", "text": "Se suele usar el índice de bonos corporativos AAA de Moody's de Estados Unidos, que publican webs como la de la Reserva Federal de St. Louis (FRED)."}}, {"@type": "Question", "name": "¿Qué crecimiento pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Uno prudente: el crecimiento medio del beneficio de los últimos años o el que esperan los analistas, mejor rebajado. Con crecimientos altos la fórmula da valores poco realistas."}}, {"@type": "Question", "name": "¿Sirve para cualquier empresa?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona mejor con empresas estables y con beneficios. No sirve para empresas con pérdidas ni para bancos o aseguradoras, que se valoran de otra forma."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Valor intrínseco de una acción con la fórmula de Graham", "item": "https://todocalcula.es/valor-intrinseco-graham/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Valor intrínseco de una acción con la fórmula de Graham</span></nav>
+  <h1>Valor intrínseco de una acción con la fórmula de Graham</h1>
+  <p class="intro">Escribe el beneficio por acción, el crecimiento anual esperado para los próximos 7 a 10 años, la rentabilidad actual de los bonos corporativos de máxima calidad (AAA) y el precio de la acción.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="bpa"><span class="et">Beneficio por acción (BPA)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="bpa" name="bpa" value="4"><span>€</span></div></label><label class="campo" for="g"><span class="et">Crecimiento anual esperado del beneficio</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="30" id="g" name="g" value="6"><span>%</span></div></label><label class="campo" for="y"><span class="et">Rentabilidad de los bonos corporativos AAA</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0.1" id="y" name="y" value="4.5"><span>%</span></div></label><label class="campo" for="precio"><span class="et">Precio actual de la acción</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="precio" name="precio" value="70"><span>€</span></div></label><label class="campo" for="vc"><span class="et">Valor contable por acción (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vc" name="vc" value="25"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La fórmula</h2>
+<p>Benjamin Graham, el maestro de Warren Buffett, propuso en <em>The Intelligent Investor</em> una forma rápida de estimar el valor de una acción. La versión revisada, que ajusta por los tipos de interés, es:</p>
+<code class="formula">Valor = BPA × (8,5 + 2 × crecimiento) × 4,4 ÷ rentabilidad de los bonos AAA</code>
+<p>8,5 es el PER que Graham consideraba justo para una empresa sin crecimiento, el crecimiento se pone en % anual esperado para 7 a 10 años, y 4,4 era la rentabilidad de los bonos AAA cuando publicó la fórmula.</p>
+<p>El <strong>margen de seguridad</strong> es cuánto por debajo de ese valor está el precio. El <strong>número de Graham</strong> es otra fórmula, más conservadora, que usa también el valor contable.</p>
+<h2>Ejemplo</h2>
+<p>Con un BPA de 4 €, un crecimiento del 6 % y los bonos AAA al 4,5 %: 4 × (8,5 + 12) × 4,4 ÷ 4,5 = <strong>80,18 €</strong>. Si la acción cotiza a 70 €, el margen de seguridad es del 12,7 %.</p>
+<p>Es una fórmula sencilla y muy sensible al crecimiento que pongas: úsala como punto de partida, no como verdad absoluta.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Dónde veo la rentabilidad de los bonos AAA?</summary><p>Se suele usar el índice de bonos corporativos AAA de Moody&#x27;s de Estados Unidos, que publican webs como la de la Reserva Federal de St. Louis (FRED).</p></details><details><summary>¿Qué crecimiento pongo?</summary><p>Uno prudente: el crecimiento medio del beneficio de los últimos años o el que esperan los analistas, mejor rebajado. Con crecimientos altos la fórmula da valores poco realistas.</p></details><details><summary>¿Sirve para cualquier empresa?</summary><p>Funciona mejor con empresas estables y con beneficios. No sirve para empresas con pérdidas ni para bancos o aseguradoras, que se valoran de otra forma.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../per-acciones/"><strong>PER de una acción y precio objetivo</strong><span>Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.</span></a><a class="tarjeta" href="../valor-actual-neto-van/"><strong>Calculadora del VAN y la TIR de una inversión</strong><span>Calcula el valor actual neto (VAN), la tasa interna de rentabilidad (TIR) y el plazo de recuperación de una inversión a partir de sus flujos de caja.</span></a><a class="tarjeta" href="../dividendos/"><strong>Calculadora de dividendos</strong><span>Calcula cuánto cobrarás en dividendos al año y al mes, en bruto y en neto tras la retención, según tu capital y la rentabilidad.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "bpa", "tipo": "numero"}, {"id": "g", "tipo": "numero"}, {"id": "y", "tipo": "numero"}, {"id": "precio", "tipo": "numero"}, {"id": "vc", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var e = Number(v.bpa), g = Number(v.g), y = Number(v.y), p = Number(v.precio), vc = Number(v.vc) || 0;
+if (!(e > 0)) return "El beneficio por acción tiene que ser mayor que 0.";
+if (!(g >= 0 && y > 0)) return "Revisa el crecimiento y la rentabilidad de los bonos.";
+var val = e * (8.5 + 2 * g) * 4.4 / y;
+var r = [
+  ["Valor intrínseco (fórmula de Graham)", val, "eur"],
+];
+if (p > 0) {
+  var ms = (val - p) / val * 100;
+  r.push(["Margen de seguridad", ms, "pct"]);
+  r.push(["Lectura", ms >= 30 ? "Por debajo de su valor con un buen margen (Graham pedía al menos un 30 %)" : ms > 0 ? "Algo por debajo de su valor, con poco margen" : "Cotiza por encima de su valor según la fórmula", "texto"]);
+}
+if (vc > 0) r.push(["Número de Graham (√(22,5 × BPA × valor contable))", Math.sqrt(22.5 * e * vc), "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

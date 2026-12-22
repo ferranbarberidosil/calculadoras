@@ -2065,4 +2065,242 @@ return [
         ],
         "relacionadas": ["rebalanceo-cartera", "media-ponderada", "rentabilidad-inversion", "cartera-por-edad"],
     },
+{
+        "slug": "ganancia-criptomonedas",
+        "titulo": "Ganancia o pérdida en criptomonedas",
+        "titulo_seo": "Calculadora de ganancias de criptomonedas: bitcoin, ethereum y más",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ganas o pierdes con bitcoin, ethereum u otra criptomoneda según lo invertido, el precio de compra y el de venta, con comisiones.",
+        "palabras": ["calculadora cripto", "ganancia bitcoin", "cuanto gano con bitcoin", "beneficio criptomonedas", "calcular ganancias ethereum", "si hubiera invertido en bitcoin", "rentabilidad cripto"],
+        "intro": "Escribe cuánto invertiste, el precio al que compraste y el precio actual o de venta. Las comisiones del exchange se descuentan al comprar y al vender.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Dinero invertido", "valor": 1000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "pc", "etiqueta": "Precio de compra de 1 moneda", "valor": 40000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "pv", "etiqueta": "Precio actual o de venta", "valor": 80000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "com", "etiqueta": "Comisión del exchange por operación", "valor": 0.5, "min": 0, "max": 50, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var inv = Number(v.inv), pc = Number(v.pc), pv = Number(v.pv), c = (Number(v.com) || 0) / 100;
+if (!(inv > 0 && pc > 0)) return "Escribe lo invertido y el precio de compra.";
+if (!(pv >= 0)) return "Escribe el precio de venta.";
+var monedas = inv * (1 - c) / pc;
+var venta = monedas * pv * (1 - c);
+var g = venta - inv;
+return [
+  [g >= 0 ? "Ganancia" : "Pérdida", Math.abs(g), "eur"],
+  ["Rentabilidad", g / inv * 100, "pct"],
+  ["Recibes al vender", venta, "eur"],
+  ["Monedas compradas", monedas.toLocaleString("es-ES", { maximumFractionDigits: 8 }), "texto"],
+  ["Comisiones pagadas", inv * c + monedas * pv * c, "eur"],
+  ["Precio de venta para no perder dinero", pc / Math.pow(1 - c, 2), "eur"],
+  ["Veces que se ha multiplicado tu dinero", venta / inv, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Monedas = invertido × (1 − comisión) ÷ precio de compra</code>
+<code class="formula">Recibes = monedas × precio de venta × (1 − comisión)</code>
+<code class="formula">Ganancia = lo que recibes − lo invertido</code>
+<p>Las criptomonedas se pueden comprar en fracciones: no hace falta comprar un bitcoin entero.</p>
+<h2>Ejemplo</h2>
+<p>1.000 € en bitcoin a 40.000 €, con un 0,5 % de comisión, compran 0,024875 BTC. Si lo vendes a 80.000 €, recibes unos 1.980 €: ganas unos <strong>980 €</strong>, un 98 %.</p>
+<h2>Impuestos en España</h2>
+<p>La ganancia al vender (o al cambiar una cripto por otra) es una ganancia patrimonial que se declara en la renta, en la base del ahorro. Además, si tienes criptomonedas en exchanges extranjeros por más de 50.000 € puede que tengas que presentar el modelo 721. Las criptomonedas son muy volátiles: invierte solo lo que puedas permitirte perder.</p>
+""",
+        "faq": [
+            ("¿Cambiar bitcoin por otra cripto tributa?", "Sí: para Hacienda, cambiar una criptomoneda por otra es vender una y comprar otra, y la ganancia se declara aunque no hayas pasado a euros."),
+            ("¿Qué comisión cobran los exchanges?", "Depende de la plataforma y de cómo compres: desde menos del 0,1 % en las órdenes de mercado avanzadas hasta el 1 o 2 % en las compras rápidas con tarjeta."),
+            ("¿Sirve para cualquier criptomoneda?", "Sí: pon el precio de compra y de venta de 1 unidad de la moneda en euros."),
+        ],
+        "relacionadas": ["satoshis-a-bitcoin", "ganancia-perdida-acciones", "precio-medio-acciones", "recuperar-perdidas"],
+    },
+{
+        "slug": "satoshis-a-bitcoin",
+        "titulo": "Satoshis a bitcoin y a euros",
+        "titulo_seo": "Convertir satoshis a bitcoin y a euros (y al revés)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Convierte satoshis a bitcoin y a euros, o euros a satoshis, con el precio del bitcoin que tú indiques. 1 BTC son 100 millones de satoshis.",
+        "palabras": ["satoshis a bitcoin", "satoshis a euros", "cuantos satoshis tiene un bitcoin", "convertir sats", "euros a satoshis", "sats a btc", "mbtc a btc"],
+        "intro": "Elige lo que quieres convertir, escribe la cantidad y el precio actual de 1 bitcoin en euros (míralo en tu exchange o en una web de cotizaciones).",
+        "campos": [
+            {"id": "de", "etiqueta": "Convertir desde", "tipo": "opciones", "valor": "sat", "opciones": [("sat", "Satoshis"), ("btc", "Bitcoins"), ("eur", "Euros")]},
+            {"id": "x", "etiqueta": "Cantidad", "valor": 100000, "min": 0, "paso": "any"},
+            {"id": "precio", "etiqueta": "Precio de 1 bitcoin", "valor": 80000, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var x = Number(v.x), p = Number(v.precio);
+if (!(x >= 0)) return "Escribe una cantidad.";
+if (!(p > 0)) return "Escribe el precio del bitcoin.";
+var btc = v.de === "sat" ? x / 1e8 : v.de === "btc" ? x : x / p;
+var f = function (n, d) { return n.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+return [
+  ["Bitcoins (BTC)", f(btc, 8) + " BTC", "texto"],
+  ["Satoshis", f(btc * 1e8, 0) + " sats", "texto"],
+  ["Euros", btc * p, "eur"],
+  ["Milibitcoins (mBTC)", f(btc * 1000, 5) + " mBTC", "texto"],
+  ["Valor de 1 satoshi", f(p / 1e8, 6) + " €", "texto"],
+  ["Satoshis por 1 €", f(1e8 / p, 0) + " sats", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>El <strong>satoshi</strong> (sat) es la unidad más pequeña de bitcoin, llamada así por su creador, Satoshi Nakamoto.</p>
+<code class="formula">1 BTC = 1.000 mBTC = 100.000.000 satoshis</code>
+<code class="formula">Euros = bitcoins × precio del bitcoin</code>
+<h2>Ejemplo</h2>
+<p>Con el bitcoin a 80.000 €, 100.000 satoshis son 0,001 BTC, es decir, <strong>80 €</strong>. Un satoshi vale 0,0008 € y con 1 € compras 1.250 satoshis.</p>
+<p>El precio del bitcoin cambia cada segundo: pon el del momento para que la conversión sea exacta.</p>
+""",
+        "faq": [
+            ("¿Cuántos satoshis tiene un bitcoin?", "100 millones (100.000.000)."),
+            ("¿Por qué se habla de satoshis?", "Porque con el precio del bitcoin tan alto es más cómodo hablar de cantidades pequeñas en satoshis: es más fácil decir 5.000 sats que 0,00005 BTC."),
+            ("¿Cuál es la cantidad mínima de bitcoin que puedo comprar?", "Técnicamente 1 satoshi, pero cada exchange fija un mínimo de compra, normalmente de unos pocos euros."),
+        ],
+        "relacionadas": ["ganancia-criptomonedas", "notacion-cientifica", "precio-medio-acciones", "regla-de-tres"],
+    },
+{
+        "slug": "valor-oro-gramos",
+        "titulo": "Valor del oro por gramos y quilates",
+        "titulo_seo": "Cuánto vale mi oro: precio según los gramos y los quilates",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto vale tu oro según los gramos y los quilates (24k, 22k, 18k, 14k o 9k) con el precio del gramo de oro puro que indiques.",
+        "palabras": ["valor oro gramos", "cuanto vale mi oro", "precio oro 18 quilates gramo", "calcular valor oro", "oro 14k precio", "cuanto pagan por el oro", "quilates oro pureza"],
+        "intro": "Escribe el peso de la pieza, sus quilates (vienen marcados: 750 es 18 k, 585 es 14 k) y el precio del gramo de oro puro (24 k) hoy.",
+        "campos": [
+            {"id": "g", "etiqueta": "Peso", "valor": 10, "min": 0, "paso": "any", "unidad": "g"},
+            {"id": "k", "etiqueta": "Quilates", "tipo": "opciones", "valor": 18, "opciones": [(24, "24 k (999)"), (22, "22 k (916)"), (18, "18 k (750)"), (14, "14 k (585)"), (10, "10 k (417)"), (9, "9 k (375)")]},
+            {"id": "precio", "etiqueta": "Precio del gramo de oro puro (24 k)", "valor": 100, "min": 0, "paso": "any", "unidad": "€/g"},
+            {"id": "pago", "etiqueta": "Porcentaje que paga la tienda de compro oro", "valor": 75, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var g = Number(v.g), k = Number(v.k), p = Number(v.precio), pg = (Number(v.pago) || 0) / 100;
+if (!(g > 0)) return "Escribe el peso en gramos.";
+if (!(p > 0)) return "Escribe el precio del gramo de oro puro.";
+var ley = { 24: 0.999, 22: 0.916, 18: 0.75, 14: 0.585, 10: 0.417, 9: 0.375 }[k];
+var puro = g * ley, val = puro * p;
+return [
+  ["Valor del oro que contiene", val, "eur"],
+  ["Gramos de oro puro", puro, "num"],
+  ["Pureza", ley * 100, "pct"],
+  ["Precio por gramo de tu pieza", p * ley, "eur"],
+  ["Lo que te pagaría una tienda (aprox.)", val * pg, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las joyas no son de oro puro: llevan otros metales para ser más duras. Los <strong>quilates</strong> indican cuántas partes de 24 son oro.</p>
+<code class="formula">Valor = gramos × pureza × precio del gramo de oro puro</code>
+<p>Pureza: 24 k = 99,9 %, 22 k = 91,6 %, 18 k = 75 %, 14 k = 58,5 %, 10 k = 41,7 % y 9 k = 37,5 %. En España, la joyería de oro suele ser de 18 k (contraste 750).</p>
+<h2>Ejemplo</h2>
+<p>Una cadena de 10 g de 18 k con el oro a 100 €/g contiene 7,5 g de oro puro: vale <strong>750 €</strong> en oro. Una tienda de compro oro que pague el 75 % te daría unos 562 €.</p>
+<h2>Consejos</h2>
+<p>El precio del oro cambia cada día; búscalo en euros por gramo (no por onza: una onza troy son 31,1 g). Pide presupuesto en varias tiendas y pesa la pieza delante de ti. El valor de una joya de diseño o antigua puede ser mayor que el de su oro.</p>
+""",
+        "faq": [
+            ("¿Cómo sé cuántos quilates tiene mi oro?", "Busca un número pequeño grabado: 750 es 18 k, 585 es 14 k, 916 es 22 k y 999 es 24 k."),
+            ("¿Por qué las tiendas pagan menos del valor?", "Porque tienen que fundirlo y refinarlo, y ganan un margen. Suelen pagar entre el 60 y el 90 % del valor del oro."),
+            ("¿Cuántos gramos tiene una onza de oro?", "Una onza troy, la que se usa para los metales preciosos, son 31,1035 gramos."),
+        ],
+        "relacionadas": ["onzas-gramos", "rentabilidad-inversion", "inflacion", "porcentaje"],
+    },
+{
+        "slug": "per-acciones",
+        "titulo": "PER de una acción y precio objetivo",
+        "titulo_seo": "Calcular el PER de una acción, el BPA y el precio objetivo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.",
+        "palabras": ["per acciones", "calcular per", "que es el per", "bpa beneficio por accion", "precio objetivo accion", "per bajo alto", "earnings yield"],
+        "intro": "Escribe el precio de la acción y el beneficio por acción (BPA) de los últimos 12 meses o el esperado. Si lo prefieres, usa la capitalización y el beneficio total de la empresa.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la acción", "valor": 50, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "bpa", "etiqueta": "Beneficio por acción (BPA)", "valor": 4, "paso": "any", "unidad": "€"},
+            {"id": "crec", "etiqueta": "Crecimiento anual esperado del beneficio", "valor": 8, "paso": "any", "unidad": "%"},
+            {"id": "justo", "etiqueta": "PER que consideras justo", "valor": 15, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var p = Number(v.precio), b = Number(v.bpa), g = Number(v.crec), j = Number(v.justo);
+if (!(p > 0)) return "Escribe el precio de la acción.";
+if (!b) return "Escribe el beneficio por acción.";
+if (b < 0) return "Con beneficio negativo (pérdidas) el PER no tiene sentido.";
+var per = p / b;
+var r = [
+  ["PER", per, "num"],
+  ["Rentabilidad del beneficio (1 ÷ PER)", b / p * 100, "pct"],
+  ["Años de beneficio actual para pagar el precio", per, "num"],
+];
+if (g > 0) r.push(["PEG (PER ÷ crecimiento)", per / g, "num"]);
+if (j > 0) {
+  var obj = b * j;
+  r.push(["Precio objetivo con PER " + String(j).replace(".", ","), obj, "eur"]);
+  r.push([obj >= p ? "Potencial de subida" : "Precio por encima del objetivo", Math.abs(obj / p - 1) * 100, "pct"]);
+}
+r.push(["Lectura orientativa", per < 10 ? "PER bajo: barata o con problemas, investiga por qué" : per <= 20 ? "PER moderado" : "PER alto: el mercado espera mucho crecimiento", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es el PER</h2>
+<p>El PER (<em>price to earnings ratio</em>) compara el precio de una acción con el beneficio que genera la empresa por cada acción:</p>
+<code class="formula">PER = precio de la acción ÷ beneficio por acción (BPA)</code>
+<p>Un PER de 12 significa que pagas 12 veces el beneficio anual. Su inverso es la <strong>rentabilidad del beneficio</strong>: con PER 12, la empresa gana un 8,3 % de lo que pagas por ella.</p>
+<p>El <strong>PEG</strong> divide el PER entre el crecimiento esperado del beneficio (en %). Un PEG cerca de 1 o menor suele verse como razonable.</p>
+<h2>Ejemplo</h2>
+<p>Una acción a 50 € con un BPA de 4 € tiene un PER de 12,5 y una rentabilidad del beneficio del 8 %. Si crees que un PER justo es 15, su precio objetivo sería 60 €: un 20 % de potencial.</p>
+<h2>Úsalo con cuidado</h2>
+<p>El PER solo tiene sentido comparando empresas del mismo sector y con su propia historia: los bancos suelen tener PER bajos y las tecnológicas, altos. Un beneficio extraordinario de un año puede distorsionarlo.</p>
+""",
+        "faq": [
+            ("¿Qué PER es bueno?", "No hay un número mágico. Históricamente, la bolsa estadounidense ha cotizado de media a un PER de unos 15 a 16, pero depende del sector, de los tipos de interés y del crecimiento de cada empresa."),
+            ("¿Dónde encuentro el BPA?", "En los resultados de la empresa o en webs de información bursátil. Puedes usar el de los últimos 12 meses o el que esperan los analistas para el próximo año (PER adelantado)."),
+            ("¿Qué pasa si la empresa tiene pérdidas?", "El PER no se puede usar. Para esas empresas se miran otras ratios, como precio sobre ventas."),
+        ],
+        "relacionadas": ["valor-intrinseco-graham", "dividendos", "rentabilidad-inversion", "ganancia-perdida-acciones"],
+    },
+{
+        "slug": "valor-intrinseco-graham",
+        "titulo": "Valor intrínseco de una acción con la fórmula de Graham",
+        "titulo_seo": "Fórmula de Benjamin Graham: valor intrínseco y margen de seguridad",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor intrínseco de una acción con la fórmula de Benjamin Graham y el margen de seguridad frente a su precio actual.",
+        "palabras": ["formula de graham", "valor intrinseco accion", "benjamin graham calculadora", "margen de seguridad", "numero de graham", "value investing calculadora", "valor razonable accion"],
+        "intro": "Escribe el beneficio por acción, el crecimiento anual esperado para los próximos 7 a 10 años, la rentabilidad actual de los bonos corporativos de máxima calidad (AAA) y el precio de la acción.",
+        "campos": [
+            {"id": "bpa", "etiqueta": "Beneficio por acción (BPA)", "valor": 4, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "g", "etiqueta": "Crecimiento anual esperado del beneficio", "valor": 6, "min": 0, "max": 30, "paso": "any", "unidad": "%"},
+            {"id": "y", "etiqueta": "Rentabilidad de los bonos corporativos AAA", "valor": 4.5, "min": 0.1, "paso": "any", "unidad": "%"},
+            {"id": "precio", "etiqueta": "Precio actual de la acción", "valor": 70, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "vc", "etiqueta": "Valor contable por acción (opcional)", "valor": 25, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var e = Number(v.bpa), g = Number(v.g), y = Number(v.y), p = Number(v.precio), vc = Number(v.vc) || 0;
+if (!(e > 0)) return "El beneficio por acción tiene que ser mayor que 0.";
+if (!(g >= 0 && y > 0)) return "Revisa el crecimiento y la rentabilidad de los bonos.";
+var val = e * (8.5 + 2 * g) * 4.4 / y;
+var r = [
+  ["Valor intrínseco (fórmula de Graham)", val, "eur"],
+];
+if (p > 0) {
+  var ms = (val - p) / val * 100;
+  r.push(["Margen de seguridad", ms, "pct"]);
+  r.push(["Lectura", ms >= 30 ? "Por debajo de su valor con un buen margen (Graham pedía al menos un 30 %)" : ms > 0 ? "Algo por debajo de su valor, con poco margen" : "Cotiza por encima de su valor según la fórmula", "texto"]);
+}
+if (vc > 0) r.push(["Número de Graham (√(22,5 × BPA × valor contable))", Math.sqrt(22.5 * e * vc), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>Benjamin Graham, el maestro de Warren Buffett, propuso en <em>The Intelligent Investor</em> una forma rápida de estimar el valor de una acción. La versión revisada, que ajusta por los tipos de interés, es:</p>
+<code class="formula">Valor = BPA × (8,5 + 2 × crecimiento) × 4,4 ÷ rentabilidad de los bonos AAA</code>
+<p>8,5 es el PER que Graham consideraba justo para una empresa sin crecimiento, el crecimiento se pone en % anual esperado para 7 a 10 años, y 4,4 era la rentabilidad de los bonos AAA cuando publicó la fórmula.</p>
+<p>El <strong>margen de seguridad</strong> es cuánto por debajo de ese valor está el precio. El <strong>número de Graham</strong> es otra fórmula, más conservadora, que usa también el valor contable.</p>
+<h2>Ejemplo</h2>
+<p>Con un BPA de 4 €, un crecimiento del 6 % y los bonos AAA al 4,5 %: 4 × (8,5 + 12) × 4,4 ÷ 4,5 = <strong>80,18 €</strong>. Si la acción cotiza a 70 €, el margen de seguridad es del 12,7 %.</p>
+<p>Es una fórmula sencilla y muy sensible al crecimiento que pongas: úsala como punto de partida, no como verdad absoluta.</p>
+""",
+        "faq": [
+            ("¿Dónde veo la rentabilidad de los bonos AAA?", "Se suele usar el índice de bonos corporativos AAA de Moody's de Estados Unidos, que publican webs como la de la Reserva Federal de St. Louis (FRED)."),
+            ("¿Qué crecimiento pongo?", "Uno prudente: el crecimiento medio del beneficio de los últimos años o el que esperan los analistas, mejor rebajado. Con crecimientos altos la fórmula da valores poco realistas."),
+            ("¿Sirve para cualquier empresa?", "Funciona mejor con empresas estables y con beneficios. No sirve para empresas con pérdidas ni para bancos o aseguradoras, que se valoran de otra forma."),
+        ],
+        "relacionadas": ["per-acciones", "valor-actual-neto-van", "dividendos", "rentabilidad-inversion"],
+    },
 ]

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el PER de una acción, el BPA y el precio objetivo | TodoCalcula</title>
+<meta name="description" content="Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.">
+<link rel="canonical" href="https://todocalcula.es/per-acciones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el PER de una acción, el BPA y el precio objetivo | TodoCalcula">
+<meta property="og:description" content="Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.">
+<meta property="og:url" content="https://todocalcula.es/per-acciones/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "PER de una acción y precio objetivo", "url": "https://todocalcula.es/per-acciones/", "description": "Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué PER es bueno?", "acceptedAnswer": {"@type": "Answer", "text": "No hay un número mágico. Históricamente, la bolsa estadounidense ha cotizado de media a un PER de unos 15 a 16, pero depende del sector, de los tipos de interés y del crecimiento de cada empresa."}}, {"@type": "Question", "name": "¿Dónde encuentro el BPA?", "acceptedAnswer": {"@type": "Answer", "text": "En los resultados de la empresa o en webs de información bursátil. Puedes usar el de los últimos 12 meses o el que esperan los analistas para el próximo año (PER adelantado)."}}, {"@type": "Question", "name": "¿Qué pasa si la empresa tiene pérdidas?", "acceptedAnswer": {"@type": "Answer", "text": "El PER no se puede usar. Para esas empresas se miran otras ratios, como precio sobre ventas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "PER de una acción y precio objetivo", "item": "https://todocalcula.es/per-acciones/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>PER de una acción y precio objetivo</span></nav>
+  <h1>PER de una acción y precio objetivo</h1>
+  <p class="intro">Escribe el precio de la acción y el beneficio por acción (BPA) de los últimos 12 meses o el esperado. Si lo prefieres, usa la capitalización y el beneficio total de la empresa.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="precio"><span class="et">Precio de la acción</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="precio" name="precio" value="50"><span>€</span></div></label><label class="campo" for="bpa"><span class="et">Beneficio por acción (BPA)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="bpa" name="bpa" value="4"><span>€</span></div></label><label class="campo" for="crec"><span class="et">Crecimiento anual esperado del beneficio</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="crec" name="crec" value="8"><span>%</span></div></label><label class="campo" for="justo"><span class="et">PER que consideras justo</span><input type="number" inputmode="decimal" step="any" min="0" id="justo" name="justo" value="15"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el PER</h2>
+<p>El PER (<em>price to earnings ratio</em>) compara el precio de una acción con el beneficio que genera la empresa por cada acción:</p>
+<code class="formula">PER = precio de la acción ÷ beneficio por acción (BPA)</code>
+<p>Un PER de 12 significa que pagas 12 veces el beneficio anual. Su inverso es la <strong>rentabilidad del beneficio</strong>: con PER 12, la empresa gana un 8,3 % de lo que pagas por ella.</p>
+<p>El <strong>PEG</strong> divide el PER entre el crecimiento esperado del beneficio (en %). Un PEG cerca de 1 o menor suele verse como razonable.</p>
+<h2>Ejemplo</h2>
+<p>Una acción a 50 € con un BPA de 4 € tiene un PER de 12,5 y una rentabilidad del beneficio del 8 %. Si crees que un PER justo es 15, su precio objetivo sería 60 €: un 20 % de potencial.</p>
+<h2>Úsalo con cuidado</h2>
+<p>El PER solo tiene sentido comparando empresas del mismo sector y con su propia historia: los bancos suelen tener PER bajos y las tecnológicas, altos. Un beneficio extraordinario de un año puede distorsionarlo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué PER es bueno?</summary><p>No hay un número mágico. Históricamente, la bolsa estadounidense ha cotizado de media a un PER de unos 15 a 16, pero depende del sector, de los tipos de interés y del crecimiento de cada empresa.</p></details><details><summary>¿Dónde encuentro el BPA?</summary><p>En los resultados de la empresa o en webs de información bursátil. Puedes usar el de los últimos 12 meses o el que esperan los analistas para el próximo año (PER adelantado).</p></details><details><summary>¿Qué pasa si la empresa tiene pérdidas?</summary><p>El PER no se puede usar. Para esas empresas se miran otras ratios, como precio sobre ventas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../valor-intrinseco-graham/"><strong>Valor intrínseco de una acción con la fórmula de Graham</strong><span>Calcula el valor intrínseco de una acción con la fórmula de Benjamin Graham y el margen de seguridad frente a su precio actual.</span></a><a class="tarjeta" href="../dividendos/"><strong>Calculadora de dividendos</strong><span>Calcula cuánto cobrarás en dividendos al año y al mes, en bruto y en neto tras la retención, según tu capital y la rentabilidad.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "precio", "tipo": "numero"}, {"id": "bpa", "tipo": "numero"}, {"id": "crec", "tipo": "numero"}, {"id": "justo", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var p = Number(v.precio), b = Number(v.bpa), g = Number(v.crec), j = Number(v.justo);
+if (!(p > 0)) return "Escribe el precio de la acción.";
+if (!b) return "Escribe el beneficio por acción.";
+if (b < 0) return "Con beneficio negativo (pérdidas) el PER no tiene sentido.";
+var per = p / b;
+var r = [
+  ["PER", per, "num"],
+  ["Rentabilidad del beneficio (1 ÷ PER)", b / p * 100, "pct"],
+  ["Años de beneficio actual para pagar el precio", per, "num"],
+];
+if (g > 0) r.push(["PEG (PER ÷ crecimiento)", per / g, "num"]);
+if (j > 0) {
+  var obj = b * j;
+  r.push(["Precio objetivo con PER " + String(j).replace(".", ","), obj, "eur"]);
+  r.push([obj >= p ? "Potencial de subida" : "Precio por encima del objetivo", Math.abs(obj / p - 1) * 100, "pct"]);
+}
+r.push(["Lectura orientativa", per < 10 ? "PER bajo: barata o con problemas, investiga por qué" : per <= 20 ? "PER moderado" : "PER alto: el mercado espera mucho crecimiento", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

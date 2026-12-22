@@ -66,3 +66,4 @@
 | 2026-12-22 | 5 (publicadas directamente: recuperar una caída, comisiones de los fondos, rentabilidad real, frecuencia de capitalización y valor presente) | 355 |
 | 2026-12-22 | 5 (publicadas directamente: ahorro para la entrada de un piso, gastos hormiga, coste de oportunidad, patrimonio neto y cartera para vivir de dividendos) | 360 |
 | 2026-12-22 | 5 (publicadas directamente: Coast FIRE, inversión periódica DCA, rebalanceo de cartera, cartera según la edad y rentabilidad de una cartera) | 365 |
+| 2026-12-22 | 5 (publicadas directamente: ganancias en criptomonedas, satoshis a bitcoin, valor del oro, PER de una acción y fórmula de Graham) | 370 |
