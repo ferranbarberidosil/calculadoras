@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar vatios hora (Wh) a miliamperios hora (mAh) y saber si tu batería puede ir en el avión | TodoCalcula</title>
+<meta name="description" content="Convierte la capacidad de una batería o powerbank entre Wh y mAh según su voltaje, y comprueba los límites de Wh para llevarla en el avión.">
+<link rel="canonical" href="https://todocalcula.es/wh-a-mah/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pasar vatios hora (Wh) a miliamperios hora (mAh) y saber si tu batería puede ir en el avión | TodoCalcula">
+<meta property="og:description" content="Convierte la capacidad de una batería o powerbank entre Wh y mAh según su voltaje, y comprueba los límites de Wh para llevarla en el avión.">
+<meta property="og:url" content="https://todocalcula.es/wh-a-mah/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Conversor de Wh a mAh (y mAh a Wh) para baterías", "url": "https://todocalcula.es/wh-a-mah/", "description": "Convierte la capacidad de una batería o powerbank entre Wh y mAh según su voltaje, y comprueba los límites de Wh para llevarla en el avión.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos Wh tiene un powerbank de 10.000 mAh?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 37 Wh a 3,7 V. Se puede llevar en la cabina del avión sin pedir permiso."}}, {"@type": "Question", "name": "¿Cuántos mAh son 100 Wh?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 27.000 mAh a 3,7 V. Es el límite para llevar una batería sin aprobación de la aerolínea."}}, {"@type": "Question", "name": "¿Puedo facturar un powerbank?", "acceptedAnswer": {"@type": "Answer", "text": "No: los powerbanks y las baterías de litio de repuesto tienen que ir siempre en el equipaje de mano."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de Wh a mAh (y mAh a Wh) para baterías", "item": "https://todocalcula.es/wh-a-mah/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Conversor de Wh a mAh (y mAh a Wh) para baterías</span></nav>
+  <h1>Conversor de Wh a mAh (y mAh a Wh) para baterías</h1>
+  <p class="intro">Escribe la capacidad de la batería y su voltaje nominal (en las baterías de litio de móviles y powerbanks suele ser 3,6 o 3,7 V; viene en la etiqueta).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="de"><span class="et">La capacidad está en</span><select id="de" name="de"><option value="mah" selected>Miliamperios hora (mAh)</option><option value="wh">Vatios hora (Wh)</option></select></label><label class="campo" for="c" data-segun="{&quot;de&quot;: {&quot;mah&quot;: &quot;Capacidad en mAh&quot;, &quot;wh&quot;: &quot;Capacidad en Wh&quot;}}"><span class="et">Capacidad</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="20000"></label><label class="campo" for="vol"><span class="et">Voltaje nominal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vol" name="vol" value="3.7"><span>V</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo pasar mAh a Wh</h2>
+<p>Los miliamperios hora (mAh) miden la carga de una batería y los vatios hora (Wh), la energía que guarda. Para pasar de uno a otro hace falta el voltaje nominal:</p>
+<code class="formula">Wh = mAh × V ÷ 1.000 · mAh = Wh × 1.000 ÷ V</code>
+<p>Ejemplo: un powerbank de 20.000 mAh a 3,7 V guarda 20.000 × 3,7 ÷ 1.000 = <strong>74 Wh</strong>. Usa siempre el voltaje de la propia batería (3,6–3,85 V en celdas de litio): si usas los 5 V del puerto USB, el resultado no coincide con la etiqueta.</p>
+<h2>Baterías en el avión</h2>
+<p>Según la guía de la IATA para pasajeros que viajan con baterías de litio (Reglamento de Mercancías Peligrosas, edición de 2026), las baterías de iones de litio de hasta 100 Wh se pueden llevar; las de más de 100 Wh y hasta 160 Wh necesitan la aprobación de la aerolínea, con un máximo de dos de repuesto; y las de más de 160 Wh no se admiten. Los powerbanks y las baterías de repuesto van siempre en el equipaje de mano. Cada aerolínea puede poner normas más estrictas (por ejemplo, prohibir cargar el powerbank durante el vuelo), así que consúltala antes de viajar.</p>
+<p>Fuente: IATA, <em>Passengers travelling with lithium batteries</em> (iata.org/batteries), 2026.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos Wh tiene un powerbank de 10.000 mAh?</summary><p>Unos 37 Wh a 3,7 V. Se puede llevar en la cabina del avión sin pedir permiso.</p></details><details><summary>¿Cuántos mAh son 100 Wh?</summary><p>Unos 27.000 mAh a 3,7 V. Es el límite para llevar una batería sin aprobación de la aerolínea.</p></details><details><summary>¿Puedo facturar un powerbank?</summary><p>No: los powerbanks y las baterías de litio de repuesto tienen que ir siempre en el equipaje de mano.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../autonomia-bateria-mah/"><strong>Calculadora de cargas de una batería externa (mAh)</strong><span>Calcula cuántas veces carga tu móvil una batería externa (power bank) según sus mAh, y su energía en Wh, teniendo en cuenta las pérdidas.</span></a><a class="tarjeta" href="../vatios-a-amperios/"><strong>Calculadora de vatios a amperios (y amperios a vatios)</strong><span>Convierte vatios a amperios o amperios a vatios en corriente continua, monofásica (230 V) o trifásica (400 V), con el factor de potencia.</span></a><a class="tarjeta" href="../ley-de-ohm/"><strong>Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia</strong><span>Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "de", "tipo": "opciones"}, {"id": "c", "tipo": "numero"}, {"id": "vol", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.c > 0 && v.vol > 0)) return "Escribe la capacidad y el voltaje.";
+var wh = v.de === "mah" ? v.c * v.vol / 1000 : v.c;
+var mah = wh * 1000 / v.vol;
+var avion = wh <= 100 ? "Hasta 100 Wh: se puede llevar sin pedir permiso" : wh <= 160 ? "Entre 100 y 160 Wh: necesitas la aprobación de la aerolínea (máximo 2 de repuesto)" : "Más de 160 Wh: no se admite como equipaje de pasajero";
+var r = [];
+if (v.de === "mah") r.push(["Energía", f(wh, 2) + " Wh", "texto"]); else r.push(["Capacidad", f(mah, 0) + " mAh", "texto"]);
+r.push(["En el avión (normas IATA)", avion, "texto"]);
+r.push(["Si es un powerbank o batería de repuesto", "Siempre en la cabina, nunca en la maleta facturada", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

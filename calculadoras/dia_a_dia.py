@@ -2451,4 +2451,64 @@ return r;
         ],
         "relacionadas": ["coste-coche-al-ano", "precio-por-kilo", "cuanto-cuesta-fumar", "tasa-de-ahorro"],
     },
+    {
+        "slug": "renting-o-comprar-coche",
+        "titulo": "Calculadora de renting o comprar coche",
+        "titulo_seo": "¿Renting o comprar coche? Compara el coste total al contado, financiado o con renting",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara cuánto te cuesta de verdad un coche con renting, comprado al contado o financiado, contando seguro, mantenimiento, impuestos y lo que vale al venderlo.",
+        "palabras": ["renting o comprar", "renting coche", "comprar coche financiado", "renting vs compra", "merece la pena el renting", "coste renting", "leasing coche particular"],
+        "intro": "Escribe la cuota del renting (que normalmente incluye seguro, mantenimiento e impuesto) y los datos de compra del mismo coche. Se compara el coste durante el plazo del renting, restando lo que podrías sacar al vender el coche comprado.",
+        "campos": [
+            {"id": "cuota", "etiqueta": "Cuota mensual del renting", "valor": 350, "unidad": "€/mes", "min": 0, "paso": 5},
+            {"id": "meses", "etiqueta": "Duración del renting", "valor": 48, "unidad": "meses", "min": 1, "paso": 12},
+            {"id": "precio", "etiqueta": "Precio de compra del coche", "valor": 25000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "venta", "etiqueta": "Valor del coche al acabar el plazo", "valor": 11000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "seguro", "etiqueta": "Seguro al año (si lo compras)", "valor": 600, "unidad": "€/año", "min": 0, "paso": 10},
+            {"id": "mant", "etiqueta": "Mantenimiento, ITV y neumáticos al año", "valor": 400, "unidad": "€/año", "min": 0, "paso": 10},
+            {"id": "imp", "etiqueta": "Impuesto de circulación al año", "valor": 100, "unidad": "€/año", "min": 0, "paso": 5},
+            {"id": "entrada", "etiqueta": "Entrada si lo financias", "valor": 5000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés del préstamo (TIN)", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+if (!(v.meses >= 1)) return "Escribe la duración del renting en meses.";
+var anios = v.meses / 12;
+var gastos = (v.seguro + v.mant + v.imp) * anios;
+var renting = v.cuota * v.meses;
+var contado = v.precio + gastos - v.venta;
+var capital = Math.max(v.precio - v.entrada, 0), i = v.tin / 1200;
+var cuotaF = capital === 0 ? 0 : (i === 0 ? capital / v.meses : capital * i / (1 - Math.pow(1 + i, -v.meses)));
+var financiado = Math.min(v.entrada, v.precio) + cuotaF * v.meses + gastos - v.venta;
+var op = [["el renting", renting], ["comprarlo al contado", contado], ["comprarlo financiado", financiado]].sort(function (a, b) { return a[1] - b[1]; });
+return [
+  ["Coste total con renting", renting, "eur0"],
+  ["Coste neto comprándolo al contado", contado, "eur0"],
+  ["Coste neto comprándolo financiado", financiado, "eur0"],
+  ["Cuota del préstamo", cuotaF, "eur"],
+  ["Coste al mes con renting", renting / v.meses, "eur"],
+  ["Coste al mes al contado", contado / v.meses, "eur"],
+  ["Opción más barata", "Sale más barato " + op[0][0] + ", " + Math.round(op[1][1] - op[0][1]).toLocaleString("es-ES") + " € menos que " + op[1][0], "texto"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se compara el renting con la compra</h2>
+<p>Con el renting pagas una cuota fija y, al terminar, devuelves el coche. Al comprarlo, pagas el coche y sus gastos, pero al final te queda un coche que puedes vender. Por eso se compara el coste neto durante el mismo plazo:</p>
+<code class="formula">renting = cuota × meses · contado = precio + gastos anuales × años − valor al final · financiado = entrada + cuota del préstamo × meses + gastos − valor al final</code>
+<p>La cuota del préstamo se calcula con el sistema francés (cuota fija) sobre el precio menos la entrada, al mismo plazo que el renting.</p>
+<p>Ejemplo: un coche de 25.000 € que vale 11.000 € a los 4 años, con 1.100 € de gastos al año, cuesta 25.000 + 4.400 − 11.000 = <strong>18.400 €</strong> al contado, frente a 350 × 48 = <strong>16.800 €</strong> de renting.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>Comprueba qué incluye la cuota del renting: seguro a todo riesgo, mantenimiento, neumáticos, impuesto y asistencia suelen ir incluidos, pero no siempre.</li>
+<li>El renting limita los kilómetros al año; los que te pases se cobran aparte, igual que los daños al devolverlo.</li>
+<li>El valor del coche al final es una estimación: depende de la marca, los kilómetros y el estado. Si lo pones más bajo, la compra sale peor.</li>
+<li>Si pagas al contado, también pierdes la rentabilidad que podría darte ese dinero invertido.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Compensa el renting a un particular?", "Suele compensar si cambias de coche cada pocos años, haces pocos kilómetros y valoras no tener gastos imprevistos. Si te quedas el coche muchos años, comprar suele salir más barato."),
+            ("¿Qué pasa al acabar el renting?", "Devuelves el coche. Algunas empresas ofrecen alargar el contrato o comprarlo por un valor residual pactado."),
+            ("¿El renting incluye el seguro?", "Normalmente sí, con un seguro a todo riesgo, aunque puede tener franquicia. Revisa el contrato."),
+        ],
+        "relacionadas": ["coste-coche-al-ano", "cuota-prestamo-coche", "coste-coche-electrico-vs-gasolina", "prestamo-personal"],
+    },
 ]

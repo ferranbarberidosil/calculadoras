@@ -1557,4 +1557,188 @@ return r;
         ],
         "relacionadas": ["km-h-a-nudos", "velocidad-media", "km-millas", "velocidad-a-ritmo"],
     },
+    {
+        "slug": "grados-a-radianes",
+        "titulo": "Conversor de grados a radianes (y radianes a grados)",
+        "titulo_seo": "Pasar grados a radianes y radianes a grados, con grados, minutos y segundos",
+        "categoria": "conversores",
+        "descripcion": "Convierte ángulos entre grados, radianes y grados, minutos y segundos (GMS). Muestra el resultado en múltiplos de π.",
+        "palabras": ["grados a radianes", "radianes a grados", "convertir angulos", "grados minutos segundos", "gms a decimal", "pi radianes", "sexagesimal"],
+        "intro": "Elige en qué formato tienes el ángulo y escríbelo. Verás su valor en radianes, en grados decimales y en grados, minutos y segundos.",
+        "campos": [
+            {"id": "de", "etiqueta": "El ángulo está en", "tipo": "opciones", "valor": "gr", "opciones": [("gr", "Grados decimales (°)"), ("rad", "Radianes (rad)"), ("gms", "Grados, minutos y segundos")]},
+            {"id": "x", "etiqueta": "Ángulo en grados", "valor": 180, "paso": "any", "segun": {"de": {"gr": "Ángulo en grados", "rad": "Ángulo en radianes", "gms": None}}},
+            {"id": "g", "etiqueta": "Grados", "valor": 45, "paso": 1, "segun": {"de": {"gr": None, "rad": None, "gms": "Grados"}}},
+            {"id": "m", "etiqueta": "Minutos", "valor": 30, "min": 0, "paso": 1, "segun": {"de": {"gr": None, "rad": None, "gms": "Minutos"}}},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "min": 0, "paso": "any", "segun": {"de": {"gr": None, "rad": None, "gms": "Segundos"}}},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var deg;
+if (v.de === "gr") deg = v.x;
+else if (v.de === "rad") deg = v.x * 180 / Math.PI;
+else { if (!(v.m >= 0 && v.m < 60 && v.s >= 0 && v.s < 60)) return "Los minutos y los segundos tienen que estar entre 0 y 59."; deg = (v.g < 0 ? -1 : 1) * (Math.abs(v.g) + v.m / 60 + v.s / 3600); }
+if (!isFinite(deg)) return "Escribe un ángulo.";
+var rad = deg * Math.PI / 180;
+var a = Math.abs(deg), G = Math.floor(a), resto = (a - G) * 60, M = Math.floor(resto), S = Math.round((resto - M) * 60 * 100) / 100;
+if (S >= 60) { S = 0; M++; } if (M >= 60) { M = 0; G++; }
+var gms = (deg < 0 ? "−" : "") + G + "° " + M + "′ " + f(S, 2) + "″";
+var r = [];
+if (v.de !== "rad") r.push(["En radianes", f(rad, 6) + " rad", "texto"]);
+r.push(["En múltiplos de π", f(deg / 180, 6) + " π rad", "texto"]);
+if (v.de !== "gr") r.push(["En grados decimales", f(deg, 6) + "°", "texto"]);
+if (v.de !== "gms") r.push(["En grados, minutos y segundos", gms, "texto"]);
+r.push(["Vueltas completas", f(deg / 360, 4), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo pasar grados a radianes</h2>
+<p>Una vuelta completa son 360 grados o 2π radianes, así que 180° equivalen a π radianes. De ahí salen las dos fórmulas:</p>
+<code class="formula">radianes = grados × π ÷ 180 · grados = radianes × 180 ÷ π</code>
+<p>Ejemplo: 90° son 90 × π ÷ 180 = π/2 ≈ <strong>1,5708 rad</strong>. Y 1 radián son 180 ÷ π ≈ <strong>57,2958°</strong>.</p>
+<h2>Grados, minutos y segundos</h2>
+<p>En el sistema sexagesimal cada grado tiene 60 minutos (′) y cada minuto 60 segundos (″). Para pasarlo a grados decimales se suma: grados + minutos ÷ 60 + segundos ÷ 3.600. Por ejemplo, 45° 30′ 0″ son 45,5°. Este formato es el habitual en coordenadas GPS, topografía y navegación.</p>
+<p>Los radianes son la unidad que usan las calculadoras científicas en modo RAD y lenguajes de programación como JavaScript o Python en sus funciones seno y coseno.</p>
+""",
+        "faq": [
+            ("¿Cuántos radianes son 360 grados?", "2π radianes, unos 6,2832 rad."),
+            ("¿Cuántos grados es un radián?", "Unos 57,2958°, es decir, 57° 17′ 44,81″."),
+            ("¿Cómo paso 30° a radianes?", "30 × π ÷ 180 = π/6 ≈ 0,5236 rad."),
+        ],
+        "relacionadas": ["seno-coseno-tangente", "pendiente-porcentaje-grados", "resolver-triangulo", "pitagoras"],
+    },
+    {
+        "slug": "hora-12h-a-24h",
+        "titulo": "Conversor de hora de 12 horas (a. m. / p. m.) a 24 horas",
+        "titulo_seo": "Pasar la hora de formato 12 horas (AM/PM) a 24 horas y al revés",
+        "categoria": "conversores",
+        "descripcion": "Convierte una hora con a. m. o p. m. al formato de 24 horas, o una hora de 24 horas a 12 horas. Aclara las dudas de las 12 a. m. y 12 p. m.",
+        "palabras": ["am pm a 24 horas", "formato 24 horas", "12 horas a 24 horas", "que hora es pm", "12 am", "12 pm", "hora militar", "convertir hora"],
+        "intro": "Escribe la hora tal como la tienes: con a. m. o p. m. (por ejemplo, 3:45 p. m.) para pasarla a 24 horas, o sin ellos (por ejemplo, 18:30) para pasarla a 12 horas.",
+        "campos": [
+            {"id": "h", "etiqueta": "Hora", "tipo": "texto", "valor": "3:45 p. m.", "ejemplo": "Por ejemplo: 3:45 p. m., 11 am o 18:30"},
+        ],
+        "calculo": r"""
+var t = String(v.h || "").toLowerCase().replace(/\s/g, "");
+var dos = function (n) { return (n < 10 ? "0" : "") + n; };
+var m12 = t.match(/^(\d{1,2})(?:[:h.](\d{2}))?([ap])\.?m?\.?$/);
+if (m12) {
+  var h = +m12[1], mi = m12[2] ? +m12[2] : 0;
+  if (h < 1 || h > 12 || mi > 59) return "En formato de 12 horas la hora va de 1 a 12 y los minutos de 0 a 59.";
+  var h24 = (h % 12) + (m12[3] === "p" ? 12 : 0);
+  return [["En formato 24 horas", dos(h24) + ":" + dos(mi), "texto"],
+    ["Momento del día", h24 < 6 ? "Madrugada" : h24 < 12 ? "Mañana" : h24 < 14 ? "Mediodía" : h24 < 21 ? "Tarde" : "Noche", "texto"]];
+}
+var m24 = t.match(/^(\d{1,2})(?:[:h.](\d{2}))?h?$/);
+if (m24) {
+  var H = +m24[1], M = m24[2] ? +m24[2] : 0;
+  if (H > 24 || M > 59 || (H === 24 && M > 0)) return "En formato de 24 horas la hora va de 0 a 23 y los minutos de 0 a 59.";
+  H = H % 24;
+  var h12 = H % 12 === 0 ? 12 : H % 12;
+  return [["En formato 12 horas", h12 + ":" + dos(M) + (H < 12 ? " a. m." : " p. m."), "texto"],
+    ["Momento del día", H < 6 ? "Madrugada" : H < 12 ? "Mañana" : H < 14 ? "Mediodía" : H < 21 ? "Tarde" : "Noche", "texto"]];
+}
+return "No entiendo la hora. Escríbela como 3:45 p. m., 11 am o 18:30.";
+""",
+        "explicacion": """
+<h2>Cómo pasar de a. m. / p. m. a 24 horas</h2>
+<p>En el formato de 12 horas, <em>a. m.</em> (ante meridiem) son las horas antes del mediodía y <em>p. m.</em> (post meridiem), las de después. La regla es sencilla:</p>
+<code class="formula">a. m.: la hora no cambia (salvo 12 a. m. = 00:00) · p. m.: se suman 12 (salvo 12 p. m. = 12:00)</code>
+<p>Ejemplos: 9:15 a. m. son las <strong>09:15</strong>; 3:45 p. m. son las <strong>15:45</strong>; 11:30 p. m. son las <strong>23:30</strong>.</p>
+<p>Para ir al revés, si la hora es 13 o más se le restan 12 y se añade p. m.; si es menor que 12 se deja igual con a. m. Las 00:00 son las 12 a. m. (medianoche) y las 12:00, las 12 p. m. (mediodía).</p>
+<p>En España y en casi toda Hispanoamérica el formato oficial es el de 24 horas, pero en Estados Unidos, México o Colombia se usa mucho el de 12 horas en la vida diaria.</p>
+""",
+        "faq": [
+            ("¿Las 12 a. m. son mediodía o medianoche?", "Medianoche: las 12 a. m. son las 00:00. Las 12 p. m. son las 12:00 del mediodía."),
+            ("¿Qué hora es 7 p. m.?", "Las 19:00."),
+            ("¿Qué hora es 20:00 en formato a. m. / p. m.?", "Las 8:00 p. m."),
+        ],
+        "relacionadas": ["calculadora-horas", "minutos-a-horas", "diferencia-horaria"],
+    },
+    {
+        "slug": "newton-a-kilogramos",
+        "titulo": "Conversor de newtons a kilogramos-fuerza y peso en otros planetas",
+        "titulo_seo": "Pasar newtons a kilos (kgf) y al revés, y cuánto pesarías en otros planetas",
+        "categoria": "conversores",
+        "descripcion": "Convierte fuerzas entre newtons, kilonewtons, kilogramos-fuerza y libras-fuerza, y calcula cuánto pesa una masa en la Luna, Marte o Júpiter.",
+        "palabras": ["newton a kg", "newtons a kilogramos", "kgf a newton", "kilonewton", "peso en otros planetas", "peso en la luna", "peso en marte", "libras fuerza"],
+        "intro": "Elige si quieres convertir una fuerza entre unidades o saber cuánto pesaría una masa en otros planetas.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres hacer", "tipo": "opciones", "valor": "fuerza", "opciones": [("fuerza", "Convertir una fuerza"), ("planeta", "Peso en otros planetas")]},
+            {"id": "x", "etiqueta": "Fuerza", "valor": 100, "min": 0, "paso": "any", "segun": {"modo": {"fuerza": "Fuerza", "planeta": None}}},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "n", "opciones": [("n", "Newtons (N)"), ("kn", "Kilonewtons (kN)"), ("kgf", "Kilogramos-fuerza (kgf o kp)"), ("lbf", "Libras-fuerza (lbf)")], "segun": {"modo": {"fuerza": "Está en", "planeta": None}}},
+            {"id": "masa", "etiqueta": "Masa", "valor": 70, "unidad": "kg", "min": 0, "paso": "any", "segun": {"modo": {"fuerza": None, "planeta": "Masa"}}},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var G0 = 9.80665;
+if (v.modo === "fuerza") {
+  if (!(v.x >= 0)) return "Escribe una fuerza.";
+  var n = v.x * { n: 1, kn: 1000, kgf: G0, lbf: 4.4482216 }[v.de];
+  var r = [["Newtons", f(n, 3) + " N", "texto", "n"], ["Kilonewtons", f(n / 1000, 5) + " kN", "texto", "kn"],
+    ["Kilogramos-fuerza", f(n / G0, 3) + " kgf", "texto", "kgf"], ["Libras-fuerza", f(n / 4.4482216, 3) + " lbf", "texto", "lbf"]];
+  r = r.filter(function (x) { return x[3] !== v.de; }).map(function (x) { return x.slice(0, 3); });
+  r.push(["Masa que pesa eso en la Tierra", f(n / G0, 3) + " kg", "texto"]);
+  return r;
+}
+if (!(v.masa > 0)) return "Escribe la masa en kilos.";
+var pl = [["Tierra", G0], ["Luna", 1.62], ["Mercurio", 3.7], ["Venus", 8.87], ["Marte", 3.71], ["Júpiter", 24.79], ["Saturno", 10.44], ["Urano", 8.87], ["Neptuno", 11.15]];
+return pl.map(function (p) { return ["En " + p[0], f(v.masa * p[1], 1) + " N (lo que en la Tierra marcarían " + f(v.masa * p[1] / G0, 1) + " kg)", "texto"]; });
+""",
+        "explicacion": """
+<h2>Newtons y kilogramos: fuerza y masa</h2>
+<p>El kilogramo mide la <strong>masa</strong> (la cantidad de materia) y el newton mide la <strong>fuerza</strong>. El peso es una fuerza: la que ejerce la gravedad sobre una masa. En la Tierra, la gravedad estándar es 9,80665 m/s², así que una masa de 1 kg pesa 9,80665 N. A esa fuerza se le llama kilogramo-fuerza (kgf) o kilopondio (kp):</p>
+<code class="formula">1 kgf = 9,80665 N · 1 kN = 1.000 N ≈ 101,97 kgf · 1 lbf = 4,44822 N · peso (N) = masa (kg) × g</code>
+<p>Ejemplo: 100 N equivalen a 100 ÷ 9,80665 = <strong>10,2 kgf</strong>, es decir, al peso de unos 10,2 kg en la Tierra.</p>
+<h2>Peso en otros planetas</h2>
+<p>Tu masa es la misma en cualquier lugar, pero tu peso cambia con la gravedad. Se usan los valores medios de gravedad en superficie publicados por la NASA: Luna 1,62 m/s², Marte 3,71, Júpiter 24,79 (en su caso, a la altura de las nubes, porque no tiene superficie sólida). Una persona de 70 kg en la Luna pesaría lo que en la Tierra pesan unos 11,6 kg.</p>
+""",
+        "faq": [
+            ("¿Cuántos newtons son 1 kg?", "Una masa de 1 kg pesa 9,80665 N en la Tierra (se suele redondear a 9,8 o a 10 N)."),
+            ("¿Cuántos kilos son 1 kN?", "1 kN equivale a unos 101,97 kgf, el peso de unos 102 kg."),
+            ("¿Cuánto pesaría en Marte?", "Algo más de un tercio que en la Tierra: la gravedad de Marte es 3,71 m/s², un 38 % de la terrestre."),
+        ],
+        "relacionadas": ["kg-libras", "bar-psi", "kw-a-cv", "notacion-cientifica"],
+    },
+    {
+        "slug": "wh-a-mah",
+        "titulo": "Conversor de Wh a mAh (y mAh a Wh) para baterías",
+        "titulo_seo": "Pasar vatios hora (Wh) a miliamperios hora (mAh) y saber si tu batería puede ir en el avión",
+        "categoria": "conversores",
+        "descripcion": "Convierte la capacidad de una batería o powerbank entre Wh y mAh según su voltaje, y comprueba los límites de Wh para llevarla en el avión.",
+        "palabras": ["wh a mah", "mah a wh", "vatios hora", "powerbank avion", "bateria avion 100 wh", "capacidad bateria", "miliamperios hora"],
+        "intro": "Escribe la capacidad de la batería y su voltaje nominal (en las baterías de litio de móviles y powerbanks suele ser 3,6 o 3,7 V; viene en la etiqueta).",
+        "campos": [
+            {"id": "de", "etiqueta": "La capacidad está en", "tipo": "opciones", "valor": "mah", "opciones": [("mah", "Miliamperios hora (mAh)"), ("wh", "Vatios hora (Wh)")]},
+            {"id": "c", "etiqueta": "Capacidad", "valor": 20000, "min": 0, "paso": "any", "segun": {"de": {"mah": "Capacidad en mAh", "wh": "Capacidad en Wh"}}},
+            {"id": "vol", "etiqueta": "Voltaje nominal", "valor": 3.7, "unidad": "V", "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.c > 0 && v.vol > 0)) return "Escribe la capacidad y el voltaje.";
+var wh = v.de === "mah" ? v.c * v.vol / 1000 : v.c;
+var mah = wh * 1000 / v.vol;
+var avion = wh <= 100 ? "Hasta 100 Wh: se puede llevar sin pedir permiso" : wh <= 160 ? "Entre 100 y 160 Wh: necesitas la aprobación de la aerolínea (máximo 2 de repuesto)" : "Más de 160 Wh: no se admite como equipaje de pasajero";
+var r = [];
+if (v.de === "mah") r.push(["Energía", f(wh, 2) + " Wh", "texto"]); else r.push(["Capacidad", f(mah, 0) + " mAh", "texto"]);
+r.push(["En el avión (normas IATA)", avion, "texto"]);
+r.push(["Si es un powerbank o batería de repuesto", "Siempre en la cabina, nunca en la maleta facturada", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo pasar mAh a Wh</h2>
+<p>Los miliamperios hora (mAh) miden la carga de una batería y los vatios hora (Wh), la energía que guarda. Para pasar de uno a otro hace falta el voltaje nominal:</p>
+<code class="formula">Wh = mAh × V ÷ 1.000 · mAh = Wh × 1.000 ÷ V</code>
+<p>Ejemplo: un powerbank de 20.000 mAh a 3,7 V guarda 20.000 × 3,7 ÷ 1.000 = <strong>74 Wh</strong>. Usa siempre el voltaje de la propia batería (3,6–3,85 V en celdas de litio): si usas los 5 V del puerto USB, el resultado no coincide con la etiqueta.</p>
+<h2>Baterías en el avión</h2>
+<p>Según la guía de la IATA para pasajeros que viajan con baterías de litio (Reglamento de Mercancías Peligrosas, edición de 2026), las baterías de iones de litio de hasta 100 Wh se pueden llevar; las de más de 100 Wh y hasta 160 Wh necesitan la aprobación de la aerolínea, con un máximo de dos de repuesto; y las de más de 160 Wh no se admiten. Los powerbanks y las baterías de repuesto van siempre en el equipaje de mano. Cada aerolínea puede poner normas más estrictas (por ejemplo, prohibir cargar el powerbank durante el vuelo), así que consúltala antes de viajar.</p>
+<p>Fuente: IATA, <em>Passengers travelling with lithium batteries</em> (iata.org/batteries), 2026.</p>
+""",
+        "faq": [
+            ("¿Cuántos Wh tiene un powerbank de 10.000 mAh?", "Unos 37 Wh a 3,7 V. Se puede llevar en la cabina del avión sin pedir permiso."),
+            ("¿Cuántos mAh son 100 Wh?", "Unos 27.000 mAh a 3,7 V. Es el límite para llevar una batería sin aprobación de la aerolínea."),
+            ("¿Puedo facturar un powerbank?", "No: los powerbanks y las baterías de litio de repuesto tienen que ir siempre en el equipaje de mano."),
+        ],
+        "relacionadas": ["autonomia-bateria-mah", "vatios-a-amperios", "ley-de-ohm", "consumo-electrico"],
+    },
 ]

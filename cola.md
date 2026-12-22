@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] renting-o-comprar-coche — comparar el renting de un coche con comprarlo al contado o financiado (dia-a-dia)
-- [ ] grados-a-radianes — pasar grados a radianes y al revés, con grados, minutos y segundos (conversores)
-- [ ] hora-12h-a-24h — convertir la hora de formato 12 horas (a. m. / p. m.) a 24 horas y al revés (conversores)
-- [ ] newton-a-kilogramos — newtons a kilogramos-fuerza y al revés, peso en otros planetas (conversores)
-- [ ] wh-a-mah — pasar vatios hora (Wh) a miliamperios hora (mAh) según el voltaje, para baterías y vuelos (conversores)
 - [ ] tabla-de-multiplicar — tabla de multiplicar de cualquier número, para practicar (matematicas)
 - [ ] numero-aleatorio-sorteo — número aleatorio entre dos valores para sorteos, sin repetir (matematicas)
 - [ ] fraccion-a-porcentaje — pasar una fracción a porcentaje y a decimal (matematicas)
@@ -226,3 +221,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] interes-anual-a-mensual — publicada el 2026-12-22
 - [x] cuadro-amortizacion-prestamo — publicada el 2026-12-22
 - [x] coste-por-uso — publicada el 2026-12-22
+- [x] renting-o-comprar-coche — publicada el 2026-12-22
+- [x] grados-a-radianes — publicada el 2026-12-22
+- [x] hora-12h-a-24h — publicada el 2026-12-22
+- [x] newton-a-kilogramos — publicada el 2026-12-22
+- [x] wh-a-mah — publicada el 2026-12-22

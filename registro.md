@@ -39,3 +39,4 @@
 | 2026-12-22 | 5 (publicadas directamente: vatios a amperios, ley de Ohm, píxeles a centímetros, relación de aspecto y metros por segundo a km/h) | 218 |
 | 2026-12-22 | 5 (publicadas directamente: desviación típica, tamaño de muestra, ecuaciones de primer grado, sistemas de ecuaciones 2x2 y resolver triángulos) | 223 |
 | 2026-12-22 | 5 (publicadas directamente: media geométrica y armónica, VAN y TIR, interés anual a mensual, cuadro de amortización de un préstamo y coste por uso) y cola rellenada | 228 |
+| 2026-12-22 | 5 (publicadas directamente: renting o comprar coche, grados a radianes, hora de 12 h a 24 h, newtons a kilogramos y Wh a mAh) | 233 |
