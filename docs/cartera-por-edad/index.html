@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué porcentaje de acciones y bonos tener según tu edad | TodoCalcula</title>
+<meta name="description" content="Calcula qué parte de tu cartera poner en acciones y en renta fija según tu edad y tu perfil de riesgo, con las reglas 100, 110 y 120 menos la edad.">
+<link rel="canonical" href="https://todocalcula.es/cartera-por-edad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qué porcentaje de acciones y bonos tener según tu edad | TodoCalcula">
+<meta property="og:description" content="Calcula qué parte de tu cartera poner en acciones y en renta fija según tu edad y tu perfil de riesgo, con las reglas 100, 110 y 120 menos la edad.">
+<meta property="og:url" content="https://todocalcula.es/cartera-por-edad/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Reparto de la cartera según la edad: acciones y bonos", "url": "https://todocalcula.es/cartera-por-edad/", "description": "Calcula qué parte de tu cartera poner en acciones y en renta fija según tu edad y tu perfil de riesgo, con las reglas 100, 110 y 120 menos la edad.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué regla me conviene?", "acceptedAnswer": {"@type": "Answer", "text": "La de 100 es la más prudente y la de 120 la más agresiva. Hoy, con vidas más largas, muchos usan 110 o 120. Lo importante es poder aguantar las caídas sin vender."}}, {"@type": "Question", "name": "¿Y el fondo de emergencia?", "acceptedAnswer": {"@type": "Answer", "text": "Va aparte: antes de invertir, guarda de 3 a 6 meses de gastos en una cuenta. La regla se aplica al dinero que no vas a necesitar en años."}}, {"@type": "Question", "name": "¿Cada cuánto cambio el reparto?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes revisarlo una vez al año al rebalancear la cartera, bajando un punto de acciones por año."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Reparto de la cartera según la edad: acciones y bonos", "item": "https://todocalcula.es/cartera-por-edad/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Reparto de la cartera según la edad: acciones y bonos</span></nav>
+  <h1>Reparto de la cartera según la edad: acciones y bonos</h1>
+  <p class="intro">Escribe tu edad, cuánto vas a invertir y tu perfil. Es una regla orientativa para empezar, no un consejo personalizado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="edad"><span class="et">Tu edad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="110" id="edad" name="edad" value="35"><span>años</span></div></label><label class="campo" for="perfil"><span class="et">Perfil de riesgo</span><select id="perfil" name="perfil"><option value="100">Prudente (100 − edad)</option><option value="110" selected>Moderado (110 − edad)</option><option value="120">Decidido (120 − edad)</option></select></label><label class="campo" for="cap"><span class="et">Dinero que vas a invertir</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="20000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La regla</h2>
+<p>Una regla muy usada para empezar es restar tu edad a un número según tu perfil:</p>
+<code class="formula">% en acciones = 100, 110 o 120 − edad</code>
+<p>El resto va a renta fija. La idea es que cuanto más joven eres, más tiempo tienes para recuperarte de las caídas de la bolsa, y que conforme te acercas a necesitar el dinero conviene reducir el riesgo. Ponemos un mínimo del 10 % en acciones.</p>
+<h2>Ejemplo</h2>
+<p>Con 35 años y perfil moderado: 110 − 35 = <strong>75 % en acciones</strong> y 25 % en renta fija. Con 20.000 €, 15.000 en un fondo de acciones y 5.000 en renta fija.</p>
+<h2>La caída posible</h2>
+<p>Como referencia, en las peores crisis la bolsa mundial ha llegado a caer cerca de un 50 % y la renta fija de calidad, mucho menos. Calculamos una caída orientativa suponiendo un 50 % en acciones y un 10 % en renta fija. Si esa cifra en euros te quitaría el sueño, elige un perfil más prudente.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué regla me conviene?</summary><p>La de 100 es la más prudente y la de 120 la más agresiva. Hoy, con vidas más largas, muchos usan 110 o 120. Lo importante es poder aguantar las caídas sin vender.</p></details><details><summary>¿Y el fondo de emergencia?</summary><p>Va aparte: antes de invertir, guarda de 3 a 6 meses de gastos en una cuenta. La regla se aplica al dinero que no vas a necesitar en años.</p></details><details><summary>¿Cada cuánto cambio el reparto?</summary><p>Puedes revisarlo una vez al año al rebalancear la cartera, bajando un punto de acciones por año.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rebalanceo-cartera/"><strong>Rebalanceo de cartera: cuánto comprar o vender</strong><span>Calcula cuánto tienes que comprar o vender de cada fondo o activo para volver al reparto que quieres en tu cartera, con o sin dinero nuevo.</span></a><a class="tarjeta" href="../rentabilidad-cartera/"><strong>Rentabilidad de una cartera con varios fondos</strong><span>Calcula la rentabilidad total de tu cartera a partir del peso y la rentabilidad de cada fondo, acción o activo, y la ganancia en euros.</span></a><a class="tarjeta" href="../fondo-de-emergencia/"><strong>Calculadora de fondo de emergencia</strong><span>Calcula cuánto dinero deberías tener ahorrado para imprevistos según tus gastos y tu situación laboral, y en cuántos meses lo conseguirás.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "edad", "tipo": "numero"}, {"id": "perfil", "tipo": "opciones"}, {"id": "cap", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var e = Number(v.edad), base = Number(v.perfil), c = Number(v.cap) || 0;
+if (!(e >= 0 && e <= 110)) return "Escribe una edad válida.";
+var rv = Math.max(10, Math.min(100, base - e)), rf = 100 - rv;
+var r = [
+  ["Renta variable (acciones)", rv, "pct"],
+  ["Renta fija (bonos, depósitos)", rf, "pct"],
+];
+if (c > 0) { r.push(["En acciones", c * rv / 100, "eur0"]); r.push(["En renta fija", c * rf / 100, "eur0"]); }
+r.push(["Perfil de la cartera", rv >= 80 ? "Muy agresiva: grandes subidas y bajadas" : rv >= 60 ? "Dinámica" : rv >= 40 ? "Equilibrada" : "Conservadora", "texto"]);
+r.push(["Caída posible en un año muy malo (orientativa)", rv * 0.5 + rf * 0.1, "pct"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

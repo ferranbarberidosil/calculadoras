@@ -357,3 +357,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] coste-oportunidad — publicada el 2026-12-22
 - [x] patrimonio-neto — publicada el 2026-12-22
 - [x] dividendos-necesarios-vivir — publicada el 2026-12-22
+- [x] coast-fire — publicada el 2026-12-22
+- [x] aportaciones-periodicas-dca — publicada el 2026-12-22
+- [x] rebalanceo-cartera — publicada el 2026-12-22
+- [x] cartera-por-edad — publicada el 2026-12-22
+- [x] rentabilidad-cartera — publicada el 2026-12-22

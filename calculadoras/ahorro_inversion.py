@@ -1803,4 +1803,266 @@ return r;
         ],
         "relacionadas": ["dividendos", "independencia-financiera", "cuanto-me-dura-mi-ahorro", "interes-compuesto"],
     },
+{
+        "slug": "coast-fire",
+        "titulo": "Coast FIRE: cuánto necesito invertido para dejar de ahorrar",
+        "titulo_seo": "Coast FIRE: cuánto necesito tener invertido para dejar de ahorrar para la jubilación",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula tu número Coast FIRE: el dinero que necesitas tener invertido hoy para que, sin aportar más, crezca hasta lo que necesitas para jubilarte.",
+        "palabras": ["coast fire", "coast fire calculadora", "numero coast fire", "dejar de ahorrar jubilacion", "fire españa", "independencia financiera coast", "barista fire"],
+        "intro": "Escribe tu edad, a qué edad quieres jubilarte, cuánto gastarás al año entonces (en euros de hoy) y lo que tienes invertido.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Tu edad", "valor": 32, "min": 0, "max": 100, "paso": 1, "unidad": "años"},
+            {"id": "jub", "etiqueta": "Edad a la que quieres jubilarte", "valor": 65, "min": 1, "max": 100, "paso": 1, "unidad": "años"},
+            {"id": "gasto", "etiqueta": "Gasto anual que cubrirán tus inversiones (en euros de hoy)", "valor": 18000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "tasa", "etiqueta": "Tasa de retirada segura", "valor": 4, "min": 0.1, "paso": "any", "unidad": "%"},
+            {"id": "rent", "etiqueta": "Rentabilidad real anual (descontada la inflación)", "valor": 4, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "tengo", "etiqueta": "Lo que ya tienes invertido", "valor": 60000, "min": 0, "paso": 1000, "unidad": "€"},
+        ],
+        "calculo": r"""
+var e = Number(v.edad), j = Number(v.jub), g = Number(v.gasto), w = Number(v.tasa) / 100, r = Number(v.rent) / 100, c = Number(v.tengo) || 0;
+if (!(j > e)) return "La edad de jubilación tiene que ser mayor que tu edad.";
+if (!(g > 0)) return "Escribe el gasto anual.";
+if (!(w > 0 && r >= 0)) return "Revisa la tasa de retirada y la rentabilidad.";
+var fire = g / w, n = j - e;
+var coast = fire / Math.pow(1 + r, n);
+var res = [
+  ["Tu número Coast FIRE (lo que necesitas hoy)", coast, "eur0"],
+  ["Número FIRE a la jubilación (en euros de hoy)", fire, "eur0"],
+  ["Lo que tienes ahora", c, "eur0"],
+];
+if (c >= coast) {
+  res.push(["Situación", "¡Ya has llegado! Sin aportar más, tu dinero llegaría a " + Math.round(c * Math.pow(1 + r, n)).toLocaleString("es-ES") + " € a los " + j + " años", "texto"]);
+} else {
+  res.push(["Te falta", coast - c, "eur0"]);
+  if (c > 0 && r > 0) {
+    var edadCoast = Math.log(fire / c) / Math.log(1 + r);
+    res.push(["Sin aportar más, llegarías al número FIRE a los", e + edadCoast, "anios"]);
+  }
+}
+return res;
+""",
+        "explicacion": """
+<h2>Qué es Coast FIRE</h2>
+<p>FIRE (independencia financiera, jubilación anticipada) es tener invertido lo suficiente para vivir de ello. <strong>Coast FIRE</strong> es un paso intermedio: tener ya invertido lo necesario para que, sin aportar nada más, el interés compuesto lo haga crecer hasta tu número FIRE a la edad de jubilación. A partir de ahí solo necesitas ganar lo que gastas.</p>
+<code class="formula">Número FIRE = gasto anual ÷ tasa de retirada</code>
+<code class="formula">Número Coast FIRE = número FIRE ÷ (1 + rentabilidad real)<sup>años hasta la jubilación</sup></code>
+<p>Trabajamos con rentabilidad <strong>real</strong> (descontada la inflación) para que todo esté en euros de hoy.</p>
+<h2>Ejemplo</h2>
+<p>Con 32 años, para cubrir 18.000 € al año a los 65 con la regla del 4 % necesitas 450.000 €. Con un 4 % real anual durante 33 años, te basta con tener hoy unos <strong>123.000 €</strong>. Si tienes 60.000 €, te faltan unos 63.000 €.</p>
+<p>Recuerda que en España la pensión pública cubrirá parte de tus gastos: pon como gasto solo lo que quieras cubrir con tus inversiones.</p>
+""",
+        "faq": [
+            ("¿Qué rentabilidad real pongo?", "Para una cartera de fondos indexados mayoritariamente en acciones se suele usar entre un 3 y un 5 % real anual. Cuanto más prudente, más seguro el resultado."),
+            ("¿Qué es la tasa de retirada del 4 %?", "Es la regla que dice que sacando el 4 % de la cartera el primer año, y subiéndolo con la inflación, el dinero suele durar al menos 30 años. Para jubilaciones más largas, mejor un 3 o 3,5 %."),
+            ("¿Y Barista FIRE?", "Es parecido: tienes suficiente invertido para cubrir parte de tus gastos y trabajas a tiempo parcial para el resto."),
+        ],
+        "relacionadas": ["independencia-financiera", "cuanto-me-dura-mi-ahorro", "ahorro-mensual-jubilacion", "interes-compuesto"],
+    },
+{
+        "slug": "aportaciones-periodicas-dca",
+        "titulo": "Inversión periódica (DCA): precio medio con aportaciones fijas",
+        "titulo_seo": "Dollar cost averaging (DCA): cuánto compras invirtiendo lo mismo cada mes",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántas participaciones compras invirtiendo la misma cantidad cada mes a precios distintos, tu precio medio y tu ganancia con el precio actual.",
+        "palabras": ["dca", "dollar cost averaging", "aportaciones periodicas", "invertir cada mes misma cantidad", "precio medio aportaciones", "promediar coste", "inversion periodica fondos"],
+        "intro": "Escribe cuánto inviertes cada vez y los precios de cada compra, separados por punto y coma. Te decimos tu precio medio y cómo vas con el precio actual.",
+        "campos": [
+            {"id": "cuota", "etiqueta": "Cantidad que inviertes cada vez", "valor": 200, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "precios", "etiqueta": "Precios de cada compra", "tipo": "texto", "valor": "50; 45; 40; 42; 48; 55", "ejemplo": "Por ejemplo: 50; 45; 40; 42 (un precio por compra)"},
+            {"id": "actual", "etiqueta": "Precio actual", "valor": 52, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var q = Number(v.cuota), a = Number(v.actual) || 0;
+if (!(q > 0)) return "Escribe la cantidad que inviertes cada vez.";
+var ps = String(v.precios || "").split(/[;\n]+/).map(function (s) { s = s.trim(); if (!s) return NaN; return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); }).filter(function (x) { return !isNaN(x); });
+if (!ps.length) return "Escribe al menos un precio.";
+for (var i = 0; i < ps.length; i++) if (!(ps[i] > 0)) return "Todos los precios tienen que ser mayores que 0.";
+var part = 0; ps.forEach(function (p) { part += q / p; });
+var inv = q * ps.length;
+var media = ps.reduce(function (s, p) { return s + p; }, 0) / ps.length;
+var r = [
+  ["Tu precio medio de compra", inv / part, "eur"],
+  ["Media simple de los precios", media, "eur"],
+  ["Participaciones compradas", part, "num"],
+  ["Dinero invertido", inv, "eur"],
+];
+if (a > 0) {
+  var val = part * a;
+  r.push(["Valor actual", val, "eur"]);
+  r.push([val >= inv ? "Ganancia" : "Pérdida", Math.abs(val - inv), "eur"]);
+  r.push(["Rentabilidad", (val - inv) / inv * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>Con el <strong>dollar cost averaging</strong> (DCA) inviertes la misma cantidad cada mes, pase lo que pase. Cuando el precio está bajo compras más participaciones y cuando está alto, menos. Por eso tu precio medio queda <strong>por debajo de la media de los precios</strong>.</p>
+<code class="formula">Participaciones de cada compra = cantidad ÷ precio</code>
+<code class="formula">Precio medio = total invertido ÷ participaciones totales</code>
+<h2>Ejemplo</h2>
+<p>Inviertes 200 € seis meses a 50, 45, 40, 42, 48 y 55 €. La media de los precios es 46,67 €, pero tu precio medio es de unos <strong>46,14 €</strong> porque compraste más cuando estaba barato. Con el precio a 52 €, vas ganando un 12,7 %.</p>
+<h2>Ventajas</h2>
+<ul>
+<li>Quita la presión de acertar el mejor momento para entrar.</li>
+<li>Crea el hábito de invertir y suaviza el efecto de las caídas.</li>
+<li>Encaja con invertir una parte del sueldo cada mes.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Es mejor el DCA que invertir todo de golpe?", "Si ya tienes el dinero, estadísticamente invertirlo de golpe suele dar más rentabilidad porque los mercados suben más veces de las que bajan. Pero el DCA reduce el riesgo de entrar justo antes de una caída y es más llevadero."),
+            ("¿Cada cuánto debo aportar?", "Lo más habitual es cada mes, al cobrar el sueldo. Fíjate en que las comisiones por compra no se coman las aportaciones pequeñas."),
+            ("¿Sirve para criptomonedas?", "Sí, el cálculo es el mismo. Pon los precios de cada compra en euros."),
+        ],
+        "relacionadas": ["precio-medio-acciones", "interes-compuesto", "rentabilidad-inversion", "comisiones-fondos-inversion"],
+    },
+{
+        "slug": "rebalanceo-cartera",
+        "titulo": "Rebalanceo de cartera: cuánto comprar o vender",
+        "titulo_seo": "Rebalancear cartera: cuánto comprar o vender de cada fondo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto tienes que comprar o vender de cada fondo o activo para volver al reparto que quieres en tu cartera, con o sin dinero nuevo.",
+        "palabras": ["rebalanceo cartera", "rebalancear cartera", "rebalanceo fondos indexados", "reparto cartera porcentajes", "cuanto comprar de cada fondo", "asset allocation rebalanceo", "cartera 80 20"],
+        "intro": "Escribe el valor actual de cada parte de tu cartera, el porcentaje que quieres de cada una y, si vas a aportar, el dinero nuevo. Deja a 0 las que no uses.",
+        "campos": [
+            {"id": "a", "etiqueta": "Valor actual de la renta variable (acciones)", "valor": 42000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "pa", "etiqueta": "Porcentaje que quieres de renta variable", "valor": 70, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "b", "etiqueta": "Valor actual de la renta fija (bonos)", "valor": 12000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "pb", "etiqueta": "Porcentaje que quieres de renta fija", "valor": 25, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "c", "etiqueta": "Valor actual de otro activo (liquidez, oro…)", "valor": 1000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "pc", "etiqueta": "Porcentaje que quieres del otro activo", "valor": 5, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "nuevo", "etiqueta": "Dinero nuevo que vas a aportar", "valor": 0, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "modo", "etiqueta": "Forma de rebalancear", "tipo": "opciones", "valor": "todo", "opciones": [("todo", "Comprando y vendiendo lo necesario"), ("solo", "Solo con el dinero nuevo, sin vender")]},
+        ],
+        "calculo": r"""
+var val = [Number(v.a) || 0, Number(v.b) || 0, Number(v.c) || 0], obj = [Number(v.pa) || 0, Number(v.pb) || 0, Number(v.pc) || 0];
+var nom = ["Renta variable", "Renta fija", "Otro activo"], nuevo = Number(v.nuevo) || 0;
+var sp = obj[0] + obj[1] + obj[2];
+if (Math.abs(sp - 100) > 0.01) return "Los porcentajes que quieres tienen que sumar 100 (ahora suman " + sp + ").";
+var tot = val[0] + val[1] + val[2] + nuevo;
+if (!(tot > 0)) return "Escribe el valor de tu cartera.";
+var r = [["Valor total de la cartera (con el dinero nuevo)", tot, "eur0"]];
+var objE = obj.map(function (p) { return tot * p / 100; });
+var dif = objE.map(function (x, i) { return x - val[i]; });
+if (v.modo === "solo") {
+  var falt = dif.map(function (d) { return Math.max(0, d); }), sf = falt[0] + falt[1] + falt[2];
+  for (var i = 0; i < 3; i++) if (val[i] > 0 || obj[i] > 0) r.push([nom[i] + ": compra", sf > 0 ? falt[i] / sf * nuevo : 0, "eur0"]);
+  if (nuevo < sf - 0.5) r.push(["Aviso", "Con el dinero nuevo no llegas al reparto exacto: te acercas todo lo posible sin vender", "texto"]);
+} else {
+  for (var k = 0; k < 3; k++) if (val[k] > 0 || obj[k] > 0) r.push([nom[k] + (dif[k] >= 0 ? ": compra" : ": vende"), Math.abs(dif[k]), "eur0"]);
+}
+for (var m = 0; m < 3; m++) if (val[m] > 0 || obj[m] > 0) r.push([nom[m] + ": porcentaje actual", (val[0] + val[1] + val[2]) > 0 ? val[m] / (val[0] + val[1] + val[2]) * 100 : 0, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Por qué rebalancear</h2>
+<p>Con el tiempo, lo que más sube pesa cada vez más en tu cartera y el riesgo cambia sin que te des cuenta. <strong>Rebalancear</strong> es volver al reparto que elegiste: vender un poco de lo que ha subido y comprar lo que se ha quedado atrás.</p>
+<code class="formula">Objetivo de cada activo = valor total × porcentaje objetivo</code>
+<code class="formula">Compra o venta = objetivo − valor actual</code>
+<p>Si eliges rebalancear solo con dinero nuevo, repartimos la aportación entre los activos que están por debajo de su objetivo, sin vender nada.</p>
+<h2>Ejemplo</h2>
+<p>Una cartera de 55.000 € con 42.000 en acciones (76 %), 12.000 en bonos (22 %) y 1.000 en liquidez (2 %), y un objetivo de 70/25/5: hay que vender 3.500 € de acciones y comprar 1.750 € de bonos y 1.750 € de liquidez.</p>
+<h2>Cada cuánto</h2>
+<p>Lo habitual es una vez al año, o cuando un activo se desvía más de 5 puntos de su objetivo. En España, traspasar entre fondos de inversión no tributa, pero vender ETF o acciones sí.</p>
+""",
+        "faq": [
+            ("¿Rebalancear hace perder rentabilidad?", "A veces un poco, porque vendes lo que más sube. A cambio mantienes el nivel de riesgo que elegiste, que es el objetivo."),
+            ("¿Cómo rebalanceo sin pagar impuestos?", "Con fondos de inversión, mediante traspasos, que no tributan en España. O usando solo las aportaciones nuevas para comprar lo que se ha quedado atrás."),
+            ("¿Qué reparto elijo?", "Depende de tu edad, tu plazo y cuánto toleras las caídas. La calculadora de cartera por edad te da un punto de partida."),
+        ],
+        "relacionadas": ["cartera-por-edad", "rentabilidad-cartera", "porcentaje-de-un-total", "comisiones-fondos-inversion"],
+    },
+{
+        "slug": "cartera-por-edad",
+        "titulo": "Reparto de la cartera según la edad: acciones y bonos",
+        "titulo_seo": "Qué porcentaje de acciones y bonos tener según tu edad",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula qué parte de tu cartera poner en acciones y en renta fija según tu edad y tu perfil de riesgo, con las reglas 100, 110 y 120 menos la edad.",
+        "palabras": ["cartera por edad", "regla 100 menos edad", "porcentaje acciones bonos edad", "asset allocation edad", "cuanto invertir en renta variable", "regla 120 menos edad", "perfil de riesgo cartera"],
+        "intro": "Escribe tu edad, cuánto vas a invertir y tu perfil. Es una regla orientativa para empezar, no un consejo personalizado.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Tu edad", "valor": 35, "min": 0, "max": 110, "paso": 1, "unidad": "años"},
+            {"id": "perfil", "etiqueta": "Perfil de riesgo", "tipo": "opciones", "valor": 110, "opciones": [(100, "Prudente (100 − edad)"), (110, "Moderado (110 − edad)"), (120, "Decidido (120 − edad)")]},
+            {"id": "cap", "etiqueta": "Dinero que vas a invertir", "valor": 20000, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var e = Number(v.edad), base = Number(v.perfil), c = Number(v.cap) || 0;
+if (!(e >= 0 && e <= 110)) return "Escribe una edad válida.";
+var rv = Math.max(10, Math.min(100, base - e)), rf = 100 - rv;
+var r = [
+  ["Renta variable (acciones)", rv, "pct"],
+  ["Renta fija (bonos, depósitos)", rf, "pct"],
+];
+if (c > 0) { r.push(["En acciones", c * rv / 100, "eur0"]); r.push(["En renta fija", c * rf / 100, "eur0"]); }
+r.push(["Perfil de la cartera", rv >= 80 ? "Muy agresiva: grandes subidas y bajadas" : rv >= 60 ? "Dinámica" : rv >= 40 ? "Equilibrada" : "Conservadora", "texto"]);
+r.push(["Caída posible en un año muy malo (orientativa)", rv * 0.5 + rf * 0.1, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>La regla</h2>
+<p>Una regla muy usada para empezar es restar tu edad a un número según tu perfil:</p>
+<code class="formula">% en acciones = 100, 110 o 120 − edad</code>
+<p>El resto va a renta fija. La idea es que cuanto más joven eres, más tiempo tienes para recuperarte de las caídas de la bolsa, y que conforme te acercas a necesitar el dinero conviene reducir el riesgo. Ponemos un mínimo del 10 % en acciones.</p>
+<h2>Ejemplo</h2>
+<p>Con 35 años y perfil moderado: 110 − 35 = <strong>75 % en acciones</strong> y 25 % en renta fija. Con 20.000 €, 15.000 en un fondo de acciones y 5.000 en renta fija.</p>
+<h2>La caída posible</h2>
+<p>Como referencia, en las peores crisis la bolsa mundial ha llegado a caer cerca de un 50 % y la renta fija de calidad, mucho menos. Calculamos una caída orientativa suponiendo un 50 % en acciones y un 10 % en renta fija. Si esa cifra en euros te quitaría el sueño, elige un perfil más prudente.</p>
+""",
+        "faq": [
+            ("¿Qué regla me conviene?", "La de 100 es la más prudente y la de 120 la más agresiva. Hoy, con vidas más largas, muchos usan 110 o 120. Lo importante es poder aguantar las caídas sin vender."),
+            ("¿Y el fondo de emergencia?", "Va aparte: antes de invertir, guarda de 3 a 6 meses de gastos en una cuenta. La regla se aplica al dinero que no vas a necesitar en años."),
+            ("¿Cada cuánto cambio el reparto?", "Puedes revisarlo una vez al año al rebalancear la cartera, bajando un punto de acciones por año."),
+        ],
+        "relacionadas": ["rebalanceo-cartera", "rentabilidad-cartera", "fondo-de-emergencia", "interes-compuesto"],
+    },
+{
+        "slug": "rentabilidad-cartera",
+        "titulo": "Rentabilidad de una cartera con varios fondos",
+        "titulo_seo": "Rentabilidad media ponderada de una cartera de fondos o acciones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad total de tu cartera a partir del peso y la rentabilidad de cada fondo, acción o activo, y la ganancia en euros.",
+        "palabras": ["rentabilidad cartera", "rentabilidad ponderada cartera", "rentabilidad media fondos", "calcular rentabilidad cartera", "rentabilidad total inversiones", "peso cartera rentabilidad", "rentabilidad media ponderada"],
+        "intro": "Escribe cada activo como 'valor a rentabilidad %', separados por punto y coma. Por ejemplo: 10000 a 8; 5000 a 3; 2000 a -5.",
+        "campos": [
+            {"id": "act", "etiqueta": "Activos (valor invertido a rentabilidad %)", "tipo": "texto", "valor": "10000 a 8; 5000 a 3; 2000 a -5", "ejemplo": "Por ejemplo: 10000 a 8; 5000 a 3"},
+        ],
+        "calculo": r"""
+var partes = String(v.act || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!partes.length) return "Escribe al menos un activo, por ejemplo: 10000 a 8.";
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var tot = 0, gan = 0, mejor = null, peor = null;
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].match(/^([\d.,]+)\s*(?:€)?\s*(?:a|al|x|@|:)\s*(-?[\d.,]+)\s*%?$/i);
+  if (!m) return "No entiendo '" + partes[i] + "'. Escríbelo como 'valor a rentabilidad', por ejemplo: 10000 a 8.";
+  var x = num(m[1]), rr = Number(m[2].replace(",", "."));
+  if (!(x > 0) || isNaN(rr)) return "Revisa '" + partes[i] + "'.";
+  tot += x; gan += x * rr / 100;
+  if (mejor === null || rr > mejor[1]) mejor = [i + 1, rr];
+  if (peor === null || rr < peor[1]) peor = [i + 1, rr];
+}
+return [
+  ["Rentabilidad de la cartera", gan / tot * 100, "pct"],
+  [gan >= 0 ? "Ganancia total" : "Pérdida total", Math.abs(gan), "eur"],
+  ["Dinero invertido", tot, "eur"],
+  ["Valor final", tot + gan, "eur"],
+  ["Mejor activo", "El n.º " + mejor[0] + " (" + String(mejor[1]).replace(".", ",") + " %)", "texto"],
+  ["Peor activo", "El n.º " + peor[0] + " (" + String(peor[1]).replace(".", ",") + " %)", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad de una cartera no es la media simple de sus fondos, sino una <strong>media ponderada</strong>: cada rentabilidad pesa según el dinero que tienes en ese activo.</p>
+<code class="formula">Rentabilidad de la cartera = Σ (valor del activo × su rentabilidad) ÷ valor total</code>
+<h2>Ejemplo</h2>
+<p>10.000 € que ganan un 8 %, 5.000 € que ganan un 3 % y 2.000 € que pierden un 5 %: ganas 800 + 150 − 100 = 850 € sobre 17.000 €, una rentabilidad del <strong>5 %</strong>. La media simple (2 %) te habría engañado.</p>
+<h2>Ojo con las aportaciones</h2>
+<p>Este cálculo sirve para un periodo en el que no has metido ni sacado dinero. Si has hecho aportaciones durante el año, la rentabilidad exacta se calcula con métodos como la TIR, que tienen en cuenta cuándo entró cada euro.</p>
+""",
+        "faq": [
+            ("¿Pongo el valor inicial o el actual de cada activo?", "El valor al principio del periodo que mides, junto con la rentabilidad que ha tenido en ese periodo."),
+            ("¿Puedo usar rentabilidades negativas?", "Sí: escribe el signo menos, por ejemplo 2000 a -5."),
+            ("¿Cómo veo la rentabilidad de mis fondos?", "En la web o la app de tu banco o bróker suele aparecer la rentabilidad de cada fondo en el año o desde la compra."),
+        ],
+        "relacionadas": ["rebalanceo-cartera", "media-ponderada", "rentabilidad-inversion", "cartera-por-edad"],
+    },
 ]

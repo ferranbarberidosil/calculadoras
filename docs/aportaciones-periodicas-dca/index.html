@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollar cost averaging (DCA): cuánto compras invirtiendo lo mismo cada mes | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas participaciones compras invirtiendo la misma cantidad cada mes a precios distintos, tu precio medio y tu ganancia con el precio actual.">
+<link rel="canonical" href="https://todocalcula.es/aportaciones-periodicas-dca/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dollar cost averaging (DCA): cuánto compras invirtiendo lo mismo cada mes | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas participaciones compras invirtiendo la misma cantidad cada mes a precios distintos, tu precio medio y tu ganancia con el precio actual.">
+<meta property="og:url" content="https://todocalcula.es/aportaciones-periodicas-dca/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Inversión periódica (DCA): precio medio con aportaciones fijas", "url": "https://todocalcula.es/aportaciones-periodicas-dca/", "description": "Calcula cuántas participaciones compras invirtiendo la misma cantidad cada mes a precios distintos, tu precio medio y tu ganancia con el precio actual.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es mejor el DCA que invertir todo de golpe?", "acceptedAnswer": {"@type": "Answer", "text": "Si ya tienes el dinero, estadísticamente invertirlo de golpe suele dar más rentabilidad porque los mercados suben más veces de las que bajan. Pero el DCA reduce el riesgo de entrar justo antes de una caída y es más llevadero."}}, {"@type": "Question", "name": "¿Cada cuánto debo aportar?", "acceptedAnswer": {"@type": "Answer", "text": "Lo más habitual es cada mes, al cobrar el sueldo. Fíjate en que las comisiones por compra no se coman las aportaciones pequeñas."}}, {"@type": "Question", "name": "¿Sirve para criptomonedas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el cálculo es el mismo. Pon los precios de cada compra en euros."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Inversión periódica (DCA): precio medio con aportaciones fijas", "item": "https://todocalcula.es/aportaciones-periodicas-dca/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Inversión periódica (DCA): precio medio con aportaciones fijas</span></nav>
+  <h1>Inversión periódica (DCA): precio medio con aportaciones fijas</h1>
+  <p class="intro">Escribe cuánto inviertes cada vez y los precios de cada compra, separados por punto y coma. Te decimos tu precio medio y cómo vas con el precio actual.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cuota"><span class="et">Cantidad que inviertes cada vez</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="cuota" name="cuota" value="200"><span>€</span></div></label><label class="campo" for="precios"><span class="et">Precios de cada compra</span><input type="text" autocomplete="off" id="precios" name="precios" value="50; 45; 40; 42; 48; 55" placeholder="Por ejemplo: 50; 45; 40; 42 (un precio por compra)"></label><label class="campo" for="actual"><span class="et">Precio actual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="actual" name="actual" value="52"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funciona</h2>
+<p>Con el <strong>dollar cost averaging</strong> (DCA) inviertes la misma cantidad cada mes, pase lo que pase. Cuando el precio está bajo compras más participaciones y cuando está alto, menos. Por eso tu precio medio queda <strong>por debajo de la media de los precios</strong>.</p>
+<code class="formula">Participaciones de cada compra = cantidad ÷ precio</code>
+<code class="formula">Precio medio = total invertido ÷ participaciones totales</code>
+<h2>Ejemplo</h2>
+<p>Inviertes 200 € seis meses a 50, 45, 40, 42, 48 y 55 €. La media de los precios es 46,67 €, pero tu precio medio es de unos <strong>46,14 €</strong> porque compraste más cuando estaba barato. Con el precio a 52 €, vas ganando un 12,7 %.</p>
+<h2>Ventajas</h2>
+<ul>
+<li>Quita la presión de acertar el mejor momento para entrar.</li>
+<li>Crea el hábito de invertir y suaviza el efecto de las caídas.</li>
+<li>Encaja con invertir una parte del sueldo cada mes.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es mejor el DCA que invertir todo de golpe?</summary><p>Si ya tienes el dinero, estadísticamente invertirlo de golpe suele dar más rentabilidad porque los mercados suben más veces de las que bajan. Pero el DCA reduce el riesgo de entrar justo antes de una caída y es más llevadero.</p></details><details><summary>¿Cada cuánto debo aportar?</summary><p>Lo más habitual es cada mes, al cobrar el sueldo. Fíjate en que las comisiones por compra no se coman las aportaciones pequeñas.</p></details><details><summary>¿Sirve para criptomonedas?</summary><p>Sí, el cálculo es el mismo. Pon los precios de cada compra en euros.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../precio-medio-acciones/"><strong>Precio medio de compra de acciones</strong><span>Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../comisiones-fondos-inversion/"><strong>Cuánto te cuestan las comisiones de un fondo de inversión</strong><span>Calcula cuánto dinero pierdes a largo plazo por las comisiones de un fondo de inversión o plan de pensiones, y compáralo con un fondo indexado barato.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cuota", "tipo": "numero"}, {"id": "precios", "tipo": "texto"}, {"id": "actual", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var q = Number(v.cuota), a = Number(v.actual) || 0;
+if (!(q > 0)) return "Escribe la cantidad que inviertes cada vez.";
+var ps = String(v.precios || "").split(/[;\n]+/).map(function (s) { s = s.trim(); if (!s) return NaN; return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); }).filter(function (x) { return !isNaN(x); });
+if (!ps.length) return "Escribe al menos un precio.";
+for (var i = 0; i < ps.length; i++) if (!(ps[i] > 0)) return "Todos los precios tienen que ser mayores que 0.";
+var part = 0; ps.forEach(function (p) { part += q / p; });
+var inv = q * ps.length;
+var media = ps.reduce(function (s, p) { return s + p; }, 0) / ps.length;
+var r = [
+  ["Tu precio medio de compra", inv / part, "eur"],
+  ["Media simple de los precios", media, "eur"],
+  ["Participaciones compradas", part, "num"],
+  ["Dinero invertido", inv, "eur"],
+];
+if (a > 0) {
+  var val = part * a;
+  r.push(["Valor actual", val, "eur"]);
+  r.push([val >= inv ? "Ganancia" : "Pérdida", Math.abs(val - inv), "eur"]);
+  r.push(["Rentabilidad", (val - inv) / inv * 100, "pct"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
