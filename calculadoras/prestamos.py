@@ -2026,4 +2026,272 @@ return [
         ],
         "relacionadas": ["amortizacion-anticipada", "comision-amortizacion-anticipada", "intereses-cuenta-remunerada", "pagar-hipoteca-o-invertir"],
     },
+    {
+        "slug": "descuento-pagare",
+        "titulo": "Descuento de un pagaré o una factura",
+        "titulo_seo": "Descuento de pagarés y facturas: cuánto cobro al adelantarlo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto cobras al descontar un pagaré, letra o factura en el banco antes de su vencimiento: intereses de descuento, comisión y coste anual equivalente.",
+        "palabras": ["descuento de pagare", "descontar pagare banco", "descuento comercial", "anticipo de facturas", "cuanto cobro si descuento un pagare", "descuento de efectos"],
+        "intro": "Escribe el importe del pagaré, los días que faltan para su vencimiento, el tipo de descuento y la comisión del banco. Verás lo que cobras hoy y lo que te cuesta.",
+        "campos": [
+            {"id": "nom", "etiqueta": "Importe del pagaré o factura", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "dias", "etiqueta": "Días hasta el vencimiento", "valor": 90, "unidad": "días", "min": 1, "paso": 1},
+            {"id": "tipo", "etiqueta": "Tipo de descuento anual", "valor": 5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "com", "etiqueta": "Comisión del banco", "valor": 0.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "cmin", "etiqueta": "Comisión mínima", "valor": 10, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "base", "etiqueta": "Base de cálculo", "tipo": "opciones", "valor": 360, "opciones": [(360, "360 días (la habitual)"), (365, "365 días")]},
+        ],
+        "calculo": r"""
+var N = Number(v.nom), d = Number(v.dias), t = (Number(v.tipo) || 0) / 100, B = Number(v.base) || 360;
+if (!(N > 0)) return "Escribe el importe.";
+if (!(d >= 1)) return "Escribe los días hasta el vencimiento.";
+var I = N * t * d / B, C = Math.max(N * (Number(v.com) || 0) / 100, Number(v.cmin) || 0);
+var E = N - I - C;
+if (!(E > 0)) return "Con esos datos los costes se comen todo el pagaré.";
+return [
+  ["Dinero que cobras hoy", E, "eur"],
+  ["Intereses de descuento", I, "eur"],
+  ["Comisión", C, "eur"],
+  ["Coste total", I + C, "eur"],
+  ["Coste sobre el importe", (I + C) / N * 100, "pct"],
+  ["Coste anual equivalente (TAE)", (Math.pow(N / E, 365 / d) - 1) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El banco te adelanta hoy el dinero de un pagaré que vence más adelante y te cobra intereses por los días que faltan (descuento comercial) más una comisión:</p>
+<code class="formula">Intereses = Importe × tipo × días ÷ base · Cobras = Importe − Intereses − Comisión</code>
+<p>La comisión suele ser un porcentaje del importe con un mínimo por documento. El coste anual equivalente compara lo que pagas con lo que recibes y lo pasa a un año, para comparar con otros préstamos:</p>
+<code class="formula">TAE = (Importe ÷ Cobras)<sup>365 ÷ días</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Pagaré de 10.000 € a 90 días, descuento del 5 % y comisión del 0,5 % (mínimo 10 €): 125 € de intereses y 50 € de comisión. Cobras hoy 9.825 €, y el coste anual equivalente es del 7,4 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El tipo de descuento parece bajo, pero con comisiones y plazos cortos el coste real sube mucho. Cuanto más corto es el plazo, más pesa una comisión mínima. Si el pagaré resulta impagado, el banco te lo cargará de nuevo (descuento con recurso), con gastos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay con el factoring?", "En el factoring vendes las facturas a una entidad, que a menudo asume también el riesgo de impago (sin recurso). En el descuento, si el cliente no paga, lo pagas tú."),
+            ("¿Por qué se usa base 360?", "Es la costumbre bancaria en el descuento comercial. Con base 360 los intereses salen algo más altos que con 365."),
+            ("¿El IVA de la factura cambia algo?", "No. Se descuenta el importe total del documento, con IVA incluido si lo lleva."),
+        ],
+        "relacionadas": ["intereses-prestamo-por-dias", "descuento-pronto-pago", "intereses-poliza-credito", "tae"],
+    },
+    {
+        "slug": "hipoteca-segunda-vivienda",
+        "titulo": "Hipoteca para una segunda vivienda",
+        "titulo_seo": "Hipoteca para segunda vivienda: entrada, gastos y cuota",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto ahorro necesitas para comprar una segunda vivienda con hipoteca (entrada, impuestos y gastos), la cuota y cuánto pesan tus deudas sobre tus ingresos.",
+        "palabras": ["hipoteca segunda vivienda", "comprar segunda residencia", "entrada segunda vivienda", "financiacion segunda vivienda", "cuanto necesito para una segunda vivienda", "hipoteca casa de vacaciones"],
+        "intro": "Escribe el precio, el porcentaje que te financia el banco, los impuestos de la compra, el interés, el plazo, tus ingresos y lo que ya pagas de hipoteca. Verás el ahorro que necesitas y si tus deudas siguen en un nivel razonable.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la vivienda", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "fin", "etiqueta": "Porcentaje que financia el banco", "valor": 70, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "imp", "etiqueta": "Impuesto de la compra (ITP o IVA)", "valor": 10, "unidad": "%", "min": 0, "max": 25, "paso": 0.5},
+            {"id": "gastos", "etiqueta": "Notaría, registro y gestoría de la compraventa", "valor": 1500, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 3.2, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "ing", "etiqueta": "Ingresos netos mensuales del hogar", "valor": 3500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "otra", "etiqueta": "Cuotas que ya pagas (primera hipoteca, préstamos)", "valor": 600, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var Pr = Number(v.precio), f = (Number(v.fin) || 0) / 100, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+var ing = Number(v.ing) || 0, otra = Number(v.otra) || 0;
+if (!(Pr > 0)) return "Escribe el precio de la vivienda.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (f < 0 || f > 1) return "El porcentaje financiado tiene que estar entre 0 y 100 %.";
+var H = Pr * f, T = Pr * (Number(v.imp) || 0) / 100, G = Number(v.gastos) || 0;
+var c = H === 0 ? 0 : (i === 0 ? H / n : H * i / (1 - Math.pow(1 + i, -n)));
+var r = [
+  ["Ahorro que necesitas", Pr - H + T + G, "eur"],
+  ["Entrada", Pr - H, "eur"],
+  ["Impuesto de la compra", T, "eur"],
+  ["Importe de la hipoteca", H, "eur"],
+  ["Cuota mensual", c, "eur"],
+  ["Intereses totales", c * n - H, "eur"],
+];
+if (ing > 0) {
+  var e = (c + otra) / ing * 100;
+  r.push(["Deudas sobre los ingresos con las dos cuotas", e, "pct"]);
+  r.push(["Valoración", e <= 35 ? "Dentro del 35 % que suelen aceptar los bancos" : (e <= 40 ? "Justo: entre el 35 y el 40 %, el banco puede ponerte pegas" : "Alto: más del 40 % de tus ingresos se iría en deudas"), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para una segunda vivienda los bancos suelen financiar menos que para la habitual: es habitual que presten entre el 60 y el 70 % del precio de compra o de tasación (el menor), así que la entrada es mayor. El ahorro necesario es:</p>
+<code class="formula">Ahorro = Precio × (1 − % financiado) + Impuesto + Gastos de la compraventa</code>
+<p>La cuota se calcula con el sistema francés. Después se suman todas tus cuotas y se comparan con tus ingresos netos.</p>
+<h2>Ejemplo</h2>
+<p>Vivienda de 150.000 € financiada al 70 %, con un 10 % de impuesto y 1.500 € de gastos: necesitas 61.500 € ahorrados. La hipoteca de 105.000 € al 3,2 % a 25 años sale a 508,91 € al mes. Con 600 € de otra hipoteca y 3.500 € de ingresos, las deudas suponen el 31,7 %.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>El impuesto depende de la comunidad: en vivienda usada se paga el ITP de tu comunidad autónoma, y en vivienda nueva, el 10 % de IVA más el AJD. Escribe el tipo que te corresponda.</li>
+<li>Una segunda vivienda no tiene las deducciones ni las ventajas de la habitual, y paga IBI e IRPF por imputación de rentas si no la alquilas.</li>
+<li>Los gastos de la hipoteca (notaría de la hipoteca, registro y gestoría) los paga el banco desde la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="nofollow">Ley 5/2019</a>; tú pagas la tasación.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto financian los bancos en una segunda vivienda?", "No hay un límite legal: cada banco decide. Lo más común es entre el 60 y el 70 %, y algo más si tienes un buen perfil."),
+            ("¿Tengo que haber terminado de pagar la primera?", "No, pero el banco sumará las dos cuotas para ver si puedes pagarlas."),
+            ("¿Y si la alquilo?", "Para ver si la inversión compensa, usa la calculadora de rentabilidad comprando con hipoteca."),
+        ],
+        "relacionadas": ["hipoteca", "porcentaje-financiacion-hipoteca", "rentabilidad-con-hipoteca", "ratio-endeudamiento"],
+    },
+    {
+        "slug": "pagar-mas-cada-mes-hipoteca",
+        "titulo": "¿Cuánto ahorro pagando más cada mes en la hipoteca?",
+        "titulo_seo": "Pagar más cada mes en la hipoteca: años e intereses que ahorras",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuántos años antes terminas la hipoteca o el préstamo y cuántos intereses ahorras si pagas una cantidad extra cada mes además de la cuota.",
+        "palabras": ["pagar mas cada mes hipoteca", "aportacion extra mensual hipoteca", "terminar hipoteca antes", "amortizar cada mes", "cuanto ahorro pagando mas", "pagar 100 euros mas hipoteca"],
+        "intro": "Escribe lo que debes, el interés, los años que quedan y la cantidad extra que puedes pagar cada mes. Verás cuándo terminas y cuánto te ahorras.",
+        "campos": [
+            {"id": "pend", "etiqueta": "Capital pendiente", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Años que quedan", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "extra", "etiqueta": "Pago extra cada mes", "valor": 100, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var P = Number(v.pend), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), X = Number(v.extra) || 0;
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los años que quedan.";
+if (!(X > 0)) return "Escribe el pago extra.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)), p = c + X;
+var s = P, m = 0, I2 = 0;
+while (s > 0.005 && m < 1000) { var it = s * i; I2 += it; s = s + it - Math.min(p, s + it); m++; }
+var I1 = c * n - P;
+return [
+  ["Intereses que te ahorras", I1 - I2, "eur"],
+  ["Meses que te quitas", n - m, "meses"],
+  ["Nuevo plazo", m / 12, "anios"],
+  ["Cuota actual", c, "eur"],
+  ["Pago mensual con el extra", p, "eur"],
+  ["Intereses sin pagar más", I1, "eur"],
+  ["Intereses pagando el extra", I2, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se simula el préstamo mes a mes: cada mes se calculan los intereses sobre lo que queda y se resta la cuota más el pago extra. Todo el extra va a capital, así que la deuda baja más rápido y cada mes pagas menos intereses.</p>
+<code class="formula">Deuda nueva = Deuda × (1 + TIN ÷ 12) − (Cuota + Extra)</code>
+<h2>Ejemplo</h2>
+<p>Quedan 150.000 € al 3 % a 25 años (cuota de 711,32 €). Pagando 100 € más al mes terminas en algo menos de 21 años, unos 51 meses antes, y te ahorras cerca de 11.800 € de intereses.</p>
+<h2>Cómo hacerlo en la práctica</h2>
+<ul>
+<li>Muchos bancos no permiten subir la cuota, pero sí hacer amortizaciones parciales. Puedes ir guardando el extra y amortizarlo una o dos veces al año: el resultado es muy parecido.</li>
+<li>Pregunta si cobran comisión por amortizar y si hay un importe mínimo. En las hipotecas, los límites de la comisión están en el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="nofollow">artículo 23 de la Ley 5/2019</a>.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Compensa más que invertir ese dinero?", "Depende del interés de la hipoteca y de lo que podrías ganar invirtiendo. Compáralo con la calculadora de amortizar hipoteca o invertir."),
+            ("¿Y si quiero bajar la cuota en vez del plazo?", "Entonces el ahorro de intereses es menor. Usa la calculadora de amortización anticipada para comparar las dos opciones."),
+            ("¿Cuenta en la renta?", "Solo si tienes derecho a la antigua deducción por vivienda habitual (hipotecas anteriores a 2013)."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "pagar-hipoteca-o-invertir", "cuanto-me-queda-de-hipoteca", "hipoteca"],
+    },
+    {
+        "slug": "tae-prestamo-comisiones",
+        "titulo": "TAE de un préstamo con comisiones",
+        "titulo_seo": "Calcular la TAE de un préstamo con comisión de apertura y gastos",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la TAE real de un préstamo a partir del TIN, la comisión de apertura, los gastos iniciales y los gastos mensuales, como el seguro.",
+        "palabras": ["calcular tae prestamo", "tae con comision de apertura", "tae real prestamo", "tin y comisiones a tae", "coste efectivo prestamo", "tae prestamo personal"],
+        "intro": "Escribe el importe, el TIN, el plazo, la comisión de apertura y los demás gastos. Verás la TAE, que es el coste real del préstamo en un año.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 60, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "gini", "etiqueta": "Otros gastos al firmar", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "gmes", "etiqueta": "Gastos fijos cada mes (seguro obligatorio…)", "valor": 0, "unidad": "€", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.meses));
+var G = P * (Number(v.com) || 0) / 100 + (Number(v.gini) || 0), gm = Number(v.gmes) || 0;
+if (!(P > 0)) return "Escribe el importe.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (G >= P) return "Los gastos no pueden ser mayores que el importe.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)), pago = c + gm, neto = P - G;
+function va(r) { return r === 0 ? pago * n : pago * (1 - Math.pow(1 + r, -n)) / r; }
+var lo = 0, hi = 1;
+for (var k = 0; k < 200; k++) { var m = (lo + hi) / 2; if (va(m) > neto) lo = m; else hi = m; }
+return [
+  ["TAE", (Math.pow(1 + lo, 12) - 1) * 100, "pct"],
+  ["TAE sin comisiones ni gastos", (Math.pow(1 + i, 12) - 1) * 100, "pct"],
+  ["Cuota mensual", c, "eur"],
+  ["Dinero que recibes de verdad", neto, "eur"],
+  ["Total que pagarás", pago * n + G, "eur"],
+  ["Coste total del préstamo", pago * n + G - P, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La TAE es el tipo de interés anual que iguala el dinero que recibes de verdad (el importe menos la comisión y los gastos iniciales) con el valor actual de todo lo que pagas cada mes:</p>
+<code class="formula">Importe − Gastos = Σ Pago ÷ (1 + r)<sup>k</sup> · TAE = (1 + r)<sup>12</sup> − 1</code>
+<p>El tipo mensual r no tiene fórmula directa: se busca por tanteo hasta que los dos lados coinciden.</p>
+<h2>Ejemplo</h2>
+<p>10.000 € al 7 % a 60 meses con un 2 % de comisión de apertura: la cuota es de 198,01 € y recibes 9.800 €. Sin comisión, la TAE sería del 7,23 %; con ella sube al 8,1 % aproximadamente.</p>
+<h2>Cómo interpretarla</h2>
+<p>La TAE sirve para comparar préstamos con distintas comisiones y plazos: el más barato es el de TAE más baja. Una comisión pesa más cuanto más corto es el plazo. La TAE que publica el banco debe incluir los gastos obligatorios; si te exigen un seguro, inclúyelo en los gastos mensuales.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre TIN y TAE?", "El TIN es solo el interés. La TAE incluye además la frecuencia de pago, las comisiones y los gastos obligatorios, así que mide el coste real."),
+            ("¿Por qué mi TAE es diferente de la del banco?", "El banco puede incluir gastos que no has escrito (seguros, comisiones de mantenimiento) o calcular con fechas exactas. La diferencia suele ser pequeña."),
+            ("¿Y si no hay comisiones?", "Entonces la TAE solo depende del TIN y de la frecuencia de pago. Puedes verla en la calculadora de TAE a partir del TIN."),
+        ],
+        "relacionadas": ["tae", "prestamo-personal", "comparar-prestamos", "coste-total-hipoteca"],
+    },
+    {
+        "slug": "coste-aval-bancario",
+        "titulo": "Coste de un aval bancario",
+        "titulo_seo": "Cuánto cuesta un aval bancario: comisión de apertura y de riesgo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula lo que pagas por un aval bancario para un alquiler, una obra o un contrato: comisión de apertura y comisión de riesgo trimestral con sus mínimos.",
+        "palabras": ["coste aval bancario", "cuanto cuesta un aval", "comision aval bancario", "aval bancario alquiler", "comision de riesgo aval", "precio aval banco"],
+        "intro": "Escribe el importe avalado, cuánto tiempo durará y las comisiones que te ofrece el banco. Verás lo que te cuesta en total y al año.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe avalado", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "meses", "etiqueta": "Duración del aval", "valor": 12, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "ap", "etiqueta": "Comisión de apertura o formalización", "valor": 0.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "apmin", "etiqueta": "Mínimo de la comisión de apertura", "valor": 60, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "riesgo", "etiqueta": "Comisión de riesgo anual", "valor": 1.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "rmin", "etiqueta": "Mínimo de la comisión de riesgo por trimestre", "valor": 30, "unidad": "€", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var A = Number(v.imp), m = Math.round(Number(v.meses));
+if (!(A > 0)) return "Escribe el importe avalado.";
+if (!(m >= 1)) return "Escribe la duración del aval.";
+var ap = Math.max(A * (Number(v.ap) || 0) / 100, Number(v.apmin) || 0);
+var q = Math.ceil(m / 3), rq = Math.max(A * (Number(v.riesgo) || 0) / 400, Number(v.rmin) || 0);
+var tot = ap + rq * q;
+return [
+  ["Coste total del aval", tot, "eur"],
+  ["Comisión de apertura", ap, "eur"],
+  ["Comisión de riesgo por trimestre", rq, "eur"],
+  ["Trimestres que pagas", q, "int"],
+  ["Coste medio al año", tot / m * 12, "eur"],
+  ["Coste al año sobre lo avalado", tot / m * 12 / A * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un aval bancario no es un préstamo: el banco se compromete a pagar si tú no cumples. Por ese riesgo cobra dos comisiones:</p>
+<ul>
+<li><strong>Apertura o formalización:</strong> un porcentaje del importe avalado, una sola vez, con un mínimo.</li>
+<li><strong>Riesgo:</strong> un porcentaje anual que se cobra por trimestres empezados mientras el aval está vivo, también con un mínimo.</li>
+</ul>
+<code class="formula">Coste = máx(Importe × % apertura, mínimo) + trimestres × máx(Importe × % riesgo ÷ 4, mínimo)</code>
+<h2>Ejemplo</h2>
+<p>Aval de 20.000 € durante un año, con un 0,5 % de apertura (mínimo 60 €) y un 1,5 % anual de riesgo: 100 € de apertura y 75 € cada trimestre. En total, 400 € al año, un 2 % de lo avalado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las comisiones dependen de cada banco y de tu perfil; muchos piden además que bloquees parte del dinero en una cuenta como garantía. Si el aval es para un alquiler, compara con un seguro de impago o un depósito adicional, que a veces sale más barato.</p>
+""",
+        "faq": [
+            ("¿Se paga aunque no se use el aval?", "Sí. Las comisiones se pagan por tener el aval disponible, aunque nunca se ejecute."),
+            ("¿Qué pasa si se ejecuta?", "El banco paga al beneficiario y tú pasas a deberle ese dinero al banco, con los intereses de demora que diga el contrato."),
+            ("¿Cuándo deja de cobrarse?", "Cuando devuelves al banco el documento original del aval o el beneficiario lo cancela. Si te olvidas, se sigue cobrando cada trimestre."),
+        ],
+        "relacionadas": ["intereses-poliza-credito", "prestamo-personal", "descuento-pagare", "tae"],
+    },
 ]
