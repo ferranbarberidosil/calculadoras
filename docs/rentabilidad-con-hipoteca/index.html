@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentabilidad de un piso para alquilar con hipoteca: apalancamiento y cash on cash | TodoCalcula</title>
+<meta name="description" content="Calcula la rentabilidad sobre el dinero que pones al comprar un piso para alquilar con hipoteca (cash on cash), con la cuota, los gastos y el flujo de caja.">
+<link rel="canonical" href="https://todocalcula.es/rentabilidad-con-hipoteca/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rentabilidad de un piso para alquilar con hipoteca: apalancamiento y cash on cash | TodoCalcula">
+<meta property="og:description" content="Calcula la rentabilidad sobre el dinero que pones al comprar un piso para alquilar con hipoteca (cash on cash), con la cuota, los gastos y el flujo de caja.">
+<meta property="og:url" content="https://todocalcula.es/rentabilidad-con-hipoteca/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rentabilidad de comprar para alquilar con hipoteca", "url": "https://todocalcula.es/rentabilidad-con-hipoteca/", "description": "Calcula la rentabilidad sobre el dinero que pones al comprar un piso para alquilar con hipoteca (cash on cash), con la cuota, los gastos y el flujo de caja.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto financian los bancos para un piso de inversión?", "acceptedAnswer": {"@type": "Answer", "text": "Para segunda vivienda o inversión suelen financiar como máximo el 60 o 70 % del valor."}}, {"@type": "Question", "name": "¿Es bueno un flujo de caja negativo?", "acceptedAnswer": {"@type": "Answer", "text": "Significa que pones dinero cada mes. Puede compensar si esperas revalorización, pero aumenta el riesgo."}}, {"@type": "Question", "name": "¿Y los impuestos?", "acceptedAnswer": {"@type": "Answer", "text": "Los alquileres tributan en la renta, pero puedes deducir los intereses de la hipoteca, los gastos y la amortización del inmueble, lo que reduce mucho la factura fiscal."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Rentabilidad de comprar para alquilar con hipoteca", "item": "https://todocalcula.es/rentabilidad-con-hipoteca/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Rentabilidad de comprar para alquilar con hipoteca</span></nav>
+  <h1>Rentabilidad de comprar para alquilar con hipoteca</h1>
+  <p class="intro">Escribe el precio, el porcentaje que financia el banco, las condiciones de la hipoteca, el alquiler y los gastos del piso.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="precio"><span class="et">Precio del piso</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="precio" name="precio" value="150000"><span>€</span></div></label><label class="campo" for="gc"><span class="et">Impuestos y gastos de compra</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="30" id="gc" name="gc" value="10"><span>%</span></div></label><label class="campo" for="fin"><span class="et">Porcentaje financiado por el banco</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="fin" name="fin" value="70"><span>%</span></div></label><label class="campo" for="tin"><span class="et">Interés de la hipoteca (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="tin" name="tin" value="3"><span>%</span></div></label><label class="campo" for="plazo"><span class="et">Plazo de la hipoteca</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="40" id="plazo" name="plazo" value="25"><span>años</span></div></label><label class="campo" for="alq"><span class="et">Alquiler mensual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="alq" name="alq" value="850"><span>€</span></div></label><label class="campo" for="gastos"><span class="et">Gastos al año (comunidad, IBI, seguros, reparaciones, vacíos)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="gastos" name="gastos" value="1800"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Con hipoteca pones menos dinero propio, así que la rentabilidad sobre ese dinero puede ser mayor que la del piso: es el <strong>apalancamiento</strong>.</p>
+<code class="formula">Flujo de caja = alquiler anual − gastos − cuotas de la hipoteca</code>
+<code class="formula">Cash on cash = flujo de caja ÷ dinero aportado (entrada + impuestos y gastos)</code>
+<p>Parte de la cuota es amortización de capital: no es un gasto, es patrimonio que ganas. Por eso también damos la rentabilidad sumando lo amortizado el primer año.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 150.000 € con un 70 % financiado al 3 % a 25 años: pones 60.000 € y pagas unos 498 € al mes. Con 850 € de alquiler y 1.800 € de gastos, el flujo de caja es de unos 202 € al mes: un 4 % sobre tu dinero, y un 8,8 % contando lo que amortizas. Sin hipoteca, la rentabilidad neta sería del 5,1 %.</p>
+<p>El apalancamiento funciona en los dos sentidos: si sube el tipo de interés o el piso queda vacío, tu rentabilidad baja más rápido.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto financian los bancos para un piso de inversión?</summary><p>Para segunda vivienda o inversión suelen financiar como máximo el 60 o 70 % del valor.</p></details><details><summary>¿Es bueno un flujo de caja negativo?</summary><p>Significa que pones dinero cada mes. Puede compensar si esperas revalorización, pero aumenta el riesgo.</p></details><details><summary>¿Y los impuestos?</summary><p>Los alquileres tributan en la renta, pero puedes deducir los intereses de la hipoteca, los gastos y la amortización del inmueble, lo que reduce mucho la factura fiscal.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rentabilidad-alquiler/"><strong>Calculadora de rentabilidad de un piso en alquiler</strong><span>Calcula la rentabilidad bruta y neta de comprar un piso para alquilar, con gastos de compra, gastos anuales y meses vacíos.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../rentabilidad-airbnb/"><strong>Rentabilidad de un piso turístico o alquiler vacacional</strong><span>Calcula la rentabilidad de un piso turístico según el precio por noche, la ocupación, las comisiones de la plataforma, la limpieza y los gastos fijos.</span></a><a class="tarjeta" href="../alquilar-o-comprar/"><strong>¿Alquilar o comprar vivienda? Calculadora</strong><span>Compara cuánto patrimonio tendrás si compras una vivienda con hipoteca o si alquilas e inviertes la diferencia, a los años que elijas.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "precio", "tipo": "numero"}, {"id": "gc", "tipo": "numero"}, {"id": "fin", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "plazo", "tipo": "numero"}, {"id": "alq", "tipo": "numero"}, {"id": "gastos", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.precio), gc = Number(v.gc) / 100, f = Number(v.fin) / 100, i = Number(v.tin) / 100 / 12, n = Math.floor(Number(v.plazo)) * 12, a = Number(v.alq), g = Number(v.gastos) || 0;
+if (!(P > 0)) return "Escribe el precio del piso.";
+if (!(f >= 0 && f <= 1)) return "El porcentaje financiado tiene que estar entre 0 y 100.";
+if (!(n >= 12)) return "Escribe el plazo de la hipoteca.";
+var L = P * f, aport = P * (1 - f) + P * gc;
+var cuota = L === 0 ? 0 : i === 0 ? L / n : L * i / (1 - Math.pow(1 + i, -n));
+var intAnio = 0, s = L;
+for (var k = 0; k < 12; k++) { var int = s * i; intAnio += int; s -= cuota - int; }
+var noi = a * 12 - g, flujo = noi - cuota * 12, amort = cuota * 12 - intAnio;
+return [
+  ["Rentabilidad sobre tu dinero (cash on cash)", flujo / aport * 100, "pct"],
+  ["Rentabilidad contando lo que amortizas", (flujo + amort) / aport * 100, "pct"],
+  ["Rentabilidad neta sin hipoteca (para comparar)", noi / (P * (1 + gc)) * 100, "pct"],
+  ["Dinero que pones tú", aport, "eur0"],
+  ["Cuota mensual de la hipoteca", cuota, "eur"],
+  ["Flujo de caja al mes (alquiler − gastos − cuota)", flujo / 12, "eur"],
+  ["Capital que amortizas el primer año", amort, "eur0"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

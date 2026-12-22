@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escalera de depósitos: cómo repartir el dinero en varios plazos | TodoCalcula</title>
+<meta name="description" content="Reparte tu dinero en una escalera de depósitos a distintos plazos para tener liquidez periódica y calcula los intereses netos de cada escalón.">
+<link rel="canonical" href="https://todocalcula.es/escalera-depositos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Escalera de depósitos: cómo repartir el dinero en varios plazos | TodoCalcula">
+<meta property="og:description" content="Reparte tu dinero en una escalera de depósitos a distintos plazos para tener liquidez periódica y calcula los intereses netos de cada escalón.">
+<meta property="og:url" content="https://todocalcula.es/escalera-depositos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Escalera de depósitos: reparto y vencimientos", "url": "https://todocalcula.es/escalera-depositos/", "description": "Reparte tu dinero en una escalera de depósitos a distintos plazos para tener liquidez periódica y calcula los intereses netos de cada escalón.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué sirve una escalera?", "acceptedAnswer": {"@type": "Answer", "text": "Para no tener todo el dinero bloqueado mucho tiempo y para repartir el riesgo de que cambien los tipos de interés."}}, {"@type": "Question", "name": "¿Se puede hacer con Letras del Tesoro?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, es muy habitual: comprar Letras a 3, 6, 9 y 12 meses y renovar cada una al vencer."}}, {"@type": "Question", "name": "¿Qué hago cuando vence un escalón?", "acceptedAnswer": {"@type": "Answer", "text": "Si no necesitas el dinero, colócalo al plazo más largo de la escalera para mantener la estructura."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Escalera de depósitos: reparto y vencimientos", "item": "https://todocalcula.es/escalera-depositos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Escalera de depósitos: reparto y vencimientos</span></nav>
+  <h1>Escalera de depósitos: reparto y vencimientos</h1>
+  <p class="intro">Escribe el dinero total, cuántos escalones quieres y cada cuántos meses vence uno. Pon la TAE del plazo más corto y del más largo; los intermedios se interpolan.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Dinero total</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="30000"><span>€</span></div></label><label class="campo" for="n"><span class="et">Número de escalones</span><input type="number" inputmode="decimal" step="1" min="2" max="12" id="n" name="n" value="4"></label><label class="campo" for="sep"><span class="et">Meses entre vencimientos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="24" id="sep" name="sep" value="3"><span>meses</span></div></label><label class="campo" for="tmin"><span class="et">TAE del plazo más corto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="tmin" name="tmin" value="1.8"><span>%</span></div></label><label class="campo" for="tmax"><span class="et">TAE del plazo más largo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="tmax" name="tmax" value="2.4"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es una escalera de depósitos</h2>
+<p>En vez de meter todo el dinero en un solo depósito, lo repartes a partes iguales en varios con plazos escalonados (por ejemplo, 3, 6, 9 y 12 meses). Cada vez que vence uno, tienes dinero disponible; si no lo necesitas, lo vuelves a colocar al plazo más largo. Así combinas liquidez con los tipos más altos de los plazos largos.</p>
+<code class="formula">Intereses netos de cada escalón = parte × ((1 + TAE)<sup>meses ÷ 12</sup> − 1) × 0,81</code>
+<p>Descontamos la retención del 19 % de 2026. Las TAE intermedias se reparten en línea recta entre la más corta y la más larga; si conoces las reales, ajusta el resultado.</p>
+<h2>Ejemplo</h2>
+<p>30.000 € en 4 escalones de 7.500 € a 3, 6, 9 y 12 meses, del 1,8 % al 2,4 %: en la primera vuelta ganas unos 330 € netos y tienes 7.500 € disponibles cada 3 meses.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Para qué sirve una escalera?</summary><p>Para no tener todo el dinero bloqueado mucho tiempo y para repartir el riesgo de que cambien los tipos de interés.</p></details><details><summary>¿Se puede hacer con Letras del Tesoro?</summary><p>Sí, es muy habitual: comprar Letras a 3, 6, 9 y 12 meses y renovar cada una al vencer.</p></details><details><summary>¿Qué hago cuando vence un escalón?</summary><p>Si no necesitas el dinero, colócalo al plazo más largo de la escalera para mantener la estructura.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../comparar-depositos/"><strong>Comparar dos depósitos o cuentas: cuál rinde más</strong><span>Compara dos depósitos o cuentas remuneradas con distinta TAE, plazo y saldo máximo, y descubre cuál te deja más intereses netos tras la retención del 19 %.</span></a><a class="tarjeta" href="../interes-plazo-fijo/"><strong>Calculadora de intereses de un depósito a plazo fijo</strong><span>Calcula cuánto te da un depósito o plazo fijo según la TAE y los meses, con la retención del 19 % a cuenta del IRPF y lo que cobras neto.</span></a><a class="tarjeta" href="../rentabilidad-letras-del-tesoro/"><strong>Rentabilidad de las Letras del Tesoro</strong><span>Calcula cuánto ganas con Letras del Tesoro de 3, 6, 9 o 12 meses según el precio de compra o el tipo de interés de la subasta, y su rentabilidad anual.</span></a><a class="tarjeta" href="../fondo-de-emergencia/"><strong>Calculadora de fondo de emergencia</strong><span>Calcula cuánto dinero deberías tener ahorrado para imprevistos según tus gastos y tu situación laboral, y en cuántos meses lo conseguirás.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "sep", "tipo": "numero"}, {"id": "tmin", "tipo": "numero"}, {"id": "tmax", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var c = Number(v.cap), n = Math.floor(Number(v.n)), s = Math.floor(Number(v.sep)), a = Number(v.tmin) / 100, b = Number(v.tmax) / 100;
+if (!(c > 0)) return "Escribe el dinero total.";
+if (!(n >= 2 && n <= 12)) return "Pon entre 2 y 12 escalones.";
+if (!(s >= 1)) return "Escribe los meses entre vencimientos.";
+var parte = c / n, tot = 0, r = [["Dinero en cada escalón", parte, "eur0"]];
+for (var i = 1; i <= n; i++) {
+  var m = s * i, t = a + (b - a) * (i - 1) / (n - 1);
+  var g = parte * (Math.pow(1 + t, m / 12) - 1) * 0.81;
+  tot += g;
+  r.push(["Escalón " + i + ": " + m + " meses al " + (t * 100).toFixed(2).replace(".", ",") + " %", g, "eur"]);
+}
+r.push(["Intereses netos de la primera vuelta", tot, "eur"]);
+r.push(["Tendrás dinero disponible cada", s + " meses", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

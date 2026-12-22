@@ -2976,7 +2976,7 @@ return r;
             ("¿Hace falta licencia?", "Sí, en la mayoría de comunidades hay que inscribir la vivienda en el registro turístico autonómico y, desde 2025, también obtener el número de registro único estatal."),
             ("¿Es más rentable que el alquiler tradicional?", "Suele dar más ingresos brutos, pero con más gastos, trabajo, riesgo regulatorio y meses vacíos. La diferencia neta a veces es pequeña."),
         ],
-        "relacionadas": ["rentabilidad-alquiler", "rentabilidad-con-hipoteca", "rentabilidad-alquiler-habitaciones", "periodo-de-recuperacion-inversion"],
+        "relacionadas": ["rentabilidad-alquiler", "rentabilidad-con-hipoteca", "rentabilidad-plaza-garaje", "periodo-de-recuperacion-inversion"],
     },
 {
         "slug": "rentabilidad-plaza-garaje",
