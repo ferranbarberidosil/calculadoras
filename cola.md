@@ -7,11 +7,6 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] bar-psi — presión de neumáticos: bar, psi y kPa (conversores)
-- [ ] talla-zapatos — tallas de zapatos EU, US, UK y cm (conversores)
-- [ ] edad-gato — edad de un gato en años humanos (dia-a-dia)
-- [ ] peso-ideal — peso ideal según altura y sexo con varias fórmulas (dia-a-dia)
-- [ ] semanas-embarazo — de cuántas semanas estoy embarazada (dia-a-dia)
 - [ ] frigorias-aire-acondicionado — frigorías o BTU que necesita una habitación según sus m² (dia-a-dia)
 - [ ] diferencia-horaria — qué hora es en otra ciudad y diferencia horaria (dia-a-dia)
 - [ ] combinaciones-permutaciones — combinaciones, variaciones y permutaciones (matematicas)
@@ -105,3 +100,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] roi-marketing — publicada el 2026-12-22
 - [x] coste-empleado — publicada el 2026-12-22
 - [x] kw-a-cv — publicada el 2026-12-22
+- [x] bar-psi — publicada el 2026-12-22
+- [x] talla-zapatos — publicada el 2026-12-22
+- [x] edad-gato — publicada el 2026-12-22
+- [x] peso-ideal — publicada el 2026-12-22
+- [x] semanas-embarazo — publicada el 2026-12-22

@@ -16,3 +16,4 @@
 | 2026-12-19 | 5 (publicadas directamente: potencias, teorema de Pitágoras, números romanos, metros a pies y litros a galones) | 103 |
 | 2026-12-19 | 5 (publicadas directamente: gramos a tazas, km/h a nudos, hectáreas a m², IVA de México e IVA de Argentina) | 108 |
 | 2026-12-22 | 5 (publicadas directamente: IVA de Colombia, precio de venta en Amazon, ROI y ROAS, coste de un empleado y kW a CV) | 113 |
+| 2026-12-22 | 5 (publicadas directamente: presión bar a psi, tallas de zapatos, edad del gato, peso ideal y semanas de embarazo) | 118 |

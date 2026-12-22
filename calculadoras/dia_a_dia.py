@@ -1401,4 +1401,129 @@ return res;
         ],
         "relacionadas": ["edad", "dia-de-la-semana", "cuenta-atras"],
     },
+{
+        "slug": "edad-gato",
+        "titulo": "Calculadora de la edad de un gato en años humanos",
+        "titulo_seo": "Edad de un gato en años humanos: tabla y calculadora",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos años humanos tiene tu gato según su edad y en qué etapa de la vida está: gatito, joven, adulto, maduro, sénior o geriátrico.",
+        "palabras": ["edad gato", "años humanos", "años de gato", "gato viejo", "etapas gato", "cuantos años tiene mi gato"],
+        "intro": "Escribe la edad de tu gato. Para gatitos, usa decimales (6 meses son 0,5 años).",
+        "campos": [
+            {"id": "a", "etiqueta": "Edad del gato", "valor": 5, "unidad": "años", "min": 0, "max": 35, "paso": "any"},
+        ],
+        "calculo": r"""
+var a = v.a, h = a <= 1 ? 15 * a : a <= 2 ? 15 + 9 * (a - 1) : 24 + 4 * (a - 2);
+var e = a < 0.5 ? "Gatito (hasta 6 meses)" : a < 3 ? "Joven (de 7 meses a 2 años)" : a < 7 ? "Adulto (de 3 a 6 años)" : a < 11 ? "Maduro (de 7 a 10 años)" : a < 15 ? "Sénior (de 11 a 14 años)" : "Geriátrico (15 años o más)";
+return [["Edad en años humanos", Math.round(h) + " años", "texto"], ["Etapa de la vida", e, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La idea de que un año de gato son siete humanos no es correcta: los gatos maduran muy deprisa al principio y después envejecen más despacio. La equivalencia que usan los veterinarios es:</p>
+<ul>
+<li>El <strong>primer año</strong> equivale a unos 15 años humanos.</li>
+<li>El <strong>segundo año</strong> suma 9 más: un gato de 2 años es como una persona de 24.</li>
+<li>A partir de ahí, cada año suma unos <strong>4 años humanos</strong>.</li>
+</ul>
+<code class="formula">edad humana = 24 + 4 × (años del gato − 2)</code>
+<p>Así, un gato de 5 años tiene unos 36 años humanos, y uno de 15, unos 76. Las etapas de la vida siguen la clasificación de la American Association of Feline Practitioners e International Cat Care. A partir de la etapa madura conviene hacer revisiones veterinarias más a menudo.</p>
+""",
+        "faq": [
+            ("¿Cuántos años humanos tiene un gato de 10 años?", "Unos 56 años humanos."),
+            ("¿Cuántos años vive un gato?", "Un gato de interior suele vivir entre 12 y 18 años, y muchos pasan de los 20."),
+            ("¿Un año de gato son 7 años humanos?", "No: el primer año equivale a 15 y el segundo a 9 más. Después, cada año son unos 4."),
+        ],
+        "relacionadas": ["edad-perro", "edad", "edad-en-el-ano"],
+    },
+    {
+        "slug": "peso-ideal",
+        "titulo": "Calculadora del peso ideal según altura y sexo",
+        "titulo_seo": "Peso ideal según tu altura: fórmulas de Devine, Robinson, Lorentz y más",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula tu peso ideal según tu altura y sexo con las fórmulas de Devine, Robinson, Miller, Hamwi y Lorentz, y el rango de peso saludable según el IMC.",
+        "palabras": ["peso ideal", "cuanto deberia pesar", "peso segun altura", "lorentz", "devine", "peso saludable", "imc"],
+        "intro": "Escribe tu altura y elige tu sexo.",
+        "campos": [
+            {"id": "h", "etiqueta": "Altura", "valor": 170, "unidad": "cm", "min": 100, "max": 250, "paso": "any"},
+            {"id": "s", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+        ],
+        "calculo": r"""
+if (v.h < 100 || v.h > 250) return "Escribe tu altura en centímetros (entre 100 y 250).";
+var p = v.h / 2.54 - 60, H = v.s === "h", m = v.h / 100;
+var f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg"; };
+var dev = (H ? 50 : 45.5) + 2.3 * p, rob = (H ? 52 : 49) + (H ? 1.9 : 1.7) * p, mil = (H ? 56.2 : 53.1) + (H ? 1.41 : 1.36) * p, ham = (H ? 48 : 45.5) + (H ? 2.7 : 2.2) * p, lor = v.h - 100 - (v.h - 150) / (H ? 4 : 2);
+var r = [["Peso saludable según el IMC (OMS)", f(18.5 * m * m) + " – " + f(24.9 * m * m), "texto"]];
+if (p >= 0) r.push(["Media de las fórmulas", f((dev + rob + mil + ham + lor) / 5), "texto"], ["Fórmula de Devine", f(dev), "texto"], ["Fórmula de Robinson", f(rob), "texto"], ["Fórmula de Miller", f(mil), "texto"], ["Fórmula de Hamwi", f(ham), "texto"]);
+r.push(["Fórmula de Lorentz", f(lor), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Las fórmulas</h2>
+<p>No existe un único peso ideal: cada fórmula da una cifra orientativa. Las de Devine, Robinson, Miller y Hamwi parten de un peso para 1,52 m (60 pulgadas) y suman una cantidad por cada pulgada (2,54 cm) de más:</p>
+<ul>
+<li><strong>Devine</strong>: 50 kg (hombres) o 45,5 kg (mujeres) + 2,3 kg por pulgada.</li>
+<li><strong>Robinson</strong>: 52 kg + 1,9 kg (hombres) o 49 kg + 1,7 kg (mujeres) por pulgada.</li>
+<li><strong>Miller</strong>: 56,2 kg + 1,41 kg (hombres) o 53,1 kg + 1,36 kg (mujeres) por pulgada.</li>
+<li><strong>Hamwi</strong>: 48 kg + 2,7 kg (hombres) o 45,5 kg + 2,2 kg (mujeres) por pulgada.</li>
+<li><strong>Lorentz</strong>: altura en cm − 100 − (altura − 150) / 4 en hombres, o / 2 en mujeres.</li>
+</ul>
+<code class="formula">Lorentz (hombre) = altura − 100 − (altura − 150) / 4</code>
+<p>Ejemplo: un hombre de 170 cm tiene un peso ideal de unos 65-67 kg según estas fórmulas, y un rango saludable según el IMC de 53,5 a 72 kg.</p>
+<p>Lo más útil es el <strong>rango saludable del IMC</strong> (de 18,5 a 24,9, según la OMS). Las fórmulas no tienen en cuenta la masa muscular, la complexión ni la edad, así que tómalas como una referencia y consulta con tu médico si quieres cambiar de peso.</p>
+""",
+        "faq": [
+            ("¿Cuál es el peso ideal para 1,70 m?", "Según el IMC, cualquier peso entre unos 53,5 y 72 kg es saludable. Las fórmulas dan unos 65-67 kg en hombres y 59-62 kg en mujeres."),
+            ("¿Qué fórmula es la más fiable?", "Ninguna es exacta. La de Devine es la más usada en medicina para calcular dosis, y el rango del IMC es la referencia de la OMS."),
+            ("¿Por qué no sale la fórmula de Devine en personas bajas?", "Porque estas fórmulas están pensadas para alturas a partir de 1,52 m. Por debajo, usa el rango del IMC."),
+        ],
+        "relacionadas": ["imc", "grasa-corporal", "calorias-diarias"],
+    },
+    {
+        "slug": "semanas-embarazo",
+        "titulo": "Calculadora de semanas de embarazo",
+        "titulo_seo": "¿De cuántas semanas estoy embarazada? Calculadora por última regla o ecografía",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula de cuántas semanas y días estás embarazada, en qué mes y trimestre estás y cuánto falta para la fecha probable de parto.",
+        "palabras": ["semanas de embarazo", "cuantas semanas estoy", "embarazo", "semanas de gestacion", "trimestre", "ecografia", "fur"],
+        "intro": "Elige cómo quieres calcularlo: por la última regla, por la fecha de concepción o por una ecografía.",
+        "campos": [
+            {"id": "met", "etiqueta": "Calcular a partir de", "tipo": "opciones", "valor": "fur", "opciones": [("fur", "La última regla"), ("con", "La fecha de concepción"), ("eco", "Una ecografía")]},
+            {"id": "f", "etiqueta": "Primer día de la última regla", "tipo": "fecha", "valor": "2026-09-01", "segun": {"met": {"fur": "Primer día de la última regla", "con": "Fecha de la concepción", "eco": "Fecha de la ecografía"}}},
+            {"id": "es", "etiqueta": "Semanas en la ecografía", "valor": 12, "min": 0, "max": 42, "paso": 1, "unidad": "semanas", "segun": {"met": {"fur": None, "con": None, "eco": "Semanas en la ecografía"}}},
+            {"id": "ed", "etiqueta": "Días en la ecografía", "valor": 0, "min": 0, "max": 6, "paso": 1, "unidad": "días", "segun": {"met": {"fur": None, "con": None, "eco": "Días en la ecografía"}}},
+            {"id": "ref", "etiqueta": "Calcular a fecha de", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var a = new Date(v.f + "T00:00:00"), b = new Date(v.ref + "T00:00:00");
+if (isNaN(a) || isNaN(b)) return "Elige las fechas.";
+var g = new Date(a);
+if (v.met === "con") g.setDate(g.getDate() - 14);
+if (v.met === "eco") g.setDate(g.getDate() - (v.es * 7 + v.ed));
+var d = Math.round((b - g) / 86400000);
+if (d < 0) return "La fecha de cálculo es anterior al inicio del embarazo.";
+var fpp = new Date(g); fpp.setDate(fpp.getDate() + 280);
+var fmt = function (x) { return x.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }); };
+var s = Math.floor(d / 7), r = [["Semanas de embarazo", s + " semanas y " + (d % 7) + " días", "texto"]];
+if (d > 300) { r.push(["Aviso", "Ya habría pasado la fecha de parto: revisa la fecha", "texto"], ["Fecha probable de parto", fmt(fpp), "texto"]); return r; }
+r.push(["Estás en la semana", s + 1, "int"], ["Mes de embarazo", Math.min(9, Math.floor(d / (280 / 9)) + 1) + "º mes", "texto"], ["Trimestre", s < 14 ? "Primero (hasta la semana 13)" : s < 28 ? "Segundo (semanas 14 a 27)" : "Tercero (desde la semana 28)", "texto"], ["Fecha probable de parto", fmt(fpp), "texto"], ["Días que faltan para el parto", Math.max(0, 280 - d), "dias"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se cuentan las semanas</h2>
+<p>Las semanas de embarazo (semanas de gestación) se cuentan desde el <strong>primer día de la última regla</strong>, no desde la concepción, que suele ocurrir unas dos semanas después. Un embarazo dura de media 280 días, es decir, 40 semanas.</p>
+<ul>
+<li><strong>Por la última regla</strong>: semanas = días desde la regla / 7.</li>
+<li><strong>Por la concepción</strong>: se suman 14 días a los que han pasado desde la concepción.</li>
+<li><strong>Por ecografía</strong>: se toman las semanas y días que te dijeron en la ecografía y se suman los días que han pasado desde entonces. La ecografía del primer trimestre es la forma más precisa de datar el embarazo.</li>
+</ul>
+<code class="formula">semanas = (fecha de hoy − primer día de la última regla) / 7</code>
+<p>«12 semanas y 3 días» significa que has completado 12 semanas y estás en la semana 13. El primer trimestre llega hasta la semana 13, el segundo hasta la 27 y el tercero, hasta el parto. Es solo una estimación: tu matrona o ginecólogo confirmará la fecha.</p>
+""",
+        "faq": [
+            ("¿Cómo sé de cuántas semanas estoy?", "Cuenta los días desde el primer día de tu última regla y divide entre 7. Si tienes una ecografía, es más preciso partir de las semanas que te dieron en ella."),
+            ("¿Cuántos meses son 20 semanas de embarazo?", "Unos 4 meses y medio: estás en el quinto mes, justo a mitad del embarazo."),
+            ("¿Por qué se cuenta desde la regla y no desde la concepción?", "Porque la fecha de la regla se conoce casi siempre y la de la concepción no. Por eso, en la semana 4 de embarazo el embrión tiene en realidad unas 2 semanas."),
+        ],
+        "relacionadas": ["fecha-parto", "ovulacion-dias-fertiles", "dias-entre-fechas"],
+    },
 ]

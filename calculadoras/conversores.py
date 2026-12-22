@@ -509,4 +509,79 @@ return [["En kW", f(w / 1000) + " kW", "texto"], ["En CV", f(w / 735.49875) + " 
         ],
         "relacionadas": ["consumo-electrico", "coste-coche-electrico-vs-gasolina", "km-h-a-nudos"],
     },
+{
+        "slug": "bar-psi",
+        "titulo": "Conversor de presión de neumáticos: bar, psi y kPa",
+        "titulo_seo": "Convertir bar a psi y kPa: presión de neumáticos",
+        "categoria": "conversores",
+        "descripcion": "Convierte la presión de los neumáticos o de un compresor entre bar, psi, kPa, atmósferas y kg/cm². Útil en la gasolinera y para la bici.",
+        "palabras": ["bar a psi", "psi a bar", "presion neumaticos", "kpa", "presion ruedas", "kg/cm2", "atmosferas"],
+        "intro": "Escribe la presión y elige la unidad en la que está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Presión", "valor": 2.2, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "bar", "opciones": [("bar", "Bar"), ("psi", "Psi (libras por pulgada cuadrada)"), ("kpa", "Kilopascales (kPa)"), ("atm", "Atmósferas (atm)"), ("kg", "Kilos por centímetro cuadrado (kg/cm²)")]},
+        ],
+        "calculo": r"""
+var bar = v.x * { bar: 1, psi: 1 / 14.5037738, kpa: 0.01, atm: 1.01325, kg: 0.980665 }[v.de];
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+return [["En bar", f(bar, 2) + " bar", "texto"], ["En psi", f(bar * 14.5037738, 1) + " psi", "texto"], ["En kPa", f(bar * 100, 0) + " kPa", "texto"], ["En atmósferas", f(bar / 1.01325, 2) + " atm", "texto"], ["En kg/cm²", f(bar / 0.980665, 2) + " kg/cm²", "texto"]];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<ul>
+<li><strong>1 bar</strong> = 100 kPa = 14,504 psi.</li>
+<li><strong>1 psi</strong> = 0,0689 bar = 6,895 kPa.</li>
+<li><strong>1 atm</strong> = 1,01325 bar. <strong>1 kg/cm²</strong> = 0,98067 bar.</li>
+</ul>
+<code class="formula">psi = bar × 14,504 · bar = psi / 14,504</code>
+<p>Los manómetros de las gasolineras en España marcan en bar, pero muchos coches americanos, bicis y compresores usan psi. La presión recomendada para tu coche viene en una pegatina en el marco de la puerta del conductor, en la tapa del depósito o en el manual, y se mide con los neumáticos en frío.</p>
+""",
+        "faq": [
+            ("¿Cuántos psi son 2,2 bar?", "Unos 31,9 psi, que se suelen redondear a 32 psi."),
+            ("¿Cuántos bar son 35 psi?", "2,41 bar."),
+            ("¿Es lo mismo bar que kg/cm²?", "Casi: 1 kg/cm² son 0,98 bar, así que en la práctica se usan como equivalentes en los neumáticos."),
+        ],
+        "relacionadas": ["kw-a-cv", "consumo-combustible", "km-millas"],
+    },
+    {
+        "slug": "talla-zapatos",
+        "titulo": "Conversor de tallas de zapatos: EU, UK, US y cm",
+        "titulo_seo": "Equivalencia de tallas de zapatos EU, US, UK y centímetros",
+        "categoria": "conversores",
+        "descripcion": "Convierte tu talla de zapatos entre la europea (EU), la británica (UK) y la estadounidense (US) de hombre y de mujer, o calcúlala midiendo tu pie en cm.",
+        "palabras": ["talla zapatos", "talla us", "talla uk", "talla europea", "conversion tallas", "largo del pie", "zapatillas"],
+        "intro": "Escribe tu talla o el largo de tu pie y elige en qué sistema está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Talla o medida", "valor": 42, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "eu", "opciones": [("eu", "Talla europea (EU)"), ("uk", "Talla británica (UK)"), ("usm", "Talla de EE. UU. de hombre"), ("usw", "Talla de EE. UU. de mujer"), ("cm", "Largo del pie en cm")]},
+        ],
+        "calculo": r"""
+// largo de la horma en cm
+var h = { eu: v.x / 1.5, cm: v.x + 1.5, uk: (v.x + 25) / 3 * 2.54, usm: (v.x + 24) / 3 * 2.54, usw: (v.x + 22.5) / 3 * 2.54 }[v.de];
+if (!(h > 10 && h < 40)) return "Esa talla no parece correcta: revisa el número y el sistema.";
+var med = function (x) { return (Math.round(x * 2) / 2).toLocaleString("es-ES"); };
+var uk = 3 * h / 2.54 - 25, r = [["Talla europea (EU)", med(h * 1.5), "texto"], ["Largo del pie", (h - 1.5).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " cm", "texto"]];
+if (uk >= 1) r.push(["Talla UK", med(uk), "texto"], ["Talla US de hombre", med(uk + 1), "texto"], ["Talla US de mujer", med(uk + 2.5), "texto"]);
+else r.push(["Tallas UK y US", "Es una talla infantil: en UK y EE. UU. usan otra escala para niños", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se relacionan las tallas</h2>
+<p>Todas las tallas se basan en el largo de la horma del zapato, que es aproximadamente el largo del pie más 1,5 cm de holgura:</p>
+<ul>
+<li><strong>Europea (EU)</strong>: se mide en puntos de París (2/3 de cm). Talla EU = largo de la horma en cm × 1,5.</li>
+<li><strong>Británica (UK)</strong>: se mide en tercios de pulgada. Talla UK = largo de la horma en pulgadas × 3 − 25.</li>
+<li><strong>EE. UU.</strong>: la de hombre suele ser la UK + 1, y la de mujer, la UK + 2,5 (o la de hombre + 1,5).</li>
+</ul>
+<code class="formula">EU = (pie en cm + 1,5) × 1,5</code>
+<p>Ejemplo: un pie de 26,5 cm corresponde a una talla EU 42, UK 8, US 9 de hombre y US 10,5 de mujer.</p>
+<p>Las equivalencias son aproximadas: cada marca tiene su propia tabla y puede variar media talla. Para acertar, mide tu pie de pie sobre un papel, desde el talón hasta el dedo más largo, y compara con la tabla de la marca.</p>
+""",
+        "faq": [
+            ("¿Qué talla US es un 42 europeo?", "Un 9 de hombre o un 10,5 de mujer, aproximadamente."),
+            ("¿Qué talla europea es un 7 de EE. UU. de mujer?", "Más o menos un 37,5 o un 38, según la marca."),
+            ("¿Cómo mido mi pie?", "Ponte de pie sobre un folio con la pared detrás del talón, marca la punta del dedo más largo y mide en cm. Hazlo por la tarde, cuando el pie está algo más hinchado."),
+        ],
+        "relacionadas": ["cm-pulgadas", "metros-pies", "kg-libras"],
+    },
 ]
