@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valor futuro y valor actual de una renta: prepagable o pospagable | TodoCalcula</title>
+<meta name="description" content="Calcula el valor futuro y el valor actual de una serie de pagos iguales (renta), prepagable o pospagable, mensual, trimestral o anual.">
+<link rel="canonical" href="https://todocalcula.es/valor-futuro-renta/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valor futuro y valor actual de una renta: prepagable o pospagable | TodoCalcula">
+<meta property="og:description" content="Calcula el valor futuro y el valor actual de una serie de pagos iguales (renta), prepagable o pospagable, mensual, trimestral o anual.">
+<meta property="og:url" content="https://todocalcula.es/valor-futuro-renta/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del valor futuro de una renta", "url": "https://todocalcula.es/valor-futuro-renta/", "description": "Calcula el valor futuro y el valor actual de una serie de pagos iguales (renta), prepagable o pospagable, mensual, trimestral o anual.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre prepagable y pospagable?", "acceptedAnswer": {"@type": "Answer", "text": "En la pospagable cada pago llega al final del periodo (como la cuota de un préstamo); en la prepagable, al principio (como un alquiler o un ahorro que haces nada más cobrar)."}}, {"@type": "Question", "name": "¿Por qué uso el TIN y no la TAE?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el interés por periodo se obtiene dividiendo el TIN entre el número de pagos al año. La TAE ya incluye el efecto de la capitalización."}}, {"@type": "Question", "name": "¿Es lo mismo que el interés compuesto con aportaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, es la misma idea expresada con las fórmulas de las rentas financieras, que permite elegir la frecuencia y el momento del pago."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del valor futuro de una renta", "item": "https://todocalcula.es/valor-futuro-renta/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del valor futuro de una renta</span></nav>
+  <h1>Calculadora del valor futuro de una renta</h1>
+  <p class="intro">Escribe el importe de cada pago, el tipo de interés nominal anual, los años y la frecuencia. Elige si los pagos son al principio (prepagable) o al final (pospagable) de cada periodo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c"><span class="et">Importe de cada pago</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="100"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Tipo de interés nominal anual (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tin" name="tin" value="4"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Duración</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="anios" name="anios" value="10"><span>años</span></div></label><label class="campo" for="frec"><span class="et">Frecuencia de los pagos</span><select id="frec" name="frec"><option value="12" selected>Mensual</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1">Anual</option></select></label><label class="campo" for="tipo"><span class="et">Momento del pago</span><select id="tipo" name="tipo"><option value="pos" selected>Pospagable: al final de cada periodo</option><option value="pre">Prepagable: al principio de cada periodo</option></select></label><label class="campo" for="k"><span class="et">Capital inicial (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="k" name="k" value="0"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmulas</h2>
+<p>Una renta es una serie de pagos iguales a intervalos regulares. Con un interés por periodo i (TIN ÷ pagos al año) y n pagos:</p>
+<code class="formula">Valor futuro pospagable = C × ((1 + i)<sup>n</sup> − 1) ÷ i</code>
+<code class="formula">Valor actual pospagable = C × (1 − (1 + i)<sup>−n</sup>) ÷ i</code>
+<p>Si la renta es <strong>prepagable</strong> (cada pago se hace al principio del periodo), cada pago gana un periodo más de intereses: los dos valores se multiplican por (1 + i). Si añades un capital inicial, su valor futuro es capital × (1 + i)<sup>n</sup>.</p>
+<h2>Ejemplo</h2>
+<p>100 € al mes durante 10 años al 4 % nominal (0,333 % al mes), pagando a final de mes: 120 pagos, 12.000 € aportados y un valor futuro de 14.725 €. Si pagas a principio de mes, el valor futuro sube a unos 14.774 €.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>El valor futuro te dice cuánto tendrás al final ahorrando una cantidad fija.</li>
+<li>El valor actual te dice cuánto vale hoy esa serie de pagos; es la base para calcular préstamos y pensiones.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre prepagable y pospagable?</summary><p>En la pospagable cada pago llega al final del periodo (como la cuota de un préstamo); en la prepagable, al principio (como un alquiler o un ahorro que haces nada más cobrar).</p></details><details><summary>¿Por qué uso el TIN y no la TAE?</summary><p>Porque el interés por periodo se obtiene dividiendo el TIN entre el número de pagos al año. La TAE ya incluye el efecto de la capitalización.</p></details><details><summary>¿Es lo mismo que el interés compuesto con aportaciones?</summary><p>Sí, es la misma idea expresada con las fórmulas de las rentas financieras, que permite elegir la frecuencia y el momento del pago.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../valor-presente/"><strong>Valor presente: cuánto vale hoy un dinero futuro</strong><span>Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.</span></a><a class="tarjeta" href="../renta-perpetua/"><strong>Valor de una renta perpetua</strong><span>Calcula cuánto vale hoy una renta perpetua: un pago que se repite para siempre, constante o creciente, con la fórmula C ÷ (r − g).</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../regla-del-72/"><strong>Calculadora de la regla del 72</strong><span>Calcula en cuántos años se duplica tu dinero según la rentabilidad anual con la regla del 72 y con el cálculo exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "frec", "tipo": "opciones"}, {"id": "tipo", "tipo": "opciones"}, {"id": "k", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var C = Number(v.c) || 0, m = Number(v.frec) || 12, i = (Number(v.tin) || 0) / 100 / m;
+var n = Math.round((Number(v.anios) || 0) * m), K = Number(v.k) || 0, pre = String(v.tipo) === "pre";
+if (!(n >= 1)) return "La duración tiene que dar al menos un pago.";
+if (i <= -1) return "El tipo de interés no es válido.";
+var f = Math.pow(1 + i, n), adj = pre ? 1 + i : 1;
+var sn = i === 0 ? n : (f - 1) / i, an = i === 0 ? n : (1 - 1 / f) / i;
+var VF = C * sn * adj + K * f, VA = C * an * adj + K;
+var ap = C * n + K;
+return [
+  ["Valor futuro", VF, "eur"],
+  ["Total aportado", ap, "eur"],
+  ["Intereses ganados", VF - ap, "eur"],
+  ["Valor actual de la renta", VA, "eur"],
+  ["Número de pagos", n, "int"],
+  ["Tipo de interés por periodo", i * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

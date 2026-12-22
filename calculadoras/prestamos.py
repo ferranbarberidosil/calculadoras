@@ -572,7 +572,7 @@ return r;
         "titulo": "¿Cuánto me queda por pagar de hipoteca?",
         "titulo_seo": "Calculadora de capital pendiente de la hipoteca y cuotas que quedan",
         "categoria": "prestamos-e-hipotecas",
-        "descripcion": "Calcula el capital pendiente de tu hipoteca, las cuotas que te quedan y los intereses que aún pagarás, según el importe, el interés, el plazo y las cuotas pagadas.",
+        "descripcion": "Calcula el capital pendiente de tu hipoteca, las cuotas que te quedan y los intereses que aún pagarás según el importe, el interés y las cuotas pagadas.",
         "palabras": ["cuanto me queda de hipoteca", "capital pendiente hipoteca", "deuda pendiente hipoteca", "cuotas que quedan hipoteca", "cuanto debo de hipoteca", "capital vivo hipoteca"],
         "intro": "Escribe el importe que te prestaron, el tipo de interés, el plazo total y cuántas cuotas has pagado ya. Verás lo que debes hoy y lo que te queda por pagar.",
         "campos": [

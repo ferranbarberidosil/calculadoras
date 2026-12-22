@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regla del 4 %: cuánto puedo retirar al año de mis ahorros con la inflación | TodoCalcula</title>
+<meta name="description" content="Simula la regla del 4 %: retiras un porcentaje del capital el primer año, lo subes con la inflación cada año y ves si el dinero aguanta el plazo.">
+<link rel="canonical" href="https://todocalcula.es/regla-del-4-por-ciento/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regla del 4 %: cuánto puedo retirar al año de mis ahorros con la inflación | TodoCalcula">
+<meta property="og:description" content="Simula la regla del 4 %: retiras un porcentaje del capital el primer año, lo subes con la inflación cada año y ves si el dinero aguanta el plazo.">
+<meta property="og:url" content="https://todocalcula.es/regla-del-4-por-ciento/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la regla del 4 %", "url": "https://todocalcula.es/regla-del-4-por-ciento/", "description": "Simula la regla del 4 %: retiras un porcentaje del capital el primer año, lo subes con la inflación cada año y ves si el dinero aguanta el plazo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto capital necesito con la regla del 4 %?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica tu gasto anual por 25 (que es 1 ÷ 0,04). Para gastar 20.000 € al año necesitarías 500.000 €."}}, {"@type": "Question", "name": "¿Es segura la regla del 4 %?", "acceptedAnswer": {"@type": "Answer", "text": "No hay garantías. Funcionó en la mayoría de los periodos históricos de EE. UU., pero con rentabilidades futuras más bajas o plazos más largos puede quedarse corta."}}, {"@type": "Question", "name": "¿Por qué se sube la retirada con la inflación?", "acceptedAnswer": {"@type": "Answer", "text": "Para mantener el mismo poder de compra cada año. Si retiraras siempre la misma cantidad, cada año podrías comprar menos cosas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la regla del 4 %", "item": "https://todocalcula.es/regla-del-4-por-ciento/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de la regla del 4 %</span></nav>
+  <h1>Calculadora de la regla del 4 %</h1>
+  <p class="intro">Escribe tu capital, el porcentaje que retirarás el primer año, la inflación y la rentabilidad que esperas. Verás cuánto retiras cada año y cuánto te queda al final.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Capital invertido al empezar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="cap" name="cap" value="500000"><span>€</span></div></label><label class="campo" for="tasa"><span class="et">Retirada del primer año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="tasa" name="tasa" value="4"><span>%</span></div></label><label class="campo" for="inf"><span class="et">Inflación anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" id="inf" name="inf" value="2"><span>%</span></div></label><label class="campo" for="rent"><span class="et">Rentabilidad anual de la cartera</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" id="rent" name="rent" value="5"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Años que quieres que dure</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="100" id="anios" name="anios" value="30"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la regla del 4 %</h2>
+<p>Es una regla práctica para la jubilación o la independencia financiera: el primer año retiras el 4 % de tu cartera y, cada año siguiente, la misma cantidad subida con la inflación, sin mirar cómo va el mercado. Viene de estudios con datos históricos de bolsa y bonos de EE. UU. (el más conocido, el de William Bengen en 1994), en los que esa retirada aguantó al menos 30 años en casi todos los periodos.</p>
+<h2>Cómo se calcula</h2>
+<code class="formula">Retirada del año a = capital inicial × % × (1 + inflación)<sup>a − 1</sup></code>
+<code class="formula">Capital al final del año = (capital − retirada) × (1 + rentabilidad)</code>
+<p>La calculadora retira al principio de cada año y aplica después la rentabilidad. Usa una rentabilidad constante, así que no recoge el riesgo de que los peores años lleguen justo al principio.</p>
+<h2>Ejemplo</h2>
+<p>Con 500.000 €, el 4 % son 20.000 € el primer año (1.666,67 € al mes). Con una inflación del 2 %, el año 30 retirarás unos 35.500 €. Si la cartera rinde un 5 % al año, el dinero aguanta y todavía queda capital al final.</p>
+<h2>Cómo interpretarlo</h2>
+<ul>
+<li>Si te sale muy justo, prueba con un 3 % o un 3,5 %: da mucho más margen.</li>
+<li>Los estudios usan rentabilidades de EE. UU. y plazos de 30 años; para jubilaciones más largas suele recomendarse una tasa menor.</li>
+<li>No tiene en cuenta impuestos ni comisiones, que reducen lo que puedes gastar.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto capital necesito con la regla del 4 %?</summary><p>Multiplica tu gasto anual por 25 (que es 1 ÷ 0,04). Para gastar 20.000 € al año necesitarías 500.000 €.</p></details><details><summary>¿Es segura la regla del 4 %?</summary><p>No hay garantías. Funcionó en la mayoría de los periodos históricos de EE. UU., pero con rentabilidades futuras más bajas o plazos más largos puede quedarse corta.</p></details><details><summary>¿Por qué se sube la retirada con la inflación?</summary><p>Para mantener el mismo poder de compra cada año. Si retiraras siempre la misma cantidad, cada año podrías comprar menos cosas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../independencia-financiera/"><strong>Calculadora de independencia financiera (FIRE)</strong><span>Calcula cuánto dinero necesitas para vivir de tus inversiones y en cuántos años lo conseguirás con tu ahorro actual.</span></a><a class="tarjeta" href="../cuanto-me-dura-mi-ahorro/"><strong>Cuánto me durarán los ahorros sacando dinero cada mes</strong><span>Calcula cuántos años te durarán tus ahorros si sacas una cantidad cada mes, teniendo en cuenta la rentabilidad y la subida de precios.</span></a><a class="tarjeta" href="../retiro-mensual-capital/"><strong>Cuánto puedo sacar al mes de mis ahorros</strong><span>Calcula cuánto dinero puedes sacar cada mes de un capital invertido para que te dure un número de años, gastándolo entero o dejando una parte.</span></a><a class="tarjeta" href="../coast-fire/"><strong>Coast FIRE: cuánto necesito invertido para dejar de ahorrar</strong><span>Calcula tu número Coast FIRE: el dinero que necesitas tener invertido hoy para que, sin aportar más, crezca hasta lo que necesitas para jubilarte.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "tasa", "tipo": "numero"}, {"id": "inf", "tipo": "numero"}, {"id": "rent", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var K = Number(v.cap), t = (Number(v.tasa) || 0) / 100, f = (Number(v.inf) || 0) / 100, r = (Number(v.rent) || 0) / 100, N = Math.round(Number(v.anios));
+if (!(K > 0)) return "Escribe el capital invertido.";
+if (!(N >= 1 && N <= 100)) return "Los años tienen que estar entre 1 y 100.";
+if (f <= -1 || r <= -1) return "La inflación y la rentabilidad tienen que ser mayores que −100 %.";
+var W0 = K * t, c = K, w = W0, dura = null, total = 0;
+for (var a = 1; a <= N; a++) {
+  w = W0 * Math.pow(1 + f, a - 1);
+  if (c < w) { total += c; c = 0; dura = a - 1; break; }
+  c = (c - w) * (1 + r); total += w;
+}
+var res = [
+  ["Retirada del primer año", W0, "eur"],
+  ["Retirada al mes el primer año", W0 / 12, "eur"],
+  ["Retirada del último año (año " + N + ")", W0 * Math.pow(1 + f, N - 1), "eur"],
+];
+if (dura === null) {
+  res.push(["Capital al final del año " + N, c, "eur"]);
+  res.push(["Capital final en euros de hoy", c / Math.pow(1 + f, N), "eur"]);
+  res.push(["¿Aguanta el plazo?", "Sí, el dinero dura los " + N + " años", "texto"]);
+} else {
+  res.push(["¿Aguanta el plazo?", "No: se acaba durante el año " + (dura + 1), "texto"]);
+  res.push(["Años completos que dura", dura, "anios"]);
+}
+res.push(["Total retirado", total, "eur"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
