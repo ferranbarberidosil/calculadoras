@@ -4,6 +4,19 @@ Estas calculadoras las ha pedido Ferran: la fábrica las hace **antes** que las 
 
 ## Pendientes
 
+- [ ] amigo-invisible — sorteo de amigo invisible con exclusiones (pedido el 2026-12-22: calculadoras que no sean solo cálculos matemáticos) (dia-a-dia)
+- [ ] hacer-equipos-aleatorios — hacer equipos al azar con una lista de nombres (dia-a-dia)
+- [ ] elegir-al-azar — elegir al azar de una lista: quién paga, qué película vemos (dia-a-dia)
+- [ ] cantidad-comida-fiesta — cuánta comida, bebida y hielo comprar para una fiesta o barbacoa (dia-a-dia)
+- [ ] que-llevar-en-la-maleta — cuánta ropa llevar en la maleta según los días y el clima (dia-a-dia)
+- [ ] reparto-tareas-casa — reparto de tareas de casa por turnos entre convivientes (dia-a-dia)
+- [ ] plan-pagar-deudas — plan para pagar varias deudas: método bola de nieve o avalancha (prestamos-e-hipotecas)
+- [ ] fondo-de-emergencia — cuánto fondo de emergencia necesito y cuándo lo tendré (ahorro-e-inversion)
+- [ ] cuanto-alquiler-puedo-pagar — alquiler máximo que me puedo permitir según mis ingresos, con veredicto (dia-a-dia)
+- [ ] a-que-hora-salir — a qué hora tengo que salir para llegar a tiempo (dia-a-dia)
+- [ ] coste-mascota-al-ano — cuánto cuesta tener un perro o un gato al año (dia-a-dia)
+- [ ] distancia-de-frenado — distancia de reacción y frenado según velocidad y suelo, con veredicto de seguridad (dia-a-dia)
+- [ ] planificador-de-estudio — cuántas horas al día estudiar hasta el examen y plan por temas (dia-a-dia)
 - [ ] renta-irpf — (saltada por ahora: necesita las escalas autonómicas de las 15 comunidades y deducciones; mejor con revisión de Ferran) declaración de la renta: si sale a pagar o a devolver, con los tramos vigentes (trabajo-y-sueldo)
 - [x] baja-por-enfermedad — cuánto cobro de baja por enfermedad común según días y base de cotización (trabajo-y-sueldo)
 - [x] paga-extra — cuánto cobro de paga extra en junio o diciembre según el tiempo trabajado (trabajo-y-sueldo)

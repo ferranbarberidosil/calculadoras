@@ -17,7 +17,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-lavadora-por-lavado — cuánto cuesta cada lavado o secado en luz, agua y detergente (dia-a-dia)
 - [ ] plantas-por-metro-cuadrado — cuántas plantas caben en un huerto o jardín según el marco de plantación (dia-a-dia)
 - [ ] volumen-cono-esfera — volumen y área de un cono, una esfera, una pirámide o un tronco de cono (matematicas)
-- [ ] distancia-de-frenado — distancia de reacción y de frenado de un coche según la velocidad y el estado del suelo (dia-a-dia)
 - [ ] angulo-agujas-reloj — ángulo que forman las agujas del reloj a una hora concreta (matematicas)
 - [ ] julios-a-calorias-kwh — energía entre julios, kWh, calorías y BTU (conversores)
 - [ ] pascales-atmosferas — presión entre pascales, atmósferas, mmHg, bar y kg/cm² (conversores)
