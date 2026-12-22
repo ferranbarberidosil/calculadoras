@@ -1530,4 +1530,277 @@ return res;
         ],
         "relacionadas": ["valor-actual-neto-van", "interes-compuesto", "ahorro-objetivo", "inflacion"],
     },
+{
+        "slug": "ahorro-entrada-piso",
+        "titulo": "Cuánto ahorrar para la entrada de un piso",
+        "titulo_seo": "Cuánto dinero necesito ahorrar para la entrada de un piso y los gastos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto dinero necesitas para comprar un piso (entrada más gastos e impuestos) y cuánto tardarás en ahorrarlo con lo que guardas cada mes.",
+        "palabras": ["ahorro entrada piso", "cuanto ahorrar para comprar un piso", "entrada piso 20 por ciento", "dinero necesario comprar vivienda", "ahorrar para la entrada", "cuanto necesito para comprar una casa", "entrada hipoteca"],
+        "intro": "Escribe el precio del piso que quieres, la entrada que te pedirá el banco y el porcentaje de gastos de compra. Con lo que ya tienes y lo que ahorras cada mes, te decimos cuándo lo tendrás.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del piso", "valor": 220000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "ent", "etiqueta": "Entrada que no financia el banco", "valor": 20, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "gas", "etiqueta": "Impuestos y gastos de compra", "valor": 10, "min": 0, "max": 30, "paso": "any", "unidad": "%", "ayuda": "ITP o IVA, notaría, registro y gestoría: entre el 8 y el 13 % según la comunidad"},
+            {"id": "tengo", "etiqueta": "Lo que ya tienes ahorrado", "valor": 15000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "mes", "etiqueta": "Lo que ahorras al mes", "valor": 600, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "rent", "etiqueta": "Rentabilidad anual de tus ahorros", "valor": 2, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var p = Number(v.precio), e = Number(v.ent) / 100, g = Number(v.gas) / 100, t = Number(v.tengo) || 0, m = Number(v.mes) || 0, r = (Number(v.rent) || 0) / 100;
+if (!(p > 0)) return "Escribe el precio del piso.";
+if (!(e >= 0 && g >= 0)) return "Revisa los porcentajes.";
+var entrada = p * e, gastos = p * g, total = entrada + gastos;
+var falta = Math.max(0, total - t);
+var res = [
+  ["Dinero que necesitas en total", total, "eur0"],
+  ["Entrada", entrada, "eur0"],
+  ["Impuestos y gastos", gastos, "eur0"],
+  ["Hipoteca que pedirías", p - entrada, "eur0"],
+  ["Te falta por ahorrar", falta, "eur0"],
+];
+if (falta === 0) { res.push(["Situación", "¡Ya tienes lo necesario para la entrada y los gastos!", "texto"]); return res; }
+if (m <= 0) { res.push(["Situación", "Pon cuánto ahorras al mes para saber cuándo lo tendrás", "texto"]); return res; }
+var rm = Math.pow(1 + r, 1 / 12) - 1, s = t, n = 0;
+while (s < total && n < 1200) { s = s * (1 + rm) + m; n++; }
+if (n >= 1200) res.push(["Tiempo", "Más de 100 años: necesitas ahorrar más", "texto"]);
+else {
+  res.push(["Tiempo para conseguirlo", Math.floor(n / 12) + " años y " + (n % 12) + " meses", "texto"]);
+  var f = new Date(); f.setMonth(f.getMonth() + n);
+  var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  res.push(["Lo tendrías hacia", meses[f.getMonth()] + " de " + f.getFullYear(), "texto"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cuánto dinero hace falta</h2>
+<p>Los bancos suelen financiar como máximo el <strong>80 % del precio</strong> (o del valor de tasación, si es menor), así que necesitas ahorrar el 20 % restante. Además hay que pagar los impuestos y gastos de la compra, que no entran en la hipoteca:</p>
+<code class="formula">Dinero necesario = precio × % de entrada + precio × % de gastos</code>
+<p>Los gastos dependen sobre todo del impuesto: en vivienda usada se paga el Impuesto de Transmisiones Patrimoniales (ITP), que fija cada comunidad autónoma, y en vivienda nueva el IVA del 10 % más el impuesto de actos jurídicos documentados. Súmale notaría, registro, gestoría y tasación. En total suelen ser entre un 8 y un 13 % del precio.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 220.000 € necesita 44.000 € de entrada y unos 22.000 € de gastos: <strong>66.000 €</strong>. Con 15.000 € ahorrados y 600 € al mes al 2 %, tardarías unos 6 años y 5 meses.</p>
+<h2>Cómo llegar antes</h2>
+<ul>
+<li>Algunas comunidades tienen ITP reducido para jóvenes o familias numerosas.</li>
+<li>Hay avales públicos (como la línea ICO para jóvenes) que permiten financiar hasta el 95 % en algunos casos.</li>
+<li>Pon tus ahorros en una cuenta remunerada mientras tanto.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto se necesita ahorrado para comprar un piso de 200.000 €?", "Con una entrada del 20 % y un 10 % de gastos, unos 60.000 €: 40.000 de entrada y 20.000 de impuestos y gastos."),
+            ("¿Se puede conseguir una hipoteca del 100 %?", "Es poco habitual. Algunos bancos la dan a perfiles muy solventes o para pisos de su cartera, y hay programas con aval público para jóvenes. Aun así, los gastos de compra hay que pagarlos."),
+            ("¿Dónde guardo el dinero mientras ahorro?", "Si vas a comprar en pocos años, mejor algo sin riesgo de pérdidas: una cuenta remunerada, depósitos o Letras del Tesoro."),
+        ],
+        "relacionadas": ["cuanta-hipoteca-puedo-pagar", "hipoteca", "ahorro-objetivo", "alquilar-o-comprar"],
+    },
+{
+        "slug": "gastos-hormiga",
+        "titulo": "Gastos hormiga: cuánto suman los pequeños gastos diarios",
+        "titulo_seo": "Gastos hormiga: cuánto gastas al año en cafés y caprichos y cuánto serían invertidos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto suman al mes, al año y en 10 años los pequeños gastos diarios (cafés, snacks, suscripciones) y cuánto tendrías si los invirtieras.",
+        "palabras": ["gastos hormiga", "cuanto gasto en cafe al año", "efecto latte", "pequeños gastos diarios", "ahorrar en caprichos", "gasto diario al año", "suscripciones gasto anual"],
+        "intro": "Escribe lo que gastas en cada pequeño capricho y cuántas veces a la semana. Te decimos cuánto suma y cuánto tendrías si invirtieras ese dinero.",
+        "campos": [
+            {"id": "cafe", "etiqueta": "Cafés fuera de casa (precio)", "valor": 1.8, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "cafen", "etiqueta": "Cafés a la semana", "valor": 7, "min": 0, "paso": 1},
+            {"id": "snack", "etiqueta": "Snacks, bollería o refrescos (precio)", "valor": 2, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "snackn", "etiqueta": "Snacks a la semana", "valor": 4, "min": 0, "paso": 1},
+            {"id": "otro", "etiqueta": "Otro gasto pequeño (comida a domicilio, lotería, tabaco…)", "valor": 15, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "otron", "etiqueta": "Veces a la semana", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "subs", "etiqueta": "Suscripciones que casi no usas (al mes)", "valor": 10, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "rent", "etiqueta": "Rentabilidad anual si lo inviertes", "valor": 6, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var n = function (k) { return Math.max(0, Number(v[k]) || 0); };
+var semana = n("cafe") * n("cafen") + n("snack") * n("snackn") + n("otro") * n("otron");
+var mes = semana * 52 / 12 + n("subs");
+if (mes <= 0) return "Añade al menos un gasto.";
+var r = n("rent") / 100, rm = Math.pow(1 + r, 1 / 12) - 1;
+var fv = function (anios) { var s = 0; for (var i = 0; i < anios * 12; i++) s = s * (1 + rm) + mes; return s; };
+return [
+  ["Gasto al año", mes * 12, "eur0"],
+  ["Gasto al mes", mes, "eur"],
+  ["Gasto al día (de media)", mes * 12 / 365, "eur"],
+  ["Gasto en 10 años", mes * 120, "eur0"],
+  ["Invertido durante 10 años", fv(10), "eur0"],
+  ["Invertido durante 30 años", fv(30), "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Los gastos hormiga son pequeños gastos que no notas uno a uno pero que se repiten mucho. Sumamos lo que gastas a la semana, lo pasamos a meses (52 semanas ÷ 12 meses) y añadimos las suscripciones:</p>
+<code class="formula">Gasto al mes = gasto semanal × 52 ÷ 12 + suscripciones</code>
+<p>Después calculamos cuánto tendrías si cada mes invirtieras ese dinero con interés compuesto a la rentabilidad que pongas.</p>
+<h2>Ejemplo</h2>
+<p>Un café diario de 1,80 €, cuatro snacks de 2 € a la semana, un pedido a domicilio de 15 € semanal y 10 € de suscripciones suman unos <strong>164 € al mes</strong>, casi 2.000 € al año. Invertidos al 6 % durante 30 años serían más de 160.000 €.</p>
+<h2>No se trata de no darse caprichos</h2>
+<p>La idea no es eliminarlos todos, sino saber cuánto cuestan y decidir cuáles merecen la pena. Recortar los que menos disfrutas suele ser la forma más fácil de empezar a ahorrar.</p>
+""",
+        "faq": [
+            ("¿Qué son los gastos hormiga?", "Pequeños gastos frecuentes y casi automáticos (cafés, snacks, comisiones, suscripciones olvidadas) que al final del año suman mucho."),
+            ("¿Cómo los detecto?", "Revisa los movimientos de tu tarjeta de un mes y marca los gastos pequeños que se repiten. Muchas apps bancarias los agrupan por categorías."),
+            ("¿Qué rentabilidad pongo?", "Para un fondo indexado global a largo plazo se suele usar entre un 5 y un 7 % anual. Para una cuenta remunerada, entre un 1 y un 3 %."),
+        ],
+        "relacionadas": ["cuanto-cuesta-fumar", "interes-compuesto", "tasa-de-ahorro", "coste-oportunidad"],
+    },
+{
+        "slug": "coste-oportunidad",
+        "titulo": "Coste de oportunidad de un gasto",
+        "titulo_seo": "Coste de oportunidad: cuánto te cuesta de verdad un gasto si lo invirtieras",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el coste de oportunidad de una compra: cuánto dinero tendrías dentro de unos años si en vez de gastarlo lo invirtieras.",
+        "palabras": ["coste de oportunidad", "coste de oportunidad calcular", "cuanto valdria si lo invierto", "gastar o invertir", "precio real de un capricho", "coste oportunidad compra", "invertir en vez de gastar"],
+        "intro": "Escribe el precio de lo que quieres comprar, si es un gasto único o mensual, la rentabilidad que podrías conseguir y en cuántos años.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del gasto", "valor": 1200, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "tipo", "etiqueta": "Tipo de gasto", "tipo": "opciones", "valor": "unico", "opciones": [("unico", "Un gasto único (un móvil, un viaje…)"), ("mes", "Un gasto cada mes (un coche mejor, una suscripción…)")]},
+            {"id": "rent", "etiqueta": "Rentabilidad anual que podrías conseguir", "valor": 6, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años", "valor": 20, "min": 1, "max": 70, "paso": 1, "unidad": "años"},
+            {"id": "sueldo", "etiqueta": "Lo que ganas por hora (opcional)", "valor": 12, "min": 0, "paso": "any", "unidad": "€/h"},
+        ],
+        "calculo": r"""
+var x = Number(v.imp), r = Number(v.rent) / 100, a = Math.floor(Number(v.anios)), h = Number(v.sueldo) || 0;
+if (!(x > 0)) return "Escribe el importe del gasto.";
+if (!(r >= 0 && a >= 1)) return "Revisa la rentabilidad y los años.";
+var fv, gastado;
+if (v.tipo === "mes") {
+  var rm = Math.pow(1 + r, 1 / 12) - 1, s = 0;
+  for (var i = 0; i < a * 12; i++) s = s * (1 + rm) + x;
+  fv = s; gastado = x * 12 * a;
+} else { fv = x * Math.pow(1 + r, a); gastado = x; }
+var res = [
+  ["Lo que tendrías invertido", fv, "eur0"],
+  ["Dinero que gastas", gastado, "eur0"],
+  ["Coste de oportunidad (lo que dejas de ganar)", fv - gastado, "eur0"],
+  ["El gasto cuesta de verdad", (fv / gastado).toFixed(1).replace(".", ",") + " veces su precio", "texto"],
+];
+if (h > 0) res.push(["Horas de trabajo que te cuesta el gasto", gastado / h, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es el coste de oportunidad</h2>
+<p>Cuando gastas dinero, no solo pierdes ese dinero: también pierdes lo que habría crecido si lo hubieras invertido. Eso es el <strong>coste de oportunidad</strong>.</p>
+<code class="formula">Gasto único: valor futuro = importe × (1 + rentabilidad)<sup>años</sup></code>
+<code class="formula">Gasto mensual: suma de cada cuota invertida con interés compuesto mensual</code>
+<h2>Ejemplo</h2>
+<p>Los 1.200 € de un móvil, invertidos al 6 % durante 20 años, serían unos <strong>3.850 €</strong>: el gasto te cuesta más de 3 veces su precio.</p>
+<p>Si ganas 12 € la hora, ese móvil son 100 horas de trabajo.</p>
+<h2>Úsalo con cabeza</h2>
+<p>No sirve para dejar de gastar en todo, sino para decidir mejor en los gastos grandes o repetidos. Un gasto que te hace la vida mejor puede valer su coste de oportunidad; uno que apenas notas, seguramente no.</p>
+""",
+        "faq": [
+            ("¿Qué rentabilidad uso?", "La de la alternativa realista: si no gastaras ese dinero, ¿dónde lo pondrías? Una cuenta remunerada (1 a 3 %) o un fondo indexado a largo plazo (históricamente, 5 a 7 % anual con altibajos)."),
+            ("¿Tiene en cuenta la inflación?", "No: el resultado está en euros de dentro de unos años. Si quieres verlo en poder de compra de hoy, resta la inflación a la rentabilidad (por ejemplo, 6 % − 2 % = 4 %)."),
+            ("¿Y si el gasto es una inversión, como un curso?", "Entonces compara su coste de oportunidad con lo que esperas ganar gracias a él: si un curso te sube el sueldo, puede compensar de sobra."),
+        ],
+        "relacionadas": ["gastos-hormiga", "interes-compuesto", "cuanto-gano-por-minuto", "coste-por-uso"],
+    },
+{
+        "slug": "patrimonio-neto",
+        "titulo": "Patrimonio neto: lo que tienes menos lo que debes",
+        "titulo_seo": "Calcular mi patrimonio neto personal: activos menos deudas",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula tu patrimonio neto sumando lo que tienes (ahorros, inversiones, vivienda, coche) y restando lo que debes (hipoteca, préstamos, tarjetas).",
+        "palabras": ["patrimonio neto", "calcular patrimonio neto", "patrimonio personal", "activos menos pasivos", "cuanto dinero tengo realmente", "net worth calculadora", "patrimonio neto por edad"],
+        "intro": "Rellena lo que vale cada cosa que tienes y lo que te queda por pagar de cada deuda. Usa valores realistas: lo que te darían hoy si lo vendieras.",
+        "campos": [
+            {"id": "liq", "etiqueta": "Dinero en cuentas y efectivo", "valor": 12000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "inv", "etiqueta": "Inversiones (fondos, acciones, planes de pensiones)", "valor": 20000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "viv", "etiqueta": "Valor de tu vivienda", "valor": 200000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "otros", "etiqueta": "Otros bienes (otros inmuebles, coche, negocio)", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "hip", "etiqueta": "Hipoteca pendiente", "valor": 120000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "prest", "etiqueta": "Préstamos pendientes (coche, personales, estudios)", "valor": 8000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "tarj", "etiqueta": "Deuda de tarjetas y otras", "valor": 0, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = function (k) { return Math.max(0, Number(v[k]) || 0); };
+var act = n("liq") + n("inv") + n("viv") + n("otros");
+var pas = n("hip") + n("prest") + n("tarj");
+if (act + pas === 0) return "Rellena al menos un valor.";
+var pn = act - pas;
+var r = [
+  ["Patrimonio neto", pn, "eur0"],
+  ["Lo que tienes (activos)", act, "eur0"],
+  ["Lo que debes (deudas)", pas, "eur0"],
+  ["Patrimonio sin contar la vivienda", pn - n("viv") + n("hip"), "eur0"],
+  ["Patrimonio líquido (cuentas e inversiones menos deudas no hipotecarias)", n("liq") + n("inv") - n("prest") - n("tarj"), "eur0"],
+];
+if (act > 0) r.push(["Endeudamiento (deudas ÷ activos)", pas / act * 100, "pct"]);
+if (pn < 0) r.push(["Situación", "Debes más de lo que tienes: prioriza reducir deudas, empezando por las de interés más alto", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Patrimonio neto = activos (lo que tienes) − pasivos (lo que debes)</code>
+<p>Es la mejor foto de tu salud financiera: un sueldo alto no sirve de mucho si se va todo en deudas, y alguien con un sueldo modesto puede tener un buen patrimonio si ahorra e invierte.</p>
+<h2>Ejemplo</h2>
+<p>Con 12.000 € en cuentas, 20.000 € invertidos, una casa de 200.000 € y un coche de 10.000 €, y una hipoteca de 120.000 € y un préstamo de 8.000 €: el patrimonio neto es de <strong>114.000 €</strong>. Sin contar la vivienda (ni su hipoteca), son 34.000 €.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Valora la vivienda y el coche por lo que te darían hoy, no por lo que pagaste.</li>
+<li>Calcúlalo una vez al año para ver cómo evoluciona: lo importante es que crezca.</li>
+<li>El patrimonio sin la vivienda indica mejor cuánto dinero podrías usar si lo necesitaras.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuenta la vivienda en el patrimonio neto?", "Sí, su valor de mercado cuenta como activo y la hipoteca como deuda. Pero como no se puede gastar sin venderla, conviene mirar también el patrimonio sin la vivienda."),
+            ("¿Es malo tener patrimonio neto negativo?", "Es normal al principio, por ejemplo con un préstamo de estudios o recién comprada una casa con mucha financiación. Lo importante es que vaya subiendo con los años."),
+            ("¿El plan de pensiones cuenta?", "Sí, aunque no lo puedas rescatar hasta la jubilación (salvo excepciones). Ten en cuenta que al rescatarlo pagarás impuestos."),
+        ],
+        "relacionadas": ["tasa-de-ahorro", "fondo-de-emergencia", "independencia-financiera", "plan-pagar-deudas"],
+    },
+{
+        "slug": "dividendos-necesarios-vivir",
+        "titulo": "Cuánto dinero necesito para vivir de dividendos",
+        "titulo_seo": "Cuánto dinero invertido necesito para vivir de los dividendos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula qué cartera de acciones necesitas para cobrar una cantidad al mes en dividendos según su rentabilidad por dividendo y los impuestos.",
+        "palabras": ["vivir de dividendos", "cuanto dinero para vivir de dividendos", "cartera dividendos 1000 euros al mes", "rentabilidad por dividendo", "dividend yield cartera", "ingresos pasivos dividendos", "dividendos al mes"],
+        "intro": "Escribe cuánto quieres cobrar al mes, la rentabilidad por dividendo media de tu cartera y el porcentaje de impuestos. Si ya tienes algo invertido, te decimos cuánto te falta.",
+        "campos": [
+            {"id": "mes", "etiqueta": "Dinero que quieres cobrar al mes (neto)", "valor": 1000, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "yield", "etiqueta": "Rentabilidad por dividendo de la cartera", "valor": 4, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "imp", "etiqueta": "Impuestos sobre los dividendos", "valor": 19, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "tengo", "etiqueta": "Lo que ya tienes invertido", "valor": 50000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "aport", "etiqueta": "Lo que inviertes al mes", "valor": 500, "min": 0, "paso": 50, "unidad": "€"},
+        ],
+        "calculo": r"""
+var m = Number(v.mes), y = Number(v.yield) / 100, t = (Number(v.imp) || 0) / 100, c = Number(v.tengo) || 0, ap = Number(v.aport) || 0;
+if (!(m > 0)) return "Escribe cuánto quieres cobrar al mes.";
+if (!(y > 0)) return "La rentabilidad por dividendo tiene que ser mayor que 0.";
+if (!(t >= 0 && t < 1)) return "Los impuestos tienen que estar entre 0 y 100 %.";
+var cart = m * 12 / (y * (1 - t));
+var falta = Math.max(0, cart - c);
+var r = [
+  ["Cartera necesaria", cart, "eur0"],
+  ["Dividendos brutos al año", cart * y, "eur0"],
+  ["Impuestos al año", cart * y * t, "eur0"],
+  ["Te falta invertir", falta, "eur0"],
+  ["Dividendos netos que cobrarías hoy al mes", c * y * (1 - t) / 12, "eur"],
+];
+if (falta > 0 && ap > 0) {
+  var rm = Math.pow(1 + y * (1 - t), 1 / 12) - 1, s = c, n = 0;
+  while (s < cart && n < 1200) { s = s * (1 + rm) + ap; n++; }
+  r.push(["Tiempo reinvirtiendo los dividendos (sin contar revalorización)", n >= 1200 ? "Más de 100 años" : Math.floor(n / 12) + " años y " + (n % 12) + " meses", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Cartera necesaria = dinero al año ÷ (rentabilidad por dividendo × (1 − impuestos))</code>
+<p>La <strong>rentabilidad por dividendo</strong> (dividend yield) es el dividendo anual de una acción dividido entre su precio. Una cartera de empresas que reparten mucho suele estar entre el 3 y el 5 %.</p>
+<p>En España, al cobrar los dividendos se retiene el 19 % según el <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf" rel="nofollow">cuadro de retenciones de 2026 de la Agencia Tributaria</a>. En la renta, la base del ahorro sube por tramos, así que con dividendos altos el tipo medio puede ser mayor. Las acciones extranjeras pueden tener además retención en su país de origen.</p>
+<h2>Ejemplo</h2>
+<p>Para cobrar 1.000 € netos al mes con un 4 % de dividendo y un 19 % de impuestos necesitas 12.000 ÷ (0,04 × 0,81) = <strong>370.370 €</strong> invertidos.</p>
+<h2>Ten en cuenta</h2>
+<p>Las empresas pueden recortar sus dividendos en una crisis, y un dividendo muy alto a veces es señal de problemas. Diversifica entre muchas empresas y sectores.</p>
+""",
+        "faq": [
+            ("¿Cuánto hace falta para cobrar 500 € al mes en dividendos?", "Con un 4 % de rentabilidad por dividendo y un 19 % de impuestos, unos 185.000 €."),
+            ("¿Es mejor vivir de dividendos o vender participaciones?", "Fiscalmente, en España vender participaciones de un fondo solo tributa por la ganancia, mientras que el dividendo tributa entero. Muchos inversores prefieren fondos de acumulación y vender poco a poco."),
+            ("¿El tiempo calculado incluye la subida de las acciones?", "No: suponemos que solo reinviertes los dividendos y tus aportaciones. Si las acciones se revalorizan, llegarás antes."),
+        ],
+        "relacionadas": ["dividendos", "independencia-financiera", "cuanto-me-dura-mi-ahorro", "interes-compuesto"],
+    },
 ]

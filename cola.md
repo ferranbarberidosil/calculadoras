@@ -352,3 +352,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] rentabilidad-real-inflacion — publicada el 2026-12-22
 - [x] capitalizacion-diaria-mensual-anual — publicada el 2026-12-22
 - [x] valor-presente — publicada el 2026-12-22
+- [x] ahorro-entrada-piso — publicada el 2026-12-22
+- [x] gastos-hormiga — publicada el 2026-12-22
+- [x] coste-oportunidad — publicada el 2026-12-22
+- [x] patrimonio-neto — publicada el 2026-12-22
+- [x] dividendos-necesarios-vivir — publicada el 2026-12-22

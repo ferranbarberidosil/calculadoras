@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular mi patrimonio neto personal: activos menos deudas | TodoCalcula</title>
+<meta name="description" content="Calcula tu patrimonio neto sumando lo que tienes (ahorros, inversiones, vivienda, coche) y restando lo que debes (hipoteca, préstamos, tarjetas).">
+<link rel="canonical" href="https://todocalcula.es/patrimonio-neto/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular mi patrimonio neto personal: activos menos deudas | TodoCalcula">
+<meta property="og:description" content="Calcula tu patrimonio neto sumando lo que tienes (ahorros, inversiones, vivienda, coche) y restando lo que debes (hipoteca, préstamos, tarjetas).">
+<meta property="og:url" content="https://todocalcula.es/patrimonio-neto/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Patrimonio neto: lo que tienes menos lo que debes", "url": "https://todocalcula.es/patrimonio-neto/", "description": "Calcula tu patrimonio neto sumando lo que tienes (ahorros, inversiones, vivienda, coche) y restando lo que debes (hipoteca, préstamos, tarjetas).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuenta la vivienda en el patrimonio neto?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, su valor de mercado cuenta como activo y la hipoteca como deuda. Pero como no se puede gastar sin venderla, conviene mirar también el patrimonio sin la vivienda."}}, {"@type": "Question", "name": "¿Es malo tener patrimonio neto negativo?", "acceptedAnswer": {"@type": "Answer", "text": "Es normal al principio, por ejemplo con un préstamo de estudios o recién comprada una casa con mucha financiación. Lo importante es que vaya subiendo con los años."}}, {"@type": "Question", "name": "¿El plan de pensiones cuenta?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, aunque no lo puedas rescatar hasta la jubilación (salvo excepciones). Ten en cuenta que al rescatarlo pagarás impuestos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Patrimonio neto: lo que tienes menos lo que debes", "item": "https://todocalcula.es/patrimonio-neto/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Patrimonio neto: lo que tienes menos lo que debes</span></nav>
+  <h1>Patrimonio neto: lo que tienes menos lo que debes</h1>
+  <p class="intro">Rellena lo que vale cada cosa que tienes y lo que te queda por pagar de cada deuda. Usa valores realistas: lo que te darían hoy si lo vendieras.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="liq"><span class="et">Dinero en cuentas y efectivo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="liq" name="liq" value="12000"><span>€</span></div></label><label class="campo" for="inv"><span class="et">Inversiones (fondos, acciones, planes de pensiones)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="inv" name="inv" value="20000"><span>€</span></div></label><label class="campo" for="viv"><span class="et">Valor de tu vivienda</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="viv" name="viv" value="200000"><span>€</span></div></label><label class="campo" for="otros"><span class="et">Otros bienes (otros inmuebles, coche, negocio)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="otros" name="otros" value="10000"><span>€</span></div></label><label class="campo" for="hip"><span class="et">Hipoteca pendiente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="hip" name="hip" value="120000"><span>€</span></div></label><label class="campo" for="prest"><span class="et">Préstamos pendientes (coche, personales, estudios)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="prest" name="prest" value="8000"><span>€</span></div></label><label class="campo" for="tarj"><span class="et">Deuda de tarjetas y otras</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="tarj" name="tarj" value="0"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">Patrimonio neto = activos (lo que tienes) − pasivos (lo que debes)</code>
+<p>Es la mejor foto de tu salud financiera: un sueldo alto no sirve de mucho si se va todo en deudas, y alguien con un sueldo modesto puede tener un buen patrimonio si ahorra e invierte.</p>
+<h2>Ejemplo</h2>
+<p>Con 12.000 € en cuentas, 20.000 € invertidos, una casa de 200.000 € y un coche de 10.000 €, y una hipoteca de 120.000 € y un préstamo de 8.000 €: el patrimonio neto es de <strong>114.000 €</strong>. Sin contar la vivienda (ni su hipoteca), son 34.000 €.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Valora la vivienda y el coche por lo que te darían hoy, no por lo que pagaste.</li>
+<li>Calcúlalo una vez al año para ver cómo evoluciona: lo importante es que crezca.</li>
+<li>El patrimonio sin la vivienda indica mejor cuánto dinero podrías usar si lo necesitaras.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuenta la vivienda en el patrimonio neto?</summary><p>Sí, su valor de mercado cuenta como activo y la hipoteca como deuda. Pero como no se puede gastar sin venderla, conviene mirar también el patrimonio sin la vivienda.</p></details><details><summary>¿Es malo tener patrimonio neto negativo?</summary><p>Es normal al principio, por ejemplo con un préstamo de estudios o recién comprada una casa con mucha financiación. Lo importante es que vaya subiendo con los años.</p></details><details><summary>¿El plan de pensiones cuenta?</summary><p>Sí, aunque no lo puedas rescatar hasta la jubilación (salvo excepciones). Ten en cuenta que al rescatarlo pagarás impuestos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tasa-de-ahorro/"><strong>Calculadora de tasa de ahorro</strong><span>Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.</span></a><a class="tarjeta" href="../fondo-de-emergencia/"><strong>Calculadora de fondo de emergencia</strong><span>Calcula cuánto dinero deberías tener ahorrado para imprevistos según tus gastos y tu situación laboral, y en cuántos meses lo conseguirás.</span></a><a class="tarjeta" href="../independencia-financiera/"><strong>Calculadora de independencia financiera (FIRE)</strong><span>Calcula cuánto dinero necesitas para vivir de tus inversiones y en cuántos años lo conseguirás con tu ahorro actual.</span></a><a class="tarjeta" href="../plan-pagar-deudas/"><strong>Plan para pagar deudas: bola de nieve o avalancha</strong><span>Crea un plan para pagar varias deudas a la vez con el método bola de nieve o avalancha: en qué orden pagarlas, cuándo quedarás libre y cuánto interés ahorras.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "liq", "tipo": "numero"}, {"id": "inv", "tipo": "numero"}, {"id": "viv", "tipo": "numero"}, {"id": "otros", "tipo": "numero"}, {"id": "hip", "tipo": "numero"}, {"id": "prest", "tipo": "numero"}, {"id": "tarj", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = function (k) { return Math.max(0, Number(v[k]) || 0); };
+var act = n("liq") + n("inv") + n("viv") + n("otros");
+var pas = n("hip") + n("prest") + n("tarj");
+if (act + pas === 0) return "Rellena al menos un valor.";
+var pn = act - pas;
+var r = [
+  ["Patrimonio neto", pn, "eur0"],
+  ["Lo que tienes (activos)", act, "eur0"],
+  ["Lo que debes (deudas)", pas, "eur0"],
+  ["Patrimonio sin contar la vivienda", pn - n("viv") + n("hip"), "eur0"],
+  ["Patrimonio líquido (cuentas e inversiones menos deudas no hipotecarias)", n("liq") + n("inv") - n("prest") - n("tarj"), "eur0"],
+];
+if (act > 0) r.push(["Endeudamiento (deudas ÷ activos)", pas / act * 100, "pct"]);
+if (pn < 0) r.push(["Situación", "Debes más de lo que tienes: prioriza reducir deudas, empezando por las de interés más alto", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

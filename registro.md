@@ -64,3 +64,4 @@
 | 2026-12-22 | 5 (publicadas directamente: coste por kilómetro de un coche, raciones de una tarta, tiempo para descongelar, cuánto medirá mi hijo y hora del amanecer y el atardecer) y cola rellenada | 345 |
 | 2026-12-22 | 5 (publicadas directamente: intereses de una cuenta remunerada, Letras del Tesoro, cuánto me duran los ahorros, precio medio de acciones y ganancia o pérdida al vender acciones) | 350 |
 | 2026-12-22 | 5 (publicadas directamente: recuperar una caída, comisiones de los fondos, rentabilidad real, frecuencia de capitalización y valor presente) | 355 |
+| 2026-12-22 | 5 (publicadas directamente: ahorro para la entrada de un piso, gastos hormiga, coste de oportunidad, patrimonio neto y cartera para vivir de dividendos) | 360 |
