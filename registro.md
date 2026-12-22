@@ -76,3 +76,4 @@
 | 2026-12-22 | 5 (publicadas directamente: IRPF de las ganancias del ahorro, deducción por donativos, rentabilidad del crowdfunding, aportaciones crecientes y puente hasta la pensión; aplazada rescate-plan-pensiones) | 405 |
 | 2026-12-22 | 5 (publicadas directamente: cuánto debería tener ahorrado según mi edad, contar la hucha, renta perpetua, cuánto sacar al mes de un capital y rentabilidad necesaria) | 410 |
 | 2026-12-22 | 5 (publicadas directamente: cuánto tarda en multiplicarse el dinero, invertir de golpe o poco a poco, apalancamiento, opciones call y put y rentabilidad en otra moneda) y cola rellenada con 5 ideas de ahorro | 415 |
+| 2026-12-22 | 5 (publicadas directamente: comisiones del bróker al año, amortización de un bien, cuánto gastar al día hasta fin de mes, cashback anual y TIR con fechas) | 420 |

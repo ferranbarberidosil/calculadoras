@@ -4694,4 +4694,306 @@ return [
         ],
         "relacionadas": ["cambio-divisa-comision", "rentabilidad-inversion", "rentabilidad-real-inflacion", "ganancia-perdida-acciones"],
     },
+    {
+        "slug": "coste-broker-anual",
+        "titulo": "Calculadora de comisiones del bróker al año",
+        "titulo_seo": "Cuánto pago al año en comisiones del bróker: compraventa, custodia y cambio de divisa",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto te cuesta al año tu bróker: comisiones por operación con mínimo, custodia, cuota fija y cambio de divisa, y qué parte de tu cartera se lleva.",
+        "palabras": ["comisiones broker al año", "coste broker", "comparar brokers comisiones", "comision por operacion bolsa", "comision custodia acciones", "cuanto cobra un broker"],
+        "intro": "Escribe cuántas operaciones haces al año, su importe medio y las tarifas de tu bróker. Verás cuánto pagas al año en total y qué porcentaje de tu cartera supone.",
+        "campos": [
+            {"id": "ops", "etiqueta": "Operaciones al año (compras y ventas)", "valor": 24, "min": 0, "paso": 1},
+            {"id": "imp", "etiqueta": "Importe medio de cada operación", "valor": 1000, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "fija", "etiqueta": "Comisión fija por operación", "valor": 2, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "var", "etiqueta": "Comisión variable por operación", "valor": 0.1, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "minimo", "etiqueta": "Comisión mínima por operación", "valor": 3, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "div", "etiqueta": "Operaciones en otra moneda", "valor": 50, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "cambio", "etiqueta": "Comisión de cambio de divisa", "valor": 0.25, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "cartera", "etiqueta": "Valor de la cartera", "valor": 20000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "cust", "etiqueta": "Comisión de custodia anual", "valor": 0, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "cuota", "etiqueta": "Cuota fija mensual de la cuenta", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = Number(v.ops) || 0, I = Number(v.imp) || 0, F = Number(v.fija) || 0, P = (Number(v.var) || 0) / 100;
+var M = Number(v.minimo) || 0, D = (Number(v.div) || 0) / 100, C = (Number(v.cambio) || 0) / 100;
+var K = Number(v.cartera) || 0, S = (Number(v.cust) || 0) / 100, Q = Number(v.cuota) || 0;
+if (n < 0 || I < 0) return "Las operaciones y el importe no pueden ser negativos.";
+if (D > 1) return "El porcentaje de operaciones en otra moneda no puede pasar del 100 %.";
+var porOp = Math.max(F + I * P, M);
+var compraventa = porOp * n, divisa = n * D * I * C, custodia = K * S, fija = Q * 12;
+var total = compraventa + divisa + custodia + fija;
+var r = [
+  ["Total de comisiones al año", total, "eur"],
+  ["Comisión de cada operación", porOp, "eur"],
+  ["Comisiones de compraventa al año", compraventa, "eur"],
+  ["Cambio de divisa al año", divisa, "eur"],
+  ["Custodia al año", custodia, "eur"],
+  ["Cuotas fijas al año", fija, "eur"],
+];
+if (I > 0) r.push(["Coste por operación sobre su importe", (porOp + I * D * C) / I * 100, "pct"]);
+if (K > 0) r.push(["Coste anual sobre el valor de la cartera", total / K * 100, "pct"]);
+r.push(["Total en 10 años (sin cambios)", total * 10, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada operación paga la comisión fija más la variable, pero nunca menos que la mínima:</p>
+<code class="formula">Comisión por operación = máx(fija + importe × % variable, mínima)</code>
+<p>A eso se suma el cambio de divisa en las operaciones en otra moneda (importe × % de cambio), la custodia anual sobre el valor de la cartera y las cuotas fijas de la cuenta.</p>
+<code class="formula">Total anual = compraventa + cambio de divisa + custodia + cuotas</code>
+<h2>Ejemplo</h2>
+<p>Con 24 operaciones de 1.000 €, una tarifa de 2 € + 0,1 % y mínimo de 3 €, cada operación cuesta 3 € (2 + 1 = 3 €, igual al mínimo): 72 € al año. Si la mitad son en dólares con un 0,25 % de cambio, se añaden 30 €. Total: 102 € al año, un 0,51 % de una cartera de 20.000 €.</p>
+<h2>Cómo interpretarlo</h2>
+<ul>
+<li>Si el coste por operación supera el 0,5 % del importe, te conviene hacer menos compras y más grandes, o buscar un bróker con mínimos más bajos.</li>
+<li>La custodia pesa más cuanto mayor es la cartera; las comisiones por operación, cuanto más operas.</li>
+<li>No incluye impuestos como la tasa a las transacciones financieras ni los gastos de los propios fondos o ETF.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué es la comisión de custodia?", "Es lo que cobra el bróker por guardar tus valores. Se expresa como un porcentaje anual del valor de la cartera o como una cantidad fija por valor y mes. Muchos brókeres ya no la cobran."),
+            ("¿Por qué importa la comisión mínima?", "Porque en operaciones pequeñas manda la mínima: con un mínimo de 3 €, una compra de 100 € cuesta un 3 %, mientras que una de 3.000 € solo un 0,1 %."),
+            ("¿Cuenta el cambio de divisa aunque el bróker no lo llame comisión?", "Sí. Muchos aplican un margen sobre el tipo de cambio. Escribe ese margen en la comisión de cambio para ver su efecto real."),
+        ],
+        "relacionadas": ["comisiones-fondos-inversion", "cambio-divisa-comision", "ganancia-perdida-acciones", "precio-medio-acciones"],
+    },
+    {
+        "slug": "depreciacion-activo",
+        "titulo": "Calculadora de amortización de un bien (depreciación)",
+        "titulo_seo": "Amortización lineal, degresiva y por suma de dígitos de un activo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la amortización de un bien año a año: cuota, amortización acumulada y valor neto contable con el método lineal, degresivo o de suma de dígitos.",
+        "palabras": ["amortizacion lineal", "depreciacion de activos", "amortizacion degresiva", "suma de digitos amortizacion", "valor neto contable", "calcular amortizacion inmovilizado"],
+        "intro": "Escribe lo que costó el bien, lo que valdrá al final de su vida útil y cuántos años lo usarás. Elige el método y el año que quieres ver.",
+        "campos": [
+            {"id": "coste", "etiqueta": "Precio de compra del bien", "valor": 12000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "res", "etiqueta": "Valor residual al final", "valor": 2000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "vida", "etiqueta": "Vida útil", "valor": 5, "min": 1, "max": 100, "paso": 1, "unidad": "años"},
+            {"id": "met", "etiqueta": "Método", "tipo": "opciones", "valor": "lin",
+             "opciones": [("lin", "Lineal (cuota constante)"), ("deg", "Degresivo (doble saldo decreciente)"), ("dig", "Suma de dígitos")]},
+            {"id": "anio", "etiqueta": "Año que quieres ver", "valor": 1, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var V = Number(v.coste), R = Number(v.res) || 0, n = Math.round(Number(v.vida)), k = Math.round(Number(v.anio)), m = String(v.met);
+if (!(V > 0)) return "Escribe el precio de compra del bien.";
+if (R < 0 || R >= V) return "El valor residual tiene que ser menor que el precio de compra.";
+if (!(n >= 1 && n <= 100)) return "La vida útil tiene que estar entre 1 y 100 años.";
+if (!(k >= 1 && k <= n)) return "El año tiene que estar entre 1 y " + n + ".";
+var base = V - R, cuotas = [], vnc = V, sd = n * (n + 1) / 2;
+for (var j = 1; j <= n; j++) {
+  var q;
+  if (m === "deg") q = j === n ? vnc - R : Math.max(Math.min(vnc * 2 / n, vnc - R), 0);
+  else if (m === "dig") q = base * (n - j + 1) / sd;
+  else q = base / n;
+  cuotas.push(q); vnc -= q;
+}
+var acum = 0; for (var i = 0; i < k; i++) acum += cuotas[i];
+return [
+  ["Cuota de amortización del año " + k, cuotas[k - 1], "eur"],
+  ["Amortización acumulada al final del año " + k, acum, "eur"],
+  ["Valor neto contable al final del año " + k, V - acum, "eur"],
+  ["Cuota del primer año", cuotas[0], "eur"],
+  ["Cuota del último año", cuotas[n - 1], "eur"],
+  ["Base amortizable (precio − residual)", base, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La <strong>base amortizable</strong> es el precio de compra menos el valor residual. Cada método la reparte de forma distinta entre los años de vida útil:</p>
+<ul>
+<li><strong>Lineal</strong>: la misma cuota cada año.<br><code class="formula">Cuota = (precio − residual) ÷ años</code></li>
+<li><strong>Suma de dígitos</strong>: cuotas decrecientes. En el año k:<br><code class="formula">Cuota = (precio − residual) × (n − k + 1) ÷ (1 + 2 + … + n)</code></li>
+<li><strong>Degresivo de doble saldo</strong>: cada año se amortiza 2/n del valor pendiente, sin bajar del residual; en el último año se amortiza lo que falte hasta el residual.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un equipo de 12.000 € con 2.000 € de valor residual y 5 años de vida: con el método lineal, 2.000 € al año. Con suma de dígitos, el primer año 10.000 × 5/15 = 3.333,33 € y el último 666,67 €.</p>
+<h2>Importante</h2>
+<p>Este cálculo es contable y orientativo. A efectos fiscales, en España la amortización deducible tiene coeficientes máximos y periodos según las tablas de la normativa del Impuesto sobre Sociedades y del IRPF; consúltalas o pregunta a tu asesor antes de aplicar una cuota en tu declaración.</p>
+""",
+        "faq": [
+            ("¿Qué método me conviene?", "El lineal es el más sencillo y el más usado. Los métodos decrecientes reflejan mejor los bienes que pierden mucho valor al principio, como los ordenadores o los coches."),
+            ("¿Qué es el valor neto contable?", "Es lo que vale el bien en la contabilidad: el precio de compra menos toda la amortización acumulada hasta ese momento."),
+            ("¿Y si no sé el valor residual?", "Pon 0. Es lo habitual cuando el bien no tendrá valor de venta al final de su vida útil."),
+        ],
+        "relacionadas": ["revalorizacion-vivienda", "periodo-de-recuperacion-inversion", "valor-actual-neto-van", "patrimonio-neto"],
+    },
+    {
+        "slug": "presupuesto-diario-fin-de-mes",
+        "titulo": "¿Cuánto puedo gastar al día hasta fin de mes?",
+        "titulo_seo": "Calculadora de cuánto puedo gastar al día hasta final de mes",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto puedes gastar cada día hasta final de mes con el dinero que te queda, después de los pagos pendientes y lo que quieres ahorrar.",
+        "palabras": ["cuanto puedo gastar al dia", "llegar a fin de mes", "presupuesto diario", "dinero al dia hasta fin de mes", "cuanto me queda al dia", "gasto diario"],
+        "intro": "Escribe el dinero que tienes ahora, los pagos que aún te quedan este mes y lo que quieres apartar para ahorrar. Te decimos cuánto puedes gastar al día y a la semana.",
+        "campos": [
+            {"id": "dinero", "etiqueta": "Dinero que tienes ahora", "valor": 600, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "pagos", "etiqueta": "Pagos que aún te quedan este mes (recibos, alquiler…)", "valor": 150, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "ahorro", "etiqueta": "Lo que quieres ahorrar este mes", "valor": 50, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "hoy", "etiqueta": "Fecha de hoy", "tipo": "fecha", "valor": "hoy"},
+            {"id": "inc", "etiqueta": "¿Cuenta el día de hoy?", "tipo": "opciones", "valor": "si",
+             "opciones": [("si", "Sí, aún voy a gastar hoy"), ("no", "No, empiezo mañana")]},
+        ],
+        "calculo": r"""
+var D = Number(v.dinero) || 0, P = Number(v.pagos) || 0, A = Number(v.ahorro) || 0;
+if (!v.hoy) return "Escribe la fecha de hoy.";
+var p = String(v.hoy).split("-"), y = +p[0], mo = +p[1], d = +p[2];
+if (!(y > 0 && mo >= 1 && mo <= 12 && d >= 1)) return "La fecha no es válida.";
+var ult = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+var dias = ult - d + (String(v.inc) === "no" ? 0 : 1);
+if (dias <= 0) return "Hoy es el último día del mes: elige que cuente el día de hoy.";
+var libre = D - P - A;
+if (libre < 0) return "Te faltan " + (-libre).toLocaleString("es-ES", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " € para cubrir los pagos y el ahorro: no hay margen para gastos este mes.";
+return [
+  ["Puedes gastar al día", libre / dias, "eur"],
+  ["Puedes gastar a la semana", libre / dias * Math.min(7, dias), "eur"],
+  ["Dinero libre para gastar", libre, "eur"],
+  ["Días que quedan", dias, "dias"],
+  ["Último día del mes", ult + "/" + (mo < 10 ? "0" : "") + mo + "/" + y, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se aparta lo que ya está comprometido: los pagos que quedan este mes y lo que quieres ahorrar. Lo que sobra se reparte entre los días que faltan para acabar el mes.</p>
+<code class="formula">Gasto diario = (dinero − pagos pendientes − ahorro) ÷ días que quedan</code>
+<h2>Ejemplo</h2>
+<p>Tienes 600 € el día 20 de un mes de 31 días. Te quedan 150 € de recibos y quieres ahorrar 50 €. Te quedan 400 € libres para 12 días (contando hoy): puedes gastar 33,33 € al día.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Vuelve a calcularlo cada pocos días: si un día gastas menos, el presupuesto de los siguientes sube.</li>
+<li>Aparta el ahorro al principio, como si fuera un recibo más; así no depende de lo que sobre.</li>
+<li>Si el resultado es muy bajo, revisa los gastos fijos del mes que viene con la calculadora de presupuesto mensual.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Incluyo la compra del supermercado en los pagos pendientes?", "No, salvo que ya tengas un importe fijo apartado. La compra diaria es justo lo que tiene que salir del presupuesto diario."),
+            ("¿Qué hago si me sale negativo?", "Significa que los pagos y el ahorro superan lo que tienes. Reduce el ahorro de este mes o busca qué pago se puede aplazar."),
+            ("¿Y si cobro antes de fin de mes?", "Pon como fecha final la del cobro haciendo el cálculo a mano: divide el dinero libre entre los días que faltan para cobrar."),
+        ],
+        "relacionadas": ["presupuesto-mensual", "regla-50-30-20", "gastos-hormiga", "tasa-de-ahorro"],
+    },
+    {
+        "slug": "cashback-anual",
+        "titulo": "Calculadora de cashback al año",
+        "titulo_seo": "Cuánto ahorro al año con el cashback de tarjetas y apps",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto te devuelven al año el cashback de tu tarjeta y de las apps de compras, con límites mensuales y cuota de la tarjeta, y si compensa.",
+        "palabras": ["cashback anual", "cuanto ahorro con cashback", "tarjeta cashback compensa", "devolucion compras tarjeta", "cashback apps", "porcentaje cashback"],
+        "intro": "Escribe cuánto pagas con la tarjeta al mes, el porcentaje de cashback y su límite, y lo que te devuelven las apps. Verás el ahorro neto al año descontando la cuota.",
+        "campos": [
+            {"id": "gasto", "etiqueta": "Gasto mensual con la tarjeta", "valor": 800, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "pct", "etiqueta": "Cashback de la tarjeta", "valor": 1, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "lim", "etiqueta": "Límite de cashback al mes (0 si no hay)", "valor": 0, "min": 0, "paso": 1, "unidad": "€"},
+            {"id": "apps", "etiqueta": "Cashback de apps y webs al mes", "valor": 5, "min": 0, "paso": 1, "unidad": "€"},
+            {"id": "bono", "etiqueta": "Bono de bienvenida (una vez)", "valor": 0, "min": 0, "paso": 5, "unidad": "€"},
+            {"id": "cuota", "etiqueta": "Cuota anual de la tarjeta", "valor": 0, "min": 0, "paso": 1, "unidad": "€"},
+        ],
+        "calculo": r"""
+var G = Number(v.gasto) || 0, p = (Number(v.pct) || 0) / 100, L = Number(v.lim) || 0;
+var Ap = Number(v.apps) || 0, B = Number(v.bono) || 0, C = Number(v.cuota) || 0;
+if (G < 0 || p < 0) return "El gasto y el porcentaje no pueden ser negativos.";
+var mes = G * p; if (L > 0) mes = Math.min(mes, L);
+var tarjeta = mes * 12, apps = Ap * 12, bruto = tarjeta + apps + B, neto = bruto - C;
+var r = [
+  ["Ahorro neto el primer año", neto, "eur"],
+  ["Ahorro neto los años siguientes", tarjeta + apps - C, "eur"],
+  ["Cashback de la tarjeta al año", tarjeta, "eur"],
+  ["Cashback de apps al año", apps, "eur"],
+  ["Cashback de la tarjeta al mes", mes, "eur"],
+];
+if (G > 0) r.push(["Devolución efectiva sobre lo que gastas", (tarjeta + apps - C) / (G * 12) * 100, "pct"]);
+if (L > 0 && G * p > L) r.push(["Gasto a partir del cual llegas al límite", L / p, "eur"]);
+if (p > 0 && C > 0) r.push(["Gasto mensual para cubrir la cuota", C / 12 / p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El cashback de la tarjeta es un porcentaje de lo que pagas, normalmente con un tope mensual. Se suma lo que devuelven las apps y se resta la cuota anual de la tarjeta:</p>
+<code class="formula">Cashback mensual = mín(gasto × %, límite)</code>
+<code class="formula">Ahorro neto anual = cashback mensual × 12 + apps × 12 − cuota</code>
+<h2>Ejemplo</h2>
+<p>Con 800 € al mes y un 1 % sin límite, la tarjeta devuelve 8 € al mes: 96 € al año. Con 5 € al mes de apps, el total sube a 156 €. Si la tarjeta costara 40 € al año, el ahorro neto sería de 116 €.</p>
+<h2>Para que compense de verdad</h2>
+<ul>
+<li>No gastes más por conseguir cashback: un 1 % de devolución no compensa una compra que no ibas a hacer.</li>
+<li>Paga siempre el total de la tarjeta a fin de mes. Los intereses de una tarjeta revolving superan con mucho cualquier cashback.</li>
+<li>Lee las condiciones: muchas tarjetas excluyen recibos, gasolina o transferencias del cashback.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Compensa pagar cuota por una tarjeta con cashback?", "Solo si gastas lo suficiente. La calculadora te dice el gasto mensual mínimo para que el cashback cubra la cuota."),
+            ("¿Qué pasa si supero el límite mensual?", "A partir del límite no te devuelven más. Si sueles superarlo, el porcentaje efectivo que recibes es menor que el anunciado."),
+            ("¿El bono de bienvenida cuenta todos los años?", "No: solo se cobra una vez. Por eso la calculadora separa el primer año de los siguientes."),
+        ],
+        "relacionadas": ["gastos-hormiga", "ahorro-por-redondeo", "presupuesto-mensual", "deuda-tarjeta"],
+    },
+    {
+        "slug": "tir-inversion",
+        "titulo": "Calculadora de TIR con fechas (flujos irregulares)",
+        "titulo_seo": "Calculadora de TIR con fechas: rentabilidad anual de aportaciones y retiradas irregulares (TIR.NO.PER)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la TIR anual de una inversión con aportaciones y cobros en fechas irregulares, como la función TIR.NO.PER (XIRR) de Excel.",
+        "palabras": ["tir con fechas", "xirr", "tir no per", "tir flujos irregulares", "rentabilidad anualizada aportaciones", "tasa interna de retorno fechas", "rentabilidad real cartera aportaciones"],
+        "intro": "Escribe cada movimiento con su fecha y su importe: lo que pones, en negativo, y lo que recibes o vale la inversión al final, en positivo. Separa los movimientos con punto y coma.",
+        "campos": [
+            {"id": "mov", "etiqueta": "Movimientos (fecha importe; fecha importe…)", "tipo": "texto", "valor": "01/01/2024 -10000; 01/07/2024 -5000; 31/12/2025 17500",
+             "ejemplo": "Por ejemplo: 01/01/2024 -10000; 01/07/2024 -5000; 31/12/2025 17500"},
+        ],
+        "calculo": r"""
+var partes = String(v.mov || "").split(/;|\n/), M = [];
+for (var i = 0; i < partes.length; i++) {
+  var s = partes[i].trim(); if (s === "") continue;
+  var m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\s+(.+)$/) || s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(.+)$/);
+  if (!m) return "No entiendo «" + s + "». Escribe la fecha (dd/mm/aaaa), un espacio y el importe.";
+  var dd, mm, yy;
+  if (m[1].length === 4) { yy = +m[1]; mm = +m[2]; dd = +m[3]; } else { dd = +m[1]; mm = +m[2]; yy = +m[3]; }
+  var t = m[4].replace(/€/g, "").replace(/\s/g, "");
+  if (/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "");
+  var x = Number(t.replace(",", "."));
+  var f = Date.UTC(yy, mm - 1, dd);
+  if (!isFinite(x) || !(mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31)) return "Revisa el movimiento «" + s + "».";
+  M.push([f, x]);
+}
+if (M.length < 2) return "Escribe al menos dos movimientos.";
+M.sort(function (a, b) { return a[0] - b[0]; });
+var neg = 0, pos = 0;
+M.forEach(function (z) { if (z[1] < 0) neg -= z[1]; else pos += z[1]; });
+if (neg === 0 || pos === 0) return "Hace falta al menos un importe negativo (lo que pones) y uno positivo (lo que recibes).";
+var d0 = M[0][0], dias = (M[M.length - 1][0] - d0) / 86400000;
+if (dias <= 0) return "Los movimientos tienen que tener fechas distintas.";
+function vn(r) { return M.reduce(function (a, z) { return a + z[1] / Math.pow(1 + r, (z[0] - d0) / 86400000 / 365); }, 0); }
+var lo = -0.9999, hi = 10;
+while (vn(lo) * vn(hi) > 0 && hi < 1e6) hi *= 10;
+if (vn(lo) * vn(hi) > 0) return "No se encuentra una TIR con estos movimientos.";
+for (var it = 0; it < 300; it++) { var mid = (lo + hi) / 2; if (vn(lo) * vn(mid) <= 0) hi = mid; else lo = mid; }
+var tir = (lo + hi) / 2;
+return [
+  ["TIR anual", tir * 100, "pct"],
+  ["Ganancia neta", pos - neg, "eur"],
+  ["Total aportado", neg, "eur"],
+  ["Total recibido", pos, "eur"],
+  ["Plazo del primer al último movimiento", dias / 365, "anios"],
+  ["Ganancia sobre lo aportado (sin anualizar)", (pos - neg) / neg * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Qué es la TIR con fechas</h2>
+<p>La TIR (tasa interna de rentabilidad) es la rentabilidad anual que hace que todos los movimientos, llevados a la misma fecha, sumen cero. Cuando las aportaciones y los cobros no llegan a intervalos regulares, cada uno se descuenta por los días exactos que han pasado. Es lo que hace la función TIR.NO.PER de Excel (XIRR en inglés).</p>
+<code class="formula">Σ importe ÷ (1 + TIR)<sup>(días desde el primer movimiento ÷ 365)</sup> = 0</code>
+<h2>Ejemplo</h2>
+<p>Inviertes 10.000 € el 1/1/2024 y otros 5.000 € el 1/7/2024. El 31/12/2025 la inversión vale 17.500 €. Has ganado 2.500 € (un 16,7 % sobre lo aportado), pero el dinero no ha estado invertido todo el tiempo: la TIR anual es de alrededor del 8,8 %.</p>
+<h2>Cómo usarla con tu cartera</h2>
+<ul>
+<li>Cada aportación va en negativo con su fecha; cada retirada o dividendo cobrado, en positivo.</li>
+<li>Para saber cómo vas, añade al final el valor actual de la cartera con la fecha de hoy, en positivo.</li>
+<li>Así comparas tu rentabilidad real con la de un fondo o un índice, aunque hayas ido aportando a ratos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿En qué se diferencia de la TIR normal?", "La TIR normal supone que los flujos llegan a intervalos iguales (por ejemplo, uno al año). La TIR con fechas usa los días reales entre movimientos, así que sirve para aportaciones irregulares."),
+            ("¿Por qué la TIR es menor que lo que he ganado?", "Porque está anualizada. Si has ganado un 16 % en casi dos años, la rentabilidad por año es menor que ese 16 %."),
+            ("¿Qué formato de fecha uso?", "Día/mes/año (31/12/2025) o año-mes-día (2025-12-31), seguido de un espacio y el importe. Separa los movimientos con punto y coma."),
+        ],
+        "relacionadas": ["valor-actual-neto-van", "crecimiento-anual-cagr", "rentabilidad-inversion", "aportaciones-periodicas-dca"],
+    },
 ]

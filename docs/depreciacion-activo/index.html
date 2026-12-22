@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amortización lineal, degresiva y por suma de dígitos de un activo | TodoCalcula</title>
+<meta name="description" content="Calcula la amortización de un bien año a año: cuota, amortización acumulada y valor neto contable con el método lineal, degresivo o de suma de dígitos.">
+<link rel="canonical" href="https://todocalcula.es/depreciacion-activo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amortización lineal, degresiva y por suma de dígitos de un activo | TodoCalcula">
+<meta property="og:description" content="Calcula la amortización de un bien año a año: cuota, amortización acumulada y valor neto contable con el método lineal, degresivo o de suma de dígitos.">
+<meta property="og:url" content="https://todocalcula.es/depreciacion-activo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de amortización de un bien (depreciación)", "url": "https://todocalcula.es/depreciacion-activo/", "description": "Calcula la amortización de un bien año a año: cuota, amortización acumulada y valor neto contable con el método lineal, degresivo o de suma de dígitos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué método me conviene?", "acceptedAnswer": {"@type": "Answer", "text": "El lineal es el más sencillo y el más usado. Los métodos decrecientes reflejan mejor los bienes que pierden mucho valor al principio, como los ordenadores o los coches."}}, {"@type": "Question", "name": "¿Qué es el valor neto contable?", "acceptedAnswer": {"@type": "Answer", "text": "Es lo que vale el bien en la contabilidad: el precio de compra menos toda la amortización acumulada hasta ese momento."}}, {"@type": "Question", "name": "¿Y si no sé el valor residual?", "acceptedAnswer": {"@type": "Answer", "text": "Pon 0. Es lo habitual cuando el bien no tendrá valor de venta al final de su vida útil."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de amortización de un bien (depreciación)", "item": "https://todocalcula.es/depreciacion-activo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de amortización de un bien (depreciación)</span></nav>
+  <h1>Calculadora de amortización de un bien (depreciación)</h1>
+  <p class="intro">Escribe lo que costó el bien, lo que valdrá al final de su vida útil y cuántos años lo usarás. Elige el método y el año que quieres ver.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="coste"><span class="et">Precio de compra del bien</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="coste" name="coste" value="12000"><span>€</span></div></label><label class="campo" for="res"><span class="et">Valor residual al final</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="res" name="res" value="2000"><span>€</span></div></label><label class="campo" for="vida"><span class="et">Vida útil</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="100" id="vida" name="vida" value="5"><span>años</span></div></label><label class="campo" for="met"><span class="et">Método</span><select id="met" name="met"><option value="lin" selected>Lineal (cuota constante)</option><option value="deg">Degresivo (doble saldo decreciente)</option><option value="dig">Suma de dígitos</option></select></label><label class="campo" for="anio"><span class="et">Año que quieres ver</span><input type="number" inputmode="decimal" step="1" min="1" id="anio" name="anio" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La <strong>base amortizable</strong> es el precio de compra menos el valor residual. Cada método la reparte de forma distinta entre los años de vida útil:</p>
+<ul>
+<li><strong>Lineal</strong>: la misma cuota cada año.<br><code class="formula">Cuota = (precio − residual) ÷ años</code></li>
+<li><strong>Suma de dígitos</strong>: cuotas decrecientes. En el año k:<br><code class="formula">Cuota = (precio − residual) × (n − k + 1) ÷ (1 + 2 + … + n)</code></li>
+<li><strong>Degresivo de doble saldo</strong>: cada año se amortiza 2/n del valor pendiente, sin bajar del residual; en el último año se amortiza lo que falte hasta el residual.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un equipo de 12.000 € con 2.000 € de valor residual y 5 años de vida: con el método lineal, 2.000 € al año. Con suma de dígitos, el primer año 10.000 × 5/15 = 3.333,33 € y el último 666,67 €.</p>
+<h2>Importante</h2>
+<p>Este cálculo es contable y orientativo. A efectos fiscales, en España la amortización deducible tiene coeficientes máximos y periodos según las tablas de la normativa del Impuesto sobre Sociedades y del IRPF; consúltalas o pregunta a tu asesor antes de aplicar una cuota en tu declaración.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué método me conviene?</summary><p>El lineal es el más sencillo y el más usado. Los métodos decrecientes reflejan mejor los bienes que pierden mucho valor al principio, como los ordenadores o los coches.</p></details><details><summary>¿Qué es el valor neto contable?</summary><p>Es lo que vale el bien en la contabilidad: el precio de compra menos toda la amortización acumulada hasta ese momento.</p></details><details><summary>¿Y si no sé el valor residual?</summary><p>Pon 0. Es lo habitual cuando el bien no tendrá valor de venta al final de su vida útil.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../revalorizacion-vivienda/"><strong>Cuánto valdrá mi casa dentro de unos años</strong><span>Calcula cuánto valdrá tu casa dentro de unos años según la subida anual de precios, y cuánto es esa ganancia descontando la inflación.</span></a><a class="tarjeta" href="../periodo-de-recuperacion-inversion/"><strong>Periodo de recuperación de una inversión (payback)</strong><span>Calcula en cuántos años y meses recuperas una inversión con sus flujos de caja: payback simple y payback descontado.</span></a><a class="tarjeta" href="../valor-actual-neto-van/"><strong>Calculadora del VAN y la TIR de una inversión</strong><span>Calcula el valor actual neto (VAN), la tasa interna de rentabilidad (TIR) y el plazo de recuperación de una inversión a partir de sus flujos de caja.</span></a><a class="tarjeta" href="../patrimonio-neto/"><strong>Patrimonio neto: lo que tienes menos lo que debes</strong><span>Calcula tu patrimonio neto sumando lo que tienes (ahorros, inversiones, vivienda, coche) y restando lo que debes (hipoteca, préstamos, tarjetas).</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "coste", "tipo": "numero"}, {"id": "res", "tipo": "numero"}, {"id": "vida", "tipo": "numero"}, {"id": "met", "tipo": "opciones"}, {"id": "anio", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var V = Number(v.coste), R = Number(v.res) || 0, n = Math.round(Number(v.vida)), k = Math.round(Number(v.anio)), m = String(v.met);
+if (!(V > 0)) return "Escribe el precio de compra del bien.";
+if (R < 0 || R >= V) return "El valor residual tiene que ser menor que el precio de compra.";
+if (!(n >= 1 && n <= 100)) return "La vida útil tiene que estar entre 1 y 100 años.";
+if (!(k >= 1 && k <= n)) return "El año tiene que estar entre 1 y " + n + ".";
+var base = V - R, cuotas = [], vnc = V, sd = n * (n + 1) / 2;
+for (var j = 1; j <= n; j++) {
+  var q;
+  if (m === "deg") q = j === n ? vnc - R : Math.max(Math.min(vnc * 2 / n, vnc - R), 0);
+  else if (m === "dig") q = base * (n - j + 1) / sd;
+  else q = base / n;
+  cuotas.push(q); vnc -= q;
+}
+var acum = 0; for (var i = 0; i < k; i++) acum += cuotas[i];
+return [
+  ["Cuota de amortización del año " + k, cuotas[k - 1], "eur"],
+  ["Amortización acumulada al final del año " + k, acum, "eur"],
+  ["Valor neto contable al final del año " + k, V - acum, "eur"],
+  ["Cuota del primer año", cuotas[0], "eur"],
+  ["Cuota del último año", cuotas[n - 1], "eur"],
+  ["Base amortizable (precio − residual)", base, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

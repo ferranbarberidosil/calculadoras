@@ -6,7 +6,6 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
-- [ ] tir-inversion — TIR de una inversión con flujos de caja irregulares (ahorro-e-inversion)
 - [ ] yield-on-cost — rentabilidad por dividendo sobre el precio de compra (yield on cost) (ahorro-e-inversion)
 - [ ] regla-del-4-por-ciento — retirada anual segura con la regla del 4 % y la inflación (ahorro-e-inversion)
 - [ ] fondo-indexado-vs-gestionado — diferencia a largo plazo entre un fondo indexado y uno de gestión activa por las comisiones (ahorro-e-inversion)
@@ -417,3 +416,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] apalancamiento-rentabilidad — publicada el 2026-12-22
 - [x] opciones-call-put — publicada el 2026-12-22
 - [x] rentabilidad-otra-moneda — publicada el 2026-12-22
+- [x] coste-broker-anual — publicada el 2026-12-22
+- [x] depreciacion-activo — publicada el 2026-12-22
+- [x] presupuesto-diario-fin-de-mes — publicada el 2026-12-22
+- [x] cashback-anual — publicada el 2026-12-22
+- [x] tir-inversion — publicada el 2026-12-22

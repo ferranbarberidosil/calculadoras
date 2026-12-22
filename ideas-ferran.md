@@ -79,10 +79,10 @@ Ferran quiere llegar a 100 calculadoras en cada categoría, empezando por Ahorro
 - [x] apalancamiento-rentabilidad — efecto del apalancamiento en la rentabilidad y el riesgo (ahorro-e-inversion)
 - [x] opciones-call-put — beneficio de una opción call o put al vencimiento (ahorro-e-inversion)
 - [x] rentabilidad-otra-moneda — rentabilidad de una inversión en dólares u otra moneda con el tipo de cambio (ahorro-e-inversion)
-- [ ] coste-broker-anual — cuánto pago al año en comisiones del bróker (ahorro-e-inversion)
-- [ ] depreciacion-activo — amortización lineal y degresiva de un bien (ahorro-e-inversion)
-- [ ] presupuesto-diario-fin-de-mes — cuánto puedo gastar al día hasta final de mes (ahorro-e-inversion)
-- [ ] cashback-anual — cuánto ahorro al año con el cashback de tarjetas y apps (ahorro-e-inversion)
+- [x] coste-broker-anual — cuánto pago al año en comisiones del bróker (ahorro-e-inversion)
+- [x] depreciacion-activo — amortización lineal y degresiva de un bien (ahorro-e-inversion)
+- [x] presupuesto-diario-fin-de-mes — cuánto puedo gastar al día hasta final de mes (ahorro-e-inversion)
+- [x] cashback-anual — cuánto ahorro al año con el cashback de tarjetas y apps (ahorro-e-inversion)
 
 ## Otras ideas
 
