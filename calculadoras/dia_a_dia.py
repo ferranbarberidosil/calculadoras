@@ -1526,4 +1526,105 @@ return r;
         ],
         "relacionadas": ["fecha-parto", "ovulacion-dias-fertiles", "dias-entre-fechas"],
     },
+{
+        "slug": "frigorias-aire-acondicionado",
+        "titulo": "Calculadora de frigorías y BTU para el aire acondicionado",
+        "titulo_seo": "¿Cuántas frigorías necesito? Frigorías y BTU según los m²",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas frigorías o BTU necesita el aire acondicionado de una habitación según sus metros cuadrados, la altura del techo, el sol y las personas.",
+        "palabras": ["frigorias", "btu", "aire acondicionado", "cuantas frigorias", "m2", "potencia aire", "split", "kw"],
+        "intro": "Escribe los metros cuadrados de la habitación y dinos cómo es. Te decimos la potencia de aire acondicionado que necesitas.",
+        "campos": [
+            {"id": "m2", "etiqueta": "Superficie de la habitación", "valor": 20, "min": 1, "paso": "any", "unidad": "m²"},
+            {"id": "h", "etiqueta": "Altura del techo", "valor": 2.5, "min": 2, "max": 6, "paso": "any", "unidad": "m"},
+            {"id": "sol", "etiqueta": "Sol que le da", "tipo": "opciones", "valor": "n", "opciones": [("p", "Poco (orientación norte o con sombra)"), ("n", "Normal"), ("m", "Mucho (sur u oeste, grandes ventanales)")]},
+            {"id": "up", "etiqueta": "¿Es la última planta o un ático?", "tipo": "opciones", "valor": "no", "opciones": [("no", "No"), ("si", "Sí")]},
+            {"id": "p", "etiqueta": "Personas que suelen estar en ella", "valor": 2, "min": 0, "max": 50, "paso": 1},
+        ],
+        "calculo": r"""
+var f = 100 * v.m2 * (v.h / 2.5);
+f *= { p: 0.9, n: 1, m: 1.15 }[v.sol];
+if (v.up === "si") f *= 1.15;
+f += Math.max(0, v.p - 2) * 150;
+var btu = f * 3.968, kw = f / 860;
+var tallas = [9000, 12000, 18000, 24000, 30000, 36000, 48000], t = null;
+for (var i = 0; i < tallas.length; i++) if (tallas[i] >= btu) { t = tallas[i]; break; }
+var n = function (x) { return Math.round(x).toLocaleString("es-ES"); };
+return [["Frigorías necesarias", n(f) + " frigorías/h", "texto"], ["En BTU", n(btu) + " BTU/h", "texto"], ["Potencia de frío", kw.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kW", "texto"], ["Aparato recomendado", t ? n(t) + " BTU (unas " + n(t / 3.968) + " frigorías)" : "Más de 48.000 BTU: mejor varios equipos o un sistema por conductos", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La regla habitual es necesitar unas <strong>100 frigorías por metro cuadrado</strong> en una habitación con un techo de unos 2,5 m. Después se ajusta:</p>
+<ul>
+<li>Si el techo es más alto, hay más aire que enfriar: se multiplica por la altura / 2,5.</li>
+<li>Mucho sol (orientación sur u oeste, ventanales): +15 %. Poco sol: −10 %.</li>
+<li>Última planta o ático, que se calienta por el tejado: +15 %.</li>
+<li>Cada persona por encima de dos: +150 frigorías.</li>
+</ul>
+<code class="formula">frigorías = 100 × m² × (altura / 2,5) × ajustes · BTU = frigorías × 3,968 · kW = frigorías / 860</code>
+<p>Una frigoría equivale a una kilocaloría por hora. Ejemplo: una habitación de 20 m² con un techo de 2,5 m necesita unas 2.000 frigorías, es decir, unos 7.900 BTU o 2,3 kW de frío. El aparato más cercano por arriba es uno de 9.000 BTU.</p>
+<p>Es una estimación para viviendas con un aislamiento normal. Si la cocina está abierta al salón o hay muchos aparatos que dan calor, elige el tamaño siguiente.</p>
+""",
+        "faq": [
+            ("¿Cuántas frigorías necesito para 20 m²?", "Unas 2.000 frigorías (unos 8.000 BTU), así que un aparato de 9.000 BTU es suficiente si no le da mucho el sol."),
+            ("¿Cuántos BTU son 3.000 frigorías?", "Unos 11.900 BTU, por eso un aparato de 12.000 BTU se anuncia como de unas 3.000 frigorías."),
+            ("¿Es malo comprar un aparato demasiado potente?", "Gasta más al arrancar y parar a menudo, deshumidifica peor y cuesta más. Mejor ajustarse a lo que necesitas."),
+        ],
+        "relacionadas": ["gasto-aire-acondicionado", "potencia-contratada-luz", "consumo-electrico"],
+    },
+    {
+        "slug": "diferencia-horaria",
+        "titulo": "Calculadora de diferencia horaria entre ciudades",
+        "titulo_seo": "Diferencia horaria: qué hora es en otra ciudad del mundo",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula qué hora es en otra ciudad y la diferencia horaria con España y Latinoamérica, teniendo en cuenta el horario de verano de cada país.",
+        "palabras": ["diferencia horaria", "que hora es en", "hora en mexico", "hora en argentina", "zona horaria", "cambio de hora", "huso horario"],
+        "intro": "Elige la ciudad de origen, la hora y la ciudad de destino.",
+        "campos": [
+            {"id": "o", "etiqueta": "Ciudad de origen", "tipo": "opciones", "valor": "Europe/Madrid", "opciones": [
+                ("Europe/Madrid", "Madrid (España peninsular)"), ("Atlantic/Canary", "Canarias"), ("Europe/London", "Londres"), ("America/New_York", "Nueva York y Miami"), ("America/Los_Angeles", "Los Ángeles"),
+                ("America/Mexico_City", "Ciudad de México"), ("America/Guatemala", "Guatemala"), ("America/Costa_Rica", "San José (Costa Rica)"), ("America/Panama", "Panamá"), ("America/Havana", "La Habana"),
+                ("America/Santo_Domingo", "Santo Domingo"), ("America/Bogota", "Bogotá"), ("America/Guayaquil", "Quito"), ("America/Lima", "Lima"), ("America/Caracas", "Caracas"),
+                ("America/La_Paz", "La Paz"), ("America/Santiago", "Santiago de Chile"), ("America/Argentina/Buenos_Aires", "Buenos Aires"), ("America/Montevideo", "Montevideo"), ("America/Asuncion", "Asunción"),
+                ("America/Sao_Paulo", "São Paulo"), ("Europe/Moscow", "Moscú"), ("Asia/Dubai", "Dubái"), ("Asia/Kolkata", "Nueva Delhi"), ("Asia/Shanghai", "Pekín y Shanghái"), ("Asia/Tokyo", "Tokio"), ("Australia/Sydney", "Sídney")]},
+            {"id": "hora", "etiqueta": "Hora en la ciudad de origen", "tipo": "texto", "valor": "10:00", "ejemplo": "10:00"},
+            {"id": "fecha", "etiqueta": "Fecha", "tipo": "fecha", "valor": "hoy"},
+            {"id": "d", "etiqueta": "Ciudad de destino", "tipo": "opciones", "valor": "America/Mexico_City", "opciones": [
+                ("Europe/Madrid", "Madrid (España peninsular)"), ("Atlantic/Canary", "Canarias"), ("Europe/London", "Londres"), ("America/New_York", "Nueva York y Miami"), ("America/Los_Angeles", "Los Ángeles"),
+                ("America/Mexico_City", "Ciudad de México"), ("America/Guatemala", "Guatemala"), ("America/Costa_Rica", "San José (Costa Rica)"), ("America/Panama", "Panamá"), ("America/Havana", "La Habana"),
+                ("America/Santo_Domingo", "Santo Domingo"), ("America/Bogota", "Bogotá"), ("America/Guayaquil", "Quito"), ("America/Lima", "Lima"), ("America/Caracas", "Caracas"),
+                ("America/La_Paz", "La Paz"), ("America/Santiago", "Santiago de Chile"), ("America/Argentina/Buenos_Aires", "Buenos Aires"), ("America/Montevideo", "Montevideo"), ("America/Asuncion", "Asunción"),
+                ("America/Sao_Paulo", "São Paulo"), ("Europe/Moscow", "Moscú"), ("Asia/Dubai", "Dubái"), ("Asia/Kolkata", "Nueva Delhi"), ("Asia/Shanghai", "Pekín y Shanghái"), ("Asia/Tokyo", "Tokio"), ("Australia/Sydney", "Sídney")]},
+        ],
+        "calculo": r"""
+var m = String(v.hora).trim().match(/^(\d{1,2})[:.h]?(\d{2})?$/);
+if (!m || +m[1] > 23 || +(m[2] || 0) > 59) return "Escribe la hora como 10:00 o 18:30.";
+var fe = String(v.fecha).split("-").map(Number);
+if (fe.length !== 3 || isNaN(fe[0])) return "Elige una fecha.";
+var off = function (tz, t) {
+  var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date(t)).forEach(function (x) { p[x.type] = +x.value; });
+  return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(t / 60000) * 60000) / 60000;
+};
+var local = Date.UTC(fe[0], fe[1] - 1, fe[2], +m[1], +(m[2] || 0));
+var t = local - off(v.o, local) * 60000; t = local - off(v.o, t) * 60000;
+var oo = off(v.o, t), od = off(v.d, t), dif = od - oo, dl = new Date(t + od * 60000);
+var hh = function (min) { var s = min < 0 ? "−" : "+"; min = Math.abs(min); return s + Math.floor(min / 60) + (min % 60 ? ":" + String(min % 60).padStart(2, "0") : "") + " h"; };
+var dias = Math.round((Date.UTC(dl.getUTCFullYear(), dl.getUTCMonth(), dl.getUTCDate()) - Date.UTC(fe[0], fe[1] - 1, fe[2])) / 86400000);
+var hora = String(dl.getUTCHours()).padStart(2, "0") + ":" + String(dl.getUTCMinutes()).padStart(2, "0");
+return [["Hora en el destino", hora + (dias === 0 ? " (el mismo día)" : dias > 0 ? " (del día siguiente)" : " (del día anterior)"), "texto"], ["Diferencia horaria", dif === 0 ? "La misma hora" : hh(dif), "texto"], ["Huso del origen", "UTC" + hh(oo).replace(" h", ""), "texto"], ["Huso del destino", "UTC" + hh(od).replace(" h", ""), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>Cada ciudad tiene un <strong>huso horario</strong>, que se expresa como la diferencia con el tiempo universal coordinado (UTC). La península está en UTC+1 en invierno y UTC+2 en verano; Canarias, una hora menos.</p>
+<p>La calculadora usa la base de datos de zonas horarias de tu navegador, así que tiene en cuenta el <strong>horario de verano</strong> de cada país en la fecha que elijas. Por eso la diferencia entre dos ciudades puede cambiar a lo largo del año: entre Madrid y Ciudad de México hay 7 horas en invierno y 8 en verano, porque México dejó de cambiar la hora en 2022 y España sí lo hace.</p>
+<code class="formula">hora en destino = hora en origen + (huso del destino − huso del origen)</code>
+<p>Algunos países tienen husos con media hora, como la India (UTC+5:30). Si el resultado cae en otro día, te lo indicamos.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas de diferencia hay entre España y México?", "Entre la península y Ciudad de México hay 7 horas en invierno y 8 en el horario de verano europeo."),
+            ("¿Cuántas horas hay entre España y Argentina?", "4 horas en invierno y 5 en verano (horario europeo), porque Argentina no cambia la hora."),
+            ("¿Qué hora es en Canarias respecto a Madrid?", "Siempre una hora menos."),
+        ],
+        "relacionadas": ["calculadora-horas", "dia-de-la-semana", "sumar-dias-fecha"],
+    },
 ]

@@ -7,14 +7,23 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] frigorias-aire-acondicionado — frigorías o BTU que necesita una habitación según sus m² (dia-a-dia)
-- [ ] diferencia-horaria — qué hora es en otra ciudad y diferencia horaria (dia-a-dia)
-- [ ] combinaciones-permutaciones — combinaciones, variaciones y permutaciones (matematicas)
-- [ ] probabilidad — probabilidad de sucesos simples, unión e intersección (matematicas)
-- [ ] escala-planos — medidas reales a partir de un plano o mapa a escala (matematicas)
 - [ ] horas-trabajadas-semana — sumar las horas trabajadas en la semana con descansos (trabajo-y-sueldo)
 - [ ] iva-peru — IGV de Perú (18 %), con fuente oficial de la SUNAT (compras-y-negocio)
 - [ ] iva-chile — IVA de Chile (19 %), con fuente oficial del SII (compras-y-negocio)
+- [ ] iva-ecuador — IVA de Ecuador (15 %), con fuente oficial del SRI (compras-y-negocio)
+- [ ] sueldo-neto-mexico — sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
+- [ ] aguinaldo-mexico — aguinaldo proporcional en México según la Ley Federal del Trabajo (trabajo-y-sueldo)
+- [ ] prima-servicios-colombia — prima de servicios en Colombia según días trabajados (trabajo-y-sueldo)
+- [ ] aguinaldo-argentina — aguinaldo (SAC) en Argentina según el mejor sueldo del semestre (trabajo-y-sueldo)
+- [ ] cuota-prestamo-coche — cuota mensual de un préstamo para comprar un coche con entrada (prestamos-e-hipotecas)
+- [ ] interes-plazo-fijo — intereses de un depósito o plazo fijo según TAE y plazo (ahorro-e-inversion)
+- [ ] metros-cubicos-hormigon — metros cúbicos y sacos de hormigón para una losa o zapata (dia-a-dia)
+- [ ] consumo-electrodomesticos — cuánto gasta al año cada electrodoméstico según su potencia y uso (dia-a-dia)
+- [ ] porcentaje-de-un-total — qué porcentaje es una cantidad de otra y repartos proporcionales (matematicas)
+- [ ] area-terreno-irregular — área de un terreno con cuatro lados distintos (matematicas)
+- [ ] pies-cuadrados-metros — pies cuadrados a metros cuadrados y al revés (conversores)
+- [ ] onzas-gramos — onzas a gramos y onzas líquidas a mililitros (conversores)
+- [ ] precio-hora-luz — cuánto cuesta poner un aparato una hora según el precio del kWh (dia-a-dia)
 
 ## Hechas
 
@@ -105,3 +114,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] edad-gato — publicada el 2026-12-22
 - [x] peso-ideal — publicada el 2026-12-22
 - [x] semanas-embarazo — publicada el 2026-12-22
+- [x] frigorias-aire-acondicionado — publicada el 2026-12-22
+- [x] diferencia-horaria — publicada el 2026-12-22
+- [x] combinaciones-permutaciones — publicada el 2026-12-22
+- [x] probabilidad — publicada el 2026-12-22
+- [x] escala-planos — publicada el 2026-12-22

@@ -574,4 +574,126 @@ return [[v.q === "h" ? "Hipotenusa" : "Cateto que faltaba", v.q === "h" ? c : b,
         ],
         "relacionadas": ["area-figuras", "raiz-cuadrada", "pulgadas-pantalla"],
     },
+{
+        "slug": "combinaciones-permutaciones",
+        "titulo": "Calculadora de combinaciones, variaciones y permutaciones",
+        "titulo_seo": "Combinaciones, variaciones y permutaciones con y sin repetición",
+        "categoria": "matematicas",
+        "descripcion": "Calcula combinaciones, variaciones y permutaciones, con y sin repetición, a partir de n elementos tomados de k en k. Con las fórmulas de combinatoria.",
+        "palabras": ["combinaciones", "permutaciones", "variaciones", "combinatoria", "factorial", "n sobre k", "numero combinatorio"],
+        "intro": "Escribe cuántos elementos hay en total (n) y cuántos se eligen cada vez (k).",
+        "campos": [
+            {"id": "n", "etiqueta": "Elementos en total (n)", "valor": 10, "min": 0, "max": 170, "paso": 1},
+            {"id": "k", "etiqueta": "Elementos que se eligen (k)", "valor": 3, "min": 0, "max": 170, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), k = Math.round(v.k);
+if (n < 0 || k < 0 || n > 170 || k > 170) return "Escribe números enteros entre 0 y 170.";
+var fact = function (x) { var r = 1; for (var i = 2; i <= x; i++) r *= i; return r; };
+var comb = function (a, b) { if (b > a) return 0; b = Math.min(b, a - b); var r = 1; for (var i = 1; i <= b; i++) r = r * (a - b + i) / i; return Math.round(r); };
+var vari = function (a, b) { if (b > a) return 0; var r = 1; for (var i = 0; i < b; i++) r *= a - i; return r; };
+var f = function (x) { return !isFinite(x) ? "Demasiado grande" : x < 1e15 ? x.toLocaleString("es-ES") : x.toExponential(4).replace(".", ",").replace("e+", " × 10^"); };
+return [["Combinaciones C(n, k)", f(comb(n, k)), "texto"], ["Variaciones V(n, k)", f(vari(n, k)), "texto"], ["Permutaciones de n (n!)", f(fact(n)), "texto"], ["Combinaciones con repetición", f(n + k - 1 >= 0 ? comb(n + k - 1, k) : 0), "texto"], ["Variaciones con repetición (n^k)", f(Math.pow(n, k)), "texto"]];
+""",
+        "explicacion": """
+<h2>Cuál usar</h2>
+<ul>
+<li><strong>Combinaciones</strong>: eliges k elementos de n y <strong>no importa el orden</strong> (por ejemplo, 6 números de la lotería). C(n, k) = n! / (k! · (n − k)!).</li>
+<li><strong>Variaciones</strong>: eliges k de n y <strong>sí importa el orden</strong> (el podio de una carrera). V(n, k) = n! / (n − k)!.</li>
+<li><strong>Permutaciones</strong>: ordenas todos los n elementos (de cuántas formas se sientan 5 personas). P(n) = n!.</li>
+<li><strong>Con repetición</strong>: un elemento puede salir varias veces. Variaciones con repetición = n<sup>k</sup> (los códigos de un candado); combinaciones con repetición = C(n + k − 1, k) (elegir 3 bolas de helado entre 10 sabores, pudiendo repetir).</li>
+</ul>
+<code class="formula">C(n, k) = n! / (k! · (n − k)!) · V(n, k) = n! / (n − k)!</code>
+<p>Ejemplo con n = 10 y k = 3: hay 120 combinaciones, 720 variaciones, 1.000 variaciones con repetición y 220 combinaciones con repetición. El signo «!» es el factorial: 5! = 5 × 4 × 3 × 2 × 1 = 120.</p>
+""",
+        "faq": [
+            ("¿Cuántas combinaciones tiene la Primitiva?", "Elegir 6 números de 49 sin orden: C(49, 6) = 13.983.816 combinaciones."),
+            ("¿Cuántos códigos tiene un candado de 4 cifras?", "Variaciones con repetición de 10 dígitos tomados de 4 en 4: 10⁴ = 10.000."),
+            ("¿Qué diferencia hay entre combinación y variación?", "En la combinación el orden no importa (ABC es lo mismo que CBA); en la variación, sí."),
+        ],
+        "relacionadas": ["probabilidad", "potencias", "fracciones"],
+    },
+    {
+        "slug": "probabilidad",
+        "titulo": "Calculadora de probabilidad de dos sucesos",
+        "titulo_seo": "Calculadora de probabilidad: unión, intersección y condicionada",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.",
+        "palabras": ["probabilidad", "union", "interseccion", "probabilidad condicionada", "sucesos independientes", "incompatibles", "p(a y b)"],
+        "intro": "Escribe la probabilidad de cada suceso en porcentaje y dinos qué relación hay entre ellos.",
+        "campos": [
+            {"id": "a", "etiqueta": "Probabilidad de A", "valor": 50, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "b", "etiqueta": "Probabilidad de B", "valor": 30, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "rel", "etiqueta": "Relación entre A y B", "tipo": "opciones", "valor": "ind", "opciones": [("ind", "Independientes (uno no influye en el otro)"), ("exc", "Incompatibles (no pueden pasar a la vez)"), ("dato", "Conozco la probabilidad de que pasen los dos")]},
+            {"id": "ab", "etiqueta": "Probabilidad de A y B a la vez", "valor": 10, "min": 0, "max": 100, "paso": "any", "unidad": "%", "segun": {"rel": {"ind": None, "exc": None, "dato": "Probabilidad de A y B a la vez"}}},
+        ],
+        "calculo": r"""
+var a = v.a / 100, b = v.b / 100;
+if (a < 0 || a > 1 || b < 0 || b > 1) return "Las probabilidades tienen que estar entre 0 y 100 %.";
+var i = v.rel === "ind" ? a * b : v.rel === "exc" ? 0 : v.ab / 100;
+if (v.rel === "exc" && a + b > 1) return "Dos sucesos incompatibles no pueden sumar más del 100 %.";
+if (i > Math.min(a, b) + 1e-12 || i < a + b - 1 - 1e-12 || i < 0) return "Esa probabilidad conjunta no es posible con los valores de A y B.";
+var u = a + b - i, p = function (x) { return x * 100; };
+var r = [["P(A y B), los dos", p(i), "pct"], ["P(A o B), al menos uno", p(u), "pct"], ["P(solo uno de los dos)", p(u - i), "pct"], ["P(ninguno)", p(1 - u), "pct"], ["P(no A)", p(1 - a), "pct"], ["P(no B)", p(1 - b), "pct"]];
+if (b > 0) r.push(["P(A si ha pasado B)", p(i / b), "pct"]);
+if (a > 0) r.push(["P(B si ha pasado A)", p(i / a), "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Las fórmulas</h2>
+<ul>
+<li><strong>Intersección</strong> (pasan los dos): si son independientes, P(A ∩ B) = P(A) × P(B). Si son incompatibles, es 0.</li>
+<li><strong>Unión</strong> (pasa al menos uno): P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li>
+<li><strong>Contrario</strong>: P(no A) = 1 − P(A).</li>
+<li><strong>Condicionada</strong>: P(A | B) = P(A ∩ B) / P(B), la probabilidad de A sabiendo que ha ocurrido B.</li>
+</ul>
+<code class="formula">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</code>
+<p>Ejemplo: si A tiene un 50 % de probabilidad y B un 30 %, y son independientes, la probabilidad de que pasen los dos es del 15 %, y la de que pase al menos uno, del 65 %.</p>
+<p>Si conoces la probabilidad de que pasen los dos, debe estar entre P(A) + P(B) − 100 % y la menor de las dos; si no, los datos son imposibles y te avisamos.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la probabilidad de que pasen dos cosas?", "Si son independientes, se multiplican: un 50 % y un 30 % dan un 15 %."),
+            ("¿Cuándo se suman las probabilidades?", "Para calcular la de que pase una u otra. Si pueden pasar a la vez, hay que restar la parte común para no contarla dos veces."),
+            ("¿Qué son sucesos independientes?", "Aquellos en los que saber que ha ocurrido uno no cambia la probabilidad del otro, como dos lanzamientos de una moneda."),
+        ],
+        "relacionadas": ["combinaciones-permutaciones", "porcentaje", "fracciones"],
+    },
+    {
+        "slug": "escala-planos",
+        "titulo": "Calculadora de escalas de planos y mapas",
+        "titulo_seo": "Calcular escala de un plano o mapa: medida real y en el plano",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la medida real a partir de un plano o mapa a escala (1:100, 1:50.000…) o la medida que tendrá en el plano una distancia real.",
+        "palabras": ["escala", "plano", "mapa", "1:100", "1:50000", "medida real", "escala grafica", "escala numerica"],
+        "intro": "Escribe el número de la escala (el 100 de 1:100), elige qué quieres calcular y escribe la medida.",
+        "campos": [
+            {"id": "e", "etiqueta": "Escala 1:", "valor": 50000, "min": 1, "paso": "any", "ayuda": "Si el plano dice 1:200, escribe 200. Si es una ampliación (2:1), escribe 0,5."},
+            {"id": "dir", "etiqueta": "Quiero calcular", "tipo": "opciones", "valor": "real", "opciones": [("real", "La medida real (tengo la del plano)"), ("plano", "La medida en el plano (tengo la real)")]},
+            {"id": "x", "etiqueta": "Medida en el plano", "valor": 5, "min": 0, "paso": "any", "unidad": "cm", "segun": {"dir": {"real": "Medida en el plano (cm)", "plano": "Medida real (m)"}}},
+        ],
+        "calculo": r"""
+if (v.e <= 0) return "Escribe el número de la escala.";
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (v.dir === "real") {
+  var cm = v.x * v.e;
+  return [["Medida real", cm >= 100000 ? f(cm / 100000, 3) + " km" : cm >= 100 ? f(cm / 100, 2) + " m" : f(cm, 2) + " cm", "texto"], ["En metros", f(cm / 100, 2) + " m", "texto"], ["1 cm del plano equivale a", v.e >= 100000 ? f(v.e / 100000, 3) + " km" : f(v.e / 100, 2) + " m", "texto"]];
+}
+var p = v.x * 100 / v.e;
+return [["Medida en el plano", p >= 1 ? f(p, 2) + " cm" : f(p * 10, 2) + " mm", "texto"], ["En milímetros", f(p * 10, 1) + " mm", "texto"], ["1 cm del plano equivale a", v.e >= 100000 ? f(v.e / 100000, 3) + " km" : f(v.e / 100, 2) + " m", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo funciona una escala</h2>
+<p>Una escala <strong>1:N</strong> significa que 1 unidad en el plano son N unidades en la realidad. En un plano 1:100, 1 cm del papel son 100 cm (1 m) reales; en un mapa 1:50.000, 1 cm son 50.000 cm, es decir, 500 m.</p>
+<code class="formula">medida real = medida en el plano × N · medida en el plano = medida real / N</code>
+<p>Ejemplo: en un mapa 1:50.000, 5 cm son 250.000 cm, es decir, 2,5 km. Al revés, una habitación de 4 m en un plano 1:50 mide 8 cm.</p>
+<p>Las superficies no escalan igual: en un plano 1:100, 1 cm² del papel son 100 × 100 = 10.000 cm² (1 m²) reales. Para áreas, multiplica por N².</p>
+<p>Escalas habituales: 1:50 y 1:100 en planos de viviendas, 1:500 y 1:1.000 en urbanismo, 1:25.000 y 1:50.000 en mapas topográficos y de senderismo.</p>
+""",
+        "faq": [
+            ("¿Cuántos km es 1 cm en un mapa 1:50.000?", "Medio kilómetro (500 m)."),
+            ("¿Qué significa escala 1:100?", "Que 1 cm del plano son 100 cm, o sea, 1 metro real."),
+            ("¿Cómo saco la escala de un plano?", "Mide en el plano algo cuya medida real conozcas y divide: medida real / medida en el plano, ambas en la misma unidad. Ese número es la N de 1:N."),
+        ],
+        "relacionadas": ["regla-de-tres", "metros-pies", "area-figuras"],
+    },
 ]

@@ -17,3 +17,4 @@
 | 2026-12-19 | 5 (publicadas directamente: gramos a tazas, km/h a nudos, hectáreas a m², IVA de México e IVA de Argentina) | 108 |
 | 2026-12-22 | 5 (publicadas directamente: IVA de Colombia, precio de venta en Amazon, ROI y ROAS, coste de un empleado y kW a CV) | 113 |
 | 2026-12-22 | 5 (publicadas directamente: presión bar a psi, tallas de zapatos, edad del gato, peso ideal y semanas de embarazo) | 118 |
+| 2026-12-22 | 5 (publicadas directamente: frigorías del aire acondicionado, diferencia horaria, combinaciones y permutaciones, probabilidad y escalas de planos) | 123 |
