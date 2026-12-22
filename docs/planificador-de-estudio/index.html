@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planificador de estudio: cuántas horas al día estudiar hasta el examen y plan de temas | TodoCalcula</title>
+<meta name="description" content="Organiza el estudio hasta tu examen: cuántas horas al día necesitas, cuántos temas por día, cuándo terminar la primera vuelta y cuántos días dejar para repasar.">
+<link rel="canonical" href="https://todocalcula.es/planificador-de-estudio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planificador de estudio: cuántas horas al día estudiar hasta el examen y plan de temas | TodoCalcula">
+<meta property="og:description" content="Organiza el estudio hasta tu examen: cuántas horas al día necesitas, cuántos temas por día, cuándo terminar la primera vuelta y cuántos días dejar para repasar.">
+<meta property="og:url" content="https://todocalcula.es/planificador-de-estudio/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Planificador de estudio para exámenes", "url": "https://todocalcula.es/planificador-de-estudio/", "description": "Organiza el estudio hasta tu examen: cuántas horas al día necesitas, cuántos temas por día, cuándo terminar la primera vuelta y cuántos días dejar para repasar.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas horas al día es recomendable estudiar?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del examen, pero más de 6-8 horas de estudio concentrado al día es difícil de mantener. Es mejor empezar antes que alargar las jornadas."}}, {"@type": "Question", "name": "¿Cuánto tiempo dejar para repasar?", "acceptedAnswer": {"@type": "Answer", "text": "Entre un 20 % y un 40 % del tiempo total, sobre todo en los últimos días antes del examen."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Planificador de estudio para exámenes", "item": "https://todocalcula.es/planificador-de-estudio/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Planificador de estudio para exámenes</span></nav>
+  <h1>Planificador de estudio para exámenes</h1>
+  <p class="intro">Escribe cuántos días faltan para el examen, cuántos temas entran, cuántas horas necesitas por tema y los días que descansas a la semana. Te decimos si llegas y cómo repartirlo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="dias"><span class="et">Días que faltan para el examen</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="dias" name="dias" value="30"><span>días</span></div></label><label class="campo" for="temas"><span class="et">Temas que entran</span><input type="number" inputmode="decimal" step="1" min="1" id="temas" name="temas" value="12"></label><label class="campo" for="ht"><span class="et">Horas para estudiar cada tema la primera vez</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="ht" name="ht" value="4"><span>h</span></div></label><label class="campo" for="desc"><span class="et">Días de descanso a la semana</span><input type="number" inputmode="decimal" step="1" min="0" max="6" id="desc" name="desc" value="1"></label><label class="campo" for="rep"><span class="et">Porcentaje del tiempo para repasar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" max="80" id="rep" name="rep" value="30"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se hace el plan</h2>
+<p>Se calcula el tiempo que necesitas para estudiar todos los temas una vez, se le suma un porcentaje para repasar y se reparte entre los días que vas a estudiar de verdad (quitando los de descanso):</p>
+<code class="formula">horas totales = temas × horas por tema ÷ (1 − % de repaso) · horas al día = horas totales ÷ días de estudio</code>
+<p>Ejemplo: 12 temas de 4 horas son 48 horas; con un 30 % del tiempo para repasar, necesitas unas 69 horas. Si faltan 30 días y descansas uno a la semana, tienes 26 días de estudio y salen unas <strong>2 horas y 40 minutos al día</strong>: unos 0,6 temas al día durante la primera vuelta y los últimos días, solo para repasar.</p>
+<h2>Consejos para que funcione</h2>
+<ul>
+<li>Estudia en bloques de 25 a 50 minutos con descansos cortos: rinde más que muchas horas seguidas.</li>
+<li>Empieza por los temas que más cuentan o que peor llevas.</li>
+<li>Hazte preguntas y exámenes de prueba en lugar de solo releer: es lo que más ayuda a recordar.</li>
+<li>Duerme bien la última semana: dormir poco empeora la memoria y la concentración.</li>
+</ul>
+<p>Si no sabes cuánto tardas por tema, cronométrate con el primero y ajusta el plan.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántas horas al día es recomendable estudiar?</summary><p>Depende del examen, pero más de 6-8 horas de estudio concentrado al día es difícil de mantener. Es mejor empezar antes que alargar las jornadas.</p></details><details><summary>¿Cuánto tiempo dejar para repasar?</summary><p>Entre un 20 % y un 40 % del tiempo total, sobre todo en los últimos días antes del examen.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../nota-examen-final/"><strong>Calculadora de qué nota necesito en el examen final</strong><span>Calcula qué nota necesitas sacar en el examen final para aprobar o llegar a la nota que quieres, según lo que pesa el examen.</span></a><a class="tarjeta" href="../nota-media/"><strong>Calculadora de nota media ponderada</strong><span>Calcula tu nota media ponderada a partir de hasta cuatro notas y el peso de cada una (exámenes, trabajos, prácticas).</span></a><a class="tarjeta" href="../tiempo-lectura/"><strong>Cuánto se tarda en leer un libro o un texto</strong><span>Calcula cuánto tardas en leer un libro según sus páginas o palabras y tu velocidad de lectura, y en cuántos días lo terminas leyendo un rato al día.</span></a><a class="tarjeta" href="../dias-entre-fechas/"><strong>Calculadora de días entre fechas</strong><span>Calcula cuántos días, semanas y días laborables hay entre dos fechas. Útil para plazos, contratos y cuentas atrás.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "dias", "tipo": "numero"}, {"id": "temas", "tipo": "numero"}, {"id": "ht", "tipo": "numero"}, {"id": "desc", "tipo": "numero"}, {"id": "rep", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var dias = Math.round(v.dias);
+if (!(dias >= 1)) return "Escribe cuántos días faltan para el examen.";
+if (!(v.desc >= 0 && v.desc < 7)) return "Los días de descanso tienen que estar entre 0 y 6.";
+if (!(v.rep >= 0 && v.rep < 100)) return "El porcentaje de repaso tiene que estar entre 0 y 80.";
+var h0 = new Date(); var a = new Date(h0.getFullYear(), h0.getMonth(), h0.getDate());
+var habiles = Math.max(1, Math.round(dias * (7 - v.desc) / 7));
+var horasTemas = v.temas * v.ht, total = horasTemas / (1 - v.rep / 100);
+var hd = total / habiles;
+var diasPrimera = Math.ceil(habiles * (1 - v.rep / 100));
+var finPrimera = new Date(a.getTime() + Math.round(diasPrimera * 7 / (7 - v.desc)) * 86400000);
+var fmt = function (d) { return d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); };
+var ver = hd <= 3 ? "Llegas con calma" : hd <= 5 ? "Llegas si eres constante" : hd <= 8 ? "Muy justo: necesitas estudiar casi a jornada completa" : "No llegas con este plan: reduce horas por tema, quita días de descanso o prioriza los temas que más cuentan";
+return [
+  ["Horas de estudio al día", hd, "horas"],
+  ["Veredicto", ver, "texto"],
+  ["Días de estudio hasta el examen", habiles, "int"],
+  ["Temas por día en la primera vuelta", v.temas / diasPrimera, "num"],
+  ["Termina la primera vuelta el", fmt(finPrimera), "texto"],
+  ["Días para repasar al final", habiles - diasPrimera, "int"],
+  ["Horas de estudio en total", total, "horas"]
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

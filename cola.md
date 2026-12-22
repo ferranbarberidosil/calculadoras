@@ -13,7 +13,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] porcentaje-de-aumento-precio — cuánto ha subido un precio en porcentaje y precio final tras varias subidas (compras-y-negocio)
 - [ ] dias-de-vacaciones-que-quedan — días de vacaciones disfrutados y pendientes en el año, en laborables o naturales (trabajo-y-sueldo)
 - [ ] metros-cuadrados-habitacion — metros cuadrados de una habitación o casa con varias estancias (dia-a-dia)
-- [ ] coste-lavadora-por-lavado — cuánto cuesta cada lavado o secado en luz, agua y detergente (dia-a-dia)
 - [ ] plantas-por-metro-cuadrado — cuántas plantas caben en un huerto o jardín según el marco de plantación (dia-a-dia)
 - [ ] volumen-cono-esfera — volumen y área de un cono, una esfera, una pirámide o un tronco de cono (matematicas)
 - [ ] angulo-agujas-reloj — ángulo que forman las agujas del reloj a una hora concreta (matematicas)
@@ -247,3 +246,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] fondo-de-emergencia — publicada el 2026-12-22
 - [x] cuanto-alquiler-puedo-pagar — publicada el 2026-12-22
 - [x] a-que-hora-salir — publicada el 2026-12-22
+- [x] coste-mascota-al-ano — publicada el 2026-12-22
+- [x] distancia-de-frenado — publicada el 2026-12-22
+- [x] planificador-de-estudio — publicada el 2026-12-22
+- [x] coste-lavadora-por-lavado — publicada el 2026-12-22
+- [x] tiempo-en-el-movil — publicada el 2026-12-22

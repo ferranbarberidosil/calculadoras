@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distancia de frenado y de reacción según la velocidad: ¿te daría tiempo a parar? | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos metros necesitas para detener el coche según la velocidad, el suelo y tu reacción, y si pararías a tiempo con la distancia que llevas.">
+<link rel="canonical" href="https://todocalcula.es/distancia-de-frenado/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Distancia de frenado y de reacción según la velocidad: ¿te daría tiempo a parar? | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos metros necesitas para detener el coche según la velocidad, el suelo y tu reacción, y si pararías a tiempo con la distancia que llevas.">
+<meta property="og:url" content="https://todocalcula.es/distancia-de-frenado/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de distancia de frenado", "url": "https://todocalcula.es/distancia-de-frenado/", "description": "Calcula cuántos metros necesitas para detener el coche según la velocidad, el suelo y tu reacción, y si pararías a tiempo con la distancia que llevas.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos metros se necesitan para frenar a 120 km/h?", "acceptedAnswer": {"@type": "Answer", "text": "Con asfalto seco y 1 s de reacción, unos 104 m (33 m de reacción y 71 m de frenado). Con lluvia, unos 147 m."}}, {"@type": "Question", "name": "¿Cuánto aumenta la distancia de reacción el móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Mirar el móvil puede duplicar o triplicar el tiempo de reacción: a 100 km/h, pasar de 1 a 2,5 segundos supone recorrer 42 metros más sin frenar."}}, {"@type": "Question", "name": "¿Qué es la regla de los 2 segundos?", "acceptedAnswer": {"@type": "Answer", "text": "Mantener con el coche de delante una separación de al menos 2 segundos. A 100 km/h equivale a unos 56 metros."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de distancia de frenado", "item": "https://todocalcula.es/distancia-de-frenado/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de distancia de frenado</span></nav>
+  <h1>Calculadora de distancia de frenado</h1>
+  <p class="intro">Escribe la velocidad, elige el estado del suelo y cómo estás de atento. Si pones a cuántos metros va el coche de delante, te decimos si pararías a tiempo si frenara en seco.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="vel"><span class="et">Velocidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="vel" name="vel" value="100"><span>km/h</span></div></label><label class="campo" for="suelo"><span class="et">Estado del suelo</span><select id="suelo" name="suelo"><option value="seco" selected>Asfalto seco</option><option value="mojado">Asfalto mojado</option><option value="grava">Grava o tierra</option><option value="nieve">Nieve</option><option value="hielo">Hielo</option></select></label><label class="campo" for="reac"><span class="et">Atención</span><select id="reac" name="reac"><option value="0.75">Muy atento, esperando frenar (0,75 s)</option><option value="1" selected>Atento (1 s)</option><option value="1.5">Cansado o distraído (1,5 s)</option><option value="2.5">Mirando el móvil o tras beber alcohol (2,5 s o más)</option></select></label><label class="campo" for="gap"><span class="et">Distancia al coche de delante (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="gap" name="gap" value="40"><span>m</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la distancia de detención</h2>
+<p>Para parar un coche hacen falta dos tramos. Primero, el que recorres mientras reaccionas (ves el peligro y pisas el freno), a la misma velocidad. Después, el de frenado, que depende del cuadrado de la velocidad y de la adherencia del suelo:</p>
+<code class="formula">reacción = velocidad (m/s) × tiempo de reacción · frenado = velocidad² ÷ (2 × adherencia × 9,81) · velocidad en m/s = km/h ÷ 3,6</code>
+<p>Ejemplo: a 100 km/h (27,8 m/s), atento (1 s) y con asfalto seco (adherencia 0,8), recorres 28 m reaccionando y 49 m frenando: <strong>77 metros</strong> en total. Con el suelo mojado serían 106 m.</p>
+<p>Fíjate en que la distancia de frenado se multiplica por cuatro cuando duplicas la velocidad: a 50 km/h son unos 12 m y a 100 km/h, 49 m.</p>
+<h2>Distancia de seguridad</h2>
+<p>Una regla práctica es dejar al menos 2 segundos con el coche de delante (cuenta desde que pasa por un punto fijo hasta que pasas tú), y más con lluvia, de noche o con cansancio. Los valores son aproximados: cambian con el estado de los neumáticos y los frenos, la carga, la pendiente y el ABS.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos metros se necesitan para frenar a 120 km/h?</summary><p>Con asfalto seco y 1 s de reacción, unos 104 m (33 m de reacción y 71 m de frenado). Con lluvia, unos 147 m.</p></details><details><summary>¿Cuánto aumenta la distancia de reacción el móvil?</summary><p>Mirar el móvil puede duplicar o triplicar el tiempo de reacción: a 100 km/h, pasar de 1 a 2,5 segundos supone recorrer 42 metros más sin frenar.</p></details><details><summary>¿Qué es la regla de los 2 segundos?</summary><p>Mantener con el coche de delante una separación de al menos 2 segundos. A 100 km/h equivale a unos 56 metros.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../velocidad-media/"><strong>Calculadora de velocidad media</strong><span>Calcula la velocidad media en km/h y m/s a partir de la distancia y el tiempo de un trayecto.</span></a><a class="tarjeta" href="../metros-por-segundo-a-km-h/"><strong>Conversor de metros por segundo a km/h y millas por hora</strong><span>Convierte velocidades entre metros por segundo, kilómetros por hora, millas por hora y pies por segundo. Ideal para física, deporte y viento.</span></a><a class="tarjeta" href="../a-que-hora-salir/"><strong>Calculadora de a qué hora salir para llegar a tiempo</strong><span>Calcula a qué hora salir de casa y a qué hora poner el despertador para llegar puntual, con el tráfico, el aparcamiento y un margen de seguridad.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "vel", "tipo": "numero"}, {"id": "suelo", "tipo": "opciones"}, {"id": "reac", "tipo": "opciones"}, {"id": "gap", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 0 }); };
+if (!(v.vel > 0)) return "Escribe la velocidad.";
+var ms = v.vel / 3.6, tr = parseFloat(v.reac);
+var mu = { seco: 0.8, mojado: 0.5, grava: 0.4, nieve: 0.2, hielo: 0.1 }[v.suelo], a = mu * 9.81;
+var dr = ms * tr, df = ms * ms / (2 * a), dt = dr + df;
+var r = [["Distancia total hasta pararte", f(dt) + " m", "texto"], ["Distancia recorrida mientras reaccionas", f(dr) + " m", "texto"], ["Distancia de frenado", f(df) + " m", "texto"],
+  ["Tiempo hasta pararte", (tr + ms / a).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " s", "texto"],
+  ["Distancia de seguridad recomendada (regla de los 2 segundos" + (v.suelo === "seco" ? ")" : ", que con este suelo debería ser mayor)"), f(ms * (v.suelo === "seco" ? 2 : 3)) + " m", "texto"]];
+if (v.gap > 0) {
+  var ver;
+  if (v.gap >= dt) ver = "Pararías a tiempo, con " + f(v.gap - dt) + " m de margen";
+  else if (v.gap <= dr) ver = "Chocarías antes de empezar a frenar, a " + f(v.vel) + " km/h";
+  else { var vi = Math.sqrt(Math.max(0, ms * ms - 2 * a * (v.gap - dr))) * 3.6; ver = "No pararías: chocarías a unos " + f(vi) + " km/h"; }
+  r.push(["Si el de delante se parara en seco", ver, "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

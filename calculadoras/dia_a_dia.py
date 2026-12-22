@@ -3211,4 +3211,270 @@ return [
         ],
         "relacionadas": ["calculadora-horas", "velocidad-media", "horas-de-sueno", "coste-viaje-coche"],
     },
+    {
+        "slug": "distancia-de-frenado",
+        "titulo": "Calculadora de distancia de frenado",
+        "titulo_seo": "Distancia de frenado y de reacción según la velocidad: ¿te daría tiempo a parar?",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos metros necesitas para detener el coche según la velocidad, el suelo y tu reacción, y si pararías a tiempo con la distancia que llevas.",
+        "palabras": ["distancia de frenado", "distancia de detencion", "distancia de reaccion", "distancia de seguridad", "frenar a 120", "frenado suelo mojado", "tiempo de reaccion conduccion"],
+        "intro": "Escribe la velocidad, elige el estado del suelo y cómo estás de atento. Si pones a cuántos metros va el coche de delante, te decimos si pararías a tiempo si frenara en seco.",
+        "campos": [
+            {"id": "vel", "etiqueta": "Velocidad", "valor": 100, "unidad": "km/h", "min": 0, "paso": 5},
+            {"id": "suelo", "etiqueta": "Estado del suelo", "tipo": "opciones", "valor": "seco", "opciones": [("seco", "Asfalto seco"), ("mojado", "Asfalto mojado"), ("grava", "Grava o tierra"), ("nieve", "Nieve"), ("hielo", "Hielo")]},
+            {"id": "reac", "etiqueta": "Atención", "tipo": "opciones", "valor": "1", "opciones": [("0.75", "Muy atento, esperando frenar (0,75 s)"), ("1", "Atento (1 s)"), ("1.5", "Cansado o distraído (1,5 s)"), ("2.5", "Mirando el móvil o tras beber alcohol (2,5 s o más)")]},
+            {"id": "gap", "etiqueta": "Distancia al coche de delante (opcional)", "valor": 40, "unidad": "m", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 0 }); };
+if (!(v.vel > 0)) return "Escribe la velocidad.";
+var ms = v.vel / 3.6, tr = parseFloat(v.reac);
+var mu = { seco: 0.8, mojado: 0.5, grava: 0.4, nieve: 0.2, hielo: 0.1 }[v.suelo], a = mu * 9.81;
+var dr = ms * tr, df = ms * ms / (2 * a), dt = dr + df;
+var r = [["Distancia total hasta pararte", f(dt) + " m", "texto"], ["Distancia recorrida mientras reaccionas", f(dr) + " m", "texto"], ["Distancia de frenado", f(df) + " m", "texto"],
+  ["Tiempo hasta pararte", (tr + ms / a).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " s", "texto"],
+  ["Distancia de seguridad recomendada (regla de los 2 segundos" + (v.suelo === "seco" ? ")" : ", que con este suelo debería ser mayor)"), f(ms * (v.suelo === "seco" ? 2 : 3)) + " m", "texto"]];
+if (v.gap > 0) {
+  var ver;
+  if (v.gap >= dt) ver = "Pararías a tiempo, con " + f(v.gap - dt) + " m de margen";
+  else if (v.gap <= dr) ver = "Chocarías antes de empezar a frenar, a " + f(v.vel) + " km/h";
+  else { var vi = Math.sqrt(Math.max(0, ms * ms - 2 * a * (v.gap - dr))) * 3.6; ver = "No pararías: chocarías a unos " + f(vi) + " km/h"; }
+  r.push(["Si el de delante se parara en seco", ver, "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la distancia de detención</h2>
+<p>Para parar un coche hacen falta dos tramos. Primero, el que recorres mientras reaccionas (ves el peligro y pisas el freno), a la misma velocidad. Después, el de frenado, que depende del cuadrado de la velocidad y de la adherencia del suelo:</p>
+<code class="formula">reacción = velocidad (m/s) × tiempo de reacción · frenado = velocidad² ÷ (2 × adherencia × 9,81) · velocidad en m/s = km/h ÷ 3,6</code>
+<p>Ejemplo: a 100 km/h (27,8 m/s), atento (1 s) y con asfalto seco (adherencia 0,8), recorres 28 m reaccionando y 49 m frenando: <strong>77 metros</strong> en total. Con el suelo mojado serían 106 m.</p>
+<p>Fíjate en que la distancia de frenado se multiplica por cuatro cuando duplicas la velocidad: a 50 km/h son unos 12 m y a 100 km/h, 49 m.</p>
+<h2>Distancia de seguridad</h2>
+<p>Una regla práctica es dejar al menos 2 segundos con el coche de delante (cuenta desde que pasa por un punto fijo hasta que pasas tú), y más con lluvia, de noche o con cansancio. Los valores son aproximados: cambian con el estado de los neumáticos y los frenos, la carga, la pendiente y el ABS.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros se necesitan para frenar a 120 km/h?", "Con asfalto seco y 1 s de reacción, unos 104 m (33 m de reacción y 71 m de frenado). Con lluvia, unos 147 m."),
+            ("¿Cuánto aumenta la distancia de reacción el móvil?", "Mirar el móvil puede duplicar o triplicar el tiempo de reacción: a 100 km/h, pasar de 1 a 2,5 segundos supone recorrer 42 metros más sin frenar."),
+            ("¿Qué es la regla de los 2 segundos?", "Mantener con el coche de delante una separación de al menos 2 segundos. A 100 km/h equivale a unos 56 metros."),
+        ],
+        "relacionadas": ["velocidad-media", "metros-por-segundo-a-km-h", "a-que-hora-salir", "coste-viaje-coche"],
+    },
+    {
+        "slug": "coste-mascota-al-ano",
+        "titulo": "Calculadora del coste de tener un perro o un gato",
+        "titulo_seo": "¿Cuánto cuesta tener un perro o un gato al año (y en toda su vida)?",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto cuesta al mes, al año y en toda su vida tener un perro o un gato: comida, veterinario, antiparasitarios, seguro, higiene y cuidados.",
+        "palabras": ["cuanto cuesta tener un perro", "cuanto cuesta un gato al año", "gastos mascota", "coste perro al mes", "presupuesto mascota", "gastos de un gato", "adoptar perro coste"],
+        "intro": "Elige el animal y ajusta los gastos a tu caso (los valores de partida son orientativos). Te damos el coste al mes, al año y durante toda su vida.",
+        "campos": [
+            {"id": "an", "etiqueta": "Animal", "tipo": "opciones", "valor": "perrom", "opciones": [("gato", "Gato"), ("perrop", "Perro pequeño (menos de 10 kg)"), ("perrom", "Perro mediano (10-25 kg)"), ("perrog", "Perro grande (más de 25 kg)")]},
+            {"id": "pienso", "etiqueta": "Precio del pienso", "valor": 4, "unidad": "€/kg", "min": 0, "paso": 0.1},
+            {"id": "vet", "etiqueta": "Veterinario y vacunas al año", "valor": 180, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "anti", "etiqueta": "Antiparasitarios al año", "valor": 90, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "seg", "etiqueta": "Seguro al año", "valor": 60, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "hig", "etiqueta": "Higiene, arena o peluquería al año", "valor": 80, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "acc", "etiqueta": "Juguetes, premios y accesorios al año", "valor": 80, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "guard", "etiqueta": "Días de residencia o cuidador al año", "valor": 10, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "pdia", "etiqueta": "Precio por día de residencia o cuidador", "valor": 20, "unidad": "€/día", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var kg = { gato: 1.5, perrop: 3, perrom: 7, perrog: 12 }[v.an];
+var vida = { gato: 15, perrop: 14, perrom: 12, perrog: 10 }[v.an];
+var comida = kg * 12 * v.pienso;
+var otros = v.vet + v.anti + v.seg + v.hig + v.acc + v.guard * v.pdia;
+var anual = comida + otros;
+if (!(anual > 0)) return "Escribe al menos un gasto.";
+return [
+  ["Coste al año", anual, "eur0"],
+  ["Coste al mes", anual / 12, "eur0"],
+  ["Comida al año (" + kg.toLocaleString("es-ES") + " kg de pienso al mes)", comida, "eur0"],
+  ["Salud al año (veterinario, antiparasitarios y seguro)", v.vet + v.anti + v.seg, "eur0"],
+  ["Coste en toda su vida (unos " + vida + " años)", anual * vida, "eur0"],
+  ["Ahorro recomendado para urgencias veterinarias", 500, "eur0"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el coste</h2>
+<p>Se suman los gastos fijos de un año y la comida, que depende del tamaño del animal (de 1,5 kg de pienso al mes para un gato a 12 kg para un perro grande):</p>
+<code class="formula">coste anual = kg de pienso al mes × 12 × precio por kg + veterinario + antiparasitarios + seguro + higiene + accesorios + días de cuidador × precio por día</code>
+<p>Ejemplo: un perro mediano con pienso a 4 €/kg come por valor de 336 € al año. Con el resto de gastos de partida (veterinario, antiparasitarios, seguro, higiene, accesorios y 10 días de residencia), sale a <strong>1.026 € al año</strong>, unos 86 € al mes y más de 12.000 € en toda su vida.</p>
+<h2>Qué no está incluido</h2>
+<ul>
+<li>Los gastos del primer año: esterilización, microchip, primeras vacunas, cama, transportín o rascador.</li>
+<li>Las urgencias y las enfermedades graves, que pueden costar cientos o miles de euros. Por eso conviene tener un pequeño fondo o un seguro con asistencia veterinaria.</li>
+<li>Los gastos de la vejez, que suelen subir el coste del veterinario en los últimos años.</li>
+</ul>
+<p>Las obligaciones legales (censo, microchip, seguro de responsabilidad civil para perros) dependen de tu comunidad autónoma y tu ayuntamiento: consúltalas antes de adoptar.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un perro al mes?", "Entre 50 y 120 € al mes de media según su tamaño, sin contar urgencias ni residencia en vacaciones."),
+            ("¿Es más barato un gato que un perro?", "Normalmente sí: come menos, no necesita paseador ni peluquería y suele costar menos en residencia."),
+            ("¿Cuánto come un perro mediano al mes?", "Unos 7 kg de pienso al mes, aunque depende de su peso, su edad, su actividad y el pienso."),
+        ],
+        "relacionadas": ["edad-perro", "edad-gato", "coste-por-uso", "fondo-de-emergencia"],
+    },
+    {
+        "slug": "planificador-de-estudio",
+        "titulo": "Planificador de estudio para exámenes",
+        "titulo_seo": "Planificador de estudio: cuántas horas al día estudiar hasta el examen y plan de temas",
+        "categoria": "dia-a-dia",
+        "descripcion": "Organiza el estudio hasta tu examen: cuántas horas al día necesitas, cuántos temas por día, cuándo terminar la primera vuelta y cuántos días dejar para repasar.",
+        "palabras": ["planificador de estudio", "cuantas horas estudiar al dia", "plan de estudio examen", "organizar estudio", "calendario de estudio", "estudiar oposiciones horas", "cuanto estudiar para un examen"],
+        "intro": "Escribe cuántos días faltan para el examen, cuántos temas entran, cuántas horas necesitas por tema y los días que descansas a la semana. Te decimos si llegas y cómo repartirlo.",
+        "campos": [
+            {"id": "dias", "etiqueta": "Días que faltan para el examen", "valor": 30, "unidad": "días", "min": 1, "paso": 1},
+            {"id": "temas", "etiqueta": "Temas que entran", "valor": 12, "min": 1, "paso": 1},
+            {"id": "ht", "etiqueta": "Horas para estudiar cada tema la primera vez", "valor": 4, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "desc", "etiqueta": "Días de descanso a la semana", "valor": 1, "min": 0, "max": 6, "paso": 1},
+            {"id": "rep", "etiqueta": "Porcentaje del tiempo para repasar", "valor": 30, "unidad": "%", "min": 0, "max": 80, "paso": 5},
+        ],
+        "calculo": r"""
+var dias = Math.round(v.dias);
+if (!(dias >= 1)) return "Escribe cuántos días faltan para el examen.";
+if (!(v.desc >= 0 && v.desc < 7)) return "Los días de descanso tienen que estar entre 0 y 6.";
+if (!(v.rep >= 0 && v.rep < 100)) return "El porcentaje de repaso tiene que estar entre 0 y 80.";
+var h0 = new Date(); var a = new Date(h0.getFullYear(), h0.getMonth(), h0.getDate());
+var habiles = Math.max(1, Math.round(dias * (7 - v.desc) / 7));
+var horasTemas = v.temas * v.ht, total = horasTemas / (1 - v.rep / 100);
+var hd = total / habiles;
+var diasPrimera = Math.ceil(habiles * (1 - v.rep / 100));
+var finPrimera = new Date(a.getTime() + Math.round(diasPrimera * 7 / (7 - v.desc)) * 86400000);
+var fmt = function (d) { return d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }); };
+var ver = hd <= 3 ? "Llegas con calma" : hd <= 5 ? "Llegas si eres constante" : hd <= 8 ? "Muy justo: necesitas estudiar casi a jornada completa" : "No llegas con este plan: reduce horas por tema, quita días de descanso o prioriza los temas que más cuentan";
+return [
+  ["Horas de estudio al día", hd, "horas"],
+  ["Veredicto", ver, "texto"],
+  ["Días de estudio hasta el examen", habiles, "int"],
+  ["Temas por día en la primera vuelta", v.temas / diasPrimera, "num"],
+  ["Termina la primera vuelta el", fmt(finPrimera), "texto"],
+  ["Días para repasar al final", habiles - diasPrimera, "int"],
+  ["Horas de estudio en total", total, "horas"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se hace el plan</h2>
+<p>Se calcula el tiempo que necesitas para estudiar todos los temas una vez, se le suma un porcentaje para repasar y se reparte entre los días que vas a estudiar de verdad (quitando los de descanso):</p>
+<code class="formula">horas totales = temas × horas por tema ÷ (1 − % de repaso) · horas al día = horas totales ÷ días de estudio</code>
+<p>Ejemplo: 12 temas de 4 horas son 48 horas; con un 30 % del tiempo para repasar, necesitas unas 69 horas. Si faltan 30 días y descansas uno a la semana, tienes 26 días de estudio y salen unas <strong>2 horas y 40 minutos al día</strong>: unos 0,6 temas al día durante la primera vuelta y los últimos días, solo para repasar.</p>
+<h2>Consejos para que funcione</h2>
+<ul>
+<li>Estudia en bloques de 25 a 50 minutos con descansos cortos: rinde más que muchas horas seguidas.</li>
+<li>Empieza por los temas que más cuentan o que peor llevas.</li>
+<li>Hazte preguntas y exámenes de prueba en lugar de solo releer: es lo que más ayuda a recordar.</li>
+<li>Duerme bien la última semana: dormir poco empeora la memoria y la concentración.</li>
+</ul>
+<p>Si no sabes cuánto tardas por tema, cronométrate con el primero y ajusta el plan.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas al día es recomendable estudiar?", "Depende del examen, pero más de 6-8 horas de estudio concentrado al día es difícil de mantener. Es mejor empezar antes que alargar las jornadas."),
+            ("¿Cuánto tiempo dejar para repasar?", "Entre un 20 % y un 40 % del tiempo total, sobre todo en los últimos días antes del examen."),
+        ],
+        "relacionadas": ["nota-examen-final", "nota-media", "tiempo-lectura", "dias-entre-fechas"],
+    },
+    {
+        "slug": "coste-lavadora-por-lavado",
+        "titulo": "Calculadora de cuánto cuesta poner una lavadora",
+        "titulo_seo": "¿Cuánto cuesta poner una lavadora (y la secadora)? Luz, agua y detergente por lavado",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto cuesta cada lavado en luz, agua y detergente, y lo que gastas al mes y al año en la lavadora y la secadora según tu programa.",
+        "palabras": ["cuanto cuesta poner una lavadora", "gasto lavadora", "consumo lavadora kwh", "cuanto gasta una secadora", "lavadora programa eco", "coste lavado", "lavar a 30 o 60 grados"],
+        "intro": "Elige el programa y cuántas lavadoras pones a la semana. Ajusta el precio de la luz y del agua de tus facturas si los conoces.",
+        "campos": [
+            {"id": "prog", "etiqueta": "Programa", "tipo": "opciones", "valor": "40", "opciones": [("eco", "Eco 40-60"), ("30", "Algodón a 30 °C"), ("40", "Algodón a 40 °C"), ("60", "Algodón a 60 °C"), ("90", "A 90 °C")]},
+            {"id": "n", "etiqueta": "Lavadoras a la semana", "valor": 4, "min": 0, "paso": 1},
+            {"id": "luz", "etiqueta": "Precio de la luz", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": 0.01},
+            {"id": "agua", "etiqueta": "Precio del agua", "valor": 2, "unidad": "€/m³", "min": 0, "paso": 0.1},
+            {"id": "det", "etiqueta": "Detergente y suavizante por lavado", "valor": 0.2, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "sec", "etiqueta": "Secadora", "tipo": "opciones", "valor": "no", "opciones": [("no", "No uso secadora"), ("bomba", "Secadora con bomba de calor"), ("cond", "Secadora de condensación o evacuación")]},
+        ],
+        "calculo": r"""
+var kwh = { eco: 0.7, "30": 0.5, "40": 0.8, "60": 1.3, "90": 2.2 }[v.prog];
+var litros = { eco: 50, "30": 55, "40": 55, "60": 60, "90": 60 }[v.prog];
+var luz = kwh * v.luz, agua = litros / 1000 * v.agua;
+var lav = luz + agua + v.det;
+var secK = { no: 0, bomba: 1.2, cond: 3.5 }[v.sec], sec = secK * v.luz;
+var porLavado = lav + sec, sem = Math.max(0, v.n);
+var r = [["Coste por lavado", lav, "eur"]];
+if (sec > 0) { r.push(["Coste por secado", sec, "eur"]); r.push(["Lavado y secado", porLavado, "eur"]); }
+r.push(["De luz (" + kwh.toLocaleString("es-ES") + " kWh por lavado)", luz, "eur"]);
+r.push(["De agua (" + litros + " litros)", agua, "eur"]);
+r.push(["Al mes", porLavado * sem * 52 / 12, "eur"]);
+r.push(["Al año", porLavado * sem * 52, "eur0"]);
+if (v.prog !== "eco" && v.prog !== "30") r.push(["Al año si usaras el programa Eco 40-60", (0.7 * v.luz + 0.05 * v.agua + v.det + sec) * sem * 52, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuánto cuesta cada lavado</h2>
+<p>Casi toda la electricidad de una lavadora se usa para calentar el agua, así que el programa es lo que más cambia el coste. Se suma la luz, el agua y el detergente:</p>
+<code class="formula">coste por lavado = kWh del programa × precio de la luz + litros ÷ 1.000 × precio del m³ de agua + detergente</code>
+<p>Ejemplo: un lavado de algodón a 40 °C gasta unos 0,8 kWh y 55 litros. Con la luz a 0,15 €/kWh y el agua a 2 €/m³ cuesta 0,12 + 0,11 + 0,20 = <strong>0,43 €</strong>. Con 4 lavadoras a la semana son unos 89 € al año.</p>
+<p>Los consumos son valores típicos de una lavadora de 7-8 kg moderna; el tuyo está en la etiqueta energética (kWh por 100 ciclos del programa Eco 40-60) o en el manual. Las secadoras gastan mucho más: de 1 a 1,5 kWh por ciclo las de bomba de calor y de 3 a 4 kWh las de condensación.</p>
+<h2>Cómo gastar menos</h2>
+<ul>
+<li>Usa el programa Eco 40-60: tarda más, pero calienta menos agua y lava igual la ropa de diario.</li>
+<li>Llena el tambor sin apretar y no laves a 60 °C salvo toallas, sábanas o ropa muy sucia.</li>
+<li>Si tienes discriminación horaria, pon la lavadora en las horas más baratas.</li>
+<li>Tiende al aire siempre que puedas: la secadora puede costar más que el propio lavado.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto gasta una lavadora en kWh?", "Entre 0,5 y 1,3 kWh por lavado en los programas habituales, y más de 2 kWh a 90 °C."),
+            ("¿Es más barato lavar por la noche?", "Si tu tarifa tiene precios por horas, sí: en el periodo valle la luz puede costar la mitad."),
+            ("¿Cuánto cuesta poner la secadora?", "Con la luz a 0,15 €/kWh, unos 0,18 € por ciclo con bomba de calor y unos 0,50 € con una secadora de condensación."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "consumo-agua-casa", "consumo-electrico"],
+    },
+    {
+        "slug": "tiempo-en-el-movil",
+        "titulo": "Calculadora de cuánto tiempo de tu vida pasas en el móvil",
+        "titulo_seo": "¿Cuántos años de tu vida pasarás mirando el móvil? Y qué podrías hacer con ese tiempo",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos días al año y años de tu vida pasas en el móvil según tu tiempo de pantalla, y qué podrías hacer con ese tiempo si lo redujeras.",
+        "palabras": ["tiempo en el movil", "tiempo de pantalla", "cuantas horas paso en el movil", "adiccion al movil", "años de vida en el movil", "reducir tiempo de pantalla"],
+        "intro": "Mira tu tiempo de pantalla medio al día (en Ajustes, en «Tiempo de uso» o «Bienestar digital») y escríbelo. Escribe también tu edad y cuánto te gustaría reducirlo.",
+        "campos": [
+            {"id": "h", "etiqueta": "Tiempo de pantalla al día", "valor": 4, "unidad": "horas", "min": 0, "max": 24, "paso": 0.25},
+            {"id": "edad", "etiqueta": "Tu edad", "valor": 30, "unidad": "años", "min": 0, "paso": 1},
+            {"id": "hasta", "etiqueta": "Calcular hasta los", "valor": 80, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "red", "etiqueta": "Cuánto quieres reducirlo", "valor": 1, "unidad": "horas al día", "min": 0, "paso": 0.25},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.h > 0 && v.h <= 24)) return "Escribe tu tiempo de pantalla al día (entre 0 y 24 horas).";
+if (!(v.hasta > v.edad)) return "La edad final tiene que ser mayor que tu edad.";
+var anios = v.hasta - v.edad, despierto = 16;
+var horasAnio = v.h * 365, totalH = horasAnio * anios;
+var red = Math.min(v.red, v.h), ganadoAnio = red * 365;
+return [
+  ["Años de tu vida mirando el móvil (de aquí a los " + v.hasta + ")", f(totalH / 24 / 365, 1) + " años", "texto"],
+  ["Días completos al año", f(horasAnio / 24, 0) + " días", "texto"],
+  ["Parte de tu tiempo despierto", v.h / despierto * 100, "pct"],
+  ["Horas que ganarías al año reduciendo " + f(red, 2) + " h al día", f(ganadoAnio, 0) + " horas", "texto"],
+  ["Con ese tiempo podrías leer al año", "Unos " + f(ganadoAnio / 6, 0) + " libros (a 6 horas cada uno)", "texto"],
+  ["O hacer ejercicio", f(ganadoAnio / 1, 0) + " sesiones de 1 hora", "texto"],
+  ["O aprender un idioma hasta nivel B1", "en unos " + f(Math.max(1, 400 / ganadoAnio), 1) + " años", "texto"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica tu tiempo de pantalla diario por los días que te quedan hasta la edad que elijas y se pasa a años. También se compara con las horas que pasas despierto (unas 16 al día):</p>
+<code class="formula">años en el móvil = horas al día × 365 × años que quedan ÷ 24 ÷ 365 · % del tiempo despierto = horas al día ÷ 16</code>
+<p>Ejemplo: con 4 horas al día y 30 años, de aquí a los 80 pasarías 4 × 365 × 50 = 73.000 horas en el móvil: <strong>8,3 años</strong> completos, o una cuarta parte de tu tiempo despierto.</p>
+<p>Reducir una hora al día libera 365 horas al año: unos 60 libros, una hora de ejercicio diaria o, en algo más de un año, el tiempo de estudio que suele necesitarse para llegar a un nivel intermedio (B1) en un idioma.</p>
+<h2>Ideas para usarlo menos</h2>
+<ul>
+<li>Pon límites diarios a las aplicaciones que más usas desde los ajustes del móvil.</li>
+<li>Quita las notificaciones que no sean de personas.</li>
+<li>Deja el móvil fuera del dormitorio y usa un despertador normal.</li>
+<li>Pon la pantalla en blanco y negro: las apps resultan mucho menos atractivas.</li>
+</ul>
+<p>No todo el tiempo de pantalla es tiempo perdido: trabajar, estudiar o hablar con la familia también cuenta. Lo importante es que lo uses para lo que tú decidas.</p>
+""",
+        "faq": [
+            ("¿Cuánto tiempo al día se pasa en el móvil?", "Muchos adultos superan las 3 o 4 horas diarias. Puedes ver tu dato exacto en los ajustes del móvil."),
+            ("¿Dónde veo mi tiempo de pantalla?", "En iPhone, en Ajustes > Tiempo de uso. En Android, en Ajustes > Bienestar digital (o un nombre parecido según la marca)."),
+        ],
+        "relacionadas": ["dias-de-vida", "horas-de-sueno", "tiempo-lectura", "datos-moviles"],
+    },
 ]
