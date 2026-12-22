@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de interpolación lineal (y extrapolación) entre dos valores | TodoCalcula</title>
+<meta name="description" content="Calcula un valor intermedio entre dos puntos de una tabla con interpolación lineal. También extrapola fuera del intervalo y da la pendiente.">
+<link rel="canonical" href="https://todocalcula.es/interpolacion-lineal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de interpolación lineal (y extrapolación) entre dos valores | TodoCalcula">
+<meta property="og:description" content="Calcula un valor intermedio entre dos puntos de una tabla con interpolación lineal. También extrapola fuera del intervalo y da la pendiente.">
+<meta property="og:url" content="https://todocalcula.es/interpolacion-lineal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Interpolación lineal entre dos puntos", "url": "https://todocalcula.es/interpolacion-lineal/", "description": "Calcula un valor intermedio entre dos puntos de una tabla con interpolación lineal. También extrapola fuera del intervalo y da la pendiente.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre interpolar y extrapolar?", "acceptedAnswer": {"@type": "Answer", "text": "Interpolar es estimar un valor entre dos puntos conocidos. Extrapolar es estimarlo fuera de ellos, prolongando la recta; es menos fiable."}}, {"@type": "Question", "name": "¿Cómo se interpola en Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Con la fórmula =PRONOSTICO.LINEAL(x; {y1;y2}; {x1;x2}) o escribiendo directamente y1 + (x − x1) * (y2 − y1) / (x2 − x1)."}}, {"@type": "Question", "name": "¿Y si los datos no siguen una recta?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces la interpolación lineal da una aproximación. Cuanto más cerca estén los dos puntos, menor será el error."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Interpolación lineal entre dos puntos", "item": "https://todocalcula.es/interpolacion-lineal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Interpolación lineal entre dos puntos</span></nav>
+  <h1>Interpolación lineal entre dos puntos</h1>
+  <p class="intro">Escribe los dos puntos conocidos de la tabla (x₁, y₁) y (x₂, y₂) y el valor de x para el que quieres saber y.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x1"><span class="et">x₁ (primer valor conocido)</span><input type="number" inputmode="decimal" step="any" id="x1" name="x1" value="10"></label><label class="campo" for="y1"><span class="et">y₁ (resultado para x₁)</span><input type="number" inputmode="decimal" step="any" id="y1" name="y1" value="2.5"></label><label class="campo" for="x2"><span class="et">x₂ (segundo valor conocido)</span><input type="number" inputmode="decimal" step="any" id="x2" name="x2" value="20"></label><label class="campo" for="y2"><span class="et">y₂ (resultado para x₂)</span><input type="number" inputmode="decimal" step="any" id="y2" name="y2" value="4.5"></label><label class="campo" for="x"><span class="et">x (valor que buscas)</span><input type="number" inputmode="decimal" step="any" id="x" name="x" value="13"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es interpolar</h2>
+<p>Interpolar es estimar un valor que no aparece en una tabla a partir de los dos valores conocidos que lo rodean. La interpolación lineal supone que entre esos dos puntos los datos siguen una línea recta.</p>
+<code class="formula">y = y₁ + (x − x₁) × (y₂ − y₁) ÷ (x₂ − x₁)</code>
+<h2>Ejemplo</h2>
+<p>Una tabla da 2,5 para x = 10 y 4,5 para x = 20. Para x = 13: la pendiente es (4,5 − 2,5) ÷ (20 − 10) = 0,2, y y = 2,5 + (13 − 10) × 0,2 = <strong>3,1</strong>.</p>
+<h2>Cuándo funciona bien</h2>
+<p>Es muy precisa cuando los puntos están cerca y los datos cambian de forma suave: tablas de vapor, de densidades, de impuestos por tramos o de tipos de interés. Si x queda fuera del intervalo se habla de <strong>extrapolación</strong>, que es más arriesgada porque nada garantiza que la tendencia siga igual.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre interpolar y extrapolar?</summary><p>Interpolar es estimar un valor entre dos puntos conocidos. Extrapolar es estimarlo fuera de ellos, prolongando la recta; es menos fiable.</p></details><details><summary>¿Cómo se interpola en Excel?</summary><p>Con la fórmula =PRONOSTICO.LINEAL(x; {y1;y2}; {x1;x2}) o escribiendo directamente y1 + (x − x1) * (y2 − y1) / (x2 − x1).</p></details><details><summary>¿Y si los datos no siguen una recta?</summary><p>Entonces la interpolación lineal da una aproximación. Cuanto más cerca estén los dos puntos, menor será el error.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../pendiente-porcentaje-grados/"><strong>Calculadora de pendiente en porcentaje y grados</strong><span>Calcula la pendiente de una rampa, un tejado o una carretera en porcentaje y en grados a partir del desnivel, o convierte entre % y grados.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x1", "tipo": "numero"}, {"id": "y1", "tipo": "numero"}, {"id": "x2", "tipo": "numero"}, {"id": "y2", "tipo": "numero"}, {"id": "x", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = [v.x1, v.y1, v.x2, v.y2, v.x].map(Number);
+if (n.some(function (z) { return !isFinite(z); })) return "Rellena los cinco valores.";
+if (n[0] === n[2]) return "x₁ y x₂ tienen que ser distintos.";
+var m = (n[3] - n[1]) / (n[2] - n[0]), y = n[1] + (n[4] - n[0]) * m;
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var dentro = n[4] >= Math.min(n[0], n[2]) && n[4] <= Math.max(n[0], n[2]);
+return [
+  ["Valor de y", f(y), "texto"],
+  ["Pendiente (cuánto cambia y por cada unidad de x)", f(m), "texto"],
+  ["Tipo", dentro ? "Interpolación (x está entre x₁ y x₂)" : "Extrapolación (x está fuera del intervalo: el resultado es menos fiable)", "texto"],
+  ["Recta que pasa por los dos puntos", "y = " + f(m) + "·x " + (n[1] - m * n[0] < 0 ? "− " : "+ ") + f(Math.abs(n[1] - m * n[0])), "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

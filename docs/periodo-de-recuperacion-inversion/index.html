@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de payback: en cuántos años recupero una inversión | TodoCalcula</title>
+<meta name="description" content="Calcula en cuántos años y meses recuperas una inversión con sus flujos de caja: payback simple y payback descontado.">
+<link rel="canonical" href="https://todocalcula.es/periodo-de-recuperacion-inversion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de payback: en cuántos años recupero una inversión | TodoCalcula">
+<meta property="og:description" content="Calcula en cuántos años y meses recuperas una inversión con sus flujos de caja: payback simple y payback descontado.">
+<meta property="og:url" content="https://todocalcula.es/periodo-de-recuperacion-inversion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Periodo de recuperación de una inversión (payback)", "url": "https://todocalcula.es/periodo-de-recuperacion-inversion/", "description": "Calcula en cuántos años y meses recuperas una inversión con sus flujos de caja: payback simple y payback descontado.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un buen payback?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del sector y del riesgo. En pequeños negocios se suele buscar recuperar la inversión en 2 o 3 años; en placas solares o inmuebles es normal hablar de 6 a 15 años."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre payback simple y descontado?", "acceptedAnswer": {"@type": "Answer", "text": "El simple suma los flujos tal cual. El descontado los pasa a dinero de hoy con un tipo de interés, así que siempre da un plazo igual o más largo."}}, {"@type": "Question", "name": "¿Qué tipo de descuento pongo?", "acceptedAnswer": {"@type": "Answer", "text": "La rentabilidad que podrías conseguir con tu dinero en otra inversión de riesgo parecido, o el coste de pedir prestado ese dinero. Si no lo sabes, un 3-5 % es una referencia razonable."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Periodo de recuperación de una inversión (payback)", "item": "https://todocalcula.es/periodo-de-recuperacion-inversion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Periodo de recuperación de una inversión (payback)</span></nav>
+  <h1>Periodo de recuperación de una inversión (payback)</h1>
+  <p class="intro">Escribe lo que inviertes al principio y lo que te devuelve la inversión cada año. Si cada año es igual, basta con un número. Añade un tipo de descuento si quieres el payback descontado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="inv"><span class="et">Inversión inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="inv" name="inv" value="10000"><span>€</span></div></label><label class="campo" for="flujos"><span class="et">Dinero que recuperas cada año (€)</span><input type="text" autocomplete="off" id="flujos" name="flujos" value="3000; 4000; 5000; 5000" placeholder="Por ejemplo: 3000; 4000; 5000 (año 1; año 2; año 3) o un solo número si todos los años son iguales"></label><label class="campo" for="tasa"><span class="et">Tipo de descuento anual (para el payback descontado)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="tasa" name="tasa" value="5"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el periodo de recuperación</h2>
+<p>El periodo de recuperación o <em>payback</em> es el tiempo que tarda una inversión en devolverte el dinero que pusiste. Se van sumando los flujos de caja de cada año hasta igualar la inversión inicial. Si se alcanza a mitad de un año, se calcula la parte proporcional, como si el dinero entrara de forma uniforme durante ese año.</p>
+<code class="formula">Payback = años completos + (lo que falta por recuperar ÷ flujo del año siguiente)</code>
+<p>El <strong>payback descontado</strong> hace lo mismo, pero antes divide cada flujo entre (1 + tipo)<sup>año</sup>. Así tiene en cuenta que un euro dentro de cuatro años vale menos que un euro hoy.</p>
+<h2>Ejemplo</h2>
+<p>Inviertes 10.000 € y recuperas 3.000, 4.000, 5.000 y 5.000 €. Tras dos años llevas 7.000 €. Faltan 3.000 €, que son 3.000 ÷ 5.000 = 0,6 del tercer año: el payback simple es de <strong>2,6 años</strong> (2 años y 7 meses). Descontando al 5 %, los flujos valen 2.857, 3.628 y 4.319 €, y el payback sube a unos <strong>2,81 años</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más corto, menos riesgo. Pero el payback no dice nada de lo que gana la inversión después de recuperarse. Para comparar inversiones completas, usa también el VAN y la TIR.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un buen payback?</summary><p>Depende del sector y del riesgo. En pequeños negocios se suele buscar recuperar la inversión en 2 o 3 años; en placas solares o inmuebles es normal hablar de 6 a 15 años.</p></details><details><summary>¿Qué diferencia hay entre payback simple y descontado?</summary><p>El simple suma los flujos tal cual. El descontado los pasa a dinero de hoy con un tipo de interés, así que siempre da un plazo igual o más largo.</p></details><details><summary>¿Qué tipo de descuento pongo?</summary><p>La rentabilidad que podrías conseguir con tu dinero en otra inversión de riesgo parecido, o el coste de pedir prestado ese dinero. Si no lo sabes, un 3-5 % es una referencia razonable.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../valor-actual-neto-van/"><strong>Calculadora del VAN y la TIR de una inversión</strong><span>Calcula el valor actual neto (VAN), la tasa interna de rentabilidad (TIR) y el plazo de recuperación de una inversión a partir de sus flujos de caja.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../crecimiento-anual-cagr/"><strong>Calculadora de CAGR (tasa de crecimiento anual compuesta)</strong><span>Calcula la tasa de crecimiento anual compuesta (CAGR o TACC) entre un valor inicial y uno final en varios años: inversiones, ventas o usuarios.</span></a><a class="tarjeta" href="../coste-placas-solares/"><strong>Calculadora de amortización de placas solares</strong><span>Calcula cuánto ahorras con placas solares en casa y en cuántos años se amortizan, según tu consumo, la producción y el precio de la luz.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "inv", "tipo": "numero"}, {"id": "flujos", "tipo": "texto"}, {"id": "tasa", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var t = String(v.flujos || "").replace(/;/g, " ").trim();
+if (!t) return "Escribe lo que recuperas cada año, separado por punto y coma.";
+var f = t.split(/\s+/).map(function (x) { return parseFloat(x.replace(/\./g, "").replace(",", ".")); });
+if (f.some(function (x) { return !isFinite(x); })) return "Hay algún número que no se entiende en los flujos. Sepáralos con punto y coma.";
+if (!(v.inv > 0)) return "Escribe una inversión inicial mayor que 0.";
+if (f.length === 1) { var a = f[0]; f = []; for (var k = 0; k < 50; k++) f.push(a); }
+var r = (v.tasa || 0) / 100;
+var pb = function (desc) {
+  var acum = 0;
+  for (var i = 0; i < f.length; i++) {
+    var c = desc ? f[i] / Math.pow(1 + r, i + 1) : f[i];
+    if (c > 0 && acum + c >= v.inv) return i + (v.inv - acum) / c;
+    acum += c;
+  }
+  return null;
+};
+var fa = function (x) {
+  if (x === null) return "No se recupera en los años indicados";
+  var a = Math.floor(x), m = Math.round((x - a) * 12);
+  if (m === 12) { a++; m = 0; }
+  if (!m) return a + (a === 1 ? " año" : " años");
+  return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " años (" + a + (a === 1 ? " año" : " años") + (m ? " y " + m + (m === 1 ? " mes" : " meses") : "") + ")";
+};
+var s = pb(false), d = pb(true);
+var tot = f.reduce(function (x, y) { return x + y; }, 0);
+var out = [["Payback simple", fa(s), "texto"], ["Payback descontado al " + (v.tasa || 0).toLocaleString("es-ES") + " %", fa(d), "texto"]];
+if (f.length < 50) { out.push(["Total recuperado en " + f.length + " años", tot, "eur"]); out.push(["Ganancia sin descontar", tot - v.inv, "eur"]); }
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

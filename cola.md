@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] periodo-de-recuperacion-inversion — en cuántos años recupero una inversión (payback simple y descontado) (ahorro-e-inversion)
-- [ ] megabits-a-megabytes — pasar Mbps de la fibra a MB/s de descarga (conversores)
-- [ ] temperatura-horno-gas — marcas de gas y °F del horno a grados Celsius (conversores)
-- [ ] division-con-resto — división entera: cociente, resto y comprobación (matematicas)
-- [ ] interpolacion-lineal — interpolación lineal entre dos puntos de una tabla (matematicas)
 - [ ] vertice-parabola — vértice, eje de simetría y cortes de una función cuadrática (matematicas)
 - [ ] producto-escalar-vectores — módulo, producto escalar y ángulo entre dos vectores (matematicas)
 - [ ] distancia-entre-coordenadas — distancia en km entre dos coordenadas GPS (conversores)
@@ -299,3 +294,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] numeros-primos — publicada el 2026-12-22
 - [x] edad-en-otros-planetas — publicada el 2026-12-22
 - [x] poligono-regular-area — publicada el 2026-12-22
+- [x] periodo-de-recuperacion-inversion — publicada el 2026-12-22
+- [x] megabits-a-megabytes — publicada el 2026-12-22
+- [x] temperatura-horno-gas — publicada el 2026-12-22
+- [x] division-con-resto — publicada el 2026-12-22
+- [x] interpolacion-lineal — publicada el 2026-12-22

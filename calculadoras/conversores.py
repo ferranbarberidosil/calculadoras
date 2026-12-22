@@ -2154,4 +2154,107 @@ return r;
         ],
         "relacionadas": ["grados-a-radianes", "metros-por-segundo-a-km-h", "velocidad-media", "kw-a-cv"],
     },
+    {
+        "slug": "megabits-a-megabytes",
+        "titulo": "Pasar Mbps a MB/s (megabits a megabytes por segundo)",
+        "titulo_seo": "Conversor de Mbps a MB/s: velocidad real de descarga de tu fibra",
+        "categoria": "conversores",
+        "descripcion": "Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.",
+        "palabras": ["mbps a mb/s", "megabits a megabytes", "mb/s a mbps", "velocidad de descarga", "600 mbps", "1 gbps", "velocidad fibra", "mbps mbs"],
+        "intro": "Escribe la velocidad y elige en qué unidad está. Las operadoras anuncian megabits (Mbps); los navegadores y programas de descarga muestran megabytes (MB/s).",
+        "campos": [
+            {"id": "x", "etiqueta": "Velocidad", "valor": 600, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "mbps", "opciones": [("mbps", "Megabits por segundo (Mbps)"), ("gbps", "Gigabits por segundo (Gbps)"), ("kbps", "Kilobits por segundo (kbps)"), ("mbs", "Megabytes por segundo (MB/s)"), ("kbs", "Kilobytes por segundo (kB/s)")]},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Escribe una velocidad mayor que 0.";
+var mbps = v.x * { mbps: 1, gbps: 1000, kbps: 0.001, mbs: 8, kbs: 0.008 }[v.u];
+var mbs = mbps / 8;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: x < 10 ? 3 : 2 }); };
+var ft = function (s) { if (s < 60) return f(s) + " s"; var m = Math.floor(s / 60), r = Math.round(s % 60); if (m < 60) return m + " min " + r + " s"; return Math.floor(m / 60) + " h " + (m % 60) + " min"; };
+return [
+  ["Megabytes por segundo", f(mbs) + " MB/s", "texto"],
+  ["Megabits por segundo", f(mbps) + " Mbps", "texto"],
+  ["Mebibytes por segundo (lo que muestran algunos programas)", f(mbps * 1e6 / 8 / 1048576) + " MiB/s", "texto"],
+  ["Descarga real aproximada (90 % de la velocidad)", f(mbs * 0.9) + " MB/s", "texto"],
+  ["Tiempo teórico para bajar 1 GB", ft(1000 / mbs), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Bits y bytes</h2>
+<p>Un byte son 8 bits. Las operadoras anuncian la velocidad en <strong>megabits por segundo (Mbps)</strong>, mientras que el navegador o Steam muestran <strong>megabytes por segundo (MB/s)</strong>. Por eso la descarga parece ocho veces más lenta de lo contratado, aunque no lo sea.</p>
+<code class="formula">MB/s = Mbps ÷ 8 · Mbps = MB/s × 8</code>
+<h2>Ejemplos</h2>
+<ul>
+<li>100 Mbps = <strong>12,5 MB/s</strong></li>
+<li>300 Mbps = <strong>37,5 MB/s</strong></li>
+<li>600 Mbps = <strong>75 MB/s</strong></li>
+<li>1 Gbps = 1.000 Mbps = <strong>125 MB/s</strong></li>
+</ul>
+<p>Con 600 Mbps, 1 GB (1.000 MB) tarda en teoría 1.000 ÷ 75 = 13,3 segundos. En la práctica se pierde alrededor de un 10 % por los protocolos de red, y por wifi puede ser bastante menos.</p>
+<p>Algunos programas usan mebibytes (MiB, 1.048.576 bytes) en vez de megabytes (1.000.000 bytes), así que muestran una cifra un 5 % menor.</p>
+""",
+        "faq": [
+            ("¿Cuántos MB/s son 1 Gbps?", "125 MB/s en teoría. En la práctica, por cable, se suelen ver entre 110 y 118 MB/s."),
+            ("¿Por qué mi descarga va más lenta de lo que pone el contrato?", "Primero, porque el contrato está en megabits y la descarga en megabytes (8 veces menos). Además influyen el wifi, el servidor del que descargas y otros dispositivos que usen la conexión."),
+            ("¿Mb y MB son lo mismo?", "No. La b minúscula significa bit y la B mayúscula, byte. 1 MB = 8 Mb."),
+        ],
+        "relacionadas": ["tiempo-descarga", "mb-gb", "datos-moviles", "binario-decimal-hexadecimal"],
+    },
+    {
+        "slug": "temperatura-horno-gas",
+        "titulo": "Temperatura del horno: marcas de gas, °F y °C",
+        "titulo_seo": "Conversor de temperatura del horno: Gas Mark, Fahrenheit y Celsius",
+        "categoria": "conversores",
+        "descripcion": "Pasa la temperatura de una receta de horno de marca de gas (Gas Mark) o grados Fahrenheit a grados Celsius, con el ajuste para horno con ventilador.",
+        "palabras": ["gas mark", "marca de gas horno", "350 f a c", "fahrenheit a celsius horno", "temperatura horno", "horno con ventilador", "gas mark 4", "horno convencional"],
+        "intro": "Elige en qué viene la temperatura de la receta y escríbela. Verás los grados Celsius, la marca de gas equivalente y cuánto poner si tu horno tiene ventilador.",
+        "campos": [
+            {"id": "de", "etiqueta": "La receta dice", "tipo": "opciones", "valor": "f", "opciones": [("f", "Grados Fahrenheit (°F)"), ("gas", "Marca de gas (Gas Mark)"), ("c", "Grados Celsius (°C)")]},
+            {"id": "t", "etiqueta": "Temperatura en °F", "valor": 350, "min": 0, "paso": "any", "segun": {"de": {"f": "Temperatura en °F", "c": "Temperatura en °C", "gas": None}}},
+            {"id": "g", "etiqueta": "Marca de gas", "tipo": "opciones", "valor": "4", "opciones": [("0.25", "1/4"), ("0.5", "1/2"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6"), ("7", "7"), ("8", "8"), ("9", "9"), ("10", "10")], "segun": {"de": {"f": None, "c": None, "gas": "Marca de gas"}}},
+        ],
+        "calculo": r"""
+var T = [[0.25, 110, 225], [0.5, 120, 250], [1, 140, 275], [2, 150, 300], [3, 170, 325], [4, 180, 350], [5, 190, 375], [6, 200, 400], [7, 220, 425], [8, 230, 450], [9, 240, 475], [10, 260, 500]];
+var c;
+if (v.de === "gas") { var g = parseFloat(v.g); c = T.filter(function (x) { return x[0] === g; })[0][1]; }
+else if (v.de === "f") { if (!(v.t > 0)) return "Escribe la temperatura en °F."; c = (v.t - 32) * 5 / 9; }
+else { if (!(v.t > 0)) return "Escribe la temperatura en °C."; c = v.t; }
+var gm = T.reduce(function (a, b) { return Math.abs(b[1] - c) < Math.abs(a[1] - c) ? b : a; });
+var gs = gm[0] === 0.25 ? "1/4" : gm[0] === 0.5 ? "1/2" : String(gm[0]);
+var nivel = c < 130 ? "Muy suave (secar, merengues)" : c < 165 ? "Suave (guisos lentos, bizcochos delicados)" : c < 195 ? "Moderado (bizcochos, galletas, asados)" : c < 225 ? "Fuerte (pan, patatas, gratinar)" : "Muy fuerte (pizza, pan rústico)";
+var r = [
+  ["Grados Celsius (horno convencional)", Math.round(c) + " °C", "texto"],
+  ["Con ventilador (unos 20 °C menos)", Math.round(c - 20) + " °C", "texto"],
+  ["Grados Fahrenheit", Math.round(c * 9 / 5 + 32) + " °F", "texto"],
+  ["Marca de gas más cercana", "Gas Mark " + gs + " (" + gm[1] + " °C)", "texto"],
+  ["Tipo de calor", nivel, "texto"],
+];
+if (c < 100 || c > 270) r.push(["Aviso", "Esa temperatura queda fuera de la escala de marcas de gas (de 110 a 260 °C).", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Tabla de equivalencias</h2>
+<p>Las recetas británicas usan la marca de gas (<em>Gas Mark</em>) y las estadounidenses, grados Fahrenheit. Esta es la equivalencia habitual para un horno convencional:</p>
+<ul>
+<li>Gas 1/4 = 110 °C = 225 °F · Gas 1/2 = 120 °C = 250 °F</li>
+<li>Gas 1 = 140 °C = 275 °F · Gas 2 = 150 °C = 300 °F</li>
+<li>Gas 3 = 170 °C = 325 °F · Gas 4 = 180 °C = 350 °F</li>
+<li>Gas 5 = 190 °C = 375 °F · Gas 6 = 200 °C = 400 °F</li>
+<li>Gas 7 = 220 °C = 425 °F · Gas 8 = 230 °C = 450 °F</li>
+<li>Gas 9 = 240 °C = 475 °F · Gas 10 = 260 °C = 500 °F</li>
+</ul>
+<p>De Fahrenheit a Celsius se usa la fórmula de siempre:</p>
+<code class="formula">°C = (°F − 32) × 5 ÷ 9</code>
+<p>Ejemplo: 350 °F = (350 − 32) × 5 ÷ 9 = 176,7 °C, que en la práctica se redondea a <strong>180 °C</strong> (Gas Mark 4).</p>
+<h2>Horno con ventilador</h2>
+<p>El aire caliente en movimiento cocina más rápido, así que en un horno con ventilador (convección) se suele bajar unos 20 °C la temperatura de la receta. Si la receta ya está pensada para ventilador (<em>fan</em>), no la bajes.</p>
+""",
+        "faq": [
+            ("¿A cuántos grados es 350 °F?", "A 176,7 °C, que en la cocina se redondea a 180 °C. Es la temperatura típica de bizcochos y galletas."),
+            ("¿Qué temperatura es Gas Mark 4?", "180 °C o 350 °F en un horno convencional; unos 160 °C con ventilador."),
+            ("¿Siempre hay que bajar 20 grados con ventilador?", "Es la regla general. Si la receta indica 'fan' o 'convección', la temperatura ya está ajustada. Mira el resultado unos minutos antes la primera vez."),
+        ],
+        "relacionadas": ["celsius-fahrenheit", "gramos-tazas-cocina", "tiempo-coccion-pavo", "mililitros-a-cucharadas"],
+    },
 ]

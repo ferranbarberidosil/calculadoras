@@ -2565,4 +2565,92 @@ return [
         ],
         "relacionadas": ["area-figuras", "perimetro-figuras", "seno-coseno-tangente", "resolver-triangulo"],
     },
+    {
+        "slug": "division-con-resto",
+        "titulo": "División con resto: cociente y resto",
+        "titulo_seo": "Calculadora de división entera con resto y comprobación",
+        "categoria": "matematicas",
+        "descripcion": "Divide dos números enteros y obtén el cociente y el resto, con la prueba de la división (divisor × cociente + resto = dividendo).",
+        "palabras": ["division con resto", "cociente y resto", "division entera", "prueba de la division", "resto de una division", "dividir", "modulo"],
+        "intro": "Escribe el dividendo (el número que se reparte) y el divisor (entre cuántos se reparte).",
+        "campos": [
+            {"id": "a", "etiqueta": "Dividendo", "valor": 47, "paso": 1},
+            {"id": "b", "etiqueta": "Divisor", "valor": 5, "paso": 1},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b);
+if (!isFinite(a) || !isFinite(b) || Math.floor(a) !== a || Math.floor(b) !== b) return "Escribe dos números enteros (sin decimales).";
+if (b === 0) return "No se puede dividir entre 0.";
+var r = ((a % b) + Math.abs(b)) % Math.abs(b), q = (a - r) / b;
+var f = function (x) { return x.toLocaleString("es-ES"); };
+return [
+  ["Cociente", q, "int"],
+  ["Resto", r, "int"],
+  ["Comprobación", f(b) + " × " + f(q) + " + " + f(r) + " = " + f(b * q + r), "texto"],
+  ["Resultado con decimales", (a / b).toLocaleString("es-ES", { maximumFractionDigits: 6 }), "texto"],
+  ["¿Es exacta?", r === 0 ? "Sí: " + f(b) + " es divisor de " + f(a) : "No: sobran " + f(r), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Las partes de una división</h2>
+<p>En una división entera, el <strong>dividendo</strong> (D) se reparte entre el <strong>divisor</strong> (d). El <strong>cociente</strong> (c) es cuántas veces cabe entero, y el <strong>resto</strong> (r) lo que sobra. El resto siempre es menor que el divisor.</p>
+<code class="formula">D = d × c + r, con 0 ≤ r &lt; d</code>
+<p>Esta igualdad es la <strong>prueba de la división</strong>: si al multiplicar el divisor por el cociente y sumar el resto obtienes el dividendo, la división está bien hecha.</p>
+<h2>Ejemplo</h2>
+<p>47 ÷ 5: el 5 cabe 9 veces en 47 (5 × 9 = 45) y sobran 2. Cociente 9, resto 2. Prueba: 5 × 9 + 2 = 47.</p>
+<h2>Con números negativos</h2>
+<p>Usamos la división euclídea, en la que el resto nunca es negativo. Así, −7 ÷ 2 da cociente −4 y resto 1, porque 2 × (−4) + 1 = −7. Algunos lenguajes de programación dan cociente −3 y resto −1; las dos cuentas cumplen la igualdad, pero en matemáticas se prefiere el resto positivo.</p>
+""",
+        "faq": [
+            ("¿El resto puede ser mayor que el divisor?", "No. Si el resto es igual o mayor que el divisor, es que el divisor cabe al menos una vez más y el cociente está mal."),
+            ("¿Qué es el módulo?", "Es otro nombre del resto de la división entera. En programación se escribe a % b o a mod b."),
+            ("¿Cómo sé si un número es divisible entre otro?", "Si el resto de la división es 0. Por ejemplo, 45 ÷ 5 da resto 0, así que 45 es divisible entre 5."),
+        ],
+        "relacionadas": ["calculadora-basica", "mcd-mcm", "descomposicion-factores-primos", "numeros-primos"],
+    },
+    {
+        "slug": "interpolacion-lineal",
+        "titulo": "Interpolación lineal entre dos puntos",
+        "titulo_seo": "Calculadora de interpolación lineal (y extrapolación) entre dos valores",
+        "categoria": "matematicas",
+        "descripcion": "Calcula un valor intermedio entre dos puntos de una tabla con interpolación lineal. También extrapola fuera del intervalo y da la pendiente.",
+        "palabras": ["interpolacion lineal", "interpolar", "valor intermedio tabla", "extrapolacion", "interpolar entre dos valores", "formula interpolacion"],
+        "intro": "Escribe los dos puntos conocidos de la tabla (x₁, y₁) y (x₂, y₂) y el valor de x para el que quieres saber y.",
+        "campos": [
+            {"id": "x1", "etiqueta": "x₁ (primer valor conocido)", "valor": 10, "paso": "any"},
+            {"id": "y1", "etiqueta": "y₁ (resultado para x₁)", "valor": 2.5, "paso": "any"},
+            {"id": "x2", "etiqueta": "x₂ (segundo valor conocido)", "valor": 20, "paso": "any"},
+            {"id": "y2", "etiqueta": "y₂ (resultado para x₂)", "valor": 4.5, "paso": "any"},
+            {"id": "x", "etiqueta": "x (valor que buscas)", "valor": 13, "paso": "any"},
+        ],
+        "calculo": r"""
+var n = [v.x1, v.y1, v.x2, v.y2, v.x].map(Number);
+if (n.some(function (z) { return !isFinite(z); })) return "Rellena los cinco valores.";
+if (n[0] === n[2]) return "x₁ y x₂ tienen que ser distintos.";
+var m = (n[3] - n[1]) / (n[2] - n[0]), y = n[1] + (n[4] - n[0]) * m;
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var dentro = n[4] >= Math.min(n[0], n[2]) && n[4] <= Math.max(n[0], n[2]);
+return [
+  ["Valor de y", f(y), "texto"],
+  ["Pendiente (cuánto cambia y por cada unidad de x)", f(m), "texto"],
+  ["Tipo", dentro ? "Interpolación (x está entre x₁ y x₂)" : "Extrapolación (x está fuera del intervalo: el resultado es menos fiable)", "texto"],
+  ["Recta que pasa por los dos puntos", "y = " + f(m) + "·x " + (n[1] - m * n[0] < 0 ? "− " : "+ ") + f(Math.abs(n[1] - m * n[0])), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué es interpolar</h2>
+<p>Interpolar es estimar un valor que no aparece en una tabla a partir de los dos valores conocidos que lo rodean. La interpolación lineal supone que entre esos dos puntos los datos siguen una línea recta.</p>
+<code class="formula">y = y₁ + (x − x₁) × (y₂ − y₁) ÷ (x₂ − x₁)</code>
+<h2>Ejemplo</h2>
+<p>Una tabla da 2,5 para x = 10 y 4,5 para x = 20. Para x = 13: la pendiente es (4,5 − 2,5) ÷ (20 − 10) = 0,2, y y = 2,5 + (13 − 10) × 0,2 = <strong>3,1</strong>.</p>
+<h2>Cuándo funciona bien</h2>
+<p>Es muy precisa cuando los puntos están cerca y los datos cambian de forma suave: tablas de vapor, de densidades, de impuestos por tramos o de tipos de interés. Si x queda fuera del intervalo se habla de <strong>extrapolación</strong>, que es más arriesgada porque nada garantiza que la tendencia siga igual.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre interpolar y extrapolar?", "Interpolar es estimar un valor entre dos puntos conocidos. Extrapolar es estimarlo fuera de ellos, prolongando la recta; es menos fiable."),
+            ("¿Cómo se interpola en Excel?", "Con la fórmula =PRONOSTICO.LINEAL(x; {y1;y2}; {x1;x2}) o escribiendo directamente y1 + (x − x1) * (y2 − y1) / (x2 − x1)."),
+            ("¿Y si los datos no siguen una recta?", "Entonces la interpolación lineal da una aproximación. Cuanto más cerca estén los dos puntos, menor será el error."),
+        ],
+        "relacionadas": ["ecuacion-de-la-recta", "regla-de-tres", "pendiente-porcentaje-grados", "distancia-entre-dos-puntos"],
+    },
 ]

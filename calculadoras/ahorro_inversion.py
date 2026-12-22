@@ -800,4 +800,64 @@ return [
         ],
         "relacionadas": ["ahorro-objetivo", "tasa-de-ahorro", "fondo-de-emergencia", "regla-50-30-20"],
     },
+    {
+        "slug": "periodo-de-recuperacion-inversion",
+        "titulo": "Periodo de recuperación de una inversión (payback)",
+        "titulo_seo": "Calculadora de payback: en cuántos años recupero una inversión",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula en cuántos años y meses recuperas una inversión con sus flujos de caja: payback simple y payback descontado.",
+        "palabras": ["payback", "periodo de recuperacion", "plazo de recuperacion", "recuperar inversion", "payback descontado", "cuanto tardo en recuperar", "amortizar inversion"],
+        "intro": "Escribe lo que inviertes al principio y lo que te devuelve la inversión cada año. Si cada año es igual, basta con un número. Añade un tipo de descuento si quieres el payback descontado.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Inversión inicial", "valor": 10000, "unidad": "€", "min": 0, "paso": "any"},
+            {"id": "flujos", "etiqueta": "Dinero que recuperas cada año (€)", "tipo": "texto", "valor": "3000; 4000; 5000; 5000", "ejemplo": "Por ejemplo: 3000; 4000; 5000 (año 1; año 2; año 3) o un solo número si todos los años son iguales"},
+            {"id": "tasa", "etiqueta": "Tipo de descuento anual (para el payback descontado)", "valor": 5, "unidad": "%", "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var t = String(v.flujos || "").replace(/;/g, " ").trim();
+if (!t) return "Escribe lo que recuperas cada año, separado por punto y coma.";
+var f = t.split(/\s+/).map(function (x) { return parseFloat(x.replace(/\./g, "").replace(",", ".")); });
+if (f.some(function (x) { return !isFinite(x); })) return "Hay algún número que no se entiende en los flujos. Sepáralos con punto y coma.";
+if (!(v.inv > 0)) return "Escribe una inversión inicial mayor que 0.";
+if (f.length === 1) { var a = f[0]; f = []; for (var k = 0; k < 50; k++) f.push(a); }
+var r = (v.tasa || 0) / 100;
+var pb = function (desc) {
+  var acum = 0;
+  for (var i = 0; i < f.length; i++) {
+    var c = desc ? f[i] / Math.pow(1 + r, i + 1) : f[i];
+    if (c > 0 && acum + c >= v.inv) return i + (v.inv - acum) / c;
+    acum += c;
+  }
+  return null;
+};
+var fa = function (x) {
+  if (x === null) return "No se recupera en los años indicados";
+  var a = Math.floor(x), m = Math.round((x - a) * 12);
+  if (m === 12) { a++; m = 0; }
+  if (!m) return a + (a === 1 ? " año" : " años");
+  return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " años (" + a + (a === 1 ? " año" : " años") + (m ? " y " + m + (m === 1 ? " mes" : " meses") : "") + ")";
+};
+var s = pb(false), d = pb(true);
+var tot = f.reduce(function (x, y) { return x + y; }, 0);
+var out = [["Payback simple", fa(s), "texto"], ["Payback descontado al " + (v.tasa || 0).toLocaleString("es-ES") + " %", fa(d), "texto"]];
+if (f.length < 50) { out.push(["Total recuperado en " + f.length + " años", tot, "eur"]); out.push(["Ganancia sin descontar", tot - v.inv, "eur"]); }
+return out;
+""",
+        "explicacion": """
+<h2>Qué es el periodo de recuperación</h2>
+<p>El periodo de recuperación o <em>payback</em> es el tiempo que tarda una inversión en devolverte el dinero que pusiste. Se van sumando los flujos de caja de cada año hasta igualar la inversión inicial. Si se alcanza a mitad de un año, se calcula la parte proporcional, como si el dinero entrara de forma uniforme durante ese año.</p>
+<code class="formula">Payback = años completos + (lo que falta por recuperar ÷ flujo del año siguiente)</code>
+<p>El <strong>payback descontado</strong> hace lo mismo, pero antes divide cada flujo entre (1 + tipo)<sup>año</sup>. Así tiene en cuenta que un euro dentro de cuatro años vale menos que un euro hoy.</p>
+<h2>Ejemplo</h2>
+<p>Inviertes 10.000 € y recuperas 3.000, 4.000, 5.000 y 5.000 €. Tras dos años llevas 7.000 €. Faltan 3.000 €, que son 3.000 ÷ 5.000 = 0,6 del tercer año: el payback simple es de <strong>2,6 años</strong> (2 años y 7 meses). Descontando al 5 %, los flujos valen 2.857, 3.628 y 4.319 €, y el payback sube a unos <strong>2,81 años</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más corto, menos riesgo. Pero el payback no dice nada de lo que gana la inversión después de recuperarse. Para comparar inversiones completas, usa también el VAN y la TIR.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen payback?", "Depende del sector y del riesgo. En pequeños negocios se suele buscar recuperar la inversión en 2 o 3 años; en placas solares o inmuebles es normal hablar de 6 a 15 años."),
+            ("¿Qué diferencia hay entre payback simple y descontado?", "El simple suma los flujos tal cual. El descontado los pasa a dinero de hoy con un tipo de interés, así que siempre da un plazo igual o más largo."),
+            ("¿Qué tipo de descuento pongo?", "La rentabilidad que podrías conseguir con tu dinero en otra inversión de riesgo parecido, o el coste de pedir prestado ese dinero. Si no lo sabes, un 3-5 % es una referencia razonable."),
+        ],
+        "relacionadas": ["valor-actual-neto-van", "rentabilidad-inversion", "crecimiento-anual-cagr", "coste-placas-solares"],
+    },
 ]
