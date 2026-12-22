@@ -5164,4 +5164,338 @@ return [
         ],
         "relacionadas": ["contador-de-palabras", "tiempo-lectura", "minutos-a-horas", "calculadora-horas"],
     },
+{
+        "slug": "coste-por-kilometro-coche",
+        "titulo": "Coste por kilómetro de un coche (contando todos los gastos)",
+        "titulo_seo": "Cuánto cuesta cada kilómetro en coche: combustible, seguro, desgaste",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto te cuesta de verdad cada kilómetro en coche sumando combustible, seguro, impuesto, mantenimiento, neumáticos y la pérdida de valor.",
+        "palabras": ["coste por kilometro coche", "cuanto cuesta un kilometro en coche", "precio por km coche", "coste real km coche", "gasto por kilometro", "euros por kilometro coche", "amortizacion coche por km"],
+        "intro": "Rellena los gastos de tu coche. El coste por kilómetro sirve para comparar con el transporte público, cobrar un viaje compartido o decidir si te compensa el coche.",
+        "campos": [
+            {"id": "km", "etiqueta": "Kilómetros al año", "valor": 15000, "min": 0, "paso": 100, "unidad": "km"},
+            {"id": "cons", "etiqueta": "Consumo medio", "valor": 6.5, "min": 0, "paso": "any", "unidad": "L/100 km o kWh/100 km"},
+            {"id": "pc", "etiqueta": "Precio del combustible o de la electricidad", "valor": 1.5, "min": 0, "paso": "any", "unidad": "€/L o €/kWh"},
+            {"id": "compra", "etiqueta": "Precio que pagaste por el coche", "valor": 22000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "venta", "etiqueta": "Lo que crees que valdrá al venderlo", "valor": 7000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años que lo tendrás", "valor": 10, "min": 0, "paso": "any", "unidad": "años"},
+            {"id": "seg", "etiqueta": "Seguro al año", "valor": 450, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "imp", "etiqueta": "Impuesto de circulación al año", "valor": 100, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "mant", "etiqueta": "Mantenimiento, ITV y reparaciones al año", "valor": 450, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "neum", "etiqueta": "Neumáticos (juego de 4)", "valor": 350, "min": 0, "paso": "any", "unidad": "€", "ayuda": "Duran unos 40.000 km"},
+            {"id": "park", "etiqueta": "Aparcamiento y peajes al año", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = function (k) { return Math.max(0, Number(v[k]) || 0); };
+var km = n("km"), a = n("anios");
+if (!(km > 0)) return "Escribe los kilómetros que haces al año.";
+if (!(a > 0)) return "Escribe los años que tendrás el coche.";
+if (n("venta") > n("compra")) return "El valor de venta no puede ser mayor que el precio de compra.";
+var comb = km * n("cons") / 100 * n("pc");
+var amort = (n("compra") - n("venta")) / a;
+var neum = km / 40000 * n("neum");
+var fijos = n("seg") + n("imp") + n("mant") + n("park");
+var total = comb + amort + neum + fijos;
+return [
+  ["Coste real por kilómetro", total / km, "eur"],
+  ["Solo combustible por kilómetro", comb / km, "eur"],
+  ["Gasto variable por km (combustible y neumáticos)", (comb + neum) / km, "eur"],
+  ["Coste total al año", total, "eur0"],
+  ["Coste al mes", total / 12, "eur0"],
+  ["Pérdida de valor al año", amort, "eur0"],
+  ["Lo que más pesa", [["el combustible", comb], ["la pérdida de valor", amort], ["los gastos fijos (seguro, impuesto, mantenimiento)", fijos]].sort(function (x, y) { return y[1] - x[1]; })[0][0], "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Sumamos todos los gastos de un año y los dividimos entre los kilómetros que haces:</p>
+<code class="formula">Coste por km = (combustible + pérdida de valor + neumáticos + seguro + impuesto + mantenimiento + aparcamiento) ÷ km al año</code>
+<ul>
+<li><strong>Combustible:</strong> km × consumo ÷ 100 × precio.</li>
+<li><strong>Pérdida de valor:</strong> (precio de compra − precio de venta) ÷ años. Es el gasto que más se olvida y muchas veces el mayor.</li>
+<li><strong>Neumáticos:</strong> suponemos que un juego dura unos 40.000 km.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con 15.000 km al año, 6,5 L/100 km a 1,50 €/L (1.462,50 €), un coche de 22.000 € que venderás por 7.000 € en 10 años (1.500 € al año), neumáticos (131,25 €), seguro, impuesto y mantenimiento (1.000 €): unos 4.094 € al año, <strong>0,27 € por kilómetro</strong>. Solo el combustible son 0,10 €/km.</p>
+<h2>Para qué sirve cada cifra</h2>
+<ul>
+<li>El <strong>coste real</strong> sirve para decidir si te compensa tener coche o comparar con el transporte público, el renting o el carsharing.</li>
+<li>El <strong>gasto variable</strong> es lo que de verdad cuesta hacer un viaje más con un coche que ya tienes: es el que se suele usar para compartir gastos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto se paga por kilómetro en un viaje compartido?", "Lo justo es repartir el gasto variable (combustible, peajes y un poco de desgaste): con un coche normal, unos 0,08 a 0,12 € por kilómetro en total, a repartir entre los ocupantes."),
+            ("¿Por qué me sale tan caro el kilómetro?", "Porque los gastos fijos y la pérdida de valor se pagan aunque no uses el coche. Si haces pocos kilómetros al año, cada uno sale mucho más caro."),
+            ("¿Sirve para un coche eléctrico?", "Sí: pon el consumo en kWh/100 km y el precio de la electricidad en €/kWh. Si cargas en casa y en electrolineras, usa un precio medio."),
+        ],
+        "relacionadas": ["coste-coche-al-ano", "coste-viaje-coche", "renting-o-comprar-coche", "consumo-combustible"],
+    },
+{
+        "slug": "raciones-tarta",
+        "titulo": "Raciones de una tarta según el tamaño del molde",
+        "titulo_seo": "Cuántas raciones salen de una tarta según el molde: redondo o rectangular",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas raciones salen de una tarta según el diámetro o las medidas del molde, y qué molde necesitas para un número de personas.",
+        "palabras": ["raciones tarta", "cuantas raciones salen de una tarta", "tarta para 20 personas molde", "tamaño tarta personas", "molde 24 cm cuantas personas", "porciones tarta", "tarta rectangular raciones"],
+        "intro": "Elige la forma del molde, escribe sus medidas y el tamaño de las raciones. También te decimos qué molde necesitas para las personas que vienen.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma del molde", "tipo": "opciones", "valor": "red", "opciones": [("red", "Redondo"), ("cuad", "Cuadrado o rectangular")]},
+            {"id": "a", "etiqueta": "Diámetro", "valor": 24, "min": 0, "paso": "any", "unidad": "cm",
+             "segun": {"forma": {"red": "Diámetro", "cuad": "Largo"}}},
+            {"id": "b", "etiqueta": "Ancho", "valor": 20, "min": 0, "paso": "any", "unidad": "cm",
+             "segun": {"forma": {"red": None, "cuad": "Ancho"}}},
+            {"id": "pisos", "etiqueta": "Moldes o pisos iguales", "valor": 1, "min": 1, "paso": 1},
+            {"id": "rac", "etiqueta": "Tamaño de las raciones", "tipo": "opciones", "valor": 40, "opciones": [(25, "Pequeñas (bufé, boda, varios postres)"), (40, "Normales (cumpleaños)"), (60, "Generosas (postre único)")]},
+            {"id": "pers", "etiqueta": "Personas que vienen", "valor": 15, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b), p = Math.floor(Number(v.pisos)) || 1, rac = Number(v.rac), n = Math.floor(Number(v.pers)) || 0;
+if (!(a > 0)) return "Escribe las medidas del molde.";
+var red = v.forma === "red";
+if (!red && !(b > 0)) return "Escribe el ancho del molde.";
+var area = red ? Math.PI * a * a / 4 : a * b;
+var raciones = Math.floor(area * p / rac);
+var r = [
+  ["Raciones que salen", raciones, "int"],
+  ["Superficie de la tarta (cm²)", area * p, "int"],
+];
+if (n > 0) {
+  var necesaria = n * rac / p;
+  if (red) r.push(["Diámetro de molde que necesitas para " + n + " personas (cm)", Math.ceil(Math.sqrt(necesaria * 4 / Math.PI)), "int"]);
+  else r.push(["Molde cuadrado que necesitas para " + n + " personas (lado en cm)", Math.ceil(Math.sqrt(necesaria)), "int"]);
+  r.push([raciones >= n ? "Te sobran raciones" : "Te faltan raciones", Math.abs(raciones - n), "int"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Calculamos la superficie de la tarta y la dividimos entre la superficie de cada ración:</p>
+<code class="formula">Molde redondo: superficie = π × diámetro² ÷ 4</code>
+<code class="formula">Raciones = superficie ÷ cm² por ración</code>
+<p>Para una tarta de unos 5 a 8 cm de alto tomamos 25 cm² para raciones pequeñas, 40 cm² para las normales y 60 cm² para las generosas. Si la tarta es muy alta o de varios pisos, salen más raciones, porque los trozos pueden ser más estrechos.</p>
+<h2>Ejemplo</h2>
+<p>Un molde redondo de 24 cm tiene π × 24² ÷ 4 = 452 cm²: salen <strong>11 raciones normales</strong> de cumpleaños. Para 15 personas necesitarías un molde de unos 28 cm, o dos moldes más pequeños.</p>
+<h2>Tamaños orientativos (raciones normales)</h2>
+<ul>
+<li>Molde de 18 cm: 6 raciones.</li>
+<li>Molde de 20 cm: 7 a 8 raciones.</li>
+<li>Molde de 24 cm: 11 raciones.</li>
+<li>Molde de 28 cm: 15 raciones.</li>
+<li>Bandeja de 30 × 40 cm: 30 raciones.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuántas personas comen de una tarta de 20 cm?", "Unas 7 u 8 con raciones normales, 5 con raciones generosas y hasta 12 si se corta en trozos pequeños para un bufé."),
+            ("¿Cómo saco más raciones de una tarta redonda?", "Córtala primero en un círculo interior de unos 10 cm menos de diámetro y luego en trozos: el anillo exterior y el centro dan raciones más regulares que los triángulos largos."),
+            ("¿Puedo usar un molde distinto al de la receta?", "Sí: multiplica las cantidades por la relación entre las superficies. Por ejemplo, de 20 a 24 cm la superficie crece un 44 %, así que necesitas un 44 % más de masa."),
+        ],
+        "relacionadas": ["cantidad-comida-fiesta", "mesas-para-evento", "area-figuras", "regla-de-tres"],
+    },
+{
+        "slug": "tiempo-descongelar",
+        "titulo": "Cuánto tarda en descongelarse un pavo, carne o pescado",
+        "titulo_seo": "Tiempo para descongelar pavo, carne o pescado en la nevera o en agua fría",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas horas tarda en descongelarse un pavo, un asado, carne o pescado en la nevera o en agua fría según su peso, y cuándo sacarlo del congelador.",
+        "palabras": ["tiempo descongelar pavo", "cuanto tarda en descongelarse", "descongelar carne nevera horas", "descongelar pescado", "descongelar en agua fria", "cuando sacar el pavo del congelador", "descongelar cordero"],
+        "intro": "Escribe el peso de la pieza y cómo la vas a descongelar. Te decimos cuántas horas necesita y cuándo tienes que sacarla del congelador.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Peso de la pieza", "valor": 5, "min": 0, "paso": "any", "unidad": "kg"},
+            {"id": "tipo", "etiqueta": "Tipo de pieza", "tipo": "opciones", "valor": "grande", "opciones": [
+                ("grande", "Pieza grande y gruesa (pavo, pollo entero, pierna, asado)"),
+                ("media", "Piezas medianas (filetes gruesos, muslos, lomo en trozos)"),
+                ("fina", "Piezas finas (filetes, pescado en lomos, carne picada en capa fina)")]},
+            {"id": "met", "etiqueta": "Cómo la descongelas", "tipo": "opciones", "valor": "nevera", "opciones": [
+                ("nevera", "En la nevera (lo más seguro)"),
+                ("agua", "En agua fría, en bolsa cerrada, cambiando el agua cada 30 min")]},
+            {"id": "dia", "etiqueta": "Día en que la vas a cocinar", "tipo": "fecha", "valor": "hoy"},
+            {"id": "hora", "etiqueta": "Hora a la que empiezas a cocinar", "valor": 13, "min": 0, "max": 23, "paso": 1, "unidad": "h"},
+        ],
+        "calculo": r"""
+var kg = Number(v.kg);
+if (!(kg > 0)) return "Escribe el peso de la pieza.";
+var hkg = v.met === "nevera" ? { grande: 10, media: 7, fina: 5 }[v.tipo] : { grande: 1, media: 0.75, fina: 0.5 }[v.tipo];
+var horas = kg * hkg;
+if (v.met === "nevera" && v.tipo === "fina") horas = Math.max(horas, 6);
+if (v.met === "agua" && v.tipo === "fina") horas = Math.max(horas, 0.5);
+var r = [
+  ["Tiempo de descongelación", horas, "horas"],
+  ["En días", horas / 24, "num"],
+];
+var h = Math.floor(Number(v.hora));
+if (v.dia && h >= 0 && h <= 23) {
+  var fin = new Date(v.dia + "T00:00:00"); fin.setHours(h);
+  var ini = new Date(fin.getTime() - Math.ceil(horas) * 3600000);
+  var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  r.unshift(["Sácalo del congelador", dias[ini.getDay()] + " " + ini.getDate() + "/" + (ini.getMonth() + 1) + " a las " + ini.getHours() + ":00", "texto"]);
+}
+if (v.met === "agua" && kg > 5) r.push(["Aviso", "Con más de 5 kg el agua fría da mucho trabajo: mejor en la nevera", "texto"]);
+r.push(["Después de descongelar", v.met === "nevera" ? "Puedes guardarlo en la nevera 1 o 2 días más antes de cocinarlo" : "Cocínalo enseguida: no lo vuelvas a guardar", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>El tiempo de descongelación depende sobre todo del peso y del grosor de la pieza:</p>
+<code class="formula">Horas = kilos × horas por kilo</code>
+<ul>
+<li><strong>En la nevera</strong> (a unos 4 °C): unas 10 horas por kilo para piezas grandes como un pavo (24 horas por cada 2 a 2,5 kg, la regla habitual de las agencias de seguridad alimentaria), 7 h/kg para piezas medianas y 5 h/kg para piezas finas, con un mínimo de 6 horas.</li>
+<li><strong>En agua fría</strong>, con la pieza en una bolsa cerrada y cambiando el agua cada 30 minutos: alrededor de 1 hora por kilo en piezas grandes y menos en las finas.</li>
+</ul>
+<p>No descongeles a temperatura ambiente: la superficie se calienta mientras el centro sigue congelado y las bacterias se multiplican. Es lo que recomiendan la Agencia Española de Seguridad Alimentaria (AESAN) y el Departamento de Agricultura de EE. UU.</p>
+<h2>Ejemplo</h2>
+<p>Un pavo de 5 kg tarda unas <strong>50 horas</strong> en la nevera: si lo quieres asar el día de Navidad a las 13:00, sácalo del congelador el 23 de diciembre a las 11:00. En agua fría tardaría unas 5 horas.</p>
+""",
+        "faq": [
+            ("¿Se puede volver a congelar algo descongelado?", "Si se descongeló en la nevera y no ha pasado mucho tiempo, se puede, aunque pierde calidad. Si se descongeló en agua fría o en el microondas, cocínalo antes de volver a congelarlo."),
+            ("¿Y en el microondas?", "Sirve para piezas pequeñas que vas a cocinar enseguida, con la función de descongelar. Para un pavo o un asado no: se cocinan los bordes antes de que se descongele el centro."),
+            ("¿Puedo cocinar la carne congelada directamente?", "Sí, la mayoría de piezas se pueden cocinar sin descongelar, pero tardan alrededor de un 50 % más. En un pavo entero no es recomendable porque el interior tarda demasiado en llegar a una temperatura segura."),
+        ],
+        "relacionadas": ["tiempo-coccion-pavo", "cantidad-comida-fiesta", "a-que-hora-salir", "tiempo-coccion-huevos"],
+    },
+{
+        "slug": "cuanto-medira-mi-hijo",
+        "titulo": "Cuánto medirá mi hijo: estatura adulta según los padres",
+        "titulo_seo": "Cuánto medirá mi hijo o mi hija de mayor: talla diana según los padres",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la estatura aproximada que tendrá tu hijo o tu hija de adulto a partir de la altura del padre y de la madre (talla diana familiar).",
+        "palabras": ["cuanto medira mi hijo", "estatura adulta hijo", "talla diana", "altura de mi hijo de mayor", "calcular estatura futura", "cuanto medire", "talla genetica padres"],
+        "intro": "Escribe la estatura del padre y de la madre biológicos y si es niño o niña. Es una estimación: la altura final también depende de la alimentación, el sueño y la salud.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo del hijo o la hija", "tipo": "opciones", "valor": "nino", "opciones": [("nino", "Niño"), ("nina", "Niña")]},
+            {"id": "padre", "etiqueta": "Estatura del padre", "valor": 178, "min": 100, "max": 230, "paso": "any", "unidad": "cm"},
+            {"id": "madre", "etiqueta": "Estatura de la madre", "valor": 164, "min": 100, "max": 230, "paso": "any", "unidad": "cm"},
+        ],
+        "calculo": r"""
+var p = Number(v.padre), m = Number(v.madre);
+if (!(p >= 100 && p <= 230 && m >= 100 && m <= 230)) return "Escribe las estaturas en centímetros (entre 100 y 230).";
+var t = v.sexo === "nino" ? (p + m + 13) / 2 : (p + m - 13) / 2;
+return [
+  ["Estatura adulta estimada (talla diana)", t, "num"],
+  ["Lo más probable: desde (cm)", t - 8.5, "num"],
+  ["Lo más probable: hasta (cm)", t + 8.5, "num"],
+  ["En metros", (t / 100).toFixed(2).replace(".", ",") + " m", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Usamos la <strong>talla diana familiar</strong> (método de Tanner), la fórmula que usan los pediatras para ver si un niño crece según lo esperable para su familia:</p>
+<code class="formula">Niño: (estatura del padre + estatura de la madre + 13) ÷ 2</code>
+<code class="formula">Niña: (estatura del padre + estatura de la madre − 13) ÷ 2</code>
+<p>Los 13 cm son la diferencia media de estatura entre hombres y mujeres adultos. La gran mayoría de las personas (alrededor del 95 %) acaban midiendo entre 8,5 cm menos y 8,5 cm más que su talla diana.</p>
+<h2>Ejemplo</h2>
+<p>Con un padre de 178 cm y una madre de 164 cm, un hijo mediría unos (178 + 164 + 13) ÷ 2 = <strong>177,5 cm</strong>, probablemente entre 169 y 186 cm. Una hija mediría unos 164,5 cm.</p>
+<h2>Qué más influye</h2>
+<p>La genética explica la mayor parte de la estatura, pero también influyen una alimentación suficiente, dormir bien, la actividad física y algunas enfermedades. Si te preocupa cómo crece tu hijo, coméntalo con su pediatra: sus curvas de crecimiento dicen mucho más que esta fórmula.</p>
+""",
+        "faq": [
+            ("¿Es fiable la talla diana?", "Es una estimación con un margen de unos ±8,5 cm. Sirve para hacerse una idea, no para predecir la estatura exacta."),
+            ("¿Hasta qué edad se crece?", "Las chicas suelen dejar de crecer entre los 15 y los 17 años y los chicos entre los 17 y los 19, aunque algunos siguen creciendo un poco más."),
+            ("¿Se puede saber mejor con una radiografía?", "Sí: la edad ósea, que se mira con una radiografía de la mano, permite al pediatra estimar mejor cuánto le queda por crecer."),
+        ],
+        "relacionadas": ["peso-ideal", "imc", "edad-bebe-semanas-meses", "cm-pulgadas"],
+    },
+{
+        "slug": "hora-amanecer-atardecer",
+        "titulo": "A qué hora amanece y anochece: horas de luz de cualquier día",
+        "titulo_seo": "A qué hora amanece y se pone el sol hoy: horas de luz por ciudad y fecha",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la hora de salida y puesta del sol y las horas de luz de cualquier día en ciudades de España y Latinoamérica o en cualquier lugar del mundo.",
+        "palabras": ["a que hora amanece", "hora puesta de sol", "a que hora anochece hoy", "horas de luz", "salida del sol madrid", "amanecer y atardecer", "cuantas horas de luz tiene el dia"],
+        "intro": "Elige la ciudad y la fecha. Si tu ciudad no está, elige 'Otro lugar' y escribe sus coordenadas y su diferencia horaria con UTC.",
+        "campos": [
+            {"id": "ciudad", "etiqueta": "Ciudad", "tipo": "opciones", "valor": "madrid", "opciones": [
+                ("madrid", "Madrid"), ("barcelona", "Barcelona"), ("valencia", "Valencia"), ("sevilla", "Sevilla"), ("malaga", "Málaga"),
+                ("zaragoza", "Zaragoza"), ("bilbao", "Bilbao"), ("coruna", "A Coruña"), ("palma", "Palma"), ("laspalmas", "Las Palmas de Gran Canaria"),
+                ("tenerife", "Santa Cruz de Tenerife"), ("mexico", "Ciudad de México"), ("bogota", "Bogotá"), ("lima", "Lima"),
+                ("caracas", "Caracas"), ("buenosaires", "Buenos Aires"), ("montevideo", "Montevideo"), ("otra", "Otro lugar")]},
+            {"id": "fecha", "etiqueta": "Fecha", "tipo": "fecha", "valor": "hoy"},
+            {"id": "lat", "etiqueta": "Latitud (positiva al norte)", "valor": 40.4, "min": -90, "max": 90, "paso": "any",
+             "segun": {"ciudad": {**{k: None for k in ["madrid", "barcelona", "valencia", "sevilla", "malaga", "zaragoza", "bilbao", "coruna", "palma", "laspalmas", "tenerife", "mexico", "bogota", "lima", "caracas", "buenosaires", "montevideo"]}, "otra": "Latitud (positiva al norte)"}}},
+            {"id": "lon", "etiqueta": "Longitud (positiva al este, negativa al oeste)", "valor": -3.7, "min": -180, "max": 180, "paso": "any",
+             "segun": {"ciudad": {**{k: None for k in ["madrid", "barcelona", "valencia", "sevilla", "malaga", "zaragoza", "bilbao", "coruna", "palma", "laspalmas", "tenerife", "mexico", "bogota", "lima", "caracas", "buenosaires", "montevideo"]}, "otra": "Longitud (positiva al este, negativa al oeste)"}}},
+            {"id": "huso", "etiqueta": "Diferencia con UTC ese día", "valor": 1, "min": -12, "max": 14, "paso": "any", "unidad": "h",
+             "segun": {"ciudad": {**{k: None for k in ["madrid", "barcelona", "valencia", "sevilla", "malaga", "zaragoza", "bilbao", "coruna", "palma", "laspalmas", "tenerife", "mexico", "bogota", "lima", "caracas", "buenosaires", "montevideo"]}, "otra": "Diferencia con UTC ese día (horas)"}}},
+        ],
+        "calculo": r"""
+var C = {
+  madrid: [40.4168, -3.7038, "es"], barcelona: [41.3874, 2.1686, "es"], valencia: [39.4699, -0.3763, "es"], sevilla: [37.3891, -5.9845, "es"],
+  malaga: [36.7213, -4.4214, "es"], zaragoza: [41.6488, -0.8891, "es"], bilbao: [43.263, -2.935, "es"], coruna: [43.3623, -8.4115, "es"],
+  palma: [39.5696, 2.6502, "es"], laspalmas: [28.1235, -15.4363, "can"], tenerife: [28.4636, -16.2518, "can"],
+  mexico: [19.4326, -99.1332, -6], bogota: [4.711, -74.0721, -5], lima: [-12.0464, -77.0428, -5], caracas: [10.4806, -66.9036, -4],
+  buenosaires: [-34.6037, -58.3816, -3], montevideo: [-34.9011, -56.1645, -3]
+};
+if (!v.fecha) return "Elige una fecha.";
+var p = v.fecha.split("-").map(Number);
+var lat, lon, tz;
+var ultDom = function (a, mes) { var d = new Date(Date.UTC(a, mes + 1, 0)); return d.getUTCDate() - d.getUTCDay(); };
+if (v.ciudad === "otra") {
+  lat = Number(v.lat); lon = Number(v.lon); tz = Number(v.huso);
+  if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) return "Escribe una latitud entre −90 y 90 y una longitud entre −180 y 180.";
+  if (!(tz >= -12 && tz <= 14)) return "La diferencia con UTC tiene que estar entre −12 y 14 horas.";
+} else {
+  var c = C[v.ciudad]; lat = c[0]; lon = c[1]; tz = c[2];
+  if (typeof tz === "string") {
+    var md = p[1] * 100 + p[2];
+    var ver = md > 300 + ultDom(p[0], 2) && md < 1000 + ultDom(p[0], 9) || md === 300 + ultDom(p[0], 2);
+    tz = (tz === "es" ? 1 : 0) + (ver ? 1 : 0);
+  }
+}
+var rad = Math.PI / 180;
+var sol = function (a, m, d) {
+  var jd = Date.UTC(a, m - 1, d) / 86400000 + 2440587.5;
+  var n = Math.ceil(jd - 2451545 + 0.0008);
+  var J = n - lon / 360;
+  var M = (357.5291 + 0.98560028 * J) % 360;
+  var Cc = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+  var L = (M + Cc + 180 + 102.9372) % 360;
+  var Jt = 2451545 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+  var sd = Math.sin(L * rad) * Math.sin(23.4397 * rad);
+  var cd = Math.cos(Math.asin(sd));
+  var cw = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * sd) / (Math.cos(lat * rad) * cd);
+  return { t: Jt, cw: cw, w: cw >= -1 && cw <= 1 ? Math.acos(cw) / rad : null };
+};
+var hora = function (j) {
+  var x = new Date((j - 2440587.5) * 86400000 + tz * 3600000);
+  var h = x.getUTCHours(), mi = x.getUTCMinutes() + (x.getUTCSeconds() >= 30 ? 1 : 0);
+  if (mi === 60) { mi = 0; h = (h + 1) % 24; }
+  return h + ":" + (mi < 10 ? "0" : "") + mi;
+};
+var s = sol(p[0], p[1], p[2]);
+var r = [];
+if (s.w === null) {
+  r.push(["Ese día", s.cw < -1 ? "El sol no se pone (sol de medianoche)" : "El sol no sale (noche polar)", "texto"]);
+  r.push(["Horas de luz", s.cw < -1 ? 24 : 0, "horas"]);
+  return r;
+}
+var luz = 2 * s.w / 15;
+r.push(["Amanecer (salida del sol)", hora(s.t - s.w / 360), "texto"]);
+r.push(["Atardecer (puesta del sol)", hora(s.t + s.w / 360), "texto"]);
+var lm = Math.round(luz * 60);
+r.push(["Horas de luz", Math.floor(lm / 60) + " h " + (lm % 60) + " min", "texto"]);
+r.push(["Mediodía solar", hora(s.t), "texto"]);
+var ay = new Date(Date.UTC(p[0], p[1] - 1, p[2] - 1));
+var s2 = sol(ay.getUTCFullYear(), ay.getUTCMonth() + 1, ay.getUTCDate());
+if (s2.w !== null) {
+  var dif = Math.round((luz - 2 * s2.w / 15) * 60 * 10) / 10;
+  r.push(["Luz respecto al día anterior", dif === 0 ? "Casi igual" : (dif > 0 ? "+" : "−") + Math.abs(dif).toFixed(1).replace(".", ",") + " min", "texto"]);
+}
+r.push(["Hora oficial usada", "UTC" + (tz >= 0 ? "+" : "−") + Math.abs(tz), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Calculamos la posición del sol con las fórmulas astronómicas habituales (la "ecuación del amanecer"): a partir del día del año obtenemos la declinación del sol, y con la latitud sacamos el ángulo horario en el que el sol cruza el horizonte.</p>
+<code class="formula">cos ω = (sen(−0,833°) − sen φ × sen δ) ÷ (cos φ × cos δ)</code>
+<p>Donde φ es la latitud y δ la declinación del sol. Los −0,833° tienen en cuenta que el sol se ve cuando su borde superior asoma y que la atmósfera desvía la luz. Las horas de luz son 2 × ω ÷ 15.</p>
+<p>Para las ciudades españolas aplicamos el horario de verano (del último domingo de marzo al último domingo de octubre). La precisión es de 1 o 2 minutos; las montañas o los edificios pueden retrasar el amanecer que ves.</p>
+<h2>Ejemplo</h2>
+<p>En Madrid, el 21 de junio el sol sale hacia las 6:45 y se pone hacia las 21:48: unas 15 horas de luz. El 21 de diciembre sale hacia las 8:34 y se pone hacia las 17:51: algo más de 9 horas y cuarto.</p>
+""",
+        "faq": [
+            ("¿Por qué en Galicia anochece más tarde que en Barcelona?", "Porque toda la España peninsular usa la misma hora oficial, pero Galicia está unos 10 grados más al oeste: el sol pasa por allí unos 40 minutos más tarde."),
+            ("¿Cuál es el día con menos luz del año?", "En el hemisferio norte es el solsticio de invierno, hacia el 21 de diciembre. Curiosamente, el día que antes anochece es unas dos semanas antes y el que más tarde amanece, unas dos semanas después."),
+            ("¿Qué es el mediodía solar?", "Es el momento en que el sol está más alto en el cielo. En España, por el huso horario, cae hacia las 13:00 o 14:00 en invierno y hacia las 14:00 o 15:00 en verano."),
+        ],
+        "relacionadas": ["diferencia-horaria", "cuenta-atras", "distancia-entre-coordenadas", "coordenadas-gms-a-decimal"],
+    },
 ]

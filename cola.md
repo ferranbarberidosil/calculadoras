@@ -10,9 +10,21 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-
-- [ ] coste-por-kilometro-coche — cuánto cuesta cada kilómetro en coche contando todos los gastos (dia-a-dia)
-- [ ] raciones-tarta — cuántas raciones salen de una tarta según el tamaño y la forma del molde (dia-a-dia)
+- [ ] tamano-neumatico — diámetro de la rueda según la medida (205/55 R16) y diferencia del velocímetro al cambiar de medida (conversores)
+- [ ] seccion-cable-electrico — sección de cable necesaria según la potencia, la distancia y la caída de tensión (conversores)
+- [ ] kva-a-kw — convertir kVA a kW y amperios con el factor de potencia (conversores)
+- [ ] btu-a-frigorias — convertir BTU/h, frigorías y vatios de un aire acondicionado (conversores)
+- [ ] cuanto-me-queda-de-hipoteca — capital pendiente y cuotas que quedan de una hipoteca (prestamos-e-hipotecas)
+- [ ] intereses-cuenta-remunerada — intereses de una cuenta remunerada al mes y al año, con la retención vigente (ahorro-e-inversion)
+- [ ] rentabilidad-letras-del-tesoro — cuánto gano con Letras del Tesoro según el precio de compra y el plazo (ahorro-e-inversion)
+- [ ] alcohol-en-sangre — tasa de alcohol orientativa (fórmula de Widmark) y tiempo hasta eliminarlo, con los límites de la DGT (dia-a-dia)
+- [ ] pasos-a-calorias — calorías que gasto según los pasos y mi peso (dia-a-dia)
+- [ ] coste-calefaccion-pellets — gasto en pellets o leña en invierno frente a gas o gasóleo (dia-a-dia)
+- [ ] plazo-dias-habiles — fecha final de un plazo en días hábiles o naturales (dia-a-dia)
+- [ ] multiplicar-matrices — multiplicación y suma de matrices paso a paso (matematicas)
+- [ ] talla-ropa-infantil — talla de ropa de niño o bebé según la edad y la altura (dia-a-dia)
+- [ ] multa-velocidad-dgt — multa y puntos por exceso de velocidad según la tabla de la DGT (dia-a-dia)
+- [ ] cuanto-ahorro-teletrabajo — cuánto ahorro al mes teletrabajando en transporte, comida y tiempo (dia-a-dia)
 
 ## Hechas
 
@@ -327,3 +339,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] velocidad-internet-necesaria — publicada el 2026-12-22
 - [x] porcentaje-de-faltas-asistencia — publicada el 2026-12-22
 - [x] velocidad-de-escritura — publicada el 2026-12-22
+- [x] coste-por-kilometro-coche — publicada el 2026-12-22
+- [x] raciones-tarta — publicada el 2026-12-22
+- [x] tiempo-descongelar — publicada el 2026-12-22
+- [x] cuanto-medira-mi-hijo — publicada el 2026-12-22
+- [x] hora-amanecer-atardecer — publicada el 2026-12-22

@@ -61,3 +61,4 @@
 | 2026-12-22 | 5 (publicadas directamente: sensación térmica, punto de rocío, ducha o bañera, validar IBAN y descuento por pronto pago) y cola rellenada | 330 |
 | 2026-12-22 | 5 (publicadas directamente: premio de la Lotería de Navidad neto, probabilidad de ganar la lotería, intereses de demora, huella de carbono de un viaje y consumo en modo espera) | 335 |
 | 2026-12-22 | 5 (publicadas directamente: cloro para la piscina, metros cúbicos de una mudanza, velocidad de fibra necesaria, porcentaje de faltas de asistencia y velocidad de escritura) | 340 |
+| 2026-12-22 | 5 (publicadas directamente: coste por kilómetro de un coche, raciones de una tarta, tiempo para descongelar, cuánto medirá mi hijo y hora del amanecer y el atardecer) y cola rellenada | 345 |
