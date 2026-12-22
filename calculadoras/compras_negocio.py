@@ -924,4 +924,108 @@ return r;
         ],
         "relacionadas": ["margen-beneficio", "punto-equilibrio", "precio-venta-amazon", "iva"],
     },
+    {
+        "slug": "comision-ventas",
+        "titulo": "Calculadora de comisión por ventas",
+        "titulo_seo": "Comisión por ventas: porcentaje fijo o por tramos, con sueldo base",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la comisión de un comercial por sus ventas con un porcentaje fijo o por tramos (escalonada o por tramo alcanzado), más el sueldo fijo.",
+        "palabras": ["comision por ventas", "calcular comision", "comision comercial", "comision por tramos", "comision escalonada", "porcentaje de comision", "sueldo variable", "incentivos ventas"],
+        "intro": "Escribe las ventas del periodo y elige cómo se calcula la comisión. Para los tramos, escribe desde qué importe se aplica cada porcentaje.",
+        "campos": [
+            {"id": "ventas", "etiqueta": "Ventas del periodo", "valor": 25000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "modo", "etiqueta": "Tipo de comisión", "tipo": "opciones", "valor": "esc",
+             "opciones": [("fijo", "Un porcentaje fijo sobre todas las ventas"), ("esc", "Por tramos escalonados (cada parte a su %)"), ("alc", "Por tramo alcanzado (todo al % del último tramo)")]},
+            {"id": "pct", "etiqueta": "Porcentaje de comisión", "valor": 5, "min": 0, "paso": "any", "unidad": "%",
+             "segun": {"modo": {"fijo": "Porcentaje de comisión", "esc": None, "alc": None}}},
+            {"id": "tramos", "etiqueta": "Tramos (desde qué importe y qué %)", "tipo": "texto", "valor": "0 3; 10000 5; 20000 7",
+             "ejemplo": "Importe desde el que se aplica y porcentaje: 0 3; 10000 5; 20000 7",
+             "segun": {"modo": {"fijo": None, "esc": "Tramos (desde qué importe y qué %)", "alc": "Tramos (desde qué importe y qué %)"}}},
+            {"id": "base", "etiqueta": "Sueldo fijo del periodo (opcional)", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.ventas >= 0)) return "Escribe el importe de las ventas.";
+var com, det = "";
+var fm = function (n) { return n.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+if (v.modo === "fijo") { if (!(v.pct >= 0)) return "Escribe el porcentaje."; com = v.ventas * v.pct / 100; det = fm(v.ventas) + " € × " + fm(v.pct) + " %"; }
+else {
+  var tr = String(v.tramos).split(/[;\n]/).map(function (s) { return s.trim(); }).filter(function (s) { return s; }).map(function (s) {
+    var t = s.replace(/[%€]/g, "").split(/\s+/);
+    var num = function (x) { x = String(x || ""); if (x.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, "").replace(",", "."); return parseFloat(x); };
+    return t.length === 2 ? [num(t[0]), num(t[1])] : [NaN, NaN];
+  });
+  if (!tr.length || tr.some(function (x) { return !isFinite(x[0]) || !isFinite(x[1]) || x[0] < 0 || x[1] < 0; })) return "Revisa los tramos: escribe el importe desde el que se aplica y el porcentaje, separados por un espacio, y cada tramo separado por punto y coma.";
+  tr.sort(function (a, b) { return a[0] - b[0]; });
+  if (tr[0][0] > 0) tr.unshift([0, 0]);
+  if (v.modo === "alc") {
+    var p = 0; tr.forEach(function (x) { if (v.ventas >= x[0]) p = x[1]; });
+    com = v.ventas * p / 100; det = "Todo al " + fm(p) + " %";
+  } else {
+    com = 0; var partes = [];
+    for (var k = 0; k < tr.length; k++) {
+      var desde = tr[k][0], hasta = k + 1 < tr.length ? tr[k + 1][0] : Infinity;
+      if (v.ventas <= desde) break;
+      var trozo = Math.min(v.ventas, hasta) - desde;
+      com += trozo * tr[k][1] / 100; partes.push(fm(trozo) + " € al " + fm(tr[k][1]) + " %");
+    }
+    det = partes.join(" + ");
+  }
+}
+var base = v.base || 0;
+return [["Comisión", com, "eur"], ["Cálculo", det || "sin comisión", "texto"], ["Comisión sobre las ventas (porcentaje efectivo)", v.ventas > 0 ? com / v.ventas * 100 : 0, "pct"], ["Total a cobrar (fijo + comisión)", base + com, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula una comisión por ventas</h2>
+<p><strong>Porcentaje fijo</strong>: comisión = ventas × porcentaje. Con 25.000 € de ventas al 5 %, la comisión es de 1.250 €.</p>
+<p><strong>Por tramos escalonados</strong>: cada parte de las ventas cobra el porcentaje de su tramo, igual que funcionan los tramos de un impuesto. Con los tramos «0 3; 10000 5; 20000 7» y 25.000 € de ventas:</p>
+<code class="formula">10.000 × 3 % + 10.000 × 5 % + 5.000 × 7 % = 300 + 500 + 350 = 1.150 €</code>
+<p><strong>Por tramo alcanzado</strong>: cuando superas un umbral, todas las ventas cobran el porcentaje de ese tramo. Con los mismos datos: 25.000 × 7 % = <strong>1.750 €</strong>. Es más generoso, pero crea saltos bruscos justo en cada umbral.</p>
+<p>Las comisiones se suman al sueldo fijo y cotizan y tributan como salario. El resultado es la cantidad bruta, antes de retenciones y cotizaciones. Revisa tu contrato: algunas empresas calculan la comisión sobre el margen o sobre las ventas cobradas, no sobre las facturadas.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo los tramos?", "Cada tramo es «importe desde el que se aplica» y «porcentaje», separados por un espacio, y los tramos, por punto y coma: 0 3; 10000 5; 20000 7."),
+            ("¿Qué diferencia hay entre escalonado y por tramo alcanzado?", "En el escalonado solo la parte que supera cada umbral cobra el porcentaje mayor; en el de tramo alcanzado, todas las ventas lo cobran."),
+            ("¿La comisión es bruta o neta?", "Bruta: de ella se descuentan la retención de IRPF y las cotizaciones, igual que del sueldo."),
+        ],
+        "relacionadas": ["margen-beneficio", "porcentaje", "sueldo-neto-espana", "subida-salarial"],
+    },
+    {
+        "slug": "beneficio-reventa",
+        "titulo": "Calculadora de beneficio al revender",
+        "titulo_seo": "Beneficio al revender: ganancia real descontando comisiones y envío",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto ganas de verdad al revender un artículo en una app de segunda mano o tienda online, descontando comisiones, envío y otros gastos.",
+        "palabras": ["beneficio reventa", "cuanto gano vendiendo", "comision venta segunda mano", "reventa", "ganancia neta venta", "precio minimo de venta", "comisiones plataforma", "revender ropa"],
+        "intro": "Escribe lo que te costó el artículo, el precio de venta y las comisiones de la plataforma. Consulta las comisiones vigentes en la web de la plataforma que uses.",
+        "campos": [
+            {"id": "compra", "etiqueta": "Lo que te costó el artículo", "valor": 40, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "venta", "etiqueta": "Precio de venta", "valor": 75, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "pct", "etiqueta": "Comisión de la plataforma (porcentaje)", "valor": 10, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "fija", "etiqueta": "Comisión fija por venta", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "envio", "etiqueta": "Envío y embalaje que pagas tú", "valor": 5, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "otros", "etiqueta": "Otros gastos (limpieza, arreglos…)", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.venta >= 0) || !(v.compra >= 0)) return "Escribe el precio de compra y el de venta.";
+if (!(v.pct >= 0 && v.pct < 100)) return "La comisión tiene que estar entre 0 y 100 %.";
+var com = v.venta * v.pct / 100 + (v.fija || 0), gastos = com + (v.envio || 0) + (v.otros || 0);
+var recibes = v.venta - com, ben = v.venta - gastos - v.compra;
+var minimo = (v.compra + (v.fija || 0) + (v.envio || 0) + (v.otros || 0)) / (1 - v.pct / 100);
+return [["Beneficio neto", ben, "eur"], ["Comisiones de la plataforma", com, "eur"], ["Te ingresa la plataforma", recibes, "eur"], ["Rentabilidad sobre lo que te costó", v.compra > 0 ? ben / v.compra * 100 : 0, "pct"], ["Margen sobre el precio de venta", v.venta > 0 ? ben / v.venta * 100 : 0, "pct"], ["Precio mínimo para no perder dinero", minimo, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula lo que ganas al revender</h2>
+<p>El beneficio no es la diferencia entre el precio de venta y el de compra: hay que restar todo lo que se queda por el camino.</p>
+<code class="formula">beneficio = precio de venta − comisión (% × venta + fija) − envío − otros gastos − coste del artículo</code>
+<p>Ejemplo: compraste unas zapatillas por 40 € y las vendes por 75 € en una plataforma que cobra un 10 % al vendedor, y pagas 5 € de envío. Comisión: 7,50 €. Beneficio: 75 − 7,50 − 5 − 40 = <strong>22,50 €</strong>, un 56,25 % sobre lo que te costaron.</p>
+<p>El <strong>precio mínimo</strong> es el que cubre exactamente el coste, las comisiones y los gastos: (coste + comisión fija + envío + otros) / (1 − % de comisión). Por debajo de ese precio, pierdes dinero.</p>
+<p>Cada plataforma tiene sus propias comisiones, y algunas las cobran al comprador en lugar de al vendedor: en ese caso, pon un 0 %. Si vendes de forma habitual, puede que tengas que declararlo como actividad económica; consulta a la Agencia Tributaria o a un asesor.</p>
+""",
+        "faq": [
+            ("¿Y si la comisión la paga el comprador?", "Entonces pon 0 en las comisiones: tú recibes el precio de venta íntegro, menos el envío si lo pagas tú."),
+            ("¿Qué precio pongo para ganar una cantidad concreta?", "Súmala al coste en «Otros gastos» y mira el precio mínimo: ese es el precio que te deja exactamente ese beneficio."),
+            ("¿Cuento el tiempo que dedico?", "La calculadora no lo incluye. Si quieres tenerlo en cuenta, añade su valor en «Otros gastos»."),
+        ],
+        "relacionadas": ["margen-beneficio", "margen-vs-markup", "precio-venta-amazon", "roi-marketing"],
+    },
 ]

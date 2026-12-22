@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto tarda en cargarse un coche eléctrico y cuánto cuesta | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas horas tarda en cargarse un coche eléctrico según la batería y la potencia del cargador, cuánto cuesta la carga y cuántos km da.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-carga-coche-electrico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuánto tarda en cargarse un coche eléctrico y cuánto cuesta | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas horas tarda en cargarse un coche eléctrico según la batería y la potencia del cargador, cuánto cuesta la carga y cuántos km da.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-carga-coche-electrico/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de tiempo y coste de carga de un coche eléctrico", "url": "https://todocalcula.es/tiempo-carga-coche-electrico/", "description": "Calcula cuántas horas tarda en cargarse un coche eléctrico según la batería y la potencia del cargador, cuánto cuesta la carga y cuántos km da.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto tarda en cargarse un coche eléctrico en un enchufe normal?", "acceptedAnswer": {"@type": "Answer", "text": "Con 2,3 kW, una batería de 60 kWh del 20 al 80 % tarda unas 17 horas."}}, {"@type": "Question", "name": "¿Por qué la carga rápida se detiene en el 80 %?", "acceptedAnswer": {"@type": "Answer", "text": "Por encima del 80 % la batería admite mucha menos potencia, así que el último tramo es muy lento; suele compensar parar en el 80 % y seguir el viaje."}}, {"@type": "Question", "name": "¿Dónde veo la capacidad útil de la batería?", "acceptedAnswer": {"@type": "Answer", "text": "En la ficha técnica del fabricante; la útil es algo menor que la bruta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de tiempo y coste de carga de un coche eléctrico", "item": "https://todocalcula.es/tiempo-carga-coche-electrico/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de tiempo y coste de carga de un coche eléctrico</span></nav>
+  <h1>Calculadora de tiempo y coste de carga de un coche eléctrico</h1>
+  <p class="intro">Escribe la capacidad útil de la batería, el porcentaje de carga al empezar y al terminar, la potencia del punto de carga y el precio del kWh.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="bat"><span class="et">Capacidad útil de la batería</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" id="bat" name="bat" value="60"><span>kWh</span></div></label><label class="campo" for="ini"><span class="et">Carga al empezar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="ini" name="ini" value="20"><span>%</span></div></label><label class="campo" for="fin"><span class="et">Carga al terminar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="fin" name="fin" value="80"><span>%</span></div></label><label class="campo" for="pot"><span class="et">Potencia del cargador</span><select id="pot" name="pot"><option value="2.3">Enchufe doméstico (2,3 kW)</option><option value="3.7">Wallbox monofásico 16 A (3,7 kW)</option><option value="7.4" selected>Wallbox monofásico 32 A (7,4 kW)</option><option value="11">Wallbox trifásico (11 kW)</option><option value="22">Punto público trifásico (22 kW)</option><option value="50">Carga rápida (50 kW)</option><option value="150">Carga ultrarrápida (150 kW)</option><option value="otra">Otra potencia</option></select></label><label class="campo" for="potx" data-segun="{&quot;pot&quot;: {&quot;2.3&quot;: null, &quot;3.7&quot;: null, &quot;7.4&quot;: null, &quot;11&quot;: null, &quot;22&quot;: null, &quot;50&quot;: null, &quot;150&quot;: null, &quot;otra&quot;: &quot;Potencia&quot;}}"><span class="et">Potencia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0.1" id="potx" name="potx" value="7.4"><span>kW</span></div></label><label class="campo" for="maxc"><span class="et">Potencia máxima que admite el coche (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="maxc" name="maxc" value="0"><span>kW</span></div></label><label class="campo" for="precio"><span class="et">Precio de la electricidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="precio" name="precio" value="0.15"><span>€/kWh</span></div></label><label class="campo" for="cons"><span class="et">Consumo del coche</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" id="cons" name="cons" value="16"><span>kWh/100 km</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula el tiempo de carga</h2>
+<p>El tiempo depende de la energía que hay que meter en la batería y de la potencia con la que llega:</p>
+<code class="formula">horas = (batería × (% final − % inicial) / eficiencia) / potencia del cargador</code>
+<p>Ejemplo: un coche con 60 kWh útiles que pasa del 20 % al 80 % necesita 36 kWh. Con unas pérdidas del 10 % en la carga en corriente alterna, hay que sacar unos 40 kWh de la red. Con un wallbox de 7,4 kW: 40 / 7,4 = <strong>5 h 24 min</strong>. A 0,15 €/kWh, la carga cuesta unos 6 €, y con un consumo de 16 kWh/100 km esos 36 kWh dan para unos 225 km.</p>
+<ul>
+<li>La potencia real es la menor entre la del cargador y la que admite el coche. En alterna (casa y puntos de hasta 22 kW), muchos coches solo aceptan 7,4 u 11 kW: indícalo en «Potencia máxima que admite el coche».</li>
+<li>En carga rápida, a partir del 80 % el coche reduce mucho la potencia para proteger la batería. La calculadora alarga de forma aproximada esa parte final.</li>
+<li>El frío, la temperatura de la batería y el estado del cargador también influyen: toma el resultado como una estimación.</li>
+</ul>
+<p>El precio del kWh depende de tu tarifa: en casa, las horas valle suelen ser las más baratas; en los cargadores públicos, consulta el precio en la app del operador.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto tarda en cargarse un coche eléctrico en un enchufe normal?</summary><p>Con 2,3 kW, una batería de 60 kWh del 20 al 80 % tarda unas 17 horas.</p></details><details><summary>¿Por qué la carga rápida se detiene en el 80 %?</summary><p>Por encima del 80 % la batería admite mucha menos potencia, así que el último tramo es muy lento; suele compensar parar en el 80 % y seguir el viaje.</p></details><details><summary>¿Dónde veo la capacidad útil de la batería?</summary><p>En la ficha técnica del fabricante; la útil es algo menor que la bruta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coste-coche-electrico-vs-gasolina/"><strong>Coche eléctrico o de gasolina: calculadora de costes</strong><span>Compara el coste por kilómetro de un coche eléctrico y uno de gasolina, el ahorro al año y en cuántos años recuperas la diferencia de precio.</span></a><a class="tarjeta" href="../precio-hora-luz/"><strong>Cuánto cuesta poner un aparato en hora punta, llano o valle</strong><span>Calcula cuánto cuesta usar la lavadora, el horno o cualquier aparato en hora punta, llano o valle y cuánto ahorras cambiándolo de hora.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../potencia-contratada-luz/"><strong>Calculadora de potencia de luz a contratar</strong><span>Calcula qué potencia eléctrica contratar en casa sumando los aparatos que usas a la vez, para que no salte el limitador ni pagues de más.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "bat", "tipo": "numero"}, {"id": "ini", "tipo": "numero"}, {"id": "fin", "tipo": "numero"}, {"id": "pot", "tipo": "opciones"}, {"id": "potx", "tipo": "numero"}, {"id": "maxc", "tipo": "numero"}, {"id": "precio", "tipo": "numero"}, {"id": "cons", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.bat > 0)) return "Escribe la capacidad de la batería.";
+if (!(v.ini >= 0) || !(v.fin <= 100) || !(v.fin > v.ini)) return "La carga al terminar tiene que ser mayor que al empezar y no pasar del 100 %.";
+var p = v.pot === "otra" ? v.potx : parseFloat(v.pot);
+if (!(p > 0)) return "Escribe la potencia del cargador.";
+if (v.maxc > 0 && v.maxc < p) p = v.maxc;
+var ef = p > 22 ? 0.95 : 0.9;
+var kwh = v.bat * (v.fin - v.ini) / 100, red = kwh / ef, h = red / p;
+if (p > 22 && v.fin > 80) h *= 1 + 0.5 * (v.fin - Math.max(80, v.ini)) / (v.fin - v.ini);
+var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; }
+return [["Tiempo de carga aproximado", hh + " h " + mm + " min", "texto"], ["Energía que entra en la batería", kwh.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " kWh", "texto"], ["Energía que se paga (con pérdidas)", red.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " kWh", "texto"], ["Coste de la carga", red * (v.precio || 0), "eur"], ["Kilómetros que añade", kwh / v.cons * 100, "int"], ["Coste por cada 100 km", (v.precio || 0) * v.cons / ef, "eur"], ["Potencia usada en el cálculo", p.toLocaleString("es-ES") + " kW", "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

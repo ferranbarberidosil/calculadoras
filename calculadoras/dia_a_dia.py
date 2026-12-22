@@ -2142,4 +2142,55 @@ return [["Litros al día en casa", Math.round(dia), "int"], ["Litros por persona
         ],
         "relacionadas": ["agua-diaria", "litros-piscina", "metros-cubicos-litros", "gastos-piso-compartido"],
     },
+    {
+        "slug": "tiempo-carga-coche-electrico",
+        "titulo": "Calculadora de tiempo y coste de carga de un coche eléctrico",
+        "titulo_seo": "Cuánto tarda en cargarse un coche eléctrico y cuánto cuesta",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas horas tarda en cargarse un coche eléctrico según la batería y la potencia del cargador, cuánto cuesta la carga y cuántos km da.",
+        "palabras": ["tiempo de carga coche electrico", "cuanto tarda en cargar un coche electrico", "coste carga coche electrico", "wallbox", "cargador 7,4 kw", "carga rapida", "kwh coche electrico", "cargar en casa"],
+        "intro": "Escribe la capacidad útil de la batería, el porcentaje de carga al empezar y al terminar, la potencia del punto de carga y el precio del kWh.",
+        "campos": [
+            {"id": "bat", "etiqueta": "Capacidad útil de la batería", "valor": 60, "min": 1, "paso": "any", "unidad": "kWh"},
+            {"id": "ini", "etiqueta": "Carga al empezar", "valor": 20, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "fin", "etiqueta": "Carga al terminar", "valor": 80, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "pot", "etiqueta": "Potencia del cargador", "tipo": "opciones", "valor": "7.4",
+             "opciones": [("2.3", "Enchufe doméstico (2,3 kW)"), ("3.7", "Wallbox monofásico 16 A (3,7 kW)"), ("7.4", "Wallbox monofásico 32 A (7,4 kW)"), ("11", "Wallbox trifásico (11 kW)"), ("22", "Punto público trifásico (22 kW)"), ("50", "Carga rápida (50 kW)"), ("150", "Carga ultrarrápida (150 kW)"), ("otra", "Otra potencia")]},
+            {"id": "potx", "etiqueta": "Potencia", "valor": 7.4, "min": 0.1, "paso": "any", "unidad": "kW",
+             "segun": {"pot": {"2.3": None, "3.7": None, "7.4": None, "11": None, "22": None, "50": None, "150": None, "otra": "Potencia"}}},
+            {"id": "maxc", "etiqueta": "Potencia máxima que admite el coche (opcional)", "valor": 0, "min": 0, "paso": "any", "unidad": "kW"},
+            {"id": "precio", "etiqueta": "Precio de la electricidad", "valor": 0.15, "min": 0, "paso": "any", "unidad": "€/kWh"},
+            {"id": "cons", "etiqueta": "Consumo del coche", "valor": 16, "min": 1, "paso": "any", "unidad": "kWh/100 km"},
+        ],
+        "calculo": r"""
+if (!(v.bat > 0)) return "Escribe la capacidad de la batería.";
+if (!(v.ini >= 0) || !(v.fin <= 100) || !(v.fin > v.ini)) return "La carga al terminar tiene que ser mayor que al empezar y no pasar del 100 %.";
+var p = v.pot === "otra" ? v.potx : parseFloat(v.pot);
+if (!(p > 0)) return "Escribe la potencia del cargador.";
+if (v.maxc > 0 && v.maxc < p) p = v.maxc;
+var ef = p > 22 ? 0.95 : 0.9;
+var kwh = v.bat * (v.fin - v.ini) / 100, red = kwh / ef, h = red / p;
+if (p > 22 && v.fin > 80) h *= 1 + 0.5 * (v.fin - Math.max(80, v.ini)) / (v.fin - v.ini);
+var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; }
+return [["Tiempo de carga aproximado", hh + " h " + mm + " min", "texto"], ["Energía que entra en la batería", kwh.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " kWh", "texto"], ["Energía que se paga (con pérdidas)", red.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " kWh", "texto"], ["Coste de la carga", red * (v.precio || 0), "eur"], ["Kilómetros que añade", kwh / v.cons * 100, "int"], ["Coste por cada 100 km", (v.precio || 0) * v.cons / ef, "eur"], ["Potencia usada en el cálculo", p.toLocaleString("es-ES") + " kW", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el tiempo de carga</h2>
+<p>El tiempo depende de la energía que hay que meter en la batería y de la potencia con la que llega:</p>
+<code class="formula">horas = (batería × (% final − % inicial) / eficiencia) / potencia del cargador</code>
+<p>Ejemplo: un coche con 60 kWh útiles que pasa del 20 % al 80 % necesita 36 kWh. Con unas pérdidas del 10 % en la carga en corriente alterna, hay que sacar unos 40 kWh de la red. Con un wallbox de 7,4 kW: 40 / 7,4 = <strong>5 h 24 min</strong>. A 0,15 €/kWh, la carga cuesta unos 6 €, y con un consumo de 16 kWh/100 km esos 36 kWh dan para unos 225 km.</p>
+<ul>
+<li>La potencia real es la menor entre la del cargador y la que admite el coche. En alterna (casa y puntos de hasta 22 kW), muchos coches solo aceptan 7,4 u 11 kW: indícalo en «Potencia máxima que admite el coche».</li>
+<li>En carga rápida, a partir del 80 % el coche reduce mucho la potencia para proteger la batería. La calculadora alarga de forma aproximada esa parte final.</li>
+<li>El frío, la temperatura de la batería y el estado del cargador también influyen: toma el resultado como una estimación.</li>
+</ul>
+<p>El precio del kWh depende de tu tarifa: en casa, las horas valle suelen ser las más baratas; en los cargadores públicos, consulta el precio en la app del operador.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en cargarse un coche eléctrico en un enchufe normal?", "Con 2,3 kW, una batería de 60 kWh del 20 al 80 % tarda unas 17 horas."),
+            ("¿Por qué la carga rápida se detiene en el 80 %?", "Por encima del 80 % la batería admite mucha menos potencia, así que el último tramo es muy lento; suele compensar parar en el 80 % y seguir el viaje."),
+            ("¿Dónde veo la capacidad útil de la batería?", "En la ficha técnica del fabricante; la útil es algo menor que la bruta."),
+        ],
+        "relacionadas": ["coste-coche-electrico-vs-gasolina", "precio-hora-luz", "coste-viaje-coche", "potencia-contratada-luz"],
+    },
 ]

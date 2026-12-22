@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comisión por ventas: porcentaje fijo o por tramos, con sueldo base | TodoCalcula</title>
+<meta name="description" content="Calcula la comisión de un comercial por sus ventas con un porcentaje fijo o por tramos (escalonada o por tramo alcanzado), más el sueldo fijo.">
+<link rel="canonical" href="https://todocalcula.es/comision-ventas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comisión por ventas: porcentaje fijo o por tramos, con sueldo base | TodoCalcula">
+<meta property="og:description" content="Calcula la comisión de un comercial por sus ventas con un porcentaje fijo o por tramos (escalonada o por tramo alcanzado), más el sueldo fijo.">
+<meta property="og:url" content="https://todocalcula.es/comision-ventas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de comisión por ventas", "url": "https://todocalcula.es/comision-ventas/", "description": "Calcula la comisión de un comercial por sus ventas con un porcentaje fijo o por tramos (escalonada o por tramo alcanzado), más el sueldo fijo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo escribo los tramos?", "acceptedAnswer": {"@type": "Answer", "text": "Cada tramo es «importe desde el que se aplica» y «porcentaje», separados por un espacio, y los tramos, por punto y coma: 0 3; 10000 5; 20000 7."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre escalonado y por tramo alcanzado?", "acceptedAnswer": {"@type": "Answer", "text": "En el escalonado solo la parte que supera cada umbral cobra el porcentaje mayor; en el de tramo alcanzado, todas las ventas lo cobran."}}, {"@type": "Question", "name": "¿La comisión es bruta o neta?", "acceptedAnswer": {"@type": "Answer", "text": "Bruta: de ella se descuentan la retención de IRPF y las cotizaciones, igual que del sueldo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de comisión por ventas", "item": "https://todocalcula.es/comision-ventas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora de comisión por ventas</span></nav>
+  <h1>Calculadora de comisión por ventas</h1>
+  <p class="intro">Escribe las ventas del periodo y elige cómo se calcula la comisión. Para los tramos, escribe desde qué importe se aplica cada porcentaje.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ventas"><span class="et">Ventas del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ventas" name="ventas" value="25000"><span>€</span></div></label><label class="campo" for="modo"><span class="et">Tipo de comisión</span><select id="modo" name="modo"><option value="fijo">Un porcentaje fijo sobre todas las ventas</option><option value="esc" selected>Por tramos escalonados (cada parte a su %)</option><option value="alc">Por tramo alcanzado (todo al % del último tramo)</option></select></label><label class="campo" for="pct" data-segun="{&quot;modo&quot;: {&quot;fijo&quot;: &quot;Porcentaje de comisión&quot;, &quot;esc&quot;: null, &quot;alc&quot;: null}}"><span class="et">Porcentaje de comisión</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pct" name="pct" value="5"><span>%</span></div></label><label class="campo" for="tramos" data-segun="{&quot;modo&quot;: {&quot;fijo&quot;: null, &quot;esc&quot;: &quot;Tramos (desde qué importe y qué %)&quot;, &quot;alc&quot;: &quot;Tramos (desde qué importe y qué %)&quot;}}"><span class="et">Tramos (desde qué importe y qué %)</span><input type="text" autocomplete="off" id="tramos" name="tramos" value="0 3; 10000 5; 20000 7" placeholder="Importe desde el que se aplica y porcentaje: 0 3; 10000 5; 20000 7"></label><label class="campo" for="base"><span class="et">Sueldo fijo del periodo (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="base" name="base" value="0"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula una comisión por ventas</h2>
+<p><strong>Porcentaje fijo</strong>: comisión = ventas × porcentaje. Con 25.000 € de ventas al 5 %, la comisión es de 1.250 €.</p>
+<p><strong>Por tramos escalonados</strong>: cada parte de las ventas cobra el porcentaje de su tramo, igual que funcionan los tramos de un impuesto. Con los tramos «0 3; 10000 5; 20000 7» y 25.000 € de ventas:</p>
+<code class="formula">10.000 × 3 % + 10.000 × 5 % + 5.000 × 7 % = 300 + 500 + 350 = 1.150 €</code>
+<p><strong>Por tramo alcanzado</strong>: cuando superas un umbral, todas las ventas cobran el porcentaje de ese tramo. Con los mismos datos: 25.000 × 7 % = <strong>1.750 €</strong>. Es más generoso, pero crea saltos bruscos justo en cada umbral.</p>
+<p>Las comisiones se suman al sueldo fijo y cotizan y tributan como salario. El resultado es la cantidad bruta, antes de retenciones y cotizaciones. Revisa tu contrato: algunas empresas calculan la comisión sobre el margen o sobre las ventas cobradas, no sobre las facturadas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo escribo los tramos?</summary><p>Cada tramo es «importe desde el que se aplica» y «porcentaje», separados por un espacio, y los tramos, por punto y coma: 0 3; 10000 5; 20000 7.</p></details><details><summary>¿Qué diferencia hay entre escalonado y por tramo alcanzado?</summary><p>En el escalonado solo la parte que supera cada umbral cobra el porcentaje mayor; en el de tramo alcanzado, todas las ventas lo cobran.</p></details><details><summary>¿La comisión es bruta o neta?</summary><p>Bruta: de ella se descuentan la retención de IRPF y las cotizaciones, igual que del sueldo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../sueldo-neto-espana/"><strong>Calculadora de sueldo neto en España 2026</strong><span>Pasa tu sueldo bruto anual a neto en 2026: cotizaciones a la Seguridad Social y retención de IRPF según el algoritmo de la Agencia Tributaria.</span></a><a class="tarjeta" href="../subida-salarial/"><strong>Calculadora de subida salarial</strong><span>Calcula el porcentaje de tu subida de sueldo y si compensa la inflación: subida nominal y subida real.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ventas", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}, {"id": "pct", "tipo": "numero"}, {"id": "tramos", "tipo": "texto"}, {"id": "base", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.ventas >= 0)) return "Escribe el importe de las ventas.";
+var com, det = "";
+var fm = function (n) { return n.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+if (v.modo === "fijo") { if (!(v.pct >= 0)) return "Escribe el porcentaje."; com = v.ventas * v.pct / 100; det = fm(v.ventas) + " € × " + fm(v.pct) + " %"; }
+else {
+  var tr = String(v.tramos).split(/[;\n]/).map(function (s) { return s.trim(); }).filter(function (s) { return s; }).map(function (s) {
+    var t = s.replace(/[%€]/g, "").split(/\s+/);
+    var num = function (x) { x = String(x || ""); if (x.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, "").replace(",", "."); return parseFloat(x); };
+    return t.length === 2 ? [num(t[0]), num(t[1])] : [NaN, NaN];
+  });
+  if (!tr.length || tr.some(function (x) { return !isFinite(x[0]) || !isFinite(x[1]) || x[0] < 0 || x[1] < 0; })) return "Revisa los tramos: escribe el importe desde el que se aplica y el porcentaje, separados por un espacio, y cada tramo separado por punto y coma.";
+  tr.sort(function (a, b) { return a[0] - b[0]; });
+  if (tr[0][0] > 0) tr.unshift([0, 0]);
+  if (v.modo === "alc") {
+    var p = 0; tr.forEach(function (x) { if (v.ventas >= x[0]) p = x[1]; });
+    com = v.ventas * p / 100; det = "Todo al " + fm(p) + " %";
+  } else {
+    com = 0; var partes = [];
+    for (var k = 0; k < tr.length; k++) {
+      var desde = tr[k][0], hasta = k + 1 < tr.length ? tr[k + 1][0] : Infinity;
+      if (v.ventas <= desde) break;
+      var trozo = Math.min(v.ventas, hasta) - desde;
+      com += trozo * tr[k][1] / 100; partes.push(fm(trozo) + " € al " + fm(tr[k][1]) + " %");
+    }
+    det = partes.join(" + ");
+  }
+}
+var base = v.base || 0;
+return [["Comisión", com, "eur"], ["Cálculo", det || "sin comisión", "texto"], ["Comisión sobre las ventas (porcentaje efectivo)", v.ventas > 0 ? com / v.ventas * 100 : 0, "pct"], ["Total a cobrar (fijo + comisión)", base + com, "eur"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

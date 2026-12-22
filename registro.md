@@ -32,3 +32,4 @@
 | 2026-12-22 | 5 (publicadas directamente: ahorro mensual para la jubilación, media ponderada, porcentaje de error, días vividos y consumo de agua en casa) | 183 |
 | 2026-12-22 | 5 (publicadas directamente: regla de tres inversa, perímetro de figuras, notación científica, decimal a fracción y logaritmos) | 188 |
 | 2026-12-22 | 5 (publicadas directamente: pendiente en porcentaje y grados, binario a decimal y hexadecimal, yardas a metros, acres a hectáreas y cargas de una batería externa) | 193 |
+| 2026-12-22 | 5 (publicadas directamente: CAGR, tasa de ahorro, comisión por ventas, beneficio al revender y tiempo de carga de un coche eléctrico) | 198 |

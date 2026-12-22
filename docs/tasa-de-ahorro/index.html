@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasa de ahorro: qué porcentaje de tu sueldo ahorras y cuánto tendrás | TodoCalcula</title>
+<meta name="description" content="Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.">
+<link rel="canonical" href="https://todocalcula.es/tasa-de-ahorro/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tasa de ahorro: qué porcentaje de tu sueldo ahorras y cuánto tendrás | TodoCalcula">
+<meta property="og:description" content="Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.">
+<meta property="og:url" content="https://todocalcula.es/tasa-de-ahorro/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de tasa de ahorro", "url": "https://todocalcula.es/tasa-de-ahorro/", "description": "Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué tasa de ahorro es buena?", "acceptedAnswer": {"@type": "Answer", "text": "Como referencia orientativa, a partir de un 10-20 % ya es un buen ritmo; lo importante es que sea constante."}}, {"@type": "Question", "name": "¿Cuento lo que meto en el plan de pensiones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: todo lo que apartas para el futuro, en cuentas, fondos o planes, cuenta como ahorro."}}, {"@type": "Question", "name": "¿Uso el sueldo bruto o el neto?", "acceptedAnswer": {"@type": "Answer", "text": "El neto: lo que realmente entra en tu cuenta cada mes."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de tasa de ahorro", "item": "https://todocalcula.es/tasa-de-ahorro/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de tasa de ahorro</span></nav>
+  <h1>Calculadora de tasa de ahorro</h1>
+  <p class="intro">Escribe lo que ingresas al mes después de impuestos y lo que consigues ahorrar. Si inviertes el ahorro, añade una rentabilidad; si no, deja un 0.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ing"><span class="et">Ingresos netos al mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="ing" name="ing" value="2000"><span>€</span></div></label><label class="campo" for="ah"><span class="et">Ahorro al mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="ah" name="ah" value="300"><span>€</span></div></label><label class="campo" for="anios"><span class="et">Años ahorrando</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="anios" name="anios" value="10"><span>años</span></div></label><label class="campo" for="rent"><span class="et">Rentabilidad anual del ahorro</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rent" name="rent" value="0"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la tasa de ahorro</h2>
+<p>La tasa de ahorro es la parte de tus ingresos netos que no gastas:</p>
+<code class="formula">tasa de ahorro = ahorro mensual / ingresos netos mensuales × 100</code>
+<p>Ejemplo: si ingresas 2.000 € al mes y ahorras 300 €, tu tasa de ahorro es del <strong>15 %</strong>. En un año juntas 3.600 € y en 10 años, sin contar intereses, 36.000 €. Como gastas 1.700 € al mes, un año de ahorro cubre algo más de 2 meses de gastos.</p>
+<p>Si indicas una rentabilidad, el acumulado se calcula con interés compuesto mensual sobre cada aportación. Es una estimación: las rentabilidades reales varían y no están garantizadas, y no se descuentan impuestos ni inflación.</p>
+<p>Una referencia muy usada es la regla 50/30/20, que propone ahorrar al menos el 20 % de los ingresos. Cuanto mayor sea la tasa, antes llegarás a un colchón de emergencia o a la independencia financiera.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué tasa de ahorro es buena?</summary><p>Como referencia orientativa, a partir de un 10-20 % ya es un buen ritmo; lo importante es que sea constante.</p></details><details><summary>¿Cuento lo que meto en el plan de pensiones?</summary><p>Sí: todo lo que apartas para el futuro, en cuentas, fondos o planes, cuenta como ahorro.</p></details><details><summary>¿Uso el sueldo bruto o el neto?</summary><p>El neto: lo que realmente entra en tu cuenta cada mes.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../regla-50-30-20/"><strong>Calculadora de la regla 50/30/20 para repartir el sueldo</strong><span>Reparte tu sueldo neto con la regla 50/30/20: cuánto dedicar a gastos fijos, a caprichos y al ahorro cada mes y al año.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../independencia-financiera/"><strong>Calculadora de independencia financiera (FIRE)</strong><span>Calcula cuánto dinero necesitas para vivir de tus inversiones y en cuántos años lo conseguirás con tu ahorro actual.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../regla-del-72/"><strong>Calculadora de la regla del 72</strong><span>Calcula en cuántos años se duplica tu dinero según la rentabilidad anual con la regla del 72 y con el cálculo exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ing", "tipo": "numero"}, {"id": "ah", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "rent", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.ing > 0)) return "Escribe tus ingresos netos al mes.";
+if (!(v.ah >= 0) || v.ah > v.ing) return "El ahorro tiene que estar entre 0 y tus ingresos.";
+var gasto = v.ing - v.ah, n = Math.round(v.anios * 12), i = (v.rent || 0) / 100 / 12;
+var fin = i > 0 ? v.ah * (Math.pow(1 + i, n) - 1) / i : v.ah * n;
+var r = [["Tasa de ahorro", v.ah / v.ing * 100, "pct"], ["Gasto al mes", gasto, "eur"], ["Ahorro en un año", v.ah * 12, "eur"], ["Ahorro acumulado en " + v.anios + " años", fin, "eur"]];
+if (i > 0) r.push(["De eso, intereses", fin - v.ah * n, "eur"]);
+r.push(["Meses de gastos que cubre un año de ahorro", gasto > 0 ? v.ah * 12 / gasto : 0, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

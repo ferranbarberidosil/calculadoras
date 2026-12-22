@@ -10,12 +10,19 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] crecimiento-anual-cagr — tasa de crecimiento anual compuesta (CAGR) de una inversión o unas ventas (ahorro-e-inversion)
-- [ ] tasa-de-ahorro — qué porcentaje de tus ingresos ahorras y cuánto tendrás en un año (ahorro-e-inversion)
-- [ ] comision-ventas — comisión de un comercial por ventas, fija o por tramos (compras-y-negocio)
-- [ ] beneficio-reventa — beneficio al revender un artículo descontando comisiones y envío (compras-y-negocio)
-- [ ] tiempo-carga-coche-electrico — cuánto tarda en cargarse un coche eléctrico y cuánto cuesta (dia-a-dia)
 - [ ] duracion-bombona-butano — cuántos días dura una bombona de butano según el uso (dia-a-dia)
+- [ ] precio-original-descuento — precio original antes de un descuento: si pagué X con un 30 % de rebaja, cuánto costaba (compras-y-negocio)
+- [ ] consumo-l100km-a-kml — pasar consumo de L/100 km a km/l y a millas por galón (mpg) (conversores)
+- [ ] kelvin-celsius — grados Kelvin a Celsius y Fahrenheit, y al revés (conversores)
+- [ ] redondear-numeros — redondear un número a decimales, decenas, centenas o cifras significativas (matematicas)
+- [ ] seno-coseno-tangente — seno, coseno y tangente de un ángulo en grados o radianes, y sus inversas (matematicas)
+- [ ] descomposicion-factores-primos — saber si un número es primo y descomponerlo en factores primos (matematicas)
+- [ ] distancia-entre-dos-puntos — distancia y punto medio entre dos puntos del plano (matematicas)
+- [ ] edad-bebe-semanas-meses — edad de un bebé en semanas, meses y días desde su nacimiento (dia-a-dia)
+- [ ] reparto-gastos-comunidad — reparto de una derrama o de los gastos de la comunidad por coeficiente de participación (dia-a-dia)
+- [ ] ahorro-bombillas-led — cuánto ahorro al cambiar bombillas incandescentes o halógenas por LED (dia-a-dia)
+- [ ] tiempo-lectura — cuánto tardo en leer un libro o un texto según las páginas o palabras (dia-a-dia)
+- [ ] talla-ropa — equivalencia de tallas de ropa entre Europa, Estados Unidos y Reino Unido (conversores)
 
 ## Hechas
 
@@ -181,3 +188,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] yardas-a-metros — publicada el 2026-12-22
 - [x] acres-a-hectareas — publicada el 2026-12-22
 - [x] autonomia-bateria-mah — publicada el 2026-12-22
+- [x] crecimiento-anual-cagr — publicada el 2026-12-22
+- [x] tasa-de-ahorro — publicada el 2026-12-22
+- [x] comision-ventas — publicada el 2026-12-22
+- [x] beneficio-reventa — publicada el 2026-12-22
+- [x] tiempo-carga-coche-electrico — publicada el 2026-12-22

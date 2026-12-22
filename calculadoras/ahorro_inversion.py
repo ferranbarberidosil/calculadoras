@@ -516,4 +516,78 @@ return res;
         ],
         "relacionadas": ["ahorro-objetivo", "interes-compuesto", "plan-pensiones-ahorro-fiscal", "independencia-financiera"],
     },
+    {
+        "slug": "crecimiento-anual-cagr",
+        "titulo": "Calculadora de CAGR (tasa de crecimiento anual compuesta)",
+        "titulo_seo": "CAGR: tasa de crecimiento anual compuesta de una inversión o unas ventas",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la tasa de crecimiento anual compuesta (CAGR o TACC) entre un valor inicial y uno final en varios años: inversiones, ventas o usuarios.",
+        "palabras": ["cagr", "tasa de crecimiento anual compuesta", "tacc", "crecimiento anual", "rentabilidad anualizada", "crecimiento medio anual", "tasa anual equivalente de crecimiento"],
+        "intro": "Escribe el valor al principio, el valor al final y los años que han pasado. Sirve para dinero, ventas, usuarios o cualquier cantidad.",
+        "campos": [
+            {"id": "vi", "etiqueta": "Valor inicial", "valor": 10000, "min": 0, "paso": "any"},
+            {"id": "vf", "etiqueta": "Valor final", "valor": 16000, "min": 0, "paso": "any"},
+            {"id": "n", "etiqueta": "Años transcurridos", "valor": 5, "min": 0, "paso": "any", "unidad": "años"},
+        ],
+        "calculo": r"""
+if (!(v.vi > 0) || !(v.vf >= 0) || !(v.n > 0)) return "Escribe un valor inicial mayor que 0, un valor final y un número de años mayor que 0.";
+var c = Math.pow(v.vf / v.vi, 1 / v.n) - 1;
+var r = [["CAGR (crecimiento anual compuesto)", c * 100, "pct"], ["Crecimiento total", (v.vf / v.vi - 1) * 100, "pct"], ["Media simple anual (sin componer)", (v.vf / v.vi - 1) / v.n * 100, "pct"]];
+if (c > 0) r.push(["Años para duplicar a este ritmo", Math.log(2) / Math.log(1 + c), "anios"]);
+r.push(["Valor dentro de un año más a este ritmo", v.vf * (1 + c), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es la CAGR</h2>
+<p>La CAGR (<em>compound annual growth rate</em>), o TACC en español, es el porcentaje fijo que tendría que crecer algo cada año, con interés compuesto, para pasar del valor inicial al final en ese tiempo. Suaviza los altibajos y permite comparar inversiones o negocios de distinta duración.</p>
+<code class="formula">CAGR = (valor final / valor inicial)^(1 / años) − 1</code>
+<p>Ejemplo: una inversión de 10.000 € que vale 16.000 € a los 5 años ha crecido un 60 % en total. La CAGR es (16.000 / 10.000)^(1/5) − 1 = 1,6^0,2 − 1 = <strong>9,86 % anual</strong>. La media simple (60 % / 5 = 12 %) exagera el crecimiento porque no tiene en cuenta que cada año se crece sobre lo ganado antes.</p>
+<p>La CAGR no dice nada de la volatilidad: dos inversiones con la misma CAGR pueden haber tenido caminos muy distintos. Tampoco tiene en cuenta aportaciones o retiradas intermedias.</p>
+""",
+        "faq": [
+            ("¿Puedo usar meses?", "Sí: escribe los años con decimales. 18 meses son 1,5 años."),
+            ("¿Puede ser negativa?", "Sí: si el valor final es menor que el inicial, la CAGR es negativa e indica cuánto se ha perdido de media cada año."),
+            ("¿Es lo mismo que la rentabilidad anualizada?", "Sí, para una inversión sin aportaciones intermedias la CAGR es su rentabilidad anualizada."),
+        ],
+        "relacionadas": ["interes-compuesto", "rentabilidad-inversion", "regla-del-72", "variacion-porcentual"],
+    },
+    {
+        "slug": "tasa-de-ahorro",
+        "titulo": "Calculadora de tasa de ahorro",
+        "titulo_seo": "Tasa de ahorro: qué porcentaje de tu sueldo ahorras y cuánto tendrás",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.",
+        "palabras": ["tasa de ahorro", "porcentaje de ahorro", "cuanto ahorro", "cuanto deberia ahorrar", "ahorro mensual", "ahorrar del sueldo", "fondo de emergencia"],
+        "intro": "Escribe lo que ingresas al mes después de impuestos y lo que consigues ahorrar. Si inviertes el ahorro, añade una rentabilidad; si no, deja un 0.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingresos netos al mes", "valor": 2000, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "ah", "etiqueta": "Ahorro al mes", "valor": 300, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años ahorrando", "valor": 10, "min": 1, "paso": 1, "unidad": "años"},
+            {"id": "rent", "etiqueta": "Rentabilidad anual del ahorro", "valor": 0, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.ing > 0)) return "Escribe tus ingresos netos al mes.";
+if (!(v.ah >= 0) || v.ah > v.ing) return "El ahorro tiene que estar entre 0 y tus ingresos.";
+var gasto = v.ing - v.ah, n = Math.round(v.anios * 12), i = (v.rent || 0) / 100 / 12;
+var fin = i > 0 ? v.ah * (Math.pow(1 + i, n) - 1) / i : v.ah * n;
+var r = [["Tasa de ahorro", v.ah / v.ing * 100, "pct"], ["Gasto al mes", gasto, "eur"], ["Ahorro en un año", v.ah * 12, "eur"], ["Ahorro acumulado en " + v.anios + " años", fin, "eur"]];
+if (i > 0) r.push(["De eso, intereses", fin - v.ah * n, "eur"]);
+r.push(["Meses de gastos que cubre un año de ahorro", gasto > 0 ? v.ah * 12 / gasto : 0, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la tasa de ahorro</h2>
+<p>La tasa de ahorro es la parte de tus ingresos netos que no gastas:</p>
+<code class="formula">tasa de ahorro = ahorro mensual / ingresos netos mensuales × 100</code>
+<p>Ejemplo: si ingresas 2.000 € al mes y ahorras 300 €, tu tasa de ahorro es del <strong>15 %</strong>. En un año juntas 3.600 € y en 10 años, sin contar intereses, 36.000 €. Como gastas 1.700 € al mes, un año de ahorro cubre algo más de 2 meses de gastos.</p>
+<p>Si indicas una rentabilidad, el acumulado se calcula con interés compuesto mensual sobre cada aportación. Es una estimación: las rentabilidades reales varían y no están garantizadas, y no se descuentan impuestos ni inflación.</p>
+<p>Una referencia muy usada es la regla 50/30/20, que propone ahorrar al menos el 20 % de los ingresos. Cuanto mayor sea la tasa, antes llegarás a un colchón de emergencia o a la independencia financiera.</p>
+""",
+        "faq": [
+            ("¿Qué tasa de ahorro es buena?", "Como referencia orientativa, a partir de un 10-20 % ya es un buen ritmo; lo importante es que sea constante."),
+            ("¿Cuento lo que meto en el plan de pensiones?", "Sí: todo lo que apartas para el futuro, en cuentas, fondos o planes, cuenta como ahorro."),
+            ("¿Uso el sueldo bruto o el neto?", "El neto: lo que realmente entra en tu cuenta cada mes."),
+        ],
+        "relacionadas": ["regla-50-30-20", "ahorro-objetivo", "interes-compuesto", "independencia-financiera"],
+    },
 ]
