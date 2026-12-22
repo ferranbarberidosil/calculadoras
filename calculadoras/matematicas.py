@@ -1190,7 +1190,7 @@ return [["Número redondeado", t(red(Math.round)), "texto"], ["Redondeo hacia ab
         "titulo": "Calculadora de seno, coseno y tangente",
         "titulo_seo": "Seno, coseno y tangente de un ángulo (en grados o radianes) y sus inversas",
         "categoria": "matematicas",
-        "descripcion": "Calcula el seno, el coseno y la tangente de un ángulo en grados o radianes, o el ángulo a partir de su seno, coseno o tangente (arcoseno, arcocoseno, arcotangente).",
+        "descripcion": "Calcula el seno, el coseno y la tangente de un ángulo en grados o radianes, o el ángulo a partir de su valor (arcoseno, arcocoseno y arcotangente).",
         "palabras": ["seno", "coseno", "tangente", "calculadora trigonometrica", "arcoseno", "arcotangente", "sen cos tan", "grados a radianes", "trigonometria"],
         "intro": "Elige si quieres las razones trigonométricas de un ángulo o, al revés, el ángulo a partir de un valor.",
         "campos": [
