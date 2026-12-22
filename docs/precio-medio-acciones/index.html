@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el precio medio de compra de acciones tras varias compras | TodoCalcula</title>
+<meta name="description" content="Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.">
+<link rel="canonical" href="https://todocalcula.es/precio-medio-acciones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el precio medio de compra de acciones tras varias compras | TodoCalcula">
+<meta property="og:description" content="Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.">
+<meta property="og:url" content="https://todocalcula.es/precio-medio-acciones/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Precio medio de compra de acciones", "url": "https://todocalcula.es/precio-medio-acciones/", "description": "Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es promediar a la baja?", "acceptedAnswer": {"@type": "Answer", "text": "Comprar más acciones de una empresa cuando su precio ha bajado, para que tu precio medio de compra sea más bajo."}}, {"@type": "Question", "name": "¿Sirve para fondos y criptomonedas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: pon las participaciones o las unidades de cripto como cantidad y el precio de cada compra. Admite decimales, por ejemplo 0,05 a 40000."}}, {"@type": "Question", "name": "¿Hacienda usa el precio medio?", "acceptedAnswer": {"@type": "Answer", "text": "No para las acciones: en la renta se aplica el criterio FIFO, que considera vendidas primero las que compraste antes. El precio medio te sirve para saber cómo va tu inversión."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Precio medio de compra de acciones", "item": "https://todocalcula.es/precio-medio-acciones/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Precio medio de compra de acciones</span></nav>
+  <h1>Precio medio de compra de acciones</h1>
+  <p class="intro">Escribe cada compra como &#x27;cantidad a precio&#x27;, separadas por punto y coma. Por ejemplo: 100 a 10; 50 a 8,5. Si quieres, añade el precio actual para ver cómo vas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="compras"><span class="et">Compras (cantidad a precio)</span><input type="text" autocomplete="off" id="compras" name="compras" value="100 a 10; 50 a 8,5; 25 a 12" placeholder="Por ejemplo: 100 a 10; 50 a 8,5"></label><label class="campo" for="com"><span class="et">Comisiones totales pagadas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="com" name="com" value="0"><span>€</span></div></label><label class="campo" for="actual"><span class="et">Precio actual (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="actual" name="actual" value="11"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El precio medio es una <strong>media ponderada</strong>: cada precio pesa según cuántas acciones compraste a ese precio.</p>
+<code class="formula">Precio medio = (cantidad₁ × precio₁ + cantidad₂ × precio₂ + …) ÷ cantidad total</code>
+<p>Si sumas las comisiones al coste, obtienes el precio al que de verdad empiezas a ganar.</p>
+<h2>Ejemplo</h2>
+<p>Compras 100 acciones a 10 €, 50 a 8,50 € y 25 a 12 €: has invertido 1.000 + 425 + 300 = 1.725 € en 175 acciones. El precio medio es 1.725 ÷ 175 = <strong>9,86 €</strong>. Con la acción a 11 €, vas ganando 200 € (un 11,6 %).</p>
+<h2>Promediar a la baja</h2>
+<p>Comprar más cuando el precio baja reduce tu precio medio, así que necesitas menos subida para recuperar. Pero solo tiene sentido si sigues confiando en la inversión: promediar en algo que sigue cayendo aumenta la pérdida.</p>
+<p>Para Hacienda, cuando vendes solo una parte, se considera que vendes primero las acciones más antiguas (método FIFO), no al precio medio.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es promediar a la baja?</summary><p>Comprar más acciones de una empresa cuando su precio ha bajado, para que tu precio medio de compra sea más bajo.</p></details><details><summary>¿Sirve para fondos y criptomonedas?</summary><p>Sí: pon las participaciones o las unidades de cripto como cantidad y el precio de cada compra. Admite decimales, por ejemplo 0,05 a 40000.</p></details><details><summary>¿Hacienda usa el precio medio?</summary><p>No para las acciones: en la renta se aplica el criterio FIFO, que considera vendidas primero las que compraste antes. El precio medio te sirve para saber cómo va tu inversión.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../media-ponderada/"><strong>Calculadora de media ponderada</strong><span>Calcula la media ponderada de notas, precios o cualquier valor con sus pesos en porcentaje, créditos o unidades, paso a paso.</span></a><a class="tarjeta" href="../dividendos/"><strong>Calculadora de dividendos</strong><span>Calcula cuánto cobrarás en dividendos al año y al mes, en bruto y en neto tras la retención, según tu capital y la rentabilidad.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "compras", "tipo": "texto"}, {"id": "com", "tipo": "numero"}, {"id": "actual", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var partes = String(v.compras || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!partes.length) return "Escribe al menos una compra, por ejemplo: 100 a 10.";
+var n = 0, inv = 0;
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].replace(/\s+/g, " ").match(/^([\d.,]+)\s*(?:a|x|@|por|\*)\s*([\d.,]+)/i);
+  if (!m) return "No entiendo la compra '" + partes[i] + "'. Escríbela como 'cantidad a precio', por ejemplo: 100 a 10.";
+  var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+  var q = num(m[1]), p = num(m[2]);
+  if (!(q > 0 && p >= 0)) return "Revisa la compra '" + partes[i] + "'.";
+  n += q; inv += q * p;
+}
+var com = Number(v.com) || 0;
+var r = [
+  ["Precio medio de compra", inv / n, "eur"],
+  ["Precio medio con comisiones", (inv + com) / n, "eur"],
+  ["Cantidad total", n, "num"],
+  ["Dinero invertido (con comisiones)", inv + com, "eur"],
+];
+var a = Number(v.actual);
+if (a > 0) {
+  var val = n * a, g = val - inv - com;
+  r.push(["Valor actual", val, "eur"]);
+  r.push([g >= 0 ? "Ganancia" : "Pérdida", Math.abs(g), "eur"]);
+  r.push(["Rentabilidad", g / (inv + com) * 100, "pct"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

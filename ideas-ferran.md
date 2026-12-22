@@ -8,11 +8,11 @@ Estas calculadoras las ha pedido Ferran: la fábrica las hace **antes** que las 
 
 Ferran quiere llegar a 100 calculadoras en cada categoría, empezando por Ahorro e inversión. Estas van antes que todo lo demás, en este orden.
 
-- [ ] intereses-cuenta-remunerada — intereses de una cuenta remunerada o depósito al mes y al año, con la retención del 19 % (ahorro-e-inversion)
-- [ ] rentabilidad-letras-del-tesoro — cuánto gano con Letras del Tesoro según el precio de compra y el plazo (ahorro-e-inversion)
-- [ ] cuanto-me-dura-mi-ahorro — cuántos años me durarán los ahorros sacando una cantidad al mes (ahorro-e-inversion)
-- [ ] precio-medio-acciones — precio medio de compra de una acción tras varias compras (ahorro-e-inversion)
-- [ ] ganancia-perdida-acciones — beneficio o pérdida de una compraventa de acciones con comisiones (ahorro-e-inversion)
+- [x] intereses-cuenta-remunerada — intereses de una cuenta remunerada o depósito al mes y al año, con la retención del 19 % (ahorro-e-inversion)
+- [x] rentabilidad-letras-del-tesoro — cuánto gano con Letras del Tesoro según el precio de compra y el plazo (ahorro-e-inversion)
+- [x] cuanto-me-dura-mi-ahorro — cuántos años me durarán los ahorros sacando una cantidad al mes (ahorro-e-inversion)
+- [x] precio-medio-acciones — precio medio de compra de una acción tras varias compras (ahorro-e-inversion)
+- [x] ganancia-perdida-acciones — beneficio o pérdida de una compraventa de acciones con comisiones (ahorro-e-inversion)
 - [ ] recuperar-perdidas — cuánto tiene que subir una inversión para recuperar una caída (ahorro-e-inversion)
 - [ ] comisiones-fondos-inversion — cuánto te cuestan las comisiones de un fondo a largo plazo (ahorro-e-inversion)
 - [ ] rentabilidad-real-inflacion — rentabilidad real de una inversión descontando la inflación (ahorro-e-inversion)

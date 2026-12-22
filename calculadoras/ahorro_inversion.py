@@ -989,4 +989,278 @@ return r;
         ],
         "relacionadas": ["probabilidad-loteria", "presupuesto-regalos-navidad", "interes-plazo-fijo", "cuanto-tardo-en-ser-millonario"],
     },
+{
+        "slug": "intereses-cuenta-remunerada",
+        "titulo": "Intereses de una cuenta remunerada o un depósito",
+        "titulo_seo": "Cuánto me da una cuenta remunerada al mes y al año (con retención)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántos intereses te da una cuenta remunerada o un depósito al mes y al año según la TAE, antes y después de la retención del 19 % a Hacienda.",
+        "palabras": ["intereses cuenta remunerada", "cuanto me da una cuenta remunerada", "calcular intereses deposito", "intereses al mes 10000 euros", "retencion 19 intereses", "cuenta ahorro intereses", "rentabilidad cuenta remunerada"],
+        "intro": "Escribe el dinero que tienes en la cuenta, la TAE que te ofrece el banco y durante cuánto tiempo. Te decimos los intereses brutos, la retención y lo que te queda.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Dinero en la cuenta", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "tae", "etiqueta": "TAE", "valor": 2, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "meses", "etiqueta": "Tiempo", "valor": 12, "min": 1, "paso": 1, "unidad": "meses"},
+            {"id": "max", "etiqueta": "Saldo máximo remunerado (0 si no hay límite)", "valor": 0, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var c = Number(v.cap), t = Number(v.tae) / 100, m = Number(v.meses), mx = Number(v.max) || 0;
+if (!(c > 0)) return "Escribe el dinero que tienes en la cuenta.";
+if (!(t >= 0)) return "La TAE no puede ser negativa.";
+if (!(m >= 1)) return "Pon al menos 1 mes.";
+var rem = mx > 0 ? Math.min(c, mx) : c;
+var bruto = rem * (Math.pow(1 + t, m / 12) - 1);
+var ret = bruto * 0.19;
+var r = [
+  ["Intereses netos (después de Hacienda)", bruto - ret, "eur"],
+  ["Intereses brutos", bruto, "eur"],
+  ["Retención del 19 %", ret, "eur"],
+  ["Intereses netos al mes (de media)", (bruto - ret) / m, "eur"],
+  ["Saldo final", c + bruto - ret, "eur"],
+  ["Rentabilidad neta anual equivalente", (Math.pow(1 + (bruto - ret) / c, 12 / m) - 1) * 100, "pct"],
+];
+if (mx > 0 && c > mx) r.push(["Aviso", "Solo se remuneran " + mx.toLocaleString("es-ES") + " €: el resto no da intereses", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>La TAE ya incluye el efecto de cobrar los intereses cada mes y reinvertirlos, así que los intereses de un periodo son:</p>
+<code class="formula">Intereses brutos = saldo × ((1 + TAE)<sup>meses ÷ 12</sup> − 1)</code>
+<p>El banco retiene el <strong>19 %</strong> de los intereses y lo ingresa a Hacienda a cuenta de tu declaración de la renta. Es el tipo de retención de 2026 para los intereses de cuentas y depósitos, según el <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf" rel="nofollow">cuadro de retenciones de la Agencia Tributaria</a>. En la renta, si tus rendimientos del ahorro son altos, puede que tengas que pagar algo más.</p>
+<h2>Ejemplo</h2>
+<p>10.000 € al 2 % TAE durante un año dan <strong>200 €</strong> brutos. Hacienda retiene 38 € y te quedan <strong>162 €</strong>: unos 13,50 € al mes.</p>
+<h2>Fíjate en la letra pequeña</h2>
+<ul>
+<li>Muchas cuentas solo remuneran hasta un saldo máximo o solo los primeros meses.</li>
+<li>Algunas exigen domiciliar la nómina o recibos.</li>
+<li>Si la inflación es mayor que la TAE, tu dinero pierde poder de compra aunque gane intereses.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto me dan 10.000 euros en una cuenta remunerada?", "Depende de la TAE: al 2 % son unos 200 € al año brutos y 162 € netos; al 3 %, 300 € brutos y 243 € netos."),
+            ("¿Hay que declarar los intereses en la renta?", "Sí, son rendimientos del capital mobiliario. El banco ya ha retenido el 19 % y te envía los datos a Hacienda, así que aparecen en el borrador."),
+            ("¿Qué diferencia hay entre TIN y TAE?", "El TIN es el interés nominal que paga el banco; la TAE incluye el efecto de cobrar los intereses varias veces al año y reinvertirlos. Para comparar cuentas, usa siempre la TAE."),
+        ],
+        "relacionadas": ["interes-plazo-fijo", "interes-compuesto", "inflacion", "interes-anual-a-mensual"],
+    },
+{
+        "slug": "rentabilidad-letras-del-tesoro",
+        "titulo": "Rentabilidad de las Letras del Tesoro",
+        "titulo_seo": "Cuánto gano con Letras del Tesoro: rentabilidad según precio y plazo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ganas con Letras del Tesoro de 3, 6, 9 o 12 meses según el precio de compra o el tipo de interés de la subasta, y su rentabilidad anual.",
+        "palabras": ["letras del tesoro", "rentabilidad letras del tesoro", "cuanto gano con letras del tesoro", "letras del tesoro 12 meses", "precio letras tesoro", "calcular letras del tesoro", "letras tesoro 6 meses"],
+        "intro": "Escribe cuánto quieres invertir, el plazo y el tipo de interés medio de la última subasta (o el precio, si lo sabes). Las Letras se compran por debajo de 1.000 € y al vencer te devuelven 1.000 € por cada una.",
+        "campos": [
+            {"id": "nom", "etiqueta": "Dinero que quieres invertir (valor nominal)", "valor": 10000, "min": 1000, "paso": 1000, "unidad": "€"},
+            {"id": "plazo", "etiqueta": "Plazo", "tipo": "opciones", "valor": 364, "opciones": [(91, "3 meses"), (182, "6 meses"), (273, "9 meses"), (364, "12 meses")]},
+            {"id": "modo", "etiqueta": "Dato que conoces", "tipo": "opciones", "valor": "tipo", "opciones": [("tipo", "El tipo de interés de la subasta"), ("precio", "El precio de compra")]},
+            {"id": "dato", "etiqueta": "Tipo de interés", "valor": 2.2, "min": 0, "paso": "any", "unidad": "%",
+             "segun": {"modo": {"tipo": "Tipo de interés medio (%)", "precio": "Precio por cada 100 € (por ejemplo, 97,85)"}}},
+        ],
+        "calculo": r"""
+var nom = Math.floor(Number(v.nom) / 1000) * 1000, d = Number(v.plazo), x = Number(v.dato);
+if (!(nom >= 1000)) return "La inversión mínima es una Letra de 1.000 €.";
+var precio;
+if (v.modo === "tipo") { if (!(x >= 0 && x < 50)) return "Escribe un tipo de interés válido."; precio = 100 / (1 + x / 100 * d / 360); }
+else { if (!(x > 50 && x <= 100)) return "El precio por cada 100 € tiene que estar entre 50 y 100."; precio = x; }
+var coste = nom * precio / 100;
+var gan = nom - coste;
+var r = [
+  ["Ganancia al vencimiento", gan, "eur"],
+  ["Pagas hoy", coste, "eur"],
+  ["Recibes al vencer", nom, "eur"],
+  ["Número de Letras (de 1.000 €)", nom / 1000, "int"],
+  ["Precio por cada 100 €", precio, "num"],
+  ["Tipo de interés (base 360)", (100 / precio - 1) * 360 / d * 100, "pct"],
+  ["Rentabilidad anual equivalente (TAE)", (Math.pow(100 / precio, 365 / d) - 1) * 100, "pct"],
+];
+if (Number(v.nom) % 1000 !== 0) r.push(["Aviso", "Las Letras van de 1.000 en 1.000 €: hemos calculado con " + nom.toLocaleString("es-ES") + " €", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funcionan las Letras</h2>
+<p>Las Letras del Tesoro son deuda pública a corto plazo (3, 6, 9 o 12 meses). No pagan intereses periódicos: las compras <strong>al descuento</strong>, por menos de 1.000 €, y al vencer el Tesoro te devuelve 1.000 € por cada Letra. La ganancia es la diferencia.</p>
+<p>El Tesoro calcula el tipo de interés con interés simple y año de 360 días:</p>
+<code class="formula">Precio = 100 ÷ (1 + tipo × días ÷ 360)</code>
+<code class="formula">Tipo = (100 ÷ precio − 1) × 360 ÷ días</code>
+<p>Los plazos reales son de unos 91, 182, 273 y 364 días; cada emisión tiene sus días exactos. Consulta los resultados de las subastas en la web del <a href="https://www.tesoro.es/" rel="nofollow">Tesoro Público</a>.</p>
+<h2>Ejemplo</h2>
+<p>Con un tipo del 2,2 % a 12 meses (364 días), el precio es 100 ÷ (1 + 0,022 × 364 ÷ 360) = 97,82. Por 10.000 € nominales pagas unos 9.782 € y ganas unos <strong>218 €</strong> al vencer.</p>
+<h2>Impuestos</h2>
+<p>La ganancia de las Letras no tiene retención al cobrarla, pero tributa en la declaración de la renta como rendimiento del capital mobiliario, en la base del ahorro.</p>
+""",
+        "faq": [
+            ("¿Cuánto es lo mínimo para comprar Letras del Tesoro?", "Una Letra de 1.000 € de valor nominal. Pagas algo menos, porque se compran al descuento."),
+            ("¿Dónde se compran las Letras del Tesoro?", "Directamente en la web del Tesoro Público (con cuenta en el Banco de España, sin comisiones) o a través de tu banco o bróker, que puede cobrar comisiones."),
+            ("¿Puedo venderlas antes de que venzan?", "Sí, en el mercado secundario a través de un banco, pero el precio dependerá de los tipos de ese momento y puedes ganar más o menos de lo previsto. Si las compraste en el Tesoro, primero hay que traspasarlas a una entidad."),
+        ],
+        "relacionadas": ["interes-plazo-fijo", "intereses-cuenta-remunerada", "interes-simple", "rentabilidad-inversion"],
+    },
+{
+        "slug": "cuanto-me-dura-mi-ahorro",
+        "titulo": "Cuánto me durarán los ahorros sacando dinero cada mes",
+        "titulo_seo": "Cuántos años me durarán mis ahorros si saco una cantidad al mes",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántos años te durarán tus ahorros si sacas una cantidad cada mes, teniendo en cuenta la rentabilidad y la subida de precios.",
+        "palabras": ["cuanto me duran mis ahorros", "cuanto tiempo me dura el dinero", "vivir de los ahorros", "retirar dinero cada mes", "ahorros jubilacion cuanto duran", "capital agotado años", "regla del 4 por ciento"],
+        "intro": "Escribe cuánto tienes ahorrado, cuánto quieres sacar cada mes, la rentabilidad que esperas y la inflación. La cantidad que sacas sube cada año con la inflación para mantener tu poder de compra.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Ahorros que tienes", "valor": 150000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "ret", "etiqueta": "Dinero que sacas al mes", "valor": 1000, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "rent", "etiqueta": "Rentabilidad anual de los ahorros", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "inf", "etiqueta": "Inflación anual (subida de lo que sacas)", "valor": 2, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var c = Number(v.cap), w = Number(v.ret), r = Number(v.rent) / 100, inf = Number(v.inf) / 100;
+if (!(c > 0)) return "Escribe tus ahorros.";
+if (!(w > 0)) return "Escribe cuánto sacas al mes.";
+if (!(r > -1 && inf >= 0)) return "Revisa la rentabilidad y la inflación.";
+var rm = Math.pow(1 + r, 1 / 12) - 1, saldo = c, mes = 0, total = 0, ww = w;
+while (saldo > 0 && mes < 1200) {
+  if (mes > 0 && mes % 12 === 0) ww *= 1 + inf;
+  saldo = saldo * (1 + rm);
+  var s = Math.min(ww, saldo); saldo -= s; total += s; mes++;
+}
+var res = [];
+if (mes >= 1200) {
+  res.push(["Duración", "Más de 100 años: los ahorros crecen más de lo que sacas", "texto"]);
+} else {
+  res.push(["Tus ahorros duran", Math.floor(mes / 12) + " años y " + (mes % 12) + " meses", "texto"]);
+  res.push(["En años", mes / 12, "anios"]);
+}
+res.push(["Total que habrás sacado", total, "eur0"]);
+res.push(["Lo que sacas al año el primer año", w * 12, "eur0"]);
+res.push(["Porcentaje de retirada el primer año", w * 12 / c * 100, "pct"]);
+var perp = c * (r - inf) / (1 + r) / 12;
+if (r > inf) res.push(["Lo que podrías sacar al mes sin que se acaben nunca (aprox.)", perp, "eur0"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Simulamos mes a mes: los ahorros ganan su rentabilidad mensual, sacas la cantidad del mes y, cada 12 meses, esa cantidad sube con la inflación. Contamos los meses hasta que el saldo llega a cero.</p>
+<code class="formula">Saldo del mes = saldo anterior × (1 + rentabilidad mensual) − retirada</code>
+<p>Si la rentabilidad es mayor que la inflación, también te decimos cuánto podrías sacar al mes para que el capital, en euros de hoy, no se agote nunca.</p>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € al 3 %, sacando 1.000 € al mes que suben un 2 % al año, los ahorros duran unos 13 años y medio. Sin rentabilidad ni inflación durarían 12 años y medio justos.</p>
+<h2>La regla del 4 %</h2>
+<p>Un estudio clásico de Estados Unidos (el estudio Trinity) concluyó que sacar el 4 % de una cartera de acciones y bonos el primer año, y subirlo luego con la inflación, aguantaba 30 años en la gran mayoría de los casos históricos. Es una referencia, no una garantía: las rentabilidades reales cambian cada año.</p>
+""",
+        "faq": [
+            ("¿Cuánto dinero necesito para sacar 1.000 € al mes de por vida?", "Con la regla del 4 %, unos 300.000 € (12.000 € al año ÷ 0,04). Con una rentabilidad real más baja, necesitarás más."),
+            ("¿Qué rentabilidad pongo?", "La que esperes de forma realista según dónde tengas el dinero: una cuenta remunerada, del 1 al 3 %; una cartera mixta de fondos indexados, históricamente del 4 al 6 % anual, con años malos."),
+            ("¿Por qué importa la inflación?", "Porque con los años necesitarás más euros para comprar lo mismo. Si la ignoras, el cálculo parece mejor de lo que será."),
+        ],
+        "relacionadas": ["independencia-financiera", "ahorro-mensual-jubilacion", "inflacion", "interes-compuesto"],
+    },
+{
+        "slug": "precio-medio-acciones",
+        "titulo": "Precio medio de compra de acciones",
+        "titulo_seo": "Calcular el precio medio de compra de acciones tras varias compras",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.",
+        "palabras": ["precio medio acciones", "calcular precio medio compra", "promediar a la baja", "precio medio ponderado acciones", "coste medio acciones", "precio medio cripto", "promediar acciones"],
+        "intro": "Escribe cada compra como 'cantidad a precio', separadas por punto y coma. Por ejemplo: 100 a 10; 50 a 8,5. Si quieres, añade el precio actual para ver cómo vas.",
+        "campos": [
+            {"id": "compras", "etiqueta": "Compras (cantidad a precio)", "tipo": "texto", "valor": "100 a 10; 50 a 8,5; 25 a 12", "ejemplo": "Por ejemplo: 100 a 10; 50 a 8,5"},
+            {"id": "com", "etiqueta": "Comisiones totales pagadas", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "actual", "etiqueta": "Precio actual (opcional)", "valor": 11, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var partes = String(v.compras || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!partes.length) return "Escribe al menos una compra, por ejemplo: 100 a 10.";
+var n = 0, inv = 0;
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].replace(/\s+/g, " ").match(/^([\d.,]+)\s*(?:a|x|@|por|\*)\s*([\d.,]+)/i);
+  if (!m) return "No entiendo la compra '" + partes[i] + "'. Escríbela como 'cantidad a precio', por ejemplo: 100 a 10.";
+  var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+  var q = num(m[1]), p = num(m[2]);
+  if (!(q > 0 && p >= 0)) return "Revisa la compra '" + partes[i] + "'.";
+  n += q; inv += q * p;
+}
+var com = Number(v.com) || 0;
+var r = [
+  ["Precio medio de compra", inv / n, "eur"],
+  ["Precio medio con comisiones", (inv + com) / n, "eur"],
+  ["Cantidad total", n, "num"],
+  ["Dinero invertido (con comisiones)", inv + com, "eur"],
+];
+var a = Number(v.actual);
+if (a > 0) {
+  var val = n * a, g = val - inv - com;
+  r.push(["Valor actual", val, "eur"]);
+  r.push([g >= 0 ? "Ganancia" : "Pérdida", Math.abs(g), "eur"]);
+  r.push(["Rentabilidad", g / (inv + com) * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio medio es una <strong>media ponderada</strong>: cada precio pesa según cuántas acciones compraste a ese precio.</p>
+<code class="formula">Precio medio = (cantidad₁ × precio₁ + cantidad₂ × precio₂ + …) ÷ cantidad total</code>
+<p>Si sumas las comisiones al coste, obtienes el precio al que de verdad empiezas a ganar.</p>
+<h2>Ejemplo</h2>
+<p>Compras 100 acciones a 10 €, 50 a 8,50 € y 25 a 12 €: has invertido 1.000 + 425 + 300 = 1.725 € en 175 acciones. El precio medio es 1.725 ÷ 175 = <strong>9,86 €</strong>. Con la acción a 11 €, vas ganando 200 € (un 11,6 %).</p>
+<h2>Promediar a la baja</h2>
+<p>Comprar más cuando el precio baja reduce tu precio medio, así que necesitas menos subida para recuperar. Pero solo tiene sentido si sigues confiando en la inversión: promediar en algo que sigue cayendo aumenta la pérdida.</p>
+<p>Para Hacienda, cuando vendes solo una parte, se considera que vendes primero las acciones más antiguas (método FIFO), no al precio medio.</p>
+""",
+        "faq": [
+            ("¿Qué es promediar a la baja?", "Comprar más acciones de una empresa cuando su precio ha bajado, para que tu precio medio de compra sea más bajo."),
+            ("¿Sirve para fondos y criptomonedas?", "Sí: pon las participaciones o las unidades de cripto como cantidad y el precio de cada compra. Admite decimales, por ejemplo 0,05 a 40000."),
+            ("¿Hacienda usa el precio medio?", "No para las acciones: en la renta se aplica el criterio FIFO, que considera vendidas primero las que compraste antes. El precio medio te sirve para saber cómo va tu inversión."),
+        ],
+        "relacionadas": ["ganancia-perdida-acciones", "rentabilidad-inversion", "media-ponderada", "dividendos"],
+    },
+{
+        "slug": "ganancia-perdida-acciones",
+        "titulo": "Ganancia o pérdida al vender acciones",
+        "titulo_seo": "Calcular la ganancia o pérdida de una compraventa de acciones con comisiones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.",
+        "palabras": ["ganancia acciones", "calcular beneficio acciones", "perdida acciones", "rentabilidad compraventa acciones", "beneficio venta acciones comisiones", "cuanto gano si vendo mis acciones", "plusvalia acciones"],
+        "intro": "Escribe cuántas acciones tienes, el precio de compra y el de venta, las comisiones y los dividendos cobrados. Si pones cuánto tiempo las has tenido, te damos también la rentabilidad anual.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de acciones", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "pc", "etiqueta": "Precio de compra por acción", "valor": 20, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "pv", "etiqueta": "Precio de venta por acción", "valor": 25, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "com", "etiqueta": "Comisiones de compra y de venta (total)", "valor": 10, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "div", "etiqueta": "Dividendos netos cobrados", "valor": 60, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "anios", "etiqueta": "Tiempo que las has tenido", "valor": 2, "min": 0, "paso": "any", "unidad": "años"},
+        ],
+        "calculo": r"""
+var n = Number(v.n), pc = Number(v.pc), pv = Number(v.pv), com = Number(v.com) || 0, div = Number(v.div) || 0, a = Number(v.anios) || 0;
+if (!(n > 0 && pc > 0)) return "Escribe el número de acciones y el precio de compra.";
+if (!(pv >= 0)) return "Escribe el precio de venta.";
+var coste = n * pc, venta = n * pv;
+var plusv = venta - coste - com;
+var total = plusv + div;
+var r = [
+  [total >= 0 ? "Ganancia total" : "Pérdida total", Math.abs(total), "eur"],
+  ["Rentabilidad total", total / coste * 100, "pct"],
+  [plusv >= 0 ? "Ganancia por la venta (sin dividendos)" : "Pérdida por la venta (sin dividendos)", Math.abs(plusv), "eur"],
+  ["Dinero invertido", coste, "eur"],
+  ["Dinero que recibes al vender (sin comisiones)", venta, "eur"],
+  ["Precio de venta para no perder dinero", (coste + com - div) / n, "eur"],
+];
+if (a > 0 && coste + total > 0) r.push(["Rentabilidad anual", (Math.pow((coste + total) / coste, 1 / a) - 1) * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Ganancia por la venta = acciones × (precio de venta − precio de compra) − comisiones</code>
+<code class="formula">Ganancia total = ganancia por la venta + dividendos cobrados</code>
+<code class="formula">Rentabilidad anual = (valor final ÷ invertido)<sup>1 ÷ años</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Compras 100 acciones a 20 € (2.000 €) y las vendes a 25 € (2.500 €), con 10 € de comisiones: ganas 490 € por la venta. Con 60 € de dividendos, la ganancia total es de <strong>550 €</strong>, un 27,5 %. Si las has tenido 2 años, son un 12,9 % anual.</p>
+<h2>Impuestos</h2>
+<p>La ganancia por la venta es una ganancia patrimonial: no tiene retención y se declara en la renta, en la base del ahorro. Las comisiones se restan del beneficio. Las pérdidas pueden compensar ganancias del mismo año o de los cuatro siguientes, con algunas limitaciones (por ejemplo, si recompras las mismas acciones en los dos meses anteriores o siguientes).</p>
+""",
+        "faq": [
+            ("¿Las comisiones cuentan para Hacienda?", "Sí: las comisiones de compra aumentan el valor de adquisición y las de venta reducen el de transmisión, así que pagas impuestos por menos ganancia."),
+            ("¿Los dividendos se suman a la ganancia?", "Para saber cuánto has ganado de verdad, sí. Para Hacienda van por separado: los dividendos ya tienen una retención del 19 % al cobrarlos."),
+            ("¿Qué es el precio de venta para no perder dinero?", "Es el precio al que recuperas lo invertido contando comisiones y dividendos: si vendes por encima, ganas dinero."),
+        ],
+        "relacionadas": ["precio-medio-acciones", "rentabilidad-inversion", "dividendos", "crecimiento-anual-cagr"],
+    },
 ]

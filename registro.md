@@ -62,3 +62,4 @@
 | 2026-12-22 | 5 (publicadas directamente: premio de la Lotería de Navidad neto, probabilidad de ganar la lotería, intereses de demora, huella de carbono de un viaje y consumo en modo espera) | 335 |
 | 2026-12-22 | 5 (publicadas directamente: cloro para la piscina, metros cúbicos de una mudanza, velocidad de fibra necesaria, porcentaje de faltas de asistencia y velocidad de escritura) | 340 |
 | 2026-12-22 | 5 (publicadas directamente: coste por kilómetro de un coche, raciones de una tarta, tiempo para descongelar, cuánto medirá mi hijo y hora del amanecer y el atardecer) y cola rellenada | 345 |
+| 2026-12-22 | 5 (publicadas directamente: intereses de una cuenta remunerada, Letras del Tesoro, cuánto me duran los ahorros, precio medio de acciones y ganancia o pérdida al vender acciones) | 350 |

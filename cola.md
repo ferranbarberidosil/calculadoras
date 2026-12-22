@@ -15,8 +15,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] kva-a-kw — convertir kVA a kW y amperios con el factor de potencia (conversores)
 - [ ] btu-a-frigorias — convertir BTU/h, frigorías y vatios de un aire acondicionado (conversores)
 - [ ] cuanto-me-queda-de-hipoteca — capital pendiente y cuotas que quedan de una hipoteca (prestamos-e-hipotecas)
-- [ ] intereses-cuenta-remunerada — intereses de una cuenta remunerada al mes y al año, con la retención vigente (ahorro-e-inversion)
-- [ ] rentabilidad-letras-del-tesoro — cuánto gano con Letras del Tesoro según el precio de compra y el plazo (ahorro-e-inversion)
 - [ ] alcohol-en-sangre — tasa de alcohol orientativa (fórmula de Widmark) y tiempo hasta eliminarlo, con los límites de la DGT (dia-a-dia)
 - [ ] pasos-a-calorias — calorías que gasto según los pasos y mi peso (dia-a-dia)
 - [ ] coste-calefaccion-pellets — gasto en pellets o leña en invierno frente a gas o gasóleo (dia-a-dia)
@@ -344,3 +342,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tiempo-descongelar — publicada el 2026-12-22
 - [x] cuanto-medira-mi-hijo — publicada el 2026-12-22
 - [x] hora-amanecer-atardecer — publicada el 2026-12-22
+- [x] intereses-cuenta-remunerada — publicada el 2026-12-22
+- [x] rentabilidad-letras-del-tesoro — publicada el 2026-12-22
+- [x] cuanto-me-dura-mi-ahorro — publicada el 2026-12-22
+- [x] precio-medio-acciones — publicada el 2026-12-22
+- [x] ganancia-perdida-acciones — publicada el 2026-12-22
