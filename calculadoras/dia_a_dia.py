@@ -3925,4 +3925,55 @@ return r;
         ],
         "relacionadas": ["presupuesto-boda", "presupuesto-regalos-navidad", "mesas-para-evento", "dividir-cuenta"],
     },
+    {
+        "slug": "metros-cuadrados-habitacion",
+        "titulo": "Calculadora de metros cuadrados de una habitación o una casa",
+        "titulo_seo": "Cuántos metros cuadrados tiene una habitación o una casa con varias estancias",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los metros cuadrados de una habitación o de toda la casa sumando estancias por largo y ancho, con el perímetro de cada una.",
+        "palabras": ["metros cuadrados habitacion", "calcular m2", "metros cuadrados casa", "superficie piso", "m2 de una habitacion", "como medir metros cuadrados", "superficie util"],
+        "intro": "Escribe el largo y el ancho de cada estancia en metros, separadas por punto y coma. Si una habitación tiene forma de L, divídela en dos rectángulos.",
+        "campos": [
+            {"id": "est", "etiqueta": "Estancias (largo x ancho, en metros)", "tipo": "texto", "valor": "4 x 3,5; 3 x 2,8; 2,5 x 1,8", "ejemplo": "Por ejemplo: 4 x 3,5; 3 x 2,8; 2,5 x 1,8"},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var partes = String(v.est).split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+if (!partes.length) return "Escribe al menos una estancia, por ejemplo: 4 x 3,5.";
+var total = 0, per = 0, r = [];
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].toLowerCase().split(/\s*[x×*]\s*/);
+  if (m.length !== 2) return "No entiendo «" + partes[i] + "». Escribe cada estancia como largo x ancho, por ejemplo: 4 x 3,5.";
+  var a = parseFloat(m[0].replace(",", ".")), b = parseFloat(m[1].replace(",", "."));
+  if (!(a > 0 && b > 0)) return "No entiendo «" + partes[i] + "». Usa números mayores que 0.";
+  total += a * b; per += 2 * (a + b);
+  r.push(["Estancia " + (i + 1) + " (" + f(a, 2) + " × " + f(b, 2) + " m)", f(a * b, 2) + " m² · perímetro " + f(2 * (a + b), 2) + " m", "texto"]);
+}
+r.unshift(["Superficie total", f(total, 2) + " m²", "texto"]);
+r.push(["En pies cuadrados", f(total * 10.7639, 1) + " ft²", "texto"]);
+r.push(["Suma de perímetros (para rodapié)", f(per, 2) + " m", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo calcular los metros cuadrados</h2>
+<p>La superficie de una estancia rectangular es el largo por el ancho. Para una casa entera, se calcula cada estancia y se suman:</p>
+<code class="formula">m² = largo × ancho · Total = m² estancia 1 + m² estancia 2 + …</code>
+<p>Ejemplo: un dormitorio de 4 × 3,5 m (14 m²), otro de 3 × 2,8 m (8,4 m²) y un baño de 2,5 × 1,8 m (4,5 m²) suman <strong>26,9 m²</strong>.</p>
+<h2>Consejos para medir</h2>
+<ul>
+<li>Mide de pared a pared a ras de suelo, en el centro de la habitación.</li>
+<li>Si la estancia tiene forma de L, divídela en dos rectángulos y escríbelos por separado.</li>
+<li>Para restar un hueco (un pilar, una chimenea), calcula su superficie aparte y réstala del total.</li>
+</ul>
+<p>El perímetro (2 × (largo + ancho)) sirve para saber cuánto rodapié comprar; réstale el ancho de las puertas.</p>
+<h2>Superficie útil y construida</h2>
+<p>Lo que mides dentro de cada estancia es la <strong>superficie útil</strong>. La <strong>superficie construida</strong> que aparece en los anuncios incluye además los muros, los tabiques y, a veces, una parte de las zonas comunes, por eso suele ser entre un 10 % y un 20 % mayor.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo los m² de una habitación irregular?", "Divídela en rectángulos (o triángulos) más pequeños, calcula cada uno y súmalos. Los triángulos se calculan con base × altura ÷ 2 en la calculadora de áreas."),
+            ("¿Por qué mi piso tiene menos m² de los que dice el anuncio?", "Porque el anuncio suele dar la superficie construida, que incluye muros y tabiques. La útil, la que mides dentro, siempre es menor."),
+            ("¿Se cuentan los armarios empotrados?", "En la superficie útil sí, si están dentro de la estancia y tienen suelo. Mídelos como un rectángulo más."),
+        ],
+        "relacionadas": ["area-figuras", "baldosas-suelo", "precio-por-metro-cuadrado", "litros-pintura"],
+    },
 ]

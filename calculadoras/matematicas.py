@@ -1921,4 +1921,119 @@ return [
         ],
         "relacionadas": ["porcentaje", "fracciones", "potencias", "raiz-cuadrada"],
     },
+    {
+        "slug": "volumen-cono-esfera",
+        "titulo": "Volumen y área de un cono, una esfera, una pirámide o un tronco de cono",
+        "titulo_seo": "Calcular el volumen y el área de un cono, una esfera, una pirámide y un tronco de cono",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el volumen, el área lateral y el área total de una esfera, un cono, una pirámide de base rectangular o un tronco de cono.",
+        "palabras": ["volumen cono", "volumen esfera", "area esfera", "volumen piramide", "tronco de cono", "area lateral cono", "generatriz", "apotema piramide"],
+        "intro": "Elige la figura y escribe sus medidas, todas en la misma unidad (cm o m). Te damos el volumen, las áreas y el resultado en litros.",
+        "campos": [
+            {"id": "fig", "etiqueta": "Figura", "tipo": "opciones", "valor": "cono", "opciones": [("esfera", "Esfera"), ("cono", "Cono"), ("piramide", "Pirámide de base rectangular"), ("tronco", "Tronco de cono (cubo, maceta, vaso)")]},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("cm", "Centímetros"), ("m", "Metros")]},
+            {"id": "r", "etiqueta": "Radio de la base", "valor": 5, "min": 0, "paso": "any", "segun": {"fig": {"esfera": "Radio", "cono": "Radio de la base", "piramide": None, "tronco": "Radio de la base mayor"}}},
+            {"id": "r2", "etiqueta": "Radio de la base menor", "valor": 3, "min": 0, "paso": "any", "segun": {"fig": {"esfera": None, "cono": None, "piramide": None, "tronco": "Radio de la base menor"}}},
+            {"id": "a", "etiqueta": "Largo de la base", "valor": 6, "min": 0, "paso": "any", "segun": {"fig": {"esfera": None, "cono": None, "piramide": "Largo de la base", "tronco": None}}},
+            {"id": "b", "etiqueta": "Ancho de la base", "valor": 6, "min": 0, "paso": "any", "segun": {"fig": {"esfera": None, "cono": None, "piramide": "Ancho de la base", "tronco": None}}},
+            {"id": "h", "etiqueta": "Altura", "valor": 12, "min": 0, "paso": "any", "segun": {"fig": {"esfera": None, "cono": "Altura", "piramide": "Altura", "tronco": "Altura"}}},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var u = v.u, PI = Math.PI, V, AL, AT, extra = [];
+if (v.fig === "esfera") {
+  if (!(v.r > 0)) return "Escribe el radio.";
+  V = 4 / 3 * PI * Math.pow(v.r, 3); AT = 4 * PI * v.r * v.r; AL = null;
+  extra.push(["Diámetro", f(2 * v.r, 3) + " " + u, "texto"]);
+} else if (v.fig === "cono") {
+  if (!(v.r > 0 && v.h > 0)) return "Escribe el radio y la altura.";
+  var g = Math.sqrt(v.r * v.r + v.h * v.h);
+  V = PI * v.r * v.r * v.h / 3; AL = PI * v.r * g; AT = AL + PI * v.r * v.r;
+  extra.push(["Generatriz", f(g, 3) + " " + u, "texto"]);
+} else if (v.fig === "piramide") {
+  if (!(v.a > 0 && v.b > 0 && v.h > 0)) return "Escribe el largo y el ancho de la base y la altura.";
+  var ha = Math.sqrt(v.h * v.h + v.b * v.b / 4), hb = Math.sqrt(v.h * v.h + v.a * v.a / 4);
+  V = v.a * v.b * v.h / 3; AL = v.a * ha + v.b * hb; AT = AL + v.a * v.b;
+  extra.push(["Apotema de las caras", v.a === v.b ? f(ha, 3) + " " + u : f(ha, 3) + " y " + f(hb, 3) + " " + u, "texto"]);
+  extra.push(["Arista lateral", f(Math.sqrt(v.h * v.h + v.a * v.a / 4 + v.b * v.b / 4), 3) + " " + u, "texto"]);
+} else {
+  if (!(v.r > 0 && v.r2 >= 0 && v.h > 0)) return "Escribe los dos radios y la altura.";
+  var R = Math.max(v.r, v.r2), r = Math.min(v.r, v.r2), gt = Math.sqrt(v.h * v.h + (R - r) * (R - r));
+  V = PI * v.h / 3 * (R * R + r * r + R * r); AL = PI * (R + r) * gt; AT = AL + PI * (R * R + r * r);
+  extra.push(["Generatriz", f(gt, 3) + " " + u, "texto"]);
+}
+var litros = u === "cm" ? V / 1000 : V * 1000;
+var res = [["Volumen", f(V, 3) + " " + u + "³", "texto"], ["Capacidad", f(litros, 3) + " litros", "texto"]];
+if (AL !== null) res.push(["Área lateral", f(AL, 3) + " " + u + "²", "texto"]);
+res.push([v.fig === "esfera" ? "Área de la superficie" : "Área total", f(AT, 3) + " " + u + "²", "texto"]);
+return res.concat(extra);
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p><strong>Esfera</strong> de radio r:</p>
+<code class="formula">V = 4/3 · π · r³ · A = 4 · π · r²</code>
+<p><strong>Cono</strong> de radio r y altura h, con generatriz g = √(r² + h²):</p>
+<code class="formula">V = π · r² · h ÷ 3 · A lateral = π · r · g · A total = π · r · g + π · r²</code>
+<p><strong>Pirámide</strong> de base a × b y altura h. Cada cara es un triángulo cuya altura (apotema) es √(h² + (lado opuesto/2)²):</p>
+<code class="formula">V = a · b · h ÷ 3 · A total = área de las 4 caras + a · b</code>
+<p><strong>Tronco de cono</strong> de radios R y r y altura h, con generatriz g = √(h² + (R − r)²):</p>
+<code class="formula">V = π · h ÷ 3 · (R² + r² + R · r) · A lateral = π · (R + r) · g</code>
+<h2>Ejemplo</h2>
+<p>Un cono de 5 cm de radio y 12 cm de altura tiene una generatriz de √(25 + 144) = 13 cm, un volumen de π × 25 × 12 ÷ 3 = <strong>314,16 cm³</strong> (0,314 litros) y un área total de π × 5 × 13 + π × 25 = 282,74 cm².</p>
+<p>Para pasar a litros: 1.000 cm³ = 1 litro y 1 m³ = 1.000 litros. El tronco de cono sirve para calcular la capacidad de cubos, macetas y vasos.</p>
+""",
+        "faq": [
+            ("¿Qué relación hay entre el volumen de un cono y el de un cilindro?", "Un cono tiene exactamente un tercio del volumen del cilindro con la misma base y la misma altura. Lo mismo pasa entre una pirámide y un prisma."),
+            ("¿Cuántos litros caben en una maceta?", "Elige el tronco de cono, escribe el radio de arriba, el de abajo y la altura por dentro en centímetros. El resultado en litros es su capacidad."),
+            ("¿Qué es la generatriz de un cono?", "Es la distancia desde el borde de la base hasta el vértice, medida por la superficie. Se calcula con el teorema de Pitágoras: √(radio² + altura²)."),
+        ],
+        "relacionadas": ["volumen", "area-figuras", "metros-cubicos-litros", "pitagoras"],
+    },
+    {
+        "slug": "angulo-agujas-reloj",
+        "titulo": "Calculadora del ángulo entre las agujas del reloj",
+        "titulo_seo": "Qué ángulo forman las agujas del reloj a una hora concreta",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el ángulo que forman la aguja de las horas y la de los minutos a cualquier hora, y cuándo vuelven a superponerse.",
+        "palabras": ["angulo agujas reloj", "angulo entre manecillas", "problema del reloj", "angulo horas minutos", "cuando se superponen las agujas"],
+        "intro": "Escribe la hora y los minutos. Sirve para resolver los típicos problemas de ángulos del reloj.",
+        "campos": [
+            {"id": "h", "etiqueta": "Hora", "valor": 3, "min": 0, "max": 23, "paso": 1},
+            {"id": "m", "etiqueta": "Minutos", "valor": 15, "min": 0, "max": 59, "paso": 1},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.h >= 0 && v.h <= 23 && v.m >= 0 && v.m < 60)) return "Escribe una hora entre 0 y 23 y unos minutos entre 0 y 59.";
+var h = Math.floor(v.h) % 12, m = v.m;
+var ah = 30 * h + 0.5 * m, am = 6 * m;
+var d = Math.abs(ah - am); if (d > 180) d = 360 - d;
+var tipo = d === 0 ? "Las agujas están superpuestas" : d === 180 ? "Ángulo llano (agujas opuestas)" : d === 90 ? "Ángulo recto" : d < 90 ? "Ángulo agudo" : "Ángulo obtuso";
+// próxima superposición: t minutos desde las 12 = 720k/11
+var actual = h * 60 + m, k = Math.ceil(actual * 11 / 720 + 1e-9), t = (720 * k / 11) % 720;
+var hh = Math.floor(t / 60), mm = t - hh * 60, ss = Math.round((mm - Math.floor(mm)) * 60);
+var mmi = Math.floor(mm); if (ss === 60) { ss = 0; mmi++; }
+return [["Ángulo menor entre las agujas", f(d, 2) + "°", "texto"], ["Ángulo mayor (el otro lado)", f(360 - d, 2) + "°", "texto"], ["Tipo de ángulo", tipo, "texto"],
+  ["Aguja de las horas (desde las 12)", f(ah, 2) + "°", "texto"], ["Aguja de los minutos (desde las 12)", f(am, 2) + "°", "texto"],
+  ["Próxima vez que se superponen", (hh === 0 ? 12 : hh) + ":" + String(mmi).padStart(2, "0") + " y " + ss + " s", "texto"]];
+""",
+        "explicacion": """
+<h2>La fórmula del ángulo del reloj</h2>
+<p>La aguja de los minutos recorre 360° en 60 minutos: 6° por minuto. La de las horas recorre 360° en 12 horas: 30° por hora y 0,5° por minuto. El ángulo entre ellas es la diferencia:</p>
+<code class="formula">Ángulo = |30 · H − 5,5 · M| (si sale más de 180°, se resta de 360°)</code>
+<p>H es la hora en formato de 12 horas y M los minutos.</p>
+<h2>Ejemplos</h2>
+<ul>
+<li>A las 3:15 la aguja de las horas no está justo en el 3, sino un poco más allá: 90° + 7,5° = 97,5°. La de los minutos está en 90°. El ángulo es <strong>7,5°</strong>, no 0°.</li>
+<li>A las 9:00 el ángulo es |270 − 0| = 270°, que por el otro lado son <strong>90°</strong>.</li>
+</ul>
+<h2>¿Cuándo se superponen las agujas?</h2>
+<p>Las agujas coinciden 11 veces cada 12 horas, cada 720/11 minutos (1 hora, 5 minutos y unos 27 segundos): a las 12:00, hacia la 1:05:27, las 2:10:55, etc.</p>
+""",
+        "faq": [
+            ("¿Qué ángulo forman las agujas a las 3:00?", "Exactamente 90°: la aguja de las horas está en el 3 y la de los minutos en el 12."),
+            ("¿Por qué a las 3:15 no forman 0°?", "Porque en 15 minutos la aguja de las horas avanza 7,5° hacia el 4. El ángulo es de 7,5°."),
+            ("¿Cuántas veces al día se superponen las agujas?", "22 veces en 24 horas: 11 cada 12 horas. Entre las 11 y la 1 solo coinciden una vez, a las 12."),
+        ],
+        "relacionadas": ["grados-a-radianes", "seno-coseno-tangente", "hora-12h-a-24h"],
+    },
 ]

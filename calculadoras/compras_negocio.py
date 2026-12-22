@@ -1097,4 +1097,62 @@ return [["Peso volumétrico", vol.toLocaleString("es-ES", { maximumFractionDigit
         ],
         "relacionadas": ["precio-venta-amazon", "volumen", "metros-cubicos-litros", "beneficio-reventa"],
     },
+    {
+        "slug": "porcentaje-de-aumento-precio",
+        "titulo": "Calculadora de aumento de precio en porcentaje",
+        "titulo_seo": "Cuánto ha subido un precio en porcentaje y precio final tras varias subidas",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto ha subido un precio en %, el precio final tras varias subidas seguidas o el precio que tenía antes de una subida.",
+        "palabras": ["aumento de precio", "subida de precio porcentaje", "cuanto ha subido", "precio tras subida", "subidas sucesivas", "precio antes de la subida", "incremento porcentual precio"],
+        "intro": "Elige qué quieres saber: cuánto ha subido algo, cuánto costará después de varias subidas o cuánto costaba antes de subir.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "varias", "opciones": [("varias", "Precio final tras una o varias subidas"), ("subida", "Cuánto ha subido (precio antes y ahora)"), ("antes", "Precio antes de una subida")]},
+            {"id": "p", "etiqueta": "Precio inicial", "valor": 100, "unidad": "€", "min": 0, "paso": "any", "segun": {"modo": {"varias": "Precio inicial", "subida": "Precio antes", "antes": "Precio después de la subida"}}},
+            {"id": "ahora", "etiqueta": "Precio ahora", "valor": 120, "unidad": "€", "min": 0, "paso": "any", "segun": {"modo": {"varias": None, "subida": "Precio ahora", "antes": None}}},
+            {"id": "subidas", "etiqueta": "Subidas (%)", "tipo": "texto", "valor": "10; 5; 3", "ejemplo": "Por ejemplo: 10; 5; 3 (una bajada se escribe en negativo: -4)", "segun": {"modo": {"varias": "Subidas (%)", "subida": None, "antes": None}}},
+            {"id": "pct", "etiqueta": "Subida aplicada", "valor": 21, "unidad": "%", "paso": "any", "segun": {"modo": {"varias": None, "subida": None, "antes": "Subida aplicada"}}},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+if (v.modo === "subida") {
+  if (!(v.p > 0 && v.ahora >= 0)) return "Escribe el precio de antes (mayor que 0) y el de ahora.";
+  var d = v.ahora - v.p;
+  return [["Variación", d / v.p * 100, "pct"], ["Diferencia en euros", d, "eur"],
+    ["Ahora cuesta", f(v.ahora / v.p, 3) + " veces lo que costaba", "texto"]];
+}
+if (v.modo === "antes") {
+  if (!(v.p >= 0) || !(v.pct > -100)) return "Escribe el precio final y una subida mayor que −100 %.";
+  var a = v.p / (1 + v.pct / 100);
+  return [["Precio antes de la subida", a, "eur"], ["La subida ha sido de", v.p - a, "eur"]];
+}
+if (!(v.p >= 0)) return "Escribe el precio inicial.";
+var l = String(v.subidas).split(/[;\s]+/).filter(function (x) { return x !== ""; }).map(function (x) { return parseFloat(x.replace(",", ".")); });
+if (!l.length || l.some(function (x) { return !isFinite(x) || x <= -100; })) return "Escribe las subidas en %, separadas por punto y coma (por ejemplo: 10; 5; 3).";
+var p = v.p, r = [];
+l.forEach(function (s, i) { p = p * (1 + s / 100); r.push(["Tras la subida " + (i + 1) + " (" + f(s, 2).replace(/,00$/, "") + " %)", p, "eur"]); });
+var suma = l.reduce(function (a, b) { return a + b; }, 0);
+r.unshift(["Subida total acumulada", (p / v.p - 1) * 100, "pct"]);
+r.unshift(["Precio final", p, "eur"]);
+r.push(["Suma simple de los porcentajes (no es la subida real)", suma, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuánto ha subido un precio</h2>
+<p>La subida en porcentaje compara la diferencia con el precio de partida:</p>
+<code class="formula">Subida (%) = (precio ahora − precio antes) ÷ precio antes × 100</code>
+<p>Ejemplo: si algo costaba 100 € y ahora cuesta 120 €, ha subido (120 − 100) ÷ 100 = <strong>20 %</strong>.</p>
+<h2>Varias subidas seguidas</h2>
+<p>Las subidas no se suman: cada una se aplica sobre el precio que ya ha subido. Por eso se multiplican los factores:</p>
+<code class="formula">Precio final = precio inicial × (1 + s₁/100) × (1 + s₂/100) × …</code>
+<p>Ejemplo: 100 € con subidas del 10 %, 5 % y 3 %: 100 × 1,10 × 1,05 × 1,03 = <strong>118,97 €</strong>. La subida real es del 18,97 %, no del 18 % que saldría sumando. Las bajadas se escriben en negativo.</p>
+<h2>Precio antes de una subida</h2>
+<p>Para quitar una subida no se resta el porcentaje, se divide: precio antes = precio después ÷ (1 + subida/100). Si algo cuesta 121 € después de subir un 21 %, antes costaba 121 ÷ 1,21 = 100 €, no 95,59 €.</p>
+""",
+        "faq": [
+            ("¿Si un precio sube un 10 % y luego baja un 10 % vuelve al mismo?", "No. 100 € × 1,10 = 110 €, y 110 € × 0,90 = 99 €. Queda un 1 % por debajo del precio inicial."),
+            ("¿Por qué no puedo sumar los porcentajes?", "Porque cada subida se calcula sobre el precio ya subido. Con subidas pequeñas la diferencia es poca, pero crece con subidas grandes o con muchas seguidas."),
+            ("¿Cómo sé cuánto ha subido algo por la inflación?", "Para comparar con la subida general de precios usa la calculadora de inflación, que tiene en cuenta el IPC."),
+        ],
+        "relacionadas": ["variacion-porcentual", "descuento-sucesivo", "porcentaje", "inflacion"],
+    },
 ]

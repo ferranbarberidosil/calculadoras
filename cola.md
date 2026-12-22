@@ -10,14 +10,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] porcentaje-de-aumento-precio — cuánto ha subido un precio en porcentaje y precio final tras varias subidas (compras-y-negocio)
-- [ ] dias-de-vacaciones-que-quedan — días de vacaciones disfrutados y pendientes en el año, en laborables o naturales (trabajo-y-sueldo)
-- [ ] metros-cuadrados-habitacion — metros cuadrados de una habitación o casa con varias estancias (dia-a-dia)
-- [ ] volumen-cono-esfera — volumen y área de un cono, una esfera, una pirámide o un tronco de cono (matematicas)
-- [ ] angulo-agujas-reloj — ángulo que forman las agujas del reloj a una hora concreta (matematicas)
-- [ ] julios-a-calorias-kwh — energía entre julios, kWh, calorías y BTU (conversores)
 - [ ] pascales-atmosferas — presión entre pascales, atmósferas, mmHg, bar y kg/cm² (conversores)
 - [ ] litros-por-minuto-caudal — caudal en litros por minuto, m³/h y tiempo para llenar un recipiente (conversores)
+- [ ] regla-de-tres-compuesta — regla de tres compuesta con magnitudes directas e inversas (matematicas)
+- [ ] cantidad-pasta-arroz-por-persona — cuánta pasta o arroz por persona y cuánta agua (dia-a-dia)
+- [ ] talla-anillo — talla de anillo española, europea y de EE. UU. según el diámetro o el contorno del dedo (conversores)
+- [ ] densidad-masa-volumen — densidad, masa o volumen a partir de los otros dos (matematicas)
+- [ ] progresion-aritmetica-geometrica — término enésimo y suma de una progresión aritmética o geométrica (matematicas)
+- [ ] determinante-matriz — determinante de una matriz 2x2 o 3x3 e inversa (matematicas)
+- [ ] mm-lluvia-a-litros — litros de lluvia por metro cuadrado e intensidad de la lluvia (conversores)
+- [ ] talla-bicicleta — talla de cuadro de bicicleta según altura y entrepierna (dia-a-dia)
+- [ ] resistencias-serie-paralelo — resistencia equivalente en serie y en paralelo (conversores)
+- [ ] codigo-colores-resistencias — valor de una resistencia por su código de colores (conversores)
+- [ ] signo-zodiaco-por-fecha — qué signo del zodiaco soy según mi fecha de nacimiento (dia-a-dia)
+- [ ] tiempo-carga-movil — cuánto tarda en cargarse el móvil según la batería y el cargador (conversores)
+- [ ] ecuacion-de-la-recta — ecuación de la recta que pasa por dos puntos, pendiente y ordenada (matematicas)
+- [ ] percentiles-cuartiles — percentiles, cuartiles y rango intercuartílico de una lista de datos (matematicas)
+- [ ] nota-test-penalizacion — nota de un examen tipo test con penalización por fallos (matematicas)
+- [ ] litros-gasolina-por-euros — cuántos litros echo con X euros y cuántos km recorro (dia-a-dia)
+- [ ] autonomia-coche-deposito — cuántos kilómetros puedo hacer con el depósito o la reserva (dia-a-dia)
+- [ ] metros-tela-cortinas — cuántos metros de tela necesito para unas cortinas (dia-a-dia)
+- [ ] grava-arena-m3-toneladas — cuánta grava, arena o tierra necesito en m³ y toneladas (dia-a-dia)
+- [ ] velocidad-angular-rpm — rpm a rad/s y velocidad lineal de una rueda (conversores)
+- [ ] numeros-primos — saber si un número es primo y lista de primos hasta N (matematicas)
+- [ ] edad-en-otros-planetas — qué edad tendría en Marte, Júpiter y otros planetas (dia-a-dia)
+- [ ] poligono-regular-area — área, perímetro y ángulos de un polígono regular (matematicas)
 
 ## Hechas
 
@@ -260,3 +277,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] cafeina-diaria — publicada el 2026-12-22
 - [x] garantia-producto — publicada el 2026-12-22
 - [x] cuanto-regalar-boda — publicada el 2026-12-22
+- [x] dias-de-vacaciones-que-quedan — descartada (repetida: ya la cubre vacaciones-proporcionales)
+- [x] porcentaje-de-aumento-precio — publicada el 2026-12-22
+- [x] metros-cuadrados-habitacion — publicada el 2026-12-22
+- [x] volumen-cono-esfera — publicada el 2026-12-22
+- [x] angulo-agujas-reloj — publicada el 2026-12-22
+- [x] julios-a-calorias-kwh — publicada el 2026-12-22

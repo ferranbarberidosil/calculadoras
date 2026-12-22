@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto ha subido un precio en porcentaje y precio final tras varias subidas | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto ha subido un precio en %, el precio final tras varias subidas seguidas o el precio que tenía antes de una subida.">
+<link rel="canonical" href="https://todocalcula.es/porcentaje-de-aumento-precio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuánto ha subido un precio en porcentaje y precio final tras varias subidas | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto ha subido un precio en %, el precio final tras varias subidas seguidas o el precio que tenía antes de una subida.">
+<meta property="og:url" content="https://todocalcula.es/porcentaje-de-aumento-precio/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de aumento de precio en porcentaje", "url": "https://todocalcula.es/porcentaje-de-aumento-precio/", "description": "Calcula cuánto ha subido un precio en %, el precio final tras varias subidas seguidas o el precio que tenía antes de una subida.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Si un precio sube un 10 % y luego baja un 10 % vuelve al mismo?", "acceptedAnswer": {"@type": "Answer", "text": "No. 100 € × 1,10 = 110 €, y 110 € × 0,90 = 99 €. Queda un 1 % por debajo del precio inicial."}}, {"@type": "Question", "name": "¿Por qué no puedo sumar los porcentajes?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cada subida se calcula sobre el precio ya subido. Con subidas pequeñas la diferencia es poca, pero crece con subidas grandes o con muchas seguidas."}}, {"@type": "Question", "name": "¿Cómo sé cuánto ha subido algo por la inflación?", "acceptedAnswer": {"@type": "Answer", "text": "Para comparar con la subida general de precios usa la calculadora de inflación, que tiene en cuenta el IPC."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de aumento de precio en porcentaje", "item": "https://todocalcula.es/porcentaje-de-aumento-precio/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora de aumento de precio en porcentaje</span></nav>
+  <h1>Calculadora de aumento de precio en porcentaje</h1>
+  <p class="intro">Elige qué quieres saber: cuánto ha subido algo, cuánto costará después de varias subidas o cuánto costaba antes de subir.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Qué quieres calcular</span><select id="modo" name="modo"><option value="varias" selected>Precio final tras una o varias subidas</option><option value="subida">Cuánto ha subido (precio antes y ahora)</option><option value="antes">Precio antes de una subida</option></select></label><label class="campo" for="p" data-segun="{&quot;modo&quot;: {&quot;varias&quot;: &quot;Precio inicial&quot;, &quot;subida&quot;: &quot;Precio antes&quot;, &quot;antes&quot;: &quot;Precio después de la subida&quot;}}"><span class="et">Precio inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="100"><span>€</span></div></label><label class="campo" for="ahora" data-segun="{&quot;modo&quot;: {&quot;varias&quot;: null, &quot;subida&quot;: &quot;Precio ahora&quot;, &quot;antes&quot;: null}}"><span class="et">Precio ahora</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ahora" name="ahora" value="120"><span>€</span></div></label><label class="campo" for="subidas" data-segun="{&quot;modo&quot;: {&quot;varias&quot;: &quot;Subidas (%)&quot;, &quot;subida&quot;: null, &quot;antes&quot;: null}}"><span class="et">Subidas (%)</span><input type="text" autocomplete="off" id="subidas" name="subidas" value="10; 5; 3" placeholder="Por ejemplo: 10; 5; 3 (una bajada se escribe en negativo: -4)"></label><label class="campo" for="pct" data-segun="{&quot;modo&quot;: {&quot;varias&quot;: null, &quot;subida&quot;: null, &quot;antes&quot;: &quot;Subida aplicada&quot;}}"><span class="et">Subida aplicada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="pct" name="pct" value="21"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cuánto ha subido un precio</h2>
+<p>La subida en porcentaje compara la diferencia con el precio de partida:</p>
+<code class="formula">Subida (%) = (precio ahora − precio antes) ÷ precio antes × 100</code>
+<p>Ejemplo: si algo costaba 100 € y ahora cuesta 120 €, ha subido (120 − 100) ÷ 100 = <strong>20 %</strong>.</p>
+<h2>Varias subidas seguidas</h2>
+<p>Las subidas no se suman: cada una se aplica sobre el precio que ya ha subido. Por eso se multiplican los factores:</p>
+<code class="formula">Precio final = precio inicial × (1 + s₁/100) × (1 + s₂/100) × …</code>
+<p>Ejemplo: 100 € con subidas del 10 %, 5 % y 3 %: 100 × 1,10 × 1,05 × 1,03 = <strong>118,97 €</strong>. La subida real es del 18,97 %, no del 18 % que saldría sumando. Las bajadas se escriben en negativo.</p>
+<h2>Precio antes de una subida</h2>
+<p>Para quitar una subida no se resta el porcentaje, se divide: precio antes = precio después ÷ (1 + subida/100). Si algo cuesta 121 € después de subir un 21 %, antes costaba 121 ÷ 1,21 = 100 €, no 95,59 €.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Si un precio sube un 10 % y luego baja un 10 % vuelve al mismo?</summary><p>No. 100 € × 1,10 = 110 €, y 110 € × 0,90 = 99 €. Queda un 1 % por debajo del precio inicial.</p></details><details><summary>¿Por qué no puedo sumar los porcentajes?</summary><p>Porque cada subida se calcula sobre el precio ya subido. Con subidas pequeñas la diferencia es poca, pero crece con subidas grandes o con muchas seguidas.</p></details><details><summary>¿Cómo sé cuánto ha subido algo por la inflación?</summary><p>Para comparar con la subida general de precios usa la calculadora de inflación, que tiene en cuenta el IPC.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../variacion-porcentual/"><strong>Calculadora de variación porcentual</strong><span>Calcula el porcentaje de aumento o disminución entre dos valores: precios, ventas, visitas o cualquier dato.</span></a><a class="tarjeta" href="../descuento-sucesivo/"><strong>Calculadora de descuentos sucesivos</strong><span>Calcula el descuento total real de dos o más descuentos seguidos (20 % + 10 %, rebajas más cupón) y el precio final.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../inflacion/"><strong>Calculadora de inflación y poder adquisitivo</strong><span>Calcula cuánto valdrá tu dinero en el futuro con la inflación y cuánto costará mañana lo que hoy cuesta una cantidad.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "p", "tipo": "numero"}, {"id": "ahora", "tipo": "numero"}, {"id": "subidas", "tipo": "texto"}, {"id": "pct", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x, d) { return x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+if (v.modo === "subida") {
+  if (!(v.p > 0 && v.ahora >= 0)) return "Escribe el precio de antes (mayor que 0) y el de ahora.";
+  var d = v.ahora - v.p;
+  return [["Variación", d / v.p * 100, "pct"], ["Diferencia en euros", d, "eur"],
+    ["Ahora cuesta", f(v.ahora / v.p, 3) + " veces lo que costaba", "texto"]];
+}
+if (v.modo === "antes") {
+  if (!(v.p >= 0) || !(v.pct > -100)) return "Escribe el precio final y una subida mayor que −100 %.";
+  var a = v.p / (1 + v.pct / 100);
+  return [["Precio antes de la subida", a, "eur"], ["La subida ha sido de", v.p - a, "eur"]];
+}
+if (!(v.p >= 0)) return "Escribe el precio inicial.";
+var l = String(v.subidas).split(/[;\s]+/).filter(function (x) { return x !== ""; }).map(function (x) { return parseFloat(x.replace(",", ".")); });
+if (!l.length || l.some(function (x) { return !isFinite(x) || x <= -100; })) return "Escribe las subidas en %, separadas por punto y coma (por ejemplo: 10; 5; 3).";
+var p = v.p, r = [];
+l.forEach(function (s, i) { p = p * (1 + s / 100); r.push(["Tras la subida " + (i + 1) + " (" + f(s, 2).replace(/,00$/, "") + " %)", p, "eur"]); });
+var suma = l.reduce(function (a, b) { return a + b; }, 0);
+r.unshift(["Subida total acumulada", (p / v.p - 1) * 100, "pct"]);
+r.unshift(["Precio final", p, "eur"]);
+r.push(["Suma simple de los porcentajes (no es la subida real)", suma, "pct"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

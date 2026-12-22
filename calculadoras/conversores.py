@@ -1741,4 +1741,46 @@ return r;
         ],
         "relacionadas": ["autonomia-bateria-mah", "vatios-a-amperios", "ley-de-ohm", "consumo-electrico"],
     },
+    {
+        "slug": "julios-a-calorias-kwh",
+        "titulo": "Conversor de energía: julios, kWh, calorías y BTU",
+        "titulo_seo": "Convertir julios a calorías, kWh y BTU (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte energía entre julios, kilojulios, calorías, kilocalorías, vatios hora, kilovatios hora y BTU, al instante.",
+        "palabras": ["julios a calorias", "kwh a julios", "julios a kwh", "btu a kwh", "calorias a julios", "conversor energia", "megajulios a kwh"],
+        "intro": "Escribe la cantidad de energía y elige su unidad. Te damos el resultado en todas las demás.",
+        "campos": [
+            {"id": "x", "etiqueta": "Energía", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "kwh", "opciones": [("j", "Julios (J)"), ("kj", "Kilojulios (kJ)"), ("mj", "Megajulios (MJ)"), ("cal", "Calorías (cal)"), ("kcal", "Kilocalorías (kcal)"), ("wh", "Vatios hora (Wh)"), ("kwh", "Kilovatios hora (kWh)"), ("btu", "BTU")]},
+        ],
+        "calculo": r"""
+var f = function (x) { return Math.abs(x) >= 1e-3 && Math.abs(x) < 1e12 || x === 0 ? x.toLocaleString("es-ES", { maximumSignificantDigits: 7 }) : x.toExponential(4).replace(".", ","); };
+if (!(v.x >= 0)) return "Escribe una cantidad de energía.";
+var J = { j: 1, kj: 1e3, mj: 1e6, cal: 4.184, kcal: 4184, wh: 3600, kwh: 3.6e6, btu: 1055.05585 };
+var nom = { j: "Julios", kj: "Kilojulios", mj: "Megajulios", cal: "Calorías", kcal: "Kilocalorías", wh: "Vatios hora", kwh: "Kilovatios hora", btu: "BTU" };
+var sim = { j: "J", kj: "kJ", mj: "MJ", cal: "cal", kcal: "kcal", wh: "Wh", kwh: "kWh", btu: "BTU" };
+var e = v.x * J[v.de];
+return Object.keys(J).filter(function (k) { return k !== v.de; }).map(function (k) { return [nom[k], f(e / J[k]) + " " + sim[k], "texto"]; });
+""",
+        "explicacion": """
+<h2>Equivalencias de energía</h2>
+<p>El julio (J) es la unidad de energía del Sistema Internacional. Las demás se definen a partir de él:</p>
+<code class="formula">1 kWh = 3.600.000 J = 3,6 MJ · 1 kcal = 4.184 J · 1 cal = 4,184 J · 1 BTU ≈ 1.055,06 J · 1 Wh = 3.600 J</code>
+<p>Ejemplo: 1 kWh equivale a 3.600.000 ÷ 4.184 = <strong>860,4 kcal</strong> y a unas 3.412 BTU.</p>
+<h2>Dónde se usa cada unidad</h2>
+<ul>
+<li><strong>kWh</strong>: la factura de la luz y el gas, las baterías de los coches eléctricos.</li>
+<li><strong>kcal</strong>: la energía de los alimentos (en las etiquetas, «calorías» suele querer decir kilocalorías).</li>
+<li><strong>BTU</strong>: la potencia de los aires acondicionados (en BTU por hora) en muchos catálogos.</li>
+<li><strong>Julios y megajulios</strong>: física, química y algunas etiquetas de combustibles.</li>
+</ul>
+<p>Se usa la caloría termoquímica (4,184 J), que es la de las etiquetas de alimentos, y la BTU internacional (1.055,05585 J).</p>
+""",
+        "faq": [
+            ("¿Cuántas kilocalorías tiene 1 kWh?", "Unas 860 kcal (3.600.000 J ÷ 4.184 J)."),
+            ("¿Cuántos julios son una caloría?", "4,184 julios. Una kilocaloría (la «caloría» de los alimentos) son 4.184 julios."),
+            ("¿Cuántos kWh son 1.000 BTU?", "Unos 0,293 kWh. Por eso un aparato de 9.000 BTU/h enfría unos 2,6 kW."),
+        ],
+        "relacionadas": ["calorias-a-kilojulios", "consumo-electrico", "kw-a-cv", "frigorias-aire-acondicionado"],
+    },
 ]
