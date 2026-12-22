@@ -2417,4 +2417,95 @@ return [
         ],
         "relacionadas": ["regla-de-tres", "litros-a-kilos", "porcentaje", "mililitros-a-cucharadas"],
     },
+    {
+        "slug": "energia-cinetica-potencial",
+        "titulo": "Energía cinética y potencial de un objeto",
+        "titulo_seo": "Calculadora de energía cinética (½mv²) y energía potencial (mgh)",
+        "categoria": "conversores",
+        "descripcion": "Calcula la energía cinética y la energía potencial gravitatoria de un objeto según su masa, velocidad y altura, en julios, kJ y kWh.",
+        "palabras": ["energia cinetica", "energia potencial", "1/2 m v2", "mgh", "energia mecanica", "julios", "calcular energia cinetica", "fisica"],
+        "intro": "Escribe la masa del objeto, su velocidad y la altura a la que está. Si solo te interesa una de las dos energías, deja la otra medida a 0.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa", "valor": 1200, "min": 0, "paso": "any", "unidad": "kg"},
+            {"id": "v", "etiqueta": "Velocidad", "valor": 50, "min": 0, "paso": "any"},
+            {"id": "uv", "etiqueta": "Unidad de la velocidad", "tipo": "opciones", "valor": "kmh", "opciones": [("kmh", "km/h"), ("ms", "m/s")]},
+            {"id": "h", "etiqueta": "Altura sobre el suelo", "valor": 10, "min": 0, "paso": "any", "unidad": "m"},
+        ],
+        "calculo": r"""
+var m = Number(v.m), vel = Number(v.v), h = Number(v.h);
+if (!(m > 0)) return "Escribe una masa mayor que 0.";
+if (!(vel >= 0 && h >= 0)) return "La velocidad y la altura no pueden ser negativas.";
+var g = 9.81, ms = v.uv === "kmh" ? vel / 3.6 : vel;
+var ec = 0.5 * m * ms * ms, ep = m * g * h;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var j = function (x) { return x >= 1e6 ? f(x / 1e6) + " MJ (" + f(x) + " J)" : x >= 1e3 ? f(x / 1e3) + " kJ (" + f(x) + " J)" : f(x) + " J"; };
+return [
+  ["Energía cinética", j(ec), "texto"],
+  ["Energía potencial", j(ep), "texto"],
+  ["Energía mecánica total", j(ec + ep), "texto"],
+  ["Total en kWh", (ec + ep) / 3.6e6 < 0.01 ? f((ec + ep) / 3600) + " Wh" : f((ec + ep) / 3.6e6) + " kWh", "texto"],
+  ["Esa velocidad equivale a caer desde", f(ms * ms / (2 * g)) + " m de altura", "texto"],
+  ["Velocidad al caer desde esa altura (sin rozamiento)", f(Math.sqrt(2 * g * h)) + " m/s (" + f(Math.sqrt(2 * g * h) * 3.6) + " km/h)", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>La <strong>energía cinética</strong> es la que tiene un objeto por moverse; la <strong>potencial gravitatoria</strong>, la que tiene por estar a cierta altura:</p>
+<code class="formula">E<sub>c</sub> = ½ · m · v² · E<sub>p</sub> = m · g · h</code>
+<p>con la masa en kg, la velocidad en m/s, la altura en metros y g = 9,81 m/s². El resultado sale en julios (J). Para pasar km/h a m/s se divide entre 3,6.</p>
+<h2>Ejemplo</h2>
+<p>Un coche de 1.200 kg a 50 km/h (13,89 m/s) tiene ½ × 1.200 × 13,89² ≈ <strong>115,7 kJ</strong> de energía cinética. Es casi la misma energía que tendría si cayera desde unos 9,8 metros, un tercer piso. Por eso un choque a 50 km/h es tan violento.</p>
+<p>Como la velocidad va al cuadrado, ir al doble de velocidad multiplica la energía por cuatro.</p>
+""",
+        "faq": [
+            ("¿Qué es la energía mecánica?", "La suma de la energía cinética y la potencial. Si no hay rozamiento, se conserva: al caer, la potencial se convierte en cinética."),
+            ("¿Cuántos julios tiene un kWh?", "3.600.000 J. Un kWh es la energía de un aparato de 1.000 W funcionando una hora."),
+            ("¿Por qué la velocidad influye tanto?", "Porque la energía cinética crece con el cuadrado de la velocidad: a 100 km/h un coche tiene cuatro veces más energía que a 50 km/h."),
+        ],
+        "relacionadas": ["caida-libre", "julios-a-calorias-kwh", "distancia-de-frenado", "newton-a-kilogramos"],
+    },
+    {
+        "slug": "caida-libre",
+        "titulo": "Caída libre: tiempo y velocidad de caída",
+        "titulo_seo": "Calculadora de caída libre: cuánto tarda en caer un objeto y a qué velocidad llega",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.",
+        "palabras": ["caida libre", "tiempo de caida", "velocidad de caida", "cuanto tarda en caer", "formula caida libre", "gravedad", "h = 1/2 g t2"],
+        "intro": "Elige si sabes la altura o el tiempo de caída, y dónde cae el objeto. El cálculo no tiene en cuenta el rozamiento del aire.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Sé", "tipo": "opciones", "valor": "h", "opciones": [("h", "La altura desde la que cae"), ("t", "El tiempo que está cayendo")]},
+            {"id": "x", "etiqueta": "Altura", "valor": 20, "min": 0, "paso": "any", "unidad": "m", "segun": {"modo": {"h": "Altura (en metros)", "t": "Tiempo de caída (en segundos)"}}},
+            {"id": "g", "etiqueta": "Dónde cae", "tipo": "opciones", "valor": "9.81", "opciones": [("9.81", "Tierra (9,81 m/s²)"), ("1.62", "Luna (1,62 m/s²)"), ("3.71", "Marte (3,71 m/s²)"), ("24.79", "Júpiter (24,79 m/s²)")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x), g = parseFloat(v.g);
+if (!(x > 0)) return "Escribe un valor mayor que 0.";
+var t, h;
+if (v.modo === "h") { h = x; t = Math.sqrt(2 * h / g); } else { t = x; h = 0.5 * g * t * t; }
+var vf = g * t;
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Tiempo de caída", f(t) + " s", "texto"],
+  ["Altura recorrida", f(h) + " m", "texto"],
+  ["Velocidad al llegar", f(vf) + " m/s (" + f(vf * 3.6) + " km/h)", "texto"],
+  ["Velocidad media", f(h / t) + " m/s", "texto"],
+  ["Distancia en el último segundo", t > 1 ? f(h - 0.5 * g * (t - 1) * (t - 1)) + " m" : f(h) + " m", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas de la caída libre</h2>
+<p>Un objeto que cae sin rozamiento acelera de forma constante con la gravedad g (9,81 m/s² en la Tierra):</p>
+<code class="formula">h = ½ · g · t² · t = √(2h ÷ g) · v = g · t = √(2 · g · h)</code>
+<h2>Ejemplo</h2>
+<p>Desde 20 metros (un sexto o séptimo piso): t = √(2 × 20 ÷ 9,81) ≈ <strong>2,02 s</strong>, y llega a 9,81 × 2,02 ≈ <strong>19,8 m/s</strong>, unos 71 km/h.</p>
+<h2>El rozamiento del aire</h2>
+<p>En la vida real el aire frena la caída. Para objetos densos y alturas pequeñas (una piedra desde un puente) el resultado es muy aproximado; para una hoja, una pluma o un paracaidista, no. Una persona en caída libre llega como mucho a unos 200 km/h, su velocidad límite.</p>
+""",
+        "faq": [
+            ("¿Caen igual de rápido un objeto pesado y uno ligero?", "Sin aire, sí: la aceleración de la gravedad es la misma para todos. Con aire, el ligero y con mucha superficie cae más despacio."),
+            ("¿Cómo calculo la altura de un pozo?", "Deja caer una piedra y mide el tiempo hasta que oigas el golpe. Elige 'el tiempo que está cayendo'. Para pozos profundos, resta el tiempo que tarda el sonido en subir (unos 340 m por segundo)."),
+            ("¿Por qué en la Luna se cae más despacio?", "Porque su gravedad es unas seis veces menor que la de la Tierra: un objeto tarda unas 2,5 veces más en caer la misma altura."),
+        ],
+        "relacionadas": ["energia-cinetica-potencial", "metros-por-segundo-a-km-h", "velocidad-media", "newton-a-kilogramos"],
+    },
 ]

@@ -1155,4 +1155,60 @@ return r;
         ],
         "relacionadas": ["variacion-porcentual", "descuento-sucesivo", "porcentaje", "inflacion"],
     },
+    {
+        "slug": "coste-impresion-3d",
+        "titulo": "Coste de una pieza impresa en 3D",
+        "titulo_seo": "Calculadora de coste de impresión 3D: filamento, electricidad, desgaste y precio de venta",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto cuesta imprimir una pieza en 3D: filamento, electricidad, desgaste de la impresora y fallos, y a qué precio venderla.",
+        "palabras": ["coste impresion 3d", "precio pieza 3d", "cuanto cobrar impresion 3d", "coste filamento", "pla", "consumo impresora 3d", "calculadora impresion 3d"],
+        "intro": "Escribe el peso y el tiempo que te da el laminador (Cura, PrusaSlicer, Bambu Studio…), el precio de la bobina y los datos de tu impresora.",
+        "campos": [
+            {"id": "gr", "etiqueta": "Peso de la pieza (filamento usado)", "valor": 50, "min": 0, "paso": "any", "unidad": "g"},
+            {"id": "pk", "etiqueta": "Precio de la bobina por kilo", "valor": 20, "min": 0, "paso": "any", "unidad": "€/kg"},
+            {"id": "hr", "etiqueta": "Tiempo de impresión", "valor": 4, "min": 0, "paso": "any", "unidad": "horas"},
+            {"id": "w", "etiqueta": "Consumo medio de la impresora", "valor": 120, "min": 0, "paso": "any", "unidad": "W"},
+            {"id": "luz", "etiqueta": "Precio de la luz", "valor": 0.15, "min": 0, "paso": "any", "unidad": "€/kWh"},
+            {"id": "imp", "etiqueta": "Precio de la impresora", "valor": 300, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "vida", "etiqueta": "Vida útil de la impresora", "valor": 3000, "min": 1, "paso": "any", "unidad": "horas"},
+            {"id": "fallo", "etiqueta": "Margen por impresiones fallidas", "valor": 10, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "ben", "etiqueta": "Beneficio que quieres añadir", "valor": 50, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var n = ["gr", "pk", "hr", "w", "luz", "imp", "vida", "fallo", "ben"].map(function (k) { return Number(v[k]); });
+if (!n.every(function (x) { return x >= 0; })) return "Ningún dato puede ser negativo.";
+if (!(n[0] > 0 && n[2] > 0)) return "Escribe el peso de la pieza y el tiempo de impresión.";
+if (!(n[6] > 0)) return "La vida útil de la impresora tiene que ser mayor que 0.";
+var fil = n[0] / 1000 * n[1], ele = n[3] / 1000 * n[2] * n[4], des = n[5] / n[6] * n[2];
+var sub = fil + ele + des, coste = sub * (1 + n[7] / 100), pv = coste * (1 + n[8] / 100);
+return [
+  ["Coste total de la pieza", coste, "eur"],
+  ["Filamento", fil, "eur"],
+  ["Electricidad", ele, "eur"],
+  ["Desgaste de la impresora", des, "eur"],
+  ["Margen por fallos", coste - sub, "eur"],
+  ["Precio de venta con tu beneficio", pv, "eur"],
+  ["Coste por hora de impresión", coste / n[2], "eur"],
+];
+""",
+        "explicacion": """
+<h2>De qué se compone el coste</h2>
+<ul>
+<li><strong>Filamento</strong>: gramos de la pieza ÷ 1.000 × precio del kilo.</li>
+<li><strong>Electricidad</strong>: consumo en kW × horas × precio del kWh. Una impresora FDM doméstica suele gastar de media entre 80 y 150 W; la cama caliente es lo que más consume.</li>
+<li><strong>Desgaste</strong>: el precio de la impresora repartido entre las horas que esperas que dure. Si quieres, súmale las boquillas, correas y repuestos.</li>
+<li><strong>Fallos</strong>: un porcentaje para cubrir las impresiones que salen mal y hay que repetir.</li>
+</ul>
+<code class="formula">Coste = (filamento + luz + desgaste) × (1 + % fallos)</code>
+<h2>Ejemplo</h2>
+<p>Una pieza de 50 g de PLA a 20 €/kg cuesta 1 € de filamento. Cuatro horas a 120 W con la luz a 0,15 €/kWh son 0,07 €. Una impresora de 300 € que dura 3.000 horas se desgasta 0,10 € por hora: 0,40 €. Con un 10 % por fallos, la pieza cuesta unos <strong>1,62 €</strong>, y con un 50 % de beneficio se vendería a 2,43 €.</p>
+<p>Si vendes piezas, no olvides tu tiempo de diseño, preparación y posprocesado, el embalaje y, si eres profesional, el IVA.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta de luz una impresora 3D?", "Poco: a 120 W de media, una impresión de 10 horas consume 1,2 kWh, unos 18 céntimos con la luz a 0,15 €/kWh."),
+            ("¿Dónde veo cuántos gramos lleva una pieza?", "El programa laminador (Cura, PrusaSlicer, OrcaSlicer, Bambu Studio…) lo indica al preparar la impresión, junto con el tiempo estimado."),
+            ("¿Cuánto cobrar por una impresión 3D?", "Además del coste, cuenta tu tiempo. Muchos talleres cobran el coste de material y máquina multiplicado por 2 o 3, más una tarifa por hora de diseño."),
+        ],
+        "relacionadas": ["margen-beneficio", "consumo-electrodomesticos", "precio-hora-luz", "tarifa-freelance"],
+    },
 ]

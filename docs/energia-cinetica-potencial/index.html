@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de energía cinética (½mv²) y energía potencial (mgh) | TodoCalcula</title>
+<meta name="description" content="Calcula la energía cinética y la energía potencial gravitatoria de un objeto según su masa, velocidad y altura, en julios, kJ y kWh.">
+<link rel="canonical" href="https://todocalcula.es/energia-cinetica-potencial/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de energía cinética (½mv²) y energía potencial (mgh) | TodoCalcula">
+<meta property="og:description" content="Calcula la energía cinética y la energía potencial gravitatoria de un objeto según su masa, velocidad y altura, en julios, kJ y kWh.">
+<meta property="og:url" content="https://todocalcula.es/energia-cinetica-potencial/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Energía cinética y potencial de un objeto", "url": "https://todocalcula.es/energia-cinetica-potencial/", "description": "Calcula la energía cinética y la energía potencial gravitatoria de un objeto según su masa, velocidad y altura, en julios, kJ y kWh.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la energía mecánica?", "acceptedAnswer": {"@type": "Answer", "text": "La suma de la energía cinética y la potencial. Si no hay rozamiento, se conserva: al caer, la potencial se convierte en cinética."}}, {"@type": "Question", "name": "¿Cuántos julios tiene un kWh?", "acceptedAnswer": {"@type": "Answer", "text": "3.600.000 J. Un kWh es la energía de un aparato de 1.000 W funcionando una hora."}}, {"@type": "Question", "name": "¿Por qué la velocidad influye tanto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la energía cinética crece con el cuadrado de la velocidad: a 100 km/h un coche tiene cuatro veces más energía que a 50 km/h."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Energía cinética y potencial de un objeto", "item": "https://todocalcula.es/energia-cinetica-potencial/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Energía cinética y potencial de un objeto</span></nav>
+  <h1>Energía cinética y potencial de un objeto</h1>
+  <p class="intro">Escribe la masa del objeto, su velocidad y la altura a la que está. Si solo te interesa una de las dos energías, deja la otra medida a 0.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Masa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="1200"><span>kg</span></div></label><label class="campo" for="v"><span class="et">Velocidad</span><input type="number" inputmode="decimal" step="any" min="0" id="v" name="v" value="50"></label><label class="campo" for="uv"><span class="et">Unidad de la velocidad</span><select id="uv" name="uv"><option value="kmh" selected>km/h</option><option value="ms">m/s</option></select></label><label class="campo" for="h"><span class="et">Altura sobre el suelo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="10"><span>m</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmulas</h2>
+<p>La <strong>energía cinética</strong> es la que tiene un objeto por moverse; la <strong>potencial gravitatoria</strong>, la que tiene por estar a cierta altura:</p>
+<code class="formula">E<sub>c</sub> = ½ · m · v² · E<sub>p</sub> = m · g · h</code>
+<p>con la masa en kg, la velocidad en m/s, la altura en metros y g = 9,81 m/s². El resultado sale en julios (J). Para pasar km/h a m/s se divide entre 3,6.</p>
+<h2>Ejemplo</h2>
+<p>Un coche de 1.200 kg a 50 km/h (13,89 m/s) tiene ½ × 1.200 × 13,89² ≈ <strong>115,7 kJ</strong> de energía cinética. Es casi la misma energía que tendría si cayera desde unos 9,8 metros, un tercer piso. Por eso un choque a 50 km/h es tan violento.</p>
+<p>Como la velocidad va al cuadrado, ir al doble de velocidad multiplica la energía por cuatro.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la energía mecánica?</summary><p>La suma de la energía cinética y la potencial. Si no hay rozamiento, se conserva: al caer, la potencial se convierte en cinética.</p></details><details><summary>¿Cuántos julios tiene un kWh?</summary><p>3.600.000 J. Un kWh es la energía de un aparato de 1.000 W funcionando una hora.</p></details><details><summary>¿Por qué la velocidad influye tanto?</summary><p>Porque la energía cinética crece con el cuadrado de la velocidad: a 100 km/h un coche tiene cuatro veces más energía que a 50 km/h.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../caida-libre/"><strong>Caída libre: tiempo y velocidad de caída</strong><span>Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.</span></a><a class="tarjeta" href="../julios-a-calorias-kwh/"><strong>Conversor de energía: julios, kWh, calorías y BTU</strong><span>Convierte energía entre julios, kilojulios, calorías, kilocalorías, vatios hora, kilovatios hora y BTU, al instante.</span></a><a class="tarjeta" href="../distancia-de-frenado/"><strong>Calculadora de distancia de frenado</strong><span>Calcula cuántos metros necesitas para detener el coche según la velocidad, el suelo y tu reacción, y si pararías a tiempo con la distancia que llevas.</span></a><a class="tarjeta" href="../newton-a-kilogramos/"><strong>Conversor de newtons a kilogramos-fuerza y peso en otros planetas</strong><span>Convierte fuerzas entre newtons, kilonewtons, kilogramos-fuerza y libras-fuerza, y calcula cuánto pesa una masa en la Luna, Marte o Júpiter.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "numero"}, {"id": "v", "tipo": "numero"}, {"id": "uv", "tipo": "opciones"}, {"id": "h", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var m = Number(v.m), vel = Number(v.v), h = Number(v.h);
+if (!(m > 0)) return "Escribe una masa mayor que 0.";
+if (!(vel >= 0 && h >= 0)) return "La velocidad y la altura no pueden ser negativas.";
+var g = 9.81, ms = v.uv === "kmh" ? vel / 3.6 : vel;
+var ec = 0.5 * m * ms * ms, ep = m * g * h;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var j = function (x) { return x >= 1e6 ? f(x / 1e6) + " MJ (" + f(x) + " J)" : x >= 1e3 ? f(x / 1e3) + " kJ (" + f(x) + " J)" : f(x) + " J"; };
+return [
+  ["Energía cinética", j(ec), "texto"],
+  ["Energía potencial", j(ep), "texto"],
+  ["Energía mecánica total", j(ec + ep), "texto"],
+  ["Total en kWh", (ec + ep) / 3.6e6 < 0.01 ? f((ec + ep) / 3600) + " Wh" : f((ec + ep) / 3.6e6) + " kWh", "texto"],
+  ["Esa velocidad equivale a caer desde", f(ms * ms / (2 * g)) + " m de altura", "texto"],
+  ["Velocidad al caer desde esa altura (sin rozamiento)", f(Math.sqrt(2 * g * h)) + " m/s (" + f(Math.sqrt(2 * g * h) * 3.6) + " km/h)", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

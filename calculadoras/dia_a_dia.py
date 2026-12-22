@@ -4373,4 +4373,109 @@ return r;
         ],
         "relacionadas": ["edad", "dias-de-vida", "signo-zodiaco-por-fecha", "edad-en-el-ano"],
     },
+    {
+        "slug": "coste-cocinar-induccion-gas",
+        "titulo": "Cuánto cuesta cocinar: inducción, vitrocerámica o gas",
+        "titulo_seo": "Coste de cocinar con inducción, vitrocerámica, gas natural o butano: comparativa",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara cuánto cuesta cocinar al día, al mes y al año con placa de inducción, vitrocerámica, gas natural o bombona de butano.",
+        "palabras": ["induccion o gas", "coste cocinar induccion", "vitroceramica o induccion", "cuanto gasta una placa de induccion", "cocina de gas o electrica", "consumo vitroceramica", "butano"],
+        "intro": "Escribe cuánto cocinas al día y tus precios de luz y gas. Pon los precios de tu factura para que la comparación sea real.",
+        "campos": [
+            {"id": "min", "etiqueta": "Tiempo de cocina al día", "valor": 60, "min": 0, "paso": "any", "unidad": "min"},
+            {"id": "kw", "etiqueta": "Potencia media del fuego, como en una placa de inducción", "valor": 1.5, "min": 0, "paso": "any", "unidad": "kW"},
+            {"id": "luz", "etiqueta": "Precio de la luz", "valor": 0.15, "min": 0, "paso": "any", "unidad": "€/kWh"},
+            {"id": "gas", "etiqueta": "Precio del gas natural", "valor": 0.07, "min": 0, "paso": "any", "unidad": "€/kWh"},
+            {"id": "bomb", "etiqueta": "Precio de la bombona de butano de 12,5 kg", "valor": 16, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var min = Number(v.min), kw = Number(v.kw);
+if (!(min > 0 && kw > 0)) return "Escribe el tiempo de cocina y la potencia, mayores que 0.";
+if (!(v.luz >= 0 && v.gas >= 0 && v.bomb >= 0)) return "Los precios no pueden ser negativos.";
+var util = kw * min / 60 * 0.85;
+var o = [
+  ["Inducción", util / 0.85 * v.luz],
+  ["Vitrocerámica", util / 0.70 * v.luz],
+  ["Gas natural", util / 0.40 * v.gas],
+  ["Butano", util / 0.40 / (12.5 * 13.7) * v.bomb],
+];
+var mejor = o.reduce(function (a, b) { return b[1] < a[1] ? b : a; });
+var r = [["La más barata con tus precios", mejor[0], "texto"]];
+o.forEach(function (x) { r.push([x[0] + ": al mes", x[1] * 30.4, "eur"]); });
+o.forEach(function (x) { r.push([x[0] + ": al año", x[1] * 365, "eur"]); });
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Lo que importa es el calor que llega a la olla, y cada sistema pierde una parte distinta por el camino. Tomamos rendimientos típicos:</p>
+<ul>
+<li><strong>Inducción</strong>: alrededor del 85 %. Calienta directamente el fondo del recipiente.</li>
+<li><strong>Vitrocerámica</strong> (radiante): alrededor del 70 %. Primero calienta el cristal.</li>
+<li><strong>Gas</strong> (natural o butano): alrededor del 40 %. Mucho calor se escapa por los lados de la olla.</li>
+</ul>
+<code class="formula">Coste = calor útil ÷ rendimiento × precio de la energía</code>
+<p>El calor útil sale del tiempo de cocina y de la potencia media de una placa de inducción. Para el butano, una bombona de 12,5 kg tiene unos 171 kWh de energía (13,7 kWh por kilo).</p>
+<h2>Ejemplo</h2>
+<p>Una hora al día a 1,5 kW de media son 1,28 kWh útiles. Con inducción gastas 1,5 kWh de luz (0,23 € al día a 0,15 €/kWh); con vitrocerámica, 1,82 kWh (0,27 €); con gas natural, 3,19 kWh de gas (0,22 € a 0,07 €/kWh), y con butano, unos 0,30 € a 16 € la bombona.</p>
+<p>Los rendimientos reales cambian con el tamaño de la olla, la tapa y el aparato, y la comparación no incluye el término fijo de la factura de gas: si solo usas el gas para cocinar, ese fijo suele hacer que la inducción salga más barata.</p>
+""",
+        "faq": [
+            ("¿Qué gasta más, la inducción o la vitrocerámica?", "La vitrocerámica: para el mismo plato necesita alrededor de un 20 % más de electricidad, porque pierde más calor."),
+            ("¿Es más barato cocinar con gas?", "Por kWh el gas es más barato que la luz, pero se aprovecha mucho peor. Con precios habituales quedan bastante parecidos; la diferencia la marcan tus tarifas y el término fijo del gas."),
+            ("¿Cuánto gasta una placa de inducción al mes?", "Cocinando una hora al día a potencia media, unos 45 kWh al mes: unos 7 € con la luz a 0,15 €/kWh."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "duracion-bombona-butano", "coste-lavadora-por-lavado"],
+    },
+    {
+        "slug": "talla-sujetador",
+        "titulo": "Calculadora de talla de sujetador",
+        "titulo_seo": "Calcular la talla de sujetador: contorno y copa (talla española, europea y UK)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula tu talla de sujetador con las medidas del contorno de bajo pecho y de pecho: talla española, europea y británica con su copa.",
+        "palabras": ["talla sujetador", "calcular talla sujetador", "copa sujetador", "contorno bajo pecho", "talla 85b", "talla europea sujetador", "medir talla de sujetador"],
+        "intro": "Mide con una cinta métrica, sin apretar y con un sujetador sin relleno: el contorno justo por debajo del pecho y el contorno por la parte más saliente del pecho.",
+        "campos": [
+            {"id": "bajo", "etiqueta": "Contorno de bajo pecho", "valor": 72, "min": 50, "max": 150, "paso": "any", "unidad": "cm"},
+            {"id": "pecho", "etiqueta": "Contorno de pecho", "valor": 88, "min": 50, "max": 180, "paso": "any", "unidad": "cm"},
+        ],
+        "calculo": r"""
+var b = Number(v.bajo), p = Number(v.pecho);
+if (!(b >= 55 && b <= 140)) return "El contorno de bajo pecho tiene que estar entre 55 y 140 cm.";
+if (!(p > b)) return "El contorno de pecho tiene que ser mayor que el de bajo pecho.";
+var eu = Math.round(b / 5) * 5, d = p - b;
+var copas = ["AA", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"];
+var i = Math.floor((d - 10) / 2);
+if (d < 10) return "La diferencia entre pecho y bajo pecho es de menos de 10 cm: vuelve a medir. Si es correcta, prueba la copa AA o un top sin copa.";
+if (i >= copas.length) return "La diferencia es de más de 32 cm: busca tallas especiales y prueba en tienda con asesoramiento.";
+var c = copas[i];
+var ukc = { E: "DD", F: "E", G: "F", H: "FF", I: "G", J: "GG", K: "H" }[c] || c;
+var uk = 32 + (eu - 70) / 5 * 2;
+return [
+  ["Talla española", (eu + 15) + c, "texto"],
+  ["Talla europea (EU)", eu + c, "texto"],
+  ["Talla británica (UK)", uk + ukc, "texto"],
+  ["Diferencia pecho − bajo pecho", d.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " cm (copa " + c + ")", "texto"],
+  ["Tallas hermanas (misma capacidad de copa)", i > 0 && copas[i + 1] ? (eu + 10) + copas[i + 1] + " y " + (eu + 20) + copas[i - 1] + " en talla española" : "—", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la talla</h2>
+<p>La talla de sujetador tiene dos partes: el <strong>contorno</strong> (el número) y la <strong>copa</strong> (la letra).</p>
+<ul>
+<li><strong>Contorno</strong>: la medida de bajo pecho redondeada a múltiplos de 5. Esa es la talla europea (70, 75, 80…). La talla española y la francesa suman 15: una europea 70 es una 85 española.</li>
+<li><strong>Copa</strong>: depende de la diferencia entre el pecho y el bajo pecho. Según la norma europea, de 12 a 14 cm es una A, y cada 2 cm más sube una letra: B de 14 a 16, C de 16 a 18, D de 18 a 20, E de 20 a 22…</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Bajo pecho 72 cm y pecho 88 cm: el contorno es 70 (europea) u <strong>85 en talla española</strong>. La diferencia es de 16 cm, copa <strong>C</strong>. Talla 85C española, 70C europea o 32C británica.</p>
+<h2>Las tallas hermanas</h2>
+<p>Si bajas un contorno y subes una copa (o al revés), la capacidad de la copa es la misma. Si el sujetador te queda bien de copa pero suelto de contorno, prueba la talla hermana con un contorno menos y una copa más.</p>
+<p>Cada marca talla un poco distinto, así que tómalo como punto de partida y pruébatelo siempre.</p>
+""",
+        "faq": [
+            ("¿Cómo me mido el contorno de bajo pecho?", "Rodea el torso justo por debajo del pecho, con la cinta horizontal y ajustada pero sin apretar, después de soltar el aire."),
+            ("¿Qué diferencia hay entre la talla española y la europea?", "Solo el número del contorno: la española suma 15 a la europea. Las copas son las mismas."),
+            ("¿Por qué las copas británicas son diferentes?", "A partir de la D, el Reino Unido usa DD, E, F, FF, G… en lugar de E, F, G, H. Una E europea es una DD británica."),
+        ],
+        "relacionadas": ["talla-ropa", "talla-zapatos", "talla-anillo", "cm-pulgadas"],
+    },
 ]

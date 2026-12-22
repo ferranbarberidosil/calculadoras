@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de caída libre: cuánto tarda en caer un objeto y a qué velocidad llega | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.">
+<link rel="canonical" href="https://todocalcula.es/caida-libre/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de caída libre: cuánto tarda en caer un objeto y a qué velocidad llega | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.">
+<meta property="og:url" content="https://todocalcula.es/caida-libre/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Caída libre: tiempo y velocidad de caída", "url": "https://todocalcula.es/caida-libre/", "description": "Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Caen igual de rápido un objeto pesado y uno ligero?", "acceptedAnswer": {"@type": "Answer", "text": "Sin aire, sí: la aceleración de la gravedad es la misma para todos. Con aire, el ligero y con mucha superficie cae más despacio."}}, {"@type": "Question", "name": "¿Cómo calculo la altura de un pozo?", "acceptedAnswer": {"@type": "Answer", "text": "Deja caer una piedra y mide el tiempo hasta que oigas el golpe. Elige 'el tiempo que está cayendo'. Para pozos profundos, resta el tiempo que tarda el sonido en subir (unos 340 m por segundo)."}}, {"@type": "Question", "name": "¿Por qué en la Luna se cae más despacio?", "acceptedAnswer": {"@type": "Answer", "text": "Porque su gravedad es unas seis veces menor que la de la Tierra: un objeto tarda unas 2,5 veces más en caer la misma altura."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Caída libre: tiempo y velocidad de caída", "item": "https://todocalcula.es/caida-libre/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Caída libre: tiempo y velocidad de caída</span></nav>
+  <h1>Caída libre: tiempo y velocidad de caída</h1>
+  <p class="intro">Elige si sabes la altura o el tiempo de caída, y dónde cae el objeto. El cálculo no tiene en cuenta el rozamiento del aire.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Sé</span><select id="modo" name="modo"><option value="h" selected>La altura desde la que cae</option><option value="t">El tiempo que está cayendo</option></select></label><label class="campo" for="x" data-segun="{&quot;modo&quot;: {&quot;h&quot;: &quot;Altura (en metros)&quot;, &quot;t&quot;: &quot;Tiempo de caída (en segundos)&quot;}}"><span class="et">Altura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="20"><span>m</span></div></label><label class="campo" for="g"><span class="et">Dónde cae</span><select id="g" name="g"><option value="9.81" selected>Tierra (9,81 m/s²)</option><option value="1.62">Luna (1,62 m/s²)</option><option value="3.71">Marte (3,71 m/s²)</option><option value="24.79">Júpiter (24,79 m/s²)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmulas de la caída libre</h2>
+<p>Un objeto que cae sin rozamiento acelera de forma constante con la gravedad g (9,81 m/s² en la Tierra):</p>
+<code class="formula">h = ½ · g · t² · t = √(2h ÷ g) · v = g · t = √(2 · g · h)</code>
+<h2>Ejemplo</h2>
+<p>Desde 20 metros (un sexto o séptimo piso): t = √(2 × 20 ÷ 9,81) ≈ <strong>2,02 s</strong>, y llega a 9,81 × 2,02 ≈ <strong>19,8 m/s</strong>, unos 71 km/h.</p>
+<h2>El rozamiento del aire</h2>
+<p>En la vida real el aire frena la caída. Para objetos densos y alturas pequeñas (una piedra desde un puente) el resultado es muy aproximado; para una hoja, una pluma o un paracaidista, no. Una persona en caída libre llega como mucho a unos 200 km/h, su velocidad límite.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Caen igual de rápido un objeto pesado y uno ligero?</summary><p>Sin aire, sí: la aceleración de la gravedad es la misma para todos. Con aire, el ligero y con mucha superficie cae más despacio.</p></details><details><summary>¿Cómo calculo la altura de un pozo?</summary><p>Deja caer una piedra y mide el tiempo hasta que oigas el golpe. Elige &#x27;el tiempo que está cayendo&#x27;. Para pozos profundos, resta el tiempo que tarda el sonido en subir (unos 340 m por segundo).</p></details><details><summary>¿Por qué en la Luna se cae más despacio?</summary><p>Porque su gravedad es unas seis veces menor que la de la Tierra: un objeto tarda unas 2,5 veces más en caer la misma altura.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../energia-cinetica-potencial/"><strong>Energía cinética y potencial de un objeto</strong><span>Calcula la energía cinética y la energía potencial gravitatoria de un objeto según su masa, velocidad y altura, en julios, kJ y kWh.</span></a><a class="tarjeta" href="../metros-por-segundo-a-km-h/"><strong>Conversor de metros por segundo a km/h y millas por hora</strong><span>Convierte velocidades entre metros por segundo, kilómetros por hora, millas por hora y pies por segundo. Ideal para física, deporte y viento.</span></a><a class="tarjeta" href="../velocidad-media/"><strong>Calculadora de velocidad media</strong><span>Calcula la velocidad media en km/h y m/s a partir de la distancia y el tiempo de un trayecto.</span></a><a class="tarjeta" href="../newton-a-kilogramos/"><strong>Conversor de newtons a kilogramos-fuerza y peso en otros planetas</strong><span>Convierte fuerzas entre newtons, kilonewtons, kilogramos-fuerza y libras-fuerza, y calcula cuánto pesa una masa en la Luna, Marte o Júpiter.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}, {"id": "g", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var x = Number(v.x), g = parseFloat(v.g);
+if (!(x > 0)) return "Escribe un valor mayor que 0.";
+var t, h;
+if (v.modo === "h") { h = x; t = Math.sqrt(2 * h / g); } else { t = x; h = 0.5 * g * t * t; }
+var vf = g * t;
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Tiempo de caída", f(t) + " s", "texto"],
+  ["Altura recorrida", f(h) + " m", "texto"],
+  ["Velocidad al llegar", f(vf) + " m/s (" + f(vf * 3.6) + " km/h)", "texto"],
+  ["Velocidad media", f(h / t) + " m/s", "texto"],
+  ["Distancia en el último segundo", t > 1 ? f(h - 0.5 * g * (t - 1) * (t - 1)) + " m" : f(h) + " m", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
