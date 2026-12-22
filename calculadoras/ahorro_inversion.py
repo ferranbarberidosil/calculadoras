@@ -923,4 +923,70 @@ return r;
         ],
         "relacionadas": ["interes-compuesto", "ahorro-objetivo", "ahorro-mensual-jubilacion", "tasa-de-ahorro"],
     },
+{
+        "slug": "premio-loteria-navidad-neto",
+        "titulo": "Premio de la Lotería de Navidad neto: cuánto se queda Hacienda",
+        "titulo_seo": "Cuánto se queda Hacienda del premio de la Lotería de Navidad y del Niño",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto cobras de un premio de la Lotería de Navidad o del Niño después del gravamen del 20 % sobre lo que pasa de 40.000 €, por décimo o participación.",
+        "palabras": ["premio loteria navidad neto", "cuanto se queda hacienda gordo", "gravamen especial loteria", "impuesto premio loteria", "gordo navidad neto", "premio niño hacienda", "participacion loteria premio", "40000 euros exentos loteria"],
+        "intro": "Elige el premio, cuántos décimos tienes y, si es una participación o un décimo compartido, qué porcentaje te toca. Te decimos cuánto retiene Hacienda y cuánto cobras.",
+        "campos": [
+            {"id": "premio", "etiqueta": "Premio", "tipo": "opciones", "valor": "400000", "opciones": [
+                ("400000", "Navidad: el Gordo (400.000 € por décimo)"),
+                ("125000", "Navidad: segundo premio (125.000 € por décimo)"),
+                ("50000", "Navidad: tercer premio (50.000 € por décimo)"),
+                ("20000", "Navidad: cuarto premio (20.000 € por décimo)"),
+                ("6000", "Navidad: quinto premio (6.000 € por décimo)"),
+                ("200000", "El Niño: primer premio (200.000 € por décimo)"),
+                ("75000", "El Niño: segundo premio (75.000 € por décimo)"),
+                ("25000", "El Niño: tercer premio (25.000 € por décimo)"),
+                ("otro", "Otro importe")]},
+            {"id": "otro", "etiqueta": "Premio por décimo", "valor": 100000, "min": 0, "paso": "any", "unidad": "€",
+             "segun": {"premio": {"400000": None, "125000": None, "50000": None, "20000": None, "6000": None, "200000": None, "75000": None, "25000": None, "otro": "Premio por décimo (de 20 €)"}}},
+            {"id": "dec", "etiqueta": "Número de décimos premiados", "valor": 1, "min": 1, "paso": 1},
+            {"id": "part", "etiqueta": "Tu parte (100 % si el décimo es solo tuyo)", "valor": 100, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var p = v.premio === "otro" ? Number(v.otro) : Number(v.premio);
+var d = Math.floor(Number(v.dec)), part = Number(v.part) / 100;
+if (!(p > 0)) return "Escribe el importe del premio por décimo.";
+if (!(d >= 1)) return "Pon al menos 1 décimo.";
+if (!(part > 0 && part <= 1)) return "Tu parte tiene que estar entre el 0 y el 100 %.";
+var bruto = p * d * part;
+var exento = 40000 * d * part;
+var base = Math.max(0, bruto - exento);
+var imp = base * 0.20;
+var r = [
+  ["Cobras (neto)", bruto - imp, "eur"],
+  ["Premio bruto que te corresponde", bruto, "eur"],
+  ["Parte exenta (40.000 € por décimo)", Math.min(bruto, exento), "eur"],
+  ["Retención de Hacienda (20 %)", imp, "eur"],
+  ["Porcentaje del premio que se queda Hacienda", bruto > 0 ? imp / bruto * 100 : 0, "pct"],
+];
+if (imp === 0) r.push(["Nota", "Este premio está exento: no pagas nada a Hacienda y no hay que declararlo en la renta", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo tributan los premios de lotería</h2>
+<p>Los premios de la Lotería Nacional (Navidad, El Niño y los sorteos de los jueves y sábados) pagan un <strong>gravamen especial del 20 %</strong>, pero solo sobre la parte que supera los <strong>40.000 € por décimo</strong>. Lo que no pasa de 40.000 € está exento. El banco retiene el impuesto al cobrar y no hay que incluir el premio en la declaración de la renta.</p>
+<code class="formula">Retención = 20 % × (premio − 40.000 €)</code>
+<p>Si el décimo es compartido o juegas una participación, los 40.000 € exentos se reparten en la misma proporción que el premio. Fuente: <a href="https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2025/diciembre/15/premios-sorteo-loteria-navidad.html" rel="nofollow">Agencia Tributaria, premios del sorteo de Navidad</a> (vigente en 2026).</p>
+<h2>Ejemplos</h2>
+<ul>
+<li><strong>El Gordo</strong> (400.000 € por décimo): Hacienda retiene 20 % × 360.000 = 72.000 € y cobras <strong>328.000 €</strong>.</li>
+<li><strong>Segundo premio</strong> (125.000 €): retención de 17.000 € y cobras 108.000 €.</li>
+<li><strong>Tercer premio</strong> (50.000 €): retención de 2.000 € y cobras 48.000 €.</li>
+<li>El cuarto y el quinto premio no pagan nada.</li>
+<li>Una participación del 10 % de un décimo con el Gordo: 40.000 € brutos, 4.000 € exentos, 7.200 € de retención y cobras 32.800 €.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Hay que declarar el premio de la lotería en la renta?", "No. Los premios de Loterías y Apuestas del Estado tributan con el gravamen especial, que se retiene al cobrar, y no se incluyen en la declaración del IRPF."),
+            ("¿Cómo se cobra un décimo compartido sin pagar de más?", "Al cobrarlo en el banco hay que identificar a todos los ganadores y su porcentaje. Así cada uno aplica su parte de los 40.000 € exentos y el que cobra no tiene que justificar luego que repartió el dinero."),
+            ("¿Las pedreas y el reintegro pagan impuestos?", "No: la pedrea de Navidad (100 € por décimo), las aproximaciones, las terminaciones y el reintegro están muy por debajo de 40.000 € y están exentos."),
+            ("¿Y si vivo en el País Vasco o Navarra?", "Las haciendas forales tienen su propia normativa, que hoy aplica un gravamen equivalente. Si tienes dudas, confírmalo en la hacienda de tu territorio."),
+        ],
+        "relacionadas": ["probabilidad-loteria", "presupuesto-regalos-navidad", "interes-plazo-fijo", "cuanto-tardo-en-ser-millonario"],
+    },
 ]

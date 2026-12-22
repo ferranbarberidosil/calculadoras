@@ -1323,4 +1323,64 @@ return [
         ],
         "relacionadas": ["descuento", "tae", "interes-simple", "margen-beneficio"],
     },
+{
+        "slug": "interes-de-demora",
+        "titulo": "Calculadora de intereses de demora de una deuda",
+        "titulo_seo": "Intereses de demora de una deuda con el interés legal del dinero 2026",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula los intereses de demora de una deuda entre dos fechas con el interés legal del dinero (3,25 %), el de operaciones comerciales o el tipo que elijas.",
+        "palabras": ["intereses de demora", "calcular intereses de demora", "interes legal del dinero 2026", "intereses factura impagada", "interes de demora operaciones comerciales", "interes moratorio", "deuda intereses por dias"],
+        "intro": "Escribe lo que te deben, desde cuándo y hasta cuándo, y el tipo de interés que se aplica. Calculamos los intereses día a día.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Importe de la deuda", "valor": 5000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "desde", "etiqueta": "Fecha desde la que se debe (vencimiento)", "tipo": "fecha", "valor": "2026-01-15"},
+            {"id": "hasta", "etiqueta": "Fecha de pago o de cálculo", "tipo": "fecha", "valor": "hoy"},
+            {"id": "tipo", "etiqueta": "Tipo de interés", "tipo": "opciones", "valor": "3.25", "opciones": [
+                ("3.25", "Interés legal del dinero: 3,25 % (deudas entre particulares)"),
+                ("5.25", "Interés procesal: 5,25 % (tras una sentencia: legal + 2 puntos)"),
+                ("10.40", "Operaciones comerciales entre empresas: 10,40 % (2.º semestre de 2026)"),
+                ("4.0625", "Interés de demora tributario: 4,0625 % (deudas con Hacienda)"),
+                ("otro", "Otro tipo (el de tu contrato)")]},
+            {"id": "otro", "etiqueta": "Tipo de interés anual", "valor": 5, "min": 0, "paso": "any", "unidad": "%",
+             "segun": {"tipo": {"3.25": None, "5.25": None, "10.40": None, "4.0625": None, "otro": "Tipo de interés anual del contrato"}}},
+        ],
+        "calculo": r"""
+var c = Number(v.cap), t = (v.tipo === "otro" ? Number(v.otro) : Number(v.tipo)) / 100;
+if (!(c > 0)) return "Escribe el importe de la deuda.";
+if (!(t >= 0)) return "Escribe un tipo de interés válido.";
+if (!v.desde || !v.hasta) return "Elige las dos fechas.";
+var a = new Date(v.desde + "T00:00:00"), b = new Date(v.hasta + "T00:00:00");
+var dias = Math.round((b - a) / 86400000);
+if (dias <= 0) return "La fecha de pago tiene que ser posterior a la de vencimiento.";
+var i = c * t * dias / 365;
+return [
+  ["Intereses de demora", i, "eur"],
+  ["Total a pagar (deuda + intereses)", c + i, "eur"],
+  ["Días de retraso", dias, "dias"],
+  ["Tipo aplicado", t * 100, "pct"],
+  ["Intereses por cada día de retraso", c * t / 365, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calculan</h2>
+<p>Los intereses de demora se calculan como un interés simple, día a día, desde que la deuda vence hasta que se paga:</p>
+<code class="formula">Intereses = deuda × tipo anual × días ÷ 365</code>
+<h2>Qué tipo se aplica</h2>
+<ul>
+<li><strong>Interés legal del dinero (3,25 %):</strong> se aplica a las deudas entre particulares cuando no se ha pactado otro tipo (artículo 1108 del Código Civil).</li>
+<li><strong>Interés procesal (5,25 %):</strong> desde que hay una sentencia que condena a pagar, el interés legal sube 2 puntos (artículo 576 de la Ley de Enjuiciamiento Civil).</li>
+<li><strong>Operaciones comerciales (10,40 %):</strong> las facturas entre empresas, o entre empresas y la Administración, pagadas tarde. Es el tipo del BCE más 8 puntos, y se revisa cada semestre (Ley 3/2004).</li>
+<li><strong>Interés de demora tributario (4,0625 %):</strong> el que cobra Hacienda por pagar tarde.</li>
+</ul>
+<p>Fuentes: el interés legal (3,25 %) y el de demora tributario (4,0625 %) son los de la Ley 31/2022 de Presupuestos para 2023, prorrogados en 2026 según el <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/guia-principales-novedades/otras-cuestiones-interes.html" rel="nofollow">manual de la Agencia Tributaria</a>. El 10,40 % es el que fija para el segundo semestre de 2026 la <a href="https://boe.es/boe/dias/2026/07/01/pdfs/BOE-A-2026-14327.pdf" rel="nofollow">resolución del Tesoro publicada en el BOE del 1 de julio de 2026</a>.</p>
+<h2>Ejemplo</h2>
+<p>Una deuda de 5.000 € que vence el 15 de enero de 2026 y se paga el 22 de diciembre de 2026 lleva 341 días de retraso. Con el interés legal: 5.000 × 0,0325 × 341 ÷ 365 = <strong>151,82 €</strong> de intereses.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si la deuda abarca varios años con tipos distintos?", "Lo exacto es calcular cada tramo con el tipo de su año o semestre y sumarlos. Puedes hacerlo con esta calculadora poniendo las fechas de cada tramo por separado."),
+            ("¿Puedo pactar un interés de demora más alto?", "Sí, en un contrato se puede pactar otro tipo, pero si es abusivo un juez puede anularlo. En los préstamos hipotecarios a particulares el interés de demora no puede superar el ordinario más 3 puntos."),
+            ("¿Se usa el año de 365 o de 360 días?", "Para los intereses de demora legales se usa el año natural de 365 días. Algunos contratos bancarios usan 360, lo que sube un poco los intereses."),
+        ],
+        "relacionadas": ["interes-simple", "dias-entre-fechas", "deuda-tarjeta", "descuento-pronto-pago"],
+    },
 ]

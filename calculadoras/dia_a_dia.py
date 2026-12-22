@@ -4866,4 +4866,125 @@ return r;
         ],
         "relacionadas": ["consumo-agua-casa", "precio-hora-luz", "duracion-bombona-butano", "coste-lavadora-por-lavado"],
     },
+{
+        "slug": "huella-carbono-viaje",
+        "titulo": "Huella de carbono de un viaje: coche, tren, autobús o avión",
+        "titulo_seo": "Huella de carbono de un viaje: CO₂ en coche, tren, autobús o avión",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los kilos de CO₂ que emite tu viaje en coche, tren, autobús o avión según la distancia y los viajeros, y compara qué medio contamina menos.",
+        "palabras": ["huella de carbono viaje", "co2 viaje avion", "emisiones coche vs tren", "cuanto co2 contamina un avion", "calcular huella carbono", "co2 por kilometro", "emisiones viaje"],
+        "intro": "Escribe la distancia del viaje y cuántas personas viajáis. Te mostramos el CO₂ de cada medio de transporte por persona y en total, para que puedas comparar.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia del viaje (solo ida)", "valor": 600, "min": 0, "paso": "any", "unidad": "km"},
+            {"id": "vuelta", "etiqueta": "Trayecto", "tipo": "opciones", "valor": 2, "opciones": [(1, "Solo ida"), (2, "Ida y vuelta")]},
+            {"id": "pers", "etiqueta": "Personas que viajan", "valor": 2, "min": 1, "paso": 1},
+            {"id": "coche", "etiqueta": "Tu coche", "tipo": "opciones", "valor": "gasolina", "opciones": [
+                ("gasolina", "Gasolina"), ("diesel", "Diésel"), ("hibrido", "Híbrido"), ("electrico", "Eléctrico")]},
+        ],
+        "calculo": r"""
+var km = Number(v.km) * Number(v.vuelta), n = Math.floor(Number(v.pers));
+if (!(km > 0)) return "Escribe la distancia del viaje.";
+if (!(n >= 1)) return "Pon al menos 1 persona.";
+var fc = { gasolina: 0.17, diesel: 0.17, hibrido: 0.12, electrico: 0.04 }[v.coche];
+var coche = km * fc;
+var medios = [
+  ["Coche (todos juntos)", coche],
+  ["Tren", km * 0.03 * n],
+  ["Autobús", km * 0.03 * n],
+  ["Avión", km * (Number(v.km) < 1500 ? 0.15 : 0.11) * n],
+];
+var r = medios.map(function (m) { return [m[0] + ": kg de CO₂ en total", m[1], "num"]; });
+r.unshift(["Coche: kg de CO₂ por persona", coche / n, "num"]);
+var menos = medios.reduce(function (a, b) { return b[1] < a[1] ? b : a; });
+var mas = medios.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
+r.unshift(["El que menos contamina", menos[0] + " (" + Math.round(menos[1]) + " kg)", "texto"]);
+r.push(["El que más contamina", mas[0] + ", " + (menos[1] > 0 ? (mas[1] / menos[1]).toFixed(1).replace(".", ",") : "—") + " veces más", "texto"]);
+r.push(["Árboles que absorben ese CO₂ del coche en un año (aprox.)", coche / 20, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Multiplicamos los kilómetros por un <strong>factor de emisión</strong>: los kilos de CO₂ equivalente por kilómetro. En el coche el factor es por vehículo, así que se reparte entre los que viajáis; en el tren, el autobús y el avión es por pasajero.</p>
+<code class="formula">CO₂ = kilómetros × factor de emisión</code>
+<p>Factores medios aproximados que usamos (kg de CO₂ por km):</p>
+<ul>
+<li>Coche de gasolina o diésel: 0,17 por coche. Híbrido: 0,12. Eléctrico: 0,04, con la mezcla de la red eléctrica española.</li>
+<li>Tren: 0,03 por viajero (la alta velocidad eléctrica suele estar por debajo).</li>
+<li>Autobús de largo recorrido: 0,03 por viajero.</li>
+<li>Avión: 0,15 por viajero en vuelos de menos de 1.500 km y 0,11 en los más largos, sin contar el efecto extra de las emisiones en altura, que algunos estudios estiman en casi el doble.</li>
+</ul>
+<p>Son valores orientativos, en línea con los factores que publican organismos como el Ministerio para la Transición Ecológica o el Gobierno del Reino Unido (DEFRA). Tu resultado real depende del modelo de coche, la ocupación del tren o del avión y la forma de conducir.</p>
+<h2>Ejemplo</h2>
+<p>Un viaje de ida y vuelta de 600 km (1.200 km) entre dos personas: en coche de gasolina, unos 204 kg de CO₂ (102 por persona); en tren, unos 72 kg; en avión, unos 360 kg.</p>
+""",
+        "faq": [
+            ("¿Contamina más el avión o el coche?", "Depende de cuántos vayáis en el coche. Una persona sola en coche emite algo parecido a ir en avión, pero con tres o cuatro ocupantes el coche emite mucho menos por persona."),
+            ("¿Por qué el tren contamina tan poco?", "Porque lleva a muchos viajeros a la vez y en España la mayoría de las líneas son eléctricas, y buena parte de la electricidad viene de renovables."),
+            ("¿Cuánto CO₂ absorbe un árbol?", "Depende mucho de la especie y la edad, pero se suele tomar una media de unos 20 kg de CO₂ al año por árbol adulto. La cifra solo sirve para hacerse una idea."),
+        ],
+        "relacionadas": ["coste-viaje-coche", "consumo-combustible", "coste-coche-electrico-vs-gasolina", "presupuesto-viaje"],
+    },
+{
+        "slug": "consumo-standby",
+        "titulo": "Consumo en modo espera (stand-by): cuánto gastan los aparatos apagados",
+        "titulo_seo": "Cuánto gastan los aparatos en stand-by al año: consumo fantasma",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánta luz y dinero gastan al año la tele, la consola, el decodificador y otros aparatos en modo espera, y cuánto ahorras desenchufándolos.",
+        "palabras": ["consumo standby", "cuanto gasta el modo espera", "consumo fantasma", "gasto aparatos apagados", "stand by consumo luz", "piloto rojo tele gasto", "ahorrar desenchufando"],
+        "intro": "Cuenta cuántos aparatos tienes enchufados de cada tipo. Usamos un consumo en espera típico para cada uno; si conoces el tuyo, añádelo en 'Otros'.",
+        "campos": [
+            {"id": "tv", "etiqueta": "Televisores", "valor": 2, "min": 0, "paso": 1, "ayuda": "1 W cada uno en espera"},
+            {"id": "deco", "etiqueta": "Decodificadores o reproductores multimedia", "valor": 1, "min": 0, "paso": 1, "ayuda": "8 W"},
+            {"id": "consola", "etiqueta": "Consolas en modo reposo", "valor": 1, "min": 0, "paso": 1, "ayuda": "10 W"},
+            {"id": "pc", "etiqueta": "Ordenadores de sobremesa con monitor y altavoces", "valor": 1, "min": 0, "paso": 1, "ayuda": "4 W"},
+            {"id": "equipo", "etiqueta": "Equipos de música y barras de sonido", "valor": 1, "min": 0, "paso": 1, "ayuda": "3 W"},
+            {"id": "coc", "etiqueta": "Microondas, hornos y otros aparatos con reloj", "valor": 2, "min": 0, "paso": 1, "ayuda": "2 W"},
+            {"id": "carg", "etiqueta": "Cargadores enchufados sin nada conectado", "valor": 4, "min": 0, "paso": 1, "ayuda": "0,3 W"},
+            {"id": "otros", "etiqueta": "Otros vatios en espera", "valor": 0, "min": 0, "paso": "any", "unidad": "W"},
+            {"id": "horas", "etiqueta": "Horas al día que pasan en espera", "valor": 20, "min": 0, "max": 24, "paso": "any", "unidad": "h"},
+            {"id": "precio", "etiqueta": "Precio de la luz", "valor": 0.15, "min": 0, "paso": "any", "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = { tv: 1, deco: 8, consola: 10, pc: 4, equipo: 3, coc: 2, carg: 0.3 };
+var total = Number(v.otros) || 0, mayor = ["", 0];
+var nombres = { tv: "Televisores", deco: "Decodificadores", consola: "Consolas", pc: "Ordenadores", equipo: "Equipos de música", coc: "Aparatos con reloj", carg: "Cargadores" };
+for (var k in w) { var n = Math.max(0, Number(v[k]) || 0), x = n * w[k]; total += x; if (x > mayor[1]) mayor = [nombres[k], x]; }
+var h = Number(v.horas), p = Number(v.precio);
+if (!(h >= 0 && h <= 24)) return "Las horas en espera tienen que estar entre 0 y 24.";
+if (!(p >= 0)) return "El precio de la luz no puede ser negativo.";
+if (total <= 0) return "Añade al menos un aparato.";
+var kwh = total * h * 365 / 1000;
+var r = [
+  ["Gasto al año en modo espera", kwh * p, "eur"],
+  ["Consumo al año", kwh, "num"],
+  ["Potencia total en espera (W)", total, "num"],
+  ["Gasto al mes", kwh * p / 12, "eur"],
+  ["Gasto en 10 años", kwh * p * 10, "eur0"],
+];
+if ((Number(v.otros) || 0) > mayor[1]) mayor = ["Otros aparatos", Number(v.otros)];
+r.push(["Lo que más gasta", mayor[0] + " (" + (mayor[1] / total * 100).toFixed(0) + " % del total)", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Muchos aparatos siguen consumiendo un poco cuando están "apagados" con el mando o en reposo: es el <strong>consumo en espera</strong> o consumo fantasma. Sumamos los vatios de todos y los multiplicamos por las horas que pasan así al año:</p>
+<code class="formula">kWh al año = vatios en espera × horas al día × 365 ÷ 1.000</code>
+<code class="formula">Gasto = kWh × precio de la luz</code>
+<p>Consumos típicos en espera que usamos: televisor moderno 1 W, decodificador 8 W, consola en reposo con conexión 10 W, ordenador y periféricos 4 W, equipo de música 3 W, microondas u horno con reloj 2 W y cargador sin nada conectado 0,3 W. Los aparatos nuevos vendidos en la UE tienen límites de consumo en espera, pero los antiguos pueden gastar bastante más.</p>
+<h2>Ejemplo</h2>
+<p>Con los valores de ejemplo (2 teles, 1 decodificador, 1 consola, 1 ordenador, 1 equipo de música, 2 aparatos con reloj y 4 cargadores) suman 32,2 W. Durante 20 horas al día son 235 kWh al año: unos <strong>35 €</strong> con la luz a 0,15 €/kWh.</p>
+<h2>Cómo reducirlo</h2>
+<ul>
+<li>Usa regletas con interruptor para la tele, el decodificador y la consola.</li>
+<li>Desactiva el "inicio rápido" o "modo reposo con conexión" de consolas y teles.</li>
+<li>Desenchufa los cargadores cuando no los uses.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto gasta una tele en stand-by?", "Una tele moderna, menos de 1 W: alrededor de 1 € al año. Una antigua puede gastar 5 a 10 W, de 5 a 11 € al año."),
+            ("¿Merece la pena desenchufar los cargadores?", "Un cargador moderno sin móvil gasta muy poco (unos 0,3 W, menos de 0,50 € al año), pero desenchufarlo también alarga su vida y evita riesgos."),
+            ("¿El router cuenta como consumo en espera?", "No: el router está funcionando todo el día. Gasta unos 6 a 10 W, 8 a 13 € al año. Si quieres incluirlo, añade sus vatios en 'Otros' y pon 24 horas."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "ahorro-bombillas-led", "potencia-contratada-luz"],
+    },
 ]

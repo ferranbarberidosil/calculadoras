@@ -2847,4 +2847,62 @@ return [
         ],
         "relacionadas": ["numeros-romanos", "redondear-numeros", "calculadora-basica", "notacion-cientifica"],
     },
+{
+        "slug": "probabilidad-loteria",
+        "titulo": "Probabilidad de ganar la lotería: Primitiva, Bonoloto, Euromillones",
+        "titulo_seo": "Probabilidad de ganar la Primitiva, la Bonoloto, el Euromillones o el Gordo",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la probabilidad de acertar el primer premio de la Primitiva, Bonoloto, Euromillones, El Gordo o la Lotería de Navidad según tus apuestas y sorteos.",
+        "palabras": ["probabilidad ganar loteria", "probabilidad primitiva", "probabilidad euromillones", "probabilidad bonoloto", "probabilidad gordo navidad", "cuantas combinaciones primitiva", "posibilidades de ganar la loteria"],
+        "intro": "Elige el juego, cuántas apuestas haces en cada sorteo y en cuántos sorteos juegas al año. Te decimos tus posibilidades de llevarte el primer premio.",
+        "campos": [
+            {"id": "juego", "etiqueta": "Juego", "tipo": "opciones", "valor": "primitiva", "opciones": [
+                ("primitiva", "La Primitiva o Bonoloto (6 de 49)"),
+                ("primitivare", "Primitiva con reintegro: categoría especial (6 + reintegro)"),
+                ("euro", "Euromillones (5 de 50 + 2 estrellas de 12)"),
+                ("gordo", "El Gordo de la Primitiva (5 de 54 + clave)"),
+                ("nacional", "Lotería Nacional o de Navidad (un décimo, 100.000 números)")]},
+            {"id": "ap", "etiqueta": "Apuestas (o décimos de números distintos) por sorteo", "valor": 1, "min": 1, "paso": 1},
+            {"id": "sorteos", "etiqueta": "Sorteos en los que juegas al año", "valor": 52, "min": 1, "paso": 1},
+            {"id": "precio", "etiqueta": "Precio de cada apuesta o décimo", "valor": 1, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var C = function (n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+var tot = { primitiva: C(49, 6), primitivare: C(49, 6) * 10, euro: C(50, 5) * C(12, 2), gordo: C(54, 5) * 10, nacional: 100000 }[v.juego];
+var a = Math.floor(Number(v.ap)), s = Math.floor(Number(v.sorteos)), pr = Number(v.precio) || 0;
+if (!(a >= 1 && s >= 1)) return "Pon al menos 1 apuesta y 1 sorteo.";
+if (a > tot) return "No puedes hacer más apuestas distintas que combinaciones posibles (" + Math.round(tot) + ").";
+var p = a / tot;
+var pAnio = 1 - Math.pow(1 - p, s);
+var anios = 1 / pAnio;
+return [
+  ["Combinaciones posibles", tot, "int"],
+  ["Probabilidad en un sorteo: 1 entre", tot / a, "int"],
+  ["Probabilidad en un año: 1 entre", Math.round(1 / pAnio), "int"],
+  ["Años que tardarías de media en ganarlo", anios, "num"],
+  ["Gasto al año", a * s * pr, "eur"],
+  ["Gasto medio hasta que te toque", a * pr * tot / a, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La probabilidad de acertar con una apuesta es 1 entre el número de combinaciones posibles. Las combinaciones se cuentan con el número combinatorio: de cuántas formas se pueden elegir k números de n sin importar el orden.</p>
+<code class="formula">C(n, k) = n! ÷ (k! × (n − k)!)</code>
+<ul>
+<li><strong>Primitiva y Bonoloto:</strong> C(49, 6) = 13.983.816 combinaciones. Si además quieres acertar el reintegro (de 0 a 9), son 10 veces más.</li>
+<li><strong>Euromillones:</strong> C(50, 5) × C(12, 2) = 2.118.760 × 66 = 139.838.160.</li>
+<li><strong>El Gordo de la Primitiva:</strong> C(54, 5) × 10 = 31.625.100.</li>
+<li><strong>Lotería de Navidad:</strong> hay 100.000 números, así que un décimo tiene 1 posibilidad entre 100.000 de llevarse el Gordo.</li>
+</ul>
+<p>Con varias apuestas distintas la probabilidad se multiplica por su número. Para un año entero usamos la probabilidad de no ganar en ningún sorteo: 1 − (1 − p)<sup>sorteos</sup>.</p>
+<h2>Ejemplo</h2>
+<p>Una apuesta de Primitiva cada semana (52 sorteos) da una probabilidad de 1 entre unos 268.920 al año: de media tardarías casi 269.000 años en acertar los seis números.</p>
+""",
+        "faq": [
+            ("¿Qué es más fácil, la Primitiva o el Euromillones?", "La Primitiva: 1 entre 13.983.816 frente a 1 entre 139.838.160 del Euromillones, que es 10 veces más difícil (aunque sus botes suelen ser mayores)."),
+            ("¿Jugar siempre el mismo número aumenta las posibilidades?", "No. Cada sorteo es independiente: todas las combinaciones tienen la misma probabilidad, salgan o no en sorteos anteriores."),
+            ("¿Es más fácil que toque el Gordo de Navidad?", "Sí: 1 entre 100.000 por décimo, mucho más fácil que la Primitiva. Además, alrededor del 15 % de los números tienen algún premio, aunque la mayoría solo recupera el dinero."),
+        ],
+        "relacionadas": ["probabilidad", "combinaciones-permutaciones", "premio-loteria-navidad-neto", "numero-aleatorio-sorteo"],
+    },
 ]
