@@ -6,11 +6,16 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
-- [ ] plazo-prestamo-segun-cuota — en cuánto tiempo pago un préstamo con una cuota que yo elijo (prestamos-e-hipotecas)
-- [ ] interes-prestamo-segun-cuota — qué interés me cobran según el importe, la cuota y el plazo (prestamos-e-hipotecas)
-- [ ] comparar-prestamos — comparar dos préstamos: cuota, intereses y coste total (prestamos-e-hipotecas)
-- [ ] ampliar-plazo-hipoteca — cuánto baja la cuota y cuánto más pagas al ampliar el plazo de la hipoteca (prestamos-e-hipotecas)
-- [ ] reducir-cuota-o-plazo — al amortizar, qué ahorra más: reducir la cuota o el plazo (prestamos-e-hipotecas)
+- [ ] hipoteca-mixta — cuota de una hipoteca mixta: tramo fijo y después euríbor más diferencial (prestamos-e-hipotecas)
+- [ ] cambiar-hipoteca-de-banco — si compensa cambiar la hipoteca de banco (subrogación): ahorro frente a gastos (prestamos-e-hipotecas)
+- [ ] prestamo-americano — préstamo americano: solo intereses y el capital al final (prestamos-e-hipotecas)
+- [ ] financiacion-cuota-final-coche — financiación de coche con cuota final o valor futuro garantizado (prestamos-e-hipotecas)
+- [ ] renting-o-comprar-coche — renting o comprar un coche financiado: qué sale más barato (prestamos-e-hipotecas)
+- [ ] porcentaje-financiacion-hipoteca — qué porcentaje del precio o de la tasación me financia el banco (LTV) (prestamos-e-hipotecas)
+- [ ] intereses-hipoteca-por-anio — capital e intereses que pago en un año concreto de la hipoteca (prestamos-e-hipotecas)
+- [ ] intereses-prestamo-por-dias — intereses de un préstamo o deuda por días con base 360 o 365 (prestamos-e-hipotecas)
+- [ ] cuanto-me-prestan-segun-cuota — cuánto dinero puedo pedir según la cuota que puedo pagar (prestamos-e-hipotecas)
+- [ ] subida-euribor-cuota — cuánto sube o baja mi cuota si el euríbor cambia (prestamos-e-hipotecas)
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
@@ -431,3 +436,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] financiar-compra-a-plazos — publicada el 2026-12-22
 - [x] reunificar-deudas — publicada el 2026-12-22
 - [x] hipoteca-bonificada-compensa — publicada el 2026-12-22
+- [x] plazo-prestamo-segun-cuota — publicada el 2026-12-22
+- [x] interes-prestamo-segun-cuota — publicada el 2026-12-22
+- [x] comparar-prestamos — publicada el 2026-12-22
+- [x] ampliar-plazo-hipoteca — publicada el 2026-12-22
+- [x] comision-amortizacion-anticipada — publicada el 2026-12-22
+- [x] reducir-cuota-o-plazo — descartada (ya la cubre amortizacion-anticipada)

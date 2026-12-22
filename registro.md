@@ -79,3 +79,4 @@
 | 2026-12-22 | 5 (publicadas directamente: comisiones del bróker al año, amortización de un bien, cuánto gastar al día hasta fin de mes, cashback anual y TIR con fechas) | 420 |
 | 2026-12-22 | 5 (publicadas directamente: yield on cost, regla del 4 %, fondo indexado o gestionado, valor futuro de una renta y cuánto me queda de hipoteca; ahorro e inversión llega a 102 y la cola se rellena con 10 ideas de préstamos) | 425 |
 | 2026-12-22 | 5 (publicadas directamente: hipoteca con carencia, coste de un minicrédito, comprar a plazos, reunificar deudas y si compensa la hipoteca bonificada; empieza el objetivo de 100 en préstamos e hipotecas) | 430 |
+| 2026-12-22 | 5 (publicadas directamente: plazo según la cuota, interés según la cuota, comparar dos préstamos, ampliar el plazo de la hipoteca y comisión por amortización anticipada; cola rellenada con 10 ideas de préstamos) | 435 |

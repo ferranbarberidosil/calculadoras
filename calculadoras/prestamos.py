@@ -923,4 +923,286 @@ return [
         ],
         "relacionadas": ["hipoteca", "hipoteca-fija-vs-variable", "cuanto-me-queda-de-hipoteca", "euribor-revision-hipoteca"],
     },
+    {
+        "slug": "plazo-prestamo-segun-cuota",
+        "titulo": "¿En cuánto tiempo pago un préstamo con la cuota que elijo?",
+        "titulo_seo": "Plazo de un préstamo según la cuota: cuántos meses tardo en pagarlo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuántos meses tardarás en devolver un préstamo pagando la cuota que tú elijas, cuánto pagarás de intereses y cuánto será la última cuota.",
+        "palabras": ["plazo prestamo segun cuota", "en cuanto tiempo pago un prestamo", "cuantos meses tardo en pagar", "numero de cuotas prestamo", "plazo segun cuota mensual", "cuanto tardo en pagar una deuda"],
+        "intro": "Escribe lo que pides o lo que debes, el interés anual y la cuota que puedes pagar cada mes. Verás cuántas cuotas necesitas y cuánto pagarás en total.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo o deuda pendiente", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "cuota", "etiqueta": "Cuota que quieres pagar al mes", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, C = Number(v.cuota);
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(C > 0)) return "Escribe la cuota mensual.";
+if (C <= P * i) return "Con esa cuota no llegas a pagar ni los intereses del primer mes (" + (P * i).toLocaleString("es-ES", {maximumFractionDigits: 2}) + " €): la deuda no bajaría nunca.";
+var b = P, m = 0, tot = 0, ult = 0;
+while (b > 0.005 && m < 1200) { b = b * (1 + i); ult = Math.min(C, b); b -= ult; tot += ult; m++; }
+var a = Math.floor(m / 12), r = m % 12;
+return [
+  ["Número de cuotas", m, "meses"],
+  ["Plazo", a + (a === 1 ? " año" : " años") + (r ? " y " + r + (r === 1 ? " mes" : " meses") : ""), "texto"],
+  ["Total que pagarás", tot, "eur"],
+  ["Intereses totales", tot - P, "eur"],
+  ["Última cuota", ult, "eur"],
+  ["Intereses del primer mes", P * i, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada mes se suman los intereses de lo que debes y se resta la cuota. Se repite hasta que la deuda llega a cero. La última cuota suele ser algo menor, porque solo queda un resto. El número de cuotas sale también de esta fórmula del sistema francés:</p>
+<code class="formula">n = −ln(1 − P × i ÷ C) ÷ ln(1 + i)</code>
+<p>donde P es el importe, C la cuota e i el interés mensual (TIN ÷ 12).</p>
+<h2>Ejemplo</h2>
+<p>Debes 10.000 € al 6 % y pagas 300 € al mes. El interés mensual es del 0,5 %: n = −ln(1 − 50 ÷ 300) ÷ ln(1,005) ≈ 36,6. Necesitas 37 cuotas, poco más de 3 años, y pagas unos 950 € de intereses.</p>
+<h2>Cómo usarla</h2>
+<ul>
+<li>Prueba varias cuotas: subir un poco la cuota acorta mucho el plazo cuando el interés es alto.</li>
+<li>Si la cuota apenas supera los intereses del primer mes, tardarás muchísimo en pagar. Es lo que pasa con las tarjetas revolving.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué la última cuota es más pequeña?", "Porque el préstamo no suele acabar justo en una cuota entera. La última solo paga lo que queda."),
+            ("¿Sirve para una tarjeta de crédito?", "Sí. Pon lo que debes, el TIN de la tarjeta y lo que pagas al mes. Si no hay compras nuevas, verás cuándo terminas."),
+            ("¿Y si el banco me pide un plazo fijo?", "Usa la calculadora de préstamo personal con ese plazo. Esta sirve para saber el plazo cuando tú decides la cuota."),
+        ],
+        "relacionadas": ["prestamo-personal", "deuda-tarjeta", "plan-pagar-deudas", "interes-prestamo-segun-cuota"],
+    },
+    {
+        "slug": "interes-prestamo-segun-cuota",
+        "titulo": "¿Qué interés me cobran? Calcula el TIN y la TAE según la cuota",
+        "titulo_seo": "Qué interés me cobran según la cuota: TIN y TAE de un préstamo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Descubre el TIN y la TAE reales de un préstamo a partir del importe, la cuota mensual y el número de cuotas, con la comisión de apertura si la hay.",
+        "palabras": ["que interes me cobran", "calcular tin segun cuota", "interes de un prestamo segun cuota", "tae real prestamo", "calcular tipo de interes prestamo", "interes oculto financiacion"],
+        "intro": "Escribe cuánto te prestan, la cuota mensual y cuántas cuotas pagas. Si te cobran comisión de apertura, añádela. Verás el interés que te están aplicando de verdad.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe que te prestan", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "cuota", "etiqueta": "Cuota mensual", "valor": 304.22, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "n", "etiqueta": "Número de cuotas", "valor": 36, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "com", "etiqueta": "Comisión de apertura y gastos al firmar", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), C = Number(v.cuota), n = Math.round(Number(v.n)), G = Number(v.com) || 0;
+if (!(P > 0) || !(C > 0) || !(n >= 1)) return "Escribe el importe, la cuota y el número de cuotas.";
+if (C * n < P) return "Con esas cuotas devuelves menos de lo que te prestan: revisa los datos.";
+function tasa(cap) {
+  if (C * n <= cap) return 0;
+  var lo = 0, hi = 1;
+  for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; var pv = C * (1 - Math.pow(1 + mid, -n)) / mid; if (pv > cap) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+var i = tasa(P), j = tasa(P - G);
+if (G >= P) return "La comisión no puede ser mayor que el importe.";
+return [
+  ["TIN (interés nominal anual)", i * 1200, "pct"],
+  ["TAE (con la comisión)", (Math.pow(1 + j, 12) - 1) * 100, "pct"],
+  ["Total que pagarás en cuotas", C * n, "eur"],
+  ["Intereses totales", C * n - P, "eur"],
+  ["Coste total con la comisión", C * n - P + G, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un préstamo de cuota fija (sistema francés), el importe, la cuota, el número de cuotas y el interés están unidos por esta fórmula:</p>
+<code class="formula">Importe = Cuota × (1 − (1 + i)<sup>−n</sup>) ÷ i</code>
+<p>Como no se puede despejar el interés i directamente, la calculadora lo busca por aproximaciones sucesivas hasta que la fórmula cuadra. El TIN es i × 12. Para la TAE se repite el cálculo restando del importe la comisión de apertura (lo que recibes de verdad) y se anualiza: TAE = (1 + i)<sup>12</sup> − 1.</p>
+<h2>Ejemplo</h2>
+<p>Te prestan 10.000 € y pagas 36 cuotas de 304,22 €. El TIN que cuadra es del 6 %. Si además te cobraron 200 € de comisión, la TAE sube a cerca del 7,5 %.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>Saber el interés real de una financiación de tienda o concesionario que solo te dice la cuota.</li>
+<li>Comprobar que la TAE que anuncia el banco coincide con la cuota que te ofrece.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué no coincide con la TAE del contrato?", "La TAE oficial puede incluir otros gastos obligatorios, como un seguro. Súmalos a la comisión para acercarte a ella."),
+            ("¿Qué diferencia hay entre TIN y TAE?", "El TIN es el interés que se aplica a la deuda. La TAE incluye además las comisiones y la frecuencia de pago, así que sirve para comparar ofertas."),
+            ("¿Y si la última cuota es distinta?", "La calculadora supone cuotas iguales. Si la última es muy diferente, el resultado será solo aproximado."),
+        ],
+        "relacionadas": ["tae", "prestamo-personal", "financiar-compra-a-plazos", "plazo-prestamo-segun-cuota"],
+    },
+    {
+        "slug": "comparar-prestamos",
+        "titulo": "Comparador de dos préstamos",
+        "titulo_seo": "Comparar dos préstamos: cuota, intereses, TAE y coste total",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara dos ofertas de préstamo con su interés, plazo y comisión de apertura: cuota mensual, intereses, TAE y cuál te sale más barato.",
+        "palabras": ["comparar prestamos", "comparador de prestamos", "que prestamo es mejor", "comparar dos prestamos", "comparar ofertas de financiacion", "prestamo mas barato"],
+        "intro": "Escribe cuánto necesitas y las condiciones de cada oferta. Verás la cuota, la TAE y el coste total de las dos, y cuál te sale más barata.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe que necesitas", "valor": 15000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "ta", "etiqueta": "Préstamo A: interés anual (TIN)", "valor": 6.5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "pa", "etiqueta": "Préstamo A: plazo", "valor": 5, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "ca", "etiqueta": "Préstamo A: comisión de apertura", "valor": 0, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "tb", "etiqueta": "Préstamo B: interés anual (TIN)", "valor": 5.5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "pb", "etiqueta": "Préstamo B: plazo", "valor": 5, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "cb", "etiqueta": "Préstamo B: comisión de apertura", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp);
+if (!(P > 0)) return "Escribe el importe que necesitas.";
+function cuota(i, n) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+function tasa(cap, C, n) {
+  if (C * n <= cap) return 0;
+  var lo = 0, hi = 1;
+  for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; var pv = C * (1 - Math.pow(1 + mid, -n)) / mid; if (pv > cap) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function oferta(t, p, c) {
+  var i = (Number(t) || 0) / 1200, n = Math.round(Number(p) * 12), com = P * (Number(c) || 0) / 100;
+  var q = cuota(i, n);
+  return {q: q, n: n, com: com, intereses: q * n - P, coste: q * n - P + com, tae: (Math.pow(1 + tasa(P - com, q, n), 12) - 1) * 100};
+}
+if (!(Number(v.pa) >= 1) || !(Number(v.pb) >= 1)) return "El plazo tiene que ser de al menos 1 año.";
+var A = oferta(v.ta, v.pa, v.ca), B = oferta(v.tb, v.pb, v.cb);
+var d = A.coste - B.coste, f = function (x) { return Math.abs(x).toLocaleString("es-ES", {maximumFractionDigits: 0}); };
+var ver = Math.abs(d) < 0.5 ? "Cuestan lo mismo" : (d > 0 ? "B es más barato: ahorras " + f(d) + " €" : "A es más barato: ahorras " + f(d) + " €");
+return [
+  ["¿Cuál sale más barato?", ver, "texto"],
+  ["Cuota A", A.q, "eur"],
+  ["Cuota B", B.q, "eur"],
+  ["TAE A", A.tae, "pct"],
+  ["TAE B", B.tae, "pct"],
+  ["Intereses A", A.intereses, "eur"],
+  ["Intereses B", B.intereses, "eur"],
+  ["Comisión A", A.com, "eur"],
+  ["Comisión B", B.com, "eur"],
+  ["Coste total A (intereses + comisión)", A.coste, "eur"],
+  ["Coste total B (intereses + comisión)", B.coste, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada oferta se calcula la cuota con el sistema francés y se suman los intereses de todas las cuotas y la comisión de apertura. Eso es lo que te cuesta el préstamo:</p>
+<code class="formula">Cuota = Importe × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<code class="formula">Coste total = cuota × n − importe + comisión</code>
+<p>La TAE se obtiene buscando el interés que iguala lo que recibes de verdad (importe menos comisión) con las cuotas que pagas.</p>
+<h2>Ejemplo</h2>
+<p>Necesitas 15.000 € a 5 años. La oferta A es al 6,5 % sin comisión: cuota de 293,49 € y 2.609 € de intereses. La B es al 5,5 % con un 2 % de comisión (300 €): cuota de 286,52 €, 2.191 € de intereses y 2.491 € de coste total. B sale unos 118 € más barata.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>Si los plazos son distintos, el más largo casi siempre tiene la cuota más baja pero más intereses.</li>
+<li>Si alguna oferta exige seguros o abrir una cuenta con comisiones, suma ese coste a la comisión.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Me fijo en la TAE o en el coste total?", "Con el mismo plazo, la TAE más baja es la más barata. Con plazos distintos, mira el coste total y si puedes asumir la cuota."),
+            ("¿La comisión se paga aparte?", "Aquí se supone que la pagas al firmar o que te la descuentan del dinero que recibes. Por eso sube la TAE."),
+            ("¿Sirve para hipotecas?", "Sí, para comparar dos ofertas de tipo fijo. Para tipo variable, el resultado es orientativo porque el euríbor cambiará."),
+        ],
+        "relacionadas": ["prestamo-personal", "tae", "interes-prestamo-segun-cuota", "hipoteca-bonificada-compensa"],
+    },
+    {
+        "slug": "ampliar-plazo-hipoteca",
+        "titulo": "¿Cuánto baja la cuota si amplío el plazo de la hipoteca?",
+        "titulo_seo": "Ampliar el plazo de la hipoteca: nueva cuota y cuánto más pagas",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto baja la cuota al alargar el plazo de tu hipoteca y cuántos intereses de más pagarás por ello, contando los gastos de la novación.",
+        "palabras": ["ampliar plazo hipoteca", "alargar hipoteca", "ampliacion plazo hipoteca cuota", "novacion hipoteca plazo", "bajar cuota hipoteca alargando", "cuanto baja la cuota si alargo la hipoteca"],
+        "intro": "Escribe lo que te queda por pagar, el interés y los años que quedan. Después, los años que tendrías si amplías el plazo. Verás la nueva cuota y cuánto te cuesta ese alivio.",
+        "campos": [
+            {"id": "pend", "etiqueta": "Capital pendiente", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "quedan", "etiqueta": "Años que quedan ahora", "valor": 20, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "nuevo", "etiqueta": "Años que quedarían al ampliar", "valor": 30, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "gastos", "etiqueta": "Gastos de la ampliación (notaría, registro, comisión)", "valor": 600, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var P = Number(v.pend), i = (Number(v.tin) || 0) / 1200, n0 = Math.round(Number(v.quedan) * 12), n1 = Math.round(Number(v.nuevo) * 12), G = Number(v.gastos) || 0;
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n0 >= 1) || !(n1 >= 1)) return "Escribe los años.";
+if (n1 <= n0) return "El plazo nuevo tiene que ser mayor que el actual para ampliar.";
+function cuota(n) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var q0 = cuota(n0), q1 = cuota(n1), I0 = q0 * n0 - P, I1 = q1 * n1 - P;
+return [
+  ["Cuota actual", q0, "eur"],
+  ["Cuota con el plazo ampliado", q1, "eur"],
+  ["Lo que baja la cuota al mes", q0 - q1, "eur"],
+  ["Intereses que te quedan ahora", I0, "eur"],
+  ["Intereses con el plazo ampliado", I1, "eur"],
+  ["Coste extra de ampliar (intereses + gastos)", I1 - I0 + G, "eur"],
+  ["Coste extra por cada euro que baja la cuota", (I1 - I0 + G) / ((q0 - q1) * n0), "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota de lo que te queda por pagar con los años actuales y con los nuevos, con la fórmula del sistema francés:</p>
+<code class="formula">Cuota = Pendiente × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>Los intereses que te quedan son la suma de todas las cuotas menos el capital pendiente. La diferencia entre las dos opciones, más los gastos de la novación, es lo que te cuesta ampliar.</p>
+<p>La última línea dice cuántos euros extra pagas por cada euro de alivio en la cuota durante los años que te quedaban: si sale 0,8, cada euro que te ahorras ahora te cuesta 0,80 € más adelante.</p>
+<h2>Ejemplo</h2>
+<p>Te quedan 150.000 € a 20 años al 3 %: la cuota es de 831,90 €. Si amplías a 30 años, baja a 632,41 €, casi 200 € menos al mes. A cambio, pagas unos 27.900 € más de intereses.</p>
+<h2>Antes de ampliar</h2>
+<ul>
+<li>Pregunta al banco si la novación tiene comisión y quién paga notaría y registro.</li>
+<li>Muchos bancos limitan la edad al final del préstamo (por ejemplo, 75 años).</li>
+<li>Si después te sobra dinero, puedes amortizar para recuperar parte de esos intereses.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Ampliar el plazo baja el interés?", "No. El interés es el mismo; lo que cambia es que devuelves el capital más despacio y por eso pagas intereses durante más años."),
+            ("¿Cuánto cuesta ampliar el plazo?", "Es una novación del préstamo: suele haber gastos de notaría y registro y, según el contrato, una comisión. Pide el detalle al banco y ponlo en gastos."),
+            ("¿Es mejor ampliar o reunificar deudas?", "Si solo tienes la hipoteca, ampliar es más sencillo. Si tienes otras deudas caras, mira también la calculadora de reunificar deudas."),
+        ],
+        "relacionadas": ["cuota-hipoteca-por-plazo", "cuanto-me-queda-de-hipoteca", "hipoteca", "reunificar-deudas"],
+    },
+    {
+        "slug": "comision-amortizacion-anticipada",
+        "titulo": "Comisión por amortización anticipada de la hipoteca",
+        "titulo_seo": "Comisión por amortizar la hipoteca: límites legales y cuánto pagas",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la comisión máxima por amortizar o cancelar tu hipoteca antes de tiempo según los límites legales de la Ley 5/2019 para tipo fijo y variable.",
+        "palabras": ["comision amortizacion anticipada", "comision cancelacion hipoteca", "compensacion reembolso anticipado", "cuanto cobra el banco por amortizar", "comision amortizar hipoteca fija", "ley 5/2019 comision"],
+        "intro": "Elige el tipo de hipoteca, los años que han pasado desde que la firmaste y cuánto vas a adelantar. Si tu contrato fija una comisión más baja, escríbela.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de hipoteca", "tipo": "opciones", "valor": "fijo", "opciones": [("fijo", "Tipo fijo"), ("var3", "Tipo variable (límite de 3 años)"), ("var5", "Tipo variable (límite de 5 años)"), ("nov", "Variable pasada a fijo por novación o subrogación")]},
+            {"id": "anios", "etiqueta": "Años desde la firma", "valor": 4, "unidad": "años", "min": 0, "paso": 0.5},
+            {"id": "imp", "etiqueta": "Dinero que vas a amortizar", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "pact", "etiqueta": "Comisión de tu contrato (opcional)", "valor": "", "unidad": "%", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+var t = v.tipo, a = Number(v.anios), A = Number(v.imp);
+if (!(a >= 0)) return "Escribe los años desde la firma.";
+if (!(A > 0)) return "Escribe cuánto vas a amortizar.";
+var lim, tramo;
+if (t === "fijo") { lim = a < 10 ? 2 : 1.5; tramo = a < 10 ? "2 % en los 10 primeros años" : "1,5 % a partir del año 10"; }
+else if (t === "var3") { lim = a < 3 ? 0.25 : 0; tramo = a < 3 ? "0,25 % en los 3 primeros años" : "0 % pasados los 3 primeros años"; }
+else if (t === "var5") { lim = a < 5 ? 0.15 : 0; tramo = a < 5 ? "0,15 % en los 5 primeros años" : "0 % pasados los 5 primeros años"; }
+else { lim = a < 3 ? 0.05 : 0; tramo = a < 3 ? "0,05 % en los 3 primeros años tras el cambio" : "0 % pasados 3 años desde el cambio"; }
+var p = v.pact === "" || v.pact === null || v.pact === undefined ? NaN : Number(v.pact);
+var apl = isFinite(p) ? Math.min(p, lim) : lim;
+return [
+  ["Comisión máxima", A * apl / 100, "eur"],
+  ["Porcentaje que se aplica", apl, "pct"],
+  ["Límite legal en tu caso", tramo, "texto"],
+  ["Lo que pagas en total (amortización + comisión)", A * (1 + apl / 100), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Límites legales</h2>
+<p>Para las hipotecas sobre vivienda firmadas (o subrogadas o novadas) desde el 16 de junio de 2019, la Ley 5/2019 de contratos de crédito inmobiliario (artículo 23) limita lo que el banco puede cobrar por amortizar antes de tiempo, total o parcialmente. Según el Banco de España, los límites son:</p>
+<ul>
+<li><strong>Tipo fijo:</strong> 2 % de lo amortizado durante los 10 primeros años y 1,5 % después.</li>
+<li><strong>Tipo variable:</strong> el contrato elige una de dos opciones: 0,25 % durante los 3 primeros años o 0,15 % durante los 5 primeros años. Después, 0 %.</li>
+<li><strong>Cambio de variable a fijo</strong> por novación o subrogación: 0,05 % durante los 3 primeros años. Después, 0 %.</li>
+</ul>
+<p>Además, la compensación nunca puede superar la pérdida financiera real que sufre el banco. Si tu contrato fija un porcentaje más bajo, se aplica el del contrato.</p>
+<code class="formula">Comisión = dinero amortizado × porcentaje aplicable</code>
+<h2>Ejemplo</h2>
+<p>Hipoteca fija firmada hace 4 años: amortizas 20.000 €. Como estás dentro de los 10 primeros años, la comisión máxima es el 2 %: 400 €.</p>
+<p>Fuente: Ley 5/2019, de 15 de marzo, reguladora de los contratos de crédito inmobiliario (BOE), y Portal del Cliente Bancario del Banco de España, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Y si mi hipoteca es anterior a junio de 2019?", "Se aplica lo que diga tu contrato con los límites de la ley anterior (Ley 41/2007). Esta calculadora no cubre esos casos: revisa tu escritura."),
+            ("¿Cómo sé qué opción de tipo variable tengo?", "Lo dice la escritura y la Ficha Europea de Información Normalizada (FEIN): busca «compensación por reembolso anticipado»."),
+            ("¿Compensa amortizar pagando comisión?", "Casi siempre, si el interés de la hipoteca es alto. Compara la comisión con el ahorro en intereses de la calculadora de amortización anticipada."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "cuanto-me-queda-de-hipoteca", "hipoteca-fija-vs-variable", "hipoteca"],
+    },
 ]
