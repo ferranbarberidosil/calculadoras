@@ -2757,4 +2757,94 @@ return r;
         ],
         "relacionadas": ["distancia-entre-dos-puntos", "seno-coseno-tangente", "determinante-matriz", "pitagoras"],
     },
+{
+        "slug": "numero-en-letras",
+        "titulo": "Convertir números a letras",
+        "titulo_seo": "Número en letras: escribir cantidades en letra para cheques y facturas",
+        "categoria": "matematicas",
+        "descripcion": "Escribe cualquier número o cantidad en euros con letras, para cheques, facturas, recibos y contratos, en minúsculas y en mayúsculas.",
+        "palabras": ["numero en letras", "convertir numeros a letras", "cantidad en letra", "como se escribe", "numeros en letras cheque", "importe en letras factura", "escribir numeros con letras"],
+        "intro": "Escribe el número con coma para los decimales (por ejemplo 1.234,56) y elige si es una cantidad en euros o un número sin más.",
+        "campos": [
+            {"id": "x", "etiqueta": "Número o cantidad", "tipo": "texto", "valor": "1234,56", "ejemplo": "Por ejemplo: 1234,56 o 2.500.000"},
+            {"id": "modo", "etiqueta": "Escribirlo como", "tipo": "opciones", "valor": "eur", "opciones": [("eur", "Cantidad en euros"), ("num", "Número")]},
+        ],
+        "calculo": r"""
+var s = String(v.x).trim().replace(/\s/g, "").replace(/€/g, "");
+if (!s) return "Escribe un número.";
+var neg = s[0] === "-";
+if (neg) s = s.slice(1);
+if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+if (!/^\d+(\.\d+)?$/.test(s)) return "Escribe un número válido, con coma para los decimales (por ejemplo 1.234,56).";
+var ent = s.split(".")[0].replace(/^0+(?=\d)/, ""), dec = s.split(".")[1] || "";
+if (ent.length > 12) return "El número es demasiado grande: como máximo, 999.999.999.999.";
+var U = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"];
+var D = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
+var C = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+function tres(n, ap) {
+  if (n === 100) return "cien";
+  var c = Math.floor(n / 100), r = n % 100, t = [];
+  if (c) t.push(C[c]);
+  if (r) {
+    var w = r < 30 ? U[r] : D[Math.floor(r / 10)] + (r % 10 ? " y " + U[r % 10] : "");
+    if (ap) w = w.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un");
+    t.push(w);
+  }
+  return t.join(" ");
+}
+function miles(n, ap) {
+  var m = Math.floor(n / 1000), r = n % 1000, t = [];
+  if (m === 1) t.push("mil"); else if (m > 1) t.push(tres(m, true) + " mil");
+  if (r) t.push(tres(r, ap));
+  return t.join(" ");
+}
+function letras(n, ap) {
+  if (n === 0) return "cero";
+  var mm = Math.floor(n / 1e6), r = n % 1e6, t = [];
+  if (mm === 1) t.push("un millón"); else if (mm > 1) t.push(miles(mm, true) + " millones");
+  if (r) t.push(miles(r, ap));
+  return t.join(" ");
+}
+var n = Number(ent), txt;
+if (v.modo === "eur") {
+  var cent = Math.round(Number("0." + (dec || "0")) * 100);
+  if (cent === 100) { n += 1; cent = 0; }
+  txt = letras(n, true) + (n >= 1e6 && n % 1e6 === 0 ? " de" : "") + (n === 1 ? " euro" : " euros");
+  if (cent) txt += " con " + letras(cent, true) + (cent === 1 ? " céntimo" : " céntimos");
+} else {
+  txt = letras(n, false);
+  if (dec && /[1-9]/.test(dec)) {
+    var ceros = dec.match(/^0*/)[0].length, resto = dec.slice(ceros);
+    txt += " con " + "cero ".repeat(ceros) + (resto.length <= 12 ? letras(Number(resto), false) : resto.split("").map(function (d) { return d === "0" ? "cero" : U[d]; }).join(" "));
+  }
+}
+if (neg) txt = "menos " + txt;
+return [
+  ["En letras", txt, "texto"],
+  ["En mayúsculas (para cheques)", txt.toUpperCase(), "texto"],
+  ["Con la primera letra en mayúscula", txt[0].toUpperCase() + txt.slice(1), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Reglas para escribir los números en letra</h2>
+<ul>
+<li>Del 0 al 30 se escriben en una sola palabra: dieciséis, veintidós, veintiséis.</li>
+<li>Desde el 31 se usan tres palabras con «y»: treinta y uno, cuarenta y cinco. La «y» solo va entre decenas y unidades: ciento tres, no «ciento y tres».</li>
+<li>100 es <strong>cien</strong>, pero 101 es <strong>ciento uno</strong>.</li>
+<li>Delante de un nombre masculino, «uno» pasa a <strong>un</strong>: un euro, veintiún euros, ciento un euros, treinta y un mil.</li>
+<li>Los millones llevan «de» cuando el número es exacto: un millón <strong>de</strong> euros, pero un millón doscientos mil euros.</li>
+<li>«Mil» no se pone en plural ni lleva «un» delante: mil euros, dos mil euros.</li>
+</ul>
+<h2>Ejemplos</h2>
+<p>1.234,56 € se escribe <strong>mil doscientos treinta y cuatro euros con cincuenta y seis céntimos</strong>. 21 € son veintiún euros, y 2.500.000 €, dos millones quinientos mil euros.</p>
+<p>Como número sin unidades, 3,05 se lee «tres con cero cinco». Seguimos las normas de la Real Academia Española y la Ortografía de 2010.</p>
+""",
+        "faq": [
+            ("¿Se escribe veintiún euros o veintiuno euros?", "Veintiún euros: delante de un sustantivo masculino, «uno» y sus compuestos pierden la -o (un, veintiún, treinta y un)."),
+            ("¿Cómo se escriben los céntimos en un cheque?", "Lo habitual es «con» y los céntimos en letra («… euros con cincuenta céntimos») o en fracción («… euros con 50/100»). Usa mayúsculas y no dejes huecos para que no se pueda añadir nada."),
+            ("¿Dieciséis lleva tilde?", "Sí. También veintidós, veintitrés y veintiséis, porque son palabras agudas acabadas en -s."),
+        ],
+        "relacionadas": ["numeros-romanos", "redondear-numeros", "calculadora-basica", "notacion-cientifica"],
+    },
 ]

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de contraseñas seguras y aleatorias con su fortaleza | TodoCalcula</title>
+<meta name="description" content="Genera una contraseña aleatoria y segura con la longitud y los tipos de caracteres que elijas, y mira su fortaleza y cuánto se tardaría en romperla.">
+<link rel="canonical" href="https://todocalcula.es/generador-de-contrasenas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Generador de contraseñas seguras y aleatorias con su fortaleza | TodoCalcula">
+<meta property="og:description" content="Genera una contraseña aleatoria y segura con la longitud y los tipos de caracteres que elijas, y mira su fortaleza y cuánto se tardaría en romperla.">
+<meta property="og:url" content="https://todocalcula.es/generador-de-contrasenas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Generador de contraseñas seguras", "url": "https://todocalcula.es/generador-de-contrasenas/", "description": "Genera una contraseña aleatoria y segura con la longitud y los tipos de caracteres que elijas, y mira su fortaleza y cuánto se tardaría en romperla.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es seguro generar la contraseña aquí?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: se crea en tu navegador con el generador aleatorio criptográfico del sistema y no se envía ni se guarda en ningún sitio."}}, {"@type": "Question", "name": "¿Cuántos caracteres debe tener una contraseña segura?", "acceptedAnswer": {"@type": "Answer", "text": "Al menos 12 con todos los tipos de caracteres, y mejor 16 o más para el correo, el banco y el gestor de contraseñas."}}, {"@type": "Question", "name": "¿Para qué sirve evitar caracteres parecidos?", "acceptedAnswer": {"@type": "Answer", "text": "Para contraseñas que vas a copiar a mano o dictar: quita el 0 y la O, el 1, la l y la I. Reduce un poco la fortaleza, que puedes compensar con un carácter más."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Generador de contraseñas seguras", "item": "https://todocalcula.es/generador-de-contrasenas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Generador de contraseñas seguras</span></nav>
+  <h1>Generador de contraseñas seguras</h1>
+  <p class="intro">Elige la longitud y los caracteres. Cada vez que pulses calcular saldrá una contraseña nueva, generada en tu navegador con el generador criptográfico del sistema: no se envía ni se guarda.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="n"><span class="et">Longitud de la contraseña</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="4" max="128" id="n" name="n" value="16"><span>caracteres</span></div></label><label class="campo" for="may"><span class="et">Mayúsculas (A-Z)</span><select id="may" name="may"><option value="1" selected>Sí</option><option value="0">No</option></select></label><label class="campo" for="num"><span class="et">Números (0-9)</span><select id="num" name="num"><option value="1" selected>Sí</option><option value="0">No</option></select></label><label class="campo" for="sim"><span class="et">Símbolos (!@#$%…)</span><select id="sim" name="sim"><option value="1" selected>Sí</option><option value="0">No</option></select></label><label class="campo" for="par"><span class="et">Evitar caracteres que se confunden (0 y O, 1, l e I)</span><select id="par" name="par"><option value="0" selected>No</option><option value="1">Sí</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se mide la fortaleza</h2>
+<p>Una contraseña aleatoria es tan fuerte como el número de combinaciones posibles. Se mide en <strong>bits de entropía</strong>:</p>
+<code class="formula">Entropía = longitud × log₂(caracteres posibles)</code>
+<p>Con minúsculas, mayúsculas, números y 15 símbolos hay 77 caracteres posibles en cada posición. Una contraseña de 16 caracteres tiene 16 × log₂(77) ≈ <strong>100 bits</strong>: 2¹⁰⁰ combinaciones. Probando 10.000 millones por segundo, se tardaría de media muchísimo más que la edad del universo en dar con ella.</p>
+<ul>
+<li>Menos de 40 bits: muy débil. De 40 a 60: débil. De 60 a 80: aceptable. De 80 a 100: fuerte. Más de 100: muy fuerte.</li>
+</ul>
+<p>Cada carácter que añades multiplica las combinaciones por 77; un tipo de carácter más solo las aumenta un poco. Por eso <strong>la longitud es lo que más cuenta</strong>.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Usa una contraseña distinta para cada servicio y guárdalas en un gestor de contraseñas.</li>
+<li>Activa la verificación en dos pasos en el correo y el banco.</li>
+<li>Estos cálculos valen para contraseñas generadas al azar. Una palabra con números al final («Verano2026!») es mucho más débil de lo que parece, porque se prueba antes.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es seguro generar la contraseña aquí?</summary><p>Sí: se crea en tu navegador con el generador aleatorio criptográfico del sistema y no se envía ni se guarda en ningún sitio.</p></details><details><summary>¿Cuántos caracteres debe tener una contraseña segura?</summary><p>Al menos 12 con todos los tipos de caracteres, y mejor 16 o más para el correo, el banco y el gestor de contraseñas.</p></details><details><summary>¿Para qué sirve evitar caracteres parecidos?</summary><p>Para contraseñas que vas a copiar a mano o dictar: quita el 0 y la O, el 1, la l y la I. Reduce un poco la fortaleza, que puedes compensar con un carácter más.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../numero-aleatorio-sorteo/"><strong>Generador de números aleatorios para sorteos</strong><span>Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.</span></a><a class="tarjeta" href="../elegir-al-azar/"><strong>Elegir al azar de una lista</strong><span>Escribe varias opciones y deja que el azar decida: quién paga, qué película vemos, dónde cenamos o a quién le toca fregar. También ordena la lista al azar.</span></a><a class="tarjeta" href="../contador-de-palabras/"><strong>Contador de palabras y caracteres</strong><span>Pega un texto y cuenta sus palabras, caracteres con y sin espacios, frases y el tiempo que se tarda en leerlo y en decirlo en voz alta.</span></a><a class="tarjeta" href="../letra-dni/"><strong>Calcular la letra del DNI y del NIE</strong><span>Calcula la letra de un DNI o NIE a partir de su número con el algoritmo oficial del módulo 23, o comprueba si un DNI completo es correcto.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "n", "tipo": "numero"}, {"id": "may", "tipo": "opciones"}, {"id": "num", "tipo": "opciones"}, {"id": "sim", "tipo": "opciones"}, {"id": "par", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var n = Math.round(Number(v.n));
+if (!(n >= 4 && n <= 128)) return "La longitud tiene que estar entre 4 y 128 caracteres.";
+var grupos = ["abcdefghijklmnopqrstuvwxyz"];
+if (Number(v.may)) grupos.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+if (Number(v.num)) grupos.push("0123456789");
+if (Number(v.sim)) grupos.push("!@#$%&*?-_=+.:;");
+if (Number(v.par)) grupos = grupos.map(function (g) { return g.replace(/[0O1lI]/g, ""); });
+var todos = grupos.join("");
+function azar(m) {
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) { var u = new Uint32Array(1), lim = Math.floor(4294967296 / m) * m, x; do { crypto.getRandomValues(u); x = u[0]; } while (x >= lim); return x % m; }
+  return Math.floor(Math.random() * m);
+}
+var c = [];
+grupos.forEach(function (g) { c.push(g[azar(g.length)]); });
+while (c.length < n) c.push(todos[azar(todos.length)]);
+for (var i = c.length - 1; i > 0; i--) { var j = azar(i + 1), t = c[i]; c[i] = c[j]; c[j] = t; }
+var bits = n * Math.log2(todos.length);
+var seg = Math.pow(2, bits - 1) / 1e10;
+var tiempo = seg < 1 ? "menos de un segundo" : seg < 60 ? Math.round(seg) + " segundos" : seg < 3600 ? Math.round(seg / 60) + " minutos" : seg < 86400 * 365 ? Math.round(seg / 86400) + " días" : seg < 1e12 * 31557600 ? (seg / 31557600).toLocaleString("es-ES", { maximumFractionDigits: seg < 315576000 ? 1 : 0 }) + " años" : "más de un billón de años";
+var f = bits < 40 ? "Muy débil" : bits < 60 ? "Débil" : bits < 80 ? "Aceptable" : bits < 100 ? "Fuerte" : "Muy fuerte";
+return [
+  ["Contraseña", c.join(""), "texto"],
+  ["Fortaleza", f, "texto"],
+  ["Entropía", Math.round(bits) + " bits", "texto"],
+  ["Caracteres posibles en cada posición", todos.length, "int"],
+  ["Tiempo medio para romperla a 10.000 millones de intentos por segundo", tiempo, "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

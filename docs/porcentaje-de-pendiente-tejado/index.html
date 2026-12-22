@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la pendiente de un tejado en % y grados y la longitud del faldón | TodoCalcula</title>
+<meta name="description" content="Calcula la pendiente de un tejado en porcentaje y en grados, la longitud real del faldón y su superficie a partir de la altura y la distancia horizontal.">
+<link rel="canonical" href="https://todocalcula.es/porcentaje-de-pendiente-tejado/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la pendiente de un tejado en % y grados y la longitud del faldón | TodoCalcula">
+<meta property="og:description" content="Calcula la pendiente de un tejado en porcentaje y en grados, la longitud real del faldón y su superficie a partir de la altura y la distancia horizontal.">
+<meta property="og:url" content="https://todocalcula.es/porcentaje-de-pendiente-tejado/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Pendiente de un tejado y longitud del faldón", "url": "https://todocalcula.es/porcentaje-de-pendiente-tejado/", "description": "Calcula la pendiente de un tejado en porcentaje y en grados, la longitud real del faldón y su superficie a partir de la altura y la distancia horizontal.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Un 100 % de pendiente son 90 grados?", "acceptedAnswer": {"@type": "Answer", "text": "No: un 100 % es una subida igual al avance horizontal, es decir, 45°. Los 90° serían una pared vertical (pendiente infinita)."}}, {"@type": "Question", "name": "¿Cómo mido la altura de mi tejado?", "acceptedAnswer": {"@type": "Answer", "text": "Lo más fácil es medir en el desván la distancia vertical desde el nivel del alero hasta la cumbrera, o medir el faldón inclinado y la horizontal y despejar la altura."}}, {"@type": "Question", "name": "¿Para qué sirve la longitud del faldón?", "acceptedAnswer": {"@type": "Answer", "text": "Para saber cuántas filas de tejas o cuánta chapa necesitas y para calcular la superficie real de la cubierta, que siempre es mayor que la de la planta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Pendiente de un tejado y longitud del faldón", "item": "https://todocalcula.es/porcentaje-de-pendiente-tejado/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Pendiente de un tejado y longitud del faldón</span></nav>
+  <h1>Pendiente de un tejado y longitud del faldón</h1>
+  <p class="intro">Mide la distancia horizontal del faldón (desde el borde del alero hasta la vertical de la cumbrera) y la altura que sube en ese tramo. Si quieres la superficie, añade el ancho del faldón.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="l"><span class="et">Distancia horizontal del faldón (de alero a cumbrera)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="l" name="l" value="4"><span>m</span></div></label><label class="campo" for="h"><span class="et">Altura que sube el tejado en ese tramo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="1.2"><span>m</span></div></label><label class="campo" for="a"><span class="et">Ancho del faldón (largo de la fachada), opcional</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="10"><span>m</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la pendiente de un tejado</h2>
+<p>El faldón de un tejado forma un triángulo rectángulo: la distancia horizontal es un cateto, la altura que sube es el otro y el propio faldón es la hipotenusa.</p>
+<code class="formula">Pendiente (%) = altura ÷ distancia horizontal × 100</code>
+<code class="formula">Ángulo = arctan(altura ÷ distancia horizontal)</code>
+<code class="formula">Faldón = √(altura² + distancia horizontal²)</code>
+<p>La superficie que hay que cubrir (tejas, aislante, impermeabilizante) es la longitud del faldón por su ancho, no la superficie en planta. El <strong>factor de inclinación</strong> te dice cuánto más grande es: multiplica los m² en planta por ese factor.</p>
+<h2>Ejemplo</h2>
+<p>Un faldón de 4 m en horizontal que sube 1,2 m tiene una pendiente de 1,2 ÷ 4 = <strong>30 %</strong>, unos <strong>16,7°</strong>. El faldón mide √(1,2² + 4²) = 4,18 m. Con 10 m de fachada, hay que cubrir 41,8 m², frente a 40 m² en planta.</p>
+<p>Las tejas cerámicas suelen pedir pendientes de alrededor del 30 % o más, y la chapa o el panel sándwich admiten menos. La pendiente mínima exacta depende del material, del fabricante y de la zona; en España la regula el Código Técnico de la Edificación (DB HS 1). Consúltalo con un profesional antes de obrar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Un 100 % de pendiente son 90 grados?</summary><p>No: un 100 % es una subida igual al avance horizontal, es decir, 45°. Los 90° serían una pared vertical (pendiente infinita).</p></details><details><summary>¿Cómo mido la altura de mi tejado?</summary><p>Lo más fácil es medir en el desván la distancia vertical desde el nivel del alero hasta la cumbrera, o medir el faldón inclinado y la horizontal y despejar la altura.</p></details><details><summary>¿Para qué sirve la longitud del faldón?</summary><p>Para saber cuántas filas de tejas o cuánta chapa necesitas y para calcular la superficie real de la cubierta, que siempre es mayor que la de la planta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../pendiente-porcentaje-grados/"><strong>Calculadora de pendiente en porcentaje y grados</strong><span>Calcula la pendiente de una rampa, un tejado o una carretera en porcentaje y en grados a partir del desnivel, o convierte entre % y grados.</span></a><a class="tarjeta" href="../resolver-triangulo/"><strong>Calculadora para resolver triángulos: lados, ángulos y área</strong><span>Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.</span></a><a class="tarjeta" href="../metros-cuadrados-habitacion/"><strong>Calculadora de metros cuadrados de una habitación o una casa</strong><span>Calcula los metros cuadrados de una habitación o de toda la casa sumando estancias por largo y ancho, con el perímetro de cada una.</span></a><a class="tarjeta" href="../ladrillos-metro-cuadrado/"><strong>Calculadora de ladrillos por metro cuadrado</strong><span>Calcula cuántos ladrillos o bloques necesitas para una pared según su tamaño, el grosor de la junta, los huecos de puertas y ventanas y un margen de roturas.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "l", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "a", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var l = Number(v.l), h = Number(v.h), a = Number(v.a) || 0;
+if (!(l > 0)) return "Escribe la distancia horizontal, mayor que 0.";
+if (!(h >= 0)) return "La altura no puede ser negativa.";
+var p = h / l * 100, g = Math.atan(h / l) * 180 / Math.PI, f = Math.sqrt(h * h + l * l);
+var r = [
+  ["Pendiente", p, "pct"],
+  ["Inclinación", g.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "°", "texto"],
+  ["Longitud real del faldón", f.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " m", "texto"],
+  ["Factor de inclinación (faldón ÷ horizontal)", f / l, "num"],
+];
+if (a > 0) {
+  r.push(["Superficie del faldón", (f * a).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"]);
+  r.push(["Superficie en planta (sin inclinación)", (l * a).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"]);
+}
+var tipo = p < 5 ? "Prácticamente plano: cubierta plana, que necesita impermeabilización" : p < 20 ? "Pendiente baja: habitual en chapa, panel sándwich o placas onduladas" : p <= 60 ? "Pendiente media: la habitual en tejados de teja" : "Pendiente muy fuerte: típica de pizarra o zonas de mucha nieve";
+r.push(["Tipo de tejado", tipo, "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

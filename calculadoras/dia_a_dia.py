@@ -4478,4 +4478,229 @@ return [
         ],
         "relacionadas": ["talla-ropa", "talla-zapatos", "talla-anillo", "cm-pulgadas"],
     },
+{
+        "slug": "porcentaje-de-pendiente-tejado",
+        "titulo": "Pendiente de un tejado y longitud del faldón",
+        "titulo_seo": "Calcular la pendiente de un tejado en % y grados y la longitud del faldón",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la pendiente de un tejado en porcentaje y en grados, la longitud real del faldón y su superficie a partir de la altura y la distancia horizontal.",
+        "palabras": ["pendiente tejado", "inclinacion tejado", "pendiente cubierta porcentaje", "grados tejado", "longitud faldon", "calcular pendiente tejado", "superficie tejado inclinado"],
+        "intro": "Mide la distancia horizontal del faldón (desde el borde del alero hasta la vertical de la cumbrera) y la altura que sube en ese tramo. Si quieres la superficie, añade el ancho del faldón.",
+        "campos": [
+            {"id": "l", "etiqueta": "Distancia horizontal del faldón (de alero a cumbrera)", "valor": 4, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "h", "etiqueta": "Altura que sube el tejado en ese tramo", "valor": 1.2, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho del faldón (largo de la fachada), opcional", "valor": 10, "min": 0, "paso": "any", "unidad": "m"},
+        ],
+        "calculo": r"""
+var l = Number(v.l), h = Number(v.h), a = Number(v.a) || 0;
+if (!(l > 0)) return "Escribe la distancia horizontal, mayor que 0.";
+if (!(h >= 0)) return "La altura no puede ser negativa.";
+var p = h / l * 100, g = Math.atan(h / l) * 180 / Math.PI, f = Math.sqrt(h * h + l * l);
+var r = [
+  ["Pendiente", p, "pct"],
+  ["Inclinación", g.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "°", "texto"],
+  ["Longitud real del faldón", f.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " m", "texto"],
+  ["Factor de inclinación (faldón ÷ horizontal)", f / l, "num"],
+];
+if (a > 0) {
+  r.push(["Superficie del faldón", (f * a).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"]);
+  r.push(["Superficie en planta (sin inclinación)", (l * a).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"]);
+}
+var tipo = p < 5 ? "Prácticamente plano: cubierta plana, que necesita impermeabilización" : p < 20 ? "Pendiente baja: habitual en chapa, panel sándwich o placas onduladas" : p <= 60 ? "Pendiente media: la habitual en tejados de teja" : "Pendiente muy fuerte: típica de pizarra o zonas de mucha nieve";
+r.push(["Tipo de tejado", tipo, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la pendiente de un tejado</h2>
+<p>El faldón de un tejado forma un triángulo rectángulo: la distancia horizontal es un cateto, la altura que sube es el otro y el propio faldón es la hipotenusa.</p>
+<code class="formula">Pendiente (%) = altura ÷ distancia horizontal × 100</code>
+<code class="formula">Ángulo = arctan(altura ÷ distancia horizontal)</code>
+<code class="formula">Faldón = √(altura² + distancia horizontal²)</code>
+<p>La superficie que hay que cubrir (tejas, aislante, impermeabilizante) es la longitud del faldón por su ancho, no la superficie en planta. El <strong>factor de inclinación</strong> te dice cuánto más grande es: multiplica los m² en planta por ese factor.</p>
+<h2>Ejemplo</h2>
+<p>Un faldón de 4 m en horizontal que sube 1,2 m tiene una pendiente de 1,2 ÷ 4 = <strong>30 %</strong>, unos <strong>16,7°</strong>. El faldón mide √(1,2² + 4²) = 4,18 m. Con 10 m de fachada, hay que cubrir 41,8 m², frente a 40 m² en planta.</p>
+<p>Las tejas cerámicas suelen pedir pendientes de alrededor del 30 % o más, y la chapa o el panel sándwich admiten menos. La pendiente mínima exacta depende del material, del fabricante y de la zona; en España la regula el Código Técnico de la Edificación (DB HS 1). Consúltalo con un profesional antes de obrar.</p>
+""",
+        "faq": [
+            ("¿Un 100 % de pendiente son 90 grados?", "No: un 100 % es una subida igual al avance horizontal, es decir, 45°. Los 90° serían una pared vertical (pendiente infinita)."),
+            ("¿Cómo mido la altura de mi tejado?", "Lo más fácil es medir en el desván la distancia vertical desde el nivel del alero hasta la cumbrera, o medir el faldón inclinado y la horizontal y despejar la altura."),
+            ("¿Para qué sirve la longitud del faldón?", "Para saber cuántas filas de tejas o cuánta chapa necesitas y para calcular la superficie real de la cubierta, que siempre es mayor que la de la planta."),
+        ],
+        "relacionadas": ["pendiente-porcentaje-grados", "resolver-triangulo", "metros-cuadrados-habitacion", "ladrillos-metro-cuadrado"],
+    },
+    {
+        "slug": "letra-dni",
+        "titulo": "Calcular la letra del DNI y del NIE",
+        "titulo_seo": "Calcular la letra del DNI o NIE y comprobar si es correcta",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la letra de un DNI o NIE a partir de su número con el algoritmo oficial del módulo 23, o comprueba si un DNI completo es correcto.",
+        "palabras": ["letra dni", "calcular letra dni", "letra nie", "comprobar dni", "validar dni", "nif letra", "algoritmo dni"],
+        "intro": "Escribe los 8 números del DNI, o el NIE con su letra inicial (X, Y o Z) y sus 7 números. Si escribes también la letra final, te decimos si es correcta.",
+        "campos": [
+            {"id": "d", "etiqueta": "Número de DNI o NIE", "tipo": "texto", "valor": "12345678", "ejemplo": "Por ejemplo: 12345678, X1234567 o 12345678Z"},
+        ],
+        "calculo": r"""
+var s = String(v.d).toUpperCase().replace(/[\s.\-]/g, "");
+if (!s) return "Escribe el número del DNI o del NIE.";
+var m = s.match(/^([XYZ]?)(\d{1,8})([A-Z]?)$/);
+if (!m) return "Escribe solo números, con una X, Y o Z delante si es un NIE y, si quieres, la letra al final.";
+var ini = m[1], num = m[2], fin = m[3];
+if (ini && num.length > 7) return "Un NIE tiene una letra (X, Y o Z) y 7 números.";
+var tabla = "TRWAGMYFPDXBNJZSQVHLCKE";
+var completo = ini ? ini + ("0000000" + num).slice(-7) : ("00000000" + num).slice(-8);
+var n = Number(ini ? "XYZ".indexOf(ini) + completo.slice(1) : completo);
+var letra = tabla[n % 23];
+var r = [
+  ["Letra", letra, "texto"],
+  [ini ? "NIE completo" : "DNI completo", completo + letra, "texto"],
+  ["Resto de la división entre 23", n % 23, "int"],
+];
+if (fin) r.push(["¿La letra que has escrito es correcta?", fin === letra ? "Sí, " + fin + " es la letra correcta" : "No: la letra correcta es " + letra + ", no " + fin, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la letra del DNI</h2>
+<p>La letra del DNI es un dígito de control: sirve para detectar errores al copiar el número. Se obtiene dividiendo el número entre 23 y mirando el resto en esta tabla, publicada por el Ministerio del Interior:</p>
+<table>
+<tr><th>Resto</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><th>Letra</th><td>T</td><td>R</td><td>W</td><td>A</td><td>G</td><td>M</td><td>Y</td><td>F</td><td>P</td><td>D</td><td>X</td><td>B</td></tr>
+<tr><th>Resto</th><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td></td></tr>
+<tr><th>Letra</th><td>N</td><td>J</td><td>Z</td><td>S</td><td>Q</td><td>V</td><td>H</td><td>L</td><td>C</td><td>K</td><td>E</td><td></td></tr>
+</table>
+<p>Las letras I, Ñ, O y U no se usan, para no confundirlas con números o con otras letras.</p>
+<h2>Y en el NIE</h2>
+<p>En el NIE de los extranjeros, la letra inicial se cambia por un número (X = 0, Y = 1, Z = 2), se pone delante de los 7 números y se hace la misma cuenta.</p>
+<h2>Ejemplos</h2>
+<p>12345678 ÷ 23 da de resto 14, que corresponde a la <strong>Z</strong>: 12345678Z. Para el NIE X1234567 se calcula con 01234567, que da resto 19: <strong>X1234567L</strong>.</p>
+<p>La calculadora solo comprueba que la letra cuadra con el número; no dice si ese documento existe ni a quién pertenece.</p>
+""",
+        "faq": [
+            ("¿Por qué se divide entre 23?", "Porque 23 es el mayor número primo que permite asignar una letra distinta a cada resto con las 23 letras que se usan, y detecta casi todos los errores de una cifra o de dos cifras cambiadas de sitio."),
+            ("¿El NIF es lo mismo que el DNI?", "Para las personas españolas, sí: el NIF es el número del DNI con su letra. Las empresas tienen otro formato (antes CIF), con una letra delante."),
+            ("¿Qué hago si mi DNI tiene menos de 8 números?", "Rellena con ceros a la izquierda: el 1234567 es el 01234567. La calculadora lo hace por ti."),
+        ],
+        "relacionadas": ["numero-aleatorio-sorteo", "binario-decimal-hexadecimal", "edad", "division-con-resto"],
+    },
+    {
+        "slug": "contador-de-palabras",
+        "titulo": "Contador de palabras y caracteres",
+        "titulo_seo": "Contador de palabras, caracteres y tiempo de lectura de un texto",
+        "categoria": "dia-a-dia",
+        "descripcion": "Pega un texto y cuenta sus palabras, caracteres con y sin espacios, frases y el tiempo que se tarda en leerlo y en decirlo en voz alta.",
+        "palabras": ["contador de palabras", "contar palabras", "contador de caracteres", "cuantas palabras tiene un texto", "contar letras", "caracteres sin espacios", "tiempo de lectura texto"],
+        "intro": "Pega o escribe el texto. El texto no sale de tu navegador: se cuenta en tu propio ordenador.",
+        "campos": [
+            {"id": "t", "etiqueta": "Texto", "tipo": "texto", "valor": "Hola, esto es un texto de prueba. Pega aquí el tuyo para contar sus palabras.", "ejemplo": "Pega aquí tu texto"},
+        ],
+        "calculo": r"""
+var s = String(v.t);
+if (!s.trim()) return "Pega o escribe un texto.";
+var pal = s.split(/\s+/).filter(function (w) { return /[0-9A-Za-zÀ-ÿĀ-žΑ-ωА-я]/.test(w); }).length;
+var car = Array.from(s).length;
+var sin = Array.from(s.replace(/\s/g, "")).length;
+var fr = (s.match(/[.!?…]+(?=\s|$)/g) || []).length;
+if (!/[.!?…]\s*$/.test(s.trim())) fr++;
+var min = function (x) {
+  var t = Math.max(1, Math.round(x * 60));
+  return t < 60 ? t + " s" : Math.floor(t / 60) + " min " + (t % 60 ? (t % 60) + " s" : "");
+};
+return [
+  ["Palabras", pal, "int"],
+  ["Caracteres (con espacios)", car, "int"],
+  ["Caracteres sin espacios", sin, "int"],
+  ["Frases", fr, "int"],
+  ["Palabras por frase (media)", pal / Math.max(fr, 1), "num"],
+  ["Tiempo de lectura (250 palabras/min)", min(pal / 250).trim(), "texto"],
+  ["Tiempo leyéndolo en voz alta (140 palabras/min)", min(pal / 140).trim(), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué cuenta</h2>
+<ul>
+<li><strong>Palabras</strong>: grupos de letras o números separados por espacios o saltos de línea. Los signos sueltos, como un guion aislado, no cuentan.</li>
+<li><strong>Caracteres con espacios</strong>: todas las letras, números, signos y espacios. Es lo que suelen limitar los formularios y algunas redes sociales.</li>
+<li><strong>Caracteres sin espacios</strong>: lo mismo, quitando espacios y saltos de línea.</li>
+<li><strong>Frases</strong>: tramos que acaban en punto, signo de cierre de exclamación o interrogación, o puntos suspensivos.</li>
+</ul>
+<h2>Tiempo de lectura</h2>
+<code class="formula">Minutos = palabras ÷ velocidad (palabras por minuto)</code>
+<p>Un adulto lee en silencio unas 250 palabras por minuto, y en voz alta, en una charla o un discurso, unas 140. Un texto de 1.000 palabras se lee en unos 4 minutos y se tarda unos 7 en decirlo en público.</p>
+<h2>Ejemplo</h2>
+<p>«Hola, esto es un texto de prueba. Pega aquí el tuyo para contar sus palabras.» tiene 15 palabras, 2 frases y 77 caracteres con espacios.</p>
+<p>Una media de más de 25 palabras por frase suele hacer el texto pesado de leer: prueba a partir las frases largas.</p>
+""",
+        "faq": [
+            ("¿Cuántas palabras tiene una página?", "Con letra de 12 puntos e interlineado sencillo, unas 500; con interlineado doble, unas 250. Depende mucho de la letra y de los márgenes."),
+            ("¿Los números cuentan como palabras?", "Sí: «2026» o «15 %» cuentan como una palabra, igual que en los procesadores de texto."),
+            ("¿Mi texto se envía a algún sitio?", "No. El recuento se hace en tu navegador y el texto no se guarda ni se envía."),
+        ],
+        "relacionadas": ["tiempo-lectura", "numero-en-letras", "porcentaje", "generador-de-contrasenas"],
+    },
+    {
+        "slug": "generador-de-contrasenas",
+        "titulo": "Generador de contraseñas seguras",
+        "titulo_seo": "Generador de contraseñas seguras y aleatorias con su fortaleza",
+        "categoria": "dia-a-dia",
+        "descripcion": "Genera una contraseña aleatoria y segura con la longitud y los tipos de caracteres que elijas, y mira su fortaleza y cuánto se tardaría en romperla.",
+        "palabras": ["generador de contraseñas", "contraseña segura", "crear contraseña", "contraseña aleatoria", "generar password", "fortaleza contraseña", "contraseña fuerte"],
+        "intro": "Elige la longitud y los caracteres. Cada vez que pulses calcular saldrá una contraseña nueva, generada en tu navegador con el generador criptográfico del sistema: no se envía ni se guarda.",
+        "campos": [
+            {"id": "n", "etiqueta": "Longitud de la contraseña", "valor": 16, "min": 4, "max": 128, "paso": 1, "unidad": "caracteres"},
+            {"id": "may", "etiqueta": "Mayúsculas (A-Z)", "tipo": "opciones", "valor": 1, "opciones": [(1, "Sí"), (0, "No")]},
+            {"id": "num", "etiqueta": "Números (0-9)", "tipo": "opciones", "valor": 1, "opciones": [(1, "Sí"), (0, "No")]},
+            {"id": "sim", "etiqueta": "Símbolos (!@#$%…)", "tipo": "opciones", "valor": 1, "opciones": [(1, "Sí"), (0, "No")]},
+            {"id": "par", "etiqueta": "Evitar caracteres que se confunden (0 y O, 1, l e I)", "tipo": "opciones", "valor": 0, "opciones": [(0, "No"), (1, "Sí")]},
+        ],
+        "calculo": r"""
+var n = Math.round(Number(v.n));
+if (!(n >= 4 && n <= 128)) return "La longitud tiene que estar entre 4 y 128 caracteres.";
+var grupos = ["abcdefghijklmnopqrstuvwxyz"];
+if (Number(v.may)) grupos.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+if (Number(v.num)) grupos.push("0123456789");
+if (Number(v.sim)) grupos.push("!@#$%&*?-_=+.:;");
+if (Number(v.par)) grupos = grupos.map(function (g) { return g.replace(/[0O1lI]/g, ""); });
+var todos = grupos.join("");
+function azar(m) {
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) { var u = new Uint32Array(1), lim = Math.floor(4294967296 / m) * m, x; do { crypto.getRandomValues(u); x = u[0]; } while (x >= lim); return x % m; }
+  return Math.floor(Math.random() * m);
+}
+var c = [];
+grupos.forEach(function (g) { c.push(g[azar(g.length)]); });
+while (c.length < n) c.push(todos[azar(todos.length)]);
+for (var i = c.length - 1; i > 0; i--) { var j = azar(i + 1), t = c[i]; c[i] = c[j]; c[j] = t; }
+var bits = n * Math.log2(todos.length);
+var seg = Math.pow(2, bits - 1) / 1e10;
+var tiempo = seg < 1 ? "menos de un segundo" : seg < 60 ? Math.round(seg) + " segundos" : seg < 3600 ? Math.round(seg / 60) + " minutos" : seg < 86400 * 365 ? Math.round(seg / 86400) + " días" : seg < 1e12 * 31557600 ? (seg / 31557600).toLocaleString("es-ES", { maximumFractionDigits: seg < 315576000 ? 1 : 0 }) + " años" : "más de un billón de años";
+var f = bits < 40 ? "Muy débil" : bits < 60 ? "Débil" : bits < 80 ? "Aceptable" : bits < 100 ? "Fuerte" : "Muy fuerte";
+return [
+  ["Contraseña", c.join(""), "texto"],
+  ["Fortaleza", f, "texto"],
+  ["Entropía", Math.round(bits) + " bits", "texto"],
+  ["Caracteres posibles en cada posición", todos.length, "int"],
+  ["Tiempo medio para romperla a 10.000 millones de intentos por segundo", tiempo, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se mide la fortaleza</h2>
+<p>Una contraseña aleatoria es tan fuerte como el número de combinaciones posibles. Se mide en <strong>bits de entropía</strong>:</p>
+<code class="formula">Entropía = longitud × log₂(caracteres posibles)</code>
+<p>Con minúsculas, mayúsculas, números y 15 símbolos hay 77 caracteres posibles en cada posición. Una contraseña de 16 caracteres tiene 16 × log₂(77) ≈ <strong>100 bits</strong>: 2¹⁰⁰ combinaciones. Probando 10.000 millones por segundo, se tardaría de media muchísimo más que la edad del universo en dar con ella.</p>
+<ul>
+<li>Menos de 40 bits: muy débil. De 40 a 60: débil. De 60 a 80: aceptable. De 80 a 100: fuerte. Más de 100: muy fuerte.</li>
+</ul>
+<p>Cada carácter que añades multiplica las combinaciones por 77; un tipo de carácter más solo las aumenta un poco. Por eso <strong>la longitud es lo que más cuenta</strong>.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Usa una contraseña distinta para cada servicio y guárdalas en un gestor de contraseñas.</li>
+<li>Activa la verificación en dos pasos en el correo y el banco.</li>
+<li>Estos cálculos valen para contraseñas generadas al azar. Una palabra con números al final («Verano2026!») es mucho más débil de lo que parece, porque se prueba antes.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Es seguro generar la contraseña aquí?", "Sí: se crea en tu navegador con el generador aleatorio criptográfico del sistema y no se envía ni se guarda en ningún sitio."),
+            ("¿Cuántos caracteres debe tener una contraseña segura?", "Al menos 12 con todos los tipos de caracteres, y mejor 16 o más para el correo, el banco y el gestor de contraseñas."),
+            ("¿Para qué sirve evitar caracteres parecidos?", "Para contraseñas que vas a copiar a mano o dictar: quita el 0 y la O, el 1, la l y la I. Reduce un poco la fortaleza, que puedes compensar con un carácter más."),
+        ],
+        "relacionadas": ["numero-aleatorio-sorteo", "elegir-al-azar", "contador-de-palabras", "letra-dni"],
+    },
 ]

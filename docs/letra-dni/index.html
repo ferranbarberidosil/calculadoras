@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la letra del DNI o NIE y comprobar si es correcta | TodoCalcula</title>
+<meta name="description" content="Calcula la letra de un DNI o NIE a partir de su número con el algoritmo oficial del módulo 23, o comprueba si un DNI completo es correcto.">
+<link rel="canonical" href="https://todocalcula.es/letra-dni/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la letra del DNI o NIE y comprobar si es correcta | TodoCalcula">
+<meta property="og:description" content="Calcula la letra de un DNI o NIE a partir de su número con el algoritmo oficial del módulo 23, o comprueba si un DNI completo es correcto.">
+<meta property="og:url" content="https://todocalcula.es/letra-dni/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calcular la letra del DNI y del NIE", "url": "https://todocalcula.es/letra-dni/", "description": "Calcula la letra de un DNI o NIE a partir de su número con el algoritmo oficial del módulo 23, o comprueba si un DNI completo es correcto.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué se divide entre 23?", "acceptedAnswer": {"@type": "Answer", "text": "Porque 23 es el mayor número primo que permite asignar una letra distinta a cada resto con las 23 letras que se usan, y detecta casi todos los errores de una cifra o de dos cifras cambiadas de sitio."}}, {"@type": "Question", "name": "¿El NIF es lo mismo que el DNI?", "acceptedAnswer": {"@type": "Answer", "text": "Para las personas españolas, sí: el NIF es el número del DNI con su letra. Las empresas tienen otro formato (antes CIF), con una letra delante."}}, {"@type": "Question", "name": "¿Qué hago si mi DNI tiene menos de 8 números?", "acceptedAnswer": {"@type": "Answer", "text": "Rellena con ceros a la izquierda: el 1234567 es el 01234567. La calculadora lo hace por ti."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calcular la letra del DNI y del NIE", "item": "https://todocalcula.es/letra-dni/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calcular la letra del DNI y del NIE</span></nav>
+  <h1>Calcular la letra del DNI y del NIE</h1>
+  <p class="intro">Escribe los 8 números del DNI, o el NIE con su letra inicial (X, Y o Z) y sus 7 números. Si escribes también la letra final, te decimos si es correcta.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="d"><span class="et">Número de DNI o NIE</span><input type="text" autocomplete="off" id="d" name="d" value="12345678" placeholder="Por ejemplo: 12345678, X1234567 o 12345678Z"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la letra del DNI</h2>
+<p>La letra del DNI es un dígito de control: sirve para detectar errores al copiar el número. Se obtiene dividiendo el número entre 23 y mirando el resto en esta tabla, publicada por el Ministerio del Interior:</p>
+<table>
+<tr><th>Resto</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+<tr><th>Letra</th><td>T</td><td>R</td><td>W</td><td>A</td><td>G</td><td>M</td><td>Y</td><td>F</td><td>P</td><td>D</td><td>X</td><td>B</td></tr>
+<tr><th>Resto</th><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td></td></tr>
+<tr><th>Letra</th><td>N</td><td>J</td><td>Z</td><td>S</td><td>Q</td><td>V</td><td>H</td><td>L</td><td>C</td><td>K</td><td>E</td><td></td></tr>
+</table>
+<p>Las letras I, Ñ, O y U no se usan, para no confundirlas con números o con otras letras.</p>
+<h2>Y en el NIE</h2>
+<p>En el NIE de los extranjeros, la letra inicial se cambia por un número (X = 0, Y = 1, Z = 2), se pone delante de los 7 números y se hace la misma cuenta.</p>
+<h2>Ejemplos</h2>
+<p>12345678 ÷ 23 da de resto 14, que corresponde a la <strong>Z</strong>: 12345678Z. Para el NIE X1234567 se calcula con 01234567, que da resto 19: <strong>X1234567L</strong>.</p>
+<p>La calculadora solo comprueba que la letra cuadra con el número; no dice si ese documento existe ni a quién pertenece.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué se divide entre 23?</summary><p>Porque 23 es el mayor número primo que permite asignar una letra distinta a cada resto con las 23 letras que se usan, y detecta casi todos los errores de una cifra o de dos cifras cambiadas de sitio.</p></details><details><summary>¿El NIF es lo mismo que el DNI?</summary><p>Para las personas españolas, sí: el NIF es el número del DNI con su letra. Las empresas tienen otro formato (antes CIF), con una letra delante.</p></details><details><summary>¿Qué hago si mi DNI tiene menos de 8 números?</summary><p>Rellena con ceros a la izquierda: el 1234567 es el 01234567. La calculadora lo hace por ti.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../numero-aleatorio-sorteo/"><strong>Generador de números aleatorios para sorteos</strong><span>Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.</span></a><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../edad/"><strong>Calculadora de edad</strong><span>Calcula tu edad exacta en años, meses y días a partir de tu fecha de nacimiento, y cuántos días faltan para tu cumpleaños.</span></a><a class="tarjeta" href="../division-con-resto/"><strong>División con resto: cociente y resto</strong><span>Divide dos números enteros y obtén el cociente y el resto, con la prueba de la división (divisor × cociente + resto = dividendo).</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "d", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var s = String(v.d).toUpperCase().replace(/[\s.\-]/g, "");
+if (!s) return "Escribe el número del DNI o del NIE.";
+var m = s.match(/^([XYZ]?)(\d{1,8})([A-Z]?)$/);
+if (!m) return "Escribe solo números, con una X, Y o Z delante si es un NIE y, si quieres, la letra al final.";
+var ini = m[1], num = m[2], fin = m[3];
+if (ini && num.length > 7) return "Un NIE tiene una letra (X, Y o Z) y 7 números.";
+var tabla = "TRWAGMYFPDXBNJZSQVHLCKE";
+var completo = ini ? ini + ("0000000" + num).slice(-7) : ("00000000" + num).slice(-8);
+var n = Number(ini ? "XYZ".indexOf(ini) + completo.slice(1) : completo);
+var letra = tabla[n % 23];
+var r = [
+  ["Letra", letra, "texto"],
+  [ini ? "NIE completo" : "DNI completo", completo + letra, "texto"],
+  ["Resto de la división entre 23", n % 23, "int"],
+];
+if (fin) r.push(["¿La letra que has escrito es correcta?", fin === letra ? "Sí, " + fin + " es la letra correcta" : "No: la letra correcta es " + letra + ", no " + fin, "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

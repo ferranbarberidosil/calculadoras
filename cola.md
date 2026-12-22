@@ -10,17 +10,11 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] porcentaje-de-pendiente-tejado — pendiente de un tejado en grados y porcentaje y longitud del faldón (dia-a-dia)
-- [ ] letra-dni — letra del DNI y del NIE a partir del número, con el algoritmo oficial (dia-a-dia)
-- [ ] numero-en-letras — escribir un número o una cantidad en letras para cheques, facturas y contratos (matematicas)
-- [ ] contador-de-palabras — contar palabras, caracteres y tiempo de lectura de un texto (dia-a-dia)
-- [ ] generador-de-contrasenas — generar una contraseña aleatoria segura y ver su fortaleza (dia-a-dia)
 - [ ] numero-de-semana — qué número de semana del año es una fecha (semana ISO) (dia-a-dia)
 - [ ] dias-hasta-cumpleanos — cuántos días faltan para mi cumpleaños y qué día de la semana cae (dia-a-dia)
 - [ ] cuanto-tardo-en-ser-millonario — cuántos años tardo en llegar al millón ahorrando cada mes (ahorro-e-inversion)
 - [ ] distancia-rayo-trueno — a qué distancia ha caído un rayo según los segundos hasta el trueno (conversores)
 - [ ] distancia-ideal-television — distancia ideal para ver la tele según las pulgadas y la resolución (conversores)
-- [ ] mpg-a-litros-100km — millas por galón (mpg) a litros a los 100 km y al revés (conversores)
 - [ ] sensacion-termica — sensación térmica con el viento y el calor con la humedad (conversores)
 - [ ] punto-de-rocio — punto de rocío a partir de la temperatura y la humedad relativa (conversores)
 - [ ] ducha-o-banera — cuánta agua y dinero gasto en una ducha frente a un baño (dia-a-dia)
@@ -314,3 +308,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] coste-impresion-3d — publicada el 2026-12-22
 - [x] coste-cocinar-induccion-gas — publicada el 2026-12-22
 - [x] talla-sujetador — publicada el 2026-12-22
+- [x] porcentaje-de-pendiente-tejado — publicada el 2026-12-22
+- [x] letra-dni — publicada el 2026-12-22
+- [x] numero-en-letras — publicada el 2026-12-22
+- [x] contador-de-palabras — publicada el 2026-12-22
+- [x] generador-de-contrasenas — publicada el 2026-12-22
+- [x] mpg-a-litros-100km — descartada (ya la cubre consumo-l100km-a-kml)
