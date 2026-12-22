@@ -3076,4 +3076,271 @@ return [
         ],
         "relacionadas": ["rentabilidad-alquiler", "hipoteca", "rentabilidad-airbnb", "alquilar-o-comprar"],
     },
+{
+        "slug": "rentabilidad-alquiler-habitaciones",
+        "titulo": "Rentabilidad de alquilar un piso por habitaciones",
+        "titulo_seo": "Rentabilidad de alquilar por habitaciones frente a alquilar el piso entero",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad de alquilar un piso por habitaciones, con ocupación, suministros y gastos, y compárala con alquilar el piso entero.",
+        "palabras": ["rentabilidad alquiler por habitaciones", "alquilar por habitaciones", "alquiler habitaciones rentabilidad", "coliving rentabilidad", "piso por habitaciones o entero", "invertir alquiler habitaciones"],
+        "intro": "Escribe el valor del piso, cuántas habitaciones alquilas y a qué precio, la ocupación que esperas y los gastos que pagas tú como propietario.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Valor del piso (o precio de compra con gastos)", "valor": 180000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "hab", "etiqueta": "Número de habitaciones que alquilas", "valor": 4, "min": 1, "paso": 1},
+            {"id": "alq", "etiqueta": "Alquiler medio por habitación al mes", "valor": 400, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "ocup", "etiqueta": "Ocupación media del año", "valor": 90, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "sumi", "etiqueta": "Suministros e internet que pagas tú al mes", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "fijos", "etiqueta": "Gastos fijos al año (comunidad, IBI, seguro, reparaciones)", "valor": 1500, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "entero", "etiqueta": "Alquiler mensual del piso entero (para comparar)", "valor": 1000, "min": 0, "paso": 10, "unidad": "€"},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), h = Math.floor(Number(v.hab)), a = Number(v.alq), o = Number(v.ocup) / 100, s = Number(v.sumi) || 0, f = Number(v.fijos) || 0, e = Number(v.entero) || 0;
+if (!(P > 0 && h >= 1 && a > 0)) return "Escribe el valor del piso, las habitaciones y el alquiler por habitación.";
+if (!(o >= 0 && o <= 1)) return "La ocupación tiene que estar entre 0 y 100 %.";
+var ing = h * a * 12 * o, gastos = s * 12 + f, neto = ing - gastos;
+var r = [
+  ["Rentabilidad neta por habitaciones", neto / P * 100, "pct"],
+  ["Beneficio neto al año (antes de impuestos)", neto, "eur0"],
+  ["Beneficio neto al mes", neto / 12, "eur"],
+  ["Ingresos al año", ing, "eur0"],
+  ["Gastos al año", gastos, "eur0"],
+  ["Ocupación mínima para cubrir gastos", gastos / (h * a * 12) * 100, "pct"],
+];
+if (e > 0) {
+  var ne = e * 12 - f;
+  r.push(["Rentabilidad neta con el piso entero", ne / P * 100, "pct"]);
+  r.push(["Diferencia al año a favor de " + (neto >= ne ? "las habitaciones" : "alquilar entero"), Math.abs(neto - ne), "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Ingresos = habitaciones × alquiler por habitación × 12 × ocupación</code>
+<code class="formula">Gastos = suministros × 12 + gastos fijos</code>
+<code class="formula">Rentabilidad neta = (ingresos − gastos) ÷ valor del piso</code>
+<p>Al alquilar por habitaciones lo normal es que el propietario pague la luz, el agua, el gas e internet, y que haya más rotación. Al comparar con el piso entero suponemos que el inquilino paga los suministros y que el piso está ocupado todo el año.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 180.000 € con 4 habitaciones a 400 € y un 90 % de ocupación ingresa 17.280 € al año. Con 200 € al mes de suministros y 1.500 € de gastos fijos quedan 13.380 €: un 7,4 % neto. Alquilado entero a 1.000 € al mes quedarían 10.500 €, un 5,8 %.</p>
+<h2>Lo que no sale en la cuenta</h2>
+<p>Alquilar por habitaciones exige amueblar, buscar inquilinos más a menudo, mediar en la convivencia y dedicarle más tiempo. Además, el contrato de una habitación no es de vivienda habitual completa, así que su tratamiento legal y fiscal puede ser distinto: consúltalo antes.</p>
+""",
+        "faq": [
+            ("¿Es más rentable alquilar por habitaciones?", "Casi siempre da más ingresos brutos que alquilar el piso entero, pero con más gastos, más rotación y más trabajo. La diferencia neta depende sobre todo de la ocupación."),
+            ("¿Qué ocupación debo poner?", "En ciudades universitarias o con mucha demanda se puede rondar el 90-95 %; en zonas con menos demanda es prudente poner un 80 % o menos."),
+            ("¿Quién paga los suministros?", "Lo habitual es que los pague el propietario y los incluya en el precio, o que se repartan a partes iguales entre los inquilinos. Si los paga cada inquilino, pon 0 en suministros."),
+        ],
+        "relacionadas": ["rentabilidad-alquiler", "rentabilidad-airbnb", "rentabilidad-con-hipoteca", "gastos-piso-compartido"],
+    },
+{
+        "slug": "revalorizacion-vivienda",
+        "titulo": "Cuánto valdrá mi casa dentro de unos años",
+        "titulo_seo": "Revalorización de una vivienda: cuánto valdrá mi casa en el futuro",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto valdrá tu casa dentro de unos años según la subida anual de precios, y cuánto es esa ganancia descontando la inflación.",
+        "palabras": ["cuanto valdra mi casa", "revalorizacion vivienda", "valor futuro piso", "subida precio vivienda", "cuanto se revaloriza un piso", "plusvalia vivienda calculadora"],
+        "intro": "Escribe lo que vale hoy tu casa, la subida anual que esperas y dentro de cuántos años quieres saberlo. Si pones la inflación, verás también la ganancia real.",
+        "campos": [
+            {"id": "valor", "etiqueta": "Valor actual de la vivienda", "valor": 200000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "sube", "etiqueta": "Subida anual esperada del precio", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Dentro de", "valor": 10, "min": 1, "max": 60, "paso": 1, "unidad": "años"},
+            {"id": "infl", "etiqueta": "Inflación media esperada", "valor": 2, "paso": "any", "unidad": "%"},
+            {"id": "compra", "etiqueta": "Lo que pagaste por ella (opcional)", "valor": 0, "min": 0, "paso": 1000, "unidad": "€"},
+        ],
+        "calculo": r"""
+var V = Number(v.valor), g = Number(v.sube) / 100, n = Math.floor(Number(v.anios)), inf = Number(v.infl) / 100 || 0, c = Number(v.compra) || 0;
+if (!(V > 0)) return "Escribe el valor actual de la vivienda.";
+if (!(n >= 1)) return "Escribe dentro de cuántos años.";
+if (!(g > -1 && inf > -1)) return "Revisa los porcentajes.";
+var fut = V * Math.pow(1 + g, n), real = fut / Math.pow(1 + inf, n);
+var r = [
+  ["Valor dentro de " + n + " años", fut, "eur0"],
+  ["Ganancia sobre el valor actual", fut - V, "eur0"],
+  ["Subida total", (fut / V - 1) * 100, "pct"],
+  ["Valor futuro en euros de hoy (descontando la inflación)", real, "eur0"],
+  ["Ganancia real (en euros de hoy)", real - V, "eur0"],
+];
+if (c > 0) r.push(["Ganancia sobre lo que pagaste", fut - c, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Valor futuro = valor actual × (1 + subida anual)<sup>años</sup></code>
+<code class="formula">Valor en euros de hoy = valor futuro ÷ (1 + inflación)<sup>años</sup></code>
+<p>Es interés compuesto aplicado al precio de la casa: cada año sube sobre lo que ya había subido. Como la inflación también sube el resto de cosas, el valor en euros de hoy te dice cuánto más rico eres de verdad.</p>
+<h2>Ejemplo</h2>
+<p>Una casa de 200.000 € que sube un 3 % al año valdrá unos 268.800 € dentro de 10 años. Con una inflación del 2 %, eso equivale a unos 220.500 € de hoy: la ganancia real es de unos 20.500 €, no de 68.800 €.</p>
+<h2>Ojo con las previsiones</h2>
+<p>Los precios de la vivienda no suben en línea recta: hay años de grandes subidas y otros de caídas, y cada barrio va a su ritmo. Usa varias subidas (por ejemplo, 0 %, 2 % y 4 %) para ver un rango. Al vender, recuerda que pagarás impuestos por la ganancia y gastos de venta.</p>
+""",
+        "faq": [
+            ("¿Qué subida anual pongo?", "A largo plazo, la vivienda en España ha subido de media algo por encima de la inflación, pero con ciclos muy fuertes. Si no sabes qué poner, prueba con la inflación esperada más un 1 %."),
+            ("¿El valor incluye las reformas?", "No. Si haces reformas importantes, el valor puede subir más, pero también has invertido más dinero."),
+            ("¿Cuánto pagaré de impuestos al venderla?", "La ganancia tributa en el IRPF y además se paga la plusvalía municipal. Depende de tu caso y de tu municipio."),
+        ],
+        "relacionadas": ["inflacion", "rentabilidad-real-inflacion", "interes-compuesto", "alquilar-o-comprar"],
+    },
+{
+        "slug": "anos-sueldo-comprar-piso",
+        "titulo": "Cuántos años de sueldo cuesta un piso",
+        "titulo_seo": "Cuántos años de sueldo necesito para comprar un piso",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántos años de sueldo cuesta un piso, cuánto tardarás en ahorrar la entrada y si el precio es asequible para tus ingresos.",
+        "palabras": ["años de sueldo para comprar un piso", "esfuerzo compra vivienda", "cuantos años de salario cuesta una casa", "puedo permitirme este piso", "precio vivienda ingresos", "asequibilidad vivienda"],
+        "intro": "Escribe el precio del piso, los ingresos netos al año de tu hogar y qué parte ahorras. Verás cuántos años de sueldo íntegro supone y cuánto tardarás en reunir la entrada.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del piso", "valor": 250000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "ing", "etiqueta": "Ingresos netos del hogar al año", "valor": 30000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "ahorro", "etiqueta": "Parte de los ingresos que ahorras", "valor": 20, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "entrada", "etiqueta": "Entrada más impuestos y gastos de compra", "valor": 30, "min": 0, "max": 100, "paso": "any", "unidad": "% del precio"},
+            {"id": "tengo", "etiqueta": "Lo que ya tienes ahorrado", "valor": 0, "min": 0, "paso": 500, "unidad": "€"},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), I = Number(v.ing), a = Number(v.ahorro) / 100, e = Number(v.entrada) / 100, t = Number(v.tengo) || 0;
+if (!(P > 0 && I > 0)) return "Escribe el precio del piso y tus ingresos.";
+var anios = P / I, falta = Math.max(0, P * e - t);
+var ver = anios <= 5 ? "asequible" : anios <= 7 ? "exigente" : anios <= 9 ? "muy exigente" : "fuera de alcance para la mayoría";
+var r = [
+  ["Años de sueldo íntegro", anios, "anios"],
+  ["Veredicto", ver, "texto"],
+  ["Dinero necesario para la entrada y los gastos", P * e, "eur0"],
+  ["Te falta por ahorrar", falta, "eur0"],
+];
+if (falta > 0) r.push(["Años para ahorrar lo que falta", a > 0 ? falta / (I * a) : "nunca, sin ahorrar", a > 0 ? "anios" : "texto"]);
+r.push(["Precio máximo con 5 años de ingresos", I * 5, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Años de sueldo = precio del piso ÷ ingresos netos anuales del hogar</code>
+<code class="formula">Años para la entrada = (precio × % de entrada y gastos − ahorrado) ÷ (ingresos × % de ahorro)</code>
+<p>Los bancos suelen financiar como máximo el 80 % del precio de la vivienda habitual, así que hay que poner un 20 % de entrada más alrededor de un 10 % de impuestos y gastos. Por eso proponemos un 30 %.</p>
+<h2>Cómo interpretar el resultado</h2>
+<ul>
+<li><strong>Hasta 5 años:</strong> asequible; la cuota de la hipoteca no debería pasar de un tercio de tus ingresos.</li>
+<li><strong>De 5 a 7 años:</strong> exigente, pero posible con una buena entrada.</li>
+<li><strong>De 7 a 9 años:</strong> muy exigente; la hipoteca se llevaría gran parte del sueldo.</li>
+<li><strong>Más de 9 años:</strong> fuera de alcance para la mayoría de hogares.</li>
+</ul>
+<p>Estos umbrales son orientativos: dependen también de los tipos de interés y del plazo de la hipoteca.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 250.000 € con 30.000 € netos al año cuesta 8,3 años de sueldo: muy exigente. La entrada y los gastos suman 75.000 €; ahorrando un 20 % (6.000 € al año) tardarías 12,5 años en reunirlos.</p>
+""",
+        "faq": [
+            ("¿Por qué se usan ingresos netos?", "Porque es el dinero que de verdad tienes para pagar la hipoteca. Si comparas con estadísticas que usan ingresos brutos, el número de años será menor."),
+            ("¿Cuántos años de sueldo es razonable?", "Se suele considerar razonable que un piso cueste entre 3 y 5 años de ingresos del hogar."),
+            ("¿Cómo puedo reducir el tiempo de ahorro?", "Ahorrando un porcentaje mayor, buscando un piso más barato o en otra zona, o con hipotecas que financian más del 80 %, como las que tienen aval público para jóvenes."),
+        ],
+        "relacionadas": ["ahorro-entrada-piso", "cuanta-hipoteca-puedo-pagar", "hipoteca", "alquilar-o-comprar"],
+    },
+{
+        "slug": "pagar-hipoteca-o-invertir",
+        "titulo": "Amortizar hipoteca o invertir: qué sale mejor",
+        "titulo_seo": "¿Amortizar hipoteca o invertir? Calculadora para comparar",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Compara qué te deja más dinero: usar unos ahorros para amortizar la hipoteca o invertirlos, con el interés, la rentabilidad y los impuestos.",
+        "palabras": ["amortizar hipoteca o invertir", "que es mejor amortizar o invertir", "adelantar hipoteca o invertir", "amortizacion anticipada vs inversion", "pagar hipoteca antes o invertir", "invertir en vez de amortizar"],
+        "intro": "Escribe el dinero que tienes, el interés de tu hipoteca y los años que le quedan, la rentabilidad que esperas de la inversión y los impuestos sobre las ganancias.",
+        "campos": [
+            {"id": "x", "etiqueta": "Dinero disponible", "valor": 20000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Interés de la hipoteca (TIN)", "valor": 3, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años que le quedan a la hipoteca", "valor": 20, "min": 1, "max": 40, "paso": 1, "unidad": "años"},
+            {"id": "r", "etiqueta": "Rentabilidad anual esperada de la inversión", "valor": 6, "paso": "any", "unidad": "%"},
+            {"id": "imp", "etiqueta": "Impuesto sobre las ganancias de la inversión", "valor": 21, "min": 0, "max": 60, "paso": "any", "unidad": "%"},
+            {"id": "com", "etiqueta": "Comisión por amortizar anticipadamente", "valor": 0, "min": 0, "max": 5, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var X = Number(v.x), i = Number(v.tin) / 100 / 12, n = Math.floor(Number(v.anios)) * 12, R = Number(v.r), t = Number(v.imp) / 100 || 0, cm = Number(v.com) / 100 || 0;
+if (!(X > 0)) return "Escribe el dinero disponible.";
+if (!(n >= 12)) return "Escribe los años que le quedan a la hipoteca.";
+function cuota(L) { return i === 0 ? L / n : L * i / (1 - Math.pow(1 + i, -n)); }
+function neto(fv, ap) { var g = fv - ap; return g > 0 ? fv - g * t : fv; }
+function compara(rAnual) {
+  var rm = Math.pow(1 + rAnual / 100, 1 / 12) - 1;
+  var c = cuota(X * (1 - cm));
+  var fa = rm === 0 ? c * n : c * (Math.pow(1 + rm, n) - 1) / rm;
+  var fb = X * Math.pow(1 + rm, n);
+  return [neto(fa, c * n), neto(fb, X), c];
+}
+var res = compara(R), A = res[0], B = res[1], c = res[2];
+var lo = -50, hi = 100;
+for (var k = 0; k < 80; k++) { var m = (lo + hi) / 2, q = compara(m); if (q[1] > q[0]) hi = m; else lo = m; }
+return [
+  ["Sale mejor", B > A ? "invertir" : "amortizar la hipoteca", "texto"],
+  ["Diferencia al final del plazo", Math.abs(B - A), "eur0"],
+  ["Invirtiendo el dinero hoy, tendrías (neto)", B, "eur0"],
+  ["Amortizando e invirtiendo lo que baja la cuota, tendrías (neto)", A, "eur0"],
+  ["Lo que baja la cuota al amortizar", c, "eur"],
+  ["Intereses que te ahorras amortizando", c * n - X * (1 - cm), "eur0"],
+  ["Rentabilidad mínima para que invertir salga mejor", (lo + hi) / 2, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo lo comparamos</h2>
+<p>Para que la comparación sea justa, en los dos casos gastas lo mismo cada mes:</p>
+<ul>
+<li><strong>Amortizar:</strong> usas el dinero para reducir la cuota de la hipoteca y cada mes inviertes lo que te ahorras de cuota.</li>
+<li><strong>Invertir:</strong> sigues pagando la misma cuota e inviertes todo el dinero hoy.</li>
+</ul>
+<code class="formula">Baja de cuota = cuota de un préstamo por el dinero amortizado, al TIN y plazo que quedan</code>
+<code class="formula">Invertir hoy: X × (1 + r)<sup>meses</sup> &nbsp;·&nbsp; Amortizar: baja de cuota × ((1 + r)<sup>meses</sup> − 1) ÷ r</code>
+<p>Al final del plazo la hipoteca está pagada en los dos casos, así que gana el que deja más dinero invertido, tras restar los impuestos sobre la ganancia. También calculamos la rentabilidad a partir de la cual invertir sale mejor.</p>
+<h2>Ejemplo</h2>
+<p>Con 20.000 €, una hipoteca al 3 % a la que le quedan 20 años y una inversión al 6 % con un 21 % de impuestos, invertir deja unos 54.900 € netos y amortizar unos 45.300 €. Invertir compensa a partir de una rentabilidad de alrededor del 3,6 %.</p>
+<h2>Lo que la cuenta no ve</h2>
+<p>Amortizar da un ahorro seguro; la inversión es una previsión y puede ir peor. Amortizar también reduce tu riesgo si pierdes ingresos. Los impuestos sobre las ganancias dependen de tu caso: en España tributan en la base del ahorro del IRPF, cuyos tipos puedes consultar en la Agencia Tributaria.</p>
+""",
+        "faq": [
+            ("¿Cuándo conviene amortizar?", "Cuando el interés de la hipoteca es alto en comparación con lo que esperas ganar invirtiendo después de impuestos, o cuando prefieres un ahorro seguro y menos deuda."),
+            ("¿Es mejor reducir cuota o plazo?", "Reducir plazo ahorra más intereses; reducir cuota da más margen cada mes. Aquí usamos reducir cuota para invertir la diferencia y comparar en igualdad de condiciones."),
+            ("¿Qué rentabilidad es realista?", "Un fondo indexado global ha dado históricamente alrededor de un 6-8 % anual a largo plazo, con años muy negativos por el camino. Para comparar con prudencia, usa una cifra menor."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "hipoteca", "interes-compuesto", "coste-oportunidad"],
+    },
+{
+        "slug": "coste-empezar-tarde-invertir",
+        "titulo": "Lo que pierdes por empezar a invertir tarde",
+        "titulo_seo": "Coste de empezar a invertir tarde: lo que pierdes por esperar",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto dinero pierdes por empezar a invertir unos años más tarde y cuánto tendrías que aportar al mes para compensarlo.",
+        "palabras": ["coste de empezar a invertir tarde", "empezar a invertir joven", "coste de esperar para invertir", "cuanto pierdo por no invertir", "invertir a los 20 o a los 30", "interes compuesto tiempo"],
+        "intro": "Escribe cuánto aportarías al mes, la rentabilidad que esperas, tu edad, la edad a la que quieres retirarte y cuántos años retrasarías el empezar.",
+        "campos": [
+            {"id": "ap", "etiqueta": "Aportación mensual", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "r", "etiqueta": "Rentabilidad anual esperada", "valor": 7, "paso": "any", "unidad": "%"},
+            {"id": "edad", "etiqueta": "Edad actual", "valor": 30, "min": 0, "max": 100, "paso": 1, "unidad": "años"},
+            {"id": "fin", "etiqueta": "Edad a la que dejarás de invertir", "valor": 65, "min": 1, "max": 110, "paso": 1, "unidad": "años"},
+            {"id": "retraso", "etiqueta": "Años que retrasas el empezar", "valor": 10, "min": 1, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var ap = Number(v.ap), r = Number(v.r) / 100, e = Math.floor(Number(v.edad)), f = Math.floor(Number(v.fin)), d = Math.floor(Number(v.retraso));
+if (!(ap > 0)) return "Escribe la aportación mensual.";
+if (!(f > e)) return "La edad final tiene que ser mayor que la actual.";
+if (!(d >= 1 && d < f - e)) return "Los años de retraso tienen que ser menos que los años que te quedan.";
+var rm = Math.pow(1 + r, 1 / 12) - 1;
+function fv(meses) { return rm === 0 ? ap * meses : ap * (Math.pow(1 + rm, meses) - 1) / rm; }
+var n1 = (f - e) * 12, n2 = (f - e - d) * 12, A = fv(n1), B = fv(n2);
+var nec = rm === 0 ? A / n2 : A * rm / (Math.pow(1 + rm, n2) - 1);
+return [
+  ["Lo que pierdes por esperar " + d + " años", A - B, "eur0"],
+  ["Empezando ya, tendrías a los " + f + " años", A, "eur0"],
+  ["Empezando a los " + (e + d) + " años, tendrías", B, "eur0"],
+  ["Aportación mensual necesaria para compensarlo", nec, "eur"],
+  ["Dinero que habrías aportado de más empezando ya", ap * (n1 - n2), "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Capital final = aportación × ((1 + r)<sup>meses</sup> − 1) ÷ r</code>
+<p>Calculamos el capital final empezando hoy y empezando más tarde, con la misma aportación y la misma rentabilidad (pasada a mensual). La diferencia es lo que te cuesta esperar. Después calculamos qué aportación mensual necesitarías, empezando tarde, para llegar al mismo capital.</p>
+<h2>Ejemplo</h2>
+<p>Invirtiendo 200 € al mes al 7 % desde los 30 hasta los 65 años llegarías a unos 342.000 €. Si empiezas a los 40, a unos 157.000 €: pierdes unos 186.000 € por esperar 10 años, aunque solo habrías aportado 24.000 € más. Para compensarlo tendrías que aportar unos 440 € al mes.</p>
+<p>La razón es el interés compuesto: los primeros años son los que más tiempo tienen para crecer.</p>
+""",
+        "faq": [
+            ("¿Por qué pierdo tanto si solo aporto unos miles de euros menos?", "Porque el dinero que aportas al principio es el que más años pasa generando rentabilidad sobre rentabilidad. Los últimos años de crecimiento son los más grandes."),
+            ("¿Qué rentabilidad pongo?", "Es una previsión. Para una cartera de acciones global a largo plazo se suele usar entre un 5 y un 7 % nominal; para algo más conservador, entre un 2 y un 4 %."),
+            ("¿Tiene en cuenta la inflación o los impuestos?", "No. Si quieres el resultado en euros de hoy, usa una rentabilidad real (restando la inflación esperada)."),
+        ],
+        "relacionadas": ["interes-compuesto", "ahorro-mensual-jubilacion", "cuanto-tardo-en-ser-millonario", "coste-oportunidad"],
+    },
 ]

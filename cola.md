@@ -382,3 +382,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] rentabilidad-airbnb — publicada el 2026-12-22
 - [x] rentabilidad-plaza-garaje — publicada el 2026-12-22
 - [x] rentabilidad-con-hipoteca — publicada el 2026-12-22
+- [x] rentabilidad-alquiler-habitaciones — publicada el 2026-12-22
+- [x] revalorizacion-vivienda — publicada el 2026-12-22
+- [x] anos-sueldo-comprar-piso — publicada el 2026-12-22
+- [x] pagar-hipoteca-o-invertir — publicada el 2026-12-22
+- [x] coste-empezar-tarde-invertir — publicada el 2026-12-22
