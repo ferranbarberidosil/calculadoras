@@ -4,6 +4,8 @@ Estas son las instrucciones para Claude (o para cualquier IA que trabaje en este
 
 ## Objetivo
 
+**Objetivo de Ferran (22/12/2026):** llegar a **100 calculadoras en cada categoría**, una categoría tras otra, empezando por **Ahorro e inversión**. Cuando una categoría llegue a 100, sigue con la que tenga menos calculadoras. Las ideas de la categoría en curso están en `ideas-ferran.md` y tienen prioridad.
+
 Hay que ampliar la web con calculadoras útiles que la gente busque en Google, sin perder calidad. Es mejor tener pocas calculadoras correctas que muchas con errores.
 
 ## El ciclo automático (una tanda)
