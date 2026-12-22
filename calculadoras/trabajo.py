@@ -714,4 +714,96 @@ return [["Coste total anual para la empresa", v.b + anual, "eur"], ["Coste medio
         ],
         "relacionadas": ["sueldo-neto-espana", "sueldo-pagas", "indemnizacion-despido", "cuota-autonomo"],
     },
+{
+        "slug": "aguinaldo-mexico",
+        "titulo": "Calculadora de aguinaldo en México",
+        "titulo_seo": "Calcular aguinaldo 2026 en México: proporcional y parte exenta de ISR",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula tu aguinaldo en México según tu salario diario y los días trabajados en el año, con el mínimo de 15 días de la Ley Federal del Trabajo.",
+        "palabras": ["aguinaldo", "aguinaldo mexico", "aguinaldo proporcional", "ley federal del trabajo", "15 dias", "isr aguinaldo", "uma", "20 de diciembre"],
+        "intro": "Escribe tu salario diario, los días de aguinaldo que te da tu empresa y los días que has trabajado este año.",
+        "campos": [
+            {"id": "sd", "etiqueta": "Salario diario", "valor": 400, "min": 0, "paso": "any", "unidad": "MXN", "ayuda": "Si cobras al mes, divide tu sueldo mensual entre 30."},
+            {"id": "dias", "etiqueta": "Días de aguinaldo al año", "valor": 15, "min": 15, "paso": 1, "ayuda": "La ley obliga a un mínimo de 15 días; muchas empresas dan más."},
+            {"id": "trab", "etiqueta": "Días trabajados en el año", "valor": 365, "min": 0, "max": 366, "paso": 1, "ayuda": "365 si has trabajado todo el año."},
+        ],
+        "calculo": r"""
+if (v.dias < 15) return "La Ley Federal del Trabajo obliga a pagar al menos 15 días de aguinaldo.";
+var p = function (x) { return "$ " + x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var t = Math.min(v.trab, 365), ag = v.sd * v.dias * t / 365, exento = 30 * 117.31;
+return [["Aguinaldo bruto", p(ag), "texto"], ["Días de aguinaldo que te tocan", (v.dias * t / 365).toLocaleString("es-MX", { maximumFractionDigits: 2 }), "texto"], ["Parte exenta de ISR (30 UMA)", p(Math.min(ag, exento)), "texto"], ["Parte que paga ISR", p(Math.max(0, ag - exento)), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el aguinaldo</h2>
+<p>El artículo 87 de la Ley Federal del Trabajo da derecho a un aguinaldo de <strong>al menos 15 días de salario</strong>, que se paga <strong>antes del 20 de diciembre</strong>. Si no has trabajado el año completo, te corresponde la parte proporcional a los días trabajados.</p>
+<code class="formula">aguinaldo = salario diario × días de aguinaldo × días trabajados / 365</code>
+<p>Por ejemplo, con un salario diario de $ 400, 15 días de aguinaldo y el año completo trabajado, el aguinaldo es de $ 6.000. Si entraste a mitad de año (182 días), te tocan unos $ 2.991,78.</p>
+<p>El aguinaldo está libre de ISR hasta <strong>30 veces la UMA diaria</strong> (artículo 93 de la Ley del ISR). Con la UMA de 2026 (117,31 pesos, publicada por el INEGI), la parte exenta llega a $ 3.519,30. Lo que pase de esa cifra se suma al resto de tu sueldo para calcular la retención.</p>
+<p>Fuentes: Ley Federal del Trabajo (artículo 87), Ley del ISR (artículo 93, fracción XIV) e INEGI, valor de la UMA 2026, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuándo se paga el aguinaldo en México?", "Antes del 20 de diciembre. La empresa puede pagarlo antes, pero no después."),
+            ("¿Me toca aguinaldo si me fui de la empresa?", "Sí: te corresponde la parte proporcional a los días trabajados en el año, y se paga con el finiquito."),
+            ("¿Las faltas descuentan aguinaldo?", "Las faltas injustificadas pueden descontarse de los días trabajados; las incapacidades por riesgo de trabajo y la maternidad, no."),
+        ],
+        "relacionadas": ["sueldo-pagas", "precio-con-iva-mexico", "paga-extra", "finiquito"],
+    },
+    {
+        "slug": "horas-trabajadas-semana",
+        "titulo": "Calculadora de horas trabajadas en la semana",
+        "titulo_seo": "Sumar horas trabajadas en la semana con descansos",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Suma las horas trabajadas cada día de la semana con entrada, salida y descanso, y calcula el total, las horas extra y lo que cobras.",
+        "palabras": ["horas trabajadas", "sumar horas", "registro de jornada", "horas semanales", "fichaje", "control horario", "horas extra", "jornada"],
+        "intro": "Escribe la entrada y la salida de cada día (por ejemplo, 9:00-18:00) y los minutos de descanso. Deja en blanco los días que no trabajes.",
+        "campos": [
+            {"id": "lu", "etiqueta": "Lunes", "tipo": "texto", "valor": "9:00-18:00", "ejemplo": "9:00-18:00"},
+            {"id": "ma", "etiqueta": "Martes", "tipo": "texto", "valor": "9:00-18:00", "ejemplo": "9:00-18:00"},
+            {"id": "mi", "etiqueta": "Miércoles", "tipo": "texto", "valor": "9:00-18:00", "ejemplo": "9:00-18:00"},
+            {"id": "ju", "etiqueta": "Jueves", "tipo": "texto", "valor": "9:00-18:00", "ejemplo": "9:00-18:00"},
+            {"id": "vi", "etiqueta": "Viernes", "tipo": "texto", "valor": "8:00-15:00", "ejemplo": "8:00-15:00"},
+            {"id": "sa", "etiqueta": "Sábado", "tipo": "texto", "valor": "", "ejemplo": "Vacío si no trabajas"},
+            {"id": "do", "etiqueta": "Domingo", "tipo": "texto", "valor": "", "ejemplo": "Vacío si no trabajas"},
+            {"id": "desc", "etiqueta": "Descanso no retribuido cada día que trabajas", "valor": 60, "min": 0, "paso": 5, "unidad": "minutos"},
+            {"id": "jornada", "etiqueta": "Jornada semanal de tu contrato", "valor": 40, "min": 0, "paso": "any", "unidad": "horas"},
+            {"id": "precio", "etiqueta": "Precio por hora (opcional)", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var dias = ["lu", "ma", "mi", "ju", "vi", "sa", "do"], nombres = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+var min = function (s) { var m = s.trim().match(/^(\d{1,2})(?:[:.h](\d{2}))?$/); if (!m) return null; var h = +m[1], mi = m[2] ? +m[2] : 0; return h > 24 || mi > 59 ? null : h * 60 + mi; };
+var hm = function (m) { var s = m < 0 ? "−" : ""; m = Math.round(Math.abs(m)); return s + Math.floor(m / 60) + " h " + (m % 60 < 10 ? "0" : "") + (m % 60) + " min"; };
+var total = 0, n = 0, r = [];
+for (var i = 0; i < 7; i++) {
+  var t = String(v[dias[i]] || "").trim(); if (!t) continue;
+  var tramos = t.split(/[,;y]+/), d = 0;
+  for (var j = 0; j < tramos.length; j++) {
+    var p = tramos[j].split(/\s*[-–a]\s*/);
+    if (p.length !== 2) return "No entiendo el horario del " + nombres[i].toLowerCase() + ". Escríbelo como 9:00-18:00.";
+    var a = min(p[0]), b = min(p[1]);
+    if (a === null || b === null) return "No entiendo el horario del " + nombres[i].toLowerCase() + ". Escríbelo como 9:00-18:00.";
+    if (b <= a) b += 1440;
+    d += b - a;
+  }
+  d = Math.max(0, d - v.desc); total += d; n++;
+  r.push([nombres[i], hm(d), "texto"]);
+}
+if (!n) return "Escribe el horario de al menos un día.";
+var res = [["Total de la semana", hm(total), "texto"], ["Total en horas decimales", total / 60, "num"], ["Días trabajados", n, "int"], ["Diferencia con tu jornada", hm(total - v.jornada * 60), "texto"]];
+if (v.precio > 0) res.push(["Lo que cobras esta semana", total / 60 * v.precio, "eur"]);
+return res.concat(r);
+""",
+        "explicacion": """
+<h2>Cómo se suman las horas</h2>
+<p>Para cada día se calcula el tiempo entre la entrada y la salida y se resta el descanso no retribuido (por ejemplo, la hora de comer). Si un día haces jornada partida, escribe los dos tramos separados por una coma: <em>9:00-14:00, 16:00-19:00</em>; en ese caso pon el descanso a 0. Si sales después de medianoche (22:00-6:00), se cuenta como un turno de noche.</p>
+<code class="formula">horas del día = salida − entrada − descanso · total = suma de todos los días</code>
+<p>Con el ejemplo (de lunes a jueves de 9:00 a 18:00 y el viernes de 8:00 a 15:00, con una hora de descanso cada día), salen 8 h × 4 + 6 h = 38 horas. La diferencia con tu jornada indica si te faltan horas o si has hecho horas extra.</p>
+<p>Las horas decimales sirven para multiplicar por tu precio por hora: 38 h 30 min son 38,5 horas.</p>
+""",
+        "faq": [
+            ("¿Cómo paso de horas y minutos a horas decimales?", "Divide los minutos entre 60 y súmalos a las horas: 7 h 45 min son 7,75 horas."),
+            ("¿El descanso del bocadillo cuenta como trabajo?", "En España, solo si lo dice tu convenio o tu contrato. Si es tiempo de trabajo, pon 0 minutos de descanso."),
+            ("¿Cuántas horas se pueden trabajar a la semana en España?", "La jornada máxima legal es de 40 horas semanales de trabajo efectivo de promedio en cómputo anual, según el artículo 34 del Estatuto de los Trabajadores."),
+        ],
+        "relacionadas": ["calculadora-horas", "horas-extra", "sueldo-por-hora", "dias-laborables-hasta"],
+    },
 ]

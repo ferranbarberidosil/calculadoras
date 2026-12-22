@@ -381,4 +381,104 @@ return r;
         ],
         "relacionadas": ["rentabilidad-inversion", "margen-beneficio", "punto-equilibrio", "porcentaje"],
     },
+{
+        "slug": "iva-peru",
+        "titulo": "Calculadora de IGV en Perú (18 %)",
+        "titulo_seo": "Calcular IGV en Perú: sumar o sacar el 18 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IGV de Perú: suma el 18 % a un valor de venta o saca el IGV de un precio que ya lo incluye. Con la tasa reducida de restaurantes MYPE.",
+        "palabras": ["igv", "igv peru", "18%", "sacar igv", "precio con igv", "sunat", "valor de venta", "ipm"],
+        "intro": "Escribe el importe en soles, elige si ya incluye IGV y la tasa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Importe", "valor": 100, "min": 0, "paso": "any", "unidad": "PEN"},
+            {"id": "modo", "etiqueta": "El importe es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin IGV (quiero sumarlo)"), ("con", "Con IGV incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tasa", "tipo": "opciones", "valor": 18, "opciones": [(18, "18 % (16 % IGV + 2 % IPM, tasa general)"), (10.5, "10,5 % (restaurantes y hoteles MYPE, 2026)"), (0, "0 % (exonerado o inafecto)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "S/ " + x.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var base = v.modo === "sin" ? v.x : v.x / (1 + v.t / 100), imp = base * v.t / 100;
+return [[v.modo === "sin" ? "Precio de venta con IGV" : "Valor de venta sin IGV", p(v.modo === "sin" ? base + imp : base), "texto"], ["IGV (" + String(v.t).replace(".", ",") + " %)", p(imp), "texto"], ["Valor de venta (sin IGV)", p(base), "texto"], ["Precio de venta (con IGV)", p(base + imp), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el IGV</h2>
+<p>En Perú, lo que se cobra en la factura como "IGV" es en realidad la suma de dos impuestos: el <strong>Impuesto General a las Ventas (16 %)</strong> y el <strong>Impuesto de Promoción Municipal (2 %)</strong>. Juntos dan la tasa general del <strong>18 %</strong>, que se aplica sobre el valor de venta.</p>
+<code class="formula">precio con IGV = valor de venta × 1,18 · valor de venta = precio / 1,18</code>
+<p>Para sacar el IGV de un precio que ya lo incluye no se resta el 18 %: se divide entre 1,18. De S/ 118 con IGV, el valor de venta es S/ 100 y el IGV, S/ 18.</p>
+<p>Los restaurantes, hoteles y alojamientos turísticos que son micro o pequeñas empresas tienen una tasa reducida temporal: en 2026 es del 10,5 % (8 % de IGV y 2,5 % de IPM) y en 2027 sube al 15 %, según la Ley 32387.</p>
+<p>Fuente: SUNAT, orientación tributaria sobre el IGV y la tasa reducida para restaurantes y hoteles, consultada en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el IGV de un precio?", "Divide el precio entre 1,18 para obtener el valor de venta. La diferencia entre el precio y el valor de venta es el IGV."),
+            ("¿Cuánto es el IGV de 100 soles?", "18 soles, así que el precio con IGV es de 118 soles."),
+            ("¿El IGV es del 16 % o del 18 %?", "El IGV propiamente dicho es del 16 %, pero siempre se cobra junto con el IPM del 2 %, así que en la práctica se suma un 18 %."),
+        ],
+        "relacionadas": ["iva", "iva-colombia", "precio-con-iva-mexico", "iva-argentina"],
+    },
+    {
+        "slug": "iva-chile",
+        "titulo": "Calculadora de IVA en Chile (19 %)",
+        "titulo_seo": "Calcular IVA en Chile: sumar o sacar el 19 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Chile: suma el 19 % a un monto neto o saca el IVA de un precio bruto. Útil para boletas y facturas.",
+        "palabras": ["iva chile", "19%", "sacar iva", "neto", "bruto", "sii", "boleta", "factura"],
+        "intro": "Escribe el monto en pesos chilenos y elige si es neto (sin IVA) o bruto (con IVA).",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 100000, "min": 0, "paso": "any", "unidad": "CLP"},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "neto", "opciones": [("neto", "Neto, sin IVA (quiero sumarlo)"), ("bruto", "Bruto, con IVA (quiero sacarlo)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + Math.round(x).toLocaleString("es-CL"); };
+var neto = v.modo === "neto" ? v.x : v.x / 1.19, iva = neto * 0.19;
+return [[v.modo === "neto" ? "Total con IVA (bruto)" : "Monto neto (sin IVA)", p(v.modo === "neto" ? neto + iva : neto), "texto"], ["IVA (19 %)", p(iva), "texto"], ["Neto", p(neto), "texto"], ["Bruto", p(neto + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>El IVA en Chile</h2>
+<p>El Impuesto al Valor Agregado de Chile tiene una tasa única del <strong>19 %</strong> que se aplica sobre el precio neto de la venta de bienes y de la mayoría de servicios. En las facturas se separa el neto del IVA; en las boletas el precio que ves ya es bruto.</p>
+<code class="formula">bruto = neto × 1,19 · neto = bruto / 1,19 · IVA = neto × 0,19</code>
+<p>Para sacar el IVA de un precio bruto no se resta el 19 %: se divide entre 1,19. De $ 119.000 brutos, el neto es $ 100.000 y el IVA, $ 19.000. Los resultados se redondean al peso, porque en Chile no se usan decimales.</p>
+<p>Fuente: Servicio de Impuestos Internos (SII), preguntas frecuentes sobre el IVA (Ley 21.210), consultadas en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el IVA de un monto bruto?", "Divide el monto entre 1,19 para obtener el neto; la diferencia es el IVA. Restar el 19 % del bruto da un resultado incorrecto."),
+            ("¿Cuánto es el IVA de 100.000 pesos?", "19.000 pesos sobre un neto de 100.000, con un bruto de 119.000."),
+            ("¿Hay tasas reducidas de IVA en Chile?", "No: la tasa es única del 19 %. Algunas operaciones están exentas, como ciertos servicios de salud, educación o el transporte de pasajeros."),
+        ],
+        "relacionadas": ["iva", "iva-peru", "iva-argentina", "iva-colombia"],
+    },
+    {
+        "slug": "iva-ecuador",
+        "titulo": "Calculadora de IVA en Ecuador (15 %)",
+        "titulo_seo": "Calcular IVA en Ecuador: sumar o sacar el 15 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Ecuador: suma el 15 % a un precio o saca el IVA de un valor que ya lo incluye. También con la tarifa del 5 % y del 0 %.",
+        "palabras": ["iva ecuador", "15%", "sacar iva", "precio con iva", "sri", "subtotal", "tarifa 0", "factura"],
+        "intro": "Escribe el valor en dólares, elige si ya incluye IVA y la tarifa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Valor", "valor": 100, "min": 0, "paso": "any", "unidad": "USD"},
+            {"id": "modo", "etiqueta": "El valor es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin IVA (quiero sumarlo)"), ("con", "Con IVA incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tarifa de IVA", "tipo": "opciones", "valor": 15, "opciones": [(15, "15 % (tarifa general)"), (5, "5 % (materiales de construcción)"), (0, "0 % (bienes y servicios con tarifa cero)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var base = v.modo === "sin" ? v.x : v.x / (1 + v.t / 100), iva = base * v.t / 100;
+return [[v.modo === "sin" ? "Total con IVA" : "Subtotal sin IVA", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (" + v.t + " %)", p(iva), "texto"], ["Subtotal sin IVA", p(base), "texto"], ["Total con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>Tarifas del IVA en Ecuador</h2>
+<ul>
+<li><strong>15 %</strong>: tarifa general desde el 1 de abril de 2024. La Ley Orgánica para Enfrentar el Conflicto Armado Interno fijó una base del 13 % y permitió al Presidente subirla hasta el 15 %; el Decreto Ejecutivo 470 la mantuvo en el 15 % y el SRI confirmó que sigue vigente en 2026.</li>
+<li><strong>5 %</strong>: tarifa reducida para los materiales de construcción.</li>
+<li><strong>0 %</strong>: bienes y servicios con tarifa cero, como los alimentos de primera necesidad sin procesar, las medicinas o la educación.</li>
+</ul>
+<code class="formula">total = subtotal × (1 + tarifa) · subtotal = total / (1 + tarifa)</code>
+<p>Para sacar el IVA de un precio que ya lo incluye no se resta el 15 %: se divide entre 1,15. De $ 115 con IVA, el subtotal es $ 100 y el IVA, $ 15.</p>
+<p>Fuentes: Servicio de Rentas Internas (SRI), circular NAC-DGECCGC25-00000006, y Decreto Ejecutivo 470, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el IVA en Ecuador en 2026?", "La tarifa general es del 15 %, la misma que se aplica desde abril de 2024."),
+            ("¿Cómo saco el IVA del 15 % de un precio?", "Divide el precio entre 1,15 para obtener el subtotal. La diferencia entre el precio y el subtotal es el IVA."),
+            ("¿Cuánto es el IVA de 100 dólares?", "15 dólares, así que el total es de 115 dólares."),
+        ],
+        "relacionadas": ["iva", "iva-peru", "iva-colombia", "iva-chile"],
+    },
 ]

@@ -7,12 +7,7 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] horas-trabajadas-semana — sumar las horas trabajadas en la semana con descansos (trabajo-y-sueldo)
-- [ ] iva-peru — IGV de Perú (18 %), con fuente oficial de la SUNAT (compras-y-negocio)
-- [ ] iva-chile — IVA de Chile (19 %), con fuente oficial del SII (compras-y-negocio)
-- [ ] iva-ecuador — IVA de Ecuador (15 %), con fuente oficial del SRI (compras-y-negocio)
 - [ ] sueldo-neto-mexico — sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
-- [ ] aguinaldo-mexico — aguinaldo proporcional en México según la Ley Federal del Trabajo (trabajo-y-sueldo)
 - [ ] prima-servicios-colombia — prima de servicios en Colombia según días trabajados (trabajo-y-sueldo)
 - [ ] aguinaldo-argentina — aguinaldo (SAC) en Argentina según el mejor sueldo del semestre (trabajo-y-sueldo)
 - [ ] cuota-prestamo-coche — cuota mensual de un préstamo para comprar un coche con entrada (prestamos-e-hipotecas)
@@ -119,3 +114,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] combinaciones-permutaciones — publicada el 2026-12-22
 - [x] probabilidad — publicada el 2026-12-22
 - [x] escala-planos — publicada el 2026-12-22
+- [x] iva-peru — publicada el 2026-12-22
+- [x] iva-chile — publicada el 2026-12-22
+- [x] iva-ecuador — publicada el 2026-12-22
+- [x] aguinaldo-mexico — publicada el 2026-12-22
+- [x] horas-trabajadas-semana — publicada el 2026-12-22
