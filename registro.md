@@ -50,3 +50,4 @@
 | 2026-12-22 | 5 (publicadas directamente: aumento de precio en porcentaje, metros cuadrados de una habitación, volumen y área de cono, esfera, pirámide y tronco de cono, ángulo de las agujas del reloj y conversor de energía) | 275 |
 | 2026-12-22 | 5 (publicadas directamente: conversor de presión, caudal y tiempo de llenado, talla de anillo, regla de tres compuesta y cuánta pasta o arroz por persona) | 280 |
 | 2026-12-22 | 5 (publicadas directamente: densidad, masa y volumen, progresiones aritméticas y geométricas, determinante e inversa de una matriz, litros de lluvia por m² y talla de bicicleta) | 285 |
+| 2026-12-22 | 5 (publicadas directamente: resistencias en serie y en paralelo, código de colores de resistencias, signo del zodiaco por fecha, tiempo de carga del móvil y ecuación de la recta) | 290 |

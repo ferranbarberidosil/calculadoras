@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la ecuación de la recta que pasa por dos puntos: pendiente y ordenada | TodoCalcula</title>
+<meta name="description" content="Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.">
+<link rel="canonical" href="https://todocalcula.es/ecuacion-de-la-recta/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la ecuación de la recta que pasa por dos puntos: pendiente y ordenada | TodoCalcula">
+<meta property="og:description" content="Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.">
+<meta property="og:url" content="https://todocalcula.es/ecuacion-de-la-recta/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ecuación de la recta que pasa por dos puntos", "url": "https://todocalcula.es/ecuacion-de-la-recta/", "description": "Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre la ecuación explícita y la general?", "acceptedAnswer": {"@type": "Answer", "text": "Son la misma recta escrita de dos formas: la explícita despeja la y (y = mx + n) y la general deja todo a un lado (Ax + By + C = 0). La general también sirve para rectas verticales."}}, {"@type": "Question", "name": "¿Cómo sé si un punto está en la recta?", "acceptedAnswer": {"@type": "Answer", "text": "Sustituye sus coordenadas en la ecuación: si se cumple la igualdad, el punto está en la recta."}}, {"@type": "Question", "name": "¿Cuándo son paralelas o perpendiculares dos rectas?", "acceptedAnswer": {"@type": "Answer", "text": "Son paralelas si tienen la misma pendiente, y perpendiculares si el producto de sus pendientes es −1."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Ecuación de la recta que pasa por dos puntos", "item": "https://todocalcula.es/ecuacion-de-la-recta/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Ecuación de la recta que pasa por dos puntos</span></nav>
+  <h1>Ecuación de la recta que pasa por dos puntos</h1>
+  <p class="intro">Escribe las coordenadas de dos puntos distintos y obtén la recta que pasa por ellos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x1"><span class="et">Punto A: x₁</span><input type="number" inputmode="decimal" step="any" id="x1" name="x1" value="1"></label><label class="campo" for="y1"><span class="et">Punto A: y₁</span><input type="number" inputmode="decimal" step="any" id="y1" name="y1" value="2"></label><label class="campo" for="x2"><span class="et">Punto B: x₂</span><input type="number" inputmode="decimal" step="any" id="x2" name="x2" value="3"></label><label class="campo" for="y2"><span class="et">Punto B: y₂</span><input type="number" inputmode="decimal" step="any" id="y2" name="y2" value="8"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La pendiente</h2>
+<p>La pendiente m mide cuánto sube (o baja) la recta por cada unidad que avanza en horizontal:</p>
+<code class="formula">m = (y₂ − y₁) ÷ (x₂ − x₁)</code>
+<h2>La ecuación explícita y = mx + n</h2>
+<p>Con la pendiente y un punto se despeja la ordenada en el origen: n = y₁ − m · x₁. Es el valor de y donde la recta corta el eje vertical.</p>
+<h2>Ejemplo</h2>
+<p>Con A(1, 2) y B(3, 8): m = (8 − 2) ÷ (3 − 1) = 3 y n = 2 − 3 · 1 = −1. La recta es <strong>y = 3x − 1</strong>, y en forma general, 3x − y − 1 = 0.</p>
+<h2>Casos especiales</h2>
+<ul>
+<li>Si y₁ = y₂, la recta es horizontal (pendiente 0): y = y₁.</li>
+<li>Si x₁ = x₂, es vertical y no tiene pendiente: x = x₁.</li>
+<li>Una pendiente positiva indica que la recta sube; una negativa, que baja.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre la ecuación explícita y la general?</summary><p>Son la misma recta escrita de dos formas: la explícita despeja la y (y = mx + n) y la general deja todo a un lado (Ax + By + C = 0). La general también sirve para rectas verticales.</p></details><details><summary>¿Cómo sé si un punto está en la recta?</summary><p>Sustituye sus coordenadas en la ecuación: si se cumple la igualdad, el punto está en la recta.</p></details><details><summary>¿Cuándo son paralelas o perpendiculares dos rectas?</summary><p>Son paralelas si tienen la misma pendiente, y perpendiculares si el producto de sus pendientes es −1.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../pendiente-porcentaje-grados/"><strong>Calculadora de pendiente en porcentaje y grados</strong><span>Calcula la pendiente de una rampa, un tejado o una carretera en porcentaje y en grados a partir del desnivel, o convierte entre % y grados.</span></a><a class="tarjeta" href="../sistema-ecuaciones-2x2/"><strong>Calculadora de sistemas de dos ecuaciones con dos incógnitas</strong><span>Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.</span></a><a class="tarjeta" href="../ecuacion-primer-grado/"><strong>Calculadora de ecuaciones de primer grado paso a paso</strong><span>Resuelve ecuaciones de primer grado del tipo ax + b = cx + d y te muestra los pasos: agrupar términos, despejar la x y comprobar el resultado.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x1", "tipo": "numero"}, {"id": "y1", "tipo": "numero"}, {"id": "x2", "tipo": "numero"}, {"id": "y2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x) { var y = Math.abs(x) < 1e-12 ? 0 : x; return y.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var x1 = v.x1, y1 = v.y1, x2 = v.x2, y2 = v.y2;
+if (![x1, y1, x2, y2].every(isFinite)) return "Escribe las coordenadas de los dos puntos.";
+if (x1 === x2 && y1 === y2) return "Los dos puntos son iguales: por un solo punto pasan infinitas rectas.";
+var dx = x2 - x1, dy = y2 - y1;
+var A = dy, B = -dx, C = -(A * x1 + B * y1);
+var ent = [A, B, C].every(function (z) { return Math.abs(z - Math.round(z)) < 1e-9; });
+if (ent) {
+  var g = function (a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; };
+  var k = g(g(Math.round(A), Math.round(B)), Math.round(C)) || 1;
+  if (A < 0 || (A === 0 && B < 0)) k = -k;
+  A = Math.round(A) / k; B = Math.round(B) / k; C = Math.round(C) / k;
+}
+var term = function (c, s, first) {
+  if (Math.abs(c) < 1e-12) return "";
+  var sg = c < 0 ? (first ? "−" : " − ") : (first ? "" : " + ");
+  var a = Math.abs(c);
+  return sg + (s && a === 1 ? "" : f(a)) + s;
+};
+var gen = (term(A, "x", true) + term(B, "y", A === 0) + term(C, "", false)).trim() + " = 0";
+var dist = Math.sqrt(dx * dx + dy * dy);
+var r = [];
+if (dx === 0) {
+  r.push(["Ecuación de la recta", "x = " + f(x1) + " (recta vertical)", "texto"]);
+  r.push(["Pendiente", "No tiene: la recta es vertical", "texto"]);
+} else {
+  var m = dy / dx, n = y1 - m * x1;
+  r.push(["Ecuación explícita", "y = " + (m === 0 ? f(n) : (term(m, "x", true) + term(n, "", false))), "texto"]);
+  var mtxt = f(m);
+  if (ent && Number.isInteger(dx) && Number.isInteger(dy) && !Number.isInteger(m)) {
+    var gg = function (a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; };
+    var q = gg(dy, dx), nu = dy / q, de = dx / q; if (de < 0) { nu = -nu; de = -de; }
+    mtxt = nu + "/" + de + " ≈ " + f(m);
+  }
+  r.push(["Pendiente (m)", mtxt, "texto"]);
+  r.push(["Ordenada en el origen (n)", f(n), "texto"]);
+  r.push(["Ángulo con el eje X", f(Math.atan(m) * 180 / Math.PI) + "°", "texto"]);
+}
+r.push(["Ecuación general", gen, "texto"]);
+if (dx !== 0) { var ps = function (c) { return c < 0 ? " + " + f(-c) : " − " + f(c); }; r.push(["Ecuación punto-pendiente", "y" + ps(y1) + " = " + f(dy / dx) + " · (x" + ps(x1) + ")", "texto"]); }
+r.push(["Punto medio de A y B", "(" + f((x1 + x2) / 2) + ", " + f((y1 + y2) / 2) + ")", "texto"]);
+r.push(["Distancia entre A y B", f(dist), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

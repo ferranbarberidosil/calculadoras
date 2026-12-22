@@ -4078,4 +4078,61 @@ return r;
         ],
         "relacionadas": ["talla-ropa", "cm-pulgadas", "calorias-quemadas", "velocidad-media"],
     },
+    {
+        "slug": "signo-zodiaco-por-fecha",
+        "titulo": "Qué signo del zodiaco soy según mi fecha de nacimiento",
+        "titulo_seo": "¿Qué signo soy? Calcula tu signo del zodiaco por tu fecha de nacimiento",
+        "categoria": "dia-a-dia",
+        "descripcion": "Descubre tu signo del zodiaco a partir de tu fecha de nacimiento, con su elemento, su modalidad y las fechas que abarca.",
+        "palabras": ["que signo soy", "signo del zodiaco", "horoscopo", "signo por fecha de nacimiento", "zodiaco", "elemento", "fechas de los signos"],
+        "intro": "Elige tu fecha de nacimiento y te decimos tu signo del zodiaco occidental.",
+        "campos": [
+            {"id": "f", "etiqueta": "Fecha de nacimiento", "tipo": "fecha", "valor": "1995-07-25"},
+        ],
+        "calculo": r"""
+var p = String(v.f).split("-");
+if (p.length !== 3) return "Elige una fecha de nacimiento.";
+var m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return "Elige una fecha válida.";
+var S = [
+  [120, "Acuario", "♒", "Aire", "Fija", "20 de enero – 18 de febrero"],
+  [219, "Piscis", "♓", "Agua", "Mutable", "19 de febrero – 20 de marzo"],
+  [321, "Aries", "♈", "Fuego", "Cardinal", "21 de marzo – 19 de abril"],
+  [420, "Tauro", "♉", "Tierra", "Fija", "20 de abril – 20 de mayo"],
+  [521, "Géminis", "♊", "Aire", "Mutable", "21 de mayo – 20 de junio"],
+  [621, "Cáncer", "♋", "Agua", "Cardinal", "21 de junio – 22 de julio"],
+  [723, "Leo", "♌", "Fuego", "Fija", "23 de julio – 22 de agosto"],
+  [823, "Virgo", "♍", "Tierra", "Mutable", "23 de agosto – 22 de septiembre"],
+  [923, "Libra", "♎", "Aire", "Cardinal", "23 de septiembre – 22 de octubre"],
+  [1023, "Escorpio", "♏", "Agua", "Fija", "23 de octubre – 21 de noviembre"],
+  [1122, "Sagitario", "♐", "Fuego", "Mutable", "22 de noviembre – 21 de diciembre"],
+  [1222, "Capricornio", "♑", "Tierra", "Cardinal", "22 de diciembre – 19 de enero"],
+];
+var md = m * 100 + d, s = S[11];
+for (var i = 0; i < S.length; i++) if (md >= S[i][0]) s = S[i];
+var r = [["Tu signo", s[2] + " " + s[1], "texto"], ["Elemento", s[3], "texto"], ["Modalidad", s[4], "texto"], ["Fechas del signo", s[5], "texto"]];
+var cusp = S.some(function (x) { var mm = Math.floor(x[0] / 100), dd = x[0] % 100; return mm === m && Math.abs(dd - d) <= 1; });
+if (cusp) r.push(["Ojo", "Naciste en un cambio de signo: según el año y la hora, el Sol pudo estar aún en el signo vecino.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el signo</h2>
+<p>El signo del zodiaco occidental depende solo del día y el mes de nacimiento: indica en qué parte del cielo (en cuál de las doce divisiones de 30° de la eclíptica) estaba el Sol ese día. Las fechas habituales son:</p>
+<ul>
+<li>Aries: 21 de marzo – 19 de abril · Tauro: 20 de abril – 20 de mayo · Géminis: 21 de mayo – 20 de junio</li>
+<li>Cáncer: 21 de junio – 22 de julio · Leo: 23 de julio – 22 de agosto · Virgo: 23 de agosto – 22 de septiembre</li>
+<li>Libra: 23 de septiembre – 22 de octubre · Escorpio: 23 de octubre – 21 de noviembre · Sagitario: 22 de noviembre – 21 de diciembre</li>
+<li>Capricornio: 22 de diciembre – 19 de enero · Acuario: 20 de enero – 18 de febrero · Piscis: 19 de febrero – 20 de marzo</li>
+</ul>
+<p>Los signos se agrupan en cuatro <strong>elementos</strong> (fuego, tierra, aire y agua) y tres <strong>modalidades</strong> (cardinal, fija y mutable).</p>
+<p>Ejemplo: alguien nacido el 25 de julio es <strong>Leo</strong>, de fuego y modalidad fija.</p>
+<p>La astrología es una tradición cultural, no una ciencia: esta calculadora solo te dice qué signo te corresponde por la fecha.</p>
+""",
+        "faq": [
+            ("¿Por qué las fechas cambian un día según la web?", "Porque el momento en que el Sol pasa de un signo a otro varía un poco cada año. Si naciste justo en un cambio, depende del año y de la hora."),
+            ("¿Qué es el ascendente?", "El signo que salía por el horizonte en el momento exacto de nacer. Para calcularlo hacen falta la hora y el lugar de nacimiento, no solo la fecha."),
+            ("¿Qué signo es el 1 de enero?", "Capricornio, que va del 22 de diciembre al 19 de enero."),
+        ],
+        "relacionadas": ["edad", "dia-de-la-semana", "dias-de-vida", "cuenta-atras"],
+    },
 ]

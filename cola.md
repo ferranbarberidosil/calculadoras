@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] resistencias-serie-paralelo — resistencia equivalente en serie y en paralelo (conversores)
-- [ ] codigo-colores-resistencias — valor de una resistencia por su código de colores (conversores)
-- [ ] signo-zodiaco-por-fecha — qué signo del zodiaco soy según mi fecha de nacimiento (dia-a-dia)
-- [ ] tiempo-carga-movil — cuánto tarda en cargarse el móvil según la batería y el cargador (conversores)
-- [ ] ecuacion-de-la-recta — ecuación de la recta que pasa por dos puntos, pendiente y ordenada (matematicas)
 - [ ] percentiles-cuartiles — percentiles, cuartiles y rango intercuartílico de una lista de datos (matematicas)
 - [ ] nota-test-penalizacion — nota de un examen tipo test con penalización por fallos (matematicas)
 - [ ] litros-gasolina-por-euros — cuántos litros echo con X euros y cuántos km recorro (dia-a-dia)
@@ -283,3 +278,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] determinante-matriz — publicada el 2026-12-22
 - [x] mm-lluvia-a-litros — publicada el 2026-12-22
 - [x] talla-bicicleta — publicada el 2026-12-22
+- [x] resistencias-serie-paralelo — publicada el 2026-12-22
+- [x] codigo-colores-resistencias — publicada el 2026-12-22
+- [x] signo-zodiaco-por-fecha — publicada el 2026-12-22
+- [x] tiempo-carga-movil — publicada el 2026-12-22
+- [x] ecuacion-de-la-recta — publicada el 2026-12-22

@@ -2266,4 +2266,85 @@ return res;
         ],
         "relacionadas": ["sistema-ecuaciones-2x2", "ecuacion-primer-grado", "potencias"],
     },
+    {
+        "slug": "ecuacion-de-la-recta",
+        "titulo": "Ecuación de la recta que pasa por dos puntos",
+        "titulo_seo": "Calcular la ecuación de la recta que pasa por dos puntos: pendiente y ordenada",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.",
+        "palabras": ["ecuacion de la recta", "recta que pasa por dos puntos", "pendiente", "ordenada en el origen", "ecuacion explicita", "ecuacion general de la recta", "y = mx + n"],
+        "intro": "Escribe las coordenadas de dos puntos distintos y obtén la recta que pasa por ellos.",
+        "campos": [
+            {"id": "x1", "etiqueta": "Punto A: x₁", "valor": 1, "paso": "any"},
+            {"id": "y1", "etiqueta": "Punto A: y₁", "valor": 2, "paso": "any"},
+            {"id": "x2", "etiqueta": "Punto B: x₂", "valor": 3, "paso": "any"},
+            {"id": "y2", "etiqueta": "Punto B: y₂", "valor": 8, "paso": "any"},
+        ],
+        "calculo": r"""
+var f = function (x) { var y = Math.abs(x) < 1e-12 ? 0 : x; return y.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var x1 = v.x1, y1 = v.y1, x2 = v.x2, y2 = v.y2;
+if (![x1, y1, x2, y2].every(isFinite)) return "Escribe las coordenadas de los dos puntos.";
+if (x1 === x2 && y1 === y2) return "Los dos puntos son iguales: por un solo punto pasan infinitas rectas.";
+var dx = x2 - x1, dy = y2 - y1;
+var A = dy, B = -dx, C = -(A * x1 + B * y1);
+var ent = [A, B, C].every(function (z) { return Math.abs(z - Math.round(z)) < 1e-9; });
+if (ent) {
+  var g = function (a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; };
+  var k = g(g(Math.round(A), Math.round(B)), Math.round(C)) || 1;
+  if (A < 0 || (A === 0 && B < 0)) k = -k;
+  A = Math.round(A) / k; B = Math.round(B) / k; C = Math.round(C) / k;
+}
+var term = function (c, s, first) {
+  if (Math.abs(c) < 1e-12) return "";
+  var sg = c < 0 ? (first ? "−" : " − ") : (first ? "" : " + ");
+  var a = Math.abs(c);
+  return sg + (s && a === 1 ? "" : f(a)) + s;
+};
+var gen = (term(A, "x", true) + term(B, "y", A === 0) + term(C, "", false)).trim() + " = 0";
+var dist = Math.sqrt(dx * dx + dy * dy);
+var r = [];
+if (dx === 0) {
+  r.push(["Ecuación de la recta", "x = " + f(x1) + " (recta vertical)", "texto"]);
+  r.push(["Pendiente", "No tiene: la recta es vertical", "texto"]);
+} else {
+  var m = dy / dx, n = y1 - m * x1;
+  r.push(["Ecuación explícita", "y = " + (m === 0 ? f(n) : (term(m, "x", true) + term(n, "", false))), "texto"]);
+  var mtxt = f(m);
+  if (ent && Number.isInteger(dx) && Number.isInteger(dy) && !Number.isInteger(m)) {
+    var gg = function (a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; };
+    var q = gg(dy, dx), nu = dy / q, de = dx / q; if (de < 0) { nu = -nu; de = -de; }
+    mtxt = nu + "/" + de + " ≈ " + f(m);
+  }
+  r.push(["Pendiente (m)", mtxt, "texto"]);
+  r.push(["Ordenada en el origen (n)", f(n), "texto"]);
+  r.push(["Ángulo con el eje X", f(Math.atan(m) * 180 / Math.PI) + "°", "texto"]);
+}
+r.push(["Ecuación general", gen, "texto"]);
+if (dx !== 0) { var ps = function (c) { return c < 0 ? " + " + f(-c) : " − " + f(c); }; r.push(["Ecuación punto-pendiente", "y" + ps(y1) + " = " + f(dy / dx) + " · (x" + ps(x1) + ")", "texto"]); }
+r.push(["Punto medio de A y B", "(" + f((x1 + x2) / 2) + ", " + f((y1 + y2) / 2) + ")", "texto"]);
+r.push(["Distancia entre A y B", f(dist), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La pendiente</h2>
+<p>La pendiente m mide cuánto sube (o baja) la recta por cada unidad que avanza en horizontal:</p>
+<code class="formula">m = (y₂ − y₁) ÷ (x₂ − x₁)</code>
+<h2>La ecuación explícita y = mx + n</h2>
+<p>Con la pendiente y un punto se despeja la ordenada en el origen: n = y₁ − m · x₁. Es el valor de y donde la recta corta el eje vertical.</p>
+<h2>Ejemplo</h2>
+<p>Con A(1, 2) y B(3, 8): m = (8 − 2) ÷ (3 − 1) = 3 y n = 2 − 3 · 1 = −1. La recta es <strong>y = 3x − 1</strong>, y en forma general, 3x − y − 1 = 0.</p>
+<h2>Casos especiales</h2>
+<ul>
+<li>Si y₁ = y₂, la recta es horizontal (pendiente 0): y = y₁.</li>
+<li>Si x₁ = x₂, es vertical y no tiene pendiente: x = x₁.</li>
+<li>Una pendiente positiva indica que la recta sube; una negativa, que baja.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre la ecuación explícita y la general?", "Son la misma recta escrita de dos formas: la explícita despeja la y (y = mx + n) y la general deja todo a un lado (Ax + By + C = 0). La general también sirve para rectas verticales."),
+            ("¿Cómo sé si un punto está en la recta?", "Sustituye sus coordenadas en la ecuación: si se cumple la igualdad, el punto está en la recta."),
+            ("¿Cuándo son paralelas o perpendiculares dos rectas?", "Son paralelas si tienen la misma pendiente, y perpendiculares si el producto de sus pendientes es −1."),
+        ],
+        "relacionadas": ["distancia-entre-dos-puntos", "pendiente-porcentaje-grados", "sistema-ecuaciones-2x2", "ecuacion-primer-grado"],
+    },
 ]

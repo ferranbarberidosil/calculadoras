@@ -1953,4 +1953,158 @@ return r;
         ],
         "relacionadas": ["metros-cubicos-litros", "capacidad-deposito-litros", "consumo-agua-casa", "litros-por-minuto-caudal"],
     },
+    {
+        "slug": "resistencias-serie-paralelo",
+        "titulo": "Calculadora de resistencias en serie y en paralelo",
+        "titulo_seo": "Resistencia equivalente en serie y en paralelo: calculadora online",
+        "categoria": "conversores",
+        "descripcion": "Calcula la resistencia equivalente de varias resistencias en serie y en paralelo y, si quieres, la corriente con una tensión dada.",
+        "palabras": ["resistencia equivalente", "resistencias en paralelo", "resistencias en serie", "circuito", "ohmios", "electronica", "asociacion de resistencias"],
+        "intro": "Escribe los valores de las resistencias en ohmios, separados por espacios o por punto y coma. Puedes usar k para kiloohmios (4,7k) y M para megaohmios.",
+        "campos": [
+            {"id": "rs", "etiqueta": "Resistencias (Ω)", "tipo": "texto", "valor": "100; 220; 470", "ejemplo": "Por ejemplo: 100; 220; 470 o 4,7k 10k"},
+            {"id": "u", "etiqueta": "Tensión aplicada (opcional)", "valor": 12, "min": 0, "paso": "any", "unidad": "V"},
+        ],
+        "calculo": r"""
+var fr = function (x) {
+  var o = { maximumFractionDigits: 3 };
+  if (x >= 1e6) return (x / 1e6).toLocaleString("es-ES", o) + " MΩ";
+  if (x >= 1e3) return (x / 1e3).toLocaleString("es-ES", o) + " kΩ";
+  return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " Ω";
+};
+var fi = function (a) { return a >= 1 ? a.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " A" : (a * 1000).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " mA"; };
+var toks = String(v.rs).trim().split(/[;\s]+/).filter(function (s) { return s !== ""; });
+var R = [];
+for (var i = 0; i < toks.length; i++) {
+  var m = toks[i].replace(",", ".").match(/^([0-9]*\.?[0-9]+)\s*([kKM]?)(Ω|ohm|ohmios)?$/);
+  if (!m) return "No entiendo «" + toks[i] + "». Escribe números como 220, 4,7k o 1M separados por espacios o punto y coma.";
+  var x = parseFloat(m[1]) * (m[2] === "M" ? 1e6 : m[2] ? 1e3 : 1);
+  if (!(x > 0)) return "Las resistencias tienen que ser mayores que 0.";
+  R.push(x);
+}
+if (R.length < 2) return "Escribe al menos dos resistencias.";
+var serie = 0, inv = 0;
+R.forEach(function (x) { serie += x; inv += 1 / x; });
+var par = 1 / inv;
+var r = [["En serie", fr(serie), "texto"], ["En paralelo", fr(par), "texto"], ["Número de resistencias", R.length, "int"]];
+if (v.u > 0) {
+  r.push(["Corriente en serie (la misma en todas)", fi(v.u / serie), "texto"]);
+  r.push(["Corriente total en paralelo", fi(v.u / par), "texto"]);
+  r.push(["Potencia total en serie / en paralelo", (v.u * v.u / serie).toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " W / " + (v.u * v.u / par).toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " W", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Resistencias en serie</h2>
+<p>Están una detrás de otra, de modo que por todas pasa la misma corriente. La resistencia equivalente es la suma:</p>
+<code class="formula">R = R₁ + R₂ + R₃ + …</code>
+<h2>Resistencias en paralelo</h2>
+<p>Están conectadas entre los mismos dos puntos, así que todas tienen la misma tensión. La inversa de la equivalente es la suma de las inversas:</p>
+<code class="formula">1/R = 1/R₁ + 1/R₂ + 1/R₃ + …</code>
+<p>Para dos resistencias hay un atajo: R = R₁·R₂ ÷ (R₁ + R₂). En paralelo, la equivalente siempre es menor que la más pequeña de todas.</p>
+<h2>Ejemplo</h2>
+<p>Con 100, 220 y 470 Ω: en serie, 790 Ω. En paralelo, 1/R = 0,01 + 0,004545 + 0,002128 = 0,016673, así que R ≈ <strong>59,98 Ω</strong>. Con 12 V, la corriente en serie es 12 ÷ 790 ≈ 15,19 mA (ley de Ohm: I = U ÷ R).</p>
+""",
+        "faq": [
+            ("¿Qué pasa si pongo dos resistencias iguales en paralelo?", "La equivalente es la mitad: dos de 1 kΩ en paralelo dan 500 Ω. Con n resistencias iguales, R ÷ n."),
+            ("¿Cómo calculo un circuito mixto?", "Por partes: resuelve primero cada grupo en paralelo, sustitúyelo por su equivalente y súmalo con las que estén en serie."),
+            ("¿Qué significa 4k7?", "Es otra forma de escribir 4,7 kΩ (4.700 Ω). Aquí puedes escribirlo como 4,7k."),
+        ],
+        "relacionadas": ["ley-de-ohm", "codigo-colores-resistencias", "vatios-a-amperios"],
+    },
+    {
+        "slug": "codigo-colores-resistencias",
+        "titulo": "Código de colores de resistencias: calculadora",
+        "titulo_seo": "Código de colores de resistencias de 4 y 5 bandas: calcular el valor",
+        "categoria": "conversores",
+        "descripcion": "Calcula el valor en ohmios de una resistencia de 4 o 5 bandas a partir de sus colores, con la tolerancia y el margen mínimo y máximo.",
+        "palabras": ["codigo de colores resistencias", "colores resistencia", "valor resistencia", "bandas resistencia", "tolerancia", "resistencia 4 bandas", "resistencia 5 bandas"],
+        "intro": "Elige cuántas bandas tiene la resistencia y sus colores, leyendo desde el lado contrario a la banda de tolerancia (normalmente dorada o plateada).",
+        "campos": [
+            {"id": "nb", "etiqueta": "Número de bandas", "tipo": "opciones", "valor": "4", "opciones": [("4", "4 bandas"), ("5", "5 bandas (precisión)")]},
+            {"id": "b1", "etiqueta": "Primera banda (cifra)", "tipo": "opciones", "valor": "4", "opciones": [("0", "Negro (0)"), ("1", "Marrón (1)"), ("2", "Rojo (2)"), ("3", "Naranja (3)"), ("4", "Amarillo (4)"), ("5", "Verde (5)"), ("6", "Azul (6)"), ("7", "Violeta (7)"), ("8", "Gris (8)"), ("9", "Blanco (9)")]},
+            {"id": "b2", "etiqueta": "Segunda banda (cifra)", "tipo": "opciones", "valor": "7", "opciones": [("0", "Negro (0)"), ("1", "Marrón (1)"), ("2", "Rojo (2)"), ("3", "Naranja (3)"), ("4", "Amarillo (4)"), ("5", "Verde (5)"), ("6", "Azul (6)"), ("7", "Violeta (7)"), ("8", "Gris (8)"), ("9", "Blanco (9)")]},
+            {"id": "b3", "etiqueta": "Tercera banda (cifra)", "tipo": "opciones", "valor": "0", "segun": {"nb": {"4": None, "5": "Tercera banda (cifra)"}}, "opciones": [("0", "Negro (0)"), ("1", "Marrón (1)"), ("2", "Rojo (2)"), ("3", "Naranja (3)"), ("4", "Amarillo (4)"), ("5", "Verde (5)"), ("6", "Azul (6)"), ("7", "Violeta (7)"), ("8", "Gris (8)"), ("9", "Blanco (9)")]},
+            {"id": "mul", "etiqueta": "Banda multiplicadora", "tipo": "opciones", "valor": "2", "opciones": [("0", "Negro (×1)"), ("1", "Marrón (×10)"), ("2", "Rojo (×100)"), ("3", "Naranja (×1.000)"), ("4", "Amarillo (×10.000)"), ("5", "Verde (×100.000)"), ("6", "Azul (×1.000.000)"), ("7", "Violeta (×10.000.000)"), ("8", "Gris (×100.000.000)"), ("9", "Blanco (×1.000.000.000)"), ("-1", "Oro (×0,1)"), ("-2", "Plata (×0,01)")]},
+            {"id": "tol", "etiqueta": "Banda de tolerancia", "tipo": "opciones", "valor": "5", "opciones": [("1", "Marrón (±1 %)"), ("2", "Rojo (±2 %)"), ("0.5", "Verde (±0,5 %)"), ("0.25", "Azul (±0,25 %)"), ("0.1", "Violeta (±0,1 %)"), ("0.05", "Gris (±0,05 %)"), ("5", "Oro (±5 %)"), ("10", "Plata (±10 %)"), ("20", "Sin banda (±20 %)")]},
+        ],
+        "calculo": r"""
+var fr = function (x) {
+  var o = { maximumFractionDigits: 3 };
+  if (x >= 1e9) return (x / 1e9).toLocaleString("es-ES", o) + " GΩ";
+  if (x >= 1e6) return (x / 1e6).toLocaleString("es-ES", o) + " MΩ";
+  if (x >= 1e3) return (x / 1e3).toLocaleString("es-ES", o) + " kΩ";
+  return x.toLocaleString("es-ES", o) + " Ω";
+};
+var cifras = String(v.b1) + String(v.b2) + (String(v.nb) === "5" ? String(v.b3) : "");
+var base = parseInt(cifras, 10), e = parseInt(v.mul, 10), t = parseFloat(v.tol);
+var R = Math.round(base * Math.pow(10, e) * 1000) / 1000;
+if (R === 0) return "Con esos colores el valor es 0 Ω: revisa la primera banda.";
+return [
+  ["Valor de la resistencia", fr(R), "texto"],
+  ["En ohmios", R.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " Ω", "texto"],
+  ["Tolerancia", "±" + t.toLocaleString("es-ES") + " %", "texto"],
+  ["Valor real entre", fr(R * (1 - t / 100)) + " y " + fr(R * (1 + t / 100)), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se lee el código de colores</h2>
+<p>Cada color vale una cifra: negro 0, marrón 1, rojo 2, naranja 3, amarillo 4, verde 5, azul 6, violeta 7, gris 8 y blanco 9.</p>
+<ul>
+<li><strong>4 bandas</strong>: las dos primeras son cifras, la tercera es el multiplicador (el número de ceros) y la cuarta, la tolerancia.</li>
+<li><strong>5 bandas</strong>: las tres primeras son cifras, la cuarta el multiplicador y la quinta la tolerancia.</li>
+</ul>
+<code class="formula">Valor = cifras × 10^multiplicador</code>
+<p>Ejemplo: amarillo, violeta, rojo y oro = 4 y 7 seguidos de 2 ceros = 4.700 Ω = <strong>4,7 kΩ</strong> con ±5 %, es decir, entre 4.465 y 4.935 Ω.</p>
+<p>El multiplicador oro divide entre 10 y el plata entre 100: rojo, rojo, oro = 2,2 Ω.</p>
+""",
+        "faq": [
+            ("¿Por qué lado empiezo a leer?", "Por el contrario a la banda de tolerancia, que suele ser dorada o plateada y está algo separada de las demás. La primera banda suele estar más cerca del extremo."),
+            ("¿Cuáles son los colores de una resistencia de 10 kΩ?", "Con 4 bandas: marrón, negro, naranja (1, 0 y tres ceros) y la tolerancia, normalmente oro."),
+            ("¿Cuáles son los colores de una resistencia de 220 Ω?", "Rojo, rojo, marrón (2, 2 y un cero) y la tolerancia."),
+        ],
+        "relacionadas": ["resistencias-serie-paralelo", "ley-de-ohm", "vatios-a-amperios"],
+    },
+    {
+        "slug": "tiempo-carga-movil",
+        "titulo": "Cuánto tarda en cargarse el móvil",
+        "titulo_seo": "Tiempo de carga del móvil según la batería (mAh) y el cargador (W)",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuánto tarda en cargarse tu móvil según los mAh de la batería, el porcentaje de carga y la potencia del cargador.",
+        "palabras": ["tiempo de carga movil", "cuanto tarda en cargar el movil", "carga rapida", "mah", "cargador", "vatios", "bateria movil"],
+        "intro": "Escribe la capacidad de la batería, el porcentaje que tiene ahora y hasta dónde quieres cargar, y la potencia del cargador y del móvil.",
+        "campos": [
+            {"id": "mah", "etiqueta": "Capacidad de la batería", "valor": 5000, "min": 100, "paso": 1, "unidad": "mAh"},
+            {"id": "ini", "etiqueta": "Carga actual", "valor": 20, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "fin", "etiqueta": "Cargar hasta", "valor": 100, "min": 1, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "wc", "etiqueta": "Potencia del cargador", "valor": 25, "min": 1, "paso": "any", "unidad": "W"},
+            {"id": "wm", "etiqueta": "Potencia máxima que admite el móvil", "valor": 25, "min": 1, "paso": "any", "unidad": "W"},
+        ],
+        "calculo": r"""
+var fm = function (h) { var m = Math.round(h * 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; };
+if (!(v.mah > 0 && v.wc > 0 && v.wm > 0)) return "Escribe la capacidad de la batería y la potencia del cargador y del móvil.";
+if (!(v.ini >= 0 && v.fin <= 100 && v.fin > v.ini)) return "El porcentaje final tiene que ser mayor que el actual (y como mucho 100 %).";
+var wh = v.mah * 3.85 / 1000, p = Math.min(v.wc, v.wm) * 0.85;
+var a = Math.max(0, Math.min(v.fin, 80) - v.ini), b = Math.max(0, v.fin - Math.max(v.ini, 80));
+var h1 = wh * a / 100 / p, h2 = wh * b / 100 / (p * 0.5);
+var r = [["Tiempo de carga estimado", fm(h1 + h2), "texto"], ["Energía de la batería", wh.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " Wh", "texto"], ["Potencia útil (la menor de las dos, con pérdidas)", p.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " W", "texto"]];
+if (a > 0 && b > 0) { r.push(["Hasta el 80 %", fm(h1), "texto"]); r.push(["Del 80 % al " + v.fin + " % (más lento)", fm(h2), "texto"]); }
+if (v.wc > v.wm) r.push(["Aviso", "El móvil solo admite " + v.wm + " W: un cargador más potente no lo carga más rápido.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se pasa la capacidad de mAh a vatios hora, con la tensión típica de una batería de litio (3,85 V):</p>
+<code class="formula">Wh = mAh × 3,85 ÷ 1.000</code>
+<p>El móvil carga a la potencia menor entre la del cargador y la que admite, y se pierde alrededor de un 15 % en calor. Hasta el 80 % la carga es rápida; a partir de ahí el móvil reduce la potencia para cuidar la batería, y aquí lo estimamos a la mitad de velocidad.</p>
+<p>Ejemplo: 5.000 mAh son 19,25 Wh. Del 20 % al 80 % hacen falta 11,55 Wh, a 25 × 0,85 = 21,25 W: 33 minutos. Del 80 % al 100 % hacen falta 3,85 Wh a 10,6 W: 22 minutos. En total, unos <strong>54 minutos</strong>.</p>
+<p>Es una estimación: el tiempo real cambia con la temperatura, con el uso del móvil mientras carga y con el cable.</p>
+""",
+        "faq": [
+            ("¿Un cargador más potente carga más rápido?", "Solo hasta la potencia que admite el móvil. Si el móvil acepta 25 W, un cargador de 65 W no lo cargará más rápido (pero tampoco lo estropea)."),
+            ("¿Por qué el último 20 % tarda tanto?", "Porque cerca del 100 % la batería baja la corriente para no calentarse ni degradarse. Muchos móviles también frenan la carga si están calientes."),
+            ("¿Es malo cargar el móvil hasta el 100 %?", "No es peligroso, pero mantener la batería siempre al 100 % la desgasta algo más. Por eso muchos móviles ofrecen limitar la carga al 80 % u 85 %."),
+        ],
+        "relacionadas": ["autonomia-bateria-mah", "wh-a-mah", "vatios-a-amperios", "tiempo-en-el-movil"],
+    },
 ]

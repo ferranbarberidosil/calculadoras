@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistencia equivalente en serie y en paralelo: calculadora online | TodoCalcula</title>
+<meta name="description" content="Calcula la resistencia equivalente de varias resistencias en serie y en paralelo y, si quieres, la corriente con una tensión dada.">
+<link rel="canonical" href="https://todocalcula.es/resistencias-serie-paralelo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resistencia equivalente en serie y en paralelo: calculadora online | TodoCalcula">
+<meta property="og:description" content="Calcula la resistencia equivalente de varias resistencias en serie y en paralelo y, si quieres, la corriente con una tensión dada.">
+<meta property="og:url" content="https://todocalcula.es/resistencias-serie-paralelo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de resistencias en serie y en paralelo", "url": "https://todocalcula.es/resistencias-serie-paralelo/", "description": "Calcula la resistencia equivalente de varias resistencias en serie y en paralelo y, si quieres, la corriente con una tensión dada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si pongo dos resistencias iguales en paralelo?", "acceptedAnswer": {"@type": "Answer", "text": "La equivalente es la mitad: dos de 1 kΩ en paralelo dan 500 Ω. Con n resistencias iguales, R ÷ n."}}, {"@type": "Question", "name": "¿Cómo calculo un circuito mixto?", "acceptedAnswer": {"@type": "Answer", "text": "Por partes: resuelve primero cada grupo en paralelo, sustitúyelo por su equivalente y súmalo con las que estén en serie."}}, {"@type": "Question", "name": "¿Qué significa 4k7?", "acceptedAnswer": {"@type": "Answer", "text": "Es otra forma de escribir 4,7 kΩ (4.700 Ω). Aquí puedes escribirlo como 4,7k."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de resistencias en serie y en paralelo", "item": "https://todocalcula.es/resistencias-serie-paralelo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Calculadora de resistencias en serie y en paralelo</span></nav>
+  <h1>Calculadora de resistencias en serie y en paralelo</h1>
+  <p class="intro">Escribe los valores de las resistencias en ohmios, separados por espacios o por punto y coma. Puedes usar k para kiloohmios (4,7k) y M para megaohmios.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="rs"><span class="et">Resistencias (Ω)</span><input type="text" autocomplete="off" id="rs" name="rs" value="100; 220; 470" placeholder="Por ejemplo: 100; 220; 470 o 4,7k 10k"></label><label class="campo" for="u"><span class="et">Tensión aplicada (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="u" name="u" value="12"><span>V</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Resistencias en serie</h2>
+<p>Están una detrás de otra, de modo que por todas pasa la misma corriente. La resistencia equivalente es la suma:</p>
+<code class="formula">R = R₁ + R₂ + R₃ + …</code>
+<h2>Resistencias en paralelo</h2>
+<p>Están conectadas entre los mismos dos puntos, así que todas tienen la misma tensión. La inversa de la equivalente es la suma de las inversas:</p>
+<code class="formula">1/R = 1/R₁ + 1/R₂ + 1/R₃ + …</code>
+<p>Para dos resistencias hay un atajo: R = R₁·R₂ ÷ (R₁ + R₂). En paralelo, la equivalente siempre es menor que la más pequeña de todas.</p>
+<h2>Ejemplo</h2>
+<p>Con 100, 220 y 470 Ω: en serie, 790 Ω. En paralelo, 1/R = 0,01 + 0,004545 + 0,002128 = 0,016673, así que R ≈ <strong>59,98 Ω</strong>. Con 12 V, la corriente en serie es 12 ÷ 790 ≈ 15,19 mA (ley de Ohm: I = U ÷ R).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pasa si pongo dos resistencias iguales en paralelo?</summary><p>La equivalente es la mitad: dos de 1 kΩ en paralelo dan 500 Ω. Con n resistencias iguales, R ÷ n.</p></details><details><summary>¿Cómo calculo un circuito mixto?</summary><p>Por partes: resuelve primero cada grupo en paralelo, sustitúyelo por su equivalente y súmalo con las que estén en serie.</p></details><details><summary>¿Qué significa 4k7?</summary><p>Es otra forma de escribir 4,7 kΩ (4.700 Ω). Aquí puedes escribirlo como 4,7k.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-ohm/"><strong>Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia</strong><span>Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.</span></a><a class="tarjeta" href="../codigo-colores-resistencias/"><strong>Código de colores de resistencias: calculadora</strong><span>Calcula el valor en ohmios de una resistencia de 4 o 5 bandas a partir de sus colores, con la tolerancia y el margen mínimo y máximo.</span></a><a class="tarjeta" href="../vatios-a-amperios/"><strong>Calculadora de vatios a amperios (y amperios a vatios)</strong><span>Convierte vatios a amperios o amperios a vatios en corriente continua, monofásica (230 V) o trifásica (400 V), con el factor de potencia.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "rs", "tipo": "texto"}, {"id": "u", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var fr = function (x) {
+  var o = { maximumFractionDigits: 3 };
+  if (x >= 1e6) return (x / 1e6).toLocaleString("es-ES", o) + " MΩ";
+  if (x >= 1e3) return (x / 1e3).toLocaleString("es-ES", o) + " kΩ";
+  return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " Ω";
+};
+var fi = function (a) { return a >= 1 ? a.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " A" : (a * 1000).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " mA"; };
+var toks = String(v.rs).trim().split(/[;\s]+/).filter(function (s) { return s !== ""; });
+var R = [];
+for (var i = 0; i < toks.length; i++) {
+  var m = toks[i].replace(",", ".").match(/^([0-9]*\.?[0-9]+)\s*([kKM]?)(Ω|ohm|ohmios)?$/);
+  if (!m) return "No entiendo «" + toks[i] + "». Escribe números como 220, 4,7k o 1M separados por espacios o punto y coma.";
+  var x = parseFloat(m[1]) * (m[2] === "M" ? 1e6 : m[2] ? 1e3 : 1);
+  if (!(x > 0)) return "Las resistencias tienen que ser mayores que 0.";
+  R.push(x);
+}
+if (R.length < 2) return "Escribe al menos dos resistencias.";
+var serie = 0, inv = 0;
+R.forEach(function (x) { serie += x; inv += 1 / x; });
+var par = 1 / inv;
+var r = [["En serie", fr(serie), "texto"], ["En paralelo", fr(par), "texto"], ["Número de resistencias", R.length, "int"]];
+if (v.u > 0) {
+  r.push(["Corriente en serie (la misma en todas)", fi(v.u / serie), "texto"]);
+  r.push(["Corriente total en paralelo", fi(v.u / par), "texto"]);
+  r.push(["Potencia total en serie / en paralelo", (v.u * v.u / serie).toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " W / " + (v.u * v.u / par).toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " W", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
