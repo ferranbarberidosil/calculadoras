@@ -347,3 +347,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] cuanto-me-dura-mi-ahorro — publicada el 2026-12-22
 - [x] precio-medio-acciones — publicada el 2026-12-22
 - [x] ganancia-perdida-acciones — publicada el 2026-12-22
+- [x] recuperar-perdidas — publicada el 2026-12-22
+- [x] comisiones-fondos-inversion — publicada el 2026-12-22
+- [x] rentabilidad-real-inflacion — publicada el 2026-12-22
+- [x] capitalizacion-diaria-mensual-anual — publicada el 2026-12-22
+- [x] valor-presente — publicada el 2026-12-22

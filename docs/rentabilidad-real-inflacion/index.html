@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentabilidad real: lo que ganas de verdad después de la inflación | TodoCalcula</title>
+<meta name="description" content="Calcula la rentabilidad real de un depósito, un fondo o un alquiler descontando la inflación y, si quieres, los impuestos: lo que de verdad gana tu dinero.">
+<link rel="canonical" href="https://todocalcula.es/rentabilidad-real-inflacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rentabilidad real: lo que ganas de verdad después de la inflación | TodoCalcula">
+<meta property="og:description" content="Calcula la rentabilidad real de un depósito, un fondo o un alquiler descontando la inflación y, si quieres, los impuestos: lo que de verdad gana tu dinero.">
+<meta property="og:url" content="https://todocalcula.es/rentabilidad-real-inflacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rentabilidad real descontando la inflación", "url": "https://todocalcula.es/rentabilidad-real-inflacion/", "description": "Calcula la rentabilidad real de un depósito, un fondo o un alquiler descontando la inflación y, si quieres, los impuestos: lo que de verdad gana tu dinero.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué inflación pongo?", "acceptedAnswer": {"@type": "Answer", "text": "La que esperes para los próximos años o la del IPC si miras el pasado. El objetivo del Banco Central Europeo es una inflación del 2 % a medio plazo."}}, {"@type": "Question", "name": "¿Por qué los impuestos empeoran la rentabilidad real?", "acceptedAnswer": {"@type": "Answer", "text": "Porque Hacienda cobra sobre la ganancia nominal, aunque parte de ella solo compense la inflación. Con tipos bajos puedes pagar impuestos y aun así perder poder de compra."}}, {"@type": "Question", "name": "¿Tener el dinero en la cuenta sin intereses es perder dinero?", "acceptedAnswer": {"@type": "Answer", "text": "En poder de compra, sí: con un 2 % de inflación, 10.000 € compran en 10 años lo que hoy unos 8.200 €."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Rentabilidad real descontando la inflación", "item": "https://todocalcula.es/rentabilidad-real-inflacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Rentabilidad real descontando la inflación</span></nav>
+  <h1>Rentabilidad real descontando la inflación</h1>
+  <p class="intro">Escribe la rentabilidad anual que te da la inversión (nominal), la inflación del periodo y, si quieres, el porcentaje de impuestos sobre la ganancia.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="nom"><span class="et">Rentabilidad nominal anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="nom" name="nom" value="3"><span>%</span></div></label><label class="campo" for="inf"><span class="et">Inflación anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="inf" name="inf" value="2.5"><span>%</span></div></label><label class="campo" for="imp"><span class="et">Impuestos sobre la ganancia (0 si no quieres contarlos)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="imp" name="imp" value="19"><span>%</span></div></label><label class="campo" for="cap"><span class="et">Dinero invertido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="10000"><span>€</span></div></label><label class="campo" for="anios"><span class="et">Años</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="anios" name="anios" value="10"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad <strong>nominal</strong> es la que te anuncian; la <strong>real</strong> es la que queda después de la subida de precios. Se calcula con la ecuación de Fisher:</p>
+<code class="formula">Rentabilidad real = (1 + nominal) ÷ (1 + inflación) − 1</code>
+<p>Una aproximación rápida es restar: nominal − inflación. Funciona bien con números pequeños.</p>
+<p>Si cuentas los impuestos, primero restamos de la ganancia el porcentaje que pagas a Hacienda (en España, la base del ahorro empieza en el 19 %) y luego descontamos la inflación.</p>
+<h2>Ejemplo</h2>
+<p>Un depósito al 3 % con una inflación del 2,5 % da una rentabilidad real del 0,49 %. Después de pagar el 19 % de impuestos, la rentabilidad nominal neta es del 2,43 % y la real, del <strong>−0,07 %</strong>: tu dinero pierde un poco de poder de compra.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué inflación pongo?</summary><p>La que esperes para los próximos años o la del IPC si miras el pasado. El objetivo del Banco Central Europeo es una inflación del 2 % a medio plazo.</p></details><details><summary>¿Por qué los impuestos empeoran la rentabilidad real?</summary><p>Porque Hacienda cobra sobre la ganancia nominal, aunque parte de ella solo compense la inflación. Con tipos bajos puedes pagar impuestos y aun así perder poder de compra.</p></details><details><summary>¿Tener el dinero en la cuenta sin intereses es perder dinero?</summary><p>En poder de compra, sí: con un 2 % de inflación, 10.000 € compran en 10 años lo que hoy unos 8.200 €.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../inflacion/"><strong>Calculadora de inflación y poder adquisitivo</strong><span>Calcula cuánto valdrá tu dinero en el futuro con la inflación y cuánto costará mañana lo que hoy cuesta una cantidad.</span></a><a class="tarjeta" href="../perdida-poder-adquisitivo/"><strong>Calculadora de pérdida de poder adquisitivo del sueldo</strong><span>Compara la subida de tu sueldo con el IPC acumulado y descubre si has ganado o perdido poder adquisitivo, y cuánto debería ser tu sueldo para no perder.</span></a><a class="tarjeta" href="../intereses-cuenta-remunerada/"><strong>Intereses de una cuenta remunerada o un depósito</strong><span>Calcula cuántos intereses te da una cuenta remunerada o un depósito al mes y al año según la TAE, antes y después de la retención del 19 % a Hacienda.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "nom", "tipo": "numero"}, {"id": "inf", "tipo": "numero"}, {"id": "imp", "tipo": "numero"}, {"id": "cap", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = Number(v.nom) / 100, i = Number(v.inf) / 100, t = (Number(v.imp) || 0) / 100, c = Number(v.cap) || 0, a = Math.floor(Number(v.anios)) || 1;
+if (!(i > -1 && n > -1)) return "Revisa la rentabilidad y la inflación.";
+var real = (1 + n) / (1 + i) - 1;
+var neta = n > 0 ? n * (1 - t) : n;
+var realNeta = (1 + neta) / (1 + i) - 1;
+var r = [
+  ["Rentabilidad real (después de inflación)", real * 100, "pct"],
+  ["Rentabilidad real después de impuestos", realNeta * 100, "pct"],
+  ["Situación", realNeta > 0 ? "Tu dinero gana poder de compra" : realNeta < 0 ? "Tu dinero pierde poder de compra" : "Tu dinero mantiene su poder de compra", "texto"],
+];
+if (c > 0) {
+  r.push(["Valor final en euros de cada año (nominal, tras impuestos)", c * Math.pow(1 + neta, a), "eur0"]);
+  r.push(["Valor final en euros de hoy (poder de compra)", c * Math.pow(1 + realNeta, a), "eur0"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

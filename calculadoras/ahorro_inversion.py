@@ -1263,4 +1263,271 @@ return r;
         ],
         "relacionadas": ["precio-medio-acciones", "rentabilidad-inversion", "dividendos", "crecimiento-anual-cagr"],
     },
+{
+        "slug": "recuperar-perdidas",
+        "titulo": "Cuánto tiene que subir una inversión para recuperar una caída",
+        "titulo_seo": "Si pierdo un 50 %, cuánto tiene que subir para recuperarme",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula qué porcentaje tiene que subir una acción, un fondo o una cripto para recuperar una caída, y cuántos años tardaría con una rentabilidad anual.",
+        "palabras": ["recuperar perdidas", "cuanto tiene que subir para recuperar", "caida 50 por ciento recuperar", "perdida y ganancia porcentaje", "recuperar caida bolsa", "asimetria perdidas ganancias", "si pierdo un 30 cuanto debo ganar"],
+        "intro": "Escribe cuánto ha caído tu inversión en porcentaje (o el valor antes y después). Te decimos cuánto tiene que subir para volver al punto de partida.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato que tienes", "tipo": "opciones", "valor": "pct", "opciones": [("pct", "El porcentaje de caída"), ("val", "El valor antes y después")]},
+            {"id": "caida", "etiqueta": "Caída", "valor": 30, "min": 0, "max": 99.99, "paso": "any", "unidad": "%",
+             "segun": {"modo": {"pct": "Caída (%)", "val": None}}},
+            {"id": "antes", "etiqueta": "Valor antes de caer", "valor": 10000, "min": 0, "paso": "any", "unidad": "€",
+             "segun": {"modo": {"pct": None, "val": "Valor antes de caer"}}},
+            {"id": "ahora", "etiqueta": "Valor ahora", "valor": 7000, "min": 0, "paso": "any", "unidad": "€",
+             "segun": {"modo": {"pct": None, "val": "Valor ahora"}}},
+            {"id": "rent", "etiqueta": "Rentabilidad anual que esperas a partir de ahora", "valor": 7, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var c;
+if (v.modo === "val") {
+  var a = Number(v.antes), b = Number(v.ahora);
+  if (!(a > 0 && b > 0)) return "Escribe los dos valores, mayores que 0.";
+  if (b >= a) return "El valor de ahora no es menor que el de antes: no hay pérdida que recuperar.";
+  c = 1 - b / a;
+} else {
+  c = Number(v.caida) / 100;
+  if (!(c > 0 && c < 1)) return "La caída tiene que estar entre 0 y 100 % (sin llegar a 100).";
+}
+var sube = 1 / (1 - c) - 1;
+var r = [
+  ["Subida necesaria para recuperarte", sube * 100, "pct"],
+  ["Caída", c * 100, "pct"],
+  ["Lo que tiene que multiplicarse", 1 / (1 - c), "num"],
+];
+var rt = Number(v.rent) / 100;
+if (rt > 0) r.push(["Años para recuperarte a esa rentabilidad", Math.log(1 / (1 - c)) / Math.log(1 + rt), "anios"]);
+return r;
+""",
+        "explicacion": """
+<h2>Por qué no basta con subir lo mismo que has caído</h2>
+<p>Las pérdidas y las ganancias se calculan sobre bases distintas. Si 100 € caen un 50 %, te quedan 50 €; subir un 50 % desde ahí solo te lleva a 75 €. Para volver a 100 € necesitas un <strong>100 %</strong>.</p>
+<code class="formula">Subida necesaria = 1 ÷ (1 − caída) − 1</code>
+<code class="formula">Años para recuperarte = ln(1 ÷ (1 − caída)) ÷ ln(1 + rentabilidad anual)</code>
+<h2>Tabla rápida</h2>
+<ul>
+<li>Caída del 10 %: hay que subir un 11,1 %.</li>
+<li>Caída del 20 %: un 25 %.</li>
+<li>Caída del 30 %: un 42,9 %.</li>
+<li>Caída del 50 %: un 100 %.</li>
+<li>Caída del 75 %: un 300 %.</li>
+<li>Caída del 90 %: un 900 %.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Si tu fondo cae un 30 %, necesita subir un 42,9 % para recuperarse. A un 7 % anual tardaría unos 5,3 años.</p>
+<p>Por eso diversificar y evitar grandes caídas importa tanto: cuanto más profunda es la pérdida, más cuesta recuperarla.</p>
+""",
+        "faq": [
+            ("Si pierdo un 50 %, ¿cuánto tengo que ganar?", "Un 100 %: tienes que duplicar lo que te queda para volver al valor inicial."),
+            ("¿Cuánto tardó la bolsa en recuperarse de grandes caídas?", "Depende mucho del índice y de la crisis: algunas caídas se recuperaron en meses y otras tardaron más de una década, sobre todo sin contar los dividendos."),
+            ("¿Sirve para criptomonedas o para un negocio?", "Sí: el cálculo es el mismo para cualquier cosa que pierda valor en porcentaje."),
+        ],
+        "relacionadas": ["variacion-porcentual", "rentabilidad-inversion", "ganancia-perdida-acciones", "crecimiento-anual-cagr"],
+    },
+{
+        "slug": "comisiones-fondos-inversion",
+        "titulo": "Cuánto te cuestan las comisiones de un fondo de inversión",
+        "titulo_seo": "Cuánto me cuestan las comisiones de un fondo a largo plazo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto dinero pierdes a largo plazo por las comisiones de un fondo de inversión o plan de pensiones, y compáralo con un fondo indexado barato.",
+        "palabras": ["comisiones fondos de inversion", "cuanto me cuestan las comisiones", "fondo indexado vs fondo gestionado", "ter fondo", "comision gestion fondo", "impacto comisiones largo plazo", "gastos corrientes fondo"],
+        "intro": "Escribe lo que inviertes, la rentabilidad que esperas antes de gastos y las comisiones anuales (gastos corrientes o TER) de dos fondos para compararlos.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Inversión inicial", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "mes", "etiqueta": "Aportación mensual", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años", "valor": 25, "min": 1, "max": 70, "paso": 1, "unidad": "años"},
+            {"id": "rent", "etiqueta": "Rentabilidad anual antes de comisiones", "valor": 7, "paso": "any", "unidad": "%"},
+            {"id": "c1", "etiqueta": "Comisiones anuales del fondo A (gastos corrientes)", "valor": 1.8, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "c2", "etiqueta": "Comisiones anuales del fondo B (por ejemplo, un indexado)", "valor": 0.2, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var ini = Number(v.ini) || 0, m = Number(v.mes) || 0, n = Math.floor(Number(v.anios)), r = Number(v.rent) / 100;
+var c1 = Number(v.c1) / 100, c2 = Number(v.c2) / 100;
+if (!(ini > 0 || m > 0)) return "Escribe una inversión inicial o una aportación mensual.";
+if (!(n >= 1)) return "Pon al menos 1 año.";
+if (!(c1 >= 0 && c2 >= 0)) return "Las comisiones no pueden ser negativas.";
+var fv = function (rn) {
+  var im = Math.pow(1 + rn, 1 / 12) - 1, s = ini;
+  for (var i = 0; i < n * 12; i++) s = s * (1 + im) + m;
+  return s;
+};
+var bruto = fv(r), a = fv((1 + r) * (1 - c1) - 1), b = fv((1 + r) * (1 - c2) - 1);
+var aport = ini + m * 12 * n;
+return [
+  ["Diferencia final entre los dos fondos", Math.abs(b - a), "eur0"],
+  ["Valor final con el fondo A", a, "eur0"],
+  ["Valor final con el fondo B", b, "eur0"],
+  ["Valor final sin ninguna comisión", bruto, "eur0"],
+  ["Lo que te cuestan las comisiones del fondo A", bruto - a, "eur0"],
+  ["Lo que te cuestan las comisiones del fondo B", bruto - b, "eur0"],
+  ["Dinero que aportas en total", aport, "eur0"],
+  ["Parte de la ganancia que se lleva el fondo A", bruto > aport ? (bruto - a) / (bruto - aport) * 100 : 0, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Las comisiones de un fondo (los <strong>gastos corrientes</strong> o TER) se cobran cada año sobre todo el dinero invertido, no solo sobre la ganancia, y se descuentan del valor liquidativo sin que lo veas. Simulamos mes a mes el crecimiento con la rentabilidad que pones, reducida por las comisiones de cada fondo:</p>
+<code class="formula">Rentabilidad neta = (1 + rentabilidad bruta) × (1 − comisión) − 1</code>
+<h2>Ejemplo</h2>
+<p>10.000 € iniciales y 200 € al mes durante 25 años, con un 7 % bruto anual. Con un fondo con un 1,8 % de comisiones acabas con unos 153.000 €; con un indexado del 0,2 %, con unos 203.000 €. La diferencia supera los <strong>50.000 €</strong>: casi tres cuartas partes de los 70.000 € que has aportado.</p>
+<h2>Dónde ver las comisiones</h2>
+<p>En el documento de datos fundamentales (DFI o KID) del fondo aparecen los "gastos corrientes". Incluyen la comisión de gestión y la de depósito; no incluyen las de suscripción o reembolso, que algunos fondos cobran aparte.</p>
+""",
+        "faq": [
+            ("¿Qué comisión es alta para un fondo?", "En renta variable, por encima del 1,5 % anual se considera cara. Los fondos y ETF indexados suelen cobrar entre el 0,05 % y el 0,5 %."),
+            ("¿Un fondo caro puede compensar?", "Solo si su gestor consigue batir al mercado de forma constante por más de lo que cobra. Los estudios muestran que la mayoría de fondos de gestión activa no lo consiguen a largo plazo."),
+            ("¿Esto sirve para planes de pensiones?", "Sí: pon sus comisiones de gestión y depósito sumadas. El cálculo es el mismo."),
+        ],
+        "relacionadas": ["interes-compuesto", "rentabilidad-inversion", "plan-pensiones-ahorro-fiscal", "independencia-financiera"],
+    },
+{
+        "slug": "rentabilidad-real-inflacion",
+        "titulo": "Rentabilidad real descontando la inflación",
+        "titulo_seo": "Rentabilidad real: lo que ganas de verdad después de la inflación",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad real de un depósito, un fondo o un alquiler descontando la inflación y, si quieres, los impuestos: lo que de verdad gana tu dinero.",
+        "palabras": ["rentabilidad real", "rentabilidad real inflacion", "ecuacion de fisher", "interes real", "rentabilidad neta inflacion", "pierdo dinero con la inflacion", "rentabilidad nominal y real"],
+        "intro": "Escribe la rentabilidad anual que te da la inversión (nominal), la inflación del periodo y, si quieres, el porcentaje de impuestos sobre la ganancia.",
+        "campos": [
+            {"id": "nom", "etiqueta": "Rentabilidad nominal anual", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "inf", "etiqueta": "Inflación anual", "valor": 2.5, "paso": "any", "unidad": "%"},
+            {"id": "imp", "etiqueta": "Impuestos sobre la ganancia (0 si no quieres contarlos)", "valor": 19, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "cap", "etiqueta": "Dinero invertido", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años", "valor": 10, "min": 1, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var n = Number(v.nom) / 100, i = Number(v.inf) / 100, t = (Number(v.imp) || 0) / 100, c = Number(v.cap) || 0, a = Math.floor(Number(v.anios)) || 1;
+if (!(i > -1 && n > -1)) return "Revisa la rentabilidad y la inflación.";
+var real = (1 + n) / (1 + i) - 1;
+var neta = n > 0 ? n * (1 - t) : n;
+var realNeta = (1 + neta) / (1 + i) - 1;
+var r = [
+  ["Rentabilidad real (después de inflación)", real * 100, "pct"],
+  ["Rentabilidad real después de impuestos", realNeta * 100, "pct"],
+  ["Situación", realNeta > 0 ? "Tu dinero gana poder de compra" : realNeta < 0 ? "Tu dinero pierde poder de compra" : "Tu dinero mantiene su poder de compra", "texto"],
+];
+if (c > 0) {
+  r.push(["Valor final en euros de cada año (nominal, tras impuestos)", c * Math.pow(1 + neta, a), "eur0"]);
+  r.push(["Valor final en euros de hoy (poder de compra)", c * Math.pow(1 + realNeta, a), "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad <strong>nominal</strong> es la que te anuncian; la <strong>real</strong> es la que queda después de la subida de precios. Se calcula con la ecuación de Fisher:</p>
+<code class="formula">Rentabilidad real = (1 + nominal) ÷ (1 + inflación) − 1</code>
+<p>Una aproximación rápida es restar: nominal − inflación. Funciona bien con números pequeños.</p>
+<p>Si cuentas los impuestos, primero restamos de la ganancia el porcentaje que pagas a Hacienda (en España, la base del ahorro empieza en el 19 %) y luego descontamos la inflación.</p>
+<h2>Ejemplo</h2>
+<p>Un depósito al 3 % con una inflación del 2,5 % da una rentabilidad real del 0,49 %. Después de pagar el 19 % de impuestos, la rentabilidad nominal neta es del 2,43 % y la real, del <strong>−0,07 %</strong>: tu dinero pierde un poco de poder de compra.</p>
+""",
+        "faq": [
+            ("¿Qué inflación pongo?", "La que esperes para los próximos años o la del IPC si miras el pasado. El objetivo del Banco Central Europeo es una inflación del 2 % a medio plazo."),
+            ("¿Por qué los impuestos empeoran la rentabilidad real?", "Porque Hacienda cobra sobre la ganancia nominal, aunque parte de ella solo compense la inflación. Con tipos bajos puedes pagar impuestos y aun así perder poder de compra."),
+            ("¿Tener el dinero en la cuenta sin intereses es perder dinero?", "En poder de compra, sí: con un 2 % de inflación, 10.000 € compran en 10 años lo que hoy unos 8.200 €."),
+        ],
+        "relacionadas": ["inflacion", "perdida-poder-adquisitivo", "intereses-cuenta-remunerada", "rentabilidad-inversion"],
+    },
+{
+        "slug": "capitalizacion-diaria-mensual-anual",
+        "titulo": "Interés compuesto según la capitalización: diaria, mensual o anual",
+        "titulo_seo": "Capitalización diaria, mensual, trimestral o anual: cuánto cambia el interés",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Compara cuánto crece tu dinero con el mismo interés nominal si los intereses se capitalizan cada día, cada mes, cada trimestre o cada año.",
+        "palabras": ["capitalizacion diaria", "capitalizacion mensual", "interes compuesto mensual", "frecuencia de capitalizacion", "capitalizacion continua", "tin tae capitalizacion", "intereses diarios cuenta"],
+        "intro": "Escribe el capital, el tipo de interés nominal anual (TIN) y los años. Te mostramos el resultado con cada frecuencia de capitalización.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Interés nominal anual (TIN)", "valor": 5, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años", "valor": 10, "min": 0, "paso": "any", "unidad": "años"},
+        ],
+        "calculo": r"""
+var c = Number(v.cap), j = Number(v.tin) / 100, a = Number(v.anios);
+if (!(c > 0)) return "Escribe el capital.";
+if (!(j >= 0)) return "El interés no puede ser negativo.";
+if (!(a > 0)) return "Escribe los años.";
+var f = function (m) { return c * Math.pow(1 + j / m, m * a); };
+var cont = c * Math.exp(j * a);
+var r = [
+  ["Capitalización anual", f(1), "eur"],
+  ["Semestral", f(2), "eur"],
+  ["Trimestral", f(4), "eur"],
+  ["Mensual", f(12), "eur"],
+  ["Diaria", f(365), "eur"],
+  ["Continua (límite teórico)", cont, "eur"],
+  ["Diferencia entre diaria y anual", f(365) - f(1), "eur"],
+  ["TAE con capitalización mensual", (Math.pow(1 + j / 12, 12) - 1) * 100, "pct"],
+  ["TAE con capitalización diaria", (Math.pow(1 + j / 365, 365) - 1) * 100, "pct"],
+];
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Capitalizar es sumar los intereses al capital para que generen más intereses. Cuantas más veces al año se hace, más crece el dinero con el mismo interés nominal:</p>
+<code class="formula">Capital final = capital × (1 + TIN ÷ m)<sup>m × años</sup></code>
+<p>Donde m es el número de capitalizaciones al año: 1 anual, 12 mensual, 365 diaria. Si m crece sin límite se llega a la capitalización continua: capital × e<sup>TIN × años</sup>.</p>
+<h2>Ejemplo</h2>
+<p>10.000 € al 5 % nominal durante 10 años: con capitalización anual llegan a 16.288,95 €; con mensual, a 16.470,09 €; con diaria, a 16.486,65 €. La diferencia entre diaria y anual es de unos 198 €.</p>
+<h2>La TAE lo resume</h2>
+<p>La TAE es el interés anual equivalente con capitalización anual: ya incluye la frecuencia. Un 5 % nominal con capitalización mensual es una TAE del 5,12 %. Por eso, para comparar productos, mira siempre la TAE.</p>
+""",
+        "faq": [
+            ("¿Merece la pena una cuenta con capitalización diaria?", "La diferencia es pequeña frente a la mensual (unos céntimos o pocos euros al año en cantidades normales). Importa mucho más el tipo de interés."),
+            ("¿Qué es mejor, más TIN o más frecuencia?", "Compara la TAE: ya incluye las dos cosas. Un TIN algo más alto con capitalización anual puede dar más que uno más bajo con capitalización diaria."),
+            ("¿Esto también afecta a los préstamos?", "Sí, pero al revés: cuanto más frecuente es la capitalización de una deuda, más intereses pagas."),
+        ],
+        "relacionadas": ["interes-compuesto", "interes-anual-a-mensual", "intereses-cuenta-remunerada", "interes-simple"],
+    },
+{
+        "slug": "valor-presente",
+        "titulo": "Valor presente: cuánto vale hoy un dinero futuro",
+        "titulo_seo": "Valor presente: cuánto vale hoy una cantidad que recibiré en el futuro",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.",
+        "palabras": ["valor presente", "valor actual", "cuanto invertir hoy para tener", "descontar flujo", "valor actual de un capital", "tasa de descuento", "cuanto vale hoy dinero futuro"],
+        "intro": "Escribe la cantidad futura, los años que faltan y la rentabilidad o tasa de descuento anual. Te decimos cuánto vale hoy, o cuánto tendrías que invertir hoy para llegar a ella.",
+        "campos": [
+            {"id": "fut", "etiqueta": "Cantidad futura", "valor": 50000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años que faltan", "valor": 15, "min": 0, "paso": "any", "unidad": "años"},
+            {"id": "tasa", "etiqueta": "Rentabilidad o tasa de descuento anual", "valor": 5, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "inf", "etiqueta": "Inflación anual (opcional)", "valor": 2, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var F = Number(v.fut), a = Number(v.anios), r = Number(v.tasa) / 100, i = (Number(v.inf) || 0) / 100;
+if (!(F > 0)) return "Escribe la cantidad futura.";
+if (!(a >= 0)) return "Escribe los años.";
+if (!(r >= 0)) return "La tasa no puede ser negativa.";
+var vp = F / Math.pow(1 + r, a);
+var res = [
+  ["Valor presente (lo que tienes que invertir hoy)", vp, "eur"],
+  ["Lo que ganarías por el camino", F - vp, "eur"],
+  ["Factor de descuento", 1 / Math.pow(1 + r, a), "num"],
+];
+if (i > 0) res.push(["Poder de compra de esa cantidad en euros de hoy", F / Math.pow(1 + i, a), "eur"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un euro hoy vale más que un euro dentro de unos años, porque hoy lo puedes invertir. El valor presente "trae a hoy" una cantidad futura descontándola con una rentabilidad:</p>
+<code class="formula">Valor presente = cantidad futura ÷ (1 + tasa)<sup>años</sup></code>
+<p>Es la operación inversa del interés compuesto: si inviertes el valor presente a esa rentabilidad, tendrás la cantidad futura al final del plazo.</p>
+<h2>Ejemplo</h2>
+<p>Para tener 50.000 € dentro de 15 años con una rentabilidad del 5 % anual, hoy necesitas invertir 50.000 ÷ 1,05<sup>15</sup> = <strong>24.050,85 €</strong>. Y con una inflación del 2 %, esos 50.000 € futuros compran lo que hoy unos 37.150 €.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>Saber cuánto invertir hoy para un objetivo (estudios, jubilación, entrada de un piso).</li>
+<li>Comparar cobrar una cantidad ahora o más dinero más tarde.</li>
+<li>Valorar inversiones: es la base del VAN y del descuento de flujos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué tasa de descuento uso?", "La rentabilidad que podrías conseguir con ese dinero con un riesgo parecido: la de un depósito si es algo seguro, o la esperada de una cartera de fondos si es a largo plazo."),
+            ("¿Qué prefiero, 10.000 € hoy o 12.000 € dentro de 4 años?", "Calcula el valor presente de los 12.000 €: con un 5 % anual son 9.872 €, menos que 10.000 €, así que te conviene cobrar hoy."),
+            ("¿Qué diferencia hay con el VAN?", "El VAN suma los valores presentes de varios cobros y pagos a lo largo del tiempo, incluida la inversión inicial. El valor presente es el de una sola cantidad."),
+        ],
+        "relacionadas": ["valor-actual-neto-van", "interes-compuesto", "ahorro-objetivo", "inflacion"],
+    },
 ]

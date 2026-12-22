@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valor presente: cuánto vale hoy una cantidad que recibiré en el futuro | TodoCalcula</title>
+<meta name="description" content="Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.">
+<link rel="canonical" href="https://todocalcula.es/valor-presente/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valor presente: cuánto vale hoy una cantidad que recibiré en el futuro | TodoCalcula">
+<meta property="og:description" content="Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.">
+<meta property="og:url" content="https://todocalcula.es/valor-presente/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Valor presente: cuánto vale hoy un dinero futuro", "url": "https://todocalcula.es/valor-presente/", "description": "Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué tasa de descuento uso?", "acceptedAnswer": {"@type": "Answer", "text": "La rentabilidad que podrías conseguir con ese dinero con un riesgo parecido: la de un depósito si es algo seguro, o la esperada de una cartera de fondos si es a largo plazo."}}, {"@type": "Question", "name": "¿Qué prefiero, 10.000 € hoy o 12.000 € dentro de 4 años?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula el valor presente de los 12.000 €: con un 5 % anual son 9.872 €, menos que 10.000 €, así que te conviene cobrar hoy."}}, {"@type": "Question", "name": "¿Qué diferencia hay con el VAN?", "acceptedAnswer": {"@type": "Answer", "text": "El VAN suma los valores presentes de varios cobros y pagos a lo largo del tiempo, incluida la inversión inicial. El valor presente es el de una sola cantidad."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Valor presente: cuánto vale hoy un dinero futuro", "item": "https://todocalcula.es/valor-presente/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Valor presente: cuánto vale hoy un dinero futuro</span></nav>
+  <h1>Valor presente: cuánto vale hoy un dinero futuro</h1>
+  <p class="intro">Escribe la cantidad futura, los años que faltan y la rentabilidad o tasa de descuento anual. Te decimos cuánto vale hoy, o cuánto tendrías que invertir hoy para llegar a ella.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="fut"><span class="et">Cantidad futura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="fut" name="fut" value="50000"><span>€</span></div></label><label class="campo" for="anios"><span class="et">Años que faltan</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="anios" name="anios" value="15"><span>años</span></div></label><label class="campo" for="tasa"><span class="et">Rentabilidad o tasa de descuento anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="tasa" name="tasa" value="5"><span>%</span></div></label><label class="campo" for="inf"><span class="et">Inflación anual (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="inf" name="inf" value="2"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Un euro hoy vale más que un euro dentro de unos años, porque hoy lo puedes invertir. El valor presente "trae a hoy" una cantidad futura descontándola con una rentabilidad:</p>
+<code class="formula">Valor presente = cantidad futura ÷ (1 + tasa)<sup>años</sup></code>
+<p>Es la operación inversa del interés compuesto: si inviertes el valor presente a esa rentabilidad, tendrás la cantidad futura al final del plazo.</p>
+<h2>Ejemplo</h2>
+<p>Para tener 50.000 € dentro de 15 años con una rentabilidad del 5 % anual, hoy necesitas invertir 50.000 ÷ 1,05<sup>15</sup> = <strong>24.050,85 €</strong>. Y con una inflación del 2 %, esos 50.000 € futuros compran lo que hoy unos 37.150 €.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>Saber cuánto invertir hoy para un objetivo (estudios, jubilación, entrada de un piso).</li>
+<li>Comparar cobrar una cantidad ahora o más dinero más tarde.</li>
+<li>Valorar inversiones: es la base del VAN y del descuento de flujos.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué tasa de descuento uso?</summary><p>La rentabilidad que podrías conseguir con ese dinero con un riesgo parecido: la de un depósito si es algo seguro, o la esperada de una cartera de fondos si es a largo plazo.</p></details><details><summary>¿Qué prefiero, 10.000 € hoy o 12.000 € dentro de 4 años?</summary><p>Calcula el valor presente de los 12.000 €: con un 5 % anual son 9.872 €, menos que 10.000 €, así que te conviene cobrar hoy.</p></details><details><summary>¿Qué diferencia hay con el VAN?</summary><p>El VAN suma los valores presentes de varios cobros y pagos a lo largo del tiempo, incluida la inversión inicial. El valor presente es el de una sola cantidad.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../valor-actual-neto-van/"><strong>Calculadora del VAN y la TIR de una inversión</strong><span>Calcula el valor actual neto (VAN), la tasa interna de rentabilidad (TIR) y el plazo de recuperación de una inversión a partir de sus flujos de caja.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../inflacion/"><strong>Calculadora de inflación y poder adquisitivo</strong><span>Calcula cuánto valdrá tu dinero en el futuro con la inflación y cuánto costará mañana lo que hoy cuesta una cantidad.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../regla-del-72/"><strong>Calculadora de la regla del 72</strong><span>Calcula en cuántos años se duplica tu dinero según la rentabilidad anual con la regla del 72 y con el cálculo exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "fut", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "tasa", "tipo": "numero"}, {"id": "inf", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var F = Number(v.fut), a = Number(v.anios), r = Number(v.tasa) / 100, i = (Number(v.inf) || 0) / 100;
+if (!(F > 0)) return "Escribe la cantidad futura.";
+if (!(a >= 0)) return "Escribe los años.";
+if (!(r >= 0)) return "La tasa no puede ser negativa.";
+var vp = F / Math.pow(1 + r, a);
+var res = [
+  ["Valor presente (lo que tienes que invertir hoy)", vp, "eur"],
+  ["Lo que ganarías por el camino", F - vp, "eur"],
+  ["Factor de descuento", 1 / Math.pow(1 + r, a), "num"],
+];
+if (i > 0) res.push(["Poder de compra de esa cantidad en euros de hoy", F / Math.pow(1 + i, a), "eur"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
