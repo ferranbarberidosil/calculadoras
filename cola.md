@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] vatios-a-amperios — pasar vatios a amperios y al revés, en monofásica y trifásica (conversores)
-- [ ] ley-de-ohm — ley de Ohm: tensión, intensidad, resistencia y potencia (conversores)
-- [ ] pixeles-a-centimetros — píxeles a centímetros y pulgadas según los ppp para imprimir (conversores)
-- [ ] relacion-de-aspecto — relación de aspecto de una imagen o pantalla (16:9, 4:3) y redimensionar (conversores)
-- [ ] metros-por-segundo-a-km-h — metros por segundo a km/h y millas por hora (conversores)
 - [ ] desviacion-tipica — desviación típica y varianza de una lista de datos (matematicas)
 - [ ] tamano-muestra — tamaño de muestra para una encuesta según el nivel de confianza y el margen de error (matematicas)
 - [ ] ecuacion-primer-grado — resolver ecuaciones de primer grado ax + b = c paso a paso (matematicas)
@@ -211,3 +206,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] talla-ropa — publicada el 2026-12-22
 - [x] peso-volumetrico — publicada el 2026-12-22
 - [x] nota-sobre-10 — publicada el 2026-12-22
+- [x] vatios-a-amperios — publicada el 2026-12-22
+- [x] ley-de-ohm — publicada el 2026-12-22
+- [x] pixeles-a-centimetros — publicada el 2026-12-22
+- [x] relacion-de-aspecto — publicada el 2026-12-22
+- [x] metros-por-segundo-a-km-h — publicada el 2026-12-22

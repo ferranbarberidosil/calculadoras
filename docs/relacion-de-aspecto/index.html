@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la relación de aspecto de una imagen o pantalla y redimensionar | TodoCalcula</title>
+<meta name="description" content="Calcula la relación de aspecto de una imagen, vídeo o pantalla (16:9, 4:3, 21:9…) y el alto que le corresponde a un nuevo ancho sin deformarla.">
+<link rel="canonical" href="https://todocalcula.es/relacion-de-aspecto/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la relación de aspecto de una imagen o pantalla y redimensionar | TodoCalcula">
+<meta property="og:description" content="Calcula la relación de aspecto de una imagen, vídeo o pantalla (16:9, 4:3, 21:9…) y el alto que le corresponde a un nuevo ancho sin deformarla.">
+<meta property="og:url" content="https://todocalcula.es/relacion-de-aspecto/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de relación de aspecto (16:9, 4:3…) y redimensionar", "url": "https://todocalcula.es/relacion-de-aspecto/", "description": "Calcula la relación de aspecto de una imagen, vídeo o pantalla (16:9, 4:3, 21:9…) y el alto que le corresponde a un nuevo ancho sin deformarla.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué relación de aspecto es 1920 × 1080?", "acceptedAnswer": {"@type": "Answer", "text": "16:9, el formato panorámico estándar (Full HD)."}}, {"@type": "Question", "name": "¿Qué tamaño tiene un vídeo 9:16?", "acceptedAnswer": {"@type": "Answer", "text": "El habitual es 1.080 × 1.920 píxeles, el formato vertical de TikTok, Reels y Shorts."}}, {"@type": "Question", "name": "¿Qué relación de aspecto es 2560 × 1080?", "acceptedAnswer": {"@type": "Answer", "text": "64:27, que se comercializa como 21:9 (ultrapanorámico)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de relación de aspecto (16:9, 4:3…) y redimensionar", "item": "https://todocalcula.es/relacion-de-aspecto/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Calculadora de relación de aspecto (16:9, 4:3…) y redimensionar</span></nav>
+  <h1>Calculadora de relación de aspecto (16:9, 4:3…) y redimensionar</h1>
+  <p class="intro">Escribe el ancho y el alto originales en píxeles (o en cualquier unidad) y el nuevo ancho que quieres. Verás la proporción y el alto que mantiene la imagen sin deformar.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="an"><span class="et">Ancho original</span><input type="number" inputmode="decimal" step="any" min="0" id="an" name="an" value="1920"></label><label class="campo" for="al"><span class="et">Alto original</span><input type="number" inputmode="decimal" step="any" min="0" id="al" name="al" value="1080"></label><label class="campo" for="nu"><span class="et">Nuevo ancho</span><input type="number" inputmode="decimal" step="any" min="0" id="nu" name="nu" value="1280"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la relación de aspecto y cómo se calcula</h2>
+<p>La relación de aspecto es la proporción entre el ancho y el alto de una imagen, un vídeo o una pantalla. Se calcula dividiendo los dos números entre su máximo común divisor:</p>
+<code class="formula">relación = (ancho ÷ MCD) : (alto ÷ MCD) · nuevo alto = nuevo ancho × alto ÷ ancho</code>
+<p>Ejemplo: 1.920 × 1.080 tiene un MCD de 120, así que su relación es <strong>16:9</strong>. Si quieres reducirla a 1.280 píxeles de ancho sin deformarla, el alto debe ser 1.280 × 1.080 ÷ 1.920 = <strong>720</strong>.</p>
+<p>Formatos habituales: 16:9 en televisores, monitores y YouTube; 4:3 en fotos de móvil y televisión antigua; 3:2 en cámaras réflex; 21:9 en monitores ultrapanorámicos y cine; 9:16 en vídeos verticales (TikTok, Reels, Stories) y 4:5 en publicaciones de Instagram.</p>
+<p>Algunas resoluciones no encajan exactamente en un formato (por ejemplo, 1.366 × 768 es 683:384); en ese caso fíjate en el formato estándar más cercano.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué relación de aspecto es 1920 × 1080?</summary><p>16:9, el formato panorámico estándar (Full HD).</p></details><details><summary>¿Qué tamaño tiene un vídeo 9:16?</summary><p>El habitual es 1.080 × 1.920 píxeles, el formato vertical de TikTok, Reels y Shorts.</p></details><details><summary>¿Qué relación de aspecto es 2560 × 1080?</summary><p>64:27, que se comercializa como 21:9 (ultrapanorámico).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../pixeles-a-centimetros/"><strong>Conversor de píxeles a centímetros para imprimir</strong><span>Calcula a qué tamaño en centímetros y pulgadas se imprime una imagen según sus píxeles y la resolución (ppp o dpi), o cuántos píxeles necesitas.</span></a><a class="tarjeta" href="../pulgadas-pantalla/"><strong>Calculadora de pulgadas de pantalla a centímetros</strong><span>Calcula el ancho y el alto en centímetros de una tele, monitor o móvil a partir de sus pulgadas y su formato (16:9, 21:9…).</span></a><a class="tarjeta" href="../mcd-mcm/"><strong>Calculadora de MCD y MCM</strong><span>Calcula el máximo común divisor (MCD) y el mínimo común múltiplo (mcm) de dos o tres números enteros.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "an", "tipo": "numero"}, {"id": "al", "tipo": "numero"}, {"id": "nu", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.an > 0 && v.al > 0)) return "Escribe el ancho y el alto originales.";
+var a = Math.round(v.an), b = Math.round(v.al);
+var mcd = function (x, y) { return y ? mcd(y, x % y) : x; };
+var g = mcd(a, b);
+var q = v.an / v.al;
+var comunes = [[1, 1], [5, 4], [4, 3], [3, 2], [16, 10], [16, 9], [1.85, 1], [2, 1], [21, 9], [2.39, 1], [9, 16], [3, 4], [2, 3], [4, 5]];
+var cerca = comunes.reduce(function (m, c) { return Math.abs(c[0] / c[1] - q) < Math.abs(m[0] / m[1] - q) ? c : m; });
+var r = [["Relación de aspecto", (a / g) + ":" + (b / g), "texto"], ["En decimal", f(q, 3) + ":1", "texto"],
+  ["Formato estándar más cercano", String(cerca[0]).replace(".", ",") + ":" + cerca[1], "texto"]];
+if (v.nu > 0) r.push(["Nuevo tamaño sin deformar", f(v.nu, 2) + " × " + f(v.nu / q, 2), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

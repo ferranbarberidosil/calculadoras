@@ -1341,4 +1341,220 @@ return r;
         ],
         "relacionadas": ["talla-zapatos", "cm-pulgadas", "peso-ideal"],
     },
+{
+        "slug": "vatios-a-amperios",
+        "titulo": "Calculadora de vatios a amperios (y amperios a vatios)",
+        "titulo_seo": "Pasar vatios a amperios y amperios a vatios: monofásica, trifásica y continua",
+        "categoria": "conversores",
+        "descripcion": "Convierte vatios a amperios o amperios a vatios en corriente continua, monofásica (230 V) o trifásica (400 V), con el factor de potencia.",
+        "palabras": ["vatios a amperios", "amperios a vatios", "watts a amperes", "cuantos amperios son", "trifasica", "monofasica", "factor de potencia", "intensidad electrica"],
+        "intro": "Elige qué quieres convertir y el tipo de instalación. En una casa en España la corriente es monofásica a 230 V; en naves y algunos chalés, trifásica a 400 V.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Quiero pasar", "tipo": "opciones", "valor": "w2a", "opciones": [("w2a", "De vatios a amperios"), ("a2w", "De amperios a vatios")]},
+            {"id": "tipo", "etiqueta": "Tipo de corriente", "tipo": "opciones", "valor": "mono", "opciones": [("mono", "Alterna monofásica (enchufes de casa)"), ("tri", "Alterna trifásica"), ("dc", "Continua (baterías, placas solares, coche)")]},
+            {"id": "p", "etiqueta": "Potencia", "valor": 2300, "min": 0, "unidad": "W", "segun": {"modo": {"w2a": "Potencia", "a2w": None}}},
+            {"id": "i", "etiqueta": "Intensidad", "valor": 10, "min": 0, "unidad": "A", "segun": {"modo": {"w2a": None, "a2w": "Intensidad"}}},
+            {"id": "u", "etiqueta": "Tensión", "valor": 230, "min": 0, "unidad": "V", "ayuda": "230 V en monofásica, 400 V entre fases en trifásica, 12 o 24 V en baterías."},
+            {"id": "fp", "etiqueta": "Factor de potencia (cos φ)", "valor": 1, "min": 0, "max": 1, "ayuda": "1 para estufas, hornos y bombillas; 0,8 a 0,9 para motores y aparatos con motor.", "segun": {"tipo": {"mono": "Factor de potencia (cos φ)", "tri": "Factor de potencia (cos φ)", "dc": None}}},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.u > 0)) return "Escribe la tensión en voltios.";
+var fp = v.tipo === "dc" ? 1 : v.fp;
+if (!(fp > 0 && fp <= 1)) return "El factor de potencia tiene que estar entre 0 y 1 (por ejemplo, 0,9).";
+var k = v.tipo === "tri" ? Math.sqrt(3) : 1;
+var p, i;
+if (v.modo === "w2a") { if (!(v.p > 0)) return "Escribe la potencia en vatios."; p = v.p; i = p / (k * v.u * fp); }
+else { if (!(v.i > 0)) return "Escribe la intensidad en amperios."; i = v.i; p = k * v.u * i * fp; }
+var r = v.modo === "w2a"
+  ? [["Intensidad", f(i, 2) + " A", "texto"], ["Potencia", f(p, 0) + " W (" + f(p / 1000, 2) + " kW)", "texto"]]
+  : [["Potencia", f(p, 0) + " W (" + f(p / 1000, 2) + " kW)", "texto"], ["Intensidad", f(i, 2) + " A", "texto"]];
+if (v.tipo !== "dc") r.push(["Potencia aparente", f(p / fp / 1000, 2) + " kVA", "texto"]);
+r.push(["Fórmula usada", v.tipo === "dc" ? "I = P ÷ V" : v.tipo === "mono" ? "I = P ÷ (V × cos φ)" : "I = P ÷ (√3 × V × cos φ)", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo pasar de vatios a amperios</h2>
+<p>La potencia eléctrica (en vatios) es la tensión (en voltios) por la intensidad (en amperios). Según el tipo de corriente, la fórmula cambia un poco:</p>
+<code class="formula">Continua: I = P ÷ V · Monofásica: I = P ÷ (V × cos φ) · Trifásica: I = P ÷ (√3 × V × cos φ)</code>
+<p>El <strong>factor de potencia</strong> (cos φ) indica qué parte de la corriente se convierte en trabajo útil. En aparatos que solo calientan o iluminan (estufas, hornos, hervidores) vale 1; en motores, compresores y aparatos con fuentes de alimentación suele estar entre 0,8 y 0,95.</p>
+<p>Ejemplo: un horno de 2.300 W en un enchufe de 230 V consume 2.300 ÷ 230 = <strong>10 A</strong>. Un motor trifásico de 7.500 W a 400 V con cos φ 0,85 consume 7.500 ÷ (1,732 × 400 × 0,85) ≈ 12,7 A.</p>
+<p>Para elegir un enchufe, un cable o un interruptor automático, compara la intensidad con la que soporta: un enchufe normal aguanta 16 A, es decir, unos 3.680 W a 230 V.</p>
+""",
+        "faq": [
+            ("¿Cuántos amperios son 1.000 vatios?", "A 230 V y con factor de potencia 1, unos 4,35 A. A 12 V en continua, 83,3 A."),
+            ("¿Cuántos vatios aguanta un enchufe de 16 A?", "A 230 V, 16 × 230 = 3.680 W. Para usos continuos conviene quedarse por debajo."),
+            ("¿Qué tensión pongo en trifásica?", "La tensión entre fases, que en España es de 400 V. Entre una fase y el neutro hay 230 V."),
+        ],
+        "relacionadas": ["ley-de-ohm", "potencia-contratada-luz", "consumo-electrico", "kw-a-cv"],
+    },
+    {
+        "slug": "ley-de-ohm",
+        "titulo": "Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia",
+        "titulo_seo": "Calculadora ley de Ohm: voltaje, intensidad, resistencia y potencia",
+        "categoria": "conversores",
+        "descripcion": "Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.",
+        "palabras": ["ley de ohm", "calcular resistencia", "calcular voltaje", "calcular intensidad", "v = i x r", "ohmios", "voltios amperios", "potencia electrica"],
+        "intro": "Elige qué dos datos conoces, escríbelos y verás los otros dos al instante.",
+        "campos": [
+            {"id": "dato", "etiqueta": "Conozco", "tipo": "opciones", "valor": "vr", "opciones": [("vr", "Tensión y resistencia"), ("vi", "Tensión e intensidad"), ("ir", "Intensidad y resistencia"), ("pv", "Potencia y tensión"), ("pi", "Potencia e intensidad"), ("pr", "Potencia y resistencia")]},
+            {"id": "u", "etiqueta": "Tensión", "valor": 230, "min": 0, "unidad": "V", "segun": {"dato": {"vr": "Tensión", "vi": "Tensión", "ir": None, "pv": "Tensión", "pi": None, "pr": None}}},
+            {"id": "i", "etiqueta": "Intensidad", "valor": 5, "min": 0, "unidad": "A", "segun": {"dato": {"vr": None, "vi": "Intensidad", "ir": "Intensidad", "pv": None, "pi": "Intensidad", "pr": None}}},
+            {"id": "r", "etiqueta": "Resistencia", "valor": 46, "min": 0, "unidad": "Ω", "segun": {"dato": {"vr": "Resistencia", "vi": None, "ir": "Resistencia", "pv": None, "pi": None, "pr": "Resistencia"}}},
+            {"id": "p", "etiqueta": "Potencia", "valor": 1150, "min": 0, "unidad": "W", "segun": {"dato": {"vr": None, "vi": None, "ir": None, "pv": "Potencia", "pi": "Potencia", "pr": "Potencia"}}},
+        ],
+        "calculo": r"""
+var f = function (x) { return x.toLocaleString("es-ES", { maximumSignificantDigits: 5 }); };
+var U, I, R, P, d = v.dato;
+var need = { vr: ["u", "r"], vi: ["u", "i"], ir: ["i", "r"], pv: ["p", "u"], pi: ["p", "i"], pr: ["p", "r"] }[d];
+if (need.some(function (k) { return !(v[k] > 0); })) return "Escribe los dos valores que conoces (mayores que cero).";
+if (d === "vr") { U = v.u; R = v.r; I = U / R; P = U * U / R; }
+else if (d === "vi") { U = v.u; I = v.i; R = U / I; P = U * I; }
+else if (d === "ir") { I = v.i; R = v.r; U = I * R; P = I * I * R; }
+else if (d === "pv") { P = v.p; U = v.u; I = P / U; R = U * U / P; }
+else if (d === "pi") { P = v.p; I = v.i; U = P / I; R = P / (I * I); }
+else { P = v.p; R = v.r; U = Math.sqrt(P * R); I = Math.sqrt(P / R); }
+return [["Tensión (V)", f(U) + " V", "texto"], ["Intensidad (I)", f(I) + " A", "texto"], ["Resistencia (R)", f(R) + " Ω", "texto"], ["Potencia (P)", f(P) + " W", "texto"]];
+""",
+        "explicacion": """
+<h2>La ley de Ohm y la potencia</h2>
+<p>La ley de Ohm relaciona la tensión que se aplica a un conductor, la corriente que lo atraviesa y su resistencia. Junto con la fórmula de la potencia, basta conocer dos de las cuatro magnitudes para sacar las otras dos:</p>
+<code class="formula">V = I × R · P = V × I = I² × R = V² ÷ R</code>
+<ul>
+<li><strong>V</strong>: tensión o voltaje, en voltios (V).</li>
+<li><strong>I</strong>: intensidad de corriente, en amperios (A).</li>
+<li><strong>R</strong>: resistencia, en ohmios (Ω).</li>
+<li><strong>P</strong>: potencia, en vatios (W).</li>
+</ul>
+<p>Ejemplo: una resistencia de 46 Ω conectada a 230 V deja pasar 230 ÷ 46 = <strong>5 A</strong> y disipa 230 × 5 = <strong>1.150 W</strong>.</p>
+<p>La ley de Ohm se cumple en resistencias y aparatos que solo calientan. En motores, fluorescentes o electrónica con corriente alterna entran en juego otros efectos (impedancia y factor de potencia) y los resultados son solo orientativos.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la resistencia?", "Dividiendo la tensión entre la intensidad: R = V ÷ I. Por ejemplo, 12 V y 2 A dan 6 Ω."),
+            ("¿Qué resistencia necesito para un LED?", "La tensión que sobra dividida entre la corriente del LED: (tensión de la fuente − tensión del LED) ÷ corriente. Con 5 V, un LED de 2 V y 20 mA (0,02 A): 3 ÷ 0,02 = 150 Ω."),
+            ("¿Qué es el triángulo de la ley de Ohm?", "Un truco para recordarla: V arriba, I y R abajo. Tapando la que buscas ves la operación: V = I × R, I = V ÷ R y R = V ÷ I."),
+        ],
+        "relacionadas": ["vatios-a-amperios", "consumo-electrico", "potencias"],
+    },
+    {
+        "slug": "pixeles-a-centimetros",
+        "titulo": "Conversor de píxeles a centímetros para imprimir",
+        "titulo_seo": "Pasar píxeles a centímetros (y cm a píxeles) según los ppp",
+        "categoria": "conversores",
+        "descripcion": "Calcula a qué tamaño en centímetros y pulgadas se imprime una imagen según sus píxeles y la resolución (ppp o dpi), o cuántos píxeles necesitas.",
+        "palabras": ["pixeles a centimetros", "cm a pixeles", "ppp", "dpi", "resolucion imprimir", "300 ppp", "tamaño de impresion", "megapixeles"],
+        "intro": "Escribe el ancho y el alto y la resolución de impresión. Para fotos y carteles que se miran de cerca se usan 300 ppp; para pósteres grandes basta con 150.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Quiero pasar", "tipo": "opciones", "valor": "px", "opciones": [("px", "De píxeles a centímetros"), ("cm", "De centímetros a píxeles")]},
+            {"id": "an", "etiqueta": "Ancho", "valor": 3000, "min": 0, "segun": {"modo": {"px": "Ancho en píxeles", "cm": "Ancho en centímetros"}}},
+            {"id": "al", "etiqueta": "Alto", "valor": 2000, "min": 0, "segun": {"modo": {"px": "Alto en píxeles", "cm": "Alto en centímetros"}}},
+            {"id": "ppp", "etiqueta": "Resolución", "valor": 300, "min": 1, "unidad": "ppp"},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.an > 0 && v.al > 0)) return "Escribe el ancho y el alto.";
+if (!(v.ppp > 0)) return "Escribe la resolución en ppp (por ejemplo, 300).";
+var pxA, pxB;
+if (v.modo === "px") { pxA = v.an; pxB = v.al; } else { pxA = Math.round(v.an / 2.54 * v.ppp); pxB = Math.round(v.al / 2.54 * v.ppp); }
+var cmA = pxA / v.ppp * 2.54, cmB = pxB / v.ppp * 2.54;
+var r = v.modo === "px"
+  ? [["Tamaño de impresión", f(cmA, 2) + " × " + f(cmB, 2) + " cm", "texto"]]
+  : [["Píxeles necesarios", f(pxA, 0) + " × " + f(pxB, 0) + " px", "texto"]];
+r.push(["En pulgadas", f(cmA / 2.54, 2) + " × " + f(cmB / 2.54, 2) + " in", "texto"]);
+r.push(["Megapíxeles", f(pxA * pxB / 1e6, 1) + " MP", "texto"]);
+if (v.modo === "px") r.push(["A 150 ppp (póster)", f(pxA / 150 * 2.54, 1) + " × " + f(pxB / 150 * 2.54, 1) + " cm", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo pasar píxeles a centímetros</h2>
+<p>Una imagen digital no tiene un tamaño físico fijo: depende de cuántos píxeles se pongan en cada pulgada al imprimirla. Esa densidad son los <strong>ppp</strong> (píxeles por pulgada, en inglés dpi o ppi). Como una pulgada mide 2,54 cm:</p>
+<code class="formula">centímetros = píxeles ÷ ppp × 2,54 · píxeles = centímetros ÷ 2,54 × ppp</code>
+<p>Ejemplo: una foto de 3.000 × 2.000 píxeles impresa a 300 ppp mide 3.000 ÷ 300 × 2,54 = <strong>25,4 cm</strong> de ancho y 16,93 cm de alto.</p>
+<p>Resoluciones habituales: 300 ppp para fotos, libros y folletos; 150 a 200 ppp para carteles y pósteres que se miran a cierta distancia; 72 a 96 ppp es lo que se usaba como referencia en pantallas, pero no sirve para imprimir con calidad.</p>
+""",
+        "faq": [
+            ("¿Cuántos píxeles necesito para un A4?", "Un A4 mide 21 × 29,7 cm. A 300 ppp son 2.480 × 3.508 píxeles, unos 8,7 megapíxeles."),
+            ("¿Cuántos centímetros son 1.000 píxeles?", "Depende de la resolución: a 300 ppp son 8,47 cm; a 96 ppp, 26,46 cm."),
+            ("¿Es lo mismo ppp que dpi?", "En la práctica se usan como sinónimos. Estrictamente, dpi son los puntos de tinta de la impresora y ppp los píxeles de la imagen."),
+        ],
+        "relacionadas": ["cm-pulgadas", "relacion-de-aspecto", "pulgadas-pantalla", "mb-gb"],
+    },
+    {
+        "slug": "relacion-de-aspecto",
+        "titulo": "Calculadora de relación de aspecto (16:9, 4:3…) y redimensionar",
+        "titulo_seo": "Calcular la relación de aspecto de una imagen o pantalla y redimensionar",
+        "categoria": "conversores",
+        "descripcion": "Calcula la relación de aspecto de una imagen, vídeo o pantalla (16:9, 4:3, 21:9…) y el alto que le corresponde a un nuevo ancho sin deformarla.",
+        "palabras": ["relacion de aspecto", "aspect ratio", "16:9", "4:3", "redimensionar imagen", "proporcion imagen", "resolucion", "21:9"],
+        "intro": "Escribe el ancho y el alto originales en píxeles (o en cualquier unidad) y el nuevo ancho que quieres. Verás la proporción y el alto que mantiene la imagen sin deformar.",
+        "campos": [
+            {"id": "an", "etiqueta": "Ancho original", "valor": 1920, "min": 0},
+            {"id": "al", "etiqueta": "Alto original", "valor": 1080, "min": 0},
+            {"id": "nu", "etiqueta": "Nuevo ancho", "valor": 1280, "min": 0},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.an > 0 && v.al > 0)) return "Escribe el ancho y el alto originales.";
+var a = Math.round(v.an), b = Math.round(v.al);
+var mcd = function (x, y) { return y ? mcd(y, x % y) : x; };
+var g = mcd(a, b);
+var q = v.an / v.al;
+var comunes = [[1, 1], [5, 4], [4, 3], [3, 2], [16, 10], [16, 9], [1.85, 1], [2, 1], [21, 9], [2.39, 1], [9, 16], [3, 4], [2, 3], [4, 5]];
+var cerca = comunes.reduce(function (m, c) { return Math.abs(c[0] / c[1] - q) < Math.abs(m[0] / m[1] - q) ? c : m; });
+var r = [["Relación de aspecto", (a / g) + ":" + (b / g), "texto"], ["En decimal", f(q, 3) + ":1", "texto"],
+  ["Formato estándar más cercano", String(cerca[0]).replace(".", ",") + ":" + cerca[1], "texto"]];
+if (v.nu > 0) r.push(["Nuevo tamaño sin deformar", f(v.nu, 2) + " × " + f(v.nu / q, 2), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es la relación de aspecto y cómo se calcula</h2>
+<p>La relación de aspecto es la proporción entre el ancho y el alto de una imagen, un vídeo o una pantalla. Se calcula dividiendo los dos números entre su máximo común divisor:</p>
+<code class="formula">relación = (ancho ÷ MCD) : (alto ÷ MCD) · nuevo alto = nuevo ancho × alto ÷ ancho</code>
+<p>Ejemplo: 1.920 × 1.080 tiene un MCD de 120, así que su relación es <strong>16:9</strong>. Si quieres reducirla a 1.280 píxeles de ancho sin deformarla, el alto debe ser 1.280 × 1.080 ÷ 1.920 = <strong>720</strong>.</p>
+<p>Formatos habituales: 16:9 en televisores, monitores y YouTube; 4:3 en fotos de móvil y televisión antigua; 3:2 en cámaras réflex; 21:9 en monitores ultrapanorámicos y cine; 9:16 en vídeos verticales (TikTok, Reels, Stories) y 4:5 en publicaciones de Instagram.</p>
+<p>Algunas resoluciones no encajan exactamente en un formato (por ejemplo, 1.366 × 768 es 683:384); en ese caso fíjate en el formato estándar más cercano.</p>
+""",
+        "faq": [
+            ("¿Qué relación de aspecto es 1920 × 1080?", "16:9, el formato panorámico estándar (Full HD)."),
+            ("¿Qué tamaño tiene un vídeo 9:16?", "El habitual es 1.080 × 1.920 píxeles, el formato vertical de TikTok, Reels y Shorts."),
+            ("¿Qué relación de aspecto es 2560 × 1080?", "64:27, que se comercializa como 21:9 (ultrapanorámico)."),
+        ],
+        "relacionadas": ["pixeles-a-centimetros", "pulgadas-pantalla", "mcd-mcm", "regla-de-tres"],
+    },
+    {
+        "slug": "metros-por-segundo-a-km-h",
+        "titulo": "Conversor de metros por segundo a km/h y millas por hora",
+        "titulo_seo": "Pasar m/s a km/h (y km/h a m/s, mph y pies por segundo)",
+        "categoria": "conversores",
+        "descripcion": "Convierte velocidades entre metros por segundo, kilómetros por hora, millas por hora y pies por segundo. Ideal para física, deporte y viento.",
+        "palabras": ["m/s a km/h", "metros por segundo a kilometros por hora", "km/h a m/s", "mph a km/h", "millas por hora", "pies por segundo", "convertir velocidad"],
+        "intro": "Escribe la velocidad y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Velocidad", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "ms", "opciones": [("ms", "Metros por segundo (m/s)"), ("kmh", "Kilómetros por hora (km/h)"), ("mph", "Millas por hora (mph)"), ("fts", "Pies por segundo (ft/s)")]},
+        ],
+        "calculo": r"""
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 3 }); };
+if (!(v.x >= 0)) return "Escribe una velocidad.";
+var ms = v.x * { ms: 1, kmh: 1 / 3.6, mph: 0.44704, fts: 0.3048 }[v.de];
+var r = [["Metros por segundo", f(ms) + " m/s", "texto", "ms"], ["Kilómetros por hora", f(ms * 3.6) + " km/h", "texto", "kmh"],
+  ["Millas por hora", f(ms / 0.44704) + " mph", "texto", "mph"], ["Pies por segundo", f(ms / 0.3048) + " ft/s", "texto", "fts"]];
+r = r.filter(function (x) { return x[3] !== v.de; }).map(function (x) { return x.slice(0, 3); });
+if (ms > 0) r.push(["Tiempo en recorrer 100 m", f(100 / ms) + " s", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo pasar metros por segundo a km/h</h2>
+<p>Una hora tiene 3.600 segundos y un kilómetro, 1.000 metros. Por eso, para pasar de m/s a km/h se multiplica por 3,6, y para ir al revés se divide entre 3,6:</p>
+<code class="formula">km/h = m/s × 3,6 · m/s = km/h ÷ 3,6 · 1 mph = 0,44704 m/s · 1 ft/s = 0,3048 m/s</code>
+<p>Ejemplo: 10 m/s son 10 × 3,6 = <strong>36 km/h</strong>, que equivalen a 22,37 millas por hora.</p>
+<p>Algunas referencias: una persona andando va a unos 1,4 m/s (5 km/h); un velocista de élite supera los 10 m/s; 120 km/h son 33,3 m/s; el sonido en el aire viaja a unos 343 m/s (1.235 km/h).</p>
+""",
+        "faq": [
+            ("¿Cuántos km/h son 1 m/s?", "3,6 km/h."),
+            ("¿Cuántos m/s son 100 km/h?", "100 ÷ 3,6 = 27,78 m/s."),
+            ("¿Cuántos km/h son 60 mph?", "96,56 km/h."),
+        ],
+        "relacionadas": ["km-h-a-nudos", "velocidad-media", "km-millas", "velocidad-a-ritmo"],
+    },
 ]
