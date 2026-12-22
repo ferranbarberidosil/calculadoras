@@ -387,3 +387,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] anos-sueldo-comprar-piso — publicada el 2026-12-22
 - [x] pagar-hipoteca-o-invertir — publicada el 2026-12-22
 - [x] coste-empezar-tarde-invertir — publicada el 2026-12-22
+- [x] ahorro-estudios-hijos — publicada el 2026-12-22
+- [x] ahorro-en-pareja — publicada el 2026-12-22
+- [x] ahorro-por-redondeo — publicada el 2026-12-22
+- [x] reto-ahorro-365-dias — publicada el 2026-12-22
+- [x] reto-100-sobres — publicada el 2026-12-22

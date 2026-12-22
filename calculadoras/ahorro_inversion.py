@@ -3343,4 +3343,268 @@ return [
         ],
         "relacionadas": ["interes-compuesto", "ahorro-mensual-jubilacion", "cuanto-tardo-en-ser-millonario", "coste-oportunidad"],
     },
+{
+        "slug": "ahorro-estudios-hijos",
+        "titulo": "Cuánto ahorrar para los estudios de los hijos",
+        "titulo_seo": "Cuánto ahorrar al mes para la universidad de mis hijos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto dinero necesitarás para los estudios de tu hijo y cuánto tienes que ahorrar al mes desde hoy, con inflación y rentabilidad.",
+        "palabras": ["ahorro estudios hijos", "cuanto ahorrar para la universidad", "ahorrar para la universidad de mi hijo", "coste universidad hijos", "plan de ahorro estudios", "ahorro educacion hijos"],
+        "intro": "Escribe la edad de tu hijo, a qué edad empezará los estudios, cuánto cuestan hoy al año y cuántos años durarán. Añade la inflación, la rentabilidad del ahorro y lo que ya tengas.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Edad actual del hijo o hija", "valor": 3, "min": 0, "max": 30, "paso": 1, "unidad": "años"},
+            {"id": "inicio", "etiqueta": "Edad a la que empezará los estudios", "valor": 18, "min": 1, "max": 40, "paso": 1, "unidad": "años"},
+            {"id": "coste", "etiqueta": "Coste anual de los estudios hoy (matrícula, alojamiento, material)", "valor": 6000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "dur", "etiqueta": "Duración de los estudios", "valor": 4, "min": 1, "max": 10, "paso": 1, "unidad": "años"},
+            {"id": "inf", "etiqueta": "Subida anual de los costes (inflación)", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "r", "etiqueta": "Rentabilidad anual del ahorro", "valor": 4, "paso": "any", "unidad": "%"},
+            {"id": "ya", "etiqueta": "Lo que ya tienes ahorrado para esto", "valor": 0, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var e = Math.floor(Number(v.edad)), s = Math.floor(Number(v.inicio)), c = Number(v.coste), d = Math.floor(Number(v.dur)), inf = Number(v.inf) / 100 || 0, r = Number(v.r) / 100 || 0, ya = Number(v.ya) || 0;
+if (!(c > 0 && d >= 1)) return "Escribe el coste anual y la duración de los estudios.";
+if (!(s > e)) return "La edad de inicio tiene que ser mayor que la edad actual.";
+var t = s - e, obj = 0;
+for (var k = 0; k < d; k++) obj += c * Math.pow(1 + inf, t + k);
+var m = t * 12, rm = Math.pow(1 + r, 1 / 12) - 1;
+var falta = obj - ya * Math.pow(1 + r, t);
+var mes = falta <= 0 ? 0 : rm === 0 ? falta / m : falta * rm / (Math.pow(1 + rm, m) - 1);
+return [
+  ["Ahorro mensual necesario", mes, "eur"],
+  ["Coste total de los estudios (con la inflación)", obj, "eur0"],
+  ["Coste total a precios de hoy", c * d, "eur0"],
+  ["Años para ahorrar", t, "int"],
+  ["Lo que aportarás en total", mes * m, "eur0"],
+  ["Lo que pondrá la rentabilidad", Math.max(0, obj - mes * m - ya), "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Coste de cada curso = coste de hoy × (1 + inflación)<sup>años hasta ese curso</sup></code>
+<code class="formula">Ahorro mensual = (coste total − ahorrado × (1 + r)<sup>años</sup>) × r<sub>mes</sub> ÷ ((1 + r<sub>mes</sub>)<sup>meses</sup> − 1)</code>
+<p>Sumamos lo que costará cada curso cuando llegue, con los precios subiendo cada año, y calculamos cuánto hay que ahorrar al mes hasta el primer curso para tener ese dinero. Suponemos, por prudencia, que el dinero ya no rinde durante los estudios.</p>
+<h2>Ejemplo</h2>
+<p>Para un niño de 3 años que empezará la universidad a los 18, con un coste de 6.000 € al año durante 4 años y una inflación del 3 %, harán falta unos 39.000 €. Ahorrando al 4 %, basta con unos 160 € al mes durante 15 años.</p>
+<h2>Cuánto cuesta estudiar</h2>
+<p>Una carrera en una universidad pública cuesta de matrícula entre unos 700 y 2.500 € al año según la comunidad y la carrera; si hay que vivir fuera de casa, el alojamiento y la manutención pueden sumar 8.000 € o más al año. Las universidades privadas cuestan bastante más.</p>
+""",
+        "faq": [
+            ("¿Qué coste anual pongo?", "Suma la matrícula, los libros y, si estudiará fuera, el alojamiento, la comida y los viajes. Si no lo sabes, calcula dos escenarios: estudiando en casa y estudiando fuera."),
+            ("¿Dónde guardo este ahorro?", "Si faltan muchos años, se suele usar una cartera con parte en renta variable y reducir el riesgo al acercarse la fecha. Si faltan pocos años, mejor depósitos o cuentas remuneradas."),
+            ("¿Y si consigue una beca?", "Las becas del Ministerio de Educación cubren la matrícula y pueden dar una cuantía fija y otra por residencia. Lo que ahorres de más puede servir para un máster o la entrada de un piso."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "interes-compuesto", "inflacion", "coste-bebe-primer-ano"],
+    },
+{
+        "slug": "ahorro-en-pareja",
+        "titulo": "Cuánto pone cada uno en pareja",
+        "titulo_seo": "Gastos en pareja: cuánto aporta cada uno según sus ingresos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Reparte los gastos comunes de la pareja de forma proporcional a los ingresos, a partes iguales o para que a los dos os quede el mismo dinero libre.",
+        "palabras": ["gastos en pareja", "cuanto pone cada uno en pareja", "repartir gastos pareja proporcional", "cuenta comun pareja", "pareja sueldos diferentes gastos", "reparto proporcional ingresos"],
+        "intro": "Escribe los ingresos netos al mes de cada uno y los gastos comunes (alquiler o hipoteca, compra, suministros, ahorro común). Verás tres formas de repartirlos.",
+        "campos": [
+            {"id": "a", "etiqueta": "Ingresos netos al mes de la persona 1", "valor": 2000, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "b", "etiqueta": "Ingresos netos al mes de la persona 2", "valor": 1500, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "g", "etiqueta": "Gastos comunes al mes", "valor": 1800, "min": 0, "paso": 50, "unidad": "€"},
+        ],
+        "calculo": r"""
+var A = Number(v.a) || 0, B = Number(v.b) || 0, G = Number(v.g);
+if (!(A + B > 0 && G > 0)) return "Escribe los ingresos y los gastos comunes.";
+if (G > A + B) return "Los gastos comunes superan los ingresos de los dos.";
+var pa = G * A / (A + B), pb = G - pa;
+var la = Math.min(G, Math.max(0, (G + A - B) / 2)), lb = G - la;
+return [
+  ["Proporcional: aporta la persona 1", pa, "eur"],
+  ["Proporcional: aporta la persona 2", pb, "eur"],
+  ["Porcentaje de los ingresos que aporta cada uno", G / (A + B) * 100, "pct"],
+  ["A partes iguales: cada uno aporta", G / 2, "eur"],
+  ["A partes iguales: % del sueldo de la persona 1", A > 0 ? G / 2 / A * 100 : 0, "pct"],
+  ["A partes iguales: % del sueldo de la persona 2", B > 0 ? G / 2 / B * 100 : 0, "pct"],
+  ["Mismo dinero libre: aporta la persona 1", la, "eur"],
+  ["Mismo dinero libre: aporta la persona 2", lb, "eur"],
+  ["Mismo dinero libre: a cada uno le queda", Math.min(A - la, B - lb), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Tres formas de repartir</h2>
+<ul>
+<li><strong>Proporcional a los ingresos:</strong> cada uno pone el mismo porcentaje de su sueldo. <code>Aporta 1 = gastos × ingresos 1 ÷ (ingresos 1 + ingresos 2)</code></li>
+<li><strong>A partes iguales:</strong> cada uno pone la mitad. Es sencillo, pero pesa más en quien gana menos.</li>
+<li><strong>Mismo dinero libre:</strong> después de pagar los gastos comunes, a los dos os queda lo mismo. <code>Aporta 1 = (gastos + ingresos 1 − ingresos 2) ÷ 2</code></li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con 2.000 € y 1.500 € de ingresos y 1.800 € de gastos comunes: en el reparto proporcional, la persona 1 pone 1.028,57 € y la 2, 771,43 € (el 51,4 % de cada sueldo). A partes iguales, 900 € cada uno. Para que a los dos os quede lo mismo, la persona 1 pondría 1.150 € y la 2, 650 €, y a cada uno le quedarían 850 €.</p>
+<p>Ninguna fórmula es la correcta: lo importante es que los dos estéis de acuerdo. El reparto proporcional es el más habitual cuando los sueldos son distintos.</p>
+""",
+        "faq": [
+            ("¿Qué gastos son comunes?", "Normalmente la vivienda, los suministros, la compra, el seguro del hogar, los gastos de los hijos y el ahorro común. Los gastos personales los paga cada uno."),
+            ("¿Conviene tener una cuenta común?", "Es práctico: cada uno transfiere su parte cada mes y desde esa cuenta se pagan los recibos. Así es más fácil controlar los gastos compartidos."),
+            ("¿Y si uno no tiene ingresos?", "Con el reparto proporcional, quien no tiene ingresos no aporta dinero. Muchas parejas compensan con el trabajo de casa o el cuidado de los hijos."),
+        ],
+        "relacionadas": ["dividir-cuenta", "regla-50-30-20", "gastos-piso-compartido", "tasa-de-ahorro"],
+    },
+{
+        "slug": "ahorro-por-redondeo",
+        "titulo": "Cuánto ahorro redondeando mis compras",
+        "titulo_seo": "Ahorro por redondeo: cuánto ahorras redondeando cada compra",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ahorras al mes y al año redondeando cada compra al euro (o a 2, 5 o 10 €), como hacen las apps de ahorro, y cuánto sería invertido.",
+        "palabras": ["ahorro por redondeo", "redondeo de compras", "ahorrar redondeando", "redondeo al euro", "app redondeo ahorro", "cuanto ahorro con el redondeo"],
+        "intro": "Escribe cuántas compras haces al mes con tarjeta y a cuánto redondeas. Si quieres un cálculo exacto, pega los importes de algunas compras tuyas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Compras con tarjeta al mes", "valor": 40, "min": 0, "paso": 1},
+            {"id": "u", "etiqueta": "Redondear a", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "1 € más cercano por arriba"), ("2", "2 €"), ("5", "5 €"), ("10", "10 €")]},
+            {"id": "mult", "etiqueta": "Multiplicador del redondeo", "valor": 1, "min": 1, "max": 10, "paso": 1, "unidad": "×"},
+            {"id": "imp", "etiqueta": "Importes de algunas compras tuyas (opcional)", "tipo": "texto", "valor": "", "ejemplo": "Por ejemplo: 3,45; 12,80; 27,10; 1,99"},
+            {"id": "r", "etiqueta": "Rentabilidad anual si lo inviertes", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Durante", "valor": 5, "min": 1, "max": 50, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var n = Number(v.n), u = Number(v.u), mu = Math.max(1, Number(v.mult) || 1), r = Number(v.r) / 100 || 0, y = Math.floor(Number(v.anios));
+if (!(n > 0)) return "Escribe cuántas compras haces al mes.";
+if (!(y >= 1)) return "Escribe durante cuántos años.";
+var medio = u / 2, txt = String(v.imp || "").trim(), cuenta = 0;
+if (txt) {
+  var lista = txt.replace(/,/g, ".").split(/[;\s]+/).filter(function (x) { return x !== ""; }).map(Number);
+  if (lista.some(function (x) { return !(x >= 0); })) return "Revisa los importes: sepáralos con punto y coma.";
+  var suma = 0;
+  lista.forEach(function (x) { var c = Math.round(x * 100), uc = Math.round(u * 100), resto = c % uc; suma += resto === 0 ? 0 : (uc - resto) / 100; });
+  medio = suma / lista.length; cuenta = lista.length;
+}
+var mes = n * medio * mu, rm = Math.pow(1 + r, 1 / 12) - 1, m = y * 12;
+var fv = rm === 0 ? mes * m : mes * (Math.pow(1 + rm, m) - 1) / rm;
+return [
+  ["Ahorro al mes", mes, "eur"],
+  ["Ahorro al año", mes * 12, "eur"],
+  ["Redondeo medio por compra" + (cuenta ? " (de tus " + cuenta + " compras)" : " (estimado)"), medio * mu, "eur"],
+  ["Ahorrado en " + y + " años sin invertir", mes * m, "eur0"],
+  ["Invertido al " + (r * 100).toLocaleString("es-ES") + " % durante " + y + " años", fv, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El redondeo consiste en apartar la diferencia entre lo que pagas y el siguiente múltiplo de 1, 2, 5 o 10 €. Si pagas 3,45 € y redondeas al euro, ahorras 0,55 €.</p>
+<code class="formula">Ahorro al mes = compras al mes × redondeo medio × multiplicador</code>
+<p>Si no pegas tus compras, estimamos que el redondeo medio es la mitad de la unidad (0,50 € redondeando al euro), porque los céntimos de las compras se reparten de forma bastante uniforme. Si pegas tus importes, calculamos el redondeo exacto de cada uno y usamos la media. Las compras justas (por ejemplo, 3,00 €) no se redondean.</p>
+<h2>Ejemplo</h2>
+<p>Con 40 compras al mes redondeadas al euro, ahorras unos 20 € al mes y 240 € al año. En 5 años son 1.200 €, y unos 1.290 € si los inviertes al 3 %.</p>
+<p>El multiplicador, que ofrecen algunas apps, multiplica cada redondeo: con un ×2, cada compra de 3,45 € aparta 1,10 €.</p>
+""",
+        "faq": [
+            ("¿De verdad se ahorra algo con el redondeo?", "Son cantidades pequeñas, pero se apartan sin esfuerzo. Lo más útil es que crea el hábito; para ahorrar de verdad, combínalo con una transferencia fija al mes."),
+            ("¿Qué bancos o apps lo ofrecen?", "Muchos bancos y apps de inversión permiten redondear las compras con tarjeta y mandar la diferencia a una hucha, una cuenta o un fondo. Mira si cobran comisiones, porque con importes tan pequeños se comen el ahorro."),
+            ("¿Cuenta el redondeo si pago 5,00 € justos?", "Normalmente no: si el importe ya es un múltiplo exacto, no se aparta nada. Algunas apps sí suman el euro entero; en ese caso el ahorro es algo mayor."),
+        ],
+        "relacionadas": ["gastos-hormiga", "reto-ahorro-52-semanas", "interes-compuesto", "tasa-de-ahorro"],
+    },
+{
+        "slug": "reto-ahorro-365-dias",
+        "titulo": "Reto de ahorro de 365 días",
+        "titulo_seo": "Reto de ahorro de 365 días: cuánto ahorras y cuánto toca hoy",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ahorras con el reto de 365 días, cuánto toca apartar hoy y cuánto llevas, en orden creciente o decreciente.",
+        "palabras": ["reto 365 dias ahorro", "reto de ahorro 365 dias", "reto ahorro diario", "ahorrar cada dia del año", "reto ahorro centimos", "cuanto se ahorra con el reto de 365 dias"],
+        "intro": "Elige cuánto apartas el primer día y cuánto sube cada día. Si pones la fecha en que empezaste, verás cuánto toca hoy y cuánto llevas ahorrado.",
+        "campos": [
+            {"id": "base", "etiqueta": "Cantidad del día 1", "valor": 0.1, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "inc", "etiqueta": "Lo que sube cada día", "valor": 0.1, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "orden", "etiqueta": "Orden", "tipo": "opciones", "valor": "cre",
+             "opciones": [("cre", "Creciente: de menos a más"), ("dec", "Decreciente: de más a menos")]},
+            {"id": "ini", "etiqueta": "Fecha en que empezaste el reto", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var a = Number(v.base) || 0, d = Number(v.inc) || 0, dec = String(v.orden) === "dec";
+if (!(a > 0 || d > 0)) return "Escribe la cantidad del día 1 o lo que sube cada día.";
+function dia(k) { return dec ? a + (365 - k) * d : a + (k - 1) * d; }
+function acum(k) { var s = 0; for (var j = 1; j <= k; j++) s += dia(j); return s; }
+var total = acum(365);
+var r = [
+  ["Total ahorrado en 365 días", total, "eur"],
+  ["Ahorro medio al día", total / 365, "eur"],
+  ["Cantidad del día 365", dia(365), "eur"],
+  ["Ahorro de los primeros 30 días", acum(30), "eur"],
+];
+if (v.ini) {
+  var p = String(v.ini).split("-"), ini = Date.UTC(+p[0], +p[1] - 1, +p[2]), h = new Date(), hoy = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
+  var k = Math.floor((hoy - ini) / 86400000) + 1;
+  if (k >= 1 && k <= 365) {
+    r.push(["Hoy es el día", k, "int"]);
+    r.push(["Hoy toca apartar", dia(k), "eur"]);
+    r.push(["Llevas ahorrado (contando hoy)", acum(k), "eur"]);
+    r.push(["Te falta por ahorrar", total - acum(k), "eur"]);
+  } else if (k > 365) r.push(["Estado del reto", "terminado", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona el reto</h2>
+<p>Cada día del año apartas un poco más que el día anterior. En la versión más conocida, el día 1 apartas 0,10 €, el día 2, 0,20 €, y así hasta 36,50 € el día 365.</p>
+<code class="formula">Cantidad del día n = cantidad del día 1 + (n − 1) × subida diaria</code>
+<code class="formula">Total = 365 × cantidad del día 1 + subida × 365 × 364 ÷ 2</code>
+<h2>Ejemplo</h2>
+<p>Empezando con 0,10 € y subiendo 0,10 € al día, ahorras 6.679,50 € en un año: una media de 18,30 € al día. Con céntimos (0,01 € y subiendo 0,01 €), serían 667,95 €.</p>
+<h2>¿Creciente o decreciente?</h2>
+<p>En orden decreciente empiezas por la cantidad más alta y acabas por la más baja. Mucha gente lo prefiere así para que diciembre, con los gastos de Navidad, sea el mes más ligero.</p>
+""",
+        "faq": [
+            ("¿Cuánto se ahorra con el reto de 365 días?", "Con 0,10 € el primer día y 0,10 € más cada día, 6.679,50 €. Con céntimos, 667,95 €. Con 1 € y 1 € más cada día, 66.795 €, una cantidad al alcance de pocos."),
+            ("¿Puedo hacerlo en otro orden?", "Sí: hay quien tacha cada día el importe que le viene bien de una tabla con las 365 cantidades. El total al final del año es el mismo."),
+            ("¿Dónde guardo el dinero?", "Para no tener monedas por casa, puedes hacer una transferencia semanal con la suma de los 7 días a una cuenta de ahorro o una cuenta remunerada."),
+        ],
+        "relacionadas": ["reto-ahorro-52-semanas", "reto-100-sobres", "ahorro-objetivo", "fondo-de-emergencia"],
+    },
+{
+        "slug": "reto-100-sobres",
+        "titulo": "Reto de los 100 sobres",
+        "titulo_seo": "Reto de los 100 sobres: cuánto ahorras y cuánto tardas",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ahorras con el reto de los 100 sobres, cuánto tardarás según los sobres que abras a la semana y cuánto te falta.",
+        "palabras": ["reto 100 sobres", "reto de los 100 sobres", "100 envelope challenge", "reto sobres ahorro", "cuanto se ahorra con el reto de los sobres", "reto ahorro sobres numerados"],
+        "intro": "Elige cuántos sobres usas, cuánto vale cada número (1 € por número en el reto clásico) y cuántos sobres abres a la semana.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de sobres", "valor": 100, "min": 1, "max": 1000, "paso": 1},
+            {"id": "u", "etiqueta": "Dinero por cada número del sobre", "valor": 1, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "sem", "etiqueta": "Sobres que completas a la semana", "valor": 7, "min": 0, "paso": "any"},
+            {"id": "hechos", "etiqueta": "Sobres que ya has completado", "valor": 0, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Math.floor(Number(v.n)), u = Number(v.u), s = Number(v.sem), h = Math.floor(Number(v.hechos)) || 0;
+if (!(n >= 1 && u > 0)) return "Escribe el número de sobres y el dinero por número.";
+if (h > n || h < 0) return "Los sobres completados no pueden ser más que los sobres.";
+var total = u * n * (n + 1) / 2, medio = total / n, quedan = n - h;
+var r = [
+  ["Total ahorrado al terminar", total, "eur"],
+  ["Sobre más caro", u * n, "eur"],
+  ["Media por sobre", medio, "eur"],
+];
+if (s > 0) {
+  r.push(["Semanas para terminar", n / s, "num"]);
+  r.push(["Ahorro medio a la semana", medio * s, "eur"]);
+  r.push(["Ahorro medio al mes", medio * s * 52 / 12, "eur"]);
+}
+if (h > 0) {
+  r.push(["Llevas ahorrado (estimado, si los sacas al azar)", medio * h, "eur"]);
+  r.push(["Te falta (estimado)", medio * quedan, "eur"]);
+  if (s > 0) r.push(["Semanas que te quedan", quedan / s, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona el reto</h2>
+<p>Numeras 100 sobres del 1 al 100 y los mezclas. Cada día (o cuando te toque) sacas uno al azar y metes dentro tantos euros como su número. Al terminar has metido 1 + 2 + 3 + … + 100 euros.</p>
+<code class="formula">Total = dinero por número × n × (n + 1) ÷ 2</code>
+<code class="formula">Media por sobre = total ÷ n</code>
+<h2>Ejemplo</h2>
+<p>Con los 100 sobres clásicos a 1 € por número ahorras 5.050 €, una media de 50,50 € por sobre. Abriendo uno al día (7 a la semana) terminas en unas 14 semanas y apartas de media 353,50 € a la semana. Abriendo dos a la semana, tardas 50 semanas y apartas unos 101 € a la semana.</p>
+<p>Si el reto es demasiado exigente, prueba con 0,50 € por número (2.525 €) o con 50 sobres.</p>
+""",
+        "faq": [
+            ("¿Cuánto se ahorra con el reto de los 100 sobres?", "5.050 € si cada sobre lleva tantos euros como su número. Con 0,50 € por número, 2.525 €."),
+            ("¿Cuánto se tarda?", "Abriendo un sobre al día, 100 días. Mucha gente abre dos o tres a la semana para repartir el esfuerzo a lo largo del año."),
+            ("¿Por qué lo que llevo es una estimación?", "Porque los sobres salen al azar: puede que te hayan tocado números altos o bajos. Si sumas los números de los sobres que has completado, tendrás la cifra exacta."),
+        ],
+        "relacionadas": ["reto-ahorro-52-semanas", "reto-ahorro-365-dias", "ahorro-objetivo", "fondo-de-emergencia"],
+    },
 ]

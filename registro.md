@@ -71,3 +71,4 @@
 | 2026-12-22 | 5 (publicadas directamente: duración de un bono, valoración por descuento de flujos, ratio de Sharpe, riesgo de una cartera de dos activos y rentabilidad esperada con escenarios) | 380 |
 | 2026-12-22 | 5 (publicadas directamente: comparar depósitos, escalera de depósitos, rentabilidad de un piso turístico, de una plaza de garaje y de comprar para alquilar con hipoteca) | 385 |
 | 2026-12-22 | 5 (publicadas directamente: alquiler por habitaciones, revalorización de la vivienda, años de sueldo para un piso, amortizar hipoteca o invertir y coste de empezar a invertir tarde) | 390 |
+| 2026-12-22 | 5 (publicadas directamente: ahorro para los estudios de los hijos, gastos en pareja, ahorro por redondeo, reto de 365 días y reto de los 100 sobres) | 395 |
