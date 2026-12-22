@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentabilidad esperada de una inversión con escenarios optimista, base y pesimista | TodoCalcula</title>
+<meta name="description" content="Calcula la rentabilidad esperada de una inversión a partir de varios escenarios con su probabilidad, la ganancia esperada en euros y el riesgo.">
+<link rel="canonical" href="https://todocalcula.es/valor-esperado-escenarios/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rentabilidad esperada de una inversión con escenarios optimista, base y pesimista | TodoCalcula">
+<meta property="og:description" content="Calcula la rentabilidad esperada de una inversión a partir de varios escenarios con su probabilidad, la ganancia esperada en euros y el riesgo.">
+<meta property="og:url" content="https://todocalcula.es/valor-esperado-escenarios/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rentabilidad esperada con escenarios", "url": "https://todocalcula.es/valor-esperado-escenarios/", "description": "Calcula la rentabilidad esperada de una inversión a partir de varios escenarios con su probabilidad, la ganancia esperada en euros y el riesgo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo estimo las probabilidades?", "acceptedAnswer": {"@type": "Answer", "text": "Con datos históricos, informes de analistas o tu propio criterio. Lo importante es ser honesto y no ponerle poca probabilidad al escenario malo."}}, {"@type": "Question", "name": "¿Puedo usar solo dos escenarios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: pon 0 % de probabilidad en el que no uses."}}, {"@type": "Question", "name": "¿Para qué sirve el riesgo?", "acceptedAnswer": {"@type": "Answer", "text": "Para comparar inversiones con rentabilidades esperadas parecidas: entre dos con el mismo valor esperado, suele preferirse la de menor riesgo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Rentabilidad esperada con escenarios", "item": "https://todocalcula.es/valor-esperado-escenarios/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Rentabilidad esperada con escenarios</span></nav>
+  <h1>Rentabilidad esperada con escenarios</h1>
+  <p class="intro">Escribe la probabilidad y la rentabilidad de cada escenario. Las probabilidades tienen que sumar 100 %.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Dinero invertido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="10000"><span>€</span></div></label><label class="campo" for="p1"><span class="et">Probabilidad del escenario optimista</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="p1" name="p1" value="25"><span>%</span></div></label><label class="campo" for="r1"><span class="et">Rentabilidad en el escenario optimista</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="r1" name="r1" value="30"><span>%</span></div></label><label class="campo" for="p2"><span class="et">Probabilidad del escenario base</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="p2" name="p2" value="50"><span>%</span></div></label><label class="campo" for="r2"><span class="et">Rentabilidad en el escenario base</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="r2" name="r2" value="8"><span>%</span></div></label><label class="campo" for="p3"><span class="et">Probabilidad del escenario pesimista</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="p3" name="p3" value="25"><span>%</span></div></label><label class="campo" for="r3"><span class="et">Rentabilidad en el escenario pesimista</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="r3" name="r3" value="-20"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad esperada es la media de las rentabilidades de cada escenario, ponderada por su probabilidad:</p>
+<code class="formula">Rentabilidad esperada = Σ probabilidad × rentabilidad</code>
+<code class="formula">Riesgo = √(Σ probabilidad × (rentabilidad − esperada)²)</code>
+<h2>Ejemplo</h2>
+<p>Un 25 % de probabilidad de ganar un 30 %, un 50 % de ganar un 8 % y un 25 % de perder un 20 %: la rentabilidad esperada es 0,25 × 30 + 0,5 × 8 + 0,25 × (−20) = <strong>6,5 %</strong>, con un riesgo (desviación típica) del 17,7 % y una probabilidad del 25 % de perder dinero.</p>
+<p>La rentabilidad esperada no es lo que vas a ganar: es la media si pudieras repetir la inversión muchas veces. Mira también el peor escenario y pregúntate si podrías soportarlo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo estimo las probabilidades?</summary><p>Con datos históricos, informes de analistas o tu propio criterio. Lo importante es ser honesto y no ponerle poca probabilidad al escenario malo.</p></details><details><summary>¿Puedo usar solo dos escenarios?</summary><p>Sí: pon 0 % de probabilidad en el que no uses.</p></details><details><summary>¿Para qué sirve el riesgo?</summary><p>Para comparar inversiones con rentabilidades esperadas parecidas: entre dos con el mismo valor esperado, suele preferirse la de menor riesgo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../ratio-riesgo-beneficio/"><strong>Ratio riesgo/beneficio de una operación</strong><span>Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.</span></a><a class="tarjeta" href="../riesgo-cartera-dos-activos/"><strong>Rentabilidad y riesgo de una cartera de dos activos</strong><span>Calcula la rentabilidad esperada y la volatilidad de una cartera con dos activos según sus pesos y su correlación, y el reparto de mínimo riesgo.</span></a><a class="tarjeta" href="../media-ponderada/"><strong>Calculadora de media ponderada</strong><span>Calcula la media ponderada de notas, precios o cualquier valor con sus pesos en porcentaje, créditos o unidades, paso a paso.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "p1", "tipo": "numero"}, {"id": "r1", "tipo": "numero"}, {"id": "p2", "tipo": "numero"}, {"id": "r2", "tipo": "numero"}, {"id": "p3", "tipo": "numero"}, {"id": "r3", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var c = Number(v.cap) || 0;
+var p = [Number(v.p1) || 0, Number(v.p2) || 0, Number(v.p3) || 0].map(function (x) { return x / 100; });
+var r = [Number(v.r1) || 0, Number(v.r2) || 0, Number(v.r3) || 0];
+var sp = p[0] + p[1] + p[2];
+if (Math.abs(sp - 1) > 0.0001) return "Las probabilidades tienen que sumar 100 % (ahora suman " + Math.round(sp * 1000) / 10 + " %).";
+var e = p[0] * r[0] + p[1] * r[1] + p[2] * r[2];
+var varz = p[0] * Math.pow(r[0] - e, 2) + p[1] * Math.pow(r[1] - e, 2) + p[2] * Math.pow(r[2] - e, 2);
+var perd = 0; for (var i = 0; i < 3; i++) if (r[i] < 0) perd += p[i];
+var res = [
+  ["Rentabilidad esperada", e, "pct"],
+  ["Desviación típica (riesgo)", Math.sqrt(varz), "pct"],
+  ["Probabilidad de perder dinero", perd * 100, "pct"],
+];
+if (c > 0) {
+  res.push(["Ganancia esperada", c * e / 100, "eur"]);
+  res.push(["En el mejor escenario", c * (1 + Math.max.apply(null, r) / 100), "eur0"]);
+  res.push(["En el peor escenario", c * (1 + Math.min.apply(null, r) / 100), "eur0"]);
+}
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

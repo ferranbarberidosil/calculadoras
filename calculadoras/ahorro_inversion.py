@@ -2563,4 +2563,260 @@ return [
         ],
         "relacionadas": ["rentabilidad-letras-del-tesoro", "valor-presente", "valor-actual-neto-van", "interes-compuesto"],
     },
+{
+        "slug": "duracion-bono",
+        "titulo": "Duración de un bono (Macaulay y modificada)",
+        "titulo_seo": "Duración de Macaulay y duración modificada de un bono: sensibilidad a los tipos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la duración de Macaulay y la duración modificada de un bono, y cuánto cambiaría su precio si los tipos de interés suben o bajan.",
+        "palabras": ["duracion bono", "duracion de macaulay", "duracion modificada", "sensibilidad bono tipos de interes", "riesgo de tipo de interes bono", "cuanto baja un bono si suben los tipos", "duration bono"],
+        "intro": "Escribe el cupón, los años hasta el vencimiento, la rentabilidad de mercado y cuánto crees que pueden moverse los tipos.",
+        "campos": [
+            {"id": "cup", "etiqueta": "Cupón anual", "valor": 3, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años hasta el vencimiento", "valor": 10, "min": 1, "max": 100, "paso": 1, "unidad": "años"},
+            {"id": "tir", "etiqueta": "Rentabilidad de mercado (TIR)", "valor": 3.5, "min": -5, "paso": "any", "unidad": "%"},
+            {"id": "mov", "etiqueta": "Subida de tipos que quieres simular", "valor": 1, "paso": "any", "unidad": "puntos"},
+        ],
+        "calculo": r"""
+var c = Number(v.cup) / 100, n = Math.floor(Number(v.anios)), y = Number(v.tir) / 100, d = Number(v.mov) / 100;
+if (!(c >= 0 && n >= 1)) return "Revisa el cupón y los años.";
+if (!(y > -0.5)) return "Escribe una rentabilidad válida.";
+var precio = function (yy) { var p = 0; for (var t = 1; t <= n; t++) p += (t === n ? 100 + c * 100 : c * 100) / Math.pow(1 + yy, t); return p; };
+var P = precio(y), mac = 0;
+for (var t = 1; t <= n; t++) mac += t * (t === n ? 100 + c * 100 : c * 100) / Math.pow(1 + y, t);
+mac /= P;
+var mod = mac / (1 + y);
+var r = [
+  ["Duración de Macaulay", mac, "anios"],
+  ["Duración modificada", mod, "num"],
+  ["Precio actual (por cada 100)", P, "num"],
+];
+if (d) {
+  r.push(["Cambio de precio estimado con la duración", -mod * d * 100, "pct"]);
+  r.push(["Cambio de precio exacto", (precio(y + d) / P - 1) * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Qué es la duración</h2>
+<p>La <strong>duración de Macaulay</strong> es el plazo medio, en años, en que recibes el dinero de un bono, ponderando cada pago por su valor presente. La <strong>duración modificada</strong> indica cuánto cambia el precio del bono, en %, por cada punto que se muevan los tipos.</p>
+<code class="formula">Macaulay = Σ (t × flujo descontado) ÷ precio</code>
+<code class="formula">Duración modificada = Macaulay ÷ (1 + TIR)</code>
+<code class="formula">Cambio de precio ≈ −duración modificada × cambio de tipos</code>
+<h2>Ejemplo</h2>
+<p>Un bono a 10 años con cupón del 3 % y una TIR del 3,5 % tiene una duración de Macaulay de unos 8,8 años y una modificada de 8,5. Si los tipos suben 1 punto, su precio bajaría alrededor de un 8,5 % (el cálculo exacto da un 8 %, algo menos, por la convexidad).</p>
+<p>Es la medida clave para saber cuánto riesgo de tipos tiene un fondo de renta fija: su ficha suele indicar la duración media de la cartera.</p>
+""",
+        "faq": [
+            ("¿Por qué la estimación no coincide con el cálculo exacto?", "Porque la relación entre precio y tipos no es una línea recta (se llama convexidad). Para movimientos pequeños la estimación es muy buena; para grandes, menos."),
+            ("¿Un bono sin cupón qué duración tiene?", "Su duración de Macaulay es igual a su plazo, porque solo cobras al final."),
+            ("¿Qué duración es poco arriesgada?", "Por debajo de 2 o 3 años el precio se mueve poco con los tipos. Los fondos de renta fija a largo plazo pueden tener duraciones de 7 a 15 años."),
+        ],
+        "relacionadas": ["precio-bono-tir", "rentabilidad-letras-del-tesoro", "valor-presente", "cartera-por-edad"],
+    },
+{
+        "slug": "valoracion-dcf",
+        "titulo": "Valoración de una empresa por descuento de flujos (DCF)",
+        "titulo_seo": "Valorar una empresa por descuento de flujos de caja (DCF) paso a paso",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor de una empresa o de una acción descontando sus flujos de caja libres futuros y un valor terminal con crecimiento perpetuo.",
+        "palabras": ["dcf", "descuento de flujos de caja", "valorar empresa", "valor terminal", "wacc valoracion", "flujo de caja libre", "valor de una accion dcf"],
+        "intro": "Escribe el flujo de caja libre actual, cuánto crecerá los próximos años, el crecimiento a perpetuidad, la tasa de descuento y, para sacar el valor por acción, la deuda neta y el número de acciones.",
+        "campos": [
+            {"id": "fcf", "etiqueta": "Flujo de caja libre del último año", "valor": 100, "paso": "any", "unidad": "millones €"},
+            {"id": "g1", "etiqueta": "Crecimiento anual los próximos años", "valor": 8, "paso": "any", "unidad": "%"},
+            {"id": "n", "etiqueta": "Años de crecimiento", "valor": 5, "min": 1, "max": 30, "paso": 1, "unidad": "años"},
+            {"id": "g2", "etiqueta": "Crecimiento a perpetuidad después", "valor": 2, "paso": "any", "unidad": "%"},
+            {"id": "wacc", "etiqueta": "Tasa de descuento (WACC)", "valor": 9, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "deuda", "etiqueta": "Deuda neta (negativa si tiene más caja que deuda)", "valor": 300, "paso": "any", "unidad": "millones €"},
+            {"id": "acc", "etiqueta": "Número de acciones", "valor": 100, "min": 0, "paso": "any", "unidad": "millones"},
+        ],
+        "calculo": r"""
+var f = Number(v.fcf), g1 = Number(v.g1) / 100, n = Math.floor(Number(v.n)), g2 = Number(v.g2) / 100, w = Number(v.wacc) / 100, d = Number(v.deuda) || 0, a = Number(v.acc) || 0;
+if (!(f > 0)) return "El flujo de caja libre tiene que ser positivo para usar este método.";
+if (!(w > g2)) return "La tasa de descuento tiene que ser mayor que el crecimiento a perpetuidad.";
+if (!(n >= 1)) return "Pon al menos 1 año de crecimiento.";
+var vp = 0, ff = f;
+for (var t = 1; t <= n; t++) { ff *= 1 + g1; vp += ff / Math.pow(1 + w, t); }
+var vt = ff * (1 + g2) / (w - g2), vpt = vt / Math.pow(1 + w, n);
+var ev = vp + vpt, eq = ev - d;
+var r = [
+  ["Valor de la empresa (enterprise value)", ev, "num"],
+  ["Valor para los accionistas", eq, "num"],
+  ["Valor presente de los flujos de los próximos años", vp, "num"],
+  ["Valor presente del valor terminal", vpt, "num"],
+  ["Peso del valor terminal", vpt / ev * 100, "pct"],
+];
+if (a > 0) r.push(["Valor por acción (€)", eq / a, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>Una empresa vale el dinero que generará en el futuro, traído a hoy. El método de descuento de flujos (DCF) estima los <strong>flujos de caja libres</strong> de los próximos años y un <strong>valor terminal</strong> para todo lo que viene después:</p>
+<code class="formula">Valor = Σ flujo<sub>t</sub> ÷ (1 + WACC)<sup>t</sup> + valor terminal ÷ (1 + WACC)<sup>n</sup></code>
+<code class="formula">Valor terminal = flujo del último año × (1 + g) ÷ (WACC − g)</code>
+<p>Al valor de la empresa se le resta la deuda neta para obtener el valor de las acciones. Las cifras en millones se mantienen en millones; el valor por acción sale en euros.</p>
+<h2>Ejemplo</h2>
+<p>Con un flujo de 100 millones que crece un 8 % durante 5 años y luego un 2 %, y un WACC del 9 %, la empresa vale unos 1.880 millones. Restando 300 millones de deuda y con 100 millones de acciones, cada acción valdría unos 15,80 €.</p>
+<p>El resultado depende muchísimo de las hipótesis: cambiar un punto la tasa de descuento o el crecimiento puede mover el valor un 20 % o más. Prueba varios escenarios.</p>
+""",
+        "faq": [
+            ("¿Qué es el WACC?", "El coste medio ponderado del capital: la rentabilidad que exigen accionistas y acreedores. Para empresas grandes y estables se suele usar entre un 7 y un 10 %."),
+            ("¿Qué crecimiento a perpetuidad pongo?", "Algo cercano a la inflación o al crecimiento de la economía a largo plazo: entre un 1,5 y un 3 %. Nunca más que el WACC."),
+            ("¿Por qué el valor terminal pesa tanto?", "Porque recoge todos los años a partir del último que estimas. Es normal que sea el 60 a 80 % del valor, por eso conviene ser prudente con él."),
+        ],
+        "relacionadas": ["valor-actual-neto-van", "valor-intrinseco-graham", "per-acciones", "valor-presente"],
+    },
+{
+        "slug": "ratio-sharpe",
+        "titulo": "Ratio de Sharpe de una inversión",
+        "titulo_seo": "Calcular el ratio de Sharpe: rentabilidad ajustada al riesgo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.",
+        "palabras": ["ratio de sharpe", "calcular ratio sharpe", "rentabilidad ajustada al riesgo", "sharpe fondo", "volatilidad y rentabilidad", "comparar fondos riesgo", "sharpe ratio"],
+        "intro": "Escribe la rentabilidad anual y la volatilidad (desviación típica anual) de dos fondos y la rentabilidad sin riesgo (por ejemplo, la de las Letras del Tesoro).",
+        "campos": [
+            {"id": "r1", "etiqueta": "Rentabilidad anual del fondo A", "valor": 9, "paso": "any", "unidad": "%"},
+            {"id": "s1", "etiqueta": "Volatilidad anual del fondo A", "valor": 16, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "r2", "etiqueta": "Rentabilidad anual del fondo B", "valor": 6, "paso": "any", "unidad": "%"},
+            {"id": "s2", "etiqueta": "Volatilidad anual del fondo B", "valor": 8, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "rf", "etiqueta": "Rentabilidad sin riesgo", "valor": 2, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var r1 = Number(v.r1), s1 = Number(v.s1), r2 = Number(v.r2), s2 = Number(v.s2), rf = Number(v.rf) || 0;
+if (!(s1 > 0)) return "Escribe la volatilidad del fondo A, mayor que 0.";
+var sh1 = (r1 - rf) / s1;
+var r = [["Ratio de Sharpe del fondo A", sh1, "num"]];
+var lect = function (s) { return s < 0 ? "negativo: rinde menos que el activo sin riesgo" : s < 0.5 ? "bajo" : s < 1 ? "aceptable" : s < 2 ? "bueno" : "muy bueno"; };
+r.push(["Lectura del fondo A", "Sharpe " + lect(sh1), "texto"]);
+if (s2 > 0) {
+  var sh2 = (r2 - rf) / s2;
+  r.push(["Ratio de Sharpe del fondo B", sh2, "num"]);
+  r.push(["Lectura del fondo B", "Sharpe " + lect(sh2), "texto"]);
+  r.push(["Mejor rentabilidad por unidad de riesgo", sh1 > sh2 ? "Fondo A" : sh2 > sh1 ? "Fondo B" : "Empate", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ratio de Sharpe mide cuánta rentabilidad extra da una inversión por cada unidad de riesgo que asumes:</p>
+<code class="formula">Sharpe = (rentabilidad − rentabilidad sin riesgo) ÷ volatilidad</code>
+<p>La <strong>volatilidad</strong> es la desviación típica anual de la rentabilidad; la encontrarás en la ficha del fondo (a veces como "riesgo" o "desviación estándar a 3 años"). Como rentabilidad sin riesgo se suele usar la de las Letras del Tesoro.</p>
+<h2>Ejemplo</h2>
+<p>El fondo A rinde un 9 % con una volatilidad del 16 %: Sharpe = (9 − 2) ÷ 16 = 0,44. El fondo B rinde un 6 % con un 8 % de volatilidad: (6 − 2) ÷ 8 = 0,50. El B gana menos, pero da más rentabilidad por cada unidad de riesgo.</p>
+<p>Compara siempre fondos con datos del mismo periodo. Un Sharpe alto en el pasado no garantiza que se repita.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ratio de Sharpe?", "Por encima de 1 se considera bueno y por encima de 2, muy bueno. Los índices de bolsa a largo plazo suelen estar entre 0,3 y 0,6."),
+            ("¿Dónde encuentro la volatilidad de un fondo?", "En su ficha o en webs de análisis de fondos, normalmente calculada a 1, 3 o 5 años."),
+            ("¿Qué limitaciones tiene?", "Trata igual las subidas y las bajadas, y supone que las rentabilidades siguen una distribución normal. Para estrategias con caídas bruscas puede ser engañoso."),
+        ],
+        "relacionadas": ["riesgo-cartera-dos-activos", "desviacion-tipica", "rentabilidad-cartera", "comisiones-fondos-inversion"],
+    },
+{
+        "slug": "riesgo-cartera-dos-activos",
+        "titulo": "Rentabilidad y riesgo de una cartera de dos activos",
+        "titulo_seo": "Rentabilidad y volatilidad de una cartera de dos activos con correlación",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad esperada y la volatilidad de una cartera con dos activos según sus pesos y su correlación, y el reparto de mínimo riesgo.",
+        "palabras": ["riesgo cartera dos activos", "volatilidad cartera", "correlacion cartera", "diversificacion riesgo", "cartera minima varianza", "markowitz calculadora", "acciones y bonos riesgo"],
+        "intro": "Escribe la rentabilidad esperada y la volatilidad de cada activo, el porcentaje que pones en el primero y la correlación entre ellos (de −1 a 1).",
+        "campos": [
+            {"id": "r1", "etiqueta": "Rentabilidad esperada del activo 1 (por ejemplo, acciones)", "valor": 8, "paso": "any", "unidad": "%"},
+            {"id": "s1", "etiqueta": "Volatilidad del activo 1", "valor": 16, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "r2", "etiqueta": "Rentabilidad esperada del activo 2 (por ejemplo, bonos)", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "s2", "etiqueta": "Volatilidad del activo 2", "valor": 5, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "w", "etiqueta": "Porcentaje en el activo 1", "valor": 60, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "rho", "etiqueta": "Correlación entre los dos", "valor": 0.1, "min": -1, "max": 1, "paso": "any"},
+        ],
+        "calculo": r"""
+var r1 = Number(v.r1), s1 = Number(v.s1), r2 = Number(v.r2), s2 = Number(v.s2), w = Number(v.w) / 100, p = Number(v.rho);
+if (!(s1 >= 0 && s2 >= 0)) return "Las volatilidades no pueden ser negativas.";
+if (!(w >= 0 && w <= 1)) return "El porcentaje tiene que estar entre 0 y 100.";
+if (!(p >= -1 && p <= 1)) return "La correlación tiene que estar entre −1 y 1.";
+var rp = w * r1 + (1 - w) * r2;
+var sp = Math.sqrt(w * w * s1 * s1 + (1 - w) * (1 - w) * s2 * s2 + 2 * w * (1 - w) * p * s1 * s2);
+var den = s1 * s1 + s2 * s2 - 2 * p * s1 * s2;
+var wmin = den > 0 ? Math.max(0, Math.min(1, (s2 * s2 - p * s1 * s2) / den)) : 0.5;
+var smin = Math.sqrt(wmin * wmin * s1 * s1 + (1 - wmin) * (1 - wmin) * s2 * s2 + 2 * wmin * (1 - wmin) * p * s1 * s2);
+return [
+  ["Rentabilidad esperada de la cartera", rp, "pct"],
+  ["Volatilidad de la cartera", sp, "pct"],
+  ["Volatilidad si no diversificara (media ponderada)", w * s1 + (1 - w) * s2, "pct"],
+  ["Riesgo que te ahorras por diversificar", w * s1 + (1 - w) * s2 - sp, "pct"],
+  ["Reparto de mínimo riesgo: % en el activo 1", wmin * 100, "pct"],
+  ["Volatilidad mínima posible", smin, "pct"],
+  ["Rango probable en un año (±2 volatilidades)", (rp - 2 * sp).toFixed(1).replace(".", ",") + " % a " + (rp + 2 * sp).toFixed(1).replace(".", ",") + " %", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad de la cartera es la media ponderada de las dos, pero el riesgo no: depende de cómo se muevan juntas (la <strong>correlación</strong>).</p>
+<code class="formula">Rentabilidad = w × r₁ + (1 − w) × r₂</code>
+<code class="formula">Volatilidad = √(w²σ₁² + (1 − w)²σ₂² + 2w(1 − w)ρσ₁σ₂)</code>
+<p>Si la correlación es menor que 1, la volatilidad de la cartera es menor que la media de las volatilidades: es el efecto de la diversificación, la base de la teoría de carteras de Markowitz.</p>
+<h2>Ejemplo</h2>
+<p>60 % en acciones (8 %, volatilidad 16 %) y 40 % en bonos (3 %, volatilidad 5 %) con correlación 0,1: rentabilidad esperada del 6 % y volatilidad del 10 %, frente al 11,6 % que darían sin diversificar.</p>
+""",
+        "faq": [
+            ("¿Qué correlación tienen las acciones y los bonos?", "Ha cambiado con el tiempo: durante muchos años fue cercana a 0 o negativa, pero en épocas de inflación alta ha sido positiva. Un valor entre 0 y 0,3 es una hipótesis razonable."),
+            ("¿Qué significa el rango probable?", "Si las rentabilidades fueran normales, en unos 19 de cada 20 años la rentabilidad estaría dentro de ese rango. En la realidad, los años muy malos son algo más frecuentes."),
+            ("¿Por qué el mínimo riesgo no es todo en bonos?", "Porque añadir un poco de un activo poco correlacionado reduce el riesgo total, aunque ese activo sea más volátil."),
+        ],
+        "relacionadas": ["ratio-sharpe", "cartera-por-edad", "rebalanceo-cartera", "desviacion-tipica"],
+    },
+{
+        "slug": "valor-esperado-escenarios",
+        "titulo": "Rentabilidad esperada con escenarios",
+        "titulo_seo": "Rentabilidad esperada de una inversión con escenarios optimista, base y pesimista",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad esperada de una inversión a partir de varios escenarios con su probabilidad, la ganancia esperada en euros y el riesgo.",
+        "palabras": ["valor esperado inversion", "rentabilidad esperada", "escenarios inversion", "optimista pesimista inversion", "esperanza matematica inversion", "probabilidad escenarios", "analisis de escenarios"],
+        "intro": "Escribe la probabilidad y la rentabilidad de cada escenario. Las probabilidades tienen que sumar 100 %.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Dinero invertido", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "p1", "etiqueta": "Probabilidad del escenario optimista", "valor": 25, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "r1", "etiqueta": "Rentabilidad en el escenario optimista", "valor": 30, "paso": "any", "unidad": "%"},
+            {"id": "p2", "etiqueta": "Probabilidad del escenario base", "valor": 50, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "r2", "etiqueta": "Rentabilidad en el escenario base", "valor": 8, "paso": "any", "unidad": "%"},
+            {"id": "p3", "etiqueta": "Probabilidad del escenario pesimista", "valor": 25, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "r3", "etiqueta": "Rentabilidad en el escenario pesimista", "valor": -20, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var c = Number(v.cap) || 0;
+var p = [Number(v.p1) || 0, Number(v.p2) || 0, Number(v.p3) || 0].map(function (x) { return x / 100; });
+var r = [Number(v.r1) || 0, Number(v.r2) || 0, Number(v.r3) || 0];
+var sp = p[0] + p[1] + p[2];
+if (Math.abs(sp - 1) > 0.0001) return "Las probabilidades tienen que sumar 100 % (ahora suman " + Math.round(sp * 1000) / 10 + " %).";
+var e = p[0] * r[0] + p[1] * r[1] + p[2] * r[2];
+var varz = p[0] * Math.pow(r[0] - e, 2) + p[1] * Math.pow(r[1] - e, 2) + p[2] * Math.pow(r[2] - e, 2);
+var perd = 0; for (var i = 0; i < 3; i++) if (r[i] < 0) perd += p[i];
+var res = [
+  ["Rentabilidad esperada", e, "pct"],
+  ["Desviación típica (riesgo)", Math.sqrt(varz), "pct"],
+  ["Probabilidad de perder dinero", perd * 100, "pct"],
+];
+if (c > 0) {
+  res.push(["Ganancia esperada", c * e / 100, "eur"]);
+  res.push(["En el mejor escenario", c * (1 + Math.max.apply(null, r) / 100), "eur0"]);
+  res.push(["En el peor escenario", c * (1 + Math.min.apply(null, r) / 100), "eur0"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad esperada es la media de las rentabilidades de cada escenario, ponderada por su probabilidad:</p>
+<code class="formula">Rentabilidad esperada = Σ probabilidad × rentabilidad</code>
+<code class="formula">Riesgo = √(Σ probabilidad × (rentabilidad − esperada)²)</code>
+<h2>Ejemplo</h2>
+<p>Un 25 % de probabilidad de ganar un 30 %, un 50 % de ganar un 8 % y un 25 % de perder un 20 %: la rentabilidad esperada es 0,25 × 30 + 0,5 × 8 + 0,25 × (−20) = <strong>6,5 %</strong>, con un riesgo (desviación típica) del 17,7 % y una probabilidad del 25 % de perder dinero.</p>
+<p>La rentabilidad esperada no es lo que vas a ganar: es la media si pudieras repetir la inversión muchas veces. Mira también el peor escenario y pregúntate si podrías soportarlo.</p>
+""",
+        "faq": [
+            ("¿Cómo estimo las probabilidades?", "Con datos históricos, informes de analistas o tu propio criterio. Lo importante es ser honesto y no ponerle poca probabilidad al escenario malo."),
+            ("¿Puedo usar solo dos escenarios?", "Sí: pon 0 % de probabilidad en el que no uses."),
+            ("¿Para qué sirve el riesgo?", "Para comparar inversiones con rentabilidades esperadas parecidas: entre dos con el mismo valor esperado, suele preferirse la de menor riesgo."),
+        ],
+        "relacionadas": ["probabilidad", "ratio-riesgo-beneficio", "riesgo-cartera-dos-activos", "media-ponderada"],
+    },
 ]

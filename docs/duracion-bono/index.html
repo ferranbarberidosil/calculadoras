@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duración de Macaulay y duración modificada de un bono: sensibilidad a los tipos | TodoCalcula</title>
+<meta name="description" content="Calcula la duración de Macaulay y la duración modificada de un bono, y cuánto cambiaría su precio si los tipos de interés suben o bajan.">
+<link rel="canonical" href="https://todocalcula.es/duracion-bono/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Duración de Macaulay y duración modificada de un bono: sensibilidad a los tipos | TodoCalcula">
+<meta property="og:description" content="Calcula la duración de Macaulay y la duración modificada de un bono, y cuánto cambiaría su precio si los tipos de interés suben o bajan.">
+<meta property="og:url" content="https://todocalcula.es/duracion-bono/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Duración de un bono (Macaulay y modificada)", "url": "https://todocalcula.es/duracion-bono/", "description": "Calcula la duración de Macaulay y la duración modificada de un bono, y cuánto cambiaría su precio si los tipos de interés suben o bajan.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué la estimación no coincide con el cálculo exacto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la relación entre precio y tipos no es una línea recta (se llama convexidad). Para movimientos pequeños la estimación es muy buena; para grandes, menos."}}, {"@type": "Question", "name": "¿Un bono sin cupón qué duración tiene?", "acceptedAnswer": {"@type": "Answer", "text": "Su duración de Macaulay es igual a su plazo, porque solo cobras al final."}}, {"@type": "Question", "name": "¿Qué duración es poco arriesgada?", "acceptedAnswer": {"@type": "Answer", "text": "Por debajo de 2 o 3 años el precio se mueve poco con los tipos. Los fondos de renta fija a largo plazo pueden tener duraciones de 7 a 15 años."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Duración de un bono (Macaulay y modificada)", "item": "https://todocalcula.es/duracion-bono/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Duración de un bono (Macaulay y modificada)</span></nav>
+  <h1>Duración de un bono (Macaulay y modificada)</h1>
+  <p class="intro">Escribe el cupón, los años hasta el vencimiento, la rentabilidad de mercado y cuánto crees que pueden moverse los tipos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cup"><span class="et">Cupón anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="cup" name="cup" value="3"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Años hasta el vencimiento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="100" id="anios" name="anios" value="10"><span>años</span></div></label><label class="campo" for="tir"><span class="et">Rentabilidad de mercado (TIR)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-5" id="tir" name="tir" value="3.5"><span>%</span></div></label><label class="campo" for="mov"><span class="et">Subida de tipos que quieres simular</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="mov" name="mov" value="1"><span>puntos</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la duración</h2>
+<p>La <strong>duración de Macaulay</strong> es el plazo medio, en años, en que recibes el dinero de un bono, ponderando cada pago por su valor presente. La <strong>duración modificada</strong> indica cuánto cambia el precio del bono, en %, por cada punto que se muevan los tipos.</p>
+<code class="formula">Macaulay = Σ (t × flujo descontado) ÷ precio</code>
+<code class="formula">Duración modificada = Macaulay ÷ (1 + TIR)</code>
+<code class="formula">Cambio de precio ≈ −duración modificada × cambio de tipos</code>
+<h2>Ejemplo</h2>
+<p>Un bono a 10 años con cupón del 3 % y una TIR del 3,5 % tiene una duración de Macaulay de unos 8,8 años y una modificada de 8,5. Si los tipos suben 1 punto, su precio bajaría alrededor de un 8,5 % (el cálculo exacto da un 8 %, algo menos, por la convexidad).</p>
+<p>Es la medida clave para saber cuánto riesgo de tipos tiene un fondo de renta fija: su ficha suele indicar la duración media de la cartera.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué la estimación no coincide con el cálculo exacto?</summary><p>Porque la relación entre precio y tipos no es una línea recta (se llama convexidad). Para movimientos pequeños la estimación es muy buena; para grandes, menos.</p></details><details><summary>¿Un bono sin cupón qué duración tiene?</summary><p>Su duración de Macaulay es igual a su plazo, porque solo cobras al final.</p></details><details><summary>¿Qué duración es poco arriesgada?</summary><p>Por debajo de 2 o 3 años el precio se mueve poco con los tipos. Los fondos de renta fija a largo plazo pueden tener duraciones de 7 a 15 años.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../precio-bono-tir/"><strong>Precio de un bono y rentabilidad hasta el vencimiento (TIR)</strong><span>Calcula el precio de un bono a partir de su cupón, plazo y rentabilidad de mercado, o su TIR a partir del precio, y la rentabilidad por cupón.</span></a><a class="tarjeta" href="../rentabilidad-letras-del-tesoro/"><strong>Rentabilidad de las Letras del Tesoro</strong><span>Calcula cuánto ganas con Letras del Tesoro de 3, 6, 9 o 12 meses según el precio de compra o el tipo de interés de la subasta, y su rentabilidad anual.</span></a><a class="tarjeta" href="../valor-presente/"><strong>Valor presente: cuánto vale hoy un dinero futuro</strong><span>Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.</span></a><a class="tarjeta" href="../cartera-por-edad/"><strong>Reparto de la cartera según la edad: acciones y bonos</strong><span>Calcula qué parte de tu cartera poner en acciones y en renta fija según tu edad y tu perfil de riesgo, con las reglas 100, 110 y 120 menos la edad.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cup", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "tir", "tipo": "numero"}, {"id": "mov", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var c = Number(v.cup) / 100, n = Math.floor(Number(v.anios)), y = Number(v.tir) / 100, d = Number(v.mov) / 100;
+if (!(c >= 0 && n >= 1)) return "Revisa el cupón y los años.";
+if (!(y > -0.5)) return "Escribe una rentabilidad válida.";
+var precio = function (yy) { var p = 0; for (var t = 1; t <= n; t++) p += (t === n ? 100 + c * 100 : c * 100) / Math.pow(1 + yy, t); return p; };
+var P = precio(y), mac = 0;
+for (var t = 1; t <= n; t++) mac += t * (t === n ? 100 + c * 100 : c * 100) / Math.pow(1 + y, t);
+mac /= P;
+var mod = mac / (1 + y);
+var r = [
+  ["Duración de Macaulay", mac, "anios"],
+  ["Duración modificada", mod, "num"],
+  ["Precio actual (por cada 100)", P, "num"],
+];
+if (d) {
+  r.push(["Cambio de precio estimado con la duración", -mod * d * 100, "pct"]);
+  r.push(["Cambio de precio exacto", (precio(y + d) / P - 1) * 100, "pct"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

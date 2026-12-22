@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentabilidad y volatilidad de una cartera de dos activos con correlación | TodoCalcula</title>
+<meta name="description" content="Calcula la rentabilidad esperada y la volatilidad de una cartera con dos activos según sus pesos y su correlación, y el reparto de mínimo riesgo.">
+<link rel="canonical" href="https://todocalcula.es/riesgo-cartera-dos-activos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rentabilidad y volatilidad de una cartera de dos activos con correlación | TodoCalcula">
+<meta property="og:description" content="Calcula la rentabilidad esperada y la volatilidad de una cartera con dos activos según sus pesos y su correlación, y el reparto de mínimo riesgo.">
+<meta property="og:url" content="https://todocalcula.es/riesgo-cartera-dos-activos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rentabilidad y riesgo de una cartera de dos activos", "url": "https://todocalcula.es/riesgo-cartera-dos-activos/", "description": "Calcula la rentabilidad esperada y la volatilidad de una cartera con dos activos según sus pesos y su correlación, y el reparto de mínimo riesgo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué correlación tienen las acciones y los bonos?", "acceptedAnswer": {"@type": "Answer", "text": "Ha cambiado con el tiempo: durante muchos años fue cercana a 0 o negativa, pero en épocas de inflación alta ha sido positiva. Un valor entre 0 y 0,3 es una hipótesis razonable."}}, {"@type": "Question", "name": "¿Qué significa el rango probable?", "acceptedAnswer": {"@type": "Answer", "text": "Si las rentabilidades fueran normales, en unos 19 de cada 20 años la rentabilidad estaría dentro de ese rango. En la realidad, los años muy malos son algo más frecuentes."}}, {"@type": "Question", "name": "¿Por qué el mínimo riesgo no es todo en bonos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque añadir un poco de un activo poco correlacionado reduce el riesgo total, aunque ese activo sea más volátil."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Rentabilidad y riesgo de una cartera de dos activos", "item": "https://todocalcula.es/riesgo-cartera-dos-activos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Rentabilidad y riesgo de una cartera de dos activos</span></nav>
+  <h1>Rentabilidad y riesgo de una cartera de dos activos</h1>
+  <p class="intro">Escribe la rentabilidad esperada y la volatilidad de cada activo, el porcentaje que pones en el primero y la correlación entre ellos (de −1 a 1).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="r1"><span class="et">Rentabilidad esperada del activo 1 (por ejemplo, acciones)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="r1" name="r1" value="8"><span>%</span></div></label><label class="campo" for="s1"><span class="et">Volatilidad del activo 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="s1" name="s1" value="16"><span>%</span></div></label><label class="campo" for="r2"><span class="et">Rentabilidad esperada del activo 2 (por ejemplo, bonos)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="r2" name="r2" value="3"><span>%</span></div></label><label class="campo" for="s2"><span class="et">Volatilidad del activo 2</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="s2" name="s2" value="5"><span>%</span></div></label><label class="campo" for="w"><span class="et">Porcentaje en el activo 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="w" name="w" value="60"><span>%</span></div></label><label class="campo" for="rho"><span class="et">Correlación entre los dos</span><input type="number" inputmode="decimal" step="any" min="-1" max="1" id="rho" name="rho" value="0.1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad de la cartera es la media ponderada de las dos, pero el riesgo no: depende de cómo se muevan juntas (la <strong>correlación</strong>).</p>
+<code class="formula">Rentabilidad = w × r₁ + (1 − w) × r₂</code>
+<code class="formula">Volatilidad = √(w²σ₁² + (1 − w)²σ₂² + 2w(1 − w)ρσ₁σ₂)</code>
+<p>Si la correlación es menor que 1, la volatilidad de la cartera es menor que la media de las volatilidades: es el efecto de la diversificación, la base de la teoría de carteras de Markowitz.</p>
+<h2>Ejemplo</h2>
+<p>60 % en acciones (8 %, volatilidad 16 %) y 40 % en bonos (3 %, volatilidad 5 %) con correlación 0,1: rentabilidad esperada del 6 % y volatilidad del 10 %, frente al 11,6 % que darían sin diversificar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué correlación tienen las acciones y los bonos?</summary><p>Ha cambiado con el tiempo: durante muchos años fue cercana a 0 o negativa, pero en épocas de inflación alta ha sido positiva. Un valor entre 0 y 0,3 es una hipótesis razonable.</p></details><details><summary>¿Qué significa el rango probable?</summary><p>Si las rentabilidades fueran normales, en unos 19 de cada 20 años la rentabilidad estaría dentro de ese rango. En la realidad, los años muy malos son algo más frecuentes.</p></details><details><summary>¿Por qué el mínimo riesgo no es todo en bonos?</summary><p>Porque añadir un poco de un activo poco correlacionado reduce el riesgo total, aunque ese activo sea más volátil.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../cartera-por-edad/"><strong>Reparto de la cartera según la edad: acciones y bonos</strong><span>Calcula qué parte de tu cartera poner en acciones y en renta fija según tu edad y tu perfil de riesgo, con las reglas 100, 110 y 120 menos la edad.</span></a><a class="tarjeta" href="../rebalanceo-cartera/"><strong>Rebalanceo de cartera: cuánto comprar o vender</strong><span>Calcula cuánto tienes que comprar o vender de cada fondo o activo para volver al reparto que quieres en tu cartera, con o sin dinero nuevo.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "r1", "tipo": "numero"}, {"id": "s1", "tipo": "numero"}, {"id": "r2", "tipo": "numero"}, {"id": "s2", "tipo": "numero"}, {"id": "w", "tipo": "numero"}, {"id": "rho", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var r1 = Number(v.r1), s1 = Number(v.s1), r2 = Number(v.r2), s2 = Number(v.s2), w = Number(v.w) / 100, p = Number(v.rho);
+if (!(s1 >= 0 && s2 >= 0)) return "Las volatilidades no pueden ser negativas.";
+if (!(w >= 0 && w <= 1)) return "El porcentaje tiene que estar entre 0 y 100.";
+if (!(p >= -1 && p <= 1)) return "La correlación tiene que estar entre −1 y 1.";
+var rp = w * r1 + (1 - w) * r2;
+var sp = Math.sqrt(w * w * s1 * s1 + (1 - w) * (1 - w) * s2 * s2 + 2 * w * (1 - w) * p * s1 * s2);
+var den = s1 * s1 + s2 * s2 - 2 * p * s1 * s2;
+var wmin = den > 0 ? Math.max(0, Math.min(1, (s2 * s2 - p * s1 * s2) / den)) : 0.5;
+var smin = Math.sqrt(wmin * wmin * s1 * s1 + (1 - wmin) * (1 - wmin) * s2 * s2 + 2 * wmin * (1 - wmin) * p * s1 * s2);
+return [
+  ["Rentabilidad esperada de la cartera", rp, "pct"],
+  ["Volatilidad de la cartera", sp, "pct"],
+  ["Volatilidad si no diversificara (media ponderada)", w * s1 + (1 - w) * s2, "pct"],
+  ["Riesgo que te ahorras por diversificar", w * s1 + (1 - w) * s2 - sp, "pct"],
+  ["Reparto de mínimo riesgo: % en el activo 1", wmin * 100, "pct"],
+  ["Volatilidad mínima posible", smin, "pct"],
+  ["Rango probable en un año (±2 volatilidades)", (rp - 2 * sp).toFixed(1).replace(".", ",") + " % a " + (rp + 2 * sp).toFixed(1).replace(".", ",") + " %", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

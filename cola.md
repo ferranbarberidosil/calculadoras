@@ -372,3 +372,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tamano-posicion-trading — publicada el 2026-12-22
 - [x] ratio-riesgo-beneficio — publicada el 2026-12-22
 - [x] precio-bono-tir — publicada el 2026-12-22
+- [x] duracion-bono — publicada el 2026-12-22
+- [x] valoracion-dcf — publicada el 2026-12-22
+- [x] ratio-sharpe — publicada el 2026-12-22
+- [x] riesgo-cartera-dos-activos — publicada el 2026-12-22
+- [x] valor-esperado-escenarios — publicada el 2026-12-22
