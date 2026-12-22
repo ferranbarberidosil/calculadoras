@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préstamo entre familiares: cuota, intereses y qué pide Hacienda | TodoCalcula</title>
+<meta name="description" content="Calcula la cuota de un préstamo entre familiares o amigos, los intereses que declara quien presta y qué pasa si es sin intereses, con el modelo 600.">
+<link rel="canonical" href="https://todocalcula.es/prestamo-familiar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Préstamo entre familiares: cuota, intereses y qué pide Hacienda | TodoCalcula">
+<meta property="og:description" content="Calcula la cuota de un préstamo entre familiares o amigos, los intereses que declara quien presta y qué pasa si es sin intereses, con el modelo 600.">
+<meta property="og:url" content="https://todocalcula.es/prestamo-familiar/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Préstamo entre familiares", "url": "https://todocalcula.es/prestamo-familiar/", "description": "Calcula la cuota de un préstamo entre familiares o amigos, los intereses que declara quien presta y qué pasa si es sin intereses, con el modelo 600.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo prestar dinero a mi hijo sin intereses?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, siempre que se haga por escrito y se devuelva de verdad. Si no se devuelve, Hacienda puede considerarlo una donación."}}, {"@type": "Question", "name": "¿Quien recibe el dinero tiene que declararlo?", "acceptedAnswer": {"@type": "Answer", "text": "No es un ingreso para él, porque lo tiene que devolver. Los intereses que pague no le desgravan, salvo casos concretos como la antigua deducción por vivienda."}}, {"@type": "Question", "name": "¿Dónde se presenta el modelo 600?", "acceptedAnswer": {"@type": "Answer", "text": "En la oficina o sede electrónica de tributos de la comunidad autónoma donde vive quien recibe el préstamo, normalmente en los 30 días hábiles siguientes a firmarlo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Préstamo entre familiares", "item": "https://todocalcula.es/prestamo-familiar/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Préstamo entre familiares</span></nav>
+  <h1>Préstamo entre familiares</h1>
+  <p class="intro">Escribe cuánto prestas, el interés que habéis pactado (puede ser 0) y el plazo. Verás la cuota, los intereses y lo que tiene que hacer cada uno con Hacienda.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="imp"><span class="et">Importe prestado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="500" min="0" id="imp" name="imp" value="20000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Interés pactado (0 si es sin intereses)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.25" min="0" id="tin" name="tin" value="0"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Plazo para devolverlo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="30" id="anios" name="anios" value="5"><span>años</span></div></label><label class="campo" for="irpf"><span class="et">Tipo del IRPF del ahorro de quien presta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="30" id="irpf" name="irpf" value="19"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El préstamo se devuelve con cuotas mensuales iguales (sistema francés). Si es sin intereses, la cuota es simplemente el importe dividido entre el número de meses:</p>
+<code class="formula">Cuota = Importe × i ÷ (1 − (1 + i)<sup>−n</sup>) · sin intereses: Cuota = Importe ÷ n</code>
+<h2>Ejemplo</h2>
+<p>Prestas 20.000 € a tu hijo sin intereses a 5 años: devuelve 333,33 € al mes. Si Hacienda considerara que el préstamo debía tener intereses y aplicara el interés legal (3,25 %), el primer año serían unos 595 € de intereses para quien presta.</p>
+<h2>Qué pide Hacienda</h2>
+<ul>
+<li><strong>Contrato por escrito</strong> con importe, plazo, interés (o que es gratuito) y forma de devolución, y los pagos por transferencia. Sin papeles, Hacienda puede tratarlo como una donación, que paga el Impuesto de Donaciones.</li>
+<li><strong>Modelo 600:</strong> los préstamos entre particulares están sujetos pero exentos del Impuesto de Transmisiones Patrimoniales (artículo 45.I.B.15 del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359" rel="nofollow">Real Decreto Legislativo 1/1993</a>), así que no se paga nada, pero se presenta el modelo 600 en la comunidad autónoma. Así el contrato queda fechado.</li>
+<li><strong>IRPF:</strong> los intereses que cobra quien presta son rendimientos del capital mobiliario y tributan en la base del ahorro (19 % hasta 6.000 €). La <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764" rel="nofollow">Ley del IRPF</a> presume que los préstamos son retribuidos salvo prueba en contrario (artículo 6.5): el contrato que dice que es gratuito sirve como esa prueba.</li>
+</ul>
+<p>El interés legal del dinero es el 3,25 %, el de la Ley 31/2022 de Presupuestos para 2023, prorrogado en 2026 según el <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/guia-principales-novedades/otras-cuestiones-interes.html" rel="nofollow">manual de la Agencia Tributaria</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Puedo prestar dinero a mi hijo sin intereses?</summary><p>Sí, siempre que se haga por escrito y se devuelva de verdad. Si no se devuelve, Hacienda puede considerarlo una donación.</p></details><details><summary>¿Quien recibe el dinero tiene que declararlo?</summary><p>No es un ingreso para él, porque lo tiene que devolver. Los intereses que pague no le desgravan, salvo casos concretos como la antigua deducción por vivienda.</p></details><details><summary>¿Dónde se presenta el modelo 600?</summary><p>En la oficina o sede electrónica de tributos de la comunidad autónoma donde vive quien recibe el préstamo, normalmente en los 30 días hábiles siguientes a firmarlo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a><a class="tarjeta" href="../intereses-prestamo-por-dias/"><strong>Intereses de un préstamo por días</strong><span>Calcula los intereses de un préstamo, deuda o pagaré entre dos fechas según los días exactos, con base 360 o 365, y el interés que genera cada día.</span></a><a class="tarjeta" href="../cuadro-amortizacion-prestamo/"><strong>Cuadro de amortización de un préstamo (sistema francés)</strong><span>Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.</span></a><a class="tarjeta" href="../interes-de-demora/"><strong>Calculadora de intereses de demora de una deuda</strong><span>Calcula los intereses de demora de una deuda entre dos fechas con el interés legal del dinero (3,25 %), el de operaciones comerciales o el tipo que elijas.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "imp", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "irpf", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.imp), t = (Number(v.tin) || 0) / 100, n = Math.round(Number(v.anios) * 12), irpf = (Number(v.irpf) || 0) / 100;
+if (!(P > 0)) return "Escribe el importe prestado.";
+if (!(n >= 1)) return "Escribe el plazo.";
+function cuota(r) { var i = r / 12; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+function int1(r) { var i = r / 12, c = cuota(r), s = P, I = 0; for (var k = 0; k < Math.min(12, n); k++) { var x = s * i; I += x; s -= c - x; } return I; }
+var c = cuota(t), legal = 0.0325;
+var r = [
+  ["Cuota mensual", c, "eur"],
+  ["Intereses totales", c * n - P, "eur"],
+  ["Intereses del primer año (los declara quien presta)", int1(t), "eur"],
+  ["IRPF aproximado de quien presta el primer año", int1(t) * irpf, "eur"],
+  ["Impuesto de transmisiones (ITP)", 0, "eur"],
+];
+if (t < legal) r.push(["Intereses del primer año al interés legal (3,25 %), si Hacienda no acepta el pacto", int1(legal), "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

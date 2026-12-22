@@ -2294,4 +2294,270 @@ return [
         ],
         "relacionadas": ["intereses-poliza-credito", "prestamo-personal", "descuento-pagare", "tae"],
     },
+    {
+        "slug": "prestamo-familiar",
+        "titulo": "Préstamo entre familiares",
+        "titulo_seo": "Préstamo entre familiares: cuota, intereses y qué pide Hacienda",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un préstamo entre familiares o amigos, los intereses que declara quien presta y qué pasa si es sin intereses, con el modelo 600.",
+        "palabras": ["prestamo entre familiares", "prestamo familiar hacienda", "prestamo a un hijo", "prestamo sin intereses familiar", "prestamo entre particulares modelo 600", "contrato prestamo familiar"],
+        "intro": "Escribe cuánto prestas, el interés que habéis pactado (puede ser 0) y el plazo. Verás la cuota, los intereses y lo que tiene que hacer cada uno con Hacienda.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe prestado", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés pactado (0 si es sin intereses)", "valor": 0, "unidad": "%", "min": 0, "paso": 0.25},
+            {"id": "anios", "etiqueta": "Plazo para devolverlo", "valor": 5, "unidad": "años", "min": 1, "max": 30, "paso": 1},
+            {"id": "irpf", "etiqueta": "Tipo del IRPF del ahorro de quien presta", "valor": 19, "unidad": "%", "min": 0, "max": 30, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), t = (Number(v.tin) || 0) / 100, n = Math.round(Number(v.anios) * 12), irpf = (Number(v.irpf) || 0) / 100;
+if (!(P > 0)) return "Escribe el importe prestado.";
+if (!(n >= 1)) return "Escribe el plazo.";
+function cuota(r) { var i = r / 12; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+function int1(r) { var i = r / 12, c = cuota(r), s = P, I = 0; for (var k = 0; k < Math.min(12, n); k++) { var x = s * i; I += x; s -= c - x; } return I; }
+var c = cuota(t), legal = 0.0325;
+var r = [
+  ["Cuota mensual", c, "eur"],
+  ["Intereses totales", c * n - P, "eur"],
+  ["Intereses del primer año (los declara quien presta)", int1(t), "eur"],
+  ["IRPF aproximado de quien presta el primer año", int1(t) * irpf, "eur"],
+  ["Impuesto de transmisiones (ITP)", 0, "eur"],
+];
+if (t < legal) r.push(["Intereses del primer año al interés legal (3,25 %), si Hacienda no acepta el pacto", int1(legal), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El préstamo se devuelve con cuotas mensuales iguales (sistema francés). Si es sin intereses, la cuota es simplemente el importe dividido entre el número de meses:</p>
+<code class="formula">Cuota = Importe × i ÷ (1 − (1 + i)<sup>−n</sup>) · sin intereses: Cuota = Importe ÷ n</code>
+<h2>Ejemplo</h2>
+<p>Prestas 20.000 € a tu hijo sin intereses a 5 años: devuelve 333,33 € al mes. Si Hacienda considerara que el préstamo debía tener intereses y aplicara el interés legal (3,25 %), el primer año serían unos 595 € de intereses para quien presta.</p>
+<h2>Qué pide Hacienda</h2>
+<ul>
+<li><strong>Contrato por escrito</strong> con importe, plazo, interés (o que es gratuito) y forma de devolución, y los pagos por transferencia. Sin papeles, Hacienda puede tratarlo como una donación, que paga el Impuesto de Donaciones.</li>
+<li><strong>Modelo 600:</strong> los préstamos entre particulares están sujetos pero exentos del Impuesto de Transmisiones Patrimoniales (artículo 45.I.B.15 del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359" rel="nofollow">Real Decreto Legislativo 1/1993</a>), así que no se paga nada, pero se presenta el modelo 600 en la comunidad autónoma. Así el contrato queda fechado.</li>
+<li><strong>IRPF:</strong> los intereses que cobra quien presta son rendimientos del capital mobiliario y tributan en la base del ahorro (19 % hasta 6.000 €). La <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764" rel="nofollow">Ley del IRPF</a> presume que los préstamos son retribuidos salvo prueba en contrario (artículo 6.5): el contrato que dice que es gratuito sirve como esa prueba.</li>
+</ul>
+<p>El interés legal del dinero es el 3,25 %, el de la Ley 31/2022 de Presupuestos para 2023, prorrogado en 2026 según el <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/guia-principales-novedades/otras-cuestiones-interes.html" rel="nofollow">manual de la Agencia Tributaria</a>.</p>
+""",
+        "faq": [
+            ("¿Puedo prestar dinero a mi hijo sin intereses?", "Sí, siempre que se haga por escrito y se devuelva de verdad. Si no se devuelve, Hacienda puede considerarlo una donación."),
+            ("¿Quien recibe el dinero tiene que declararlo?", "No es un ingreso para él, porque lo tiene que devolver. Los intereses que pague no le desgravan, salvo casos concretos como la antigua deducción por vivienda."),
+            ("¿Dónde se presenta el modelo 600?", "En la oficina o sede electrónica de tributos de la comunidad autónoma donde vive quien recibe el préstamo, normalmente en los 30 días hábiles siguientes a firmarlo."),
+        ],
+        "relacionadas": ["prestamo-personal", "intereses-prestamo-por-dias", "cuadro-amortizacion-prestamo", "interes-de-demora"],
+    },
+    {
+        "slug": "gastos-constitucion-hipoteca",
+        "titulo": "Gastos de una hipoteca: quién paga qué",
+        "titulo_seo": "Gastos de constitución de una hipoteca: qué pagas tú y qué el banco",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula los gastos de firmar una hipoteca (tasación, notaría, registro, gestoría e impuesto AJD) y qué parte pagas tú y cuál el banco según la ley.",
+        "palabras": ["gastos hipoteca quien paga", "gastos de constitucion hipoteca", "gastos notaria hipoteca", "ajd hipoteca quien paga", "tasacion hipoteca quien paga", "ley 5/2019 gastos"],
+        "intro": "Escribe el importe de la hipoteca y lo que te han presupuestado de cada gasto. Verás el total y cuánto te toca pagar a ti.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tas", "etiqueta": "Tasación", "valor": 350, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "copias", "etiqueta": "Copias de la escritura que pides tú", "valor": 30, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "not", "etiqueta": "Notaría de la hipoteca", "valor": 800, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "reg", "etiqueta": "Registro de la propiedad", "valor": 500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "ges", "etiqueta": "Gestoría", "valor": 350, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "resp", "etiqueta": "Responsabilidad hipotecaria (veces el importe)", "valor": 1.5, "unidad": "veces", "min": 1, "max": 3, "paso": 0.05},
+            {"id": "ajd", "etiqueta": "Tipo del AJD en tu comunidad", "valor": 1.5, "unidad": "%", "min": 0, "max": 3, "paso": 0.1},
+        ],
+        "calculo": r"""
+var H = Number(v.imp);
+if (!(H > 0)) return "Escribe el importe de la hipoteca.";
+var tu = (Number(v.tas) || 0) + (Number(v.copias) || 0);
+var AJD = H * (Number(v.resp) || 1) * (Number(v.ajd) || 0) / 100;
+var banco = (Number(v.not) || 0) + (Number(v.reg) || 0) + (Number(v.ges) || 0) + AJD;
+return [
+  ["Lo que pagas tú", tu, "eur"],
+  ["Lo que paga el banco", banco, "eur"],
+  ["Impuesto AJD (lo paga el banco)", AJD, "eur"],
+  ["Total de gastos de la hipoteca", tu + banco, "eur"],
+  ["Tus gastos sobre el importe", tu / H * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Quién paga cada gasto</h2>
+<ul>
+<li><strong>Tasación:</strong> tú. Puedes aportar una tasación válida que ya tengas, y el banco no puede rechazarla si está homologada y vigente.</li>
+<li><strong>Notaría de la hipoteca:</strong> el banco. Las copias que pidas tú, tú.</li>
+<li><strong>Registro de la propiedad:</strong> el banco.</li>
+<li><strong>Gestoría:</strong> el banco.</li>
+<li><strong>Impuesto de Actos Jurídicos Documentados (AJD) de la hipoteca:</strong> el banco.</li>
+</ul>
+<p>El reparto lo fija el artículo 14.1.e) de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="nofollow">Ley 5/2019 de crédito inmobiliario</a>, y el AJD lo paga el banco desde el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-15344" rel="nofollow">Real Decreto-ley 17/2018</a>, que lo convirtió en sujeto pasivo del impuesto.</p>
+<h2>Cómo se calcula el AJD</h2>
+<code class="formula">AJD = Importe × responsabilidad hipotecaria × tipo de la comunidad</code>
+<p>La base es la responsabilidad hipotecaria total (capital, intereses, costas…), que suele estar entre 1,3 y 1,6 veces el importe. El tipo lo fija cada comunidad autónoma, normalmente entre el 0,5 y el 1,5 %.</p>
+<h2>Ejemplo</h2>
+<p>Hipoteca de 150.000 €: tú pagas 380 € (tasación y copias). El banco paga unos 5.025 €, de los que 3.375 € son AJD.</p>
+<p>Ojo: son los gastos de la <em>hipoteca</em>. Los de la <em>compraventa</em> (ITP o IVA, notaría y registro de la compra) los pagas tú.</p>
+""",
+        "faq": [
+            ("¿Desde cuándo paga el banco estos gastos?", "El AJD desde el 10 de noviembre de 2018 y el resto desde el 16 de junio de 2019, cuando entró en vigor la Ley 5/2019."),
+            ("¿Puedo reclamar los gastos de una hipoteca anterior?", "Si firmaste antes y pagaste gastos que hoy corresponden al banco, los tribunales han declarado abusivas muchas de esas cláusulas. Consulta a una asociación de consumidores o a un abogado."),
+            ("¿El banco puede cobrarme estos gastos de otra forma?", "No puede repercutírtelos, pero sí cobrar una comisión de apertura, que debe incluir todos sus gastos de estudio y tramitación."),
+        ],
+        "relacionadas": ["coste-total-hipoteca", "hipoteca", "cambiar-hipoteca-de-banco", "hipoteca-segunda-vivienda"],
+    },
+    {
+        "slug": "hipoteca-cuota-creciente",
+        "titulo": "Préstamo con cuota creciente",
+        "titulo_seo": "Hipoteca o préstamo con cuota creciente: cuota de cada año",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota inicial de una hipoteca o préstamo cuya cuota sube un porcentaje cada año, la del último año y los intereses frente a una cuota fija.",
+        "palabras": ["cuota creciente", "hipoteca cuota creciente", "prestamo cuota progresiva", "cuota que sube cada año", "sistema de cuota creciente geometrica", "hipoteca para jovenes cuota baja al principio"],
+        "intro": "Escribe el importe, el interés, el plazo y cuánto sube la cuota cada año. Verás con qué cuota empiezas, con cuál terminas y cuánto pagas de intereses.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "g", "etiqueta": "Subida de la cuota cada año", "valor": 2, "unidad": "%", "min": 0, "max": 10, "paso": 0.5},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, A = Math.round(Number(v.anios)), g = (Number(v.g) || 0) / 100;
+if (!(P > 0)) return "Escribe el importe.";
+if (!(A >= 1)) return "Escribe el plazo.";
+var a12 = i === 0 ? 12 : (1 - Math.pow(1 + i, -12)) / i, f = 0, tot = 0;
+for (var y = 0; y < A; y++) { f += Math.pow(1 + g, y) * a12 * Math.pow(1 + i, -12 * y); tot += Math.pow(1 + g, y) * 12; }
+var c0 = P / f, n = A * 12;
+var cf = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var s = P, neg = false;
+for (var k = 0; k < n; k++) { s = s * (1 + i) - c0 * Math.pow(1 + g, Math.floor(k / 12)); if (k < 12 && s > P) neg = true; }
+var r = [
+  ["Cuota del primer año", c0, "eur"],
+  ["Cuota del último año", c0 * Math.pow(1 + g, A - 1), "eur"],
+  ["Intereses totales", c0 * tot - P, "eur"],
+  ["Cuota fija equivalente", cf, "eur"],
+  ["Intereses con cuota fija", cf * n - P, "eur"],
+  ["Intereses de más por la cuota creciente", c0 * tot - cf * n, "eur"],
+];
+if (neg) r.push(["Aviso", "Al principio la cuota no cubre los intereses y la deuda crece", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un préstamo de cuota creciente, las 12 cuotas de cada año son iguales y cada año suben un porcentaje fijo g. La cuota inicial C se elige para que el valor actual de todas las cuotas sea igual al importe:</p>
+<code class="formula">Importe = C × a<sub>12</sub> × Σ (1 + g)<sup>año</sup> ÷ (1 + i)<sup>12 × año</sup></code>
+<p>donde i es el interés mensual y a<sub>12</sub> = (1 − (1 + i)<sup>−12</sup>) ÷ i es el valor de 12 cuotas de 1 €.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € al 3 % a 25 años con una subida del 2 % anual: se empieza con unos 573 € al mes y se termina con unos 921 €. Con cuota fija serían 711,32 € todo el tiempo. La cuota creciente cuesta unos 6.700 € más de intereses, porque al principio se amortiza menos capital.</p>
+<h2>Para quién tiene sentido</h2>
+<p>Para quien espera que sus ingresos suban con los años (por ejemplo, al empezar a trabajar). Si los ingresos no suben, la cuota puede acabar siendo una carga. Si la subida es muy alta, las primeras cuotas pueden no cubrir los intereses y la deuda crece al principio.</p>
+""",
+        "faq": [
+            ("¿Los bancos ofrecen cuota creciente?", "Hoy es poco habitual en hipotecas para particulares, pero se puede negociar y se usa en algunos préstamos a empresas y en financiación pública."),
+            ("¿Es lo mismo que una hipoteca variable?", "No. En la variable la cuota cambia según el euríbor; en la creciente sube un porcentaje fijado desde el principio."),
+            ("¿Puedo amortizar antes?", "Sí, igual que en cualquier préstamo, con la comisión que diga el contrato."),
+        ],
+        "relacionadas": ["hipoteca", "aportacion-creciente", "hipoteca-carencia", "cuadro-amortizacion-prestamo"],
+    },
+    {
+        "slug": "financiar-coche-o-pagar-al-contado",
+        "titulo": "¿Financiar el coche o pagarlo al contado?",
+        "titulo_seo": "Financiar el coche o pagar al contado: qué sale más barato",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara pagar un coche al contado con aceptar la financiación del concesionario a cambio de un descuento: intereses, comisión y coste real de cada opción.",
+        "palabras": ["financiar coche o pagar al contado", "descuento por financiar coche", "financiacion concesionario compensa", "comprar coche financiado o contado", "precio financiado coche"],
+        "intro": "Escribe el precio al contado, el descuento que te hacen si financias, cuánto financias y las condiciones del préstamo. Verás qué opción te sale más barata.",
+        "campos": [
+            {"id": "pc", "etiqueta": "Precio pagando al contado", "valor": 20000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "desc", "etiqueta": "Descuento extra si financias", "valor": 1500, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "fin", "etiqueta": "Importe que financias", "valor": 15000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés de la financiación (TIN)", "valor": 8, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 60, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 3, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "rent", "etiqueta": "Rentabilidad neta de tus ahorros", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var Pc = Number(v.pc), D = Number(v.desc) || 0, F = Number(v.fin) || 0, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.meses));
+var com = F * (Number(v.com) || 0) / 100, r = Math.pow(1 + (Number(v.rent) || 0) / 100, 1 / 12) - 1;
+if (!(Pc > 0)) return "Escribe el precio al contado.";
+if (!(F > 0)) return "Escribe el importe que financias.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var E = Pc - D - F;
+if (E < 0) return "Financias más que el precio con descuento: revisa los importes.";
+var c = i === 0 ? F / n : F * i / (1 - Math.pow(1 + i, -n));
+var totF = E + com + c * n;
+var vaF = E + com + (r === 0 ? c * n : c * (1 - Math.pow(1 + r, -n)) / r);
+return [
+  [vaF < Pc ? "Sale más barato financiar" : "Sale más barato pagar al contado", Math.abs(Pc - vaF), "eur"],
+  ["Total pagado financiando", totF, "eur"],
+  ["Diferencia con el precio al contado", totF - Pc, "eur"],
+  ["Intereses", c * n - F, "eur"],
+  ["Comisión de apertura", com, "eur"],
+  ["Entrada que pagas hoy", E, "eur"],
+  ["Cuota mensual", c, "eur"],
+  ["Coste financiando en dinero de hoy", vaF, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Si financias, el coche cuesta menos (el precio al contado menos el descuento), pero pagas intereses y comisión. Se suma todo lo que pagarías:</p>
+<code class="formula">Total financiando = Entrada + Comisión + Cuota × meses</code>
+<p>Para comparar de forma justa, las cuotas futuras se pasan a dinero de hoy con la rentabilidad que sacarías a tus ahorros si no los gastaras: así se tiene en cuenta que el dinero que no pagas hoy puede seguir rindiendo.</p>
+<h2>Ejemplo</h2>
+<p>Coche de 20.000 € al contado, o 18.500 € financiando 15.000 € al 8 % a 5 años con un 3 % de comisión. Cuota de 304,15 €, 3.249 € de intereses y 450 € de comisión: pagas en total unos 22.200 €, 2.200 € más que al contado. Ni con un 2 % de rentabilidad en tus ahorros compensa.</p>
+<h2>El truco de financiar y cancelar</h2>
+<p>Algunos compradores aceptan la financiación para conseguir el descuento y la cancelan a los pocos meses. Antes, lee si el contrato obliga a mantener el préstamo un mínimo de tiempo y cuánto es la comisión por cancelar: en préstamos al consumo a tipo fijo no puede pasar del 1 % de lo amortizado si queda más de un año (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10970" rel="nofollow">artículo 30 de la Ley 16/2011</a>).</p>
+""",
+        "faq": [
+            ("¿Por qué los concesionarios descuentan si financias?", "Porque ganan una comisión con el préstamo. Ese descuento suele recuperarse con creces en intereses, comisión y seguros asociados."),
+            ("¿Me pueden obligar a contratar un seguro?", "Pueden ofrecerlo, pero si es obligatorio su coste debe estar en la TAE. Pide siempre la TAE y el coste total por escrito."),
+            ("¿Y si no tengo el dinero?", "Entonces compara la financiación del concesionario con un préstamo personal de tu banco usando la calculadora para comparar préstamos."),
+        ],
+        "relacionadas": ["cuota-prestamo-coche", "financiacion-cuota-final-coche", "renting-o-comprar-coche", "comparar-prestamos"],
+    },
+    {
+        "slug": "coste-factoring",
+        "titulo": "Coste del factoring",
+        "titulo_seo": "Coste del factoring: cuánto cobro al anticipar mis facturas",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto cobras al ceder tus facturas a una entidad de factoring: anticipo, intereses, comisión de factoring y coste anual equivalente.",
+        "palabras": ["coste factoring", "calcular factoring", "factoring sin recurso", "anticipar facturas coste", "comision factoring", "financiar facturas autonomo"],
+        "intro": "Escribe el importe de las facturas, los días hasta que paga el cliente, el porcentaje que te anticipan, el interés y la comisión. Verás lo que cobras hoy y lo que te cuesta.",
+        "campos": [
+            {"id": "nom", "etiqueta": "Importe de las facturas", "valor": 20000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "dias", "etiqueta": "Días hasta el cobro", "valor": 60, "unidad": "días", "min": 1, "paso": 1},
+            {"id": "ant", "etiqueta": "Porcentaje que te anticipan", "valor": 80, "unidad": "%", "min": 1, "max": 100, "paso": 5},
+            {"id": "tipo", "etiqueta": "Interés anual sobre el anticipo", "valor": 6, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "com", "etiqueta": "Comisión de factoring sobre las facturas", "valor": 1, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var N = Number(v.nom), d = Number(v.dias), a = (Number(v.ant) || 0) / 100, t = (Number(v.tipo) || 0) / 100;
+if (!(N > 0)) return "Escribe el importe de las facturas.";
+if (!(d >= 1)) return "Escribe los días hasta el cobro.";
+if (!(a > 0) || a > 1) return "El anticipo tiene que estar entre 1 y 100 %.";
+var A = N * a, I = A * t * d / 360, C = N * (Number(v.com) || 0) / 100, hoy = A - I - C;
+if (!(hoy > 0)) return "Con esos datos los costes se comen todo el anticipo.";
+return [
+  ["Dinero que cobras hoy", hoy, "eur"],
+  ["Resto que cobras cuando paga el cliente", N - A, "eur"],
+  ["Intereses", I, "eur"],
+  ["Comisión de factoring", C, "eur"],
+  ["Coste total", I + C, "eur"],
+  ["Coste sobre las facturas", (I + C) / N * 100, "pct"],
+  ["Coste anual equivalente (TAE)", (Math.pow(A / hoy, 365 / d) - 1) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En el factoring cedes tus facturas a una entidad, que te adelanta una parte (el anticipo) y te paga el resto cuando cobra al cliente. Cobra intereses solo sobre el dinero anticipado y una comisión sobre el total de las facturas:</p>
+<code class="formula">Intereses = Anticipo × interés × días ÷ 360 · Cobras hoy = Anticipo − Intereses − Comisión</code>
+<p>El coste anual equivalente compara el anticipo con lo que recibes de verdad y lo pasa a un año:</p>
+<code class="formula">TAE = (Anticipo ÷ Cobras hoy)<sup>365 ÷ días</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Facturas de 20.000 € a 60 días, con un 80 % de anticipo al 6 % y un 1 % de comisión: te adelantan 16.000 €, pagas 160 € de intereses y 200 € de comisión, cobras hoy 15.640 € y otros 4.000 € cuando pague el cliente. El coste anual equivalente es de casi el 15 %, porque la comisión pesa mucho en un plazo corto.</p>
+<h2>Con recurso o sin recurso</h2>
+<p>En el factoring <strong>sin recurso</strong>, si el cliente no paga por insolvencia, la pérdida es de la entidad: es más caro pero te protege. <strong>Con recurso</strong>, si el cliente no paga, tienes que devolver el anticipo, igual que en el descuento de pagarés.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay con el descuento de pagarés?", "El descuento adelanta un documento de cobro concreto y siempre es con recurso. El factoring gestiona tus facturas de forma continuada y puede incluir el cobro y la cobertura del impago."),
+            ("¿El IVA de las facturas cuenta?", "Sí, se cede el importe total de la factura, IVA incluido. La comisión de factoring lleva IVA; los intereses, no."),
+            ("¿Merece la pena para un autónomo?", "Si necesitas liquidez y tus clientes pagan a 60 o 90 días, puede ayudar. Compara su coste con una póliza de crédito."),
+        ],
+        "relacionadas": ["descuento-pagare", "intereses-poliza-credito", "descuento-pronto-pago", "coste-aval-bancario"],
+    },
 ]
