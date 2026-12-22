@@ -4987,4 +4987,181 @@ return r;
         ],
         "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "ahorro-bombillas-led", "potencia-contratada-luz"],
     },
+{
+        "slug": "cloro-piscina",
+        "titulo": "Cuánto cloro echar a la piscina (y cuánto reductor de pH)",
+        "titulo_seo": "Cuánto cloro echar a la piscina según los litros, y cuánto pH minus",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los gramos de cloro granulado, pastillas o litros de cloro líquido para subir el cloro libre de tu piscina, y el reductor de pH orientativo.",
+        "palabras": ["cuanto cloro echar piscina", "dosis cloro piscina", "cloro por metro cubico", "gramos cloro piscina", "cloro liquido piscina litros", "ph minus cuanto echar", "cloro libre piscina"],
+        "intro": "Escribe cuántos litros tiene tu piscina, el cloro libre que marca el medidor y el que quieres conseguir. Si no sabes los litros, calcúlalos antes con la calculadora de litros de una piscina.",
+        "campos": [
+            {"id": "litros", "etiqueta": "Litros de la piscina", "valor": 40000, "min": 0, "paso": "any", "unidad": "L"},
+            {"id": "actual", "etiqueta": "Cloro libre que marca ahora", "valor": 0.3, "min": 0, "paso": "any", "unidad": "mg/L (ppm)"},
+            {"id": "obj", "etiqueta": "Cloro libre que quieres", "valor": 1.5, "min": 0, "paso": "any", "unidad": "mg/L (ppm)"},
+            {"id": "prod", "etiqueta": "Producto que usas", "tipo": "opciones", "valor": "56", "opciones": [
+                ("56", "Cloro granulado rápido (dicloro, 56 % de cloro)"),
+                ("90", "Cloro lento o tricloro (pastillas o granulado, 90 %)"),
+                ("65", "Hipoclorito cálcico (65 %)"),
+                ("liq", "Cloro líquido (hipoclorito sódico, 150 g/L)")]},
+            {"id": "ph", "etiqueta": "pH que marca ahora", "valor": 7.8, "min": 0, "max": 14, "paso": "any"},
+            {"id": "phobj", "etiqueta": "pH que quieres", "valor": 7.4, "min": 0, "max": 14, "paso": "any"},
+        ],
+        "calculo": r"""
+var m3 = Number(v.litros) / 1000, a = Number(v.actual), o = Number(v.obj);
+if (!(m3 > 0)) return "Escribe los litros de la piscina.";
+if (!(a >= 0 && o >= 0)) return "Escribe los valores de cloro libre.";
+var sube = Math.max(0, o - a);
+var cl = m3 * sube;
+var r = [];
+if (v.prod === "liq") {
+  r.push(["Cloro líquido que tienes que echar (mL)", cl / 150 * 1000, "int"]);
+} else {
+  r.push(["Gramos de producto que tienes que echar", cl / (Number(v.prod) / 100), "int"]);
+}
+r.push(["Cloro activo necesario (g)", cl, "num"]);
+if (sube === 0) r.push(["Cloro", "Ya tienes el cloro libre que quieres: no eches más", "texto"]);
+if (o < 0.5 || o > 2) r.push(["Aviso", "El cloro libre recomendado está entre 0,5 y 2 mg/L", "texto"]);
+var ph = Number(v.ph), pho = Number(v.phobj);
+if (ph > 0 && pho > 0) {
+  if (ph > pho) r.push(["Reductor de pH granulado (orientativo, g)", Math.round((ph - pho) / 0.1 * 10 * m3), "int"]);
+  else if (ph < pho) r.push(["pH", "Está por debajo de lo que quieres: necesitas incrementador de pH, no reductor", "texto"]);
+  else r.push(["pH", "Ya está en el valor que quieres", "texto"]);
+  if (pho < 7.2 || pho > 8) r.push(["Aviso pH", "El pH recomendado está entre 7,2 y 8,0 (lo ideal, 7,2 a 7,6)", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Para subir <strong>1 mg/L (1 ppm)</strong> el cloro libre hace falta <strong>1 gramo de cloro activo por cada metro cúbico</strong> de agua (1.000 litros). Como cada producto tiene un porcentaje distinto de cloro, dividimos por ese porcentaje:</p>
+<code class="formula">Gramos de producto = m³ × (cloro que quieres − cloro actual) ÷ % de cloro del producto</code>
+<p>Para el cloro líquido usamos una concentración típica de 150 gramos de cloro por litro; mira la etiqueta del tuyo, porque pierde fuerza con el tiempo y el calor.</p>
+<h2>Valores recomendados</h2>
+<p>El <a href="https://www.boe.es/eli/es/rd/2013/09/27/742" rel="nofollow">Real Decreto 742/2013</a>, que regula las piscinas de uso público en España, fija un <strong>cloro libre de 0,5 a 2 mg/L</strong> y un <strong>pH de 7,2 a 8,0</strong>. En una piscina particular conviene seguir los mismos valores; con el pH entre 7,2 y 7,6 el cloro funciona mejor.</p>
+<h2>El reductor de pH</h2>
+<p>El dato es solo orientativo: tomamos unos 10 g de reductor granulado por m³ para bajar 0,1 el pH, pero depende mucho de la alcalinidad del agua. Echa la mitad, filtra unas horas, vuelve a medir y sigue la dosis de la etiqueta.</p>
+<h2>Ejemplo</h2>
+<p>Una piscina de 40.000 litros (40 m³) con 0,3 mg/L de cloro que quieres subir a 1,5 mg/L necesita 40 × 1,2 = 48 g de cloro activo: unos <strong>86 g de dicloro</strong> granulado o 0,32 litros de cloro líquido.</p>
+""",
+        "faq": [
+            ("¿Cuándo puedo bañarme después de echar cloro?", "Con cloro de choque, espera a que el cloro libre baje de 2 mg/L (normalmente entre 4 y 12 horas con la depuradora en marcha). Mide siempre antes de bañarte."),
+            ("¿Qué diferencia hay entre cloro rápido y lento?", "El rápido (dicloro) se disuelve enseguida y sirve para subir el cloro de golpe. El lento (tricloro, en pastillas) se disuelve poco a poco en el skimmer o un dosificador y mantiene el nivel durante días."),
+            ("¿Por qué hay que ajustar primero el pH?", "Porque con el pH alto (por encima de 7,6 u 8) el cloro pierde gran parte de su poder desinfectante: gastas más cloro y el agua sigue sin estar bien."),
+        ],
+        "relacionadas": ["litros-piscina", "dilucion-concentracion", "consumo-agua-casa", "metros-cubicos-litros"],
+    },
+{
+        "slug": "metros-cubicos-mudanza",
+        "titulo": "Metros cúbicos de una mudanza y qué furgoneta necesito",
+        "titulo_seo": "Cuántos metros cúbicos ocupa mi mudanza y qué furgoneta alquilar",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula el volumen de tu mudanza en m³ según las habitaciones y las cajas, y qué tamaño de furgoneta o camión necesitas y cuántos viajes harás.",
+        "palabras": ["metros cubicos mudanza", "volumen mudanza", "que furgoneta necesito mudanza", "cuantos m3 ocupa un piso", "calcular mudanza", "tamaño camion mudanza", "furgoneta mudanza m3"],
+        "intro": "Cuenta las habitaciones que vas a vaciar y las cajas aproximadas. Usamos volúmenes medios de muebles por estancia; si tienes pocos muebles o muchos, ajusta el nivel.",
+        "campos": [
+            {"id": "salon", "etiqueta": "Salones o comedores", "valor": 1, "min": 0, "paso": 1},
+            {"id": "dob", "etiqueta": "Dormitorios dobles", "valor": 1, "min": 0, "paso": 1},
+            {"id": "ind", "etiqueta": "Dormitorios individuales o despachos", "valor": 1, "min": 0, "paso": 1},
+            {"id": "coc", "etiqueta": "Cocinas (sin electrodomésticos grandes)", "valor": 1, "min": 0, "paso": 1},
+            {"id": "elec", "etiqueta": "Electrodomésticos grandes (nevera, lavadora…)", "valor": 2, "min": 0, "paso": 1},
+            {"id": "ext", "etiqueta": "Trasteros o terrazas con cosas", "valor": 0, "min": 0, "paso": 1},
+            {"id": "cajas", "etiqueta": "Cajas de mudanza medianas", "valor": 25, "min": 0, "paso": 1},
+            {"id": "nivel", "etiqueta": "Cantidad de muebles", "tipo": "opciones", "valor": 1, "opciones": [(0.7, "Pocos muebles"), (1, "Lo normal"), (1.3, "Muchos muebles")]},
+        ],
+        "calculo": r"""
+var n = function (k) { return Math.max(0, Number(v[k]) || 0); };
+var f = Number(v.nivel);
+var muebles = (n("salon") * 8 + n("dob") * 6 + n("ind") * 4 + n("coc") * 2 + n("ext") * 3) * f + n("elec") * 1;
+var cajas = n("cajas") * 0.06;
+var total = (muebles + cajas) * 1.1;
+if (total <= 0) return "Añade al menos una habitación o unas cajas.";
+var veh = [[3, "Furgoneta pequeña (hasta 3 m³)"], [6, "Furgoneta mediana (unos 6 m³)"], [12, "Furgoneta grande (unos 12 m³)"], [20, "Furgoneta XL o camión pequeño (unos 20 m³)"], [30, "Camión de mudanza (unos 30 m³)"]];
+var elegido = veh[veh.length - 1];
+for (var i = 0; i < veh.length; i++) { if (total <= veh[i][0]) { elegido = veh[i]; break; } }
+return [
+  ["Volumen de la mudanza (m³)", total, "num"],
+  ["Vehículo recomendado", elegido[1], "texto"],
+  ["Viajes con ese vehículo", Math.ceil(total / elegido[0]), "int"],
+  ["Viajes con una furgoneta grande de 12 m³", Math.ceil(total / 12), "int"],
+  ["Muebles y electrodomésticos (m³)", muebles, "num"],
+  ["Cajas (m³)", cajas, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Sumamos un volumen medio por estancia y por caja, y añadimos un 10 % porque los muebles nunca encajan perfectos en la caja de carga:</p>
+<code class="formula">Volumen = (muebles por estancia × nivel + electrodomésticos + cajas) × 1,10</code>
+<p>Valores medios que usamos: salón 8 m³, dormitorio doble 6 m³, individual o despacho 4 m³, cocina 2 m³ (sin contar nevera ni lavadora), trastero o terraza 3 m³, cada electrodoméstico grande 1 m³ y cada caja mediana (unos 50 × 35 × 35 cm) 0,06 m³.</p>
+<h2>Ejemplo</h2>
+<p>Un piso con salón, dos dormitorios, cocina, nevera, lavadora y 25 cajas ocupa (8 + 6 + 4 + 2 + 2 + 1,5) × 1,1 = unos <strong>26 m³</strong>: un camión de mudanza o tres viajes con una furgoneta grande de 12 m³.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Desmonta camas, mesas y armarios: ocupan bastante menos.</li>
+<li>Una furgoneta de alquiler normal (tipo Ford Transit o Renault Master) tiene de 10 a 13 m³ y se conduce con el carné B.</li>
+<li>Si las empresas de mudanza te piden los m³ para el presupuesto, este número te sirve de referencia.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuántos metros cúbicos ocupa un piso de 3 habitaciones?", "Con los muebles normales, entre 30 y 40 m³. Un estudio suele ocupar de 10 a 15 m³ y un piso de dos habitaciones, de 20 a 30 m³."),
+            ("¿Qué furgoneta puedo conducir con el carné B?", "Cualquier furgoneta de hasta 3.500 kg de masa máxima autorizada, que en la práctica llega hasta unos 15 a 20 m³ de caja."),
+            ("¿Cuántas cajas necesito para una mudanza?", "Como referencia, unas 10 a 15 cajas por habitación, más en la cocina por la vajilla y en los despachos por los libros."),
+        ],
+        "relacionadas": ["peso-volumetrico", "metros-cuadrados-habitacion", "metros-cubicos-litros", "presupuesto-viaje"],
+    },
+{
+        "slug": "velocidad-de-escritura",
+        "titulo": "Velocidad de escritura: pulsaciones y palabras por minuto",
+        "titulo_seo": "Calcular pulsaciones por minuto y palabras por minuto al escribir",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula tus pulsaciones por minuto (ppm) y palabras por minuto al escribir en el teclado, con y sin errores, y compara tu nivel con la media.",
+        "palabras": ["pulsaciones por minuto", "palabras por minuto", "velocidad de escritura", "calcular ppm mecanografia", "test mecanografia", "cuantas pulsaciones por minuto es normal", "wpm a ppm"],
+        "intro": "Escribe un texto durante un tiempo, cuenta los caracteres (con espacios) y los errores, y pon aquí los datos. Puedes contar los caracteres con el contador de palabras.",
+        "campos": [
+            {"id": "car", "etiqueta": "Caracteres escritos (con espacios)", "valor": 1000, "min": 0, "paso": 1},
+            {"id": "min", "etiqueta": "Minutos", "valor": 5, "min": 0, "paso": 1},
+            {"id": "seg", "etiqueta": "Segundos", "valor": 0, "min": 0, "max": 59, "paso": 1},
+            {"id": "err", "etiqueta": "Errores", "valor": 5, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var c = Number(v.car), e = Number(v.err) || 0;
+var t = (Number(v.min) || 0) + (Number(v.seg) || 0) / 60;
+if (!(c > 0)) return "Escribe los caracteres que has escrito.";
+if (!(t > 0)) return "Escribe el tiempo que has tardado.";
+if (e < 0) return "Los errores no pueden ser negativos.";
+var ppm = c / t;
+var neto = Math.max(0, (c - e * 5) / t);
+var nivel = neto < 100 ? "Principiante" : neto < 200 ? "Normal" : neto < 300 ? "Bueno" : neto < 400 ? "Muy bueno (nivel profesional)" : "Excelente";
+return [
+  ["Pulsaciones por minuto (ppm)", ppm, "int"],
+  ["Pulsaciones netas por minuto (descontando errores)", neto, "int"],
+  ["Palabras por minuto (5 caracteres = 1 palabra)", ppm / 5, "int"],
+  ["Palabras netas por minuto", neto / 5, "int"],
+  ["Precisión", Math.max(0, (c - e) / c * 100), "pct"],
+  ["Nivel", nivel, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las <strong>pulsaciones por minuto</strong> (ppm) son los caracteres escritos, incluidos los espacios, divididos entre los minutos:</p>
+<code class="formula">ppm = caracteres ÷ minutos</code>
+<p>Para comparar con las pruebas en inglés (WPM, <em>words per minute</em>) se toma una palabra estándar de 5 caracteres:</p>
+<code class="formula">Palabras por minuto = ppm ÷ 5</code>
+<p>En las <strong>pulsaciones netas</strong> cada error resta 5 caracteres, una penalización habitual en los test de mecanografía. Algunas oposiciones penalizan más; mira las bases de la tuya.</p>
+<h2>Ejemplo</h2>
+<p>1.000 caracteres en 5 minutos son <strong>200 ppm</strong> (40 palabras por minuto). Con 5 errores, las netas son (1.000 − 25) ÷ 5 = 195 ppm y la precisión, del 99,5 %.</p>
+<h2>Niveles orientativos</h2>
+<ul>
+<li>Menos de 100 ppm: principiante, escribiendo con pocos dedos.</li>
+<li>De 100 a 200 ppm: lo normal para alguien que usa el ordenador a diario.</li>
+<li>De 200 a 300 ppm: bueno, con mecanografía.</li>
+<li>Más de 300 ppm: muy bueno, nivel de administrativo o transcriptor.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuántas pulsaciones por minuto piden en las oposiciones?", "Depende de la convocatoria: cada una fija la velocidad mínima, el tiempo de la prueba y cuánto penaliza cada error. Revisa las bases de la tuya y pon aquí sus datos."),
+            ("¿Cuentan los espacios como pulsaciones?", "Sí: cada pulsación de tecla cuenta, también los espacios. Las mayúsculas y los acentos se cuentan normalmente como un solo carácter."),
+            ("¿Cómo puedo escribir más rápido?", "Aprende mecanografía con los diez dedos sin mirar el teclado y practica unos minutos cada día. Prioriza la precisión: la velocidad viene sola."),
+        ],
+        "relacionadas": ["contador-de-palabras", "tiempo-lectura", "minutos-a-horas", "calculadora-horas"],
+    },
 ]

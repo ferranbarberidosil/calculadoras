@@ -2905,4 +2905,51 @@ return [
         ],
         "relacionadas": ["probabilidad", "combinaciones-permutaciones", "premio-loteria-navidad-neto", "numero-aleatorio-sorteo"],
     },
+{
+        "slug": "porcentaje-de-faltas-asistencia",
+        "titulo": "Porcentaje de faltas de asistencia: cuántas me quedan",
+        "titulo_seo": "Porcentaje de faltas de asistencia y cuántas faltas puedo tener todavía",
+        "categoria": "matematicas",
+        "descripcion": "Calcula tu porcentaje de faltas de asistencia en clase, en la FP o en un curso, y cuántas horas puedes faltar todavía sin pasar del límite.",
+        "palabras": ["porcentaje de faltas", "calcular faltas de asistencia", "cuantas faltas puedo tener", "porcentaje faltas fp", "perdida evaluacion continua faltas", "faltas asistencia 15 por ciento", "horas que puedo faltar"],
+        "intro": "Escribe las horas (o sesiones) totales de la asignatura o del curso, las que ya has faltado y el porcentaje máximo que permite tu centro.",
+        "campos": [
+            {"id": "total", "etiqueta": "Horas o sesiones totales del curso o la asignatura", "valor": 160, "min": 0, "paso": "any"},
+            {"id": "faltas", "etiqueta": "Horas o sesiones que has faltado", "valor": 12, "min": 0, "paso": "any"},
+            {"id": "lim", "etiqueta": "Porcentaje máximo de faltas permitido", "valor": 15, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "hechas", "etiqueta": "Horas o sesiones que ya se han dado hasta hoy (opcional)", "valor": 0, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var t = Number(v.total), f = Number(v.faltas), l = Number(v.lim) / 100, h = Number(v.hechas) || 0;
+if (!(t > 0)) return "Escribe las horas totales del curso.";
+if (!(f >= 0)) return "Las faltas no pueden ser negativas.";
+if (f > t) return "No puedes haber faltado más horas de las que tiene el curso.";
+if (!(l >= 0 && l <= 1)) return "El porcentaje máximo tiene que estar entre 0 y 100.";
+var max = t * l;
+var quedan = max - f;
+var r = [
+  ["Porcentaje de faltas sobre el total", f / t * 100, "pct"],
+  ["Faltas máximas permitidas", max, "num"],
+  [quedan >= 0 ? "Puedes faltar todavía" : "Te has pasado del límite en", Math.abs(quedan), "num"],
+  ["Situación", quedan < 0 ? "Has superado el límite: consulta con tu centro" : quedan < max * 0.25 ? "Cuidado: estás cerca del límite" : "Vas bien", "texto"],
+];
+if (h > 0 && h <= t) r.push(["Porcentaje de faltas en lo que llevas de curso", f / h * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Porcentaje de faltas = horas faltadas ÷ horas totales × 100</code>
+<code class="formula">Faltas que te quedan = horas totales × límite − horas faltadas</code>
+<p>El límite lo fija cada centro o comunidad autónoma en sus normas: en muchos ciclos de FP se pierde la evaluación continua al pasar del 15 % o el 20 % de faltas, y en bachillerato o en la universidad depende del reglamento de cada centro. Mira el tuyo para saber qué límite poner y si cuentan las faltas justificadas.</p>
+<h2>Ejemplo</h2>
+<p>Una asignatura de 160 horas con un límite del 15 % permite faltar 24 horas. Si llevas 12 faltas, tu porcentaje es del 7,5 % y puedes faltar <strong>12 horas más</strong>.</p>
+<p>Si rellenas las horas que ya se han dado, también te decimos qué porcentaje llevas en lo que va de curso: es útil para ver si vas a un ritmo que te llevaría a pasarte.</p>
+""",
+        "faq": [
+            ("¿Las faltas justificadas cuentan?", "Depende del centro. En muchos reglamentos las justificadas no cuentan para perder la evaluación continua, pero en otros sí cuentan todas. Consulta las normas de tu centro."),
+            ("¿Qué pasa si paso del límite de faltas?", "Normalmente pierdes el derecho a la evaluación continua y tienes que presentarte a un examen final o extraordinario de toda la materia. No suele suponer la expulsión."),
+            ("¿Cuento en horas o en sesiones?", "Como lo cuente tu centro. Si una clase dura 2 horas y faltas a ella, son 2 horas de falta; si cuentan por sesiones, es 1 falta."),
+        ],
+        "relacionadas": ["porcentaje", "porcentaje-de-un-total", "nota-examen-final", "planificador-de-estudio"],
+    },
 ]

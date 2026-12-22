@@ -2730,4 +2730,59 @@ return r;
         ],
         "relacionadas": ["sensacion-termica", "celsius-fahrenheit", "nudos-a-beaufort", "kelvin-celsius"],
     },
+{
+        "slug": "velocidad-internet-necesaria",
+        "titulo": "Qué velocidad de fibra necesito en casa",
+        "titulo_seo": "Qué velocidad de internet necesito: Mbps según dispositivos y usos",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuántos megas de fibra necesitas según cuántas personas ven series en 4K o HD, juegan online, teletrabajan o hacen videollamadas a la vez.",
+        "palabras": ["que velocidad de internet necesito", "cuantos megas necesito", "velocidad fibra recomendada", "mbps para netflix 4k", "megas para teletrabajar", "300 megas o 600 megas", "fibra 1 gb merece la pena"],
+        "intro": "Piensa en el momento del día en que más se usa internet en casa y cuenta cuántas cosas se hacen a la vez.",
+        "campos": [
+            {"id": "uhd", "etiqueta": "Pantallas viendo vídeo en 4K a la vez", "valor": 1, "min": 0, "paso": 1, "ayuda": "15 Mbps cada una"},
+            {"id": "hd", "etiqueta": "Pantallas viendo vídeo en HD a la vez", "valor": 1, "min": 0, "paso": 1, "ayuda": "5 Mbps"},
+            {"id": "video", "etiqueta": "Videollamadas o teletrabajo con vídeo", "valor": 1, "min": 0, "paso": 1, "ayuda": "4 Mbps"},
+            {"id": "juego", "etiqueta": "Personas jugando online", "valor": 1, "min": 0, "paso": 1, "ayuda": "5 Mbps"},
+            {"id": "nav", "etiqueta": "Móviles u ordenadores navegando y con redes sociales", "valor": 3, "min": 0, "paso": 1, "ayuda": "2 Mbps"},
+            {"id": "desc", "etiqueta": "¿Descargáis juegos o archivos grandes a menudo?", "tipo": "opciones", "valor": 0, "opciones": [(0, "No"), (1, "Sí")]},
+        ],
+        "calculo": r"""
+var n = function (k) { return Math.max(0, Number(v[k]) || 0); };
+var mbps = n("uhd") * 15 + n("hd") * 5 + n("video") * 4 + n("juego") * 5 + n("nav") * 2;
+if (mbps <= 0 && Number(v.desc) !== 1) return "Añade al menos un uso.";
+var rec = mbps * 2;
+if (Number(v.desc) === 1) rec = Math.max(rec, 300);
+var planes = [100, 300, 600, 1000];
+var plan = planes[planes.length - 1];
+for (var i = 0; i < planes.length; i++) { if (rec <= planes[i]) { plan = planes[i]; break; } }
+var r = [
+  ["Fibra recomendada", plan === 1000 ? "1 Gbps (1.000 Mb)" : plan + " Mb", "texto"],
+  ["Velocidad que usáis a la vez (Mbps)", mbps, "num"],
+  ["Velocidad con margen para el wifi (Mbps)", rec, "num"],
+];
+r.push(["Un juego de 50 GB tardaría (min)", 50 * 8000 / (plan * 0.8) / 60, "num"]);
+if (mbps * 2 > 1000) r.push(["Aviso", "Usáis muchísimo a la vez: incluso 1 Gbps puede quedarse corto", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Sumamos lo que consume cada uso a la vez y lo multiplicamos por 2, porque por wifi casi nunca llega toda la velocidad contratada y siempre hay picos:</p>
+<code class="formula">Velocidad recomendada = (suma de usos simultáneos) × 2</code>
+<p>Consumos que usamos (en megabits por segundo): vídeo en 4K 15 Mbps, que es lo que recomiendan plataformas como Netflix; vídeo en HD 5 Mbps; videollamada en HD 4 Mbps; jugar online 5 Mbps (el juego gasta poco, lo importante es la latencia); y navegar o usar redes sociales 2 Mbps. Si descargáis juegos o archivos grandes a menudo, recomendamos al menos 300 Mb para que no tarden horas.</p>
+<p>Luego elegimos la tarifa habitual más cercana por encima: 100, 300, 600 Mb o 1 Gbps.</p>
+<h2>Ejemplo</h2>
+<p>Una tele en 4K, otra en HD, una videollamada, una persona jugando y tres móviles navegando suman 15 + 5 + 4 + 5 + 6 = 35 Mbps. Con el margen, 70 Mbps: una fibra de <strong>100 Mb</strong> es suficiente.</p>
+<h2>Lo que más importa a veces no es la velocidad</h2>
+<ul>
+<li>Si el wifi va mal en algunas habitaciones, una fibra más rápida no lo arregla: necesitas un router mejor, un repetidor o una red mallada.</li>
+<li>Para jugar online importa más el ping (que sea bajo y estable) que los megas.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuántos megas necesito para ver Netflix en 4K?", "Netflix recomienda 15 Mbps por cada pantalla en 4K. Una fibra de 100 Mb da para varias a la vez."),
+            ("¿Merece la pena la fibra de 1 Gb?", "Solo si sois muchos en casa, descargáis archivos muy grandes a menudo o tenéis equipos conectados por cable que la aprovechen. Por wifi pocos dispositivos pasan de 300 a 600 Mbps."),
+            ("¿Cuántos megas necesito para teletrabajar?", "Para videollamadas y trabajo normal bastan 10 a 20 Mbps por persona. Fíjate también en la subida: con fibra simétrica no tendrás problemas."),
+        ],
+        "relacionadas": ["tiempo-descarga", "megabits-a-megabytes", "datos-moviles", "mb-gb"],
+    },
 ]

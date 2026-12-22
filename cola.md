@@ -11,11 +11,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 
-- [ ] cloro-piscina — cuánto cloro y pH- echar a la piscina según los litros (dia-a-dia)
-- [ ] metros-cubicos-mudanza — volumen de una mudanza y tamaño de furgoneta que necesito (dia-a-dia)
-- [ ] velocidad-internet-necesaria — qué velocidad de fibra necesito según los dispositivos y usos de casa (conversores)
-- [ ] porcentaje-de-faltas-asistencia — porcentaje de faltas de asistencia y cuántas puedo tener todavía (matematicas)
-- [ ] velocidad-de-escritura — pulsaciones y palabras por minuto al escribir en el teclado (dia-a-dia)
 - [ ] coste-por-kilometro-coche — cuánto cuesta cada kilómetro en coche contando todos los gastos (dia-a-dia)
 - [ ] raciones-tarta — cuántas raciones salen de una tarta según el tamaño y la forma del molde (dia-a-dia)
 
@@ -327,3 +322,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] interes-de-demora — publicada el 2026-12-22
 - [x] huella-carbono-viaje — publicada el 2026-12-22
 - [x] consumo-standby — publicada el 2026-12-22
+- [x] cloro-piscina — publicada el 2026-12-22
+- [x] metros-cubicos-mudanza — publicada el 2026-12-22
+- [x] velocidad-internet-necesaria — publicada el 2026-12-22
+- [x] porcentaje-de-faltas-asistencia — publicada el 2026-12-22
+- [x] velocidad-de-escritura — publicada el 2026-12-22
