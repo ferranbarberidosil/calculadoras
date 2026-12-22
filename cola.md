@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] mililitros-a-cucharadas — ml a cucharadas y cucharaditas (conversores)
-- [ ] descuento-sucesivo — dos o más descuentos seguidos (20 % + 10 %): descuento total real (compras-y-negocio)
-- [ ] precio-unitario-oferta — qué oferta sale mejor: 3x2, segunda unidad al 50 %, tamaño grande (compras-y-negocio)
-- [ ] margen-vs-markup — pasar de margen a recargo (markup) y al revés para fijar precios (compras-y-negocio)
-- [ ] cuota-hipoteca-por-plazo — comparar la cuota y los intereses totales de una hipoteca a 15, 20, 25 y 30 años (prestamos-e-hipotecas)
 - [ ] ahorro-mensual-jubilacion — cuánto ahorrar al mes para tener un capital al jubilarse con una rentabilidad dada (ahorro-e-inversion)
 - [ ] media-ponderada — media ponderada de notas o valores con sus pesos (matematicas)
 - [ ] porcentaje-de-error — error absoluto y relativo de una medida (matematicas)
@@ -165,3 +160,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] velocidad-a-ritmo — publicada el 2026-12-22
 - [x] nudos-a-beaufort — publicada el 2026-12-22
 - [x] calorias-a-kilojulios — publicada el 2026-12-22
+- [x] mililitros-a-cucharadas — publicada el 2026-12-22
+- [x] descuento-sucesivo — publicada el 2026-12-22
+- [x] precio-unitario-oferta — publicada el 2026-12-22
+- [x] margen-vs-markup — publicada el 2026-12-22
+- [x] cuota-hipoteca-por-plazo — publicada el 2026-12-22

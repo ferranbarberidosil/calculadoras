@@ -794,4 +794,134 @@ return [[v.modo === "sin" ? "Precio con ISV" : "Precio sin ISV", p(v.modo === "s
         ],
         "relacionadas": ["iva", "iva-guatemala", "iva-el-salvador", "iva-costa-rica"],
     },
+    {
+        "slug": "descuento-sucesivo",
+        "titulo": "Calculadora de descuentos sucesivos",
+        "titulo_seo": "Descuentos sucesivos: cuánto es un 20 % + 10 % de descuento real",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el descuento total real de dos o más descuentos seguidos (20 % + 10 %, rebajas más cupón) y el precio final.",
+        "palabras": ["descuentos sucesivos", "descuento sobre descuento", "20 + 10 descuento", "doble descuento", "rebajas", "cupon", "descuento acumulado", "descuento compuesto"],
+        "intro": "Escribe el precio y los descuentos en el orden en que se aplican, separados por punto y coma.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio original", "valor": 80, "unidad": "€", "min": 0, "paso": "any"},
+            {"id": "d", "etiqueta": "Descuentos (%)", "tipo": "texto", "valor": "20; 10", "ejemplo": "Por ejemplo: 20; 10 o 30; 15; 5"},
+        ],
+        "calculo": r"""
+var partes = String(v.d).split(/[;\/+]|\s+y\s+/).map(function (s) { return s.replace("%", "").replace(",", ".").trim(); }).filter(function (s) { return s !== ""; });
+if (!partes.length) return "Escribe al menos un descuento.";
+var ds = partes.map(parseFloat);
+if (ds.some(function (d) { return !isFinite(d) || d < 0 || d > 100; })) return "Cada descuento tiene que ser un número entre 0 y 100.";
+if (!(v.precio >= 0)) return "Escribe el precio original.";
+var factor = 1, suma = 0;
+ds.forEach(function (d) { factor *= 1 - d / 100; suma += d; });
+var r = [["Descuento total real", (1 - factor) * 100, "pct"], ["Precio final", v.precio * factor, "eur"], ["Ahorro", v.precio * (1 - factor), "eur"]];
+var p = v.precio;
+ds.forEach(function (d, i) { p *= 1 - d / 100; r.push(["Precio tras el descuento " + (i + 1) + " (" + d.toLocaleString("es-ES") + " %)", p, "eur"]); });
+if (ds.length > 1) r.push(["Lo que sería sumando los porcentajes (incorrecto)", Math.min(suma, 100), "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Por qué un 20 % + 10 % no es un 30 %</h2>
+<p>Cuando se aplican varios descuentos seguidos, cada uno se calcula sobre el precio que ha quedado después del anterior, no sobre el original. Por eso el descuento total es menor que la suma de los porcentajes.</p>
+<code class="formula">precio final = precio × (1 − d₁/100) × (1 − d₂/100) × … · descuento total = 1 − (1 − d₁/100) × (1 − d₂/100) × …</code>
+<p>Ejemplo: 80 € con un 20 % y luego un 10 %. Tras el primero quedan 64 €; el 10 % de 64 € son 6,40 €, así que pagas 57,60 €. El descuento total es 1 − 0,8 × 0,9 = 0,28, es decir, un <strong>28 %</strong>, no un 30 %.</p>
+<p>El orden de los descuentos no cambia el precio final: un 10 % y luego un 20 % da el mismo resultado.</p>
+""",
+        "faq": [
+            ("¿Cuánto es un 50 % + 20 % de descuento?", "Un 60 % en total: pagas 0,5 × 0,8 = 0,4 del precio."),
+            ("¿Importa el orden de los descuentos?", "No: el precio final es el mismo en cualquier orden."),
+            ("¿Y si el segundo descuento es una cantidad fija en euros?", "Aplica primero el porcentaje y resta luego los euros; en ese caso el orden sí importa."),
+        ],
+        "relacionadas": ["descuento", "porcentaje", "precio-unitario-oferta", "variacion-porcentual"],
+    },
+    {
+        "slug": "precio-unitario-oferta",
+        "titulo": "Calculadora de ofertas: 3x2, 2x1 y segunda unidad",
+        "titulo_seo": "¿Qué oferta sale mejor? 3x2, 2x1, 2ª unidad al 50 % o al 70 %",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el descuento real de las ofertas 2x1, 3x2, 4x3 o segunda unidad rebajada, el precio por unidad y el precio por kilo o litro.",
+        "palabras": ["3x2", "2x1", "segunda unidad al 50", "segunda unidad al 70", "oferta supermercado", "descuento real", "que oferta sale mejor", "precio por kilo"],
+        "intro": "Escribe el precio de una unidad, elige la oferta y, si quieres, lo que pesa o mide cada unidad para ver el precio por kilo o litro.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de una unidad", "valor": 3.5, "unidad": "€", "min": 0, "paso": "any"},
+            {"id": "of", "etiqueta": "Oferta", "tipo": "opciones", "valor": "3x2", "opciones": [("2x1", "2x1 (llevas 2, pagas 1)"), ("3x2", "3x2 (llevas 3, pagas 2)"), ("4x3", "4x3 (llevas 4, pagas 3)"), ("2a50", "2ª unidad al 50 % de descuento"), ("2a70", "2ª unidad al 70 % de descuento"), ("3a50", "3ª unidad al 50 % de descuento")]},
+            {"id": "cant", "etiqueta": "Gramos o mililitros por unidad", "valor": 500, "unidad": "g/ml", "min": 0, "paso": "any", "ayuda": "Opcional. Pon 0 si no te interesa el precio por kilo o litro."},
+            {"id": "alt", "etiqueta": "Precio por kilo o litro de otra opción", "valor": 0, "unidad": "€", "min": 0, "paso": "any", "ayuda": "Opcional: por ejemplo, el formato grande o la marca blanca. Pon 0 para no comparar."},
+        ],
+        "calculo": r"""
+if (!(v.precio > 0)) return "Escribe el precio de una unidad.";
+var O = { "2x1": [2, 1], "3x2": [3, 2], "4x3": [4, 3], "2a50": [2, 1.5], "2a70": [2, 1.3], "3a50": [3, 2.5] };
+var o = O[v.of], lleva = o[0], paga = o[1];
+var total = v.precio * paga, unidad = total / lleva;
+var r = [["Descuento real por unidad", (1 - paga / lleva) * 100, "pct"], ["Precio por unidad con la oferta", unidad, "eur"], ["Unidades que te llevas", lleva, "int"], ["Pagas en total", total, "eur"], ["Ahorras", v.precio * lleva - total, "eur"]];
+if (v.cant > 0) {
+  var pk = unidad / v.cant * 1000;
+  r.push(["Precio por kilo o litro con la oferta", pk, "eur"]);
+  r.push(["Precio por kilo o litro sin la oferta", v.precio / v.cant * 1000, "eur"]);
+  if (v.alt > 0) r.push(["Comparación", pk < v.alt ? "Sale mejor la oferta (" + ((1 - pk / v.alt) * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % más barata)" : pk > v.alt ? "Sale mejor la otra opción (" + ((1 - v.alt / pk) * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % más barata)" : "Cuestan lo mismo", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>El descuento real de cada oferta</h2>
+<p>Las ofertas de varias unidades parecen más generosas de lo que son, porque el descuento se reparte entre todas las unidades que te llevas. El descuento real es:</p>
+<code class="formula">descuento real = 1 − unidades que pagas / unidades que te llevas</code>
+<table>
+<tr><th>Oferta</th><th>Pagas</th><th>Descuento real</th></tr>
+<tr><td>2x1</td><td>1 de 2</td><td>50 %</td></tr>
+<tr><td>2ª unidad al 70 %</td><td>1,3 de 2</td><td>35 %</td></tr>
+<tr><td>3x2</td><td>2 de 3</td><td>33,3 %</td></tr>
+<tr><td>4x3</td><td>3 de 4</td><td>25 %</td></tr>
+<tr><td>2ª unidad al 50 %</td><td>1,5 de 2</td><td>25 %</td></tr>
+<tr><td>3ª unidad al 50 %</td><td>2,5 de 3</td><td>16,7 %</td></tr>
+</table>
+<p>Ejemplo: un producto de 3,50 € en 3x2. Pagas 7 € por 3 unidades, así que cada una te sale a 2,33 €: un 33,3 % menos.</p>
+<p>Si indicas cuánto pesa o mide cada unidad, verás el precio por kilo o litro, que es la mejor forma de comparar con el formato grande o con otra marca. Y recuerda: solo es un ahorro si de verdad ibas a gastar todas las unidades.</p>
+""",
+        "faq": [
+            ("¿Qué es mejor, un 3x2 o la segunda unidad al 50 %?", "El 3x2: es un 33,3 % de descuento, frente al 25 % de la segunda unidad al 50 %."),
+            ("¿Cuánto descuento es la segunda unidad al 70 %?", "Un 35 % por unidad si compras dos."),
+            ("¿Un 2x1 es un 50 % de descuento?", "Sí, siempre que te lleves las dos unidades."),
+        ],
+        "relacionadas": ["precio-por-kilo", "descuento", "descuento-sucesivo", "porcentaje"],
+    },
+    {
+        "slug": "margen-vs-markup",
+        "titulo": "Calculadora de margen y markup (recargo)",
+        "titulo_seo": "Margen a markup y markup a margen: diferencia y conversión",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Convierte el margen sobre el precio de venta en recargo (markup) sobre el coste y al revés, y calcula el precio de venta a partir del coste.",
+        "palabras": ["margen vs markup", "markup", "recargo sobre coste", "margen sobre venta", "margen a markup", "precio de venta", "coeficiente", "multiplicador"],
+        "intro": "Elige qué porcentaje tienes y, si quieres, escribe el coste del producto para ver el precio de venta.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué porcentaje tienes", "tipo": "opciones", "valor": "margen", "opciones": [("margen", "Margen sobre el precio de venta"), ("markup", "Markup o recargo sobre el coste")]},
+            {"id": "p", "etiqueta": "Margen", "valor": 40, "unidad": "%", "min": 0, "paso": "any", "segun": {"modo": {"margen": "Margen", "markup": "Markup (recargo)"}}},
+            {"id": "coste", "etiqueta": "Coste del producto", "valor": 30, "unidad": "€", "min": 0, "paso": "any", "ayuda": "Opcional. Pon 0 si solo quieres convertir el porcentaje."},
+        ],
+        "calculo": r"""
+var m, k;
+if (v.modo === "margen") { if (!(v.p >= 0 && v.p < 100)) return "El margen tiene que estar entre 0 y 100 % (sin llegar a 100)."; m = v.p / 100; k = m / (1 - m); }
+else { if (!(v.p >= 0)) return "Escribe un markup válido."; k = v.p / 100; m = k / (1 + k); }
+var r = [["Margen sobre la venta", m * 100, "pct"], ["Markup sobre el coste", k * 100, "pct"], ["Multiplicador del coste", (1 + k).toLocaleString("es-ES", { maximumFractionDigits: 4 }), "texto"]];
+if (v.coste > 0) { var pv = v.coste * (1 + k); r.push(["Precio de venta (sin impuestos)", pv, "eur"]); r.push(["Beneficio por unidad", pv - v.coste, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Margen y markup no son lo mismo</h2>
+<p>Los dos miden el beneficio en porcentaje, pero sobre una base distinta:</p>
+<ul>
+<li><strong>Margen</strong>: beneficio dividido entre el <strong>precio de venta</strong>.</li>
+<li><strong>Markup</strong> o recargo: beneficio dividido entre el <strong>coste</strong>.</li>
+</ul>
+<code class="formula">markup = margen / (1 − margen) · margen = markup / (1 + markup) · precio = coste × (1 + markup) = coste / (1 − margen)</code>
+<p>Ejemplo: quieres un margen del 40 % sobre un producto que te cuesta 30 €. El markup es 0,4 / 0,6 = 66,67 %, así que el precio de venta es 30 × 1,6667 = 50 €. Comprobación: ganas 20 €, que es el 40 % de 50 € y el 66,67 % de 30 €.</p>
+<p>El error típico es sumar al coste el porcentaje de margen deseado: 30 € + 40 % = 42 €, que solo da un margen del 28,6 %. Los precios aquí son sin IVA.</p>
+""",
+        "faq": [
+            ("¿Qué markup necesito para un margen del 50 %?", "Un markup del 100 %: vender al doble del coste."),
+            ("¿Qué margen es un markup del 25 %?", "Un 20 % sobre el precio de venta."),
+            ("¿El margen puede ser mayor que el 100 %?", "No. El markup sí puede superar el 100 %; el margen siempre es menor que el 100 %."),
+        ],
+        "relacionadas": ["margen-beneficio", "punto-equilibrio", "precio-venta-amazon", "iva"],
+    },
 ]

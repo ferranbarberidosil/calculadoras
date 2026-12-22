@@ -1029,4 +1029,44 @@ return [["En kilojulios", f(kcal * 4.184) + " kJ", "texto"], ["En kilocalorías"
         ],
         "relacionadas": ["calorias-diarias", "calorias-quemadas", "kg-libras", "gramos-tazas-cocina"],
     },
+    {
+        "slug": "mililitros-a-cucharadas",
+        "titulo": "Conversor de mililitros a cucharadas y cucharaditas",
+        "titulo_seo": "Mililitros a cucharadas: ml a cucharadas, cucharaditas y tazas",
+        "categoria": "conversores",
+        "descripcion": "Convierte mililitros a cucharadas soperas, de postre y cucharaditas, y al revés, para recetas y medicinas en jarabe.",
+        "palabras": ["ml a cucharadas", "cucharadas a ml", "cuantos ml tiene una cucharada", "cucharadita", "cucharada sopera", "cuchara de postre", "receta", "tazas"],
+        "intro": "Escribe la cantidad y elige en qué medida está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 45, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "ml", "opciones": [("ml", "Mililitros (ml)"), ("cs", "Cucharadas soperas"), ("cp", "Cucharadas de postre"), ("cc", "Cucharaditas (de café)"), ("taza", "Tazas (250 ml)")]},
+        ],
+        "calculo": r"""
+if (!(v.x >= 0)) return "Escribe una cantidad válida.";
+var F = { ml: 1, cs: 15, cp: 10, cc: 5, taza: 250 };
+var ml = v.x * F[v.de];
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [["Mililitros", f(ml) + " ml", "texto"], ["Cucharadas soperas (15 ml)", f(ml / 15), "texto"], ["Cucharadas de postre (10 ml)", f(ml / 10), "texto"], ["Cucharaditas (5 ml)", f(ml / 5), "texto"], ["Tazas (250 ml)", f(ml / 250), "texto"]];
+""",
+        "explicacion": """
+<h2>Cuántos mililitros tiene una cucharada</h2>
+<p>En cocina se usan unas medidas de referencia redondeadas:</p>
+<ul>
+<li><strong>Cucharada sopera</strong>: 15 ml.</li>
+<li><strong>Cucharada de postre</strong>: 10 ml.</li>
+<li><strong>Cucharadita</strong> (de café o de té): 5 ml.</li>
+<li><strong>Taza</strong>: 250 ml (en recetas de Estados Unidos, unos 240 ml).</li>
+</ul>
+<code class="formula">cucharadas = ml / 15 · cucharaditas = ml / 5</code>
+<p>Ejemplo: 45 ml son 3 cucharadas soperas o 9 cucharaditas.</p>
+<p>Las cucharas de casa no son todas iguales, así que el resultado es aproximado. Para medicinas usa siempre el vasito o la jeringa dosificadora que trae el envase, nunca una cuchara de cocina.</p>
+<p>Esta calculadora convierte volúmenes. Si quieres pasar gramos de harina o azúcar a tazas o cucharadas, usa la calculadora de gramos a tazas, que tiene en cuenta la densidad de cada ingrediente.</p>
+""",
+        "faq": [
+            ("¿Cuántos ml son una cucharada?", "Una cucharada sopera son unos 15 ml."),
+            ("¿Cuántos ml son una cucharadita?", "Unos 5 ml."),
+            ("¿Cuántas cucharadas son 100 ml?", "Unas 6,7 cucharadas soperas."),
+        ],
+        "relacionadas": ["gramos-tazas-cocina", "litros-a-kilos", "onzas-gramos", "litros-galones"],
+    },
 ]

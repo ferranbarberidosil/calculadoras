@@ -347,4 +347,47 @@ return [["Nueva cuota mensual", c1, "eur"], ["Cuota anterior (recalculada)", c0,
         ],
         "relacionadas": ["hipoteca", "hipoteca-fija-vs-variable", "amortizacion-anticipada", "cuanta-hipoteca-puedo-pagar"],
     },
+    {
+        "slug": "cuota-hipoteca-por-plazo",
+        "titulo": "Hipoteca a 15, 20, 25 o 30 años: comparador de plazos",
+        "titulo_seo": "Hipoteca a 15, 20, 25 o 30 años: cuota e intereses de cada plazo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara la cuota mensual y los intereses totales de una hipoteca a 15, 20, 25, 30 y 35 años con el mismo importe y tipo de interés.",
+        "palabras": ["hipoteca 15 o 30 años", "plazo hipoteca", "comparar plazos", "cuota hipoteca", "intereses totales", "hipoteca 20 años", "hipoteca 25 años"],
+        "intro": "Escribe el importe que te prestan y el tipo de interés. Verás lo que pagarías cada mes y en intereses con cada plazo.",
+        "campos": [
+            {"id": "P", "etiqueta": "Importe de la hipoteca", "valor": 160000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "interes", "etiqueta": "Tipo de interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+if (!(v.P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(v.interes >= 0)) return "Escribe un tipo de interés válido.";
+var i = v.interes / 100 / 12, r = [], f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+var base = null;
+[15, 20, 25, 30, 35].forEach(function (a) {
+  var n = a * 12, c = i === 0 ? v.P / n : v.P * i / (1 - Math.pow(1 + i, -n)), int = c * n - v.P;
+  if (base === null) base = int;
+  r.push(["A " + a + " años", "cuota " + f(c) + " · intereses " + f(int), "texto"]);
+});
+var c15 = i === 0 ? v.P / 180 : v.P * i / (1 - Math.pow(1 + i, -180)), c30 = i === 0 ? v.P / 360 : v.P * i / (1 - Math.pow(1 + i, -360));
+r.push(["Diferencia de cuota entre 15 y 30 años", c15 - c30, "eur"]);
+r.push(["Intereses que te ahorras a 15 años frente a 30", (c30 * 360 - v.P) - (c15 * 180 - v.P), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo cambia la hipoteca según el plazo</h2>
+<p>Con el mismo importe y el mismo tipo de interés, un plazo más largo baja la <strong>cuota mensual</strong>, pero hace que pagues muchos más <strong>intereses</strong> en total, porque debes el dinero durante más tiempo.</p>
+<p>La cuota se calcula con el sistema francés, el habitual en España (cuota constante):</p>
+<code class="formula">cuota = P × i / (1 − (1 + i)<sup>−n</sup>) · intereses = cuota × n − P</code>
+<p>donde P es el importe, i el tipo de interés mensual (TIN / 12) y n el número de cuotas.</p>
+<p>Ejemplo con 160.000 € al 3 %: a 15 años pagas unos 1.105 € al mes y 38.900 € de intereses; a 30 años, unos 675 € al mes pero más de 82.800 € de intereses.</p>
+<p>Al elegir plazo, ten en cuenta que los bancos suelen pedir que la cuota no supere el 30-35 % de tus ingresos netos y que la hipoteca acabe antes de los 70-75 años. No incluye seguros ni comisiones.</p>
+""",
+        "faq": [
+            ("¿Es mejor una hipoteca a 15 o a 30 años?", "A 15 años pagas muchos menos intereses, pero la cuota es bastante más alta. Lo importante es que la cuota sea cómoda para tu sueldo."),
+            ("¿Puedo pedirla a 30 años y amortizar antes?", "Sí. Así tienes una cuota baja y, si te sobra dinero, puedes hacer amortizaciones anticipadas para ahorrar intereses."),
+            ("¿Incluye seguros y comisiones?", "No: es solo la cuota de capital e intereses."),
+        ],
+        "relacionadas": ["hipoteca", "cuanta-hipoteca-puedo-pagar", "amortizacion-anticipada", "hipoteca-fija-vs-variable"],
+    },
 ]
