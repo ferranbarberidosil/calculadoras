@@ -1028,4 +1028,80 @@ return [["Salario diario integrado", p(sdi), "texto"], ["Factor de integración"
         ],
         "relacionadas": ["vacaciones-mexico", "aguinaldo-mexico", "ptu-mexico", "coste-empleado"],
     },
+    {
+        "slug": "vacaciones-colombia",
+        "titulo": "Calculadora de vacaciones en Colombia",
+        "titulo_seo": "Calcular vacaciones en Colombia: días hábiles y cuánto se paga (15 días por año)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántos días hábiles de vacaciones llevas acumulados en Colombia (15 por año) y cuánto valen en dinero según tu salario.",
+        "palabras": ["vacaciones colombia", "15 dias habiles", "liquidar vacaciones", "vacaciones proporcionales", "720", "codigo sustantivo del trabajo", "compensacion vacaciones", "articulo 186"],
+        "intro": "Escribe tu salario mensual (sin auxilio de transporte) y los días trabajados desde tus últimas vacaciones. Se cuentan meses de 30 días: un año son 360.",
+        "campos": [
+            {"id": "sal", "etiqueta": "Salario mensual", "valor": 1750905, "min": 0, "paso": "any", "unidad": "COP", "ayuda": "Sin auxilio de transporte, horas extra ni recargos por trabajar en días de descanso."},
+            {"id": "dias", "etiqueta": "Días trabajados sin vacaciones", "valor": 360, "min": 0, "paso": 1, "ayuda": "Desde el inicio del contrato o desde el último periodo de vacaciones. Un año = 360 días."},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + Math.round(x).toLocaleString("es-CO"); };
+var d = Math.max(v.dias, 0), dv = d * 15 / 360, val = v.sal * d / 720;
+return [["Días hábiles de vacaciones", dv.toLocaleString("es-CO", { maximumFractionDigits: 2 }) + " días", "texto"], ["Valor de las vacaciones", p(val), "texto"], ["Valor de un día de vacaciones", p(v.sal / 30), "texto"], ["Periodos completos acumulados", Math.floor(d / 360), "int"]];
+""",
+        "explicacion": """
+<h2>Cuántas vacaciones te corresponden</h2>
+<p>En Colombia, todo trabajador tiene derecho a <strong>15 días hábiles consecutivos de vacaciones remuneradas</strong> por cada año de servicio (artículo 186 del Código Sustantivo del Trabajo). Los domingos y festivos no cuentan como días hábiles. Por cada fracción de año se acumula la parte proporcional: unos 1,25 días por mes trabajado.</p>
+<code class="formula">días de vacaciones = días trabajados × 15 / 360 · valor = salario mensual × días trabajados / 720</code>
+<p>La fórmula del valor, que usa el Ministerio del Trabajo, equivale a pagar 15 días de salario por cada 360 días trabajados. El salario base es el ordinario que tengas al salir a vacaciones: no se suman el auxilio de transporte, las horas extra ni el trabajo en días de descanso obligatorio (artículo 192). Si tu salario es variable, se usa el promedio del último año.</p>
+<p>Ejemplo: con el salario mínimo de 2026 ($ 1.750.905) y un año completo, te corresponden 15 días hábiles, que valen $ 875.453.</p>
+<h2>Cuándo se pagan en dinero</h2>
+<p>Las vacaciones se deben disfrutar en descanso. Solo se pueden pagar en dinero hasta la mitad, si el trabajador lo pide y lo acuerda por escrito con el empleador, o todas cuando el contrato termina sin haberlas disfrutado: entonces se compensan por años cumplidos y proporcionalmente por la fracción de año (artículo 189).</p>
+<p>Fuentes: Código Sustantivo del Trabajo (artículos 186, 189 y 192), concepto 1662 de 2023 del Ministerio del Trabajo y Decreto 0159 de 2026 (salario mínimo transitorio), consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuántos días de vacaciones me dan al año en Colombia?", "15 días hábiles consecutivos por cada año trabajado, sin contar domingos ni festivos."),
+            ("¿Cuánto me pagan de vacaciones con el salario mínimo?", "Por un año completo, $ 875.453 en 2026: la mitad del salario mensual."),
+            ("¿Las vacaciones incluyen el auxilio de transporte?", "No. El auxilio de transporte no se tiene en cuenta para liquidar las vacaciones."),
+            ("¿Si me voy de la empresa me pagan las vacaciones?", "Sí: las que no hayas disfrutado se pagan en la liquidación, también la parte proporcional del último año."),
+        ],
+        "relacionadas": ["cesantias-colombia", "prima-servicios-colombia", "liquidacion-colombia", "vacaciones-proporcionales"],
+    },
+    {
+        "slug": "liquidacion-colombia",
+        "titulo": "Calculadora de liquidación de contrato en Colombia",
+        "titulo_seo": "Calcular la liquidación laboral en Colombia: cesantías, intereses, prima y vacaciones",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la liquidación al terminar un contrato en Colombia: cesantías, intereses sobre cesantías, prima de servicios y vacaciones pendientes.",
+        "palabras": ["liquidacion colombia", "liquidacion laboral", "liquidacion contrato", "cesantias", "prima", "vacaciones", "intereses cesantias", "renuncia", "prestaciones sociales"],
+        "intro": "Escribe tu salario, el auxilio de transporte si lo recibes y los días trabajados de cada periodo que queda por pagar. Se cuentan meses de 30 días.",
+        "campos": [
+            {"id": "sal", "etiqueta": "Salario mensual", "valor": 1750905, "min": 0, "paso": "any", "unidad": "COP"},
+            {"id": "aux", "etiqueta": "Auxilio de transporte mensual", "valor": 249095, "min": 0, "paso": "any", "unidad": "COP", "ayuda": "Solo si ganas hasta dos salarios mínimos. Pon 0 si no lo recibes."},
+            {"id": "dce", "etiqueta": "Días trabajados en el año de la salida", "valor": 180, "min": 0, "max": 360, "paso": 1, "ayuda": "Para cesantías e intereses: desde el 1 de enero (o desde que entraste, si fue después) hasta el último día."},
+            {"id": "dpr", "etiqueta": "Días trabajados en el semestre de la salida", "valor": 180, "min": 0, "max": 180, "paso": 1, "ayuda": "Para la prima: desde el 1 de enero o el 1 de julio, según el semestre."},
+            {"id": "dva", "etiqueta": "Días trabajados sin disfrutar vacaciones", "valor": 360, "min": 0, "paso": 1, "ayuda": "Desde tus últimas vacaciones o desde que entraste. Un año = 360."},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + Math.round(x).toLocaleString("es-CO"); };
+var dce = Math.min(Math.max(v.dce, 0), 360), dpr = Math.min(Math.max(v.dpr, 0), 180), dva = Math.max(v.dva, 0);
+var base = v.sal + v.aux, ces = base * dce / 360, int = ces * dce * 0.12 / 360, pri = base * dpr / 360, vac = v.sal * dva / 720;
+return [["Total de la liquidación", p(ces + int + pri + vac), "texto"], ["Cesantías", p(ces), "texto"], ["Intereses sobre cesantías", p(int), "texto"], ["Prima de servicios", p(pri), "texto"], ["Vacaciones no disfrutadas", p(vac), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué incluye la liquidación</h2>
+<p>Cuando termina un contrato laboral en Colombia, por renuncia, despido o fin del plazo, el empleador debe pagar las prestaciones sociales y las vacaciones que se deban hasta ese día:</p>
+<ul>
+<li><strong>Cesantías</strong>: un mes de salario por año, proporcional a los días del año en curso. <code class="formula">(salario + auxilio) × días / 360</code></li>
+<li><strong>Intereses sobre cesantías</strong>: el 12 % anual de las cesantías, proporcional. <code class="formula">cesantías × días × 0,12 / 360</code></li>
+<li><strong>Prima de servicios</strong>: medio mes de salario por semestre. <code class="formula">(salario + auxilio) × días del semestre / 360</code></li>
+<li><strong>Vacaciones no disfrutadas</strong>: 15 días de salario por año, sin auxilio de transporte. <code class="formula">salario × días / 720</code></li>
+</ul>
+<p>Ejemplo con el salario mínimo de 2026 ($ 1.750.905 más $ 249.095 de auxilio), saliendo el 30 de junio sin haber tomado vacaciones en el último año: cesantías $ 1.000.000, intereses $ 60.000, prima $ 1.000.000 y vacaciones $ 875.453; en total, $ 2.935.453.</p>
+<p>A esto se suman, si los hay, los salarios pendientes de pago y, si te despiden sin justa causa, la indemnización, que esta calculadora no incluye. Quien tiene salario integral no recibe cesantías, intereses ni prima. El empleador debe pagar la liquidación al terminar el contrato; si se retrasa sin razón, puede tener que pagar una indemnización moratoria (artículo 65).</p>
+<p>Fuentes: Código Sustantivo del Trabajo (artículos 65, 186, 189, 249 y 306), Ley 52 de 1975, concepto 1662 de 2023 del Ministerio del Trabajo y Decreto 0159 de 2026 (salario mínimo transitorio), consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Qué me tienen que pagar si renuncio en Colombia?", "Las cesantías, los intereses, la prima y las vacaciones pendientes hasta el último día trabajado, además del salario que se deba. La indemnización solo corresponde si te despiden sin justa causa."),
+            ("¿El auxilio de transporte entra en la liquidación?", "Sí para las cesantías, los intereses y la prima; no para las vacaciones."),
+            ("¿Cuánto tiempo tiene el empleador para pagar la liquidación?", "Debe pagarla al terminar el contrato. Si se retrasa sin justificación, puede deber un día de salario por cada día de retraso como indemnización moratoria."),
+        ],
+        "relacionadas": ["cesantias-colombia", "prima-servicios-colombia", "vacaciones-colombia", "finiquito"],
+    },
 ]

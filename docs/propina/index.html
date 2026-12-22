@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de propina: cuánto dejar y cuánto paga cada uno | TodoCalcula</title>
+<meta name="description" content="Calcula la propina de una cuenta según el porcentaje que quieras dejar y cuánto le toca pagar a cada persona, con redondeo opcional.">
+<link rel="canonical" href="https://todocalcula.es/propina/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de propina: cuánto dejar y cuánto paga cada uno | TodoCalcula">
+<meta property="og:description" content="Calcula la propina de una cuenta según el porcentaje que quieras dejar y cuánto le toca pagar a cada persona, con redondeo opcional.">
+<meta property="og:url" content="https://todocalcula.es/propina/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de propina", "url": "https://todocalcula.es/propina/", "description": "Calcula la propina de una cuenta según el porcentaje que quieras dejar y cuánto le toca pagar a cada persona, con redondeo opcional.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto es el 10 % de propina de 50?", "acceptedAnswer": {"@type": "Answer", "text": "5, con un total de 55."}}, {"@type": "Question", "name": "¿La propina se calcula antes o después del IVA?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente sobre el total de la cuenta, con impuestos incluidos, que es el importe que ves. Si prefieres calcularla sobre la base, escribe el importe sin IVA."}}, {"@type": "Question", "name": "¿Es obligatorio dejar propina en España?", "acceptedAnswer": {"@type": "Answer", "text": "No. En España la propina es voluntaria."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de propina", "item": "https://todocalcula.es/propina/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de propina</span></nav>
+  <h1>Calculadora de propina</h1>
+  <p class="intro">Escribe el importe de la cuenta, el porcentaje de propina y cuántas personas pagáis.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cuenta"><span class="et">Importe de la cuenta</span><input type="number" inputmode="decimal" step="any" min="0" id="cuenta" name="cuenta" value="80"></label><label class="campo" for="pct"><span class="et">Propina</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="pct" name="pct" value="10"><span>%</span></div></label><label class="campo" for="n"><span class="et">Número de personas</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="2"></label><label class="campo" for="red"><span class="et">Redondear lo que paga cada uno</span><select id="red" name="red"><option value="no" selected>No redondear</option><option value="1">Hacia arriba, a la unidad</option><option value="5">Hacia arriba, de 5 en 5</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la propina</h2>
+<code class="formula">propina = cuenta × porcentaje / 100 · cada persona = (cuenta + propina) / personas</code>
+<p>Ejemplo: en una cuenta de 80 con un 10 % de propina, la propina es 8 y el total, 88. Entre dos personas, 44 cada una. Si redondeas hacia arriba de 5 en 5, cada uno paga 45 y la propina real sube a 10, un 12,5 %.</p>
+<h2>Cuánto se deja de propina</h2>
+<p>Depende mucho del país. En España la propina es voluntaria y no hay un porcentaje fijo: se suele dejar el redondeo o entre un 5 % y un 10 % si el servicio ha sido bueno. En México y buena parte de Latinoamérica lo habitual es entre el 10 % y el 15 %; en algunos países, como Colombia, la cuenta puede traer un "servicio" sugerido del 10 % que el cliente puede aceptar o rechazar. En Estados Unidos se espera entre el 15 % y el 20 %.</p>
+<p>La calculadora sirve con cualquier moneda: solo tienes que escribir el importe tal como aparece en la cuenta.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto es el 10 % de propina de 50?</summary><p>5, con un total de 55.</p></details><details><summary>¿La propina se calcula antes o después del IVA?</summary><p>Normalmente sobre el total de la cuenta, con impuestos incluidos, que es el importe que ves. Si prefieres calcularla sobre la base, escribe el importe sin IVA.</p></details><details><summary>¿Es obligatorio dejar propina en España?</summary><p>No. En España la propina es voluntaria.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../dividir-cuenta/"><strong>Calculadora para dividir la cuenta y la propina</strong><span>Divide la cuenta del restaurante entre varias personas con o sin propina. Saber cuánto paga cada uno nunca fue tan fácil.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../repartir-gastos-viaje/"><strong>Calculadora para repartir gastos de un viaje entre amigos</strong><span>Apunta lo que ha pagado cada uno en el viaje y te decimos quién debe dinero a quién, con el mínimo de pagos posible.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cuenta", "tipo": "numero"}, {"id": "pct", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "red", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var n = Math.max(1, Math.round(v.n));
+if (!(v.cuenta > 0)) return "Escribe el importe de la cuenta.";
+var f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var prop = v.cuenta * v.pct / 100, total = v.cuenta + prop, cada = total / n;
+if (v.red !== "no") { var r = Number(v.red); cada = Math.ceil(cada / r - 1e-9) * r; total = cada * n; prop = total - v.cuenta; }
+return [["Paga cada persona", f(cada), "texto"], ["Propina", f(prop), "texto"], ["Total con propina", f(total), "texto"], ["Propina real", (prop / v.cuenta * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " %", "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

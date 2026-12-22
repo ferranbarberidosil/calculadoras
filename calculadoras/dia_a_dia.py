@@ -1979,4 +1979,78 @@ return [["Tiempo de horno", "entre " + h(a) + " y " + h(b), "texto"], ["Temperat
         ],
         "relacionadas": ["kg-libras", "celsius-fahrenheit", "dividir-cuenta", "cuenta-atras"],
     },
+    {
+        "slug": "propina",
+        "titulo": "Calculadora de propina",
+        "titulo_seo": "Calculadora de propina: cuánto dejar y cuánto paga cada uno",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la propina de una cuenta según el porcentaje que quieras dejar y cuánto le toca pagar a cada persona, con redondeo opcional.",
+        "palabras": ["propina", "calcular propina", "10%", "15%", "restaurante", "cuenta", "dividir", "tip", "cuanto dejar de propina"],
+        "intro": "Escribe el importe de la cuenta, el porcentaje de propina y cuántas personas pagáis.",
+        "campos": [
+            {"id": "cuenta", "etiqueta": "Importe de la cuenta", "valor": 80, "min": 0, "paso": "any"},
+            {"id": "pct", "etiqueta": "Propina", "valor": 10, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "n", "etiqueta": "Número de personas", "valor": 2, "min": 1, "paso": 1},
+            {"id": "red", "etiqueta": "Redondear lo que paga cada uno", "tipo": "opciones", "valor": "no", "opciones": [("no", "No redondear"), ("1", "Hacia arriba, a la unidad"), ("5", "Hacia arriba, de 5 en 5")]},
+        ],
+        "calculo": r"""
+var n = Math.max(1, Math.round(v.n));
+if (!(v.cuenta > 0)) return "Escribe el importe de la cuenta.";
+var f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var prop = v.cuenta * v.pct / 100, total = v.cuenta + prop, cada = total / n;
+if (v.red !== "no") { var r = Number(v.red); cada = Math.ceil(cada / r - 1e-9) * r; total = cada * n; prop = total - v.cuenta; }
+return [["Paga cada persona", f(cada), "texto"], ["Propina", f(prop), "texto"], ["Total con propina", f(total), "texto"], ["Propina real", (prop / v.cuenta * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " %", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la propina</h2>
+<code class="formula">propina = cuenta × porcentaje / 100 · cada persona = (cuenta + propina) / personas</code>
+<p>Ejemplo: en una cuenta de 80 con un 10 % de propina, la propina es 8 y el total, 88. Entre dos personas, 44 cada una. Si redondeas hacia arriba de 5 en 5, cada uno paga 45 y la propina real sube a 10, un 12,5 %.</p>
+<h2>Cuánto se deja de propina</h2>
+<p>Depende mucho del país. En España la propina es voluntaria y no hay un porcentaje fijo: se suele dejar el redondeo o entre un 5 % y un 10 % si el servicio ha sido bueno. En México y buena parte de Latinoamérica lo habitual es entre el 10 % y el 15 %; en algunos países, como Colombia, la cuenta puede traer un "servicio" sugerido del 10 % que el cliente puede aceptar o rechazar. En Estados Unidos se espera entre el 15 % y el 20 %.</p>
+<p>La calculadora sirve con cualquier moneda: solo tienes que escribir el importe tal como aparece en la cuenta.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el 10 % de propina de 50?", "5, con un total de 55."),
+            ("¿La propina se calcula antes o después del IVA?", "Normalmente sobre el total de la cuenta, con impuestos incluidos, que es el importe que ves. Si prefieres calcularla sobre la base, escribe el importe sin IVA."),
+            ("¿Es obligatorio dejar propina en España?", "No. En España la propina es voluntaria."),
+        ],
+        "relacionadas": ["dividir-cuenta", "porcentaje", "repartir-gastos-viaje", "descuento"],
+    },
+    {
+        "slug": "ladrillos-metro-cuadrado",
+        "titulo": "Calculadora de ladrillos por metro cuadrado",
+        "titulo_seo": "Cuántos ladrillos o bloques necesito por m² de pared",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos ladrillos o bloques necesitas para una pared según su tamaño, el grosor de la junta, los huecos de puertas y ventanas y un margen de roturas.",
+        "palabras": ["ladrillos por m2", "cuantos ladrillos", "bloques de hormigon", "pared", "tabique", "junta", "obra", "ladrillo hueco"],
+        "intro": "Escribe las medidas de la pared, los huecos que no se construyen y el tamaño de la pieza tal como queda vista en la pared (largo y alto).",
+        "campos": [
+            {"id": "largo", "etiqueta": "Largo de la pared", "valor": 5, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "alto", "etiqueta": "Alto de la pared", "valor": 2.5, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "huecos", "etiqueta": "Superficie de puertas y ventanas", "valor": 1.6, "min": 0, "paso": "any", "unidad": "m²"},
+            {"id": "pl", "etiqueta": "Largo de la pieza", "valor": 24, "min": 1, "paso": "any", "unidad": "cm", "ayuda": "Un ladrillo común en España mide 24 × 11,5 × 7 cm; un bloque de hormigón, 40 × 20 × 20 cm."},
+            {"id": "ph", "etiqueta": "Alto de la pieza", "valor": 7, "min": 1, "paso": "any", "unidad": "cm"},
+            {"id": "j", "etiqueta": "Grosor de la junta de mortero", "valor": 1, "min": 0, "paso": "any", "unidad": "cm"},
+            {"id": "m", "etiqueta": "Margen de roturas y cortes", "valor": 5, "min": 0, "max": 50, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var sup = v.largo * v.alto - v.huecos;
+if (!(sup > 0)) return "La superficie de la pared (largo × alto menos huecos) tiene que ser mayor que cero.";
+var porM2 = 10000 / ((v.pl + v.j) * (v.ph + v.j)), n = sup * porM2, total = Math.ceil(n * (1 + v.m / 100));
+return [["Piezas necesarias (con margen)", total, "int"], ["Piezas por m²", porM2.toLocaleString("es-ES", { maximumFractionDigits: 1 }), "texto"], ["Superficie a construir", sup.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"], ["Piezas sin margen", Math.ceil(n), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calculan los ladrillos de una pared</h2>
+<p>Cada ladrillo ocupa en la pared su cara vista más la junta de mortero que lo rodea. Dividiendo un metro cuadrado (10.000 cm²) entre esa superficie sale el número de piezas por m²:</p>
+<code class="formula">piezas por m² = 10.000 / ((largo + junta) × (alto + junta)) · total = (largo × alto − huecos) × piezas por m² × (1 + margen)</code>
+<p>Ejemplo: con ladrillos de 24 × 7 cm vistos de canto (tabique o muro de medio pie) y juntas de 1 cm, caben 10.000 / (25 × 8) = 50 ladrillos por m². En una pared de 5 × 2,5 m con una puerta de 1,6 m², hacen falta 10,9 m² × 50 = 545 ladrillos, y 573 con un 5 % de margen.</p>
+<p>Las medidas que importan son las de la cara que queda a la vista. Si el muro es de un pie (el ladrillo colocado a tizón, atravesando el muro), la cara vista es la testa de 11,5 × 7 cm y se necesitan muchas más piezas. Con bloques de hormigón de 40 × 20 cm y juntas de 1 cm salen unas 11,6 piezas por m².</p>
+""",
+        "faq": [
+            ("¿Cuántos ladrillos entran en un metro cuadrado?", "Con ladrillo de 24 × 7 cm a soga y junta de 1 cm, unos 50. Con bloques de 40 × 20 cm, unos 12."),
+            ("¿Qué margen de roturas debo poner?", "Entre un 5 % y un 10 %, según la cantidad de cortes y lo delicada que sea la pieza."),
+            ("¿Se restan las puertas y ventanas?", "Sí: resta su superficie, porque en esos huecos no se ponen ladrillos."),
+        ],
+        "relacionadas": ["metros-cubicos-hormigon", "baldosas-suelo", "litros-pintura", "area-figuras"],
+    },
 ]

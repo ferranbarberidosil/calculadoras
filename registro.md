@@ -26,3 +26,4 @@
 | 2026-12-22 | 5 (publicadas directamente: cesantías de Colombia, vacaciones y prima vacacional de México, reparto de utilidades PTU, salario diario integrado y presupuesto de boda) | 153 |
 | 2026-12-22 | 5 (publicadas directamente: IVA de Paraguay, IVA de Bolivia, IVA de Costa Rica, IVA de El Salvador e ITBMS de Panamá) | 158 |
 | 2026-12-22 | 5 (publicadas directamente: ISV de Honduras, pasos a kilómetros, litros a kilos, metros cúbicos a litros y tiempo de horno del pavo) | 163 |
+| 2026-12-22 | 5 (publicadas directamente: vacaciones en Colombia, liquidación de contrato en Colombia, propina, ladrillos por metro cuadrado y minutos a horas) | 168 |

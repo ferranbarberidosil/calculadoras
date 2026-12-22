@@ -794,4 +794,39 @@ return [["En litros", f(l) + " L", "texto"], ["En metros cúbicos", f(l / 1000) 
         ],
         "relacionadas": ["litros-galones", "litros-piscina", "volumen", "litros-a-kilos"],
     },
+    {
+        "slug": "minutos-a-horas",
+        "titulo": "Conversor de minutos a horas (y horas decimales)",
+        "titulo_seo": "Minutos a horas: pasar minutos a horas y minutos o a horas decimales",
+        "categoria": "conversores",
+        "descripcion": "Convierte minutos a horas y minutos, a horas decimales (para nóminas y facturas) y a segundos, o pasa horas decimales a horas y minutos.",
+        "palabras": ["minutos a horas", "horas decimales", "horas a minutos", "convertir minutos", "1,5 horas", "nomina", "fichaje", "segundos"],
+        "intro": "Escribe la cantidad y elige en qué unidad está. Sirve, por ejemplo, para pasar 90 minutos a 1,5 horas o 7,75 horas a 7 h 45 min.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 135, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "min", "opciones": [("min", "Minutos"), ("h", "Horas decimales (por ejemplo, 2,25)"), ("s", "Segundos")]},
+        ],
+        "calculo": r"""
+var min = v.de === "min" ? v.x : v.de === "h" ? v.x * 60 : v.x / 60;
+var s = Math.round(min * 60), hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+return [["Horas y minutos", hh + " h " + mm + " min" + (ss ? " " + ss + " s" : ""), "texto"], ["Horas decimales", f(min / 60, 4) + " h", "texto"], ["Minutos", f(min, 2) + " min", "texto"], ["Segundos", f(min * 60, 0) + " s", "texto"], ["Días", f(min / 1440, 4) + " días", "texto"]];
+""",
+        "explicacion": """
+<h2>Minutos, horas y horas decimales</h2>
+<p>Una hora tiene 60 minutos, así que para pasar minutos a horas se divide entre 60. El resultado se puede expresar de dos formas:</p>
+<ul>
+<li><strong>Horas y minutos</strong>: 135 minutos son 2 h 15 min.</li>
+<li><strong>Horas decimales</strong>: 135 / 60 = 2,25 h. Es el formato que se usa en nóminas, partes de horas y facturas por horas, porque se puede multiplicar directamente por el precio de la hora.</li>
+</ul>
+<code class="formula">horas decimales = minutos / 60 · minutos = horas decimales × 60</code>
+<p>Cuidado con un error frecuente: 2,25 horas no son 2 h 25 min, sino 2 h 15 min (0,25 × 60 = 15). Del mismo modo, 7 h 45 min son 7,75 horas, y media hora es 0,5.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas son 90 minutos?", "1,5 horas, es decir, 1 h 30 min."),
+            ("¿Cómo paso 1,75 horas a minutos?", "Multiplica por 60: 105 minutos, que son 1 h 45 min."),
+            ("¿Cuánto es 0,1 horas en minutos?", "6 minutos."),
+        ],
+        "relacionadas": ["calculadora-horas", "horas-trabajadas-semana", "sueldo-por-hora", "horas-extra"],
+    },
 ]

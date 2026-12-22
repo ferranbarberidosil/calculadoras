@@ -8,10 +8,23 @@ Formato: `- [ ] slug — idea (categoría)`
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
-- [ ] vacaciones-colombia — días de vacaciones en Colombia (15 días hábiles por año) y su pago, con fuente del Código Sustantivo del Trabajo (trabajo-y-sueldo)
-- [ ] finiquito-mexico — finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
-- [ ] liquidacion-colombia — liquidación de un contrato en Colombia: cesantías, intereses, prima y vacaciones pendientes (trabajo-y-sueldo)
+- [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
+- [ ] metros-lineales-a-cuadrados — metros lineales a metros cuadrados según el ancho del material (conversores)
+- [ ] pulgadas-a-milimetros — pulgadas a milímetros, con fracciones como 3/8 o 1/4 (conversores)
+- [ ] velocidad-a-ritmo — km/h a minutos por kilómetro para correr o en cinta (conversores)
+- [ ] nudos-a-beaufort — velocidad del viento en km/h y nudos a escala Beaufort (conversores)
+- [ ] calorias-a-kilojulios — kcal a kJ y al revés, para etiquetas de alimentos (conversores)
+- [ ] mililitros-a-cucharadas — ml a cucharadas y cucharaditas (conversores)
+- [ ] descuento-sucesivo — dos o más descuentos seguidos (20 % + 10 %): descuento total real (compras-y-negocio)
+- [ ] precio-unitario-oferta — qué oferta sale mejor: 3x2, segunda unidad al 50 %, tamaño grande (compras-y-negocio)
+- [ ] margen-vs-markup — pasar de margen a recargo (markup) y al revés para fijar precios (compras-y-negocio)
+- [ ] cuota-hipoteca-por-plazo — comparar la cuota y los intereses totales de una hipoteca a 15, 20, 25 y 30 años (prestamos-e-hipotecas)
+- [ ] ahorro-mensual-jubilacion — cuánto ahorrar al mes para tener un capital al jubilarse con una rentabilidad dada (ahorro-e-inversion)
+- [ ] media-ponderada — media ponderada de notas o valores con sus pesos (matematicas)
+- [ ] porcentaje-de-error — error absoluto y relativo de una medida (matematicas)
+- [ ] dias-de-vida — cuántos días, horas y minutos has vivido (dia-a-dia)
+- [ ] consumo-agua-casa — litros de agua que gasta una casa al día por duchas, lavadoras y cisternas (dia-a-dia)
 
 ## Hechas
 
@@ -147,3 +160,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] litros-a-kilos — publicada el 2026-12-22
 - [x] metros-cubicos-litros — publicada el 2026-12-22
 - [x] tiempo-coccion-pavo — publicada el 2026-12-22
+- [x] vacaciones-colombia — publicada el 2026-12-22
+- [x] liquidacion-colombia — publicada el 2026-12-22
+- [x] propina — publicada el 2026-12-22
+- [x] ladrillos-metro-cuadrado — publicada el 2026-12-22
+- [x] minutos-a-horas — publicada el 2026-12-22
