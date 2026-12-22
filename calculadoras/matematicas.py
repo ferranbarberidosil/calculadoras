@@ -863,4 +863,232 @@ return [["Porcentaje de error", er * 100, "pct"], ["Error absoluto", ea, "num"],
         ],
         "relacionadas": ["variacion-porcentual", "porcentaje", "media-mediana-moda", "regla-de-tres"],
     },
+    {
+        "slug": "regla-de-tres-inversa",
+        "titulo": "Calculadora de regla de tres inversa",
+        "titulo_seo": "Regla de tres inversa: más obreros, menos días (con ejemplo)",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve una regla de tres inversa: si una cantidad aumenta, la otra disminuye. Obreros y días, grifos y horas, velocidad y tiempo.",
+        "palabras": ["regla de tres inversa", "proporcionalidad inversa", "obreros y dias", "inversamente proporcional", "regla de tres inversamente proporcional", "grifos y horas"],
+        "intro": "Escribe la situación que conoces (por ejemplo, 4 obreros tardan 12 días) y la nueva cantidad (6 obreros). La calculadora te dice cuánto sale ahora.",
+        "campos": [
+            {"id": "a1", "etiqueta": "Cantidad conocida (por ejemplo, obreros)", "valor": 4, "min": 0, "paso": "any"},
+            {"id": "b1", "etiqueta": "Resultado conocido (por ejemplo, días que tardan)", "valor": 12, "min": 0, "paso": "any"},
+            {"id": "a2", "etiqueta": "Nueva cantidad (por ejemplo, obreros ahora)", "valor": 6, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+if (!(v.a1 > 0) || !(v.b1 > 0) || !(v.a2 > 0)) return "Escribe tres números mayores que 0.";
+var k = v.a1 * v.b1, x = k / v.a2;
+var fm = function (n) { return n.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [["Nuevo resultado", x, "num"], ["Producto constante (cantidad × resultado)", k, "num"], ["Planteamiento", fm(v.a1) + " × " + fm(v.b1) + " = " + fm(v.a2) + " × x  →  x = " + fm(k) + " / " + fm(v.a2) + " = " + fm(x), "texto"], ["Cambio del resultado", (x / v.b1 - 1) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cuándo es una regla de tres inversa</h2>
+<p>Dos magnitudes son <strong>inversamente proporcionales</strong> cuando, si una se multiplica por 2, la otra se divide entre 2. Ocurre con los obreros y los días que tardan en una obra, los grifos y las horas que tarda en llenarse un depósito o la velocidad y el tiempo de un viaje.</p>
+<p>En estos casos el producto de las dos cantidades no cambia, así que:</p>
+<code class="formula">a₁ × b₁ = a₂ × x  →  x = a₁ × b₁ / a₂</code>
+<p>Ejemplo: 4 obreros tardan 12 días en hacer una obra. ¿Cuánto tardarán 6 obreros? 4 × 12 = 48 días de trabajo; 48 / 6 = <strong>8 días</strong>.</p>
+<p>Si al aumentar una cantidad la otra también aumenta (más kilos, más precio), la regla de tres es <strong>directa</strong>: usa la calculadora de regla de tres normal.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si es directa o inversa?", "Pregúntate qué pasa si duplicas la primera cantidad: si la segunda también se duplica, es directa; si se reduce a la mitad, es inversa."),
+            ("¿A 60 km/h tardo 2 horas, cuánto tardo a 80 km/h?", "60 × 2 = 120; 120 / 80 = 1,5 horas, es decir, 1 hora y media."),
+            ("¿Sirve para la regla de tres compuesta?", "No directamente. En la compuesta intervienen tres o más magnitudes; puedes resolverla encadenando varias reglas de tres simples."),
+        ],
+        "relacionadas": ["regla-de-tres", "porcentaje", "fracciones", "velocidad-media"],
+    },
+    {
+        "slug": "perimetro-figuras",
+        "titulo": "Calculadora de perímetro de figuras",
+        "titulo_seo": "Perímetro de cuadrado, rectángulo, triángulo, círculo y polígonos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el perímetro de un cuadrado, rectángulo, triángulo, círculo (longitud de la circunferencia) o polígono regular.",
+        "palabras": ["perimetro", "calcular perimetro", "perimetro del circulo", "longitud de la circunferencia", "perimetro rectangulo", "perimetro triangulo", "poligono regular", "perimetro hexagono"],
+        "intro": "Elige la figura y escribe sus medidas, todas en la misma unidad (cm, m…). El perímetro sale en esa unidad.",
+        "campos": [
+            {"id": "fig", "etiqueta": "¿Qué figura es?", "tipo": "opciones", "valor": "rectangulo",
+             "opciones": [("rectangulo", "Rectángulo"), ("cuadrado", "Cuadrado"), ("triangulo", "Triángulo"), ("circulo", "Círculo"), ("poligono", "Polígono regular (pentágono, hexágono…)")]},
+            {"id": "a", "etiqueta": "Largo", "valor": 5, "min": 0, "paso": "any",
+             "segun": {"fig": {"rectangulo": "Largo", "cuadrado": "Lado", "triangulo": "Lado 1", "circulo": "Radio (la mitad del diámetro)", "poligono": "Lado"}}},
+            {"id": "b", "etiqueta": "Ancho", "valor": 4, "min": 0, "paso": "any",
+             "segun": {"fig": {"rectangulo": "Ancho", "cuadrado": None, "triangulo": "Lado 2", "circulo": None, "poligono": None}}},
+            {"id": "c", "etiqueta": "Lado 3", "valor": 3, "min": 0, "paso": "any",
+             "segun": {"fig": {"rectangulo": None, "cuadrado": None, "triangulo": "Lado 3", "circulo": None, "poligono": None}}},
+            {"id": "n", "etiqueta": "Número de lados", "valor": 6, "min": 3, "paso": 1,
+             "segun": {"fig": {"rectangulo": None, "cuadrado": None, "triangulo": None, "circulo": None, "poligono": "Número de lados"}}},
+        ],
+        "calculo": r"""
+var f = v.fig, p;
+if (!(v.a > 0)) return "Escribe una medida mayor que 0.";
+if (f === "cuadrado") { p = 4 * v.a; return [["Perímetro", p, "num"], ["Fórmula", "4 × lado", "texto"]]; }
+if (f === "rectangulo") { if (!(v.b > 0)) return "Escribe el ancho."; p = 2 * (v.a + v.b); return [["Perímetro", p, "num"], ["Fórmula", "2 × (largo + ancho)", "texto"]]; }
+if (f === "circulo") { p = 2 * Math.PI * v.a; return [["Perímetro (longitud de la circunferencia)", p, "num"], ["Diámetro", 2 * v.a, "num"], ["Fórmula", "2 × π × radio", "texto"]]; }
+if (f === "triangulo") {
+  if (!(v.b > 0) || !(v.c > 0)) return "Escribe los tres lados.";
+  var m = Math.max(v.a, v.b, v.c);
+  if (m >= v.a + v.b + v.c - m) return "Con esos lados no se puede formar un triángulo: el lado mayor tiene que ser menor que la suma de los otros dos.";
+  p = v.a + v.b + v.c; return [["Perímetro", p, "num"], ["Fórmula", "lado 1 + lado 2 + lado 3", "texto"]];
+}
+var n = Math.round(v.n);
+if (!(n >= 3)) return "Un polígono tiene al menos 3 lados.";
+p = n * v.a;
+return [["Perímetro", p, "num"], ["Fórmula", n + " lados × lado", "texto"], ["Apotema", v.a / (2 * Math.tan(Math.PI / n)), "num"], ["Área", p * (v.a / (2 * Math.tan(Math.PI / n))) / 2, "num"]];
+""",
+        "explicacion": """
+<h2>Qué es el perímetro</h2>
+<p>El perímetro es la longitud del borde de una figura: lo que medirías si la rodearas con una cinta. Se expresa en unidades de longitud (cm, m), no en unidades cuadradas como el área.</p>
+<ul>
+<li><strong>Cuadrado</strong>: P = 4 × lado.</li>
+<li><strong>Rectángulo</strong>: P = 2 × (largo + ancho).</li>
+<li><strong>Triángulo</strong>: P = suma de los tres lados.</li>
+<li><strong>Círculo</strong>: P = 2 × π × radio (o π × diámetro). Se llama longitud de la circunferencia.</li>
+<li><strong>Polígono regular</strong>: P = número de lados × lado. Además se calcula la apotema (a = lado / (2 × tan(180° / n))) y el área (perímetro × apotema / 2).</li>
+</ul>
+<p>Ejemplo: un rectángulo de 5 × 4 m tiene un perímetro de 2 × (5 + 4) = <strong>18 m</strong>. Es lo que necesitarías de rodapié o de valla para rodearlo.</p>
+""",
+        "faq": [
+            ("¿Cuál es el perímetro de un círculo de 10 cm de diámetro?", "π × 10 ≈ 31,42 cm."),
+            ("¿El perímetro y el área son lo mismo?", "No. El perímetro mide el borde (m) y el área, la superficie de dentro (m²)."),
+            ("¿Para qué sirve en la vida real?", "Para saber cuántos metros de valla, rodapié, cenefa o cable necesitas alrededor de algo."),
+        ],
+        "relacionadas": ["area-figuras", "volumen", "pitagoras", "area-terreno-irregular"],
+    },
+    {
+        "slug": "notacion-cientifica",
+        "titulo": "Calculadora de notación científica",
+        "titulo_seo": "Notación científica: convertir números y al revés, paso a paso",
+        "categoria": "matematicas",
+        "descripcion": "Pasa un número a notación científica (3,45 × 10⁻⁴) o de notación científica a número decimal normal, con la mantisa y el exponente.",
+        "palabras": ["notacion cientifica", "pasar a notacion cientifica", "notacion cientifica a decimal", "potencias de 10", "mantisa", "exponente", "numeros muy grandes", "numeros muy pequeños"],
+        "intro": "Escribe un número normal (0,000345 o 150000000) o en notación científica (3,45e-4 o 3,45 × 10^-4). Usa la coma para los decimales.",
+        "campos": [
+            {"id": "x", "etiqueta": "Número", "tipo": "texto", "valor": "0,000345", "ejemplo": "Por ejemplo: 0,000345 · 150000000 · 3,45 × 10^-4 · 6,02e23"},
+        ],
+        "calculo": r"""
+var s = String(v.x).replace(/\s+/g, "").replace(/·/g, "x").replace(/×/g, "x").replace(/X/g, "x");
+var m = s.match(/^([+-]?[0-9.,]+)(?:x10\^?\(?([+\-−]?\d+)\)?|[eE]([+\-−]?\d+))?$/);
+if (!m) return "Escribe un número como 0,000345 o 3,45 × 10^-4.";
+var base = m[1];
+if (base.indexOf(",") >= 0) base = base.replace(/\./g, "").replace(",", ".");
+else if ((base.match(/\./g) || []).length > 1) base = base.replace(/\./g, "");
+var exp = m[2] || m[3] || "0";
+var x = parseFloat(base) * Math.pow(10, parseInt(exp.replace("−", "-"), 10));
+if (!isFinite(x)) return "El número es demasiado grande o no se entiende.";
+if (x === 0) return [["En notación científica", "0 × 10⁰", "texto"], ["Número decimal", "0", "texto"]];
+var e = Math.floor(Math.log10(Math.abs(x)));
+var man = parseFloat((x / Math.pow(10, e)).toPrecision(12));
+if (Math.abs(man) >= 10) { man = man / 10; e += 1; }
+var sup = function (n) { var d = "⁰¹²³⁴⁵⁶⁷⁸⁹"; return String(n).replace("-", "⁻").replace(/\d/g, function (c) { return d[+c]; }); };
+var manTxt = man.toLocaleString("es-ES", { maximumFractionDigits: 10 });
+var dec = x.toLocaleString("es-ES", { maximumSignificantDigits: 15 });
+return [["En notación científica", manTxt + " × 10" + sup(e), "texto"], ["Número decimal", dec, "texto"], ["Mantisa", manTxt, "texto"], ["Exponente", e, "int"], ["Formato de calculadora", String(man).replace(".", ",") + "E" + e, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se escribe un número en notación científica</h2>
+<p>La notación científica expresa un número como una <strong>mantisa</strong> (un número entre 1 y 10, sin llegar a 10) multiplicada por una <strong>potencia de 10</strong>:</p>
+<code class="formula">número = m × 10ⁿ, con 1 ≤ |m| &lt; 10</code>
+<ul>
+<li>Para un número grande, la coma se desplaza a la izquierda y el exponente es positivo: 150 000 000 = 1,5 × 10⁸.</li>
+<li>Para un número pequeño, la coma se desplaza a la derecha y el exponente es negativo: 0,000345 = 3,45 × 10⁻⁴ (la coma se ha movido 4 posiciones).</li>
+</ul>
+<p>Para volver al número decimal, se hace al revés: el exponente dice cuántas posiciones hay que mover la coma. Las calculadoras científicas lo muestran como 3,45E-4.</p>
+""",
+        "faq": [
+            ("¿Cómo se escribe 6,02 × 10²³?", "Escríbelo como 6,02e23 o 6,02 × 10^23 y la calculadora te dará el número completo."),
+            ("¿La mantisa puede ser 10?", "No: tiene que ser mayor o igual que 1 y menor que 10. 10 × 10³ se escribe 1 × 10⁴."),
+            ("¿Qué significa el exponente negativo?", "Que el número es menor que 1: 10⁻³ es 0,001."),
+        ],
+        "relacionadas": ["potencias", "raiz-cuadrada", "logaritmos", "fracciones"],
+    },
+    {
+        "slug": "decimal-a-fraccion",
+        "titulo": "Calculadora de decimal a fracción",
+        "titulo_seo": "Pasar un número decimal a fracción (también periódicos)",
+        "categoria": "matematicas",
+        "descripcion": "Convierte un número decimal en fracción simplificada, incluidos los decimales periódicos como 0,333… o 0,1666…, con el número mixto.",
+        "palabras": ["decimal a fraccion", "pasar decimal a fraccion", "fraccion generatriz", "decimal periodico a fraccion", "0,75 en fraccion", "convertir decimal en fraccion", "periodico puro", "periodico mixto"],
+        "intro": "Escribe el número decimal con coma. Si es periódico, pon entre paréntesis las cifras que se repiten: 0,(3) es 0,333… y 0,1(6) es 0,1666…",
+        "campos": [
+            {"id": "x", "etiqueta": "Número decimal", "tipo": "texto", "valor": "0,75", "ejemplo": "Por ejemplo: 0,75 · 2,125 · 0,(3) · 1,2(45)"},
+        ],
+        "calculo": r"""
+var s = String(v.x).replace(/\s+/g, "").replace(".", ",");
+var m = s.match(/^([+-]?)(\d*)(?:,(\d*)(?:\((\d+)\))?)?$/);
+if (!m || (m[2] === "" && !m[3] && !m[4])) return "Escribe un número decimal como 0,75 o un periódico como 0,1(6).";
+var neg = m[1] === "-", I = m[2] || "0", A = m[3] || "", P = m[4] || "";
+if ((I + A + P).length > 18) return "Usa como mucho 18 cifras en total.";
+var num, den, diez = function (k) { var r = 1n; for (var i = 0; i < k; i++) r *= 10n; return r; };
+if (P) { num = BigInt(I + A + P) - BigInt(I + A); den = diez(A.length) * (diez(P.length) - 1n); }
+else { num = BigInt(I + A); den = diez(A.length); }
+var a = num, b = den; while (b) { var t = a % b; a = b; b = t; }
+if (a === 0n) a = 1n;
+num /= a; den /= a;
+var sg = neg && num !== 0n ? "−" : "";
+var ent = num / den, resto = num % den;
+var mixto = den === 1n ? sg + ent : (ent > 0n ? sg + ent + " y " + resto + "/" + den : sg + num + "/" + den);
+var tipo = P ? (A ? "periódico mixto" : "periódico puro") : "decimal exacto";
+return [["Fracción simplificada", sg + num + "/" + den, "texto"], ["Número mixto", mixto, "texto"], ["Numerador", sg + num, "texto"], ["Denominador", String(den), "texto"], ["Tipo de decimal", tipo, "texto"], ["Valor aproximado", (neg ? -1 : 1) * Number(num) / Number(den), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo pasar un decimal a fracción</h2>
+<p><strong>Decimal exacto</strong>: se pone el número sin coma en el numerador y un 1 seguido de tantos ceros como decimales en el denominador, y se simplifica. Ejemplo: 0,75 = 75/100 = <strong>3/4</strong> (dividiendo entre 25).</p>
+<p><strong>Decimal periódico</strong>: se usa la fracción generatriz.</p>
+<code class="formula">fracción = (número sin coma − parte que no se repite) / (tantos 9 como cifras del periodo, seguidos de tantos 0 como cifras no periódicas tras la coma)</code>
+<ul>
+<li>0,(3) = 3/9 = 1/3.</li>
+<li>0,1(6) = (16 − 1) / 90 = 15/90 = 1/6.</li>
+<li>1,2(45) = (1245 − 12) / 990 = 1233/990 = 137/110.</li>
+</ul>
+<p>La simplificación se hace dividiendo numerador y denominador entre su máximo común divisor.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo 0,666…?", "Pon 0,(6): el resultado es 2/3."),
+            ("¿Y 0,999…?", "0,(9) es exactamente 1: la calculadora da 1/1."),
+            ("¿Qué es un número mixto?", "Una parte entera y una fracción menor que 1: 2,125 = 17/8 = 2 y 1/8."),
+        ],
+        "relacionadas": ["fracciones", "mcd-mcm", "porcentaje", "notacion-cientifica"],
+    },
+    {
+        "slug": "logaritmos",
+        "titulo": "Calculadora de logaritmos",
+        "titulo_seo": "Calculadora de logaritmos: base 10, neperiano (ln) y cualquier base",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el logaritmo de un número en base 10, en base e (neperiano o ln), en base 2 o en cualquier otra base, con la comprobación.",
+        "palabras": ["logaritmo", "calculadora de logaritmos", "logaritmo neperiano", "ln", "logaritmo en base 2", "log10", "logaritmo decimal", "cambio de base"],
+        "intro": "Escribe el número y elige la base del logaritmo.",
+        "campos": [
+            {"id": "x", "etiqueta": "Número", "valor": 1000, "paso": "any"},
+            {"id": "b", "etiqueta": "Base", "tipo": "opciones", "valor": "10",
+             "opciones": [("10", "Base 10 (logaritmo decimal)"), ("e", "Base e (logaritmo neperiano, ln)"), ("2", "Base 2"), ("otra", "Otra base")]},
+            {"id": "ob", "etiqueta": "Base", "valor": 3, "paso": "any", "segun": {"b": {"10": None, "e": None, "2": None, "otra": "Base"}}},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "El logaritmo solo existe para números mayores que 0.";
+var b = v.b === "10" ? 10 : v.b === "e" ? Math.E : v.b === "2" ? 2 : v.ob;
+if (!(b > 0) || b === 1) return "La base tiene que ser mayor que 0 y distinta de 1.";
+var r = Math.log(v.x) / Math.log(b);
+if (Math.abs(r - Math.round(r)) < 1e-12) r = Math.round(r);
+var fm = function (n) { return n.toLocaleString("es-ES", { maximumFractionDigits: 10 }); };
+var bt = v.b === "e" ? "e" : fm(b);
+return [["Logaritmo", fm(r), "texto"], ["Comprobación", bt + " elevado a " + fm(r) + " = " + fm(Math.pow(b, r)), "texto"], ["Logaritmo decimal (log₁₀)", fm(Math.log10(v.x)), "texto"], ["Logaritmo neperiano (ln)", fm(Math.log(v.x)), "texto"], ["Logaritmo en base 2", fm(Math.log2(v.x)), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es un logaritmo</h2>
+<p>El logaritmo en base b de un número x es el exponente al que hay que elevar b para obtener x:</p>
+<code class="formula">log_b(x) = y  ⇔  bʸ = x</code>
+<p>Ejemplo: log₁₀(1000) = 3, porque 10³ = 1000. log₂(8) = 3, porque 2³ = 8.</p>
+<ul>
+<li><strong>Logaritmo decimal</strong> (log): base 10. Se usa en la escala de decibelios, el pH o la escala de Richter.</li>
+<li><strong>Logaritmo neperiano</strong> (ln): base e ≈ 2,71828. Aparece en el interés compuesto continuo y en el crecimiento de poblaciones.</li>
+<li><strong>Base 2</strong>: muy usada en informática (bits).</li>
+</ul>
+<p>Para cualquier otra base se usa el <strong>cambio de base</strong>: log_b(x) = ln(x) / ln(b).</p>
+""",
+        "faq": [
+            ("¿Por qué no existe el logaritmo de 0 o de un número negativo?", "Porque ninguna potencia de una base positiva da 0 ni un número negativo."),
+            ("¿Cuánto es el logaritmo de 1?", "0 en cualquier base, porque cualquier número elevado a 0 es 1."),
+            ("¿Cómo calculo log₃(81)?", "Elige «Otra base», pon 3 y el número 81: el resultado es 4."),
+        ],
+        "relacionadas": ["potencias", "raiz-cuadrada", "notacion-cientifica", "interes-compuesto"],
+    },
 ]

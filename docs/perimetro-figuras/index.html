@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perímetro de cuadrado, rectángulo, triángulo, círculo y polígonos | TodoCalcula</title>
+<meta name="description" content="Calcula el perímetro de un cuadrado, rectángulo, triángulo, círculo (longitud de la circunferencia) o polígono regular.">
+<link rel="canonical" href="https://todocalcula.es/perimetro-figuras/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Perímetro de cuadrado, rectángulo, triángulo, círculo y polígonos | TodoCalcula">
+<meta property="og:description" content="Calcula el perímetro de un cuadrado, rectángulo, triángulo, círculo (longitud de la circunferencia) o polígono regular.">
+<meta property="og:url" content="https://todocalcula.es/perimetro-figuras/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de perímetro de figuras", "url": "https://todocalcula.es/perimetro-figuras/", "description": "Calcula el perímetro de un cuadrado, rectángulo, triángulo, círculo (longitud de la circunferencia) o polígono regular.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el perímetro de un círculo de 10 cm de diámetro?", "acceptedAnswer": {"@type": "Answer", "text": "π × 10 ≈ 31,42 cm."}}, {"@type": "Question", "name": "¿El perímetro y el área son lo mismo?", "acceptedAnswer": {"@type": "Answer", "text": "No. El perímetro mide el borde (m) y el área, la superficie de dentro (m²)."}}, {"@type": "Question", "name": "¿Para qué sirve en la vida real?", "acceptedAnswer": {"@type": "Answer", "text": "Para saber cuántos metros de valla, rodapié, cenefa o cable necesitas alrededor de algo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de perímetro de figuras", "item": "https://todocalcula.es/perimetro-figuras/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de perímetro de figuras</span></nav>
+  <h1>Calculadora de perímetro de figuras</h1>
+  <p class="intro">Elige la figura y escribe sus medidas, todas en la misma unidad (cm, m…). El perímetro sale en esa unidad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="fig"><span class="et">¿Qué figura es?</span><select id="fig" name="fig"><option value="rectangulo" selected>Rectángulo</option><option value="cuadrado">Cuadrado</option><option value="triangulo">Triángulo</option><option value="circulo">Círculo</option><option value="poligono">Polígono regular (pentágono, hexágono…)</option></select></label><label class="campo" for="a" data-segun="{&quot;fig&quot;: {&quot;rectangulo&quot;: &quot;Largo&quot;, &quot;cuadrado&quot;: &quot;Lado&quot;, &quot;triangulo&quot;: &quot;Lado 1&quot;, &quot;circulo&quot;: &quot;Radio (la mitad del diámetro)&quot;, &quot;poligono&quot;: &quot;Lado&quot;}}"><span class="et">Largo</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="5"></label><label class="campo" for="b" data-segun="{&quot;fig&quot;: {&quot;rectangulo&quot;: &quot;Ancho&quot;, &quot;cuadrado&quot;: null, &quot;triangulo&quot;: &quot;Lado 2&quot;, &quot;circulo&quot;: null, &quot;poligono&quot;: null}}"><span class="et">Ancho</span><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="4"></label><label class="campo" for="c" data-segun="{&quot;fig&quot;: {&quot;rectangulo&quot;: null, &quot;cuadrado&quot;: null, &quot;triangulo&quot;: &quot;Lado 3&quot;, &quot;circulo&quot;: null, &quot;poligono&quot;: null}}"><span class="et">Lado 3</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="3"></label><label class="campo" for="n" data-segun="{&quot;fig&quot;: {&quot;rectangulo&quot;: null, &quot;cuadrado&quot;: null, &quot;triangulo&quot;: null, &quot;circulo&quot;: null, &quot;poligono&quot;: &quot;Número de lados&quot;}}"><span class="et">Número de lados</span><input type="number" inputmode="decimal" step="1" min="3" id="n" name="n" value="6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el perímetro</h2>
+<p>El perímetro es la longitud del borde de una figura: lo que medirías si la rodearas con una cinta. Se expresa en unidades de longitud (cm, m), no en unidades cuadradas como el área.</p>
+<ul>
+<li><strong>Cuadrado</strong>: P = 4 × lado.</li>
+<li><strong>Rectángulo</strong>: P = 2 × (largo + ancho).</li>
+<li><strong>Triángulo</strong>: P = suma de los tres lados.</li>
+<li><strong>Círculo</strong>: P = 2 × π × radio (o π × diámetro). Se llama longitud de la circunferencia.</li>
+<li><strong>Polígono regular</strong>: P = número de lados × lado. Además se calcula la apotema (a = lado / (2 × tan(180° / n))) y el área (perímetro × apotema / 2).</li>
+</ul>
+<p>Ejemplo: un rectángulo de 5 × 4 m tiene un perímetro de 2 × (5 + 4) = <strong>18 m</strong>. Es lo que necesitarías de rodapié o de valla para rodearlo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuál es el perímetro de un círculo de 10 cm de diámetro?</summary><p>π × 10 ≈ 31,42 cm.</p></details><details><summary>¿El perímetro y el área son lo mismo?</summary><p>No. El perímetro mide el borde (m) y el área, la superficie de dentro (m²).</p></details><details><summary>¿Para qué sirve en la vida real?</summary><p>Para saber cuántos metros de valla, rodapié, cenefa o cable necesitas alrededor de algo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../area-figuras/"><strong>Calculadora de áreas y perímetros</strong><span>Calcula el área y el perímetro de un círculo, cuadrado, rectángulo o triángulo. Útil también para calcular metros cuadrados.</span></a><a class="tarjeta" href="../volumen/"><strong>Calculadora de volumen</strong><span>Calcula el volumen de un cubo, prisma, cilindro, esfera o cono, y conviértelo a litros si mides en centímetros.</span></a><a class="tarjeta" href="../pitagoras/"><strong>Calculadora del teorema de Pitágoras</strong><span>Calcula la hipotenusa o un cateto de un triángulo rectángulo con el teorema de Pitágoras, además del área, el perímetro y los ángulos.</span></a><a class="tarjeta" href="../area-terreno-irregular/"><strong>Calculadora del área de un terreno de cuatro lados</strong><span>Calcula la superficie de un terreno, una parcela o una habitación con cuatro lados distintos a partir de las medidas de los lados y una diagonal.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "fig", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = v.fig, p;
+if (!(v.a > 0)) return "Escribe una medida mayor que 0.";
+if (f === "cuadrado") { p = 4 * v.a; return [["Perímetro", p, "num"], ["Fórmula", "4 × lado", "texto"]]; }
+if (f === "rectangulo") { if (!(v.b > 0)) return "Escribe el ancho."; p = 2 * (v.a + v.b); return [["Perímetro", p, "num"], ["Fórmula", "2 × (largo + ancho)", "texto"]]; }
+if (f === "circulo") { p = 2 * Math.PI * v.a; return [["Perímetro (longitud de la circunferencia)", p, "num"], ["Diámetro", 2 * v.a, "num"], ["Fórmula", "2 × π × radio", "texto"]]; }
+if (f === "triangulo") {
+  if (!(v.b > 0) || !(v.c > 0)) return "Escribe los tres lados.";
+  var m = Math.max(v.a, v.b, v.c);
+  if (m >= v.a + v.b + v.c - m) return "Con esos lados no se puede formar un triángulo: el lado mayor tiene que ser menor que la suma de los otros dos.";
+  p = v.a + v.b + v.c; return [["Perímetro", p, "num"], ["Fórmula", "lado 1 + lado 2 + lado 3", "texto"]];
+}
+var n = Math.round(v.n);
+if (!(n >= 3)) return "Un polígono tiene al menos 3 lados.";
+p = n * v.a;
+return [["Perímetro", p, "num"], ["Fórmula", n + " lados × lado", "texto"], ["Apotema", v.a / (2 * Math.tan(Math.PI / n)), "num"], ["Área", p * (v.a / (2 * Math.tan(Math.PI / n))) / 2, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

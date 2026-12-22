@@ -30,3 +30,4 @@
 | 2026-12-22 | 5 (publicadas directamente: metros lineales a cuadrados, pulgadas a milímetros, velocidad a ritmo, escala de Beaufort y calorías a kilojulios) | 173 |
 | 2026-12-22 | 5 (publicadas directamente: mililitros a cucharadas, descuentos sucesivos, ofertas 3x2 y segunda unidad, margen y markup, y comparador de plazos de hipoteca) | 178 |
 | 2026-12-22 | 5 (publicadas directamente: ahorro mensual para la jubilación, media ponderada, porcentaje de error, días vividos y consumo de agua en casa) | 183 |
+| 2026-12-22 | 5 (publicadas directamente: regla de tres inversa, perímetro de figuras, notación científica, decimal a fracción y logaritmos) | 188 |

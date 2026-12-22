@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] regla-de-tres-inversa — regla de tres inversa: más obreros, menos días (matematicas)
-- [ ] perimetro-figuras — perímetro de cuadrado, rectángulo, triángulo, círculo y polígonos regulares (matematicas)
-- [ ] notacion-cientifica — pasar números a notación científica y al revés (matematicas)
-- [ ] decimal-a-fraccion — convertir un número decimal en fracción simplificada (matematicas)
-- [ ] logaritmos — logaritmo en cualquier base, natural y decimal (matematicas)
 - [ ] pendiente-porcentaje-grados — pendiente de una rampa o un tejado en %, grados y desnivel (matematicas)
 - [ ] binario-decimal-hexadecimal — pasar números entre binario, decimal y hexadecimal (conversores)
 - [ ] yardas-a-metros — yardas a metros y al revés (conversores)
@@ -181,3 +176,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] porcentaje-de-error — publicada el 2026-12-22
 - [x] dias-de-vida — publicada el 2026-12-22
 - [x] consumo-agua-casa — publicada el 2026-12-22
+- [x] regla-de-tres-inversa — publicada el 2026-12-22
+- [x] perimetro-figuras — publicada el 2026-12-22
+- [x] notacion-cientifica — publicada el 2026-12-22
+- [x] decimal-a-fraccion — publicada el 2026-12-22
+- [x] logaritmos — publicada el 2026-12-22
