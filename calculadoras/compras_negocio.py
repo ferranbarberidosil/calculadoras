@@ -266,4 +266,119 @@ return [[v.modo === "sin" ? "Precio final con IVA" : "Precio neto sin IVA", p(v.
         ],
         "relacionadas": ["iva", "precio-con-iva-mexico", "descuento", "margen-beneficio"],
     },
+{
+        "slug": "iva-colombia",
+        "titulo": "Calculadora de IVA en Colombia (19 % y 5 %)",
+        "titulo_seo": "Calcular IVA en Colombia: sumar o sacar el 19 % (o el 5 %)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Colombia: suma el 19 % o el 5 % a un precio o saca el IVA de un precio que ya lo incluye. Con las tarifas del Estatuto Tributario.",
+        "palabras": ["iva colombia", "19%", "5%", "sacar iva", "precio con iva", "dian", "desglosar iva", "base gravable"],
+        "intro": "Escribe el valor en pesos, elige si ya incluye IVA y la tarifa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Valor", "valor": 100000, "min": 0, "paso": "any", "unidad": "COP"},
+            {"id": "modo", "etiqueta": "El valor es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin IVA (quiero sumarlo)"), ("con", "Con IVA incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tarifa de IVA", "tipo": "opciones", "valor": 19, "opciones": [(19, "19 % (tarifa general)"), (5, "5 % (tarifa diferencial)"), (0, "0 % (bienes exentos)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-CO", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
+var base = v.modo === "sin" ? v.x : v.x / (1 + v.t / 100), iva = base * v.t / 100;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA (base gravable)", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (" + v.t + " %)", p(iva), "texto"], ["Base sin IVA", p(base), "texto"], ["Total con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>Tarifas del IVA en Colombia</h2>
+<ul>
+<li><strong>19 %</strong>: tarifa general (artículo 468 del Estatuto Tributario). Es la de la mayoría de bienes y servicios.</li>
+<li><strong>5 %</strong>: tarifa diferencial para los bienes y servicios del artículo 468-1 y 468-3, como algunos alimentos procesados, ciertos productos agrícolas e insumos y la vivienda nueva por encima de cierto valor. En 2026 el Decreto 1474 de 2025 intentó pasar algunos de estos bienes (licores y vinos) al 19 %, pero la Corte Constitucional lo suspendió el 29 de enero de 2026 y volvió a aplicarse el 5 %.</li>
+<li><strong>0 %</strong>: bienes exentos (artículo 477), como la carne, el huevo o la leche, que no generan IVA en la venta. Los bienes excluidos (artículo 424) directamente no causan el impuesto.</li>
+</ul>
+<code class="formula">con IVA = base × (1 + tarifa) · base = total / (1 + tarifa)</code>
+<p>Para sacar el IVA de un precio que ya lo incluye no se resta el 19 % del total: se divide entre 1,19. De $ 119.000 con IVA, la base es $ 100.000 y el IVA, $ 19.000.</p>
+<p>Fuentes: Estatuto Tributario (artículos 468 y 468-1) y Concepto DIAN 4031 de 2026, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el IVA del 19 % de un precio?", "Divide el precio entre 1,19 para obtener la base sin IVA. La diferencia entre el precio y la base es el IVA."),
+            ("¿Cuánto es el IVA de 100.000 pesos?", "19.000 pesos con la tarifa general, así que el total es 119.000 pesos."),
+            ("¿Qué diferencia hay entre bienes exentos y excluidos?", "Los exentos están gravados al 0 % y quien los vende puede pedir la devolución del IVA que pagó en sus compras; los excluidos no causan IVA y no dan ese derecho."),
+        ],
+        "relacionadas": ["iva", "precio-con-iva-mexico", "iva-argentina", "descuento"],
+    },
+    {
+        "slug": "precio-venta-amazon",
+        "titulo": "Calculadora de precio de venta en Amazon y marketplaces",
+        "titulo_seo": "Precio de venta en Amazon: comisiones, envío, IVA y margen",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula a qué precio vender en Amazon, eBay u otro marketplace para cubrir el coste, el envío, la comisión y el IVA, y ganar el margen que quieres.",
+        "palabras": ["amazon", "marketplace", "comision amazon", "precio de venta", "fba", "ebay", "margen", "vender online"],
+        "intro": "Escribe lo que te cuesta el producto, el envío y la comisión del marketplace, y el margen que quieres ganar.",
+        "campos": [
+            {"id": "coste", "etiqueta": "Coste del producto (sin IVA)", "valor": 10, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "envio", "etiqueta": "Envío y logística por unidad", "valor": 4, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "com", "etiqueta": "Comisión del marketplace", "valor": 15, "min": 0, "max": 90, "paso": "any", "unidad": "% del precio"},
+            {"id": "fija", "etiqueta": "Tarifa fija por venta", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "m", "etiqueta": "Margen que quieres ganar", "valor": 20, "min": 0, "max": 90, "paso": "any", "unidad": "% del precio sin IVA"},
+            {"id": "iva", "etiqueta": "IVA del producto", "tipo": "opciones", "valor": 21, "opciones": [(21, "21 % (general)"), (10, "10 % (reducido)"), (4, "4 % (superreducido)"), (0, "Sin IVA")]},
+        ],
+        "calculo": r"""
+var i = v.iva / 100, c = v.com / 100, m = v.m / 100, F = v.coste + v.envio + v.fija;
+var d = (1 - m) / (1 + i) - c;
+if (d <= 0) return "Con esa comisión y ese margen no hay precio posible: baja el margen.";
+var P = F / d, sin = P / (1 + i), comision = c * P, benef = sin - comision - F;
+return [["Precio de venta (con IVA)", P, "eur"], ["Precio sin IVA", sin, "eur"], ["IVA que pagas a Hacienda", P - sin, "eur"], ["Comisión del marketplace", comision + v.fija, "eur"], ["Beneficio por unidad", benef, "eur"], ["Margen sobre el coste", F > 0 ? benef / (v.coste + v.envio) * 100 : 0, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En Amazon y la mayoría de marketplaces la comisión se cobra sobre el <strong>precio total que paga el cliente, IVA incluido</strong>. Por eso no basta con sumar costes y margen: hay que despejar el precio de forma que, después de quitar el IVA, la comisión, la tarifa fija, el envío y el coste, quede el margen que buscas.</p>
+<code class="formula">precio = (coste + envío + tarifa fija) / [(1 − margen) / (1 + IVA) − comisión]</code>
+<p>El margen se mide sobre el precio sin IVA. Por ejemplo, con un coste de 10 €, 4 € de envío, un 15 % de comisión, un 20 % de margen y un 21 % de IVA, el precio es de 27,39 €: sin IVA son 22,64 €, la comisión 4,11 € y te quedan 4,53 € de beneficio (el 20 % de 22,64 €).</p>
+<p>La comisión depende de la categoría y del marketplace (en Amazon suele estar entre el 7 % y el 15 %, con mínimos por artículo). Consulta la tabla vigente de tu vendedor y añade aparte las cuotas mensuales y la publicidad.</p>
+""",
+        "faq": [
+            ("¿La comisión de Amazon se calcula con o sin IVA?", "Sobre el precio total de venta, con el IVA incluido, y también sobre el envío que pague el cliente."),
+            ("¿Qué margen es razonable en Amazon?", "Muchos vendedores buscan al menos un 15-25 % sobre el precio sin IVA para cubrir devoluciones, publicidad y cuotas mensuales."),
+            ("¿Por qué no me sale el precio con un margen alto?", "Si la comisión más el margen se comen todo el precio, ninguna cifra cubre los costes. Baja el margen o busca un marketplace con menos comisión."),
+        ],
+        "relacionadas": ["margen-beneficio", "iva", "punto-equilibrio", "descuento"],
+    },
+    {
+        "slug": "roi-marketing",
+        "titulo": "Calculadora de ROI y ROAS de una campaña de publicidad",
+        "titulo_seo": "Calcular ROI y ROAS de campañas: Google Ads, Meta y más",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ROAS, el ROI real, el coste por venta (CPA) y el ROAS mínimo para no perder dinero en una campaña de publicidad online.",
+        "palabras": ["roi", "roas", "cpa", "google ads", "facebook ads", "retorno de la inversion", "publicidad", "marketing"],
+        "intro": "Escribe lo que has gastado en la campaña, lo que has vendido gracias a ella y el margen bruto de tus productos.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Inversión en publicidad", "valor": 1000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "ing", "etiqueta": "Ventas generadas por la campaña", "valor": 4000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "mg", "etiqueta": "Margen bruto de los productos", "valor": 40, "min": 0, "max": 100, "paso": "any", "unidad": "% de las ventas"},
+            {"id": "n", "etiqueta": "Número de ventas (pedidos)", "valor": 50, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.inv <= 0) return "Escribe cuánto has invertido en la campaña.";
+var bruto = v.ing * v.mg / 100, roi = (bruto - v.inv) / v.inv * 100, r = [];
+r.push(["ROAS", (v.ing / v.inv).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " (" + Math.round(v.ing / v.inv * 100) + " %)", "texto"]);
+r.push(["ROI real (sobre el margen)", roi, "pct"]);
+r.push(["Beneficio después de la publicidad", bruto - v.inv, "eur"]);
+if (v.mg > 0) r.push(["ROAS mínimo para no perder", (100 / v.mg).toLocaleString("es-ES", { maximumFractionDigits: 2 }), "texto"]);
+if (v.n > 0) { r.push(["Coste por venta (CPA)", v.inv / v.n, "eur"]); r.push(["Ticket medio", v.ing / v.n, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>ROAS y ROI no son lo mismo</h2>
+<ul>
+<li><strong>ROAS</strong> (retorno del gasto publicitario) = ventas / inversión. Un ROAS de 4 significa que por cada euro invertido has vendido cuatro.</li>
+<li><strong>ROI</strong> = (margen bruto de esas ventas − inversión) / inversión. Tiene en cuenta lo que te cuesta el producto, así que dice si de verdad ganas dinero.</li>
+<li><strong>ROAS mínimo</strong> = 1 / margen bruto. Con un margen del 40 %, necesitas un ROAS de 2,5 solo para cubrir la publicidad.</li>
+<li><strong>CPA</strong> = inversión / número de ventas.</li>
+</ul>
+<code class="formula">ROAS = ventas / inversión · ROI = (ventas × margen − inversión) / inversión</code>
+<p>Ejemplo: 1.000 € de inversión, 4.000 € de ventas y un margen del 40 %. El ROAS es 4, pero el margen de esas ventas es de 1.600 €, así que el beneficio es de 600 € y el ROI, del 60 %.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ROAS?", "Depende del margen: con un margen del 50 % cualquier ROAS por encima de 2 es rentable; con un margen del 20 % necesitas más de 5."),
+            ("¿Por qué mi ROAS es alto y pierdo dinero?", "Porque el ROAS no descuenta el coste del producto. Mira el ROI o compara tu ROAS con el ROAS mínimo."),
+            ("¿El ROI debe incluir otros costes?", "Para ser exacto, sí: suma a la inversión las comisiones de agencia, el diseño de los anuncios y los envíos que no cobres."),
+        ],
+        "relacionadas": ["rentabilidad-inversion", "margen-beneficio", "punto-equilibrio", "porcentaje"],
+    },
 ]

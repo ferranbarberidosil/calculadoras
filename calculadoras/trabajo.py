@@ -664,4 +664,54 @@ return r;
         ],
         "relacionadas": ["tarifa-freelance", "sueldo-por-hora", "cuota-autonomo"],
     },
+{
+        "slug": "coste-empleado",
+        "titulo": "Calculadora del coste de un empleado para la empresa",
+        "titulo_seo": "Coste de un trabajador para la empresa en 2026: Seguridad Social incluida",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto le cuesta a la empresa un trabajador en España en 2026: sueldo bruto más las cotizaciones a la Seguridad Social a cargo de la empresa.",
+        "palabras": ["coste empresa", "coste trabajador", "seguridad social empresa", "cotizacion empresa", "cuanto cuesta un empleado", "contratar", "2026"],
+        "intro": "Escribe el sueldo bruto anual del trabajador y el tipo de contrato. Te decimos lo que paga la empresa en total.",
+        "campos": [
+            {"id": "b", "etiqueta": "Sueldo bruto anual", "valor": 30000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "ct", "etiqueta": "Tipo de contrato", "tipo": "opciones", "valor": "ind", "opciones": [("ind", "Indefinido"), ("tem", "Temporal (duración determinada)")]},
+            {"id": "at", "etiqueta": "Tipo de accidentes de trabajo (AT/EP)", "valor": 1.5, "min": 0, "max": 10, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+if (v.b <= 0) return "Escribe el sueldo bruto anual.";
+var mes = v.b / 12, MAX = 5101.20, base = Math.min(mes, MAX);
+var des = v.ct === "ind" ? 5.50 : 6.70, tipo = 23.60 + des + 0.20 + 0.60 + 0.75 + v.at;
+var ss = base * tipo / 100;
+// Cotización adicional de solidaridad (2026) sobre lo que pasa de la base máxima
+var exceso = mes - MAX, sol = 0, solT = 0;
+if (exceso > 0) {
+  var t1 = Math.min(exceso, 5611.32 - MAX), t2 = Math.min(Math.max(exceso - (5611.32 - MAX), 0), 7651.80 - 5611.32), t3 = Math.max(mes - 7651.80, 0);
+  sol = t1 * 0.0096 + t2 * 0.0104 + t3 * 0.0122; solT = t1 * 0.0019 + t2 * 0.0021 + t3 * 0.0024;
+}
+var trab = base * (4.70 + (v.ct === "ind" ? 1.55 : 1.60) + 0.10 + 0.15) / 100 + solT;
+var anual = (ss + sol) * 12;
+return [["Coste total anual para la empresa", v.b + anual, "eur"], ["Coste medio al mes", (v.b + anual) / 12, "eur"], ["Seguridad Social a cargo de la empresa (año)", anual, "eur"], ["Sobrecoste sobre el bruto", anual / v.b * 100, "pct"], ["Cotización del trabajador (sale de su bruto, año)", trab * 12, "eur"]];
+""",
+        "explicacion": """
+<h2>Qué paga la empresa además del sueldo</h2>
+<p>Además del sueldo bruto, la empresa cotiza a la Seguridad Social por cada trabajador. Los tipos de 2026 a cargo de la empresa son:</p>
+<ul>
+<li><strong>Contingencias comunes</strong>: 23,60 %.</li>
+<li><strong>Desempleo</strong>: 5,50 % en contratos indefinidos y 6,70 % en los de duración determinada.</li>
+<li><strong>FOGASA</strong>: 0,20 %. <strong>Formación profesional</strong>: 0,60 %.</li>
+<li><strong>Mecanismo de Equidad Intergeneracional (MEI)</strong>: 0,75 %.</li>
+<li><strong>Accidentes de trabajo y enfermedades profesionales</strong>: depende de la actividad (tarifa por CNAE). En oficinas ronda el 1 %, y en la construcción o la industria es mayor.</li>
+</ul>
+<p>Se cotiza sobre el sueldo mensual con las pagas extra prorrateadas, con un tope (base máxima) de <strong>5.101,20 € al mes</strong> en 2026. Por la parte del sueldo que pasa de ese tope se paga la <strong>cotización adicional de solidaridad</strong>: la empresa aporta el 0,96 %, 1,04 % o 1,22 % según el tramo.</p>
+<code class="formula">coste total = bruto anual + base mensual × tipo empresa × 12</code>
+<p>Ejemplo: con 30.000 € brutos y contrato indefinido, la base es de 2.500 € al mes. Con un 1,5 % de AT/EP, el tipo de la empresa es del 32,15 %: 803,75 € al mes, 9.645 € al año. El coste total es de 39.645 €.</p>
+<p>No incluye otros gastos como la prevención de riesgos, la formación, el material o las indemnizaciones al terminar el contrato. Fuente: Orden PJC/297/2026 de cotización a la Seguridad Social (BOE), consultada en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto le cuesta a la empresa un sueldo de 1.500 € netos?", "Primero calcula el bruto (con la calculadora de sueldo neto) y escríbelo aquí. Como orientación, el coste para la empresa suele ser un 31-33 % más que el bruto."),
+            ("¿Las pagas extra cambian el coste?", "No: se cotiza por el sueldo anual repartido en 12 meses, cobre el trabajador 12 o 14 pagas."),
+            ("¿Por qué un contrato temporal cuesta más?", "Porque el tipo de desempleo es más alto (6,70 % frente a 5,50 %) y, en contratos de menos de 30 días, se paga además una cotización fija adicional al darlos de baja."),
+        ],
+        "relacionadas": ["sueldo-neto-espana", "sueldo-pagas", "indemnizacion-despido", "cuota-autonomo"],
+    },
 ]

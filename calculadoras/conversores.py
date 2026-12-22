@@ -474,4 +474,39 @@ return [["En metros cuadrados", f(m2, 2) + " m²", "texto"], ["En hectáreas", f
         ],
         "relacionadas": ["area-figuras", "metros-pies", "rentabilidad-alquiler"],
     },
+{
+        "slug": "kw-a-cv",
+        "titulo": "Conversor de kW a CV (y de CV a kW)",
+        "titulo_seo": "Convertir kW a CV, caballos de vapor y hp",
+        "categoria": "conversores",
+        "descripcion": "Convierte la potencia de un coche o un motor entre kilovatios (kW), caballos de vapor (CV) y caballos ingleses (hp). Con la fórmula exacta.",
+        "palabras": ["kw a cv", "cv a kw", "caballos de vapor", "hp", "potencia coche", "kilovatios", "caballos"],
+        "intro": "Escribe la potencia y elige la unidad en la que está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Potencia", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "kw", "opciones": [("kw", "Kilovatios (kW)"), ("cv", "Caballos de vapor (CV)"), ("hp", "Caballos ingleses (hp)")]},
+        ],
+        "calculo": r"""
+var w = v.x * { kw: 1000, cv: 735.49875, hp: 745.69987 }[v.de];
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [["En kW", f(w / 1000) + " kW", "texto"], ["En CV", f(w / 735.49875) + " CV", "texto"], ["En hp", f(w / 745.69987) + " hp", "texto"], ["En vatios", f(w) + " W", "texto"]];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<ul>
+<li><strong>1 CV</strong> (caballo de vapor métrico, el que se usa en España y Europa) = 735,49875 W, es decir, 0,7355 kW.</li>
+<li><strong>1 kW</strong> = 1,35962 CV.</li>
+<li><strong>1 hp</strong> (horsepower, el caballo inglés de las fichas de EE. UU. y Reino Unido) = 745,7 W, algo más que un CV.</li>
+</ul>
+<code class="formula">CV = kW × 1,35962 · kW = CV × 0,73550</code>
+<p>En la ficha técnica y en el permiso de circulación la potencia oficial aparece en kW. Por ejemplo, un coche de 100 kW tiene unos 136 CV.</p>
+<p>Ojo: los <strong>caballos fiscales</strong> (CVF), que se usan para el impuesto de circulación, no son lo mismo. Se calculan con la cilindrada y el número de cilindros, no con la potencia real.</p>
+""",
+        "faq": [
+            ("¿Cuántos CV son 100 kW?", "Unos 135,96 CV, que se suelen redondear a 136 CV."),
+            ("¿Cuántos kW son 150 CV?", "110,32 kW."),
+            ("¿Es lo mismo CV que hp?", "No exactamente: 1 hp equivale a 1,0139 CV. Un motor de 300 hp tiene unos 304 CV."),
+        ],
+        "relacionadas": ["consumo-electrico", "coste-coche-electrico-vs-gasolina", "km-h-a-nudos"],
+    },
 ]

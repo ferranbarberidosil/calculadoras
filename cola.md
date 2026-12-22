@@ -7,11 +7,6 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] iva-colombia — IVA de Colombia (19 %), con fuente oficial de la DIAN (compras-y-negocio)
-- [ ] precio-venta-amazon — precio de venta con comisiones de marketplace y envío (compras-y-negocio)
-- [ ] roi-marketing — ROI y ROAS de una campaña de publicidad (compras-y-negocio)
-- [ ] coste-empleado — coste total de un empleado para la empresa (trabajo-y-sueldo)
-- [ ] kw-a-cv — kilovatios a caballos de vapor (CV) y al revés, para coches y motores (conversores)
 - [ ] bar-psi — presión de neumáticos: bar, psi y kPa (conversores)
 - [ ] talla-zapatos — tallas de zapatos EU, US, UK y cm (conversores)
 - [ ] edad-gato — edad de un gato en años humanos (dia-a-dia)
@@ -105,3 +100,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] hectareas-metros — publicada el 2026-12-19
 - [x] precio-con-iva-mexico — publicada el 2026-12-19
 - [x] iva-argentina — publicada el 2026-12-19
+- [x] iva-colombia — publicada el 2026-12-22
+- [x] precio-venta-amazon — publicada el 2026-12-22
+- [x] roi-marketing — publicada el 2026-12-22
+- [x] coste-empleado — publicada el 2026-12-22
+- [x] kw-a-cv — publicada el 2026-12-22

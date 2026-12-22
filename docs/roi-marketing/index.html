@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular ROI y ROAS de campañas: Google Ads, Meta y más | TodoCalcula</title>
+<meta name="description" content="Calcula el ROAS, el ROI real, el coste por venta (CPA) y el ROAS mínimo para no perder dinero en una campaña de publicidad online.">
+<link rel="canonical" href="https://todocalcula.es/roi-marketing/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular ROI y ROAS de campañas: Google Ads, Meta y más | TodoCalcula">
+<meta property="og:description" content="Calcula el ROAS, el ROI real, el coste por venta (CPA) y el ROAS mínimo para no perder dinero en una campaña de publicidad online.">
+<meta property="og:url" content="https://todocalcula.es/roi-marketing/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de ROI y ROAS de una campaña de publicidad", "url": "https://todocalcula.es/roi-marketing/", "description": "Calcula el ROAS, el ROI real, el coste por venta (CPA) y el ROAS mínimo para no perder dinero en una campaña de publicidad online.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un buen ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del margen: con un margen del 50 % cualquier ROAS por encima de 2 es rentable; con un margen del 20 % necesitas más de 5."}}, {"@type": "Question", "name": "¿Por qué mi ROAS es alto y pierdo dinero?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el ROAS no descuenta el coste del producto. Mira el ROI o compara tu ROAS con el ROAS mínimo."}}, {"@type": "Question", "name": "¿El ROI debe incluir otros costes?", "acceptedAnswer": {"@type": "Answer", "text": "Para ser exacto, sí: suma a la inversión las comisiones de agencia, el diseño de los anuncios y los envíos que no cobres."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de ROI y ROAS de una campaña de publicidad", "item": "https://todocalcula.es/roi-marketing/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora de ROI y ROAS de una campaña de publicidad</span></nav>
+  <h1>Calculadora de ROI y ROAS de una campaña de publicidad</h1>
+  <p class="intro">Escribe lo que has gastado en la campaña, lo que has vendido gracias a ella y el margen bruto de tus productos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="inv"><span class="et">Inversión en publicidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="inv" name="inv" value="1000"><span>€</span></div></label><label class="campo" for="ing"><span class="et">Ventas generadas por la campaña</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ing" name="ing" value="4000"><span>€</span></div></label><label class="campo" for="mg"><span class="et">Margen bruto de los productos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="mg" name="mg" value="40"><span>% de las ventas</span></div></label><label class="campo" for="n"><span class="et">Número de ventas (pedidos)</span><input type="number" inputmode="decimal" step="1" min="0" id="n" name="n" value="50"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>ROAS y ROI no son lo mismo</h2>
+<ul>
+<li><strong>ROAS</strong> (retorno del gasto publicitario) = ventas / inversión. Un ROAS de 4 significa que por cada euro invertido has vendido cuatro.</li>
+<li><strong>ROI</strong> = (margen bruto de esas ventas − inversión) / inversión. Tiene en cuenta lo que te cuesta el producto, así que dice si de verdad ganas dinero.</li>
+<li><strong>ROAS mínimo</strong> = 1 / margen bruto. Con un margen del 40 %, necesitas un ROAS de 2,5 solo para cubrir la publicidad.</li>
+<li><strong>CPA</strong> = inversión / número de ventas.</li>
+</ul>
+<code class="formula">ROAS = ventas / inversión · ROI = (ventas × margen − inversión) / inversión</code>
+<p>Ejemplo: 1.000 € de inversión, 4.000 € de ventas y un margen del 40 %. El ROAS es 4, pero el margen de esas ventas es de 1.600 €, así que el beneficio es de 600 € y el ROI, del 60 %.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un buen ROAS?</summary><p>Depende del margen: con un margen del 50 % cualquier ROAS por encima de 2 es rentable; con un margen del 20 % necesitas más de 5.</p></details><details><summary>¿Por qué mi ROAS es alto y pierdo dinero?</summary><p>Porque el ROAS no descuenta el coste del producto. Mira el ROI o compara tu ROAS con el ROAS mínimo.</p></details><details><summary>¿El ROI debe incluir otros costes?</summary><p>Para ser exacto, sí: suma a la inversión las comisiones de agencia, el diseño de los anuncios y los envíos que no cobres.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "inv", "tipo": "numero"}, {"id": "ing", "tipo": "numero"}, {"id": "mg", "tipo": "numero"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.inv <= 0) return "Escribe cuánto has invertido en la campaña.";
+var bruto = v.ing * v.mg / 100, roi = (bruto - v.inv) / v.inv * 100, r = [];
+r.push(["ROAS", (v.ing / v.inv).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " (" + Math.round(v.ing / v.inv * 100) + " %)", "texto"]);
+r.push(["ROI real (sobre el margen)", roi, "pct"]);
+r.push(["Beneficio después de la publicidad", bruto - v.inv, "eur"]);
+if (v.mg > 0) r.push(["ROAS mínimo para no perder", (100 / v.mg).toLocaleString("es-ES", { maximumFractionDigits: 2 }), "texto"]);
+if (v.n > 0) { r.push(["Coste por venta (CPA)", v.inv / v.n, "eur"]); r.push(["Ticket medio", v.ing / v.n, "eur"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
