@@ -1185,4 +1185,142 @@ return [["Número redondeado", t(red(Math.round)), "texto"], ["Redondeo hacia ab
         ],
         "relacionadas": ["notacion-cientifica", "decimal-a-fraccion", "porcentaje-de-error", "raiz-cuadrada"],
     },
+    {
+        "slug": "seno-coseno-tangente",
+        "titulo": "Calculadora de seno, coseno y tangente",
+        "titulo_seo": "Seno, coseno y tangente de un ángulo (en grados o radianes) y sus inversas",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el seno, el coseno y la tangente de un ángulo en grados o radianes, o el ángulo a partir de su seno, coseno o tangente (arcoseno, arcocoseno, arcotangente).",
+        "palabras": ["seno", "coseno", "tangente", "calculadora trigonometrica", "arcoseno", "arcotangente", "sen cos tan", "grados a radianes", "trigonometria"],
+        "intro": "Elige si quieres las razones trigonométricas de un ángulo o, al revés, el ángulo a partir de un valor.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "dir", "opciones": [("dir", "Seno, coseno y tangente de un ángulo"), ("inv", "El ángulo a partir de un valor (funciones inversas)")]},
+            {"id": "a", "etiqueta": "Ángulo", "valor": 30, "paso": "any", "segun": {"modo": {"inv": "Valor del seno, coseno o tangente"}}},
+            {"id": "u", "etiqueta": "El ángulo está en", "tipo": "opciones", "valor": "deg", "opciones": [("deg", "Grados (°)"), ("rad", "Radianes")], "segun": {"modo": {"inv": None}}},
+        ],
+        "calculo": r"""
+if (typeof v.a !== "number" || isNaN(v.a)) return "Escribe un número.";
+var lim = function (x) { var r = Math.round(x * 1e12) / 1e12; return r === 0 ? 0 : r; };
+var t = function (x) { return lim(x).toLocaleString("es-ES", { maximumFractionDigits: 8 }); };
+if (v.modo === "inv") {
+  var g = function (r) { return t(r * 180 / Math.PI) + "° = " + t(r) + " rad"; };
+  var r = [];
+  if (v.a >= -1 && v.a <= 1) { r.push(["Arcoseno (ángulo cuyo seno es " + t(v.a) + ")", g(Math.asin(v.a)), "texto"]); r.push(["Arcocoseno (ángulo cuyo coseno es " + t(v.a) + ")", g(Math.acos(v.a)), "texto"]); }
+  else r.push(["Arcoseno y arcocoseno", "No existen: el seno y el coseno solo valen entre −1 y 1", "texto"]);
+  r.push(["Arcotangente (ángulo cuya tangente es " + t(v.a) + ")", g(Math.atan(v.a)), "texto"]);
+  return r;
+}
+var rad = v.u === "deg" ? v.a * Math.PI / 180 : v.a;
+var s = lim(Math.sin(rad)), c = lim(Math.cos(rad));
+return [["Seno", t(s), "texto"], ["Coseno", t(c), "texto"], ["Tangente", c === 0 ? "No existe (el coseno es 0)" : t(s / c), "texto"],
+  [v.u === "deg" ? "Ángulo en radianes" : "Ángulo en grados", v.u === "deg" ? t(rad) + " rad" : t(v.a * 180 / Math.PI) + "°", "texto"]];
+""",
+        "explicacion": """
+<h2>Qué son el seno, el coseno y la tangente</h2>
+<p>En un triángulo rectángulo, para uno de sus ángulos agudos:</p>
+<ul>
+<li><strong>Seno</strong> = cateto opuesto / hipotenusa.</li>
+<li><strong>Coseno</strong> = cateto contiguo / hipotenusa.</li>
+<li><strong>Tangente</strong> = cateto opuesto / cateto contiguo = seno / coseno.</li>
+</ul>
+<code class="formula">radianes = grados × π / 180 · tan α = sen α / cos α</code>
+<p>Ejemplo: sen 30° = 0,5, cos 30° ≈ 0,866 y tan 30° ≈ 0,5774. La tangente de 90° no existe, porque el coseno vale 0 y no se puede dividir entre 0.</p>
+<p>Las <strong>funciones inversas</strong> hacen el camino contrario: el arcoseno de 0,5 es el ángulo cuyo seno es 0,5, es decir, 30°. El arcoseno devuelve ángulos entre −90° y 90°, el arcocoseno entre 0° y 180° y la arcotangente entre −90° y 90°.</p>
+""",
+        "faq": [
+            ("¿Cuánto vale el seno de 45°?", "√2 / 2 ≈ 0,7071, igual que el coseno de 45°."),
+            ("¿Por qué mi calculadora da otro resultado?", "Seguramente está en radianes y tú escribiste grados, o al revés. Comprueba el modo (DEG o RAD)."),
+            ("¿Cuántos grados es un radián?", "180 / π ≈ 57,2958°."),
+        ],
+        "relacionadas": ["pitagoras", "pendiente-porcentaje-grados", "area-figuras", "logaritmos"],
+    },
+    {
+        "slug": "descomposicion-factores-primos",
+        "titulo": "Descomposición en factores primos",
+        "titulo_seo": "Descomponer un número en factores primos y saber si es primo",
+        "categoria": "matematicas",
+        "descripcion": "Descompón un número en factores primos, comprueba si es primo y obtén todos sus divisores. Con el método paso a paso explicado.",
+        "palabras": ["factores primos", "descomposicion en factores primos", "es primo", "numero primo", "factorizar", "divisores de un numero", "factorizacion"],
+        "intro": "Escribe un número entero entre 2 y un billón.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número", "valor": 360, "min": 2, "paso": 1},
+        ],
+        "calculo": r"""
+var n = v.n;
+if (!(n >= 2) || Math.floor(n) !== n) return "Escribe un número entero mayor o igual que 2.";
+if (n > 1e12) return "Escribe un número de como mucho un billón (1.000.000.000.000).";
+var f = [], m = n, p = 2;
+while (p * p <= m) { var e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); p += p === 2 ? 1 : 2; }
+if (m > 1) f.push([m, 1]);
+var sup = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+var pot = function (e) { return e === 1 ? "" : String(e).split("").map(function (d) { return sup[d]; }).join(""); };
+var desc = f.map(function (x) { return x[0].toLocaleString("es-ES") + pot(x[1]); }).join(" · ");
+var nd = f.reduce(function (a, x) { return a * (x[1] + 1); }, 1);
+var r = [["¿Es primo?", f.length === 1 && f[0][1] === 1 ? "Sí, " + n.toLocaleString("es-ES") + " es un número primo" : "No, es compuesto", "texto"], ["Descomposición en factores primos", desc, "texto"], ["Número de divisores", nd, "int"]];
+if (nd <= 100) {
+  var d = [1];
+  f.forEach(function (x) { var nuevos = []; d.forEach(function (a) { var q = 1; for (var i = 1; i <= x[1]; i++) { q *= x[0]; nuevos.push(a * q); } }); d = d.concat(nuevos); });
+  d.sort(function (a, b) { return a - b; });
+  r.push(["Divisores", d.map(function (x) { return x.toLocaleString("es-ES"); }).join(", "), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se descompone un número en factores primos</h2>
+<p>Un número <strong>primo</strong> solo se puede dividir entre 1 y entre sí mismo (2, 3, 5, 7, 11, 13…). Todo número mayor que 1 se puede escribir de una única forma como producto de primos.</p>
+<p>El método: se divide el número entre el primo más pequeño posible (2) tantas veces como se pueda, luego entre 3, luego entre 5, y así sucesivamente hasta llegar a 1.</p>
+<p>Ejemplo con 360: 360 / 2 = 180, / 2 = 90, / 2 = 45, / 3 = 15, / 3 = 5, / 5 = 1. Por tanto, 360 = <strong>2³ · 3² · 5</strong>.</p>
+<code class="formula">número de divisores = (a + 1) · (b + 1) · (c + 1) … con a, b, c los exponentes</code>
+<p>Para 360: (3 + 1) · (2 + 1) · (1 + 1) = 24 divisores. Para saber si un número es primo basta con probar los primos hasta su raíz cuadrada: si ninguno lo divide, es primo.</p>
+""",
+        "faq": [
+            ("¿El 1 es primo?", "No. Por convenio, los primos tienen exactamente dos divisores distintos, y el 1 solo tiene uno."),
+            ("¿Para qué sirve descomponer en factores primos?", "Para calcular el máximo común divisor y el mínimo común múltiplo, simplificar fracciones y raíces."),
+            ("¿Cuál es el único primo par?", "El 2. Todos los demás números pares son divisibles entre 2."),
+        ],
+        "relacionadas": ["mcd-mcm", "fracciones", "raiz-cuadrada", "potencias"],
+    },
+    {
+        "slug": "distancia-entre-dos-puntos",
+        "titulo": "Distancia entre dos puntos y punto medio",
+        "titulo_seo": "Distancia entre dos puntos del plano, punto medio y pendiente",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.",
+        "palabras": ["distancia entre dos puntos", "punto medio", "pendiente de una recta", "ecuacion de la recta", "coordenadas", "geometria analitica", "segmento"],
+        "intro": "Escribe las coordenadas (x, y) de los dos puntos.",
+        "campos": [
+            {"id": "x1", "etiqueta": "x del punto A", "valor": 1, "paso": "any"},
+            {"id": "y1", "etiqueta": "y del punto A", "valor": 2, "paso": "any"},
+            {"id": "x2", "etiqueta": "x del punto B", "valor": 4, "paso": "any"},
+            {"id": "y2", "etiqueta": "y del punto B", "valor": 6, "paso": "any"},
+        ],
+        "calculo": r"""
+var ok = ["x1", "y1", "x2", "y2"].every(function (k) { return typeof v[k] === "number" && !isNaN(v[k]); });
+if (!ok) return "Escribe las cuatro coordenadas.";
+var dx = v.x2 - v.x1, dy = v.y2 - v.y1;
+var t = function (x) { var r = Math.round(x * 1e10) / 1e10; return (r === 0 ? 0 : r).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var r = [["Distancia entre A y B", Math.sqrt(dx * dx + dy * dy), "num"], ["Punto medio", "(" + t((v.x1 + v.x2) / 2) + " ; " + t((v.y1 + v.y2) / 2) + ")", "texto"]];
+if (dx === 0 && dy === 0) return [["Distancia entre A y B", 0, "num"], ["Aviso", "Los dos puntos son el mismo", "texto"]];
+if (dx === 0) { r.push(["Pendiente", "No existe: la recta es vertical", "texto"], ["Ecuación de la recta", "x = " + t(v.x1), "texto"]); return r; }
+var m = dy / dx, b = v.y1 - m * v.x1;
+r.push(["Pendiente (m)", t(m), "texto"]);
+var bb = Math.round(b * 1e10) / 1e10;
+r.push(["Ecuación de la recta", m === 0 ? "y = " + t(b) : "y = " + t(m) + "x" + (bb > 0 ? " + " + t(b) : bb < 0 ? " − " + t(-b) : ""), "texto"]);
+r.push(["Ángulo con el eje x", t(Math.atan(m) * 180 / Math.PI) + "°", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula de la distancia entre dos puntos</h2>
+<p>La distancia entre A(x₁, y₁) y B(x₂, y₂) sale del teorema de Pitágoras: la diferencia de las x y la diferencia de las y son los catetos de un triángulo rectángulo, y la distancia es la hipotenusa.</p>
+<code class="formula">d = √((x₂ − x₁)² + (y₂ − y₁)²) · punto medio = ((x₁ + x₂) / 2 ; (y₁ + y₂) / 2) · m = (y₂ − y₁) / (x₂ − x₁)</code>
+<p>Ejemplo: entre A(1, 2) y B(4, 6), las diferencias son 3 y 4, así que d = √(9 + 16) = <strong>5</strong>. El punto medio es (2,5 ; 4) y la pendiente, 4 / 3 ≈ 1,3333.</p>
+<p>La ecuación de la recta que pasa por los dos puntos es y = m·x + b, donde b = y₁ − m·x₁. Si los dos puntos tienen la misma x, la recta es vertical y su pendiente no existe.</p>
+""",
+        "faq": [
+            ("¿La distancia puede ser negativa?", "No. Es una raíz cuadrada de una suma de cuadrados, así que siempre es 0 o positiva."),
+            ("¿Importa el orden de los puntos?", "No: la distancia, el punto medio y la pendiente salen iguales si intercambias A y B."),
+            ("¿Y en tres dimensiones?", "Se añade el término (z₂ − z₁)² dentro de la raíz."),
+        ],
+        "relacionadas": ["pitagoras", "pendiente-porcentaje-grados", "seno-coseno-tangente", "perimetro-figuras"],
+    },
 ]

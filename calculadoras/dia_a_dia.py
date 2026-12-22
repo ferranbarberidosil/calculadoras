@@ -2237,4 +2237,91 @@ return r;
         ],
         "relacionadas": ["gasto-calefaccion", "consumo-electrodomesticos", "consumo-electrico"],
     },
+    {
+        "slug": "edad-bebe-semanas-meses",
+        "titulo": "Edad del bebé en semanas, meses y días",
+        "titulo_seo": "¿Cuántas semanas o meses tiene mi bebé? Calculadora de edad del bebé",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la edad exacta de tu bebé en semanas, meses y días desde su nacimiento, y la edad corregida si nació prematuro.",
+        "palabras": ["edad del bebe", "cuantas semanas tiene mi bebe", "cuantos meses tiene mi bebe", "edad en semanas", "edad corregida", "bebe prematuro", "semanas de vida"],
+        "intro": "Elige la fecha de nacimiento. Si el bebé nació antes de tiempo, indica en qué semana de embarazo nació para ver también su edad corregida.",
+        "campos": [
+            {"id": "nac", "etiqueta": "Fecha de nacimiento", "tipo": "fecha", "valor": "2026-08-10"},
+            {"id": "ref", "etiqueta": "Calcular la edad a fecha de", "tipo": "fecha", "valor": "hoy"},
+            {"id": "sg", "etiqueta": "Semana de embarazo en la que nació", "valor": 40, "min": 22, "max": 42, "paso": 1, "unidad": "semanas"},
+        ],
+        "calculo": r"""
+var a = new Date(v.nac + "T00:00:00"), b = new Date(v.ref + "T00:00:00");
+if (isNaN(a) || isNaN(b)) return "Elige las dos fechas.";
+if (b < a) return "La fecha de referencia es anterior al nacimiento.";
+var dias = Math.round((b - a) / 86400000);
+var ym = function (x, y) {
+  var m = (y.getFullYear() - x.getFullYear()) * 12 + y.getMonth() - x.getMonth(), d = y.getDate() - x.getDate();
+  if (d < 0) { m--; d += new Date(y.getFullYear(), y.getMonth(), 0).getDate(); }
+  return m + (m === 1 ? " mes" : " meses") + " y " + d + (d === 1 ? " día" : " días");
+};
+var sem = function (n) { var s = Math.floor(n / 7), d = n % 7; return s + (s === 1 ? " semana" : " semanas") + (d ? " y " + d + (d === 1 ? " día" : " días") : ""); };
+var r = [["Edad en semanas", sem(dias), "texto"], ["Edad en meses", ym(a, b), "texto"], ["Días de vida", dias, "int"]];
+var sg = Math.round(v.sg);
+if (sg >= 22 && sg < 37) {
+  var adel = (40 - sg) * 7, dc = dias - adel;
+  if (dc < 0) r.push(["Edad corregida", "Todavía no ha llegado a su fecha prevista de parto (faltan " + sem(-dc) + ")", "texto"]);
+  else { var fc = new Date(a.getTime() + adel * 86400000); r.push(["Edad corregida (prematuro)", sem(dc) + " · " + ym(fc, b), "texto"]); }
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se cuenta la edad de un bebé</h2>
+<p>Durante los primeros meses la edad se suele contar en <strong>semanas</strong>, porque los cambios son muy rápidos; a partir de los 3 o 4 meses se pasa a contar en <strong>meses</strong>, y desde los 2 años, en años y meses.</p>
+<code class="formula">semanas = días desde el nacimiento / 7 · edad corregida = edad real − (40 − semana de nacimiento) semanas</code>
+<p>Ejemplo: un bebé nacido el 10 de agosto tiene el 22 de diciembre 134 días, es decir, <strong>19 semanas y 1 día</strong>, o 4 meses y 12 días.</p>
+<p>La <strong>edad corregida</strong> se usa con los bebés prematuros (nacidos antes de la semana 37) para valorar su desarrollo y crecimiento: se resta a su edad real el tiempo que se adelantó el parto respecto a la semana 40. Los pediatras la suelen tener en cuenta hasta los 2 años. Sigue siempre las indicaciones de tu pediatra.</p>
+""",
+        "faq": [
+            ("¿Cuántas semanas son 3 meses de bebé?", "Unas 13 semanas, según los días de los meses."),
+            ("¿Cuándo se deja de usar la edad corregida?", "Normalmente hacia los 2 años, cuando la diferencia ya no es significativa. Tu pediatra te lo indicará."),
+            ("¿El día del nacimiento cuenta como día 0?", "Sí: el día que nace tiene 0 días, y al día siguiente cumple 1 día."),
+        ],
+        "relacionadas": ["semanas-embarazo", "fecha-parto", "edad", "coste-bebe-primer-ano"],
+    },
+    {
+        "slug": "reparto-gastos-comunidad",
+        "titulo": "Reparto de una derrama o de los gastos de la comunidad",
+        "titulo_seo": "Cuánto me toca pagar de una derrama: reparto por coeficiente de participación",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto te toca pagar de una derrama o de los gastos de la comunidad de vecinos según tu coeficiente de participación, y la cuota en plazos.",
+        "palabras": ["derrama", "coeficiente de participacion", "cuota de participacion", "gastos de comunidad", "cuanto me toca pagar derrama", "comunidad de vecinos", "propiedad horizontal"],
+        "intro": "Escribe el importe total y tu coeficiente de participación, que aparece en la escritura de tu vivienda o en las cuentas de la comunidad. Si la junta acordó pagar a partes iguales, elige esa opción.",
+        "campos": [
+            {"id": "total", "etiqueta": "Importe total de la derrama o del gasto", "valor": 30000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "modo", "etiqueta": "Cómo se reparte", "tipo": "opciones", "valor": "coef", "opciones": [("coef", "Por coeficiente de participación"), ("igual", "A partes iguales entre las viviendas")]},
+            {"id": "coef", "etiqueta": "Tu coeficiente de participación", "valor": 4.25, "min": 0, "max": 100, "paso": "any", "unidad": "%", "segun": {"modo": {"igual": None}}},
+            {"id": "viv", "etiqueta": "Número de viviendas y locales que pagan", "valor": 20, "min": 1, "paso": 1, "segun": {"modo": {"coef": None}}},
+            {"id": "plazos", "etiqueta": "Número de plazos para pagarla", "valor": 12, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.total > 0)) return "Escribe el importe total.";
+var parte;
+if (v.modo === "igual") { if (!(v.viv >= 1)) return "Escribe cuántas viviendas pagan."; parte = v.total / Math.round(v.viv); }
+else { if (!(v.coef > 0 && v.coef <= 100)) return "El coeficiente tiene que estar entre 0 y 100 %."; parte = v.total * v.coef / 100; }
+var pl = Math.max(1, Math.round(v.plazos || 1));
+var r = [["Te toca pagar", parte, "eur"]];
+if (pl > 1) r.push(["Cada plazo (" + pl + " plazos)", parte / pl, "eur"]);
+r.push(["Lo que pagan los demás en conjunto", v.total - parte, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se reparte una derrama en la comunidad</h2>
+<p>Según el artículo 9.1.e) de la <strong>Ley 49/1960 de Propiedad Horizontal</strong> (texto consolidado del BOE), cada propietario debe contribuir a los gastos generales «con arreglo a la cuota de participación fijada en el título o a lo especialmente establecido». Es decir, la regla general es el coeficiente de participación, salvo que los estatutos o un acuerdo válido fijen otro reparto.</p>
+<code class="formula">tu parte = importe total × coeficiente / 100</code>
+<p>Ejemplo: una derrama de 30.000 € para arreglar la fachada, con un coeficiente del 4,25 %, supone 30.000 × 0,0425 = <strong>1.275 €</strong>. Si se paga en 12 plazos, son 106,25 € al mes.</p>
+<p>El coeficiente aparece en la escritura de la vivienda y en la nota simple del Registro de la Propiedad. La suma de todos los coeficientes del edificio es el 100 %. Algunos gastos, como el ascensor para los bajos o los locales, pueden tener reglas especiales en los estatutos: consulta con el administrador de tu comunidad.</p>
+""",
+        "faq": [
+            ("¿Dónde encuentro mi coeficiente de participación?", "En la escritura de compraventa, en la nota simple del Registro de la Propiedad o preguntando al administrador de la comunidad."),
+            ("¿Puede la comunidad repartir la derrama a partes iguales?", "Sí, si así lo establecen los estatutos o se acuerda válidamente en junta; si no, se aplica el coeficiente."),
+            ("¿Quién paga la derrama si vendo el piso?", "Depende de lo que se pacte en la compraventa y de cuándo se aprobó y vence. Revísalo con el notario y el administrador."),
+        ],
+        "relacionadas": ["gastos-piso-compartido", "repartir-gastos-viaje", "porcentaje-de-un-total", "regla-de-tres"],
+    },
 ]

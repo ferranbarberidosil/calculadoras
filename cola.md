@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] seno-coseno-tangente — seno, coseno y tangente de un ángulo en grados o radianes, y sus inversas (matematicas)
-- [ ] descomposicion-factores-primos — saber si un número es primo y descomponerlo en factores primos (matematicas)
-- [ ] distancia-entre-dos-puntos — distancia y punto medio entre dos puntos del plano (matematicas)
-- [ ] edad-bebe-semanas-meses — edad de un bebé en semanas, meses y días desde su nacimiento (dia-a-dia)
-- [ ] reparto-gastos-comunidad — reparto de una derrama o de los gastos de la comunidad por coeficiente de participación (dia-a-dia)
 - [ ] ahorro-bombillas-led — cuánto ahorro al cambiar bombillas incandescentes o halógenas por LED (dia-a-dia)
 - [ ] tiempo-lectura — cuánto tardo en leer un libro o un texto según las páginas o palabras (dia-a-dia)
 - [ ] talla-ropa — equivalencia de tallas de ropa entre Europa, Estados Unidos y Reino Unido (conversores)
@@ -193,3 +188,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] consumo-l100km-a-kml — publicada el 2026-12-22
 - [x] kelvin-celsius — publicada el 2026-12-22
 - [x] redondear-numeros — publicada el 2026-12-22
+- [x] seno-coseno-tangente — publicada el 2026-12-22
+- [x] descomposicion-factores-primos — publicada el 2026-12-22
+- [x] distancia-entre-dos-puntos — publicada el 2026-12-22
+- [x] edad-bebe-semanas-meses — publicada el 2026-12-22
+- [x] reparto-gastos-comunidad — publicada el 2026-12-22
