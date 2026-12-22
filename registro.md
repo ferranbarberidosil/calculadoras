@@ -27,3 +27,4 @@
 | 2026-12-22 | 5 (publicadas directamente: IVA de Paraguay, IVA de Bolivia, IVA de Costa Rica, IVA de El Salvador e ITBMS de Panamá) | 158 |
 | 2026-12-22 | 5 (publicadas directamente: ISV de Honduras, pasos a kilómetros, litros a kilos, metros cúbicos a litros y tiempo de horno del pavo) | 163 |
 | 2026-12-22 | 5 (publicadas directamente: vacaciones en Colombia, liquidación de contrato en Colombia, propina, ladrillos por metro cuadrado y minutos a horas) | 168 |
+| 2026-12-22 | 5 (publicadas directamente: metros lineales a cuadrados, pulgadas a milímetros, velocidad a ritmo, escala de Beaufort y calorías a kilojulios) | 173 |

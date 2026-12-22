@@ -829,4 +829,204 @@ return [["Horas y minutos", hh + " h " + mm + " min" + (ss ? " " + ss + " s" : "
         ],
         "relacionadas": ["calculadora-horas", "horas-trabajadas-semana", "sueldo-por-hora", "horas-extra"],
     },
+    {
+        "slug": "metros-lineales-a-cuadrados",
+        "titulo": "Calculadora de metros lineales a metros cuadrados",
+        "titulo_seo": "Metros lineales a metros cuadrados (ml a m²) según el ancho",
+        "categoria": "conversores",
+        "descripcion": "Pasa metros lineales a metros cuadrados, y al revés, según el ancho del rollo o la pieza: telas, moquetas, vinilos, césped o lonas.",
+        "palabras": ["metros lineales a metros cuadrados", "ml a m2", "m2 a metros lineales", "metro lineal", "ancho del rollo", "tela", "moqueta", "cesped artificial"],
+        "intro": "Elige qué quieres convertir, escribe la cantidad y el ancho del material (el del rollo, la tela o la pieza).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "ml", "opciones": [("ml", "Metros cuadrados a partir de metros lineales"), ("m2", "Metros lineales a partir de metros cuadrados")]},
+            {"id": "x", "etiqueta": "Metros lineales", "valor": 10, "min": 0, "paso": "any", "segun": {"modo": {"ml": "Metros lineales", "m2": "Metros cuadrados"}}},
+            {"id": "ancho", "etiqueta": "Ancho del material", "valor": 140, "unidad": "cm", "min": 0, "paso": "any", "ayuda": "Una tela suele medir 140 o 150 cm de ancho; un rollo de moqueta o de césped, 200 o 400 cm."},
+        ],
+        "calculo": r"""
+if (!(v.ancho > 0)) return "Escribe el ancho del material.";
+if (!(v.x >= 0)) return "Escribe una cantidad válida.";
+var a = v.ancho / 100;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 3 }); };
+if (v.modo === "ml") return [["Metros cuadrados", f(v.x * a) + " m²", "texto"], ["Metros lineales", f(v.x) + " m", "texto"], ["Ancho", f(a) + " m", "texto"]];
+return [["Metros lineales necesarios", f(v.x / a) + " m", "texto"], ["Metros cuadrados", f(v.x) + " m²", "texto"], ["Ancho", f(a) + " m", "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es un metro lineal</h2>
+<p>Un <strong>metro lineal</strong> es un metro de largo de un material que tiene un ancho fijo, como un rollo de tela, de moqueta, de vinilo o de césped artificial. Por eso, para saber cuántos <strong>metros cuadrados</strong> son, hay que multiplicar por el ancho en metros:</p>
+<code class="formula">m² = metros lineales × ancho (m) · metros lineales = m² / ancho (m)</code>
+<p>Ejemplo: 10 metros lineales de una tela de 140 cm de ancho son 10 × 1,4 = 14 m². Al revés, para cubrir 20 m² con un rollo de 4 m de ancho necesitas 20 / 4 = 5 metros lineales.</p>
+<p>El resultado no incluye recortes ni uniones: si el espacio no es un múltiplo exacto del ancho, compra algo más para los cortes.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros cuadrados es un metro lineal?", "Depende del ancho: un metro lineal de un rollo de 2 m de ancho son 2 m²; de una tela de 1,5 m, 1,5 m²."),
+            ("¿Un metro lineal es lo mismo que un metro?", "Sí, mide un metro de largo; se dice «lineal» para dejar claro que no se cuenta la superficie."),
+            ("¿Cuántos metros lineales necesito para 30 m² con un rollo de 4 m?", "30 / 4 = 7,5 metros lineales, más un margen para los cortes."),
+        ],
+        "relacionadas": ["baldosas-suelo", "rollos-papel-pintado", "pies-cuadrados-metros", "area-figuras"],
+    },
+    {
+        "slug": "pulgadas-a-milimetros",
+        "titulo": "Conversor de pulgadas a milímetros (con fracciones)",
+        "titulo_seo": "Pulgadas a milímetros: 1/4, 3/8, 1/2 y otras fracciones a mm",
+        "categoria": "conversores",
+        "descripcion": "Convierte pulgadas a milímetros, también con fracciones como 3/8 o 1 1/4, y milímetros a pulgadas con la fracción más cercana.",
+        "palabras": ["pulgadas a milimetros", "pulgadas a mm", "mm a pulgadas", "3/8 pulgada", "1/4 pulgada", "1/2 pulgada", "fracciones de pulgada", "tuberia", "llave"],
+        "intro": "Escribe la medida en pulgadas (puede ser con fracción: 3/8, 1 1/4, 2,5) o en milímetros.",
+        "campos": [
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "in", "opciones": [("in", "Pulgadas"), ("mm", "Milímetros")]},
+            {"id": "t", "etiqueta": "Medida", "tipo": "texto", "valor": "1 1/4", "ejemplo": "Por ejemplo: 3/8, 1 1/4 o 2,5"},
+        ],
+        "calculo": r"""
+var s = String(v.t).trim().replace(/["”″]|pulgadas?|mm/gi, "").replace(",", ".").trim();
+var x = NaN, m;
+if ((m = s.match(/^(\d+(?:\.\d+)?)$/))) x = parseFloat(m[1]);
+else if ((m = s.match(/^(\d+)\s*\/\s*(\d+)$/))) x = parseInt(m[1], 10) / parseInt(m[2], 10);
+else if ((m = s.match(/^(\d+)[\s-]+(\d+)\s*\/\s*(\d+)$/))) x = parseInt(m[1], 10) + parseInt(m[2], 10) / parseInt(m[3], 10);
+if (!isFinite(x) || x < 0) return "Escribe la medida como 2,5, 3/8 o 1 1/4.";
+var pulg = v.de === "in" ? x : x / 25.4, mm = pulg * 25.4;
+var ent = Math.floor(pulg), n = Math.round((pulg - ent) * 64), d = 64;
+if (n === 64) { ent++; n = 0; }
+while (n > 0 && n % 2 === 0) { n /= 2; d /= 2; }
+var frac = n === 0 ? ent + '"' : (ent ? ent + " " : "") + n + "/" + d + '"';
+var f = function (x, k) { return x.toLocaleString("es-ES", { maximumFractionDigits: k }); };
+return [["En milímetros", f(mm, 3) + " mm", "texto"], ["En pulgadas (decimal)", f(pulg, 4) + '"', "texto"], ["Fracción más cercana (1/64)", frac, "texto"], ["En centímetros", f(mm / 10, 4) + " cm", "texto"]];
+""",
+        "explicacion": """
+<h2>Cuántos milímetros tiene una pulgada</h2>
+<p>Una <strong>pulgada</strong> mide exactamente <strong>25,4 mm</strong>. Para pasar pulgadas a milímetros se multiplica por 25,4, y para pasar milímetros a pulgadas se divide.</p>
+<code class="formula">mm = pulgadas × 25,4 · pulgadas = mm / 25,4</code>
+<p>En bricolaje, fontanería y herramientas las pulgadas se escriben con fracciones. La calculadora las entiende: 3/8" = 0,375 × 25,4 = 9,525 mm, y 1 1/4" = 1,25 × 25,4 = 31,75 mm. Al pasar de milímetros a pulgadas, también da la fracción más cercana en sesenta y cuatroavos, simplificada.</p>
+<p>Algunas equivalencias habituales: 1/8" = 3,175 mm; 1/4" = 6,35 mm; 1/2" = 12,7 mm; 3/4" = 19,05 mm; 1" = 25,4 mm.</p>
+<p>Ojo con las tuberías: la medida en pulgadas de una rosca de gas (BSP) es un nombre comercial y no coincide con el diámetro exterior real del tubo.</p>
+""",
+        "faq": [
+            ("¿Cuántos mm son 3/8 de pulgada?", "9,525 mm."),
+            ("¿Cuántos mm son media pulgada?", "12,7 mm."),
+            ("¿Cuántas pulgadas son 10 mm?", "0,3937 pulgadas, muy cerca de 25/64\"."),
+        ],
+        "relacionadas": ["cm-pulgadas", "pulgadas-pantalla", "metros-pies", "fracciones"],
+    },
+    {
+        "slug": "velocidad-a-ritmo",
+        "titulo": "Conversor de velocidad a ritmo (km/h a min/km)",
+        "titulo_seo": "km/h a minutos por kilómetro: pasar velocidad a ritmo para correr",
+        "categoria": "conversores",
+        "descripcion": "Pasa la velocidad de la cinta en km/h a ritmo en minutos por kilómetro y por milla, o el ritmo a km/h, para correr o caminar.",
+        "palabras": ["km/h a min/km", "velocidad a ritmo", "ritmo a velocidad", "cinta de correr", "minutos por kilometro", "min/milla", "pace", "running"],
+        "intro": "Elige qué dato tienes. Por ejemplo, la cinta marca 10 km/h y quieres saber a qué ritmo vas.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué dato tienes", "tipo": "opciones", "valor": "v", "opciones": [("v", "Velocidad en km/h"), ("r", "Ritmo en minutos por kilómetro")]},
+            {"id": "kmh", "etiqueta": "Velocidad", "valor": 10, "unidad": "km/h", "min": 0, "paso": "any", "segun": {"modo": {"v": "Velocidad", "r": None}}},
+            {"id": "min", "etiqueta": "Minutos por kilómetro", "valor": 5, "unidad": "min", "min": 0, "paso": 1, "segun": {"modo": {"v": None, "r": "Minutos por kilómetro"}}},
+            {"id": "seg", "etiqueta": "Segundos", "valor": 30, "unidad": "s", "min": 0, "max": 59, "paso": 1, "segun": {"modo": {"v": None, "r": "Segundos"}}},
+        ],
+        "calculo": r"""
+var kmh;
+if (v.modo === "v") kmh = v.kmh; else { var sk = v.min * 60 + v.seg; if (!(sk > 0)) return "Escribe el ritmo."; kmh = 3600 / sk; }
+if (!(kmh > 0)) return "Escribe una velocidad mayor que 0.";
+var mmss = function (s) { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600); return (h ? h + " h " : "") + Math.floor((s % 3600) / 60) + " min " + String(s % 60).padStart(2, "0") + " s"; };
+var spk = 3600 / kmh;
+return [["Ritmo", mmss(spk) + " min/km", "texto"], ["Velocidad", kmh.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " km/h", "texto"], ["Ritmo por milla", mmss(spk * 1.609344) + " min/milla", "texto"], ["Velocidad en millas por hora", (kmh / 1.609344).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " mph", "texto"], ["Tiempo en 5 km", hms(spk * 5), "texto"], ["Tiempo en 10 km", hms(spk * 10), "texto"], ["Tiempo en media maratón", hms(spk * 21.0975), "texto"], ["Tiempo en maratón", hms(spk * 42.195), "texto"]];
+""",
+        "explicacion": """
+<h2>De km/h a minutos por kilómetro</h2>
+<p>La cinta de correr muestra la <strong>velocidad</strong> (kilómetros por hora), pero los corredores suelen hablar de <strong>ritmo</strong> (minutos que tardan en hacer un kilómetro). Una cosa es la inversa de la otra:</p>
+<code class="formula">ritmo (min/km) = 60 / velocidad (km/h) · velocidad (km/h) = 60 / ritmo (min/km)</code>
+<p>Ejemplo: a 10 km/h, 60 / 10 = 6 minutos por kilómetro. Un ritmo de 5:30 min/km son 5,5 minutos, así que la velocidad es 60 / 5,5 = 10,91 km/h.</p>
+<p>La calculadora también da el ritmo por milla (1 milla = 1,609344 km) y el tiempo que tardarías en 5 km, 10 km, media maratón y maratón si mantuvieras ese ritmo todo el rato.</p>
+<p>Si quieres calcular el ritmo a partir de una distancia y un tiempo concretos, usa la calculadora de ritmo de carrera.</p>
+""",
+        "faq": [
+            ("¿Qué ritmo es 12 km/h?", "5:00 minutos por kilómetro."),
+            ("¿A cuántos km/h corro a 5 min/km?", "A 12 km/h."),
+            ("¿Qué velocidad pongo en la cinta para correr 10 km en 50 minutos?", "Ritmo de 5:00 min/km, es decir, 12 km/h."),
+        ],
+        "relacionadas": ["ritmo-carrera", "velocidad-media", "km-millas", "calorias-quemadas"],
+    },
+    {
+        "slug": "nudos-a-beaufort",
+        "titulo": "Escala de Beaufort: velocidad del viento en km/h y nudos",
+        "titulo_seo": "Escala de Beaufort: pasar km/h, nudos o m/s a fuerza del viento",
+        "categoria": "conversores",
+        "descripcion": "Convierte la velocidad del viento en km/h, nudos o m/s a la escala de Beaufort, con su nombre y cómo se nota en tierra y en el mar.",
+        "palabras": ["escala de beaufort", "fuerza del viento", "nudos a beaufort", "km/h a beaufort", "viento", "temporal", "vela", "m/s"],
+        "intro": "Escribe la velocidad del viento y elige la unidad.",
+        "campos": [
+            {"id": "x", "etiqueta": "Velocidad del viento", "valor": 25, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "kn", "opciones": [("kn", "Nudos"), ("kmh", "km/h"), ("ms", "m/s")]},
+        ],
+        "calculo": r"""
+if (!(v.x >= 0)) return "Escribe una velocidad válida.";
+var ms = v.u === "kn" ? v.x * 1852 / 3600 : v.u === "kmh" ? v.x / 3.6 : v.x;
+var L = { kn: [1, 4, 7, 11, 17, 22, 28, 34, 41, 48, 56, 64], kmh: [2, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118], ms: [0.5, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7] };
+var lim = L[v.u];
+var nom = ["Calma", "Ventolina", "Flojito (brisa muy débil)", "Flojo (brisa débil)", "Bonancible (brisa moderada)", "Fresquito (brisa fresca)", "Fresco (brisa fuerte)", "Frescachón (viento fuerte)", "Temporal (duro)", "Temporal fuerte (muy duro)", "Temporal duro (temporal)", "Temporal muy duro (borrasca)", "Temporal huracanado (huracán)"];
+var tierra = ["El humo sube vertical.", "El humo se inclina; las veletas no se mueven.", "Se nota el viento en la cara; se mueven las hojas.", "Hojas y ramitas en movimiento constante; ondean las banderas.", "Se levanta polvo y papeles; se mueven las ramas pequeñas.", "Se mueven los árboles pequeños.", "Se mueven las ramas grandes; silban los cables; cuesta usar el paraguas.", "Se mueven los árboles enteros; cuesta andar contra el viento.", "Se rompen ramas; es muy difícil andar.", "Daños leves en tejados y chimeneas.", "Árboles arrancados; daños importantes en edificios.", "Destrozos extensos.", "Destrucción generalizada."];
+var mar = ["Mar como un espejo.", "Rizos sin espuma.", "Olas pequeñas que no rompen.", "Olas cortas; empiezan a romper algunas crestas.", "Olas más largas con muchos borregos.", "Olas moderadas y alargadas; muchos borregos.", "Olas grandes con crestas de espuma; algo de rociones.", "Mar gruesa; la espuma se alinea con el viento.", "Olas altas; las crestas se rompen en rociones.", "Olas muy altas; mucha espuma; poca visibilidad.", "Olas muy altas con crestas largas; mar blanca.", "Olas excepcionalmente altas.", "Aire lleno de espuma y rociones; mar completamente blanca."];
+var b = 0; while (b < 12 && v.x >= lim[b]) b++;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 1 }); };
+return [["Fuerza Beaufort", b, "int"], ["Nombre", nom[b], "texto"], ["En tierra", tierra[b], "texto"], ["En el mar", mar[b], "texto"], ["En nudos", f(ms * 3600 / 1852) + " kn", "texto"], ["En km/h", f(ms * 3.6) + " km/h", "texto"], ["En m/s", f(ms) + " m/s", "texto"]];
+""",
+        "explicacion": """
+<h2>La escala de Beaufort</h2>
+<p>La <strong>escala de Beaufort</strong> clasifica la fuerza del viento de 0 (calma) a 12 (huracán) según su velocidad media y sus efectos. La usan los partes meteorológicos marítimos y la Organización Meteorológica Mundial.</p>
+<p>La calculadora compara la velocidad con los límites de cada grado en la unidad que elijas (1 nudo = 1,852 km/h; 1 m/s = 3,6 km/h). Como las tablas en nudos y en km/h están redondeadas, un valor justo en el límite puede caer en un grado u otro según la unidad:</p>
+<table>
+<tr><th>Fuerza</th><th>Nudos</th><th>km/h</th></tr>
+<tr><td>0</td><td>menos de 1</td><td>menos de 2</td></tr>
+<tr><td>1</td><td>1 a 3</td><td>2 a 5</td></tr>
+<tr><td>2</td><td>4 a 6</td><td>6 a 11</td></tr>
+<tr><td>3</td><td>7 a 10</td><td>12 a 19</td></tr>
+<tr><td>4</td><td>11 a 16</td><td>20 a 28</td></tr>
+<tr><td>5</td><td>17 a 21</td><td>29 a 38</td></tr>
+<tr><td>6</td><td>22 a 27</td><td>39 a 49</td></tr>
+<tr><td>7</td><td>28 a 33</td><td>50 a 61</td></tr>
+<tr><td>8</td><td>34 a 40</td><td>62 a 74</td></tr>
+<tr><td>9</td><td>41 a 47</td><td>75 a 88</td></tr>
+<tr><td>10</td><td>48 a 55</td><td>89 a 102</td></tr>
+<tr><td>11</td><td>56 a 63</td><td>103 a 117</td></tr>
+<tr><td>12</td><td>64 o más</td><td>118 o más</td></tr>
+</table>
+<p>Se refiere al viento medio, no a las rachas, que pueden ser bastante más fuertes. Para navegar, consulta siempre el parte oficial de tu zona.</p>
+""",
+        "faq": [
+            ("¿Cuántos nudos es fuerza 4?", "De 11 a 16 nudos, unos 20 a 28 km/h."),
+            ("¿Qué fuerza es un viento de 50 km/h?", "Fuerza 7 (frescachón o viento fuerte)."),
+            ("¿Desde qué fuerza se habla de temporal?", "Desde fuerza 8, a partir de 34 nudos (62 km/h)."),
+        ],
+        "relacionadas": ["km-h-a-nudos", "millas-nauticas-km", "km-millas", "velocidad-media"],
+    },
+    {
+        "slug": "calorias-a-kilojulios",
+        "titulo": "Conversor de calorías a kilojulios (kcal a kJ)",
+        "titulo_seo": "Calorías a kilojulios: pasar kcal a kJ y kJ a kcal",
+        "categoria": "conversores",
+        "descripcion": "Convierte kilocalorías (kcal) a kilojulios (kJ) y al revés, como aparecen en las etiquetas de los alimentos.",
+        "palabras": ["kcal a kj", "kj a kcal", "calorias a kilojulios", "kilojulios a calorias", "etiqueta nutricional", "valor energetico", "julios"],
+        "intro": "Escribe el valor energético y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Valor energético", "valor": 250, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "kcal", "opciones": [("kcal", "Kilocalorías (kcal)"), ("kj", "Kilojulios (kJ)")]},
+        ],
+        "calculo": r"""
+if (!(v.x >= 0)) return "Escribe un valor válido.";
+var kcal = v.de === "kcal" ? v.x : v.x / 4.184;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 1 }); };
+return [["En kilojulios", f(kcal * 4.184) + " kJ", "texto"], ["En kilocalorías", f(kcal) + " kcal", "texto"], ["En julios", Math.round(kcal * 4184).toLocaleString("es-ES") + " J", "texto"]];
+""",
+        "explicacion": """
+<h2>Kilocalorías y kilojulios</h2>
+<p>Las etiquetas de los alimentos en la Unión Europea dan el <strong>valor energético</strong> en las dos unidades: kilojulios (kJ) y kilocalorías (kcal). Lo que en el día a día se llama «calorías» son en realidad kilocalorías.</p>
+<code class="formula">1 kcal = 4,184 kJ · 1 kJ = 0,239 kcal</code>
+<p>Ejemplo: 250 kcal × 4,184 = 1.046 kJ. Al revés, 2.000 kJ / 4,184 = 478 kcal.</p>
+<p>Puede que la etiqueta no cuadre exactamente con esta conversión: el reglamento europeo calcula cada unidad por separado a partir de los gramos de grasas, hidratos y proteínas, y redondea.</p>
+""",
+        "faq": [
+            ("¿Cuántos kJ son 100 kcal?", "418,4 kJ."),
+            ("¿Cuántas kcal son 1.000 kJ?", "Unas 239 kcal."),
+            ("¿Una caloría de la etiqueta es una kilocaloría?", "Sí: cuando se habla de calorías en alimentación se trata de kilocalorías (kcal)."),
+        ],
+        "relacionadas": ["calorias-diarias", "calorias-quemadas", "kg-libras", "gramos-tazas-cocina"],
+    },
 ]

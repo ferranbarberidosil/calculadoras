@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] metros-lineales-a-cuadrados — metros lineales a metros cuadrados según el ancho del material (conversores)
-- [ ] pulgadas-a-milimetros — pulgadas a milímetros, con fracciones como 3/8 o 1/4 (conversores)
-- [ ] velocidad-a-ritmo — km/h a minutos por kilómetro para correr o en cinta (conversores)
-- [ ] nudos-a-beaufort — velocidad del viento en km/h y nudos a escala Beaufort (conversores)
-- [ ] calorias-a-kilojulios — kcal a kJ y al revés, para etiquetas de alimentos (conversores)
 - [ ] mililitros-a-cucharadas — ml a cucharadas y cucharaditas (conversores)
 - [ ] descuento-sucesivo — dos o más descuentos seguidos (20 % + 10 %): descuento total real (compras-y-negocio)
 - [ ] precio-unitario-oferta — qué oferta sale mejor: 3x2, segunda unidad al 50 %, tamaño grande (compras-y-negocio)
@@ -165,3 +160,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] propina — publicada el 2026-12-22
 - [x] ladrillos-metro-cuadrado — publicada el 2026-12-22
 - [x] minutos-a-horas — publicada el 2026-12-22
+- [x] metros-lineales-a-cuadrados — publicada el 2026-12-22
+- [x] pulgadas-a-milimetros — publicada el 2026-12-22
+- [x] velocidad-a-ritmo — publicada el 2026-12-22
+- [x] nudos-a-beaufort — publicada el 2026-12-22
+- [x] calorias-a-kilojulios — publicada el 2026-12-22
