@@ -8,14 +8,9 @@ Formato: `- [ ] slug — idea (categoría)`
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
-- [ ] precio-hora-luz — cuánto cuesta poner un aparato una hora según el precio del kWh (dia-a-dia)
-- [ ] euribor-revision-hipoteca — cuánto sube o baja la cuota de la hipoteca variable en la revisión según el nuevo euríbor (prestamos-e-hipotecas)
-- [ ] litros-piscina — litros y metros cúbicos de agua de una piscina rectangular, redonda u ovalada, y cloro necesario (dia-a-dia)
-- [ ] rollos-papel-pintado — cuántos rollos de papel pintado necesito para una pared o habitación (dia-a-dia)
 - [ ] cesantias-colombia — cesantías e intereses sobre cesantías en Colombia, con fuente del Código Sustantivo del Trabajo (trabajo-y-sueldo)
 - [ ] vacaciones-mexico — días de vacaciones en México según la antigüedad (reforma de vacaciones dignas) y prima vacacional (trabajo-y-sueldo)
 - [ ] ptu-mexico — reparto de utilidades (PTU) en México según días trabajados y salario, con fuente oficial (trabajo-y-sueldo)
-- [ ] coste-bebe-primer-ano — cuánto cuesta un bebé el primer año: pañales, leche, ropa y guardería (dia-a-dia)
 - [ ] presupuesto-boda — presupuesto de una boda por invitado: banquete, finca, fotos, música y vestido (dia-a-dia)
 
 ## Hechas
@@ -132,3 +127,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] iva-guatemala — publicada el 2026-12-22
 - [x] regla-50-30-20 — publicada el 2026-12-22
 - [x] millas-nauticas-km — publicada el 2026-12-22
+- [x] precio-hora-luz — publicada el 2026-12-22
+- [x] euribor-revision-hipoteca — publicada el 2026-12-22
+- [x] litros-piscina — publicada el 2026-12-22
+- [x] rollos-papel-pintado — publicada el 2026-12-22
+- [x] coste-bebe-primer-ano — publicada el 2026-12-22

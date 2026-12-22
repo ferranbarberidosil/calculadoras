@@ -309,4 +309,42 @@ return r;
         ],
         "relacionadas": ["prestamo-personal", "tae", "coste-coche-al-ano", "amortizacion-anticipada"],
     },
+    {
+        "slug": "euribor-revision-hipoteca",
+        "titulo": "Calculadora de revisión de la hipoteca variable por el euríbor",
+        "titulo_seo": "Revisión de la hipoteca: cuánto sube o baja la cuota con el nuevo euríbor",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto sube o baja la cuota de tu hipoteca variable en la revisión según el euríbor anterior, el nuevo y tu diferencial.",
+        "palabras": ["euribor", "revision hipoteca", "hipoteca variable", "diferencial", "subida cuota", "bajada cuota", "euribor hoy"],
+        "intro": "Escribe lo que te queda por pagar, los años que faltan, tu diferencial y el euríbor de la revisión anterior y de la nueva.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital pendiente", "valor": 150000, "min": 0, "paso": 1000, "unidad": "€", "ayuda": "Lo que debes hoy al banco, no lo que pediste al principio."},
+            {"id": "anios", "etiqueta": "Años que quedan", "valor": 22, "min": 1, "max": 40, "paso": 1, "unidad": "años"},
+            {"id": "dif", "etiqueta": "Diferencial", "valor": 0.9, "min": 0, "paso": 0.05, "unidad": "%", "ayuda": "Lo que se suma al euríbor, por ejemplo 'euríbor + 0,90 %'."},
+            {"id": "e0", "etiqueta": "Euríbor de la revisión anterior", "valor": 3.5, "min": -1, "paso": 0.001, "unidad": "%"},
+            {"id": "e1", "etiqueta": "Euríbor de la nueva revisión", "valor": 2.2, "min": -1, "paso": 0.001, "unidad": "%", "ayuda": "El que fija tu escritura, normalmente el euríbor a 12 meses de uno o dos meses antes de la revisión."},
+            {"id": "rev", "etiqueta": "Revisión", "tipo": "opciones", "valor": "12", "opciones": [("12", "Anual"), ("6", "Semestral")]},
+        ],
+        "calculo": r"""
+var n = v.anios * 12;
+var cuota = function (tipo) { var t = Math.max(tipo, 0); var i = t / 100 / 12; return i === 0 ? v.cap / n : v.cap * i / (1 - Math.pow(1 + i, -n)); };
+if (!(v.cap > 0)) return "Escribe el capital pendiente.";
+var c0 = cuota(v.e0 + v.dif), c1 = cuota(v.e1 + v.dif), d = c1 - c0, meses = Number(v.rev);
+return [["Nueva cuota mensual", c1, "eur"], ["Cuota anterior (recalculada)", c0, "eur"], [d >= 0 ? "Sube cada mes" : "Baja cada mes", Math.abs(d), "eur"], [d >= 0 ? "Pagas de más hasta la próxima revisión" : "Ahorras hasta la próxima revisión", Math.abs(d) * meses, "eur"], ["Nuevo tipo aplicado", Math.max(v.e1 + v.dif, 0), "pct"], ["Intereses del primer mes con el nuevo tipo", v.cap * Math.max(v.e1 + v.dif, 0) / 100 / 12, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se recalcula la cuota</h2>
+<p>En una hipoteca variable, el tipo de interés es <strong>euríbor + diferencial</strong>. En cada revisión (cada 6 o 12 meses) el banco toma el euríbor que dice tu escritura y recalcula la cuota con el sistema francés, sobre el capital que debes y los meses que quedan:</p>
+<code class="formula">cuota = capital × i / (1 − (1 + i)<sup>−n</sup>) · i = (euríbor + diferencial) / 12 / 100</code>
+<p>Con 150.000 € pendientes a 22 años y un diferencial del 0,90 %, si el euríbor pasa del 3,5 % al 2,2 %, el tipo baja del 4,40 % al 3,10 % y la cuota pasa de unos 888 € a unos 784 € al mes.</p>
+<p>La "cuota anterior" se recalcula con el capital y el plazo de hoy, así que puede diferir en unos euros de la que pagabas, porque ya has amortizado algo desde la última revisión. Si el euríbor más el diferencial queda por debajo de cero, se toma un tipo del 0 %, porque en España la hipoteca no puede generar intereses a favor del cliente.</p>
+<p>El valor oficial del euríbor de cada mes lo publica el Banco de España entre sus tipos de referencia oficiales. Mira en tu escritura qué mes se usa para tu revisión.</p>
+""",
+        "faq": [
+            ("¿Qué euríbor se usa en mi revisión?", "El que diga la escritura. Lo habitual es el euríbor a 12 meses publicado uno o dos meses antes de la fecha de revisión."),
+            ("¿Cuánto baja la cuota si el euríbor baja un punto?", "En una hipoteca de 150.000 € a 22 años, unos 75 a 80 € al mes. Cuanto más capital y más plazo quedan, más se nota."),
+            ("¿Puede bajar el tipo de mi hipoteca por debajo de 0?", "No. Si el euríbor más el diferencial es negativo, se aplica un 0 % y pagas solo capital."),
+        ],
+        "relacionadas": ["hipoteca", "hipoteca-fija-vs-variable", "amortizacion-anticipada", "cuanta-hipoteca-puedo-pagar"],
+    },
 ]

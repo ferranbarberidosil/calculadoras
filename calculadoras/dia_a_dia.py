@@ -1715,4 +1715,183 @@ return r;
         ],
         "relacionadas": ["consumo-electrico", "potencia-contratada-luz", "gasto-calefaccion", "gasto-aire-acondicionado"],
     },
+    {
+        "slug": "precio-hora-luz",
+        "titulo": "Cuánto cuesta poner un aparato en hora punta, llano o valle",
+        "titulo_seo": "Precio de la luz por horas: cuánto cuesta usar un aparato en punta, llano o valle",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto cuesta usar la lavadora, el horno o cualquier aparato en hora punta, llano o valle y cuánto ahorras cambiándolo de hora.",
+        "palabras": ["precio luz por horas", "hora punta", "hora valle", "llano", "tramos horarios", "2.0td", "lavadora", "cuanto cuesta"],
+        "intro": "Escribe la potencia del aparato, cuánto tiempo lo usas y el precio del kWh de cada tramo que pone tu factura.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia del aparato", "valor": 2000, "min": 0, "paso": 50, "unidad": "W", "ayuda": "En la etiqueta o el manual. Una lavadora calentando agua ronda los 2.000 W; un horno, 2.500 W."},
+            {"id": "h", "etiqueta": "Tiempo de uso cada vez", "valor": 1, "min": 0, "paso": 0.25, "unidad": "h"},
+            {"id": "veces", "etiqueta": "Veces a la semana", "valor": 4, "min": 0, "paso": 1},
+            {"id": "pp", "etiqueta": "Precio del kWh en punta", "valor": 0.20, "min": 0, "paso": 0.005, "unidad": "€/kWh", "ayuda": "Precios de ejemplo: pon los de tu factura o tu tarifa."},
+            {"id": "pl", "etiqueta": "Precio del kWh en llano", "valor": 0.14, "min": 0, "paso": 0.005, "unidad": "€/kWh"},
+            {"id": "pv", "etiqueta": "Precio del kWh en valle", "valor": 0.09, "min": 0, "paso": 0.005, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var kwh = v.w / 1000 * v.h;
+if (!(kwh > 0)) return "Escribe la potencia y el tiempo de uso.";
+var anual = v.veces * 52;
+return [["Cada uso en hora punta", kwh * v.pp, "eur"], ["Cada uso en llano", kwh * v.pl, "eur"], ["Cada uso en valle", kwh * v.pv, "eur"], ["Consumo de cada uso", kwh.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kWh", "texto"], ["Al año en punta", kwh * v.pp * anual, "eur"], ["Al año en valle", kwh * v.pv * anual, "eur"], ["Ahorro al año pasando de punta a valle", kwh * (v.pp - v.pv) * anual, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que cuesta usar un aparato es la energía que gasta (potencia por tiempo) multiplicada por el precio del kWh en ese momento:</p>
+<code class="formula">coste = potencia (kW) × horas × precio del kWh del tramo</code>
+<p>Una lavadora de 2.000 W durante una hora gasta 2 kWh. A 0,20 €/kWh cuesta 0,40 €; a 0,09 €/kWh, 0,18 €.</p>
+<h2>Los tramos horarios en España</h2>
+<p>Con la tarifa de acceso 2.0TD, la de casi todas las casas, el día se divide en tres periodos (hora peninsular):</p>
+<ul>
+<li><strong>Punta</strong>: de 10 a 14 h y de 18 a 22 h, de lunes a viernes.</li>
+<li><strong>Llano</strong>: de 8 a 10 h, de 14 a 18 h y de 22 a 24 h, de lunes a viernes.</li>
+<li><strong>Valle</strong>: de 0 a 8 h de lunes a viernes, y todo el día los sábados, domingos y festivos nacionales.</li>
+</ul>
+<p>Que tu factura tenga precios distintos por tramo depende de la tarifa: el PVPC y las tarifas con discriminación horaria los tienen; muchas tarifas de precio fijo cobran lo mismo a cualquier hora, y entonces no ahorras cambiando de horario. Los aparatos que calientan (lavadora, lavavajillas, horno, termo, secadora) son los que más se notan.</p>
+<p>Fuente: CNMC, Circular 3/2020 de peajes de transporte y distribución de electricidad, periodos horarios del peaje 2.0TD, consultada en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuándo es más barata la luz?", "Si tu tarifa tiene discriminación horaria, en el periodo valle: de 0 a 8 h entre semana y todo el fin de semana y los festivos nacionales."),
+            ("¿Cuánto cuesta poner la lavadora?", "Un lavado a 40 °C gasta alrededor de 1 kWh: entre 0,10 y 0,20 € según el tramo y tu precio."),
+            ("¿Me sirve si tengo una tarifa de precio fijo?", "Pon el mismo precio en los tres tramos: verás el coste de cada uso, pero no habrá ahorro por cambiar de hora."),
+        ],
+        "relacionadas": ["consumo-electrico", "consumo-electrodomesticos", "potencia-contratada-luz", "gasto-aire-acondicionado"],
+    },
+    {
+        "slug": "litros-piscina",
+        "titulo": "Calculadora de litros de una piscina",
+        "titulo_seo": "Cuántos litros tiene una piscina: rectangular, redonda u ovalada",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los litros y metros cúbicos de agua de una piscina rectangular, redonda u ovalada, cuánto se tarda en llenarla y lo que cuesta el agua.",
+        "palabras": ["litros piscina", "metros cubicos piscina", "volumen piscina", "piscina redonda", "piscina hinchable", "llenar piscina", "agua piscina"],
+        "intro": "Elige la forma de la piscina y escribe sus medidas interiores en metros. Si el fondo tiene pendiente, usa la profundidad media.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma", "tipo": "opciones", "valor": "rect", "opciones": [("rect", "Rectangular o cuadrada"), ("red", "Redonda"), ("oval", "Ovalada (elipse)")]},
+            {"id": "l", "etiqueta": "Largo", "valor": 8, "min": 0, "paso": 0.1, "unidad": "m", "segun": {"f": {"red": "Diámetro"}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 4, "min": 0, "paso": 0.1, "unidad": "m", "segun": {"f": {"red": None}}},
+            {"id": "p", "etiqueta": "Profundidad media del agua", "valor": 1.5, "min": 0, "paso": 0.05, "unidad": "m", "ayuda": "Si va de 1 m a 2 m con pendiente uniforme, la media es 1,5 m."},
+            {"id": "caudal", "etiqueta": "Caudal de la manguera", "valor": 15, "min": 0, "paso": 1, "unidad": "l/min", "ayuda": "Una manguera doméstica da entre 10 y 20 litros por minuto."},
+            {"id": "precio", "etiqueta": "Precio del agua", "valor": 2, "min": 0, "paso": 0.1, "unidad": "€/m³", "ayuda": "Mira el precio por m³ en tu recibo del agua."},
+        ],
+        "calculo": r"""
+var sup = v.f === "rect" ? v.l * v.a : v.f === "red" ? Math.PI * v.l * v.l / 4 : Math.PI * v.l * v.a / 4;
+var m3 = sup * v.p;
+if (!(m3 > 0)) return "Escribe las medidas de la piscina.";
+var r = [["Litros de agua", Math.round(m3 * 1000).toLocaleString("es-ES") + " litros", "texto"], ["Metros cúbicos", m3, "num"], ["Superficie del agua", sup.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m²", "texto"], ["Coste del agua para llenarla", m3 * v.precio, "eur"]];
+if (v.caudal > 0) r.push(["Tiempo para llenarla con la manguera", m3 * 1000 / v.caudal / 60, "horas"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmulas del volumen de una piscina</h2>
+<ul>
+<li><strong>Rectangular</strong>: largo × ancho × profundidad media.</li>
+<li><strong>Redonda</strong>: π × diámetro² / 4 × profundidad (o 0,785 × diámetro² × profundidad).</li>
+<li><strong>Ovalada (elipse)</strong>: π × largo × ancho / 4 × profundidad.</li>
+</ul>
+<code class="formula">litros = metros cúbicos × 1.000</code>
+<p>Una piscina de 8 × 4 m con 1,5 m de profundidad media tiene 48 m³, es decir, 48.000 litros. Con una manguera de 15 l/min se tarda unas 53 horas en llenarla.</p>
+<p>Si el fondo tiene pendiente, la profundidad media es la suma de la parte menos honda y la más honda dividida entre 2. Mide siempre por dentro y hasta el nivel real del agua, que suele quedar unos centímetros por debajo del borde.</p>
+<p>Saber los litros sirve para dosificar el cloro y los demás productos: las cantidades se indican por m³ en la etiqueta de cada producto, y conviene seguirlas.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros tiene una piscina de 8 × 4 metros?", "Con 1,5 m de profundidad media, 48.000 litros (48 m³)."),
+            ("¿Cuántos litros tiene una piscina redonda de 3 metros?", "Con 0,8 m de agua, unos 5.655 litros."),
+            ("¿Cuánto cuesta llenar una piscina?", "Depende del precio del agua en tu municipio: a 2 €/m³, una piscina de 48 m³ cuesta unos 96 €. Muchos ayuntamientos tienen tarifas especiales o piden aviso para llenarla."),
+        ],
+        "relacionadas": ["volumen", "area-figuras", "metros-cubicos-hormigon", "litros-galones"],
+    },
+    {
+        "slug": "rollos-papel-pintado",
+        "titulo": "Calculadora de rollos de papel pintado",
+        "titulo_seo": "Cuántos rollos de papel pintado necesito para una pared o habitación",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos rollos de papel pintado necesitas según el ancho de las paredes, la altura, el tamaño del rollo y el casado del dibujo.",
+        "palabras": ["papel pintado", "rollos", "cuantos rollos", "empapelar", "rapport", "casado", "pared", "habitacion"],
+        "intro": "Suma el ancho de las paredes que vas a empapelar y escribe la altura. Las medidas del rollo y el rapport vienen en la etiqueta.",
+        "campos": [
+            {"id": "ancho", "etiqueta": "Ancho total de las paredes", "valor": 14, "min": 0, "paso": 0.1, "unidad": "m", "ayuda": "Para una habitación entera, su perímetro. Por ejemplo, 4 + 3 + 4 + 3 = 14 m."},
+            {"id": "alto", "etiqueta": "Altura de la pared", "valor": 2.5, "min": 0, "paso": 0.05, "unidad": "m"},
+            {"id": "huecos", "etiqueta": "Ancho de puertas y ventanas que no se empapelan", "valor": 0.8, "min": 0, "paso": 0.1, "unidad": "m"},
+            {"id": "ra", "etiqueta": "Ancho del rollo", "valor": 53, "min": 1, "paso": 1, "unidad": "cm"},
+            {"id": "rl", "etiqueta": "Largo del rollo", "valor": 10.05, "min": 0.5, "paso": 0.05, "unidad": "m"},
+            {"id": "rap", "etiqueta": "Rapport (repetición del dibujo)", "valor": 0, "min": 0, "paso": 1, "unidad": "cm", "ayuda": "0 si el papel es liso o de casado libre."},
+        ],
+        "calculo": r"""
+var anchoUtil = Math.max(v.ancho - v.huecos, 0);
+if (!(anchoUtil > 0 && v.alto > 0)) return "Escribe el ancho y la altura de las paredes.";
+var tiras = Math.ceil(anchoUtil / (v.ra / 100) - 1e-9);
+var rap = v.rap / 100, largoTira = v.alto + 0.1;
+if (rap > 0) largoTira = Math.ceil(largoTira / rap - 1e-9) * rap;
+var porRollo = Math.floor(v.rl / largoTira + 1e-9);
+if (porRollo < 1) return "Las tiras (" + largoTira.toFixed(2) + " m) son más largas que el rollo: revisa la altura o el largo del rollo.";
+var rollos = Math.ceil(tiras / porRollo);
+return [["Rollos necesarios", rollos, "int"], ["Recomendado con uno de repuesto", rollos + 1, "int"], ["Tiras de papel", tiras, "int"], ["Tiras que salen de cada rollo", porRollo, "int"], ["Largo de cada tira", largoTira.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calculan los rollos</h2>
+<p>El papel pintado se coloca en tiras verticales del alto de la pared, así que no basta con dividir metros cuadrados: hay que contar cuántas tiras caben y cuántas salen de cada rollo.</p>
+<ol>
+<li><strong>Tiras</strong> = ancho a empapelar / ancho del rollo, redondeando hacia arriba.</li>
+<li><strong>Largo de cada tira</strong> = altura + 10 cm de margen para recortar arriba y abajo. Si el dibujo tiene rapport, se redondea a un múltiplo del rapport para que case.</li>
+<li><strong>Tiras por rollo</strong> = largo del rollo / largo de la tira, redondeando hacia abajo (el sobrante no sirve).</li>
+<li><strong>Rollos</strong> = tiras / tiras por rollo, redondeando hacia arriba.</li>
+</ol>
+<p>Una habitación de 14 m de perímetro y 2,5 m de alto, descontando 0,8 m de puerta, con rollos de 0,53 × 10,05 m y sin rapport, necesita 25 tiras de 2,6 m. De cada rollo salen 3, así que hacen falta 9 rollos.</p>
+<p>Compra todos los rollos del mismo lote (viene en la etiqueta), porque el tono puede variar de un lote a otro, y guarda uno de repuesto por si tienes que arreglar algo.</p>
+""",
+        "faq": [
+            ("¿Cuánto mide un rollo de papel pintado?", "El tamaño europeo más habitual es de 0,53 m de ancho por 10,05 m de largo, unos 5,3 m². También hay rollos anchos de 0,70 m o 1,06 m."),
+            ("¿Qué es el rapport?", "La distancia a la que se repite el dibujo. Cuanto mayor es, más papel se desperdicia al hacer casar una tira con la siguiente."),
+            ("¿Se descuentan las ventanas?", "Solo las grandes. Por encima y por debajo de las ventanas también va papel, así que muchos prefieren no descontarlas y tener margen."),
+        ],
+        "relacionadas": ["litros-pintura", "baldosas-suelo", "area-figuras"],
+    },
+    {
+        "slug": "coste-bebe-primer-ano",
+        "titulo": "Cuánto cuesta un bebé el primer año",
+        "titulo_seo": "Cuánto cuesta un bebé el primer año: pañales, leche, ropa y guardería",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula el gasto del primer año de un bebé: pañales, leche de fórmula, ropa, higiene, guardería y el equipamiento inicial (carrito, cuna, silla).",
+        "palabras": ["coste bebe", "cuanto cuesta un bebe", "gastos bebe", "pañales", "leche de formula", "guarderia", "primer año"],
+        "intro": "Los valores son orientativos: cámbialos por lo que pagas tú o lo que has visto en las tiendas.",
+        "campos": [
+            {"id": "pan", "etiqueta": "Pañales al día", "valor": 6, "min": 0, "paso": 1, "ayuda": "Un recién nacido usa 8 a 10; hacia el año, 4 o 5. La media del primer año ronda los 6."},
+            {"id": "ppan", "etiqueta": "Precio de cada pañal", "valor": 0.22, "min": 0, "paso": 0.01, "unidad": "€"},
+            {"id": "leche", "etiqueta": "Leche de fórmula al mes", "valor": 60, "min": 0, "paso": 5, "unidad": "€", "ayuda": "0 si le das el pecho."},
+            {"id": "ropa", "etiqueta": "Ropa y calzado al mes", "valor": 40, "min": 0, "paso": 5, "unidad": "€"},
+            {"id": "hig", "etiqueta": "Higiene, farmacia y otros al mes", "valor": 30, "min": 0, "paso": 5, "unidad": "€", "ayuda": "Toallitas, cremas, champú, chupetes, biberones…"},
+            {"id": "alim", "etiqueta": "Alimentación complementaria al mes (desde los 6 meses)", "valor": 40, "min": 0, "paso": 5, "unidad": "€"},
+            {"id": "guard", "etiqueta": "Guardería al mes", "valor": 0, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "mguard", "etiqueta": "Meses de guardería en el primer año", "valor": 0, "min": 0, "max": 12, "paso": 1},
+            {"id": "equipo", "etiqueta": "Equipamiento inicial", "valor": 1200, "min": 0, "paso": 50, "unidad": "€", "ayuda": "Carrito, silla de coche, cuna, cambiador, bañera… Mucho se puede heredar o comprar de segunda mano."},
+        ],
+        "calculo": r"""
+var p = [["Pañales", v.pan * v.ppan * 365], ["Leche de fórmula", v.leche * 12], ["Ropa y calzado", v.ropa * 12], ["Higiene y farmacia", v.hig * 12], ["Alimentación complementaria", v.alim * 6], ["Guardería", v.guard * v.mguard], ["Equipamiento inicial", v.equipo]];
+var tot = 0; p.forEach(function (x) { tot += x[1]; });
+var r = [["Total del primer año", tot, "eur"], ["Media al mes", tot / 12, "eur"]];
+p.forEach(function (x) { if (x[1] > 0) r.push([x[0], x[1], "eur"]); });
+return r;
+""",
+        "explicacion": """
+<h2>Qué se cuenta</h2>
+<p>La calculadora suma los gastos del primer año agrupados en partidas:</p>
+<code class="formula">total = pañales/día × precio × 365 + (leche + ropa + higiene) × 12 + alimentación × 6 + guardería × meses + equipamiento</code>
+<ul>
+<li><strong>Pañales</strong>: es el gasto fijo más constante. Con 6 al día a 0,22 € salen unos 480 € al año.</li>
+<li><strong>Leche</strong>: con lactancia materna exclusiva este gasto desaparece; con leche de fórmula es una de las partidas grandes.</li>
+<li><strong>Alimentación complementaria</strong>: se cuenta a partir de los 6 meses, que es cuando se suele empezar con otros alimentos.</li>
+<li><strong>Guardería</strong>: depende mucho de la comunidad autónoma y de si es pública o privada. En varias comunidades el primer ciclo de infantil ya es gratuito en centros públicos o concertados, al menos en algún curso.</li>
+<li><strong>Equipamiento</strong>: es un pago único y es donde más se ahorra heredando o comprando de segunda mano. La silla de coche conviene comprarla nueva u homologada y sin golpes.</li>
+</ul>
+<p>Con los valores de ejemplo (sin guardería), el primer año cuesta unos 3.480 €, una media de unos 290 € al mes.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta un bebé al mes?", "Sin guardería y sin contar el equipamiento inicial, entre 150 y 250 € al mes es habitual. Con guardería privada puede duplicarse."),
+            ("¿Cuántos pañales usa un bebé el primer año?", "Unos 2.000 a 2.500, más al principio que al final del año."),
+            ("¿Hay ayudas por tener un bebé?", "Sí: por ejemplo, la deducción por maternidad del IRPF o el complemento de ayuda para la infancia, según tus ingresos. Consulta la Agencia Tributaria y la Seguridad Social para tu caso."),
+        ],
+        "relacionadas": ["semanas-embarazo", "fecha-parto", "ahorro-objetivo", "regla-50-30-20"],
+    },
 ]

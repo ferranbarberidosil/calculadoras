@@ -22,3 +22,4 @@
 | 2026-12-22 | 5 (publicadas directamente: prima de servicios en Colombia, aguinaldo SAC de Argentina, préstamo para comprar un coche, intereses de un plazo fijo y hormigón en metros cúbicos y sacos) | 133 |
 | 2026-12-22 | 5 (publicadas directamente: consumo de los electrodomésticos, porcentajes de un total, área de un terreno de cuatro lados, pies cuadrados a metros y onzas a gramos) | 138 |
 | 2026-12-22 | 5 (publicadas directamente: IVA de Uruguay, ITBIS de República Dominicana, IVA de Guatemala, regla 50/30/20 y millas náuticas a km) | 143 |
+| 2026-12-22 | 5 (publicadas directamente: precio de la luz por tramos horarios, revisión de la hipoteca por el euríbor, litros de una piscina, rollos de papel pintado y coste de un bebé el primer año) | 148 |
