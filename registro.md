@@ -43,3 +43,4 @@
 | 2026-12-22 | 5 (publicadas directamente: tabla de multiplicar, número aleatorio para sorteos, fracción a porcentaje, litros de un depósito y precio por metro cuadrado) | 238 |
 | 2026-12-22 | 5 (publicadas directamente: proporción de café y agua, tiempo para cocer huevos, macronutrientes, pérdida de poder adquisitivo y préstamo con amortización constante) y cola rellenada | 243 |
 | 2026-12-22 | 6 (publicadas directamente: amigo invisible, equipos aleatorios, elegir al azar, comida y bebida para una fiesta, ropa para la maleta y cuánto gano por minuto) | 249 |
+| 2026-12-22 | 5 (publicadas directamente: reparto de tareas de casa, plan para pagar deudas, fondo de emergencia, cuánto alquiler puedo pagar y a qué hora salir) | 254 |

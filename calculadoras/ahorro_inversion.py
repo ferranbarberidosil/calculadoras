@@ -695,4 +695,58 @@ return [["Tipo " + nom, p(ip), "texto"], ["TIN (nominal anual)", p(ip * m), "tex
         ],
         "relacionadas": ["tae", "interes-compuesto", "cuadro-amortizacion-prestamo", "interes-plazo-fijo"],
     },
+    {
+        "slug": "fondo-de-emergencia",
+        "titulo": "Calculadora de fondo de emergencia",
+        "titulo_seo": "¿Cuánto fondo de emergencia necesito y cuándo lo tendré?",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto dinero deberías tener ahorrado para imprevistos según tus gastos y tu situación laboral, y en cuántos meses lo conseguirás.",
+        "palabras": ["fondo de emergencia", "colchon financiero", "cuanto dinero ahorrado para emergencias", "fondo de seguridad", "ahorro para imprevistos", "cuantos meses de gastos ahorrar"],
+        "intro": "Escribe tus gastos imprescindibles al mes (vivienda, comida, facturas, transporte, deudas), tu situación y lo que ya tienes ahorrado.",
+        "campos": [
+            {"id": "g", "etiqueta": "Gastos imprescindibles al mes", "valor": 1400, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "sit", "etiqueta": "Situación laboral", "tipo": "opciones", "valor": "fijo", "opciones": [("func", "Funcionario o empleo muy estable"), ("fijo", "Contrato indefinido"), ("temp", "Contrato temporal o fijo discontinuo"), ("auto", "Autónomo o ingresos variables")]},
+            {"id": "ing", "etiqueta": "Sueldos en casa", "tipo": "opciones", "valor": "uno", "opciones": [("uno", "Un sueldo"), ("dos", "Dos sueldos o más")]},
+            {"id": "dep", "etiqueta": "Hijos u otras personas a tu cargo", "valor": 0, "min": 0, "paso": 1},
+            {"id": "ya", "etiqueta": "Ya tienes ahorrado", "valor": 2000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "ah", "etiqueta": "Puedes ahorrar al mes", "valor": 250, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+if (!(v.g > 0)) return "Escribe tus gastos imprescindibles al mes.";
+var meses = { func: 3, fijo: 4, temp: 6, auto: 9 }[v.sit];
+if (v.ing === "uno") meses += 1;
+if (v.dep > 0) meses += 1;
+meses = Math.min(meses, 12);
+var obj = v.g * meses, falta = Math.max(0, obj - v.ya);
+var r = [["Fondo de emergencia recomendado", obj, "eur0"], ["Equivale a", meses + " meses de gastos imprescindibles", "texto"], ["Te falta por ahorrar", falta, "eur0"]];
+if (falta === 0) { r.push(["Veredicto", "Ya tienes tu fondo completo. Lo que ahorres de más puedes destinarlo a otros objetivos o a invertir", "texto"]); r.push(["Meses de gastos que cubres ahora", v.ya / v.g, "num"]); return r; }
+if (!(v.ah > 0)) { r.push(["Veredicto", "Sin ahorrar nada al mes no llegarás al objetivo: intenta apartar aunque sea una cantidad pequeña", "texto"]); return r; }
+var n = Math.ceil(falta / v.ah);
+var hoy = new Date(); var fin = new Date(hoy.getFullYear(), hoy.getMonth() + n, 1);
+var mesesTxt = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+r.push(["Lo tendrás en", n + (n === 1 ? " mes" : " meses") + " (hacia " + mesesTxt[fin.getMonth()] + " de " + fin.getFullYear() + ")", "texto"]);
+r.push(["Meses de gastos que cubres ahora", v.ya / v.g, "num"]);
+r.push(["Veredicto", v.ya >= v.g * 3 ? "Vas bien: ya cubres lo básico" : v.ya >= v.g ? "Tienes un primer colchón; sigue hasta completar el fondo" : "Prioridad: llega primero a un mes de gastos (" + Math.round(v.g).toLocaleString("es-ES") + " €)", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuánto debe tener un fondo de emergencia</h2>
+<p>El fondo de emergencia es el dinero apartado para imprevistos: perder el trabajo, una avería del coche, una reparación en casa o un gasto médico. Se mide en meses de <strong>gastos imprescindibles</strong> (no de sueldo), porque es lo que necesitarías para seguir adelante sin ingresos:</p>
+<code class="formula">fondo = gastos imprescindibles al mes × meses según tu situación</code>
+<p>La calculadora parte de 3 meses si tu empleo es muy estable, 4 con contrato indefinido, 6 si es temporal y 9 si eres autónomo, y suma un mes si en casa solo entra un sueldo y otro si tienes personas a tu cargo. Ejemplo: con 1.400 € de gastos, contrato indefinido y un sueldo, el objetivo son 5 meses, es decir, <strong>7.000 €</strong>.</p>
+<h2>Dónde guardarlo</h2>
+<ul>
+<li>En un sitio seguro y del que puedas sacarlo en uno o dos días: una cuenta remunerada o un depósito sin penalización por cancelar.</li>
+<li>Separado de la cuenta del día a día, para no gastarlo sin darte cuenta.</li>
+<li>No en bolsa ni en productos que puedan bajar justo cuando lo necesites.</li>
+</ul>
+<p>Si tienes deudas caras, como tarjetas revolving, conviene reunir primero un mes de gastos, después pagar esas deudas y luego completar el fondo.</p>
+""",
+        "faq": [
+            ("¿Cuántos meses de gastos debo ahorrar?", "Lo habitual es entre 3 y 6 meses de gastos imprescindibles; más si eres autónomo, tienes un empleo inestable o solo hay un sueldo en casa."),
+            ("¿El fondo de emergencia es lo mismo que el ahorro?", "No: es solo la parte que reservas para imprevistos. Lo que ahorres para unas vacaciones, un coche o la jubilación va aparte."),
+            ("¿Qué hago si uso el fondo?", "Vuelve a rellenarlo antes de destinar dinero a otros objetivos."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "regla-50-30-20", "tasa-de-ahorro", "interes-plazo-fijo"],
+    },
 ]

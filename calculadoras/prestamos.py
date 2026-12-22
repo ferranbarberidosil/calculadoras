@@ -498,4 +498,73 @@ return [
         ],
         "relacionadas": ["cuadro-amortizacion-prestamo", "prestamo-personal", "amortizacion-anticipada", "hipoteca"],
     },
+    {
+        "slug": "plan-pagar-deudas",
+        "titulo": "Plan para pagar deudas: bola de nieve o avalancha",
+        "titulo_seo": "Plan para salir de deudas: método bola de nieve o avalancha, con fecha y orden de pago",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Crea un plan para pagar varias deudas a la vez con el método bola de nieve o avalancha: en qué orden pagarlas, cuándo quedarás libre y cuánto interés ahorras.",
+        "palabras": ["plan pagar deudas", "metodo bola de nieve", "metodo avalancha deudas", "salir de deudas", "pagar varias deudas", "orden pagar deudas", "liquidar deudas"],
+        "intro": "Escribe cada deuda con su nombre, lo que debes, el interés anual (TIN) y la cuota mínima al mes, separadas por punto y coma. Añade cuánto dinero extra puedes dedicar cada mes.",
+        "campos": [
+            {"id": "deudas", "etiqueta": "Deudas: nombre, saldo, TIN % y cuota mínima", "tipo": "texto", "valor": "Tarjeta 3000 20 90; Préstamo coche 8000 7 200; Préstamo personal 4000 10 130", "ejemplo": "Por ejemplo: Tarjeta 3000 20 90; Coche 8000 7 200"},
+            {"id": "extra", "etiqueta": "Dinero extra al mes, además de las cuotas mínimas", "valor": 150, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "met", "etiqueta": "Método", "tipo": "opciones", "valor": "avalancha", "opciones": [("avalancha", "Avalancha: primero la de más interés"), ("bola", "Bola de nieve: primero la más pequeña")]},
+        ],
+        "calculo": r"""
+var d = [];
+var trozos = String(v.deudas || "").split(/[;\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+for (var i = 0; i < trozos.length; i++) {
+  var m = trozos[i].match(/^(.*?)\s+([\d.,]+)\s*€?\s+([\d.,]+)\s*%?\s+([\d.,]+)\s*€?$/);
+  if (!m) return "No entiendo «" + trozos[i] + "». Escribe: nombre saldo interés cuota (por ejemplo, Tarjeta 3000 20 90).";
+  var num = function (s) { return parseFloat(s.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); };
+  d.push({ n: m[1] || "Deuda " + (i + 1), s: num(m[2]), i: num(m[3]) / 1200, c: num(m[4]) });
+}
+if (!d.length) return "Escribe al menos una deuda.";
+var simula = function (met, extra) {
+  var x = d.map(function (o) { return { n: o.n, s: o.s, i: o.i, c: o.c, fin: 0 }; });
+  var presu = x.reduce(function (a, o) { return a + o.c; }, 0) + extra;
+  var mes = 0, intereses = 0;
+  while (x.some(function (o) { return o.s > 0.005; }) && mes < 600) {
+    mes++;
+    x.forEach(function (o) { if (o.s > 0) { var it = o.s * o.i; intereses += it; o.s += it; } });
+    var disp = presu;
+    x.forEach(function (o) { if (o.s > 0) { var p = Math.min(o.c, o.s); o.s -= p; disp -= p; } });
+    var vivas = x.filter(function (o) { return o.s > 0.005; }).sort(met === "bola" ? function (a, b) { return a.s - b.s; } : function (a, b) { return b.i - a.i || a.s - b.s; });
+    for (var k = 0; k < vivas.length && disp > 0.005; k++) { var q = Math.min(disp, vivas[k].s); vivas[k].s -= q; disp -= q; }
+    x.forEach(function (o) { if (o.s <= 0.005 && !o.fin) { o.s = 0; o.fin = mes; } });
+  }
+  return { meses: mes, int: intereses, x: x, ok: mes < 600 };
+};
+var a = simula(v.met, Math.max(0, v.extra || 0));
+if (!a.ok) return "Con estas cuotas las deudas no se terminan de pagar nunca: los intereses superan lo que pagas. Sube la cuota o el dinero extra.";
+var otro = simula(v.met === "bola" ? "avalancha" : "bola", Math.max(0, v.extra || 0));
+var minimo = simula(v.met, 0);
+var t = function (m) { var y = Math.floor(m / 12), r = m % 12; return (y ? y + (y === 1 ? " año" : " años") : "") + (y && r ? " y " : "") + (r ? r + (r === 1 ? " mes" : " meses") : ""); };
+var orden = a.x.slice().sort(function (p, q) { return p.fin - q.fin; });
+var r = [["Quedas libre de deudas en", t(a.meses), "texto"], ["Intereses que pagarás", a.int, "eur"]];
+orden.forEach(function (o, k) { r.push([(k + 1) + "º. " + o.n, "pagada en el mes " + o.fin, "texto"]); });
+r.push(["Pago total al mes", d.reduce(function (s, o) { return s + o.c; }, 0) + Math.max(0, v.extra || 0), "eur"]);
+if (minimo.ok && v.extra > 0) r.push(["Ahorro frente a pagar solo los mínimos", Math.max(0, minimo.int - a.int), "eur"]);
+r.push([v.met === "bola" ? "Con el método avalancha" : "Con el método bola de nieve", t(otro.meses) + ", con " + otro.int.toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " € de intereses", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Bola de nieve o avalancha</h2>
+<p>Los dos métodos funcionan igual: pagas la cuota mínima de todas las deudas y todo el dinero extra va a una sola. Cuando la terminas, su cuota se suma al extra y pasa a la siguiente, como una bola que crece. Lo que cambia es el orden:</p>
+<ul>
+<li><strong>Avalancha</strong>: primero la deuda con el interés más alto. Es la que menos intereses paga en total.</li>
+<li><strong>Bola de nieve</strong>: primero la deuda más pequeña. Pagas algo más de intereses, pero liquidas deudas antes y eso motiva a seguir.</li>
+</ul>
+<code class="formula">cada mes: intereses = saldo × TIN ÷ 12 · se pagan los mínimos · el extra (y las cuotas de las deudas ya pagadas) va a la deuda prioritaria</code>
+<p>Ejemplo: con una tarjeta de 3.000 € al 20 %, un préstamo de coche de 8.000 € al 7 % y otro de 4.000 € al 10 %, pagando las cuotas mínimas más 150 € extra al mes, el método avalancha ataca primero la tarjeta.</p>
+<p>El plan supone que no contraes deudas nuevas y que el interés no cambia. Si alguna deuda tiene comisión por amortizar antes, tenla en cuenta. Si no llegas a pagar los mínimos, habla con tu banco antes de dejar de pagar.</p>
+""",
+        "faq": [
+            ("¿Qué método ahorra más dinero?", "El método avalancha, porque reduce antes la deuda que más intereses genera. La diferencia suele ser pequeña si los intereses son parecidos."),
+            ("¿Por qué alguien elegiría la bola de nieve?", "Porque ver deudas terminadas pronto motiva. Si te cuesta mantener el plan, puede ser la mejor opción aunque pagues algo más."),
+            ("¿Cómo escribo las deudas?", "Una por bloque, separadas por punto y coma: nombre, saldo pendiente, interés anual y cuota mínima. Por ejemplo: Tarjeta 3000 20 90; Coche 8000 7 200."),
+        ],
+        "relacionadas": ["deuda-tarjeta", "amortizacion-anticipada", "prestamo-personal", "cuadro-amortizacion-prestamo"],
+    },
 ]

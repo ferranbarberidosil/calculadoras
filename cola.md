@@ -242,3 +242,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] cantidad-comida-fiesta — publicada el 2026-12-22
 - [x] que-llevar-en-la-maleta — publicada el 2026-12-22
 - [x] cuanto-gano-por-minuto — publicada el 2026-12-22
+- [x] reparto-tareas-casa — publicada el 2026-12-22
+- [x] plan-pagar-deudas — publicada el 2026-12-22
+- [x] fondo-de-emergencia — publicada el 2026-12-22
+- [x] cuanto-alquiler-puedo-pagar — publicada el 2026-12-22
+- [x] a-que-hora-salir — publicada el 2026-12-22

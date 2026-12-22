@@ -3056,4 +3056,159 @@ return r;
         ],
         "relacionadas": ["repartir-gastos-viaje", "peso-volumetrico", "diferencia-horaria", "coste-viaje-coche"],
     },
+    {
+        "slug": "reparto-tareas-casa",
+        "titulo": "Reparto de tareas de casa por turnos",
+        "titulo_seo": "Reparto de tareas de casa justo y por turnos entre los que vivís en el piso",
+        "categoria": "dia-a-dia",
+        "descripcion": "Reparte las tareas del hogar entre convivientes de forma equilibrada según lo que cuesta cada una y crea un cuadrante que rota cada semana.",
+        "palabras": ["reparto tareas casa", "cuadrante tareas hogar", "turnos limpieza piso compartido", "tareas domesticas pareja", "reparto tareas hogar", "calendario de limpieza"],
+        "intro": "Escribe quién vive en casa y las tareas. Si una tarea cuesta más que otras, añade dos puntos y su peso (por ejemplo, Baño:3). Las tareas se reparten para que cada uno tenga una carga parecida y rotan cada semana.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas (separadas por comas)", "tipo": "texto", "valor": "Ana, Luis, Marta", "ejemplo": "Por ejemplo: Ana, Luis, Marta"},
+            {"id": "t", "etiqueta": "Tareas, con su peso si quieres (separadas por comas)", "tipo": "texto", "valor": "Baño:3, Cocina:3, Fregar platos:2, Barrer y fregar suelo:2, Basura:1, Compra:2, Poner lavadoras:1", "ejemplo": "Por ejemplo: Baño:3, Cocina:2, Basura:1"},
+            {"id": "sem", "etiqueta": "Semanas del cuadrante", "valor": 3, "min": 1, "max": 12, "paso": 1},
+        ],
+        "calculo": r"""
+var per = String(v.p || "").split(/[,;\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+var tar = String(v.t || "").split(/[,;\n]/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+  var m = s.match(/^(.*?)\s*[:=]\s*(\d+(?:[.,]\d+)?)$/);
+  return m ? { n: m[1], p: parseFloat(m[2].replace(",", ".")) } : { n: s, p: 1 };
+});
+if (per.length < 2) return "Escribe al menos dos personas.";
+if (tar.length < 1) return "Escribe al menos una tarea.";
+var S = Math.min(12, Math.max(1, Math.round(v.sem)));
+var orden = tar.slice().sort(function (a, b) { return b.p - a.p; });
+var grupos = per.map(function () { return { t: [], c: 0 }; });
+orden.forEach(function (x) { var m = 0; for (var i = 1; i < grupos.length; i++) if (grupos[i].c < grupos[m].c) m = i; grupos[m].t.push(x.n); grupos[m].c += x.p; });
+var out = [];
+for (var s = 0; s < S; s++) {
+  per.forEach(function (nombre, i) {
+    var g = grupos[(i + s) % per.length];
+    out.push(["Semana " + (s + 1) + " · " + nombre, g.t.length ? g.t.join(", ") + " (" + g.c.toLocaleString("es-ES") + " pts)" : "Libre esta semana", "texto"]);
+  });
+}
+var total = tar.reduce(function (a, x) { return a + x.p; }, 0);
+out.push(["Carga ideal por persona y semana", (total / per.length).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " puntos", "texto"]);
+if (S < per.length) out.push(["Consejo", "Con " + per.length + " semanas cada uno pasa por todos los lotes de tareas", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se reparten las tareas</h2>
+<p>Cada tarea tiene un peso (1 si no pones nada) según lo que cuesta: limpiar el baño no es lo mismo que bajar la basura. La calculadora ordena las tareas de la más pesada a la más ligera y va dando cada una a quien lleva menos carga. Así se forman lotes con un esfuerzo parecido.</p>
+<code class="formula">carga ideal por persona = suma de los pesos ÷ número de personas</code>
+<p>Ejemplo: con 7 tareas que suman 14 puntos y 3 personas, la carga ideal son 4,7 puntos por persona. Los lotes quedan de 5, 5 y 4 puntos.</p>
+<p>Cada semana los lotes <strong>rotan</strong>: quien tuvo el baño pasa al lote siguiente. Con tantas semanas como personas, todos pasan por todos los lotes y nadie se queda siempre con lo peor.</p>
+<h2>Consejos para que funcione</h2>
+<ul>
+<li>Poneos de acuerdo en los pesos antes de empezar: es lo que más discusiones evita.</li>
+<li>Definid qué significa «hecho» (por ejemplo, el baño incluye espejo, lavabo, ducha y suelo).</li>
+<li>Imprimid el cuadrante o compartid una captura en el grupo de la casa.</li>
+<li>Si alguien no puede una semana, que cambie el lote con otro en lugar de saltárselo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cómo repartir las tareas de casa en pareja de forma justa?", "Apuntad todas las tareas, incluidas las invisibles (compra, citas, lavadoras), dadles un peso según lo que cuestan y repartidlas para que la carga sea parecida."),
+            ("¿Qué peso le pongo a cada tarea?", "Una escala sencilla: 1 para tareas de minutos (basura), 2 para tareas de media hora (fregar el suelo) y 3 para las más pesadas o desagradables (baño, cocina a fondo)."),
+        ],
+        "relacionadas": ["gastos-piso-compartido", "elegir-al-azar", "hacer-equipos-aleatorios", "consumo-agua-casa"],
+    },
+    {
+        "slug": "cuanto-alquiler-puedo-pagar",
+        "titulo": "Calculadora de cuánto alquiler puedo pagar",
+        "titulo_seo": "¿Cuánto alquiler me puedo permitir? Máximo recomendado según tu sueldo, con veredicto",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula el alquiler máximo que te puedes permitir con tus ingresos y dime si un piso concreto es asumible. Incluye lo que pagarás al entrar.",
+        "palabras": ["cuanto alquiler puedo pagar", "alquiler segun sueldo", "porcentaje sueldo alquiler", "regla 30 por ciento alquiler", "esfuerzo alquiler", "cuanto me piden para alquilar", "fianza alquiler"],
+        "intro": "Escribe los ingresos netos mensuales de quienes vais a vivir en el piso, lo que ya pagáis cada mes en préstamos y, si tienes uno en mente, el alquiler del piso.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingresos netos al mes del hogar", "valor": 2200, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "deu", "etiqueta": "Cuotas de préstamos al mes", "valor": 150, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "alq", "etiqueta": "Alquiler del piso que te interesa (opcional)", "valor": 850, "unidad": "€/mes", "min": 0, "paso": 10},
+            {"id": "gar", "etiqueta": "Meses de garantía adicional que te piden", "tipo": "opciones", "valor": "0", "opciones": [("0", "Ninguno"), ("1", "1 mes"), ("2", "2 meses")]},
+        ],
+        "calculo": r"""
+if (!(v.ing > 0)) return "Escribe tus ingresos netos mensuales.";
+var max30 = v.ing * 0.30, max35 = Math.max(0, v.ing * 0.35 - v.deu);
+var recomendado = Math.min(max30, max35);
+var r = [["Alquiler máximo recomendado", recomendado, "eur0"], ["Alquiler máximo ajustado (40 % contando tus deudas)", Math.max(0, v.ing * 0.40 - v.deu), "eur0"]];
+if (v.alq > 0) {
+  var esf = v.alq / v.ing * 100, total = (v.alq + v.deu) / v.ing * 100;
+  var ver = total <= 30 ? "Cómodo: te queda margen para ahorrar" : total <= 35 ? "Asumible, pero vigila el resto de gastos" : total <= 40 ? "Ajustado: poco margen ante imprevistos" : "Arriesgado: más del 40 % de tus ingresos se va en vivienda y deudas";
+  r.push(["Esfuerzo del alquiler", esf, "pct"]);
+  r.push(["Alquiler y deudas sobre tus ingresos", total, "pct"]);
+  r.push(["Veredicto", ver, "texto"]);
+  r.push(["Te queda al mes para todo lo demás", v.ing - v.alq - v.deu, "eur0"]);
+  r.push(["Ingresos que suelen pedir (3 veces el alquiler)", v.alq * 3, "eur0"]);
+  r.push(["Dinero para entrar: primer mes + fianza" + (v.gar !== "0" ? " + garantía" : ""), v.alq * (2 + parseInt(v.gar, 10)), "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cuánto del sueldo debería ir al alquiler</h2>
+<p>La recomendación más extendida es que la vivienda no se lleve más del <strong>30 % de los ingresos netos</strong>, y que la vivienda y las deudas juntas no pasen del 35-40 %. Por encima de eso cuesta ahorrar y cualquier imprevisto descuadra las cuentas:</p>
+<code class="formula">alquiler recomendado = mínimo entre (ingresos × 30 %) y (ingresos × 35 % − cuotas de préstamos)</code>
+<p>Ejemplo: con 2.200 € netos y 150 € de préstamos, el máximo recomendado es el menor entre 660 € y 620 €, es decir, <strong>620 €</strong>. Un piso de 850 € supondría el 45 % de los ingresos con las deudas: arriesgado.</p>
+<h2>Lo que pagas al entrar</h2>
+<p>Según el artículo 36 de la Ley de Arrendamientos Urbanos, al firmar un alquiler de vivienda es obligatoria una <strong>fianza de una mensualidad</strong>. El casero puede pedir además una garantía adicional (aval o depósito) de <strong>como máximo dos mensualidades</strong> en contratos de hasta cinco años (siete si el casero es una empresa). Desde la Ley 12/2023, por el derecho a la vivienda, los gastos de gestión inmobiliaria y de formalización del contrato corren a cargo del casero, no del inquilino. El Ministerio de Consumo considera abusivas las cláusulas que se saltan estos límites.</p>
+<p>Fuentes: Ley 29/1994 de Arrendamientos Urbanos, art. 20 y 36 (BOE, texto consolidado en 2026); Ministerio de Derechos Sociales, Consumo y Agenda 2030.</p>
+""",
+        "faq": [
+            ("¿Qué porcentaje del sueldo hay que dedicar al alquiler?", "Lo recomendable es no pasar del 30 % de los ingresos netos. Por encima del 40 % se considera sobreesfuerzo."),
+            ("¿Cuánto me pueden pedir de fianza?", "Una mensualidad de fianza obligatoria y, como mucho, dos mensualidades más de garantía adicional en contratos de hasta 5 años (7 si el casero es una empresa)."),
+            ("¿Tengo que pagar la comisión de la inmobiliaria?", "No. Desde la Ley de vivienda de 2023, los gastos de gestión inmobiliaria del alquiler los paga el casero."),
+        ],
+        "relacionadas": ["gastos-piso-compartido", "alquilar-o-comprar", "regla-50-30-20", "actualizacion-alquiler"],
+    },
+    {
+        "slug": "a-que-hora-salir",
+        "titulo": "Calculadora de a qué hora salir para llegar a tiempo",
+        "titulo_seo": "¿A qué hora tengo que salir (y despertarme) para llegar a tiempo?",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula a qué hora salir de casa y a qué hora poner el despertador para llegar puntual, con el tráfico, el aparcamiento y un margen de seguridad.",
+        "palabras": ["a que hora salir", "llegar a tiempo", "a que hora tengo que salir", "hora de salida", "a que hora me levanto", "calcular hora de salida", "tiempo de trayecto"],
+        "intro": "Escribe a qué hora tienes que llegar y cuánto tardas en el trayecto (o la distancia y cómo vas). Añade el tiempo para aparcar y para arreglarte.",
+        "campos": [
+            {"id": "lleg", "etiqueta": "Hora a la que tienes que llegar", "tipo": "texto", "valor": "09:00", "ejemplo": "Por ejemplo: 09:00"},
+            {"id": "min", "etiqueta": "Minutos de trayecto (déjalo en 0 para calcularlo con la distancia)", "valor": 0, "unidad": "min", "min": 0, "paso": 1},
+            {"id": "km", "etiqueta": "Distancia", "valor": 12, "unidad": "km", "min": 0, "paso": "any"},
+            {"id": "medio", "etiqueta": "Cómo vas", "tipo": "opciones", "valor": "ciudad", "opciones": [("pie", "Andando (5 km/h)"), ("bici", "En bici (15 km/h)"), ("ciudad", "En coche por ciudad (25 km/h)"), ("mixto", "En coche, ciudad y autovía (45 km/h)"), ("autovia", "En coche por autovía (90 km/h)"), ("publico", "En transporte público (20 km/h)")]},
+            {"id": "traf", "etiqueta": "Tráfico o esperas", "tipo": "opciones", "valor": "punta", "opciones": [("nada", "Fluido"), ("normal", "Normal (+15 %)"), ("punta", "Hora punta (+40 %)"), ("lluvia", "Hora punta con lluvia (+60 %)")]},
+            {"id": "apar", "etiqueta": "Aparcar o esperar el transporte", "valor": 10, "unidad": "min", "min": 0, "paso": 1},
+            {"id": "marg", "etiqueta": "Margen de seguridad", "valor": 10, "unidad": "min", "min": 0, "paso": 1},
+            {"id": "prep", "etiqueta": "Tiempo para arreglarte y desayunar", "valor": 45, "unidad": "min", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var m = String(v.lleg || "").trim().match(/^(\d{1,2})(?:[:h.](\d{2}))?$/);
+if (!m || +m[1] > 23 || (m[2] && +m[2] > 59)) return "Escribe la hora de llegada como 09:00.";
+var llegada = +m[1] * 60 + (m[2] ? +m[2] : 0);
+var vel = { pie: 5, bici: 15, ciudad: 25, mixto: 45, autovia: 90, publico: 20 }[v.medio];
+var base = v.min > 0 ? v.min : (v.km > 0 ? v.km / vel * 60 : 0);
+if (!(base > 0)) return "Escribe los minutos de trayecto o la distancia.";
+var factor = { nada: 1, normal: 1.15, punta: 1.4, lluvia: 1.6 }[v.traf];
+var tray = Math.ceil(base * factor);
+var total = tray + v.apar + v.marg;
+var hora = function (x) { x = ((Math.round(x) % 1440) + 1440) % 1440; var h = Math.floor(x / 60), mi = x % 60; return (h < 10 ? "0" : "") + h + ":" + (mi < 10 ? "0" : "") + mi; };
+var salida = llegada - total;
+return [
+  ["Sal de casa a las", hora(salida) + (salida < 0 ? " (del día anterior)" : ""), "texto"],
+  ["Pon el despertador a las", hora(salida - v.prep), "texto"],
+  ["Trayecto con tráfico", tray + " min", "texto"],
+  ["Tiempo total desde que sales hasta la hora de llegada", total + " min", "texto"],
+  ["Si sales 10 minutos tarde", v.marg >= 10 ? "Llegas justo a la hora" : "Llegas " + (10 - v.marg) + " min tarde", "texto"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la hora de salida</h2>
+<p>Se resta a la hora de llegada todo lo que va a pasar desde que cierras la puerta: el trayecto (alargado según el tráfico), el tiempo de aparcar o esperar el transporte y un margen por si acaso:</p>
+<code class="formula">hora de salida = hora de llegada − (trayecto × factor de tráfico + aparcar o esperar + margen) · despertador = salida − tiempo para arreglarte</code>
+<p>Ejemplo: para llegar a las 9:00 a 12 km en coche por ciudad (unos 29 minutos) en hora punta, el trayecto sube a 41 minutos. Con 10 minutos para aparcar y 10 de margen, tienes que salir a las <strong>7:59</strong> y poner el despertador a las 7:14 si necesitas 45 minutos para arreglarte.</p>
+<p>Las velocidades son medias reales puerta a puerta, con semáforos y paradas, no la velocidad máxima de la vía. Si conoces el tiempo de tu trayecto (por ejemplo, el que te da tu aplicación de mapas a esa hora), escríbelo en minutos: será más exacto.</p>
+""",
+        "faq": [
+            ("¿Cuánto margen debo dejar?", "Para algo importante (un examen, una entrevista, un vuelo), al menos 15 minutos, o más si el trayecto es largo o el tráfico es imprevisible."),
+            ("¿Cuánto tarda el tráfico en hora punta?", "En ciudad es habitual que un trayecto tarde entre un 30 % y un 60 % más que con tráfico fluido."),
+        ],
+        "relacionadas": ["calculadora-horas", "velocidad-media", "horas-de-sueno", "coste-viaje-coche"],
+    },
 ]

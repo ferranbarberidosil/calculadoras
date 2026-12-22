@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿A qué hora tengo que salir (y despertarme) para llegar a tiempo? | TodoCalcula</title>
+<meta name="description" content="Calcula a qué hora salir de casa y a qué hora poner el despertador para llegar puntual, con el tráfico, el aparcamiento y un margen de seguridad.">
+<link rel="canonical" href="https://todocalcula.es/a-que-hora-salir/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿A qué hora tengo que salir (y despertarme) para llegar a tiempo? | TodoCalcula">
+<meta property="og:description" content="Calcula a qué hora salir de casa y a qué hora poner el despertador para llegar puntual, con el tráfico, el aparcamiento y un margen de seguridad.">
+<meta property="og:url" content="https://todocalcula.es/a-que-hora-salir/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de a qué hora salir para llegar a tiempo", "url": "https://todocalcula.es/a-que-hora-salir/", "description": "Calcula a qué hora salir de casa y a qué hora poner el despertador para llegar puntual, con el tráfico, el aparcamiento y un margen de seguridad.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto margen debo dejar?", "acceptedAnswer": {"@type": "Answer", "text": "Para algo importante (un examen, una entrevista, un vuelo), al menos 15 minutos, o más si el trayecto es largo o el tráfico es imprevisible."}}, {"@type": "Question", "name": "¿Cuánto tarda el tráfico en hora punta?", "acceptedAnswer": {"@type": "Answer", "text": "En ciudad es habitual que un trayecto tarde entre un 30 % y un 60 % más que con tráfico fluido."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de a qué hora salir para llegar a tiempo", "item": "https://todocalcula.es/a-que-hora-salir/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de a qué hora salir para llegar a tiempo</span></nav>
+  <h1>Calculadora de a qué hora salir para llegar a tiempo</h1>
+  <p class="intro">Escribe a qué hora tienes que llegar y cuánto tardas en el trayecto (o la distancia y cómo vas). Añade el tiempo para aparcar y para arreglarte.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="lleg"><span class="et">Hora a la que tienes que llegar</span><input type="text" autocomplete="off" id="lleg" name="lleg" value="09:00" placeholder="Por ejemplo: 09:00"></label><label class="campo" for="min"><span class="et">Minutos de trayecto (déjalo en 0 para calcularlo con la distancia)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="min" name="min" value="0"><span>min</span></div></label><label class="campo" for="km"><span class="et">Distancia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="km" name="km" value="12"><span>km</span></div></label><label class="campo" for="medio"><span class="et">Cómo vas</span><select id="medio" name="medio"><option value="pie">Andando (5 km/h)</option><option value="bici">En bici (15 km/h)</option><option value="ciudad" selected>En coche por ciudad (25 km/h)</option><option value="mixto">En coche, ciudad y autovía (45 km/h)</option><option value="autovia">En coche por autovía (90 km/h)</option><option value="publico">En transporte público (20 km/h)</option></select></label><label class="campo" for="traf"><span class="et">Tráfico o esperas</span><select id="traf" name="traf"><option value="nada">Fluido</option><option value="normal">Normal (+15 %)</option><option value="punta" selected>Hora punta (+40 %)</option><option value="lluvia">Hora punta con lluvia (+60 %)</option></select></label><label class="campo" for="apar"><span class="et">Aparcar o esperar el transporte</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="apar" name="apar" value="10"><span>min</span></div></label><label class="campo" for="marg"><span class="et">Margen de seguridad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="marg" name="marg" value="10"><span>min</span></div></label><label class="campo" for="prep"><span class="et">Tiempo para arreglarte y desayunar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="prep" name="prep" value="45"><span>min</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula la hora de salida</h2>
+<p>Se resta a la hora de llegada todo lo que va a pasar desde que cierras la puerta: el trayecto (alargado según el tráfico), el tiempo de aparcar o esperar el transporte y un margen por si acaso:</p>
+<code class="formula">hora de salida = hora de llegada − (trayecto × factor de tráfico + aparcar o esperar + margen) · despertador = salida − tiempo para arreglarte</code>
+<p>Ejemplo: para llegar a las 9:00 a 12 km en coche por ciudad (unos 29 minutos) en hora punta, el trayecto sube a 41 minutos. Con 10 minutos para aparcar y 10 de margen, tienes que salir a las <strong>7:59</strong> y poner el despertador a las 7:14 si necesitas 45 minutos para arreglarte.</p>
+<p>Las velocidades son medias reales puerta a puerta, con semáforos y paradas, no la velocidad máxima de la vía. Si conoces el tiempo de tu trayecto (por ejemplo, el que te da tu aplicación de mapas a esa hora), escríbelo en minutos: será más exacto.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto margen debo dejar?</summary><p>Para algo importante (un examen, una entrevista, un vuelo), al menos 15 minutos, o más si el trayecto es largo o el tráfico es imprevisible.</p></details><details><summary>¿Cuánto tarda el tráfico en hora punta?</summary><p>En ciudad es habitual que un trayecto tarde entre un 30 % y un 60 % más que con tráfico fluido.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../calculadora-horas/"><strong>Calculadora de horas y minutos</strong><span>Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.</span></a><a class="tarjeta" href="../velocidad-media/"><strong>Calculadora de velocidad media</strong><span>Calcula la velocidad media en km/h y m/s a partir de la distancia y el tiempo de un trayecto.</span></a><a class="tarjeta" href="../horas-de-sueno/"><strong>Calculadora de sueño: a qué hora acostarse</strong><span>Calcula a qué hora acostarte para despertar al final de un ciclo de sueño, o a qué hora poner el despertador si te acuestas ahora.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "lleg", "tipo": "texto"}, {"id": "min", "tipo": "numero"}, {"id": "km", "tipo": "numero"}, {"id": "medio", "tipo": "opciones"}, {"id": "traf", "tipo": "opciones"}, {"id": "apar", "tipo": "numero"}, {"id": "marg", "tipo": "numero"}, {"id": "prep", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var m = String(v.lleg || "").trim().match(/^(\d{1,2})(?:[:h.](\d{2}))?$/);
+if (!m || +m[1] > 23 || (m[2] && +m[2] > 59)) return "Escribe la hora de llegada como 09:00.";
+var llegada = +m[1] * 60 + (m[2] ? +m[2] : 0);
+var vel = { pie: 5, bici: 15, ciudad: 25, mixto: 45, autovia: 90, publico: 20 }[v.medio];
+var base = v.min > 0 ? v.min : (v.km > 0 ? v.km / vel * 60 : 0);
+if (!(base > 0)) return "Escribe los minutos de trayecto o la distancia.";
+var factor = { nada: 1, normal: 1.15, punta: 1.4, lluvia: 1.6 }[v.traf];
+var tray = Math.ceil(base * factor);
+var total = tray + v.apar + v.marg;
+var hora = function (x) { x = ((Math.round(x) % 1440) + 1440) % 1440; var h = Math.floor(x / 60), mi = x % 60; return (h < 10 ? "0" : "") + h + ":" + (mi < 10 ? "0" : "") + mi; };
+var salida = llegada - total;
+return [
+  ["Sal de casa a las", hora(salida) + (salida < 0 ? " (del día anterior)" : ""), "texto"],
+  ["Pon el despertador a las", hora(salida - v.prep), "texto"],
+  ["Trayecto con tráfico", tray + " min", "texto"],
+  ["Tiempo total desde que sales hasta la hora de llegada", total + " min", "texto"],
+  ["Si sales 10 minutos tarde", v.marg >= 10 ? "Llegas justo a la hora" : "Llegas " + (10 - v.marg) + " min tarde", "texto"]
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
