@@ -2193,4 +2193,48 @@ return [["Tiempo de carga aproximado", hh + " h " + mm + " min", "texto"], ["Ene
         ],
         "relacionadas": ["coste-coche-electrico-vs-gasolina", "precio-hora-luz", "coste-viaje-coche", "potencia-contratada-luz"],
     },
+    {
+        "slug": "duracion-bombona-butano",
+        "titulo": "Cuánto dura una bombona de butano",
+        "titulo_seo": "¿Cuánto dura una bombona de butano? Calculadora de días y horas",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas horas y días te dura una bombona de butano según el consumo de tu estufa, calentador o cocina y las horas de uso al día.",
+        "palabras": ["bombona de butano", "cuanto dura una bombona", "estufa de butano", "consumo butano", "12,5 kg", "gramos por hora", "calentador de butano", "bombona"],
+        "intro": "Escribe el peso de gas de la bombona y el consumo del aparato. El consumo viene en la placa de características o en el manual, en gramos por hora (g/h) o en kW.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Gas que trae la bombona", "valor": 12.5, "min": 0, "paso": "any", "unidad": "kg"},
+            {"id": "modo", "etiqueta": "El consumo del aparato lo sé en", "tipo": "opciones", "valor": "gh", "opciones": [("gh", "Gramos por hora (g/h)"), ("kw", "Potencia en kW")]},
+            {"id": "gh", "etiqueta": "Consumo máximo del aparato", "valor": 300, "min": 0, "paso": "any", "unidad": "g/h", "segun": {"modo": {"kw": None}}},
+            {"id": "kw", "etiqueta": "Potencia máxima del aparato", "valor": 4.2, "min": 0, "paso": "any", "unidad": "kW", "segun": {"modo": {"gh": None}}},
+            {"id": "pct", "etiqueta": "Potencia media a la que lo usas", "valor": 60, "min": 1, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "h", "etiqueta": "Horas de uso al día", "valor": 5, "min": 0, "max": 24, "paso": "any", "unidad": "h"},
+            {"id": "precio", "etiqueta": "Precio que pagaste por la bombona (opcional)", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Escribe los kilos de gas de la bombona.";
+var gh = v.modo === "kw" ? v.kw * 1000 / 13.7 : v.gh;
+if (!(gh > 0)) return "Escribe el consumo o la potencia del aparato.";
+if (!(v.pct > 0 && v.pct <= 100)) return "La potencia media tiene que estar entre 1 y 100 %.";
+var real = gh * v.pct / 100, horas = v.kg * 1000 / real;
+var r = [["Horas de uso que da la bombona", horas, "horas"]];
+if (v.h > 0) r.push(["Días que dura", horas / v.h, "num"]);
+r.push(["Consumo real del aparato", Math.round(real) + " g/h", "texto"]);
+if (v.precio > 0) { r.push(["Coste por hora de uso", v.precio / horas, "eur"]); if (v.h > 0) r.push(["Coste al mes (30 días)", v.precio / horas * v.h * 30, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula lo que dura una bombona</h2>
+<p>Basta con dividir el gas que contiene la bombona entre lo que gasta el aparato cada hora. La bombona doméstica naranja más habitual en España lleva <strong>12,5 kg</strong> de butano; la pequeña, 6 kg.</p>
+<code class="formula">horas = kg de gas × 1000 / (consumo en g/h × potencia media)</code>
+<p>Si solo sabes la potencia en kW, la pasamos a gramos por hora sabiendo que un kilo de butano tiene unos 13,7 kWh de energía (poder calorífico superior): una estufa de 4,2 kW gasta unos 4.200 / 13,7 ≈ 307 g/h a la máxima potencia.</p>
+<p>Ejemplo: una estufa de 300 g/h usada al 60 % gasta unos 180 g/h. Una bombona de 12,5 kg da 12.500 / 180 ≈ 69 horas; con 5 horas al día, dura unos <strong>14 días</strong>.</p>
+<p>El resultado es una estimación: el consumo real cambia con el termostato, el frío que haga y lo bien aislada que esté la casa. Las bombonas no se vacían del todo de forma útil: al final la presión baja y la llama pierde fuerza.</p>
+""",
+        "faq": [
+            ("¿Cuánto dura una bombona de butano con una estufa?", "Con una estufa normal a media potencia, entre 60 y 80 horas de uso. A 5 horas al día, unas dos semanas."),
+            ("¿Y con un calentador de agua?", "Depende de las duchas: un calentador gasta mucho mientras está encendido, pero solo unos minutos al día, así que una bombona suele durar varias semanas."),
+            ("¿Dónde veo el consumo de mi estufa?", "En la etiqueta o placa del aparato, normalmente como «consumo» en g/h o como potencia en kW."),
+        ],
+        "relacionadas": ["gasto-calefaccion", "consumo-electrodomesticos", "consumo-electrico"],
+    },
 ]

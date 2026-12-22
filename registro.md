@@ -33,3 +33,4 @@
 | 2026-12-22 | 5 (publicadas directamente: regla de tres inversa, perímetro de figuras, notación científica, decimal a fracción y logaritmos) | 188 |
 | 2026-12-22 | 5 (publicadas directamente: pendiente en porcentaje y grados, binario a decimal y hexadecimal, yardas a metros, acres a hectáreas y cargas de una batería externa) | 193 |
 | 2026-12-22 | 5 (publicadas directamente: CAGR, tasa de ahorro, comisión por ventas, beneficio al revender y tiempo de carga de un coche eléctrico) | 198 |
+| 2026-12-22 | 5 (publicadas directamente: duración de una bombona de butano, precio original antes del descuento, L/100 km a km/l y mpg, kelvin a Celsius y redondear números) | 203 |

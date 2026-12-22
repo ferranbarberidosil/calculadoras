@@ -1220,4 +1220,76 @@ return [["Cargas completas del móvil", cargas, "num"], ["mAh que llegan de verd
         ],
         "relacionadas": ["consumo-electrico", "mb-gb", "datos-moviles", "consumo-electrodomesticos"],
     },
+    {
+        "slug": "consumo-l100km-a-kml",
+        "titulo": "Conversor de consumo: L/100 km a km/l y mpg",
+        "titulo_seo": "Pasar consumo de L/100 km a km/l y millas por galón (mpg)",
+        "categoria": "conversores",
+        "descripcion": "Convierte el consumo de un coche entre litros a los 100 km, kilómetros por litro y millas por galón (mpg) de EE. UU. y del Reino Unido.",
+        "palabras": ["l/100km a km/l", "km por litro", "millas por galon", "mpg a l/100km", "consumo coche", "km/l a l/100km", "mpg"],
+        "intro": "Escribe el consumo y elige en qué unidad está. En España se usa L/100 km; en América Latina, km/l; en EE. UU. y Reino Unido, mpg.",
+        "campos": [
+            {"id": "x", "etiqueta": "Consumo", "valor": 6.5, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "l100", "opciones": [("l100", "Litros a los 100 km (L/100 km)"), ("kml", "Kilómetros por litro (km/l)"), ("us", "Millas por galón de EE. UU. (mpg US)"), ("uk", "Millas por galón imperial (mpg UK)")]},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Escribe un consumo mayor que 0.";
+var US = 100 * 3.785411784 / 1.609344, UK = 100 * 4.54609 / 1.609344;
+var l = { l100: v.x, kml: 100 / v.x, us: US / v.x, uk: UK / v.x }[v.de];
+var t = function (x, u) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " " + u; };
+var r = [["Litros a los 100 km", t(l, "L/100 km"), "texto"], ["Kilómetros por litro", t(100 / l, "km/l"), "texto"], ["Millas por galón (EE. UU.)", t(US / l, "mpg"), "texto"], ["Millas por galón (Reino Unido)", t(UK / l, "mpg"), "texto"]];
+var i = { l100: 0, kml: 1, us: 2, uk: 3 }[v.de];
+r.push(r.splice(i, 1)[0]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se convierte el consumo</h2>
+<p>Los litros a los 100 km miden cuánto combustible gastas para una distancia fija: cuanto <strong>menos</strong>, mejor. Los km/l y las mpg miden lo contrario, cuánta distancia recorres con una cantidad fija de combustible: cuanto <strong>más</strong>, mejor. Por eso la conversión es una división y no una multiplicación.</p>
+<code class="formula">km/l = 100 / (L/100 km) · mpg EE. UU. = 235,21 / (L/100 km) · mpg R. U. = 282,48 / (L/100 km)</code>
+<p>Las constantes salen de las equivalencias exactas: una milla son 1,609344 km, un galón de EE. UU. son 3,785411784 litros y un galón imperial británico, 4,54609 litros.</p>
+<p>Ejemplo: un coche que gasta 6,5 L/100 km recorre 100 / 6,5 = <strong>15,38 km por litro</strong>, que son 36,19 mpg en EE. UU. y 43,46 mpg en el Reino Unido.</p>
+""",
+        "faq": [
+            ("¿Cuántos km/l son 5 L/100 km?", "100 / 5 = 20 km por litro."),
+            ("¿Por qué las mpg británicas son más altas que las americanas?", "Porque el galón imperial (4,55 L) es más grande que el de EE. UU. (3,79 L): con más litros se recorren más millas."),
+            ("¿Cuántos L/100 km son 30 mpg?", "En EE. UU., 235,21 / 30 = 7,84 L/100 km; en el Reino Unido, 282,48 / 30 = 9,42 L/100 km."),
+        ],
+        "relacionadas": ["consumo-combustible", "coste-viaje-coche", "litros-galones", "km-millas"],
+    },
+    {
+        "slug": "kelvin-celsius",
+        "titulo": "Conversor de Kelvin a Celsius y Fahrenheit",
+        "titulo_seo": "Kelvin a Celsius y Fahrenheit (y al revés): conversor de temperatura",
+        "categoria": "conversores",
+        "descripcion": "Convierte temperaturas entre kelvin (K), grados Celsius, Fahrenheit y Rankine, con la fórmula y aviso si bajas del cero absoluto.",
+        "palabras": ["kelvin a celsius", "celsius a kelvin", "kelvin a fahrenheit", "grados kelvin", "cero absoluto", "273,15", "rankine"],
+        "intro": "Escribe la temperatura y elige en qué escala está.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura", "valor": 300, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "k", "opciones": [("k", "Kelvin (K)"), ("c", "Grados Celsius (°C)"), ("f", "Grados Fahrenheit (°F)"), ("r", "Grados Rankine (°R)")]},
+        ],
+        "calculo": r"""
+if (typeof v.t !== "number" || isNaN(v.t)) return "Escribe una temperatura.";
+var k = { k: v.t, c: v.t + 273.15, f: (v.t + 459.67) * 5 / 9, r: v.t * 5 / 9 }[v.de];
+if (k < -1e-9) return "Esa temperatura está por debajo del cero absoluto (0 K = −273,15 °C), que es imposible.";
+var t = function (x, u) { return (Math.abs(x) < 1e-9 ? 0 : x).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " " + u; };
+var r = [["Kelvin", t(k, "K"), "texto"], ["Celsius", t(k - 273.15, "°C"), "texto"], ["Fahrenheit", t(k * 9 / 5 - 459.67, "°F"), "texto"], ["Rankine", t(k * 9 / 5, "°R"), "texto"]];
+var i = { k: 0, c: 1, f: 2, r: 3 }[v.de];
+r.push(r.splice(i, 1)[0]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmulas entre kelvin, Celsius y Fahrenheit</h2>
+<p>El kelvin es la unidad de temperatura del Sistema Internacional. Empieza en el <strong>cero absoluto</strong> (0 K), la temperatura más baja posible, y sus grados tienen el mismo tamaño que los Celsius. Por eso basta con sumar o restar 273,15. Los kelvin se escriben sin el símbolo de grado: 300 K, no 300 °K.</p>
+<code class="formula">K = °C + 273,15 · °C = K − 273,15 · °F = K × 9/5 − 459,67 · °R = K × 9/5</code>
+<p>Ejemplo: 300 K son 300 − 273,15 = <strong>26,85 °C</strong> y 300 × 1,8 − 459,67 = 80,33 °F.</p>
+<p>Algunas referencias: el agua se congela a 273,15 K y hierve a 373,15 K a nivel del mar. La temperatura ambiente suele tomarse como 293 o 298 K (20 o 25 °C).</p>
+""",
+        "faq": [
+            ("¿Cuántos grados Celsius son 0 K?", "−273,15 °C, el cero absoluto."),
+            ("¿Cómo paso de Celsius a kelvin?", "Sumando 273,15. Por ejemplo, 25 °C son 298,15 K."),
+            ("¿Puede haber kelvin negativos?", "No: 0 K es el límite inferior de la temperatura."),
+        ],
+        "relacionadas": ["celsius-fahrenheit", "notacion-cientifica", "calorias-a-kilojulios"],
+    },
 ]

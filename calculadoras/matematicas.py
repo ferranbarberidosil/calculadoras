@@ -1137,4 +1137,52 @@ return r;
         ],
         "relacionadas": ["pitagoras", "porcentaje", "escala-planos", "area-figuras"],
     },
+    {
+        "slug": "redondear-numeros",
+        "titulo": "Calculadora para redondear números",
+        "titulo_seo": "Redondear números: a decimales, decenas, centenas o cifras significativas",
+        "categoria": "matematicas",
+        "descripcion": "Redondea un número a los decimales que quieras, a la unidad, decena, centena o millar, o a cifras significativas. También redondeo hacia arriba y hacia abajo.",
+        "palabras": ["redondear", "redondear decimales", "redondear a la decena", "redondear a la centena", "cifras significativas", "redondeo", "truncar"],
+        "intro": "Escribe el número y elige a qué quieres redondearlo.",
+        "campos": [
+            {"id": "x", "etiqueta": "Número", "valor": 1234.5678, "paso": "any"},
+            {"id": "modo", "etiqueta": "Redondear a", "tipo": "opciones", "valor": "dec", "opciones": [("dec", "Decimales"), ("u", "La unidad"), ("d", "La decena"), ("c", "La centena"), ("m", "El millar"), ("sig", "Cifras significativas")]},
+            {"id": "n", "etiqueta": "Número de decimales", "valor": 2, "min": 0, "max": 15, "paso": 1,
+             "segun": {"modo": {"sig": "Cifras significativas", "u": None, "d": None, "c": None, "m": None}}},
+        ],
+        "calculo": r"""
+if (typeof v.x !== "number" || isNaN(v.x)) return "Escribe un número.";
+var n = Math.round(v.n);
+var d = { u: 0, d: -1, c: -2, m: -3 }[v.modo];
+if (v.modo === "dec") { if (!(n >= 0 && n <= 15)) return "Elige entre 0 y 15 decimales."; d = n; }
+if (v.modo === "sig") {
+  if (!(n >= 1 && n <= 15)) return "Elige entre 1 y 15 cifras significativas.";
+  d = v.x === 0 ? 0 : n - 1 - Math.floor(Math.log10(Math.abs(v.x)));
+}
+if (d > 15) d = 15;
+var sc = function (x) { return Number((x * Math.pow(10, d)).toPrecision(15)); };
+var back = function (y) { return Number((y / Math.pow(10, d)).toPrecision(15)); };
+var red = function (fn) { var s = v.x < 0 ? -1 : 1; var r = fn === Math.round ? s * back(Math.round(sc(Math.abs(v.x)))) : back(fn(sc(v.x))); return r === 0 ? 0 : r; };
+var t = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: Math.max(d, 0), useGrouping: true }); };
+return [["Número redondeado", t(red(Math.round)), "texto"], ["Redondeo hacia abajo", t(red(Math.floor)), "texto"], ["Redondeo hacia arriba", t(red(Math.ceil)), "texto"], ["Truncado (cortar sin redondear)", t(red(Math.trunc)), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se redondea un número</h2>
+<p>Para redondear se mira la primera cifra que se va a quitar:</p>
+<ul>
+<li>Si es <strong>5 o mayor</strong>, la última cifra que se queda sube una unidad.</li>
+<li>Si es <strong>menor que 5</strong>, la última cifra que se queda se deja igual.</li>
+</ul>
+<p>Ejemplo: 1.234,5678 redondeado a 2 decimales es <strong>1.234,57</strong>, porque la cifra que se quita es un 7. A la centena es 1.200, porque la cifra de las decenas es un 3.</p>
+<p>Los <strong>redondeos hacia abajo y hacia arriba</strong> (suelo y techo) van siempre al valor inferior o superior, sin mirar la cifra siguiente. El <strong>truncado</strong> corta las cifras sin redondear, y en los negativos se acerca a cero. En los números negativos, el redondeo normal se hace sobre el valor absoluto: −2,5 se redondea a −3.</p>
+<p>Las <strong>cifras significativas</strong> se cuentan desde la primera cifra distinta de cero: 0,004567 con 2 cifras significativas es 0,0046.</p>
+""",
+        "faq": [
+            ("¿Cómo se redondea 2,45 a un decimal?", "A 2,5, porque la cifra que se quita es un 5."),
+            ("¿Cuánto es 1.850 redondeado a la centena?", "1.900, porque la cifra de las decenas es un 5."),
+            ("¿Qué diferencia hay entre redondear y truncar?", "Truncar corta las cifras sin mirar la siguiente: 3,99 truncado a la unidad es 3, y redondeado es 4."),
+        ],
+        "relacionadas": ["notacion-cientifica", "decimal-a-fraccion", "porcentaje-de-error", "raiz-cuadrada"],
+    },
 ]

@@ -1028,4 +1028,38 @@ return [["Beneficio neto", ben, "eur"], ["Comisiones de la plataforma", com, "eu
         ],
         "relacionadas": ["margen-beneficio", "margen-vs-markup", "precio-venta-amazon", "roi-marketing"],
     },
+    {
+        "slug": "precio-original-descuento",
+        "titulo": "Calcular el precio original antes del descuento",
+        "titulo_seo": "Precio original antes del descuento: calculadora inversa de rebajas",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Si pagaste un precio rebajado, calcula cuánto costaba antes del descuento y cuánto te has ahorrado. Admite dos descuentos seguidos.",
+        "palabras": ["precio original", "precio antes del descuento", "descuento inverso", "cuanto costaba", "precio sin descuento", "rebajas", "porcentaje de descuento"],
+        "intro": "Escribe lo que has pagado y el porcentaje de descuento que te han hecho. Si hubo un segundo descuento encima del primero, añádelo.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio que has pagado", "valor": 70, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "d1", "etiqueta": "Descuento aplicado", "valor": 30, "min": 0, "max": 99.99, "paso": "any", "unidad": "%"},
+            {"id": "d2", "etiqueta": "Segundo descuento (si lo hubo)", "valor": 0, "min": 0, "max": 99.99, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.p >= 0)) return "Escribe el precio que has pagado.";
+var d1 = v.d1 || 0, d2 = v.d2 || 0;
+if (d1 < 0 || d1 >= 100 || d2 < 0 || d2 >= 100) return "Cada descuento tiene que estar entre 0 y menos de 100 %.";
+var f = (1 - d1 / 100) * (1 - d2 / 100), orig = v.p / f;
+return [["Precio original", orig, "eur"], ["Te has ahorrado", orig - v.p, "eur"], ["Descuento total equivalente", (1 - f) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el precio antes de la rebaja</h2>
+<p>Un error muy común es sumar el descuento al precio pagado. Si algo cuesta 70 € con un 30 % de descuento, no costaba 70 + 30 % = 91 €. Lo que pagas es el 70 % del precio original, así que hay que <strong>dividir</strong>:</p>
+<code class="formula">precio original = precio pagado / (1 − descuento / 100)</code>
+<p>Ejemplo: 70 / (1 − 0,30) = 70 / 0,70 = <strong>100 €</strong>. Te has ahorrado 30 €.</p>
+<p>Con dos descuentos seguidos (por ejemplo, un 20 % y luego otro 10 % en caja), se divide entre los dos factores: precio / (0,80 × 0,90). El descuento total equivalente es 1 − 0,80 × 0,90 = 28 %, no 30 %.</p>
+""",
+        "faq": [
+            ("Pagué 45 € con un 25 % de descuento, ¿cuánto costaba?", "45 / 0,75 = 60 €."),
+            ("¿Por qué no vale sumar el porcentaje al precio rebajado?", "Porque el descuento se calculó sobre el precio original, que es mayor que el rebajado. Sumar el porcentaje al precio rebajado siempre da una cifra más baja que la real."),
+            ("¿Sirve también para quitar el IVA?", "Para quitar el IVA usa la calculadora de IVA: allí se divide entre (1 + IVA), no entre (1 − descuento)."),
+        ],
+        "relacionadas": ["descuento", "descuento-sucesivo", "porcentaje", "iva"],
+    },
 ]
