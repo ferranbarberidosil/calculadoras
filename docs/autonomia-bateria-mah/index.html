@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuántas cargas da una batería externa? Calculadora por mAh | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas veces carga tu móvil una batería externa (power bank) según sus mAh, y su energía en Wh, teniendo en cuenta las pérdidas.">
+<link rel="canonical" href="https://todocalcula.es/autonomia-bateria-mah/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuántas cargas da una batería externa? Calculadora por mAh | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas veces carga tu móvil una batería externa (power bank) según sus mAh, y su energía en Wh, teniendo en cuenta las pérdidas.">
+<meta property="og:url" content="https://todocalcula.es/autonomia-bateria-mah/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de cargas de una batería externa (mAh)", "url": "https://todocalcula.es/autonomia-bateria-mah/", "description": "Calcula cuántas veces carga tu móvil una batería externa (power bank) según sus mAh, y su energía en Wh, teniendo en cuenta las pérdidas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas cargas da una batería de 20.000 mAh?", "acceptedAnswer": {"@type": "Answer", "text": "Con un móvil de 4.500 mAh y un 65 % de eficiencia, unas 2,9 cargas."}}, {"@type": "Question", "name": "¿Dónde veo los mAh de mi móvil?", "acceptedAnswer": {"@type": "Answer", "text": "En la ficha técnica del fabricante o en la caja; suelen estar entre 3.000 y 5.500 mAh."}}, {"@type": "Question", "name": "¿La carga rápida gasta más batería externa?", "acceptedAnswer": {"@type": "Answer", "text": "Puede bajar un poco la eficiencia por el calor, pero la diferencia suele ser pequeña."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de cargas de una batería externa (mAh)", "item": "https://todocalcula.es/autonomia-bateria-mah/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Calculadora de cargas de una batería externa (mAh)</span></nav>
+  <h1>Calculadora de cargas de una batería externa (mAh)</h1>
+  <p class="intro">Escribe la capacidad de la batería externa y la de tu móvil, las dos en mAh. La eficiencia cubre las pérdidas de la conversión de voltaje y el calor.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pb"><span class="et">Capacidad de la batería externa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pb" name="pb" value="10000"><span>mAh</span></div></label><label class="campo" for="mov"><span class="et">Capacidad de la batería del móvil</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mov" name="mov" value="4500"><span>mAh</span></div></label><label class="campo" for="ef"><span class="et">Eficiencia real</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" max="100" id="ef" name="ef" value="65"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Por qué una batería de 10.000 mAh no da 10.000 mAh</h2>
+<p>Los mAh de una batería externa se miden a la tensión de sus celdas (unos 3,7 V), pero el USB entrega 5 V o más, y el móvil vuelve a bajar la tensión para cargar su batería. En cada conversión se pierde energía en forma de calor. En la práctica llega al móvil entre un <strong>60 % y un 70 %</strong> de lo que indica la batería externa.</p>
+<code class="formula">cargas = mAh de la batería externa × eficiencia / mAh del móvil</code>
+<p>Ejemplo: una batería de 10.000 mAh con un 65 % de eficiencia entrega unos 6.500 mAh útiles. Con un móvil de 4.500 mAh, son 6.500 / 4.500 = <strong>1,44 cargas</strong> completas.</p>
+<p>La energía en vatios hora (Wh) se calcula multiplicando los mAh por la tensión nominal (3,7 V) y dividiendo entre 1000. Es el dato que suelen pedir las aerolíneas para llevarla en el avión; consulta su límite antes de viajar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántas cargas da una batería de 20.000 mAh?</summary><p>Con un móvil de 4.500 mAh y un 65 % de eficiencia, unas 2,9 cargas.</p></details><details><summary>¿Dónde veo los mAh de mi móvil?</summary><p>En la ficha técnica del fabricante o en la caja; suelen estar entre 3.000 y 5.500 mAh.</p></details><details><summary>¿La carga rápida gasta más batería externa?</summary><p>Puede bajar un poco la eficiencia por el calor, pero la diferencia suele ser pequeña.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../mb-gb/"><strong>Conversor de MB, GB y TB</strong><span>Convierte entre KB, MB, GB y TB al instante, en binario (1.024) y en decimal (1.000), como cuentan los fabricantes.</span></a><a class="tarjeta" href="../datos-moviles/"><strong>Calculadora de consumo de datos móviles</strong><span>Calcula cuántos gigas de datos móviles gastas al mes viendo vídeos, en redes sociales, con música y en videollamadas, y qué tarifa te conviene.</span></a><a class="tarjeta" href="../consumo-electrodomesticos/"><strong>Calculadora del consumo de los electrodomésticos de casa</strong><span>Calcula cuánto gastan al año en luz la nevera, la lavadora, el lavavajillas, la secadora, el horno y otros aparatos de casa, y cuál pesa más en la factura.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pb", "tipo": "numero"}, {"id": "mov", "tipo": "numero"}, {"id": "ef", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.pb > 0) || !(v.mov > 0)) return "Escribe las dos capacidades en mAh.";
+if (!(v.ef > 0 && v.ef <= 100)) return "La eficiencia tiene que estar entre 1 y 100 %.";
+var util = v.pb * v.ef / 100, cargas = util / v.mov;
+return [["Cargas completas del móvil", cargas, "num"], ["mAh que llegan de verdad al móvil", util, "int"], ["Energía de la batería externa (a 3,7 V)", (v.pb * 3.7 / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " Wh", "texto"], ["Porcentaje de batería que recupera el móvil", cargas * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

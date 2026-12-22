@@ -1069,4 +1069,155 @@ return [["Mililitros", f(ml) + " ml", "texto"], ["Cucharadas soperas (15 ml)", f
         ],
         "relacionadas": ["gramos-tazas-cocina", "litros-a-kilos", "onzas-gramos", "litros-galones"],
     },
+    {
+        "slug": "binario-decimal-hexadecimal",
+        "titulo": "Conversor de binario, decimal y hexadecimal",
+        "titulo_seo": "Pasar de binario a decimal, hexadecimal y octal (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.",
+        "palabras": ["binario a decimal", "decimal a binario", "hexadecimal", "decimal a hexadecimal", "hexadecimal a decimal", "octal", "sistemas de numeracion", "conversor binario", "base 2", "base 16"],
+        "intro": "Escribe un número entero y elige en qué sistema está escrito.",
+        "campos": [
+            {"id": "x", "etiqueta": "Número", "tipo": "texto", "valor": "255", "ejemplo": "Por ejemplo: 255 · 11111111 · FF"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "10",
+             "opciones": [("10", "Decimal (base 10)"), ("2", "Binario (base 2)"), ("16", "Hexadecimal (base 16)"), ("8", "Octal (base 8)")]},
+        ],
+        "calculo": r"""
+var s = String(v.x).replace(/[\s_.]/g, "").toUpperCase(), neg = false;
+if (s.charAt(0) === "-") { neg = true; s = s.slice(1); }
+s = s.replace(/^0X/, "").replace(/^0B/, "");
+if (!s) return "Escribe un número.";
+if (s.length > 200) return "El número es demasiado largo.";
+var base = parseInt(v.de, 10), dig = "0123456789ABCDEF", n = 0n, B = BigInt(base);
+for (var i = 0; i < s.length; i++) {
+  var d = dig.indexOf(s.charAt(i));
+  if (d < 0 || d >= base) return "«" + s.charAt(i) + "» no es una cifra válida en base " + base + ". En " + (base === 2 ? "binario solo valen 0 y 1" : base === 8 ? "octal valen del 0 al 7" : base === 10 ? "decimal valen del 0 al 9" : "hexadecimal valen del 0 al 9 y de la A a la F") + ".";
+  n = n * B + BigInt(d);
+}
+var sg = neg && n !== 0n ? "-" : "";
+var bin = n.toString(2);
+var grupos = bin.padStart(Math.ceil(bin.length / 4) * 4, "0").replace(/(.{4})(?=.)/g, "$1 ");
+return [["Decimal", sg + n.toString(10).replace(/\B(?=(\d{3})+(?!\d))/g, "."), "texto"], ["Binario", sg + bin, "texto"], ["Binario en grupos de 4", sg + grupos, "texto"], ["Hexadecimal", sg + n.toString(16).toUpperCase(), "texto"], ["Octal", sg + n.toString(8), "texto"], ["Bits necesarios", bin.length, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo funcionan los sistemas de numeración</h2>
+<p>En un sistema de base b, cada cifra vale su número multiplicado por una potencia de b según su posición, empezando por b⁰ a la derecha.</p>
+<ul>
+<li><strong>Binario</strong> (base 2): cifras 0 y 1. Es el que usan los ordenadores.</li>
+<li><strong>Octal</strong> (base 8): cifras del 0 al 7. Se usa, por ejemplo, en los permisos de archivos de Linux.</li>
+<li><strong>Decimal</strong> (base 10): el que usamos a diario.</li>
+<li><strong>Hexadecimal</strong> (base 16): cifras del 0 al 9 y de la A (10) a la F (15). Se usa en colores web (#FF0000) y direcciones de memoria.</li>
+</ul>
+<p>Ejemplo: el binario 11111111 vale 1·2⁷ + 1·2⁶ + … + 1·2⁰ = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = <strong>255</strong>, que en hexadecimal es <strong>FF</strong> (15 · 16 + 15).</p>
+<p>Para pasar de decimal a binario a mano se divide entre 2 una y otra vez y se leen los restos de abajo arriba. Cada cifra hexadecimal equivale exactamente a 4 cifras binarias, por eso el binario se muestra también en grupos de 4.</p>
+""",
+        "faq": [
+            ("¿Cuánto es 1010 en decimal?", "1·8 + 0·4 + 1·2 + 0·1 = 10."),
+            ("¿Qué número es FF en decimal?", "255, el valor máximo de un byte."),
+            ("¿Admite números negativos o con decimales?", "Admite negativos con el signo delante, pero solo números enteros."),
+        ],
+        "relacionadas": ["mb-gb", "numeros-romanos", "potencias", "tiempo-descarga"],
+    },
+    {
+        "slug": "yardas-a-metros",
+        "titulo": "Conversor de yardas a metros",
+        "titulo_seo": "Yardas a metros y metros a yardas (1 yarda = 0,9144 m)",
+        "categoria": "conversores",
+        "descripcion": "Convierte yardas a metros y metros a yardas, con la equivalencia en pies y pulgadas. Útil para golf, fútbol americano y telas.",
+        "palabras": ["yardas a metros", "metros a yardas", "cuanto mide una yarda", "yarda en metros", "yd a m", "golf yardas", "yardas de tela"],
+        "intro": "Escribe la longitud y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Longitud", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "yd", "opciones": [("yd", "Yardas (yd)"), ("m", "Metros (m)")]},
+        ],
+        "calculo": r"""
+if (!(v.x >= 0)) return "Escribe una longitud válida.";
+var m = v.de === "yd" ? v.x * 0.9144 : v.x, yd = m / 0.9144;
+var r = v.de === "yd" ? [["Metros", m, "num"], ["Yardas", yd, "num"]] : [["Yardas", yd, "num"], ["Metros", m, "num"]];
+r.push(["Pies", yd * 3, "num"]); r.push(["Pulgadas", yd * 36, "num"]); r.push(["Centímetros", m * 100, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuánto mide una yarda</h2>
+<p>Una yarda equivale exactamente a <strong>0,9144 metros</strong> desde el acuerdo internacional de 1959. Una yarda tiene 3 pies y cada pie, 12 pulgadas, así que una yarda son 36 pulgadas.</p>
+<code class="formula">metros = yardas × 0,9144 · yardas = metros / 0,9144</code>
+<p>Ejemplo: un campo de fútbol americano mide 100 yardas entre las dos zonas de anotación: 100 × 0,9144 = <strong>91,44 m</strong>.</p>
+<p>La yarda se sigue usando en Estados Unidos y Reino Unido, en el golf (distancias de los hoyos y de los palos), en el fútbol americano y en la venta de telas e hilos.</p>
+""",
+        "faq": [
+            ("¿Cuántas yardas tiene un metro?", "Aproximadamente 1,0936 yardas."),
+            ("¿Cuántos metros son 150 yardas de golf?", "150 × 0,9144 = 137,16 m."),
+            ("¿Una yarda es lo mismo que una vara?", "No exactamente: la vara castellana medía unos 0,836 m, algo menos que la yarda."),
+        ],
+        "relacionadas": ["metros-pies", "km-millas", "cm-pulgadas", "pulgadas-a-milimetros"],
+    },
+    {
+        "slug": "acres-a-hectareas",
+        "titulo": "Conversor de acres a hectáreas",
+        "titulo_seo": "Acres a hectáreas y metros cuadrados (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte acres a hectáreas y metros cuadrados, o hectáreas y m² a acres. 1 acre = 4.046,86 m² = 0,4047 hectáreas.",
+        "palabras": ["acres a hectareas", "hectareas a acres", "acre en metros cuadrados", "cuanto es un acre", "acre", "superficie de terreno", "acres a m2"],
+        "intro": "Escribe la superficie y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Superficie", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "ac", "opciones": [("ac", "Acres"), ("ha", "Hectáreas (ha)"), ("m2", "Metros cuadrados (m²)")]},
+        ],
+        "calculo": r"""
+if (!(v.x >= 0)) return "Escribe una superficie válida.";
+var A = 4046.8564224, F = { ac: A, ha: 10000, m2: 1 };
+var m2 = v.x * F[v.de];
+var ac = ["Acres", m2 / A, "num"], ha = ["Hectáreas", m2 / 10000, "num"], mm = ["Metros cuadrados", m2, "num"];
+var r = v.de === "ac" ? [ha, mm, ac] : v.de === "ha" ? [ac, mm, ha] : [ac, ha, mm];
+r.push(["Kilómetros cuadrados", (m2 / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 6 }), "texto"]);
+r.push(["Campos de fútbol de 105 × 68 m (aprox.)", m2 / 7140, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuánto es un acre</h2>
+<p>El acre es una unidad de superficie anglosajona. Un acre internacional equivale exactamente a <strong>4.046,8564224 m²</strong>, es decir, unas <strong>0,4047 hectáreas</strong>. Una hectárea son 10.000 m², así que una hectárea son unos 2,471 acres.</p>
+<code class="formula">hectáreas = acres × 0,40468564224 · acres = hectáreas × 2,4710538</code>
+<p>Ejemplo: una finca de 10 acres mide 10 × 4.046,86 = 40.468,56 m², es decir, <strong>4,05 hectáreas</strong>.</p>
+<p>Para hacerte una idea: un acre es algo más de la mitad de un campo de fútbol de 105 × 68 m (7.140 m²). Se usa en Estados Unidos, Reino Unido y en anuncios de fincas y ranchos.</p>
+""",
+        "faq": [
+            ("¿Cuántas hectáreas son 100 acres?", "Unas 40,47 hectáreas."),
+            ("¿Cuántos acres tiene una hectárea?", "Aproximadamente 2,47 acres."),
+            ("¿Cuántos metros cuadrados tiene un acre?", "4.046,86 m²."),
+        ],
+        "relacionadas": ["hectareas-metros", "pies-cuadrados-metros", "area-terreno-irregular", "yardas-a-metros"],
+    },
+    {
+        "slug": "autonomia-bateria-mah",
+        "titulo": "Calculadora de cargas de una batería externa (mAh)",
+        "titulo_seo": "¿Cuántas cargas da una batería externa? Calculadora por mAh",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuántas veces carga tu móvil una batería externa (power bank) según sus mAh, y su energía en Wh, teniendo en cuenta las pérdidas.",
+        "palabras": ["bateria externa", "power bank", "cuantas cargas", "mah", "10000 mah cuantas cargas", "20000 mah", "mah a wh", "powerbank movil"],
+        "intro": "Escribe la capacidad de la batería externa y la de tu móvil, las dos en mAh. La eficiencia cubre las pérdidas de la conversión de voltaje y el calor.",
+        "campos": [
+            {"id": "pb", "etiqueta": "Capacidad de la batería externa", "valor": 10000, "min": 0, "paso": "any", "unidad": "mAh"},
+            {"id": "mov", "etiqueta": "Capacidad de la batería del móvil", "valor": 4500, "min": 0, "paso": "any", "unidad": "mAh"},
+            {"id": "ef", "etiqueta": "Eficiencia real", "valor": 65, "min": 1, "max": 100, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.pb > 0) || !(v.mov > 0)) return "Escribe las dos capacidades en mAh.";
+if (!(v.ef > 0 && v.ef <= 100)) return "La eficiencia tiene que estar entre 1 y 100 %.";
+var util = v.pb * v.ef / 100, cargas = util / v.mov;
+return [["Cargas completas del móvil", cargas, "num"], ["mAh que llegan de verdad al móvil", util, "int"], ["Energía de la batería externa (a 3,7 V)", (v.pb * 3.7 / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " Wh", "texto"], ["Porcentaje de batería que recupera el móvil", cargas * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Por qué una batería de 10.000 mAh no da 10.000 mAh</h2>
+<p>Los mAh de una batería externa se miden a la tensión de sus celdas (unos 3,7 V), pero el USB entrega 5 V o más, y el móvil vuelve a bajar la tensión para cargar su batería. En cada conversión se pierde energía en forma de calor. En la práctica llega al móvil entre un <strong>60 % y un 70 %</strong> de lo que indica la batería externa.</p>
+<code class="formula">cargas = mAh de la batería externa × eficiencia / mAh del móvil</code>
+<p>Ejemplo: una batería de 10.000 mAh con un 65 % de eficiencia entrega unos 6.500 mAh útiles. Con un móvil de 4.500 mAh, son 6.500 / 4.500 = <strong>1,44 cargas</strong> completas.</p>
+<p>La energía en vatios hora (Wh) se calcula multiplicando los mAh por la tensión nominal (3,7 V) y dividiendo entre 1000. Es el dato que suelen pedir las aerolíneas para llevarla en el avión; consulta su límite antes de viajar.</p>
+""",
+        "faq": [
+            ("¿Cuántas cargas da una batería de 20.000 mAh?", "Con un móvil de 4.500 mAh y un 65 % de eficiencia, unas 2,9 cargas."),
+            ("¿Dónde veo los mAh de mi móvil?", "En la ficha técnica del fabricante o en la caja; suelen estar entre 3.000 y 5.500 mAh."),
+            ("¿La carga rápida gasta más batería externa?", "Puede bajar un poco la eficiencia por el calor, pero la diferencia suele ser pequeña."),
+        ],
+        "relacionadas": ["consumo-electrico", "mb-gb", "datos-moviles", "consumo-electrodomesticos"],
+    },
 ]

@@ -1091,4 +1091,50 @@ return [["Logaritmo", fm(r), "texto"], ["Comprobación", bt + " elevado a " + fm
         ],
         "relacionadas": ["potencias", "raiz-cuadrada", "notacion-cientifica", "interes-compuesto"],
     },
+    {
+        "slug": "pendiente-porcentaje-grados",
+        "titulo": "Calculadora de pendiente en porcentaje y grados",
+        "titulo_seo": "Pendiente: pasar de porcentaje a grados y calcularla con el desnivel",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la pendiente de una rampa, un tejado o una carretera en porcentaje y en grados a partir del desnivel, o convierte entre % y grados.",
+        "palabras": ["pendiente", "pendiente en porcentaje", "pendiente en grados", "porcentaje a grados", "grados a porcentaje", "desnivel", "pendiente rampa", "pendiente tejado", "inclinacion"],
+        "intro": "Elige qué datos tienes: el desnivel y la distancia horizontal, la pendiente en porcentaje o la pendiente en grados.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué datos tienes?", "tipo": "opciones", "valor": "dist",
+             "opciones": [("dist", "Desnivel y distancia horizontal"), ("pct", "Pendiente en porcentaje"), ("grad", "Pendiente en grados")]},
+            {"id": "h", "etiqueta": "Desnivel (altura que sube)", "valor": 1, "min": 0, "paso": "any",
+             "segun": {"modo": {"dist": "Desnivel (altura que sube)", "pct": None, "grad": None}}},
+            {"id": "d", "etiqueta": "Distancia horizontal (en la misma unidad)", "valor": 12, "min": 0, "paso": "any",
+             "segun": {"modo": {"dist": "Distancia horizontal (en la misma unidad)", "pct": "Distancia horizontal (opcional, para el desnivel)", "grad": "Distancia horizontal (opcional, para el desnivel)"}}},
+            {"id": "p", "etiqueta": "Pendiente", "valor": 10, "min": 0, "paso": "any", "unidad": "%",
+             "segun": {"modo": {"dist": None, "pct": "Pendiente", "grad": None}}},
+            {"id": "g", "etiqueta": "Ángulo", "valor": 30, "min": 0, "max": 89.99, "paso": "any", "unidad": "°",
+             "segun": {"modo": {"dist": None, "pct": None, "grad": "Ángulo"}}},
+        ],
+        "calculo": r"""
+var t;
+if (v.modo === "dist") { if (!(v.d > 0) || !(v.h >= 0)) return "Escribe el desnivel y una distancia horizontal mayor que 0."; t = v.h / v.d; }
+else if (v.modo === "pct") { if (!(v.p >= 0)) return "Escribe la pendiente en porcentaje."; t = v.p / 100; }
+else { if (!(v.g >= 0) || v.g >= 90) return "El ángulo tiene que estar entre 0 y 90 grados."; t = Math.tan(v.g * Math.PI / 180); }
+var grados = Math.atan(t) * 180 / Math.PI;
+var r = [["Pendiente en porcentaje", t * 100, "pct"], ["Pendiente en grados", grados, "num"]];
+r.push(["Proporción", t > 0 ? "1 : " + (1 / t).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " (sube 1 por cada " + (1 / t).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " en horizontal)" : "plano", "texto"]);
+if (v.d > 0) { var h = v.modo === "dist" ? v.h : t * v.d; r.push(["Desnivel", h, "num"]); r.push(["Longitud inclinada (de la rampa o el faldón)", Math.sqrt(h * h + v.d * v.d), "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula una pendiente</h2>
+<p>La pendiente indica cuánto sube un terreno, una rampa o un tejado por cada unidad que avanza en horizontal.</p>
+<code class="formula">pendiente (%) = desnivel / distancia horizontal × 100 · ángulo = arctan(desnivel / distancia horizontal)</code>
+<p>Ejemplo: una rampa que sube 1 m en 12 m de distancia horizontal tiene una pendiente de 1 / 12 = 8,33 %, que equivale a <strong>4,76°</strong>. La longitud real de la rampa, medida sobre la inclinación, es √(1² + 12²) = 12,04 m.</p>
+<p>Ojo: el porcentaje y los grados <strong>no son proporcionales</strong>. Una pendiente del 100 % no son 90°, sino 45° (sube lo mismo que avanza). Por eso las señales de carretera (en %) y los tejados (a menudo en grados) no se pueden comparar a ojo.</p>
+<p>La distancia horizontal es la proyección en el plano, no la que mides sobre la propia rampa. Si solo tienes la longitud inclinada L y el desnivel h, la horizontal es √(L² − h²).</p>
+""",
+        "faq": [
+            ("¿Cuántos grados son un 10 % de pendiente?", "Unos 5,71°."),
+            ("¿Una pendiente del 100 % es vertical?", "No: es una inclinación de 45°. Una pared vertical tendría una pendiente infinita."),
+            ("¿Cómo mido la pendiente de un tejado?", "Mide la altura entre el alero y la cumbrera y la distancia horizontal entre ambos, y escríbelas en el modo «Desnivel y distancia horizontal»."),
+        ],
+        "relacionadas": ["pitagoras", "porcentaje", "escala-planos", "area-figuras"],
+    },
 ]
