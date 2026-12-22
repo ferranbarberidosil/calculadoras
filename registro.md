@@ -58,3 +58,4 @@
 | 2026-12-22 | 5 (publicadas directamente: energía cinética y potencial, caída libre, coste de impresión 3D, coste de cocinar con inducción o gas y talla de sujetador) y cola rellenada | 315 |
 | 2026-12-22 | 5 (publicadas directamente: pendiente de un tejado, letra del DNI y del NIE, número en letras, contador de palabras y generador de contraseñas) | 320 |
 | 2026-12-22 | 5 (publicadas directamente: número de semana, días hasta mi cumpleaños, cuánto tardo en ser millonario, distancia de un rayo y distancia ideal para ver la tele) | 325 |
+| 2026-12-22 | 5 (publicadas directamente: sensación térmica, punto de rocío, ducha o bañera, validar IBAN y descuento por pronto pago) y cola rellenada | 330 |

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensación térmica: frío con el viento e índice de calor con la humedad | TodoCalcula</title>
+<meta name="description" content="Calcula la sensación térmica: cuánto frío se nota con el viento (wind chill) o cuánto calor con la humedad (índice de calor), con su nivel de riesgo.">
+<link rel="canonical" href="https://todocalcula.es/sensacion-termica/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sensación térmica: frío con el viento e índice de calor con la humedad | TodoCalcula">
+<meta property="og:description" content="Calcula la sensación térmica: cuánto frío se nota con el viento (wind chill) o cuánto calor con la humedad (índice de calor), con su nivel de riesgo.">
+<meta property="og:url" content="https://todocalcula.es/sensacion-termica/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de sensación térmica", "url": "https://todocalcula.es/sensacion-termica/", "description": "Calcula la sensación térmica: cuánto frío se nota con el viento (wind chill) o cuánto calor con la humedad (índice de calor), con su nivel de riesgo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la sensación térmica?", "acceptedAnswer": {"@type": "Answer", "text": "La temperatura que nota el cuerpo, que no siempre es la que marca el termómetro: el viento la baja cuando hace frío y la humedad la sube cuando hace calor."}}, {"@type": "Question", "name": "¿Por qué con humedad se pasa más calor?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el aire húmedo deja que el sudor se evapore menos, y la evaporación del sudor es lo que nos refresca."}}, {"@type": "Question", "name": "¿El viento enfría cuando hace calor?", "acceptedAnswer": {"@type": "Answer", "text": "Un poco de brisa ayuda a evaporar el sudor, pero con más de 35 °C el aire caliente puede calentar más que refrescar. El índice de calor no tiene en cuenta el viento."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de sensación térmica", "item": "https://todocalcula.es/sensacion-termica/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Calculadora de sensación térmica</span></nav>
+  <h1>Calculadora de sensación térmica</h1>
+  <p class="intro">Escribe la temperatura, la velocidad del viento y la humedad relativa. Con frío cuenta sobre todo el viento; con calor, la humedad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="t"><span class="et">Temperatura del aire</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-60" max="60" id="t" name="t" value="32"><span>°C</span></div></label><label class="campo" for="v"><span class="et">Velocidad del viento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="250" id="v" name="v" value="10"><span>km/h</span></div></label><label class="campo" for="h"><span class="et">Humedad relativa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="h" name="h" value="60"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Dos fórmulas, según haga frío o calor</h2>
+<p><strong>Con frío y viento</strong> (10 °C o menos y viento de más de 4,8 km/h) usamos el índice de enfriamiento por viento que emplean los servicios meteorológicos de Canadá y Estados Unidos desde 2001, con la temperatura T en °C y el viento V en km/h:</p>
+<code class="formula">Sensación = 13,12 + 0,6215·T − 11,37·V<sup>0,16</sup> + 0,3965·T·V<sup>0,16</sup></code>
+<p>El viento se lleva el calor de la piel y por eso notamos más frío del que hace.</p>
+<p><strong>Con calor</strong> (desde unos 26 °C) usamos el <strong>índice de calor</strong> del Servicio Meteorológico de Estados Unidos (fórmula de Rothfusz con sus correcciones). La humedad dificulta que el sudor se evapore y el cuerpo se refresca peor.</p>
+<p>Entre medias, la sensación es prácticamente la temperatura real.</p>
+<h2>Ejemplos</h2>
+<ul>
+<li>0 °C con viento de 20 km/h: la sensación es de unos <strong>−5,2 °C</strong>.</li>
+<li>32 °C con un 60 % de humedad: la sensación es de unos <strong>37,1 °C</strong>, nivel de precaución extrema.</li>
+</ul>
+<p>Son valores a la sombra: al sol, la sensación de calor puede subir varios grados más. Sigue siempre los avisos de la Agencia Estatal de Meteorología (AEMET) o del servicio meteorológico de tu país.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la sensación térmica?</summary><p>La temperatura que nota el cuerpo, que no siempre es la que marca el termómetro: el viento la baja cuando hace frío y la humedad la sube cuando hace calor.</p></details><details><summary>¿Por qué con humedad se pasa más calor?</summary><p>Porque el aire húmedo deja que el sudor se evapore menos, y la evaporación del sudor es lo que nos refresca.</p></details><details><summary>¿El viento enfría cuando hace calor?</summary><p>Un poco de brisa ayuda a evaporar el sudor, pero con más de 35 °C el aire caliente puede calentar más que refrescar. El índice de calor no tiene en cuenta el viento.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../punto-de-rocio/"><strong>Calculadora del punto de rocío</strong><span>Calcula el punto de rocío y la humedad absoluta con la temperatura y la humedad relativa, y si se formará condensación en una pared o ventana fría.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../nudos-a-beaufort/"><strong>Escala de Beaufort: velocidad del viento en km/h y nudos</strong><span>Convierte la velocidad del viento en km/h, nudos o m/s a la escala de Beaufort, con su nombre y cómo se nota en tierra y en el mar.</span></a><a class="tarjeta" href="../kelvin-celsius/"><strong>Conversor de Kelvin a Celsius y Fahrenheit</strong><span>Convierte temperaturas entre kelvin (K), grados Celsius, Fahrenheit y Rankine, con la fórmula y aviso si bajas del cero absoluto.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "t", "tipo": "numero"}, {"id": "v", "tipo": "numero"}, {"id": "h", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var t = Number(v.t), w = Number(v.v), h = Number(v.h);
+if (!(t >= -60 && t <= 60)) return "La temperatura tiene que estar entre −60 y 60 °C.";
+if (!(w >= 0)) return "El viento no puede ser negativo.";
+if (!(h >= 0 && h <= 100)) return "La humedad tiene que estar entre 0 y 100 %.";
+var st = t, metodo, riesgo;
+if (t <= 10 && w > 4.8) {
+  var p = Math.pow(w, 0.16);
+  st = 13.12 + 0.6215 * t - 11.37 * p + 0.3965 * t * p;
+  metodo = "Enfriamiento por viento (wind chill)";
+  riesgo = st > 0 ? "Fresco: abrígate" : st > -10 ? "Frío: riesgo bajo" : st > -28 ? "Mucho frío: riesgo moderado, cubre la piel" : st > -40 ? "Riesgo de congelación de la piel expuesta en 10 a 30 minutos" : st > -48 ? "Riesgo alto: congelación en 5 a 10 minutos" : st > -55 ? "Riesgo muy alto: congelación en 2 a 5 minutos" : "Riesgo extremo: congelación en menos de 2 minutos";
+} else if (t >= 26) {
+  var F = t * 9 / 5 + 32;
+  var HI = 0.5 * (F + 61 + (F - 68) * 1.2 + h * 0.094);
+  if ((HI + F) / 2 >= 80) {
+    HI = -42.379 + 2.04901523 * F + 10.14333127 * h - 0.22475541 * F * h - 0.00683783 * F * F - 0.05481717 * h * h + 0.00122874 * F * F * h + 0.00085282 * F * h * h - 0.00000199 * F * F * h * h;
+    if (h < 13 && F >= 80 && F <= 112) HI -= (13 - h) / 4 * Math.sqrt((17 - Math.abs(F - 95)) / 17);
+    if (h > 85 && F >= 80 && F <= 87) HI += (h - 85) / 10 * ((87 - F) / 5);
+  }
+  st = (HI - 32) * 5 / 9;
+  metodo = "Índice de calor (calor y humedad)";
+  riesgo = st < 27 ? "Sin riesgo especial por calor" : st < 32 ? "Precaución: posible fatiga con actividad prolongada" : st < 41 ? "Precaución extrema: riesgo de golpe de calor con esfuerzo" : st < 54 ? "Peligro: golpe de calor probable con exposición prolongada" : "Peligro extremo: golpe de calor inminente";
+} else {
+  metodo = "Sin corrección: a esta temperatura el viento y la humedad cambian poco la sensación";
+  riesgo = "Temperatura templada";
+}
+return [
+  ["Sensación térmica", st.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " °C", "texto"],
+  ["Diferencia con la temperatura real", (st - t > 0 ? "+" : "") + (st - t).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " °C", "texto"],
+  ["Método", metodo, "texto"],
+  ["Riesgo", riesgo, "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

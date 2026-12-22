@@ -4807,4 +4807,63 @@ return r;
         ],
         "relacionadas": ["cuenta-atras", "edad", "dia-de-la-semana", "signo-zodiaco-por-fecha"],
     },
+{
+        "slug": "ducha-o-banera",
+        "titulo": "¿Ducha o bañera? Agua y dinero que gastas",
+        "titulo_seo": "Ducha o baño: cuánta agua y dinero gastas y cuánto ahorras al año",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara cuánta agua y dinero gastas en una ducha y en un baño, contando el agua y la energía para calentarla, y cuánto ahorras al año.",
+        "palabras": ["ducha o bañera", "cuanta agua gasta una ducha", "litros bañera", "ahorro ducha baño", "cuanto cuesta una ducha", "consumo agua ducha", "gasto agua baño"],
+        "intro": "Escribe cuánto duran tus duchas y el caudal de tu alcachofa. Para saber el caudal, llena un cubo durante 10 segundos y multiplica los litros por 6.",
+        "campos": [
+            {"id": "min", "etiqueta": "Duración de la ducha", "valor": 8, "min": 0, "paso": "any", "unidad": "min"},
+            {"id": "q", "etiqueta": "Caudal de la ducha", "valor": 10, "min": 0, "paso": "any", "unidad": "L/min"},
+            {"id": "ban", "etiqueta": "Litros que usas en un baño", "valor": 150, "min": 0, "paso": "any", "unidad": "L"},
+            {"id": "veces", "etiqueta": "Duchas o baños a la semana en casa (sumando todos)", "valor": 14, "min": 0, "paso": "any"},
+            {"id": "agua", "etiqueta": "Precio del agua (con saneamiento)", "valor": 2, "min": 0, "paso": "any", "unidad": "€/m³"},
+            {"id": "ener", "etiqueta": "Precio de la energía que calienta el agua (luz o gas)", "valor": 0.15, "min": 0, "paso": "any", "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var min = Number(v.min), q = Number(v.q), ban = Number(v.ban), n = Number(v.veces) || 0, pa = Number(v.agua), pe = Number(v.ener);
+if (!(min > 0 && q > 0 && ban > 0)) return "Escribe la duración, el caudal y los litros del baño, mayores que 0.";
+if (!(pa >= 0 && pe >= 0)) return "Los precios no pueden ser negativos.";
+var kwhL = 4.186 * 25 / 3600 / 0.9;
+var coste = function (l) { return l / 1000 * pa + l * kwhL * pe; };
+var ld = min * q, cd = coste(ld), cb = coste(ban);
+var r = [
+  ["Litros por ducha", ld, "num"],
+  ["Coste de una ducha", cd, "eur"],
+  ["Coste de un baño", cb, "eur"],
+  ["Lo que gasta menos", ld < ban ? "La ducha, con " + Math.round(ban - ld) + " litros menos" : ld > ban ? "El baño: tu ducha gasta " + Math.round(ld - ban) + " litros más" : "Gastan lo mismo", "texto"],
+  ["Minutos de ducha que gastan lo mismo que un baño", ban / q, "num"],
+];
+if (n > 0) {
+  r.push(["Gasto al año duchándoos", cd * n * 52, "eur0"]);
+  r.push(["Gasto al año bañándoos", cb * n * 52, "eur0"]);
+  r.push(["Agua de diferencia al año (m³)", Math.abs(ban - ld) * n * 52 / 1000, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Cada ducha o baño cuesta dos cosas: el <strong>agua</strong> y la <strong>energía para calentarla</strong>. La segunda suele ser la mayor parte.</p>
+<code class="formula">Litros de ducha = minutos × caudal (L/min)</code>
+<code class="formula">Coste = litros ÷ 1.000 × precio del m³ + litros × kWh por litro × precio del kWh</code>
+<p>Calentar un litro de agua de 15 a 40 °C necesita 4,186 kJ × 25 = 0,029 kWh. Con un rendimiento del 90 % del termo o la caldera, son unos 0,032 kWh por litro. Suponemos que toda el agua sale templada.</p>
+<h2>Ejemplo</h2>
+<p>Una ducha de 8 minutos con 10 L/min gasta 80 litros: 0,16 € de agua y 0,39 € de energía a 0,15 €/kWh, unos <strong>0,55 €</strong>. Un baño de 150 litros cuesta unos <strong>1,03 €</strong>. Con 14 duchas a la semana en casa, ducharse en vez de bañarse ahorra unos 350 € y 51.000 litros al año.</p>
+<h2>Cómo gastar menos</h2>
+<ul>
+<li>Una alcachofa eficiente gasta 6 a 8 L/min frente a los 12 a 15 de una antigua.</li>
+<li>Cada minuto menos de ducha ahorra unos 10 litros.</li>
+<li>Pon el precio del agua de tu factura (incluyendo saneamiento y depuración); cambia mucho de una ciudad a otra.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuántos litros gasta una ducha de 5 minutos?", "Entre 30 y 75 litros, según el caudal: 30 con una alcachofa eficiente de 6 L/min y 75 con una antigua de 15 L/min."),
+            ("¿Cuántos litros tiene una bañera?", "Una bañera normal llena tiene entre 150 y 250 litros, aunque para un baño se suelen usar unos 120 a 180."),
+            ("¿Una ducha larga gasta más que un baño?", "Puede: con 10 L/min, a partir de unos 15 minutos de ducha gastas lo mismo que un baño de 150 litros."),
+        ],
+        "relacionadas": ["consumo-agua-casa", "precio-hora-luz", "duracion-bombona-butano", "coste-lavadora-por-lavado"],
+    },
 ]

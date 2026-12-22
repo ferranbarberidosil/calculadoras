@@ -2609,4 +2609,125 @@ return r;
         ],
         "relacionadas": ["pulgadas-pantalla", "relacion-de-aspecto", "cm-pulgadas", "pixeles-a-centimetros"],
     },
+{
+        "slug": "sensacion-termica",
+        "titulo": "Calculadora de sensación térmica",
+        "titulo_seo": "Sensación térmica: frío con el viento e índice de calor con la humedad",
+        "categoria": "conversores",
+        "descripcion": "Calcula la sensación térmica: cuánto frío se nota con el viento (wind chill) o cuánto calor con la humedad (índice de calor), con su nivel de riesgo.",
+        "palabras": ["sensacion termica", "calcular sensacion termica", "indice de calor", "wind chill", "temperatura aparente", "sensacion termica viento", "calor humedad"],
+        "intro": "Escribe la temperatura, la velocidad del viento y la humedad relativa. Con frío cuenta sobre todo el viento; con calor, la humedad.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 32, "min": -60, "max": 60, "paso": "any", "unidad": "°C"},
+            {"id": "v", "etiqueta": "Velocidad del viento", "valor": 10, "min": 0, "max": 250, "paso": "any", "unidad": "km/h"},
+            {"id": "h", "etiqueta": "Humedad relativa", "valor": 60, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var t = Number(v.t), w = Number(v.v), h = Number(v.h);
+if (!(t >= -60 && t <= 60)) return "La temperatura tiene que estar entre −60 y 60 °C.";
+if (!(w >= 0)) return "El viento no puede ser negativo.";
+if (!(h >= 0 && h <= 100)) return "La humedad tiene que estar entre 0 y 100 %.";
+var st = t, metodo, riesgo;
+if (t <= 10 && w > 4.8) {
+  var p = Math.pow(w, 0.16);
+  st = 13.12 + 0.6215 * t - 11.37 * p + 0.3965 * t * p;
+  metodo = "Enfriamiento por viento (wind chill)";
+  riesgo = st > 0 ? "Fresco: abrígate" : st > -10 ? "Frío: riesgo bajo" : st > -28 ? "Mucho frío: riesgo moderado, cubre la piel" : st > -40 ? "Riesgo de congelación de la piel expuesta en 10 a 30 minutos" : st > -48 ? "Riesgo alto: congelación en 5 a 10 minutos" : st > -55 ? "Riesgo muy alto: congelación en 2 a 5 minutos" : "Riesgo extremo: congelación en menos de 2 minutos";
+} else if (t >= 26) {
+  var F = t * 9 / 5 + 32;
+  var HI = 0.5 * (F + 61 + (F - 68) * 1.2 + h * 0.094);
+  if ((HI + F) / 2 >= 80) {
+    HI = -42.379 + 2.04901523 * F + 10.14333127 * h - 0.22475541 * F * h - 0.00683783 * F * F - 0.05481717 * h * h + 0.00122874 * F * F * h + 0.00085282 * F * h * h - 0.00000199 * F * F * h * h;
+    if (h < 13 && F >= 80 && F <= 112) HI -= (13 - h) / 4 * Math.sqrt((17 - Math.abs(F - 95)) / 17);
+    if (h > 85 && F >= 80 && F <= 87) HI += (h - 85) / 10 * ((87 - F) / 5);
+  }
+  st = (HI - 32) * 5 / 9;
+  metodo = "Índice de calor (calor y humedad)";
+  riesgo = st < 27 ? "Sin riesgo especial por calor" : st < 32 ? "Precaución: posible fatiga con actividad prolongada" : st < 41 ? "Precaución extrema: riesgo de golpe de calor con esfuerzo" : st < 54 ? "Peligro: golpe de calor probable con exposición prolongada" : "Peligro extremo: golpe de calor inminente";
+} else {
+  metodo = "Sin corrección: a esta temperatura el viento y la humedad cambian poco la sensación";
+  riesgo = "Temperatura templada";
+}
+return [
+  ["Sensación térmica", st.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " °C", "texto"],
+  ["Diferencia con la temperatura real", (st - t > 0 ? "+" : "") + (st - t).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " °C", "texto"],
+  ["Método", metodo, "texto"],
+  ["Riesgo", riesgo, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Dos fórmulas, según haga frío o calor</h2>
+<p><strong>Con frío y viento</strong> (10 °C o menos y viento de más de 4,8 km/h) usamos el índice de enfriamiento por viento que emplean los servicios meteorológicos de Canadá y Estados Unidos desde 2001, con la temperatura T en °C y el viento V en km/h:</p>
+<code class="formula">Sensación = 13,12 + 0,6215·T − 11,37·V<sup>0,16</sup> + 0,3965·T·V<sup>0,16</sup></code>
+<p>El viento se lleva el calor de la piel y por eso notamos más frío del que hace.</p>
+<p><strong>Con calor</strong> (desde unos 26 °C) usamos el <strong>índice de calor</strong> del Servicio Meteorológico de Estados Unidos (fórmula de Rothfusz con sus correcciones). La humedad dificulta que el sudor se evapore y el cuerpo se refresca peor.</p>
+<p>Entre medias, la sensación es prácticamente la temperatura real.</p>
+<h2>Ejemplos</h2>
+<ul>
+<li>0 °C con viento de 20 km/h: la sensación es de unos <strong>−5,2 °C</strong>.</li>
+<li>32 °C con un 60 % de humedad: la sensación es de unos <strong>37,1 °C</strong>, nivel de precaución extrema.</li>
+</ul>
+<p>Son valores a la sombra: al sol, la sensación de calor puede subir varios grados más. Sigue siempre los avisos de la Agencia Estatal de Meteorología (AEMET) o del servicio meteorológico de tu país.</p>
+""",
+        "faq": [
+            ("¿Qué es la sensación térmica?", "La temperatura que nota el cuerpo, que no siempre es la que marca el termómetro: el viento la baja cuando hace frío y la humedad la sube cuando hace calor."),
+            ("¿Por qué con humedad se pasa más calor?", "Porque el aire húmedo deja que el sudor se evapore menos, y la evaporación del sudor es lo que nos refresca."),
+            ("¿El viento enfría cuando hace calor?", "Un poco de brisa ayuda a evaporar el sudor, pero con más de 35 °C el aire caliente puede calentar más que refrescar. El índice de calor no tiene en cuenta el viento."),
+        ],
+        "relacionadas": ["punto-de-rocio", "celsius-fahrenheit", "nudos-a-beaufort", "kelvin-celsius"],
+    },
+    {
+        "slug": "punto-de-rocio",
+        "titulo": "Calculadora del punto de rocío",
+        "titulo_seo": "Punto de rocío y humedad absoluta a partir de la temperatura y la humedad relativa",
+        "categoria": "conversores",
+        "descripcion": "Calcula el punto de rocío y la humedad absoluta con la temperatura y la humedad relativa, y si se formará condensación en una pared o ventana fría.",
+        "palabras": ["punto de rocio", "calcular punto de rocio", "temperatura de rocio", "condensacion paredes", "humedad absoluta", "humedad relativa", "condensacion ventanas"],
+        "intro": "Escribe la temperatura y la humedad relativa del aire. Si quieres saber si se mojará una ventana o una pared, añade su temperatura.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 25, "min": -40, "max": 60, "paso": "any", "unidad": "°C"},
+            {"id": "h", "etiqueta": "Humedad relativa", "valor": 60, "min": 1, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "s", "etiqueta": "Temperatura de la pared o ventana (opcional)", "valor": "", "min": -40, "max": 60, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+var t = Number(v.t), h = Number(v.h);
+if (!(t >= -45 && t <= 60)) return "La temperatura tiene que estar entre −45 y 60 °C.";
+if (!(h > 0 && h <= 100)) return "La humedad relativa tiene que estar entre 1 y 100 %.";
+var a = 17.62, b = 243.12;
+var g = Math.log(h / 100) + a * t / (b + t);
+var td = b * g / (a - g);
+var es = 6.112 * Math.exp(a * t / (b + t));
+var ah = es * h / 100 * 100 / (461.5 * (t + 273.15)) * 1000;
+var conf = td < 10 ? "Aire seco" : td < 16 ? "Confortable" : td < 18 ? "Algo húmedo" : td < 21 ? "Bochornoso" : td < 24 ? "Muy bochornoso" : "Opresivo";
+var r = [
+  ["Punto de rocío", td.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " °C", "texto"],
+  ["Humedad absoluta", ah.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " g de agua por m³", "texto"],
+  ["Sensación de humedad", conf, "texto"],
+  ["Diferencia entre temperatura y punto de rocío", (t - td).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " °C", "texto"],
+];
+if (v.s !== "" && v.s !== null && v.s !== undefined && isFinite(Number(v.s))) {
+  var s = Number(v.s);
+  r.push(["¿Habrá condensación en esa superficie?", s <= td ? "Sí: a " + s + " °C la superficie está por debajo del punto de rocío y se mojará" : s - td < 3 ? "Por poco no, pero está a menos de 3 °C del punto de rocío: riesgo de condensación" : "No: la superficie está por encima del punto de rocío", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Qué es el punto de rocío</h2>
+<p>Es la temperatura a la que hay que enfriar el aire para que se sature de vapor y empiece a condensarse en gotas. Cualquier superficie más fría que el punto de rocío se moja: así se forman el rocío, el vaho en las ventanas y las manchas de humedad en las paredes frías.</p>
+<h2>La fórmula</h2>
+<p>Usamos la aproximación de Magnus con los coeficientes de Sonntag (a = 17,62 y b = 243,12 °C), precisa entre −45 y 60 °C:</p>
+<code class="formula">γ = ln(HR/100) + a·T ÷ (b + T)</code>
+<code class="formula">Punto de rocío = b·γ ÷ (a − γ)</code>
+<p>La humedad absoluta (gramos de vapor en cada metro cúbico de aire) sale de la presión de vapor y la ley de los gases.</p>
+<h2>Ejemplo</h2>
+<p>A 25 °C y un 60 % de humedad, el punto de rocío es de unos <strong>16,7 °C</strong> y el aire lleva unos 13,8 g de agua por m³. Una ventana a 15 °C se empañaría.</p>
+<p>El punto de rocío dice mejor que la humedad relativa lo bochornoso que es el día: por encima de 18 °C la mayoría de la gente nota el aire pegajoso, y por encima de 24 °C resulta opresivo.</p>
+""",
+        "faq": [
+            ("¿Por qué se empañan las ventanas en invierno?", "Porque el cristal está más frío que el punto de rocío del aire de casa. Ventilar baja la humedad, y con ella el punto de rocío."),
+            ("¿Qué diferencia hay entre humedad relativa y absoluta?", "La absoluta son los gramos de agua que hay en el aire; la relativa, el porcentaje de lo máximo que cabe a esa temperatura. El mismo aire tiene más humedad relativa cuando se enfría."),
+            ("¿Qué humedad es buena en casa?", "Entre el 40 y el 60 % de humedad relativa. Por encima aparecen condensaciones y moho con facilidad."),
+        ],
+        "relacionadas": ["sensacion-termica", "celsius-fahrenheit", "nudos-a-beaufort", "kelvin-celsius"],
+    },
 ]

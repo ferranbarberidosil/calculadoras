@@ -1211,4 +1211,116 @@ return [
         ],
         "relacionadas": ["margen-beneficio", "consumo-electrodomesticos", "precio-hora-luz", "tarifa-freelance"],
     },
+{
+        "slug": "validar-iban",
+        "titulo": "Validar un IBAN",
+        "titulo_seo": "Validar IBAN: comprobar si una cuenta bancaria es correcta",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Comprueba si un IBAN es válido con sus dígitos de control (norma ISO 13616) y, si es español, también los dígitos de control de la cuenta.",
+        "palabras": ["validar iban", "comprobar iban", "iban correcto", "verificar cuenta bancaria", "digitos de control iban", "calcular iban", "iban españa"],
+        "intro": "Pega el IBAN, con o sin espacios. La comprobación se hace en tu navegador: el número no se envía a ningún sitio.",
+        "campos": [
+            {"id": "iban", "etiqueta": "IBAN", "tipo": "texto", "valor": "ES91 2100 0418 4502 0005 1332", "ejemplo": "Por ejemplo: ES91 2100 0418 4502 0005 1332"},
+        ],
+        "calculo": r"""
+var s = String(v.iban).toUpperCase().replace(/^IBAN/, "").replace(/[\s\-.]/g, "");
+if (!s) return "Escribe un IBAN.";
+if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(s)) return "Un IBAN empieza por las dos letras del país y dos números, seguidos de letras y números.";
+var L = { ES: 24, AD: 24, PT: 25, FR: 27, DE: 22, IT: 27, GB: 22, IE: 22, NL: 18, BE: 16, LU: 20, CH: 21, AT: 20, PL: 28, SE: 24, DK: 18, FI: 18, NO: 15, GR: 27, CZ: 24, SK: 24, HU: 28, RO: 24, BG: 22, HR: 21, SI: 19, LT: 20, LV: 21, EE: 20, MT: 31, CY: 28, IS: 26, LI: 21, MC: 27, SM: 27, BR: 29, DO: 28, CR: 22, GT: 28, SV: 28 };
+var N = { ES: "España", AD: "Andorra", PT: "Portugal", FR: "Francia", DE: "Alemania", IT: "Italia", GB: "Reino Unido", IE: "Irlanda", NL: "Países Bajos", BE: "Bélgica", LU: "Luxemburgo", CH: "Suiza", AT: "Austria", PL: "Polonia", SE: "Suecia", DK: "Dinamarca", FI: "Finlandia", NO: "Noruega", GR: "Grecia", CZ: "Chequia", SK: "Eslovaquia", HU: "Hungría", RO: "Rumanía", BG: "Bulgaria", HR: "Croacia", SI: "Eslovenia", LT: "Lituania", LV: "Letonia", EE: "Estonia", MT: "Malta", CY: "Chipre", IS: "Islandia", LI: "Liechtenstein", MC: "Mónaco", SM: "San Marino", BR: "Brasil", DO: "República Dominicana", CR: "Costa Rica", GT: "Guatemala", SV: "El Salvador" };
+var pais = s.slice(0, 2);
+var mod = function (x) { var r = 0; for (var i = 0; i < x.length; i++) { var c = x.charCodeAt(i); var d = c >= 65 ? String(c - 55) : x[i]; for (var j = 0; j < d.length; j++) r = (r * 10 + Number(d[j])) % 97; } return r; };
+var okLong = L[pais] ? s.length === L[pais] : s.length >= 15 && s.length <= 34;
+var okMod = mod(s.slice(4) + s.slice(0, 4)) === 1;
+var dc = 98 - mod(s.slice(4) + pais + "00");
+dc = (dc < 10 ? "0" : "") + dc;
+var r = [
+  ["¿Es válido?", okLong && okMod ? "Sí, el IBAN es correcto" : !okLong ? "No: un IBAN de " + (N[pais] || pais) + " tiene " + (L[pais] || "entre 15 y 34") + " caracteres y este tiene " + s.length : "No: los dígitos de control no cuadran (puede haber un número mal copiado)", "texto"],
+  ["País", N[pais] || pais + " (país no incluido en nuestra lista de longitudes)", "texto"],
+  ["IBAN en formato de papel", s.replace(/(.{4})/g, "$1 ").trim(), "texto"],
+  ["Dígitos de control del IBAN", s.slice(2, 4) + (okMod ? " (correctos)" : " (con el resto del número, deberían ser " + dc + ")"), "texto"],
+];
+if (pais === "ES" && s.length === 24 && /^\d+$/.test(s.slice(4))) {
+  var b = s.slice(4), P = [1, 2, 4, 8, 5, 10, 9, 7, 3, 6];
+  var dcc = function (x) { var t = 0; for (var i = 0; i < 10; i++) t += Number(x[i]) * P[i]; var d = 11 - t % 11; return d === 11 ? 0 : d === 10 ? 1 : d; };
+  var dcOk = "" + dcc("00" + b.slice(0, 8)) + dcc(b.slice(10));
+  var bancos = { "0049": "Banco Santander", "0182": "BBVA", "2100": "CaixaBank", "0081": "Banco Sabadell", "0128": "Bankinter", "1465": "ING", "0073": "Openbank", "2085": "Ibercaja", "2080": "Abanca", "2103": "Unicaja", "3058": "Cajamar", "2095": "Kutxabank" };
+  r.push(["Entidad", b.slice(0, 4) + (bancos[b.slice(0, 4)] ? " (" + bancos[b.slice(0, 4)] + ")" : ""), "texto"]);
+  r.push(["Oficina", b.slice(4, 8), "texto"]);
+  r.push(["Dígitos de control de la cuenta", b.slice(8, 10) + (b.slice(8, 10) === dcOk ? " (correctos)" : " (deberían ser " + dcOk + ")"), "texto"]);
+  r.push(["Número de cuenta", b.slice(10), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se valida un IBAN</h2>
+<p>El IBAN (código internacional de cuenta bancaria) sigue la norma ISO 13616. Empieza con el código del país (ES), dos dígitos de control y el número de cuenta nacional. Los dígitos de control se calculan con el <strong>módulo 97</strong>:</p>
+<ol>
+<li>Se pasan los cuatro primeros caracteres al final.</li>
+<li>Cada letra se cambia por un número: A = 10, B = 11… Z = 35.</li>
+<li>Se divide el número resultante entre 97. Si el IBAN es correcto, el resto es <strong>1</strong>.</li>
+</ol>
+<p>También comprobamos la longitud, que es fija en cada país: 24 caracteres en España, 25 en Portugal, 27 en Francia o Italia, 22 en Alemania.</p>
+<h2>El IBAN español</h2>
+<p>En España, tras «ES» y los dos dígitos de control vienen los 20 dígitos de la cuenta: <strong>entidad</strong> (4), <strong>oficina</strong> (4), <strong>dígitos de control</strong> de la cuenta (2) y <strong>número de cuenta</strong> (10). Estos dos dígitos de control nacionales se calculan con pesos 1, 2, 4, 8, 5, 10, 9, 7, 3, 6 y el módulo 11, y también los comprobamos.</p>
+<h2>Ejemplo</h2>
+<p>ES91 2100 0418 4502 0005 1332 es válido: el resto de dividir entre 97 es 1, la entidad 2100 es CaixaBank y los dígitos de control de la cuenta (45) son correctos.</p>
+<p>Que un IBAN sea válido solo quiere decir que no tiene errores al copiarlo: no garantiza que la cuenta exista ni quién es el titular.</p>
+""",
+        "faq": [
+            ("¿Cuántos dígitos tiene un IBAN español?", "24 caracteres: ES, 2 dígitos de control y los 20 dígitos de la cuenta."),
+            ("¿Detecta cualquier error?", "Detecta todos los errores de un solo carácter y casi todos los de dos cifras cambiadas de sitio, que son los más comunes al copiar."),
+            ("¿Es peligroso dar mi IBAN?", "Con el IBAN solo se puede ingresar dinero o pedir domiciliaciones, que puedes devolver. Aun así, vigila los recibos que no reconozcas."),
+        ],
+        "relacionadas": ["letra-dni", "tae", "descuento-pronto-pago", "interes-simple"],
+    },
+    {
+        "slug": "descuento-pronto-pago",
+        "titulo": "Descuento por pronto pago",
+        "titulo_seo": "Descuento por pronto pago: cuánto ahorras y qué interés anual equivale",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto ahorras con un descuento por pronto pago y qué interés anual equivale, para saber si te conviene pagar antes o financiarte.",
+        "palabras": ["descuento pronto pago", "descuento por pronto pago", "2/10 neto 30", "coste del descuento por pronto pago", "interes equivalente descuento", "pagar antes factura descuento"],
+        "intro": "Escribe el importe de la factura, el descuento que te ofrecen por pagar antes y los plazos. Si quieres compararlo, añade el interés de tu financiación o lo que te rinde el dinero.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la factura", "valor": 1000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "d", "etiqueta": "Descuento por pronto pago", "valor": 2, "min": 0, "max": 99, "paso": "any", "unidad": "%"},
+            {"id": "n1", "etiqueta": "Días para pagar con descuento", "valor": 10, "min": 0, "paso": 1, "unidad": "días"},
+            {"id": "n2", "etiqueta": "Días de plazo normal sin descuento", "valor": 30, "min": 1, "paso": 1, "unidad": "días"},
+            {"id": "tf", "etiqueta": "Interés anual de tu financiación o de tu ahorro", "valor": 6, "min": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var imp = Number(v.imp), d = Number(v.d) / 100, n1 = Number(v.n1), n2 = Number(v.n2), tf = Number(v.tf) / 100 || 0;
+if (!(imp > 0)) return "Escribe el importe de la factura.";
+if (!(d > 0 && d < 1)) return "El descuento tiene que estar entre 0 y 100 %.";
+if (!(n2 > n1 && n1 >= 0)) return "El plazo normal tiene que ser mayor que el plazo con descuento.";
+var dias = n2 - n1, k = d / (1 - d);
+var simple = k * 365 / dias, tae = Math.pow(1 + k, 365 / dias) - 1;
+return [
+  ["Ahorro si pagas pronto", imp * d, "eur"],
+  ["Importe a pagar con descuento", imp * (1 - d), "eur"],
+  ["Interés anual equivalente (simple)", simple * 100, "pct"],
+  ["Interés anual equivalente (TAE, compuesto)", tae * 100, "pct"],
+  ["Días que adelantas el pago", dias, "dias"],
+  ["¿Te conviene?", simple > tf ? "Sí: el descuento equivale a un " + (simple * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % anual, más que el " + (tf * 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " % de tu dinero o tu financiación" : "No: te sale mejor pagar al final del plazo y tener el dinero mientras tanto", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Pagar antes con descuento es como prestarle dinero a tu proveedor durante los días que adelantas el pago y cobrar por ello el descuento. El interés equivalente es:</p>
+<code class="formula">Interés anual = d ÷ (1 − d) × 365 ÷ (días de plazo − días con descuento)</code>
+<p>Se divide entre (1 − d) porque lo que adelantas es el importe ya descontado. La versión TAE capitaliza ese interés: (1 + d/(1 − d))<sup>365/días</sup> − 1.</p>
+<h2>Ejemplo: «2/10 neto 30»</h2>
+<p>Una factura de 1.000 € con un 2 % de descuento si pagas en 10 días y, si no, a 30 días. Pagando antes ahorras <strong>20 €</strong> por adelantar 980 € durante 20 días: 2/98 × 365/20 = <strong>37,2 % anual</strong> (un 44,6 % TAE).</p>
+<p>Es muchísimo más de lo que cuesta una póliza de crédito o de lo que rinde un depósito, así que casi siempre conviene aprovecharlo, incluso pidiendo prestado el dinero.</p>
+<h2>Para el que lo ofrece</h2>
+<p>Si eres tú quien da el descuento, la misma cuenta te dice cuánto te cuesta cobrar antes: un 2 % por cobrar 20 días antes es una financiación cara. A veces compensa igualmente si te evita impagos o tensiones de tesorería.</p>
+""",
+        "faq": [
+            ("¿Qué significa 2/10 neto 30?", "Que tienes un 2 % de descuento si pagas en 10 días y, si no, debes pagar el importe completo a 30 días."),
+            ("¿El descuento por pronto pago lleva IVA?", "En España, el descuento por pronto pago que se aplica en la propia factura reduce la base imponible del IVA. Si se concede después, se hace con una factura rectificativa (artículos 78 y 80 de la Ley 37/1992 del IVA, vigente en 2026)."),
+            ("¿Cuándo no conviene pagar antes?", "Cuando el interés equivalente es menor que lo que te cuesta financiarte o lo que te rinde el dinero, o si pagar antes te deja sin liquidez."),
+        ],
+        "relacionadas": ["descuento", "tae", "interes-simple", "margen-beneficio"],
+    },
 ]
