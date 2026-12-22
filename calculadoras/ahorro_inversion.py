@@ -4435,4 +4435,263 @@ return [
         ],
         "relacionadas": ["ahorro-objetivo", "interes-compuesto", "crecimiento-anual-cagr", "aportacion-creciente"],
     },
+{
+        "slug": "cuanto-tarda-en-multiplicarse",
+        "titulo": "Cuánto tarda en multiplicarse mi dinero",
+        "titulo_seo": "¿Cuántos años tarda en duplicarse, triplicarse o multiplicarse por 10 mi dinero?",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántos años tarda tu dinero en duplicarse, triplicarse o multiplicarse por 10 con una rentabilidad anual, y compáralo con la regla del 72.",
+        "palabras": ["cuanto tarda en duplicarse el dinero", "años para duplicar inversion", "triplicar dinero", "multiplicar por 10 inversion", "tiempo para duplicar capital", "regla del 72 calculadora"],
+        "intro": "Elige por cuánto quieres multiplicar el dinero y escribe la rentabilidad anual que esperas. Si quieres, añade el capital inicial para ver la cifra final.",
+        "campos": [
+            {"id": "f", "etiqueta": "Multiplicar el dinero por", "tipo": "opciones", "valor": 2, "opciones": [(2, "2 (duplicar)"), (3, "3 (triplicar)"), (4, "4"), (5, "5"), (10, "10")]},
+            {"id": "r", "etiqueta": "Rentabilidad anual", "valor": 7, "min": 0, "max": 1000, "paso": "any", "unidad": "%"},
+            {"id": "cap", "etiqueta": "Capital inicial (opcional)", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var F = Number(v.f), r = Number(v.r) / 100, C = Number(v.cap) || 0;
+if (!(r > 0)) return "La rentabilidad tiene que ser mayor que 0.";
+if (!(F > 1)) return "Elige por cuánto multiplicar.";
+var t = Math.log(F) / Math.log(1 + r), t2 = Math.log(2) / Math.log(1 + r);
+var res = [
+  ["Años necesarios", t, "anios"],
+  ["Años para duplicar", t2, "anios"],
+  ["Regla del 72 (estimación para duplicar)", 72 / (r * 100), "anios"],
+  ["Años para multiplicar por 10", Math.log(10) / Math.log(1 + r), "anios"],
+];
+if (C > 0) res.push(["Capital al final", C * F, "eur0"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con interés compuesto, el dinero se multiplica por (1 + r) cada año. Para saber cuántos años hacen falta para multiplicarlo por un factor F, despejamos con logaritmos:</p>
+<code class="formula">Años = ln(F) ÷ ln(1 + r)</code>
+<p>La <strong>regla del 72</strong> es un atajo mental para duplicar: 72 entre la rentabilidad en porcentaje. Funciona bien entre el 5 y el 10 %.</p>
+<h2>Ejemplo</h2>
+<p>Al 7 % anual el dinero se duplica en 10,2 años (la regla del 72 da 10,3), se triplica en 16,2 años y se multiplica por 10 en 34 años. 10.000 € se convierten en 100.000 € sin aportar nada más.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>El resultado está en euros nominales: con inflación, el poder de compra crece menos. Usa una rentabilidad real si quieres verlo en euros de hoy.</li>
+<li>Supone reinvertir todos los beneficios y que la rentabilidad sea la misma todos los años.</li>
+</ul>
+""",
+        "faq": [
+            ("¿En cuánto tiempo se duplica el dinero al 5 %?", "En unos 14,2 años. La regla del 72 da 14,4."),
+            ("¿Cuánto tarda en multiplicarse por 10?", "Depende de la rentabilidad: al 4 % unos 59 años, al 7 % unos 34 y al 10 % unos 24."),
+            ("¿Y si aporto dinero cada mes?", "Entonces llegas antes. Para ese caso usa la calculadora de interés compuesto o la de cuánto tardo en ser millonario."),
+        ],
+        "relacionadas": ["regla-del-72", "interes-compuesto", "cuanto-tardo-en-ser-millonario", "crecimiento-anual-cagr"],
+    },
+{
+        "slug": "inversion-unica-o-periodica",
+        "titulo": "Invertir todo de golpe o poco a poco",
+        "titulo_seo": "¿Invertir todo de golpe o poco a poco? Comparador de inversión única y periódica",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Compara cuánto tendrías si inviertes todo tu dinero hoy o si lo vas metiendo poco a poco durante unos meses, con el resto esperando en una cuenta.",
+        "palabras": ["invertir de golpe o poco a poco", "lump sum vs dca", "inversion unica o periodica", "invertir todo de una vez", "meter el dinero poco a poco", "promediar inversion"],
+        "intro": "Escribe el dinero que quieres invertir, la rentabilidad que esperas, en cuántos meses lo repartirías, lo que da la cuenta donde espera el resto y el plazo total.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Dinero a invertir", "valor": 12000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "r", "etiqueta": "Rentabilidad anual esperada de la inversión", "valor": 7, "min": -50, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "k", "etiqueta": "Meses en que lo repartirías", "valor": 12, "min": 1, "max": 120, "paso": 1, "unidad": "meses"},
+            {"id": "c", "etiqueta": "Rentabilidad de la cuenta mientras espera", "valor": 2, "min": 0, "max": 50, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Plazo total", "valor": 10, "min": 1, "max": 60, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var C = Number(v.cap), r = Number(v.r) / 100 || 0, k = Math.round(Number(v.k)), c = Number(v.c) / 100 || 0, T = Math.round(Number(v.anios) * 12);
+if (!(C > 0)) return "Escribe el dinero a invertir.";
+if (!(k >= 1) || !(T >= k)) return "Los meses de reparto tienen que ser al menos 1 y no más que el plazo total.";
+var rm = Math.pow(1 + r, 1 / 12) - 1, cm = Math.pow(1 + c, 1 / 12) - 1;
+var golpe = C * Math.pow(1 + rm, T), cash = C, inv = 0;
+for (var m = 0; m < T; m++) {
+  if (m < k) { cash -= C / k; inv += C / k; }
+  inv *= 1 + rm; cash *= 1 + cm;
+}
+var poco = inv + cash, dif = golpe - poco;
+return [
+  ["Sale mejor", dif > 0.005 ? "Invertir todo de golpe" : (dif < -0.005 ? "Invertir poco a poco" : "Da lo mismo"), "texto"],
+  ["Invirtiendo todo hoy", golpe, "eur0"],
+  ["Invirtiendo poco a poco", poco, "eur0"],
+  ["Diferencia", Math.abs(dif), "eur0"],
+  ["Aportación mensual durante el reparto", C / k, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Comparamos dos caminos con el mismo dinero y el mismo plazo:</p>
+<ul>
+<li><strong>De golpe:</strong> todo se invierte hoy y crece con la rentabilidad esperada durante todo el plazo.</li>
+<li><strong>Poco a poco:</strong> se invierte la misma parte cada mes durante los meses de reparto, empezando hoy. Lo que aún no está invertido espera en una cuenta remunerada.</li>
+</ul>
+<code class="formula">De golpe = capital × (1 + r)<sup>años</sup></code>
+<h2>Ejemplo</h2>
+<p>Con 12.000 €, una rentabilidad esperada del 7 %, el reparto en 12 meses y la cuenta al 2 %, a 10 años invertir de golpe da unos 23.600 € y poco a poco unos 23.000 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si esperas que la inversión rinda más que la cuenta, invertir de golpe siempre sale mejor en esta cuenta, porque el dinero pasa más tiempo invertido. Estudios de gestoras como Vanguard con datos históricos encontraron que invertir de golpe ganó en torno a dos de cada tres veces.</p>
+<p>Invertir poco a poco tiene otra ventaja: reduce el riesgo de meterlo todo justo antes de una caída y el disgusto que eso provoca. Si te quita el sueño invertir todo de una vez, repartirlo en pocos meses es una opción razonable.</p>
+""",
+        "faq": [
+            ("¿Qué es mejor, invertir de golpe o poco a poco?", "En promedio, de golpe, porque los mercados suben más años de los que bajan. Poco a poco reduce el riesgo de mala suerte en el momento de entrada a cambio de una rentabilidad esperada algo menor."),
+            ("¿Es lo mismo que aportar cada mes de mi sueldo?", "No. Aportar de tu sueldo cada mes es invertir el dinero en cuanto lo tienes. Esta calculadora es para cuando ya tienes una cantidad grande, por ejemplo una herencia."),
+            ("¿En cuántos meses conviene repartirlo?", "Si decides repartirlo, mejor en pocos meses (de 3 a 12): cuanto más lo alargas, más tiempo tiene el dinero sin invertir."),
+        ],
+        "relacionadas": ["aportaciones-periodicas-dca", "interes-compuesto", "coste-empezar-tarde-invertir", "intereses-cuenta-remunerada"],
+    },
+{
+        "slug": "apalancamiento-rentabilidad",
+        "titulo": "Efecto del apalancamiento en la rentabilidad",
+        "titulo_seo": "Calculadora de apalancamiento: rentabilidad y riesgo de invertir con deuda",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cómo el apalancamiento multiplica tu rentabilidad y tus pérdidas al invertir con dinero prestado, y qué caída te dejaría sin capital.",
+        "palabras": ["apalancamiento", "calculadora apalancamiento", "rentabilidad apalancada", "invertir con deuda", "efecto apalancamiento financiero", "apalancamiento x3 perdida"],
+        "intro": "Escribe tu dinero, el apalancamiento (cuántas veces tu dinero inviertes en total), la rentabilidad del activo y el coste del préstamo.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Tu dinero (capital propio)", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "l", "etiqueta": "Apalancamiento (inversión total ÷ tu dinero)", "valor": 3, "min": 1, "max": 500, "paso": "any", "unidad": "x"},
+            {"id": "r", "etiqueta": "Rentabilidad del activo en el periodo", "valor": 10, "min": -100, "max": 1000, "paso": "any", "unidad": "%"},
+            {"id": "c", "etiqueta": "Coste del préstamo en el periodo", "valor": 5, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var E = Number(v.cap), L = Number(v.l), r = Number(v.r) / 100, c = Number(v.c) / 100 || 0;
+if (!(E > 0)) return "Escribe tu dinero.";
+if (!(L >= 1)) return "El apalancamiento tiene que ser 1 o más.";
+var tot = E * L, deuda = tot - E, gan = tot * r - deuda * c, roe = gan / E;
+var cero = (E - deuda * c) / tot;
+return [
+  ["Tu rentabilidad con apalancamiento", roe * 100, "pct"],
+  ["Rentabilidad sin apalancamiento", r * 100, "pct"],
+  ["Ganancia o pérdida", gan, "eur"],
+  ["Inversión total", tot, "eur0"],
+  ["Dinero prestado", deuda, "eur0"],
+  ["Caída del activo que te deja sin capital", Math.max(0, cero) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Apalancarse es invertir más dinero del que tienes, pidiendo prestada la diferencia. Las ganancias y las pérdidas se calculan sobre toda la inversión, pero se comparan con tu dinero.</p>
+<code class="formula">Rentabilidad apalancada = r + (L − 1) × (r − coste de la deuda)</code>
+<code class="formula">Caída que te deja a cero = (tu dinero − intereses) ÷ inversión total ≈ 1 ÷ L</code>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € y un apalancamiento de 3 inviertes 30.000 € (20.000 € prestados). Si el activo sube un 10 % y el préstamo cuesta un 5 %, ganas 3.000 − 1.000 = 2.000 €: un 20 % sobre tu dinero. Si el activo baja un 10 %, pierdes 4.000 €: un 40 %. Una caída de alrededor del 30 % te deja sin nada.</p>
+<h2>Riesgos</h2>
+<ul>
+<li>El apalancamiento solo mejora la rentabilidad si el activo rinde más que lo que cuesta la deuda.</li>
+<li>En bolsa, con CFD o futuros, el bróker puede cerrar tu posición (llamada de margen) antes de que se recupere.</li>
+<li>La deuda hay que devolverla aunque la inversión pierda.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué significa apalancamiento x5?", "Que inviertes 5 veces tu dinero: con 1.000 € controlas 5.000 €. Un movimiento del 1 % del activo es un 5 % de tu capital, y una caída del 20 % te deja a cero."),
+            ("¿Una hipoteca es apalancamiento?", "Sí. Si compras un piso de 200.000 € poniendo 40.000 €, tu apalancamiento es de 5: la revalorización o la caída del precio se multiplica sobre tu entrada."),
+            ("¿Qué es una llamada de margen?", "El aviso del bróker para que añadas dinero cuando tus pérdidas se acercan a tu capital. Si no lo haces, cierra la posición y la pérdida queda fijada."),
+        ],
+        "relacionadas": ["rentabilidad-con-hipoteca", "tamano-posicion-trading", "ratio-riesgo-beneficio", "rentabilidad-inversion"],
+    },
+{
+        "slug": "opciones-call-put",
+        "titulo": "Beneficio de una opción call o put",
+        "titulo_seo": "Calculadora de opciones call y put: beneficio al vencimiento y punto muerto",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el beneficio o la pérdida de comprar o vender una opción call o put al vencimiento, su punto muerto y la ganancia y pérdida máximas.",
+        "palabras": ["calculadora opciones", "beneficio opcion call", "opcion put calculadora", "punto muerto opciones", "vender call put", "payoff opciones"],
+        "intro": "Elige el tipo de opción y si la compras o la vendes, y escribe el precio de ejercicio (strike), la prima, el precio del subyacente al vencimiento y el número de contratos.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de opción", "tipo": "opciones", "valor": "call", "opciones": [("call", "Call (derecho a comprar)"), ("put", "Put (derecho a vender)")]},
+            {"id": "pos", "etiqueta": "Posición", "tipo": "opciones", "valor": 1, "opciones": [(1, "Compro la opción"), (-1, "Vendo la opción")]},
+            {"id": "k", "etiqueta": "Precio de ejercicio (strike)", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "p", "etiqueta": "Prima por acción", "valor": 5, "min": 0, "paso": "any"},
+            {"id": "s", "etiqueta": "Precio del subyacente al vencimiento", "valor": 115, "min": 0, "paso": "any"},
+            {"id": "n", "etiqueta": "Número de contratos", "valor": 1, "min": 1, "paso": 1},
+            {"id": "mult", "etiqueta": "Acciones por contrato", "valor": 100, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var call = v.tipo === "call", pos = Number(v.pos) || 1, K = Number(v.k), P = Number(v.p) || 0, S = Number(v.s), q = Math.round(Number(v.n)) * Math.round(Number(v.mult));
+if (!(K > 0) || !(S >= 0) || !(q > 0)) return "Escribe el strike, el precio al vencimiento y los contratos.";
+var intr = call ? Math.max(S - K, 0) : Math.max(K - S, 0);
+var res1 = (intr - P) * pos, tot = res1 * q, pm = call ? K + P : K - P;
+var maxG, maxP;
+if (pos === 1) { maxP = P * q; maxG = call ? "Ilimitada" : (K - P) * q; }
+else { maxG = P * q; maxP = call ? "Ilimitada" : (K - P) * q; }
+var fm = function (x) { return typeof x === "string" ? x : Math.round(x).toLocaleString("es-ES"); };
+return [
+  ["Beneficio o pérdida total", tot, "num"],
+  ["Por acción", res1, "num"],
+  ["Valor intrínseco al vencimiento", intr, "num"],
+  ["Punto muerto (precio de equilibrio)", pm, "num"],
+  ["Ganancia máxima", fm(maxG), "texto"],
+  ["Pérdida máxima", fm(maxP), "texto"],
+  ["Prima total " + (pos === 1 ? "pagada" : "cobrada"), P * q, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al vencimiento, una opción vale su <strong>valor intrínseco</strong>:</p>
+<code class="formula">Call: máx(precio − strike, 0) · Put: máx(strike − precio, 0)</code>
+<p>Quien compra la opción paga la prima y gana el valor intrínseco; quien la vende cobra la prima y paga el valor intrínseco.</p>
+<code class="formula">Resultado del comprador = (valor intrínseco − prima) × acciones</code>
+<p>El <strong>punto muerto</strong> es el precio en el que no se gana ni se pierde: strike + prima en una call y strike − prima en una put.</p>
+<h2>Ejemplo</h2>
+<p>Compras 1 call con strike 100 y prima 5 (100 acciones por contrato). Si al vencimiento la acción vale 115, la opción vale 15 y ganas (15 − 5) × 100 = 1.000. Si vale 100 o menos, pierdes la prima: 500. Empiezas a ganar por encima de 105.</p>
+<h2>Riesgos</h2>
+<ul>
+<li>Comprar opciones limita la pérdida a la prima, pero muchas vencen sin valor.</li>
+<li>Vender una call sin tener las acciones tiene pérdida potencial ilimitada.</li>
+<li>No tiene en cuenta comisiones ni el valor temporal antes del vencimiento.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre una call y una put?", "La call da derecho a comprar al strike: ganas si el precio sube. La put da derecho a vender al strike: ganas si el precio baja."),
+            ("¿Cuántas acciones tiene un contrato?", "En las opciones sobre acciones de EE. UU. suelen ser 100. En MEFF, las de acciones españolas también suelen ser 100. Compruébalo en las especificaciones del contrato."),
+            ("¿Qué pasa si la opción vence sin valor?", "El comprador pierde la prima pagada y el vendedor se queda con la prima cobrada."),
+        ],
+        "relacionadas": ["ganancia-perdida-acciones", "ratio-riesgo-beneficio", "apalancamiento-rentabilidad", "tamano-posicion-trading"],
+    },
+{
+        "slug": "rentabilidad-otra-moneda",
+        "titulo": "Rentabilidad de una inversión en otra moneda",
+        "titulo_seo": "Rentabilidad en euros de una inversión en dólares u otra moneda",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad en euros de una inversión en dólares u otra divisa: lo que gana la inversión y lo que ganas o pierdes por el tipo de cambio.",
+        "palabras": ["rentabilidad en euros inversion en dolares", "efecto divisa inversion", "riesgo tipo de cambio", "invertir en dolares rentabilidad", "rentabilidad divisa", "fondo en dolares euros"],
+        "intro": "Escribe los euros que inviertes, el tipo de cambio al comprar y al vender (unidades de la otra moneda por cada euro) y la rentabilidad de la inversión en su moneda.",
+        "campos": [
+            {"id": "e", "etiqueta": "Euros invertidos", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "t1", "etiqueta": "Tipo de cambio al comprar (por 1 €)", "valor": 1.08, "min": 0, "paso": "any"},
+            {"id": "r", "etiqueta": "Rentabilidad de la inversión en su moneda", "valor": 10, "min": -100, "max": 10000, "paso": "any", "unidad": "%"},
+            {"id": "t2", "etiqueta": "Tipo de cambio al vender (por 1 €)", "valor": 1.20, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var E = Number(v.e), T1 = Number(v.t1), T2 = Number(v.t2), r = Number(v.r) / 100;
+if (!(E > 0 && T1 > 0 && T2 > 0)) return "Escribe los euros y los dos tipos de cambio.";
+if (!(r >= -1)) return "La rentabilidad no puede ser menor que −100 %.";
+var ext = E * T1, extFin = ext * (1 + r), fin = extFin / T2;
+return [
+  ["Rentabilidad en euros", (fin / E - 1) * 100, "pct"],
+  ["Euros al final", fin, "eur"],
+  ["Ganancia o pérdida en euros", fin - E, "eur"],
+  ["Efecto del tipo de cambio", (T1 / T2 - 1) * 100, "pct"],
+  ["Valor en la otra moneda al comprar", ext, "num"],
+  ["Valor en la otra moneda al vender", extFin, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cuando inviertes en otra moneda, tu rentabilidad en euros depende de dos cosas: lo que gana la inversión y cómo cambia la divisa frente al euro.</p>
+<code class="formula">Rentabilidad en euros = (1 + rentabilidad en divisa) × tipo al comprar ÷ tipo al vender − 1</code>
+<p>Los tipos de cambio se escriben como unidades de la otra moneda por cada euro (por ejemplo, 1,08 dólares por euro). Si el euro se aprecia (el número sube), pierdes al volver a euros; si se deprecia, ganas.</p>
+<h2>Ejemplo</h2>
+<p>Inviertes 10.000 € en un fondo en dólares cuando el euro vale 1,08 $. El fondo sube un 10 %, pero al vender el euro vale 1,20 $. Recibes 9.900 €: pierdes un 1 % porque el dólar se ha depreciado un 10 % frente al euro.</p>
+<h2>Cómo reducir el riesgo de divisa</h2>
+<ul>
+<li>Los fondos y ETF con cobertura de divisa (clase "EUR hedged") eliminan buena parte de este efecto, a cambio de un pequeño coste.</li>
+<li>A largo plazo y con carteras diversificadas, el efecto de las divisas tiende a pesar menos que la rentabilidad de los activos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Si invierto en un fondo en euros que compra acciones de EE. UU. tengo riesgo de divisa?", "Sí, salvo que el fondo esté cubierto. Que el fondo cotice en euros solo significa que su valor se expresa en euros; los activos siguen estando en dólares."),
+            ("¿Cómo escribo el tipo de cambio?", "Como unidades de la otra moneda por 1 euro, que es como lo publica el Banco Central Europeo: por ejemplo 1,08 dólares o 0,85 libras."),
+            ("¿Hacienda cuenta la ganancia en euros?", "Sí. La ganancia o pérdida se calcula en euros con los tipos de cambio de la compra y de la venta, así que el efecto de la divisa también tributa."),
+        ],
+        "relacionadas": ["cambio-divisa-comision", "rentabilidad-inversion", "rentabilidad-real-inflacion", "ganancia-perdida-acciones"],
+    },
 ]

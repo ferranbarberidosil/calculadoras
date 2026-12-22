@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentabilidad en euros de una inversión en dólares u otra moneda | TodoCalcula</title>
+<meta name="description" content="Calcula la rentabilidad en euros de una inversión en dólares u otra divisa: lo que gana la inversión y lo que ganas o pierdes por el tipo de cambio.">
+<link rel="canonical" href="https://todocalcula.es/rentabilidad-otra-moneda/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rentabilidad en euros de una inversión en dólares u otra moneda | TodoCalcula">
+<meta property="og:description" content="Calcula la rentabilidad en euros de una inversión en dólares u otra divisa: lo que gana la inversión y lo que ganas o pierdes por el tipo de cambio.">
+<meta property="og:url" content="https://todocalcula.es/rentabilidad-otra-moneda/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rentabilidad de una inversión en otra moneda", "url": "https://todocalcula.es/rentabilidad-otra-moneda/", "description": "Calcula la rentabilidad en euros de una inversión en dólares u otra divisa: lo que gana la inversión y lo que ganas o pierdes por el tipo de cambio.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Si invierto en un fondo en euros que compra acciones de EE. UU. tengo riesgo de divisa?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, salvo que el fondo esté cubierto. Que el fondo cotice en euros solo significa que su valor se expresa en euros; los activos siguen estando en dólares."}}, {"@type": "Question", "name": "¿Cómo escribo el tipo de cambio?", "acceptedAnswer": {"@type": "Answer", "text": "Como unidades de la otra moneda por 1 euro, que es como lo publica el Banco Central Europeo: por ejemplo 1,08 dólares o 0,85 libras."}}, {"@type": "Question", "name": "¿Hacienda cuenta la ganancia en euros?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La ganancia o pérdida se calcula en euros con los tipos de cambio de la compra y de la venta, así que el efecto de la divisa también tributa."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Rentabilidad de una inversión en otra moneda", "item": "https://todocalcula.es/rentabilidad-otra-moneda/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Rentabilidad de una inversión en otra moneda</span></nav>
+  <h1>Rentabilidad de una inversión en otra moneda</h1>
+  <p class="intro">Escribe los euros que inviertes, el tipo de cambio al comprar y al vender (unidades de la otra moneda por cada euro) y la rentabilidad de la inversión en su moneda.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="e"><span class="et">Euros invertidos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="e" name="e" value="10000"><span>€</span></div></label><label class="campo" for="t1"><span class="et">Tipo de cambio al comprar (por 1 €)</span><input type="number" inputmode="decimal" step="any" min="0" id="t1" name="t1" value="1.08"></label><label class="campo" for="r"><span class="et">Rentabilidad de la inversión en su moneda</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-100" max="10000" id="r" name="r" value="10"><span>%</span></div></label><label class="campo" for="t2"><span class="et">Tipo de cambio al vender (por 1 €)</span><input type="number" inputmode="decimal" step="any" min="0" id="t2" name="t2" value="1.2"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Cuando inviertes en otra moneda, tu rentabilidad en euros depende de dos cosas: lo que gana la inversión y cómo cambia la divisa frente al euro.</p>
+<code class="formula">Rentabilidad en euros = (1 + rentabilidad en divisa) × tipo al comprar ÷ tipo al vender − 1</code>
+<p>Los tipos de cambio se escriben como unidades de la otra moneda por cada euro (por ejemplo, 1,08 dólares por euro). Si el euro se aprecia (el número sube), pierdes al volver a euros; si se deprecia, ganas.</p>
+<h2>Ejemplo</h2>
+<p>Inviertes 10.000 € en un fondo en dólares cuando el euro vale 1,08 $. El fondo sube un 10 %, pero al vender el euro vale 1,20 $. Recibes 9.900 €: pierdes un 1 % porque el dólar se ha depreciado un 10 % frente al euro.</p>
+<h2>Cómo reducir el riesgo de divisa</h2>
+<ul>
+<li>Los fondos y ETF con cobertura de divisa (clase "EUR hedged") eliminan buena parte de este efecto, a cambio de un pequeño coste.</li>
+<li>A largo plazo y con carteras diversificadas, el efecto de las divisas tiende a pesar menos que la rentabilidad de los activos.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Si invierto en un fondo en euros que compra acciones de EE. UU. tengo riesgo de divisa?</summary><p>Sí, salvo que el fondo esté cubierto. Que el fondo cotice en euros solo significa que su valor se expresa en euros; los activos siguen estando en dólares.</p></details><details><summary>¿Cómo escribo el tipo de cambio?</summary><p>Como unidades de la otra moneda por 1 euro, que es como lo publica el Banco Central Europeo: por ejemplo 1,08 dólares o 0,85 libras.</p></details><details><summary>¿Hacienda cuenta la ganancia en euros?</summary><p>Sí. La ganancia o pérdida se calcula en euros con los tipos de cambio de la compra y de la venta, así que el efecto de la divisa también tributa.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../cambio-divisa-comision/"><strong>Cuánto pierdes al cambiar divisas</strong><span>Calcula cuánto te cuesta de verdad cambiar euros a otra moneda: el margen escondido en el tipo de cambio más las comisiones del banco o la casa de cambio.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../rentabilidad-real-inflacion/"><strong>Rentabilidad real descontando la inflación</strong><span>Calcula la rentabilidad real de un depósito, un fondo o un alquiler descontando la inflación y, si quieres, los impuestos: lo que de verdad gana tu dinero.</span></a><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "e", "tipo": "numero"}, {"id": "t1", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "t2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var E = Number(v.e), T1 = Number(v.t1), T2 = Number(v.t2), r = Number(v.r) / 100;
+if (!(E > 0 && T1 > 0 && T2 > 0)) return "Escribe los euros y los dos tipos de cambio.";
+if (!(r >= -1)) return "La rentabilidad no puede ser menor que −100 %.";
+var ext = E * T1, extFin = ext * (1 + r), fin = extFin / T2;
+return [
+  ["Rentabilidad en euros", (fin / E - 1) * 100, "pct"],
+  ["Euros al final", fin, "eur"],
+  ["Ganancia o pérdida en euros", fin - E, "eur"],
+  ["Efecto del tipo de cambio", (T1 / T2 - 1) * 100, "pct"],
+  ["Valor en la otra moneda al comprar", ext, "num"],
+  ["Valor en la otra moneda al vender", extFin, "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

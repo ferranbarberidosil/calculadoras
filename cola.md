@@ -6,6 +6,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
+- [ ] tir-inversion — TIR de una inversión con flujos de caja irregulares (ahorro-e-inversion)
+- [ ] yield-on-cost — rentabilidad por dividendo sobre el precio de compra (yield on cost) (ahorro-e-inversion)
+- [ ] regla-del-4-por-ciento — retirada anual segura con la regla del 4 % y la inflación (ahorro-e-inversion)
+- [ ] fondo-indexado-vs-gestionado — diferencia a largo plazo entre un fondo indexado y uno de gestión activa por las comisiones (ahorro-e-inversion)
+- [ ] valor-futuro-renta — valor futuro de una serie de aportaciones iguales, prepagable o pospagable (ahorro-e-inversion)
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
@@ -407,3 +412,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] renta-perpetua — publicada el 2026-12-22
 - [x] retiro-mensual-capital — publicada el 2026-12-22
 - [x] rentabilidad-necesaria — publicada el 2026-12-22
+- [x] cuanto-tarda-en-multiplicarse — publicada el 2026-12-22
+- [x] inversion-unica-o-periodica — publicada el 2026-12-22
+- [x] apalancamiento-rentabilidad — publicada el 2026-12-22
+- [x] opciones-call-put — publicada el 2026-12-22
+- [x] rentabilidad-otra-moneda — publicada el 2026-12-22

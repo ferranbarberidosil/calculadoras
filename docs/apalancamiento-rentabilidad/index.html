@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de apalancamiento: rentabilidad y riesgo de invertir con deuda | TodoCalcula</title>
+<meta name="description" content="Calcula cómo el apalancamiento multiplica tu rentabilidad y tus pérdidas al invertir con dinero prestado, y qué caída te dejaría sin capital.">
+<link rel="canonical" href="https://todocalcula.es/apalancamiento-rentabilidad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de apalancamiento: rentabilidad y riesgo de invertir con deuda | TodoCalcula">
+<meta property="og:description" content="Calcula cómo el apalancamiento multiplica tu rentabilidad y tus pérdidas al invertir con dinero prestado, y qué caída te dejaría sin capital.">
+<meta property="og:url" content="https://todocalcula.es/apalancamiento-rentabilidad/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Efecto del apalancamiento en la rentabilidad", "url": "https://todocalcula.es/apalancamiento-rentabilidad/", "description": "Calcula cómo el apalancamiento multiplica tu rentabilidad y tus pérdidas al invertir con dinero prestado, y qué caída te dejaría sin capital.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa apalancamiento x5?", "acceptedAnswer": {"@type": "Answer", "text": "Que inviertes 5 veces tu dinero: con 1.000 € controlas 5.000 €. Un movimiento del 1 % del activo es un 5 % de tu capital, y una caída del 20 % te deja a cero."}}, {"@type": "Question", "name": "¿Una hipoteca es apalancamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si compras un piso de 200.000 € poniendo 40.000 €, tu apalancamiento es de 5: la revalorización o la caída del precio se multiplica sobre tu entrada."}}, {"@type": "Question", "name": "¿Qué es una llamada de margen?", "acceptedAnswer": {"@type": "Answer", "text": "El aviso del bróker para que añadas dinero cuando tus pérdidas se acercan a tu capital. Si no lo haces, cierra la posición y la pérdida queda fijada."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Efecto del apalancamiento en la rentabilidad", "item": "https://todocalcula.es/apalancamiento-rentabilidad/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Efecto del apalancamiento en la rentabilidad</span></nav>
+  <h1>Efecto del apalancamiento en la rentabilidad</h1>
+  <p class="intro">Escribe tu dinero, el apalancamiento (cuántas veces tu dinero inviertes en total), la rentabilidad del activo y el coste del préstamo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Tu dinero (capital propio)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="10000"><span>€</span></div></label><label class="campo" for="l"><span class="et">Apalancamiento (inversión total ÷ tu dinero)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" max="500" id="l" name="l" value="3"><span>x</span></div></label><label class="campo" for="r"><span class="et">Rentabilidad del activo en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-100" max="1000" id="r" name="r" value="10"><span>%</span></div></label><label class="campo" for="c"><span class="et">Coste del préstamo en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="c" name="c" value="5"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Apalancarse es invertir más dinero del que tienes, pidiendo prestada la diferencia. Las ganancias y las pérdidas se calculan sobre toda la inversión, pero se comparan con tu dinero.</p>
+<code class="formula">Rentabilidad apalancada = r + (L − 1) × (r − coste de la deuda)</code>
+<code class="formula">Caída que te deja a cero = (tu dinero − intereses) ÷ inversión total ≈ 1 ÷ L</code>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € y un apalancamiento de 3 inviertes 30.000 € (20.000 € prestados). Si el activo sube un 10 % y el préstamo cuesta un 5 %, ganas 3.000 − 1.000 = 2.000 €: un 20 % sobre tu dinero. Si el activo baja un 10 %, pierdes 4.000 €: un 40 %. Una caída de alrededor del 30 % te deja sin nada.</p>
+<h2>Riesgos</h2>
+<ul>
+<li>El apalancamiento solo mejora la rentabilidad si el activo rinde más que lo que cuesta la deuda.</li>
+<li>En bolsa, con CFD o futuros, el bróker puede cerrar tu posición (llamada de margen) antes de que se recupere.</li>
+<li>La deuda hay que devolverla aunque la inversión pierda.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significa apalancamiento x5?</summary><p>Que inviertes 5 veces tu dinero: con 1.000 € controlas 5.000 €. Un movimiento del 1 % del activo es un 5 % de tu capital, y una caída del 20 % te deja a cero.</p></details><details><summary>¿Una hipoteca es apalancamiento?</summary><p>Sí. Si compras un piso de 200.000 € poniendo 40.000 €, tu apalancamiento es de 5: la revalorización o la caída del precio se multiplica sobre tu entrada.</p></details><details><summary>¿Qué es una llamada de margen?</summary><p>El aviso del bróker para que añadas dinero cuando tus pérdidas se acercan a tu capital. Si no lo haces, cierra la posición y la pérdida queda fijada.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rentabilidad-con-hipoteca/"><strong>Rentabilidad de comprar para alquilar con hipoteca</strong><span>Calcula la rentabilidad sobre el dinero que pones al comprar un piso para alquilar con hipoteca (cash on cash), con la cuota, los gastos y el flujo de caja.</span></a><a class="tarjeta" href="../tamano-posicion-trading/"><strong>Tamaño de posición según el riesgo (trading)</strong><span>Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.</span></a><a class="tarjeta" href="../ratio-riesgo-beneficio/"><strong>Ratio riesgo/beneficio de una operación</strong><span>Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "l", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "c", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var E = Number(v.cap), L = Number(v.l), r = Number(v.r) / 100, c = Number(v.c) / 100 || 0;
+if (!(E > 0)) return "Escribe tu dinero.";
+if (!(L >= 1)) return "El apalancamiento tiene que ser 1 o más.";
+var tot = E * L, deuda = tot - E, gan = tot * r - deuda * c, roe = gan / E;
+var cero = (E - deuda * c) / tot;
+return [
+  ["Tu rentabilidad con apalancamiento", roe * 100, "pct"],
+  ["Rentabilidad sin apalancamiento", r * 100, "pct"],
+  ["Ganancia o pérdida", gan, "eur"],
+  ["Inversión total", tot, "eur0"],
+  ["Dinero prestado", deuda, "eur0"],
+  ["Caída del activo que te deja sin capital", Math.max(0, cero) * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
