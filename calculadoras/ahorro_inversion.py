@@ -387,4 +387,38 @@ return [["Ahorro en el IRPF", ahorro, "eur"], ["Aportación que reduce la base",
         ],
         "relacionadas": ["interes-compuesto", "independencia-financiera", "sueldo-neto-espana"],
     },
+{
+        "slug": "interes-plazo-fijo",
+        "titulo": "Calculadora de intereses de un depósito a plazo fijo",
+        "titulo_seo": "Intereses de un depósito a plazo fijo según la TAE y el plazo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto te da un depósito o plazo fijo según la TAE y los meses, con la retención del 19 % a cuenta del IRPF y lo que cobras neto.",
+        "palabras": ["deposito", "plazo fijo", "intereses deposito", "tae", "retencion 19", "cuenta remunerada", "ahorro", "rentabilidad"],
+        "intro": "Escribe cuánto dinero metes, la TAE que te ofrece el banco y el plazo en meses.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Dinero que depositas", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "tae", "etiqueta": "TAE", "valor": 2.5, "min": 0, "paso": 0.05, "unidad": "%"},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 12, "min": 1, "paso": 1, "unidad": "meses"},
+            {"id": "ret", "etiqueta": "Retención", "tipo": "opciones", "valor": 19, "opciones": [(19, "19 % (España, a cuenta del IRPF)"), (0, "Sin retención")]},
+        ],
+        "calculo": r"""
+if (v.meses <= 0) return "El plazo tiene que ser de al menos un mes.";
+var bruto = v.cap * (Math.pow(1 + v.tae / 100, v.meses / 12) - 1), ret = bruto * v.ret / 100;
+return [["Intereses brutos", bruto, "eur"], ["Retención", ret, "eur"], ["Intereses netos", bruto - ret, "eur"], ["Total al vencimiento (neto)", v.cap + bruto - ret, "eur"], ["Intereses netos al mes", (bruto - ret) / v.meses, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calculan los intereses</h2>
+<p>La TAE (tasa anual equivalente) ya incluye el efecto de la capitalización, así que sirve para calcular directamente lo que gana el depósito en cualquier plazo:</p>
+<code class="formula">intereses = capital × ((1 + TAE)<sup>meses / 12</sup> − 1)</code>
+<p>Por ejemplo, 10.000 € a un año con una TAE del 2,5 % generan 250 € brutos. En España el banco retiene el <strong>19 %</strong> a cuenta del IRPF (47,50 €), así que cobras 202,50 €. Esa retención no es lo que pagas al final: en la declaración de la renta los intereses tributan en la base del ahorro (del 19 % al 30 %, según la cantidad total de rendimientos del ahorro) y se descuenta lo ya retenido.</p>
+<p>Con plazos de menos de un año, la TAE se aplica de forma proporcional en el tiempo: un depósito a 6 meses al 2,5 % TAE da algo menos de 125 €.</p>
+<p>Fuente: Agencia Tributaria, tipo de retención del 19 % sobre rendimientos del capital mobiliario (artículo 101 de la Ley del IRPF), vigente en 2026.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre TIN y TAE en un depósito?", "El TIN es el interés nominal; la TAE añade el efecto de cobrar los intereses varias veces al año. Si los intereses se pagan solo al vencimiento de un depósito a un año, ambos coinciden."),
+            ("¿Los depósitos están garantizados?", "En España, el Fondo de Garantía de Depósitos cubre hasta 100.000 € por titular y entidad."),
+            ("¿Puedo sacar el dinero antes de tiempo?", "Depende del depósito: muchos lo permiten con una penalización que reduce los intereses; otros no permiten cancelarlo."),
+        ],
+        "relacionadas": ["interes-compuesto", "interes-simple", "inflacion", "ahorro-objetivo"],
+    },
 ]

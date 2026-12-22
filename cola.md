@@ -8,11 +8,6 @@ Formato: `- [ ] slug — idea (categoría)`
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
-- [ ] prima-servicios-colombia — prima de servicios en Colombia según días trabajados (trabajo-y-sueldo)
-- [ ] aguinaldo-argentina — aguinaldo (SAC) en Argentina según el mejor sueldo del semestre (trabajo-y-sueldo)
-- [ ] cuota-prestamo-coche — cuota mensual de un préstamo para comprar un coche con entrada (prestamos-e-hipotecas)
-- [ ] interes-plazo-fijo — intereses de un depósito o plazo fijo según TAE y plazo (ahorro-e-inversion)
-- [ ] metros-cubicos-hormigon — metros cúbicos y sacos de hormigón para una losa o zapata (dia-a-dia)
 - [ ] consumo-electrodomesticos — cuánto gasta al año cada electrodoméstico según su potencia y uso (dia-a-dia)
 - [ ] porcentaje-de-un-total — qué porcentaje es una cantidad de otra y repartos proporcionales (matematicas)
 - [ ] area-terreno-irregular — área de un terreno con cuatro lados distintos (matematicas)
@@ -119,3 +114,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] iva-ecuador — publicada el 2026-12-22
 - [x] aguinaldo-mexico — publicada el 2026-12-22
 - [x] horas-trabajadas-semana — publicada el 2026-12-22
+- [x] prima-servicios-colombia — publicada el 2026-12-22
+- [x] aguinaldo-argentina — publicada el 2026-12-22
+- [x] cuota-prestamo-coche — publicada el 2026-12-22
+- [x] interes-plazo-fijo — publicada el 2026-12-22
+- [x] metros-cubicos-hormigon — publicada el 2026-12-22

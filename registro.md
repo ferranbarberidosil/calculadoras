@@ -19,3 +19,4 @@
 | 2026-12-22 | 5 (publicadas directamente: presión bar a psi, tallas de zapatos, edad del gato, peso ideal y semanas de embarazo) | 118 |
 | 2026-12-22 | 5 (publicadas directamente: frigorías del aire acondicionado, diferencia horaria, combinaciones y permutaciones, probabilidad y escalas de planos) | 123 |
 | 2026-12-22 | 5 (publicadas directamente: IGV de Perú, IVA de Chile, IVA de Ecuador, aguinaldo de México y horas trabajadas en la semana) | 128 |
+| 2026-12-22 | 5 (publicadas directamente: prima de servicios en Colombia, aguinaldo SAC de Argentina, préstamo para comprar un coche, intereses de un plazo fijo y hormigón en metros cúbicos y sacos) | 133 |

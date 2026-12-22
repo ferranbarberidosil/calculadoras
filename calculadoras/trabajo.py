@@ -806,4 +806,69 @@ return res.concat(r);
         ],
         "relacionadas": ["calculadora-horas", "horas-extra", "sueldo-por-hora", "dias-laborables-hasta"],
     },
+{
+        "slug": "prima-servicios-colombia",
+        "titulo": "Calculadora de prima de servicios en Colombia",
+        "titulo_seo": "Calcular la prima de servicios en Colombia (junio y diciembre)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la prima de servicios de junio o diciembre en Colombia según tu salario, el auxilio de transporte y los días trabajados en el semestre.",
+        "palabras": ["prima", "prima de servicios", "prima colombia", "prima junio", "prima diciembre", "codigo sustantivo del trabajo", "auxilio de transporte", "prestaciones sociales"],
+        "intro": "Escribe tu salario mensual, si recibes auxilio de transporte y los días que has trabajado en el semestre.",
+        "campos": [
+            {"id": "sal", "etiqueta": "Salario mensual", "valor": 1750905, "min": 0, "paso": "any", "unidad": "COP", "ayuda": "Si tu salario es variable, pon el promedio del semestre."},
+            {"id": "aux", "etiqueta": "Auxilio de transporte mensual", "valor": 249095, "min": 0, "paso": "any", "unidad": "COP", "ayuda": "Solo si ganas hasta dos salarios mínimos. Pon 0 si no lo recibes."},
+            {"id": "dias", "etiqueta": "Días trabajados en el semestre", "valor": 180, "min": 0, "max": 180, "paso": 1, "ayuda": "180 si has trabajado el semestre completo (se cuentan meses de 30 días)."},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + Math.round(x).toLocaleString("es-CO"); };
+var d = Math.min(Math.max(v.dias, 0), 180), base = v.sal + v.aux, prima = base * d / 360;
+return [["Prima de servicios", p(prima), "texto"], ["Base de liquidación", p(base), "texto"], ["Días liquidados", d, "int"], ["Prima del año completo (dos pagos)", p(base), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se liquida la prima</h2>
+<p>El artículo 306 del Código Sustantivo del Trabajo obliga al empleador a pagar una prima de servicios equivalente a <strong>30 días de salario por año</strong>, en dos pagos: la mitad a más tardar el <strong>30 de junio</strong> y la otra mitad en los primeros <strong>20 días de diciembre</strong>. Quien no ha trabajado el semestre completo cobra la parte proporcional.</p>
+<code class="formula">prima = (salario + auxilio de transporte) × días trabajados / 360</code>
+<p>El auxilio de transporte se suma a la base porque la ley lo considera salario a efectos de prestaciones sociales. Por ejemplo, con el salario mínimo de 2026 ($ 1.750.905) más el auxilio ($ 249.095) y el semestre completo, la prima es de $ 1.000.000.</p>
+<p>El salario mínimo de 2026 lo fijó el Decreto 0159 de 19 de febrero de 2026 del Ministerio del Trabajo con carácter transitorio, mientras el Consejo de Estado resuelve una demanda; si cambia, escribe tu salario real. Fuentes: Código Sustantivo del Trabajo (artículo 306) y Decreto 0159 de 2026, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuándo se paga la prima en Colombia?", "La primera mitad a más tardar el 30 de junio y la segunda en los primeros 20 días de diciembre."),
+            ("¿Las trabajadoras domésticas tienen prima?", "Sí. Desde la Ley 1788 de 2016 la prima de servicios también se paga a los trabajadores del servicio doméstico."),
+            ("¿Si me retiro me pagan la prima?", "Sí: en la liquidación te deben la prima proporcional a los días trabajados en el semestre."),
+        ],
+        "relacionadas": ["iva-colombia", "paga-extra", "aguinaldo-mexico", "sueldo-pagas"],
+    },
+    {
+        "slug": "aguinaldo-argentina",
+        "titulo": "Calculadora de aguinaldo (SAC) en Argentina",
+        "titulo_seo": "Calcular el aguinaldo (SAC) de junio o diciembre en Argentina",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calculá el medio aguinaldo (SAC) de Argentina: el 50 % del mejor sueldo bruto del semestre, proporcional a los días trabajados.",
+        "palabras": ["aguinaldo", "sac", "sueldo anual complementario", "medio aguinaldo", "aguinaldo argentina", "aguinaldo proporcional", "aguinaldo diciembre", "aguinaldo junio"],
+        "intro": "Escribí tu mejor sueldo bruto del semestre, elegí el semestre y los días que trabajaste.",
+        "campos": [
+            {"id": "mejor", "etiqueta": "Mejor sueldo bruto mensual del semestre", "valor": 1200000, "min": 0, "paso": "any", "unidad": "ARS", "ayuda": "La remuneración más alta del semestre, con horas extra y conceptos remunerativos."},
+            {"id": "sem", "etiqueta": "Semestre", "tipo": "opciones", "valor": 2, "opciones": [(1, "Primero (enero a junio, 181 días)"), (2, "Segundo (julio a diciembre, 184 días)")]},
+            {"id": "dias", "etiqueta": "Días trabajados en el semestre", "valor": 184, "min": 0, "max": 184, "paso": 1, "ayuda": "Todo el semestre: 181 el primero (182 en año bisiesto) y 184 el segundo."},
+            {"id": "desc", "etiqueta": "Descuentos del trabajador", "valor": 17, "min": 0, "max": 50, "paso": "any", "unidad": "%", "ayuda": "Jubilación 11 %, PAMI 3 % y obra social 3 %."},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var tot = v.sem == 1 ? 181 : 184, d = Math.min(Math.max(v.dias, 0), tot), sac = v.mejor / 2 * d / tot;
+return [["Aguinaldo bruto", p(sac), "texto"], ["Aguinaldo neto aproximado", p(sac * (1 - v.desc / 100)), "texto"], ["Descuentos", p(sac * v.desc / 100), "texto"], ["Aguinaldo del semestre completo", p(v.mejor / 2), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el SAC</h2>
+<p>El sueldo anual complementario se paga en dos cuotas: la primera el <strong>30 de junio</strong> y la segunda el <strong>18 de diciembre</strong> (con un plazo de gracia de cuatro días hábiles). Cada cuota es el <strong>50 % de la mayor remuneración mensual devengada</strong> por todo concepto en ese semestre. Si no trabajaste el semestre entero, cobrás la parte proporcional a los días trabajados.</p>
+<code class="formula">SAC = mejor sueldo / 2 × días trabajados / días del semestre</code>
+<p>Por ejemplo, con un mejor sueldo de $ 1.200.000 y el segundo semestre completo, el aguinaldo bruto es de $ 600.000; si entraste el 1 de octubre (92 días), te tocan $ 300.000. Sobre el bruto se descuentan los mismos aportes que sobre el sueldo (en general, el 17 %).</p>
+<p>La reforma laboral de 2026 mantuvo esta forma de cálculo; lo que cambia es qué conceptos se consideran remunerativos y entran en el mejor sueldo. Fuentes: Ley 23.041 y artículo 122 de la Ley de Contrato de Trabajo (texto según Ley 27.073), consultadas en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuándo se paga el aguinaldo en Argentina?", "La primera cuota el 30 de junio y la segunda el 18 de diciembre; el empleador tiene hasta cuatro días hábiles más para pagarlo."),
+            ("¿Las horas extra entran en el aguinaldo?", "Sí: el mejor sueldo incluye todos los conceptos remunerativos del mes, también las horas extra y las comisiones."),
+            ("¿Me pagan aguinaldo si renuncio?", "Sí: en la liquidación final cobrás el aguinaldo proporcional a los días trabajados en el semestre."),
+        ],
+        "relacionadas": ["iva-argentina", "aguinaldo-mexico", "paga-extra", "sueldo-pagas"],
+    },
 ]

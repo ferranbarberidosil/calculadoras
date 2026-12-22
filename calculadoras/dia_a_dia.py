@@ -1627,4 +1627,49 @@ return [["Hora en el destino", hora + (dias === 0 ? " (el mismo día)" : dias > 
         ],
         "relacionadas": ["calculadora-horas", "dia-de-la-semana", "sumar-dias-fecha"],
     },
+{
+        "slug": "metros-cubicos-hormigon",
+        "titulo": "Calculadora de hormigón: metros cúbicos y sacos",
+        "titulo_seo": "Cuánto hormigón necesito: m³, sacos, cemento, arena y grava",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los metros cúbicos de hormigón para una losa, solera, zapata o pilar, y cuántos sacos o cuánto cemento, arena y grava necesitas.",
+        "palabras": ["hormigon", "metros cubicos", "m3", "sacos de hormigon", "cemento", "losa", "solera", "zapata"],
+        "intro": "Elige la forma de la pieza, escribe sus medidas y cuántas piezas iguales vas a hacer.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma", "tipo": "opciones", "valor": "losa", "opciones": [("losa", "Losa, solera o zapata (rectangular)"), ("pilar", "Pilar o columna redonda")]},
+            {"id": "largo", "etiqueta": "Largo", "valor": 4, "min": 0, "paso": "any", "unidad": "m", "segun": {"forma": {"losa": "Largo", "pilar": None}}},
+            {"id": "ancho", "etiqueta": "Ancho", "valor": 3, "min": 0, "paso": "any", "unidad": "m", "segun": {"forma": {"losa": "Ancho", "pilar": "Diámetro"}}},
+            {"id": "alto", "etiqueta": "Espesor", "valor": 10, "min": 0, "paso": "any", "unidad": "cm", "segun": {"forma": {"losa": "Espesor", "pilar": "Altura"}}},
+            {"id": "n", "etiqueta": "Número de piezas iguales", "valor": 1, "min": 1, "paso": 1},
+            {"id": "margen", "etiqueta": "Margen por pérdidas", "valor": 10, "min": 0, "max": 50, "paso": 1, "unidad": "%"},
+            {"id": "saco", "etiqueta": "Tamaño del saco de hormigón seco", "tipo": "opciones", "valor": 25, "opciones": [(25, "25 kg"), (30, "30 kg"), (40, "40 kg")]},
+        ],
+        "calculo": r"""
+var vol;
+if (v.forma === "pilar") vol = Math.PI * Math.pow(v.ancho / 2, 2) * v.alto / 100 * v.n;
+else vol = v.largo * v.ancho * v.alto / 100 * v.n;
+if (!(vol > 0)) return "Escribe todas las medidas.";
+var t = vol * (1 + v.margen / 100), kg = t * 2100;
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+return [["Volumen de hormigón (con margen)", f(t, 3) + " m³", "texto"], ["Volumen exacto", f(vol, 3) + " m³", "texto"], ["Sacos de hormigón seco de " + v.saco + " kg", Math.ceil(kg / v.saco), "int"], ["Si lo haces tú: cemento (sacos de 25 kg)", Math.ceil(t * 350 / 25), "int"], ["Arena", f(t * 0.5, 2) + " m³", "texto"], ["Grava", f(t * 0.8, 2) + " m³", "texto"], ["Agua aproximada", Math.round(t * 180) + " litros", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen de una losa o zapata es largo × ancho × espesor; el de un pilar redondo, π × radio² × altura. El espesor y la altura se escriben en centímetros y se pasan a metros. Conviene añadir entre un 5 % y un 10 % por pérdidas, irregularidades del terreno y lo que queda en la hormigonera.</p>
+<code class="formula">m³ = largo × ancho × espesor (m) × piezas × (1 + margen)</code>
+<p>Ejemplo: una solera de 4 × 3 m y 10 cm de espesor son 1,2 m³; con un 10 % de margen, 1,32 m³.</p>
+<h2>Sacos y materiales</h2>
+<ul>
+<li><strong>Hormigón seco en sacos</strong>: se calcula con unos 2.100 kg de mezcla seca por metro cúbico de hormigón (un saco de 25 kg da unos 12 litros). Comprueba el rendimiento que indica el fabricante en el saco.</li>
+<li><strong>Si lo mezclas tú</strong>: una dosificación orientativa para usos no estructurales es de 350 kg de cemento, 0,5 m³ de arena, 0,8 m³ de grava y unos 180 litros de agua por metro cúbico.</li>
+</ul>
+<p>Son cantidades orientativas para obras pequeñas. Para elementos estructurales (forjados, cimientos de una vivienda), la dosificación y el tipo de hormigón los fija el proyecto técnico.</p>
+""",
+        "faq": [
+            ("¿Cuántos sacos de hormigón de 25 kg hay en un metro cúbico?", "Unos 84 sacos, aunque depende del producto: mira el rendimiento en litros que indica el saco."),
+            ("¿Qué espesor debe tener una solera?", "Para patios y suelos de paso se suelen usar de 10 a 15 cm; para la entrada de coches, 15 cm o más, con mallazo."),
+            ("¿Cuándo compensa pedir hormigón en camión?", "A partir de 1 o 2 m³ suele salir más barato y rápido que los sacos, si el camión puede llegar a la obra."),
+        ],
+        "relacionadas": ["volumen", "baldosas-suelo", "litros-pintura", "area-figuras"],
+    },
 ]

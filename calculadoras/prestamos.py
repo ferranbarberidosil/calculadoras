@@ -266,4 +266,47 @@ return [["Sale más barata", dif > 0 ? "La fija, por " + Math.round(dif).toLocal
         ],
         "relacionadas": ["hipoteca", "cuanta-hipoteca-puedo-pagar", "amortizacion-anticipada"],
     },
+{
+        "slug": "cuota-prestamo-coche",
+        "titulo": "Calculadora de préstamo para comprar un coche",
+        "titulo_seo": "Cuota de financiación de un coche: con entrada y cuota final",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota mensual de la financiación de un coche con entrada, comisión de apertura y cuota final (multiopción o PCP), y cuánto pagas de más.",
+        "palabras": ["financiar coche", "prestamo coche", "cuota coche", "entrada", "cuota final", "multiopcion", "pcp", "financiacion concesionario"],
+        "intro": "Escribe el precio del coche, la entrada que das y las condiciones de la financiación. Si es un plan con cuota final (multiopción), pon también esa cuota.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del coche", "valor": 25000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "entrada", "etiqueta": "Entrada", "valor": 5000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés anual (TIN)", "valor": 7.5, "min": 0, "paso": 0.1, "unidad": "%"},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 60, "min": 1, "paso": 6, "unidad": "meses"},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 3, "min": 0, "paso": 0.1, "unidad": "%", "ayuda": "Si se financia junto con el préstamo, súmala al importe."},
+            {"id": "finan", "etiqueta": "La comisión", "tipo": "opciones", "valor": "fin", "opciones": [("fin", "Se financia (se suma a lo que pides)"), ("pago", "La pago al firmar")]},
+            {"id": "final", "etiqueta": "Cuota final (valor futuro garantizado)", "valor": 0, "min": 0, "paso": 100, "unidad": "€", "ayuda": "Pon 0 si es un préstamo normal sin cuota final."},
+        ],
+        "calculo": r"""
+var cap = v.precio - v.entrada;
+if (cap <= 0) return "La entrada cubre todo el precio: no necesitas financiación.";
+var m = Math.round(v.meses); if (m < 1) return "El plazo tiene que ser de al menos un mes.";
+var com = cap * v.com / 100, P = v.finan === "fin" ? cap + com : cap, i = v.tin / 100 / 12, B = v.final;
+if (B >= P) return "La cuota final no puede ser mayor que lo que financias.";
+var cuota = i === 0 ? (P - B) / m : (P - B / Math.pow(1 + i, m)) * i / (1 - Math.pow(1 + i, -m));
+var total = v.entrada + cuota * m + B + (v.finan === "fin" ? 0 : com);
+var r = [["Cuota mensual", cuota, "eur"], ["Importe financiado", P, "eur"], ["Intereses totales", cuota * m + B - P, "eur"], ["Comisión de apertura", com, "eur"], ["Coste total del coche", total, "eur"], ["Pagas de más sobre el precio", total - v.precio, "eur"]];
+if (B > 0) r.splice(1, 0, ["Cuota final al acabar", B, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la cuota</h2>
+<p>Al precio del coche se le resta la entrada; lo que queda es lo que pides prestado. Si la comisión de apertura se financia, se suma a ese importe y también genera intereses. La cuota se calcula con el sistema francés, el habitual en España: todas las cuotas son iguales y al principio pagas sobre todo intereses.</p>
+<code class="formula">cuota = (P − C / (1 + i)<sup>n</sup>) × i / (1 − (1 + i)<sup>−n</sup>)</code>
+<p>P es el importe financiado, i el interés mensual (TIN / 12), n el número de meses y C la cuota final. En los planes con cuota final (multiopción o PCP), esa última cuota no se amortiza durante el préstamo: al final la pagas, la refinancias o devuelves el coche. Así la cuota mensual baja, pero pagas intereses sobre esa parte todo el tiempo.</p>
+<p>Ejemplo: un coche de 25.000 € con 5.000 € de entrada, un 7,5 % de TIN a 60 meses y un 3 % de comisión financiada. Se piden 20.600 €, la cuota es de unos 412,78 € y el coche acaba costando unos 29.767 €.</p>
+""",
+        "faq": [
+            ("¿Es mejor financiar en el concesionario o pedir un préstamo al banco?", "Compara la TAE y el coste total, no la cuota. Algunas ofertas del concesionario hacen descuento solo si financias, pero con más interés o comisiones."),
+            ("¿Qué pasa con la cuota final al acabar?", "Puedes pagarla y quedarte el coche, refinanciarla con otro préstamo o devolver el coche si cumple las condiciones de kilómetros y estado."),
+            ("¿Me conviene dar más entrada?", "Si tienes ahorros que no necesitas, sí: cada euro de entrada es un euro que no paga intereses."),
+        ],
+        "relacionadas": ["prestamo-personal", "tae", "coste-coche-al-ano", "amortizacion-anticipada"],
+    },
 ]
