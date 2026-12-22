@@ -687,4 +687,111 @@ return [["En millas náuticas", f(m / 1852, 3) + " NM", "texto"], ["En kilómetr
         ],
         "relacionadas": ["km-h-a-nudos", "km-millas", "metros-pies", "velocidad-media"],
     },
+    {
+        "slug": "pasos-a-kilometros",
+        "titulo": "Conversor de pasos a kilómetros",
+        "titulo_seo": "Pasos a kilómetros: cuántos km son 10.000 pasos según tu altura",
+        "categoria": "conversores",
+        "descripcion": "Convierte pasos a kilómetros (y kilómetros a pasos) según tu altura o la longitud de tu paso. ¿Cuántos km son 10.000 pasos?",
+        "palabras": ["pasos a km", "10000 pasos", "cuantos km son", "km a pasos", "zancada", "longitud del paso", "podometro", "caminar"],
+        "intro": "Escribe la cantidad, elige si son pasos o kilómetros y pon tu altura. Si conoces la longitud de tu paso, puedes usarla directamente.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 10000, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "pasos", "opciones": [("pasos", "Pasos (quiero kilómetros)"), ("km", "Kilómetros (quiero pasos)")]},
+            {"id": "met", "etiqueta": "Longitud del paso", "tipo": "opciones", "valor": "h", "opciones": [("h", "Calcularla con mi altura (hombre)"), ("m", "Calcularla con mi altura (mujer)"), ("manual", "La sé: la escribo yo")]},
+            {"id": "alt", "etiqueta": "Altura", "valor": 175, "min": 50, "paso": "any", "unidad": "cm", "segun": {"met": {"h": "Altura", "m": "Altura", "manual": None}}},
+            {"id": "zan", "etiqueta": "Longitud de tu paso", "valor": 72, "min": 10, "paso": "any", "unidad": "cm", "segun": {"met": {"h": None, "m": None, "manual": "Longitud de tu paso"}}},
+        ],
+        "calculo": r"""
+var paso = v.met === "manual" ? v.zan : v.alt * (v.met === "h" ? 0.415 : 0.413);
+if (!(paso > 0)) return "Escribe una altura o una longitud de paso mayor que cero.";
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (v.de === "pasos") {
+  var km = v.x * paso / 100000;
+  return [["Distancia", f(km, 2) + " km", "texto"], ["En metros", f(km * 1000, 0) + " m", "texto"], ["En millas", f(km / 1.609344, 2) + " mi", "texto"], ["Longitud de tu paso", f(paso, 1) + " cm", "texto"], ["Tiempo aproximado andando (5 km/h)", f(km / 5 * 60, 0) + " min", "texto"]];
+}
+var pasos = v.x * 100000 / paso;
+return [["Pasos", f(pasos, 0) + " pasos", "texto"], ["Longitud de tu paso", f(paso, 1) + " cm", "texto"], ["Pasos por kilómetro", f(100000 / paso, 0) + " pasos", "texto"], ["Tiempo aproximado andando (5 km/h)", f(v.x / 5 * 60, 0) + " min", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se pasan los pasos a kilómetros</h2>
+<p>La distancia es el número de pasos por la longitud de cada paso. Como casi nadie sabe cuánto mide su paso, se estima a partir de la altura con una regla muy usada en podómetros y relojes deportivos: al andar, el paso mide aproximadamente un <strong>41,5 % de la altura</strong> en los hombres y un <strong>41,3 %</strong> en las mujeres.</p>
+<code class="formula">longitud del paso = altura × 0,415 (hombre) o × 0,413 (mujer) · km = pasos × longitud del paso / 100.000</code>
+<p>Ejemplo: con 175 cm, el paso mide unos 72,6 cm y 10.000 pasos son unos 7,3 km. Para una medida más fiel, cuenta los pasos que das en una distancia conocida (por ejemplo, 20 metros), divide los metros entre los pasos y escribe ese valor en "La sé: la escribo yo".</p>
+<p>Al correr el paso es mucho más largo, así que esta estimación solo sirve para caminar.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilómetros son 10.000 pasos?", "Entre 6,5 y 8 km según la altura. Para una persona de 1,75 m, unos 7,3 km."),
+            ("¿Cuántos pasos hay en un kilómetro?", "Unos 1.300 a 1.500 pasos andando, según la longitud del paso."),
+            ("¿Cómo mido la longitud de mi paso?", "Camina una distancia conocida a tu ritmo normal, cuenta los pasos y divide la distancia entre el número de pasos."),
+        ],
+        "relacionadas": ["km-millas", "calorias-quemadas", "ritmo-carrera", "velocidad-media"],
+    },
+    {
+        "slug": "litros-a-kilos",
+        "titulo": "Conversor de litros a kilos",
+        "titulo_seo": "Litros a kilos: convertir según la densidad (agua, aceite, leche, gasolina…)",
+        "categoria": "conversores",
+        "descripcion": "Convierte litros a kilos y kilos a litros según la densidad: agua, aceite, leche, gasolina, gasóleo, miel, alcohol o cualquier otro líquido.",
+        "palabras": ["litros a kilos", "kilos a litros", "densidad", "cuanto pesa un litro", "aceite", "gasolina", "leche", "kg a l"],
+        "intro": "Escribe la cantidad, elige si son litros o kilos y el líquido. Si no está en la lista, escribe su densidad.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "l", "opciones": [("l", "Litros (quiero kilos)"), ("kg", "Kilos (quiero litros)")]},
+            {"id": "liq", "etiqueta": "Líquido", "tipo": "opciones", "valor": "agua", "opciones": [("agua", "Agua (1,00 kg/L)"), ("leche", "Leche entera (1,03 kg/L)"), ("aceite", "Aceite de oliva o girasol (0,92 kg/L)"), ("gasolina", "Gasolina (0,75 kg/L)"), ("diesel", "Gasóleo o diésel (0,83 kg/L)"), ("alcohol", "Alcohol etílico (0,79 kg/L)"), ("miel", "Miel (1,42 kg/L)"), ("otro", "Otro: escribo la densidad")]},
+            {"id": "d", "etiqueta": "Densidad", "valor": 1, "min": 0, "paso": "any", "unidad": "kg/L", "segun": {"liq": {"agua": None, "leche": None, "aceite": None, "gasolina": None, "diesel": None, "alcohol": None, "miel": None, "otro": "Densidad"}}},
+        ],
+        "calculo": r"""
+var D = { agua: 1, leche: 1.03, aceite: 0.92, gasolina: 0.75, diesel: 0.83, alcohol: 0.79, miel: 1.42 };
+var d = v.liq === "otro" ? v.d : D[v.liq];
+if (!(d > 0)) return "Escribe una densidad mayor que cero.";
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 3 }); };
+if (v.de === "l") return [["Peso", f(v.x * d) + " kg", "texto"], ["En gramos", f(v.x * d * 1000) + " g", "texto"], ["Densidad usada", f(d) + " kg/L", "texto"]];
+return [["Volumen", f(v.x / d) + " L", "texto"], ["En mililitros", f(v.x / d * 1000) + " ml", "texto"], ["Densidad usada", f(d) + " kg/L", "texto"]];
+""",
+        "explicacion": """
+<h2>Litros y kilos no son lo mismo</h2>
+<p>El litro mide volumen y el kilo, masa. Para pasar de uno a otro hace falta la <strong>densidad</strong> del líquido, es decir, cuántos kilos pesa un litro.</p>
+<code class="formula">kilos = litros × densidad · litros = kilos / densidad</code>
+<p>Solo en el agua coinciden (1 litro ≈ 1 kilo). Un litro de aceite pesa unos 0,92 kg, porque el aceite es menos denso que el agua y por eso flota; uno de miel, unos 1,42 kg. Ejemplo: 50 litros de gasóleo pesan unos 50 × 0,83 = 41,5 kg.</p>
+<p>Las densidades de la lista son valores típicos a temperatura ambiente. Cambian un poco con la temperatura y con la composición (una leche desnatada o una gasolina concreta pueden variar en el segundo decimal). Si necesitas precisión, usa la densidad que indique el envase o la ficha técnica.</p>
+""",
+        "faq": [
+            ("¿Cuánto pesa un litro de aceite?", "Unos 920 gramos."),
+            ("¿Cuántos kilos son 1.000 litros de agua?", "1.000 kg, es decir, una tonelada."),
+            ("¿Cuánto pesa un litro de gasolina?", "Unos 750 gramos; el gasóleo, unos 830 gramos."),
+        ],
+        "relacionadas": ["litros-galones", "kg-libras", "gramos-tazas-cocina", "metros-cubicos-litros"],
+    },
+    {
+        "slug": "metros-cubicos-litros",
+        "titulo": "Conversor de metros cúbicos a litros",
+        "titulo_seo": "Metros cúbicos a litros (m³ a L) y a dm³, cm³ y ml",
+        "categoria": "conversores",
+        "descripcion": "Convierte metros cúbicos a litros y al revés, y también a decímetros cúbicos, centímetros cúbicos, mililitros y hectolitros.",
+        "palabras": ["m3 a litros", "metros cubicos a litros", "litros a m3", "dm3", "cm3", "ml", "hectolitros", "volumen"],
+        "intro": "Escribe la cantidad y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "m3", "opciones": [("m3", "Metros cúbicos (m³)"), ("hl", "Hectolitros (hl)"), ("l", "Litros (L) o decímetros cúbicos (dm³)"), ("ml", "Mililitros (ml) o centímetros cúbicos (cm³)")]},
+        ],
+        "calculo": r"""
+var F = { m3: 1000, hl: 100, l: 1, ml: 0.001 };
+var l = v.x * F[v.de];
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+return [["En litros", f(l) + " L", "texto"], ["En metros cúbicos", f(l / 1000) + " m³", "texto"], ["En hectolitros", f(l / 100) + " hl", "texto"], ["En decímetros cúbicos", f(l) + " dm³", "texto"], ["En centímetros cúbicos o mililitros", f(l * 1000) + " cm³", "texto"]];
+""",
+        "explicacion": """
+<h2>Equivalencias de volumen</h2>
+<p>Un <strong>metro cúbico</strong> es un cubo de un metro de lado. Dentro caben exactamente <strong>1.000 litros</strong>, porque un litro es un decímetro cúbico (un cubo de 10 cm de lado) y en un metro hay 10 decímetros: 10 × 10 × 10 = 1.000.</p>
+<code class="formula">1 m³ = 10 hl = 1.000 L = 1.000 dm³ = 1.000.000 cm³ · 1 L = 1 dm³ · 1 ml = 1 cm³</code>
+<p>Ejemplos: un consumo de agua de 12 m³ en la factura son 12.000 litros; un depósito de 500 litros son 0,5 m³; un motor de 1.600 cm³ tiene 1,6 litros de cilindrada.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros hay en un metro cúbico?", "1.000 litros."),
+            ("¿Cuántos metros cúbicos son 1.000 litros?", "1 m³."),
+            ("¿Un litro es lo mismo que un decímetro cúbico?", "Sí: 1 L = 1 dm³, y 1 ml = 1 cm³."),
+        ],
+        "relacionadas": ["litros-galones", "litros-piscina", "volumen", "litros-a-kilos"],
+    },
 ]

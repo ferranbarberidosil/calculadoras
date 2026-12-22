@@ -1934,4 +1934,49 @@ return [["Presupuesto total", tot, "eur"], ["Coste por invitado", tot / v.inv, "
         ],
         "relacionadas": ["dividir-cuenta", "ahorro-objetivo", "repartir-gastos-viaje", "regla-50-30-20"],
     },
+    {
+        "slug": "tiempo-coccion-pavo",
+        "titulo": "Tiempo de horno del pavo según el peso",
+        "titulo_seo": "Cuánto tiempo se hornea un pavo: tiempo según los kilos, relleno o sin rellenar",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto tiempo hay que asar un pavo en el horno a 163 °C según su peso, si va relleno y si está congelado, con la temperatura interna segura.",
+        "palabras": ["tiempo horno pavo", "cuanto tiempo pavo", "pavo relleno", "pavo navidad", "thanksgiving", "kilos", "asar pavo", "temperatura pavo"],
+        "intro": "Escribe el peso del pavo y elige si va relleno y si lo metes al horno congelado. Los tiempos son para un horno a 163 °C (325 °F).",
+        "campos": [
+            {"id": "p", "etiqueta": "Peso del pavo", "valor": 6, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "kg", "opciones": [("kg", "Kilos"), ("lb", "Libras")]},
+            {"id": "rel", "etiqueta": "¿Va relleno?", "tipo": "opciones", "valor": "no", "opciones": [("no", "Sin relleno"), ("si", "Relleno")]},
+            {"id": "cong", "etiqueta": "Estado", "tipo": "opciones", "valor": "no", "opciones": [("no", "Descongelado o fresco"), ("si", "Congelado (sin descongelar)")]},
+        ],
+        "calculo": r"""
+var lb = v.u === "kg" ? v.p / 0.45359237 : v.p;
+if (!(lb > 0)) return "Escribe el peso del pavo.";
+if (lb > 24) return "La tabla del USDA llega hasta 24 libras (unos 10,9 kg). Con un pavo más grande, usa un termómetro y calcula unos 15 minutos más por cada libra extra, comprobando que llega a 74 °C.";
+var T = v.rel === "si" ? [[8, 2.5, 3.5], [12, 3, 3.5], [14, 3.5, 4], [18, 4, 4.25], [20, 4.25, 4.75], [24, 4.75, 5.25]] : [[8, 1.5, 3.25], [12, 2.75, 3], [14, 3, 3.75], [18, 3.75, 4.25], [20, 4.25, 4.5], [24, 4.5, 5]];
+if (v.rel === "si" && v.cong === "si") return "Un pavo congelado no se debe rellenar: el relleno no llegaría a una temperatura segura. Ásalo sin relleno y cocina el relleno aparte.";
+if (v.rel === "si" && lb < 6) return "Para un pavo o pechuga de menos de 6 libras (2,7 kg) relleno no hay tiempos de referencia: mejor cocina el relleno aparte.";
+var fila = T.filter(function (r) { return lb <= r[0]; })[0];
+var k = v.cong === "si" ? 1.5 : 1, a = fila[1] * k, b = fila[2] * k;
+var h = function (x) { var m = Math.round(x * 60); return Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""); };
+return [["Tiempo de horno", "entre " + h(a) + " y " + h(b), "texto"], ["Temperatura del horno", "163 °C (325 °F)", "texto"], ["Temperatura interna segura", "74 °C (165 °F) en muslo, ala y pechuga", "texto"], ["Peso en libras", lb.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " lb", "texto"], ["Reposo antes de trinchar", "20 minutos", "texto"]];
+""",
+        "explicacion": """
+<h2>Cuánto tiempo necesita un pavo en el horno</h2>
+<p>Esta calculadora usa la tabla de tiempos del Servicio de Inocuidad y Seguridad Alimentaria (FSIS) del Departamento de Agricultura de EE. UU. para un horno a <strong>163 °C (325 °F)</strong>. Busca el tramo de peso de tu pavo y te da el tiempo mínimo y máximo aproximado:</p>
+<ul>
+<li><strong>Sin relleno</strong>: de 3,6 a 5,4 kg, entre 2 h 45 min y 3 h; de 6,4 a 8,2 kg, entre 3 h 45 min y 4 h 15 min; de 9,1 a 10,9 kg, entre 4 h 30 min y 5 h.</li>
+<li><strong>Relleno</strong>: en general, hasta media hora más que sin relleno, porque el relleno también tiene que llegar a 74 °C.</li>
+<li><strong>Congelado</strong>: se puede asar sin descongelar, pero tarda al menos un 50 % más.</li>
+</ul>
+<p>El tiempo es solo una guía: lo que indica que el pavo está hecho es la <strong>temperatura interna de 74 °C (165 °F)</strong>, medida con un termómetro de cocina en la parte más interna del muslo y del ala y en la parte más gruesa de la pechuga. Al sacarlo, déjalo reposar unos 20 minutos para que los jugos se repartan y sea más fácil trincharlo.</p>
+<p>Fuente: FSIS-USDA, guía "Hablemos de pavo" (tabla de tiempos de asado a 325 °F), consultada en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto tiempo se hornea un pavo de 6 kilos?", "Sin relleno, entre 3 h y 3 h 45 min a 163 °C; relleno, entre 3 h 30 min y 4 h. Confírmalo con un termómetro: 74 °C en el muslo."),
+            ("¿A qué temperatura está hecho el pavo?", "A 74 °C (165 °F) de temperatura interna, en el muslo, el ala y la parte más gruesa de la pechuga."),
+            ("¿Se puede asar un pavo congelado?", "Sí, pero tarda al menos un 50 % más. Lo que no se debe hacer es descongelarlo a temperatura ambiente."),
+            ("¿Es mejor rellenarlo o hacer el relleno aparte?", "El FSIS recomienda cocinar el relleno aparte: así es más fácil que todo llegue a una temperatura segura sin que la carne se seque."),
+        ],
+        "relacionadas": ["kg-libras", "celsius-fahrenheit", "dividir-cuenta", "cuenta-atras"],
+    },
 ]

@@ -25,3 +25,4 @@
 | 2026-12-22 | 5 (publicadas directamente: precio de la luz por tramos horarios, revisión de la hipoteca por el euríbor, litros de una piscina, rollos de papel pintado y coste de un bebé el primer año) | 148 |
 | 2026-12-22 | 5 (publicadas directamente: cesantías de Colombia, vacaciones y prima vacacional de México, reparto de utilidades PTU, salario diario integrado y presupuesto de boda) | 153 |
 | 2026-12-22 | 5 (publicadas directamente: IVA de Paraguay, IVA de Bolivia, IVA de Costa Rica, IVA de El Salvador e ITBMS de Panamá) | 158 |
+| 2026-12-22 | 5 (publicadas directamente: ISV de Honduras, pasos a kilómetros, litros a kilos, metros cúbicos a litros y tiempo de horno del pavo) | 163 |

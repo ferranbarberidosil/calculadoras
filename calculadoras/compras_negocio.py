@@ -758,4 +758,40 @@ return [[v.modo === "sin" ? "Precio con ITBMS" : "Precio sin ITBMS", p(v.modo ==
         ],
         "relacionadas": ["iva", "iva-costa-rica", "itbis-republica-dominicana", "iva-guatemala"],
     },
+    {
+        "slug": "isv-honduras",
+        "titulo": "Calculadora de ISV en Honduras (15 % y 18 %)",
+        "titulo_seo": "Calcular ISV en Honduras: sumar o sacar el 15 % o el 18 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el impuesto sobre ventas (ISV) de Honduras: suma el 15 % o el 18 % a un precio en lempiras, o sácalo de un monto que ya lo incluye.",
+        "palabras": ["isv honduras", "impuesto sobre ventas", "15%", "18%", "sar", "lempiras", "sacar isv", "iva honduras"],
+        "intro": "Escribe el monto en lempiras, elige si ya incluye ISV y la tasa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 1000, "min": 0, "paso": "any", "unidad": "HNL"},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin ISV (quiero sumarlo)"), ("con", "Con ISV incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tasa de ISV", "tipo": "opciones", "valor": 15, "opciones": [(15, "15 % (tasa general)"), (18, "18 % (bebidas alcohólicas, cigarrillos, boletos aéreos en clase ejecutiva o primera)"), (0, "0 % (exento)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "L " + x.toLocaleString("es-HN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var t = Number(v.t), base = v.modo === "sin" ? v.x : v.x / (1 + t / 100), imp = base * t / 100;
+return [[v.modo === "sin" ? "Precio con ISV" : "Precio sin ISV", p(v.modo === "sin" ? base + imp : base), "texto"], ["ISV (" + t + " %)", p(imp), "texto"], ["Precio sin ISV", p(base), "texto"], ["Precio con ISV", p(base + imp), "texto"]];
+""",
+        "explicacion": """
+<h2>Las tasas del ISV en Honduras</h2>
+<p>El <strong>Impuesto sobre Ventas (ISV)</strong> es el equivalente hondureño del IVA. Tiene dos tasas:</p>
+<ul>
+<li><strong>15 %</strong>: la tasa general para la importación y la venta de bienes y servicios.</li>
+<li><strong>18 %</strong>: para bebidas alcohólicas, cigarrillos y boletos aéreos en clase ejecutiva, primera clase o asientos superiores a la clase económica.</li>
+</ul>
+<code class="formula">precio con ISV = precio sin ISV × (1 + tasa) · precio sin ISV = precio con ISV / (1 + tasa)</code>
+<p>Para sacar el ISV de un precio que ya lo incluye se divide entre 1,15 (o 1,18). De L 1.150, el precio sin impuesto es L 1.000 y el ISV, L 150. Muchos productos de la canasta básica, medicamentos y servicios están exentos.</p>
+<p>Fuente: Ley del Impuesto sobre Ventas (Decreto-Ley 24 de 1963), artículo 6, texto consolidado vigente desde el 25 de agosto de 2016, y Servicio de Administración de Rentas (SAR), consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el ISV en Honduras?", "El 15 % con carácter general y el 18 % para bebidas alcohólicas, cigarrillos y boletos de avión en clases superiores."),
+            ("¿Cómo saco el 15 % de ISV de un precio?", "Divide el precio entre 1,15 para obtener el precio sin ISV; la diferencia es el impuesto."),
+            ("¿Cuánto es el ISV de 1.000 lempiras?", "L 150 al 15 % (total L 1.150). Si los L 1.000 ya lo incluyen, el ISV es de L 130,43."),
+        ],
+        "relacionadas": ["iva", "iva-guatemala", "iva-el-salvador", "iva-costa-rica"],
+    },
 ]

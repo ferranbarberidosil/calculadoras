@@ -11,12 +11,7 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] vacaciones-colombia — días de vacaciones en Colombia (15 días hábiles por año) y su pago, con fuente del Código Sustantivo del Trabajo (trabajo-y-sueldo)
 - [ ] finiquito-mexico — finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] liquidacion-colombia — liquidación de un contrato en Colombia: cesantías, intereses, prima y vacaciones pendientes (trabajo-y-sueldo)
-- [ ] isv-honduras — ISV de Honduras (15 % y 18 %), con fuente oficial del SAR (compras-y-negocio)
-- [ ] iva-venezuela — IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] pasos-a-kilometros — cuántos kilómetros son X pasos según la altura, y al revés (conversores)
-- [ ] litros-a-kilos — convertir litros a kilos según la densidad: agua, aceite, leche, gasolina (conversores)
-- [ ] metros-cubicos-litros — metros cúbicos a litros, dm³ y cm³ (conversores)
-- [ ] tiempo-coccion-pavo — tiempo de horno de un pavo o un asado según el peso (dia-a-dia)
+- [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 
 ## Hechas
 
@@ -147,3 +142,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] iva-costa-rica — publicada el 2026-12-22
 - [x] iva-el-salvador — publicada el 2026-12-22
 - [x] itbms-panama — publicada el 2026-12-22
+- [x] isv-honduras — publicada el 2026-12-22
+- [x] pasos-a-kilometros — publicada el 2026-12-22
+- [x] litros-a-kilos — publicada el 2026-12-22
+- [x] metros-cubicos-litros — publicada el 2026-12-22
+- [x] tiempo-coccion-pavo — publicada el 2026-12-22
