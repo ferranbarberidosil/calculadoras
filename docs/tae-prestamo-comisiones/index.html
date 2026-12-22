@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la TAE de un préstamo con comisión de apertura y gastos | TodoCalcula</title>
+<meta name="description" content="Calcula la TAE real de un préstamo a partir del TIN, la comisión de apertura, los gastos iniciales y los gastos mensuales, como el seguro.">
+<link rel="canonical" href="https://todocalcula.es/tae-prestamo-comisiones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la TAE de un préstamo con comisión de apertura y gastos | TodoCalcula">
+<meta property="og:description" content="Calcula la TAE real de un préstamo a partir del TIN, la comisión de apertura, los gastos iniciales y los gastos mensuales, como el seguro.">
+<meta property="og:url" content="https://todocalcula.es/tae-prestamo-comisiones/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "TAE de un préstamo con comisiones", "url": "https://todocalcula.es/tae-prestamo-comisiones/", "description": "Calcula la TAE real de un préstamo a partir del TIN, la comisión de apertura, los gastos iniciales y los gastos mensuales, como el seguro.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre TIN y TAE?", "acceptedAnswer": {"@type": "Answer", "text": "El TIN es solo el interés. La TAE incluye además la frecuencia de pago, las comisiones y los gastos obligatorios, así que mide el coste real."}}, {"@type": "Question", "name": "¿Por qué mi TAE es diferente de la del banco?", "acceptedAnswer": {"@type": "Answer", "text": "El banco puede incluir gastos que no has escrito (seguros, comisiones de mantenimiento) o calcular con fechas exactas. La diferencia suele ser pequeña."}}, {"@type": "Question", "name": "¿Y si no hay comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces la TAE solo depende del TIN y de la frecuencia de pago. Puedes verla en la calculadora de TAE a partir del TIN."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "TAE de un préstamo con comisiones", "item": "https://todocalcula.es/tae-prestamo-comisiones/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>TAE de un préstamo con comisiones</span></nav>
+  <h1>TAE de un préstamo con comisiones</h1>
+  <p class="intro">Escribe el importe, el TIN, el plazo, la comisión de apertura y los demás gastos. Verás la TAE, que es el coste real del préstamo en un año.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="imp"><span class="et">Importe del préstamo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="imp" name="imp" value="10000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Interés anual (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="tin" name="tin" value="7"><span>%</span></div></label><label class="campo" for="meses"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="meses" name="meses" value="60"><span>meses</span></div></label><label class="campo" for="com"><span class="et">Comisión de apertura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="com" name="com" value="2"><span>%</span></div></label><label class="campo" for="gini"><span class="et">Otros gastos al firmar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="gini" name="gini" value="0"><span>€</span></div></label><label class="campo" for="gmes"><span class="et">Gastos fijos cada mes (seguro obligatorio…)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="gmes" name="gmes" value="0"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La TAE es el tipo de interés anual que iguala el dinero que recibes de verdad (el importe menos la comisión y los gastos iniciales) con el valor actual de todo lo que pagas cada mes:</p>
+<code class="formula">Importe − Gastos = Σ Pago ÷ (1 + r)<sup>k</sup> · TAE = (1 + r)<sup>12</sup> − 1</code>
+<p>El tipo mensual r no tiene fórmula directa: se busca por tanteo hasta que los dos lados coinciden.</p>
+<h2>Ejemplo</h2>
+<p>10.000 € al 7 % a 60 meses con un 2 % de comisión de apertura: la cuota es de 198,01 € y recibes 9.800 €. Sin comisión, la TAE sería del 7,23 %; con ella sube al 8,1 % aproximadamente.</p>
+<h2>Cómo interpretarla</h2>
+<p>La TAE sirve para comparar préstamos con distintas comisiones y plazos: el más barato es el de TAE más baja. Una comisión pesa más cuanto más corto es el plazo. La TAE que publica el banco debe incluir los gastos obligatorios; si te exigen un seguro, inclúyelo en los gastos mensuales.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre TIN y TAE?</summary><p>El TIN es solo el interés. La TAE incluye además la frecuencia de pago, las comisiones y los gastos obligatorios, así que mide el coste real.</p></details><details><summary>¿Por qué mi TAE es diferente de la del banco?</summary><p>El banco puede incluir gastos que no has escrito (seguros, comisiones de mantenimiento) o calcular con fechas exactas. La diferencia suele ser pequeña.</p></details><details><summary>¿Y si no hay comisiones?</summary><p>Entonces la TAE solo depende del TIN y de la frecuencia de pago. Puedes verla en la calculadora de TAE a partir del TIN.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a><a class="tarjeta" href="../comparar-prestamos/"><strong>Comparador de dos préstamos</strong><span>Compara dos ofertas de préstamo con su interés, plazo y comisión de apertura: cuota mensual, intereses, TAE y cuál te sale más barato.</span></a><a class="tarjeta" href="../coste-total-hipoteca/"><strong>Coste total de una hipoteca</strong><span>Calcula lo que cuesta de verdad una hipoteca en toda su vida: intereses, seguros, tasación y otros gastos, el coste mensual real y la TAE resultante.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "imp", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "meses", "tipo": "numero"}, {"id": "com", "tipo": "numero"}, {"id": "gini", "tipo": "numero"}, {"id": "gmes", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.meses));
+var G = P * (Number(v.com) || 0) / 100 + (Number(v.gini) || 0), gm = Number(v.gmes) || 0;
+if (!(P > 0)) return "Escribe el importe.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (G >= P) return "Los gastos no pueden ser mayores que el importe.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)), pago = c + gm, neto = P - G;
+function va(r) { return r === 0 ? pago * n : pago * (1 - Math.pow(1 + r, -n)) / r; }
+var lo = 0, hi = 1;
+for (var k = 0; k < 200; k++) { var m = (lo + hi) / 2; if (va(m) > neto) lo = m; else hi = m; }
+return [
+  ["TAE", (Math.pow(1 + lo, 12) - 1) * 100, "pct"],
+  ["TAE sin comisiones ni gastos", (Math.pow(1 + i, 12) - 1) * 100, "pct"],
+  ["Cuota mensual", c, "eur"],
+  ["Dinero que recibes de verdad", neto, "eur"],
+  ["Total que pagarás", pago * n + G, "eur"],
+  ["Coste total del préstamo", pago * n + G - P, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

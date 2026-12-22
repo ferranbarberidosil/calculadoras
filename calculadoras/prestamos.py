@@ -2081,7 +2081,7 @@ return [
         "titulo": "Hipoteca para una segunda vivienda",
         "titulo_seo": "Hipoteca para segunda vivienda: entrada, gastos y cuota",
         "categoria": "prestamos-e-hipotecas",
-        "descripcion": "Calcula cuánto ahorro necesitas para comprar una segunda vivienda con hipoteca (entrada, impuestos y gastos), la cuota y cuánto pesan tus deudas sobre tus ingresos.",
+        "descripcion": "Calcula el ahorro que necesitas para comprar una segunda vivienda con hipoteca (entrada, impuestos y gastos), la cuota y el peso de tus deudas.",
         "palabras": ["hipoteca segunda vivienda", "comprar segunda residencia", "entrada segunda vivienda", "financiacion segunda vivienda", "cuanto necesito para una segunda vivienda", "hipoteca casa de vacaciones"],
         "intro": "Escribe el precio, el porcentaje que te financia el banco, los impuestos de la compra, el interés, el plazo, tus ingresos y lo que ya pagas de hipoteca. Verás el ahorro que necesitas y si tus deudas siguen en un nivel razonable.",
         "campos": [

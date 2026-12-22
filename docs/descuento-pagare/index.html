@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descuento de pagarés y facturas: cuánto cobro al adelantarlo | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto cobras al descontar un pagaré, letra o factura en el banco antes de su vencimiento: intereses de descuento, comisión y coste anual equivalente.">
+<link rel="canonical" href="https://todocalcula.es/descuento-pagare/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Descuento de pagarés y facturas: cuánto cobro al adelantarlo | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto cobras al descontar un pagaré, letra o factura en el banco antes de su vencimiento: intereses de descuento, comisión y coste anual equivalente.">
+<meta property="og:url" content="https://todocalcula.es/descuento-pagare/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Descuento de un pagaré o una factura", "url": "https://todocalcula.es/descuento-pagare/", "description": "Calcula cuánto cobras al descontar un pagaré, letra o factura en el banco antes de su vencimiento: intereses de descuento, comisión y coste anual equivalente.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay con el factoring?", "acceptedAnswer": {"@type": "Answer", "text": "En el factoring vendes las facturas a una entidad, que a menudo asume también el riesgo de impago (sin recurso). En el descuento, si el cliente no paga, lo pagas tú."}}, {"@type": "Question", "name": "¿Por qué se usa base 360?", "acceptedAnswer": {"@type": "Answer", "text": "Es la costumbre bancaria en el descuento comercial. Con base 360 los intereses salen algo más altos que con 365."}}, {"@type": "Question", "name": "¿El IVA de la factura cambia algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Se descuenta el importe total del documento, con IVA incluido si lo lleva."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Descuento de un pagaré o una factura", "item": "https://todocalcula.es/descuento-pagare/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Descuento de un pagaré o una factura</span></nav>
+  <h1>Descuento de un pagaré o una factura</h1>
+  <p class="intro">Escribe el importe del pagaré, los días que faltan para su vencimiento, el tipo de descuento y la comisión del banco. Verás lo que cobras hoy y lo que te cuesta.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="nom"><span class="et">Importe del pagaré o factura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="nom" name="nom" value="10000"><span>€</span></div></label><label class="campo" for="dias"><span class="et">Días hasta el vencimiento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="dias" name="dias" value="90"><span>días</span></div></label><label class="campo" for="tipo"><span class="et">Tipo de descuento anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="tipo" name="tipo" value="5"><span>%</span></div></label><label class="campo" for="com"><span class="et">Comisión del banco</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="com" name="com" value="0.5"><span>%</span></div></label><label class="campo" for="cmin"><span class="et">Comisión mínima</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="cmin" name="cmin" value="10"><span>€</span></div></label><label class="campo" for="base"><span class="et">Base de cálculo</span><select id="base" name="base"><option value="360" selected>360 días (la habitual)</option><option value="365">365 días</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El banco te adelanta hoy el dinero de un pagaré que vence más adelante y te cobra intereses por los días que faltan (descuento comercial) más una comisión:</p>
+<code class="formula">Intereses = Importe × tipo × días ÷ base · Cobras = Importe − Intereses − Comisión</code>
+<p>La comisión suele ser un porcentaje del importe con un mínimo por documento. El coste anual equivalente compara lo que pagas con lo que recibes y lo pasa a un año, para comparar con otros préstamos:</p>
+<code class="formula">TAE = (Importe ÷ Cobras)<sup>365 ÷ días</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Pagaré de 10.000 € a 90 días, descuento del 5 % y comisión del 0,5 % (mínimo 10 €): 125 € de intereses y 50 € de comisión. Cobras hoy 9.825 €, y el coste anual equivalente es del 7,4 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El tipo de descuento parece bajo, pero con comisiones y plazos cortos el coste real sube mucho. Cuanto más corto es el plazo, más pesa una comisión mínima. Si el pagaré resulta impagado, el banco te lo cargará de nuevo (descuento con recurso), con gastos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay con el factoring?</summary><p>En el factoring vendes las facturas a una entidad, que a menudo asume también el riesgo de impago (sin recurso). En el descuento, si el cliente no paga, lo pagas tú.</p></details><details><summary>¿Por qué se usa base 360?</summary><p>Es la costumbre bancaria en el descuento comercial. Con base 360 los intereses salen algo más altos que con 365.</p></details><details><summary>¿El IVA de la factura cambia algo?</summary><p>No. Se descuenta el importe total del documento, con IVA incluido si lo lleva.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../intereses-prestamo-por-dias/"><strong>Intereses de un préstamo por días</strong><span>Calcula los intereses de un préstamo, deuda o pagaré entre dos fechas según los días exactos, con base 360 o 365, y el interés que genera cada día.</span></a><a class="tarjeta" href="../descuento-pronto-pago/"><strong>Descuento por pronto pago</strong><span>Calcula cuánto ahorras con un descuento por pronto pago y qué interés anual equivale, para saber si te conviene pagar antes o financiarte.</span></a><a class="tarjeta" href="../intereses-poliza-credito/"><strong>Intereses de una póliza de crédito</strong><span>Calcula lo que cuesta una póliza o línea de crédito: intereses por lo dispuesto, comisión por lo no dispuesto, comisión de apertura y coste real anual.</span></a><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "nom", "tipo": "numero"}, {"id": "dias", "tipo": "numero"}, {"id": "tipo", "tipo": "numero"}, {"id": "com", "tipo": "numero"}, {"id": "cmin", "tipo": "numero"}, {"id": "base", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var N = Number(v.nom), d = Number(v.dias), t = (Number(v.tipo) || 0) / 100, B = Number(v.base) || 360;
+if (!(N > 0)) return "Escribe el importe.";
+if (!(d >= 1)) return "Escribe los días hasta el vencimiento.";
+var I = N * t * d / B, C = Math.max(N * (Number(v.com) || 0) / 100, Number(v.cmin) || 0);
+var E = N - I - C;
+if (!(E > 0)) return "Con esos datos los costes se comen todo el pagaré.";
+return [
+  ["Dinero que cobras hoy", E, "eur"],
+  ["Intereses de descuento", I, "eur"],
+  ["Comisión", C, "eur"],
+  ["Coste total", I + C, "eur"],
+  ["Coste sobre el importe", (I + C) / N * 100, "pct"],
+  ["Coste anual equivalente (TAE)", (Math.pow(N / E, 365 / d) - 1) * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
