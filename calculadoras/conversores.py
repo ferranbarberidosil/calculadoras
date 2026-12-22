@@ -656,4 +656,35 @@ return [["En mililitros", f(ml, 2) + " ml", "texto"], ["En onzas líquidas de EE
         ],
         "relacionadas": ["kg-libras", "gramos-tazas-cocina", "litros-galones", "precio-por-kilo"],
     },
+    {
+        "slug": "millas-nauticas-km",
+        "titulo": "Conversor de millas náuticas a kilómetros",
+        "titulo_seo": "Millas náuticas a kilómetros y millas terrestres (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte millas náuticas a kilómetros, metros y millas terrestres, y al revés. Una milla náutica son exactamente 1.852 metros.",
+        "palabras": ["millas nauticas", "km", "kilometros", "milla nautica", "nm", "millas terrestres", "navegacion", "aviacion"],
+        "intro": "Escribe la distancia y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Distancia", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "nm", "opciones": [("nm", "Millas náuticas (NM)"), ("km", "Kilómetros"), ("mi", "Millas terrestres"), ("m", "Metros")]},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var m = v.x * { nm: 1852, km: 1000, mi: 1609.344, m: 1 }[v.u];
+return [["En millas náuticas", f(m / 1852, 3) + " NM", "texto"], ["En kilómetros", f(m / 1000, 3) + " km", "texto"], ["En millas terrestres", f(m / 1609.344, 3) + " mi", "texto"], ["En metros", f(m, 1) + " m", "texto"]];
+""",
+        "explicacion": """
+<h2>Cuánto mide una milla náutica</h2>
+<p>La milla náutica es la unidad de distancia que se usa en navegación marítima y aérea. Desde 1929 mide por convenio internacional <strong>exactamente 1.852 metros</strong>. Viene de la longitud de un minuto de arco de latitud sobre la Tierra, por eso es tan cómoda con las cartas náuticas: un grado de latitud son 60 millas.</p>
+<code class="formula">km = millas náuticas × 1,852 · millas náuticas = km / 1,852</code>
+<p>No hay que confundirla con la milla terrestre (la de las carreteras de EE. UU. y el Reino Unido), que mide 1.609,344 m. Una milla náutica equivale a 1,151 millas terrestres.</p>
+<p>La velocidad en millas náuticas por hora es el <strong>nudo</strong>: un barco a 10 nudos recorre 10 millas náuticas (18,52 km) en una hora.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilómetros son una milla náutica?", "1,852 km, es decir, 1.852 metros exactos."),
+            ("¿Cuántas millas náuticas son 100 km?", "53,996 millas náuticas, casi 54."),
+            ("¿Qué diferencia hay entre milla náutica y milla terrestre?", "La náutica mide 1.852 m y la terrestre, 1.609,344 m. La náutica es un 15 % más larga."),
+        ],
+        "relacionadas": ["km-h-a-nudos", "km-millas", "metros-pies", "velocidad-media"],
+    },
 ]

@@ -481,4 +481,109 @@ return [[v.modo === "sin" ? "Total con IVA" : "Subtotal sin IVA", p(v.modo === "
         ],
         "relacionadas": ["iva", "iva-peru", "iva-colombia", "iva-chile"],
     },
+    {
+        "slug": "iva-uruguay",
+        "titulo": "Calculadora de IVA en Uruguay (22 % y 10 %)",
+        "titulo_seo": "Calcular IVA en Uruguay: sumar o sacar el 22 % o el 10 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Uruguay: suma el 22 % (tasa básica) o el 10 % (tasa mínima) a un precio, o sácalo de un importe que ya lo incluye.",
+        "palabras": ["iva uruguay", "22%", "10%", "tasa basica", "tasa minima", "dgi", "sacar iva", "precio con iva"],
+        "intro": "Escribe el importe en pesos uruguayos, elige si ya incluye IVA y la tasa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Importe", "valor": 1000, "min": 0, "paso": "any", "unidad": "UYU"},
+            {"id": "modo", "etiqueta": "El importe es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin IVA (quiero sumarlo)"), ("con", "Con IVA incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tasa de IVA", "tipo": "opciones", "valor": 22, "opciones": [(22, "22 % (tasa básica)"), (10, "10 % (tasa mínima: alimentos básicos, medicamentos, hoteles…)"), (0, "0 % (exento)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-UY", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var t = Number(v.t), base = v.modo === "sin" ? v.x : v.x / (1 + t / 100), iva = base * t / 100;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (" + t + " %)", p(iva), "texto"], ["Precio sin IVA", p(base), "texto"], ["Precio con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>Las tasas del IVA en Uruguay</h2>
+<ul>
+<li><strong>Tasa básica, 22 %</strong>: la que se aplica a la mayoría de bienes y servicios.</li>
+<li><strong>Tasa mínima, 10 %</strong>: para ciertos productos y servicios, como el pan, la carne, el arroz, la leche no exenta, los medicamentos, los servicios de salud o el hospedaje en hoteles.</li>
+<li><strong>Exentos</strong>: por ejemplo, la venta de leche fresca, frutas y verduras, libros o los alquileres de vivienda.</li>
+</ul>
+<code class="formula">precio con IVA = precio sin IVA × (1 + tasa) · precio sin IVA = precio con IVA / (1 + tasa)</code>
+<p>Para sacar el IVA de un precio que ya lo incluye no se resta el 22 %: se divide entre 1,22. De $ 1.220 con IVA, el precio sin IVA es $ 1.000 y el IVA, $ 220. Con la tasa mínima se divide entre 1,10.</p>
+<p>Fuente: Texto Ordenado DGI 1996, Título 10, artículo 16 (tasas básica y mínima), publicado por IMPO, consultado en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el IVA en Uruguay?", "La tasa básica es del 22 % y la tasa mínima, del 10 %. Algunos bienes y servicios están exentos."),
+            ("¿Cómo saco el IVA del 22 % de un precio?", "Divide el precio entre 1,22 para obtener el importe sin IVA; la diferencia es el IVA."),
+            ("¿Cuánto es el IVA de 1.000 pesos?", "220 pesos con la tasa básica (total 1.220) o 100 pesos con la mínima (total 1.100)."),
+        ],
+        "relacionadas": ["iva", "iva-argentina", "iva-chile", "iva-peru"],
+    },
+    {
+        "slug": "itbis-republica-dominicana",
+        "titulo": "Calculadora de ITBIS en República Dominicana (18 %)",
+        "titulo_seo": "Calcular ITBIS: sumar o sacar el 18 % de un precio en República Dominicana",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ITBIS de República Dominicana: suma el 18 % (o el 16 % reducido) a un precio, o sácalo de un monto que ya lo incluye.",
+        "palabras": ["itbis", "republica dominicana", "18%", "16%", "dgii", "sacar itbis", "precio con itbis", "rd$"],
+        "intro": "Escribe el monto en pesos dominicanos, elige si ya incluye ITBIS y la tasa que corresponde.",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 1000, "min": 0, "paso": "any", "unidad": "DOP"},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "sin", "opciones": [("sin", "Sin ITBIS (quiero sumarlo)"), ("con", "Con ITBIS incluido (quiero sacarlo)")]},
+            {"id": "t", "etiqueta": "Tasa de ITBIS", "tipo": "opciones", "valor": 18, "opciones": [(18, "18 % (tasa general)"), (16, "16 % (tasa reducida: algunos productos de la canasta básica)"), (0, "0 % (exportaciones o exentos)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "RD$ " + x.toLocaleString("es-DO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var t = Number(v.t), base = v.modo === "sin" ? v.x : v.x / (1 + t / 100), imp = base * t / 100;
+return [[v.modo === "sin" ? "Precio con ITBIS" : "Precio sin ITBIS", p(v.modo === "sin" ? base + imp : base), "texto"], ["ITBIS (" + t + " %)", p(imp), "texto"], ["Precio sin ITBIS", p(base), "texto"], ["Precio con ITBIS", p(base + imp), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es el ITBIS y cuánto es</h2>
+<p>El <strong>Impuesto sobre las Transferencias de Bienes Industrializados y Servicios (ITBIS)</strong> es el IVA de República Dominicana. Tiene tres tasas:</p>
+<ul>
+<li><strong>18 %</strong>: tasa general para la venta de bienes y la prestación de servicios.</li>
+<li><strong>16 %</strong>: tasa reducida para algunos productos de la canasta básica que enumera el artículo 344 del Código Tributario (como el yogur, el café, el chocolate o el azúcar).</li>
+<li><strong>0 %</strong>: para las exportaciones.</li>
+</ul>
+<code class="formula">precio con ITBIS = precio sin ITBIS × 1,18 · precio sin ITBIS = precio con ITBIS / 1,18</code>
+<p>Para sacar el ITBIS de un precio que ya lo incluye no se resta el 18 %: se divide entre 1,18. De RD$ 1.180, el precio sin ITBIS es RD$ 1.000 y el ITBIS, RD$ 180.</p>
+<p>Fuente: Dirección General de Impuestos Internos (DGII), "Tasas ITBIS", y Código Tributario (Ley 11-92, modificado por la Ley 253-12), consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto es el ITBIS en 2026?", "La tasa general sigue siendo del 18 %, con una tasa reducida del 16 % para algunos productos de la canasta básica."),
+            ("¿Cómo saco el ITBIS de un precio?", "Divide el precio entre 1,18. El resultado es el precio sin ITBIS, y la diferencia, el impuesto."),
+            ("¿Cuánto es el ITBIS de 1.000 pesos?", "180 pesos, con un total de RD$ 1.180."),
+        ],
+        "relacionadas": ["iva", "iva-colombia", "precio-con-iva-mexico", "iva-guatemala"],
+    },
+    {
+        "slug": "iva-guatemala",
+        "titulo": "Calculadora de IVA en Guatemala (12 %)",
+        "titulo_seo": "Calcular IVA en Guatemala: sumar o sacar el 12 % de un precio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA de Guatemala: suma el 12 % a un precio o saca el IVA de un monto que ya lo incluye, como en las facturas.",
+        "palabras": ["iva guatemala", "12%", "sat", "sacar iva", "precio con iva", "quetzales", "factura", "pequeño contribuyente"],
+        "intro": "Escribe el monto en quetzales y elige si ya incluye IVA o no.",
+        "campos": [
+            {"id": "x", "etiqueta": "Monto", "valor": 1000, "min": 0, "paso": "any", "unidad": "GTQ"},
+            {"id": "modo", "etiqueta": "El monto es", "tipo": "opciones", "valor": "con", "opciones": [("con", "Con IVA incluido (quiero sacarlo)"), ("sin", "Sin IVA (quiero sumarlo)")]},
+        ],
+        "calculo": r"""
+var p = function (x) { return "Q " + x.toLocaleString("es-GT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var base = v.modo === "sin" ? v.x : v.x / 1.12, iva = base * 0.12;
+return [[v.modo === "sin" ? "Precio con IVA" : "Precio sin IVA", p(v.modo === "sin" ? base + iva : base), "texto"], ["IVA (12 %)", p(iva), "texto"], ["Precio sin IVA", p(base), "texto"], ["Precio con IVA", p(base + iva), "texto"]];
+""",
+        "explicacion": """
+<h2>El IVA en Guatemala</h2>
+<p>El Impuesto al Valor Agregado de Guatemala tiene una <strong>tarifa única del 12 %</strong>, que va incluida en el precio de venta de los bienes y en el valor de los servicios. Por eso, en Guatemala lo habitual es tener el precio con IVA y querer saber cuánto impuesto lleva.</p>
+<code class="formula">precio sin IVA = precio con IVA / 1,12 · IVA = precio sin IVA × 0,12</code>
+<p>Para sacar el IVA de un precio no se multiplica por 0,12: se divide entre 1,12. De Q 1.120, el precio sin IVA es Q 1.000 y el IVA, Q 120. Multiplicar Q 1.120 por 0,12 daría Q 134,40, que es incorrecto.</p>
+<p>Los pequeños contribuyentes no cobran el 12 %: pagan un 5 % sobre sus ingresos brutos y esta calculadora no se aplica a su caso.</p>
+<p>Fuente: Ley del Impuesto al Valor Agregado (Decreto 27-92), artículo 10, reformado por el Decreto 66-2002, y Superintendencia de Administración Tributaria (SAT), consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cómo se saca el IVA en Guatemala?", "Divide el precio entre 1,12 para obtener el precio sin IVA, y réstalo del total para saber el IVA."),
+            ("¿Cuánto es el IVA de 1.000 quetzales?", "Si los Q 1.000 ya incluyen IVA, el impuesto es de Q 107,14. Si no lo incluyen, se suman Q 120 y el total es Q 1.120."),
+            ("¿Cuánto paga un pequeño contribuyente?", "Un 5 % sobre sus ingresos brutos, en lugar del IVA general del 12 %."),
+        ],
+        "relacionadas": ["iva", "itbis-republica-dominicana", "precio-con-iva-mexico", "iva-colombia"],
+    },
 ]

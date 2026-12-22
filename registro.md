@@ -21,3 +21,4 @@
 | 2026-12-22 | 5 (publicadas directamente: IGV de Perú, IVA de Chile, IVA de Ecuador, aguinaldo de México y horas trabajadas en la semana) | 128 |
 | 2026-12-22 | 5 (publicadas directamente: prima de servicios en Colombia, aguinaldo SAC de Argentina, préstamo para comprar un coche, intereses de un plazo fijo y hormigón en metros cúbicos y sacos) | 133 |
 | 2026-12-22 | 5 (publicadas directamente: consumo de los electrodomésticos, porcentajes de un total, área de un terreno de cuatro lados, pies cuadrados a metros y onzas a gramos) | 138 |
+| 2026-12-22 | 5 (publicadas directamente: IVA de Uruguay, ITBIS de República Dominicana, IVA de Guatemala, regla 50/30/20 y millas náuticas a km) | 143 |

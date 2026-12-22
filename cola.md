@@ -10,16 +10,11 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] precio-hora-luz — cuánto cuesta poner un aparato una hora según el precio del kWh (dia-a-dia)
 - [ ] euribor-revision-hipoteca — cuánto sube o baja la cuota de la hipoteca variable en la revisión según el nuevo euríbor (prestamos-e-hipotecas)
-- [ ] regla-50-30-20 — reparto del sueldo en necesidades, caprichos y ahorro con la regla 50/30/20 (ahorro-e-inversion)
 - [ ] litros-piscina — litros y metros cúbicos de agua de una piscina rectangular, redonda u ovalada, y cloro necesario (dia-a-dia)
 - [ ] rollos-papel-pintado — cuántos rollos de papel pintado necesito para una pared o habitación (dia-a-dia)
 - [ ] cesantias-colombia — cesantías e intereses sobre cesantías en Colombia, con fuente del Código Sustantivo del Trabajo (trabajo-y-sueldo)
 - [ ] vacaciones-mexico — días de vacaciones en México según la antigüedad (reforma de vacaciones dignas) y prima vacacional (trabajo-y-sueldo)
 - [ ] ptu-mexico — reparto de utilidades (PTU) en México según días trabajados y salario, con fuente oficial (trabajo-y-sueldo)
-- [ ] iva-uruguay — IVA de Uruguay (22 % y 10 %), con fuente oficial de la DGI (compras-y-negocio)
-- [ ] itbis-republica-dominicana — ITBIS de República Dominicana (18 %), con fuente oficial de la DGII (compras-y-negocio)
-- [ ] iva-guatemala — IVA de Guatemala (12 %), con fuente oficial de la SAT (compras-y-negocio)
-- [ ] millas-nauticas-km — millas náuticas a kilómetros y millas terrestres (conversores)
 - [ ] coste-bebe-primer-ano — cuánto cuesta un bebé el primer año: pañales, leche, ropa y guardería (dia-a-dia)
 - [ ] presupuesto-boda — presupuesto de una boda por invitado: banquete, finca, fotos, música y vestido (dia-a-dia)
 
@@ -132,3 +127,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] area-terreno-irregular — publicada el 2026-12-22
 - [x] pies-cuadrados-metros — publicada el 2026-12-22
 - [x] onzas-gramos — publicada el 2026-12-22
+- [x] iva-uruguay — publicada el 2026-12-22
+- [x] itbis-republica-dominicana — publicada el 2026-12-22
+- [x] iva-guatemala — publicada el 2026-12-22
+- [x] regla-50-30-20 — publicada el 2026-12-22
+- [x] millas-nauticas-km — publicada el 2026-12-22

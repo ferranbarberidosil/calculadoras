@@ -421,4 +421,42 @@ return [["Intereses brutos", bruto, "eur"], ["Retención", ret, "eur"], ["Intere
         ],
         "relacionadas": ["interes-compuesto", "interes-simple", "inflacion", "ahorro-objetivo"],
     },
+    {
+        "slug": "regla-50-30-20",
+        "titulo": "Calculadora de la regla 50/30/20 para repartir el sueldo",
+        "titulo_seo": "Regla 50/30/20: cuánto gastar en necesidades, caprichos y ahorro",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Reparte tu sueldo neto con la regla 50/30/20: cuánto dedicar a gastos fijos, a caprichos y al ahorro cada mes y al año.",
+        "palabras": ["regla 50 30 20", "presupuesto", "repartir sueldo", "ahorro mensual", "gastos fijos", "finanzas personales", "cuanto ahorrar"],
+        "intro": "Escribe lo que cobras neto al mes. Si quieres, ajusta los porcentajes a tu caso (por ejemplo, 60/20/20 si vives en una ciudad cara).",
+        "campos": [
+            {"id": "neto", "etiqueta": "Sueldo neto mensual", "valor": 1800, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "pn", "etiqueta": "Necesidades", "valor": 50, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "pd", "etiqueta": "Caprichos y ocio", "valor": 30, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "pa", "etiqueta": "Ahorro y deudas", "valor": 20, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+        ],
+        "calculo": r"""
+var s = v.pn + v.pd + v.pa;
+if (Math.abs(s - 100) > 0.001) return "Los tres porcentajes tienen que sumar 100 (ahora suman " + s + ").";
+return [["Necesidades (" + v.pn + " %)", v.neto * v.pn / 100, "eur"], ["Caprichos y ocio (" + v.pd + " %)", v.neto * v.pd / 100, "eur"], ["Ahorro y deudas (" + v.pa + " %)", v.neto * v.pa / 100, "eur"], ["Ahorro en un año", v.neto * v.pa / 100 * 12, "eur"], ["Ahorro en 5 años (sin intereses)", v.neto * v.pa / 100 * 60, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo funciona la regla 50/30/20</h2>
+<p>Es una forma sencilla de organizar el dinero que entra cada mes. Se parte del sueldo <strong>neto</strong> (lo que llega a la cuenta) y se reparte en tres bloques:</p>
+<ul>
+<li><strong>50 % para necesidades</strong>: alquiler o hipoteca, luz, agua, comida, transporte, seguros y las cuotas mínimas que no puedes dejar de pagar.</li>
+<li><strong>30 % para caprichos</strong>: restaurantes, viajes, ropa que no necesitas, suscripciones, ocio.</li>
+<li><strong>20 % para ahorro</strong>: fondo de emergencia, inversión, plan de pensiones o devolver deudas antes de tiempo.</li>
+</ul>
+<code class="formula">bloque = sueldo neto × porcentaje / 100</code>
+<p>Con 1.800 € netos, serían 900 € para necesidades, 540 € para caprichos y 360 € para ahorrar, es decir, 4.320 € al año.</p>
+<p>No es una ley fija: si el alquiler se lleva más de la mitad del sueldo, prueba con 60/20/20 o 70/10/20, pero intenta no bajar del 10 % de ahorro. Lo importante es apartar el ahorro al principio de mes, no esperar a ver qué sobra.</p>
+""",
+        "faq": [
+            ("¿El 50/30/20 se calcula sobre el sueldo bruto o el neto?", "Sobre el neto, lo que cobras de verdad después de impuestos y cotizaciones."),
+            ("¿Y si mis gastos fijos pasan del 50 %?", "Ajusta los porcentajes: reduce primero los caprichos y mantén al menos un 10 % de ahorro. A medio plazo, revisa los gastos fijos más grandes, como la vivienda o el coche."),
+            ("¿Las deudas van en necesidades o en ahorro?", "La cuota mínima obligatoria va en necesidades. Lo que pagues de más para quitarte la deuda antes cuenta como ahorro."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "interes-compuesto", "independencia-financiera", "sueldo-neto-espana"],
+    },
 ]
