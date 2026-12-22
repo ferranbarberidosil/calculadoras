@@ -450,4 +450,52 @@ return r;
         ],
         "relacionadas": ["prestamo-personal", "hipoteca", "amortizacion-anticipada", "interes-anual-a-mensual"],
     },
+    {
+        "slug": "prestamo-cuota-capital-constante",
+        "titulo": "Calculadora de préstamo con amortización constante (sistema alemán)",
+        "titulo_seo": "Préstamo con amortización de capital constante (sistema alemán) frente al sistema francés",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula las cuotas de un préstamo con amortización de capital constante (sistema alemán) y compáralas con la cuota fija del sistema francés.",
+        "palabras": ["sistema aleman", "amortizacion constante", "cuota decreciente", "sistema frances vs aleman", "prestamo cuota decreciente", "amortizacion lineal", "metodo aleman prestamo"],
+        "intro": "Escribe el capital del préstamo, el interés nominal anual (TIN) y el plazo. Se calculan cuotas mensuales en los dos sistemas.",
+        "campos": [
+            {"id": "c", "etiqueta": "Capital del préstamo", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés nominal anual (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 5, "unidad": "años", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Math.round(v.anios * 12), i = v.tin / 1200;
+if (!(v.c > 0 && n >= 1)) return "Escribe el capital y un plazo de al menos un mes.";
+var am = v.c / n;
+var primera = am + v.c * i, ultima = am * (1 + i);
+var intA = v.c * i * (n + 1) / 2;
+var cuotaF = i === 0 ? v.c / n : v.c * i / (1 - Math.pow(1 + i, -n));
+var intF = cuotaF * n - v.c;
+return [
+  ["Primera cuota (sistema alemán)", primera, "eur"],
+  ["Última cuota (sistema alemán)", ultima, "eur"],
+  ["Capital que se amortiza cada mes", am, "eur"],
+  ["La cuota baja cada mes", am * i, "eur"],
+  ["Intereses totales (sistema alemán)", intA, "eur"],
+  ["Cuota fija (sistema francés)", cuotaF, "eur"],
+  ["Intereses totales (sistema francés)", intF, "eur"],
+  ["Ahorro de intereses con el sistema alemán", intF - intA, "eur"]
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona el sistema alemán</h2>
+<p>En el sistema de amortización constante (llamado a menudo sistema alemán o lineal) se devuelve cada mes la misma parte del capital. Los intereses se calculan sobre lo que queda pendiente, así que la cuota es más alta al principio y baja un poco cada mes:</p>
+<code class="formula">amortización = capital ÷ meses · cuota k = amortización + capital pendiente × i · intereses totales = capital × i × (meses + 1) ÷ 2</code>
+<p>donde i es el interés mensual (TIN ÷ 12). Ejemplo: 20.000 € al 6 % a 5 años (60 meses) amortizan 333,33 € al mes. La primera cuota es 333,33 + 20.000 × 0,005 = <strong>433,33 €</strong> y la última, 335 €. En total se pagan <strong>3.050 €</strong> de intereses.</p>
+<h2>Frente al sistema francés</h2>
+<p>En el sistema francés, el habitual en hipotecas y préstamos en España, la cuota es fija (386,66 € en el ejemplo) y al principio casi todo son intereses. Como en el sistema alemán el capital baja más rápido, se pagan menos intereses (3.199,36 € frente a 3.050 €), a cambio de cuotas iniciales más altas.</p>
+<p>Ojo con los nombres: en algunos textos se llama «sistema alemán» a otro método con intereses cobrados por adelantado. Aquí se usa la amortización de capital constante con intereses vencidos, que es la más común.</p>
+""",
+        "faq": [
+            ("¿Qué es mejor, el sistema francés o el alemán?", "El alemán hace pagar menos intereses en total, pero exige cuotas más altas al principio. El francés da una cuota estable, más fácil de planificar."),
+            ("¿Los bancos españoles ofrecen el sistema alemán?", "Es poco frecuente en préstamos a particulares; casi todos usan el francés. Puedes conseguir un efecto parecido haciendo amortizaciones anticipadas."),
+            ("¿Cuánto baja la cuota cada mes?", "Siempre lo mismo: la amortización mensual por el interés mensual. En el ejemplo, 333,33 × 0,005 = 1,67 € al mes."),
+        ],
+        "relacionadas": ["cuadro-amortizacion-prestamo", "prestamo-personal", "amortizacion-anticipada", "hipoteca"],
+    },
 ]

@@ -10,12 +10,19 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] proporcion-cafe-agua — gramos de café y agua según el método (filtro, prensa francesa, espresso) (dia-a-dia)
-- [ ] tiempo-coccion-huevos — tiempo para cocer huevos pasados por agua, mollet o duros según tamaño (dia-a-dia)
-- [ ] macronutrientes — repartir las calorías diarias en proteínas, hidratos y grasas en gramos (dia-a-dia)
-- [ ] perdida-poder-adquisitivo — cuánto poder adquisitivo pierde tu sueldo con la inflación (el usuario pone el IPC) (trabajo-y-sueldo)
-- [ ] prestamo-cuota-capital-constante — préstamo con amortización de capital constante (sistema alemán) frente al francés (prestamos-e-hipotecas)
 - [ ] cuanto-gano-por-minuto — cuánto gano por minuto, por segundo y por día según mi sueldo (trabajo-y-sueldo)
+- [ ] porcentaje-de-aumento-precio — cuánto ha subido un precio en porcentaje y precio final tras varias subidas (compras-y-negocio)
+- [ ] dias-de-vacaciones-que-quedan — días de vacaciones disfrutados y pendientes en el año, en laborables o naturales (trabajo-y-sueldo)
+- [ ] metros-cuadrados-habitacion — metros cuadrados de una habitación o casa con varias estancias (dia-a-dia)
+- [ ] coste-lavadora-por-lavado — cuánto cuesta cada lavado o secado en luz, agua y detergente (dia-a-dia)
+- [ ] plantas-por-metro-cuadrado — cuántas plantas caben en un huerto o jardín según el marco de plantación (dia-a-dia)
+- [ ] volumen-cono-esfera — volumen y área de un cono, una esfera, una pirámide o un tronco de cono (matematicas)
+- [ ] distancia-de-frenado — distancia de reacción y de frenado de un coche según la velocidad y el estado del suelo (dia-a-dia)
+- [ ] angulo-agujas-reloj — ángulo que forman las agujas del reloj a una hora concreta (matematicas)
+- [ ] julios-a-calorias-kwh — energía entre julios, kWh, calorías y BTU (conversores)
+- [ ] pascales-atmosferas — presión entre pascales, atmósferas, mmHg, bar y kg/cm² (conversores)
+- [ ] litros-por-minuto-caudal — caudal en litros por minuto, m³/h y tiempo para llenar un recipiente (conversores)
+- [ ] ahorro-redondeo-compras — cuánto ahorras al año redondeando cada compra o con el reto de las 52 semanas (ahorro-e-inversion)
 
 ## Hechas
 
@@ -226,3 +233,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] fraccion-a-porcentaje — publicada el 2026-12-22
 - [x] capacidad-deposito-litros — publicada el 2026-12-22
 - [x] precio-por-metro-cuadrado — publicada el 2026-12-22
+- [x] proporcion-cafe-agua — publicada el 2026-12-22
+- [x] tiempo-coccion-huevos — publicada el 2026-12-22
+- [x] macronutrientes — publicada el 2026-12-22
+- [x] perdida-poder-adquisitivo — publicada el 2026-12-22
+- [x] prestamo-cuota-capital-constante — publicada el 2026-12-22

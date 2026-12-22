@@ -1104,4 +1104,48 @@ return [["Total de la liquidación", p(ces + int + pri + vac), "texto"], ["Cesan
         ],
         "relacionadas": ["cesantias-colombia", "prima-servicios-colombia", "vacaciones-colombia", "finiquito"],
     },
+    {
+        "slug": "perdida-poder-adquisitivo",
+        "titulo": "Calculadora de pérdida de poder adquisitivo del sueldo",
+        "titulo_seo": "¿Cuánto poder adquisitivo ha perdido tu sueldo con la inflación?",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Compara la subida de tu sueldo con el IPC acumulado y descubre si has ganado o perdido poder adquisitivo, y cuánto debería ser tu sueldo para no perder.",
+        "palabras": ["poder adquisitivo", "perdida poder adquisitivo", "sueldo e inflacion", "subida sueldo ipc", "actualizar sueldo ipc", "salario real", "ipc acumulado"],
+        "intro": "Escribe tu sueldo de antes, tu sueldo de ahora y la inflación (IPC) acumulada entre esas dos fechas. El IPC acumulado de cualquier periodo lo puedes consultar en la calculadora de variaciones del IPC del INE.",
+        "campos": [
+            {"id": "s0", "etiqueta": "Sueldo de antes", "valor": 25000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "s1", "etiqueta": "Sueldo de ahora", "valor": 26000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "ipc", "etiqueta": "IPC acumulado en ese periodo", "valor": 10, "unidad": "%", "paso": 0.1},
+        ],
+        "calculo": r"""
+if (!(v.s0 > 0 && v.s1 >= 0)) return "Escribe los dos sueldos.";
+if (!(v.ipc > -100)) return "Escribe el IPC acumulado en porcentaje.";
+var necesario = v.s0 * (1 + v.ipc / 100);
+var subida = (v.s1 / v.s0 - 1) * 100;
+var real = (v.s1 / necesario - 1) * 100;
+var dif = v.s1 - necesario;
+return [
+  ["Sueldo necesario para no perder poder adquisitivo", necesario, "eur"],
+  ["Subida de tu sueldo", subida, "pct"],
+  [real < 0 ? "Poder adquisitivo perdido" : "Poder adquisitivo ganado", Math.abs(real), "pct"],
+  [dif < 0 ? "Te faltan para igualar la inflación" : "Ganas por encima de la inflación", Math.abs(dif), "eur"],
+  ["Tu sueldo actual en euros de antes", v.s1 / (1 + v.ipc / 100), "eur"]
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el poder adquisitivo</h2>
+<p>El poder adquisitivo es lo que puedes comprar con tu sueldo. Si los precios suben más que tu salario, puedes comprar menos aunque cobres más euros. Se compara tu sueldo actual con el que deberías tener si hubiera subido igual que el IPC:</p>
+<code class="formula">sueldo necesario = sueldo de antes × (1 + IPC acumulado) · variación real = sueldo actual ÷ sueldo necesario − 1</code>
+<p>Ejemplo: si cobrabas 25.000 €, los precios han subido un 10 % y ahora cobras 26.000 €, necesitarías 27.500 € para mantener tu nivel. Tu sueldo ha subido un 4 %, pero en términos reales has perdido un <strong>5,45 %</strong> de poder adquisitivo (26.000 ÷ 27.500 − 1).</p>
+<p>Fíjate en que no basta con restar porcentajes (4 % − 10 % = −6 %): la cuenta correcta es una división, porque la inflación se aplica sobre el sueldo de partida.</p>
+<h2>De dónde sacar el IPC</h2>
+<p>En España, el Instituto Nacional de Estadística (INE) publica el IPC cada mes y tiene una calculadora oficial de variaciones del IPC entre dos fechas cualesquiera. Usa el mismo periodo que separa tus dos sueldos (por ejemplo, de enero de un año a enero del siguiente). Compara siempre sueldos de la misma clase: los dos brutos o los dos netos.</p>
+""",
+        "faq": [
+            ("¿Qué es el IPC acumulado?", "La subida total de los precios entre dos fechas. No es la suma de los IPC anuales: se multiplican. Por ejemplo, dos años al 5 % dan un 10,25 % acumulado."),
+            ("¿Mi empresa tiene que subirme el sueldo con el IPC?", "No por ley en general. Depende de tu convenio colectivo o contrato: algunos incluyen cláusulas de revisión salarial ligadas al IPC."),
+            ("¿Uso el sueldo bruto o el neto?", "Cualquiera de los dos, pero el mismo en ambas fechas. Con el neto también verás el efecto de los cambios de retención del IRPF."),
+        ],
+        "relacionadas": ["subida-salarial", "inflacion", "sueldo-neto-espana", "actualizacion-alquiler"],
+    },
 ]

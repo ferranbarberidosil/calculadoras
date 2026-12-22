@@ -2605,4 +2605,153 @@ return r;
         ],
         "relacionadas": ["alquilar-o-comprar", "cuanta-hipoteca-puedo-pagar", "rentabilidad-alquiler", "metros-lineales-a-cuadrados"],
     },
+    {
+        "slug": "proporcion-cafe-agua",
+        "titulo": "Calculadora de proporción de café y agua",
+        "titulo_seo": "Cuántos gramos de café por ml de agua: filtro, prensa francesa, espresso, moka y cold brew",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos gramos de café necesitas para tu agua (o al revés) según el método: filtro, V60, prensa francesa, espresso, moka o cold brew.",
+        "palabras": ["proporcion cafe agua", "gramos de cafe por taza", "ratio cafe", "cafe prensa francesa", "cafe v60", "cuanto cafe por litro", "cold brew proporcion", "cafetera italiana"],
+        "intro": "Elige el método de preparación y escribe cuánta agua vas a usar o cuántos gramos de café tienes.",
+        "campos": [
+            {"id": "met", "etiqueta": "Método", "tipo": "opciones", "valor": "filtro", "opciones": [("filtro", "Filtro, V60 o Chemex (1:16)"), ("prensa", "Prensa francesa (1:15)"), ("aero", "AeroPress (1:14)"), ("goteo", "Cafetera de goteo (1:17)"), ("moka", "Cafetera italiana o moka (1:10)"), ("espresso", "Espresso (1:2 de bebida)"), ("cold", "Cold brew concentrado (1:8)"), ("otra", "Otra proporción")]},
+            {"id": "ratio", "etiqueta": "Gramos de agua por cada gramo de café", "valor": 16, "min": 1, "paso": "any", "segun": {"met": {"filtro": None, "prensa": None, "aero": None, "goteo": None, "moka": None, "espresso": None, "cold": None, "otra": "Gramos de agua por cada gramo de café"}}},
+            {"id": "de", "etiqueta": "Sé la cantidad de", "tipo": "opciones", "valor": "agua", "opciones": [("agua", "Agua (ml)"), ("cafe", "Café (gramos)")]},
+            {"id": "x", "etiqueta": "Agua", "valor": 500, "min": 0, "paso": "any", "segun": {"de": {"agua": "Agua (ml)", "cafe": "Café (gramos)"}}},
+            {"id": "int", "etiqueta": "Intensidad", "tipo": "opciones", "valor": "normal", "opciones": [("suave", "Más suave"), ("normal", "Normal"), ("fuerte", "Más fuerte")]},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var base = { filtro: 16, prensa: 15, aero: 14, goteo: 17, moka: 10, espresso: 2, cold: 8 }[v.met];
+if (v.met === "otra") base = v.ratio;
+if (!(base > 0)) return "Escribe la proporción.";
+if (!(v.x > 0)) return "Escribe la cantidad.";
+var aj = v.met === "espresso" ? { suave: 2.5, normal: 2, fuerte: 1.5 }[v.int] : base * { suave: 1.12, normal: 1, fuerte: 0.88 }[v.int];
+var cafe = v.de === "agua" ? v.x / aj : v.x, agua = v.de === "agua" ? v.x : v.x * aj;
+var r = [];
+if (v.de === "agua") r.push(["Café que necesitas", f(cafe, 1) + " g", "texto"]); else r.push([v.met === "espresso" ? "Bebida que sale" : "Agua que necesitas", f(agua, 0) + (v.met === "espresso" ? " g (≈ ml)" : " ml"), "texto"]);
+r.push(["Proporción usada", "1:" + f(aj, 1), "texto"]);
+r.push(["En cucharadas soperas rasas (≈ 7 g)", f(cafe / 7, 1), "texto"]);
+var mol = { filtro: "Media (como sal de mesa)", prensa: "Gruesa (como sal gorda)", aero: "Media-fina", goteo: "Media", moka: "Fina, algo más gruesa que para espresso", espresso: "Muy fina", cold: "Gruesa", otra: "Según el método" }[v.met];
+r.push(["Molienda recomendada", mol, "texto"]);
+if (v.met !== "espresso" && v.met !== "cold") r.push(["Tazas de unos 200 ml", f(agua / 200, 1), "texto"]);
+if (v.met === "cold") r.push(["Para beberlo", "Diluye el concentrado con la misma cantidad de agua o leche", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la proporción de café y agua</h2>
+<p>La proporción (o <em>ratio</em>) indica cuántos gramos de agua se usan por cada gramo de café. Un mililitro de agua pesa un gramo, así que:</p>
+<code class="formula">café (g) = agua (ml) ÷ proporción · agua (ml) = café (g) × proporción</code>
+<p>Ejemplo: para 500 ml de café de filtro a 1:16 necesitas 500 ÷ 16 = <strong>31,3 g de café</strong>.</p>
+<h2>Proporciones habituales</h2>
+<ul>
+<li><strong>Filtro, V60 y Chemex</strong>: de 1:15 a 1:17. El punto de partida más usado es 1:16 (unos 60 g por litro).</li>
+<li><strong>Prensa francesa</strong>: 1:15, con molienda gruesa y unos 4 minutos de infusión.</li>
+<li><strong>Moka o cafetera italiana</strong>: alrededor de 1:10; en la práctica se llena el filtro sin apretar.</li>
+<li><strong>Espresso</strong>: se mide la bebida, no el agua. Lo clásico es 1:2 (18 g de café dan unos 36 g de espresso).</li>
+<li><strong>Cold brew</strong>: concentrado a 1:8, entre 12 y 24 horas en la nevera, que luego se diluye.</li>
+</ul>
+<p>La opción de intensidad cambia la proporción un 12 % arriba o abajo. Son puntos de partida: ajusta a tu gusto y, si el café sale amargo, prueba una molienda más gruesa; si sale ácido o aguado, más fina.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de café se ponen por taza?", "Para una taza de 200 ml de café de filtro, unos 12-13 g (dos cucharadas soperas rasas, más o menos)."),
+            ("¿Cuánto café para un litro de agua?", "Unos 60-65 g para café de filtro (1:16) y unos 67 g para prensa francesa (1:15)."),
+            ("¿Qué proporción lleva un espresso?", "Lo más habitual es 1:2: unos 18 g de café molido para sacar unos 36 g de bebida en 25-30 segundos."),
+        ],
+        "relacionadas": ["gramos-tazas-cocina", "mililitros-a-cucharadas", "regla-de-tres", "coste-por-uso"],
+    },
+    {
+        "slug": "tiempo-coccion-huevos",
+        "titulo": "Calculadora de tiempo para cocer huevos",
+        "titulo_seo": "Cuánto tiempo cocer un huevo: pasado por agua, mollet o duro según su tamaño",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos minutos cocer un huevo pasado por agua, mollet o duro según su tamaño (S, M, L, XL) y si sale de la nevera.",
+        "palabras": ["tiempo cocer huevo", "huevo duro minutos", "huevo pasado por agua", "huevo mollet", "cuanto tarda un huevo duro", "cocer huevos", "huevo cocido"],
+        "intro": "Elige cómo quieres el huevo, su tamaño y si sale de la nevera. El tiempo cuenta desde que metes el huevo en el agua ya hirviendo.",
+        "campos": [
+            {"id": "punto", "etiqueta": "Cómo lo quieres", "tipo": "opciones", "valor": "duro", "opciones": [("agua", "Pasado por agua (yema líquida, clara apenas cuajada)"), ("mollet", "Mollet (clara cuajada, yema cremosa)"), ("medio", "Yema cuajada pero tierna"), ("duro", "Duro (yema totalmente cuajada)")]},
+            {"id": "tam", "etiqueta": "Tamaño del huevo", "tipo": "opciones", "valor": "l", "opciones": [("s", "S, pequeño (menos de 53 g)"), ("m", "M, mediano (53-63 g)"), ("l", "L, grande (63-73 g)"), ("xl", "XL, muy grande (73 g o más)")]},
+            {"id": "frio", "etiqueta": "Temperatura del huevo", "tipo": "opciones", "valor": "nevera", "opciones": [("nevera", "Recién sacado de la nevera"), ("amb", "A temperatura ambiente")]},
+            {"id": "n", "etiqueta": "Cuántos huevos", "valor": 2, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var base = { agua: 3.5, mollet: 6, medio: 8, duro: 10.5 }[v.punto];
+var t = base + { s: -0.5, m: 0, l: 0.5, xl: 1 }[v.tam] + (v.frio === "nevera" ? 0.5 : 0);
+if (v.n > 6) t += 0.5;
+var min = Math.floor(t), seg = Math.round((t - min) * 60);
+var r = [["Tiempo de cocción", min + " min" + (seg ? " " + seg + " s" : ""), "texto"]];
+r.push(["Después", v.punto === "duro" ? "Pásalos a agua con hielo 5 minutos: se pelan mejor y la yema no se pone verdosa" : "Pásalos a agua con hielo 1 minuto para cortar la cocción", "texto"]);
+r.push(["Cómo queda", { agua: "Clara blanda y yema líquida: para mojar pan", mollet: "Clara cuajada y yema cremosa, sin llegar a líquida", medio: "Yema cuajada pero jugosa en el centro", duro: "Clara firme y yema cuajada del todo" }[v.punto], "texto"]);
+if (v.n > 6) r.push(["Nota", "Con muchos huevos el agua tarda más en volver a hervir: se ha sumado medio minuto", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el tiempo de cocción</h2>
+<p>El tiempo depende sobre todo del punto que quieres, del tamaño del huevo y de su temperatura inicial. La calculadora parte de un huevo mediano (M) a temperatura ambiente metido en agua que ya hierve y ajusta el resto:</p>
+<code class="formula">tiempo = tiempo base del punto + ajuste por tamaño (S −30 s, L +30 s, XL +1 min) + 30 s si sale de la nevera</code>
+<p>Tiempos base para un huevo M: pasado por agua 3 min 30 s, mollet 6 min, yema tierna 8 min y duro 10 min 30 s. Ejemplo: un huevo duro tamaño L recién sacado de la nevera necesita 10,5 + 0,5 + 0,5 = <strong>11 minutos y 30 segundos</strong>.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Mete los huevos con cuidado, con una cuchara, para que no se rompan al tocar el fondo.</li>
+<li>Mantén el agua hirviendo a fuego medio, no a borbotones fuertes.</li>
+<li>Para pelarlos mejor, usa huevos de unos días y enfríalos en agua con hielo.</li>
+<li>En altura el agua hierve a menos temperatura y hay que cocerlos algo más.</li>
+</ul>
+<p>Son tiempos orientativos: cada cocina y cada olla son distintas. La primera vez, prueba un huevo antes de sacar el resto.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en hacerse un huevo duro?", "Entre 10 y 12 minutos desde que el agua hierve, según el tamaño y si sale de la nevera."),
+            ("¿Por qué se pone verde la yema del huevo duro?", "Por cocerlo demasiado tiempo: el hierro de la yema reacciona con el azufre de la clara. No es peligroso, pero se evita no pasándose de tiempo y enfriándolo enseguida."),
+            ("¿Se empieza a contar con el agua fría o hirviendo?", "Estos tiempos son metiendo el huevo en el agua ya hirviendo. Si los pones en agua fría, cuenta desde que empiece a hervir y quita 1 o 2 minutos."),
+        ],
+        "relacionadas": ["tiempo-coccion-pavo", "gramos-tazas-cocina", "calculadora-horas"],
+    },
+    {
+        "slug": "macronutrientes",
+        "titulo": "Calculadora de macronutrientes",
+        "titulo_seo": "Calculadora de macros: proteínas, hidratos y grasas en gramos al día",
+        "categoria": "dia-a-dia",
+        "descripcion": "Reparte tus calorías diarias en gramos de proteínas, hidratos de carbono y grasas según los porcentajes que elijas. Con referencias de la EFSA.",
+        "palabras": ["macronutrientes", "calcular macros", "gramos de proteina al dia", "hidratos de carbono gramos", "reparto de macros", "dieta macros", "grasas al dia"],
+        "intro": "Escribe las calorías que tomas al día (puedes calcularlas con la calculadora de calorías diarias) y cómo quieres repartirlas. Los tres porcentajes tienen que sumar 100.",
+        "campos": [
+            {"id": "kcal", "etiqueta": "Calorías al día", "valor": 2000, "unidad": "kcal", "min": 0, "paso": 50},
+            {"id": "pp", "etiqueta": "Proteínas", "valor": 20, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "ph", "etiqueta": "Hidratos de carbono", "valor": 50, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "pg", "etiqueta": "Grasas", "valor": 30, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "peso", "etiqueta": "Tu peso (opcional)", "valor": 70, "unidad": "kg", "min": 0, "paso": "any"},
+            {"id": "comidas", "etiqueta": "Comidas al día", "valor": 4, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var f = function (x) { return Math.round(x).toLocaleString("es-ES") + " g"; };
+if (!(v.kcal > 0)) return "Escribe tus calorías diarias.";
+var s = v.pp + v.ph + v.pg;
+if (Math.abs(s - 100) > 0.5) return "Los porcentajes suman " + s + " %: tienen que sumar 100 %.";
+var p = v.kcal * v.pp / 100 / 4, h = v.kcal * v.ph / 100 / 4, g = v.kcal * v.pg / 100 / 9;
+var r = [["Proteínas al día", f(p), "texto"], ["Hidratos de carbono al día", f(h), "texto"], ["Grasas al día", f(g), "texto"]];
+if (v.peso > 0) r.push(["Proteína por kilo de peso", (p / v.peso).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " g/kg", "texto"]);
+var n = Math.max(1, Math.round(v.comidas));
+if (n > 1) r.push(["Por comida (" + n + " al día)", f(p / n) + " de proteínas, " + f(h / n) + " de hidratos y " + f(g / n) + " de grasas", "texto"]);
+var avisos = [];
+if (v.ph < 45 || v.ph > 60) avisos.push("los hidratos están fuera del 45-60 %");
+if (v.pg < 20 || v.pg > 35) avisos.push("las grasas están fuera del 20-35 %");
+r.push(["Frente a las referencias de la EFSA para adultos", avisos.length ? "Ojo: " + avisos.join(" y ") : "Dentro de los rangos de referencia", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calculan los macros</h2>
+<p>Cada macronutriente aporta una cantidad fija de energía: las proteínas y los hidratos de carbono, 4 kcal por gramo, y las grasas, 9 kcal por gramo. Por eso:</p>
+<code class="formula">gramos = calorías × porcentaje ÷ 100 ÷ kcal por gramo (4 para proteínas e hidratos, 9 para grasas)</code>
+<p>Ejemplo: con 2.000 kcal y un reparto 20/50/30 salen 2.000 × 0,20 ÷ 4 = <strong>100 g de proteínas</strong>, 2.000 × 0,50 ÷ 4 = <strong>250 g de hidratos</strong> y 2.000 × 0,30 ÷ 9 = <strong>67 g de grasas</strong>.</p>
+<h2>Rangos de referencia</h2>
+<p>Los valores dietéticos de referencia de la Autoridad Europea de Seguridad Alimentaria (EFSA) para adultos sanos son: hidratos de carbono entre el 45 % y el 60 % de la energía, grasas entre el 20 % y el 35 %, y una ingesta de proteínas de referencia de 0,83 g por kilo de peso al día. Las personas que hacen mucho deporte suelen necesitar más proteína.</p>
+<p>Es una calculadora orientativa para adultos sanos. Si estás embarazada, tienes alguna enfermedad o sigues un tratamiento, consulta a un dietista-nutricionista o a tu médico antes de cambiar tu alimentación.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías tiene un gramo de proteína?", "4 kcal, igual que un gramo de hidratos de carbono. Un gramo de grasa tiene 9 kcal y uno de alcohol, 7 kcal."),
+            ("¿Cuánta proteína necesito al día?", "La EFSA fija para adultos una ingesta de referencia de 0,83 g por kilo de peso al día; con mucho ejercicio de fuerza suele recomendarse más."),
+            ("¿Qué reparto de macros es el más equilibrado?", "Un punto de partida habitual es alrededor de un 15-20 % de proteínas, un 50 % de hidratos y un 30 % de grasas, dentro de los rangos de referencia de la EFSA."),
+        ],
+        "relacionadas": ["calorias-diarias", "calorias-quemadas", "peso-ideal", "imc"],
+    },
 ]
