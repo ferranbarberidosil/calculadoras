@@ -567,4 +567,61 @@ return r;
         ],
         "relacionadas": ["deuda-tarjeta", "amortizacion-anticipada", "prestamo-personal", "cuadro-amortizacion-prestamo"],
     },
+    {
+        "slug": "cuanto-me-queda-de-hipoteca",
+        "titulo": "¿Cuánto me queda por pagar de hipoteca?",
+        "titulo_seo": "Calculadora de capital pendiente de la hipoteca y cuotas que quedan",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el capital pendiente de tu hipoteca, las cuotas que te quedan y los intereses que aún pagarás, según el importe, el interés, el plazo y las cuotas pagadas.",
+        "palabras": ["cuanto me queda de hipoteca", "capital pendiente hipoteca", "deuda pendiente hipoteca", "cuotas que quedan hipoteca", "cuanto debo de hipoteca", "capital vivo hipoteca"],
+        "intro": "Escribe el importe que te prestaron, el tipo de interés, el plazo total y cuántas cuotas has pagado ya. Verás lo que debes hoy y lo que te queda por pagar.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe inicial de la hipoteca", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Tipo de interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "plazo", "etiqueta": "Plazo total", "valor": 25, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "pag", "etiqueta": "Cuotas mensuales ya pagadas", "valor": 84, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 100 / 12, n = Math.round(Number(v.plazo) * 12), k = Math.round(Number(v.pag) || 0);
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo total.";
+if (k < 0 || k > n) return "Las cuotas pagadas tienen que estar entre 0 y " + n + ".";
+var C = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var f = Math.pow(1 + i, k);
+var pend = i === 0 ? P - C * k : P * f - C * (f - 1) / i;
+if (pend < 0.005) pend = 0;
+var quedan = n - k, porPagar = C * quedan;
+return [
+  ["Capital pendiente", pend, "eur"],
+  ["Cuota mensual", C, "eur"],
+  ["Cuotas que quedan", quedan, "int"],
+  ["Tiempo que queda", quedan / 12, "anios"],
+  ["Total que te queda por pagar", porPagar, "eur"],
+  ["Intereses que te quedan por pagar", porPagar - pend, "eur"],
+  ["Capital ya amortizado", P - pend, "eur"],
+  ["Intereses ya pagados", C * k - (P - pend), "eur"],
+  ["Parte del préstamo devuelta", (P - pend) / P * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Casi todas las hipotecas en España usan el sistema francés: la cuota es fija y, al principio, la mayor parte son intereses. Con el interés mensual i (TIN ÷ 12) y n cuotas, la cuota es:</p>
+<code class="formula">Cuota = importe × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>Después de pagar k cuotas, el capital pendiente es:</p>
+<code class="formula">Pendiente = importe × (1 + i)<sup>k</sup> − cuota × ((1 + i)<sup>k</sup> − 1) ÷ i</code>
+<h2>Ejemplo</h2>
+<p>Una hipoteca de 150.000 € a 25 años al 3 % tiene una cuota de 711,32 €. Tras 7 años (84 cuotas) has pagado 59.751 €, pero solo 31.392 € eran capital: aún debes unos 118.608 € y te quedan 216 cuotas.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>Si tu hipoteca es variable o mixta, el resultado es aproximado: pon el tipo actual y recuerda que la cuota cambia en cada revisión. El dato exacto está en tu cuadro de amortización o en la app del banco.</li>
+<li>Si has hecho amortizaciones anticipadas, el capital pendiente será menor.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué debo tanto si llevo años pagando?", "Porque en el sistema francés las primeras cuotas son sobre todo intereses. La parte de capital de cada cuota va creciendo con el tiempo."),
+            ("¿Dónde veo el dato exacto?", "En el cuadro de amortización que te dio el banco o en el certificado de deuda pendiente, que puedes pedir en tu oficina o en la banca online."),
+            ("¿Me conviene amortizar lo que queda?", "Depende del interés de la hipoteca y de lo que podrías ganar con ese dinero. La calculadora de amortización anticipada te dice cuánto ahorras."),
+        ],
+        "relacionadas": ["hipoteca", "amortizacion-anticipada", "cuadro-amortizacion-prestamo", "euribor-revision-hipoteca"],
+    },
 ]

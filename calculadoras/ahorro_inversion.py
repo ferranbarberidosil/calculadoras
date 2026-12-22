@@ -4996,4 +4996,241 @@ return [
         ],
         "relacionadas": ["valor-actual-neto-van", "crecimiento-anual-cagr", "rentabilidad-inversion", "aportaciones-periodicas-dca"],
     },
+    {
+        "slug": "yield-on-cost",
+        "titulo": "Calculadora de yield on cost (rentabilidad sobre el precio de compra)",
+        "titulo_seo": "Yield on cost: rentabilidad por dividendo sobre tu precio de compra",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el yield on cost de tus acciones: el dividendo anual dividido entre lo que pagaste, y cómo crecerá si la empresa sube el dividendo.",
+        "palabras": ["yield on cost", "rentabilidad por dividendo sobre coste", "yoc acciones", "rentabilidad dividendo precio compra", "crecimiento dividendo", "dividend growth"],
+        "intro": "Escribe tu precio medio de compra, cuántas acciones tienes, el dividendo anual por acción y el precio actual. Si quieres, añade cuánto crece el dividendo cada año.",
+        "campos": [
+            {"id": "compra", "etiqueta": "Precio medio de compra por acción", "valor": 20, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "acc", "etiqueta": "Número de acciones", "valor": 500, "min": 0, "paso": 1},
+            {"id": "div", "etiqueta": "Dividendo anual por acción (bruto)", "valor": 1.2, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "precio", "etiqueta": "Precio actual de la acción", "valor": 30, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "g", "etiqueta": "Crecimiento anual del dividendo", "valor": 5, "min": -100, "paso": "any", "unidad": "%"},
+            {"id": "n", "etiqueta": "Dentro de cuántos años", "valor": 10, "min": 0, "max": 100, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var C = Number(v.compra), N = Number(v.acc) || 0, D = Number(v.div) || 0, P = Number(v.precio) || 0;
+var g = (Number(v.g) || 0) / 100, n = Math.round(Number(v.n) || 0);
+if (!(C > 0)) return "Escribe el precio medio de compra.";
+if (g < -1) return "El crecimiento no puede ser menor que −100 %.";
+var Dn = D * Math.pow(1 + g, n);
+var r = [
+  ["Yield on cost actual", D / C * 100, "pct"],
+  ["Dividendos brutos al año", D * N, "eur"],
+];
+if (P > 0) r.push(["Rentabilidad por dividendo al precio actual", D / P * 100, "pct"]);
+r.push(["Yield on cost dentro de " + n + " años", Dn / C * 100, "pct"]);
+r.push(["Dividendo por acción dentro de " + n + " años", Dn, "eur"]);
+r.push(["Dividendos brutos al año dentro de " + n + " años", Dn * N, "eur"]);
+r.push(["Dinero invertido", C * N, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es el yield on cost</h2>
+<p>La rentabilidad por dividendo normal divide el dividendo entre el precio de hoy. El <strong>yield on cost</strong> (YOC) lo divide entre lo que tú pagaste. Si la empresa sube el dividendo con los años, tu YOC crece aunque no compres más acciones.</p>
+<code class="formula">Yield on cost = dividendo anual por acción ÷ precio medio de compra</code>
+<code class="formula">Dividendo dentro de n años = dividendo actual × (1 + crecimiento)<sup>n</sup></code>
+<h2>Ejemplo</h2>
+<p>Compraste a 20 € y la acción paga 1,20 € al año: tu YOC es del 6 %, aunque al precio actual de 30 € la rentabilidad por dividendo sea del 4 %. Si el dividendo sube un 5 % al año, dentro de 10 años será de 1,95 € y tu YOC, del 9,8 %.</p>
+<h2>Cuidado al interpretarlo</h2>
+<ul>
+<li>El YOC mide lo bien que compraste, no si la acción es buena compra hoy: para decidir, mira la rentabilidad al precio actual.</li>
+<li>El crecimiento del dividendo no está garantizado; las empresas pueden recortarlo.</li>
+<li>Los importes son brutos: Hacienda retiene una parte de cada dividendo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Un yield on cost alto significa que debo comprar más?", "No. Solo dice que compraste barato respecto al dividendo actual. Si compras hoy, tu rentabilidad será la del precio actual."),
+            ("¿Qué precio de compra uso si compré varias veces?", "El precio medio ponderado de todas las compras. Puedes calcularlo con la calculadora de precio medio de acciones."),
+            ("¿Incluyo las comisiones en el precio de compra?", "Sí, si quieres ser exacto: suma las comisiones al coste total y divide entre el número de acciones."),
+        ],
+        "relacionadas": ["dividendos", "dividendos-reinvertidos", "precio-medio-acciones", "dividendos-necesarios-vivir"],
+    },
+    {
+        "slug": "regla-del-4-por-ciento",
+        "titulo": "Calculadora de la regla del 4 %",
+        "titulo_seo": "Regla del 4 %: cuánto puedo retirar al año de mis ahorros con la inflación",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Simula la regla del 4 %: retiras un porcentaje del capital el primer año, lo subes con la inflación cada año y ves si el dinero aguanta el plazo.",
+        "palabras": ["regla del 4", "regla del 4 por ciento", "tasa de retiro segura", "cuanto retirar jubilacion", "retirada segura fire", "safe withdrawal rate"],
+        "intro": "Escribe tu capital, el porcentaje que retirarás el primer año, la inflación y la rentabilidad que esperas. Verás cuánto retiras cada año y cuánto te queda al final.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital invertido al empezar", "valor": 500000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "tasa", "etiqueta": "Retirada del primer año", "valor": 4, "min": 0, "max": 100, "paso": 0.1, "unidad": "%"},
+            {"id": "inf", "etiqueta": "Inflación anual", "valor": 2, "paso": 0.1, "unidad": "%"},
+            {"id": "rent", "etiqueta": "Rentabilidad anual de la cartera", "valor": 5, "paso": 0.1, "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años que quieres que dure", "valor": 30, "min": 1, "max": 100, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var K = Number(v.cap), t = (Number(v.tasa) || 0) / 100, f = (Number(v.inf) || 0) / 100, r = (Number(v.rent) || 0) / 100, N = Math.round(Number(v.anios));
+if (!(K > 0)) return "Escribe el capital invertido.";
+if (!(N >= 1 && N <= 100)) return "Los años tienen que estar entre 1 y 100.";
+if (f <= -1 || r <= -1) return "La inflación y la rentabilidad tienen que ser mayores que −100 %.";
+var W0 = K * t, c = K, w = W0, dura = null, total = 0;
+for (var a = 1; a <= N; a++) {
+  w = W0 * Math.pow(1 + f, a - 1);
+  if (c < w) { total += c; c = 0; dura = a - 1; break; }
+  c = (c - w) * (1 + r); total += w;
+}
+var res = [
+  ["Retirada del primer año", W0, "eur"],
+  ["Retirada al mes el primer año", W0 / 12, "eur"],
+  ["Retirada del último año (año " + N + ")", W0 * Math.pow(1 + f, N - 1), "eur"],
+];
+if (dura === null) {
+  res.push(["Capital al final del año " + N, c, "eur"]);
+  res.push(["Capital final en euros de hoy", c / Math.pow(1 + f, N), "eur"]);
+  res.push(["¿Aguanta el plazo?", "Sí, el dinero dura los " + N + " años", "texto"]);
+} else {
+  res.push(["¿Aguanta el plazo?", "No: se acaba durante el año " + (dura + 1), "texto"]);
+  res.push(["Años completos que dura", dura, "anios"]);
+}
+res.push(["Total retirado", total, "eur"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es la regla del 4 %</h2>
+<p>Es una regla práctica para la jubilación o la independencia financiera: el primer año retiras el 4 % de tu cartera y, cada año siguiente, la misma cantidad subida con la inflación, sin mirar cómo va el mercado. Viene de estudios con datos históricos de bolsa y bonos de EE. UU. (el más conocido, el de William Bengen en 1994), en los que esa retirada aguantó al menos 30 años en casi todos los periodos.</p>
+<h2>Cómo se calcula</h2>
+<code class="formula">Retirada del año a = capital inicial × % × (1 + inflación)<sup>a − 1</sup></code>
+<code class="formula">Capital al final del año = (capital − retirada) × (1 + rentabilidad)</code>
+<p>La calculadora retira al principio de cada año y aplica después la rentabilidad. Usa una rentabilidad constante, así que no recoge el riesgo de que los peores años lleguen justo al principio.</p>
+<h2>Ejemplo</h2>
+<p>Con 500.000 €, el 4 % son 20.000 € el primer año (1.666,67 € al mes). Con una inflación del 2 %, el año 30 retirarás unos 35.500 €. Si la cartera rinde un 5 % al año, el dinero aguanta y todavía queda capital al final.</p>
+<h2>Cómo interpretarlo</h2>
+<ul>
+<li>Si te sale muy justo, prueba con un 3 % o un 3,5 %: da mucho más margen.</li>
+<li>Los estudios usan rentabilidades de EE. UU. y plazos de 30 años; para jubilaciones más largas suele recomendarse una tasa menor.</li>
+<li>No tiene en cuenta impuestos ni comisiones, que reducen lo que puedes gastar.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto capital necesito con la regla del 4 %?", "Multiplica tu gasto anual por 25 (que es 1 ÷ 0,04). Para gastar 20.000 € al año necesitarías 500.000 €."),
+            ("¿Es segura la regla del 4 %?", "No hay garantías. Funcionó en la mayoría de los periodos históricos de EE. UU., pero con rentabilidades futuras más bajas o plazos más largos puede quedarse corta."),
+            ("¿Por qué se sube la retirada con la inflación?", "Para mantener el mismo poder de compra cada año. Si retiraras siempre la misma cantidad, cada año podrías comprar menos cosas."),
+        ],
+        "relacionadas": ["independencia-financiera", "cuanto-me-dura-mi-ahorro", "retiro-mensual-capital", "coast-fire"],
+    },
+    {
+        "slug": "fondo-indexado-vs-gestionado",
+        "titulo": "Fondo indexado o de gestión activa: diferencia por comisiones",
+        "titulo_seo": "Fondo indexado vs fondo de gestión activa: cuánto pierdes por las comisiones a largo plazo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Compara un fondo indexado con uno de gestión activa: cuánto dinero tendrás con cada uno según sus comisiones y cuánto tendría que batir el gestor al mercado.",
+        "palabras": ["fondo indexado vs gestion activa", "fondo indexado o gestionado", "comparar comisiones fondos", "ter fondo indexado", "diferencia comisiones fondos largo plazo", "indexado vs activo"],
+        "intro": "Escribe lo que inviertes, la rentabilidad del mercado y la comisión total (TER) de cada fondo. Si crees que el gestor batirá al mercado, pon cuánto en «rentabilidad extra del gestor».",
+        "campos": [
+            {"id": "ini", "etiqueta": "Inversión inicial", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "ap", "etiqueta": "Aportación mensual", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "mer", "etiqueta": "Rentabilidad anual del mercado (antes de comisiones)", "valor": 7, "paso": 0.1, "unidad": "%"},
+            {"id": "ti", "etiqueta": "Comisión anual del fondo indexado (TER)", "valor": 0.2, "min": 0, "paso": 0.01, "unidad": "%"},
+            {"id": "tg", "etiqueta": "Comisión anual del fondo de gestión activa (TER)", "valor": 1.6, "min": 0, "paso": 0.01, "unidad": "%"},
+            {"id": "alfa", "etiqueta": "Rentabilidad extra del gestor antes de comisiones", "valor": 0, "paso": 0.1, "unidad": "%"},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 25, "min": 1, "max": 80, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var I = Number(v.ini) || 0, A = Number(v.ap) || 0, R = (Number(v.mer) || 0) / 100;
+var Ti = (Number(v.ti) || 0) / 100, Tg = (Number(v.tg) || 0) / 100, Al = (Number(v.alfa) || 0) / 100, N = Math.round(Number(v.anios));
+if (!(N >= 1 && N <= 80)) return "El plazo tiene que estar entre 1 y 80 años.";
+if (I <= 0 && A <= 0) return "Escribe la inversión inicial o la aportación mensual.";
+function fin(anual) {
+  if (anual <= -1) return 0;
+  var i = Math.pow(1 + anual, 1 / 12) - 1, m = N * 12, f = Math.pow(1 + i, m);
+  return i === 0 ? I + A * m : I * f + A * (f - 1) / i;
+}
+var ri = R - Ti, rg = R + Al - Tg, Fi = fin(ri), Fg = fin(rg), ap = I + A * N * 12;
+return [
+  ["Diferencia a favor del indexado", Fi - Fg, "eur"],
+  ["Capital final con el fondo indexado", Fi, "eur"],
+  ["Capital final con el fondo de gestión activa", Fg, "eur"],
+  ["Total aportado", ap, "eur"],
+  ["Rentabilidad neta anual del indexado", ri * 100, "pct"],
+  ["Rentabilidad neta anual del gestionado", rg * 100, "pct"],
+  ["Lo que el gestor tiene que batir al mercado para empatar", (Tg - Ti) * 100, "pct"],
+  ["Capital final perdido con el gestionado", Fi > 0 ? (Fi - Fg) / Fi * 100 : 0, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las comisiones de un fondo se descuentan cada año de su rentabilidad. Por eso, la rentabilidad neta de cada fondo es:</p>
+<code class="formula">Indexado: mercado − TER del indexado</code>
+<code class="formula">Gestión activa: mercado + rentabilidad extra del gestor − TER del gestionado</code>
+<p>Con cada rentabilidad neta se calcula el interés compuesto de la inversión inicial y de las aportaciones mensuales durante el plazo. La diferencia entre los dos capitales finales es lo que te cuestan las comisiones (o lo que ganas si el gestor bate al mercado lo suficiente).</p>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € iniciales, 200 € al mes, un mercado al 7 % y 25 años, el indexado con un 0,2 % de comisión deja unos 203.800 €. El gestionado con un 1,6 % y sin batir al mercado se queda en unos 161.300 €: unos 42.500 € menos por 1,4 puntos de comisión al año.</p>
+<h2>Cómo interpretarlo</h2>
+<ul>
+<li>Para empatar, el gestor tiene que ganar al mercado, cada año, al menos la diferencia de comisiones.</li>
+<li>Los estudios de largo plazo, como los informes SPIVA de S&amp;P, muestran que la mayoría de los fondos de gestión activa no consiguen batir a su índice durante 10 o 15 años.</li>
+<li>El TER no incluye todos los costes: los gastos de compraventa dentro del fondo suelen ser mayores en la gestión activa.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué es el TER?", "Son los gastos corrientes anuales del fondo: la comisión de gestión, la de depósito y otros gastos. Viene en el documento de datos fundamentales (DFI) del fondo."),
+            ("¿Un fondo de gestión activa nunca compensa?", "Puede compensar si el gestor bate al mercado de forma sostenida por más de la diferencia de comisiones. Pon esa rentabilidad extra en la calculadora para ver el efecto."),
+            ("¿Cambiar de un fondo a otro tributa?", "En España, los traspasos entre fondos de inversión no tributan si cumplen los requisitos de la ley del IRPF. Los ETF, en cambio, no tienen esa ventaja."),
+        ],
+        "relacionadas": ["comisiones-fondos-inversion", "interes-compuesto", "coste-broker-anual", "aportaciones-periodicas-dca"],
+    },
+    {
+        "slug": "valor-futuro-renta",
+        "titulo": "Calculadora del valor futuro de una renta",
+        "titulo_seo": "Valor futuro y valor actual de una renta: prepagable o pospagable",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor futuro y el valor actual de una serie de pagos iguales (renta), prepagable o pospagable, mensual, trimestral o anual.",
+        "palabras": ["valor futuro renta", "renta prepagable", "renta pospagable", "valor final renta", "anualidad valor futuro", "valor actual renta", "matematicas financieras rentas"],
+        "intro": "Escribe el importe de cada pago, el tipo de interés nominal anual, los años y la frecuencia. Elige si los pagos son al principio (prepagable) o al final (pospagable) de cada periodo.",
+        "campos": [
+            {"id": "c", "etiqueta": "Importe de cada pago", "valor": 100, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "tin", "etiqueta": "Tipo de interés nominal anual (TIN)", "valor": 4, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Duración", "valor": 10, "min": 0, "max": 100, "paso": "any", "unidad": "años"},
+            {"id": "frec", "etiqueta": "Frecuencia de los pagos", "tipo": "opciones", "valor": 12,
+             "opciones": [(12, "Mensual"), (4, "Trimestral"), (2, "Semestral"), (1, "Anual")]},
+            {"id": "tipo", "etiqueta": "Momento del pago", "tipo": "opciones", "valor": "pos",
+             "opciones": [("pos", "Pospagable: al final de cada periodo"), ("pre", "Prepagable: al principio de cada periodo")]},
+            {"id": "k", "etiqueta": "Capital inicial (opcional)", "valor": 0, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var C = Number(v.c) || 0, m = Number(v.frec) || 12, i = (Number(v.tin) || 0) / 100 / m;
+var n = Math.round((Number(v.anios) || 0) * m), K = Number(v.k) || 0, pre = String(v.tipo) === "pre";
+if (!(n >= 1)) return "La duración tiene que dar al menos un pago.";
+if (i <= -1) return "El tipo de interés no es válido.";
+var f = Math.pow(1 + i, n), adj = pre ? 1 + i : 1;
+var sn = i === 0 ? n : (f - 1) / i, an = i === 0 ? n : (1 - 1 / f) / i;
+var VF = C * sn * adj + K * f, VA = C * an * adj + K;
+var ap = C * n + K;
+return [
+  ["Valor futuro", VF, "eur"],
+  ["Total aportado", ap, "eur"],
+  ["Intereses ganados", VF - ap, "eur"],
+  ["Valor actual de la renta", VA, "eur"],
+  ["Número de pagos", n, "int"],
+  ["Tipo de interés por periodo", i * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>Una renta es una serie de pagos iguales a intervalos regulares. Con un interés por periodo i (TIN ÷ pagos al año) y n pagos:</p>
+<code class="formula">Valor futuro pospagable = C × ((1 + i)<sup>n</sup> − 1) ÷ i</code>
+<code class="formula">Valor actual pospagable = C × (1 − (1 + i)<sup>−n</sup>) ÷ i</code>
+<p>Si la renta es <strong>prepagable</strong> (cada pago se hace al principio del periodo), cada pago gana un periodo más de intereses: los dos valores se multiplican por (1 + i). Si añades un capital inicial, su valor futuro es capital × (1 + i)<sup>n</sup>.</p>
+<h2>Ejemplo</h2>
+<p>100 € al mes durante 10 años al 4 % nominal (0,333 % al mes), pagando a final de mes: 120 pagos, 12.000 € aportados y un valor futuro de 14.725 €. Si pagas a principio de mes, el valor futuro sube a unos 14.774 €.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>El valor futuro te dice cuánto tendrás al final ahorrando una cantidad fija.</li>
+<li>El valor actual te dice cuánto vale hoy esa serie de pagos; es la base para calcular préstamos y pensiones.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre prepagable y pospagable?", "En la pospagable cada pago llega al final del periodo (como la cuota de un préstamo); en la prepagable, al principio (como un alquiler o un ahorro que haces nada más cobrar)."),
+            ("¿Por qué uso el TIN y no la TAE?", "Porque el interés por periodo se obtiene dividiendo el TIN entre el número de pagos al año. La TAE ya incluye el efecto de la capitalización."),
+            ("¿Es lo mismo que el interés compuesto con aportaciones?", "Sí, es la misma idea expresada con las fórmulas de las rentas financieras, que permite elegir la frecuencia y el momento del pago."),
+        ],
+        "relacionadas": ["interes-compuesto", "valor-presente", "renta-perpetua", "ahorro-objetivo"],
+    },
 ]

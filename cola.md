@@ -6,10 +6,16 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
-- [ ] yield-on-cost — rentabilidad por dividendo sobre el precio de compra (yield on cost) (ahorro-e-inversion)
-- [ ] regla-del-4-por-ciento — retirada anual segura con la regla del 4 % y la inflación (ahorro-e-inversion)
-- [ ] fondo-indexado-vs-gestionado — diferencia a largo plazo entre un fondo indexado y uno de gestión activa por las comisiones (ahorro-e-inversion)
-- [ ] valor-futuro-renta — valor futuro de una serie de aportaciones iguales, prepagable o pospagable (ahorro-e-inversion)
+- [ ] hipoteca-carencia — cuota de un préstamo o hipoteca con periodo de carencia (solo intereses o total) (prestamos-e-hipotecas)
+- [ ] coste-minicredito — coste real y TAE de un minicrédito o préstamo rápido (prestamos-e-hipotecas)
+- [ ] financiar-compra-a-plazos — cuánto cuesta de verdad comprar a plazos o financiar una compra: TAE con comisiones (prestamos-e-hipotecas)
+- [ ] reunificar-deudas — reunificar deudas: cuota y coste total antes y después (prestamos-e-hipotecas)
+- [ ] hipoteca-bonificada-compensa — si compensa la hipoteca bonificada con seguros y nómina frente a la no bonificada (prestamos-e-hipotecas)
+- [ ] plazo-prestamo-segun-cuota — en cuánto tiempo pago un préstamo con una cuota que yo elijo (prestamos-e-hipotecas)
+- [ ] interes-prestamo-segun-cuota — qué interés me cobran según el importe, la cuota y el plazo (prestamos-e-hipotecas)
+- [ ] comparar-prestamos — comparar dos préstamos: cuota, intereses y coste total (prestamos-e-hipotecas)
+- [ ] ampliar-plazo-hipoteca — cuánto baja la cuota y cuánto más pagas al ampliar el plazo de la hipoteca (prestamos-e-hipotecas)
+- [ ] reducir-cuota-o-plazo — al amortizar, qué ahorra más: reducir la cuota o el plazo (prestamos-e-hipotecas)
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
@@ -18,7 +24,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] seccion-cable-electrico — sección de cable necesaria según la potencia, la distancia y la caída de tensión (conversores)
 - [ ] kva-a-kw — convertir kVA a kW y amperios con el factor de potencia (conversores)
 - [ ] btu-a-frigorias — convertir BTU/h, frigorías y vatios de un aire acondicionado (conversores)
-- [ ] cuanto-me-queda-de-hipoteca — capital pendiente y cuotas que quedan de una hipoteca (prestamos-e-hipotecas)
 - [ ] alcohol-en-sangre — tasa de alcohol orientativa (fórmula de Widmark) y tiempo hasta eliminarlo, con los límites de la DGT (dia-a-dia)
 - [ ] pasos-a-calorias — calorías que gasto según los pasos y mi peso (dia-a-dia)
 - [ ] coste-calefaccion-pellets — gasto en pellets o leña en invierno frente a gas o gasóleo (dia-a-dia)
@@ -421,3 +426,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] presupuesto-diario-fin-de-mes — publicada el 2026-12-22
 - [x] cashback-anual — publicada el 2026-12-22
 - [x] tir-inversion — publicada el 2026-12-22
+- [x] yield-on-cost — publicada el 2026-12-22
+- [x] regla-del-4-por-ciento — publicada el 2026-12-22
+- [x] fondo-indexado-vs-gestionado — publicada el 2026-12-22
+- [x] valor-futuro-renta — publicada el 2026-12-22
+- [x] cuanto-me-queda-de-hipoteca — publicada el 2026-12-22

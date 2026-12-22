@@ -77,3 +77,4 @@
 | 2026-12-22 | 5 (publicadas directamente: cuánto debería tener ahorrado según mi edad, contar la hucha, renta perpetua, cuánto sacar al mes de un capital y rentabilidad necesaria) | 410 |
 | 2026-12-22 | 5 (publicadas directamente: cuánto tarda en multiplicarse el dinero, invertir de golpe o poco a poco, apalancamiento, opciones call y put y rentabilidad en otra moneda) y cola rellenada con 5 ideas de ahorro | 415 |
 | 2026-12-22 | 5 (publicadas directamente: comisiones del bróker al año, amortización de un bien, cuánto gastar al día hasta fin de mes, cashback anual y TIR con fechas) | 420 |
+| 2026-12-22 | 5 (publicadas directamente: yield on cost, regla del 4 %, fondo indexado o gestionado, valor futuro de una renta y cuánto me queda de hipoteca; ahorro e inversión llega a 102 y la cola se rellena con 10 ideas de préstamos) | 425 |
