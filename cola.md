@@ -6,11 +6,16 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Pendientes
 
-- [ ] intereses-poliza-credito — intereses y comisiones de una póliza o línea de crédito según lo dispuesto (prestamos-e-hipotecas)
-- [ ] porcentaje-financiacion-hipoteca — qué porcentaje del precio o de la tasación me financia el banco (LTV) (prestamos-e-hipotecas)
-- [ ] intereses-hipoteca-por-anio — capital e intereses que pago en un año concreto de la hipoteca (prestamos-e-hipotecas)
-- [ ] intereses-prestamo-por-dias — intereses de un préstamo o deuda por días con base 360 o 365 (prestamos-e-hipotecas)
-- [ ] cuanto-me-prestan-segun-cuota — cuánto dinero puedo pedir según la cuota que puedo pagar (prestamos-e-hipotecas)
+- [ ] hipoteca-joven-aval-ico — cuánto ahorro necesito con la hipoteca joven con aval público del ICO (necesita fuente oficial) (prestamos-e-hipotecas)
+- [ ] cuota-hipoteca-segun-sueldo-pareja — hipoteca en pareja: cuánto paga cada uno según sus ingresos y su porcentaje de propiedad (prestamos-e-hipotecas)
+- [ ] prestamo-familiar — préstamo entre familiares: cuadro de pagos y tributación (necesita fuente de la Agencia Tributaria) (prestamos-e-hipotecas)
+- [ ] coste-total-hipoteca — coste real de una hipoteca: intereses, gastos, seguros y tasación en toda su vida (prestamos-e-hipotecas)
+- [ ] hipoteca-cuota-anual-semestral — cuota de un préstamo con pagos trimestrales, semestrales o anuales (prestamos-e-hipotecas)
+- [ ] tarjeta-revolving-coste — cuánto cuesta de verdad una tarjeta revolving pagando el mínimo (prestamos-e-hipotecas)
+- [ ] amortizar-o-ahorrar — amortizar un préstamo personal o guardar el dinero en una cuenta remunerada (prestamos-e-hipotecas)
+- [ ] descuento-pagare — cuánto cobro al descontar un pagaré o una factura en el banco (prestamos-e-hipotecas)
+- [ ] capital-pendiente-prestamo — cuánto debo todavía de un préstamo personal después de X cuotas (prestamos-e-hipotecas)
+- [ ] hipoteca-segunda-vivienda — hipoteca para una segunda vivienda: entrada, cuota y gastos (prestamos-e-hipotecas)
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
@@ -443,3 +448,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] financiacion-cuota-final-coche — publicada el 2026-12-22
 - [x] cuota-leasing — publicada el 2026-12-22
 - [x] subida-euribor-cuota — descartada (ya la cubre euribor-revision-hipoteca)
+- [x] intereses-poliza-credito — publicada el 2026-12-22
+- [x] porcentaje-financiacion-hipoteca — publicada el 2026-12-22
+- [x] intereses-hipoteca-por-anio — publicada el 2026-12-22
+- [x] intereses-prestamo-por-dias — publicada el 2026-12-22
+- [x] cuanto-me-prestan-segun-cuota — publicada el 2026-12-22

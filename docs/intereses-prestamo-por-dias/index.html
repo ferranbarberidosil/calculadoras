@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intereses por días de un préstamo o deuda (base 360 o 365) | TodoCalcula</title>
+<meta name="description" content="Calcula los intereses de un préstamo, deuda o pagaré entre dos fechas según los días exactos, con base 360 o 365, y el interés que genera cada día.">
+<link rel="canonical" href="https://todocalcula.es/intereses-prestamo-por-dias/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Intereses por días de un préstamo o deuda (base 360 o 365) | TodoCalcula">
+<meta property="og:description" content="Calcula los intereses de un préstamo, deuda o pagaré entre dos fechas según los días exactos, con base 360 o 365, y el interés que genera cada día.">
+<meta property="og:url" content="https://todocalcula.es/intereses-prestamo-por-dias/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Intereses de un préstamo por días", "url": "https://todocalcula.es/intereses-prestamo-por-dias/", "description": "Calcula los intereses de un préstamo, deuda o pagaré entre dos fechas según los días exactos, con base 360 o 365, y el interés que genera cada día.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué base usan los bancos?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos contratos usan base 360 para los intereses, aunque la TAE se calcula siempre con el año natural. Lo dice tu contrato."}}, {"@type": "Question", "name": "¿Se cuenta el primer día y el último?", "acceptedAnswer": {"@type": "Answer", "text": "Se cuentan los días transcurridos entre las dos fechas: del 1 al 31 de enero son 30 días."}}, {"@type": "Question", "name": "¿Y si los intereses se capitalizan?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces hay que usar interés compuesto. Para plazos de menos de un año la diferencia es pequeña."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Intereses de un préstamo por días", "item": "https://todocalcula.es/intereses-prestamo-por-dias/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Intereses de un préstamo por días</span></nav>
+  <h1>Intereses de un préstamo por días</h1>
+  <p class="intro">Escribe el capital, el interés anual, las fechas de inicio y fin y la base de cálculo. Verás los días, los intereses y lo que hay que devolver.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Capital prestado o deuda</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="5000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Interés anual (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="tin" name="tin" value="5"><span>%</span></div></label><label class="campo" for="ini"><span class="et">Fecha de inicio</span><input type="date" id="ini" name="ini" value="2026-01-15" data-hoy=""></label><label class="campo" for="fin"><span class="et">Fecha de fin o de pago</span><input type="date" id="fin" name="fin" value="2026-12-22" data-hoy="1"></label><label class="campo" for="base"><span class="et">Base de cálculo</span><select id="base" name="base"><option value="365" selected>365 días (año natural)</option><option value="360">360 días (año comercial)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Para plazos cortos o deudas que se pagan de una vez se usa el interés simple, contando los días exactos entre las dos fechas:</p>
+<code class="formula">Intereses = Capital × TIN × días ÷ base</code>
+<p>La base es el número de días que se considera que tiene el año: 365 (año natural) o 360 (año comercial, muy usado por los bancos). Con base 360 los intereses salen algo más altos, porque cada día pesa más.</p>
+<h2>Ejemplo</h2>
+<p>5.000 € al 5 % durante 90 días: con base 365 son 61,64 € de intereses; con base 360, 62,50 €.</p>
+<h2>Cuándo se usa</h2>
+<ul>
+<li>Préstamos entre particulares o familiares que se devuelven de una vez.</li>
+<li>Intereses de un descubierto, un pagaré o una factura pagada tarde (para el interés de demora legal, usa su calculadora).</li>
+<li>Comprobar la liquidación de intereses que te pasa el banco.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué base usan los bancos?</summary><p>Muchos contratos usan base 360 para los intereses, aunque la TAE se calcula siempre con el año natural. Lo dice tu contrato.</p></details><details><summary>¿Se cuenta el primer día y el último?</summary><p>Se cuentan los días transcurridos entre las dos fechas: del 1 al 31 de enero son 30 días.</p></details><details><summary>¿Y si los intereses se capitalizan?</summary><p>Entonces hay que usar interés compuesto. Para plazos de menos de un año la diferencia es pequeña.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../interes-de-demora/"><strong>Calculadora de intereses de demora de una deuda</strong><span>Calcula los intereses de demora de una deuda entre dos fechas con el interés legal del dinero (3,25 %), el de operaciones comerciales o el tipo que elijas.</span></a><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a><a class="tarjeta" href="../intereses-poliza-credito/"><strong>Intereses de una póliza de crédito</strong><span>Calcula lo que cuesta una póliza o línea de crédito: intereses por lo dispuesto, comisión por lo no dispuesto, comisión de apertura y coste real anual.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "ini", "tipo": "fecha"}, {"id": "fin", "tipo": "fecha"}, {"id": "base", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+function d(s) { var p = String(s).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+var C = Number(v.cap), t = (Number(v.tin) || 0) / 100, B = Number(v.base) || 365;
+if (!(C > 0)) return "Escribe el capital.";
+var a = d(v.ini), b = d(v.fin);
+if (!isFinite(a) || !isFinite(b)) return "Escribe las dos fechas.";
+var dias = Math.round((b - a) / 86400000);
+if (dias <= 0) return "La fecha de fin tiene que ser posterior a la de inicio.";
+var I = C * t * dias / B;
+return [
+  ["Intereses", I, "eur"],
+  ["Días", dias, "dias"],
+  ["Total a devolver", C + I, "eur"],
+  ["Interés de cada día", C * t / B, "eur"],
+  ["Interés equivalente en base 365", C * t * dias / 365, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -81,3 +81,4 @@
 | 2026-12-22 | 5 (publicadas directamente: hipoteca con carencia, coste de un minicrédito, comprar a plazos, reunificar deudas y si compensa la hipoteca bonificada; empieza el objetivo de 100 en préstamos e hipotecas) | 430 |
 | 2026-12-22 | 5 (publicadas directamente: plazo según la cuota, interés según la cuota, comparar dos préstamos, ampliar el plazo de la hipoteca y comisión por amortización anticipada; cola rellenada con 10 ideas de préstamos) | 435 |
 | 2026-12-22 | 5 (publicadas directamente: hipoteca mixta, cambiar la hipoteca de banco, préstamo americano, coche con cuota final y cuota de leasing) | 440 |
+| 2026-12-22 | 5 (publicadas directamente: intereses de una póliza de crédito, porcentaje de financiación (LTV), intereses de la hipoteca en un año, intereses por días y cuánto me prestan según la cuota; cola rellenada con 10 ideas de préstamos) | 445 |

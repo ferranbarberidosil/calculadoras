@@ -1486,4 +1486,264 @@ return [
         ],
         "relacionadas": ["financiacion-cuota-final-coche", "cuota-prestamo-coche", "renting-o-comprar-coche", "tae"],
     },
+    {
+        "slug": "intereses-poliza-credito",
+        "titulo": "Intereses de una póliza de crédito",
+        "titulo_seo": "Póliza o línea de crédito: intereses, comisión de no disponibilidad y coste real",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula lo que cuesta una póliza o línea de crédito: intereses por lo dispuesto, comisión por lo no dispuesto, comisión de apertura y coste real anual.",
+        "palabras": ["poliza de credito intereses", "linea de credito calculadora", "comision de no disponibilidad", "coste poliza de credito", "intereses cuenta de credito", "credito empresa autonomo"],
+        "intro": "Escribe el límite de la póliza, lo que tienes dispuesto de media, el interés y las comisiones. Verás lo que pagas en cada liquidación y en un año.",
+        "campos": [
+            {"id": "lim", "etiqueta": "Límite de la póliza", "valor": 30000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "disp", "etiqueta": "Saldo medio dispuesto", "valor": 12000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés anual por lo dispuesto (TIN)", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "nd", "etiqueta": "Comisión anual por lo no dispuesto", "valor": 0.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "ap", "etiqueta": "Comisión de apertura o renovación (al año)", "valor": 1, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "per", "etiqueta": "Liquidación", "tipo": "opciones", "valor": 3, "opciones": [(1, "Mensual"), (3, "Trimestral"), (6, "Semestral"), (12, "Anual")]},
+        ],
+        "calculo": r"""
+var L = Number(v.lim), D = Number(v.disp), t = (Number(v.tin) || 0) / 100, c = (Number(v.nd) || 0) / 100, a = (Number(v.ap) || 0) / 100, m = Number(v.per) || 3;
+if (!(L > 0)) return "Escribe el límite de la póliza.";
+if (!(D >= 0) || D > L) return "El saldo dispuesto tiene que estar entre 0 y el límite.";
+var I = D * t, ND = (L - D) * c, AP = L * a, T = I + ND + AP;
+var r = [
+  ["Intereses por liquidación", I * m / 12, "eur"],
+  ["Comisión de no disponibilidad por liquidación", ND * m / 12, "eur"],
+  ["Intereses al año", I, "eur"],
+  ["Comisión de no disponibilidad al año", ND, "eur"],
+  ["Comisión de apertura al año", AP, "eur"],
+  ["Coste total al año", T, "eur"],
+];
+if (D > 0) r.push(["Coste real sobre lo dispuesto", T / D * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una póliza de crédito el banco te deja disponer de dinero hasta un límite. Pagas intereses solo por lo que usas y, normalmente, una pequeña comisión por lo que no usas:</p>
+<code class="formula">Intereses = saldo medio dispuesto × TIN × meses ÷ 12</code>
+<code class="formula">No disponibilidad = (límite − saldo medio dispuesto) × comisión × meses ÷ 12</code>
+<p>A eso se suma la comisión de apertura o de renovación, que se cobra sobre el límite cada vez que se firma o renueva (normalmente cada año). El coste real divide todo lo que pagas en un año entre lo que has usado de media.</p>
+<h2>Ejemplo</h2>
+<p>Póliza de 30.000 € con 12.000 € dispuestos de media al 7 %: 840 € de intereses al año. La no disponibilidad del 0,5 % sobre 18.000 € suma 90 € y la apertura del 1 %, 300 €. En total, 1.230 € al año: un 10,25 % sobre lo que has usado.</p>
+<h2>Ten en cuenta</h2>
+<ul>
+<li>Si te pasas del límite, el banco cobra intereses y comisiones por excedido, mucho más caros.</li>
+<li>Si usas poco la póliza, la comisión de apertura pesa mucho: quizá te baste un límite más bajo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre una póliza de crédito y un préstamo?", "En el préstamo recibes todo el dinero de golpe y pagas intereses por todo. En la póliza dispones de lo que necesitas y pagas intereses solo por eso."),
+            ("¿Qué es el saldo medio dispuesto?", "La media de lo que has usado cada día durante el periodo. Si usaste 20.000 € la mitad del trimestre y nada el resto, el saldo medio es 10.000 €."),
+            ("¿Los intereses de la póliza son gasto deducible?", "Para empresas y autónomos, los intereses de financiar la actividad suelen ser gasto deducible. Consulta tu caso con tu asesor."),
+        ],
+        "relacionadas": ["prestamo-personal", "comparar-prestamos", "interes-simple", "tae"],
+    },
+    {
+        "slug": "porcentaje-financiacion-hipoteca",
+        "titulo": "¿Qué porcentaje me financia el banco? (LTV)",
+        "titulo_seo": "Porcentaje de financiación de la hipoteca (LTV) y ahorro necesario",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula qué porcentaje del precio y de la tasación supone tu hipoteca (LTV), si supera el 80 % que suelen financiar los bancos y cuánto ahorro necesitas.",
+        "palabras": ["porcentaje financiacion hipoteca", "ltv hipoteca", "loan to value", "hipoteca 80 por ciento", "cuanto financia el banco", "financiacion valor de tasacion"],
+        "intro": "Escribe el precio de compra, el valor de tasación, lo que quieres pedir y los gastos de la compra. Verás el porcentaje que te financian y cuánto tienes que poner tú.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de compra", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tas", "etiqueta": "Valor de tasación", "valor": 210000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "hip", "etiqueta": "Hipoteca que quieres pedir", "valor": 170000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "gastos", "etiqueta": "Gastos e impuestos de la compra", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), T = Number(v.tas), H = Number(v.hip), G = Number(v.gastos) || 0;
+if (!(P > 0) || !(T > 0)) return "Escribe el precio y el valor de tasación.";
+if (!(H >= 0)) return "Escribe la hipoteca que quieres pedir.";
+var M = Math.min(P, T), ltv = H / M * 100;
+var ver = ltv <= 80 ? "Dentro del 80 % habitual" : (ltv <= 100 ? "Por encima del 80 %: pocos bancos lo financian" : "Por encima del 100 %: muy difícil de conseguir");
+return [
+  ["Financiación sobre el valor menor (LTV)", ltv, "pct"],
+  ["Veredicto", ver, "texto"],
+  ["Financiación sobre el precio", H / P * 100, "pct"],
+  ["Financiación sobre la tasación", H / T * 100, "pct"],
+  ["Hipoteca máxima al 80 %", 0.8 * M, "eur"],
+  ["Ahorro que necesitas con tu hipoteca", Math.max(0, P + G - H), "eur"],
+  ["Ahorro que necesitas con una hipoteca del 80 %", P + G - 0.8 * M, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El LTV (del inglés <em>loan to value</em>) es el porcentaje que representa la hipoteca sobre el valor de la vivienda. Los bancos suelen tomar el valor más bajo entre el precio de compra y la tasación:</p>
+<code class="formula">LTV = hipoteca ÷ mínimo(precio, tasación) × 100</code>
+<p>El ahorro que necesitas es todo lo que no cubre la hipoteca: el resto del precio más los gastos e impuestos de la compra.</p>
+<code class="formula">Ahorro = precio + gastos − hipoteca</code>
+<h2>Ejemplo</h2>
+<p>Compras por 200.000 € un piso tasado en 210.000 € y pides 170.000 €. El valor menor es el precio, así que el LTV es del 85 %. Con una hipoteca del 80 % (160.000 €), necesitarías 60.000 € de ahorro contando 20.000 € de gastos.</p>
+<h2>El 80 %</h2>
+<ul>
+<li>Para vivienda habitual, la mayoría de bancos financia hasta el 80 % del valor menor; para segunda vivienda, suele ser menos (60–70 %).</li>
+<li>Financiar más del 80 % es posible en algunos casos: jóvenes con aval público, perfiles muy solventes o pisos del propio banco.</li>
+<li>Los gastos e impuestos de la compra casi nunca se financian: cuenta con pagarlos de tu bolsillo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué el banco usa el valor más bajo?", "Para protegerse: si la tasación es mayor que el precio, el riesgo real es el precio pagado; si es menor, el piso vale menos de lo que pagas."),
+            ("¿Cuánto son los gastos de comprar un piso?", "Dependen del impuesto de tu comunidad y de si es nuevo o de segunda mano. Como orientación, suelen estar entre el 8 % y el 12 % del precio."),
+            ("¿Un LTV más bajo da mejor interés?", "A menudo sí: con más ahorro aportado el banco asume menos riesgo y puede ofrecer un diferencial o un fijo más bajos."),
+        ],
+        "relacionadas": ["cuanta-hipoteca-puedo-pagar", "ahorro-entrada-piso", "hipoteca", "cuota-hipoteca-por-plazo"],
+    },
+    {
+        "slug": "intereses-hipoteca-por-anio",
+        "titulo": "Intereses y capital de la hipoteca en un año concreto",
+        "titulo_seo": "Cuánto pago de intereses y de capital en un año de la hipoteca",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuántos intereses y cuánto capital pagas en un año concreto de tu hipoteca o préstamo, y cuánto te quedará por pagar al acabar ese año.",
+        "palabras": ["intereses hipoteca por año", "cuanto pago de intereses este año", "intereses pagados hipoteca año", "capital amortizado año hipoteca", "intereses hipoteca declaracion", "desglose cuota hipoteca"],
+        "intro": "Escribe el importe inicial, el interés, el plazo y el año del préstamo que quieres ver (1 es el primer año). Verás cómo se reparten las cuotas de ese año.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe inicial del préstamo", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "plazo", "etiqueta": "Plazo total", "valor": 25, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "anio", "etiqueta": "Año del préstamo que quieres ver", "valor": 1, "unidad": "º año", "min": 1, "max": 50, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.plazo) * 12), k = Math.round(Number(v.anio));
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(k >= 1) || (k - 1) * 12 >= n) return "El año tiene que estar entre 1 y " + Math.ceil(n / 12) + ".";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+function saldo(m) { if (m >= n) return 0; return i === 0 ? P - q * m : P * Math.pow(1 + i, m) - q * (Math.pow(1 + i, m) - 1) / i; }
+var m0 = (k - 1) * 12, m1 = Math.min(k * 12, n), b0 = saldo(m0), b1 = saldo(m1);
+var pag = q * (m1 - m0), cap = b0 - b1, inte = pag - cap;
+return [
+  ["Intereses pagados ese año", inte, "eur"],
+  ["Capital devuelto ese año", cap, "eur"],
+  ["Total pagado ese año", pag, "eur"],
+  ["Parte de las cuotas que son intereses", pag > 0 ? inte / pag * 100 : 0, "pct"],
+  ["Pendiente al empezar el año", b0, "eur"],
+  ["Pendiente al acabar el año", b1, "eur"],
+  ["Cuota mensual", q, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con cuota fija (sistema francés), cada cuota paga primero los intereses del mes sobre lo que debes y el resto devuelve capital. Al principio casi todo son intereses; al final, casi todo es capital.</p>
+<p>Lo que queda por pagar después de m cuotas es:</p>
+<code class="formula">Pendiente = P × (1 + i)<sup>m</sup> − cuota × ((1 + i)<sup>m</sup> − 1) ÷ i</code>
+<p>El capital devuelto en un año es la diferencia entre lo pendiente al empezar y al acabar el año, y los intereses son lo que pagaste ese año menos ese capital.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € al 3 % a 25 años: la cuota es de 711,32 €. En el primer año pagas 8.535,80 €, de los que unos 4.444 € son intereses y unos 4.092 € capital. En el año 20, los intereses bajan a unos 1.306 €.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>Ver cuánto de lo que pagas es interés y cuánto reduce de verdad tu deuda.</li>
+<li>Saber qué años conviene más amortizar: cuanto antes, más intereses te ahorras.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué al principio pago tantos intereses?", "Porque los intereses se calculan sobre lo que debes, y al principio debes casi todo. Según devuelves capital, los intereses bajan."),
+            ("¿Coincide con lo que dice mi banco?", "Será muy parecido si tu préstamo es de cuota fija mensual. Puede haber pequeñas diferencias por redondeos o por la fecha exacta de cada cuota."),
+            ("¿Y si mi hipoteca es variable?", "Usa el interés actual y lo que te queda: pon como importe el pendiente tras la última revisión y como año el 1."),
+        ],
+        "relacionadas": ["cuadro-amortizacion-prestamo", "cuanto-me-queda-de-hipoteca", "hipoteca", "amortizacion-anticipada"],
+    },
+    {
+        "slug": "intereses-prestamo-por-dias",
+        "titulo": "Intereses de un préstamo por días",
+        "titulo_seo": "Intereses por días de un préstamo o deuda (base 360 o 365)",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula los intereses de un préstamo, deuda o pagaré entre dos fechas según los días exactos, con base 360 o 365, y el interés que genera cada día.",
+        "palabras": ["intereses por dias", "calcular intereses entre dos fechas", "intereses diarios prestamo", "base 360 365", "intereses de una deuda por dias", "interes diario"],
+        "intro": "Escribe el capital, el interés anual, las fechas de inicio y fin y la base de cálculo. Verás los días, los intereses y lo que hay que devolver.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital prestado o deuda", "valor": 5000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "ini", "etiqueta": "Fecha de inicio", "tipo": "fecha", "valor": "2026-01-15"},
+            {"id": "fin", "etiqueta": "Fecha de fin o de pago", "tipo": "fecha", "valor": "hoy"},
+            {"id": "base", "etiqueta": "Base de cálculo", "tipo": "opciones", "valor": 365, "opciones": [(365, "365 días (año natural)"), (360, "360 días (año comercial)")]},
+        ],
+        "calculo": r"""
+function d(s) { var p = String(s).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+var C = Number(v.cap), t = (Number(v.tin) || 0) / 100, B = Number(v.base) || 365;
+if (!(C > 0)) return "Escribe el capital.";
+var a = d(v.ini), b = d(v.fin);
+if (!isFinite(a) || !isFinite(b)) return "Escribe las dos fechas.";
+var dias = Math.round((b - a) / 86400000);
+if (dias <= 0) return "La fecha de fin tiene que ser posterior a la de inicio.";
+var I = C * t * dias / B;
+return [
+  ["Intereses", I, "eur"],
+  ["Días", dias, "dias"],
+  ["Total a devolver", C + I, "eur"],
+  ["Interés de cada día", C * t / B, "eur"],
+  ["Interés equivalente en base 365", C * t * dias / 365, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para plazos cortos o deudas que se pagan de una vez se usa el interés simple, contando los días exactos entre las dos fechas:</p>
+<code class="formula">Intereses = Capital × TIN × días ÷ base</code>
+<p>La base es el número de días que se considera que tiene el año: 365 (año natural) o 360 (año comercial, muy usado por los bancos). Con base 360 los intereses salen algo más altos, porque cada día pesa más.</p>
+<h2>Ejemplo</h2>
+<p>5.000 € al 5 % durante 90 días: con base 365 son 61,64 € de intereses; con base 360, 62,50 €.</p>
+<h2>Cuándo se usa</h2>
+<ul>
+<li>Préstamos entre particulares o familiares que se devuelven de una vez.</li>
+<li>Intereses de un descubierto, un pagaré o una factura pagada tarde (para el interés de demora legal, usa su calculadora).</li>
+<li>Comprobar la liquidación de intereses que te pasa el banco.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué base usan los bancos?", "Muchos contratos usan base 360 para los intereses, aunque la TAE se calcula siempre con el año natural. Lo dice tu contrato."),
+            ("¿Se cuenta el primer día y el último?", "Se cuentan los días transcurridos entre las dos fechas: del 1 al 31 de enero son 30 días."),
+            ("¿Y si los intereses se capitalizan?", "Entonces hay que usar interés compuesto. Para plazos de menos de un año la diferencia es pequeña."),
+        ],
+        "relacionadas": ["interes-simple", "interes-de-demora", "prestamo-personal", "intereses-poliza-credito"],
+    },
+    {
+        "slug": "cuanto-me-prestan-segun-cuota",
+        "titulo": "¿Cuánto dinero puedo pedir según la cuota?",
+        "titulo_seo": "Cuánto puedo pedir prestado según la cuota que puedo pagar",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el importe máximo de un préstamo según la cuota mensual que puedes pagar, el interés y el plazo, y cuánto pagarás de intereses.",
+        "palabras": ["cuanto me prestan", "cuanto puedo pedir prestado", "importe prestamo segun cuota", "prestamo maximo segun cuota", "cuanto dinero puedo pedir", "capital segun cuota mensual"],
+        "intro": "Escribe la cuota que puedes pagar cada mes, el interés y el plazo. Verás cuánto dinero puedes pedir y lo que te costará.",
+        "campos": [
+            {"id": "cuota", "etiqueta": "Cuota que puedes pagar al mes", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 5, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 0, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var C = Number(v.cuota), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), c = (Number(v.com) || 0) / 100;
+if (!(C > 0)) return "Escribe la cuota.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var P = i === 0 ? C * n : C * (1 - Math.pow(1 + i, -n)) / i;
+var P2 = i === 0 ? C * (n + 24) : C * (1 - Math.pow(1 + i, -(n + 24))) / i;
+return [
+  ["Importe que puedes pedir", P, "eur"],
+  ["Dinero que recibes tras la comisión", P * (1 - c), "eur"],
+  ["Total que pagarás", C * n, "eur"],
+  ["Intereses totales", C * n - P, "eur"],
+  ["Importe con 2 años más de plazo", P2, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Es la fórmula de la cuota del sistema francés al revés: en lugar de calcular la cuota a partir del importe, se calcula el importe que se devuelve con una cuota dada:</p>
+<code class="formula">Importe = Cuota × (1 − (1 + i)<sup>−n</sup>) ÷ i</code>
+<p>donde i es el interés mensual (TIN ÷ 12) y n el número de cuotas. Si hay comisión de apertura y te la descuentan, recibes algo menos.</p>
+<h2>Ejemplo</h2>
+<p>Puedes pagar 300 € al mes durante 5 años al 7 %. Puedes pedir unos 15.150 €. Pagarás 18.000 € en total, unos 2.850 € de intereses. Con 7 años de plazo podrías pedir unos 19.900 €, pero pagarías más intereses.</p>
+<h2>Cuánta cuota es razonable</h2>
+<ul>
+<li>Una regla habitual es que todas tus deudas juntas no pasen del 35–40 % de tus ingresos netos.</li>
+<li>Deja margen para imprevistos: que te den el préstamo no significa que te convenga pedirlo entero.</li>
+</ul>
+""",
+        "faq": [
+            ("¿El banco me prestará esa cantidad?", "Depende de tus ingresos, tus otras deudas y tu historial. Esta calculadora dice cuánto se devuelve con esa cuota, no lo que aprobará el banco."),
+            ("¿Por qué alargar el plazo no da mucho más?", "Porque los años extra se pagan en gran parte en intereses. Cuanto más alto es el interés, menos capital añade cada año de plazo."),
+            ("¿Sirve para hipotecas?", "Sí, la fórmula es la misma. Para ver cuánta hipoteca puedes pagar según tu sueldo, usa su calculadora específica."),
+        ],
+        "relacionadas": ["prestamo-personal", "cuanta-hipoteca-puedo-pagar", "ratio-endeudamiento", "plazo-prestamo-segun-cuota"],
+    },
 ]
