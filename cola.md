@@ -14,7 +14,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tarjeta-revolving-coste — cuánto cuesta de verdad una tarjeta revolving pagando el mínimo (prestamos-e-hipotecas)
 - [ ] amortizar-o-ahorrar — amortizar un préstamo personal o guardar el dinero en una cuenta remunerada (prestamos-e-hipotecas)
 - [ ] descuento-pagare — cuánto cobro al descontar un pagaré o una factura en el banco (prestamos-e-hipotecas)
-- [ ] capital-pendiente-prestamo — cuánto debo todavía de un préstamo personal después de X cuotas (prestamos-e-hipotecas)
 - [ ] hipoteca-segunda-vivienda — hipoteca para una segunda vivienda: entrada, cuota y gastos (prestamos-e-hipotecas)
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
