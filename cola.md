@@ -11,10 +11,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] tamano-neumatico — diámetro de la rueda según la medida (205/55 R16) y diferencia del velocímetro al cambiar de medida (conversores)
-- [ ] seccion-cable-electrico — sección de cable necesaria según la potencia, la distancia y la caída de tensión (conversores)
-- [ ] kva-a-kw — convertir kVA a kW y amperios con el factor de potencia (conversores)
-- [ ] btu-a-frigorias — convertir BTU/h, frigorías y vatios de un aire acondicionado (conversores)
 - [ ] alcohol-en-sangre — tasa de alcohol orientativa (fórmula de Widmark) y tiempo hasta eliminarlo, con los límites de la DGT (dia-a-dia)
 - [ ] pasos-a-calorias — calorías que gasto según los pasos y mi peso (dia-a-dia)
 - [ ] coste-calefaccion-pellets — gasto en pellets o leña en invierno frente a gas o gasóleo (dia-a-dia)
@@ -23,11 +19,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] talla-ropa-infantil — talla de ropa de niño o bebé según la edad y la altura (dia-a-dia)
 - [ ] multa-velocidad-dgt — multa y puntos por exceso de velocidad según la tabla de la DGT (dia-a-dia)
 - [ ] cuanto-ahorro-teletrabajo — cuánto ahorro al mes teletrabajando en transporte, comida y tiempo (dia-a-dia)
-- [ ] capital-amortizado-por-anio — cuánto capital e intereses pago cada año de la hipoteca, año a año (prestamos-e-hipotecas)
 - [ ] coste-cancelar-hipoteca-registro — gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] deuda-hacienda-aplazamiento — intereses de aplazar o fraccionar una deuda con Hacienda (necesita fuente de la Agencia Tributaria) (prestamos-e-hipotecas)
 - [ ] tasa-de-usura-prestamo — si el interés de un préstamo o una tarjeta podría ser usurario, comparado con el tipo medio del Banco de España (necesita fuente del Banco de España) (prestamos-e-hipotecas)
-- [ ] prestamo-con-periodo-de-gracia-total — préstamo con carencia total: los intereses se suman a la deuda (prestamos-e-hipotecas)
 
 ## Hechas
 
@@ -469,3 +462,10 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] prestamo-pagos-extra — publicada el 2026-12-23 (en la cola como prestamo-pagos-irregulares)
 - [x] coste-real-prestamo-inflacion — publicada el 2026-12-23 (en la cola como interes-real-prestamo-inflacion)
 - [x] hipoteca-o-alquiler-cuota — publicada el 2026-12-23 (en la cola como hipoteca-cuota-vs-alquiler)
+- [x] aplazamiento-deuda-hacienda — publicada el 2026-12-23 (en la cola como deuda-hacienda-aplazamiento)
+- [x] tamano-neumatico — publicada el 2026-12-23
+- [x] kva-a-kw — publicada el 2026-12-23
+- [x] btu-a-frigorias — publicada el 2026-12-23
+- [x] seccion-cable-electrico — publicada el 2026-12-23
+- [x] capital-amortizado-por-anio — descartada (ya la cubre cuadro-amortizacion-prestamo con el resumen por años)
+- [x] prestamo-con-periodo-de-gracia-total — descartada (ya la cubre hipoteca-carencia con la opción de carencia total)

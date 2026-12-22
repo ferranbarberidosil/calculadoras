@@ -2827,4 +2827,57 @@ return r;
         ],
         "relacionadas": ["alquilar-o-comprar", "cuanta-hipoteca-puedo-pagar", "ahorro-entrada-piso", "hipoteca"],
     },
+{
+        "slug": "aplazamiento-deuda-hacienda",
+        "titulo": "Intereses de aplazar o fraccionar una deuda con Hacienda",
+        "titulo_seo": "Intereses de un aplazamiento o fraccionamiento con Hacienda 2026",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula los intereses y el importe de cada plazo si fraccionas una deuda con la Agencia Tributaria, con el interés de demora o el legal si das aval.",
+        "palabras": ["fraccionar deuda hacienda", "aplazamiento hacienda intereses", "fraccionamiento agencia tributaria", "aplazar pago renta intereses", "aplazamiento sin garantia 50000", "calculadora aplazamiento aeat"],
+        "intro": "Escribe la deuda, en cuántos plazos mensuales quieres pagarla y cuándo vence el primero. Verás los intereses y cuánto pagarás en cada plazo.",
+        "campos": [
+            {"id": "deuda", "etiqueta": "Deuda con Hacienda", "valor": 6000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "n", "etiqueta": "Número de plazos mensuales", "valor": 12, "unidad": "plazos", "min": 1, "max": 72, "paso": 1},
+            {"id": "m0", "etiqueta": "Meses desde el fin del plazo voluntario hasta el primer pago", "valor": 1, "unidad": "meses", "min": 0, "paso": 1},
+            {"id": "gar", "etiqueta": "Garantía", "tipo": "opciones", "valor": "4.0625",
+             "opciones": [("4.0625", "Sin garantía u otra garantía: interés de demora (4,0625 %)"), ("3.25", "Aval bancario o seguro de caución: interés legal (3,25 %)")]},
+        ],
+        "calculo": r"""
+var D = Number(v.deuda), n = Math.round(Number(v.n)), m0 = Math.max(0, Math.round(Number(v.m0) || 0)), r = Number(v.gar) / 100;
+if (!(D > 0)) return "Escribe la deuda.";
+if (!(n >= 1 && n <= 72)) return "El número de plazos tiene que estar entre 1 y 72.";
+var fr = D / n, tot = 0, pri = 0, ult = 0;
+for (var k = 1; k <= n; k++) {
+  var it = fr * r * (m0 + k - 1) / 12; tot += it;
+  if (k === 1) pri = fr + it;
+  if (k === n) ult = fr + it;
+}
+var r2 = [
+  ["Intereses totales", tot, "eur"],
+  ["Total a pagar", D + tot, "eur"],
+  ["Principal de cada plazo", fr, "eur"],
+  ["Primer plazo (con intereses)", pri, "eur"],
+  ["Último plazo (con intereses)", ult, "eur"],
+  ["Interés aplicado", r * 100, "pct"],
+];
+if (D > 50000 && r > 0.04) r2.push(["Aviso", "Por encima de 50.000 € Hacienda suele pedir garantía", "texto"]);
+return r2;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cuando fraccionas una deuda con la Agencia Tributaria, cada plazo paga una parte igual de la deuda más los intereses de esa parte, contados desde el día siguiente al fin del plazo voluntario hasta el día en que vence ese plazo:</p>
+<code class="formula">Intereses del plazo k = (Deuda ÷ n) × interés × meses hasta su vencimiento ÷ 12</code>
+<p>Por eso los últimos plazos llevan más intereses que los primeros. Hacienda calcula por días, así que sus cifras pueden diferir unos céntimos.</p>
+<h2>Qué interés se aplica</h2>
+<p>Según el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-23186#a65" rel="nofollow">artículo 65 de la Ley General Tributaria</a>, el aplazamiento devenga el interés de demora (4,0625 %), salvo que se garantice con aval de un banco o sociedad de garantía recíproca o con seguro de caución: entonces se aplica el interés legal del dinero (3,25 %). Son los tipos vigentes en 2026, los de la Ley de Presupuestos de 2023 prorrogada, según la <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/guia-principales-novedades/otras-cuestiones-interes.html" rel="nofollow">Agencia Tributaria</a>. Desde la Orden HFP/311/2023, las deudas de hasta 50.000 € se pueden aplazar sin aportar garantía (<a href="https://sede.agenciatributaria.gob.es/Sede/deudas-apremios-embargos-subastas/pagar-aplazar-consultar.html" rel="nofollow">sede de la Agencia Tributaria</a>).</p>
+<h2>Ejemplo</h2>
+<p>6.000 € en 12 plazos mensuales, el primero un mes después del fin del plazo voluntario, sin garantía: cada plazo devuelve 500 € y los intereses suman unos 132 €. El primer plazo es de 501,69 € y el último de 520,31 €.</p>
+""",
+        "faq": [
+            ("¿Puedo fraccionar la declaración de la renta?", "Si sale a pagar, puedes pagarla en dos plazos sin intereses (60 % y 40 %). Si necesitas más plazos, pides un aplazamiento o fraccionamiento y pagas intereses."),
+            ("¿Qué pasa si no pago un plazo?", "Hacienda puede dar por vencido el fraccionamiento y reclamar lo que quede en periodo ejecutivo, con recargos."),
+            ("¿Se pueden aplazar todas las deudas?", "No. Por ejemplo, las retenciones e ingresos a cuenta que debe ingresar una empresa no se pueden aplazar salvo excepciones."),
+        ],
+        "relacionadas": ["interes-de-demora", "intereses-prestamo-por-dias", "impuesto-ganancias-ahorro", "prestamo-personal"],
+    },
 ]

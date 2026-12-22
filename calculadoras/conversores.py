@@ -2785,4 +2785,198 @@ return r;
         ],
         "relacionadas": ["tiempo-descarga", "megabits-a-megabytes", "datos-moviles", "mb-gb"],
     },
+{
+        "slug": "tamano-neumatico",
+        "titulo": "Calculadora de medidas de neumáticos",
+        "titulo_seo": "Calculadora de neumáticos: diámetro de la rueda y error del velocímetro",
+        "categoria": "conversores",
+        "descripcion": "Calcula el diámetro de una rueda según su medida (205/55 R16) y cuánto cambia el velocímetro si montas otra medida de neumático.",
+        "palabras": ["calculadora neumaticos", "medidas neumaticos equivalentes", "diametro rueda", "205/55 r16 diametro", "cambiar medida neumatico velocimetro", "comparar neumaticos"],
+        "intro": "Escribe la medida de tus neumáticos y la de los que quieres montar, tal y como aparece en el flanco (ancho/perfil R llanta).",
+        "campos": [
+            {"id": "a1", "etiqueta": "Neumático actual: ancho", "valor": 205, "unidad": "mm", "min": 100, "paso": 5},
+            {"id": "p1", "etiqueta": "Neumático actual: perfil", "valor": 55, "unidad": "%", "min": 20, "max": 100, "paso": 5},
+            {"id": "r1", "etiqueta": "Neumático actual: llanta", "valor": 16, "unidad": "pulgadas", "min": 10, "max": 26, "paso": 1},
+            {"id": "a2", "etiqueta": "Neumático nuevo: ancho", "valor": 225, "unidad": "mm", "min": 100, "paso": 5},
+            {"id": "p2", "etiqueta": "Neumático nuevo: perfil", "valor": 45, "unidad": "%", "min": 20, "max": 100, "paso": 5},
+            {"id": "r2", "etiqueta": "Neumático nuevo: llanta", "valor": 17, "unidad": "pulgadas", "min": 10, "max": 26, "paso": 1},
+            {"id": "vel", "etiqueta": "Velocidad que marca el velocímetro", "valor": 100, "unidad": "km/h", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var a1 = Number(v.a1), p1 = Number(v.p1), r1 = Number(v.r1), a2 = Number(v.a2), p2 = Number(v.p2), r2 = Number(v.r2), V = Number(v.vel) || 0;
+if (!(a1 > 0 && p1 > 0 && r1 > 0 && a2 > 0 && p2 > 0 && r2 > 0)) return "Escribe las dos medidas completas.";
+var d1 = r1 * 25.4 + 2 * a1 * p1 / 100, d2 = r2 * 25.4 + 2 * a2 * p2 / 100, df = (d2 / d1 - 1) * 100;
+return [
+  ["Diferencia de diámetro", df, "pct"],
+  ["Diámetro actual (mm)", d1, "num"],
+  ["Diámetro nuevo (mm)", d2, "num"],
+  ["Altura del flanco actual (mm)", a1 * p1 / 100, "num"],
+  ["Altura del flanco nuevo (mm)", a2 * p2 / 100, "num"],
+  ["Velocidad real con la medida nueva (km/h)", V * d2 / d1, "num"],
+  ["Vueltas por kilómetro con la medida nueva", 1e6 / (Math.PI * d2), "num"],
+  ["Valoración", Math.abs(df) <= 3 ? "Diferencia pequeña (3 % o menos)" : "Diferencia grande: más del 3 %", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se lee la medida de un neumático</h2>
+<p>En <strong>205/55 R16</strong>, 205 es el ancho en milímetros, 55 es el perfil (la altura del flanco es el 55 % del ancho) y 16 es el diámetro de la llanta en pulgadas. El diámetro total de la rueda es la llanta más dos veces el flanco:</p>
+<code class="formula">Diámetro (mm) = llanta × 25,4 + 2 × ancho × perfil ÷ 100</code>
+<p>Si el diámetro cambia, cada vuelta recorre otra distancia y el velocímetro deja de marcar la velocidad real:</p>
+<code class="formula">Velocidad real = velocidad marcada × diámetro nuevo ÷ diámetro actual</code>
+<h2>Ejemplo</h2>
+<p>Un 205/55 R16 mide 631,9 mm de diámetro y un 225/45 R17, 634,3 mm: un 0,38 % más. Cuando el velocímetro marca 100 km/h, vas en realidad a unos 100,4 km/h.</p>
+<h2>Antes de cambiar de medida</h2>
+<p>Se suele recomendar que la diferencia de diámetro no pase del 3 %. Además, la medida tiene que estar entre las que admite el coche: búscalo en la ficha técnica o pregunta en un taller, porque una medida no homologada puede suponer un rechazo en la ITV. El índice de carga y el de velocidad nunca deben ser inferiores a los originales.</p>
+""",
+        "faq": [
+            ("¿Qué significa la R?", "Que el neumático es radial, la construcción que llevan casi todos los turismos. No tiene que ver con el radio."),
+            ("¿Puedo poner neumáticos más anchos?", "Solo si caben sin rozar y la medida está homologada para tu coche. Más ancho suele dar más agarre en seco pero más consumo y ruido."),
+            ("¿El velocímetro marca de más o de menos?", "Los velocímetros suelen marcar algo más de la velocidad real de fábrica. Con una rueda más grande, la diferencia se reduce o se invierte."),
+        ],
+        "relacionadas": ["cambio-neumaticos", "cm-pulgadas", "pulgadas-a-milimetros", "velocidad-media"],
+    },
+    {
+        "slug": "kva-a-kw",
+        "titulo": "Convertir kVA a kW y amperios",
+        "titulo_seo": "Convertir kVA a kW (y kW a kVA) con el factor de potencia y amperios",
+        "categoria": "conversores",
+        "descripcion": "Convierte kVA a kW y kW a kVA con el factor de potencia, y calcula los amperios en monofásica (230 V) o trifásica (400 V).",
+        "palabras": ["kva a kw", "convertir kva a kw", "kw a kva", "cuantos kw son 10 kva", "factor de potencia", "kva a amperios", "generador kva kw"],
+        "intro": "Elige qué quieres convertir, escribe la potencia y el factor de potencia. Verás también la potencia reactiva y la intensidad.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué conviertes", "tipo": "opciones", "valor": "kva", "opciones": [("kva", "De kVA a kW"), ("kw", "De kW a kVA")]},
+            {"id": "pot", "etiqueta": "Potencia", "valor": 10, "min": 0, "paso": 0.1, "segun": {"modo": {"kva": "Potencia aparente (kVA)", "kw": "Potencia activa (kW)"}}},
+            {"id": "fp", "etiqueta": "Factor de potencia (cos φ)", "valor": 0.8, "min": 0.01, "max": 1, "paso": 0.01},
+            {"id": "red", "etiqueta": "Instalación", "tipo": "opciones", "valor": "mono", "opciones": [("mono", "Monofásica (230 V)"), ("tri", "Trifásica (400 V)")]},
+        ],
+        "calculo": r"""
+var P = Number(v.pot), fp = Number(v.fp);
+if (!(P > 0)) return "Escribe la potencia.";
+if (!(fp > 0 && fp <= 1)) return "El factor de potencia tiene que estar entre 0,01 y 1.";
+var S = v.modo === "kw" ? P / fp : P, kw = S * fp, Q = Math.sqrt(Math.max(S * S - kw * kw, 0));
+var I = v.red === "tri" ? S * 1000 / (Math.sqrt(3) * 400) : S * 1000 / 230;
+var a = ["Potencia activa (kW)", kw, "num"], b = ["Potencia aparente (kVA)", S, "num"];
+return (v.modo === "kw" ? [b, a] : [a, b]).concat([
+  ["Potencia reactiva (kVAr)", Q, "num"],
+  ["Intensidad (amperios)", I, "num"],
+]);
+""",
+        "explicacion": """
+<h2>Cómo se convierte</h2>
+<p>Los kVA miden la potencia aparente (la que circula por la instalación) y los kW la potencia activa (la que se convierte en trabajo útil). Se relacionan con el factor de potencia:</p>
+<code class="formula">kW = kVA × cos φ · kVA = kW ÷ cos φ · kVAr = √(kVA² − kW²)</code>
+<p>La intensidad depende de la potencia aparente y de la tensión:</p>
+<code class="formula">Monofásica: I = kVA × 1.000 ÷ 230 · Trifásica: I = kVA × 1.000 ÷ (√3 × 400)</code>
+<h2>Ejemplo</h2>
+<p>Un generador de 10 kVA con un factor de potencia de 0,8 da 8 kW de potencia útil y 6 kVAr de reactiva. En monofásica a 230 V, circulan unos 43,5 A.</p>
+<h2>Qué factor de potencia poner</h2>
+<p>Los generadores y transformadores suelen indicar sus kVA con un factor de potencia de 0,8. En aparatos que solo calientan (resistencias, hornos, calefactores), el factor de potencia es casi 1 y kW y kVA coinciden. Los motores sin compensar suelen estar entre 0,7 y 0,9.</p>
+""",
+        "faq": [
+            ("¿Cuántos kW son 10 kVA?", "Con un factor de potencia de 0,8, 8 kW. Con 1, serían 10 kW."),
+            ("¿Por qué los generadores se venden en kVA?", "Porque el fabricante no sabe qué aparatos conectarás. Lo que limita al generador es la corriente, que depende de los kVA."),
+            ("¿La potencia contratada de mi casa es en kW?", "Sí, en España la potencia contratada se expresa en kW. En una vivienda se puede considerar casi igual a los kVA."),
+        ],
+        "relacionadas": ["vatios-a-amperios", "kw-a-cv", "ley-de-ohm", "potencia-contratada-luz"],
+    },
+    {
+        "slug": "btu-a-frigorias",
+        "titulo": "Convertir BTU, frigorías y vatios",
+        "titulo_seo": "Convertir BTU/h a frigorías, vatios y kW (aire acondicionado)",
+        "categoria": "conversores",
+        "descripcion": "Convierte la potencia de un aire acondicionado entre BTU/h, frigorías/h, vatios, kW y toneladas de refrigeración.",
+        "palabras": ["btu a frigorias", "frigorias a btu", "btu a kw", "12000 btu cuantas frigorias", "frigorias a vatios", "kw a frigorias", "toneladas de refrigeracion"],
+        "intro": "Escribe la potencia y elige la unidad en la que viene. Verás su equivalencia en todas las demás.",
+        "campos": [
+            {"id": "x", "etiqueta": "Potencia", "valor": 12000, "min": 0, "paso": 100},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "btu",
+             "opciones": [("btu", "BTU/h"), ("fg", "Frigorías/h (kcal/h)"), ("w", "Vatios (W)"), ("kw", "Kilovatios (kW)"), ("tr", "Toneladas de refrigeración")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe la potencia.";
+var aW = { btu: 1 / 3.412142, fg: 1.163, w: 1, kw: 1000, tr: 3516.8525 };
+var W = x * aW[v.u];
+return [
+  ["Frigorías/h", W / 1.163, "num"],
+  ["BTU/h", W * 3.412142, "num"],
+  ["Vatios", W, "num"],
+  ["Kilovatios", W / 1000, "num"],
+  ["Toneladas de refrigeración", W / 3516.8525, "num"],
+];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>Todas estas unidades miden potencia: cuánto calor puede sacar (o meter) el aparato por hora.</p>
+<code class="formula">1 frigoría/h = 1 kcal/h = 1,163 W · 1 W = 3,412 BTU/h · 1 tonelada de refrigeración = 12.000 BTU/h</code>
+<p>De ahí sale que 1 frigoría/h equivale a unos 3,97 BTU/h, y 1 BTU/h a unas 0,252 frigorías/h.</p>
+<h2>Ejemplo</h2>
+<p>Un split de 12.000 BTU/h tiene unas 3.024 frigorías/h, es decir, 3,52 kW de potencia frigorífica. Uno de 9.000 BTU/h tiene unas 2.268 frigorías/h (2,64 kW).</p>
+<h2>Potencia frigorífica no es consumo</h2>
+<p>Los kW de esta conversión son el frío que produce el aparato, no la electricidad que gasta. Un aire acondicionado con bomba de calor produce entre 3 y 5 veces más frío del que consume: un equipo de 3,5 kW de frío puede consumir alrededor de 1 kW. Para saber qué potencia necesitas, usa la calculadora de frigorías según los metros cuadrados.</p>
+""",
+        "faq": [
+            ("¿Cuántas frigorías son 12.000 BTU?", "Unas 3.024 frigorías/h, que equivalen a 3,52 kW."),
+            ("¿Frigorías y kilocalorías son lo mismo?", "Sí: una frigoría es una kilocaloría por hora de frío. Se usa el nombre de frigoría cuando se habla de refrigeración."),
+            ("¿Por qué en las etiquetas viene en kW?", "Porque la normativa europea obliga a indicar la potencia en kW. Las frigorías y los BTU se siguen usando por costumbre."),
+        ],
+        "relacionadas": ["frigorias-aire-acondicionado", "gasto-aire-acondicionado", "julios-a-calorias-kwh", "kw-a-cv"],
+    },
+    {
+        "slug": "seccion-cable-electrico",
+        "titulo": "Calculadora de sección de cable eléctrico",
+        "titulo_seo": "Sección de cable según la potencia, la distancia y la caída de tensión",
+        "categoria": "conversores",
+        "descripcion": "Calcula la sección de cable necesaria (mm²) según la potencia, la longitud y la caída de tensión máxima, en monofásica o trifásica, cobre o aluminio.",
+        "palabras": ["seccion de cable", "calcular seccion cable", "que cable necesito", "mm2 cable potencia", "caida de tension", "seccion cable metros", "cable 2,5 o 4 mm"],
+        "intro": "Escribe la potencia que va a pasar por el cable, su longitud y la caída de tensión que admites. Verás la sección mínima por caída de tensión y la sección comercial recomendada.",
+        "campos": [
+            {"id": "p", "etiqueta": "Potencia", "valor": 3500, "unidad": "W", "min": 0, "paso": 100},
+            {"id": "l", "etiqueta": "Longitud del cable (solo ida)", "valor": 25, "unidad": "m", "min": 0, "paso": 1},
+            {"id": "red", "etiqueta": "Instalación", "tipo": "opciones", "valor": "mono", "opciones": [("mono", "Monofásica (230 V)"), ("tri", "Trifásica (400 V)")]},
+            {"id": "e", "etiqueta": "Caída de tensión máxima", "tipo": "opciones", "valor": "3", "opciones": [("3", "3 % (vivienda o alumbrado)"), ("5", "5 % (otros usos)"), ("1.5", "1,5 % (derivación individual)"), ("1", "1 %")]},
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "cu", "opciones": [("cu", "Cobre"), ("al", "Aluminio")]},
+            {"id": "fp", "etiqueta": "Factor de potencia (cos φ)", "valor": 1, "min": 0.5, "max": 1, "paso": 0.05},
+        ],
+        "calculo": r"""
+var P = Number(v.p), L = Number(v.l), e = Number(v.e) / 100, fp = Number(v.fp) || 1, tri = v.red === "tri";
+if (!(P > 0)) return "Escribe la potencia.";
+if (!(L > 0)) return "Escribe la longitud del cable.";
+if (!(fp > 0 && fp <= 1)) return "El factor de potencia tiene que estar entre 0,5 y 1.";
+var U = tri ? 400 : 230, g = v.mat === "al" ? 30 : 48;
+var S = (tri ? 1 : 2) * L * P / (g * e * U * U);
+var I = tri ? P / (Math.sqrt(3) * U * fp) : P / (U * fp);
+var sec = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+var porI = I <= 10 ? 1.5 : I <= 16 ? 2.5 : I <= 20 ? 4 : I <= 25 ? 6 : 0;
+var minS = Math.max(S, porI), com = null;
+for (var k = 0; k < sec.length; k++) if (sec[k] >= minS - 1e-9) { com = sec[k]; break; }
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " mm²"; };
+var r = [
+  ["Sección comercial recomendada", com ? f(com) : "Más de 240 mm²: divide la carga o consulta a un instalador", "texto"],
+  ["Sección mínima por caída de tensión", f(S), "texto"],
+  ["Intensidad", I, "num"],
+];
+if (porI) r.push(["Sección mínima por intensidad (circuitos de vivienda)", f(porI), "texto"]);
+else r.push(["Aviso", "Más de 25 A: comprueba la intensidad admisible en la tabla de la ITC-BT-19", "texto"]);
+if (com) r.push(["Caída de tensión con esa sección", (tri ? 1 : 2) * L * P / (g * com * U * U) * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cuanto más largo y fino es un cable, más tensión se pierde por el camino. La sección mínima para no pasar de una caída de tensión <strong>e</strong> es:</p>
+<code class="formula">Monofásica: S = 2 · L · P ÷ (γ · e · U²) · Trifásica: S = L · P ÷ (γ · e · U²)</code>
+<p><strong>L</strong> es la longitud en metros (solo ida), <strong>P</strong> la potencia en vatios, <strong>U</strong> la tensión (230 o 400 V) y <strong>γ</strong> la conductividad del material a la temperatura de trabajo (48 para cobre y 30 para aluminio, a 70 °C). Después se elige la sección comercial inmediatamente superior.</p>
+<p>Además, el cable tiene que aguantar la intensidad. Para circuitos de vivienda se toma la relación de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-18099" rel="nofollow">ITC-BT-25 del Reglamento Electrotécnico para Baja Tensión</a>: 1,5 mm² hasta 10 A, 2,5 mm² hasta 16 A, 4 mm² hasta 20 A y 6 mm² hasta 25 A.</p>
+<h2>Ejemplo</h2>
+<p>Un aire acondicionado de 3.500 W a 25 metros en monofásica, con una caída máxima del 3 %: por caída de tensión basta con 2,3 mm², pero la intensidad es de 15,2 A, así que la sección comercial es de 2,5 mm².</p>
+<h2>Límites de caída de tensión</h2>
+<p>La ITC-BT-19 del mismo reglamento fija una caída máxima del 3 % en los circuitos interiores de las viviendas, y del 3 % para alumbrado y del 5 % para otros usos en el resto de instalaciones. Esta calculadora es orientativa: una instalación nueva o una reforma debe hacerla un instalador autorizado, que tendrá en cuenta el tipo de montaje, la temperatura y los cables agrupados.</p>
+""",
+        "faq": [
+            ("¿La longitud es de ida y vuelta?", "No: escribe solo la distancia de ida. En monofásica la fórmula ya multiplica por 2 para contar la vuelta por el neutro."),
+            ("¿Qué cable necesita un horno o una placa de inducción?", "En una vivienda, el circuito de cocina y horno se hace con 6 mm² y un magnetotérmico de 25 A, según la ITC-BT-25."),
+            ("¿Puedo usar un cable más grueso?", "Sí, siempre se puede usar una sección mayor: pierde menos tensión y se calienta menos. Lo que no se puede es usar una menor."),
+        ],
+        "relacionadas": ["vatios-a-amperios", "ley-de-ohm", "kva-a-kw", "potencia-contratada-luz"],
+    },
 ]
