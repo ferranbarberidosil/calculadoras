@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] percentiles-cuartiles — percentiles, cuartiles y rango intercuartílico de una lista de datos (matematicas)
-- [ ] nota-test-penalizacion — nota de un examen tipo test con penalización por fallos (matematicas)
-- [ ] litros-gasolina-por-euros — cuántos litros echo con X euros y cuántos km recorro (dia-a-dia)
-- [ ] autonomia-coche-deposito — cuántos kilómetros puedo hacer con el depósito o la reserva (dia-a-dia)
-- [ ] metros-tela-cortinas — cuántos metros de tela necesito para unas cortinas (dia-a-dia)
 - [ ] grava-arena-m3-toneladas — cuánta grava, arena o tierra necesito en m³ y toneladas (dia-a-dia)
 - [ ] velocidad-angular-rpm — rpm a rad/s y velocidad lineal de una rueda (conversores)
 - [ ] numeros-primos — saber si un número es primo y lista de primos hasta N (matematicas)
@@ -283,3 +278,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] signo-zodiaco-por-fecha — publicada el 2026-12-22
 - [x] tiempo-carga-movil — publicada el 2026-12-22
 - [x] ecuacion-de-la-recta — publicada el 2026-12-22
+- [x] percentiles-cuartiles — publicada el 2026-12-22
+- [x] nota-test-penalizacion — publicada el 2026-12-22
+- [x] litros-gasolina-por-euros — publicada el 2026-12-22
+- [x] autonomia-coche-deposito — publicada el 2026-12-22
+- [x] metros-tela-cortinas — publicada el 2026-12-22

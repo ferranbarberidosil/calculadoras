@@ -51,3 +51,4 @@
 | 2026-12-22 | 5 (publicadas directamente: conversor de presión, caudal y tiempo de llenado, talla de anillo, regla de tres compuesta y cuánta pasta o arroz por persona) | 280 |
 | 2026-12-22 | 5 (publicadas directamente: densidad, masa y volumen, progresiones aritméticas y geométricas, determinante e inversa de una matriz, litros de lluvia por m² y talla de bicicleta) | 285 |
 | 2026-12-22 | 5 (publicadas directamente: resistencias en serie y en paralelo, código de colores de resistencias, signo del zodiaco por fecha, tiempo de carga del móvil y ecuación de la recta) | 290 |
+| 2026-12-22 | 5 (publicadas directamente: percentiles y cuartiles, nota de un test con penalización, litros de gasolina por euros, autonomía del depósito y metros de tela para cortinas) | 295 |

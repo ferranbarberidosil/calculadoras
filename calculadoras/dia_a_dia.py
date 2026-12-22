@@ -4135,4 +4135,141 @@ return r;
         ],
         "relacionadas": ["edad", "dia-de-la-semana", "dias-de-vida", "cuenta-atras"],
     },
+    {
+        "slug": "litros-gasolina-por-euros",
+        "titulo": "Cuántos litros de gasolina echo con X euros",
+        "titulo_seo": "Cuántos litros de gasolina o diésel me dan con X euros y cuántos km recorro",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos litros de gasolina o diésel te dan por un importe y cuántos kilómetros podrás recorrer con ellos según el consumo de tu coche.",
+        "palabras": ["litros de gasolina por euros", "cuantos litros son 50 euros", "repostar", "cuantos km con 20 euros", "gasolina", "diesel", "precio litro"],
+        "intro": "Escribe cuánto dinero vas a echar, el precio del litro en la gasolinera y el consumo medio de tu coche.",
+        "campos": [
+            {"id": "eur", "etiqueta": "Dinero que vas a echar", "valor": 50, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "pr", "etiqueta": "Precio del litro", "valor": 1.55, "min": 0.01, "paso": 0.001, "unidad": "€/l"},
+            {"id": "cons", "etiqueta": "Consumo medio del coche", "valor": 6.5, "min": 0.1, "paso": 0.1, "unidad": "l/100 km"},
+        ],
+        "calculo": r"""
+if (!(v.eur > 0 && v.pr > 0 && v.cons > 0)) return "Escribe el importe, el precio del litro y el consumo del coche.";
+var l = v.eur / v.pr, km = l / v.cons * 100;
+return [
+  ["Litros que te dan", l, "num"],
+  ["Kilómetros que puedes recorrer", Math.round(km), "int"],
+  ["Coste por kilómetro", v.pr * v.cons / 100, "eur"],
+  ["Coste de 100 km", v.pr * v.cons, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Litros = euros ÷ precio del litro · Kilómetros = litros ÷ consumo × 100</code>
+<p>Ejemplo: con 50 € a 1,55 €/l te dan 50 ÷ 1,55 = <strong>32,26 litros</strong>. Si tu coche gasta 6,5 l/100 km, recorrerás 32,26 ÷ 6,5 × 100 ≈ <strong>496 km</strong>. Cada kilómetro te cuesta 1,55 × 6,5 ÷ 100 ≈ 0,10 €.</p>
+<p>El consumo real depende de cómo conduzcas: en ciudad, con aire acondicionado o a más de 120 km/h puede subir bastante respecto al que da el fabricante. El consumo medio que marca el ordenador de a bordo suele ser la mejor referencia.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros son 20 euros de gasolina?", "Depende del precio: a 1,55 €/l son unos 12,9 litros; a 1,45 €/l, unos 13,8 litros."),
+            ("¿Cómo sé cuánto consume mi coche?", "Llena el depósito, pon a cero el cuentakilómetros parcial y, en el siguiente repostaje, divide los litros que entran entre los km recorridos y multiplica por 100."),
+            ("¿Dónde veo el precio de la gasolina?", "En el surtidor o en el Geoportal de gasolineras del Ministerio para la Transición Ecológica, que publica los precios de todas las estaciones de España."),
+        ],
+        "relacionadas": ["consumo-combustible", "coste-viaje-coche", "autonomia-coche-deposito", "consumo-l100km-a-kml"],
+    },
+    {
+        "slug": "autonomia-coche-deposito",
+        "titulo": "Cuántos kilómetros puedo hacer con el depósito o la reserva",
+        "titulo_seo": "Autonomía del coche: cuántos km puedo hacer con lo que queda en el depósito o en reserva",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos kilómetros puedes recorrer con el combustible que te queda, con la reserva o con el depósito lleno, y cuánto cuesta llenarlo.",
+        "palabras": ["autonomia coche", "cuantos km con la reserva", "km con el deposito lleno", "deposito", "reserva gasolina", "cuantos kilometros me quedan", "autonomia deposito"],
+        "intro": "Escribe la capacidad del depósito, cuánto te queda (en porcentaje de la aguja) y el consumo medio del coche.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capacidad del depósito", "valor": 50, "min": 1, "paso": 1, "unidad": "litros"},
+            {"id": "pct", "etiqueta": "Lo que queda en el depósito", "valor": 25, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "res", "etiqueta": "Litros de la reserva (mira el manual)", "valor": 7, "min": 0, "paso": "any", "unidad": "litros"},
+            {"id": "cons", "etiqueta": "Consumo medio del coche", "valor": 6.5, "min": 0.1, "paso": 0.1, "unidad": "l/100 km"},
+            {"id": "pr", "etiqueta": "Precio del litro", "valor": 1.55, "min": 0, "paso": 0.001, "unidad": "€/l"},
+        ],
+        "calculo": r"""
+if (!(v.cap > 0 && v.cons > 0)) return "Escribe la capacidad del depósito y el consumo del coche.";
+if (!(v.pct >= 0 && v.pct <= 100)) return "Lo que queda tiene que estar entre 0 y 100 %.";
+var l = v.cap * v.pct / 100, km = l / v.cons * 100;
+var r = [
+  ["Kilómetros que puedes hacer con lo que queda", Math.round(km), "int"],
+  ["Con un margen de seguridad del 15 %", Math.round(km * 0.85), "int"],
+  ["Litros que quedan", l, "num"],
+  ["Kilómetros con la reserva", v.res > 0 ? Math.round(v.res / v.cons * 100) : "—", v.res > 0 ? "int" : "texto"],
+  ["Kilómetros con el depósito lleno", Math.round(v.cap / v.cons * 100), "int"],
+];
+if (v.pr > 0) r.push(["Coste de llenar el depósito", (v.cap - l) * v.pr, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Litros que quedan = capacidad × % ÷ 100 · Km = litros ÷ consumo × 100</code>
+<p>Ejemplo: en un depósito de 50 litros con la aguja a un cuarto (25 %) quedan 12,5 litros. Con un consumo de 6,5 l/100 km, dan para unos <strong>192 km</strong>. Llenarlo a 1,55 €/l cuesta 37,5 × 1,55 ≈ 58,13 €.</p>
+<h2>La reserva</h2>
+<p>La luz de reserva se enciende cuando quedan unos litros, normalmente entre 5 y 10 según el coche (lo pone el manual). Con 7 litros y 6,5 l/100 km, la reserva da para unos 108 km, pero no conviene apurarla: la aguja no es exacta y en pendientes o con tráfico el consumo sube.</p>
+<p>Por eso mostramos también la autonomía con un 15 % de margen. Y en los diésel, quedarse sin combustible puede obligar a purgar el circuito.</p>
+""",
+        "faq": [
+            ("¿Cuántos km puedo hacer en reserva?", "En la mayoría de coches, entre 50 y 100 km, según los litros de la reserva y el consumo. Calcúlalo con los datos de tu manual, pero no lo apures."),
+            ("¿Es malo circular en reserva?", "No pasa nada por hacerlo de vez en cuando, pero quedarse sin combustible puede dañar la bomba y, en un diésel, meter aire en el circuito."),
+            ("¿Es fiable el ordenador de a bordo?", "La autonomía que muestra se basa en el consumo de los últimos kilómetros, así que cambia mucho entre ciudad y autovía. Es una buena guía, pero no exacta."),
+        ],
+        "relacionadas": ["litros-gasolina-por-euros", "consumo-combustible", "coste-viaje-coche", "capacidad-deposito-litros"],
+    },
+    {
+        "slug": "metros-tela-cortinas",
+        "titulo": "Cuántos metros de tela necesito para unas cortinas",
+        "titulo_seo": "Calcular los metros de tela para cortinas según la ventana y el fruncido",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos metros de tela necesitas para unas cortinas según el ancho de la barra, la altura, el fruncido, los paños y el ancho de la tela.",
+        "palabras": ["metros de tela cortinas", "cuanta tela para cortinas", "fruncido cortinas", "medir cortinas", "tela de altura", "confeccion cortinas", "visillos"],
+        "intro": "Mide el ancho de la barra o riel y la altura desde la barra hasta donde quieres que llegue la cortina. Elige el fruncido, el número de paños y el ancho de la tela.",
+        "campos": [
+            {"id": "an", "etiqueta": "Ancho de la barra o riel", "valor": 200, "min": 10, "paso": 1, "unidad": "cm"},
+            {"id": "al", "etiqueta": "Altura de la cortina terminada", "valor": 250, "min": 10, "paso": 1, "unidad": "cm"},
+            {"id": "fr", "etiqueta": "Fruncido", "tipo": "opciones", "valor": "2", "opciones": [("1.5", "Suave (× 1,5): ollaos, ondas"), ("2", "Normal (× 2): fruncido clásico"), ("2.5", "Denso (× 2,5): visillos, tablas"), ("3", "Muy denso (× 3): telas muy finas")]},
+            {"id": "pa", "etiqueta": "Número de paños", "tipo": "opciones", "valor": "2", "opciones": [("1", "Un paño"), ("2", "Dos paños (se abre por el centro)")]},
+            {"id": "tela", "etiqueta": "Ancho de la tela", "valor": 140, "min": 50, "paso": 1, "unidad": "cm"},
+        ],
+        "calculo": r"""
+if (!(v.an > 0 && v.al > 0 && v.tela > 0)) return "Escribe el ancho de la barra, la altura de la cortina y el ancho de la tela.";
+var pa = parseInt(v.pa, 10), fr = parseFloat(v.fr);
+var corte = v.al + 25;
+var anchoPano = v.an * fr / pa + 10;
+var anchoTotal = anchoPano * pa;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var r;
+if (v.tela >= corte) {
+  r = [["Metros de tela", f(Math.ceil(anchoTotal) / 100) + " m", "texto"],
+       ["Cómo cortarla", "La tela es más ancha que la altura: se usa a lo alto (tela de altura), sin costuras", "texto"]];
+} else {
+  var anchos = Math.ceil(anchoPano / v.tela) * pa;
+  r = [["Metros de tela", f(anchos * corte / 100) + " m", "texto"],
+       ["Cómo cortarla", anchos + " anchos de tela de " + f(corte) + " cm (" + anchos / pa + " por paño, unidos con costura)", "texto"]];
+}
+r.push(["Ancho de tela necesario (con fruncido y dobladillos)", f(anchoTotal) + " cm", "texto"]);
+r.push(["Largo de corte (altura + 25 cm de bajo y cabecera)", f(corte) + " cm", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<ol>
+<li><strong>Ancho</strong>: ancho de la barra × fruncido, más 10 cm por paño para los dobladillos de los lados.</li>
+<li><strong>Largo de corte</strong>: altura terminada + 25 cm (unos 15 cm de bajo y 10 cm de cabecera).</li>
+<li>Si la tela es más ancha que el largo de corte (las «telas de altura» de 280 o 300 cm), se coloca a lo alto y basta con comprar el ancho necesario. Si no, se cortan tantos anchos de tela como hagan falta para cada paño y se cosen entre sí.</li>
+</ol>
+<h2>Ejemplo</h2>
+<p>Barra de 200 cm, 250 cm de altura, fruncido normal (× 2) y dos paños. Cada paño necesita 200 × 2 ÷ 2 + 10 = 210 cm de ancho y el largo de corte es 275 cm.</p>
+<ul>
+<li>Con tela de 140 cm: 2 anchos por paño, 4 anchos de 2,75 m = <strong>11 m</strong>.</li>
+<li>Con tela de altura de 280 cm: se usa a lo alto y bastan <strong>4,20 m</strong>.</li>
+</ul>
+<p>Si la tela tiene un dibujo que se repite, compra un poco más (un repetido por cada ancho) para que coincida al coser.</p>
+""",
+        "faq": [
+            ("¿Cuánto fruncido necesita una cortina?", "Lo habitual es el doble del ancho de la barra. Para cortinas de ollaos u ondas basta con 1,5 veces, y para visillos finos se usa 2,5 o 3 veces."),
+            ("¿Cuánto más ancha que la ventana tiene que ser la barra?", "Se suele dejar entre 15 y 20 cm por cada lado, para que la cortina abierta no tape el cristal."),
+            ("¿Qué es una tela de altura?", "Una tela de 280 o 300 cm de ancho que se coloca girada, de modo que su ancho es la altura de la cortina. Así no hace falta coser varios anchos."),
+        ],
+        "relacionadas": ["rollos-papel-pintado", "metros-cuadrados-habitacion", "litros-pintura", "cm-pulgadas"],
+    },
 ]

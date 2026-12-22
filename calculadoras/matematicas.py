@@ -2347,4 +2347,118 @@ return r;
         ],
         "relacionadas": ["distancia-entre-dos-puntos", "pendiente-porcentaje-grados", "sistema-ecuaciones-2x2", "ecuacion-primer-grado"],
     },
+    {
+        "slug": "percentiles-cuartiles",
+        "titulo": "Calculadora de percentiles y cuartiles",
+        "titulo_seo": "Calcular percentiles, cuartiles y rango intercuartílico de una lista de datos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula los cuartiles (Q1, Q2 y Q3), el rango intercuartílico, los valores atípicos y cualquier percentil de una lista de números.",
+        "palabras": ["percentiles", "cuartiles", "rango intercuartilico", "percentil 90", "q1 q3", "diagrama de caja", "valores atipicos", "estadistica"],
+        "intro": "Escribe los datos separados por espacios o punto y coma y el percentil que quieres calcular.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Lista de números", "tipo": "texto", "valor": "3 7 8 5 12 14 21 13 18", "ejemplo": "Por ejemplo: 3 7 8 5 12 14 21 13 18"},
+            {"id": "p", "etiqueta": "Percentil que quieres calcular", "valor": 90, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var txt = String(v.datos || "").trim();
+var trozos = txt.split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+if (xs.length < 2) return "Escribe al menos dos números.";
+if (!(v.p >= 0 && v.p <= 100)) return "El percentil tiene que estar entre 0 y 100.";
+xs.sort(function (a, b) { return a - b; });
+var N = xs.length;
+var P = function (p) { var h = (N - 1) * p / 100, lo = Math.floor(h), hi = Math.ceil(h); return xs[lo] + (h - lo) * (xs[hi] - xs[lo]); };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var q1 = P(25), q2 = P(50), q3 = P(75), iqr = q3 - q1, li = q1 - 1.5 * iqr, ls = q3 + 1.5 * iqr;
+var at = xs.filter(function (x) { return x < li || x > ls; });
+return [
+  ["Percentil " + f(v.p), f(P(v.p)), "texto"],
+  ["Primer cuartil (Q1, percentil 25)", f(q1), "texto"],
+  ["Mediana (Q2, percentil 50)", f(q2), "texto"],
+  ["Tercer cuartil (Q3, percentil 75)", f(q3), "texto"],
+  ["Rango intercuartílico (Q3 − Q1)", f(iqr), "texto"],
+  ["Mínimo y máximo", f(xs[0]) + " y " + f(xs[N - 1]), "texto"],
+  ["Valores atípicos (fuera de " + f(li) + " a " + f(ls) + ")", at.length ? at.map(f).join("; ") : "Ninguno", "texto"],
+  ["Datos ordenados (" + N + ")", xs.slice(0, 40).map(f).join("; ") + (N > 40 ? "; …" : ""), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué es un percentil</h2>
+<p>El percentil p es el valor que deja por debajo el p % de los datos. Los <strong>cuartiles</strong> son tres percentiles concretos: Q1 (25 %), Q2 o mediana (50 %) y Q3 (75 %).</p>
+<h2>Cómo se calcula</h2>
+<p>Se ordenan los datos y se busca la posición h = (n − 1) · p ÷ 100, contando desde 0. Si h no es un número entero, se interpola entre los dos datos vecinos. Es el mismo método que usan Excel (PERCENTIL.INC) y Google Sheets.</p>
+<p>Ejemplo con 3, 5, 7, 8, 12, 13, 14, 18, 21 (n = 9): Q1 está en la posición 2 → <strong>7</strong>; la mediana en la 4 → 12; Q3 en la 6 → 14. El percentil 90 está en la posición 7,2 → 18 + 0,2 × (21 − 18) = 18,6.</p>
+<h2>Rango intercuartílico y valores atípicos</h2>
+<p>El rango intercuartílico (RIC = Q3 − Q1) mide la dispersión del 50 % central de los datos. Se suele considerar atípico todo valor por debajo de Q1 − 1,5 · RIC o por encima de Q3 + 1,5 · RIC. Son los puntos sueltos de un diagrama de caja.</p>
+<p>Hay otros métodos para calcular cuartiles (por ejemplo, el de las medianas de cada mitad), así que tu libro puede dar valores algo distintos con pocos datos.</p>
+""",
+        "faq": [
+            ("¿Qué significa estar en el percentil 90?", "Que el 90 % de los datos está por debajo de tu valor y solo el 10 % por encima. Por ejemplo, un niño en el percentil 90 de altura es más alto que 9 de cada 10 de su edad."),
+            ("¿La mediana es lo mismo que el percentil 50?", "Sí: la mediana es el segundo cuartil (Q2) y el percentil 50."),
+            ("¿Por qué mi calculadora da otros cuartiles?", "Porque hay varios métodos. Aquí se usa la interpolación lineal de Excel (PERCENTIL.INC). Con muchos datos, todos los métodos dan casi lo mismo."),
+        ],
+        "relacionadas": ["media-mediana-moda", "desviacion-tipica", "media-ponderada", "tamano-muestra"],
+    },
+    {
+        "slug": "nota-test-penalizacion",
+        "titulo": "Nota de un examen tipo test con penalización",
+        "titulo_seo": "Calcular la nota de un examen tipo test con fallos que restan",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la nota de un examen tipo test en el que los fallos restan: con la fórmula aciertos − fallos/(opciones − 1) o con la penalización que elijas.",
+        "palabras": ["nota examen tipo test", "fallos restan", "penalizacion test", "examen tipo test", "nota oposiciones", "aciertos menos fallos", "test penalizacion"],
+        "intro": "Escribe cuántas preguntas tiene el examen, cuántas has acertado y cuántas has fallado (las que dejas en blanco no cuentan) y cómo penalizan los fallos.",
+        "campos": [
+            {"id": "tot", "etiqueta": "Número de preguntas", "valor": 40, "min": 1, "paso": 1},
+            {"id": "ac", "etiqueta": "Aciertos", "valor": 28, "min": 0, "paso": 1},
+            {"id": "fa", "etiqueta": "Fallos", "valor": 8, "min": 0, "paso": 1},
+            {"id": "pen", "etiqueta": "Cuánto resta cada fallo", "tipo": "opciones", "valor": "auto", "opciones": [("auto", "Según las opciones: 1/(opciones − 1)"), ("0.25", "0,25 de un acierto"), ("0.333333333333", "1/3 de un acierto"), ("0.5", "Medio acierto"), ("1", "Un acierto entero"), ("0", "No restan")]},
+            {"id": "op", "etiqueta": "Opciones de respuesta por pregunta", "valor": 4, "min": 2, "max": 10, "paso": 1, "segun": {"pen": {"auto": "Opciones de respuesta por pregunta", "0.25": None, "0.333333333333": None, "0.5": None, "1": None, "0": None}}},
+            {"id": "max", "etiqueta": "Nota máxima", "valor": 10, "min": 1, "paso": "any"},
+        ],
+        "calculo": r"""
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 3 }); };
+var tot = Math.floor(v.tot), ac = Math.floor(v.ac), fa = Math.floor(v.fa);
+if (!(tot >= 1) || !(ac >= 0) || !(fa >= 0)) return "Escribe el número de preguntas, de aciertos y de fallos.";
+if (ac + fa > tot) return "Los aciertos y los fallos suman más que el número de preguntas.";
+var pen = v.pen === "auto" ? (v.op >= 2 ? 1 / (Math.floor(v.op) - 1) : NaN) : parseFloat(v.pen);
+if (!isFinite(pen)) return "Las preguntas tienen que tener al menos 2 opciones.";
+var netos = ac - fa * pen, nota = Math.max(0, netos) / tot * v.max;
+return [
+  ["Nota", f(nota) + " sobre " + f(v.max), "texto"],
+  ["Aciertos netos", f(netos), "texto"],
+  ["Puntos que restan los fallos", f(fa * pen * v.max / tot), "texto"],
+  ["Nota sin penalización", f(ac / tot * v.max), "texto"],
+  ["Preguntas en blanco", tot - ac - fa, "int"],
+  ["Cada fallo resta", f(pen) + " aciertos (" + f(pen * v.max / tot) + " puntos)", "texto"],
+  ["Aciertos netos para el aprobado (la mitad)", f(tot / 2), "texto"],
+];
+""",
+        "explicacion": """
+<h2>La fórmula habitual</h2>
+<p>En muchos exámenes tipo test (oposiciones, carnet, universidad) cada fallo resta una parte de un acierto para que contestar al azar no compense. Lo más común es restar 1/(k − 1), siendo k el número de opciones:</p>
+<code class="formula">Nota = (aciertos − fallos ÷ (k − 1)) ÷ preguntas × nota máxima</code>
+<p>Con 4 opciones cada fallo resta 1/3 de acierto; con 3 opciones, 1/2; con 5 opciones, 1/4. Las preguntas en blanco no suman ni restan.</p>
+<h2>Ejemplo</h2>
+<p>Examen de 40 preguntas con 4 opciones: 28 aciertos y 8 fallos. Aciertos netos = 28 − 8 ÷ 3 = 25,33. Nota = 25,33 ÷ 40 × 10 = <strong>6,33</strong>. Sin penalización habría sido un 7.</p>
+<h2>¿Conviene arriesgar?</h2>
+<p>Con la penalización 1/(k − 1), contestar completamente al azar da, de media, 0 puntos. Pero si puedes descartar al menos una opción, arriesgar sale a cuenta de media.</p>
+<p>Comprueba siempre en las bases del examen cómo se penaliza: algunos usan 0,25 o 0,33 fijos, o no penalizan.</p>
+""",
+        "faq": [
+            ("¿Cuánto resta un fallo con 4 opciones?", "Normalmente un tercio de un acierto. En un test de 100 preguntas sobre 10, cada acierto vale 0,1 y cada fallo resta 0,033."),
+            ("¿Las preguntas en blanco restan?", "Casi nunca: en la mayoría de exámenes las preguntas sin contestar valen 0, ni suman ni restan."),
+            ("¿Puede salir una nota negativa?", "Con la fórmula sí, si fallas mucho más de lo que aciertas, pero lo normal es que la nota mínima sea 0. Esta calculadora no baja de 0."),
+        ],
+        "relacionadas": ["nota-sobre-10", "nota-examen-final", "nota-media", "probabilidad"],
+    },
 ]
