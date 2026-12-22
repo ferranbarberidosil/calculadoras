@@ -7,12 +7,7 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] hipoteca-joven-aval-ico — cuánto ahorro necesito con la hipoteca joven con aval público del ICO (necesita fuente oficial) (prestamos-e-hipotecas)
-- [ ] cuota-hipoteca-segun-sueldo-pareja — hipoteca en pareja: cuánto paga cada uno según sus ingresos y su porcentaje de propiedad (prestamos-e-hipotecas)
 - [ ] prestamo-familiar — préstamo entre familiares: cuadro de pagos y tributación (necesita fuente de la Agencia Tributaria) (prestamos-e-hipotecas)
-- [ ] coste-total-hipoteca — coste real de una hipoteca: intereses, gastos, seguros y tasación en toda su vida (prestamos-e-hipotecas)
-- [ ] hipoteca-cuota-anual-semestral — cuota de un préstamo con pagos trimestrales, semestrales o anuales (prestamos-e-hipotecas)
-- [ ] tarjeta-revolving-coste — cuánto cuesta de verdad una tarjeta revolving pagando el mínimo (prestamos-e-hipotecas)
-- [ ] amortizar-o-ahorrar — amortizar un préstamo personal o guardar el dinero en una cuenta remunerada (prestamos-e-hipotecas)
 - [ ] descuento-pagare — cuánto cobro al descontar un pagaré o una factura en el banco (prestamos-e-hipotecas)
 - [ ] hipoteca-segunda-vivienda — hipoteca para una segunda vivienda: entrada, cuota y gastos (prestamos-e-hipotecas)
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
@@ -452,3 +447,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] intereses-hipoteca-por-anio — publicada el 2026-12-22
 - [x] intereses-prestamo-por-dias — publicada el 2026-12-22
 - [x] cuanto-me-prestan-segun-cuota — publicada el 2026-12-22
+- [x] cuota-hipoteca-segun-sueldo-pareja — publicada el 2026-12-22
+- [x] coste-total-hipoteca — publicada el 2026-12-22
+- [x] hipoteca-cuota-anual-semestral — publicada el 2026-12-22
+- [x] tarjeta-revolving-coste — publicada el 2026-12-22
+- [x] amortizar-o-ahorrar — publicada el 2026-12-22

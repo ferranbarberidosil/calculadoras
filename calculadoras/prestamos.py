@@ -1746,4 +1746,284 @@ return [
         ],
         "relacionadas": ["prestamo-personal", "cuanta-hipoteca-puedo-pagar", "ratio-endeudamiento", "plazo-prestamo-segun-cuota"],
     },
+    {
+        "slug": "cuota-hipoteca-segun-sueldo-pareja",
+        "titulo": "Hipoteca en pareja: cuánto paga cada uno",
+        "titulo_seo": "Hipoteca en pareja: cuánto paga cada uno según sueldo y propiedad",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Reparte la cuota de una hipoteca en pareja según el porcentaje de propiedad de cada uno o según sus ingresos, y mira qué parte del sueldo se lleva.",
+        "palabras": ["hipoteca en pareja", "cuanto paga cada uno hipoteca", "repartir cuota hipoteca", "hipoteca segun ingresos pareja", "porcentaje propiedad hipoteca", "hipoteca a medias"],
+        "intro": "Escribe el importe de la hipoteca, el interés, el plazo, el sueldo neto de cada uno y qué parte del piso es de cada uno. Verás la cuota de cada uno con los dos repartos.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 180000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "inga", "etiqueta": "Sueldo neto mensual de la persona 1", "valor": 2000, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "ingb", "etiqueta": "Sueldo neto mensual de la persona 2", "valor": 1500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "propa", "etiqueta": "Parte del piso de la persona 1", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+var a = Number(v.inga) || 0, b = Number(v.ingb) || 0, pa = (Number(v.propa) || 0) / 100;
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(a + b > 0)) return "Escribe el sueldo de al menos una persona.";
+if (pa < 0 || pa > 1) return "La parte del piso tiene que estar entre 0 y 100 %.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var r = [
+  ["Cuota mensual total", c, "eur"],
+  ["Persona 1 según su parte del piso", c * pa, "eur"],
+  ["Persona 2 según su parte del piso", c * (1 - pa), "eur"],
+  ["Persona 1 según sus ingresos", c * a / (a + b), "eur"],
+  ["Persona 2 según sus ingresos", c * b / (a + b), "eur"],
+  ["Parte de los ingresos de los dos", c / (a + b) * 100, "pct"],
+];
+if (a > 0) r.push(["Esfuerzo de la persona 1 pagando según el piso", c * pa / a * 100, "pct"]);
+if (b > 0) r.push(["Esfuerzo de la persona 2 pagando según el piso", c * (1 - pa) / b * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula la cuota con el sistema francés:</p>
+<code class="formula">Cuota = Importe × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>donde i es el TIN mensual y n el número de cuotas. Después se reparte de dos formas:</p>
+<ul>
+<li><strong>Según la propiedad:</strong> cada uno paga el porcentaje del piso que figura a su nombre en la escritura. Es lo más coherente si algún día os separáis.</li>
+<li><strong>Según los ingresos:</strong> cada uno paga en proporción a lo que gana. Así a los dos os pesa igual en el sueldo.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Hipoteca de 180.000 € al 3 % a 30 años: cuota de 758,89 €. Si el piso es al 50 %, cada uno paga 379,44 €. Según los ingresos (2.000 € y 1.500 €), la persona 1 pagaría 433,65 € y la persona 2, 325,24 €. Entre los dos dedicáis el 21,7 % de los ingresos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los bancos suelen pedir que la cuota no pase del 30–35 % de los ingresos netos. Si pagáis según el sueldo pero el piso es al 50 %, quien más pone está aportando más a un bien que es de los dos: conviene dejarlo por escrito o ajustar los porcentajes de la escritura.</p>
+""",
+        "faq": [
+            ("¿Ante el banco quién debe la hipoteca?", "Normalmente los dos titulares responden de toda la deuda (solidariamente), aunque entre vosotros paguéis porcentajes distintos."),
+            ("¿Podemos tener el piso al 60 % y al 40 %?", "Sí. Se indica en la escritura de compraventa, y lo lógico es que cada uno aporte a la entrada y a la cuota en esa proporción."),
+            ("¿Y los gastos de la casa?", "Para los gastos comunes del día a día puedes usar la calculadora de gastos en pareja, que reparte también según ingresos."),
+        ],
+        "relacionadas": ["hipoteca", "ahorro-en-pareja", "cuanta-hipoteca-puedo-pagar", "ratio-endeudamiento"],
+    },
+    {
+        "slug": "coste-total-hipoteca",
+        "titulo": "Coste total de una hipoteca",
+        "titulo_seo": "Coste total de una hipoteca: intereses, seguros y gastos",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula lo que cuesta de verdad una hipoteca en toda su vida: intereses, seguros, tasación y otros gastos, el coste mensual real y la TAE resultante.",
+        "palabras": ["coste total hipoteca", "cuanto cuesta una hipoteca", "coste real hipoteca", "hipoteca con seguros", "tae real hipoteca", "cuanto pagare en total por mi hipoteca"],
+        "intro": "Escribe el importe, el interés y el plazo, lo que pagas de gastos al firmar y los seguros que te exige el banco. Verás lo que cuesta la hipoteca de principio a fin.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "gastos", "etiqueta": "Gastos al firmar que pagas tú (tasación, comisión de apertura…)", "valor": 500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "hogar", "etiqueta": "Seguro de hogar al año", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "vida", "etiqueta": "Seguro de vida al año", "valor": 400, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+var G = Number(v.gastos) || 0, S = (Number(v.hogar) || 0) + (Number(v.vida) || 0);
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (G >= P) return "Los gastos no pueden ser mayores que el importe.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var pago = c + S / 12;
+function va(r) { return r === 0 ? pago * n : pago * (1 - Math.pow(1 + r, -n)) / r; }
+var lo = 0, hi = 1, neto = P - G;
+if (va(0) < neto) return "Con esos datos no se puede calcular la TAE.";
+for (var k = 0; k < 200; k++) { var m = (lo + hi) / 2; if (va(m) > neto) lo = m; else hi = m; }
+var tae = (Math.pow(1 + lo, 12) - 1) * 100;
+var I = c * n - P, segT = S * n / 12;
+return [
+  ["Coste total (intereses + seguros + gastos)", I + segT + G, "eur"],
+  ["Intereses", I, "eur"],
+  ["Seguros en toda la vida del préstamo", segT, "eur"],
+  ["Gastos al firmar", G, "eur"],
+  ["Cuota de la hipoteca", c, "eur"],
+  ["Coste mensual real con seguros", pago, "eur"],
+  ["Total que pagarás", c * n + segT + G, "eur"],
+  ["TAE con seguros y gastos (aprox.)", tae, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cuota sale del sistema francés con el TIN. A los intereses se suman los seguros de todos los años y los gastos que pagas al firmar:</p>
+<code class="formula">Coste total = (Cuota × n − Importe) + Seguros anuales × años + Gastos</code>
+<p>La TAE aproximada es el tipo de interés que iguala el dinero que recibes de verdad (importe menos gastos) con todo lo que pagas cada mes (cuota más la parte mensual de los seguros). Se calcula por tanteo y se anualiza.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € al 2,8 % a 25 años: cuota de 695,81 € e intereses de unos 58.740 €. Con 700 € al año de seguros (17.500 € en 25 años) y 500 € de tasación, el coste total ronda los 76.740 €, y la TAE con seguros sube a algo más del 3,6 %.</p>
+<h2>Qué gastos paga cada uno</h2>
+<p>Desde la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="nofollow">Ley 5/2019 de crédito inmobiliario</a> (artículo 14), el banco paga la notaría de la hipoteca, el registro y la gestoría; tú pagas la tasación (y las copias de la escritura que pidas). Por eso aquí solo se cuentan como gastos los que te tocan a ti.</p>
+""",
+        "faq": [
+            ("¿Por qué la TAE oficial del banco es distinta?", "La TAE oficial incluye los seguros solo si son obligatorios y con el precio que estima el banco. Aquí se incluyen los que escribas, para ver el coste real."),
+            ("¿Los seguros suben con los años?", "El de vida suele subir con la edad, aunque baja el capital asegurado. Esta calculadora usa un importe fijo, así que es una aproximación."),
+            ("¿Merece la pena aceptar seguros para bajar el interés?", "Depende de lo que cuesten. Compara con la calculadora de hipoteca bonificada."),
+        ],
+        "relacionadas": ["hipoteca", "hipoteca-bonificada-compensa", "tae", "intereses-hipoteca-por-anio"],
+    },
+    {
+        "slug": "hipoteca-cuota-anual-semestral",
+        "titulo": "Cuota de un préstamo trimestral, semestral o anual",
+        "titulo_seo": "Cuota de un préstamo con pagos trimestrales, semestrales o anuales",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un préstamo o hipoteca que se paga cada trimestre, semestre o año, y compara los intereses con el pago mensual.",
+        "palabras": ["cuota trimestral prestamo", "cuota semestral", "cuota anual prestamo", "prestamo pago anual", "hipoteca cuota trimestral", "periodicidad de pago prestamo"],
+        "intro": "Escribe el importe, el interés, el plazo y cada cuánto pagas. Verás la cuota, los intereses y la diferencia con pagar cada mes.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 5, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "f", "etiqueta": "Frecuencia de pago", "tipo": "opciones", "valor": 2, "opciones": [(12, "Mensual"), (4, "Trimestral"), (2, "Semestral"), (1, "Anual")]},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), t = (Number(v.tin) || 0) / 100, A = Number(v.anios), f = Number(v.f) || 12;
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(A > 0)) return "Escribe el plazo.";
+function cuota(fr) { var i = t / fr, n = Math.round(A * fr); return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var n = Math.round(A * f), c = cuota(f), cm = cuota(12), nm = Math.round(A * 12);
+return [
+  ["Cuota de cada pago", c, "eur"],
+  ["Número de pagos", n, "int"],
+  ["Intereses totales", c * n - P, "eur"],
+  ["Total a devolver", c * n, "eur"],
+  ["Equivalente al mes", c * f / 12, "eur"],
+  ["Cuota si pagaras cada mes", cm, "eur"],
+  ["Intereses de más frente al pago mensual", (c * n - P) - (cm * nm - P), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Es la fórmula del sistema francés, pero con el interés y el número de pagos del periodo elegido:</p>
+<code class="formula">Cuota = Importe × i ÷ (1 − (1 + i)<sup>−n</sup>), con i = TIN ÷ pagos al año y n = años × pagos al año</code>
+<h2>Ejemplo</h2>
+<p>20.000 € al 6 % a 5 años con pagos semestrales: 10 cuotas de 2.344,61 € y 3.446 € de intereses. Pagando cada mes, la cuota sería de 386,66 € y los intereses, 3.200 €: unos 246 € menos.</p>
+<h2>Por qué pagar menos a menudo sale más caro</h2>
+<p>Con pagos espaciados, el capital tarda más en bajar, así que durante más tiempo pagas intereses sobre una deuda mayor. A cambio, tienes menos pagos que atender, algo útil si cobras por campañas o tienes ingresos estacionales (agricultura, turismo, autónomos).</p>
+""",
+        "faq": [
+            ("¿El TIN cambia con la frecuencia?", "El TIN es el mismo, pero la TAE no: con pagos mensuales los intereses se pagan antes y la TAE es algo mayor que con pagos anuales para un mismo TIN."),
+            ("¿Qué préstamos se pagan así?", "Préstamos agrarios, algunos préstamos a empresas o autónomos y préstamos entre particulares. Las hipotecas de particulares suelen ser mensuales."),
+            ("¿Puedo cambiar la frecuencia más adelante?", "Solo si el banco acepta una novación del préstamo, que puede tener costes."),
+        ],
+        "relacionadas": ["prestamo-personal", "tae", "cuadro-amortizacion-prestamo", "hipoteca"],
+    },
+    {
+        "slug": "tarjeta-revolving-coste",
+        "titulo": "Coste de una tarjeta revolving pagando el mínimo",
+        "titulo_seo": "Tarjeta revolving: cuánto cuesta pagando el mínimo cada mes",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Descubre cuántos años tardas en pagar una tarjeta revolving si pagas solo el mínimo (un % de la deuda) y cuántos intereses pagas, frente a una cuota fija.",
+        "palabras": ["tarjeta revolving", "pagar el minimo tarjeta", "coste revolving", "cuanto cuesta una revolving", "pago minimo tarjeta credito", "deuda revolving interminable"],
+        "intro": "Escribe la deuda, el interés y el pago mínimo de tu tarjeta (un porcentaje de la deuda con un importe mínimo). Verás cuánto tardas en pagarla y lo que te cuesta.",
+        "campos": [
+            {"id": "deuda", "etiqueta": "Deuda de la tarjeta", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 20, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "pct", "etiqueta": "Pago mínimo: porcentaje de la deuda", "valor": 3, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "minimo", "etiqueta": "Pago mínimo: importe mínimo", "valor": 25, "unidad": "€", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var D = Number(v.deuda), i = (Number(v.tin) || 0) / 1200, p = (Number(v.pct) || 0) / 100, m = Number(v.minimo) || 0;
+if (!(D > 0)) return "Escribe la deuda.";
+if (!(p > 0) && !(m > 0)) return "Escribe el pago mínimo.";
+var s = D, mes = 0, I = 0, pagado = 0, primera = 0;
+while (s > 0.005 && mes < 1200) {
+  var int = s * i, pago = Math.max(s * p, m);
+  if (pago > s + int) pago = s + int;
+  if (mes === 0) { primera = pago; if (pago <= int) return "Con ese pago mínimo la deuda no baja nunca: solo cubres los intereses."; }
+  s = s + int - pago; I += int; pagado += pago; mes++;
+}
+if (s > 0.005) return "Con ese pago mínimo tardarías más de 100 años en pagar la deuda.";
+var nf = i === 0 ? D / primera : -Math.log(1 - D * i / primera) / Math.log(1 + i);
+var nfr = Math.ceil(nf), If = primera * nf - D;
+return [
+  ["Meses hasta pagarla pagando el mínimo", mes, "meses"],
+  ["Años", mes / 12, "anios"],
+  ["Intereses pagando el mínimo", I, "eur"],
+  ["Total pagado", pagado, "eur"],
+  ["Primer pago mínimo", primera, "eur"],
+  ["Meses si mantienes fijo el primer pago", nfr, "meses"],
+  ["Intereses con ese pago fijo", If, "eur"],
+  ["Ahorro pagando siempre el primer importe", I - If, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se simula la tarjeta mes a mes. Cada mes se suman los intereses a la deuda y se resta el pago mínimo, que es un porcentaje de la deuda pendiente con un importe mínimo:</p>
+<code class="formula">Pago = máx(Deuda × %, mínimo) · Deuda nueva = Deuda × (1 + TIN ÷ 12) − Pago</code>
+<p>Como el pago es un porcentaje de lo que debes, cada mes pagas un poco menos y la deuda baja cada vez más despacio. Es la trampa de las revolving.</p>
+<h2>Ejemplo</h2>
+<p>3.000 € al 20 % pagando el 3 % (mínimo 25 €): el primer pago es de 90 €, pero acabas tardando unos 12 años y pagando más de 3.100 € de intereses. Si mantienes los 90 € fijos cada mes, la pagas en 50 meses y ahorras unos 1.700 €.</p>
+<h2>Cómo salir antes</h2>
+<ul>
+<li>Cambia la modalidad de pago a una cuota fija lo más alta posible (puedes pedirlo al banco).</li>
+<li>Si encuentras un préstamo personal más barato, úsalo para cancelar la tarjeta.</li>
+<li>No sigas usando la tarjeta mientras la pagas.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué es una tarjeta revolving?", "Una tarjeta de crédito en la que la deuda no se paga de golpe a fin de mes, sino con pagos aplazados que generan intereses, y el crédito se va recargando a medida que pagas."),
+            ("¿Por qué no baja la deuda?", "Porque gran parte de cada pago se va en intereses. Si el pago mínimo es bajo, la deuda baja muy poco cada mes."),
+            ("¿Y si pago una cantidad fija?", "Usa la calculadora de deuda de tarjeta de crédito, que calcula los meses con un pago fijo."),
+        ],
+        "relacionadas": ["deuda-tarjeta", "reunificar-deudas", "plan-pagar-deudas", "prestamo-personal"],
+    },
+    {
+        "slug": "amortizar-o-ahorrar",
+        "titulo": "¿Amortizar el préstamo o guardar el dinero?",
+        "titulo_seo": "Amortizar un préstamo o guardar el dinero en una cuenta remunerada",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara cuánto ahorras en intereses adelantando dinero de un préstamo personal con lo que ganarías dejándolo en una cuenta remunerada o un depósito.",
+        "palabras": ["amortizar o ahorrar", "adelantar prestamo o cuenta remunerada", "amortizar prestamo personal compensa", "pagar prestamo antes o invertir", "amortizacion anticipada prestamo personal"],
+        "intro": "Escribe lo que debes, el interés y lo que queda del préstamo, el dinero que tienes y lo que te daría una cuenta remunerada. Verás qué opción te deja más dinero.",
+        "campos": [
+            {"id": "pend", "etiqueta": "Capital pendiente del préstamo", "valor": 12000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés del préstamo (TIN)", "valor": 8, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "meses", "etiqueta": "Meses que quedan", "valor": 48, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "extra", "etiqueta": "Dinero que podrías adelantar", "valor": 5000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "com", "etiqueta": "Comisión por amortizar", "valor": 1, "unidad": "%", "min": 0, "max": 5, "paso": 0.25},
+            {"id": "tae", "etiqueta": "Rentabilidad de la cuenta o depósito (TAE)", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "irpf", "etiqueta": "Impuesto sobre los intereses", "valor": 19, "unidad": "%", "min": 0, "max": 30, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.pend), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.meses)), X = Number(v.extra) || 0;
+var co = (Number(v.com) || 0) / 100, r = (Number(v.tae) || 0) / 100, t = (Number(v.irpf) || 0) / 100;
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los meses que quedan.";
+if (!(X > 0)) return "Escribe el dinero que podrías adelantar.";
+if (X >= P) return "Con ese dinero cancelas el préstamo: compara con el capital pendiente completo.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var A = X / (1 + co), comision = X - A;
+var P2 = P - A, n2 = i === 0 ? P2 / c : -Math.log(1 - P2 * i / c) / Math.log(1 + i);
+var ahorroI = (c * n - P) - (c * n2 - P2);
+var ganC = X * (Math.pow(1 + r, n / 12) - 1) * (1 - t);
+return [
+  [ahorroI - comision > ganC ? "Te conviene más amortizar" : "Te conviene más guardar el dinero", Math.abs(ahorroI - comision - ganC), "eur"],
+  ["Intereses que te ahorras amortizando", ahorroI, "eur"],
+  ["Comisión por amortizar", comision, "eur"],
+  ["Meses que te quitas del préstamo", n - n2, "meses"],
+  ["Intereses netos que ganarías en la cuenta", ganC, "eur"],
+  ["Cuota actual", c, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p><strong>Si amortizas:</strong> el dinero (menos la comisión) reduce el capital y mantienes la cuota, así que acabas antes. El ahorro es la diferencia de intereses entre el préstamo actual y el que queda.</p>
+<p><strong>Si lo guardas:</strong> el mismo dinero rinde en la cuenta durante los meses que quedan de préstamo, con interés compuesto y descontando el impuesto:</p>
+<code class="formula">Ganancia = Dinero × ((1 + TAE)<sup>meses ÷ 12</sup> − 1) × (1 − impuesto)</code>
+<h2>Ejemplo</h2>
+<p>Debes 12.000 € al 8 % con 48 meses por delante y tienes 5.000 €. Amortizando (con un 1 % de comisión) te ahorras unos 1.400 € de intereses y acabas unos 21 meses antes. En una cuenta al 2 % ganarías unos 330 € netos. Amortizar sale mejor.</p>
+<h2>Datos legales</h2>
+<ul>
+<li>En los préstamos al consumo, la comisión por amortizar solo se puede cobrar en periodos de tipo fijo y no puede pasar del 1 % de lo amortizado si queda más de un año, ni del 0,5 % si queda menos (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10970" rel="nofollow">artículo 30 de la Ley 16/2011</a>).</li>
+<li>Los intereses de cuentas y depósitos tributan en la base del ahorro del IRPF: un 19 % hasta 6.000 € (después, tramos más altos; mira la calculadora del IRPF del ahorro).</li>
+</ul>
+<p>Antes de amortizar, deja un fondo de emergencia: el dinero que metes en el préstamo ya no lo puedes recuperar.</p>
+""",
+        "faq": [
+            ("¿Es mejor reducir cuota o plazo?", "Reducir plazo ahorra más intereses. Reducir cuota da más margen cada mes. Aquí se calcula reduciendo plazo; para comparar las dos, usa la calculadora de amortización anticipada."),
+            ("¿Qué regla rápida sirve?", "Si el interés del préstamo es mayor que la rentabilidad neta que conseguirías sin riesgo, suele compensar amortizar."),
+            ("¿Y si es una hipoteca?", "La idea es la misma, pero la comisión la regula la Ley 5/2019. Mira la calculadora de amortizar hipoteca o invertir."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "comision-amortizacion-anticipada", "intereses-cuenta-remunerada", "pagar-hipoteca-o-invertir"],
+    },
 ]
