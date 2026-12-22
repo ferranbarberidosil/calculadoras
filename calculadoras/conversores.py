@@ -1910,4 +1910,47 @@ return [["Talla española", es, "int"], ["Talla europea (ISO 8653)", Math.round(
         ],
         "relacionadas": ["talla-ropa", "talla-zapatos", "cm-pulgadas"],
     },
+    {
+        "slug": "mm-lluvia-a-litros",
+        "titulo": "Calculadora de litros de lluvia: mm a litros por metro cuadrado",
+        "titulo_seo": "Cuántos litros de lluvia caen: pasar milímetros de lluvia a litros por m² y litros recogidos en un tejado",
+        "categoria": "conversores",
+        "descripcion": "Convierte milímetros de lluvia en litros por metro cuadrado y calcula cuánta agua cae en un tejado, un jardín o una parcela, y su intensidad por hora.",
+        "palabras": ["mm de lluvia a litros", "litros por metro cuadrado", "1 mm de lluvia", "cuantos litros llueve", "agua de lluvia tejado", "recoger agua de lluvia", "intensidad de lluvia mm/h"],
+        "intro": "Escribe cuántos milímetros (o litros por m²) ha llovido, la superficie que te interesa y, si quieres, cuánto ha durado la lluvia.",
+        "campos": [
+            {"id": "mm", "etiqueta": "Lluvia caída", "valor": 25, "unidad": "mm o l/m²", "min": 0, "paso": "any"},
+            {"id": "area", "etiqueta": "Superficie", "valor": 100, "unidad": "m²", "min": 0, "paso": "any", "ayuda": "Para un tejado, usa la superficie en planta (vista desde arriba), no la de la pendiente."},
+            {"id": "horas", "etiqueta": "Duración de la lluvia", "valor": 2, "unidad": "horas", "min": 0, "paso": "any", "ayuda": "Pon 0 si no la sabes."},
+            {"id": "ef", "etiqueta": "Agua que se aprovecha", "valor": 80, "unidad": "%", "min": 0, "max": 100, "paso": 1, "ayuda": "Para recoger agua de un tejado: entre el 75 % y el 90 % según el material. Pon 100 para el total que cae."},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.mm >= 0 && v.area >= 0)) return "Escribe los milímetros de lluvia y la superficie.";
+var L = v.mm * v.area, ap = L * Math.min(100, Math.max(0, v.ef)) / 100;
+var r = [["Agua que cae en la superficie", f(L, 1) + " litros (" + f(L / 1000, 3) + " m³)", "texto"],
+  ["Agua aprovechable (" + f(v.ef, 0) + " %)", f(ap, 1) + " litros", "texto"],
+  ["En litros por metro cuadrado", f(v.mm, 2) + " l/m²", "texto"],
+  ["En una hectárea", f(v.mm * 10, 1) + " m³ (" + f(v.mm * 10000, 0) + " litros)", "texto"]];
+if (v.horas > 0) r.push(["Intensidad media", f(v.mm / v.horas, 2) + " mm/h", "texto"]);
+r.push(["Equivale a", f(ap / 150, 1) + " bañeras de 150 litros", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>1 mm de lluvia = 1 litro por metro cuadrado</h2>
+<p>Los pluviómetros miden la altura que alcanzaría el agua si no se escurriera ni se evaporara. Un milímetro de altura sobre un metro cuadrado es un litro:</p>
+<code class="formula">1 m² × 0,001 m = 0,001 m³ = 1 litro · Litros = mm × superficie (m²)</code>
+<p>Ejemplo: si caen 25 mm sobre un tejado de 100 m², caen 25 × 100 = <strong>2.500 litros</strong>. Si se aprovecha el 80 % (parte se pierde por salpicaduras, evaporación y el primer lavado del tejado), se recogen unos 2.000 litros.</p>
+<h2>Intensidad de la lluvia</h2>
+<p>La intensidad es la lluvia caída por hora: intensidad = mm ÷ horas. 25 mm en 2 horas son 12,5 mm/h de media. Para saber qué se considera lluvia débil, fuerte o torrencial y si hay avisos en tu zona, consulta la web de tu servicio meteorológico (en España, AEMET).</p>
+<h2>Para recoger agua de lluvia</h2>
+<p>Multiplica la lluvia media de un mes (en mm) por la superficie en planta del tejado y por el coeficiente de aprovechamiento: así sabrás qué tamaño de depósito tiene sentido. Las tejas y la chapa aprovechan más agua que una cubierta de grava o vegetal.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros son 1 mm de lluvia?", "1 litro por cada metro cuadrado. En una hectárea (10.000 m²), 1 mm son 10.000 litros, es decir, 10 m³."),
+            ("¿Es lo mismo l/m² que mm?", "Sí: 10 l/m² y 10 mm de lluvia son exactamente lo mismo."),
+            ("¿Cuánta agua puedo recoger de mi tejado?", "Milímetros de lluvia × metros cuadrados del tejado (en planta) × el porcentaje que se aprovecha, entre el 75 % y el 90 %."),
+        ],
+        "relacionadas": ["metros-cubicos-litros", "capacidad-deposito-litros", "consumo-agua-casa", "litros-por-minuto-caudal"],
+    },
 ]

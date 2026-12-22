@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] densidad-masa-volumen — densidad, masa o volumen a partir de los otros dos (matematicas)
-- [ ] progresion-aritmetica-geometrica — término enésimo y suma de una progresión aritmética o geométrica (matematicas)
-- [ ] determinante-matriz — determinante de una matriz 2x2 o 3x3 e inversa (matematicas)
-- [ ] mm-lluvia-a-litros — litros de lluvia por metro cuadrado e intensidad de la lluvia (conversores)
-- [ ] talla-bicicleta — talla de cuadro de bicicleta según altura y entrepierna (dia-a-dia)
 - [ ] resistencias-serie-paralelo — resistencia equivalente en serie y en paralelo (conversores)
 - [ ] codigo-colores-resistencias — valor de una resistencia por su código de colores (conversores)
 - [ ] signo-zodiaco-por-fecha — qué signo del zodiaco soy según mi fecha de nacimiento (dia-a-dia)
@@ -283,3 +278,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] talla-anillo — publicada el 2026-12-22
 - [x] regla-de-tres-compuesta — publicada el 2026-12-22
 - [x] cantidad-pasta-arroz-por-persona — publicada el 2026-12-22
+- [x] densidad-masa-volumen — publicada el 2026-12-22
+- [x] progresion-aritmetica-geometrica — publicada el 2026-12-22
+- [x] determinante-matriz — publicada el 2026-12-22
+- [x] mm-lluvia-a-litros — publicada el 2026-12-22
+- [x] talla-bicicleta — publicada el 2026-12-22

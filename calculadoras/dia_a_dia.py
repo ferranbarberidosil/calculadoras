@@ -4030,4 +4030,52 @@ return r;
         ],
         "relacionadas": ["cantidad-comida-fiesta", "gramos-tazas-cocina", "lista-compra-semanal", "tiempo-coccion-huevos"],
     },
+    {
+        "slug": "talla-bicicleta",
+        "titulo": "Calculadora de talla de bicicleta",
+        "titulo_seo": "Qué talla de bicicleta necesito según mi altura y mi entrepierna",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la talla de cuadro orientativa para una bici de montaña, de carretera, urbana o gravel según tu altura y la medida de tu entrepierna.",
+        "palabras": ["talla bicicleta", "talla bici altura", "talla cuadro bicicleta", "talla mtb", "talla bici carretera", "medir entrepierna bici", "que talla de bici necesito"],
+        "intro": "Mide tu entrepierna descalzo: de pie contra la pared, con un libro entre las piernas apretado hacia arriba, mide desde el suelo hasta el lomo del libro.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de bicicleta", "tipo": "opciones", "valor": "mtb", "opciones": [("mtb", "Montaña (MTB)"), ("carretera", "Carretera"), ("gravel", "Gravel o ciclocross"), ("urbana", "Urbana, paseo o trekking")]},
+            {"id": "alt", "etiqueta": "Altura", "valor": 175, "unidad": "cm", "min": 0, "paso": 1},
+            {"id": "ent", "etiqueta": "Entrepierna", "valor": 82, "unidad": "cm", "min": 0, "paso": "any", "ayuda": "Pon 0 si no la sabes: se estima a partir de la altura (un 47 % aprox.)."},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.alt >= 120 && v.alt <= 220)) return "Escribe tu altura en centímetros (entre 120 y 220).";
+var est = !(v.ent > 0), e = est ? v.alt * 0.47 : v.ent;
+if (e < 50 || e > 110) return "La entrepierna no parece correcta: suele estar entre 55 y 100 cm.";
+var k = { mtb: 0.226, carretera: 0.665, gravel: 0.66, urbana: 0.685 }[v.tipo];
+var cuadro = e * k;
+var limites = v.tipo === "mtb" ? [155, 165, 175, 185, 195] : [158, 168, 178, 188, 198];
+var letras = ["XS", "S", "M", "L", "XL", "XXL"], i = 0;
+while (i < limites.length && v.alt >= limites[i]) i++;
+var r = [];
+if (v.tipo === "mtb") r.push(["Tamaño de cuadro orientativo", f(Math.round(cuadro * 2) / 2, 1) + " pulgadas (" + f(cuadro * 2.54, 0) + " cm)", "texto"]);
+else r.push(["Tamaño de cuadro orientativo", f(Math.round(cuadro), 0) + " cm", "texto"]);
+r.push(["Talla en letras según tu altura", letras[i], "texto"]);
+r.push(["Entrepierna usada", f(e, 1) + " cm" + (est ? " (estimada por la altura)" : ""), "texto"]);
+r.push(["Altura del sillín (centro del eje al sillín)", f(e * 0.883, 1) + " cm aprox.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la talla de una bici</h2>
+<p>La medida más fiable es la <strong>entrepierna</strong>, porque dos personas con la misma altura pueden tener piernas muy distintas. Se multiplica por un coeficiente según el tipo de bicicleta (son reglas prácticas muy usadas en tiendas y por fabricantes):</p>
+<code class="formula">MTB: entrepierna (cm) × 0,226 = pulgadas · Carretera: × 0,665 = cm · Gravel: × 0,66 · Urbana: × 0,685</code>
+<p>Ejemplo: con 82 cm de entrepierna, una MTB de 82 × 0,226 = 18,5 pulgadas (talla M) o una bici de carretera de 82 × 0,665 = <strong>55 cm</strong>.</p>
+<h2>Altura del sillín</h2>
+<p>Una regla habitual (método LeMond) es colocar el sillín a 0,883 × la entrepierna, medido desde el centro del eje de los pedales hasta la parte de arriba del sillín. Con la pierna estirada y el talón en el pedal, la rodilla debería quedar casi recta.</p>
+<h2>Importante</h2>
+<p>Las tallas cambian entre marcas y modelos por la geometría de cada cuadro. Usa el resultado como punto de partida y consulta la tabla de tallas del fabricante. Si estás entre dos tallas, la pequeña suele ser más manejable y la grande, más estable; lo mejor es probarlas.</p>
+""",
+        "faq": [
+            ("¿Qué talla de bici necesito si mido 1,75 m?", "Normalmente una M: unas 17-18,5 pulgadas en montaña o 54-56 cm en carretera, según tu entrepierna."),
+            ("¿Cómo mido la entrepierna?", "Descalzo y de espaldas a la pared, pon un libro entre las piernas, súbelo hasta notar presión y mide desde el suelo hasta el borde superior del libro."),
+            ("¿Por qué las MTB se miden en pulgadas?", "Por tradición: las bicis de montaña dan la longitud del tubo del sillín en pulgadas y las de carretera, en centímetros. Hoy muchas marcas usan directamente S, M, L…"),
+        ],
+        "relacionadas": ["talla-ropa", "cm-pulgadas", "calorias-quemadas", "velocidad-media"],
+    },
 ]

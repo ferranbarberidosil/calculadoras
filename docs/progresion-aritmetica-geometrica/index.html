@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Término general, término enésimo y suma de una progresión aritmética o geométrica | TodoCalcula</title>
+<meta name="description" content="Calcula el término enésimo, el término general y la suma de los n primeros términos de una progresión aritmética o geométrica.">
+<link rel="canonical" href="https://todocalcula.es/progresion-aritmetica-geometrica/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Término general, término enésimo y suma de una progresión aritmética o geométrica | TodoCalcula">
+<meta property="og:description" content="Calcula el término enésimo, el término general y la suma de los n primeros términos de una progresión aritmética o geométrica.">
+<meta property="og:url" content="https://todocalcula.es/progresion-aritmetica-geometrica/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de progresiones aritméticas y geométricas", "url": "https://todocalcula.es/progresion-aritmetica-geometrica/", "description": "Calcula el término enésimo, el término general y la suma de los n primeros términos de una progresión aritmética o geométrica.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé si una sucesión es aritmética o geométrica?", "acceptedAnswer": {"@type": "Answer", "text": "Si la diferencia entre dos términos seguidos es siempre la misma, es aritmética. Si lo que se mantiene es el cociente (un término dividido entre el anterior), es geométrica."}}, {"@type": "Question", "name": "¿Cuánto suman los números del 1 al 100?", "acceptedAnswer": {"@type": "Answer", "text": "5.050: es una progresión aritmética con a₁ = 1, d = 1 y n = 100, y su suma es 100 × (1 + 100) ÷ 2."}}, {"@type": "Question", "name": "¿Para qué sirven las progresiones geométricas?", "acceptedAnswer": {"@type": "Answer", "text": "Para todo lo que crece en porcentaje: el interés compuesto, el crecimiento de una población o la depreciación de un coche."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de progresiones aritméticas y geométricas", "item": "https://todocalcula.es/progresion-aritmetica-geometrica/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de progresiones aritméticas y geométricas</span></nav>
+  <h1>Calculadora de progresiones aritméticas y geométricas</h1>
+  <p class="intro">Elige el tipo de progresión y escribe el primer término, la diferencia (o la razón) y el número de términos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Tipo de progresión</span><select id="tipo" name="tipo"><option value="ar" selected>Aritmética (se suma siempre lo mismo)</option><option value="geo">Geométrica (se multiplica siempre por lo mismo)</option></select></label><label class="campo" for="a1"><span class="et">Primer término (a₁)</span><input type="number" inputmode="decimal" step="any" id="a1" name="a1" value="3"></label><label class="campo" for="d" data-segun="{&quot;tipo&quot;: {&quot;ar&quot;: &quot;Diferencia (d)&quot;, &quot;geo&quot;: &quot;Razón (r)&quot;}}"><span class="et">Diferencia (d)</span><input type="number" inputmode="decimal" step="any" id="d" name="d" value="4"></label><label class="campo" for="n"><span class="et">Número de términos (n)</span><input type="number" inputmode="decimal" step="1" min="1" max="100000" id="n" name="n" value="10"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Progresión aritmética</h2>
+<p>Cada término se obtiene sumando al anterior una cantidad fija, la <strong>diferencia</strong> d. Por ejemplo, 3, 7, 11, 15… (d = 4).</p>
+<code class="formula">aₙ = a₁ + (n − 1) · d · Sₙ = n · (a₁ + aₙ) ÷ 2</code>
+<p>Ejemplo: con a₁ = 3 y d = 4, el término 10 es 3 + 9 × 4 = 39 y la suma de los 10 primeros es 10 × (3 + 39) ÷ 2 = <strong>210</strong>.</p>
+<h2>Progresión geométrica</h2>
+<p>Cada término se obtiene multiplicando el anterior por una cantidad fija, la <strong>razón</strong> r. Por ejemplo, 2, 6, 18, 54… (r = 3).</p>
+<code class="formula">aₙ = a₁ · rⁿ⁻¹ · Sₙ = a₁ · (rⁿ − 1) ÷ (r − 1) (si r ≠ 1)</code>
+<p>Si la razón está entre −1 y 1, los términos se hacen cada vez más pequeños y la suma de infinitos términos tiende a S = a₁ ÷ (1 − r). Por ejemplo, 1 + 1/2 + 1/4 + … = 2.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo sé si una sucesión es aritmética o geométrica?</summary><p>Si la diferencia entre dos términos seguidos es siempre la misma, es aritmética. Si lo que se mantiene es el cociente (un término dividido entre el anterior), es geométrica.</p></details><details><summary>¿Cuánto suman los números del 1 al 100?</summary><p>5.050: es una progresión aritmética con a₁ = 1, d = 1 y n = 100, y su suma es 100 × (1 + 100) ÷ 2.</p></details><details><summary>¿Para qué sirven las progresiones geométricas?</summary><p>Para todo lo que crece en porcentaje: el interés compuesto, el crecimiento de una población o la depreciación de un coche.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../potencias/"><strong>Calculadora de potencias y notación científica</strong><span>Calcula cualquier potencia (base y exponente, también negativos o decimales) y pasa el resultado a notación científica.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../logaritmos/"><strong>Calculadora de logaritmos</strong><span>Calcula el logaritmo de un número en base 10, en base e (neperiano o ln), en base 2 o en cualquier otra base, con la comprobación.</span></a><a class="tarjeta" href="../media-geometrica/"><strong>Calculadora de media geométrica y media armónica</strong><span>Calcula la media geométrica, la armónica y la aritmética de una lista de números, o la tasa media de crecimiento a partir de porcentajes.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "a1", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x) { return Math.abs(x) < 1e15 ? x.toLocaleString("es-ES", { maximumFractionDigits: 6 }) : x.toExponential(6).replace(".", ","); };
+var n = Math.floor(v.n);
+if (!(n >= 1 && n <= 100000) || !isFinite(v.a1) || !isFinite(v.d)) return "Escribe el primer término, la diferencia o razón y un número de términos entre 1 y 100.000.";
+var a1 = v.a1, d = v.d, an, S, gen, prim = [];
+if (v.tipo === "ar") {
+  an = a1 + (n - 1) * d; S = n * (a1 + an) / 2;
+  gen = "aₙ = " + f(a1) + " + (n − 1) · " + f(d) + " = " + f(d) + "n " + (a1 - d < 0 ? "− " + f(d - a1) : "+ " + f(a1 - d));
+  for (var i = 0; i < Math.min(n, 8); i++) prim.push(f(a1 + i * d));
+} else {
+  an = a1 * Math.pow(d, n - 1); S = d === 1 ? a1 * n : a1 * (Math.pow(d, n) - 1) / (d - 1);
+  gen = "aₙ = " + f(a1) + " · " + f(d) + "^(n − 1)";
+  for (var j = 0; j < Math.min(n, 8); j++) prim.push(f(a1 * Math.pow(d, j)));
+}
+if (!isFinite(an) || !isFinite(S)) return "Los números son demasiado grandes. Prueba con menos términos.";
+var r = [["Término " + n + " (aₙ)", f(an), "texto"], ["Suma de los " + n + " primeros términos", f(S), "texto"], ["Término general", gen, "texto"], ["Primeros términos", prim.join("; ") + (n > 8 ? "; …" : ""), "texto"]];
+if (v.tipo === "geo" && Math.abs(d) < 1) r.push(["Suma de infinitos términos", f(a1 / (1 - d)), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

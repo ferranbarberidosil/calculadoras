@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la densidad, la masa o el volumen (d = m / V) con unidades | TodoCalcula</title>
+<meta name="description" content="Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.">
+<link rel="canonical" href="https://todocalcula.es/densidad-masa-volumen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la densidad, la masa o el volumen (d = m / V) con unidades | TodoCalcula">
+<meta property="og:description" content="Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.">
+<meta property="og:url" content="https://todocalcula.es/densidad-masa-volumen/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de densidad, masa y volumen", "url": "https://todocalcula.es/densidad-masa-volumen/", "description": "Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la fórmula de la densidad?", "acceptedAnswer": {"@type": "Answer", "text": "Densidad = masa ÷ volumen. Se suele expresar en g/cm³ o en kg/m³."}}, {"@type": "Question", "name": "¿Cómo paso de g/cm³ a kg/m³?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica por 1.000: 2,7 g/cm³ son 2.700 kg/m³."}}, {"@type": "Question", "name": "¿Cuánto pesa un litro de aceite?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 920 g, porque el aceite tiene una densidad de unos 0,92 g/cm³. Puedes calcularlo eligiendo «la masa»."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de densidad, masa y volumen", "item": "https://todocalcula.es/densidad-masa-volumen/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de densidad, masa y volumen</span></nav>
+  <h1>Calculadora de densidad, masa y volumen</h1>
+  <p class="intro">Elige qué quieres calcular y escribe los otros dos datos con sus unidades.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Qué quieres calcular</span><select id="modo" name="modo"><option value="d" selected>La densidad</option><option value="m">La masa</option><option value="vol">El volumen</option></select></label><label class="campo" for="m" data-segun="{&quot;modo&quot;: {&quot;d&quot;: &quot;Masa&quot;, &quot;m&quot;: null, &quot;vol&quot;: &quot;Masa&quot;}}"><span class="et">Masa</span><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="500"></label><label class="campo" for="um"><span class="et">Unidad de masa</span><select id="um" name="um"><option value="g" selected>Gramos (g)</option><option value="kg">Kilogramos (kg)</option><option value="t">Toneladas (t)</option></select></label><label class="campo" for="V" data-segun="{&quot;modo&quot;: {&quot;d&quot;: &quot;Volumen&quot;, &quot;m&quot;: &quot;Volumen&quot;, &quot;vol&quot;: null}}"><span class="et">Volumen</span><input type="number" inputmode="decimal" step="any" min="0" id="V" name="V" value="250"></label><label class="campo" for="uv"><span class="et">Unidad de volumen</span><select id="uv" name="uv"><option value="cm3" selected>Centímetros cúbicos o mililitros (cm³, ml)</option><option value="l">Litros (l, dm³)</option><option value="m3">Metros cúbicos (m³)</option></select></label><label class="campo" for="d" data-segun="{&quot;modo&quot;: {&quot;d&quot;: null, &quot;m&quot;: &quot;Densidad&quot;, &quot;vol&quot;: &quot;Densidad&quot;}}"><span class="et">Densidad</span><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="1"></label><label class="campo" for="ud" data-segun="{&quot;modo&quot;: {&quot;d&quot;: null, &quot;m&quot;: &quot;Unidad de densidad&quot;, &quot;vol&quot;: &quot;Unidad de densidad&quot;}}"><span class="et">Unidad de densidad</span><select id="ud" name="ud"><option value="gcm3" selected>g/cm³ (igual que kg/l)</option><option value="kgm3">kg/m³</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La fórmula de la densidad</h2>
+<p>La densidad es la masa que hay en cada unidad de volumen. De la misma fórmula salen las otras dos:</p>
+<code class="formula">densidad = masa ÷ volumen · masa = densidad × volumen · volumen = masa ÷ densidad</code>
+<p>Ejemplo: 500 g que ocupan 250 cm³ tienen una densidad de 500 ÷ 250 = <strong>2 g/cm³</strong>, es decir, 2.000 kg/m³.</p>
+<h2>Unidades</h2>
+<p>1 g/cm³ = 1 kg/l = 1.000 kg/m³ = 1 t/m³. El agua tiene una densidad de casi 1 g/cm³ (0,998 a 20 °C), por eso 1 litro de agua pesa más o menos 1 kg.</p>
+<h2>Densidades aproximadas de materiales habituales</h2>
+<ul>
+<li>Aceite de oliva: unos 0,92 g/cm³ · Hielo: 0,92 · Madera de pino: 0,5</li>
+<li>Agua de mar: 1,03 · Hormigón: 2,3–2,4 · Aluminio: 2,7</li>
+<li>Hierro y acero: 7,8–7,9 · Cobre: 8,96 · Plomo: 11,3 · Oro: 19,3</li>
+</ul>
+<p>Si un objeto tiene menos densidad que un líquido, flota en él; si tiene más, se hunde.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuál es la fórmula de la densidad?</summary><p>Densidad = masa ÷ volumen. Se suele expresar en g/cm³ o en kg/m³.</p></details><details><summary>¿Cómo paso de g/cm³ a kg/m³?</summary><p>Multiplica por 1.000: 2,7 g/cm³ son 2.700 kg/m³.</p></details><details><summary>¿Cuánto pesa un litro de aceite?</summary><p>Unos 920 g, porque el aceite tiene una densidad de unos 0,92 g/cm³. Puedes calcularlo eligiendo «la masa».</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../litros-a-kilos/"><strong>Conversor de litros a kilos</strong><span>Convierte litros a kilos y kilos a litros según la densidad: agua, aceite, leche, gasolina, gasóleo, miel, alcohol o cualquier otro líquido.</span></a><a class="tarjeta" href="../metros-cubicos-litros/"><strong>Conversor de metros cúbicos a litros</strong><span>Convierte metros cúbicos a litros y al revés, y también a decímetros cúbicos, centímetros cúbicos, mililitros y hectolitros.</span></a><a class="tarjeta" href="../volumen/"><strong>Calculadora de volumen</strong><span>Calcula el volumen de un cubo, prisma, cilindro, esfera o cono, y conviértelo a litros si mides en centímetros.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "um", "tipo": "opciones"}, {"id": "V", "tipo": "numero"}, {"id": "uv", "tipo": "opciones"}, {"id": "d", "tipo": "numero"}, {"id": "ud", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var f = function (x) { return x.toLocaleString("es-ES", { maximumSignificantDigits: 6 }); };
+var KM = { g: 0.001, kg: 1, t: 1000 }, KV = { cm3: 1e-6, l: 1e-3, m3: 1 }, KD = { gcm3: 1000, kgm3: 1 };
+var nm = { g: "g", kg: "kg", t: "t" }, nv = { cm3: "cm³", l: "litros", m3: "m³" };
+if (v.modo === "d") {
+  if (!(v.m >= 0 && v.V > 0)) return "Escribe la masa y un volumen mayor que 0.";
+  var d = v.m * KM[v.um] / (v.V * KV[v.uv]);
+  var ref = d < 1000 ? "Menor que la del agua: flotaría en agua" : d > 1000 ? "Mayor que la del agua: se hundiría en agua" : "Igual que la del agua";
+  return [["Densidad", f(d / 1000) + " g/cm³", "texto"], ["En kg/m³", f(d) + " kg/m³", "texto"], ["Comparada con el agua (1 g/cm³)", ref, "texto"]];
+}
+if (!(v.d > 0)) return "Escribe una densidad mayor que 0.";
+var D = v.d * KD[v.ud];
+if (v.modo === "m") {
+  if (!(v.V >= 0)) return "Escribe el volumen.";
+  var kg = D * v.V * KV[v.uv];
+  return [["Masa", f(kg / KM[v.um]) + " " + nm[v.um], "texto"], ["En kilogramos", f(kg) + " kg", "texto"]];
+}
+if (!(v.m >= 0)) return "Escribe la masa.";
+var m3 = v.m * KM[v.um] / D;
+return [["Volumen", f(m3 / KV[v.uv]) + " " + nv[v.uv], "texto"], ["En litros", f(m3 * 1000) + " litros", "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el determinante y la matriz inversa de una matriz 2x2 o 3x3 | TodoCalcula</title>
+<meta name="description" content="Calcula el determinante de una matriz 2x2 o 3x3 (regla de Sarrus) y su matriz inversa, si existe.">
+<link rel="canonical" href="https://todocalcula.es/determinante-matriz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el determinante y la matriz inversa de una matriz 2x2 o 3x3 | TodoCalcula">
+<meta property="og:description" content="Calcula el determinante de una matriz 2x2 o 3x3 (regla de Sarrus) y su matriz inversa, si existe.">
+<meta property="og:url" content="https://todocalcula.es/determinante-matriz/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de determinante e inversa de una matriz 2x2 o 3x3", "url": "https://todocalcula.es/determinante-matriz/", "description": "Calcula el determinante de una matriz 2x2 o 3x3 (regla de Sarrus) y su matriz inversa, si existe.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa que el determinante sea 0?", "acceptedAnswer": {"@type": "Answer", "text": "Que la matriz no tiene inversa: sus filas (o columnas) son dependientes, y el sistema de ecuaciones asociado no tiene solución única."}}, {"@type": "Question", "name": "¿La regla de Sarrus sirve para matrices 4x4?", "acceptedAnswer": {"@type": "Answer", "text": "No: Sarrus solo vale para 3x3. Para 4x4 o mayores se desarrolla por una fila (Laplace) o se triangula la matriz."}}, {"@type": "Question", "name": "¿Cómo escribo los decimales?", "acceptedAnswer": {"@type": "Answer", "text": "Con coma o con punto (1,5 o 1.5), separando los números de cada fila con espacios."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de determinante e inversa de una matriz 2x2 o 3x3", "item": "https://todocalcula.es/determinante-matriz/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de determinante e inversa de una matriz 2x2 o 3x3</span></nav>
+  <h1>Calculadora de determinante e inversa de una matriz 2x2 o 3x3</h1>
+  <p class="intro">Escribe la matriz fila a fila: los números de cada fila separados por espacios y las filas separadas por punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="mat"><span class="et">Matriz (filas separadas por ;)</span><input type="text" autocomplete="off" id="mat" name="mat" value="2 1 3; 0 -1 4; 1 2 1" placeholder="Por ejemplo: 2 1 3; 0 -1 4; 1 2 1 (3x3) o 4 7; 2 6 (2x2)"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Determinante de una matriz 2x2</h2>
+<code class="formula">|a b; c d| = a·d − b·c</code>
+<p>Ejemplo: |4 7; 2 6| = 4 × 6 − 7 × 2 = 10.</p>
+<h2>Determinante de una matriz 3x3 (regla de Sarrus)</h2>
+<p>Para la matriz con filas (a b c), (d e f), (g h i):</p>
+<code class="formula">det = a·e·i + b·f·g + c·d·h − c·e·g − b·d·i − a·f·h</code>
+<p>Ejemplo: para 2 1 3; 0 −1 4; 1 2 1, det = 2·(−1)·1 + 1·4·1 + 3·0·2 − 3·(−1)·1 − 1·0·1 − 2·4·2 = −2 + 4 + 0 + 3 − 0 − 16 = <strong>−11</strong>.</p>
+<h2>Matriz inversa</h2>
+<p>Una matriz tiene inversa solo si su determinante no es 0. Se calcula dividiendo la matriz adjunta traspuesta (la de los cofactores, cambiada de filas a columnas) entre el determinante:</p>
+<code class="formula">A⁻¹ = (1 / det A) · (Adj A)ᵗ</code>
+<p>Para una 2x2: la inversa de (a b; c d) es (1/det) · (d −b; −c a). Al multiplicar una matriz por su inversa se obtiene la matriz identidad.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significa que el determinante sea 0?</summary><p>Que la matriz no tiene inversa: sus filas (o columnas) son dependientes, y el sistema de ecuaciones asociado no tiene solución única.</p></details><details><summary>¿La regla de Sarrus sirve para matrices 4x4?</summary><p>No: Sarrus solo vale para 3x3. Para 4x4 o mayores se desarrolla por una fila (Laplace) o se triangula la matriz.</p></details><details><summary>¿Cómo escribo los decimales?</summary><p>Con coma o con punto (1,5 o 1.5), separando los números de cada fila con espacios.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../sistema-ecuaciones-2x2/"><strong>Calculadora de sistemas de dos ecuaciones con dos incógnitas</strong><span>Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.</span></a><a class="tarjeta" href="../ecuacion-primer-grado/"><strong>Calculadora de ecuaciones de primer grado paso a paso</strong><span>Resuelve ecuaciones de primer grado del tipo ax + b = cx + d y te muestra los pasos: agrupar términos, despejar la x y comprobar el resultado.</span></a><a class="tarjeta" href="../potencias/"><strong>Calculadora de potencias y notación científica</strong><span>Calcula cualquier potencia (base y exponente, también negativos o decimales) y pasa el resultado a notación científica.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "mat", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var f = function (x) { var y = Math.abs(x) < 1e-12 ? 0 : x; return y.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var filas = String(v.mat).split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; })
+  .map(function (s) { return s.split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); }); });
+var n = filas.length;
+if (!(n === 2 || n === 3) || filas.some(function (r) { return r.length !== n || r.some(function (x) { return !isFinite(x); }); }))
+  return "Escribe una matriz cuadrada de 2x2 o 3x3: por ejemplo 2 1 3; 0 -1 4; 1 2 1.";
+var A = filas, det, inv;
+if (n === 2) {
+  det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+  inv = [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]];
+} else {
+  var c = function (i, j) {
+    var r = [0, 1, 2].filter(function (x) { return x !== i; }), k = [0, 1, 2].filter(function (x) { return x !== j; });
+    return ((i + j) % 2 ? -1 : 1) * (A[r[0]][k[0]] * A[r[1]][k[1]] - A[r[0]][k[1]] * A[r[1]][k[0]]);
+  };
+  det = A[0][0] * c(0, 0) + A[0][1] * c(0, 1) + A[0][2] * c(0, 2);
+  inv = [0, 1, 2].map(function (i) { return [0, 1, 2].map(function (j) { return c(j, i); }); });
+}
+var res = [["Determinante", f(det), "texto"]];
+if (Math.abs(det) < 1e-12) {
+  res.push(["Matriz inversa", "No existe: el determinante es 0 (la matriz es singular)", "texto"]);
+} else {
+  inv.forEach(function (fila, i) { res.push(["Inversa, fila " + (i + 1), fila.map(function (x) { return f(x / det); }).join("   "), "texto"]); });
+  res.push(["Inversa = (1/" + f(det) + ") × adjunta traspuesta", inv.map(function (r) { return r.map(f).join(" "); }).join("; "), "texto"]);
+}
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

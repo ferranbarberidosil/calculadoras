@@ -2097,4 +2097,173 @@ return [["Resultado", x, "num"]].concat(pasos).concat([["Operación completa", f
         ],
         "relacionadas": ["regla-de-tres", "regla-de-tres-inversa", "porcentaje", "fracciones"],
     },
+    {
+        "slug": "densidad-masa-volumen",
+        "titulo": "Calculadora de densidad, masa y volumen",
+        "titulo_seo": "Calcular la densidad, la masa o el volumen (d = m / V) con unidades",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.",
+        "palabras": ["densidad", "calcular densidad", "formula densidad", "masa volumen densidad", "kg/m3 a g/cm3", "densidad del agua", "calcular masa con densidad"],
+        "intro": "Elige qué quieres calcular y escribe los otros dos datos con sus unidades.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "d", "opciones": [("d", "La densidad"), ("m", "La masa"), ("vol", "El volumen")]},
+            {"id": "m", "etiqueta": "Masa", "valor": 500, "min": 0, "paso": "any", "segun": {"modo": {"d": "Masa", "m": None, "vol": "Masa"}}},
+            {"id": "um", "etiqueta": "Unidad de masa", "tipo": "opciones", "valor": "g", "opciones": [("g", "Gramos (g)"), ("kg", "Kilogramos (kg)"), ("t", "Toneladas (t)")]},
+            {"id": "V", "etiqueta": "Volumen", "valor": 250, "min": 0, "paso": "any", "segun": {"modo": {"d": "Volumen", "m": "Volumen", "vol": None}}},
+            {"id": "uv", "etiqueta": "Unidad de volumen", "tipo": "opciones", "valor": "cm3", "opciones": [("cm3", "Centímetros cúbicos o mililitros (cm³, ml)"), ("l", "Litros (l, dm³)"), ("m3", "Metros cúbicos (m³)")]},
+            {"id": "d", "etiqueta": "Densidad", "valor": 1, "min": 0, "paso": "any", "segun": {"modo": {"d": None, "m": "Densidad", "vol": "Densidad"}}},
+            {"id": "ud", "etiqueta": "Unidad de densidad", "tipo": "opciones", "valor": "gcm3", "opciones": [("gcm3", "g/cm³ (igual que kg/l)"), ("kgm3", "kg/m³")], "segun": {"modo": {"d": None, "m": "Unidad de densidad", "vol": "Unidad de densidad"}}},
+        ],
+        "calculo": r"""
+var f = function (x) { return x.toLocaleString("es-ES", { maximumSignificantDigits: 6 }); };
+var KM = { g: 0.001, kg: 1, t: 1000 }, KV = { cm3: 1e-6, l: 1e-3, m3: 1 }, KD = { gcm3: 1000, kgm3: 1 };
+var nm = { g: "g", kg: "kg", t: "t" }, nv = { cm3: "cm³", l: "litros", m3: "m³" };
+if (v.modo === "d") {
+  if (!(v.m >= 0 && v.V > 0)) return "Escribe la masa y un volumen mayor que 0.";
+  var d = v.m * KM[v.um] / (v.V * KV[v.uv]);
+  var ref = d < 1000 ? "Menor que la del agua: flotaría en agua" : d > 1000 ? "Mayor que la del agua: se hundiría en agua" : "Igual que la del agua";
+  return [["Densidad", f(d / 1000) + " g/cm³", "texto"], ["En kg/m³", f(d) + " kg/m³", "texto"], ["Comparada con el agua (1 g/cm³)", ref, "texto"]];
+}
+if (!(v.d > 0)) return "Escribe una densidad mayor que 0.";
+var D = v.d * KD[v.ud];
+if (v.modo === "m") {
+  if (!(v.V >= 0)) return "Escribe el volumen.";
+  var kg = D * v.V * KV[v.uv];
+  return [["Masa", f(kg / KM[v.um]) + " " + nm[v.um], "texto"], ["En kilogramos", f(kg) + " kg", "texto"]];
+}
+if (!(v.m >= 0)) return "Escribe la masa.";
+var m3 = v.m * KM[v.um] / D;
+return [["Volumen", f(m3 / KV[v.uv]) + " " + nv[v.uv], "texto"], ["En litros", f(m3 * 1000) + " litros", "texto"]];
+""",
+        "explicacion": """
+<h2>La fórmula de la densidad</h2>
+<p>La densidad es la masa que hay en cada unidad de volumen. De la misma fórmula salen las otras dos:</p>
+<code class="formula">densidad = masa ÷ volumen · masa = densidad × volumen · volumen = masa ÷ densidad</code>
+<p>Ejemplo: 500 g que ocupan 250 cm³ tienen una densidad de 500 ÷ 250 = <strong>2 g/cm³</strong>, es decir, 2.000 kg/m³.</p>
+<h2>Unidades</h2>
+<p>1 g/cm³ = 1 kg/l = 1.000 kg/m³ = 1 t/m³. El agua tiene una densidad de casi 1 g/cm³ (0,998 a 20 °C), por eso 1 litro de agua pesa más o menos 1 kg.</p>
+<h2>Densidades aproximadas de materiales habituales</h2>
+<ul>
+<li>Aceite de oliva: unos 0,92 g/cm³ · Hielo: 0,92 · Madera de pino: 0,5</li>
+<li>Agua de mar: 1,03 · Hormigón: 2,3–2,4 · Aluminio: 2,7</li>
+<li>Hierro y acero: 7,8–7,9 · Cobre: 8,96 · Plomo: 11,3 · Oro: 19,3</li>
+</ul>
+<p>Si un objeto tiene menos densidad que un líquido, flota en él; si tiene más, se hunde.</p>
+""",
+        "faq": [
+            ("¿Cuál es la fórmula de la densidad?", "Densidad = masa ÷ volumen. Se suele expresar en g/cm³ o en kg/m³."),
+            ("¿Cómo paso de g/cm³ a kg/m³?", "Multiplica por 1.000: 2,7 g/cm³ son 2.700 kg/m³."),
+            ("¿Cuánto pesa un litro de aceite?", "Unos 920 g, porque el aceite tiene una densidad de unos 0,92 g/cm³. Puedes calcularlo eligiendo «la masa»."),
+        ],
+        "relacionadas": ["litros-a-kilos", "metros-cubicos-litros", "volumen", "regla-de-tres"],
+    },
+    {
+        "slug": "progresion-aritmetica-geometrica",
+        "titulo": "Calculadora de progresiones aritméticas y geométricas",
+        "titulo_seo": "Término general, término enésimo y suma de una progresión aritmética o geométrica",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el término enésimo, el término general y la suma de los n primeros términos de una progresión aritmética o geométrica.",
+        "palabras": ["progresion aritmetica", "progresion geometrica", "termino general", "suma de una progresion", "termino enesimo", "diferencia", "razon", "sucesiones"],
+        "intro": "Elige el tipo de progresión y escribe el primer término, la diferencia (o la razón) y el número de términos.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de progresión", "tipo": "opciones", "valor": "ar", "opciones": [("ar", "Aritmética (se suma siempre lo mismo)"), ("geo", "Geométrica (se multiplica siempre por lo mismo)")]},
+            {"id": "a1", "etiqueta": "Primer término (a₁)", "valor": 3, "paso": "any"},
+            {"id": "d", "etiqueta": "Diferencia (d)", "valor": 4, "paso": "any", "segun": {"tipo": {"ar": "Diferencia (d)", "geo": "Razón (r)"}}},
+            {"id": "n", "etiqueta": "Número de términos (n)", "valor": 10, "min": 1, "max": 100000, "paso": 1},
+        ],
+        "calculo": r"""
+var f = function (x) { return Math.abs(x) < 1e15 ? x.toLocaleString("es-ES", { maximumFractionDigits: 6 }) : x.toExponential(6).replace(".", ","); };
+var n = Math.floor(v.n);
+if (!(n >= 1 && n <= 100000) || !isFinite(v.a1) || !isFinite(v.d)) return "Escribe el primer término, la diferencia o razón y un número de términos entre 1 y 100.000.";
+var a1 = v.a1, d = v.d, an, S, gen, prim = [];
+if (v.tipo === "ar") {
+  an = a1 + (n - 1) * d; S = n * (a1 + an) / 2;
+  gen = "aₙ = " + f(a1) + " + (n − 1) · " + f(d) + " = " + f(d) + "n " + (a1 - d < 0 ? "− " + f(d - a1) : "+ " + f(a1 - d));
+  for (var i = 0; i < Math.min(n, 8); i++) prim.push(f(a1 + i * d));
+} else {
+  an = a1 * Math.pow(d, n - 1); S = d === 1 ? a1 * n : a1 * (Math.pow(d, n) - 1) / (d - 1);
+  gen = "aₙ = " + f(a1) + " · " + f(d) + "^(n − 1)";
+  for (var j = 0; j < Math.min(n, 8); j++) prim.push(f(a1 * Math.pow(d, j)));
+}
+if (!isFinite(an) || !isFinite(S)) return "Los números son demasiado grandes. Prueba con menos términos.";
+var r = [["Término " + n + " (aₙ)", f(an), "texto"], ["Suma de los " + n + " primeros términos", f(S), "texto"], ["Término general", gen, "texto"], ["Primeros términos", prim.join("; ") + (n > 8 ? "; …" : ""), "texto"]];
+if (v.tipo === "geo" && Math.abs(d) < 1) r.push(["Suma de infinitos términos", f(a1 / (1 - d)), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Progresión aritmética</h2>
+<p>Cada término se obtiene sumando al anterior una cantidad fija, la <strong>diferencia</strong> d. Por ejemplo, 3, 7, 11, 15… (d = 4).</p>
+<code class="formula">aₙ = a₁ + (n − 1) · d · Sₙ = n · (a₁ + aₙ) ÷ 2</code>
+<p>Ejemplo: con a₁ = 3 y d = 4, el término 10 es 3 + 9 × 4 = 39 y la suma de los 10 primeros es 10 × (3 + 39) ÷ 2 = <strong>210</strong>.</p>
+<h2>Progresión geométrica</h2>
+<p>Cada término se obtiene multiplicando el anterior por una cantidad fija, la <strong>razón</strong> r. Por ejemplo, 2, 6, 18, 54… (r = 3).</p>
+<code class="formula">aₙ = a₁ · rⁿ⁻¹ · Sₙ = a₁ · (rⁿ − 1) ÷ (r − 1) (si r ≠ 1)</code>
+<p>Si la razón está entre −1 y 1, los términos se hacen cada vez más pequeños y la suma de infinitos términos tiende a S = a₁ ÷ (1 − r). Por ejemplo, 1 + 1/2 + 1/4 + … = 2.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si una sucesión es aritmética o geométrica?", "Si la diferencia entre dos términos seguidos es siempre la misma, es aritmética. Si lo que se mantiene es el cociente (un término dividido entre el anterior), es geométrica."),
+            ("¿Cuánto suman los números del 1 al 100?", "5.050: es una progresión aritmética con a₁ = 1, d = 1 y n = 100, y su suma es 100 × (1 + 100) ÷ 2."),
+            ("¿Para qué sirven las progresiones geométricas?", "Para todo lo que crece en porcentaje: el interés compuesto, el crecimiento de una población o la depreciación de un coche."),
+        ],
+        "relacionadas": ["potencias", "interes-compuesto", "logaritmos", "media-geometrica"],
+    },
+    {
+        "slug": "determinante-matriz",
+        "titulo": "Calculadora de determinante e inversa de una matriz 2x2 o 3x3",
+        "titulo_seo": "Calcular el determinante y la matriz inversa de una matriz 2x2 o 3x3",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el determinante de una matriz 2x2 o 3x3 (regla de Sarrus) y su matriz inversa, si existe.",
+        "palabras": ["determinante", "determinante 3x3", "regla de sarrus", "matriz inversa", "determinante 2x2", "calculadora de matrices", "inversa 3x3"],
+        "intro": "Escribe la matriz fila a fila: los números de cada fila separados por espacios y las filas separadas por punto y coma.",
+        "campos": [
+            {"id": "mat", "etiqueta": "Matriz (filas separadas por ;)", "tipo": "texto", "valor": "2 1 3; 0 -1 4; 1 2 1", "ejemplo": "Por ejemplo: 2 1 3; 0 -1 4; 1 2 1 (3x3) o 4 7; 2 6 (2x2)"},
+        ],
+        "calculo": r"""
+var f = function (x) { var y = Math.abs(x) < 1e-12 ? 0 : x; return y.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var filas = String(v.mat).split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; })
+  .map(function (s) { return s.split(/\s+/).map(function (x) { return parseFloat(x.replace(",", ".")); }); });
+var n = filas.length;
+if (!(n === 2 || n === 3) || filas.some(function (r) { return r.length !== n || r.some(function (x) { return !isFinite(x); }); }))
+  return "Escribe una matriz cuadrada de 2x2 o 3x3: por ejemplo 2 1 3; 0 -1 4; 1 2 1.";
+var A = filas, det, inv;
+if (n === 2) {
+  det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+  inv = [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]];
+} else {
+  var c = function (i, j) {
+    var r = [0, 1, 2].filter(function (x) { return x !== i; }), k = [0, 1, 2].filter(function (x) { return x !== j; });
+    return ((i + j) % 2 ? -1 : 1) * (A[r[0]][k[0]] * A[r[1]][k[1]] - A[r[0]][k[1]] * A[r[1]][k[0]]);
+  };
+  det = A[0][0] * c(0, 0) + A[0][1] * c(0, 1) + A[0][2] * c(0, 2);
+  inv = [0, 1, 2].map(function (i) { return [0, 1, 2].map(function (j) { return c(j, i); }); });
+}
+var res = [["Determinante", f(det), "texto"]];
+if (Math.abs(det) < 1e-12) {
+  res.push(["Matriz inversa", "No existe: el determinante es 0 (la matriz es singular)", "texto"]);
+} else {
+  inv.forEach(function (fila, i) { res.push(["Inversa, fila " + (i + 1), fila.map(function (x) { return f(x / det); }).join("   "), "texto"]); });
+  res.push(["Inversa = (1/" + f(det) + ") × adjunta traspuesta", inv.map(function (r) { return r.map(f).join(" "); }).join("; "), "texto"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Determinante de una matriz 2x2</h2>
+<code class="formula">|a b; c d| = a·d − b·c</code>
+<p>Ejemplo: |4 7; 2 6| = 4 × 6 − 7 × 2 = 10.</p>
+<h2>Determinante de una matriz 3x3 (regla de Sarrus)</h2>
+<p>Para la matriz con filas (a b c), (d e f), (g h i):</p>
+<code class="formula">det = a·e·i + b·f·g + c·d·h − c·e·g − b·d·i − a·f·h</code>
+<p>Ejemplo: para 2 1 3; 0 −1 4; 1 2 1, det = 2·(−1)·1 + 1·4·1 + 3·0·2 − 3·(−1)·1 − 1·0·1 − 2·4·2 = −2 + 4 + 0 + 3 − 0 − 16 = <strong>−11</strong>.</p>
+<h2>Matriz inversa</h2>
+<p>Una matriz tiene inversa solo si su determinante no es 0. Se calcula dividiendo la matriz adjunta traspuesta (la de los cofactores, cambiada de filas a columnas) entre el determinante:</p>
+<code class="formula">A⁻¹ = (1 / det A) · (Adj A)ᵗ</code>
+<p>Para una 2x2: la inversa de (a b; c d) es (1/det) · (d −b; −c a). Al multiplicar una matriz por su inversa se obtiene la matriz identidad.</p>
+""",
+        "faq": [
+            ("¿Qué significa que el determinante sea 0?", "Que la matriz no tiene inversa: sus filas (o columnas) son dependientes, y el sistema de ecuaciones asociado no tiene solución única."),
+            ("¿La regla de Sarrus sirve para matrices 4x4?", "No: Sarrus solo vale para 3x3. Para 4x4 o mayores se desarrolla por una fila (Laplace) o se triangula la matriz."),
+            ("¿Cómo escribo los decimales?", "Con coma o con punto (1,5 o 1.5), separando los números de cada fila con espacios."),
+        ],
+        "relacionadas": ["sistema-ecuaciones-2x2", "ecuacion-primer-grado", "potencias"],
+    },
 ]
