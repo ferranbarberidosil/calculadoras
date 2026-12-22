@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir caudal entre litros por minuto, litros por segundo y m³/h, y cuánto tarda en llenarse un depósito | TodoCalcula</title>
+<meta name="description" content="Convierte un caudal entre l/min, l/s, m³/h y galones por minuto, y calcula cuánto tarda en llenarse un depósito, una piscina o un cubo.">
+<link rel="canonical" href="https://todocalcula.es/litros-por-minuto-caudal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convertir caudal entre litros por minuto, litros por segundo y m³/h, y cuánto tarda en llenarse un depósito | TodoCalcula">
+<meta property="og:description" content="Convierte un caudal entre l/min, l/s, m³/h y galones por minuto, y calcula cuánto tarda en llenarse un depósito, una piscina o un cubo.">
+<meta property="og:url" content="https://todocalcula.es/litros-por-minuto-caudal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de caudal: litros por minuto, m³/h y tiempo de llenado", "url": "https://todocalcula.es/litros-por-minuto-caudal/", "description": "Convierte un caudal entre l/min, l/s, m³/h y galones por minuto, y calcula cuánto tarda en llenarse un depósito, una piscina o un cubo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos litros por minuto son 1 m³/h?", "acceptedAnswer": {"@type": "Answer", "text": "16,67 litros por minuto (1.000 litros ÷ 60 minutos)."}}, {"@type": "Question", "name": "¿Cuánto tarda en llenarse una piscina con manguera?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del caudal: con 15 l/min, una piscina de 30.000 litros tarda unas 33 horas. Mide tu caudal con un cubo y un cronómetro."}}, {"@type": "Question", "name": "¿Cuál es el caudal normal de una ducha?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 8 y 15 litros por minuto. Con un reductor o una alcachofa de bajo consumo se puede bajar a 6-8 l/min."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de caudal: litros por minuto, m³/h y tiempo de llenado", "item": "https://todocalcula.es/litros-por-minuto-caudal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Calculadora de caudal: litros por minuto, m³/h y tiempo de llenado</span></nav>
+  <h1>Calculadora de caudal: litros por minuto, m³/h y tiempo de llenado</h1>
+  <p class="intro">Escribe el caudal y su unidad. Si quieres saber cuánto tarda en llenarse algo, pon también su capacidad en litros (0 si no lo necesitas).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="q"><span class="et">Caudal</span><input type="number" inputmode="decimal" step="any" min="0" id="q" name="q" value="12"></label><label class="campo" for="de"><span class="et">Está en</span><select id="de" name="de"><option value="lmin" selected>Litros por minuto (l/min)</option><option value="ls">Litros por segundo (l/s)</option><option value="lh">Litros por hora (l/h)</option><option value="m3h">Metros cúbicos por hora (m³/h)</option><option value="gpm">Galones de EE. UU. por minuto (GPM)</option></select></label><label class="campo" for="cap"><span class="et">Capacidad que quieres llenar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="cap" name="cap" value="1000"><span>litros</span></div><small>Una bañera, unos 150-200 litros; una piscina de 8 × 4 × 1,5 m, 48.000 litros.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Conversión de caudal</h2>
+<p>El caudal es el volumen de agua (u otro líquido) que pasa en un tiempo. Las equivalencias básicas son:</p>
+<code class="formula">1 l/s = 60 l/min = 3,6 m³/h · 1 m³/h = 16,67 l/min · 1 GPM (EE. UU.) = 3,785 l/min</code>
+<h2>Tiempo de llenado</h2>
+<code class="formula">Tiempo (min) = capacidad (litros) ÷ caudal (l/min)</code>
+<p>Ejemplo: una manguera de 12 l/min tarda 1.000 ÷ 12 = 83,3 minutos, es decir, <strong>1 h 23 min</strong>, en llenar un depósito de 1.000 litros. Una piscina de 48.000 litros tardaría unas 67 horas.</p>
+<h2>Cómo medir el caudal de un grifo</h2>
+<p>Pon un cubo de capacidad conocida (por ejemplo, 10 litros) bajo el grifo abierto del todo y cronometra cuánto tarda en llenarse. Caudal = litros ÷ minutos. Si tarda 50 segundos, el caudal es 10 ÷ (50/60) = 12 l/min. Un grifo de cocina suele dar entre 6 y 12 l/min y una ducha, entre 8 y 15 (las de bajo consumo, menos de 8).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos litros por minuto son 1 m³/h?</summary><p>16,67 litros por minuto (1.000 litros ÷ 60 minutos).</p></details><details><summary>¿Cuánto tarda en llenarse una piscina con manguera?</summary><p>Depende del caudal: con 15 l/min, una piscina de 30.000 litros tarda unas 33 horas. Mide tu caudal con un cubo y un cronómetro.</p></details><details><summary>¿Cuál es el caudal normal de una ducha?</summary><p>Entre 8 y 15 litros por minuto. Con un reductor o una alcachofa de bajo consumo se puede bajar a 6-8 l/min.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../litros-piscina/"><strong>Calculadora de litros de una piscina</strong><span>Calcula los litros y metros cúbicos de agua de una piscina rectangular, redonda u ovalada, cuánto se tarda en llenarla y lo que cuesta el agua.</span></a><a class="tarjeta" href="../capacidad-deposito-litros/"><strong>Calculadora de litros de un depósito</strong><span>Calcula la capacidad en litros de un depósito cilíndrico (vertical u horizontal) o rectangular y cuántos litros hay según la altura del líquido.</span></a><a class="tarjeta" href="../consumo-agua-casa/"><strong>Calculadora de consumo de agua en casa</strong><span>Estima los litros de agua que gasta tu casa al día y al mes en duchas, cisternas, grifos, lavadoras y lavavajillas, y cuánto cuesta.</span></a><a class="tarjeta" href="../metros-cubicos-litros/"><strong>Conversor de metros cúbicos a litros</strong><span>Convierte metros cúbicos a litros y al revés, y también a decímetros cúbicos, centímetros cúbicos, mililitros y hectolitros.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "q", "tipo": "numero"}, {"id": "de", "tipo": "opciones"}, {"id": "cap", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.q > 0)) return "Escribe un caudal mayor que 0.";
+var lmin = v.q * { lmin: 1, ls: 60, lh: 1 / 60, m3h: 1000 / 60, gpm: 3.785411784 }[v.de];
+var r = [["Litros por minuto", f(lmin, 3) + " l/min", "texto", "lmin"], ["Litros por segundo", f(lmin / 60, 4) + " l/s", "texto", "ls"], ["Litros por hora", f(lmin * 60, 1) + " l/h", "texto", "lh"],
+  ["Metros cúbicos por hora", f(lmin * 60 / 1000, 4) + " m³/h", "texto", "m3h"], ["Galones por minuto (EE. UU.)", f(lmin / 3.785411784, 3) + " GPM", "texto", "gpm"]];
+r = r.filter(function (x) { return x[3] !== v.de; }).map(function (x) { return x.slice(0, 3); });
+if (v.cap > 0) {
+  var min = v.cap / lmin, h = Math.floor(min / 60), m = Math.round(min - h * 60);
+  if (m === 60) { h++; m = 0; }
+  r.unshift(["Tiempo para llenar " + f(v.cap, 0) + " litros", (h ? h + " h " : "") + (h || m ? m + " min" : f(min * 60, 0) + " s"), "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

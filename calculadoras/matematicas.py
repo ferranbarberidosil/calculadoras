@@ -2036,4 +2036,65 @@ return [["Ángulo menor entre las agujas", f(d, 2) + "°", "texto"], ["Ángulo m
         ],
         "relacionadas": ["grados-a-radianes", "seno-coseno-tangente", "hora-12h-a-24h"],
     },
+    {
+        "slug": "regla-de-tres-compuesta",
+        "titulo": "Calculadora de regla de tres compuesta",
+        "titulo_seo": "Regla de tres compuesta con magnitudes directas e inversas, paso a paso",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve problemas de regla de tres compuesta con dos o tres magnitudes, cada una directa o inversamente proporcional, con el paso a paso.",
+        "palabras": ["regla de tres compuesta", "regla de tres compuesta directa", "regla de tres compuesta inversa", "proporcionalidad compuesta", "obreros dias horas", "problemas regla de tres"],
+        "intro": "Ejemplo: si 6 obreros tardan 10 días trabajando 8 horas al día, ¿cuántos días tardarán 4 obreros trabajando 6 horas? Escribe primero la magnitud que buscas y después las demás, con su valor conocido y el nuevo.",
+        "campos": [
+            {"id": "x1", "etiqueta": "Valor conocido de lo que buscas", "valor": 10, "paso": "any", "ayuda": "En el ejemplo, los 10 días."},
+            {"id": "a1", "etiqueta": "Magnitud 1: valor conocido", "valor": 6, "paso": "any", "ayuda": "En el ejemplo, 6 obreros."},
+            {"id": "a2", "etiqueta": "Magnitud 1: valor nuevo", "valor": 4, "paso": "any"},
+            {"id": "ta", "etiqueta": "Magnitud 1 respecto a lo que buscas", "tipo": "opciones", "valor": "inv", "opciones": [("dir", "Directa (si una sube, la otra sube)"), ("inv", "Inversa (si una sube, la otra baja)")]},
+            {"id": "b1", "etiqueta": "Magnitud 2: valor conocido", "valor": 8, "paso": "any", "ayuda": "En el ejemplo, 8 horas al día."},
+            {"id": "b2", "etiqueta": "Magnitud 2: valor nuevo", "valor": 6, "paso": "any"},
+            {"id": "tb", "etiqueta": "Magnitud 2 respecto a lo que buscas", "tipo": "opciones", "valor": "inv", "opciones": [("dir", "Directa (si una sube, la otra sube)"), ("inv", "Inversa (si una sube, la otra baja)")]},
+            {"id": "tres", "etiqueta": "¿Hay una tercera magnitud?", "tipo": "opciones", "valor": "no", "opciones": [("no", "No"), ("si", "Sí")]},
+            {"id": "c1", "etiqueta": "Magnitud 3: valor conocido", "valor": 1, "paso": "any", "segun": {"tres": {"no": None, "si": "Magnitud 3: valor conocido"}}},
+            {"id": "c2", "etiqueta": "Magnitud 3: valor nuevo", "valor": 1, "paso": "any", "segun": {"tres": {"no": None, "si": "Magnitud 3: valor nuevo"}}},
+            {"id": "tc", "etiqueta": "Magnitud 3 respecto a lo que buscas", "tipo": "opciones", "valor": "dir", "opciones": [("dir", "Directa (si una sube, la otra sube)"), ("inv", "Inversa (si una sube, la otra baja)")], "segun": {"tres": {"no": None, "si": "Magnitud 3 respecto a lo que buscas"}}},
+        ],
+        "calculo": r"""
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var m = [[v.a1, v.a2, v.ta], [v.b1, v.b2, v.tb]];
+if (v.tres === "si") m.push([v.c1, v.c2, v.tc]);
+if (!isFinite(v.x1)) return "Escribe el valor conocido de lo que buscas.";
+for (var i = 0; i < m.length; i++) if (!(m[i][0] > 0 && m[i][1] > 0)) return "Los valores de cada magnitud tienen que ser mayores que 0.";
+var x = v.x1, pasos = [];
+m.forEach(function (q, i) {
+  var fac = q[2] === "dir" ? q[1] / q[0] : q[0] / q[1];
+  x *= fac;
+  pasos.push(["Magnitud " + (i + 1) + " (" + (q[2] === "dir" ? "directa" : "inversa") + ")", "× " + (q[2] === "dir" ? f(q[1]) + "/" + f(q[0]) : f(q[0]) + "/" + f(q[1])) + " = × " + f(fac), "texto"]);
+});
+return [["Resultado", x, "num"]].concat(pasos).concat([["Operación completa", f(v.x1) + " " + pasos.map(function (p) { return p[1].split(" = ")[0]; }).join(" ") + " = " + f(x), "texto"]]);
+""",
+        "explicacion": """
+<h2>Qué es la regla de tres compuesta</h2>
+<p>Se usa cuando lo que buscas depende de dos o más magnitudes a la vez. Cada magnitud puede ser:</p>
+<ul>
+<li><strong>Directa</strong>: si una aumenta, la otra también (más kilos, más precio).</li>
+<li><strong>Inversa</strong>: si una aumenta, la otra disminuye (más obreros, menos días).</li>
+</ul>
+<h2>El método</h2>
+<p>Se multiplica el valor conocido por un factor por cada magnitud: <strong>nuevo/conocido</strong> si es directa y <strong>conocido/nuevo</strong> si es inversa.</p>
+<code class="formula">x = x₁ × (factor de la magnitud 1) × (factor de la magnitud 2) × …</code>
+<h2>Ejemplo</h2>
+<p>6 obreros tardan 10 días trabajando 8 horas al día. ¿Cuántos días tardarán 4 obreros trabajando 6 horas al día?</p>
+<ul>
+<li>Obreros y días: inversa (menos obreros, más días) → × 6/4.</li>
+<li>Horas al día y días: inversa (menos horas, más días) → × 8/6.</li>
+</ul>
+<p>x = 10 × 6/4 × 8/6 = 10 × 1,5 × 1,333 = <strong>20 días</strong>.</p>
+<p>Para saber si una magnitud es directa o inversa, piensa en ella sola, dejando las demás fijas: «si hubiera más obreros, ¿harían falta más días o menos?».</p>
+""",
+        "faq": [
+            ("¿Cómo sé si una magnitud es directa o inversa?", "Compárala solo con lo que buscas, imaginando que lo demás no cambia. Si al aumentar una aumenta la otra, es directa; si disminuye, es inversa."),
+            ("¿Se puede resolver con más de tres magnitudes?", "Sí, el método es el mismo: un factor más por cada magnitud. Aquí puedes usar hasta tres."),
+            ("¿Y si solo hay dos magnitudes?", "Entonces es una regla de tres simple. Usa la calculadora de regla de tres directa o la de regla de tres inversa."),
+        ],
+        "relacionadas": ["regla-de-tres", "regla-de-tres-inversa", "porcentaje", "fracciones"],
+    },
 ]

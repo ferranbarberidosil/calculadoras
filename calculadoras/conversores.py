@@ -1783,4 +1783,131 @@ return Object.keys(J).filter(function (k) { return k !== v.de; }).map(function (
         ],
         "relacionadas": ["calorias-a-kilojulios", "consumo-electrico", "kw-a-cv", "frigorias-aire-acondicionado"],
     },
+    {
+        "slug": "pascales-atmosferas",
+        "titulo": "Conversor de presión: pascales, atmósferas, mmHg, hPa y bar",
+        "titulo_seo": "Convertir pascales a atmósferas, mmHg, hectopascales, bar y metros de columna de agua",
+        "categoria": "conversores",
+        "descripcion": "Convierte presión entre pascales, kPa, hPa (milibares), bar, atmósferas, mmHg, kg/cm², psi y metros de columna de agua.",
+        "palabras": ["pascales a atmosferas", "atm a pa", "mmhg a pascales", "hectopascales a milibares", "presion atmosferica", "metros columna de agua", "kpa a atm", "conversor presion"],
+        "intro": "Escribe la presión y elige su unidad. Útil para física, meteorología (hPa), tensión arterial (mmHg) o fontanería (metros de columna de agua).",
+        "campos": [
+            {"id": "x", "etiqueta": "Presión", "valor": 101325, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "pa", "opciones": [("pa", "Pascales (Pa)"), ("kpa", "Kilopascales (kPa)"), ("hpa", "Hectopascales o milibares (hPa, mbar)"), ("mpa", "Megapascales (MPa)"), ("bar", "Bar"), ("atm", "Atmósferas (atm)"), ("mmhg", "Milímetros de mercurio (mmHg o Torr)"), ("kgcm2", "Kilos por centímetro cuadrado (kg/cm²)"), ("psi", "Psi (lb/in²)"), ("mca", "Metros de columna de agua (m.c.a.)")]},
+        ],
+        "calculo": r"""
+var f = function (x) { return Math.abs(x) >= 1e-3 && Math.abs(x) < 1e12 || x === 0 ? x.toLocaleString("es-ES", { maximumSignificantDigits: 6 }) : x.toExponential(4).replace(".", ","); };
+if (!(v.x >= 0)) return "Escribe una presión.";
+var P = { pa: 1, kpa: 1e3, hpa: 100, mpa: 1e6, bar: 1e5, atm: 101325, mmhg: 133.322387, kgcm2: 98066.5, psi: 6894.75729, mca: 9806.65 };
+var n = { pa: "Pa", kpa: "kPa", hpa: "hPa (mbar)", mpa: "MPa", bar: "bar", atm: "atm", mmhg: "mmHg", kgcm2: "kg/cm²", psi: "psi", mca: "m.c.a." };
+var e = v.x * P[v.de];
+return Object.keys(P).filter(function (k) { return k !== v.de; }).map(function (k) { return ["En " + n[k], f(e / P[k]) + " " + n[k], "texto"]; });
+""",
+        "explicacion": """
+<h2>Equivalencias de presión</h2>
+<p>El pascal (Pa) es la unidad de presión del Sistema Internacional: un newton por metro cuadrado. Es muy pequeño, así que se usan múltiplos:</p>
+<code class="formula">1 atm = 101.325 Pa = 1.013,25 hPa = 760 mmHg · 1 bar = 100.000 Pa · 1 kg/cm² = 98.066,5 Pa · 1 m.c.a. = 9.806,65 Pa · 1 psi ≈ 6.894,76 Pa</code>
+<p>Ejemplo: 101.325 Pa son exactamente <strong>1 atm</strong>, 1,01325 bar y unos 760 mmHg.</p>
+<h2>Dónde se usa cada unidad</h2>
+<ul>
+<li><strong>Hectopascales o milibares</strong>: en los mapas del tiempo. La presión media a nivel del mar es de 1.013 hPa; por debajo suele haber borrascas y por encima, anticiclones.</li>
+<li><strong>mmHg</strong>: la tensión arterial (por ejemplo, 120/80 mmHg) y el vacío.</li>
+<li><strong>Bar y kg/cm²</strong>: neumáticos, compresores y calderas; son casi iguales (1 kg/cm² = 0,98 bar).</li>
+<li><strong>Metros de columna de agua</strong>: fontanería y bombas. Cada 10 metros de altura de agua son casi 1 bar.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuántos pascales es una atmósfera?", "101.325 Pa, es decir, 101,325 kPa o 1.013,25 hPa."),
+            ("¿Es lo mismo hectopascal que milibar?", "Sí: 1 hPa = 1 mbar = 100 Pa. Por eso en meteorología se usan indistintamente."),
+            ("¿Cuántos metros de agua es 1 bar?", "Unos 10,2 metros de columna de agua. Para presión de neumáticos usa el conversor de bar a psi."),
+        ],
+        "relacionadas": ["bar-psi", "newton-a-kilogramos", "notacion-cientifica"],
+    },
+    {
+        "slug": "litros-por-minuto-caudal",
+        "titulo": "Calculadora de caudal: litros por minuto, m³/h y tiempo de llenado",
+        "titulo_seo": "Convertir caudal entre litros por minuto, litros por segundo y m³/h, y cuánto tarda en llenarse un depósito",
+        "categoria": "conversores",
+        "descripcion": "Convierte un caudal entre l/min, l/s, m³/h y galones por minuto, y calcula cuánto tarda en llenarse un depósito, una piscina o un cubo.",
+        "palabras": ["litros por minuto", "caudal", "m3/h a l/min", "litros por segundo", "tiempo de llenado", "cuanto tarda en llenarse piscina", "caudal grifo", "medir caudal"],
+        "intro": "Escribe el caudal y su unidad. Si quieres saber cuánto tarda en llenarse algo, pon también su capacidad en litros (0 si no lo necesitas).",
+        "campos": [
+            {"id": "q", "etiqueta": "Caudal", "valor": 12, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "lmin", "opciones": [("lmin", "Litros por minuto (l/min)"), ("ls", "Litros por segundo (l/s)"), ("lh", "Litros por hora (l/h)"), ("m3h", "Metros cúbicos por hora (m³/h)"), ("gpm", "Galones de EE. UU. por minuto (GPM)")]},
+            {"id": "cap", "etiqueta": "Capacidad que quieres llenar", "valor": 1000, "unidad": "litros", "min": 0, "paso": "any", "ayuda": "Una bañera, unos 150-200 litros; una piscina de 8 × 4 × 1,5 m, 48.000 litros."},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.q > 0)) return "Escribe un caudal mayor que 0.";
+var lmin = v.q * { lmin: 1, ls: 60, lh: 1 / 60, m3h: 1000 / 60, gpm: 3.785411784 }[v.de];
+var r = [["Litros por minuto", f(lmin, 3) + " l/min", "texto", "lmin"], ["Litros por segundo", f(lmin / 60, 4) + " l/s", "texto", "ls"], ["Litros por hora", f(lmin * 60, 1) + " l/h", "texto", "lh"],
+  ["Metros cúbicos por hora", f(lmin * 60 / 1000, 4) + " m³/h", "texto", "m3h"], ["Galones por minuto (EE. UU.)", f(lmin / 3.785411784, 3) + " GPM", "texto", "gpm"]];
+r = r.filter(function (x) { return x[3] !== v.de; }).map(function (x) { return x.slice(0, 3); });
+if (v.cap > 0) {
+  var min = v.cap / lmin, h = Math.floor(min / 60), m = Math.round(min - h * 60);
+  if (m === 60) { h++; m = 0; }
+  r.unshift(["Tiempo para llenar " + f(v.cap, 0) + " litros", (h ? h + " h " : "") + (h || m ? m + " min" : f(min * 60, 0) + " s"), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Conversión de caudal</h2>
+<p>El caudal es el volumen de agua (u otro líquido) que pasa en un tiempo. Las equivalencias básicas son:</p>
+<code class="formula">1 l/s = 60 l/min = 3,6 m³/h · 1 m³/h = 16,67 l/min · 1 GPM (EE. UU.) = 3,785 l/min</code>
+<h2>Tiempo de llenado</h2>
+<code class="formula">Tiempo (min) = capacidad (litros) ÷ caudal (l/min)</code>
+<p>Ejemplo: una manguera de 12 l/min tarda 1.000 ÷ 12 = 83,3 minutos, es decir, <strong>1 h 23 min</strong>, en llenar un depósito de 1.000 litros. Una piscina de 48.000 litros tardaría unas 67 horas.</p>
+<h2>Cómo medir el caudal de un grifo</h2>
+<p>Pon un cubo de capacidad conocida (por ejemplo, 10 litros) bajo el grifo abierto del todo y cronometra cuánto tarda en llenarse. Caudal = litros ÷ minutos. Si tarda 50 segundos, el caudal es 10 ÷ (50/60) = 12 l/min. Un grifo de cocina suele dar entre 6 y 12 l/min y una ducha, entre 8 y 15 (las de bajo consumo, menos de 8).</p>
+""",
+        "faq": [
+            ("¿Cuántos litros por minuto son 1 m³/h?", "16,67 litros por minuto (1.000 litros ÷ 60 minutos)."),
+            ("¿Cuánto tarda en llenarse una piscina con manguera?", "Depende del caudal: con 15 l/min, una piscina de 30.000 litros tarda unas 33 horas. Mide tu caudal con un cubo y un cronómetro."),
+            ("¿Cuál es el caudal normal de una ducha?", "Entre 8 y 15 litros por minuto. Con un reductor o una alcachofa de bajo consumo se puede bajar a 6-8 l/min."),
+        ],
+        "relacionadas": ["litros-piscina", "capacidad-deposito-litros", "consumo-agua-casa", "metros-cubicos-litros"],
+    },
+    {
+        "slug": "talla-anillo",
+        "titulo": "Calculadora de talla de anillo",
+        "titulo_seo": "Qué talla de anillo tengo: talla española, europea y de EE. UU. según el diámetro o el contorno",
+        "categoria": "conversores",
+        "descripcion": "Calcula tu talla de anillo española, europea (ISO) y de EE. UU. a partir del contorno del dedo o del diámetro interior de un anillo que te quede bien.",
+        "palabras": ["talla anillo", "medir talla anillo", "talla anillo españa", "talla anillo usa", "diametro anillo", "como saber mi talla de anillo", "tabla tallas anillos"],
+        "intro": "Mide el contorno del dedo con una tira de papel o el diámetro interior de un anillo que ya te quede bien, en milímetros.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué has medido", "tipo": "opciones", "valor": "contorno", "opciones": [("contorno", "El contorno del dedo"), ("diam", "El diámetro interior de un anillo")]},
+            {"id": "mm", "etiqueta": "Contorno del dedo", "valor": 54, "unidad": "mm", "min": 0, "paso": "any", "segun": {"modo": {"contorno": "Contorno del dedo", "diam": "Diámetro interior del anillo"}}},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.mm > 0)) return "Escribe la medida en milímetros.";
+var c = v.modo === "contorno" ? v.mm : v.mm * Math.PI;
+var d = c / Math.PI;
+if (c < 38 || c > 76) return "La medida no parece la de un dedo: un contorno normal está entre 40 y 75 mm (diámetro de 13 a 24 mm).";
+var es = Math.round(c - 40), us = Math.round((d - 11.63) / 0.8128 * 4) / 4;
+return [["Talla española", es, "int"], ["Talla europea (ISO 8653)", Math.round(c), "int"], ["Talla de EE. UU. y Canadá", f(us, 2), "texto"],
+  ["Contorno interior", f(c, 1) + " mm", "texto"], ["Diámetro interior", f(d, 1) + " mm", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la talla de anillo</h2>
+<p>La norma internacional ISO 8653 define la talla como el <strong>contorno interior del anillo en milímetros</strong>: un anillo de talla 54 mide 54 mm por dentro. En España y en Italia la numeración habitual es ese contorno menos 40:</p>
+<code class="formula">Talla europea = contorno (mm) · Talla española ≈ contorno − 40 · Contorno = diámetro × π</code>
+<p>La talla de EE. UU. sigue otra escala: cada talla aumenta el diámetro unos 0,81 mm. La talla 7 de EE. UU. tiene un diámetro de unos 17,3 mm.</p>
+<p>Ejemplo: un contorno de 54 mm es la talla europea 54, la <strong>talla 14 española</strong> y una talla 7 de EE. UU.</p>
+<h2>Cómo medir el dedo en casa</h2>
+<ol>
+<li>Rodea la base del dedo con una tira de papel o un hilo, sin apretar.</li>
+<li>Marca dónde se cruza y mide la longitud con una regla en milímetros.</li>
+<li>Comprueba que el anillo pasaría por el nudillo: si es más ancho que la base, mide también ahí y usa la medida mayor.</li>
+</ol>
+<p>Mide por la tarde y con temperatura normal: los dedos se hinchan con el calor y se encogen con el frío. Las tablas de cada joyería pueden variar media talla, así que, si dudas entre dos, elige la mayor.</p>
+""",
+        "faq": [
+            ("¿Cuál es la talla de anillo más común en mujeres?", "En España suelen estar entre la 12 y la 16 (contorno de 52 a 56 mm). En hombres, entre la 18 y la 24."),
+            ("¿Qué hago si estoy entre dos tallas?", "Elige la mayor, sobre todo si el anillo es ancho: cuanto más ancho, más ajustado queda."),
+            ("¿Puedo medir con un anillo que ya tengo?", "Sí: mide el diámetro interior de lado a lado en milímetros y elige «el diámetro interior de un anillo»."),
+        ],
+        "relacionadas": ["talla-ropa", "talla-zapatos", "cm-pulgadas"],
+    },
 ]

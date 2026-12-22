@@ -48,3 +48,4 @@
 | 2026-12-22 | 6 (publicadas directamente: calculadora básica, presupuesto de regalos de Navidad, presupuesto de un viaje, mesas y sillas para un evento, plantas por metro cuadrado y reto de ahorro de 52 semanas) | 265 |
 | 2026-12-22 | 5 (publicadas directamente: lista de la compra semanal, cuándo cambiar los neumáticos, cafeína diaria, garantía y devolución de una compra y cuánto regalar en una boda) | 270 |
 | 2026-12-22 | 5 (publicadas directamente: aumento de precio en porcentaje, metros cuadrados de una habitación, volumen y área de cono, esfera, pirámide y tronco de cono, ángulo de las agujas del reloj y conversor de energía) | 275 |
+| 2026-12-22 | 5 (publicadas directamente: conversor de presión, caudal y tiempo de llenado, talla de anillo, regla de tres compuesta y cuánta pasta o arroz por persona) | 280 |

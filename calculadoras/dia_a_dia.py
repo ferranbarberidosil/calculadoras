@@ -3976,4 +3976,58 @@ return r;
         ],
         "relacionadas": ["area-figuras", "baldosas-suelo", "precio-por-metro-cuadrado", "litros-pintura"],
     },
+    {
+        "slug": "cantidad-pasta-arroz-por-persona",
+        "titulo": "Cuánta pasta o arroz por persona",
+        "titulo_seo": "Cuántos gramos de pasta o arroz por persona y cuánta agua necesito",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos gramos de pasta o arroz cocinar según las personas y el tipo de plato, con el agua o caldo necesario y el peso ya cocido.",
+        "palabras": ["cuanta pasta por persona", "gramos de arroz por persona", "cantidad de pasta", "cuanta agua para el arroz", "arroz para paella por persona", "gramos de espaguetis por persona", "pasta cocida peso"],
+        "intro": "Elige qué vas a cocinar, cuántas personas sois y si es plato principal, primer plato o guarnición.",
+        "campos": [
+            {"id": "que", "etiqueta": "Qué vas a cocinar", "tipo": "opciones", "valor": "pasta", "opciones": [("pasta", "Pasta seca"), ("fresca", "Pasta fresca"), ("arroz", "Arroz blanco o cocido"), ("paella", "Paella o arroz seco al horno"), ("caldoso", "Arroz caldoso o meloso")]},
+            {"id": "n", "etiqueta": "Personas", "valor": 4, "min": 1, "paso": 1},
+            {"id": "plato", "etiqueta": "Tipo de plato", "tipo": "opciones", "valor": "unico", "opciones": [("unico", "Plato principal o único"), ("primero", "Primer plato"), ("guarn", "Guarnición o acompañamiento")]},
+            {"id": "ham", "etiqueta": "Apetito", "tipo": "opciones", "valor": "normal", "opciones": [("poco", "Poco (niños o gente de poco comer)"), ("normal", "Normal"), ("mucho", "Mucho")]},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.n >= 1)) return "Escribe cuántas personas sois.";
+var g = { pasta: { unico: 100, primero: 80, guarn: 50 }, fresca: { unico: 130, primero: 110, guarn: 70 }, arroz: { unico: 90, primero: 70, guarn: 50 }, paella: { unico: 100, primero: 80, guarn: 50 }, caldoso: { unico: 80, primero: 65, guarn: 45 } }[v.que][v.plato];
+g *= { poco: 0.75, normal: 1, mucho: 1.25 }[v.ham];
+var tot = Math.round(g * v.n / 5) * 5;
+var cocido = { pasta: 2.3, fresca: 1.6, arroz: 2.8, paella: 2.6, caldoso: 3 }[v.que];
+var r = [["Cantidad total en crudo", f(tot, 0) + " g", "texto"], ["Por persona", f(Math.round(g), 0) + " g", "texto"]];
+if (v.que === "pasta" || v.que === "fresca") {
+  r.push(["Agua para cocer", f(Math.max(2, Math.ceil(tot / 100)), 0) + " litros (1 litro por cada 100 g)", "texto"]);
+  r.push(["Sal", f(Math.max(2, Math.ceil(tot / 100)) * 10, 0) + " g (unos 10 g por litro)", "texto"]);
+} else {
+  var ag = { arroz: 2, paella: 3, caldoso: 4 }[v.que];
+  r.push([v.que === "arroz" ? "Agua" : "Caldo", f(tot * ag / 1000, 2) + " litros (unas " + ag + " veces el peso del arroz; ajusta según la variedad)", "texto"]);
+}
+r.push(["Peso aproximado ya cocido", f(Math.round(tot * cocido / 10) * 10, 0) + " g", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cantidades de referencia por persona</h2>
+<p>Las cantidades son en crudo y son las que se usan habitualmente en recetas y en cocina doméstica para un adulto con apetito normal:</p>
+<ul>
+<li><strong>Pasta seca</strong>: 100 g como plato principal, 80 g de primero y 50 g de guarnición.</li>
+<li><strong>Pasta fresca</strong>: algo más, unos 130 g de principal, porque lleva agua.</li>
+<li><strong>Arroz blanco</strong>: 90 g de principal, 70 g de primero, 50 g de guarnición.</li>
+<li><strong>Paella</strong>: unos 100 g por persona; <strong>arroz caldoso</strong>, unos 80 g.</li>
+</ul>
+<p>Para poco apetito (o niños) se calcula un 25 % menos y para mucho apetito, un 25 % más.</p>
+<code class="formula">Total = gramos por persona × personas · Agua para la pasta ≈ 1 litro por cada 100 g</code>
+<h2>Agua o caldo para el arroz</h2>
+<p>Como referencia, el arroz blanco necesita unas 2 veces su peso de agua, la paella unas 3 veces de caldo y los arroces caldosos, unas 4. Cada variedad absorbe distinto (el bomba admite más caldo que el redondo normal) y la cantidad depende del fuego y del recipiente, así que sigue también las indicaciones del paquete.</p>
+<p>Ejemplo: para 4 personas con pasta seca como plato único, 400 g de pasta, 4 litros de agua y unos 40 g de sal. Ya cocida pesará unos 920 g.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de pasta por persona?", "Unos 80-100 g de pasta seca por adulto: 80 g de primer plato y 100 g si es plato único."),
+            ("¿Cuánto arroz por persona para paella?", "Unos 100 g de arroz por persona (un puñado generoso), y unas 3 veces su peso en caldo, según la variedad."),
+            ("¿Cuánto pesa la pasta cocida?", "Más o menos el doble o algo más: 100 g de pasta seca son unos 220-250 g ya cocida. El arroz blanco casi se triplica."),
+        ],
+        "relacionadas": ["cantidad-comida-fiesta", "gramos-tazas-cocina", "lista-compra-semanal", "tiempo-coccion-huevos"],
+    },
 ]
