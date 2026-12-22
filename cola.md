@@ -13,13 +13,11 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] porcentaje-de-aumento-precio — cuánto ha subido un precio en porcentaje y precio final tras varias subidas (compras-y-negocio)
 - [ ] dias-de-vacaciones-que-quedan — días de vacaciones disfrutados y pendientes en el año, en laborables o naturales (trabajo-y-sueldo)
 - [ ] metros-cuadrados-habitacion — metros cuadrados de una habitación o casa con varias estancias (dia-a-dia)
-- [ ] plantas-por-metro-cuadrado — cuántas plantas caben en un huerto o jardín según el marco de plantación (dia-a-dia)
 - [ ] volumen-cono-esfera — volumen y área de un cono, una esfera, una pirámide o un tronco de cono (matematicas)
 - [ ] angulo-agujas-reloj — ángulo que forman las agujas del reloj a una hora concreta (matematicas)
 - [ ] julios-a-calorias-kwh — energía entre julios, kWh, calorías y BTU (conversores)
 - [ ] pascales-atmosferas — presión entre pascales, atmósferas, mmHg, bar y kg/cm² (conversores)
 - [ ] litros-por-minuto-caudal — caudal en litros por minuto, m³/h y tiempo para llenar un recipiente (conversores)
-- [ ] ahorro-redondeo-compras — cuánto ahorras al año redondeando cada compra o con el reto de las 52 semanas (ahorro-e-inversion)
 
 ## Hechas
 
@@ -251,3 +249,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] planificador-de-estudio — publicada el 2026-12-22
 - [x] coste-lavadora-por-lavado — publicada el 2026-12-22
 - [x] tiempo-en-el-movil — publicada el 2026-12-22
+- [x] presupuesto-regalos-navidad — publicada el 2026-12-22
+- [x] presupuesto-viaje — publicada el 2026-12-22
+- [x] mesas-para-evento — publicada el 2026-12-22
+- [x] plantas-por-metro-cuadrado — publicada el 2026-12-22
+- [x] reto-ahorro-52-semanas — publicada el 2026-12-22
+- [x] calculadora-basica — publicada el 2026-12-22

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto de ahorro de las 52 semanas: cuánto ahorrarás y cuánto toca cada semana | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto ahorrarás con el reto de las 52 semanas (1 €, 2 €, 3 €…), en versión normal, inversa o con tu propia cantidad, y cuánto toca apartar esta semana.">
+<link rel="canonical" href="https://todocalcula.es/reto-ahorro-52-semanas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reto de ahorro de las 52 semanas: cuánto ahorrarás y cuánto toca cada semana | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto ahorrarás con el reto de las 52 semanas (1 €, 2 €, 3 €…), en versión normal, inversa o con tu propia cantidad, y cuánto toca apartar esta semana.">
+<meta property="og:url" content="https://todocalcula.es/reto-ahorro-52-semanas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Reto de ahorro de las 52 semanas", "url": "https://todocalcula.es/reto-ahorro-52-semanas/", "description": "Calcula cuánto ahorrarás con el reto de las 52 semanas (1 €, 2 €, 3 €…), en versión normal, inversa o con tu propia cantidad, y cuánto toca apartar esta semana.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto se ahorra con el reto de las 52 semanas?", "acceptedAnswer": {"@type": "Answer", "text": "1.378 € si empiezas con 1 € y subes 1 € cada semana."}}, {"@type": "Question", "name": "¿Cuánto hay que poner en la semana 30?", "acceptedAnswer": {"@type": "Answer", "text": "30 € en la versión normal (con aumentos de 1 €) y 23 € en la inversa."}}, {"@type": "Question", "name": "¿Puedo empezar en cualquier momento del año?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: lo importante son las 52 semanas seguidas, no que empiece en enero."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Reto de ahorro de las 52 semanas", "item": "https://todocalcula.es/reto-ahorro-52-semanas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Reto de ahorro de las 52 semanas</span></nav>
+  <h1>Reto de ahorro de las 52 semanas</h1>
+  <p class="intro">Elige cuánto aumenta lo que apartas cada semana y la versión del reto. Si ya lo has empezado, escribe en qué semana vas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="paso"><span class="et">Aumento cada semana</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0.01" id="paso" name="paso" value="1"><span>€</span></div></label><label class="campo" for="ver"><span class="et">Versión</span><select id="ver" name="ver"><option value="normal" selected>Normal: de menos a más (1, 2, 3…)</option><option value="inversa">Inversa: de más a menos (52, 51, 50…)</option><option value="fija">Cantidad fija cada semana (la media)</option></select></label><label class="campo" for="sem"><span class="et">Semana en la que vas</span><input type="number" inputmode="decimal" step="1" min="1" max="52" id="sem" name="sem" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funciona el reto</h2>
+<p>En el reto de las 52 semanas apartas cada semana un poco más que la anterior: 1 € la primera, 2 € la segunda, 3 € la tercera… hasta 52 € la última. Al final del año sumas:</p>
+<code class="formula">total = aumento × (1 + 2 + … + 52) = aumento × 52 × 53 ÷ 2 = aumento × 1.378</code>
+<p>Con aumentos de 1 € ahorras <strong>1.378 €</strong> en un año; con 2 €, 2.756 €; y con 5 €, 6.890 €.</p>
+<h2>Versiones del reto</h2>
+<ul>
+<li><strong>Normal</strong>: de menos a más. Es fácil empezar, pero las últimas semanas (diciembre, con las fiestas) son las más caras.</li>
+<li><strong>Inversa</strong>: de 52 € a 1 €. El esfuerzo está al principio y el final del año es más llevadero.</li>
+<li><strong>Fija</strong>: apartas la media (26,50 € con aumentos de 1 €) todas las semanas. Ahorras lo mismo y es lo más fácil de automatizar.</li>
+</ul>
+<p>Guarda el dinero en una cuenta aparte o una hucha que no abras hasta el final, y apunta cada semana que cumples: tachar casillas ayuda a no abandonar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto se ahorra con el reto de las 52 semanas?</summary><p>1.378 € si empiezas con 1 € y subes 1 € cada semana.</p></details><details><summary>¿Cuánto hay que poner en la semana 30?</summary><p>30 € en la versión normal (con aumentos de 1 €) y 23 € en la inversa.</p></details><details><summary>¿Puedo empezar en cualquier momento del año?</summary><p>Sí: lo importante son las 52 semanas seguidas, no que empiece en enero.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../tasa-de-ahorro/"><strong>Calculadora de tasa de ahorro</strong><span>Calcula qué porcentaje de tus ingresos ahorras al mes, cuánto juntarás en un año y en varios años, y cuántos meses de gastos cubre.</span></a><a class="tarjeta" href="../fondo-de-emergencia/"><strong>Calculadora de fondo de emergencia</strong><span>Calcula cuánto dinero deberías tener ahorrado para imprevistos según tus gastos y tu situación laboral, y en cuántos meses lo conseguirás.</span></a><a class="tarjeta" href="../regla-50-30-20/"><strong>Calculadora de la regla 50/30/20 para repartir el sueldo</strong><span>Reparte tu sueldo neto con la regla 50/30/20: cuánto dedicar a gastos fijos, a caprichos y al ahorro cada mes y al año.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "paso", "tipo": "numero"}, {"id": "ver", "tipo": "opciones"}, {"id": "sem", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.paso > 0)) return "Escribe cuánto aumenta cada semana.";
+var k = Math.min(52, Math.max(1, Math.round(v.sem)));
+var total = v.paso * 52 * 53 / 2, media = total / 52;
+var semana = function (n) { return v.ver === "normal" ? v.paso * n : v.ver === "inversa" ? v.paso * (53 - n) : media; };
+var llevas = 0; for (var n = 1; n <= k; n++) llevas += semana(n);
+var meses = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+for (var n2 = 1; n2 <= 52; n2++) meses[Math.min(11, Math.floor((n2 - 1) / 52 * 12))] += semana(n2);
+return [
+  ["Ahorro total al acabar las 52 semanas", total, "eur"],
+  ["Esta semana (" + k + ") toca apartar", semana(k), "eur"],
+  ["Llevarás ahorrado al terminar la semana " + k, llevas, "eur"],
+  ["Te faltará por ahorrar", total - llevas, "eur"],
+  ["Semana más cara", (v.ver === "fija" ? media : v.paso * 52), "eur"],
+  ["Lo que ahorras en enero / en diciembre", meses[0].toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " € / " + meses[11].toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " €", "texto"],
+  ["Consejo", v.ver === "normal" ? "La versión inversa es más fácil de terminar: las semanas caras llegan al principio, cuando hay más motivación (pero coinciden con la cuesta de enero)" : v.ver === "inversa" ? "Empiezas con las semanas más caras: si enero se te hace cuesta arriba, puedes empezar en febrero" : "Con una cantidad fija, programa una transferencia automática cada semana", "texto"]
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

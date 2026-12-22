@@ -45,3 +45,4 @@
 | 2026-12-22 | 6 (publicadas directamente: amigo invisible, equipos aleatorios, elegir al azar, comida y bebida para una fiesta, ropa para la maleta y cuánto gano por minuto) | 249 |
 | 2026-12-22 | 5 (publicadas directamente: reparto de tareas de casa, plan para pagar deudas, fondo de emergencia, cuánto alquiler puedo pagar y a qué hora salir) | 254 |
 | 2026-12-22 | 5 (publicadas directamente: distancia de frenado, coste de tener un perro o un gato, planificador de estudio, coste de poner una lavadora y tiempo de vida en el móvil) | 259 |
+| 2026-12-22 | 6 (publicadas directamente: calculadora básica, presupuesto de regalos de Navidad, presupuesto de un viaje, mesas y sillas para un evento, plantas por metro cuadrado y reto de ahorro de 52 semanas) | 265 |

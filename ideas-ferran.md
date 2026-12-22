@@ -4,6 +4,7 @@ Estas calculadoras las ha pedido Ferran: la fábrica las hace **antes** que las 
 
 ## Pendientes
 
+- [x] calculadora-basica — calculadora normal para sumar, restar, multiplicar y dividir (pedida el 2026-12-22) (matematicas)
 - [x] amigo-invisible — sorteo de amigo invisible con exclusiones (pedido el 2026-12-22: calculadoras que no sean solo cálculos matemáticos) (dia-a-dia)
 - [x] hacer-equipos-aleatorios — hacer equipos al azar con una lista de nombres (dia-a-dia)
 - [x] elegir-al-azar — elegir al azar de una lista: quién paga, qué película vemos (dia-a-dia)

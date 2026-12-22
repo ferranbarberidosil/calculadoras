@@ -1846,4 +1846,79 @@ return r;
         ],
         "relacionadas": ["fracciones", "decimal-a-fraccion", "porcentaje", "porcentaje-de-un-total"],
     },
+    {
+        "slug": "calculadora-basica",
+        "titulo": "Calculadora básica online: sumar, restar, multiplicar y dividir",
+        "titulo_seo": "Calculadora online para sumar, restar, multiplicar y dividir (con paréntesis)",
+        "categoria": "matematicas",
+        "descripcion": "Calculadora online sencilla: escribe la operación (sumas, restas, multiplicaciones, divisiones, paréntesis y porcentajes) y obtén el resultado al instante.",
+        "palabras": ["calculadora", "calculadora online", "calculadora basica", "sumar", "restar", "multiplicar", "dividir", "calculadora sencilla", "operaciones"],
+        "intro": "Escribe la operación como la dirías: puedes usar + − × ÷ (o * y /), paréntesis, decimales con coma o con punto y porcentajes (por ejemplo, 200 − 15 %).",
+        "campos": [
+            {"id": "op", "etiqueta": "Operación", "tipo": "texto", "valor": "12 + 7 × 3", "ejemplo": "Por ejemplo: (125 + 75) × 3 ÷ 4"},
+        ],
+        "calculo": r"""
+var s = String(v.op || "").replace(/\s+/g, "").replace(/[×xX·]/g, "*").replace(/[÷:]/g, "/").replace(/[−–—]/g, "-");
+if (!s) return "Escribe una operación, por ejemplo 12 + 7 × 3.";
+if (/,/.test(s)) s = s.replace(/\.(?=\d{3})/g, "").replace(/,/g, ".");
+var i = 0;
+var num = function () { var m = s.slice(i).match(/^\d*\.?\d+(e[+-]?\d+)?/i); if (!m) throw 0; i += m[0].length; return parseFloat(m[0]); };
+var factor = function () {
+  if (s[i] === "-") { i++; return -factor(); }
+  if (s[i] === "+") { i++; return factor(); }
+  var x;
+  if (s[i] === "(") { i++; x = expr(); if (s[i] !== ")") throw 0; i++; }
+  else x = num();
+  if (s[i] === "^") { i++; x = Math.pow(x, factor()); }
+  return x;
+};
+var termino = function () {
+  var x = factor();
+  while (s[i] === "*" || s[i] === "/" || s[i] === "%") {
+    if (s[i] === "%") { i++; x = x / 100; continue; }
+    var o = s[i++], y = factor();
+    if (s[i] === "%") { i++; y = y / 100; }
+    x = o === "*" ? x * y : x / y;
+  }
+  return x;
+};
+var expr = function () {
+  var x = termino();
+  while (s[i] === "+" || s[i] === "-") { var o = s[i++], ini = i, y = termino(); if (/^\d*\.?\d+%$/.test(s.slice(ini, i))) y = x * y; x = o === "+" ? x + y : x - y; }
+  return x;
+};
+var calcula = function (str) { s = str; i = 0; var x = expr(); if (i !== s.length) throw 0; return x; };
+var res;
+try { res = calcula(s); } catch (e) { return "No entiendo la operación. Revisa los signos y los paréntesis."; }
+if (!isFinite(res)) return "El resultado no existe: no se puede dividir entre cero.";
+var redondo = Math.round(res * 1e10) / 1e10;
+var bonito = String(v.op).trim();
+return [
+  ["Resultado", redondo, "num"],
+  ["Operación", bonito + " = " + redondo.toLocaleString("es-ES", { maximumFractionDigits: 10 }), "texto"],
+  ["Redondeado a 2 decimales", Math.round(res * 100) / 100, "num"]
+];
+""",
+        "explicacion": """
+<h2>Cómo usar la calculadora</h2>
+<p>Escribe la operación completa y el resultado aparece al momento. Puedes usar:</p>
+<ul>
+<li><strong>+</strong> para sumar y <strong>−</strong> (o el guion) para restar.</li>
+<li><strong>×</strong>, <strong>x</strong> o <strong>*</strong> para multiplicar, y <strong>÷</strong>, <strong>:</strong> o <strong>/</strong> para dividir.</li>
+<li><strong>Paréntesis</strong> para agrupar, y <strong>^</strong> para potencias (2^3 = 8).</li>
+<li><strong>%</strong> para porcentajes: 200 − 15 % resta el 15 % de 200 (170) y 50 × 20 % calcula el 20 % de 50 (10).</li>
+<li>Decimales con coma o con punto (3,5 o 3.5).</li>
+</ul>
+<h2>El orden de las operaciones</h2>
+<p>Como en cualquier calculadora científica, primero se resuelven los paréntesis, después las potencias, luego las multiplicaciones y divisiones (de izquierda a derecha) y, al final, las sumas y restas:</p>
+<code class="formula">paréntesis → potencias → × y ÷ → + y −</code>
+<p>Ejemplo: 12 + 7 × 3 = 12 + 21 = <strong>33</strong> (no 57). Si quieres sumar primero, usa paréntesis: (12 + 7) × 3 = 57.</p>
+""",
+        "faq": [
+            ("¿Cuánto es 12 + 7 × 3?", "33: primero se multiplica (7 × 3 = 21) y después se suma (12 + 21)."),
+            ("¿Cómo resto un porcentaje?", "Escribe el número, el signo menos y el porcentaje: 80 − 25 % = 60."),
+            ("¿Se puede dividir entre cero?", "No: la división entre cero no tiene resultado, y la calculadora te avisa."),
+        ],
+        "relacionadas": ["porcentaje", "fracciones", "potencias", "raiz-cuadrada"],
+    },
 ]

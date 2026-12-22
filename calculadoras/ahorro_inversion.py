@@ -749,4 +749,55 @@ return r;
         ],
         "relacionadas": ["ahorro-objetivo", "regla-50-30-20", "tasa-de-ahorro", "interes-plazo-fijo"],
     },
+    {
+        "slug": "reto-ahorro-52-semanas",
+        "titulo": "Reto de ahorro de las 52 semanas",
+        "titulo_seo": "Reto de ahorro de las 52 semanas: cuánto ahorrarás y cuánto toca cada semana",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto ahorrarás con el reto de las 52 semanas (1 €, 2 €, 3 €…), en versión normal, inversa o con tu propia cantidad, y cuánto toca apartar esta semana.",
+        "palabras": ["reto 52 semanas", "reto ahorro", "ahorrar 52 semanas", "reto de ahorro 1378", "metodo ahorro semanal", "reto ahorro inverso", "tabla reto 52 semanas"],
+        "intro": "Elige cuánto aumenta lo que apartas cada semana y la versión del reto. Si ya lo has empezado, escribe en qué semana vas.",
+        "campos": [
+            {"id": "paso", "etiqueta": "Aumento cada semana", "valor": 1, "unidad": "€", "min": 0.01, "paso": 0.5},
+            {"id": "ver", "etiqueta": "Versión", "tipo": "opciones", "valor": "normal", "opciones": [("normal", "Normal: de menos a más (1, 2, 3…)"), ("inversa", "Inversa: de más a menos (52, 51, 50…)"), ("fija", "Cantidad fija cada semana (la media)")]},
+            {"id": "sem", "etiqueta": "Semana en la que vas", "valor": 1, "min": 1, "max": 52, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.paso > 0)) return "Escribe cuánto aumenta cada semana.";
+var k = Math.min(52, Math.max(1, Math.round(v.sem)));
+var total = v.paso * 52 * 53 / 2, media = total / 52;
+var semana = function (n) { return v.ver === "normal" ? v.paso * n : v.ver === "inversa" ? v.paso * (53 - n) : media; };
+var llevas = 0; for (var n = 1; n <= k; n++) llevas += semana(n);
+var meses = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+for (var n2 = 1; n2 <= 52; n2++) meses[Math.min(11, Math.floor((n2 - 1) / 52 * 12))] += semana(n2);
+return [
+  ["Ahorro total al acabar las 52 semanas", total, "eur"],
+  ["Esta semana (" + k + ") toca apartar", semana(k), "eur"],
+  ["Llevarás ahorrado al terminar la semana " + k, llevas, "eur"],
+  ["Te faltará por ahorrar", total - llevas, "eur"],
+  ["Semana más cara", (v.ver === "fija" ? media : v.paso * 52), "eur"],
+  ["Lo que ahorras en enero / en diciembre", meses[0].toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " € / " + meses[11].toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " €", "texto"],
+  ["Consejo", v.ver === "normal" ? "La versión inversa es más fácil de terminar: las semanas caras llegan al principio, cuando hay más motivación (pero coinciden con la cuesta de enero)" : v.ver === "inversa" ? "Empiezas con las semanas más caras: si enero se te hace cuesta arriba, puedes empezar en febrero" : "Con una cantidad fija, programa una transferencia automática cada semana", "texto"]
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona el reto</h2>
+<p>En el reto de las 52 semanas apartas cada semana un poco más que la anterior: 1 € la primera, 2 € la segunda, 3 € la tercera… hasta 52 € la última. Al final del año sumas:</p>
+<code class="formula">total = aumento × (1 + 2 + … + 52) = aumento × 52 × 53 ÷ 2 = aumento × 1.378</code>
+<p>Con aumentos de 1 € ahorras <strong>1.378 €</strong> en un año; con 2 €, 2.756 €; y con 5 €, 6.890 €.</p>
+<h2>Versiones del reto</h2>
+<ul>
+<li><strong>Normal</strong>: de menos a más. Es fácil empezar, pero las últimas semanas (diciembre, con las fiestas) son las más caras.</li>
+<li><strong>Inversa</strong>: de 52 € a 1 €. El esfuerzo está al principio y el final del año es más llevadero.</li>
+<li><strong>Fija</strong>: apartas la media (26,50 € con aumentos de 1 €) todas las semanas. Ahorras lo mismo y es lo más fácil de automatizar.</li>
+</ul>
+<p>Guarda el dinero en una cuenta aparte o una hucha que no abras hasta el final, y apunta cada semana que cumples: tachar casillas ayuda a no abandonar.</p>
+""",
+        "faq": [
+            ("¿Cuánto se ahorra con el reto de las 52 semanas?", "1.378 € si empiezas con 1 € y subes 1 € cada semana."),
+            ("¿Cuánto hay que poner en la semana 30?", "30 € en la versión normal (con aumentos de 1 €) y 23 € en la inversa."),
+            ("¿Puedo empezar en cualquier momento del año?", "Sí: lo importante son las 52 semanas seguidas, no que empiece en enero."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "tasa-de-ahorro", "fondo-de-emergencia", "regla-50-30-20"],
+    },
 ]

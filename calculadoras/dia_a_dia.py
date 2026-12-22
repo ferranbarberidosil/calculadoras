@@ -3477,4 +3477,205 @@ return [
         ],
         "relacionadas": ["dias-de-vida", "horas-de-sueno", "tiempo-lectura", "datos-moviles"],
     },
+    {
+        "slug": "presupuesto-regalos-navidad",
+        "titulo": "Presupuesto de regalos de Navidad",
+        "titulo_seo": "Presupuesto de regalos de Navidad y Reyes: cuánto gastar en cada persona",
+        "categoria": "dia-a-dia",
+        "descripcion": "Reparte tu presupuesto de regalos de Navidad y Reyes entre las personas de tu lista según lo importante que es cada una, y ve si te queda o te falta dinero.",
+        "palabras": ["presupuesto regalos navidad", "cuanto gastar en regalos", "regalos reyes presupuesto", "lista de regalos", "gasto navidad", "cuanto gastar en cada regalo"],
+        "intro": "Escribe tu presupuesto total y la lista de personas. Detrás de cada nombre puedes poner dos puntos y un peso: 3 para los más cercanos, 2 para la familia y 1 para el resto (por ejemplo, Mamá:3). Si ya has comprado algo, pon lo que llevas gastado.",
+        "campos": [
+            {"id": "tot", "etiqueta": "Presupuesto total", "valor": 400, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "lista", "etiqueta": "Personas, con su peso si quieres", "tipo": "texto", "valor": "Pareja:3, Mamá:2, Papá:2, Hermana:2, Sobrino:2, Abuela:1, Amigo invisible:1", "ejemplo": "Por ejemplo: Mamá:3, Papá:3, Tía:1"},
+            {"id": "extra", "etiqueta": "Reserva para envoltorios, cenas y extras", "valor": 10, "unidad": "%", "min": 0, "max": 50, "paso": 1},
+            {"id": "gast", "etiqueta": "Ya llevas gastado", "valor": 0, "unidad": "€", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var p = String(v.lista || "").split(/[,;\n]/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+  var m = s.match(/^(.*?)\s*[:=]\s*(\d+(?:[.,]\d+)?)$/);
+  return m ? { n: m[1], w: parseFloat(m[2].replace(",", ".")) } : { n: s, w: 1 };
+});
+if (!(v.tot > 0)) return "Escribe tu presupuesto total.";
+if (!p.length) return "Escribe al menos una persona.";
+var reserva = v.tot * v.extra / 100, paraRegalos = v.tot - reserva;
+var W = p.reduce(function (a, x) { return a + x.w; }, 0);
+if (!(W > 0)) return "Los pesos tienen que ser mayores que cero.";
+var r = p.map(function (x) { return ["Regalo para " + x.n, Math.floor(paraRegalos * x.w / W), "eur0"]; });
+r.push(["Reserva para extras", reserva, "eur0"]);
+r.push(["Media por regalo", paraRegalos / p.length, "eur"]);
+if (v.gast > 0) {
+  var queda = v.tot - v.gast;
+  r.push([queda >= 0 ? "Te queda por gastar" : "Te has pasado del presupuesto en", Math.abs(queda), "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se reparte el presupuesto</h2>
+<p>Primero se aparta una reserva para lo que siempre se olvida (papel de regalo, un detalle de última hora, el amigo invisible del trabajo). El resto se reparte en proporción al peso de cada persona:</p>
+<code class="formula">regalo de una persona = (presupuesto − reserva) × su peso ÷ suma de todos los pesos</code>
+<p>Ejemplo: con 400 € y un 10 % de reserva quedan 360 € para regalos. Si la lista suma 13 puntos de peso, a una persona con peso 3 le corresponden 360 × 3 ÷ 13 = <strong>83 €</strong> y a una con peso 1, 27 €. Las cantidades se redondean hacia abajo para que no te pases.</p>
+<h2>Consejos para no pasarte</h2>
+<ul>
+<li>Decide el presupuesto antes de mirar tiendas, no al revés.</li>
+<li>Apunta lo que vas gastando: con el campo «Ya llevas gastado» sabes al momento cuánto te queda.</li>
+<li>Para grupos grandes (familia, amigos), proponed un amigo invisible con precio máximo.</li>
+<li>Si pagas a plazos con la tarjeta, cuenta también los intereses: un regalo aplazado puede salir bastante más caro.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto se gasta de media en regalos de Navidad?", "Depende mucho de cada familia. Lo importante es fijar una cifra que puedas pagar sin deudas y repartirla con cabeza."),
+            ("¿Cómo pongo más dinero a una persona?", "Súbele el peso: con peso 3 recibe el triple que alguien con peso 1."),
+        ],
+        "relacionadas": ["amigo-invisible", "regla-50-30-20", "cuenta-atras", "descuento"],
+    },
+    {
+        "slug": "presupuesto-viaje",
+        "titulo": "Calculadora de presupuesto de un viaje",
+        "titulo_seo": "¿Cuánto cuesta mi viaje? Presupuesto total, por persona y por día",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto te costará un viaje (transporte, alojamiento, comidas, actividades y extras), cuánto toca por persona y cuánto puedes gastar al día.",
+        "palabras": ["presupuesto viaje", "cuanto cuesta un viaje", "calcular gastos viaje", "presupuesto vacaciones", "gasto diario viaje", "planificar viaje dinero", "coste viaje por persona"],
+        "intro": "Escribe cuántos viajáis, las noches y lo que costará cada cosa. Si ya tienes un presupuesto máximo, ponlo y te diremos si llegas.",
+        "campos": [
+            {"id": "per", "etiqueta": "Personas", "valor": 2, "min": 1, "paso": 1},
+            {"id": "noches", "etiqueta": "Noches", "valor": 5, "min": 0, "paso": 1},
+            {"id": "trans", "etiqueta": "Transporte de ida y vuelta (por persona)", "valor": 150, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "aloj", "etiqueta": "Alojamiento por noche (total)", "valor": 90, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "com", "etiqueta": "Comidas al día (por persona)", "valor": 35, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "loc", "etiqueta": "Transporte en destino al día (por persona)", "valor": 8, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "act", "etiqueta": "Actividades y entradas (por persona, en total)", "valor": 80, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "imp", "etiqueta": "Margen para imprevistos", "valor": 10, "unidad": "%", "min": 0, "max": 50, "paso": 1},
+            {"id": "max", "etiqueta": "Presupuesto máximo (opcional)", "valor": 0, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var P = Math.max(1, Math.round(v.per)), N = Math.max(0, Math.round(v.noches)), D = N + 1;
+var trans = v.trans * P, aloj = v.aloj * N, com = v.com * P * D, loc = v.loc * P * D, act = v.act * P;
+var base = trans + aloj + com + loc + act, imp = base * v.imp / 100, total = base + imp;
+var r = [["Coste total del viaje", total, "eur0"], ["Por persona", total / P, "eur0"], ["Por persona y día", total / P / D, "eur"],
+  ["Transporte", trans, "eur0"], ["Alojamiento", aloj, "eur0"], ["Comidas", com, "eur0"], ["Transporte en destino", loc, "eur0"], ["Actividades", act, "eur0"], ["Imprevistos", imp, "eur0"],
+  ["Dinero de bolsillo al día en destino (por persona)", (com + loc + act + imp) / D / P, "eur"]];
+if (v.max > 0) r.push(["Veredicto", total <= v.max ? "Llegas: te sobran " + Math.round(v.max - total).toLocaleString("es-ES") + " €" : "Te pasas en " + Math.round(total - v.max).toLocaleString("es-ES") + " €: prueba con menos noches, otro alojamiento o más comidas sencillas", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el presupuesto</h2>
+<p>Se suman los gastos fijos (transporte y alojamiento) y los diarios (comidas y transporte en destino, que se cuentan por días, es decir, noches + 1). Después se añade un margen para imprevistos:</p>
+<code class="formula">total = transporte × personas + alojamiento × noches + (comidas + transporte local) × personas × días + actividades × personas + % de imprevistos</code>
+<p>Ejemplo: dos personas, cinco noches, 150 € de vuelo cada una, 90 € la noche, 35 € de comida y 8 € de transporte al día por persona y 80 € de actividades: 300 + 450 + 420 + 96 + 160 = 1.426 €, y con un 10 % de margen, <strong>1.569 €</strong> (784 € por persona).</p>
+<h2>Consejos para ahorrar</h2>
+<ul>
+<li>El alojamiento es el gasto que más baja si compartís habitación o apartamento.</li>
+<li>Desayunar en el alojamiento y comer el menú del día suele recortar mucho el gasto en comidas.</li>
+<li>Muchas ciudades tienen tarjetas turísticas o bonos de transporte que salen más baratos que los billetes sueltos.</li>
+<li>Si pagas en otra moneda, revisa las comisiones de tu tarjeta por cambio de divisa.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto dinero llevar de viaje al día?", "Suma comidas, transporte en destino y una parte de las actividades e imprevistos: es el resultado «Dinero de bolsillo al día»."),
+            ("¿Qué margen dejo para imprevistos?", "Entre un 10 % y un 15 % del total es lo habitual. En viajes largos o a países con precios variables, algo más."),
+        ],
+        "relacionadas": ["repartir-gastos-viaje", "coste-viaje-coche", "que-llevar-en-la-maleta", "diferencia-horaria"],
+    },
+    {
+        "slug": "mesas-para-evento",
+        "titulo": "Calculadora de mesas y sillas para un evento",
+        "titulo_seo": "¿Cuántas mesas y sillas necesito para una boda, comunión o celebración? (y cuánto espacio)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas mesas redondas o rectangulares necesitas para tus invitados, cuántas sillas y cuántos metros cuadrados ocupará el banquete.",
+        "palabras": ["cuantas mesas necesito", "mesas para boda", "mesas y sillas evento", "comensales por mesa", "mesa redonda cuantas personas", "espacio por invitado", "alquiler mesas"],
+        "intro": "Escribe el número de invitados y elige el tipo de mesa. Si sabes la superficie del local, ponla y te diremos si caben.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Invitados", "valor": 80, "min": 1, "paso": 1},
+            {"id": "mesa", "etiqueta": "Tipo de mesa", "tipo": "opciones", "valor": "r180", "opciones": [("r150", "Redonda de 150 cm (8 personas)"), ("r180", "Redonda de 180 cm (10 personas)"), ("rect", "Rectangular de 180 × 80 cm (6 personas)"), ("imp", "Mesa imperial o corrida (por metro lineal)")]},
+            {"id": "pres", "etiqueta": "Mesa presidencial o de novios (personas)", "valor": 0, "min": 0, "paso": 1},
+            {"id": "sup", "etiqueta": "Superficie del local (opcional)", "valor": 0, "unidad": "m²", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var I = Math.round(v.inv), Pr = Math.max(0, Math.round(v.pres));
+if (!(I >= 1)) return "Escribe cuántos invitados vienen.";
+var resto = Math.max(0, I - Pr);
+var cap = { r150: 8, r180: 10, rect: 6 }[v.mesa], area = { r150: 9, r180: 11, rect: 8 }[v.mesa];
+var r = [];
+if (v.mesa === "imp") {
+  var metros = Math.ceil(resto / 2 * 0.6 * 10) / 10;
+  r.push(["Metros de mesa corrida", metros.toLocaleString("es-ES") + " m (60 cm por persona y lado)", "texto"]);
+  var m2 = resto * 1.4;
+} else {
+  var mesas = Math.ceil(resto / cap);
+  r.push(["Mesas necesarias", mesas, "int"]);
+  var huecos = mesas * cap - resto;
+  r.push(["Huecos libres", huecos + (huecos ? " (puedes repartirlos o quitar sillas)" : ""), "texto"]);
+  var m2 = mesas * area;
+}
+if (Pr > 0) { r.push(["Mesa presidencial", "1 mesa rectangular de unos " + (Pr * 0.6).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " m de largo", "texto"]); m2 += Pr * 1.5; }
+r.push(["Sillas", I + Math.ceil(I * 0.05), "int"]);
+r.push(["Superficie para el banquete", Math.ceil(m2) + " m² aproximadamente (con pasillos)", "texto"]);
+r.push(["Con pista de baile", Math.ceil(m2 + I * 0.3) + " m² aproximadamente", "texto"]);
+if (v.sup > 0) r.push(["Veredicto", v.sup >= m2 * 1.1 ? "Caben con holgura" : v.sup >= m2 ? "Caben justos" : "No caben: necesitas unos " + Math.ceil(m2 - v.sup) + " m² más o mesas más grandes", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calculan las mesas</h2>
+<p>Se divide el número de invitados (sin contar la mesa presidencial) entre las personas que caben cómodas en cada mesa, redondeando hacia arriba:</p>
+<code class="formula">mesas = invitados ÷ personas por mesa (hacia arriba) · superficie ≈ mesas × espacio por mesa con sillas y pasillo</code>
+<p>Capacidades habituales: una mesa redonda de 150 cm, 8 personas; una de 180 cm, 10; una rectangular de 180 × 80 cm, 6 (dos por lado y una en cada cabecera). En mesa corrida se cuentan unos 60 cm por persona. Cada mesa redonda de 180 cm necesita unos 11 m² contando las sillas y el paso de los camareros.</p>
+<p>Ejemplo: 80 invitados en mesas redondas de 10 necesitan <strong>8 mesas</strong> y unos 88 m², más unas 24 m² si queréis pista de baile.</p>
+<p>Se añade un 5 % de sillas de reserva por si viene alguien más o se rompe alguna. Para niños pequeños, piensa en tronas y en una mesa infantil aparte.</p>
+""",
+        "faq": [
+            ("¿Cuántas personas caben en una mesa redonda?", "En una de 150 cm, 8 personas; en una de 180 cm, 10 (hasta 12 muy apretadas)."),
+            ("¿Cuántos metros cuadrados hacen falta por invitado?", "Para un banquete sentado, entre 1,1 y 1,5 m² por persona, y unos 0,3 m² más por invitado si hay pista de baile."),
+        ],
+        "relacionadas": ["presupuesto-boda", "cantidad-comida-fiesta", "hacer-equipos-aleatorios", "dividir-cuenta"],
+    },
+    {
+        "slug": "plantas-por-metro-cuadrado",
+        "titulo": "Calculadora de plantas por metro cuadrado para el huerto",
+        "titulo_seo": "¿Cuántas plantas caben en mi huerto o jardín? Marco de plantación por cultivo",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántas plantas de tomate, lechuga, pimiento, setos o flores caben en tu huerto o jardín según el marco de plantación, en filas o al tresbolillo.",
+        "palabras": ["plantas por metro cuadrado", "marco de plantacion", "cuantas plantas caben", "distancia entre tomateras", "huerto urbano plantas", "plantar al tresbolillo", "separacion lechugas"],
+        "intro": "Escribe el largo y el ancho del bancal o la zona, elige el cultivo (o escribe tus distancias) y la forma de plantar.",
+        "campos": [
+            {"id": "lar", "etiqueta": "Largo de la zona", "valor": 4, "unidad": "m", "min": 0, "paso": "any"},
+            {"id": "anc", "etiqueta": "Ancho de la zona", "valor": 1.2, "unidad": "m", "min": 0, "paso": "any"},
+            {"id": "cul", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "tomate", "opciones": [("tomate", "Tomate (50 × 80 cm)"), ("pimiento", "Pimiento o berenjena (40 × 60 cm)"), ("lechuga", "Lechuga (30 × 30 cm)"), ("calabacin", "Calabacín (100 × 100 cm)"), ("judia", "Judía de enrame (30 × 70 cm)"), ("fresa", "Fresa (30 × 40 cm)"), ("seto", "Seto (2-3 plantas por metro, 40 cm)"), ("otra", "Otra distancia")]},
+            {"id": "dp", "etiqueta": "Distancia entre plantas", "valor": 30, "unidad": "cm", "min": 1, "paso": 1, "segun": {"cul": {"tomate": None, "pimiento": None, "lechuga": None, "calabacin": None, "judia": None, "fresa": None, "seto": None, "otra": "Distancia entre plantas"}}},
+            {"id": "df", "etiqueta": "Distancia entre filas", "valor": 40, "unidad": "cm", "min": 1, "paso": 1, "segun": {"cul": {"tomate": None, "pimiento": None, "lechuga": None, "calabacin": None, "judia": None, "fresa": None, "seto": None, "otra": "Distancia entre filas"}}},
+            {"id": "forma", "etiqueta": "Forma de plantar", "tipo": "opciones", "valor": "filas", "opciones": [("filas", "En filas (cuadrado)"), ("tres", "Al tresbolillo (zigzag)")]},
+        ],
+        "calculo": r"""
+var marcos = { tomate: [50, 80], pimiento: [40, 60], lechuga: [30, 30], calabacin: [100, 100], judia: [30, 70], fresa: [30, 40], seto: [40, 0] };
+var m = v.cul === "otra" ? [v.dp, v.df] : marcos[v.cul];
+if (!(v.lar > 0 && v.anc > 0)) return "Escribe el largo y el ancho de la zona.";
+if (!(m[0] > 0)) return "Escribe la distancia entre plantas.";
+var L = v.lar * 100, A = v.anc * 100;
+if (v.cul === "seto") {
+  var n = Math.floor(L / m[0]) + 1;
+  return [["Plantas para el seto", n, "int"], ["Plantas por metro", n / v.lar, "num"], ["Consejo", "Para un seto más denso, planta dos filas al tresbolillo separadas 40 cm (" + (2 * n - 1) + " plantas)", "texto"]];
+}
+if (!(m[1] > 0)) return "Escribe la distancia entre filas.";
+var filas, porFila, total;
+if (v.forma === "filas") { filas = Math.floor(A / m[1]) + 1; porFila = Math.floor(L / m[0]) + 1; total = filas * porFila; }
+else { var dfT = m[1] * 0.866; filas = Math.floor(A / dfT) + 1; porFila = Math.floor(L / m[0]) + 1; var corta = Math.floor((L - m[0] / 2) / m[0]) + 1; total = Math.ceil(filas / 2) * porFila + Math.floor(filas / 2) * corta; }
+if (A < m[1] && v.forma === "filas") filas = 1;
+return [["Plantas que caben", total, "int"], ["Filas", filas, "int"], ["Plantas por fila", porFila, "int"], ["Plantas por metro cuadrado", total / (v.lar * v.anc), "num"],
+  ["Marco usado", m[0] + " cm entre plantas × " + m[1] + " cm entre filas", "texto"], ["Plantones que conviene comprar (+10 % por si falla alguno)", Math.ceil(total * 1.1), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calculan las plantas</h2>
+<p>El marco de plantación es la distancia entre plantas de una misma fila y entre filas. Dejando media distancia en los bordes, caben:</p>
+<code class="formula">plantas por fila = largo ÷ distancia entre plantas + 1 · filas = ancho ÷ distancia entre filas + 1 · total = filas × plantas por fila</code>
+<p>Ejemplo: en un bancal de 4 × 1,2 m con tomateras a 50 × 80 cm caben 9 plantas por fila y 2 filas: <strong>18 tomateras</strong>.</p>
+<p>Al <strong>tresbolillo</strong> (en zigzag, cada fila desplazada media planta) las filas pueden acercarse un 13 % manteniendo la distancia entre plantas, así que cabe alguna planta más y aprovechan mejor la luz.</p>
+<p>Los marcos son orientativos para huerto familiar: las variedades grandes, los climas cálidos o el riego por goteo pueden pedir más separación. Plantar demasiado junto favorece hongos y da frutos más pequeños. Deja pasillos para poder trabajar sin pisar la tierra.</p>
+""",
+        "faq": [
+            ("¿A qué distancia se plantan los tomates?", "Entre 40 y 60 cm entre plantas y entre 70 y 100 cm entre filas, según la variedad y si van entutorados."),
+            ("¿Cuántas lechugas caben en un metro cuadrado?", "Con un marco de 30 × 30 cm, unas 16 lechugas si llenas el metro hasta los bordes, o 9-11 dejando margen."),
+            ("¿Qué es plantar al tresbolillo?", "Colocar las plantas en zigzag, de modo que cada una queda frente al hueco de la fila de al lado. Aprovecha mejor el espacio."),
+        ],
+        "relacionadas": ["area-terreno-irregular", "metros-lineales-a-cuadrados", "litros-piscina"],
+    },
 ]
