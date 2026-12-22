@@ -7,11 +7,21 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Pendientes
 
 - [ ] gastos-compraventa-vivienda — (sin fuente: la web de tributación autonómica de Hacienda estaba en mantenimiento) ITP o IVA, notaría y registro al comprar un piso, por comunidad (prestamos-e-hipotecas)
-- [ ] sueldo-neto-mexico — sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
-- [ ] cesantias-colombia — cesantías e intereses sobre cesantías en Colombia, con fuente del Código Sustantivo del Trabajo (trabajo-y-sueldo)
-- [ ] vacaciones-mexico — días de vacaciones en México según la antigüedad (reforma de vacaciones dignas) y prima vacacional (trabajo-y-sueldo)
-- [ ] ptu-mexico — reparto de utilidades (PTU) en México según días trabajados y salario, con fuente oficial (trabajo-y-sueldo)
-- [ ] presupuesto-boda — presupuesto de una boda por invitado: banquete, finca, fotos, música y vestido (dia-a-dia)
+- [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
+- [ ] vacaciones-colombia — días de vacaciones en Colombia (15 días hábiles por año) y su pago, con fuente del Código Sustantivo del Trabajo (trabajo-y-sueldo)
+- [ ] finiquito-mexico — finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
+- [ ] liquidacion-colombia — liquidación de un contrato en Colombia: cesantías, intereses, prima y vacaciones pendientes (trabajo-y-sueldo)
+- [ ] iva-paraguay — IVA de Paraguay (10 % y 5 %), con fuente oficial de la DNIT (compras-y-negocio)
+- [ ] iva-bolivia — IVA de Bolivia (13 %, incluido en el precio), con fuente oficial del SIN (compras-y-negocio)
+- [ ] iva-costa-rica — IVA de Costa Rica (13 % y tarifas reducidas), con fuente oficial del Ministerio de Hacienda (compras-y-negocio)
+- [ ] iva-el-salvador — IVA de El Salvador (13 %), con fuente oficial del Ministerio de Hacienda (compras-y-negocio)
+- [ ] itbms-panama — ITBMS de Panamá (7 %), con fuente oficial de la DGI (compras-y-negocio)
+- [ ] isv-honduras — ISV de Honduras (15 % y 18 %), con fuente oficial del SAR (compras-y-negocio)
+- [ ] iva-venezuela — IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
+- [ ] pasos-a-kilometros — cuántos kilómetros son X pasos según la altura, y al revés (conversores)
+- [ ] litros-a-kilos — convertir litros a kilos según la densidad: agua, aceite, leche, gasolina (conversores)
+- [ ] metros-cubicos-litros — metros cúbicos a litros, dm³ y cm³ (conversores)
+- [ ] tiempo-coccion-pavo — tiempo de horno de un pavo o un asado según el peso (dia-a-dia)
 
 ## Hechas
 
@@ -132,3 +142,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] litros-piscina — publicada el 2026-12-22
 - [x] rollos-papel-pintado — publicada el 2026-12-22
 - [x] coste-bebe-primer-ano — publicada el 2026-12-22
+- [x] cesantias-colombia — publicada el 2026-12-22
+- [x] vacaciones-mexico — publicada el 2026-12-22
+- [x] ptu-mexico — publicada el 2026-12-22
+- [x] presupuesto-boda — publicada el 2026-12-22
+- [x] salario-diario-integrado-mexico — publicada el 2026-12-22

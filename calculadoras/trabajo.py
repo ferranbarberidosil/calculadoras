@@ -871,4 +871,161 @@ return [["Aguinaldo bruto", p(sac), "texto"], ["Aguinaldo neto aproximado", p(sa
         ],
         "relacionadas": ["iva-argentina", "aguinaldo-mexico", "paga-extra", "sueldo-pagas"],
     },
+    {
+        "slug": "cesantias-colombia",
+        "titulo": "Calculadora de cesantías e intereses sobre cesantías en Colombia",
+        "titulo_seo": "Calcular cesantías e intereses de cesantías en Colombia",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula las cesantías y los intereses sobre cesantías (12 % anual) en Colombia según tu salario, el auxilio de transporte y los días trabajados.",
+        "palabras": ["cesantias", "intereses de cesantias", "cesantias colombia", "liquidacion", "fondo de cesantias", "12%", "prestaciones sociales", "auxilio de transporte"],
+        "intro": "Escribe tu salario mensual, el auxilio de transporte si lo recibes y los días trabajados en el año (360 si es el año completo).",
+        "campos": [
+            {"id": "sal", "etiqueta": "Salario mensual", "valor": 1750905, "min": 0, "paso": "any", "unidad": "COP", "ayuda": "Si es variable, el promedio de lo devengado en el último año."},
+            {"id": "aux", "etiqueta": "Auxilio de transporte mensual", "valor": 249095, "min": 0, "paso": "any", "unidad": "COP", "ayuda": "Solo si ganas hasta dos salarios mínimos. Pon 0 si no lo recibes."},
+            {"id": "dias", "etiqueta": "Días trabajados en el año", "valor": 360, "min": 0, "max": 360, "paso": 1, "ayuda": "Se cuentan meses de 30 días: el año completo son 360."},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + Math.round(x).toLocaleString("es-CO"); };
+var d = Math.min(Math.max(v.dias, 0), 360), base = v.sal + v.aux, ces = base * d / 360, int = ces * d * 0.12 / 360;
+return [["Cesantías", p(ces), "texto"], ["Intereses sobre cesantías", p(int), "texto"], ["Total", p(ces + int), "texto"], ["Base de liquidación", p(base), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calculan las cesantías</h2>
+<p>El artículo 249 del Código Sustantivo del Trabajo obliga al empleador a pagar <strong>un mes de salario por cada año de servicio</strong>, y la parte proporcional por fracciones de año. Para quienes ganan hasta dos salarios mínimos, el auxilio de transporte se suma a la base.</p>
+<code class="formula">cesantías = (salario + auxilio de transporte) × días trabajados / 360</code>
+<p>Además, sobre las cesantías el empleador paga <strong>intereses del 12 % anual</strong> (Ley 52 de 1975), proporcionales al tiempo trabajado:</p>
+<code class="formula">intereses = cesantías × días trabajados × 0,12 / 360</code>
+<p>Con el salario mínimo de 2026 ($ 1.750.905) más el auxilio de transporte ($ 249.095) y el año completo, las cesantías son $ 2.000.000 y los intereses, $ 240.000.</p>
+<h2>Cuándo se pagan</h2>
+<p>Las cesantías de cada año se consignan en el fondo de cesantías del trabajador antes del <strong>15 de febrero</strong> del año siguiente (Ley 50 de 1990, artículo 99). Los intereses se pagan directamente al trabajador a más tardar el <strong>31 de enero</strong>. Si el contrato termina, ambos se pagan en la liquidación.</p>
+<p>Fuentes: Código Sustantivo del Trabajo (artículo 249), Ley 50 de 1990 (artículo 99), Ley 52 de 1975 y Decreto 0159 de 2026 (salario mínimo transitorio), consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuánto son las cesantías de un salario mínimo en 2026?", "Con el año completo y auxilio de transporte, $ 2.000.000, más $ 240.000 de intereses."),
+            ("¿Las cesantías se pagan a mí o al fondo?", "Mientras sigues trabajando, al fondo de cesantías que elijas. Los intereses se pagan directamente a ti. Al terminar el contrato, se te pagan en la liquidación."),
+            ("¿Cuándo puedo retirar las cesantías del fondo?", "Al terminar el contrato, o antes para comprar, construir o mejorar vivienda, pagar estudios propios o de tu familia, o en algunos otros casos que fija la ley."),
+        ],
+        "relacionadas": ["prima-servicios-colombia", "iva-colombia", "sueldo-pagas", "finiquito"],
+    },
+    {
+        "slug": "vacaciones-mexico",
+        "titulo": "Calculadora de vacaciones y prima vacacional en México",
+        "titulo_seo": "Días de vacaciones por antigüedad y prima vacacional en México (vacaciones dignas)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántos días de vacaciones te tocan en México según tus años de antigüedad (reforma de vacaciones dignas) y cuánto cobras de prima vacacional.",
+        "palabras": ["vacaciones mexico", "vacaciones dignas", "prima vacacional", "dias de vacaciones", "antiguedad", "ley federal del trabajo", "articulo 76", "25%"],
+        "intro": "Escribe los años completos que llevas en la empresa, tu salario diario y el porcentaje de prima vacacional (mínimo 25 %).",
+        "campos": [
+            {"id": "anios", "etiqueta": "Años cumplidos en la empresa", "valor": 3, "min": 1, "max": 50, "paso": 1, "ayuda": "Las vacaciones se ganan al cumplir cada año. Con 3 años y medio, pon 3."},
+            {"id": "sd", "etiqueta": "Salario diario", "valor": 500, "min": 0, "paso": "any", "unidad": "MXN", "ayuda": "Salario mensual / 30."},
+            {"id": "pv", "etiqueta": "Prima vacacional", "valor": 25, "min": 25, "max": 100, "paso": 1, "unidad": "%", "ayuda": "La ley exige al menos el 25 %; algunos contratos dan más."},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var a = Math.floor(v.anios);
+if (a < 1) return "Las vacaciones se generan al cumplir el primer año de trabajo.";
+var dias = a <= 5 ? 10 + 2 * a : 20 + 2 * Math.ceil((a - 5) / 5);
+var pago = dias * v.sd, prima = pago * v.pv / 100, exento = 15 * 117.31;
+return [["Días de vacaciones de este año", dias, "int"], ["Pago de los días de vacaciones", p(pago), "texto"], ["Prima vacacional (" + v.pv + " %)", p(prima), "texto"], ["Parte de la prima exenta de ISR (15 UMA)", p(Math.min(prima, exento)), "texto"], ["Días el año que viene", a + 1 <= 5 ? 10 + 2 * (a + 1) : 20 + 2 * Math.ceil((a + 1 - 5) / 5), "int"]];
+""",
+        "explicacion": """
+<h2>Días de vacaciones según la antigüedad</h2>
+<p>Desde la reforma de "vacaciones dignas" (publicada en el Diario Oficial de la Federación el 27 de diciembre de 2022, vigente desde 2023), el artículo 76 de la Ley Federal del Trabajo da <strong>12 días</strong> al cumplir el primer año, que suben <strong>2 días por año hasta llegar a 20</strong> en el quinto. A partir del sexto año suben <strong>2 días por cada 5 años</strong> de servicio:</p>
+<ul>
+<li>1 año: 12 días · 2 años: 14 · 3 años: 16 · 4 años: 18 · 5 años: 20</li>
+<li>6 a 10 años: 22 días · 11 a 15: 24 · 16 a 20: 26 · 21 a 25: 28 · 26 a 30: 30 · 31 a 35: 32</li>
+</ul>
+<h2>Prima vacacional</h2>
+<p>Además del salario de esos días, el artículo 80 obliga a pagar una <strong>prima vacacional de al menos el 25 %</strong> de lo que corresponde a las vacaciones:</p>
+<code class="formula">prima vacacional = días de vacaciones × salario diario × 25 %</code>
+<p>Con 3 años de antigüedad (16 días) y un salario diario de $ 500, las vacaciones suponen $ 8.000 y la prima, $ 2.000.</p>
+<p>La prima vacacional está libre de ISR hasta <strong>15 veces la UMA diaria</strong> (artículo 93 de la Ley del ISR): con la UMA de 2026 (117,31 pesos), hasta $ 1.759,65.</p>
+<p>Fuentes: Ley Federal del Trabajo (artículos 76 y 80), Ley del ISR (artículo 93, fracción XIV) e INEGI, valor de la UMA 2026, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuántos días de vacaciones me tocan en el primer año?", "12 días al cumplir el primer año de trabajo."),
+            ("¿Cuántos días me tocan con 5 años de antigüedad?", "20 días. Con 6 a 10 años, 22 días."),
+            ("¿Cuándo se paga la prima vacacional?", "Normalmente junto con las vacaciones, cuando las tomas. Algunas empresas la pagan en la fecha de aniversario."),
+        ],
+        "relacionadas": ["aguinaldo-mexico", "ptu-mexico", "vacaciones-proporcionales", "precio-con-iva-mexico"],
+    },
+    {
+        "slug": "ptu-mexico",
+        "titulo": "Calculadora de reparto de utilidades (PTU) en México",
+        "titulo_seo": "Calcular el reparto de utilidades (PTU) con días, salario y tope de 3 meses",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula tu PTU en México: la parte por días trabajados, la parte por salario, el tope de tres meses de salario y la parte exenta de ISR.",
+        "palabras": ["ptu", "reparto de utilidades", "utilidades", "ptu mexico", "tope ptu", "3 meses de salario", "ley federal del trabajo", "renta gravable"],
+        "intro": "Necesitas datos que da la empresa (la PTU a repartir y los totales de días y salarios de la plantilla) y tus propios días y salario.",
+        "campos": [
+            {"id": "ptu", "etiqueta": "PTU total a repartir por la empresa", "valor": 1000000, "min": 0, "paso": "any", "unidad": "MXN", "ayuda": "El 10 % de la renta gravable del año. La empresa debe informarlo."},
+            {"id": "dt", "etiqueta": "Suma de días trabajados de toda la plantilla", "valor": 18250, "min": 1, "paso": 1, "ayuda": "Por ejemplo, 50 trabajadores × 365 días = 18.250."},
+            {"id": "st", "etiqueta": "Suma de salarios anuales de toda la plantilla", "valor": 7500000, "min": 1, "paso": "any", "unidad": "MXN", "ayuda": "Solo salario por cuota diaria, sin horas extra ni prestaciones."},
+            {"id": "d", "etiqueta": "Tus días trabajados en el año", "valor": 365, "min": 0, "max": 366, "paso": 1},
+            {"id": "s", "etiqueta": "Tu salario anual", "valor": 150000, "min": 0, "paso": "any", "unidad": "MXN", "ayuda": "Salario diario por los días trabajados, sin horas extra ni prestaciones."},
+            {"id": "prom", "etiqueta": "Promedio de PTU que recibiste en los últimos 3 años", "valor": 0, "min": 0, "paso": "any", "unidad": "MXN", "ayuda": "Pon 0 si no lo sabes: entonces el tope será de 3 meses de salario."},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var porDias = v.ptu / 2 * v.d / v.dt, porSal = v.ptu / 2 * v.s / v.st, bruto = porDias + porSal;
+var tope = Math.max(v.s / 4, v.prom), ptu = Math.min(bruto, tope), exento = 15 * 117.31;
+return [["Tu PTU", p(ptu), "texto"], ["Parte por días trabajados", p(porDias), "texto"], ["Parte por salario", p(porSal), "texto"], ["Tope (3 meses de salario o promedio de 3 años)", p(tope), "texto"], [bruto > tope ? "Se aplica el tope: recorte" : "Margen hasta el tope", p(Math.abs(tope - bruto)), "texto"], ["Parte exenta de ISR (15 UMA)", p(Math.min(ptu, exento)), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se reparte la PTU</h2>
+<p>Las empresas reparten entre sus trabajadores el <strong>10 % de su renta gravable</strong> del año. Según el artículo 123 de la Ley Federal del Trabajo, esa cantidad se divide en dos mitades iguales:</p>
+<ul>
+<li>La <strong>primera mitad</strong> se reparte por igual según los <strong>días trabajados</strong> de cada persona, sin importar el salario.</li>
+<li>La <strong>segunda mitad</strong> se reparte en proporción al <strong>salario</strong> que cada uno ganó en el año.</li>
+</ul>
+<code class="formula">PTU = (PTU total / 2) × tus días / días totales + (PTU total / 2) × tu salario / salarios totales</code>
+<h2>El tope de la PTU</h2>
+<p>Desde la reforma de 2021, el artículo 127, fracción VIII, limita lo que recibe cada trabajador al <strong>mayor</strong> de estos dos importes: <strong>tres meses de su salario</strong> o el <strong>promedio de la PTU que recibió en los últimos tres años</strong>. Aquí los tres meses se calculan como la cuarta parte del salario anual.</p>
+<p>La PTU está libre de ISR hasta <strong>15 UMA diarias</strong> (artículo 93 de la Ley del ISR): con la UMA de 2026 (117,31 pesos), hasta $ 1.759,65. Las empresas (personas morales) la pagan a más tardar el 30 de mayo, y los patrones personas físicas, el 29 de junio.</p>
+<p>Fuentes: Ley Federal del Trabajo (artículos 117, 122, 123 y 127), Ley del ISR (artículo 93, fracción XIV) e INEGI, valor de la UMA 2026, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Quién no recibe PTU?", "Entre otros, los directores, administradores y gerentes generales, los trabajadores eventuales con menos de 60 días trabajados en el año y los trabajadores del hogar."),
+            ("¿Cuál es el tope de la PTU?", "Tres meses de tu salario o el promedio de lo que recibiste en los últimos tres años, lo que sea más alto para ti."),
+            ("¿Cuándo se paga la PTU?", "Antes del 30 de mayo si el patrón es una empresa, y antes del 29 de junio si es una persona física."),
+        ],
+        "relacionadas": ["aguinaldo-mexico", "vacaciones-mexico", "salario-diario-integrado-mexico", "precio-con-iva-mexico"],
+    },
+    {
+        "slug": "salario-diario-integrado-mexico",
+        "titulo": "Calculadora de salario diario integrado (SDI) en México",
+        "titulo_seo": "Calcular el salario diario integrado (SDI) y el factor de integración",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula tu salario diario integrado (SDI) en México con el factor de integración: aguinaldo, vacaciones según antigüedad y prima vacacional.",
+        "palabras": ["salario diario integrado", "sdi", "factor de integracion", "imss", "salario base de cotizacion", "aguinaldo", "prima vacacional", "mexico"],
+        "intro": "Escribe tu salario diario, tus años de antigüedad y, si tienes prestaciones superiores a las de ley, los días de aguinaldo y el porcentaje de prima vacacional.",
+        "campos": [
+            {"id": "sd", "etiqueta": "Salario diario", "valor": 500, "min": 0, "paso": "any", "unidad": "MXN", "ayuda": "Salario mensual / 30."},
+            {"id": "anios", "etiqueta": "Años cumplidos en la empresa", "valor": 0, "min": 0, "max": 50, "paso": 1, "ayuda": "0 si todavía no cumples el primer año: se usan los 12 días del primer año."},
+            {"id": "ag", "etiqueta": "Días de aguinaldo", "valor": 15, "min": 15, "paso": 1, "ayuda": "La ley exige al menos 15."},
+            {"id": "pv", "etiqueta": "Prima vacacional", "valor": 25, "min": 25, "max": 100, "paso": 1, "unidad": "%"},
+        ],
+        "calculo": r"""
+var p = function (x) { return "$ " + x.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var a = Math.floor(v.anios) + 1;
+var dv = a <= 5 ? 10 + 2 * a : 20 + 2 * Math.ceil((a - 5) / 5);
+var factor = (365 + v.ag + dv * v.pv / 100) / 365, sdi = v.sd * factor, tope = 25 * 117.31;
+return [["Salario diario integrado", p(sdi), "texto"], ["Factor de integración", factor.toLocaleString("es-MX", { minimumFractionDigits: 4, maximumFractionDigits: 4 }), "texto"], ["Días de vacaciones usados", dv, "int"], ["SDI mensual (× 30)", p(sdi * 30), "texto"], ["Tope de cotización al IMSS (25 UMA)", p(tope), "texto"], ["SDI para cotizar al IMSS", p(Math.min(sdi, tope)), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es el salario diario integrado</h2>
+<p>El SDI es el salario diario más la parte proporcional de las prestaciones que recibes a lo largo del año. Lo usa el IMSS para calcular las cuotas y las pensiones, y también sirve para calcular indemnizaciones. Según el artículo 84 de la Ley Federal del Trabajo, el salario incluye los pagos en efectivo, las gratificaciones, las primas y cualquier otra prestación que se entregue al trabajador por su trabajo.</p>
+<p>Con las prestaciones de ley (15 días de aguinaldo, las vacaciones del artículo 76 y una prima vacacional del 25 %) se calcula con el <strong>factor de integración</strong>:</p>
+<code class="formula">factor = (365 + días de aguinaldo + días de vacaciones × prima vacacional) / 365 · SDI = salario diario × factor</code>
+<p>En el primer año (12 días de vacaciones), el factor es (365 + 15 + 3) / 365 = 1,0493. Con un salario diario de $ 500, el SDI es de $ 524,66.</p>
+<p>La Ley del Seguro Social limita el salario base de cotización a <strong>25 veces la UMA</strong>: con la UMA de 2026 (117,31 pesos), $ 2.932,75 al día. Si tienes otras prestaciones (vales, bonos fijos, fondo de ahorro…), pueden integrarse también según sus propias reglas, y esta calculadora no las incluye.</p>
+<p>Fuentes: Ley Federal del Trabajo (artículos 76, 80, 84 y 87), Ley del Seguro Social (artículo 28) e INEGI, valor de la UMA 2026, consultados en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Cuál es el factor de integración del primer año?", "1,0493 con prestaciones de ley: 15 días de aguinaldo, 12 días de vacaciones y prima vacacional del 25 %."),
+            ("¿El SDI es lo mismo que el salario base de cotización?", "En la práctica sí: el salario base de cotización al IMSS es el SDI, con un tope de 25 UMA diarias."),
+            ("¿Por qué cambia el SDI con la antigüedad?", "Porque cada año te corresponden más días de vacaciones y, con ellos, más prima vacacional, así que sube el factor."),
+        ],
+        "relacionadas": ["vacaciones-mexico", "aguinaldo-mexico", "ptu-mexico", "coste-empleado"],
+    },
 ]

@@ -1894,4 +1894,44 @@ return r;
         ],
         "relacionadas": ["semanas-embarazo", "fecha-parto", "ahorro-objetivo", "regla-50-30-20"],
     },
+    {
+        "slug": "presupuesto-boda",
+        "titulo": "Calculadora del presupuesto de una boda",
+        "titulo_seo": "Presupuesto de boda: cuánto cuesta por invitado y en total",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula el presupuesto de tu boda: banquete por invitado, finca, fotos, música, vestido, flores y otros gastos, con el total y el coste por invitado.",
+        "palabras": ["presupuesto boda", "cuanto cuesta una boda", "precio por cubierto", "menu boda", "coste por invitado", "organizar boda"],
+        "intro": "Los valores son orientativos: cámbialos por los presupuestos que te hayan dado. Pon 0 en lo que no vayas a tener.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Número de invitados", "valor": 120, "min": 1, "paso": 1},
+            {"id": "menu", "etiqueta": "Precio del menú por invitado", "valor": 110, "min": 0, "paso": 5, "unidad": "€", "ayuda": "Incluye bebida y tarta si van en el menú."},
+            {"id": "barra", "etiqueta": "Barra libre por invitado", "valor": 20, "min": 0, "paso": 1, "unidad": "€"},
+            {"id": "finca", "etiqueta": "Alquiler del espacio o la finca", "valor": 2000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "foto", "etiqueta": "Fotografía y vídeo", "valor": 2200, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "musica", "etiqueta": "Música (DJ, banda, ceremonia)", "valor": 1200, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "vest", "etiqueta": "Vestido, traje, calzado y complementos", "valor": 2500, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "flores", "etiqueta": "Flores y decoración", "valor": 1200, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "otros", "etiqueta": "Otros (anillos, invitaciones, detalles, peluquería, transporte…)", "valor": 2000, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "imprev", "etiqueta": "Margen para imprevistos", "valor": 10, "min": 0, "max": 50, "paso": 1, "unidad": "%"},
+        ],
+        "calculo": r"""
+var banquete = v.inv * (v.menu + v.barra), fijo = v.finca + v.foto + v.musica + v.vest + v.flores + v.otros;
+var base = banquete + fijo, imp = base * v.imprev / 100, tot = base + imp;
+return [["Presupuesto total", tot, "eur"], ["Coste por invitado", tot / v.inv, "eur"], ["Banquete y barra libre", banquete, "eur"], ["Resto de gastos", fijo, "eur"], ["Margen para imprevistos", imp, "eur"], ["Peso del banquete en el total", base > 0 ? banquete / base * 100 : 0, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El presupuesto de una boda tiene una parte que crece con cada invitado (el menú y la barra libre) y otra fija que se paga igual con 50 que con 200 invitados (la finca, las fotos, la música, el vestido…):</p>
+<code class="formula">total = invitados × (menú + barra libre) + gastos fijos + margen de imprevistos</code>
+<p>Con los valores de ejemplo, 120 invitados con un menú de 110 € y barra libre de 20 €, el banquete cuesta 15.600 € y el resto de partidas, 11.100 €. Con un 10 % de margen, el total es de 29.370 €, unos 245 € por invitado.</p>
+<p>El banquete suele ser más de la mitad del presupuesto, así que la lista de invitados es lo que más mueve la cifra: cada invitado menos ahorra el precio del menú y la barra, no el coste medio por invitado.</p>
+<p>Un margen del 10 % es prudente: casi siempre aparecen gastos que no estaban previstos (horas extra del fotógrafo, más bebida, transporte de invitados, pruebas del vestido).</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta una boda de 100 invitados?", "Con un menú de unos 110 € y gastos fijos parecidos a los del ejemplo, entre 22.000 y 27.000 €, según lo que incluyas."),
+            ("¿Qué es lo que más encarece una boda?", "El número de invitados, porque multiplica el menú y la barra libre. Después suelen ir el espacio, las fotos y el vestido."),
+            ("¿Cuánto regalar en una boda?", "No hay una cifra fija; mucha gente toma como referencia lo que calcula que cuesta su cubierto. La calculadora te da el coste medio por invitado."),
+        ],
+        "relacionadas": ["dividir-cuenta", "ahorro-objetivo", "repartir-gastos-viaje", "regla-50-30-20"],
+    },
 ]
