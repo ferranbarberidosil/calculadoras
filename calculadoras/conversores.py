@@ -1292,4 +1292,53 @@ return r;
         ],
         "relacionadas": ["celsius-fahrenheit", "notacion-cientifica", "calorias-a-kilojulios"],
     },
+    {
+        "slug": "talla-ropa",
+        "titulo": "Conversor de tallas de ropa: Europa, EE. UU., Reino Unido e Italia",
+        "titulo_seo": "Equivalencia de tallas de ropa EU, US, UK e IT (mujer y hombre)",
+        "categoria": "conversores",
+        "descripcion": "Convierte tallas de ropa de mujer y chaquetas de hombre entre la talla española o europea, la de EE. UU., Reino Unido e Italia, y su talla en letras.",
+        "palabras": ["talla de ropa", "talla us a española", "talla uk", "talla italiana", "equivalencia tallas", "talla 38 en us", "tallas ropa mujer", "talla xs s m l"],
+        "intro": "Elige si es ropa de mujer o una chaqueta, americana o abrigo de hombre, escribe la talla y en qué sistema está. Cada marca tiene su patrón: tómalo como orientación.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de prenda", "tipo": "opciones", "valor": "m", "opciones": [("m", "Ropa de mujer (vestidos, blusas, pantalones)"), ("h", "Hombre: chaquetas, americanas y abrigos")]},
+            {"id": "x", "etiqueta": "Talla", "valor": 38, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "eu", "opciones": [("eu", "Talla española o europea (ES / FR / EU)"), ("us", "Talla de EE. UU."), ("uk", "Talla del Reino Unido"), ("it", "Talla italiana")]},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Escribe la talla.";
+var eu, r;
+if (v.tipo === "m") {
+  eu = { eu: v.x, us: v.x + 32, uk: v.x + 28, it: v.x - 4 }[v.de];
+  if (eu < 30 || eu > 56) return "Esa talla no parece de ropa de mujer adulta: revisa el número y el sistema.";
+  var le = { 30: "XXS", 32: "XXS", 34: "XS", 36: "S", 38: "M", 40: "L", 42: "XL", 44: "XXL" };
+  var L = le[Math.round(eu / 2) * 2] || (eu > 44 ? "3XL o más" : "XXS");
+  r = [["Talla española / europea", eu, "num"], ["Talla de EE. UU.", eu - 32, "num"], ["Talla del Reino Unido", eu - 28, "num"], ["Talla italiana", eu + 4, "num"], ["Talla en letras (aproximada)", L, "texto"]];
+} else {
+  eu = { eu: v.x, us: v.x + 10, uk: v.x + 10, it: v.x }[v.de];
+  if (eu < 40 || eu > 66) return "Esa talla no parece de chaqueta de hombre adulto: revisa el número y el sistema.";
+  var lh = { 44: "XS", 46: "S", 48: "M", 50: "L", 52: "XL", 54: "XXL", 56: "3XL" };
+  var L2 = lh[Math.round(eu / 2) * 2] || (eu > 56 ? "4XL o más" : "XS o menos");
+  r = [["Talla española / europea", eu, "num"], ["Talla de EE. UU. y Reino Unido", eu - 10, "num"], ["Talla italiana", eu, "num"], ["Talla en letras (aproximada)", L2, "texto"], ["Contorno de pecho aproximado", Math.round(eu * 2) + " cm", "texto"]];
+}
+r.forEach(function (x) { if (x[2] === "num") { x[1] = x[1].toLocaleString("es-ES", { maximumFractionDigits: 1 }); x[2] = "texto"; } });
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se convierten las tallas de ropa</h2>
+<p>Las tallas de ropa no siguen una norma única en todo el mundo, pero las equivalencias más usadas por las tiendas son estas:</p>
+<ul>
+<li><strong>Mujer</strong>: la talla española o francesa es la del Reino Unido más 28 y la de EE. UU. más 32. La italiana es 4 números mayor que la española. Así, una 38 española es una 10 británica, una 6 americana y una 42 italiana.</li>
+<li><strong>Chaquetas y trajes de hombre</strong>: la talla europea es la mitad del contorno de pecho en centímetros, y la de EE. UU. y Reino Unido es el contorno en pulgadas, que coincide con la europea menos 10. Una 50 europea es una 40 americana.</li>
+</ul>
+<code class="formula">Mujer: EU = UK + 28 = US + 32 · IT = EU + 4 · Hombre (chaquetas): EU = US + 10</code>
+<p>Las tallas en letras (S, M, L…) varían mucho entre marcas y países: una M de una marca estadounidense suele ser más grande que una M europea. Siempre que puedas, compara con la tabla de medidas de la marca.</p>
+""",
+        "faq": [
+            ("¿Qué talla de EE. UU. es una 38 española de mujer?", "Una 6 en EE. UU. y una 10 en el Reino Unido."),
+            ("¿Una talla 40 italiana es una 40 española?", "No: en mujer, la italiana es 4 números mayor. Una 40 italiana equivale a una 36 española."),
+            ("¿Qué talla europea es una chaqueta 42 de EE. UU.?", "Una 52."),
+        ],
+        "relacionadas": ["talla-zapatos", "cm-pulgadas", "peso-ideal"],
+    },
 ]

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peso volumétrico de un paquete: calculadora para envíos y mensajería | TodoCalcula</title>
+<meta name="description" content="Calcula el peso volumétrico de un paquete según sus medidas y el divisor de la empresa de mensajería, y qué peso te van a cobrar.">
+<link rel="canonical" href="https://todocalcula.es/peso-volumetrico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Peso volumétrico de un paquete: calculadora para envíos y mensajería | TodoCalcula">
+<meta property="og:description" content="Calcula el peso volumétrico de un paquete según sus medidas y el divisor de la empresa de mensajería, y qué peso te van a cobrar.">
+<meta property="og:url" content="https://todocalcula.es/peso-volumetrico/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de peso volumétrico para envíos", "url": "https://todocalcula.es/peso-volumetrico/", "description": "Calcula el peso volumétrico de un paquete según sus medidas y el divisor de la empresa de mensajería, y qué peso te van a cobrar.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se miden las medidas por dentro o por fuera?", "acceptedAnswer": {"@type": "Answer", "text": "Por fuera, con la caja ya cerrada y redondeando al centímetro superior."}}, {"@type": "Question", "name": "¿Qué pasa si el peso real es mayor que el volumétrico?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces te cobran por el peso real: siempre se aplica el mayor de los dos."}}, {"@type": "Question", "name": "¿Cuál es el peso volumétrico de una caja de 50 × 40 × 30?", "acceptedAnswer": {"@type": "Answer", "text": "Con divisor 5.000, 60.000 / 5.000 = 12 kg."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de peso volumétrico para envíos", "item": "https://todocalcula.es/peso-volumetrico/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora de peso volumétrico para envíos</span></nav>
+  <h1>Calculadora de peso volumétrico para envíos</h1>
+  <p class="intro">Escribe las medidas exteriores de la caja en centímetros, su peso real y el divisor que usa tu empresa de envíos (aparece en sus condiciones).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="l"><span class="et">Largo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="l" name="l" value="40"><span>cm</span></div></label><label class="campo" for="a"><span class="et">Ancho</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="30"><span>cm</span></div></label><label class="campo" for="h"><span class="et">Alto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="20"><span>cm</span></div></label><label class="campo" for="p"><span class="et">Peso real del paquete</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="3"><span>kg</span></div></label><label class="campo" for="div"><span class="et">Divisor de la mensajería</span><select id="div" name="div"><option value="5000" selected>5.000 (el más habitual en mensajería urgente)</option><option value="4000">4.000</option><option value="6000">6.000 (habitual en carga aérea)</option><option value="3000">3.000</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el peso volumétrico</h2>
+<p>Las empresas de mensajería cobran por el espacio que ocupa un paquete, no solo por lo que pesa: una caja grande con poco peso ocupa el mismo hueco en la furgoneta o el avión que una caja pesada. Por eso calculan un <strong>peso volumétrico</strong> y cobran el <strong>mayor</strong> entre ese y el peso real.</p>
+<code class="formula">peso volumétrico (kg) = largo × ancho × alto (cm) / divisor</code>
+<p>Ejemplo: una caja de 40 × 30 × 20 cm ocupa 24.000 cm³. Con el divisor 5.000, su peso volumétrico es 24.000 / 5.000 = <strong>4,8 kg</strong>. Si pesa 3 kg de verdad, te cobrarán por 4,8 kg (o por 5 kg si redondean al medio kilo).</p>
+<p>El divisor lo fija cada empresa y servicio: 5.000 es el más común en paquetería urgente, 6.000 en carga aérea y algunas usan 4.000 o 3.000 en envíos nacionales por carretera. Consulta las condiciones de la tuya. Para pagar menos, usa la caja más pequeña en la que quepa el producto.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Se miden las medidas por dentro o por fuera?</summary><p>Por fuera, con la caja ya cerrada y redondeando al centímetro superior.</p></details><details><summary>¿Qué pasa si el peso real es mayor que el volumétrico?</summary><p>Entonces te cobran por el peso real: siempre se aplica el mayor de los dos.</p></details><details><summary>¿Cuál es el peso volumétrico de una caja de 50 × 40 × 30?</summary><p>Con divisor 5.000, 60.000 / 5.000 = 12 kg.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../precio-venta-amazon/"><strong>Calculadora de precio de venta en Amazon y marketplaces</strong><span>Calcula a qué precio vender en Amazon, eBay u otro marketplace para cubrir el coste, el envío, la comisión y el IVA, y ganar el margen que quieres.</span></a><a class="tarjeta" href="../volumen/"><strong>Calculadora de volumen</strong><span>Calcula el volumen de un cubo, prisma, cilindro, esfera o cono, y conviértelo a litros si mides en centímetros.</span></a><a class="tarjeta" href="../metros-cubicos-litros/"><strong>Conversor de metros cúbicos a litros</strong><span>Convierte metros cúbicos a litros y al revés, y también a decímetros cúbicos, centímetros cúbicos, mililitros y hectolitros.</span></a><a class="tarjeta" href="../beneficio-reventa/"><strong>Calculadora de beneficio al revender</strong><span>Calcula cuánto ganas de verdad al revender un artículo en una app de segunda mano o tienda online, descontando comisiones, envío y otros gastos.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "l", "tipo": "numero"}, {"id": "a", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "p", "tipo": "numero"}, {"id": "div", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (!(v.l > 0 && v.a > 0 && v.h > 0)) return "Escribe las tres medidas de la caja.";
+var d = Number(v.div), cm3 = v.l * v.a * v.h, vol = cm3 / d, real = v.p > 0 ? v.p : 0;
+var fac = Math.max(vol, real);
+return [["Peso volumétrico", vol.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kg", "texto"], ["Peso que te cobrarán (el mayor)", fac.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kg (" + (vol > real ? "manda el volumen" : "manda el peso real") + ")", "texto"], ["Redondeado al medio kilo superior", (Math.ceil(fac * 2 - 1e-9) / 2).toLocaleString("es-ES") + " kg", "texto"], ["Volumen de la caja", (cm3 / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 4 }) + " m³", "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

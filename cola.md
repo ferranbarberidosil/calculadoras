@@ -10,9 +10,22 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] ahorro-bombillas-led — cuánto ahorro al cambiar bombillas incandescentes o halógenas por LED (dia-a-dia)
-- [ ] tiempo-lectura — cuánto tardo en leer un libro o un texto según las páginas o palabras (dia-a-dia)
-- [ ] talla-ropa — equivalencia de tallas de ropa entre Europa, Estados Unidos y Reino Unido (conversores)
+- [ ] vatios-a-amperios — pasar vatios a amperios y al revés, en monofásica y trifásica (conversores)
+- [ ] ley-de-ohm — ley de Ohm: tensión, intensidad, resistencia y potencia (conversores)
+- [ ] pixeles-a-centimetros — píxeles a centímetros y pulgadas según los ppp para imprimir (conversores)
+- [ ] relacion-de-aspecto — relación de aspecto de una imagen o pantalla (16:9, 4:3) y redimensionar (conversores)
+- [ ] metros-por-segundo-a-km-h — metros por segundo a km/h y millas por hora (conversores)
+- [ ] desviacion-tipica — desviación típica y varianza de una lista de datos (matematicas)
+- [ ] tamano-muestra — tamaño de muestra para una encuesta según el nivel de confianza y el margen de error (matematicas)
+- [ ] ecuacion-primer-grado — resolver ecuaciones de primer grado ax + b = c paso a paso (matematicas)
+- [ ] sistema-ecuaciones-2x2 — resolver un sistema de dos ecuaciones con dos incógnitas (matematicas)
+- [ ] resolver-triangulo — resolver un triángulo a partir de sus lados o ángulos: área, ángulos y perímetro (matematicas)
+- [ ] media-geometrica — media geométrica y media armónica de una lista de números (matematicas)
+- [ ] valor-actual-neto-van — VAN y TIR de una inversión con sus flujos de caja (ahorro-e-inversion)
+- [ ] interes-anual-a-mensual — pasar un tipo de interés anual a mensual (nominal y efectivo) y al revés (ahorro-e-inversion)
+- [ ] cuadro-amortizacion-prestamo — cuadro de amortización de un préstamo mes a mes, sistema francés (prestamos-e-hipotecas)
+- [ ] coste-por-uso — coste por uso de una compra: cuánto me cuesta cada vez que lo uso (dia-a-dia)
+- [ ] renting-o-comprar-coche — comparar el renting de un coche con comprarlo al contado o financiado (dia-a-dia)
 
 ## Hechas
 
@@ -193,3 +206,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] distancia-entre-dos-puntos — publicada el 2026-12-22
 - [x] edad-bebe-semanas-meses — publicada el 2026-12-22
 - [x] reparto-gastos-comunidad — publicada el 2026-12-22
+- [x] ahorro-bombillas-led — publicada el 2026-12-22
+- [x] tiempo-lectura — publicada el 2026-12-22
+- [x] talla-ropa — publicada el 2026-12-22
+- [x] peso-volumetrico — publicada el 2026-12-22
+- [x] nota-sobre-10 — publicada el 2026-12-22

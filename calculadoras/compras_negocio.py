@@ -1062,4 +1062,39 @@ return [["Precio original", orig, "eur"], ["Te has ahorrado", orig - v.p, "eur"]
         ],
         "relacionadas": ["descuento", "descuento-sucesivo", "porcentaje", "iva"],
     },
+    {
+        "slug": "peso-volumetrico",
+        "titulo": "Calculadora de peso volumétrico para envíos",
+        "titulo_seo": "Peso volumétrico de un paquete: calculadora para envíos y mensajería",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el peso volumétrico de un paquete según sus medidas y el divisor de la empresa de mensajería, y qué peso te van a cobrar.",
+        "palabras": ["peso volumetrico", "calcular peso volumetrico", "envio paquete", "mensajeria", "divisor 5000", "peso facturable", "peso volumetrico aereo"],
+        "intro": "Escribe las medidas exteriores de la caja en centímetros, su peso real y el divisor que usa tu empresa de envíos (aparece en sus condiciones).",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo", "valor": 40, "min": 0, "paso": "any", "unidad": "cm"},
+            {"id": "a", "etiqueta": "Ancho", "valor": 30, "min": 0, "paso": "any", "unidad": "cm"},
+            {"id": "h", "etiqueta": "Alto", "valor": 20, "min": 0, "paso": "any", "unidad": "cm"},
+            {"id": "p", "etiqueta": "Peso real del paquete", "valor": 3, "min": 0, "paso": "any", "unidad": "kg"},
+            {"id": "div", "etiqueta": "Divisor de la mensajería", "tipo": "opciones", "valor": "5000", "opciones": [("5000", "5.000 (el más habitual en mensajería urgente)"), ("4000", "4.000"), ("6000", "6.000 (habitual en carga aérea)"), ("3000", "3.000")]},
+        ],
+        "calculo": r"""
+if (!(v.l > 0 && v.a > 0 && v.h > 0)) return "Escribe las tres medidas de la caja.";
+var d = Number(v.div), cm3 = v.l * v.a * v.h, vol = cm3 / d, real = v.p > 0 ? v.p : 0;
+var fac = Math.max(vol, real);
+return [["Peso volumétrico", vol.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kg", "texto"], ["Peso que te cobrarán (el mayor)", fac.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kg (" + (vol > real ? "manda el volumen" : "manda el peso real") + ")", "texto"], ["Redondeado al medio kilo superior", (Math.ceil(fac * 2 - 1e-9) / 2).toLocaleString("es-ES") + " kg", "texto"], ["Volumen de la caja", (cm3 / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 4 }) + " m³", "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es el peso volumétrico</h2>
+<p>Las empresas de mensajería cobran por el espacio que ocupa un paquete, no solo por lo que pesa: una caja grande con poco peso ocupa el mismo hueco en la furgoneta o el avión que una caja pesada. Por eso calculan un <strong>peso volumétrico</strong> y cobran el <strong>mayor</strong> entre ese y el peso real.</p>
+<code class="formula">peso volumétrico (kg) = largo × ancho × alto (cm) / divisor</code>
+<p>Ejemplo: una caja de 40 × 30 × 20 cm ocupa 24.000 cm³. Con el divisor 5.000, su peso volumétrico es 24.000 / 5.000 = <strong>4,8 kg</strong>. Si pesa 3 kg de verdad, te cobrarán por 4,8 kg (o por 5 kg si redondean al medio kilo).</p>
+<p>El divisor lo fija cada empresa y servicio: 5.000 es el más común en paquetería urgente, 6.000 en carga aérea y algunas usan 4.000 o 3.000 en envíos nacionales por carretera. Consulta las condiciones de la tuya. Para pagar menos, usa la caja más pequeña en la que quepa el producto.</p>
+""",
+        "faq": [
+            ("¿Se miden las medidas por dentro o por fuera?", "Por fuera, con la caja ya cerrada y redondeando al centímetro superior."),
+            ("¿Qué pasa si el peso real es mayor que el volumétrico?", "Entonces te cobran por el peso real: siempre se aplica el mayor de los dos."),
+            ("¿Cuál es el peso volumétrico de una caja de 50 × 40 × 30?", "Con divisor 5.000, 60.000 / 5.000 = 12 kg."),
+        ],
+        "relacionadas": ["precio-venta-amazon", "volumen", "metros-cubicos-litros", "beneficio-reventa"],
+    },
 ]

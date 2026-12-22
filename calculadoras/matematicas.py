@@ -1323,4 +1323,46 @@ return r;
         ],
         "relacionadas": ["pitagoras", "pendiente-porcentaje-grados", "seno-coseno-tangente", "perimetro-figuras"],
     },
+    {
+        "slug": "nota-sobre-10",
+        "titulo": "Convertir una nota a escala sobre 10",
+        "titulo_seo": "Pasar una nota sobre 20, sobre 7 o sobre 100 a nota sobre 10",
+        "categoria": "matematicas",
+        "descripcion": "Convierte una nota de cualquier escala (sobre 20, sobre 7, sobre 100…) a nota sobre 10, de forma proporcional o haciendo coincidir el aprobado con el 5.",
+        "palabras": ["nota sobre 10", "pasar nota sobre 20 a 10", "convertir nota", "nota sobre 7", "equivalencia de notas", "escala de notas", "nota sobre 100"],
+        "intro": "Escribe tu nota, la nota máxima y la mínima de la escala y, si quieres, la nota con la que se aprueba en esa escala.",
+        "campos": [
+            {"id": "x", "etiqueta": "Tu nota", "valor": 14, "paso": "any"},
+            {"id": "max", "etiqueta": "Nota máxima de la escala", "valor": 20, "paso": "any"},
+            {"id": "min", "etiqueta": "Nota mínima de la escala", "valor": 0, "paso": "any"},
+            {"id": "ap", "etiqueta": "Nota con la que se aprueba en esa escala", "valor": 10, "paso": "any"},
+        ],
+        "calculo": r"""
+if ([v.x, v.max, v.min].some(function (a) { return typeof a !== "number" || isNaN(a); })) return "Escribe tu nota y los límites de la escala.";
+if (!(v.max > v.min)) return "La nota máxima tiene que ser mayor que la mínima.";
+if (v.x < v.min || v.x > v.max) return "Tu nota tiene que estar entre la mínima y la máxima de la escala.";
+var p = (v.x - v.min) / (v.max - v.min) * 10;
+var cal = function (n) { return n < 5 ? "Suspenso" : n < 7 ? "Aprobado" : n < 9 ? "Notable" : "Sobresaliente"; };
+var r = [["Nota sobre 10 (proporcional)", p, "num"], ["Porcentaje de la nota máxima", p * 10, "pct"]];
+if (typeof v.ap === "number" && v.ap > v.min && v.ap < v.max) {
+  var q = v.x < v.ap ? 5 * (v.x - v.min) / (v.ap - v.min) : 5 + 5 * (v.x - v.ap) / (v.max - v.ap);
+  r.push(["Nota sobre 10 con el aprobado en el 5", q, "num"], ["Calificación equivalente en España", cal(Math.round(q * 10) / 10), "texto"]);
+} else r.push(["Calificación equivalente en España", cal(Math.round(p * 10) / 10), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se pasa una nota a escala sobre 10</h2>
+<p>La forma más sencilla es una <strong>regla de tres</strong>: se calcula qué parte de la escala has conseguido y se multiplica por 10.</p>
+<code class="formula">nota sobre 10 = (nota − mínima) / (máxima − mínima) × 10</code>
+<p>Ejemplo: un 14 sobre 20 es (14 − 0) / 20 × 10 = <strong>7</strong>. Un 5,5 en la escala chilena (de 1 a 7) es (5,5 − 1) / 6 × 10 = 7,5.</p>
+<p>El problema es que no todas las escalas aprueban a la mitad: en Chile se aprueba con un 4 sobre 7 y en muchos sistemas con un 60 %. Por eso te damos también una segunda nota que hace coincidir el aprobado de la escala original con el 5: lo que está por debajo del aprobado se reparte entre 0 y 5 y lo que está por encima, entre 5 y 10.</p>
+<p>La calificación en letras sigue la escala del Real Decreto 1125/2003 para estudios universitarios en España: suspenso (0–4,9), aprobado (5–6,9), notable (7–8,9) y sobresaliente (9–10). Para convalidar un título extranjero, el ministerio competente en universidades aplica sus propias tablas de equivalencia, que son las que cuentan oficialmente.</p>
+""",
+        "faq": [
+            ("¿Cuánto es un 12 sobre 20 en nota sobre 10?", "Un 6 proporcional. Si en esa escala se aprueba con 10, con el aprobado en el 5 sale un 6 igualmente."),
+            ("¿Cuánto es un 4 sobre 7 en Chile?", "Proporcionalmente, un 5 sobre 10 (escala de 1 a 7). Como el 4 es el aprobado, también equivale a un 5."),
+            ("¿Esta conversión sirve para homologar un título?", "No es oficial: la equivalencia de notas para homologaciones la fija el Ministerio con sus propias tablas por país."),
+        ],
+        "relacionadas": ["nota-media", "nota-media-expediente", "nota-examen-final", "regla-de-tres"],
+    },
 ]

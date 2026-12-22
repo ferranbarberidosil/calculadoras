@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto tardo en leer un libro? Calculadora de tiempo de lectura | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tardas en leer un libro según sus páginas o palabras y tu velocidad de lectura, y en cuántos días lo terminas leyendo un rato al día.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-lectura/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuánto tardo en leer un libro? Calculadora de tiempo de lectura | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tardas en leer un libro según sus páginas o palabras y tu velocidad de lectura, y en cuántos días lo terminas leyendo un rato al día.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-lectura/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cuánto se tarda en leer un libro o un texto", "url": "https://todocalcula.es/tiempo-lectura/", "description": "Calcula cuánto tardas en leer un libro según sus páginas o palabras y tu velocidad de lectura, y en cuántos días lo terminas leyendo un rato al día.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas palabras por minuto lee una persona normal?", "acceptedAnswer": {"@type": "Answer", "text": "Leyendo en silencio, la mayoría de adultos lee entre 200 y 300 palabras por minuto. En voz alta, unas 150."}}, {"@type": "Question", "name": "¿Cuánto se tarda en leer 100 páginas?", "acceptedAnswer": {"@type": "Answer", "text": "Con 250 palabras por página y 250 palabras por minuto, unos 100 minutos, algo más de hora y media."}}, {"@type": "Question", "name": "¿Cuánto dura un discurso de 1.000 palabras?", "acceptedAnswer": {"@type": "Answer", "text": "En voz alta, a unas 130–150 palabras por minuto, entre 7 y 8 minutos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Cuánto se tarda en leer un libro o un texto", "item": "https://todocalcula.es/tiempo-lectura/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Cuánto se tarda en leer un libro o un texto</span></nav>
+  <h1>Cuánto se tarda en leer un libro o un texto</h1>
+  <p class="intro">Elige si sabes las páginas o las palabras del texto. Un adulto lee en silencio entre 200 y 300 palabras por minuto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Lo que sé del texto</span><select id="modo" name="modo"><option value="pag" selected>Número de páginas</option><option value="pal">Número de palabras</option></select></label><label class="campo" for="x" data-segun="{&quot;modo&quot;: {&quot;pal&quot;: &quot;Palabras&quot;}}"><span class="et">Páginas</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="300"></label><label class="campo" for="ppp" data-segun="{&quot;modo&quot;: {&quot;pal&quot;: null}}"><span class="et">Palabras por página</span><input type="number" inputmode="decimal" step="any" min="1" id="ppp" name="ppp" value="250"></label><label class="campo" for="vel"><span class="et">Tu velocidad de lectura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" id="vel" name="vel" value="250"><span>palabras/min</span></div></label><label class="campo" for="dia"><span class="et">Minutos que lees al día</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="dia" name="dia" value="30"><span>min</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula el tiempo de lectura</h2>
+<p>Basta con dividir las palabras del texto entre las palabras que lees por minuto. Si solo sabes las páginas, las multiplicamos por las palabras que tiene cada página: una novela de bolsillo suele tener entre 250 y 300, y un libro de tapa dura con letra pequeña, hasta 400.</p>
+<code class="formula">minutos = páginas × palabras por página / palabras por minuto</code>
+<p>Ejemplo: un libro de 300 páginas de 250 palabras tiene 75.000 palabras. A 250 palabras por minuto se lee en 300 minutos, es decir, <strong>5 horas</strong>; leyendo 30 minutos al día lo terminas en 10 días.</p>
+<p>La velocidad depende mucho del texto: una novela se lee más deprisa que un ensayo técnico o un texto en otro idioma. Para conocer la tuya, cronométrate leyendo una página y cuenta sus palabras.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántas palabras por minuto lee una persona normal?</summary><p>Leyendo en silencio, la mayoría de adultos lee entre 200 y 300 palabras por minuto. En voz alta, unas 150.</p></details><details><summary>¿Cuánto se tarda en leer 100 páginas?</summary><p>Con 250 palabras por página y 250 palabras por minuto, unos 100 minutos, algo más de hora y media.</p></details><details><summary>¿Cuánto dura un discurso de 1.000 palabras?</summary><p>En voz alta, a unas 130–150 palabras por minuto, entre 7 y 8 minutos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../minutos-a-horas/"><strong>Conversor de minutos a horas (y horas decimales)</strong><span>Convierte minutos a horas y minutos, a horas decimales (para nóminas y facturas) y a segundos, o pasa horas decimales a horas y minutos.</span></a><a class="tarjeta" href="../calculadora-horas/"><strong>Calculadora de horas y minutos</strong><span>Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.</span></a><a class="tarjeta" href="../cuenta-atras/"><strong>Cuenta atrás: cuántos días faltan para Navidad o cualquier fecha</strong><span>Calcula cuántos días, semanas y horas faltan para Navidad, Año Nuevo, Reyes, el verano o la fecha que tú elijas.</span></a><a class="tarjeta" href="../tiempo-descarga/"><strong>Calculadora de tiempo de descarga</strong><span>Calcula cuánto tarda en descargarse un archivo, juego o película según su tamaño y la velocidad de tu fibra o de tus datos móviles.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}, {"id": "ppp", "tipo": "numero"}, {"id": "vel", "tipo": "numero"}, {"id": "dia", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.x > 0) || !(v.vel > 0)) return "Escribe el tamaño del texto y tu velocidad de lectura.";
+var pal = v.modo === "pag" ? v.x * v.ppp : v.x;
+if (!(pal > 0)) return "Escribe las palabras por página.";
+var min = pal / v.vel, h = Math.floor(min / 60), m = Math.round(min - h * 60);
+if (m === 60) { h++; m = 0; }
+var r = [["Tiempo de lectura", min < 1 ? Math.round(min * 60) + " segundos" : (h ? h + " h " : "") + m + " min", "texto"], ["Palabras en total", pal, "int"]];
+if (v.dia > 0) r.push(["Días para terminarlo", Math.ceil(min / v.dia - 1e-9), "dias"]);
+if (v.modo === "pag") r.push(["Páginas por hora", 60 * v.vel / v.ppp, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

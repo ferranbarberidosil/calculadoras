@@ -2324,4 +2324,84 @@ return r;
         ],
         "relacionadas": ["gastos-piso-compartido", "repartir-gastos-viaje", "porcentaje-de-un-total", "regla-de-tres"],
     },
+    {
+        "slug": "ahorro-bombillas-led",
+        "titulo": "Ahorro al cambiar bombillas por LED",
+        "titulo_seo": "¿Cuánto ahorro con bombillas LED? Calculadora de ahorro en la luz",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto ahorras en la factura de la luz al cambiar bombillas incandescentes o halógenas por LED, y en cuánto tiempo se amortizan.",
+        "palabras": ["bombillas led", "ahorro led", "cuanto ahorro con led", "led vs halogena", "bombilla incandescente", "consumo bombilla", "ahorro factura luz"],
+        "intro": "Escribe la potencia de las bombillas que tienes y la de las LED que las sustituyen (viene en la caja: una LED de 9 W da una luz parecida a una incandescente de 60 W).",
+        "campos": [
+            {"id": "wa", "etiqueta": "Potencia de cada bombilla antigua", "valor": 60, "min": 0, "paso": "any", "unidad": "W"},
+            {"id": "wl", "etiqueta": "Potencia de cada bombilla LED", "valor": 9, "min": 0, "paso": "any", "unidad": "W"},
+            {"id": "n", "etiqueta": "Número de bombillas", "valor": 10, "min": 1, "paso": 1},
+            {"id": "h", "etiqueta": "Horas encendidas al día (de media)", "valor": 4, "min": 0, "max": 24, "paso": "any", "unidad": "h"},
+            {"id": "kwh", "etiqueta": "Precio de la luz", "valor": 0.15, "min": 0, "paso": "any", "unidad": "€/kWh"},
+            {"id": "pl", "etiqueta": "Precio de cada bombilla LED", "valor": 3, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.wa > 0) || !(v.wl >= 0)) return "Escribe las potencias de las bombillas.";
+if (v.wl >= v.wa) return "La LED tiene que tener menos potencia que la bombilla antigua para que haya ahorro.";
+if (!(v.n >= 1) || !(v.h > 0) || !(v.kwh > 0)) return "Escribe el número de bombillas, las horas de uso y el precio de la luz.";
+var kwh = (v.wa - v.wl) * v.n * v.h * 365 / 1000, eur = kwh * v.kwh;
+var r = [["Ahorro al año", eur, "eur"], ["Ahorro al mes", eur / 12, "eur"], ["Energía ahorrada al año", kwh, "num"], ["Reducción del consumo en iluminación", (v.wa - v.wl) / v.wa * 100, "pct"]];
+if (v.pl > 0) { var meses = v.pl * v.n / eur * 12; r.push(["Las LED se pagan solas en", meses < 1 ? "menos de 1 mes" : Math.ceil(meses) + " meses", "texto"]); }
+r[2][0] = "Energía ahorrada al año (kWh)";
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el ahorro de las LED</h2>
+<p>Una bombilla gasta su potencia (en vatios) por cada hora que está encendida. La diferencia entre la bombilla antigua y la LED, multiplicada por las horas de uso y por el precio del kWh, es lo que ahorras.</p>
+<code class="formula">kWh ahorrados al año = (W antigua − W LED) × bombillas × horas al día × 365 / 1000</code>
+<p>Ejemplo: cambiar 10 bombillas de 60 W por LED de 9 W, encendidas 4 horas al día, ahorra (60 − 9) × 10 × 4 × 365 / 1000 = 744,6 kWh al año. A 0,15 €/kWh son <strong>111,69 € al año</strong>, y si cada LED cuesta 3 €, se pagan solas en unos 4 meses.</p>
+<p>Equivalencias aproximadas de luz: una LED de 5–6 W sustituye a una incandescente de 40 W; una de 8–10 W, a una de 60 W; y una de 13–15 W, a una de 100 W. Fíjate en los lúmenes de la caja: es la medida real de la luz que dan. Mira el precio del kWh en tu factura.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta una bombilla LED al año?", "Una LED de 9 W encendida 4 horas al día gasta unos 13 kWh al año: unos 2 € a 0,15 €/kWh."),
+            ("¿Merece la pena cambiar las halógenas por LED?", "Sí: una halógena de 50 W se sustituye por una LED de unos 5–7 W, lo que reduce el consumo cerca de un 85-90 %, y la LED dura muchas más horas."),
+            ("¿Cuántos lúmenes necesito?", "Una incandescente de 60 W daba unos 800 lúmenes; busca una LED con esa cifra si quieres la misma luz."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "consumo-electrico", "precio-hora-luz", "potencia-contratada-luz"],
+    },
+    {
+        "slug": "tiempo-lectura",
+        "titulo": "Cuánto se tarda en leer un libro o un texto",
+        "titulo_seo": "¿Cuánto tardo en leer un libro? Calculadora de tiempo de lectura",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto tardas en leer un libro según sus páginas o palabras y tu velocidad de lectura, y en cuántos días lo terminas leyendo un rato al día.",
+        "palabras": ["tiempo de lectura", "cuanto tardo en leer un libro", "palabras por minuto", "velocidad de lectura", "minutos de lectura", "leer un libro", "paginas por hora"],
+        "intro": "Elige si sabes las páginas o las palabras del texto. Un adulto lee en silencio entre 200 y 300 palabras por minuto.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Lo que sé del texto", "tipo": "opciones", "valor": "pag", "opciones": [("pag", "Número de páginas"), ("pal", "Número de palabras")]},
+            {"id": "x", "etiqueta": "Páginas", "valor": 300, "min": 0, "paso": "any", "segun": {"modo": {"pal": "Palabras"}}},
+            {"id": "ppp", "etiqueta": "Palabras por página", "valor": 250, "min": 1, "paso": "any", "segun": {"modo": {"pal": None}}},
+            {"id": "vel", "etiqueta": "Tu velocidad de lectura", "valor": 250, "min": 1, "paso": "any", "unidad": "palabras/min"},
+            {"id": "dia", "etiqueta": "Minutos que lees al día", "valor": 30, "min": 0, "paso": "any", "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.x > 0) || !(v.vel > 0)) return "Escribe el tamaño del texto y tu velocidad de lectura.";
+var pal = v.modo === "pag" ? v.x * v.ppp : v.x;
+if (!(pal > 0)) return "Escribe las palabras por página.";
+var min = pal / v.vel, h = Math.floor(min / 60), m = Math.round(min - h * 60);
+if (m === 60) { h++; m = 0; }
+var r = [["Tiempo de lectura", min < 1 ? Math.round(min * 60) + " segundos" : (h ? h + " h " : "") + m + " min", "texto"], ["Palabras en total", pal, "int"]];
+if (v.dia > 0) r.push(["Días para terminarlo", Math.ceil(min / v.dia - 1e-9), "dias"]);
+if (v.modo === "pag") r.push(["Páginas por hora", 60 * v.vel / v.ppp, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el tiempo de lectura</h2>
+<p>Basta con dividir las palabras del texto entre las palabras que lees por minuto. Si solo sabes las páginas, las multiplicamos por las palabras que tiene cada página: una novela de bolsillo suele tener entre 250 y 300, y un libro de tapa dura con letra pequeña, hasta 400.</p>
+<code class="formula">minutos = páginas × palabras por página / palabras por minuto</code>
+<p>Ejemplo: un libro de 300 páginas de 250 palabras tiene 75.000 palabras. A 250 palabras por minuto se lee en 300 minutos, es decir, <strong>5 horas</strong>; leyendo 30 minutos al día lo terminas en 10 días.</p>
+<p>La velocidad depende mucho del texto: una novela se lee más deprisa que un ensayo técnico o un texto en otro idioma. Para conocer la tuya, cronométrate leyendo una página y cuenta sus palabras.</p>
+""",
+        "faq": [
+            ("¿Cuántas palabras por minuto lee una persona normal?", "Leyendo en silencio, la mayoría de adultos lee entre 200 y 300 palabras por minuto. En voz alta, unas 150."),
+            ("¿Cuánto se tarda en leer 100 páginas?", "Con 250 palabras por página y 250 palabras por minuto, unos 100 minutos, algo más de hora y media."),
+            ("¿Cuánto dura un discurso de 1.000 palabras?", "En voz alta, a unas 130–150 palabras por minuto, entre 7 y 8 minutos."),
+        ],
+        "relacionadas": ["minutos-a-horas", "calculadora-horas", "cuenta-atras", "tiempo-descarga"],
+    },
 ]
