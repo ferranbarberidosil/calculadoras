@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de renta perpetua (constante y creciente) | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto vale hoy una renta perpetua: un pago que se repite para siempre, constante o creciente, con la fórmula C ÷ (r − g).">
+<link rel="canonical" href="https://todocalcula.es/renta-perpetua/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de renta perpetua (constante y creciente) | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto vale hoy una renta perpetua: un pago que se repite para siempre, constante o creciente, con la fórmula C ÷ (r − g).">
+<meta property="og:url" content="https://todocalcula.es/renta-perpetua/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Valor de una renta perpetua", "url": "https://todocalcula.es/renta-perpetua/", "description": "Calcula cuánto vale hoy una renta perpetua: un pago que se repite para siempre, constante o creciente, con la fórmula C ÷ (r − g).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el crecimiento tiene que ser menor que la tasa?", "acceptedAnswer": {"@type": "Answer", "text": "Si los pagos crecen igual o más rápido que la tasa de descuento, cada pago futuro vale lo mismo o más que el anterior, y la suma infinita no tiene límite."}}, {"@type": "Question", "name": "¿Qué tasa de descuento uso?", "acceptedAnswer": {"@type": "Answer", "text": "La rentabilidad que podrías obtener con una inversión de riesgo parecido. Cuanto más arriesgado sea el pago, más alta debe ser."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre prepagable y pospagable?", "acceptedAnswer": {"@type": "Answer", "text": "En la prepagable el primer pago se cobra hoy, así que vale un periodo de intereses más que la pospagable."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Valor de una renta perpetua", "item": "https://todocalcula.es/renta-perpetua/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Valor de una renta perpetua</span></nav>
+  <h1>Valor de una renta perpetua</h1>
+  <p class="intro">Escribe el pago de cada periodo, la tasa de descuento anual, si el pago crece cada año y cuándo se cobra el primero.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c"><span class="et">Pago de cada periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="1000"><span>€</span></div></label><label class="campo" for="per"><span class="et">Frecuencia de los pagos</span><select id="per" name="per"><option value="1" selected>Anual</option><option value="12">Mensual</option></select></label><label class="campo" for="r"><span class="et">Tasa de descuento anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="r" name="r" value="5"><span>%</span></div></label><label class="campo" for="g"><span class="et">Crecimiento anual del pago</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-50" max="100" id="g" name="g" value="0"><span>%</span></div></label><label class="campo" for="mom"><span class="et">Primer pago</span><select id="mom" name="mom"><option value="0" selected>Al final del primer periodo (pospagable)</option><option value="1">Hoy (prepagable)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Una renta perpetua es un pago que se cobra para siempre. Aunque son infinitos pagos, su valor hoy es finito porque los pagos lejanos valen muy poco descontados.</p>
+<code class="formula">Valor actual = C ÷ (r − g)</code>
+<p>donde <em>C</em> es el primer pago, <em>r</em> la tasa de descuento por periodo y <em>g</em> el crecimiento del pago por periodo. Si el primer pago se cobra hoy (prepagable), se multiplica por (1 + r). Para pagos mensuales usamos las tasas mensuales equivalentes a las anuales.</p>
+<h2>Ejemplo</h2>
+<p>Cobrar 1.000 € al año para siempre con una tasa del 5 % vale hoy 20.000 €: invirtiendo 20.000 € al 5 % obtendrías esos 1.000 € al año sin tocar el capital. Si el pago creciera un 2 % al año, valdría 1.000 ÷ (0,05 − 0,02) = 33.333 €.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>Valorar acciones que pagan dividendos crecientes (modelo de Gordon).</li>
+<li>Calcular el valor residual en una valoración por descuento de flujos.</li>
+<li>Saber cuánto capital necesitas para cobrar una renta sin consumirlo.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el crecimiento tiene que ser menor que la tasa?</summary><p>Si los pagos crecen igual o más rápido que la tasa de descuento, cada pago futuro vale lo mismo o más que el anterior, y la suma infinita no tiene límite.</p></details><details><summary>¿Qué tasa de descuento uso?</summary><p>La rentabilidad que podrías obtener con una inversión de riesgo parecido. Cuanto más arriesgado sea el pago, más alta debe ser.</p></details><details><summary>¿Qué diferencia hay entre prepagable y pospagable?</summary><p>En la prepagable el primer pago se cobra hoy, así que vale un periodo de intereses más que la pospagable.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../valor-presente/"><strong>Valor presente: cuánto vale hoy un dinero futuro</strong><span>Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.</span></a><a class="tarjeta" href="../valoracion-dcf/"><strong>Valoración de una empresa por descuento de flujos (DCF)</strong><span>Calcula el valor de una empresa o de una acción descontando sus flujos de caja libres futuros y un valor terminal con crecimiento perpetuo.</span></a><a class="tarjeta" href="../dividendos-necesarios-vivir/"><strong>Cuánto dinero necesito para vivir de dividendos</strong><span>Calcula qué cartera de acciones necesitas para cobrar una cantidad al mes en dividendos según su rentabilidad por dividendo y los impuestos.</span></a><a class="tarjeta" href="../valor-actual-neto-van/"><strong>Calculadora del VAN y la TIR de una inversión</strong><span>Calcula el valor actual neto (VAN), la tasa interna de rentabilidad (TIR) y el plazo de recuperación de una inversión a partir de sus flujos de caja.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c", "tipo": "numero"}, {"id": "per", "tipo": "opciones"}, {"id": "r", "tipo": "numero"}, {"id": "g", "tipo": "numero"}, {"id": "mom", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var C = Number(v.c), p = Number(v.per) || 1, r = Number(v.r) / 100, g = Number(v.g) / 100 || 0, pre = Number(v.mom) === 1;
+if (!(C > 0)) return "Escribe el pago.";
+if (!(r > g)) return "La tasa de descuento tiene que ser mayor que el crecimiento: si no, la renta valdría infinito.";
+var rp = Math.pow(1 + r, 1 / p) - 1, gp = Math.pow(1 + g, 1 / p) - 1;
+var va = C / (rp - gp);
+if (pre) va = va * (1 + rp);
+return [
+  ["Valor actual de la renta", va, "eur"],
+  ["Tasa de descuento por periodo", rp * 100, "pct"],
+  ["Pagos que equivale a cobrar de golpe", va / C, "num"],
+  ["Rentabilidad que da ese valor", C * p / va * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

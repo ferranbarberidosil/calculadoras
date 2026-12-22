@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto puedo retirar al mes de un capital durante X años? Calculadora | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto dinero puedes sacar cada mes de un capital invertido para que te dure un número de años, gastándolo entero o dejando una parte.">
+<link rel="canonical" href="https://todocalcula.es/retiro-mensual-capital/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuánto puedo retirar al mes de un capital durante X años? Calculadora | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto dinero puedes sacar cada mes de un capital invertido para que te dure un número de años, gastándolo entero o dejando una parte.">
+<meta property="og:url" content="https://todocalcula.es/retiro-mensual-capital/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cuánto puedo sacar al mes de mis ahorros", "url": "https://todocalcula.es/retiro-mensual-capital/", "description": "Calcula cuánto dinero puedes sacar cada mes de un capital invertido para que te dure un número de años, gastándolo entero o dejando una parte.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si quiero que el capital no se acabe nunca?", "acceptedAnswer": {"@type": "Answer", "text": "Pon como capital final el mismo que tienes ahora: solo sacarás los intereses. Es la renta perpetua."}}, {"@type": "Question", "name": "¿Es lo mismo que la regla del 4 %?", "acceptedAnswer": {"@type": "Answer", "text": "No exactamente. La regla del 4 % saca el 4 % del capital el primer año y lo sube con la inflación, buscando que dure unos 30 años. Aquí la retirada es fija y el plazo lo eliges tú."}}, {"@type": "Question", "name": "¿Y si quiero saber cuánto me dura el dinero?", "acceptedAnswer": {"@type": "Answer", "text": "Usa la calculadora de cuánto me duran mis ahorros: tú pones la retirada y te dice los años."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Cuánto puedo sacar al mes de mis ahorros", "item": "https://todocalcula.es/retiro-mensual-capital/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Cuánto puedo sacar al mes de mis ahorros</span></nav>
+  <h1>Cuánto puedo sacar al mes de mis ahorros</h1>
+  <p class="intro">Escribe el capital que tienes, la rentabilidad que dará mientras lo vas sacando, durante cuántos años y cuánto quieres que quede al final.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Capital disponible</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="cap" name="cap" value="200000"><span>€</span></div></label><label class="campo" for="r"><span class="et">Rentabilidad anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-20" max="50" id="r" name="r" value="4"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Durante cuántos años</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" max="80" id="anios" name="anios" value="25"><span>años</span></div></label><label class="campo" for="fin"><span class="et">Capital que quieres que quede al final</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="fin" name="fin" value="0"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Es una renta temporal: cada mes sacas la misma cantidad y lo que queda sigue invertido. La fórmula reparte el capital y sus intereses en pagos iguales para que al final quede justo la cantidad que quieres.</p>
+<code class="formula">Retirada mensual = (capital − final × (1 + i)<sup>−meses</sup>) × i ÷ (1 − (1 + i)<sup>−meses</sup>)</code>
+<p>donde <em>i</em> es la rentabilidad mensual equivalente a la anual.</p>
+<h2>Ejemplo</h2>
+<p>Con 200.000 € al 4 % durante 25 años, puedes sacar unos 1.048 € al mes y acabar con el capital a cero. En total cobrarías unos 314.000 €: más de 114.000 € son intereses.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>La retirada es fija: con inflación, cada año compra menos. Usa una rentabilidad real (descontada la inflación) para tener el resultado en euros de hoy.</li>
+<li>Las rentabilidades no son constantes: si los primeros años la bolsa cae, el capital dura menos. Por eso conviene un margen.</li>
+<li>Lo que ganes tributa en la base del ahorro del IRPF al rescatarlo.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pasa si quiero que el capital no se acabe nunca?</summary><p>Pon como capital final el mismo que tienes ahora: solo sacarás los intereses. Es la renta perpetua.</p></details><details><summary>¿Es lo mismo que la regla del 4 %?</summary><p>No exactamente. La regla del 4 % saca el 4 % del capital el primer año y lo sube con la inflación, buscando que dure unos 30 años. Aquí la retirada es fija y el plazo lo eliges tú.</p></details><details><summary>¿Y si quiero saber cuánto me dura el dinero?</summary><p>Usa la calculadora de cuánto me duran mis ahorros: tú pones la retirada y te dice los años.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../cuanto-me-dura-mi-ahorro/"><strong>Cuánto me durarán los ahorros sacando dinero cada mes</strong><span>Calcula cuántos años te durarán tus ahorros si sacas una cantidad cada mes, teniendo en cuenta la rentabilidad y la subida de precios.</span></a><a class="tarjeta" href="../jubilacion-anticipada-puente/"><strong>Dinero para jubilarte antes de cobrar la pensión</strong><span>Calcula cuánto dinero necesitas tener ahorrado para dejar de trabajar antes y vivir de tus ahorros hasta que empieces a cobrar la pensión.</span></a><a class="tarjeta" href="../renta-perpetua/"><strong>Valor de una renta perpetua</strong><span>Calcula cuánto vale hoy una renta perpetua: un pago que se repite para siempre, constante o creciente, con la fórmula C ÷ (r − g).</span></a><a class="tarjeta" href="../independencia-financiera/"><strong>Calculadora de independencia financiera (FIRE)</strong><span>Calcula cuánto dinero necesitas para vivir de tus inversiones y en cuántos años lo conseguirás con tu ahorro actual.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "fin", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var C = Number(v.cap), r = Number(v.r) / 100 || 0, F = Number(v.fin) || 0, m = Math.round(Number(v.anios) * 12);
+if (!(C > 0) || !(m >= 1)) return "Escribe el capital y los años.";
+var i = Math.pow(1 + r, 1 / 12) - 1, d = Math.pow(1 + i, -m);
+var vf = F * d;
+if (vf >= C) return "El capital no llega ni para dejar esa cantidad al final.";
+var w = i === 0 ? (C - F) / m : (C - vf) * i / (1 - d);
+return [
+  ["Puedes sacar al mes", w, "eur"],
+  ["Al año", w * 12, "eur0"],
+  ["Total que cobrarás", w * m, "eur0"],
+  ["De ello, intereses ganados", w * m + F - C, "eur0"],
+  ["Retirada anual sobre el capital inicial", w * 12 / C * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

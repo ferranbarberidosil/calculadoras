@@ -402,3 +402,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] rentabilidad-crowdfunding — publicada el 2026-12-22
 - [x] aportacion-creciente — publicada el 2026-12-22
 - [x] jubilacion-anticipada-puente — publicada el 2026-12-22
+- [x] cuanto-ahorrar-por-edad — publicada el 2026-12-22
+- [x] contar-monedas-hucha — publicada el 2026-12-22
+- [x] renta-perpetua — publicada el 2026-12-22
+- [x] retiro-mensual-capital — publicada el 2026-12-22
+- [x] rentabilidad-necesaria — publicada el 2026-12-22

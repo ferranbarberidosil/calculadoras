@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué rentabilidad necesito para llegar a mi objetivo de ahorro? Calculadora | TodoCalcula</title>
+<meta name="description" content="Calcula qué rentabilidad anual necesitas para llegar a una cantidad en unos años, con lo que tienes ahora y lo que aportas cada mes.">
+<link rel="canonical" href="https://todocalcula.es/rentabilidad-necesaria/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Qué rentabilidad necesito para llegar a mi objetivo de ahorro? Calculadora | TodoCalcula">
+<meta property="og:description" content="Calcula qué rentabilidad anual necesitas para llegar a una cantidad en unos años, con lo que tienes ahora y lo que aportas cada mes.">
+<meta property="og:url" content="https://todocalcula.es/rentabilidad-necesaria/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Qué rentabilidad necesito para llegar a mi objetivo", "url": "https://todocalcula.es/rentabilidad-necesaria/", "description": "Calcula qué rentabilidad anual necesitas para llegar a una cantidad en unos años, con lo que tienes ahora y lo que aportas cada mes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La rentabilidad es antes o después de impuestos y comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "Es la neta que necesitas. Si tu fondo cobra un 1 % de comisiones, necesitas que el mercado dé un punto más."}}, {"@type": "Question", "name": "¿Tiene en cuenta la inflación?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si quieres el objetivo en euros de hoy, súmale la inflación a la rentabilidad necesaria, o pon el objetivo ya inflado."}}, {"@type": "Question", "name": "¿Qué hago si sale demasiado alta?", "acceptedAnswer": {"@type": "Answer", "text": "Aumenta la aportación mensual, alarga el plazo o baja el objetivo. Subir el riesgo para buscar más rentabilidad puede salir caro."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Qué rentabilidad necesito para llegar a mi objetivo", "item": "https://todocalcula.es/rentabilidad-necesaria/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Qué rentabilidad necesito para llegar a mi objetivo</span></nav>
+  <h1>Qué rentabilidad necesito para llegar a mi objetivo</h1>
+  <p class="intro">Escribe lo que tienes, lo que aportarás cada mes, la cantidad a la que quieres llegar y en cuántos años.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Capital inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="10000"><span>€</span></div></label><label class="campo" for="ap"><span class="et">Aportación mensual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="ap" name="ap" value="300"><span>€</span></div></label><label class="campo" for="obj"><span class="et">Objetivo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="obj" name="obj" value="150000"><span>€</span></div></label><label class="campo" for="anios"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" max="80" id="anios" name="anios" value="20"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Buscamos la rentabilidad anual <em>r</em> que hace que el valor futuro de tu capital y tus aportaciones sea igual al objetivo:</p>
+<code class="formula">Objetivo = capital × (1 + i)<sup>n</sup> + aportación × ((1 + i)<sup>n</sup> − 1) ÷ i</code>
+<p>donde <em>i</em> es la rentabilidad mensual equivalente a <em>r</em> y <em>n</em> el número de meses. Como no se puede despejar, la calculadora prueba valores hasta dar con el exacto.</p>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € iniciales y 300 € al mes durante 20 años aportas 82.000 €. Para llegar a 150.000 € necesitas una rentabilidad cercana al 5,1 % anual.</p>
+<h2>Cómo interpretarlo</h2>
+<ul>
+<li>Hasta un 2-3 %: alcanzable con productos de poco riesgo, aunque apenas supera la inflación.</li>
+<li>Entre un 4 y un 7 %: lo que históricamente ha dado una cartera con mucha renta variable a largo plazo, con caídas por el camino.</li>
+<li>Por encima del 8-10 %: muy difícil de mantener muchos años. Mejor subir las aportaciones o alargar el plazo.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿La rentabilidad es antes o después de impuestos y comisiones?</summary><p>Es la neta que necesitas. Si tu fondo cobra un 1 % de comisiones, necesitas que el mercado dé un punto más.</p></details><details><summary>¿Tiene en cuenta la inflación?</summary><p>No. Si quieres el objetivo en euros de hoy, súmale la inflación a la rentabilidad necesaria, o pon el objetivo ya inflado.</p></details><details><summary>¿Qué hago si sale demasiado alta?</summary><p>Aumenta la aportación mensual, alarga el plazo o baja el objetivo. Subir el riesgo para buscar más rentabilidad puede salir caro.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../crecimiento-anual-cagr/"><strong>Calculadora de CAGR (tasa de crecimiento anual compuesta)</strong><span>Calcula la tasa de crecimiento anual compuesta (CAGR o TACC) entre un valor inicial y uno final en varios años: inversiones, ventas o usuarios.</span></a><a class="tarjeta" href="../aportacion-creciente/"><strong>Interés compuesto con aportaciones crecientes</strong><span>Calcula cuánto tendrás si inviertes cada mes y subes la aportación un porcentaje cada año, por ejemplo con tu subida de sueldo o con la inflación.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../regla-del-72/"><strong>Calculadora de la regla del 72</strong><span>Calcula en cuántos años se duplica tu dinero según la rentabilidad anual con la regla del 72 y con el cálculo exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "ap", "tipo": "numero"}, {"id": "obj", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var C = Number(v.cap) || 0, A = Number(v.ap) || 0, O = Number(v.obj), m = Math.round(Number(v.anios) * 12);
+if (!(O > 0) || !(m >= 1)) return "Escribe el objetivo y el plazo.";
+if (!(C > 0 || A > 0)) return "Escribe un capital inicial o una aportación.";
+var fv = function (r) { var i = Math.pow(1 + r, 1 / 12) - 1; return i === 0 ? C + A * m : C * Math.pow(1 + i, m) + A * (Math.pow(1 + i, m) - 1) / i; };
+var lo = -0.99, hi = 10;
+if (fv(hi) < O) return "Necesitarías una rentabilidad de más del 1.000 % anual: aumenta las aportaciones o el plazo.";
+if (fv(lo) > O) return "Llegarías al objetivo aunque perdieras casi todo cada año.";
+for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; if (fv(mid) < O) lo = mid; else hi = mid; }
+var r = (lo + hi) / 2, apor = C + A * m, ver;
+if (r <= 0) ver = "Llegas solo con tus aportaciones.";
+else if (r <= 0.03) ver = "Asequible con depósitos, letras o renta fija.";
+else if (r <= 0.07) ver = "Exige invertir buena parte en renta variable a largo plazo.";
+else ver = "Muy exigente: difícil de conseguir de forma sostenida. Ajusta el objetivo, el plazo o las aportaciones.";
+return [
+  ["Rentabilidad anual necesaria", r * 100, "pct"],
+  ["Total que aportarás", apor, "eur0"],
+  ["Intereses que tendrías que ganar", O - apor, "eur0"],
+  ["Valoración", ver, "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

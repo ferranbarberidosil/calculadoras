@@ -4149,4 +4149,290 @@ return [
         ],
         "relacionadas": ["dias-para-jubilacion", "independencia-financiera", "cuanto-me-dura-mi-ahorro", "coast-fire"],
     },
+{
+        "slug": "cuanto-ahorrar-por-edad",
+        "titulo": "Cuánto debería tener ahorrado según mi edad",
+        "titulo_seo": "¿Cuánto debería tener ahorrado a mi edad? Calculadora por edad y sueldo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Compara lo que tienes ahorrado con la referencia habitual según tu edad y tu sueldo: 1 vez el sueldo a los 30, 3 a los 40, 6 a los 50 y 10 a los 67.",
+        "palabras": ["cuanto deberia tener ahorrado", "ahorro por edad", "cuanto dinero deberia tener a los 30", "ahorro ideal segun edad", "ahorros a los 40", "cuanto ahorrar segun sueldo"],
+        "intro": "Escribe tu edad, tu sueldo bruto anual y lo que tienes ahorrado o invertido para la jubilación. Verás la referencia para tu edad y si vas por delante o por detrás.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Tu edad", "valor": 40, "min": 18, "max": 90, "paso": 1, "unidad": "años"},
+            {"id": "sueldo", "etiqueta": "Sueldo bruto anual", "valor": 30000, "min": 0, "paso": 500, "unidad": "€"},
+            {"id": "aho", "etiqueta": "Lo que tienes ahorrado e invertido", "valor": 45000, "min": 0, "paso": 500, "unidad": "€"},
+        ],
+        "calculo": r"""
+var e = Number(v.edad), S = Number(v.sueldo), A = Number(v.aho) || 0;
+if (!(e >= 18) || !(S > 0)) return "Escribe tu edad (18 o más) y tu sueldo.";
+var p = [[22, 0], [30, 1], [35, 2], [40, 3], [45, 4], [50, 6], [55, 7], [60, 8], [67, 10]];
+var x = 10;
+if (e < 67) for (var k = 1; k < p.length; k++) if (e <= p[k][0]) { x = p[k - 1][1] + (p[k][1] - p[k - 1][1]) * (e - p[k - 1][0]) / (p[k][0] - p[k - 1][0]); break; }
+var obj = S * x, ver;
+if (obj === 0) ver = "Todavía es pronto: empieza con un fondo de emergencia.";
+else if (A >= obj) ver = "Vas por delante de la referencia.";
+else if (A >= obj * 0.75) ver = "Cerca de la referencia.";
+else ver = "Por detrás de la referencia: conviene ahorrar más.";
+return [
+  ["Referencia para tu edad", obj, "eur0"],
+  ["Veces tu sueldo anual", x, "num"],
+  ["Lo que tienes", A, "eur0"],
+  ["Diferencia", A - obj, "eur0"],
+  ["Tus ahorros equivalen a", S > 0 ? A / S : 0, "num"],
+  ["Veredicto", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Usamos una referencia muy extendida entre las gestoras de fondos para saber si vas bien encaminado para la jubilación: tener ahorrado un múltiplo de tu sueldo anual que crece con la edad.</p>
+<table>
+<tr><th>Edad</th><th>Ahorro de referencia</th></tr>
+<tr><td>30 años</td><td>1 vez el sueldo anual</td></tr>
+<tr><td>35 años</td><td>2 veces</td></tr>
+<tr><td>40 años</td><td>3 veces</td></tr>
+<tr><td>45 años</td><td>4 veces</td></tr>
+<tr><td>50 años</td><td>6 veces</td></tr>
+<tr><td>55 años</td><td>7 veces</td></tr>
+<tr><td>60 años</td><td>8 veces</td></tr>
+<tr><td>67 años</td><td>10 veces</td></tr>
+</table>
+<p>Entre dos edades interpolamos en línea recta; antes de los 30 la referencia baja hasta cero a los 22 años.</p>
+<h2>Ejemplo</h2>
+<p>Con 40 años y 30.000 € de sueldo, la referencia es de 90.000 € (3 veces el sueldo). Si tienes 45.000 €, vas por detrás: la mitad de lo recomendado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una guía, no una regla: supone ahorrar en torno al 15 % del sueldo desde los 25 años e invertirlo. En España la pensión pública cubre una parte importante de los ingresos de jubilación, así que mucha gente puede necesitar menos. Lo importante es la tendencia: que el múltiplo vaya subiendo con los años.</p>
+""",
+        "faq": [
+            ("¿Cuánto debería tener ahorrado a los 30?", "La referencia habitual es el equivalente a un año de sueldo bruto. Si ganas 25.000 €, unos 25.000 € entre ahorros e inversiones."),
+            ("¿Cuenta la casa en la que vivo?", "No. La referencia se refiere a ahorros e inversiones que puedan darte ingresos en la jubilación; la vivienda habitual no se suele contar."),
+            ("¿Y si voy muy por detrás?", "Sube tu tasa de ahorro poco a poco, empieza a invertir lo que no vayas a necesitar a corto plazo y revisa los gastos fijos. Unos pocos puntos más al año marcan mucha diferencia."),
+        ],
+        "relacionadas": ["tasa-de-ahorro", "ahorro-mensual-jubilacion", "patrimonio-neto", "coast-fire"],
+    },
+{
+        "slug": "contar-monedas-hucha",
+        "titulo": "Contar el dinero de la hucha",
+        "titulo_seo": "Contador de monedas y billetes: cuánto dinero hay en la hucha",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Escribe cuántas monedas y billetes de euro tienes de cada tipo y calcula el total de la hucha, cuántas monedas son y cuánto pesan.",
+        "palabras": ["contar monedas", "contador de monedas euro", "cuanto dinero hay en la hucha", "contar dinero billetes", "peso monedas euro", "calculadora monedas"],
+        "intro": "Cuenta las monedas y billetes de cada valor y escribe cuántos tienes. Deja a 0 los que no tengas.",
+        "campos": [
+            {"id": "c1", "etiqueta": "Monedas de 1 céntimo", "valor": 40, "min": 0, "paso": 1},
+            {"id": "c2", "etiqueta": "Monedas de 2 céntimos", "valor": 30, "min": 0, "paso": 1},
+            {"id": "c5", "etiqueta": "Monedas de 5 céntimos", "valor": 25, "min": 0, "paso": 1},
+            {"id": "c10", "etiqueta": "Monedas de 10 céntimos", "valor": 20, "min": 0, "paso": 1},
+            {"id": "c20", "etiqueta": "Monedas de 20 céntimos", "valor": 15, "min": 0, "paso": 1},
+            {"id": "c50", "etiqueta": "Monedas de 50 céntimos", "valor": 10, "min": 0, "paso": 1},
+            {"id": "e1", "etiqueta": "Monedas de 1 €", "valor": 12, "min": 0, "paso": 1},
+            {"id": "e2", "etiqueta": "Monedas de 2 €", "valor": 8, "min": 0, "paso": 1},
+            {"id": "b5", "etiqueta": "Billetes de 5 €", "valor": 2, "min": 0, "paso": 1},
+            {"id": "b10", "etiqueta": "Billetes de 10 €", "valor": 1, "min": 0, "paso": 1},
+            {"id": "b20", "etiqueta": "Billetes de 20 €", "valor": 0, "min": 0, "paso": 1},
+            {"id": "b50", "etiqueta": "Billetes de 50 € o más (en euros)", "valor": 0, "min": 0, "paso": 1, "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = function (x) { return Math.max(0, Math.round(Number(x) || 0)); };
+var mon = [["c1", 0.01, 2.30], ["c2", 0.02, 3.06], ["c5", 0.05, 3.92], ["c10", 0.10, 4.10], ["c20", 0.20, 5.74], ["c50", 0.50, 7.80], ["e1", 1, 7.50], ["e2", 2, 8.50]];
+var tm = 0, num = 0, peso = 0, cent = 0;
+for (var k = 0; k < mon.length; k++) { var q = n(v[mon[k][0]]); tm += q * mon[k][1]; num += q; peso += q * mon[k][2]; if (k < 3) cent += q * mon[k][1]; }
+var bil = n(v.b5) * 5 + n(v.b10) * 10 + n(v.b20) * 20 + (Number(v.b50) > 0 ? Number(v.b50) : 0);
+var tot = Math.round((tm + bil) * 100) / 100;
+if (!(tot > 0)) return "Escribe cuántas monedas o billetes tienes.";
+return [
+  ["Total de la hucha", tot, "eur"],
+  ["En monedas", Math.round(tm * 100) / 100, "eur"],
+  ["En billetes", bil, "eur"],
+  ["Número de monedas", num, "int"],
+  ["Peso de las monedas (kg)", Math.round(peso) / 1000, "num"],
+  ["De ello, en monedas de 1, 2 y 5 céntimos", Math.round(cent * 100) / 100, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Multiplicamos el número de monedas o billetes de cada tipo por su valor y lo sumamos. El peso de las monedas, en kilos, se calcula con el peso oficial de cada moneda de euro.</p>
+<table>
+<tr><th>Moneda</th><th>Peso</th></tr>
+<tr><td>1 céntimo</td><td>2,30 g</td></tr>
+<tr><td>2 céntimos</td><td>3,06 g</td></tr>
+<tr><td>5 céntimos</td><td>3,92 g</td></tr>
+<tr><td>10 céntimos</td><td>4,10 g</td></tr>
+<tr><td>20 céntimos</td><td>5,74 g</td></tr>
+<tr><td>50 céntimos</td><td>7,80 g</td></tr>
+<tr><td>1 euro</td><td>7,50 g</td></tr>
+<tr><td>2 euros</td><td>8,50 g</td></tr>
+</table>
+<p>Fuente de los pesos: especificaciones de las monedas de euro del Banco Central Europeo.</p>
+<h2>Ejemplo</h2>
+<p>Con los valores de ejemplo (40 de 1 céntimo, 30 de 2, 25 de 5, 20 de 10, 15 de 20, 10 de 50, 12 de 1 €, 8 de 2 €, dos billetes de 5 € y uno de 10 €), la hucha tiene 60,25 €: 40,25 € en 160 monedas que pesan unos 0,69 kg y 20 € en billetes.</p>
+<h2>Trucos para contar más rápido</h2>
+<ul>
+<li>Haz montones de 10 monedas iguales: es más fácil contar montones que monedas sueltas.</li>
+<li>Si tienes muchas monedas de un tipo, pésalas y divide entre el peso de una moneda.</li>
+<li>Muchos bancos cobran comisión por ingresar monedas sueltas: pregunta antes o usa sus cajeros que las aceptan.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Puedo contar las monedas por peso?", "Sí. Pesa las monedas de un mismo tipo y divide entre su peso: por ejemplo, 750 g de monedas de 1 € son unas 100 monedas."),
+            ("¿Dónde cambio las monedas de la hucha?", "En tu banco, aunque algunos cobran comisión o solo aceptan monedas en cartuchos, y en algunas máquinas de supermercados que cobran un porcentaje."),
+            ("¿Qué pongo en billetes de 50 € o más?", "Los euros totales en billetes grandes. Por ejemplo, un billete de 50 € y uno de 100 € son 150."),
+        ],
+        "relacionadas": ["reto-ahorro-52-semanas", "reto-100-sobres", "ahorro-por-redondeo", "calculadora-basica"],
+    },
+{
+        "slug": "renta-perpetua",
+        "titulo": "Valor de una renta perpetua",
+        "titulo_seo": "Calculadora de renta perpetua (constante y creciente)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto vale hoy una renta perpetua: un pago que se repite para siempre, constante o creciente, con la fórmula C ÷ (r − g).",
+        "palabras": ["renta perpetua", "valor actual renta perpetua", "perpetuidad creciente", "formula renta perpetua", "modelo de gordon", "valor perpetuidad"],
+        "intro": "Escribe el pago de cada periodo, la tasa de descuento anual, si el pago crece cada año y cuándo se cobra el primero.",
+        "campos": [
+            {"id": "c", "etiqueta": "Pago de cada periodo", "valor": 1000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "per", "etiqueta": "Frecuencia de los pagos", "tipo": "opciones", "valor": 1, "opciones": [(1, "Anual"), (12, "Mensual")]},
+            {"id": "r", "etiqueta": "Tasa de descuento anual", "valor": 5, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "g", "etiqueta": "Crecimiento anual del pago", "valor": 0, "min": -50, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "mom", "etiqueta": "Primer pago", "tipo": "opciones", "valor": 0, "opciones": [(0, "Al final del primer periodo (pospagable)"), (1, "Hoy (prepagable)")]},
+        ],
+        "calculo": r"""
+var C = Number(v.c), p = Number(v.per) || 1, r = Number(v.r) / 100, g = Number(v.g) / 100 || 0, pre = Number(v.mom) === 1;
+if (!(C > 0)) return "Escribe el pago.";
+if (!(r > g)) return "La tasa de descuento tiene que ser mayor que el crecimiento: si no, la renta valdría infinito.";
+var rp = Math.pow(1 + r, 1 / p) - 1, gp = Math.pow(1 + g, 1 / p) - 1;
+var va = C / (rp - gp);
+if (pre) va = va * (1 + rp);
+return [
+  ["Valor actual de la renta", va, "eur"],
+  ["Tasa de descuento por periodo", rp * 100, "pct"],
+  ["Pagos que equivale a cobrar de golpe", va / C, "num"],
+  ["Rentabilidad que da ese valor", C * p / va * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una renta perpetua es un pago que se cobra para siempre. Aunque son infinitos pagos, su valor hoy es finito porque los pagos lejanos valen muy poco descontados.</p>
+<code class="formula">Valor actual = C ÷ (r − g)</code>
+<p>donde <em>C</em> es el primer pago, <em>r</em> la tasa de descuento por periodo y <em>g</em> el crecimiento del pago por periodo. Si el primer pago se cobra hoy (prepagable), se multiplica por (1 + r). Para pagos mensuales usamos las tasas mensuales equivalentes a las anuales.</p>
+<h2>Ejemplo</h2>
+<p>Cobrar 1.000 € al año para siempre con una tasa del 5 % vale hoy 20.000 €: invirtiendo 20.000 € al 5 % obtendrías esos 1.000 € al año sin tocar el capital. Si el pago creciera un 2 % al año, valdría 1.000 ÷ (0,05 − 0,02) = 33.333 €.</p>
+<h2>Para qué sirve</h2>
+<ul>
+<li>Valorar acciones que pagan dividendos crecientes (modelo de Gordon).</li>
+<li>Calcular el valor residual en una valoración por descuento de flujos.</li>
+<li>Saber cuánto capital necesitas para cobrar una renta sin consumirlo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué el crecimiento tiene que ser menor que la tasa?", "Si los pagos crecen igual o más rápido que la tasa de descuento, cada pago futuro vale lo mismo o más que el anterior, y la suma infinita no tiene límite."),
+            ("¿Qué tasa de descuento uso?", "La rentabilidad que podrías obtener con una inversión de riesgo parecido. Cuanto más arriesgado sea el pago, más alta debe ser."),
+            ("¿Qué diferencia hay entre prepagable y pospagable?", "En la prepagable el primer pago se cobra hoy, así que vale un periodo de intereses más que la pospagable."),
+        ],
+        "relacionadas": ["valor-presente", "valoracion-dcf", "dividendos-necesarios-vivir", "valor-actual-neto-van"],
+    },
+{
+        "slug": "retiro-mensual-capital",
+        "titulo": "Cuánto puedo sacar al mes de mis ahorros",
+        "titulo_seo": "¿Cuánto puedo retirar al mes de un capital durante X años? Calculadora",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto dinero puedes sacar cada mes de un capital invertido para que te dure un número de años, gastándolo entero o dejando una parte.",
+        "palabras": ["cuanto puedo sacar al mes", "retirada mensual capital", "renta mensual de un capital", "cuanto puedo gastar de mis ahorros al mes", "renta temporal capital", "sacar dinero jubilacion mensual"],
+        "intro": "Escribe el capital que tienes, la rentabilidad que dará mientras lo vas sacando, durante cuántos años y cuánto quieres que quede al final.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital disponible", "valor": 200000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "r", "etiqueta": "Rentabilidad anual", "valor": 4, "min": -20, "max": 50, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Durante cuántos años", "valor": 25, "min": 1, "max": 80, "paso": "any", "unidad": "años"},
+            {"id": "fin", "etiqueta": "Capital que quieres que quede al final", "valor": 0, "min": 0, "paso": 1000, "unidad": "€"},
+        ],
+        "calculo": r"""
+var C = Number(v.cap), r = Number(v.r) / 100 || 0, F = Number(v.fin) || 0, m = Math.round(Number(v.anios) * 12);
+if (!(C > 0) || !(m >= 1)) return "Escribe el capital y los años.";
+var i = Math.pow(1 + r, 1 / 12) - 1, d = Math.pow(1 + i, -m);
+var vf = F * d;
+if (vf >= C) return "El capital no llega ni para dejar esa cantidad al final.";
+var w = i === 0 ? (C - F) / m : (C - vf) * i / (1 - d);
+return [
+  ["Puedes sacar al mes", w, "eur"],
+  ["Al año", w * 12, "eur0"],
+  ["Total que cobrarás", w * m, "eur0"],
+  ["De ello, intereses ganados", w * m + F - C, "eur0"],
+  ["Retirada anual sobre el capital inicial", w * 12 / C * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Es una renta temporal: cada mes sacas la misma cantidad y lo que queda sigue invertido. La fórmula reparte el capital y sus intereses en pagos iguales para que al final quede justo la cantidad que quieres.</p>
+<code class="formula">Retirada mensual = (capital − final × (1 + i)<sup>−meses</sup>) × i ÷ (1 − (1 + i)<sup>−meses</sup>)</code>
+<p>donde <em>i</em> es la rentabilidad mensual equivalente a la anual.</p>
+<h2>Ejemplo</h2>
+<p>Con 200.000 € al 4 % durante 25 años, puedes sacar unos 1.048 € al mes y acabar con el capital a cero. En total cobrarías unos 314.000 €: más de 114.000 € son intereses.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>La retirada es fija: con inflación, cada año compra menos. Usa una rentabilidad real (descontada la inflación) para tener el resultado en euros de hoy.</li>
+<li>Las rentabilidades no son constantes: si los primeros años la bolsa cae, el capital dura menos. Por eso conviene un margen.</li>
+<li>Lo que ganes tributa en la base del ahorro del IRPF al rescatarlo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué pasa si quiero que el capital no se acabe nunca?", "Pon como capital final el mismo que tienes ahora: solo sacarás los intereses. Es la renta perpetua."),
+            ("¿Es lo mismo que la regla del 4 %?", "No exactamente. La regla del 4 % saca el 4 % del capital el primer año y lo sube con la inflación, buscando que dure unos 30 años. Aquí la retirada es fija y el plazo lo eliges tú."),
+            ("¿Y si quiero saber cuánto me dura el dinero?", "Usa la calculadora de cuánto me duran mis ahorros: tú pones la retirada y te dice los años."),
+        ],
+        "relacionadas": ["cuanto-me-dura-mi-ahorro", "jubilacion-anticipada-puente", "renta-perpetua", "independencia-financiera"],
+    },
+{
+        "slug": "rentabilidad-necesaria",
+        "titulo": "Qué rentabilidad necesito para llegar a mi objetivo",
+        "titulo_seo": "¿Qué rentabilidad necesito para llegar a mi objetivo de ahorro? Calculadora",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula qué rentabilidad anual necesitas para llegar a una cantidad en unos años, con lo que tienes ahora y lo que aportas cada mes.",
+        "palabras": ["rentabilidad necesaria", "que rentabilidad necesito", "rentabilidad para llegar a objetivo", "tasa necesaria ahorro", "calcular interes necesario", "rentabilidad requerida"],
+        "intro": "Escribe lo que tienes, lo que aportarás cada mes, la cantidad a la que quieres llegar y en cuántos años.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital inicial", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "ap", "etiqueta": "Aportación mensual", "valor": 300, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "obj", "etiqueta": "Objetivo", "valor": 150000, "min": 0, "paso": 1000, "unidad": "€"},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 20, "min": 1, "max": 80, "paso": "any", "unidad": "años"},
+        ],
+        "calculo": r"""
+var C = Number(v.cap) || 0, A = Number(v.ap) || 0, O = Number(v.obj), m = Math.round(Number(v.anios) * 12);
+if (!(O > 0) || !(m >= 1)) return "Escribe el objetivo y el plazo.";
+if (!(C > 0 || A > 0)) return "Escribe un capital inicial o una aportación.";
+var fv = function (r) { var i = Math.pow(1 + r, 1 / 12) - 1; return i === 0 ? C + A * m : C * Math.pow(1 + i, m) + A * (Math.pow(1 + i, m) - 1) / i; };
+var lo = -0.99, hi = 10;
+if (fv(hi) < O) return "Necesitarías una rentabilidad de más del 1.000 % anual: aumenta las aportaciones o el plazo.";
+if (fv(lo) > O) return "Llegarías al objetivo aunque perdieras casi todo cada año.";
+for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; if (fv(mid) < O) lo = mid; else hi = mid; }
+var r = (lo + hi) / 2, apor = C + A * m, ver;
+if (r <= 0) ver = "Llegas solo con tus aportaciones.";
+else if (r <= 0.03) ver = "Asequible con depósitos, letras o renta fija.";
+else if (r <= 0.07) ver = "Exige invertir buena parte en renta variable a largo plazo.";
+else ver = "Muy exigente: difícil de conseguir de forma sostenida. Ajusta el objetivo, el plazo o las aportaciones.";
+return [
+  ["Rentabilidad anual necesaria", r * 100, "pct"],
+  ["Total que aportarás", apor, "eur0"],
+  ["Intereses que tendrías que ganar", O - apor, "eur0"],
+  ["Valoración", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Buscamos la rentabilidad anual <em>r</em> que hace que el valor futuro de tu capital y tus aportaciones sea igual al objetivo:</p>
+<code class="formula">Objetivo = capital × (1 + i)<sup>n</sup> + aportación × ((1 + i)<sup>n</sup> − 1) ÷ i</code>
+<p>donde <em>i</em> es la rentabilidad mensual equivalente a <em>r</em> y <em>n</em> el número de meses. Como no se puede despejar, la calculadora prueba valores hasta dar con el exacto.</p>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € iniciales y 300 € al mes durante 20 años aportas 82.000 €. Para llegar a 150.000 € necesitas una rentabilidad cercana al 5,1 % anual.</p>
+<h2>Cómo interpretarlo</h2>
+<ul>
+<li>Hasta un 2-3 %: alcanzable con productos de poco riesgo, aunque apenas supera la inflación.</li>
+<li>Entre un 4 y un 7 %: lo que históricamente ha dado una cartera con mucha renta variable a largo plazo, con caídas por el camino.</li>
+<li>Por encima del 8-10 %: muy difícil de mantener muchos años. Mejor subir las aportaciones o alargar el plazo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿La rentabilidad es antes o después de impuestos y comisiones?", "Es la neta que necesitas. Si tu fondo cobra un 1 % de comisiones, necesitas que el mercado dé un punto más."),
+            ("¿Tiene en cuenta la inflación?", "No. Si quieres el objetivo en euros de hoy, súmale la inflación a la rentabilidad necesaria, o pon el objetivo ya inflado."),
+            ("¿Qué hago si sale demasiado alta?", "Aumenta la aportación mensual, alarga el plazo o baja el objetivo. Subir el riesgo para buscar más rentabilidad puede salir caro."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "interes-compuesto", "crecimiento-anual-cagr", "aportacion-creciente"],
+    },
 ]

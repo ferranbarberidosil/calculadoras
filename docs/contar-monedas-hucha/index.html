@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contador de monedas y billetes: cuánto dinero hay en la hucha | TodoCalcula</title>
+<meta name="description" content="Escribe cuántas monedas y billetes de euro tienes de cada tipo y calcula el total de la hucha, cuántas monedas son y cuánto pesan.">
+<link rel="canonical" href="https://todocalcula.es/contar-monedas-hucha/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contador de monedas y billetes: cuánto dinero hay en la hucha | TodoCalcula">
+<meta property="og:description" content="Escribe cuántas monedas y billetes de euro tienes de cada tipo y calcula el total de la hucha, cuántas monedas son y cuánto pesan.">
+<meta property="og:url" content="https://todocalcula.es/contar-monedas-hucha/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contar el dinero de la hucha", "url": "https://todocalcula.es/contar-monedas-hucha/", "description": "Escribe cuántas monedas y billetes de euro tienes de cada tipo y calcula el total de la hucha, cuántas monedas son y cuánto pesan.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo contar las monedas por peso?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pesa las monedas de un mismo tipo y divide entre su peso: por ejemplo, 750 g de monedas de 1 € son unas 100 monedas."}}, {"@type": "Question", "name": "¿Dónde cambio las monedas de la hucha?", "acceptedAnswer": {"@type": "Answer", "text": "En tu banco, aunque algunos cobran comisión o solo aceptan monedas en cartuchos, y en algunas máquinas de supermercados que cobran un porcentaje."}}, {"@type": "Question", "name": "¿Qué pongo en billetes de 50 € o más?", "acceptedAnswer": {"@type": "Answer", "text": "Los euros totales en billetes grandes. Por ejemplo, un billete de 50 € y uno de 100 € son 150."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Contar el dinero de la hucha", "item": "https://todocalcula.es/contar-monedas-hucha/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Contar el dinero de la hucha</span></nav>
+  <h1>Contar el dinero de la hucha</h1>
+  <p class="intro">Cuenta las monedas y billetes de cada valor y escribe cuántos tienes. Deja a 0 los que no tengas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c1"><span class="et">Monedas de 1 céntimo</span><input type="number" inputmode="decimal" step="1" min="0" id="c1" name="c1" value="40"></label><label class="campo" for="c2"><span class="et">Monedas de 2 céntimos</span><input type="number" inputmode="decimal" step="1" min="0" id="c2" name="c2" value="30"></label><label class="campo" for="c5"><span class="et">Monedas de 5 céntimos</span><input type="number" inputmode="decimal" step="1" min="0" id="c5" name="c5" value="25"></label><label class="campo" for="c10"><span class="et">Monedas de 10 céntimos</span><input type="number" inputmode="decimal" step="1" min="0" id="c10" name="c10" value="20"></label><label class="campo" for="c20"><span class="et">Monedas de 20 céntimos</span><input type="number" inputmode="decimal" step="1" min="0" id="c20" name="c20" value="15"></label><label class="campo" for="c50"><span class="et">Monedas de 50 céntimos</span><input type="number" inputmode="decimal" step="1" min="0" id="c50" name="c50" value="10"></label><label class="campo" for="e1"><span class="et">Monedas de 1 €</span><input type="number" inputmode="decimal" step="1" min="0" id="e1" name="e1" value="12"></label><label class="campo" for="e2"><span class="et">Monedas de 2 €</span><input type="number" inputmode="decimal" step="1" min="0" id="e2" name="e2" value="8"></label><label class="campo" for="b5"><span class="et">Billetes de 5 €</span><input type="number" inputmode="decimal" step="1" min="0" id="b5" name="b5" value="2"></label><label class="campo" for="b10"><span class="et">Billetes de 10 €</span><input type="number" inputmode="decimal" step="1" min="0" id="b10" name="b10" value="1"></label><label class="campo" for="b20"><span class="et">Billetes de 20 €</span><input type="number" inputmode="decimal" step="1" min="0" id="b20" name="b20" value="0"></label><label class="campo" for="b50"><span class="et">Billetes de 50 € o más (en euros)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="b50" name="b50" value="0"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Multiplicamos el número de monedas o billetes de cada tipo por su valor y lo sumamos. El peso de las monedas, en kilos, se calcula con el peso oficial de cada moneda de euro.</p>
+<table>
+<tr><th>Moneda</th><th>Peso</th></tr>
+<tr><td>1 céntimo</td><td>2,30 g</td></tr>
+<tr><td>2 céntimos</td><td>3,06 g</td></tr>
+<tr><td>5 céntimos</td><td>3,92 g</td></tr>
+<tr><td>10 céntimos</td><td>4,10 g</td></tr>
+<tr><td>20 céntimos</td><td>5,74 g</td></tr>
+<tr><td>50 céntimos</td><td>7,80 g</td></tr>
+<tr><td>1 euro</td><td>7,50 g</td></tr>
+<tr><td>2 euros</td><td>8,50 g</td></tr>
+</table>
+<p>Fuente de los pesos: especificaciones de las monedas de euro del Banco Central Europeo.</p>
+<h2>Ejemplo</h2>
+<p>Con los valores de ejemplo (40 de 1 céntimo, 30 de 2, 25 de 5, 20 de 10, 15 de 20, 10 de 50, 12 de 1 €, 8 de 2 €, dos billetes de 5 € y uno de 10 €), la hucha tiene 60,25 €: 40,25 € en 160 monedas que pesan unos 0,69 kg y 20 € en billetes.</p>
+<h2>Trucos para contar más rápido</h2>
+<ul>
+<li>Haz montones de 10 monedas iguales: es más fácil contar montones que monedas sueltas.</li>
+<li>Si tienes muchas monedas de un tipo, pésalas y divide entre el peso de una moneda.</li>
+<li>Muchos bancos cobran comisión por ingresar monedas sueltas: pregunta antes o usa sus cajeros que las aceptan.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Puedo contar las monedas por peso?</summary><p>Sí. Pesa las monedas de un mismo tipo y divide entre su peso: por ejemplo, 750 g de monedas de 1 € son unas 100 monedas.</p></details><details><summary>¿Dónde cambio las monedas de la hucha?</summary><p>En tu banco, aunque algunos cobran comisión o solo aceptan monedas en cartuchos, y en algunas máquinas de supermercados que cobran un porcentaje.</p></details><details><summary>¿Qué pongo en billetes de 50 € o más?</summary><p>Los euros totales en billetes grandes. Por ejemplo, un billete de 50 € y uno de 100 € son 150.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../reto-ahorro-52-semanas/"><strong>Reto de ahorro de las 52 semanas</strong><span>Calcula cuánto ahorrarás con el reto de las 52 semanas (1 €, 2 €, 3 €…), en versión normal, inversa o con tu propia cantidad, y cuánto toca apartar esta semana.</span></a><a class="tarjeta" href="../reto-100-sobres/"><strong>Reto de los 100 sobres</strong><span>Calcula cuánto ahorras con el reto de los 100 sobres, cuánto tardarás según los sobres que abras a la semana y cuánto te falta.</span></a><a class="tarjeta" href="../ahorro-por-redondeo/"><strong>Cuánto ahorro redondeando mis compras</strong><span>Calcula cuánto ahorras al mes y al año redondeando cada compra al euro (o a 2, 5 o 10 €), como hacen las apps de ahorro, y cuánto sería invertido.</span></a><a class="tarjeta" href="../calculadora-basica/"><strong>Calculadora básica online: sumar, restar, multiplicar y dividir</strong><span>Calculadora online sencilla: escribe la operación (sumas, restas, multiplicaciones, divisiones, paréntesis y porcentajes) y obtén el resultado al instante.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c1", "tipo": "numero"}, {"id": "c2", "tipo": "numero"}, {"id": "c5", "tipo": "numero"}, {"id": "c10", "tipo": "numero"}, {"id": "c20", "tipo": "numero"}, {"id": "c50", "tipo": "numero"}, {"id": "e1", "tipo": "numero"}, {"id": "e2", "tipo": "numero"}, {"id": "b5", "tipo": "numero"}, {"id": "b10", "tipo": "numero"}, {"id": "b20", "tipo": "numero"}, {"id": "b50", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = function (x) { return Math.max(0, Math.round(Number(x) || 0)); };
+var mon = [["c1", 0.01, 2.30], ["c2", 0.02, 3.06], ["c5", 0.05, 3.92], ["c10", 0.10, 4.10], ["c20", 0.20, 5.74], ["c50", 0.50, 7.80], ["e1", 1, 7.50], ["e2", 2, 8.50]];
+var tm = 0, num = 0, peso = 0, cent = 0;
+for (var k = 0; k < mon.length; k++) { var q = n(v[mon[k][0]]); tm += q * mon[k][1]; num += q; peso += q * mon[k][2]; if (k < 3) cent += q * mon[k][1]; }
+var bil = n(v.b5) * 5 + n(v.b10) * 10 + n(v.b20) * 20 + (Number(v.b50) > 0 ? Number(v.b50) : 0);
+var tot = Math.round((tm + bil) * 100) / 100;
+if (!(tot > 0)) return "Escribe cuántas monedas o billetes tienes.";
+return [
+  ["Total de la hucha", tot, "eur"],
+  ["En monedas", Math.round(tm * 100) / 100, "eur"],
+  ["En billetes", bil, "eur"],
+  ["Número de monedas", num, "int"],
+  ["Peso de las monedas (kg)", Math.round(peso) / 1000, "num"],
+  ["De ello, en monedas de 1, 2 y 5 céntimos", Math.round(cent * 100) / 100, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
