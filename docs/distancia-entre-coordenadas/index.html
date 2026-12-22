@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la distancia en km entre dos coordenadas (latitud y longitud) | TodoCalcula</title>
+<meta name="description" content="Calcula la distancia en línea recta en kilómetros y millas entre dos puntos con su latitud y longitud, y el rumbo inicial.">
+<link rel="canonical" href="https://todocalcula.es/distancia-entre-coordenadas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la distancia en km entre dos coordenadas (latitud y longitud) | TodoCalcula">
+<meta property="og:description" content="Calcula la distancia en línea recta en kilómetros y millas entre dos puntos con su latitud y longitud, y el rumbo inicial.">
+<meta property="og:url" content="https://todocalcula.es/distancia-entre-coordenadas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Distancia entre dos coordenadas GPS", "url": "https://todocalcula.es/distancia-entre-coordenadas/", "description": "Calcula la distancia en línea recta en kilómetros y millas entre dos puntos con su latitud y longitud, y el rumbo inicial.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo saco las coordenadas de un sitio?", "acceptedAnswer": {"@type": "Answer", "text": "En Google Maps, mantén pulsado (o haz clic derecho) sobre el punto: aparecen la latitud y la longitud en grados decimales."}}, {"@type": "Question", "name": "¿Por qué la distancia es menor que la que da el navegador?", "acceptedAnswer": {"@type": "Answer", "text": "Porque es en línea recta, a vuelo de pájaro. Por carretera siempre es más, normalmente entre un 20 % y un 40 % más."}}, {"@type": "Question", "name": "¿Mis coordenadas están en grados, minutos y segundos?", "acceptedAnswer": {"@type": "Answer", "text": "Pásalas antes a grados decimales con el conversor de coordenadas GMS a decimal."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Distancia entre dos coordenadas GPS", "item": "https://todocalcula.es/distancia-entre-coordenadas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Distancia entre dos coordenadas GPS</span></nav>
+  <h1>Distancia entre dos coordenadas GPS</h1>
+  <p class="intro">Escribe la latitud y la longitud de los dos puntos en grados decimales (como las da Google Maps). El sur y el oeste van en negativo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="la1"><span class="et">Latitud del punto 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-90" max="90" id="la1" name="la1" value="40.4168"><span>°</span></div></label><label class="campo" for="lo1"><span class="et">Longitud del punto 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-180" max="180" id="lo1" name="lo1" value="-3.7038"><span>°</span></div></label><label class="campo" for="la2"><span class="et">Latitud del punto 2</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-90" max="90" id="la2" name="la2" value="41.3874"><span>°</span></div></label><label class="campo" for="lo2"><span class="et">Longitud del punto 2</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-180" max="180" id="lo2" name="lo2" value="2.1686"><span>°</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La fórmula del semiverseno (haversine)</h2>
+<p>La Tierra es (casi) una esfera, así que la distancia más corta entre dos puntos no es una recta en el mapa, sino un arco de círculo máximo. Se calcula con la fórmula del semiverseno, con un radio medio de la Tierra de 6.371 km:</p>
+<code class="formula">a = sen²(Δφ/2) + cos φ₁ · cos φ₂ · sen²(Δλ/2) · d = 2 · R · arcsen(√a)</code>
+<p>donde φ son las latitudes y λ las longitudes, en radianes.</p>
+<h2>Ejemplo</h2>
+<p>De la Puerta del Sol de Madrid (40,4168; −3,7038) a la plaza de Cataluña de Barcelona (41,3874; 2,1686) hay unos <strong>505 km</strong> en línea recta, con rumbo inicial hacia el este-nordeste. Por carretera son unos 620 km.</p>
+<h2>Precisión</h2>
+<p>Como la Tierra está algo achatada, el error es como mucho de alrededor de un 0,5 %. Para distancias de viaje es más que suficiente.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo saco las coordenadas de un sitio?</summary><p>En Google Maps, mantén pulsado (o haz clic derecho) sobre el punto: aparecen la latitud y la longitud en grados decimales.</p></details><details><summary>¿Por qué la distancia es menor que la que da el navegador?</summary><p>Porque es en línea recta, a vuelo de pájaro. Por carretera siempre es más, normalmente entre un 20 % y un 40 % más.</p></details><details><summary>¿Mis coordenadas están en grados, minutos y segundos?</summary><p>Pásalas antes a grados decimales con el conversor de coordenadas GMS a decimal.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coordenadas-gms-a-decimal/"><strong>Coordenadas en grados, minutos y segundos a decimal</strong><span>Convierte coordenadas de grados, minutos y segundos (40° 25&#x27; 0,5&quot; N) a grados decimales (40,4168) y al revés, para GPS y Google Maps.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../millas-nauticas-km/"><strong>Conversor de millas náuticas a kilómetros</strong><span>Convierte millas náuticas a kilómetros, metros y millas terrestres, y al revés. Una milla náutica son exactamente 1.852 metros.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "la1", "tipo": "numero"}, {"id": "lo1", "tipo": "numero"}, {"id": "la2", "tipo": "numero"}, {"id": "lo2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var p = [v.la1, v.lo1, v.la2, v.lo2].map(Number);
+if (!p.every(isFinite)) return "Escribe las cuatro coordenadas.";
+if (Math.abs(p[0]) > 90 || Math.abs(p[2]) > 90) return "La latitud tiene que estar entre −90 y 90 grados.";
+if (Math.abs(p[1]) > 180 || Math.abs(p[3]) > 180) return "La longitud tiene que estar entre −180 y 180 grados.";
+var rad = Math.PI / 180, f1 = p[0] * rad, f2 = p[2] * rad, df = f2 - f1, dl = (p[3] - p[1]) * rad;
+var a = Math.sin(df / 2) * Math.sin(df / 2) + Math.cos(f1) * Math.cos(f2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+var d = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
+var y = Math.sin(dl) * Math.cos(f2), x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl);
+var rb = (Math.atan2(y, x) / rad + 360) % 360;
+var dirs = ["norte", "nordeste", "este", "sudeste", "sur", "suroeste", "oeste", "noroeste"];
+var g = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Distancia en línea recta", g(d) + " km", "texto"],
+  ["En millas", g(d / 1.609344) + " mi", "texto"],
+  ["En millas náuticas", g(d / 1.852) + " NM", "texto"],
+  ["Rumbo inicial desde el punto 1", Math.round(rb) + "° (hacia el " + dirs[Math.round(rb / 45) % 8] + ")", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

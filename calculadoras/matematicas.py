@@ -2653,4 +2653,108 @@ return [
         ],
         "relacionadas": ["ecuacion-de-la-recta", "regla-de-tres", "pendiente-porcentaje-grados", "distancia-entre-dos-puntos"],
     },
+    {
+        "slug": "vertice-parabola",
+        "titulo": "Vértice de una parábola y cortes con los ejes",
+        "titulo_seo": "Calculadora del vértice de una parábola: eje de simetría, máximo o mínimo y cortes",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el vértice, el eje de simetría, el máximo o mínimo y los puntos de corte con los ejes de la función cuadrática y = ax² + bx + c.",
+        "palabras": ["vertice parabola", "funcion cuadratica", "eje de simetria", "cortes con los ejes", "maximo minimo parabola", "y = ax2 + bx + c", "representar parabola"],
+        "intro": "Escribe los coeficientes a, b y c de la función y = ax² + bx + c.",
+        "campos": [
+            {"id": "a", "etiqueta": "Coeficiente a (el que va con x²)", "valor": 1, "paso": "any"},
+            {"id": "b", "etiqueta": "Coeficiente b (el que va con x)", "valor": -4, "paso": "any"},
+            {"id": "c", "etiqueta": "Término independiente c", "valor": 3, "paso": "any"},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b), c = Number(v.c);
+if (![a, b, c].every(isFinite)) return "Escribe los tres coeficientes.";
+if (a === 0) return "Si a = 0 no es una parábola, sino una recta. Usa la calculadora de ecuaciones de primer grado.";
+var f = function (x) { x = Math.round(x * 1e6) / 1e6; return (x === 0 ? 0 : x).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var h = -b / (2 * a), k = c - b * b / (4 * a), D = b * b - 4 * a * c;
+var cx;
+if (D > 1e-12) { var r1 = (-b - Math.sqrt(D)) / (2 * a), r2 = (-b + Math.sqrt(D)) / (2 * a); cx = "(" + f(Math.min(r1, r2)) + ", 0) y (" + f(Math.max(r1, r2)) + ", 0)"; }
+else if (Math.abs(D) <= 1e-12) cx = "Solo uno, en el vértice: (" + f(h) + ", 0)";
+else cx = "No corta al eje X (no tiene raíces reales)";
+return [
+  ["Vértice", "(" + f(h) + ", " + f(k) + ")", "texto"],
+  ["Eje de simetría", "x = " + f(h), "texto"],
+  [a > 0 ? "Valor mínimo (abre hacia arriba)" : "Valor máximo (abre hacia abajo)", "y = " + f(k), "texto"],
+  ["Cortes con el eje X", cx, "texto"],
+  ["Corte con el eje Y", "(0, " + f(c) + ")", "texto"],
+  ["Forma canónica", "y = " + f(a) + "·(x " + (h < 0 ? "+ " : "− ") + f(Math.abs(h)) + ")² " + (k < 0 ? "− " : "+ ") + f(Math.abs(k)), "texto"],
+];
+""",
+        "explicacion": """
+<h2>El vértice</h2>
+<p>La gráfica de y = ax² + bx + c es una parábola. Su punto más bajo (si a &gt; 0) o más alto (si a &lt; 0) es el <strong>vértice</strong>:</p>
+<code class="formula">x<sub>v</sub> = −b ÷ (2a) · y<sub>v</sub> = c − b² ÷ (4a)</code>
+<p>La recta vertical x = x<sub>v</sub> es el <strong>eje de simetría</strong>: la parábola es igual a un lado y a otro.</p>
+<h2>Cortes con los ejes</h2>
+<ul>
+<li><strong>Eje Y</strong>: siempre en (0, c).</li>
+<li><strong>Eje X</strong>: son las soluciones de ax² + bx + c = 0. Si el discriminante b² − 4ac es positivo hay dos, si es cero hay uno (el vértice toca el eje) y si es negativo no hay ninguno.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>y = x² − 4x + 3: el vértice está en x = 4 ÷ 2 = 2, y = 3 − 16 ÷ 4 = −1, es decir, en <strong>(2, −1)</strong>, que es el mínimo. Corta al eje X en x = 1 y x = 3, y al eje Y en (0, 3). En forma canónica: y = (x − 2)² − 1.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si la parábola tiene máximo o mínimo?", "Por el signo de a. Si a es positivo abre hacia arriba y el vértice es un mínimo; si es negativo abre hacia abajo y el vértice es un máximo."),
+            ("¿Para qué sirve la forma canónica?", "Para leer el vértice de un vistazo: en y = a(x − h)² + k el vértice es (h, k)."),
+            ("¿Qué pasa si a vale 0?", "Que desaparece el término x² y la función es una recta, no una parábola."),
+        ],
+        "relacionadas": ["ecuacion-segundo-grado", "ecuacion-de-la-recta", "sistema-ecuaciones-2x2", "interpolacion-lineal"],
+    },
+    {
+        "slug": "producto-escalar-vectores",
+        "titulo": "Producto escalar, módulo y ángulo entre dos vectores",
+        "titulo_seo": "Calculadora de vectores: producto escalar, módulo, ángulo y producto vectorial",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el producto escalar de dos vectores en 2D o 3D, sus módulos, el ángulo que forman y el producto vectorial, y si son perpendiculares o paralelos.",
+        "palabras": ["producto escalar", "angulo entre vectores", "modulo de un vector", "producto vectorial", "vectores perpendiculares", "vectores paralelos", "vectores 3d"],
+        "intro": "Elige si los vectores son del plano (2D) o del espacio (3D) y escribe sus componentes.",
+        "campos": [
+            {"id": "dim", "etiqueta": "Dimensión", "tipo": "opciones", "valor": "2", "opciones": [("2", "Plano (x, y)"), ("3", "Espacio (x, y, z)")]},
+            {"id": "ux", "etiqueta": "Vector u: componente x", "valor": 3, "paso": "any"},
+            {"id": "uy", "etiqueta": "Vector u: componente y", "valor": 4, "paso": "any"},
+            {"id": "uz", "etiqueta": "Vector u: componente z", "valor": 0, "paso": "any", "segun": {"dim": {"2": None, "3": "Vector u: componente z"}}},
+            {"id": "vx", "etiqueta": "Vector v: componente x", "valor": 4, "paso": "any"},
+            {"id": "vy", "etiqueta": "Vector v: componente y", "valor": 3, "paso": "any"},
+            {"id": "vz", "etiqueta": "Vector v: componente z", "valor": 0, "paso": "any", "segun": {"dim": {"2": None, "3": "Vector v: componente z"}}},
+        ],
+        "calculo": r"""
+var tres = String(v.dim) === "3";
+var u = [Number(v.ux), Number(v.uy), tres ? Number(v.uz) : 0], w = [Number(v.vx), Number(v.vy), tres ? Number(v.vz) : 0];
+if (!u.concat(w).every(isFinite)) return "Escribe todas las componentes.";
+var f = function (x) { x = Math.round(x * 1e6) / 1e6; return (x === 0 ? 0 : x).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var dot = u[0] * w[0] + u[1] * w[1] + u[2] * w[2];
+var mu = Math.hypot(u[0], u[1], u[2]), mw = Math.hypot(w[0], w[1], w[2]);
+var cr = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+var r = [["Producto escalar u · v", f(dot), "texto"], ["Módulo de u", f(mu), "texto"], ["Módulo de v", f(mw), "texto"]];
+if (mu === 0 || mw === 0) { r.push(["Ángulo", "No se define: uno de los vectores es el vector cero", "texto"]); return r; }
+var cs = Math.max(-1, Math.min(1, dot / (mu * mw))), ang = Math.acos(cs) * 180 / Math.PI;
+r.push(["Ángulo entre los vectores", f(ang) + "° (" + f(Math.acos(cs)) + " rad)", "texto"]);
+var mc = Math.hypot(cr[0], cr[1], cr[2]);
+r.push(["Relación", Math.abs(dot) < 1e-9 ? "Son perpendiculares (producto escalar 0)" : mc < 1e-9 * mu * mw ? "Son paralelos (" + (dot > 0 ? "mismo sentido" : "sentido contrario") + ")" : "Ni perpendiculares ni paralelos", "texto"]);
+if (tres) r.push(["Producto vectorial u × v", "(" + f(cr[0]) + ", " + f(cr[1]) + ", " + f(cr[2]) + ")", "texto"]);
+r.push(["Área del paralelogramo que forman", f(mc), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>Para u = (u₁, u₂, u₃) y v = (v₁, v₂, v₃):</p>
+<code class="formula">u · v = u₁v₁ + u₂v₂ + u₃v₃ · |u| = √(u₁² + u₂² + u₃²)</code>
+<p>El ángulo entre ellos sale de despejar el coseno:</p>
+<code class="formula">cos α = (u · v) ÷ (|u| · |v|)</code>
+<p>Si el producto escalar es 0, los vectores son <strong>perpendiculares</strong>. Si el ángulo es 0° o 180°, son <strong>paralelos</strong>. En el espacio, el producto vectorial u × v es otro vector perpendicular a los dos, y su módulo es el área del paralelogramo que forman.</p>
+<h2>Ejemplo</h2>
+<p>u = (3, 4) y v = (4, 3): u · v = 12 + 12 = 24. Los dos miden 5. cos α = 24 ÷ 25 = 0,96, así que α ≈ <strong>16,26°</strong>. El área del paralelogramo es |3·3 − 4·4| = 7.</p>
+""",
+        "faq": [
+            ("¿Qué significa que el producto escalar sea negativo?", "Que el ángulo entre los vectores es mayor de 90°: apuntan en sentidos más bien opuestos."),
+            ("¿Cuándo dos vectores son perpendiculares?", "Cuando su producto escalar es exactamente 0."),
+            ("¿El producto vectorial existe en el plano?", "No como vector del plano, pero su módulo (|u₁v₂ − u₂v₁|) sigue dando el área del paralelogramo, que es lo que mostramos en 2D."),
+        ],
+        "relacionadas": ["distancia-entre-dos-puntos", "seno-coseno-tangente", "determinante-matriz", "pitagoras"],
+    },
 ]

@@ -54,3 +54,4 @@
 | 2026-12-22 | 5 (publicadas directamente: percentiles y cuartiles, nota de un test con penalización, litros de gasolina por euros, autonomía del depósito y metros de tela para cortinas) | 295 |
 | 2026-12-22 | 5 (publicadas directamente: grava, arena y tierra en m³ y toneladas, rpm a rad/s, números primos, edad en otros planetas y polígonos regulares) y cola rellenada | 300 |
 | 2026-12-22 | 5 (publicadas directamente: payback de una inversión, Mbps a MB/s, temperatura del horno en marcas de gas, división con resto e interpolación lineal) | 305 |
+| 2026-12-22 | 5 (publicadas directamente: vértice de una parábola, producto escalar de vectores, distancia entre coordenadas GPS, coordenadas GMS a decimal y dilución C1·V1 = C2·V2) | 310 |

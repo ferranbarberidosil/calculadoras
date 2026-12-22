@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] vertice-parabola — vértice, eje de simetría y cortes de una función cuadrática (matematicas)
-- [ ] producto-escalar-vectores — módulo, producto escalar y ángulo entre dos vectores (matematicas)
-- [ ] distancia-entre-coordenadas — distancia en km entre dos coordenadas GPS (conversores)
-- [ ] coordenadas-gms-a-decimal — coordenadas en grados, minutos y segundos a decimal y al revés (conversores)
-- [ ] dilucion-concentracion — cuánta agua añadir para diluir un producto (C1·V1 = C2·V2) (conversores)
 - [ ] energia-cinetica-potencial — energía cinética y potencial de un objeto (conversores)
 - [ ] caida-libre — tiempo y velocidad de un objeto en caída libre (conversores)
 - [ ] coste-impresion-3d — coste de una pieza impresa en 3D: filamento, luz y desgaste (compras-y-negocio)
@@ -299,3 +294,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] temperatura-horno-gas — publicada el 2026-12-22
 - [x] division-con-resto — publicada el 2026-12-22
 - [x] interpolacion-lineal — publicada el 2026-12-22
+- [x] vertice-parabola — publicada el 2026-12-22
+- [x] producto-escalar-vectores — publicada el 2026-12-22
+- [x] distancia-entre-coordenadas — publicada el 2026-12-22
+- [x] coordenadas-gms-a-decimal — publicada el 2026-12-22
+- [x] dilucion-concentracion — publicada el 2026-12-22

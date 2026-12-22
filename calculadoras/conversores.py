@@ -2257,4 +2257,164 @@ return r;
         ],
         "relacionadas": ["celsius-fahrenheit", "gramos-tazas-cocina", "tiempo-coccion-pavo", "mililitros-a-cucharadas"],
     },
+    {
+        "slug": "distancia-entre-coordenadas",
+        "titulo": "Distancia entre dos coordenadas GPS",
+        "titulo_seo": "Calcular la distancia en km entre dos coordenadas (latitud y longitud)",
+        "categoria": "conversores",
+        "descripcion": "Calcula la distancia en línea recta en kilómetros y millas entre dos puntos con su latitud y longitud, y el rumbo inicial.",
+        "palabras": ["distancia entre coordenadas", "distancia gps", "latitud longitud distancia", "formula haversine", "distancia en linea recta", "distancia entre dos puntos mapa", "rumbo"],
+        "intro": "Escribe la latitud y la longitud de los dos puntos en grados decimales (como las da Google Maps). El sur y el oeste van en negativo.",
+        "campos": [
+            {"id": "la1", "etiqueta": "Latitud del punto 1", "valor": 40.4168, "min": -90, "max": 90, "paso": "any", "unidad": "°"},
+            {"id": "lo1", "etiqueta": "Longitud del punto 1", "valor": -3.7038, "min": -180, "max": 180, "paso": "any", "unidad": "°"},
+            {"id": "la2", "etiqueta": "Latitud del punto 2", "valor": 41.3874, "min": -90, "max": 90, "paso": "any", "unidad": "°"},
+            {"id": "lo2", "etiqueta": "Longitud del punto 2", "valor": 2.1686, "min": -180, "max": 180, "paso": "any", "unidad": "°"},
+        ],
+        "calculo": r"""
+var p = [v.la1, v.lo1, v.la2, v.lo2].map(Number);
+if (!p.every(isFinite)) return "Escribe las cuatro coordenadas.";
+if (Math.abs(p[0]) > 90 || Math.abs(p[2]) > 90) return "La latitud tiene que estar entre −90 y 90 grados.";
+if (Math.abs(p[1]) > 180 || Math.abs(p[3]) > 180) return "La longitud tiene que estar entre −180 y 180 grados.";
+var rad = Math.PI / 180, f1 = p[0] * rad, f2 = p[2] * rad, df = f2 - f1, dl = (p[3] - p[1]) * rad;
+var a = Math.sin(df / 2) * Math.sin(df / 2) + Math.cos(f1) * Math.cos(f2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+var d = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
+var y = Math.sin(dl) * Math.cos(f2), x = Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl);
+var rb = (Math.atan2(y, x) / rad + 360) % 360;
+var dirs = ["norte", "nordeste", "este", "sudeste", "sur", "suroeste", "oeste", "noroeste"];
+var g = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Distancia en línea recta", g(d) + " km", "texto"],
+  ["En millas", g(d / 1.609344) + " mi", "texto"],
+  ["En millas náuticas", g(d / 1.852) + " NM", "texto"],
+  ["Rumbo inicial desde el punto 1", Math.round(rb) + "° (hacia el " + dirs[Math.round(rb / 45) % 8] + ")", "texto"],
+];
+""",
+        "explicacion": """
+<h2>La fórmula del semiverseno (haversine)</h2>
+<p>La Tierra es (casi) una esfera, así que la distancia más corta entre dos puntos no es una recta en el mapa, sino un arco de círculo máximo. Se calcula con la fórmula del semiverseno, con un radio medio de la Tierra de 6.371 km:</p>
+<code class="formula">a = sen²(Δφ/2) + cos φ₁ · cos φ₂ · sen²(Δλ/2) · d = 2 · R · arcsen(√a)</code>
+<p>donde φ son las latitudes y λ las longitudes, en radianes.</p>
+<h2>Ejemplo</h2>
+<p>De la Puerta del Sol de Madrid (40,4168; −3,7038) a la plaza de Cataluña de Barcelona (41,3874; 2,1686) hay unos <strong>505 km</strong> en línea recta, con rumbo inicial hacia el este-nordeste. Por carretera son unos 620 km.</p>
+<h2>Precisión</h2>
+<p>Como la Tierra está algo achatada, el error es como mucho de alrededor de un 0,5 %. Para distancias de viaje es más que suficiente.</p>
+""",
+        "faq": [
+            ("¿Cómo saco las coordenadas de un sitio?", "En Google Maps, mantén pulsado (o haz clic derecho) sobre el punto: aparecen la latitud y la longitud en grados decimales."),
+            ("¿Por qué la distancia es menor que la que da el navegador?", "Porque es en línea recta, a vuelo de pájaro. Por carretera siempre es más, normalmente entre un 20 % y un 40 % más."),
+            ("¿Mis coordenadas están en grados, minutos y segundos?", "Pásalas antes a grados decimales con el conversor de coordenadas GMS a decimal."),
+        ],
+        "relacionadas": ["coordenadas-gms-a-decimal", "km-millas", "millas-nauticas-km", "distancia-entre-dos-puntos"],
+    },
+    {
+        "slug": "coordenadas-gms-a-decimal",
+        "titulo": "Coordenadas en grados, minutos y segundos a decimal",
+        "titulo_seo": "Conversor de coordenadas GMS a grados decimales y de decimal a GMS",
+        "categoria": "conversores",
+        "descripcion": "Convierte coordenadas de grados, minutos y segundos (40° 25' 0,5\" N) a grados decimales (40,4168) y al revés, para GPS y Google Maps.",
+        "palabras": ["grados minutos segundos a decimal", "coordenadas gms", "convertir coordenadas", "grados decimales", "decimal a grados minutos segundos", "coordenadas gps", "latitud longitud"],
+        "intro": "Elige el sentido de la conversión y escribe la coordenada. Sirve igual para latitudes y longitudes.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Convertir", "tipo": "opciones", "valor": "gms", "opciones": [("gms", "De grados, minutos y segundos a decimal"), ("dec", "De decimal a grados, minutos y segundos")]},
+            {"id": "g", "etiqueta": "Grados", "valor": 40, "min": 0, "max": 180, "paso": 1, "unidad": "°", "segun": {"modo": {"gms": "Grados", "dec": None}}},
+            {"id": "m", "etiqueta": "Minutos", "valor": 25, "min": 0, "max": 59, "paso": 1, "unidad": "'", "segun": {"modo": {"gms": "Minutos", "dec": None}}},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0.48, "min": 0, "max": 60, "paso": "any", "unidad": "\"", "segun": {"modo": {"gms": "Segundos", "dec": None}}},
+            {"id": "h", "etiqueta": "Hemisferio", "tipo": "opciones", "valor": "N", "opciones": [("N", "Norte (N)"), ("S", "Sur (S)"), ("E", "Este (E)"), ("O", "Oeste (O / W)")], "segun": {"modo": {"gms": "Hemisferio", "dec": None}}},
+            {"id": "d", "etiqueta": "Coordenada en grados decimales", "valor": -3.7038, "min": -180, "max": 180, "paso": "any", "unidad": "°", "segun": {"modo": {"gms": None, "dec": "Coordenada en grados decimales"}}},
+            {"id": "t", "etiqueta": "Es una", "tipo": "opciones", "valor": "lon", "opciones": [("lat", "Latitud"), ("lon", "Longitud")], "segun": {"modo": {"gms": None, "dec": "Es una"}}},
+        ],
+        "calculo": r"""
+var f = function (x, n) { return x.toLocaleString("es-ES", { maximumFractionDigits: n }); };
+if (v.modo === "gms") {
+  var g = Number(v.g), m = Number(v.m), s = Number(v.s);
+  if (![g, m, s].every(isFinite) || g < 0 || m < 0 || s < 0) return "Escribe los grados, minutos y segundos sin signo y elige el hemisferio.";
+  if (m >= 60 || s >= 60) return "Los minutos y los segundos tienen que ser menores que 60.";
+  var dec = g + m / 60 + s / 3600, lat = v.h === "N" || v.h === "S";
+  if (lat && dec > 90) return "Una latitud no puede pasar de 90°.";
+  if (dec > 180) return "Una longitud no puede pasar de 180°.";
+  if (v.h === "S" || v.h === "O") dec = -dec;
+  return [
+    ["Grados decimales", f(dec, 6) + "°", "texto"],
+    ["Para Google Maps", f(dec, 6).replace(/\./g, "").replace(",", ".") + " (" + (lat ? "latitud" : "longitud") + ")", "texto"],
+    ["Grados y minutos decimales", g + "° " + f(m + s / 60, 4) + "' " + v.h, "texto"],
+  ];
+}
+var d = Number(v.d), esLat = v.t === "lat";
+if (!isFinite(d)) return "Escribe la coordenada en grados decimales.";
+if (esLat && Math.abs(d) > 90) return "Una latitud tiene que estar entre −90 y 90.";
+if (Math.abs(d) > 180) return "Una longitud tiene que estar entre −180 y 180.";
+var a = Math.abs(d), G = Math.floor(a), M = Math.floor((a - G) * 60), S = Math.round(((a - G) * 60 - M) * 60 * 100) / 100;
+if (S >= 60) { S = 0; M++; } if (M >= 60) { M = 0; G++; }
+var H = esLat ? (d >= 0 ? "N" : "S") : (d >= 0 ? "E" : "O");
+return [
+  ["Grados, minutos y segundos", G + "° " + M + "' " + f(S, 2) + "\" " + H, "texto"],
+  ["Grados y minutos decimales", G + "° " + f((a - G) * 60, 4) + "' " + H, "texto"],
+  ["Hemisferio", { N: "Norte", S: "Sur", E: "Este", O: "Oeste" }[H], "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se convierte</h2>
+<p>Un grado tiene 60 minutos y un minuto, 60 segundos. Para pasar a grados decimales:</p>
+<code class="formula">decimal = grados + minutos ÷ 60 + segundos ÷ 3.600</code>
+<p>Si la coordenada es sur (S) u oeste (O o W), el decimal se pone en negativo.</p>
+<p>Para el camino inverso, la parte entera son los grados; la parte decimal por 60 da los minutos, y lo que sobra de los minutos por 60 da los segundos.</p>
+<h2>Ejemplo</h2>
+<p>40° 25' 0,48" N = 40 + 25 ÷ 60 + 0,48 ÷ 3.600 = <strong>40,4168°</strong>. Y −3,7038° de longitud: 3°; 0,7038 × 60 = 42,228'; 0,228 × 60 = 13,68". Es decir, <strong>3° 42' 13,68" O</strong>. Son las coordenadas de la Puerta del Sol de Madrid.</p>
+""",
+        "faq": [
+            ("¿Qué formato usa Google Maps?", "Grados decimales con punto, primero la latitud y luego la longitud: 40.4168, -3.7038. También entiende grados, minutos y segundos si los escribes con sus símbolos."),
+            ("¿Por qué el oeste va en negativo?", "Por convenio, las longitudes al oeste del meridiano de Greenwich y las latitudes al sur del ecuador son negativas."),
+            ("¿Cuántos metros es un segundo de latitud?", "Unos 31 metros. Un minuto son unos 1.852 m (una milla náutica) y un grado, unos 111 km."),
+        ],
+        "relacionadas": ["distancia-entre-coordenadas", "grados-a-radianes", "millas-nauticas-km", "minutos-a-horas"],
+    },
+    {
+        "slug": "dilucion-concentracion",
+        "titulo": "Calculadora de dilución: cuánta agua añadir",
+        "titulo_seo": "Calculadora de diluciones C1·V1 = C2·V2: cuánto producto y cuánta agua",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuánto producto concentrado y cuánta agua necesitas para conseguir la concentración que quieres (C1·V1 = C2·V2), con la proporción 1:X.",
+        "palabras": ["dilucion", "c1v1 c2v2", "cuanta agua añadir", "diluir producto", "diluir lejia", "concentracion", "proporcion de dilucion", "1:10"],
+        "intro": "Escribe la concentración del producto, la concentración que quieres y la cantidad que vas a preparar (o la cantidad de producto que tienes).",
+        "campos": [
+            {"id": "c1", "etiqueta": "Concentración del producto", "valor": 5, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "c2", "etiqueta": "Concentración que quieres", "valor": 0.1, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "modo", "etiqueta": "Sé", "tipo": "opciones", "valor": "final", "opciones": [("final", "Cuánta mezcla quiero preparar"), ("tengo", "Cuánto producto tengo")]},
+            {"id": "vol", "etiqueta": "Mezcla que quiero preparar", "valor": 1000, "min": 0, "paso": "any", "unidad": "ml", "segun": {"modo": {"final": "Mezcla que quiero preparar", "tengo": "Producto concentrado que tengo"}}},
+        ],
+        "calculo": r"""
+var c1 = Number(v.c1), c2 = Number(v.c2), vol = Number(v.vol);
+if (!(c1 > 0 && c2 > 0 && vol > 0)) return "Escribe las dos concentraciones y la cantidad, mayores que 0.";
+if (c2 > c1) return "No se puede: la concentración que quieres es mayor que la del producto. Diluir solo la baja.";
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: x < 10 ? 2 : 1 }) + " ml"; };
+var V1, V2;
+if (v.modo === "final") { V2 = vol; V1 = c2 * V2 / c1; } else { V1 = vol; V2 = c1 * V1 / c2; }
+var ag = V2 - V1, rat = ag / V1;
+return [
+  ["Producto concentrado", f(V1), "texto"],
+  ["Agua que hay que añadir", f(ag), "texto"],
+  ["Mezcla total", f(V2), "texto"],
+  ["Proporción producto : agua", "1 : " + rat.toLocaleString("es-ES", { maximumFractionDigits: 1 }), "texto"],
+  ["Factor de dilución", "×" + (c1 / c2).toLocaleString("es-ES", { maximumFractionDigits: 1 }), "texto"],
+];
+""",
+        "explicacion": """
+<h2>La fórmula de la dilución</h2>
+<p>Al añadir agua, la cantidad de sustancia activa no cambia: solo se reparte en más volumen. Por eso:</p>
+<code class="formula">C₁ × V₁ = C₂ × V₂</code>
+<p>C₁ y V₁ son la concentración y el volumen del producto; C₂ y V₂, los de la mezcla final. El agua que hay que añadir es V₂ − V₁.</p>
+<h2>Ejemplo</h2>
+<p>Tienes un producto al 5 % y quieres un litro al 0,1 %: V₁ = 0,1 × 1.000 ÷ 5 = <strong>20 ml</strong> de producto y 980 ml de agua. La proporción es 1 : 49 (una parte de producto por 49 de agua).</p>
+<h2>Proporción y factor de dilución</h2>
+<p>Ojo con las etiquetas: "1:10" a veces significa 1 parte de producto y 10 de agua (11 partes en total) y otras veces 1 parte en 10 en total. Aquí la proporción es siempre <strong>producto : agua</strong>, y el factor de dilución indica cuántas veces baja la concentración.</p>
+<p>Sigue siempre las instrucciones de la etiqueta del fabricante y no mezcles productos de limpieza distintos entre sí.</p>
+""",
+        "faq": [
+            ("¿Sirve para cualquier unidad?", "Sí, mientras uses la misma para las dos concentraciones (%, g/l, ppm…). El volumen sale en la misma unidad que escribas; aquí lo indicamos en ml."),
+            ("¿Qué significa diluir 1:4?", "Normalmente, 1 parte de producto y 4 de agua: 5 partes en total, así que la concentración baja a la quinta parte."),
+            ("¿Puedo concentrar un producto con esta fórmula?", "No. Añadiendo agua solo se puede bajar la concentración; para subirla habría que añadir producto más concentrado o evaporar agua."),
+        ],
+        "relacionadas": ["regla-de-tres", "litros-a-kilos", "porcentaje", "mililitros-a-cucharadas"],
+    },
 ]
