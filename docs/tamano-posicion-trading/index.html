@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el tamaño de posición en trading según el riesgo y el stop loss | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.">
+<link rel="canonical" href="https://todocalcula.es/tamano-posicion-trading/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el tamaño de posición en trading según el riesgo y el stop loss | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.">
+<meta property="og:url" content="https://todocalcula.es/tamano-posicion-trading/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tamaño de posición según el riesgo (trading)", "url": "https://todocalcula.es/tamano-posicion-trading/", "description": "Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El stop loss garantiza la pérdida máxima?", "acceptedAnswer": {"@type": "Answer", "text": "No del todo: si el precio abre con un hueco (gap) por debajo del stop, la orden se ejecuta al primer precio disponible y la pérdida puede ser mayor."}}, {"@type": "Question", "name": "¿Cuento las comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "Conviene: resta las comisiones de ida y vuelta del riesgo máximo antes de calcular, sobre todo en posiciones pequeñas."}}, {"@type": "Question", "name": "¿Sirve para criptomonedas o divisas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En cripto admite decimales: usa el resultado como importe y divide entre el precio. En divisas, el cálculo se hace en pips y depende del tamaño del lote."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Tamaño de posición según el riesgo (trading)", "item": "https://todocalcula.es/tamano-posicion-trading/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Tamaño de posición según el riesgo (trading)</span></nav>
+  <h1>Tamaño de posición según el riesgo (trading)</h1>
+  <p class="intro">Escribe el capital de tu cuenta, el porcentaje que estás dispuesto a perder en la operación, el precio de entrada y el del stop loss.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Capital de la cuenta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="10000"><span>€</span></div></label><label class="campo" for="riesgo"><span class="et">Riesgo máximo por operación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="riesgo" name="riesgo" value="1"><span>%</span></div></label><label class="campo" for="ent"><span class="et">Precio de entrada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ent" name="ent" value="50"><span>€</span></div></label><label class="campo" for="stop"><span class="et">Precio del stop loss</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="stop" name="stop" value="47"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La gestión del riesgo empieza por decidir cuánto puedes perder en cada operación, no cuánto quieres ganar. Con eso y la distancia al stop loss sale el tamaño:</p>
+<code class="formula">Pérdida máxima = capital × riesgo por operación</code>
+<code class="formula">Unidades = pérdida máxima ÷ (precio de entrada − stop loss)</code>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € y un riesgo del 1 % (100 €), entrando a 50 € con el stop en 47 € (3 € de distancia), puedes comprar 33 acciones: una posición de 1.650 €. Si salta el stop, pierdes 99 €.</p>
+<h2>La regla del 1 o 2 %</h2>
+<p>Muchos traders no arriesgan más del 1 o 2 % de la cuenta por operación. Así, una racha de 10 pérdidas seguidas solo les quita un 10 a 20 %. El trading es muy arriesgado y la mayoría de particulares pierde dinero: no operes con dinero que necesites.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿El stop loss garantiza la pérdida máxima?</summary><p>No del todo: si el precio abre con un hueco (gap) por debajo del stop, la orden se ejecuta al primer precio disponible y la pérdida puede ser mayor.</p></details><details><summary>¿Cuento las comisiones?</summary><p>Conviene: resta las comisiones de ida y vuelta del riesgo máximo antes de calcular, sobre todo en posiciones pequeñas.</p></details><details><summary>¿Sirve para criptomonedas o divisas?</summary><p>Sí. En cripto admite decimales: usa el resultado como importe y divide entre el precio. En divisas, el cálculo se hace en pips y depende del tamaño del lote.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ratio-riesgo-beneficio/"><strong>Ratio riesgo/beneficio de una operación</strong><span>Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.</span></a><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../recuperar-perdidas/"><strong>Cuánto tiene que subir una inversión para recuperar una caída</strong><span>Calcula qué porcentaje tiene que subir una acción, un fondo o una cripto para recuperar una caída, y cuántos años tardaría con una rentabilidad anual.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "riesgo", "tipo": "numero"}, {"id": "ent", "tipo": "numero"}, {"id": "stop", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var c = Number(v.cap), rg = Number(v.riesgo) / 100, e = Number(v.ent), s = Number(v.stop);
+if (!(c > 0)) return "Escribe el capital de la cuenta.";
+if (!(rg > 0)) return "Escribe el riesgo por operación.";
+if (!(e > 0 && s > 0)) return "Escribe el precio de entrada y el del stop.";
+if (e === s) return "El stop tiene que ser distinto del precio de entrada.";
+var dist = Math.abs(e - s), maxPer = c * rg;
+var n = Math.floor(maxPer / dist);
+var r = [
+  ["Acciones o unidades a comprar", n, "int"],
+  ["Tamaño de la posición", n * e, "eur"],
+  ["Pérdida máxima si salta el stop", n * dist, "eur"],
+  ["Distancia al stop", dist / e * 100, "pct"],
+  ["Operación", s < e ? "Larga (compras y el stop está debajo)" : "Corta (vendes y el stop está encima)", "texto"],
+];
+if (n * e > c) r.push(["Aviso", "La posición es mayor que tu capital: necesitarías apalancamiento. Aleja el stop o reduce el riesgo", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

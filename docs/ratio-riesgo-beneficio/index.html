@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio riesgo beneficio en trading y porcentaje de aciertos necesario | TodoCalcula</title>
+<meta name="description" content="Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.">
+<link rel="canonical" href="https://todocalcula.es/ratio-riesgo-beneficio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ratio riesgo beneficio en trading y porcentaje de aciertos necesario | TodoCalcula">
+<meta property="og:description" content="Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.">
+<meta property="og:url" content="https://todocalcula.es/ratio-riesgo-beneficio/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ratio riesgo/beneficio de una operación", "url": "https://todocalcula.es/ratio-riesgo-beneficio/", "description": "Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué ratio riesgo/beneficio es bueno?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos traders buscan al menos 1:2. Pero un sistema con ratio 1:1 y un 60 % de aciertos también gana dinero."}}, {"@type": "Question", "name": "¿Sirve para operaciones cortas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: en un corto el stop está por encima de la entrada y el objetivo por debajo. La calculadora lo detecta sola."}}, {"@type": "Question", "name": "¿Qué es la esperanza matemática?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que ganarías o perderías de media por operación si repitieras muchas veces el mismo tipo de operación."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Ratio riesgo/beneficio de una operación", "item": "https://todocalcula.es/ratio-riesgo-beneficio/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Ratio riesgo/beneficio de una operación</span></nav>
+  <h1>Ratio riesgo/beneficio de una operación</h1>
+  <p class="intro">Escribe el precio de entrada, el stop loss y el objetivo (take profit). Si sabes tu porcentaje de aciertos, te decimos si tu sistema gana dinero a la larga.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ent"><span class="et">Precio de entrada</span><input type="number" inputmode="decimal" step="any" min="0" id="ent" name="ent" value="100"></label><label class="campo" for="stop"><span class="et">Stop loss</span><input type="number" inputmode="decimal" step="any" min="0" id="stop" name="stop" value="95"></label><label class="campo" for="obj"><span class="et">Objetivo (take profit)</span><input type="number" inputmode="decimal" step="any" min="0" id="obj" name="obj" value="115"></label><label class="campo" for="acierto"><span class="et">Tu porcentaje de aciertos (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="acierto" name="acierto" value="40"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">Ratio = (objetivo − entrada) ÷ (entrada − stop loss)</code>
+<code class="formula">Aciertos mínimos = 1 ÷ (1 + ratio)</code>
+<code class="formula">Esperanza = aciertos × ratio − fallos</code>
+<p>La esperanza está en "unidades de riesgo" (R): una esperanza de 0,4 significa que de media ganas 0,4 veces lo que arriesgas en cada operación.</p>
+<h2>Ejemplo</h2>
+<p>Entrada a 100, stop en 95 y objetivo en 115: arriesgas 5 para ganar 15, un ratio de <strong>1:3</strong>. Te basta con acertar un 25 % de las veces para no perder. Si aciertas el 40 %, la esperanza es 0,4 × 3 − 0,6 = 0,6 R por operación.</p>
+<p>Un ratio alto no sirve si el objetivo casi nunca se alcanza: lo que importa es la combinación de ratio y porcentaje de aciertos. No incluimos comisiones ni deslizamientos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué ratio riesgo/beneficio es bueno?</summary><p>Muchos traders buscan al menos 1:2. Pero un sistema con ratio 1:1 y un 60 % de aciertos también gana dinero.</p></details><details><summary>¿Sirve para operaciones cortas?</summary><p>Sí: en un corto el stop está por encima de la entrada y el objetivo por debajo. La calculadora lo detecta sola.</p></details><details><summary>¿Qué es la esperanza matemática?</summary><p>Lo que ganarías o perderías de media por operación si repitieras muchas veces el mismo tipo de operación.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tamano-posicion-trading/"><strong>Tamaño de posición según el riesgo (trading)</strong><span>Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.</span></a><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../recuperar-perdidas/"><strong>Cuánto tiene que subir una inversión para recuperar una caída</strong><span>Calcula qué porcentaje tiene que subir una acción, un fondo o una cripto para recuperar una caída, y cuántos años tardaría con una rentabilidad anual.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ent", "tipo": "numero"}, {"id": "stop", "tipo": "numero"}, {"id": "obj", "tipo": "numero"}, {"id": "acierto", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var e = Number(v.ent), s = Number(v.stop), o = Number(v.obj), w = (Number(v.acierto) || 0) / 100;
+if (!(e > 0 && s > 0 && o > 0)) return "Escribe la entrada, el stop y el objetivo.";
+var riesgo = Math.abs(e - s), ben = Math.abs(o - e);
+if (riesgo === 0) return "El stop tiene que ser distinto de la entrada.";
+if ((s < e) !== (o > e)) return "El stop y el objetivo tienen que estar a lados opuestos de la entrada.";
+var ratio = ben / riesgo;
+var r = [
+  ["Ratio riesgo/beneficio", "1 : " + ratio.toFixed(2).replace(".", ","), "texto"],
+  ["Ganas por cada euro que arriesgas", ratio, "num"],
+  ["Aciertos mínimos para no perder dinero", 1 / (1 + ratio) * 100, "pct"],
+  ["Riesgo (% sobre la entrada)", riesgo / e * 100, "pct"],
+  ["Beneficio (% sobre la entrada)", ben / e * 100, "pct"],
+];
+if (w > 0) {
+  var esp = w * ratio - (1 - w);
+  r.push(["Esperanza por operación (en unidades de riesgo)", esp, "num"]);
+  r.push(["Veredicto", esp > 0 ? "Con ese porcentaje de aciertos, el sistema gana a la larga" : "Con ese porcentaje de aciertos, el sistema pierde a la larga", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

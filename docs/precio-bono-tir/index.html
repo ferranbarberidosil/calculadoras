@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el precio de un bono y su TIR (rentabilidad al vencimiento) | TodoCalcula</title>
+<meta name="description" content="Calcula el precio de un bono a partir de su cupón, plazo y rentabilidad de mercado, o su TIR a partir del precio, y la rentabilidad por cupón.">
+<link rel="canonical" href="https://todocalcula.es/precio-bono-tir/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el precio de un bono y su TIR (rentabilidad al vencimiento) | TodoCalcula">
+<meta property="og:description" content="Calcula el precio de un bono a partir de su cupón, plazo y rentabilidad de mercado, o su TIR a partir del precio, y la rentabilidad por cupón.">
+<meta property="og:url" content="https://todocalcula.es/precio-bono-tir/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Precio de un bono y rentabilidad hasta el vencimiento (TIR)", "url": "https://todocalcula.es/precio-bono-tir/", "description": "Calcula el precio de un bono a partir de su cupón, plazo y rentabilidad de mercado, o su TIR a partir del precio, y la rentabilidad por cupón.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué un bono cotiza por debajo de 100?", "acceptedAnswer": {"@type": "Answer", "text": "Porque su cupón es menor que la rentabilidad que pide hoy el mercado: el precio baja hasta que su rentabilidad total iguala la del mercado."}}, {"@type": "Question", "name": "¿La TIR es lo que voy a ganar seguro?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si mantienes el bono hasta el vencimiento, el emisor paga todo y reinviertes los cupones a la misma rentabilidad. Si lo vendes antes, depende del precio de ese momento."}}, {"@type": "Question", "name": "¿Esto sirve para Bonos y Obligaciones del Estado?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: pagan un cupón anual y se devuelven a 100 al vencimiento. Puedes ver los cupones y precios en la web del Tesoro Público."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Precio de un bono y rentabilidad hasta el vencimiento (TIR)", "item": "https://todocalcula.es/precio-bono-tir/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Precio de un bono y rentabilidad hasta el vencimiento (TIR)</span></nav>
+  <h1>Precio de un bono y rentabilidad hasta el vencimiento (TIR)</h1>
+  <p class="intro">Escribe el nominal, el cupón anual, los años hasta el vencimiento y la frecuencia de pago. Luego elige si conoces la rentabilidad de mercado (para sacar el precio) o el precio (para sacar la TIR).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="nom"><span class="et">Valor nominal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="nom" name="nom" value="1000"><span>€</span></div></label><label class="campo" for="cup"><span class="et">Cupón anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="cup" name="cup" value="3"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Años hasta el vencimiento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0.5" id="anios" name="anios" value="5"><span>años</span></div></label><label class="campo" for="freq"><span class="et">Pago de cupones</span><select id="freq" name="freq"><option value="1" selected>Anual</option><option value="2">Semestral</option></select></label><label class="campo" for="modo"><span class="et">Dato que conoces</span><select id="modo" name="modo"><option value="tir" selected>La rentabilidad de mercado (TIR)</option><option value="precio">El precio del bono</option></select></label><label class="campo" for="dato" data-segun="{&quot;modo&quot;: {&quot;tir&quot;: &quot;Rentabilidad de mercado (%)&quot;, &quot;precio&quot;: &quot;Precio (en % del nominal, por ejemplo 97,5)&quot;}}"><span class="et">Rentabilidad de mercado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="dato" name="dato" value="3.5"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El precio de un bono es el valor presente de todo lo que vas a cobrar: los cupones y el nominal al vencimiento, descontados con la rentabilidad que pide el mercado.</p>
+<code class="formula">Precio = Σ cupón ÷ (1 + TIR)<sup>t</sup> + nominal ÷ (1 + TIR)<sup>n</sup></code>
+<p>La <strong>TIR</strong> (rentabilidad hasta el vencimiento) es la rentabilidad que hace que esa suma sea igual al precio. Si conoces el precio, la buscamos por aproximaciones sucesivas. Con cupones semestrales, se paga la mitad del cupón cada seis meses.</p>
+<h2>Ejemplo</h2>
+<p>Un bono de 1.000 € con un cupón del 3 % anual a 5 años, cuando el mercado pide un 3,5 %, vale unos <strong>977,42 €</strong> (97,74 %). Si lo compras a ese precio y lo mantienes hasta el vencimiento, ganarás un 3,5 % anual.</p>
+<h2>Precio y tipos de interés</h2>
+<p>Cuando los tipos de interés suben, el precio de los bonos ya emitidos baja, y al revés. Cuanto más largo es el plazo, más se mueve el precio.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué un bono cotiza por debajo de 100?</summary><p>Porque su cupón es menor que la rentabilidad que pide hoy el mercado: el precio baja hasta que su rentabilidad total iguala la del mercado.</p></details><details><summary>¿La TIR es lo que voy a ganar seguro?</summary><p>Solo si mantienes el bono hasta el vencimiento, el emisor paga todo y reinviertes los cupones a la misma rentabilidad. Si lo vendes antes, depende del precio de ese momento.</p></details><details><summary>¿Esto sirve para Bonos y Obligaciones del Estado?</summary><p>Sí: pagan un cupón anual y se devuelven a 100 al vencimiento. Puedes ver los cupones y precios en la web del Tesoro Público.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rentabilidad-letras-del-tesoro/"><strong>Rentabilidad de las Letras del Tesoro</strong><span>Calcula cuánto ganas con Letras del Tesoro de 3, 6, 9 o 12 meses según el precio de compra o el tipo de interés de la subasta, y su rentabilidad anual.</span></a><a class="tarjeta" href="../valor-presente/"><strong>Valor presente: cuánto vale hoy un dinero futuro</strong><span>Calcula el valor actual de una cantidad que recibirás dentro de unos años, o cuánto tienes que invertir hoy para tener una cifra en el futuro.</span></a><a class="tarjeta" href="../valor-actual-neto-van/"><strong>Calculadora del VAN y la TIR de una inversión</strong><span>Calcula el valor actual neto (VAN), la tasa interna de rentabilidad (TIR) y el plazo de recuperación de una inversión a partir de sus flujos de caja.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "nom", "tipo": "numero"}, {"id": "cup", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "freq", "tipo": "opciones"}, {"id": "modo", "tipo": "opciones"}, {"id": "dato", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var N = Number(v.nom), c = Number(v.cup) / 100, a = Number(v.anios), f = Number(v.freq), x = Number(v.dato);
+if (!(N > 0 && a > 0)) return "Escribe el nominal y los años.";
+if (!(c >= 0)) return "El cupón no puede ser negativo.";
+var n = Math.max(1, Math.round(a * f)), cf = N * c / f;
+var precioDe = function (y) { var p = 0, i = y / f; for (var k = 1; k <= n; k++) p += cf / Math.pow(1 + i, k); return p + N / Math.pow(1 + i, n); };
+var P, Y;
+if (v.modo === "tir") { if (!(x > -50)) return "Escribe una rentabilidad válida."; Y = x / 100; P = precioDe(Y); }
+else {
+  if (!(x > 0)) return "Escribe el precio en % del nominal.";
+  P = N * x / 100;
+  var lo = -0.5, hi = 1;
+  for (var it = 0; it < 200; it++) { var mid = (lo + hi) / 2; if (precioDe(mid) > P) lo = mid; else hi = mid; }
+  Y = (lo + hi) / 2;
+}
+return [
+  ["Precio del bono", P, "eur"],
+  ["Precio en % del nominal", P / N * 100, "num"],
+  ["Rentabilidad hasta el vencimiento (TIR)", Y * 100, "pct"],
+  ["Rentabilidad por cupón (cupón ÷ precio)", N * c / P * 100, "pct"],
+  ["Cupones que cobrarás en total", cf * n, "eur"],
+  ["Cotiza", P > N + 0.005 ? "Con prima (por encima del nominal)" : P < N - 0.005 ? "Al descuento (por debajo del nominal)" : "A la par", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

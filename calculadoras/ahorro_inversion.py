@@ -2303,4 +2303,264 @@ return r;
         ],
         "relacionadas": ["per-acciones", "valor-actual-neto-van", "dividendos", "rentabilidad-inversion"],
     },
+{
+        "slug": "rentabilidad-total-accion",
+        "titulo": "Rentabilidad total de una acción con dividendos",
+        "titulo_seo": "Rentabilidad total de una acción: revalorización más dividendos, total y anual",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad total de una acción sumando la subida del precio y los dividendos cobrados, en total y anualizada, por acción o por tu posición.",
+        "palabras": ["rentabilidad total accion", "rentabilidad con dividendos", "total return accion", "revalorizacion mas dividendos", "rentabilidad anualizada accion", "rentabilidad historica accion", "cuanto ha rentado una accion"],
+        "intro": "Escribe el precio al que compraste, el precio actual, los dividendos cobrados por acción en todo el periodo y los años que han pasado.",
+        "campos": [
+            {"id": "pc", "etiqueta": "Precio de compra", "valor": 30, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "pa", "etiqueta": "Precio actual", "valor": 36, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "div", "etiqueta": "Dividendos cobrados por acción en total", "valor": 4.5, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "anios", "etiqueta": "Años que la has tenido", "valor": 3, "min": 0, "paso": "any", "unidad": "años"},
+            {"id": "n", "etiqueta": "Número de acciones (opcional)", "valor": 100, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var pc = Number(v.pc), pa = Number(v.pa), d = Number(v.div) || 0, a = Number(v.anios) || 0, n = Number(v.n) || 0;
+if (!(pc > 0)) return "Escribe el precio de compra.";
+if (!(pa >= 0)) return "Escribe el precio actual.";
+var rev = (pa - pc) / pc, rd = d / pc, tot = rev + rd;
+var r = [
+  ["Rentabilidad total", tot * 100, "pct"],
+  ["Por revalorización del precio", rev * 100, "pct"],
+  ["Por dividendos", rd * 100, "pct"],
+];
+if (a > 0 && 1 + tot > 0) r.push(["Rentabilidad anual (anualizada)", (Math.pow(1 + tot, 1 / a) - 1) * 100, "pct"]);
+if (a > 0) r.push(["Rentabilidad por dividendo media al año (sobre tu precio)", rd / a * 100, "pct"]);
+if (n > 0) r.push([tot >= 0 ? "Ganancia de tu posición" : "Pérdida de tu posición", Math.abs(n * (pa - pc + d)), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La rentabilidad de una acción tiene dos partes: lo que sube (o baja) su precio y los dividendos que reparte. Mirar solo el precio subestima mucho lo que ganan las empresas que reparten dividendos.</p>
+<code class="formula">Rentabilidad total = (precio actual − precio de compra + dividendos) ÷ precio de compra</code>
+<code class="formula">Rentabilidad anual = (1 + rentabilidad total)<sup>1 ÷ años</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Compras a 30 €, ahora vale 36 € y has cobrado 4,50 € de dividendos en 3 años: la revalorización es del 20 %, los dividendos suman un 15 % y la rentabilidad total, un <strong>35 %</strong>, un 10,5 % anual. Con 100 acciones, has ganado 1.050 €.</p>
+<p>Suponemos que los dividendos no se reinvierten. Si los reinviertes, la rentabilidad sería algo mayor (mira la calculadora de dividendos reinvertidos). Los dividendos cobrados suelen ser netos de la retención del 19 %; usa brutos o netos según quieras compararlo.</p>
+""",
+        "faq": [
+            ("¿Qué es la rentabilidad sobre el precio de compra (yield on cost)?", "Es el dividendo anual dividido entre lo que pagaste por la acción. Si la empresa sube su dividendo con los años, tu rentabilidad sobre coste crece aunque compraras hace tiempo."),
+            ("¿Cómo comparo con un índice?", "Usa la versión del índice con dividendos (índice de rentabilidad total o net return), no la del precio, que no incluye los dividendos."),
+            ("¿Pongo los dividendos brutos o netos?", "Para comparar con otras inversiones, brutos. Para saber lo que te ha quedado en el bolsillo, netos."),
+        ],
+        "relacionadas": ["dividendos", "ganancia-perdida-acciones", "dividendos-reinvertidos", "crecimiento-anual-cagr"],
+    },
+{
+        "slug": "dividendos-reinvertidos",
+        "titulo": "Dividendos reinvertidos: cuánto crece tu inversión",
+        "titulo_seo": "Reinvertir dividendos: cuánto crece la inversión con interés compuesto",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto crece una cartera de acciones si reinviertes los dividendos, con la subida del dividendo y del precio, frente a cobrarlos.",
+        "palabras": ["reinvertir dividendos", "dividendos reinvertidos", "drip calculadora", "interes compuesto dividendos", "bola de nieve dividendos", "crecimiento dividendo", "cartera dividendos años"],
+        "intro": "Escribe lo que inviertes, la rentabilidad por dividendo, cuánto sube el dividendo y el precio cada año, y si vas a aportar dinero cada año.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Inversión inicial", "valor": 20000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "ap", "etiqueta": "Aportación anual", "valor": 3000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "y", "etiqueta": "Rentabilidad por dividendo", "valor": 4, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "gp", "etiqueta": "Subida anual del precio de las acciones", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "imp", "etiqueta": "Impuestos sobre los dividendos", "valor": 19, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años", "valor": 20, "min": 1, "max": 70, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var ini = Number(v.ini) || 0, ap = Number(v.ap) || 0, y = Number(v.y) / 100, gp = Number(v.gp) / 100, t = (Number(v.imp) || 0) / 100, n = Math.floor(Number(v.anios));
+if (!(ini > 0 || ap > 0)) return "Escribe una inversión inicial o una aportación anual.";
+if (!(y >= 0 && n >= 1)) return "Revisa la rentabilidad por dividendo y los años.";
+var a = ini, b = ini, cob = 0, divA = 0;
+for (var i = 0; i < n; i++) {
+  divA = a * y * (1 - t);
+  a = a * (1 + gp) + divA + ap;
+  var divB = b * y * (1 - t);
+  cob += divB;
+  b = b * (1 + gp) + ap;
+}
+var aport = ini + ap * n;
+return [
+  ["Valor final reinvirtiendo", a, "eur0"],
+  ["Valor final cobrando los dividendos", b, "eur0"],
+  ["Dividendos cobrados por el camino (sin reinvertir)", cob, "eur0"],
+  ["Ventaja de reinvertir", a - b - cob, "eur0"],
+  ["Dividendos netos del último año reinvirtiendo", divA, "eur0"],
+  ["Al mes", divA / 12, "eur0"],
+  ["Dinero aportado", aport, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo lo calculamos</h2>
+<p>Cada año la cartera sube con el precio de las acciones, cobra los dividendos (menos impuestos) y, si reinviertes, compra más acciones con ellos. Las nuevas acciones también reparten dividendos: es el interés compuesto.</p>
+<code class="formula">Valor del año siguiente = valor × (1 + subida del precio) + dividendos netos + aportación</code>
+<p>Como la rentabilidad por dividendo se mantiene constante, el dividendo de cada acción sube al mismo ritmo que su precio.</p>
+<h2>Ejemplo</h2>
+<p>20.000 € iniciales más 3.000 € al año durante 20 años, con un 4 % de dividendo, un 3 % de subida del precio y un 19 % de impuestos: reinvirtiendo acabas con unos 180.000 €; cobrando los dividendos, con unos 117.000 € más unos 40.000 € cobrados por el camino. Reinvertir te deja unos 24.000 € más, y unos 5.400 € netos al año en dividendos.</p>
+<p>En España, los fondos de acumulación reinvierten los dividendos sin pagar impuestos hasta que vendes, así que la ventaja aún es mayor.</p>
+""",
+        "faq": [
+            ("¿Hay que pagar impuestos si reinvierto los dividendos?", "Sí: los dividendos de acciones tributan al cobrarlos aunque los reinviertas. Con fondos de inversión de acumulación no, porque el fondo los reinvierte dentro."),
+            ("¿Qué rentabilidad por dividendo es realista?", "Una cartera diversificada de empresas que reparten dividendos suele estar entre el 2,5 y el 5 % anual."),
+            ("¿Qué subida de precio pongo?", "Algo prudente, entre el 2 y el 5 % anual. Con el dividendo, la rentabilidad total quedaría en el 6 a 9 % que ha dado la bolsa a largo plazo."),
+        ],
+        "relacionadas": ["dividendos", "dividendos-necesarios-vivir", "interes-compuesto", "rentabilidad-total-accion"],
+    },
+{
+        "slug": "tamano-posicion-trading",
+        "titulo": "Tamaño de posición según el riesgo (trading)",
+        "titulo_seo": "Calcular el tamaño de posición en trading según el riesgo y el stop loss",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.",
+        "palabras": ["tamaño de posicion", "calcular tamaño posicion trading", "gestion del riesgo trading", "regla del 1 por ciento", "cuantas acciones comprar stop loss", "position size calculator", "riesgo por operacion"],
+        "intro": "Escribe el capital de tu cuenta, el porcentaje que estás dispuesto a perder en la operación, el precio de entrada y el del stop loss.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital de la cuenta", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "riesgo", "etiqueta": "Riesgo máximo por operación", "valor": 1, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "ent", "etiqueta": "Precio de entrada", "valor": 50, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "stop", "etiqueta": "Precio del stop loss", "valor": 47, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var c = Number(v.cap), rg = Number(v.riesgo) / 100, e = Number(v.ent), s = Number(v.stop);
+if (!(c > 0)) return "Escribe el capital de la cuenta.";
+if (!(rg > 0)) return "Escribe el riesgo por operación.";
+if (!(e > 0 && s > 0)) return "Escribe el precio de entrada y el del stop.";
+if (e === s) return "El stop tiene que ser distinto del precio de entrada.";
+var dist = Math.abs(e - s), maxPer = c * rg;
+var n = Math.floor(maxPer / dist);
+var r = [
+  ["Acciones o unidades a comprar", n, "int"],
+  ["Tamaño de la posición", n * e, "eur"],
+  ["Pérdida máxima si salta el stop", n * dist, "eur"],
+  ["Distancia al stop", dist / e * 100, "pct"],
+  ["Operación", s < e ? "Larga (compras y el stop está debajo)" : "Corta (vendes y el stop está encima)", "texto"],
+];
+if (n * e > c) r.push(["Aviso", "La posición es mayor que tu capital: necesitarías apalancamiento. Aleja el stop o reduce el riesgo", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La gestión del riesgo empieza por decidir cuánto puedes perder en cada operación, no cuánto quieres ganar. Con eso y la distancia al stop loss sale el tamaño:</p>
+<code class="formula">Pérdida máxima = capital × riesgo por operación</code>
+<code class="formula">Unidades = pérdida máxima ÷ (precio de entrada − stop loss)</code>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € y un riesgo del 1 % (100 €), entrando a 50 € con el stop en 47 € (3 € de distancia), puedes comprar 33 acciones: una posición de 1.650 €. Si salta el stop, pierdes 99 €.</p>
+<h2>La regla del 1 o 2 %</h2>
+<p>Muchos traders no arriesgan más del 1 o 2 % de la cuenta por operación. Así, una racha de 10 pérdidas seguidas solo les quita un 10 a 20 %. El trading es muy arriesgado y la mayoría de particulares pierde dinero: no operes con dinero que necesites.</p>
+""",
+        "faq": [
+            ("¿El stop loss garantiza la pérdida máxima?", "No del todo: si el precio abre con un hueco (gap) por debajo del stop, la orden se ejecuta al primer precio disponible y la pérdida puede ser mayor."),
+            ("¿Cuento las comisiones?", "Conviene: resta las comisiones de ida y vuelta del riesgo máximo antes de calcular, sobre todo en posiciones pequeñas."),
+            ("¿Sirve para criptomonedas o divisas?", "Sí. En cripto admite decimales: usa el resultado como importe y divide entre el precio. En divisas, el cálculo se hace en pips y depende del tamaño del lote."),
+        ],
+        "relacionadas": ["ratio-riesgo-beneficio", "ganancia-perdida-acciones", "recuperar-perdidas", "porcentaje"],
+    },
+{
+        "slug": "ratio-riesgo-beneficio",
+        "titulo": "Ratio riesgo/beneficio de una operación",
+        "titulo_seo": "Ratio riesgo beneficio en trading y porcentaje de aciertos necesario",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.",
+        "palabras": ["ratio riesgo beneficio", "riesgo beneficio trading", "take profit stop loss ratio", "porcentaje de aciertos necesario", "esperanza matematica trading", "risk reward ratio", "ratio 1 a 3"],
+        "intro": "Escribe el precio de entrada, el stop loss y el objetivo (take profit). Si sabes tu porcentaje de aciertos, te decimos si tu sistema gana dinero a la larga.",
+        "campos": [
+            {"id": "ent", "etiqueta": "Precio de entrada", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "stop", "etiqueta": "Stop loss", "valor": 95, "min": 0, "paso": "any"},
+            {"id": "obj", "etiqueta": "Objetivo (take profit)", "valor": 115, "min": 0, "paso": "any"},
+            {"id": "acierto", "etiqueta": "Tu porcentaje de aciertos (opcional)", "valor": 40, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var e = Number(v.ent), s = Number(v.stop), o = Number(v.obj), w = (Number(v.acierto) || 0) / 100;
+if (!(e > 0 && s > 0 && o > 0)) return "Escribe la entrada, el stop y el objetivo.";
+var riesgo = Math.abs(e - s), ben = Math.abs(o - e);
+if (riesgo === 0) return "El stop tiene que ser distinto de la entrada.";
+if ((s < e) !== (o > e)) return "El stop y el objetivo tienen que estar a lados opuestos de la entrada.";
+var ratio = ben / riesgo;
+var r = [
+  ["Ratio riesgo/beneficio", "1 : " + ratio.toFixed(2).replace(".", ","), "texto"],
+  ["Ganas por cada euro que arriesgas", ratio, "num"],
+  ["Aciertos mínimos para no perder dinero", 1 / (1 + ratio) * 100, "pct"],
+  ["Riesgo (% sobre la entrada)", riesgo / e * 100, "pct"],
+  ["Beneficio (% sobre la entrada)", ben / e * 100, "pct"],
+];
+if (w > 0) {
+  var esp = w * ratio - (1 - w);
+  r.push(["Esperanza por operación (en unidades de riesgo)", esp, "num"]);
+  r.push(["Veredicto", esp > 0 ? "Con ese porcentaje de aciertos, el sistema gana a la larga" : "Con ese porcentaje de aciertos, el sistema pierde a la larga", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Ratio = (objetivo − entrada) ÷ (entrada − stop loss)</code>
+<code class="formula">Aciertos mínimos = 1 ÷ (1 + ratio)</code>
+<code class="formula">Esperanza = aciertos × ratio − fallos</code>
+<p>La esperanza está en "unidades de riesgo" (R): una esperanza de 0,4 significa que de media ganas 0,4 veces lo que arriesgas en cada operación.</p>
+<h2>Ejemplo</h2>
+<p>Entrada a 100, stop en 95 y objetivo en 115: arriesgas 5 para ganar 15, un ratio de <strong>1:3</strong>. Te basta con acertar un 25 % de las veces para no perder. Si aciertas el 40 %, la esperanza es 0,4 × 3 − 0,6 = 0,6 R por operación.</p>
+<p>Un ratio alto no sirve si el objetivo casi nunca se alcanza: lo que importa es la combinación de ratio y porcentaje de aciertos. No incluimos comisiones ni deslizamientos.</p>
+""",
+        "faq": [
+            ("¿Qué ratio riesgo/beneficio es bueno?", "Muchos traders buscan al menos 1:2. Pero un sistema con ratio 1:1 y un 60 % de aciertos también gana dinero."),
+            ("¿Sirve para operaciones cortas?", "Sí: en un corto el stop está por encima de la entrada y el objetivo por debajo. La calculadora lo detecta sola."),
+            ("¿Qué es la esperanza matemática?", "Lo que ganarías o perderías de media por operación si repitieras muchas veces el mismo tipo de operación."),
+        ],
+        "relacionadas": ["tamano-posicion-trading", "probabilidad", "ganancia-perdida-acciones", "recuperar-perdidas"],
+    },
+{
+        "slug": "precio-bono-tir",
+        "titulo": "Precio de un bono y rentabilidad hasta el vencimiento (TIR)",
+        "titulo_seo": "Calcular el precio de un bono y su TIR (rentabilidad al vencimiento)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el precio de un bono a partir de su cupón, plazo y rentabilidad de mercado, o su TIR a partir del precio, y la rentabilidad por cupón.",
+        "palabras": ["precio de un bono", "tir bono", "rentabilidad al vencimiento", "yield to maturity", "calcular tir bono", "bono cupon precio", "bonos del estado rentabilidad"],
+        "intro": "Escribe el nominal, el cupón anual, los años hasta el vencimiento y la frecuencia de pago. Luego elige si conoces la rentabilidad de mercado (para sacar el precio) o el precio (para sacar la TIR).",
+        "campos": [
+            {"id": "nom", "etiqueta": "Valor nominal", "valor": 1000, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "cup", "etiqueta": "Cupón anual", "valor": 3, "min": 0, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años hasta el vencimiento", "valor": 5, "min": 0.5, "paso": "any", "unidad": "años"},
+            {"id": "freq", "etiqueta": "Pago de cupones", "tipo": "opciones", "valor": 1, "opciones": [(1, "Anual"), (2, "Semestral")]},
+            {"id": "modo", "etiqueta": "Dato que conoces", "tipo": "opciones", "valor": "tir", "opciones": [("tir", "La rentabilidad de mercado (TIR)"), ("precio", "El precio del bono")]},
+            {"id": "dato", "etiqueta": "Rentabilidad de mercado", "valor": 3.5, "paso": "any", "unidad": "%",
+             "segun": {"modo": {"tir": "Rentabilidad de mercado (%)", "precio": "Precio (en % del nominal, por ejemplo 97,5)"}}},
+        ],
+        "calculo": r"""
+var N = Number(v.nom), c = Number(v.cup) / 100, a = Number(v.anios), f = Number(v.freq), x = Number(v.dato);
+if (!(N > 0 && a > 0)) return "Escribe el nominal y los años.";
+if (!(c >= 0)) return "El cupón no puede ser negativo.";
+var n = Math.max(1, Math.round(a * f)), cf = N * c / f;
+var precioDe = function (y) { var p = 0, i = y / f; for (var k = 1; k <= n; k++) p += cf / Math.pow(1 + i, k); return p + N / Math.pow(1 + i, n); };
+var P, Y;
+if (v.modo === "tir") { if (!(x > -50)) return "Escribe una rentabilidad válida."; Y = x / 100; P = precioDe(Y); }
+else {
+  if (!(x > 0)) return "Escribe el precio en % del nominal.";
+  P = N * x / 100;
+  var lo = -0.5, hi = 1;
+  for (var it = 0; it < 200; it++) { var mid = (lo + hi) / 2; if (precioDe(mid) > P) lo = mid; else hi = mid; }
+  Y = (lo + hi) / 2;
+}
+return [
+  ["Precio del bono", P, "eur"],
+  ["Precio en % del nominal", P / N * 100, "num"],
+  ["Rentabilidad hasta el vencimiento (TIR)", Y * 100, "pct"],
+  ["Rentabilidad por cupón (cupón ÷ precio)", N * c / P * 100, "pct"],
+  ["Cupones que cobrarás en total", cf * n, "eur"],
+  ["Cotiza", P > N + 0.005 ? "Con prima (por encima del nominal)" : P < N - 0.005 ? "Al descuento (por debajo del nominal)" : "A la par", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio de un bono es el valor presente de todo lo que vas a cobrar: los cupones y el nominal al vencimiento, descontados con la rentabilidad que pide el mercado.</p>
+<code class="formula">Precio = Σ cupón ÷ (1 + TIR)<sup>t</sup> + nominal ÷ (1 + TIR)<sup>n</sup></code>
+<p>La <strong>TIR</strong> (rentabilidad hasta el vencimiento) es la rentabilidad que hace que esa suma sea igual al precio. Si conoces el precio, la buscamos por aproximaciones sucesivas. Con cupones semestrales, se paga la mitad del cupón cada seis meses.</p>
+<h2>Ejemplo</h2>
+<p>Un bono de 1.000 € con un cupón del 3 % anual a 5 años, cuando el mercado pide un 3,5 %, vale unos <strong>977,42 €</strong> (97,74 %). Si lo compras a ese precio y lo mantienes hasta el vencimiento, ganarás un 3,5 % anual.</p>
+<h2>Precio y tipos de interés</h2>
+<p>Cuando los tipos de interés suben, el precio de los bonos ya emitidos baja, y al revés. Cuanto más largo es el plazo, más se mueve el precio.</p>
+""",
+        "faq": [
+            ("¿Por qué un bono cotiza por debajo de 100?", "Porque su cupón es menor que la rentabilidad que pide hoy el mercado: el precio baja hasta que su rentabilidad total iguala la del mercado."),
+            ("¿La TIR es lo que voy a ganar seguro?", "Solo si mantienes el bono hasta el vencimiento, el emisor paga todo y reinviertes los cupones a la misma rentabilidad. Si lo vendes antes, depende del precio de ese momento."),
+            ("¿Esto sirve para Bonos y Obligaciones del Estado?", "Sí: pagan un cupón anual y se devuelven a 100 al vencimiento. Puedes ver los cupones y precios en la web del Tesoro Público."),
+        ],
+        "relacionadas": ["rentabilidad-letras-del-tesoro", "valor-presente", "valor-actual-neto-van", "interes-compuesto"],
+    },
 ]

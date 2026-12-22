@@ -367,3 +367,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] valor-oro-gramos — publicada el 2026-12-22
 - [x] per-acciones — publicada el 2026-12-22
 - [x] valor-intrinseco-graham — publicada el 2026-12-22
+- [x] rentabilidad-total-accion — publicada el 2026-12-22
+- [x] dividendos-reinvertidos — publicada el 2026-12-22
+- [x] tamano-posicion-trading — publicada el 2026-12-22
+- [x] ratio-riesgo-beneficio — publicada el 2026-12-22
+- [x] precio-bono-tir — publicada el 2026-12-22
