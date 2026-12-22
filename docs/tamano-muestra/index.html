@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el tamaño de muestra según el nivel de confianza y el margen de error | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas personas hay que encuestar según la población, el nivel de confianza (90, 95 o 99 %) y el margen de error que aceptas.">
+<link rel="canonical" href="https://todocalcula.es/tamano-muestra/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el tamaño de muestra según el nivel de confianza y el margen de error | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas personas hay que encuestar según la población, el nivel de confianza (90, 95 o 99 %) y el margen de error que aceptas.">
+<meta property="og:url" content="https://todocalcula.es/tamano-muestra/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del tamaño de muestra para una encuesta", "url": "https://todocalcula.es/tamano-muestra/", "description": "Calcula cuántas personas hay que encuestar según la población, el nivel de confianza (90, 95 o 99 %) y el margen de error que aceptas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas encuestas necesito para una población grande?", "acceptedAnswer": {"@type": "Answer", "text": "Con 95 % de confianza y 5 % de margen de error, 385 respuestas. Con un 3 % de error, 1.068."}}, {"@type": "Question", "name": "¿Qué nivel de confianza uso?", "acceptedAnswer": {"@type": "Answer", "text": "El 95 % es el estándar en estudios de mercado y trabajos académicos. El 99 % exige muestras bastante más grandes."}}, {"@type": "Question", "name": "¿Por qué se usa una proporción del 50 %?", "acceptedAnswer": {"@type": "Answer", "text": "Porque p × (1 − p) es máximo con p = 0,5. Así te aseguras de que la muestra sea suficiente sea cual sea el resultado."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del tamaño de muestra para una encuesta", "item": "https://todocalcula.es/tamano-muestra/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del tamaño de muestra para una encuesta</span></nav>
+  <h1>Calculadora del tamaño de muestra para una encuesta</h1>
+  <p class="intro">Escribe cuántas personas forman la población (0 si es muy grande o no lo sabes), el nivel de confianza y el margen de error. Si no tienes una estimación previa, deja la proporción en el 50 %.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pob"><span class="et">Tamaño de la población</span><input type="number" inputmode="decimal" step="any" min="0" id="pob" name="pob" value="10000"><small>Pon 0 si es muy grande o desconocida.</small></label><label class="campo" for="conf"><span class="et">Nivel de confianza</span><select id="conf" name="conf"><option value="90">90 %</option><option value="95" selected>95 % (el más usado)</option><option value="99">99 %</option></select></label><label class="campo" for="e"><span class="et">Margen de error</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="e" name="e" value="5"><span>%</span></div></label><label class="campo" for="p"><span class="et">Proporción esperada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="p" name="p" value="50"><span>%</span></div><small>El 50 % da la muestra más grande, la opción más segura.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula el tamaño de una muestra</h2>
+<p>Para estimar una proporción (por ejemplo, qué porcentaje de clientes está satisfecho) con un nivel de confianza y un margen de error, se usa esta fórmula:</p>
+<code class="formula">n₀ = z² × p × (1 − p) ÷ e² · con población finita: n = n₀ ÷ (1 + (n₀ − 1) ÷ N)</code>
+<ul>
+<li><strong>z</strong>: depende del nivel de confianza: 1,645 para el 90 %, 1,96 para el 95 % y 2,576 para el 99 %.</li>
+<li><strong>p</strong>: la proporción que esperas encontrar. Si no lo sabes, se usa 0,5 (50 %), que da el tamaño más grande.</li>
+<li><strong>e</strong>: el margen de error en tanto por uno (5 % = 0,05).</li>
+<li><strong>N</strong>: el tamaño de la población. Si es muy grande, la corrección apenas cambia el resultado.</li>
+</ul>
+<p>Ejemplo: con 95 % de confianza, 5 % de error y p = 50 %, n₀ = 1,96² × 0,25 ÷ 0,0025 = 384,16. Para una población de 10.000 personas, n = 384,16 ÷ (1 + 383,16 ÷ 10.000) ≈ <strong>370</strong> encuestas.</p>
+<p>La fórmula supone que la muestra es aleatoria. Si solo responde quien quiere, el error real puede ser mucho mayor que el calculado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántas encuestas necesito para una población grande?</summary><p>Con 95 % de confianza y 5 % de margen de error, 385 respuestas. Con un 3 % de error, 1.068.</p></details><details><summary>¿Qué nivel de confianza uso?</summary><p>El 95 % es el estándar en estudios de mercado y trabajos académicos. El 99 % exige muestras bastante más grandes.</p></details><details><summary>¿Por qué se usa una proporción del 50 %?</summary><p>Porque p × (1 − p) es máximo con p = 0,5. Así te aseguras de que la muestra sea suficiente sea cual sea el resultado.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../media-mediana-moda/"><strong>Calculadora de media, mediana y moda</strong><span>Calcula la media, la mediana, la moda, el rango y la desviación típica de una lista de números. Pega los datos y listo.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pob", "tipo": "numero"}, {"id": "conf", "tipo": "opciones"}, {"id": "e", "tipo": "numero"}, {"id": "p", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var z = { 90: 1.645, 95: 1.96, 99: 2.576 }[v.conf];
+var e = v.e / 100, p = v.p / 100;
+if (!(e > 0 && e < 1)) return "El margen de error tiene que estar entre 0 y 100 % (lo habitual es entre 1 y 10 %).";
+if (!(p > 0 && p < 1)) return "La proporción esperada tiene que estar entre 0 y 100 % (sin incluirlos). Si no lo sabes, pon 50.";
+if (v.pob < 0) return "El tamaño de la población no puede ser negativo.";
+var n0 = z * z * p * (1 - p) / (e * e);
+var n = v.pob > 0 ? n0 / (1 + (n0 - 1) / v.pob) : n0;
+var r = [["Tamaño de muestra", Math.ceil(n - 1e-9), "int"], ["Muestra para población infinita", Math.ceil(n0 - 1e-9), "int"], ["Valor de z usado", z.toLocaleString("es-ES"), "texto"]];
+if (v.pob > 0) r.push(["Porcentaje de la población a encuestar", Math.ceil(n - 1e-9) / v.pob * 100, "pct"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

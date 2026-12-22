@@ -1365,4 +1365,289 @@ return r;
         ],
         "relacionadas": ["nota-media", "nota-media-expediente", "nota-examen-final", "regla-de-tres"],
     },
+{
+        "slug": "desviacion-tipica",
+        "titulo": "Calculadora de desviación típica y varianza",
+        "titulo_seo": "Calcular la desviación típica (estándar) y la varianza paso a paso",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.",
+        "palabras": ["desviacion tipica", "desviacion estandar", "varianza", "coeficiente de variacion", "dispersion", "estadistica", "muestra", "poblacion"],
+        "intro": "Escribe o pega los datos separados por espacios, punto y coma o saltos de línea. Para los decimales puedes usar coma o punto.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Lista de datos", "tipo": "texto", "valor": "2 4 4 4 5 5 7 9", "ejemplo": "Por ejemplo: 2 4 4 4 5 5 7 9"},
+            {"id": "tipo", "etiqueta": "Los datos son", "tipo": "opciones", "valor": "p", "opciones": [("p", "Toda la población (divide entre n)"), ("m", "Una muestra (divide entre n − 1)")]},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+var N = xs.length;
+if (N < 2) return "Escribe al menos dos números.";
+var media = xs.reduce(function (a, b) { return a + b; }, 0) / N;
+var sc = xs.reduce(function (a, x) { return a + (x - media) * (x - media); }, 0);
+var div = v.tipo === "m" ? N - 1 : N;
+var va = sc / div, de = Math.sqrt(va);
+var fmt = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [[v.tipo === "m" ? "Desviación típica (muestra)" : "Desviación típica (población)", fmt(de), "texto"],
+  ["Varianza", fmt(va), "texto"], ["Media", fmt(media), "texto"], ["Cantidad de datos (n)", N, "int"],
+  ["Suma de cuadrados de las desviaciones", fmt(sc), "texto"],
+  ["Coeficiente de variación", media !== 0 ? fmt(de / Math.abs(media) * 100) + " %" : "No se puede calcular (la media es 0)", "texto"],
+  [v.tipo === "m" ? "Desviación típica si fuera la población" : "Desviación típica si fuera una muestra", fmt(Math.sqrt(sc / (v.tipo === "m" ? N : N - 1))), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la desviación típica</h2>
+<p>La desviación típica (o desviación estándar) mide cuánto se separan los datos de su media. Se calcula en cuatro pasos:</p>
+<ol>
+<li>Calcula la media de los datos.</li>
+<li>Resta la media a cada dato y eleva el resultado al cuadrado.</li>
+<li>Suma esos cuadrados y divide entre n (población) o entre n − 1 (muestra). Eso es la <strong>varianza</strong>.</li>
+<li>Haz la raíz cuadrada de la varianza.</li>
+</ol>
+<code class="formula">σ = √( Σ(x − media)² ÷ n ) · s = √( Σ(x − media)² ÷ (n − 1) )</code>
+<p>Ejemplo: con 2, 4, 4, 4, 5, 5, 7 y 9, la media es 5 y la suma de cuadrados es 9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32. La varianza de población es 32 ÷ 8 = 4 y la desviación típica, <strong>2</strong>.</p>
+<p>Usa la fórmula de <strong>población</strong> si tienes todos los datos que te interesan (las notas de toda la clase) y la de <strong>muestra</strong> si son solo una parte con la que quieres estimar el total (una encuesta). El <strong>coeficiente de variación</strong> es la desviación típica dividida entre la media: sirve para comparar la dispersión de datos con escalas distintas.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre varianza y desviación típica?", "La desviación típica es la raíz cuadrada de la varianza. Tiene las mismas unidades que los datos, por eso se interpreta mejor."),
+            ("¿Por qué en la muestra se divide entre n − 1?", "Porque al usar la media de la muestra en lugar de la real, la dispersión sale algo más pequeña de lo que es. Dividir entre n − 1 corrige ese sesgo."),
+            ("¿Qué es una desviación típica alta?", "Que los datos están muy repartidos alrededor de la media. Depende de la escala: por eso se usa el coeficiente de variación para comparar."),
+        ],
+        "relacionadas": ["media-mediana-moda", "media-ponderada", "tamano-muestra", "nota-media"],
+    },
+    {
+        "slug": "tamano-muestra",
+        "titulo": "Calculadora del tamaño de muestra para una encuesta",
+        "titulo_seo": "Calcular el tamaño de muestra según el nivel de confianza y el margen de error",
+        "categoria": "matematicas",
+        "descripcion": "Calcula cuántas personas hay que encuestar según la población, el nivel de confianza (90, 95 o 99 %) y el margen de error que aceptas.",
+        "palabras": ["tamaño de muestra", "tamaño muestral", "calcular muestra encuesta", "margen de error", "nivel de confianza", "poblacion finita", "cuantas encuestas"],
+        "intro": "Escribe cuántas personas forman la población (0 si es muy grande o no lo sabes), el nivel de confianza y el margen de error. Si no tienes una estimación previa, deja la proporción en el 50 %.",
+        "campos": [
+            {"id": "pob", "etiqueta": "Tamaño de la población", "valor": 10000, "min": 0, "ayuda": "Pon 0 si es muy grande o desconocida."},
+            {"id": "conf", "etiqueta": "Nivel de confianza", "tipo": "opciones", "valor": "95", "opciones": [("90", "90 %"), ("95", "95 % (el más usado)"), ("99", "99 %")]},
+            {"id": "e", "etiqueta": "Margen de error", "valor": 5, "min": 0, "unidad": "%"},
+            {"id": "p", "etiqueta": "Proporción esperada", "valor": 50, "min": 0, "max": 100, "unidad": "%", "ayuda": "El 50 % da la muestra más grande, la opción más segura."},
+        ],
+        "calculo": r"""
+var z = { 90: 1.645, 95: 1.96, 99: 2.576 }[v.conf];
+var e = v.e / 100, p = v.p / 100;
+if (!(e > 0 && e < 1)) return "El margen de error tiene que estar entre 0 y 100 % (lo habitual es entre 1 y 10 %).";
+if (!(p > 0 && p < 1)) return "La proporción esperada tiene que estar entre 0 y 100 % (sin incluirlos). Si no lo sabes, pon 50.";
+if (v.pob < 0) return "El tamaño de la población no puede ser negativo.";
+var n0 = z * z * p * (1 - p) / (e * e);
+var n = v.pob > 0 ? n0 / (1 + (n0 - 1) / v.pob) : n0;
+var r = [["Tamaño de muestra", Math.ceil(n - 1e-9), "int"], ["Muestra para población infinita", Math.ceil(n0 - 1e-9), "int"], ["Valor de z usado", z.toLocaleString("es-ES"), "texto"]];
+if (v.pob > 0) r.push(["Porcentaje de la población a encuestar", Math.ceil(n - 1e-9) / v.pob * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el tamaño de una muestra</h2>
+<p>Para estimar una proporción (por ejemplo, qué porcentaje de clientes está satisfecho) con un nivel de confianza y un margen de error, se usa esta fórmula:</p>
+<code class="formula">n₀ = z² × p × (1 − p) ÷ e² · con población finita: n = n₀ ÷ (1 + (n₀ − 1) ÷ N)</code>
+<ul>
+<li><strong>z</strong>: depende del nivel de confianza: 1,645 para el 90 %, 1,96 para el 95 % y 2,576 para el 99 %.</li>
+<li><strong>p</strong>: la proporción que esperas encontrar. Si no lo sabes, se usa 0,5 (50 %), que da el tamaño más grande.</li>
+<li><strong>e</strong>: el margen de error en tanto por uno (5 % = 0,05).</li>
+<li><strong>N</strong>: el tamaño de la población. Si es muy grande, la corrección apenas cambia el resultado.</li>
+</ul>
+<p>Ejemplo: con 95 % de confianza, 5 % de error y p = 50 %, n₀ = 1,96² × 0,25 ÷ 0,0025 = 384,16. Para una población de 10.000 personas, n = 384,16 ÷ (1 + 383,16 ÷ 10.000) ≈ <strong>370</strong> encuestas.</p>
+<p>La fórmula supone que la muestra es aleatoria. Si solo responde quien quiere, el error real puede ser mucho mayor que el calculado.</p>
+""",
+        "faq": [
+            ("¿Cuántas encuestas necesito para una población grande?", "Con 95 % de confianza y 5 % de margen de error, 385 respuestas. Con un 3 % de error, 1.068."),
+            ("¿Qué nivel de confianza uso?", "El 95 % es el estándar en estudios de mercado y trabajos académicos. El 99 % exige muestras bastante más grandes."),
+            ("¿Por qué se usa una proporción del 50 %?", "Porque p × (1 − p) es máximo con p = 0,5. Así te aseguras de que la muestra sea suficiente sea cual sea el resultado."),
+        ],
+        "relacionadas": ["desviacion-tipica", "probabilidad", "porcentaje", "media-mediana-moda"],
+    },
+    {
+        "slug": "ecuacion-primer-grado",
+        "titulo": "Calculadora de ecuaciones de primer grado paso a paso",
+        "titulo_seo": "Resolver ecuaciones de primer grado (ax + b = cx + d) paso a paso",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve ecuaciones de primer grado del tipo ax + b = cx + d y te muestra los pasos: agrupar términos, despejar la x y comprobar el resultado.",
+        "palabras": ["ecuacion de primer grado", "ecuaciones lineales", "despejar x", "resolver ecuacion", "ax + b = c", "paso a paso", "ecuaciones 1 grado"],
+        "intro": "Escribe los coeficientes de la ecuación a·x + b = c·x + d. Si no hay x a la derecha, deja c en 0. Por ejemplo, 3x + 5 = 11 es a = 3, b = 5, c = 0 y d = 11.",
+        "campos": [
+            {"id": "a", "etiqueta": "a (número que multiplica a la x, a la izquierda)", "valor": 3, "paso": "any"},
+            {"id": "b", "etiqueta": "b (número suelto, a la izquierda)", "valor": 5, "paso": "any"},
+            {"id": "c", "etiqueta": "c (número que multiplica a la x, a la derecha)", "valor": 1, "paso": "any"},
+            {"id": "d", "etiqueta": "d (número suelto, a la derecha)", "valor": 11, "paso": "any"},
+        ],
+        "calculo": r"""
+var f = function (x) { return (Math.abs(x) < 1e-12 ? 0 : x).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var term = function (k, s) { return (k < 0 ? "− " : "+ ") + f(Math.abs(k)) + s; };
+var ec = f(v.a) + "x " + term(v.b, "") + " = " + f(v.c) + "x " + term(v.d, "");
+var A = v.a - v.c, B = v.d - v.b;
+var r = [];
+if (Math.abs(A) < 1e-12) {
+  r.push(["Solución", Math.abs(B) < 1e-12 ? "Infinitas soluciones: la igualdad se cumple para cualquier x" : "No tiene solución: queda " + f(-B) + " = 0, que es falso", "texto"]);
+  r.push(["Ecuación", ec, "texto"]);
+  return r;
+}
+var x = B / A;
+var frac = "";
+if ([v.a, v.b, v.c, v.d].every(function (k) { return Number.isInteger(k); })) {
+  var g = function (p, q) { return q ? g(q, p % q) : Math.abs(p); };
+  var m = g(B, A), nu = B / m, de = A / m;
+  if (de < 0) { nu = -nu; de = -de; }
+  if (de !== 1) frac = " = " + nu + "/" + de;
+}
+r.push(["Solución", "x = " + f(x) + frac, "texto"]);
+r.push(["Ecuación", ec, "texto"]);
+r.push(["Paso 1: x a un lado y números al otro", f(v.a) + "x − " + (v.c < 0 ? "(" + f(v.c) + ")" : f(v.c)) + "x = " + f(v.d) + " − " + (v.b < 0 ? "(" + f(v.b) + ")" : f(v.b)), "texto"]);
+r.push(["Paso 2: agrupar", f(A) + "x = " + f(B), "texto"]);
+r.push(["Paso 3: despejar x", "x = " + f(B) + " ÷ " + (A < 0 ? "(" + f(A) + ")" : f(A)) + " = " + f(x), "texto"]);
+r.push(["Comprobación", f(v.a * x + v.b) + " = " + f(v.c * x + v.d), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se resuelve una ecuación de primer grado</h2>
+<p>Una ecuación de primer grado es una igualdad en la que la incógnita x aparece sin elevar a ninguna potencia. Cualquiera se puede escribir como a·x + b = c·x + d y se resuelve en tres pasos:</p>
+<ol>
+<li><strong>Transponer términos</strong>: pasa las x a un lado y los números al otro. Lo que suma pasa restando y lo que resta pasa sumando.</li>
+<li><strong>Agrupar</strong>: suma los términos semejantes, de modo que quede (a − c)·x = d − b.</li>
+<li><strong>Despejar</strong>: divide entre el número que multiplica a la x.</li>
+</ol>
+<code class="formula">x = (d − b) ÷ (a − c)</code>
+<p>Ejemplo: 3x + 5 = x + 11 → 3x − x = 11 − 5 → 2x = 6 → <strong>x = 3</strong>. Comprobación: 3·3 + 5 = 14 y 3 + 11 = 14.</p>
+<p>Si al agrupar desaparece la x (a = c), hay dos casos: si también coinciden los números, la ecuación tiene infinitas soluciones; si no, no tiene ninguna.</p>
+""",
+        "faq": [
+            ("¿Cómo resuelvo 2x − 4 = 10?", "Pasa el −4 sumando: 2x = 14. Divide entre 2: x = 7. En la calculadora es a = 2, b = −4, c = 0 y d = 10."),
+            ("¿Y si la ecuación tiene paréntesis?", "Quita primero los paréntesis multiplicando: 2(x + 3) = 4x se convierte en 2x + 6 = 4x, que es a = 2, b = 6, c = 4 y d = 0."),
+            ("¿Y si tiene fracciones?", "Multiplica todos los términos por el mínimo común múltiplo de los denominadores para quitarlas, o escribe los coeficientes en decimal."),
+        ],
+        "relacionadas": ["ecuacion-segundo-grado", "sistema-ecuaciones-2x2", "regla-de-tres", "fracciones"],
+    },
+    {
+        "slug": "sistema-ecuaciones-2x2",
+        "titulo": "Calculadora de sistemas de dos ecuaciones con dos incógnitas",
+        "titulo_seo": "Resolver sistemas de ecuaciones 2x2 paso a paso (regla de Cramer)",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.",
+        "palabras": ["sistema de ecuaciones", "sistemas 2x2", "dos ecuaciones dos incognitas", "regla de cramer", "metodo de sustitucion", "reduccion", "igualacion", "resolver sistema"],
+        "intro": "Escribe los coeficientes de las dos ecuaciones en la forma a·x + b·y = c. Si una incógnita no aparece, su coeficiente es 0; si va restando, escríbelo en negativo.",
+        "campos": [
+            {"id": "a1", "etiqueta": "Ecuación 1: número que multiplica a la x", "valor": 2, "paso": "any"},
+            {"id": "b1", "etiqueta": "Ecuación 1: número que multiplica a la y", "valor": 3, "paso": "any"},
+            {"id": "c1", "etiqueta": "Ecuación 1: resultado (después del =)", "valor": 12, "paso": "any"},
+            {"id": "a2", "etiqueta": "Ecuación 2: número que multiplica a la x", "valor": 1, "paso": "any"},
+            {"id": "b2", "etiqueta": "Ecuación 2: número que multiplica a la y", "valor": -1, "paso": "any"},
+            {"id": "c2", "etiqueta": "Ecuación 2: resultado (después del =)", "valor": 1, "paso": "any"},
+        ],
+        "calculo": r"""
+var f = function (x) { return (Math.abs(x) < 1e-12 ? 0 : x).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var ec = function (a, b, c) { return f(a) + "x " + (b < 0 ? "− " : "+ ") + f(Math.abs(b)) + "y = " + f(c); };
+var D = v.a1 * v.b2 - v.a2 * v.b1, Dx = v.c1 * v.b2 - v.c2 * v.b1, Dy = v.a1 * v.c2 - v.a2 * v.c1;
+var r = [];
+if (Math.abs(D) < 1e-12) {
+  var nulas = [v.a1, v.b1, v.a2, v.b2].every(function (k) { return k === 0; });
+  if (nulas) return "Escribe los coeficientes de las ecuaciones: todos los de x e y son 0.";
+  var comp = Math.abs(Dx) < 1e-12 && Math.abs(Dy) < 1e-12;
+  r.push(["Solución", comp ? "Sistema compatible indeterminado: infinitas soluciones (las dos ecuaciones son la misma recta)" : "Sistema incompatible: no tiene solución (las rectas son paralelas)", "texto"]);
+} else {
+  r.push(["Solución", "x = " + f(Dx / D) + " · y = " + f(Dy / D), "texto"]);
+  r.push(["Tipo de sistema", "Compatible determinado (una única solución)", "texto"]);
+}
+r.push(["Ecuación 1", ec(v.a1, v.b1, v.c1), "texto"]);
+r.push(["Ecuación 2", ec(v.a2, v.b2, v.c2), "texto"]);
+r.push(["Determinante del sistema (D)", f(D), "texto"]);
+r.push(["Dx y Dy", f(Dx) + " y " + f(Dy), "texto"]);
+if (Math.abs(D) >= 1e-12) r.push(["Comprobación", f(v.a1 * Dx / D + v.b1 * Dy / D) + " = " + f(v.c1) + " · " + f(v.a2 * Dx / D + v.b2 * Dy / D) + " = " + f(v.c2), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se resuelve un sistema de dos ecuaciones</h2>
+<p>Un sistema de dos ecuaciones lineales con dos incógnitas tiene la forma:</p>
+<code class="formula">a₁x + b₁y = c₁ · a₂x + b₂y = c₂</code>
+<p>La calculadora usa la <strong>regla de Cramer</strong>, que da directamente la solución con tres determinantes:</p>
+<code class="formula">D = a₁b₂ − a₂b₁ · x = (c₁b₂ − c₂b₁) ÷ D · y = (a₁c₂ − a₂c₁) ÷ D</code>
+<p>Ejemplo: 2x + 3y = 12 y x − y = 1. D = 2·(−1) − 1·3 = −5; x = (12·(−1) − 1·3) ÷ (−5) = <strong>3</strong>; y = (2·1 − 1·12) ÷ (−5) = <strong>2</strong>.</p>
+<p>Si D = 0, las dos rectas son paralelas: si además Dx y Dy son 0, son la misma recta y hay infinitas soluciones (sistema compatible indeterminado); si no, no hay ninguna (incompatible). El resultado es el mismo que obtendrías por sustitución, igualación o reducción, los métodos que se enseñan en el instituto.</p>
+""",
+        "faq": [
+            ("¿Qué método es mejor: sustitución, igualación o reducción?", "Todos dan el mismo resultado. Sustitución va bien si una incógnita tiene coeficiente 1; reducción, si los coeficientes se anulan fácilmente al sumar o restar."),
+            ("¿Cómo escribo x − y = 1?", "Coeficiente de x = 1, coeficiente de y = −1 y resultado = 1."),
+            ("¿Qué significa que un sistema sea incompatible?", "Que no hay ningún par de valores que cumpla las dos ecuaciones a la vez: gráficamente, dos rectas paralelas que nunca se cortan."),
+        ],
+        "relacionadas": ["ecuacion-primer-grado", "ecuacion-segundo-grado", "distancia-entre-dos-puntos"],
+    },
+    {
+        "slug": "resolver-triangulo",
+        "titulo": "Calculadora para resolver triángulos: lados, ángulos y área",
+        "titulo_seo": "Resolver un triángulo: calcular lados, ángulos, área y perímetro",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.",
+        "palabras": ["resolver triangulo", "calcular angulos triangulo", "teorema del coseno", "teorema del seno", "area triangulo tres lados", "formula de heron", "triangulo"],
+        "intro": "Elige qué datos conoces. Los lados se llaman a, b y c, y cada ángulo (A, B y C) es el opuesto al lado con su misma letra. Los ángulos van en grados.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Conozco", "tipo": "opciones", "valor": "lll", "opciones": [("lll", "Los tres lados"), ("lal", "Dos lados y el ángulo que forman"), ("ala", "Un lado y los dos ángulos de sus extremos")]},
+            {"id": "a", "etiqueta": "Lado a", "valor": 3, "min": 0, "segun": {"modo": {"lll": "Lado a", "lal": None, "ala": "Lado a"}}},
+            {"id": "b", "etiqueta": "Lado b", "valor": 4, "min": 0, "segun": {"modo": {"lll": "Lado b", "lal": "Lado b", "ala": None}}},
+            {"id": "c", "etiqueta": "Lado c", "valor": 5, "min": 0, "segun": {"modo": {"lll": "Lado c", "lal": "Lado c", "ala": None}}},
+            {"id": "ga", "etiqueta": "Ángulo A (entre los lados b y c)", "valor": 60, "min": 0, "unidad": "°", "segun": {"modo": {"lll": None, "lal": "Ángulo A (entre los lados b y c)", "ala": None}}},
+            {"id": "gb", "etiqueta": "Ángulo B", "valor": 50, "min": 0, "unidad": "°", "segun": {"modo": {"lll": None, "lal": None, "ala": "Ángulo B"}}},
+            {"id": "gc", "etiqueta": "Ángulo C", "valor": 70, "min": 0, "unidad": "°", "segun": {"modo": {"lll": None, "lal": None, "ala": "Ángulo C"}}},
+        ],
+        "calculo": r"""
+var rad = Math.PI / 180, a, b, c, A, B, C;
+var acos = function (x) { return Math.acos(Math.max(-1, Math.min(1, x))) / rad; };
+if (v.modo === "lll") {
+  a = v.a; b = v.b; c = v.c;
+  if (!(a > 0 && b > 0 && c > 0)) return "Escribe los tres lados.";
+  if (a + b <= c || a + c <= b || b + c <= a) return "Con esos lados no se puede formar un triángulo: cada lado tiene que ser menor que la suma de los otros dos.";
+  A = acos((b * b + c * c - a * a) / (2 * b * c)); B = acos((a * a + c * c - b * b) / (2 * a * c)); C = 180 - A - B;
+} else if (v.modo === "lal") {
+  b = v.b; c = v.c; A = v.ga;
+  if (!(b > 0 && c > 0)) return "Escribe los lados b y c.";
+  if (!(A > 0 && A < 180)) return "El ángulo A tiene que estar entre 0 y 180 grados.";
+  a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * rad));
+  B = acos((a * a + c * c - b * b) / (2 * a * c)); C = 180 - A - B;
+} else {
+  a = v.a; B = v.gb; C = v.gc;
+  if (!(a > 0)) return "Escribe el lado a.";
+  if (!(B > 0 && C > 0 && B + C < 180)) return "Los ángulos B y C tienen que ser positivos y sumar menos de 180 grados.";
+  A = 180 - B - C;
+  b = a * Math.sin(B * rad) / Math.sin(A * rad); c = a * Math.sin(C * rad) / Math.sin(A * rad);
+}
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var g = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "°"; };
+var s = (a + b + c) / 2, area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+var eps = 1e-9 * Math.max(a, b, c);
+var lados = Math.abs(a - b) < eps && Math.abs(b - c) < eps ? "equilátero" : (Math.abs(a - b) < eps || Math.abs(b - c) < eps || Math.abs(a - c) < eps) ? "isósceles" : "escaleno";
+var mx = Math.max(A, B, C);
+var ang = Math.abs(mx - 90) < 1e-6 ? "rectángulo" : mx > 90 ? "obtusángulo" : "acutángulo";
+return [["Área", f(area), "texto"], ["Lados a, b y c", f(a) + " · " + f(b) + " · " + f(c), "texto"],
+  ["Ángulos A, B y C", g(A) + " · " + g(B) + " · " + g(C), "texto"], ["Perímetro", f(a + b + c), "texto"],
+  ["Tipo de triángulo", lados + " y " + ang, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se resuelve un triángulo</h2>
+<p>Resolver un triángulo es calcular sus tres lados y sus tres ángulos a partir de tres datos (al menos uno de ellos, un lado). La calculadora usa tres herramientas:</p>
+<code class="formula">Teorema del coseno: a² = b² + c² − 2bc·cos A · Teorema del seno: a ÷ sen A = b ÷ sen B = c ÷ sen C · A + B + C = 180°</code>
+<ul>
+<li><strong>Tres lados</strong>: el teorema del coseno da los ángulos.</li>
+<li><strong>Dos lados y el ángulo que forman</strong>: el teorema del coseno da el tercer lado y luego los ángulos.</li>
+<li><strong>Un lado y los dos ángulos contiguos</strong>: el tercer ángulo es lo que falta hasta 180° y el teorema del seno da los otros lados.</li>
+</ul>
+<p>El área se calcula con la <strong>fórmula de Herón</strong>: con s = (a + b + c) ÷ 2, área = √(s(s − a)(s − b)(s − c)).</p>
+<p>Ejemplo: un triángulo de lados 3, 4 y 5 tiene ángulos de 36,87°, 53,13° y 90° (es rectángulo), un perímetro de 12 y un área de 6.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo los ángulos de un triángulo sabiendo los tres lados?", "Con el teorema del coseno: cos A = (b² + c² − a²) ÷ (2bc), y lo mismo para los otros dos."),
+            ("¿Cómo sé si tres medidas forman un triángulo?", "Cada lado tiene que ser menor que la suma de los otros dos. Por ejemplo, 2, 3 y 6 no forman triángulo porque 2 + 3 < 6."),
+            ("¿Y si es un triángulo rectángulo?", "También sirve, pero si solo necesitas un lado, la calculadora del teorema de Pitágoras es más directa."),
+        ],
+        "relacionadas": ["pitagoras", "seno-coseno-tangente", "area-figuras", "perimetro-figuras"],
+    },
 ]

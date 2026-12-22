@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolver un triángulo: calcular lados, ángulos, área y perímetro | TodoCalcula</title>
+<meta name="description" content="Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.">
+<link rel="canonical" href="https://todocalcula.es/resolver-triangulo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resolver un triángulo: calcular lados, ángulos, área y perímetro | TodoCalcula">
+<meta property="og:description" content="Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.">
+<meta property="og:url" content="https://todocalcula.es/resolver-triangulo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora para resolver triángulos: lados, ángulos y área", "url": "https://todocalcula.es/resolver-triangulo/", "description": "Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo los ángulos de un triángulo sabiendo los tres lados?", "acceptedAnswer": {"@type": "Answer", "text": "Con el teorema del coseno: cos A = (b² + c² − a²) ÷ (2bc), y lo mismo para los otros dos."}}, {"@type": "Question", "name": "¿Cómo sé si tres medidas forman un triángulo?", "acceptedAnswer": {"@type": "Answer", "text": "Cada lado tiene que ser menor que la suma de los otros dos. Por ejemplo, 2, 3 y 6 no forman triángulo porque 2 + 3 < 6."}}, {"@type": "Question", "name": "¿Y si es un triángulo rectángulo?", "acceptedAnswer": {"@type": "Answer", "text": "También sirve, pero si solo necesitas un lado, la calculadora del teorema de Pitágoras es más directa."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora para resolver triángulos: lados, ángulos y área", "item": "https://todocalcula.es/resolver-triangulo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora para resolver triángulos: lados, ángulos y área</span></nav>
+  <h1>Calculadora para resolver triángulos: lados, ángulos y área</h1>
+  <p class="intro">Elige qué datos conoces. Los lados se llaman a, b y c, y cada ángulo (A, B y C) es el opuesto al lado con su misma letra. Los ángulos van en grados.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Conozco</span><select id="modo" name="modo"><option value="lll" selected>Los tres lados</option><option value="lal">Dos lados y el ángulo que forman</option><option value="ala">Un lado y los dos ángulos de sus extremos</option></select></label><label class="campo" for="a" data-segun="{&quot;modo&quot;: {&quot;lll&quot;: &quot;Lado a&quot;, &quot;lal&quot;: null, &quot;ala&quot;: &quot;Lado a&quot;}}"><span class="et">Lado a</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="3"></label><label class="campo" for="b" data-segun="{&quot;modo&quot;: {&quot;lll&quot;: &quot;Lado b&quot;, &quot;lal&quot;: &quot;Lado b&quot;, &quot;ala&quot;: null}}"><span class="et">Lado b</span><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="4"></label><label class="campo" for="c" data-segun="{&quot;modo&quot;: {&quot;lll&quot;: &quot;Lado c&quot;, &quot;lal&quot;: &quot;Lado c&quot;, &quot;ala&quot;: null}}"><span class="et">Lado c</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="5"></label><label class="campo" for="ga" data-segun="{&quot;modo&quot;: {&quot;lll&quot;: null, &quot;lal&quot;: &quot;Ángulo A (entre los lados b y c)&quot;, &quot;ala&quot;: null}}"><span class="et">Ángulo A (entre los lados b y c)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ga" name="ga" value="60"><span>°</span></div></label><label class="campo" for="gb" data-segun="{&quot;modo&quot;: {&quot;lll&quot;: null, &quot;lal&quot;: null, &quot;ala&quot;: &quot;Ángulo B&quot;}}"><span class="et">Ángulo B</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="gb" name="gb" value="50"><span>°</span></div></label><label class="campo" for="gc" data-segun="{&quot;modo&quot;: {&quot;lll&quot;: null, &quot;lal&quot;: null, &quot;ala&quot;: &quot;Ángulo C&quot;}}"><span class="et">Ángulo C</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="gc" name="gc" value="70"><span>°</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se resuelve un triángulo</h2>
+<p>Resolver un triángulo es calcular sus tres lados y sus tres ángulos a partir de tres datos (al menos uno de ellos, un lado). La calculadora usa tres herramientas:</p>
+<code class="formula">Teorema del coseno: a² = b² + c² − 2bc·cos A · Teorema del seno: a ÷ sen A = b ÷ sen B = c ÷ sen C · A + B + C = 180°</code>
+<ul>
+<li><strong>Tres lados</strong>: el teorema del coseno da los ángulos.</li>
+<li><strong>Dos lados y el ángulo que forman</strong>: el teorema del coseno da el tercer lado y luego los ángulos.</li>
+<li><strong>Un lado y los dos ángulos contiguos</strong>: el tercer ángulo es lo que falta hasta 180° y el teorema del seno da los otros lados.</li>
+</ul>
+<p>El área se calcula con la <strong>fórmula de Herón</strong>: con s = (a + b + c) ÷ 2, área = √(s(s − a)(s − b)(s − c)).</p>
+<p>Ejemplo: un triángulo de lados 3, 4 y 5 tiene ángulos de 36,87°, 53,13° y 90° (es rectángulo), un perímetro de 12 y un área de 6.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo calculo los ángulos de un triángulo sabiendo los tres lados?</summary><p>Con el teorema del coseno: cos A = (b² + c² − a²) ÷ (2bc), y lo mismo para los otros dos.</p></details><details><summary>¿Cómo sé si tres medidas forman un triángulo?</summary><p>Cada lado tiene que ser menor que la suma de los otros dos. Por ejemplo, 2, 3 y 6 no forman triángulo porque 2 + 3 &lt; 6.</p></details><details><summary>¿Y si es un triángulo rectángulo?</summary><p>También sirve, pero si solo necesitas un lado, la calculadora del teorema de Pitágoras es más directa.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../pitagoras/"><strong>Calculadora del teorema de Pitágoras</strong><span>Calcula la hipotenusa o un cateto de un triángulo rectángulo con el teorema de Pitágoras, además del área, el perímetro y los ángulos.</span></a><a class="tarjeta" href="../seno-coseno-tangente/"><strong>Calculadora de seno, coseno y tangente</strong><span>Calcula el seno, el coseno y la tangente de un ángulo en grados o radianes, o el ángulo a partir de su valor (arcoseno, arcocoseno y arcotangente).</span></a><a class="tarjeta" href="../area-figuras/"><strong>Calculadora de áreas y perímetros</strong><span>Calcula el área y el perímetro de un círculo, cuadrado, rectángulo o triángulo. Útil también para calcular metros cuadrados.</span></a><a class="tarjeta" href="../perimetro-figuras/"><strong>Calculadora de perímetro de figuras</strong><span>Calcula el perímetro de un cuadrado, rectángulo, triángulo, círculo (longitud de la circunferencia) o polígono regular.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "ga", "tipo": "numero"}, {"id": "gb", "tipo": "numero"}, {"id": "gc", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var rad = Math.PI / 180, a, b, c, A, B, C;
+var acos = function (x) { return Math.acos(Math.max(-1, Math.min(1, x))) / rad; };
+if (v.modo === "lll") {
+  a = v.a; b = v.b; c = v.c;
+  if (!(a > 0 && b > 0 && c > 0)) return "Escribe los tres lados.";
+  if (a + b <= c || a + c <= b || b + c <= a) return "Con esos lados no se puede formar un triángulo: cada lado tiene que ser menor que la suma de los otros dos.";
+  A = acos((b * b + c * c - a * a) / (2 * b * c)); B = acos((a * a + c * c - b * b) / (2 * a * c)); C = 180 - A - B;
+} else if (v.modo === "lal") {
+  b = v.b; c = v.c; A = v.ga;
+  if (!(b > 0 && c > 0)) return "Escribe los lados b y c.";
+  if (!(A > 0 && A < 180)) return "El ángulo A tiene que estar entre 0 y 180 grados.";
+  a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * rad));
+  B = acos((a * a + c * c - b * b) / (2 * a * c)); C = 180 - A - B;
+} else {
+  a = v.a; B = v.gb; C = v.gc;
+  if (!(a > 0)) return "Escribe el lado a.";
+  if (!(B > 0 && C > 0 && B + C < 180)) return "Los ángulos B y C tienen que ser positivos y sumar menos de 180 grados.";
+  A = 180 - B - C;
+  b = a * Math.sin(B * rad) / Math.sin(A * rad); c = a * Math.sin(C * rad) / Math.sin(A * rad);
+}
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var g = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "°"; };
+var s = (a + b + c) / 2, area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+var eps = 1e-9 * Math.max(a, b, c);
+var lados = Math.abs(a - b) < eps && Math.abs(b - c) < eps ? "equilátero" : (Math.abs(a - b) < eps || Math.abs(b - c) < eps || Math.abs(a - c) < eps) ? "isósceles" : "escaleno";
+var mx = Math.max(A, B, C);
+var ang = Math.abs(mx - 90) < 1e-6 ? "rectángulo" : mx > 90 ? "obtusángulo" : "acutángulo";
+return [["Área", f(area), "texto"], ["Lados a, b y c", f(a) + " · " + f(b) + " · " + f(c), "texto"],
+  ["Ángulos A, B y C", g(A) + " · " + g(B) + " · " + g(C), "texto"], ["Perímetro", f(a + b + c), "texto"],
+  ["Tipo de triángulo", lados + " y " + ang, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

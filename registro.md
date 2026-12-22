@@ -37,3 +37,4 @@
 | 2026-12-22 | 5 (publicadas directamente: seno, coseno y tangente, factores primos, distancia entre dos puntos, edad del bebé en semanas y meses y reparto de derramas de la comunidad) | 208 |
 | 2026-12-22 | 5 (publicadas directamente: ahorro con bombillas LED, tiempo de lectura, tallas de ropa, peso volumétrico y nota sobre 10) | 213 |
 | 2026-12-22 | 5 (publicadas directamente: vatios a amperios, ley de Ohm, píxeles a centímetros, relación de aspecto y metros por segundo a km/h) | 218 |
+| 2026-12-22 | 5 (publicadas directamente: desviación típica, tamaño de muestra, ecuaciones de primer grado, sistemas de ecuaciones 2x2 y resolver triángulos) | 223 |

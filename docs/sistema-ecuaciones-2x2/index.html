@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolver sistemas de ecuaciones 2x2 paso a paso (regla de Cramer) | TodoCalcula</title>
+<meta name="description" content="Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.">
+<link rel="canonical" href="https://todocalcula.es/sistema-ecuaciones-2x2/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resolver sistemas de ecuaciones 2x2 paso a paso (regla de Cramer) | TodoCalcula">
+<meta property="og:description" content="Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.">
+<meta property="og:url" content="https://todocalcula.es/sistema-ecuaciones-2x2/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de sistemas de dos ecuaciones con dos incógnitas", "url": "https://todocalcula.es/sistema-ecuaciones-2x2/", "description": "Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué método es mejor: sustitución, igualación o reducción?", "acceptedAnswer": {"@type": "Answer", "text": "Todos dan el mismo resultado. Sustitución va bien si una incógnita tiene coeficiente 1; reducción, si los coeficientes se anulan fácilmente al sumar o restar."}}, {"@type": "Question", "name": "¿Cómo escribo x − y = 1?", "acceptedAnswer": {"@type": "Answer", "text": "Coeficiente de x = 1, coeficiente de y = −1 y resultado = 1."}}, {"@type": "Question", "name": "¿Qué significa que un sistema sea incompatible?", "acceptedAnswer": {"@type": "Answer", "text": "Que no hay ningún par de valores que cumpla las dos ecuaciones a la vez: gráficamente, dos rectas paralelas que nunca se cortan."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de sistemas de dos ecuaciones con dos incógnitas", "item": "https://todocalcula.es/sistema-ecuaciones-2x2/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de sistemas de dos ecuaciones con dos incógnitas</span></nav>
+  <h1>Calculadora de sistemas de dos ecuaciones con dos incógnitas</h1>
+  <p class="intro">Escribe los coeficientes de las dos ecuaciones en la forma a·x + b·y = c. Si una incógnita no aparece, su coeficiente es 0; si va restando, escríbelo en negativo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a1"><span class="et">Ecuación 1: número que multiplica a la x</span><input type="number" inputmode="decimal" step="any" id="a1" name="a1" value="2"></label><label class="campo" for="b1"><span class="et">Ecuación 1: número que multiplica a la y</span><input type="number" inputmode="decimal" step="any" id="b1" name="b1" value="3"></label><label class="campo" for="c1"><span class="et">Ecuación 1: resultado (después del =)</span><input type="number" inputmode="decimal" step="any" id="c1" name="c1" value="12"></label><label class="campo" for="a2"><span class="et">Ecuación 2: número que multiplica a la x</span><input type="number" inputmode="decimal" step="any" id="a2" name="a2" value="1"></label><label class="campo" for="b2"><span class="et">Ecuación 2: número que multiplica a la y</span><input type="number" inputmode="decimal" step="any" id="b2" name="b2" value="-1"></label><label class="campo" for="c2"><span class="et">Ecuación 2: resultado (después del =)</span><input type="number" inputmode="decimal" step="any" id="c2" name="c2" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se resuelve un sistema de dos ecuaciones</h2>
+<p>Un sistema de dos ecuaciones lineales con dos incógnitas tiene la forma:</p>
+<code class="formula">a₁x + b₁y = c₁ · a₂x + b₂y = c₂</code>
+<p>La calculadora usa la <strong>regla de Cramer</strong>, que da directamente la solución con tres determinantes:</p>
+<code class="formula">D = a₁b₂ − a₂b₁ · x = (c₁b₂ − c₂b₁) ÷ D · y = (a₁c₂ − a₂c₁) ÷ D</code>
+<p>Ejemplo: 2x + 3y = 12 y x − y = 1. D = 2·(−1) − 1·3 = −5; x = (12·(−1) − 1·3) ÷ (−5) = <strong>3</strong>; y = (2·1 − 1·12) ÷ (−5) = <strong>2</strong>.</p>
+<p>Si D = 0, las dos rectas son paralelas: si además Dx y Dy son 0, son la misma recta y hay infinitas soluciones (sistema compatible indeterminado); si no, no hay ninguna (incompatible). El resultado es el mismo que obtendrías por sustitución, igualación o reducción, los métodos que se enseñan en el instituto.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué método es mejor: sustitución, igualación o reducción?</summary><p>Todos dan el mismo resultado. Sustitución va bien si una incógnita tiene coeficiente 1; reducción, si los coeficientes se anulan fácilmente al sumar o restar.</p></details><details><summary>¿Cómo escribo x − y = 1?</summary><p>Coeficiente de x = 1, coeficiente de y = −1 y resultado = 1.</p></details><details><summary>¿Qué significa que un sistema sea incompatible?</summary><p>Que no hay ningún par de valores que cumpla las dos ecuaciones a la vez: gráficamente, dos rectas paralelas que nunca se cortan.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-primer-grado/"><strong>Calculadora de ecuaciones de primer grado paso a paso</strong><span>Resuelve ecuaciones de primer grado del tipo ax + b = cx + d y te muestra los pasos: agrupar términos, despejar la x y comprobar el resultado.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a><a class="tarjeta" href="../mcd-mcm/"><strong>Calculadora de MCD y MCM</strong><span>Calcula el máximo común divisor (MCD) y el mínimo común múltiplo (mcm) de dos o tres números enteros.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a1", "tipo": "numero"}, {"id": "b1", "tipo": "numero"}, {"id": "c1", "tipo": "numero"}, {"id": "a2", "tipo": "numero"}, {"id": "b2", "tipo": "numero"}, {"id": "c2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x) { return (Math.abs(x) < 1e-12 ? 0 : x).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var ec = function (a, b, c) { return f(a) + "x " + (b < 0 ? "− " : "+ ") + f(Math.abs(b)) + "y = " + f(c); };
+var D = v.a1 * v.b2 - v.a2 * v.b1, Dx = v.c1 * v.b2 - v.c2 * v.b1, Dy = v.a1 * v.c2 - v.a2 * v.c1;
+var r = [];
+if (Math.abs(D) < 1e-12) {
+  var nulas = [v.a1, v.b1, v.a2, v.b2].every(function (k) { return k === 0; });
+  if (nulas) return "Escribe los coeficientes de las ecuaciones: todos los de x e y son 0.";
+  var comp = Math.abs(Dx) < 1e-12 && Math.abs(Dy) < 1e-12;
+  r.push(["Solución", comp ? "Sistema compatible indeterminado: infinitas soluciones (las dos ecuaciones son la misma recta)" : "Sistema incompatible: no tiene solución (las rectas son paralelas)", "texto"]);
+} else {
+  r.push(["Solución", "x = " + f(Dx / D) + " · y = " + f(Dy / D), "texto"]);
+  r.push(["Tipo de sistema", "Compatible determinado (una única solución)", "texto"]);
+}
+r.push(["Ecuación 1", ec(v.a1, v.b1, v.c1), "texto"]);
+r.push(["Ecuación 2", ec(v.a2, v.b2, v.c2), "texto"]);
+r.push(["Determinante del sistema (D)", f(D), "texto"]);
+r.push(["Dx y Dy", f(Dx) + " y " + f(Dy), "texto"]);
+if (Math.abs(D) >= 1e-12) r.push(["Comprobación", f(v.a1 * Dx / D + v.b1 * Dy / D) + " = " + f(v.c1) + " · " + f(v.a2 * Dx / D + v.b2 * Dy / D) + " = " + f(v.c2), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
