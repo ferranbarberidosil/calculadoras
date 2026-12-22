@@ -255,3 +255,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] plantas-por-metro-cuadrado — publicada el 2026-12-22
 - [x] reto-ahorro-52-semanas — publicada el 2026-12-22
 - [x] calculadora-basica — publicada el 2026-12-22
+- [x] lista-compra-semanal — publicada el 2026-12-22
+- [x] cambio-neumaticos — publicada el 2026-12-22
+- [x] cafeina-diaria — publicada el 2026-12-22
+- [x] garantia-producto — publicada el 2026-12-22
+- [x] cuanto-regalar-boda — publicada el 2026-12-22

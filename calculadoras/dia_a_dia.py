@@ -3678,4 +3678,251 @@ return [["Plantas que caben", total, "int"], ["Filas", filas, "int"], ["Plantas 
         ],
         "relacionadas": ["area-terreno-irregular", "metros-lineales-a-cuadrados", "litros-piscina"],
     },
+    {
+        "slug": "lista-compra-semanal",
+        "titulo": "Calculadora de la lista de la compra semanal",
+        "titulo_seo": "Lista de la compra semanal: cuánta fruta, verdura, carne, pescado y pan comprar para tu familia",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánta fruta, verdura, legumbres, pescado, carne, huevos, lácteos y pan comprar a la semana para tu casa según cuántos sois.",
+        "palabras": ["lista de la compra semanal", "cuanto comprar para una semana", "compra semanal familia", "cantidades compra semanal", "cuanta fruta comprar", "planificar compra", "compra para 4 personas"],
+        "intro": "Escribe cuántos adultos y niños comen en casa y cuántas comidas hacéis fuera a la semana. Te damos las cantidades orientativas para una dieta variada.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 2, "min": 0, "paso": 1},
+            {"id": "ni", "etiqueta": "Niños (de 4 a 12 años)", "valor": 2, "min": 0, "paso": 1},
+            {"id": "fuera", "etiqueta": "Comidas o cenas fuera de casa a la semana (por persona)", "valor": 3, "min": 0, "max": 14, "paso": 1},
+            {"id": "carne", "etiqueta": "¿Coméis carne y pescado?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí"), ("pesc", "Solo pescado"), ("veg", "Ninguno (vegetariano)")]},
+        ],
+        "calculo": r"""
+var A = Math.max(0, Math.round(v.ad)), N = Math.max(0, Math.round(v.ni));
+if (A + N < 1) return "Escribe cuántas personas comen en casa.";
+var eq = A + N * 0.65, enCasa = Math.max(0, 14 - Math.min(14, v.fuera)) / 14;
+var k = function (x, u) { var y = x * eq; return (u === "kg" || u === "litros" ? y.toLocaleString("es-ES", { maximumFractionDigits: 1 }) : Math.ceil(y).toLocaleString("es-ES")) + " " + u; };
+var kc = function (x, u) { var y = x * eq * enCasa; return (u === "kg" || u === "litros" ? y.toLocaleString("es-ES", { maximumFractionDigits: 1 }) : Math.ceil(y).toLocaleString("es-ES")) + " " + u; };
+var r = [
+  ["Fruta", k(3, "kg") + " (unas 3 piezas al día por persona)", "texto"],
+  ["Verduras y hortalizas", kc(3, "kg"), "texto"],
+  ["Leche, yogures y queso", k(3, "litros o equivalente"), "texto"],
+  ["Pan", kc(1, "kg"), "texto"],
+  ["Arroz, pasta y otros cereales", kc(0.5, "kg"), "texto"],
+  ["Legumbres secas", kc(v.carne === "veg" ? 0.5 : 0.3, "kg") + " (o el triple en bote)", "texto"],
+  ["Huevos", kc(v.carne === "veg" ? 7 : 5, "unidades"), "texto"]
+];
+if (v.carne !== "veg") r.push(["Pescado", kc(v.carne === "pesc" ? 0.75 : 0.45, "kg") + " (3-4 raciones por persona)", "texto"]);
+if (v.carne === "si") r.push(["Carne (mejor blanca)", kc(0.4, "kg") + " (3 raciones por persona, poca carne roja o procesada)", "texto"]);
+if (v.carne === "veg") r.push(["Tofu, tempeh o similares", kc(0.4, "kg"), "texto"]);
+r.push(["Frutos secos naturales", k(0.15, "kg"), "texto"]);
+r.push(["Aceite de oliva", k(0.25, "litros"), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calculan las cantidades</h2>
+<p>Se parte de las raciones semanales que suelen recomendar las guías de alimentación saludable en España para un adulto (fruta y verdura a diario, legumbres varias veces por semana, pescado 3-4 veces, carne con moderación…) y se multiplican por las personas. Un niño de 4 a 12 años cuenta como unos dos tercios de adulto, y las comidas que hacéis fuera se descuentan de los alimentos de comida y cena:</p>
+<code class="formula">cantidad = ración semanal de un adulto × (adultos + 0,65 × niños) × parte de las comidas hechas en casa</code>
+<p>Ejemplo: para 2 adultos y 2 niños que hacen 3 comidas fuera a la semana salen unos 10 kg de fruta, 8 kg de verdura, 1,2 kg de pescado y 1 kg de carne.</p>
+<h2>Consejos para la compra</h2>
+<ul>
+<li>Planifica el menú antes de ir a comprar y revisa la nevera: es lo que más evita tirar comida.</li>
+<li>Compra la fruta y la verdura en dos veces si no te dura toda la semana.</li>
+<li>Las legumbres en bote ya están cocidas: pesan unas tres veces más que secas.</li>
+<li>Congela el pescado y la carne que no vayas a usar en dos o tres días.</li>
+</ul>
+<p>Son cantidades orientativas para personas sanas. Las necesidades cambian con la edad, la actividad y la salud; si sigues una dieta especial, consulta a un profesional.</p>
+""",
+        "faq": [
+            ("¿Cuánta fruta compro a la semana para 4 personas?", "Unos 10-12 kg si sois dos adultos y dos niños, contando unas 3 piezas al día por persona."),
+            ("¿Cuántas veces a la semana hay que comer pescado?", "Las guías suelen recomendar 3-4 raciones de pescado a la semana, alternando pescado blanco y azul."),
+        ],
+        "relacionadas": ["macronutrientes", "cantidad-comida-fiesta", "regla-50-30-20", "precio-por-kilo"],
+    },
+    {
+        "slug": "cambio-neumaticos",
+        "titulo": "¿Tengo que cambiar los neumáticos?",
+        "titulo_seo": "¿Cuándo cambiar los neumáticos? Comprueba el dibujo, los kilómetros y la edad",
+        "categoria": "dia-a-dia",
+        "descripcion": "Comprueba si tienes que cambiar los neumáticos de tu coche según la profundidad del dibujo, los kilómetros y los años, con el mínimo legal de 1,6 mm.",
+        "palabras": ["cuando cambiar neumaticos", "profundidad dibujo neumatico", "minimo legal neumaticos", "1,6 mm neumatico", "cada cuantos km cambiar ruedas", "edad neumaticos", "fecha fabricacion neumatico dot"],
+        "intro": "Mide el dibujo con un medidor (o mira los testigos de desgaste) y escribe los kilómetros que llevan las ruedas y su fecha de fabricación (las cuatro cifras del código DOT del flanco: semana y año, por ejemplo 2321 es la semana 23 de 2021).",
+        "campos": [
+            {"id": "mm", "etiqueta": "Profundidad del dibujo", "valor": 3.5, "unidad": "mm", "min": 0, "paso": 0.1},
+            {"id": "km", "etiqueta": "Kilómetros que llevan", "valor": 35000, "unidad": "km", "min": 0, "paso": 1000},
+            {"id": "dot", "etiqueta": "Código DOT (semana y año, 4 cifras)", "tipo": "texto", "valor": "2321", "ejemplo": "Por ejemplo: 2321"},
+            {"id": "kma", "etiqueta": "Kilómetros que haces al año", "valor": 12000, "unidad": "km", "min": 0, "paso": 1000},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.mm >= 0)) return "Escribe la profundidad del dibujo en milímetros.";
+var hoy = new Date(), edad = null;
+var m = String(v.dot || "").replace(/\D/g, "").match(/^(\d{2})(\d{2})$/);
+if (m && +m[1] >= 1 && +m[1] <= 53) { var anio = 2000 + +m[2]; edad = (hoy - new Date(anio, 0, 1 + (+m[1] - 1) * 7)) / (365.25 * 86400000); if (edad < 0) edad = null; }
+var ver, urg = 0;
+if (v.mm < 1.6) { ver = "Cámbialos ya: están por debajo del mínimo legal de 1,6 mm"; urg = 3; }
+else if (v.mm < 3) { ver = "Conviene cambiarlos pronto: con menos de 3 mm agarran mucho peor en mojado"; urg = 2; }
+else if (edad !== null && edad >= 10) { ver = "Cámbialos: tienen más de 10 años y la goma se endurece aunque tengan dibujo"; urg = 2; }
+else if (edad !== null && edad >= 5) { ver = "Revísalos cada año: tienen más de 5 años; busca grietas y abultamientos"; urg = 1; }
+else { ver = "Están bien. Vuelve a revisarlos dentro de unos meses"; }
+var r = [["Veredicto", ver, "texto"]];
+if (edad !== null) r.push(["Edad de los neumáticos", f(edad, 1) + " años", "texto"]);
+else r.push(["Edad de los neumáticos", "No se ha podido leer el código DOT", "texto"]);
+var nuevo = 8, gasto = v.km > 0 ? (nuevo - Math.min(v.mm, nuevo)) / v.km : 0;
+if (gasto > 0 && v.mm > 1.6) {
+  var kmRest = (v.mm - 1.6) / gasto, kmRest3 = Math.max(0, (v.mm - 3) / gasto);
+  r.push(["Kilómetros hasta llegar a 3 mm (recomendado cambiar)", f(kmRest3, 0) + " km", "texto"]);
+  r.push(["Kilómetros hasta el mínimo legal (1,6 mm)", f(kmRest, 0) + " km", "texto"]);
+  if (v.kma > 0) r.push(["Al ritmo que conduces, tendrás que cambiarlos en", f(kmRest3 / v.kma * 12, 0) + " meses aproximadamente", "texto"]);
+}
+r.push(["Consejo", "Cambia los neumáticos de dos en dos por eje y pon los más nuevos detrás", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuándo hay que cambiar los neumáticos</h2>
+<p>En España, como en el resto de la Unión Europea, la profundidad mínima legal del dibujo en turismos es de <strong>1,6 mm</strong> en las ranuras principales (Reglamento General de Vehículos, Real Decreto 2822/1998). Circular por debajo es motivo de multa y de ITV desfavorable. Los neumáticos tienen unos testigos de desgaste en el fondo de las ranuras: cuando el dibujo llega a su altura, has llegado al mínimo.</p>
+<p>Aun así, los fabricantes y las asociaciones de seguridad vial recomiendan cambiarlos antes, hacia los <strong>3 mm</strong>, porque con menos dibujo la distancia de frenado en mojado aumenta mucho y crece el riesgo de aquaplaning.</p>
+<h2>Cómo se calculan los kilómetros que te quedan</h2>
+<p>Un neumático nuevo tiene unos 8 mm de dibujo. Con lo que se ha gastado en los kilómetros que lleva se estima el desgaste por kilómetro y lo que falta hasta los 3 mm:</p>
+<code class="formula">desgaste por km = (8 − mm actuales) ÷ km recorridos · km hasta 3 mm = (mm actuales − 3) ÷ desgaste por km</code>
+<p>Ejemplo: si con 35.000 km te quedan 3,5 mm, se han gastado 4,5 mm (0,13 mm cada 1.000 km), así que te quedan unos 3.900 km hasta los 3 mm.</p>
+<p>La <strong>edad</strong> también cuenta: la goma se endurece con los años aunque el coche se use poco. A partir de los 5 años revísalos cada año, y pasados los 10, cámbialos aunque tengan dibujo.</p>
+""",
+        "faq": [
+            ("¿Cuál es el mínimo legal de dibujo de un neumático?", "1,6 mm en las ranuras principales para turismos, según el Reglamento General de Vehículos."),
+            ("¿Cada cuántos kilómetros se cambian los neumáticos?", "Depende del coche, del neumático y de cómo conduzcas: lo habitual está entre 30.000 y 50.000 km. Mide el dibujo para saberlo."),
+            ("¿Cómo sé los años que tiene un neumático?", "Busca en el flanco el código DOT: las cuatro últimas cifras indican la semana y el año de fabricación (2321 = semana 23 de 2021)."),
+        ],
+        "relacionadas": ["coste-coche-al-ano", "distancia-de-frenado", "consumo-combustible", "coste-viaje-coche"],
+    },
+    {
+        "slug": "cafeina-diaria",
+        "titulo": "Calculadora de cafeína diaria",
+        "titulo_seo": "¿Cuánta cafeína tomo al día? Café, té, refrescos y bebidas energéticas frente al límite seguro",
+        "categoria": "dia-a-dia",
+        "descripcion": "Suma la cafeína que tomas al día con el café, el té, los refrescos de cola y las bebidas energéticas, y compárala con el límite seguro de la EFSA.",
+        "palabras": ["cafeina al dia", "cuanta cafeina es mucho", "cafeina cafe", "limite cafeina", "cafeina embarazo", "cafeina bebida energetica", "cuantos cafes al dia"],
+        "intro": "Escribe cuántas bebidas de cada tipo tomas en un día normal. Si estás embarazada o dando el pecho, indícalo, porque el límite recomendado es menor.",
+        "campos": [
+            {"id": "esp", "etiqueta": "Cafés solos o espressos", "valor": 2, "min": 0, "paso": 1},
+            {"id": "fil", "etiqueta": "Tazas grandes de café de filtro o americano (200 ml)", "valor": 0, "min": 0, "paso": 1},
+            {"id": "te", "etiqueta": "Tazas de té negro", "valor": 1, "min": 0, "paso": 1},
+            {"id": "cola", "etiqueta": "Latas de refresco de cola (330 ml)", "valor": 1, "min": 0, "paso": 1},
+            {"id": "ener", "etiqueta": "Latas de bebida energética (250 ml)", "valor": 0, "min": 0, "paso": 1},
+            {"id": "choc", "etiqueta": "Onzas de chocolate negro (10 g)", "valor": 0, "min": 0, "paso": 1},
+            {"id": "emb", "etiqueta": "¿Embarazo o lactancia?", "tipo": "opciones", "valor": "no", "opciones": [("no", "No"), ("si", "Sí")]},
+        ],
+        "calculo": r"""
+var mg = v.esp * 80 + v.fil * 90 + v.te * 50 + v.cola * 37 + v.ener * 80 + v.choc * 5;
+if (!(mg >= 0)) return "Escribe cuántas bebidas tomas.";
+var lim = v.emb === "si" ? 200 : 400;
+var ver = mg <= lim * 0.75 ? "Dentro del límite seguro" : mg <= lim ? "Cerca del límite: no tomes más hoy" : "Por encima del límite seguro: intenta reducir";
+var r = [["Cafeína al día", Math.round(mg) + " mg", "texto"], ["Límite seguro (EFSA)", lim + " mg al día", "texto"], ["Porcentaje del límite", mg / lim * 100, "pct"], ["Veredicto", ver, "texto"]];
+var margen = lim - mg;
+if (margen > 0) var nc = Math.floor(margen / 80); if (nc > 0) r.push(["Aún podrías tomar", nc + (nc === 1 ? " café solo" : " cafés solos") + " como máximo", "texto"]);
+r.push(["Consejo", "Evita la cafeína en las 6 horas antes de dormir y no tomes más de 200 mg de una vez", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuánta cafeína es segura</h2>
+<p>Según la Autoridad Europea de Seguridad Alimentaria (EFSA, dictamen científico sobre la seguridad de la cafeína de 2015), para adultos sanos son seguras hasta <strong>400 mg de cafeína al día</strong> y hasta 200 mg de una sola vez. En el embarazo y la lactancia, el límite es de <strong>200 mg al día</strong>. Para niños y adolescentes, la EFSA considera segura una ingesta de hasta 3 mg por kilo de peso al día.</p>
+<h2>Cuánta cafeína tiene cada bebida</h2>
+<p>La calculadora usa los valores medios que publica la EFSA:</p>
+<code class="formula">espresso (60 ml) 80 mg · café de filtro (200 ml) 90 mg · té negro (220 ml) 50 mg · cola (330 ml) unos 37 mg · bebida energética (250 ml) 80 mg · chocolate negro (10 g) unos 5 mg</code>
+<p>Ejemplo: dos cafés solos, un té y una lata de cola suman 160 + 50 + 37 = <strong>247 mg</strong>, un 62 % del límite para un adulto.</p>
+<p>La cantidad real cambia mucho según la variedad del café, el tostado y la forma de prepararlo: un café grande de cafetería puede superar los 150 mg. Las personas con problemas de corazón, ansiedad o insomnio pueden notar efectos con menos cantidad; si es tu caso, consúltalo con tu médico.</p>
+<p>Fuente: EFSA, <em>Scientific Opinion on the safety of caffeine</em> (2015) y su guía divulgativa sobre la cafeína.</p>
+""",
+        "faq": [
+            ("¿Cuántos cafés al día se pueden tomar?", "Para un adulto sano, hasta unos 4 o 5 cafés solos al día (400 mg de cafeína) según la EFSA."),
+            ("¿Cuánta cafeína se puede tomar en el embarazo?", "Como máximo 200 mg al día, unos dos cafés solos, según la EFSA."),
+            ("¿Una bebida energética tiene más cafeína que un café?", "Una lata de 250 ml tiene unos 80 mg, como un espresso, pero las latas grandes de 500 ml tienen el doble."),
+        ],
+        "relacionadas": ["agua-diaria", "horas-de-sueno", "calorias-diarias", "proporcion-cafe-agua"],
+    },
+    {
+        "slug": "garantia-producto",
+        "titulo": "Calculadora de garantía y devolución de una compra",
+        "titulo_seo": "¿Hasta cuándo tengo garantía y puedo devolver una compra? Plazos legales en España",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula hasta qué día tienes garantía legal de un producto (3 años si es nuevo) y hasta cuándo puedes devolver una compra online, según la ley española.",
+        "palabras": ["garantia legal 3 años", "hasta cuando tengo garantia", "plazo devolucion compra online", "derecho de desistimiento 14 dias", "garantia segunda mano", "devolver compra internet"],
+        "intro": "Escribe la fecha en que compraste (o recibiste, si fue online) el producto y elige qué tipo de producto es.",
+        "campos": [
+            {"id": "f", "etiqueta": "Fecha de compra o de entrega", "tipo": "fecha", "valor": "hoy"},
+            {"id": "tipo", "etiqueta": "Tipo de producto", "tipo": "opciones", "valor": "nuevo", "opciones": [("nuevo", "Producto nuevo"), ("usado", "Producto de segunda mano (vendido por una empresa)"), ("digital", "Contenido o servicio digital")]},
+            {"id": "canal", "etiqueta": "Dónde lo compraste", "tipo": "opciones", "valor": "online", "opciones": [("online", "En internet, por teléfono o fuera de la tienda"), ("tienda", "En una tienda física")]},
+        ],
+        "calculo": r"""
+var d = new Date(v.f + "T00:00:00");
+if (isNaN(d)) return "Elige la fecha de compra o entrega.";
+var suma = function (base, y, m, dd) { var x = new Date(base); x.setFullYear(x.getFullYear() + y); x.setMonth(x.getMonth() + m); x.setDate(x.getDate() + dd); return x; };
+var fmt = function (x) { return x.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }); };
+var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+var dias = function (x) { return Math.round((x - hoy) / 86400000); };
+var gar = v.tipo === "nuevo" ? suma(d, 3, 0, 0) : v.tipo === "digital" ? suma(d, 2, 0, 0) : suma(d, 3, 0, 0);
+var r = [["Garantía legal hasta el", fmt(gar) + (dias(gar) >= 0 ? " (quedan " + dias(gar) + " días)" : " (ya ha terminado)"), "texto"]];
+if (v.tipo === "usado") r.push(["Ojo", "En segunda mano la garantía es de 3 años, pero el vendedor puede pactar contigo un plazo menor, nunca inferior a 1 año. Revisa tu factura o contrato", "texto"]);
+if (v.tipo === "nuevo") r.push(["Se presume que el defecto venía de fábrica hasta el", fmt(suma(d, 2, 0, 0)), "texto"]);
+if (v.canal === "online") {
+  var des = suma(d, 0, 0, 14);
+  r.push(["Puedes devolverlo sin dar motivos hasta el", fmt(des) + (dias(des) >= 0 ? " (quedan " + dias(des) + " días)" : " (ya ha pasado el plazo)"), "texto"]);
+} else r.push(["Devolución sin motivo", "En tienda física no es obligatoria: depende de la política de la tienda (míralo en el tique)", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Garantía legal de los productos</h2>
+<p>Desde el 1 de enero de 2022, la Ley General para la Defensa de los Consumidores y Usuarios (Real Decreto Legislativo 1/2007, reformado por el Real Decreto-ley 7/2021) fija una garantía de <strong>3 años</strong> para los bienes nuevos que compra un consumidor a una empresa, y de <strong>2 años</strong> para los contenidos y servicios digitales. En productos de segunda mano, el vendedor puede pactar un plazo menor, que no puede ser inferior a 1 año.</p>
+<p>En los bienes nuevos, durante los <strong>2 primeros años</strong> se presume que el defecto ya existía al comprarlo, así que es el vendedor quien tiene que demostrar lo contrario. Después, puede pedirte que demuestres que es de origen. Con la garantía puedes pedir que lo reparen o lo cambien y, si no es posible, una rebaja del precio o la devolución del dinero.</p>
+<h2>Devolución de compras por internet</h2>
+<p>En las compras a distancia (internet, teléfono) o fuera del establecimiento tienes <strong>14 días naturales</strong> para desistir sin dar explicaciones, contados desde que recibes el producto (artículo 102 y siguientes de la misma ley). Si la tienda no te informó de este derecho, el plazo se amplía hasta 12 meses. Hay excepciones, como los productos personalizados, los perecederos o los precintados de higiene que hayas abierto.</p>
+<p>En las tiendas físicas la devolución sin motivo <strong>no es obligatoria</strong>: depende de lo que ofrezca cada tienda, que debe anunciarlo. Las fechas son orientativas; guarda siempre el tique o la factura. Fuentes: Real Decreto Legislativo 1/2007, texto consolidado (BOE, 2026), y Ministerio de Derechos Sociales, Consumo y Agenda 2030 (derechos en la compra de bienes de segunda mano, 2026).</p>
+""",
+        "faq": [
+            ("¿Cuántos años de garantía tiene un producto en España?", "3 años si es nuevo y lo compraste a partir de 2022; 2 años los contenidos digitales; y al menos 1 año los de segunda mano si así se pacta."),
+            ("¿Cuántos días tengo para devolver una compra online?", "14 días naturales desde que lo recibes, sin dar motivos, salvo excepciones como productos personalizados o perecederos."),
+            ("¿Me pueden negar una devolución en una tienda física?", "Sí, si no es por un defecto: la devolución por cambio de opinión en tienda física es voluntaria para el comercio."),
+        ],
+        "relacionadas": ["dias-entre-fechas", "sumar-dias-fecha", "dias-laborables-hasta", "coste-por-uso"],
+    },
+    {
+        "slug": "cuanto-regalar-boda",
+        "titulo": "Calculadora de cuánto dinero regalar en una boda",
+        "titulo_seo": "¿Cuánto dinero regalar en una boda? Según tu relación con los novios y el cubierto",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánto dinero dar en una boda según tu relación con los novios, el precio aproximado del cubierto, si vas acompañado y lo que te has gastado para ir.",
+        "palabras": ["cuanto dinero regalar en una boda", "cuanto dar en una boda", "regalo boda dinero", "cuanto se da en una boda", "sobre boda", "regalo boda pareja"],
+        "intro": "Elige tu relación con los novios, cuántos vais y escribe lo que crees que cuesta el menú por invitado. Si has tenido que viajar o alojarte para ir, puedes tenerlo en cuenta.",
+        "campos": [
+            {"id": "rel", "etiqueta": "Relación con los novios", "tipo": "opciones", "valor": "amigo", "opciones": [("fam", "Familia directa (padres, hermanos, padrinos)"), ("familia", "Otros familiares cercanos"), ("amigo", "Amigo o amiga"), ("conocido", "Compañero de trabajo o conocido")]},
+            {"id": "n", "etiqueta": "Personas que vais", "valor": 2, "min": 1, "paso": 1},
+            {"id": "cub", "etiqueta": "Precio aproximado del cubierto", "valor": 120, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "viaje", "etiqueta": "Lo que te cuesta ir (viaje, hotel)", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "pres", "etiqueta": "Tu presupuesto máximo (opcional)", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var N = Math.max(1, Math.round(v.n));
+if (!(v.cub > 0)) return "Escribe el precio aproximado del cubierto.";
+var fac = { fam: 1.6, familia: 1.25, amigo: 1.05, conocido: 0.8 }[v.rel];
+var base = v.cub * N * fac;
+var desc = Math.min(base * 0.25, v.viaje * 0.3);
+var rec = Math.round((base - desc) / 10) * 10;
+var min = Math.round(v.cub * N * (v.rel === "conocido" ? 0.6 : 0.9) / 10) * 10, max = Math.round(rec * 1.25 / 10) * 10;
+var r = [["Regalo recomendado", rec, "eur0"], ["Horquilla habitual", min.toLocaleString("es-ES") + " € – " + max.toLocaleString("es-ES") + " €", "texto"], ["Por persona", rec / N, "eur0"]];
+if (desc > 0) r.push(["Rebaja por el gasto de ir", desc, "eur0"]);
+if (v.pres > 0) r.push(["Con tu presupuesto", v.pres >= rec ? "Te llega de sobra" : v.pres >= min ? "Te llega dentro de lo habitual" : "No llega a lo habitual: si no puedes más, un regalo pensado o una nota cariñosa también vale", "texto"]);
+r.push(["Consejo", "Si no puedes ir, se suele regalar algo menos (sobre la mitad) o un detalle", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el regalo</h2>
+<p>En España la costumbre más extendida es regalar al menos lo que cuesta tu cubierto y algo más cuanto más cercana es la relación. La calculadora multiplica el precio del menú por las personas que vais y por un factor según la relación:</p>
+<code class="formula">regalo ≈ cubierto × personas × factor (conocido 0,8 · amigo 1,05 · familia 1,25 · familia directa 1,6) − parte del gasto de viaje</code>
+<p>Ejemplo: una pareja de amigos en una boda con un cubierto de unos 120 € daría alrededor de 120 × 2 × 1,05 = <strong>250 €</strong>.</p>
+<p>Si has tenido que viajar o pagar hotel para ir, es habitual ajustar un poco el regalo: la calculadora descuenta como mucho un 30 % de ese gasto, sin bajar más de un 25 %.</p>
+<h2>Antes de nada</h2>
+<p>No hay ninguna norma: depende de tu economía, de la costumbre de tu zona y de tu relación con los novios. Un regalo que te obligue a endeudarte no es un buen regalo. Lo que más valoran los novios es que estés ahí.</p>
+""",
+        "faq": [
+            ("¿Cuánto se regala en una boda en España?", "Lo más habitual es cubrir al menos el precio del cubierto, que suele estar entre 100 y 150 € por persona, y algo más si eres familia o un amigo muy cercano."),
+            ("¿Cuánto regalar si voy solo?", "Calcula como una persona: normalmente, algo más que el precio de tu cubierto si sois amigos."),
+            ("¿Y si no voy a la boda?", "Es costumbre regalar algo menos, en torno a la mitad, o un detalle, sobre todo si la relación es cercana."),
+        ],
+        "relacionadas": ["presupuesto-boda", "presupuesto-regalos-navidad", "mesas-para-evento", "dividir-cuenta"],
+    },
 ]
