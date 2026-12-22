@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Número aleatorio entre dos valores para sorteos (con o sin repetir) | TodoCalcula</title>
+<meta name="description" content="Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.">
+<link rel="canonical" href="https://todocalcula.es/numero-aleatorio-sorteo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Número aleatorio entre dos valores para sorteos (con o sin repetir) | TodoCalcula">
+<meta property="og:description" content="Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.">
+<meta property="og:url" content="https://todocalcula.es/numero-aleatorio-sorteo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Generador de números aleatorios para sorteos", "url": "https://todocalcula.es/numero-aleatorio-sorteo/", "description": "Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es realmente aleatorio?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el generador criptográfico del navegador, que se considera impredecible en la práctica. Cada vez que pulses Calcular sale un resultado nuevo."}}, {"@type": "Question", "name": "¿Cómo hago un sorteo entre los comentarios de Instagram?", "acceptedAnswer": {"@type": "Answer", "text": "Numera los participantes en una lista, saca un número entre 1 y el total y busca a quién le corresponde."}}, {"@type": "Question", "name": "¿Puedo sacar números para la lotería?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: para la Primitiva, saca 6 números entre 1 y 49 sin repetir. Ninguna combinación tiene más probabilidades que otra."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Generador de números aleatorios para sorteos", "item": "https://todocalcula.es/numero-aleatorio-sorteo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Generador de números aleatorios para sorteos</span></nav>
+  <h1>Generador de números aleatorios para sorteos</h1>
+  <p class="intro">Escribe el número mínimo y el máximo, cuántos números quieres sacar y si se pueden repetir. Cada vez que pulses Calcular sale un sorteo nuevo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Número mínimo</span><input type="number" inputmode="decimal" step="1" id="a" name="a" value="1"></label><label class="campo" for="b"><span class="et">Número máximo</span><input type="number" inputmode="decimal" step="1" id="b" name="b" value="100"></label><label class="campo" for="n"><span class="et">Cuántos números</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="1"></label><label class="campo" for="rep"><span class="et">¿Se pueden repetir?</span><select id="rep" name="rep"><option value="no" selected>No, sin repetir</option><option value="si">Sí, pueden repetirse</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se elige el número al azar</h2>
+<p>La calculadora usa el generador de números aleatorios criptográfico del navegador, de modo que todos los números enteros entre el mínimo y el máximo (ambos incluidos) tienen la misma probabilidad de salir:</p>
+<code class="formula">probabilidad de cada número = 1 ÷ (máximo − mínimo + 1)</code>
+<p>Ejemplo: entre 1 y 100 cada número tiene una probabilidad de 1 entre 100, es decir, del <strong>1 %</strong>.</p>
+<p><strong>Sin repetir</strong>, funciona como sacar bolas de un bombo: cada número que sale se retira, así que no puede volver a salir. Es lo que necesitas para elegir varios ganadores distintos. <strong>Con repetición</strong>, cada extracción es independiente, como tirar un dado varias veces.</p>
+<p>Para un sorteo entre participantes, numera la lista (1, 2, 3…) y saca tantos números como premios haya. Si el sorteo tiene valor económico o es público, guarda una captura del resultado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es realmente aleatorio?</summary><p>Usa el generador criptográfico del navegador, que se considera impredecible en la práctica. Cada vez que pulses Calcular sale un resultado nuevo.</p></details><details><summary>¿Cómo hago un sorteo entre los comentarios de Instagram?</summary><p>Numera los participantes en una lista, saca un número entre 1 y el total y busca a quién le corresponde.</p></details><details><summary>¿Puedo sacar números para la lotería?</summary><p>Sí: para la Primitiva, saca 6 números entre 1 y 49 sin repetir. Ninguna combinación tiene más probabilidades que otra.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../combinaciones-permutaciones/"><strong>Calculadora de combinaciones, variaciones y permutaciones</strong><span>Calcula combinaciones, variaciones y permutaciones, con y sin repetición, a partir de n elementos tomados de k en k. Con las fórmulas de combinatoria.</span></a><a class="tarjeta" href="../dividir-cuenta/"><strong>Calculadora para dividir la cuenta y la propina</strong><span>Divide la cuenta del restaurante entre varias personas con o sin propina. Saber cuánto paga cada uno nunca fue tan fácil.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "rep", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var a = Math.ceil(Math.min(v.a, v.b)), b = Math.floor(Math.max(v.a, v.b)), n = Math.round(v.n);
+if (!isFinite(a) || !isFinite(b) || b < a) return "Escribe un mínimo y un máximo con algún número entero entre ellos.";
+if (!(n >= 1)) return "Escribe cuántos números quieres sacar.";
+if (n > 1000) return "Como máximo se pueden sacar 1.000 números a la vez.";
+var total = b - a + 1;
+if (v.rep === "no" && n > total) return "Sin repetir solo se pueden sacar " + total + " números entre " + a + " y " + b + ".";
+var azar = function (m) {
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) { var u = new Uint32Array(1), lim = Math.floor(4294967296 / m) * m, x; do { crypto.getRandomValues(u); x = u[0]; } while (x >= lim); return x % m; }
+  return Math.floor(Math.random() * m);
+};
+var res = [];
+if (v.rep === "si") { for (var i = 0; i < n; i++) res.push(a + azar(total)); }
+else if (total <= 100000) { var p = []; for (var k = a; k <= b; k++) p.push(k); for (var j = 0; j < n; j++) { var r = j + azar(total - j); var t = p[j]; p[j] = p[r]; p[r] = t; res.push(p[j]); } }
+else { var vistos = {}; while (res.length < n) { var x = a + azar(total); if (!vistos[x]) { vistos[x] = 1; res.push(x); } } }
+var out = [[n === 1 ? "Número elegido" : "Números elegidos (en orden de salida)", res.join(", "), "texto"]];
+if (n > 1) out.push(["Ordenados de menor a mayor", res.slice().sort(function (x, y) { return x - y; }).join(", "), "texto"]);
+out.push(["Probabilidad de cada número en una extracción", 100 / total, "pct"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

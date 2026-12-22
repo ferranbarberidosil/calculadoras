@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuántos litros caben en un depósito cilíndrico o rectangular (y cuántos quedan según el nivel) | TodoCalcula</title>
+<meta name="description" content="Calcula la capacidad en litros de un depósito cilíndrico (vertical u horizontal) o rectangular y cuántos litros hay según la altura del líquido.">
+<link rel="canonical" href="https://todocalcula.es/capacidad-deposito-litros/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuántos litros caben en un depósito cilíndrico o rectangular (y cuántos quedan según el nivel) | TodoCalcula">
+<meta property="og:description" content="Calcula la capacidad en litros de un depósito cilíndrico (vertical u horizontal) o rectangular y cuántos litros hay según la altura del líquido.">
+<meta property="og:url" content="https://todocalcula.es/capacidad-deposito-litros/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de litros de un depósito", "url": "https://todocalcula.es/capacidad-deposito-litros/", "description": "Calcula la capacidad en litros de un depósito cilíndrico (vertical u horizontal) o rectangular y cuántos litros hay según la altura del líquido.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos litros son un metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "1.000 litros."}}, {"@type": "Question", "name": "¿Cómo sé cuánto gasóleo me queda en el depósito?", "acceptedAnswer": {"@type": "Answer", "text": "Mete una varilla hasta el fondo, mide hasta dónde se moja y escribe esa altura en el campo del líquido, eligiendo la forma de tu depósito."}}, {"@type": "Question", "name": "Mi depósito horizontal está a la mitad de altura, ¿tiene la mitad de litros?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, justo a la mitad del diámetro tiene la mitad. Pero a un cuarto de altura tiene bastante menos de un cuarto de los litros, alrededor del 20 %."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Día a día", "item": "https://todocalcula.es/categoria/dia-a-dia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de litros de un depósito", "item": "https://todocalcula.es/capacidad-deposito-litros/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/dia-a-dia/">Día a día</a> › <span>Calculadora de litros de un depósito</span></nav>
+  <h1>Calculadora de litros de un depósito</h1>
+  <p class="intro">Elige la forma del depósito y escribe sus medidas interiores en centímetros. Si sabes hasta dónde llega el líquido (mide con una varilla desde el fondo), verás también cuántos litros quedan.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="forma"><span class="et">Forma del depósito</span><select id="forma" name="forma"><option value="cv" selected>Cilindro vertical (de pie)</option><option value="ch">Cilindro horizontal (tumbado)</option><option value="rect">Rectangular o cúbico</option></select></label><label class="campo" for="d" data-segun="{&quot;forma&quot;: {&quot;cv&quot;: &quot;Diámetro&quot;, &quot;ch&quot;: &quot;Diámetro&quot;, &quot;rect&quot;: &quot;Ancho&quot;}}"><span class="et">Diámetro</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="100"><span>cm</span></div></label><label class="campo" for="l" data-segun="{&quot;forma&quot;: {&quot;cv&quot;: &quot;Altura&quot;, &quot;ch&quot;: &quot;Largo&quot;, &quot;rect&quot;: &quot;Largo&quot;}}"><span class="et">Altura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="l" name="l" value="120"><span>cm</span></div></label><label class="campo" for="h" data-segun="{&quot;forma&quot;: {&quot;cv&quot;: null, &quot;ch&quot;: null, &quot;rect&quot;: &quot;Altura&quot;}}"><span class="et">Altura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="100"><span>cm</span></div></label><label class="campo" for="n"><span class="et">Altura del líquido desde el fondo (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="n" name="n" value="60"><span>cm</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo calcular los litros de un depósito</h2>
+<p>Se calcula el volumen interior en centímetros cúbicos y se divide entre 1.000, porque 1 litro = 1.000 cm³:</p>
+<code class="formula">cilindro = π × radio² × altura · rectangular = largo × ancho × altura · litros = cm³ ÷ 1.000</code>
+<p>Ejemplo: un depósito cilíndrico vertical de 100 cm de diámetro y 120 cm de alto tiene π × 50² × 120 = 942.478 cm³, es decir, <strong>942,5 litros</strong>. Con el líquido a 60 cm de altura, quedan 471,2 litros (la mitad).</p>
+<h2>Depósito cilíndrico horizontal</h2>
+<p>En un cilindro tumbado, los litros no son proporcionales a la altura del líquido: los primeros y los últimos centímetros tienen menos litros que los del centro. Se usa el área del segmento circular que ocupa el líquido (h es la altura del líquido y r, el radio):</p>
+<code class="formula">área = r² × arccos((r − h) ÷ r) − (r − h) × √(2rh − h²) · litros = área × largo ÷ 1.000</code>
+<p>Mide siempre las medidas interiores: el grosor de la pared resta capacidad. Los depósitos con fondos abombados (como muchos de gasóleo) tienen algo más de capacidad que un cilindro de fondos planos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos litros son un metro cúbico?</summary><p>1.000 litros.</p></details><details><summary>¿Cómo sé cuánto gasóleo me queda en el depósito?</summary><p>Mete una varilla hasta el fondo, mide hasta dónde se moja y escribe esa altura en el campo del líquido, eligiendo la forma de tu depósito.</p></details><details><summary>Mi depósito horizontal está a la mitad de altura, ¿tiene la mitad de litros?</summary><p>Sí, justo a la mitad del diámetro tiene la mitad. Pero a un cuarto de altura tiene bastante menos de un cuarto de los litros, alrededor del 20 %.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../litros-piscina/"><strong>Calculadora de litros de una piscina</strong><span>Calcula los litros y metros cúbicos de agua de una piscina rectangular, redonda u ovalada, cuánto se tarda en llenarla y lo que cuesta el agua.</span></a><a class="tarjeta" href="../metros-cubicos-litros/"><strong>Conversor de metros cúbicos a litros</strong><span>Convierte metros cúbicos a litros y al revés, y también a decímetros cúbicos, centímetros cúbicos, mililitros y hectolitros.</span></a><a class="tarjeta" href="../volumen/"><strong>Calculadora de volumen</strong><span>Calcula el volumen de un cubo, prisma, cilindro, esfera o cono, y conviértelo a litros si mides en centímetros.</span></a><a class="tarjeta" href="../consumo-agua-casa/"><strong>Calculadora de consumo de agua en casa</strong><span>Estima los litros de agua que gasta tu casa al día y al mes en duchas, cisternas, grifos, lavadoras y lavavajillas, y cuánto cuesta.</span></a><a class="tarjeta" href="../coste-viaje-coche/"><strong>Calculadora de gasolina para un viaje</strong><span>Calcula cuánto cuesta un viaje en coche en gasolina o diésel y cuánto pone cada persona. Ida o ida y vuelta.</span></a><a class="tarjeta" href="../consumo-combustible/"><strong>Calculadora de consumo real del coche</strong><span>Calcula el consumo real de tu coche en litros a los 100 km y el coste por kilómetro a partir de un repostaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "forma", "tipo": "opciones"}, {"id": "d", "tipo": "numero"}, {"id": "l", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.d > 0 && v.l > 0) || (v.forma === "rect" && !(v.h > 0))) return "Escribe todas las medidas del depósito.";
+var total, actual = null, alto;
+if (v.forma === "cv") { var R = v.d / 2; total = Math.PI * R * R * v.l; alto = v.l; if (v.n > 0) actual = Math.PI * R * R * Math.min(v.n, alto); }
+else if (v.forma === "ch") {
+  var r = v.d / 2; total = Math.PI * r * r * v.l; alto = v.d;
+  if (v.n > 0) { var h = Math.min(v.n, v.d); actual = (r * r * Math.acos((r - h) / r) - (r - h) * Math.sqrt(2 * r * h - h * h)) * v.l; }
+} else { total = v.d * v.l * v.h; alto = v.h; if (v.n > 0) actual = v.d * v.l * Math.min(v.n, alto); }
+var res = [["Capacidad total", f(total / 1000, 1) + " litros", "texto"], ["En metros cúbicos", f(total / 1e6, 3) + " m³", "texto"]];
+if (actual !== null) {
+  res.push(["Litros que hay ahora", f(actual / 1000, 1) + " litros", "texto"]);
+  res.push(["Porcentaje lleno", actual / total * 100, "pct"]);
+  res.push(["Litros que faltan para llenarlo", f((total - actual) / 1000, 1) + " litros", "texto"]);
+  if (v.n > alto) res.push(["Aviso", "La altura del líquido es mayor que la del depósito: se ha tomado como lleno", "texto"]);
+}
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

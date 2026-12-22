@@ -1711,4 +1711,139 @@ return [["Media geométrica", f(Math.exp(lg)), "texto"], ["Media armónica", f(h
         ],
         "relacionadas": ["media-mediana-moda", "media-ponderada", "crecimiento-anual-cagr", "desviacion-tipica"],
     },
+    {
+        "slug": "tabla-de-multiplicar",
+        "titulo": "Tabla de multiplicar de cualquier número",
+        "titulo_seo": "Tabla de multiplicar de cualquier número (del 1 al 10 o hasta donde quieras)",
+        "categoria": "matematicas",
+        "descripcion": "Genera la tabla de multiplicar de cualquier número, entero o decimal, del 1 al 10 o hasta el número que quieras. Ideal para practicar y repasar.",
+        "palabras": ["tabla de multiplicar", "tablas de multiplicar", "tabla del 7", "tabla del 8", "tabla del 9", "multiplicaciones", "practicar tablas"],
+        "intro": "Escribe el número y hasta dónde quieres la tabla.",
+        "campos": [
+            {"id": "n", "etiqueta": "Tabla del número", "valor": 7, "paso": "any"},
+            {"id": "desde", "etiqueta": "Desde", "valor": 1, "paso": 1},
+            {"id": "hasta", "etiqueta": "Hasta", "valor": 10, "paso": 1},
+        ],
+        "calculo": r"""
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var a = Math.round(v.desde), b = Math.round(v.hasta);
+if (!isFinite(v.n) || !isFinite(a) || !isFinite(b)) return "Escribe el número y los límites de la tabla.";
+if (b < a) return "El número final tiene que ser mayor o igual que el inicial.";
+if (b - a > 99) return "Como máximo se muestran 100 filas.";
+var r = [];
+for (var k = a; k <= b; k++) r.push([f(v.n) + " × " + k, f(Math.round(v.n * k * 1e9) / 1e9), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona la tabla de multiplicar</h2>
+<p>La tabla de multiplicar de un número es la lista de los resultados de multiplicarlo por 1, 2, 3… Cada resultado es el anterior más el propio número:</p>
+<code class="formula">n × k = n × (k − 1) + n</code>
+<p>Ejemplo: en la tabla del 7, 7 × 6 = 42 y 7 × 7 = 42 + 7 = <strong>49</strong>.</p>
+<h2>Trucos para aprenderlas</h2>
+<ul>
+<li><strong>Tabla del 9</strong>: las cifras del resultado siempre suman 9 (9 × 4 = 36 → 3 + 6 = 9) y las decenas son el número menos uno.</li>
+<li><strong>Tabla del 5</strong>: los resultados acaban siempre en 0 o en 5.</li>
+<li><strong>Propiedad conmutativa</strong>: 6 × 8 es lo mismo que 8 × 6; si te sabes una, te sabes la otra.</li>
+<li><strong>Doblar</strong>: la tabla del 4 es el doble de la del 2 y la del 8, el doble de la del 4.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuál es la tabla de multiplicar más difícil?", "Suelen costar más la del 7 y la del 8, porque tienen menos trucos. Practica primero los resultados que no salen de otras tablas: 7 × 7, 7 × 8 y 8 × 8."),
+            ("¿Hasta qué número hay que saberse las tablas?", "En primaria se aprenden del 1 al 10. Saberse también la del 11 y la del 12 ayuda con el cálculo mental."),
+        ],
+        "relacionadas": ["potencias", "descomposicion-factores-primos", "mcd-mcm", "raiz-cuadrada"],
+    },
+    {
+        "slug": "numero-aleatorio-sorteo",
+        "titulo": "Generador de números aleatorios para sorteos",
+        "titulo_seo": "Número aleatorio entre dos valores para sorteos (con o sin repetir)",
+        "categoria": "matematicas",
+        "descripcion": "Saca uno o varios números al azar entre dos valores, con o sin repetición. Útil para sorteos, rifas, juegos y elegir ganadores.",
+        "palabras": ["numero aleatorio", "generador numeros aleatorios", "sorteo", "numero al azar", "rifa", "elegir ganador", "random", "numeros sin repetir"],
+        "intro": "Escribe el número mínimo y el máximo, cuántos números quieres sacar y si se pueden repetir. Cada vez que pulses Calcular sale un sorteo nuevo.",
+        "campos": [
+            {"id": "a", "etiqueta": "Número mínimo", "valor": 1, "paso": 1},
+            {"id": "b", "etiqueta": "Número máximo", "valor": 100, "paso": 1},
+            {"id": "n", "etiqueta": "Cuántos números", "valor": 1, "min": 1, "paso": 1},
+            {"id": "rep", "etiqueta": "¿Se pueden repetir?", "tipo": "opciones", "valor": "no", "opciones": [("no", "No, sin repetir"), ("si", "Sí, pueden repetirse")]},
+        ],
+        "calculo": r"""
+var a = Math.ceil(Math.min(v.a, v.b)), b = Math.floor(Math.max(v.a, v.b)), n = Math.round(v.n);
+if (!isFinite(a) || !isFinite(b) || b < a) return "Escribe un mínimo y un máximo con algún número entero entre ellos.";
+if (!(n >= 1)) return "Escribe cuántos números quieres sacar.";
+if (n > 1000) return "Como máximo se pueden sacar 1.000 números a la vez.";
+var total = b - a + 1;
+if (v.rep === "no" && n > total) return "Sin repetir solo se pueden sacar " + total + " números entre " + a + " y " + b + ".";
+var azar = function (m) {
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) { var u = new Uint32Array(1), lim = Math.floor(4294967296 / m) * m, x; do { crypto.getRandomValues(u); x = u[0]; } while (x >= lim); return x % m; }
+  return Math.floor(Math.random() * m);
+};
+var res = [];
+if (v.rep === "si") { for (var i = 0; i < n; i++) res.push(a + azar(total)); }
+else if (total <= 100000) { var p = []; for (var k = a; k <= b; k++) p.push(k); for (var j = 0; j < n; j++) { var r = j + azar(total - j); var t = p[j]; p[j] = p[r]; p[r] = t; res.push(p[j]); } }
+else { var vistos = {}; while (res.length < n) { var x = a + azar(total); if (!vistos[x]) { vistos[x] = 1; res.push(x); } } }
+var out = [[n === 1 ? "Número elegido" : "Números elegidos (en orden de salida)", res.join(", "), "texto"]];
+if (n > 1) out.push(["Ordenados de menor a mayor", res.slice().sort(function (x, y) { return x - y; }).join(", "), "texto"]);
+out.push(["Probabilidad de cada número en una extracción", 100 / total, "pct"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se elige el número al azar</h2>
+<p>La calculadora usa el generador de números aleatorios criptográfico del navegador, de modo que todos los números enteros entre el mínimo y el máximo (ambos incluidos) tienen la misma probabilidad de salir:</p>
+<code class="formula">probabilidad de cada número = 1 ÷ (máximo − mínimo + 1)</code>
+<p>Ejemplo: entre 1 y 100 cada número tiene una probabilidad de 1 entre 100, es decir, del <strong>1 %</strong>.</p>
+<p><strong>Sin repetir</strong>, funciona como sacar bolas de un bombo: cada número que sale se retira, así que no puede volver a salir. Es lo que necesitas para elegir varios ganadores distintos. <strong>Con repetición</strong>, cada extracción es independiente, como tirar un dado varias veces.</p>
+<p>Para un sorteo entre participantes, numera la lista (1, 2, 3…) y saca tantos números como premios haya. Si el sorteo tiene valor económico o es público, guarda una captura del resultado.</p>
+""",
+        "faq": [
+            ("¿Es realmente aleatorio?", "Usa el generador criptográfico del navegador, que se considera impredecible en la práctica. Cada vez que pulses Calcular sale un resultado nuevo."),
+            ("¿Cómo hago un sorteo entre los comentarios de Instagram?", "Numera los participantes en una lista, saca un número entre 1 y el total y busca a quién le corresponde."),
+            ("¿Puedo sacar números para la lotería?", "Sí: para la Primitiva, saca 6 números entre 1 y 49 sin repetir. Ninguna combinación tiene más probabilidades que otra."),
+        ],
+        "relacionadas": ["probabilidad", "combinaciones-permutaciones", "dividir-cuenta"],
+    },
+    {
+        "slug": "fraccion-a-porcentaje",
+        "titulo": "Conversor de fracción a porcentaje y decimal",
+        "titulo_seo": "Pasar una fracción a porcentaje y a número decimal",
+        "categoria": "matematicas",
+        "descripcion": "Convierte cualquier fracción en porcentaje y en número decimal, y la simplifica. Por ejemplo, 3/8 = 37,5 % = 0,375.",
+        "palabras": ["fraccion a porcentaje", "fraccion a decimal", "pasar fraccion a porcentaje", "3/4 en porcentaje", "1/3 en porcentaje", "simplificar fraccion"],
+        "intro": "Escribe el numerador (arriba) y el denominador (abajo) de la fracción.",
+        "campos": [
+            {"id": "a", "etiqueta": "Numerador (número de arriba)", "valor": 3, "paso": "any"},
+            {"id": "b", "etiqueta": "Denominador (número de abajo)", "valor": 8, "paso": "any"},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!isFinite(v.a) || !isFinite(v.b)) return "Escribe el numerador y el denominador.";
+if (v.b === 0) return "El denominador no puede ser cero.";
+var d = v.a / v.b;
+var r = [["En porcentaje", d * 100, "pct"], ["En decimal", f(d, 10), "texto"]];
+if (Number.isInteger(v.a) && Number.isInteger(v.b)) {
+  var mcd = function (x, y) { return y ? mcd(y, x % y) : Math.abs(x); };
+  var g = mcd(v.a, v.b), n = v.a / g, m = v.b / g;
+  if (m < 0) { n = -n; m = -m; }
+  r.push(["Fracción simplificada", m === 1 ? String(n) : n + "/" + m, "texto"]);
+  var q = m, dos = 0, cinco = 0;
+  while (q % 2 === 0) { q /= 2; dos++; } while (q % 5 === 0) { q /= 5; cinco++; }
+  r.push(["Tipo de decimal", q === 1 ? "Exacto (tiene fin)" : "Periódico (los decimales se repiten sin fin)", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo pasar una fracción a porcentaje</h2>
+<p>Una fracción es una división: el numerador entre el denominador. Al hacerla sale el número decimal, y al multiplicarlo por 100, el porcentaje:</p>
+<code class="formula">decimal = numerador ÷ denominador · porcentaje = decimal × 100</code>
+<p>Ejemplo: 3/8 = 3 ÷ 8 = 0,375, que es el <strong>37,5 %</strong>.</p>
+<p>Algunas equivalencias que conviene saber: 1/2 = 50 %; 1/4 = 25 %; 3/4 = 75 %; 1/5 = 20 %; 1/8 = 12,5 %; 1/3 ≈ 33,33 %; 2/3 ≈ 66,67 %.</p>
+<p>Una fracción simplificada da un decimal exacto solo si su denominador no tiene más factores primos que 2 y 5 (como 8 = 2 × 2 × 2); si tiene otros, como el 3 o el 7, el decimal es periódico (1/3 = 0,333…).</p>
+""",
+        "faq": [
+            ("¿Cuánto es 1/3 en porcentaje?", "Un 33,33 % aproximadamente (el 3 se repite sin fin)."),
+            ("¿Cómo paso un porcentaje a fracción?", "Pon el porcentaje sobre 100 y simplifica: 40 % = 40/100 = 2/5."),
+            ("¿Cuánto es 7/20 en decimal?", "0,35, es decir, el 35 %."),
+        ],
+        "relacionadas": ["fracciones", "decimal-a-fraccion", "porcentaje", "porcentaje-de-un-total"],
+    },
 ]

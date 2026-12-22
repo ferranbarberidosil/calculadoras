@@ -2511,4 +2511,98 @@ return [
         ],
         "relacionadas": ["coste-coche-al-ano", "cuota-prestamo-coche", "coste-coche-electrico-vs-gasolina", "prestamo-personal"],
     },
+    {
+        "slug": "capacidad-deposito-litros",
+        "titulo": "Calculadora de litros de un depósito",
+        "titulo_seo": "Cuántos litros caben en un depósito cilíndrico o rectangular (y cuántos quedan según el nivel)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la capacidad en litros de un depósito cilíndrico (vertical u horizontal) o rectangular y cuántos litros hay según la altura del líquido.",
+        "palabras": ["litros deposito", "capacidad deposito", "deposito cilindrico", "deposito horizontal litros", "deposito gasoil litros", "litros aljibe", "calcular litros tanque", "nivel deposito"],
+        "intro": "Elige la forma del depósito y escribe sus medidas interiores en centímetros. Si sabes hasta dónde llega el líquido (mide con una varilla desde el fondo), verás también cuántos litros quedan.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma del depósito", "tipo": "opciones", "valor": "cv", "opciones": [("cv", "Cilindro vertical (de pie)"), ("ch", "Cilindro horizontal (tumbado)"), ("rect", "Rectangular o cúbico")]},
+            {"id": "d", "etiqueta": "Diámetro", "valor": 100, "unidad": "cm", "min": 0, "paso": "any", "segun": {"forma": {"cv": "Diámetro", "ch": "Diámetro", "rect": "Ancho"}}},
+            {"id": "l", "etiqueta": "Altura", "valor": 120, "unidad": "cm", "min": 0, "paso": "any", "segun": {"forma": {"cv": "Altura", "ch": "Largo", "rect": "Largo"}}},
+            {"id": "h", "etiqueta": "Altura", "valor": 100, "unidad": "cm", "min": 0, "paso": "any", "segun": {"forma": {"cv": None, "ch": None, "rect": "Altura"}}},
+            {"id": "n", "etiqueta": "Altura del líquido desde el fondo (opcional)", "valor": 60, "unidad": "cm", "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var f = function (x, d) { return x.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+if (!(v.d > 0 && v.l > 0) || (v.forma === "rect" && !(v.h > 0))) return "Escribe todas las medidas del depósito.";
+var total, actual = null, alto;
+if (v.forma === "cv") { var R = v.d / 2; total = Math.PI * R * R * v.l; alto = v.l; if (v.n > 0) actual = Math.PI * R * R * Math.min(v.n, alto); }
+else if (v.forma === "ch") {
+  var r = v.d / 2; total = Math.PI * r * r * v.l; alto = v.d;
+  if (v.n > 0) { var h = Math.min(v.n, v.d); actual = (r * r * Math.acos((r - h) / r) - (r - h) * Math.sqrt(2 * r * h - h * h)) * v.l; }
+} else { total = v.d * v.l * v.h; alto = v.h; if (v.n > 0) actual = v.d * v.l * Math.min(v.n, alto); }
+var res = [["Capacidad total", f(total / 1000, 1) + " litros", "texto"], ["En metros cúbicos", f(total / 1e6, 3) + " m³", "texto"]];
+if (actual !== null) {
+  res.push(["Litros que hay ahora", f(actual / 1000, 1) + " litros", "texto"]);
+  res.push(["Porcentaje lleno", actual / total * 100, "pct"]);
+  res.push(["Litros que faltan para llenarlo", f((total - actual) / 1000, 1) + " litros", "texto"]);
+  if (v.n > alto) res.push(["Aviso", "La altura del líquido es mayor que la del depósito: se ha tomado como lleno", "texto"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo calcular los litros de un depósito</h2>
+<p>Se calcula el volumen interior en centímetros cúbicos y se divide entre 1.000, porque 1 litro = 1.000 cm³:</p>
+<code class="formula">cilindro = π × radio² × altura · rectangular = largo × ancho × altura · litros = cm³ ÷ 1.000</code>
+<p>Ejemplo: un depósito cilíndrico vertical de 100 cm de diámetro y 120 cm de alto tiene π × 50² × 120 = 942.478 cm³, es decir, <strong>942,5 litros</strong>. Con el líquido a 60 cm de altura, quedan 471,2 litros (la mitad).</p>
+<h2>Depósito cilíndrico horizontal</h2>
+<p>En un cilindro tumbado, los litros no son proporcionales a la altura del líquido: los primeros y los últimos centímetros tienen menos litros que los del centro. Se usa el área del segmento circular que ocupa el líquido (h es la altura del líquido y r, el radio):</p>
+<code class="formula">área = r² × arccos((r − h) ÷ r) − (r − h) × √(2rh − h²) · litros = área × largo ÷ 1.000</code>
+<p>Mide siempre las medidas interiores: el grosor de la pared resta capacidad. Los depósitos con fondos abombados (como muchos de gasóleo) tienen algo más de capacidad que un cilindro de fondos planos.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros son un metro cúbico?", "1.000 litros."),
+            ("¿Cómo sé cuánto gasóleo me queda en el depósito?", "Mete una varilla hasta el fondo, mide hasta dónde se moja y escribe esa altura en el campo del líquido, eligiendo la forma de tu depósito."),
+            ("Mi depósito horizontal está a la mitad de altura, ¿tiene la mitad de litros?", "Sí, justo a la mitad del diámetro tiene la mitad. Pero a un cuarto de altura tiene bastante menos de un cuarto de los litros, alrededor del 20 %."),
+        ],
+        "relacionadas": ["litros-piscina", "metros-cubicos-litros", "volumen", "consumo-agua-casa"],
+    },
+    {
+        "slug": "precio-por-metro-cuadrado",
+        "titulo": "Calculadora de precio por metro cuadrado de un piso",
+        "titulo_seo": "Precio por metro cuadrado de una vivienda: calcúlalo y compara dos pisos",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula el precio por metro cuadrado de un piso o un local y compara dos viviendas para saber cuál sale más barata por m².",
+        "palabras": ["precio metro cuadrado", "precio m2 piso", "euros por metro cuadrado", "comparar pisos", "valor vivienda m2", "precio por m2 alquiler"],
+        "intro": "Escribe el precio y los metros cuadrados de la vivienda. Si quieres compararla con otra, rellena también los datos del segundo piso (déjalos en 0 si no).",
+        "campos": [
+            {"id": "p1", "etiqueta": "Precio del piso", "valor": 250000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "m1", "etiqueta": "Metros cuadrados del piso", "valor": 85, "unidad": "m²", "min": 0, "paso": "any"},
+            {"id": "p2", "etiqueta": "Precio del segundo piso (opcional)", "valor": 280000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "m2", "etiqueta": "Metros cuadrados del segundo piso", "valor": 100, "unidad": "m²", "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+if (!(v.p1 > 0 && v.m1 > 0)) return "Escribe el precio y los metros cuadrados del piso.";
+var a = v.p1 / v.m1;
+var r = [["Precio por m² del piso", a, "eur"]];
+if (v.p2 > 0 && v.m2 > 0) {
+  var b = v.p2 / v.m2;
+  r.push(["Precio por m² del segundo piso", b, "eur"]);
+  r.push(["Diferencia por m²", Math.abs(a - b), "eur"]);
+  r.push(["Diferencia en porcentaje", Math.abs(a - b) / Math.min(a, b) * 100, "pct"]);
+  r.push(["Más barato por m²", a === b ? "Los dos cuestan lo mismo por m²" : (a < b ? "El primer piso" : "El segundo piso"), "texto"]);
+  r.push(["Lo que costaría el segundo piso al precio por m² del primero", a * v.m2, "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el precio por metro cuadrado</h2>
+<p>Se divide el precio de la vivienda entre su superficie. Así puedes comparar pisos de distinto tamaño:</p>
+<code class="formula">precio por m² = precio ÷ metros cuadrados</code>
+<p>Ejemplo: un piso de 250.000 € y 85 m² sale a 250.000 ÷ 85 = <strong>2.941,18 €/m²</strong>. Uno de 280.000 € y 100 m² sale a 2.800 €/m², así que, aunque es más caro, por metro cuadrado es un 5 % más barato.</p>
+<h2>Metros útiles o construidos</h2>
+<p>Compara siempre la misma medida. Los <strong>metros construidos</strong> incluyen paredes y, a veces, la parte proporcional de las zonas comunes; los <strong>metros útiles</strong> son el suelo que realmente pisas y suelen ser entre un 10 % y un 20 % menos. Los anuncios suelen dar los construidos; la nota simple del Registro y el certificado energético indican la superficie oficial.</p>
+<p>El precio por m² sirve para comparar con la zona, pero no lo es todo: la planta, la orientación, el estado, el ascensor, la terraza o el garaje cambian mucho el valor de una vivienda.</p>
+""",
+        "faq": [
+            ("¿El precio por m² se calcula con metros útiles o construidos?", "Puede hacerse con cualquiera de los dos, pero al comparar pisos usa la misma medida en todos. Los portales inmobiliarios suelen usar metros construidos."),
+            ("¿Sirve también para alquileres?", "Sí: divide el alquiler mensual entre los metros y tendrás el precio de alquiler por m² al mes."),
+            ("¿Cuenta la terraza en los metros?", "Depende del anuncio. Si la terraza es grande, compara mejor con los metros interiores para no distorsionar el precio."),
+        ],
+        "relacionadas": ["alquilar-o-comprar", "cuanta-hipoteca-puedo-pagar", "rentabilidad-alquiler", "metros-lineales-a-cuadrados"],
+    },
 ]

@@ -10,11 +10,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] tabla-de-multiplicar — tabla de multiplicar de cualquier número, para practicar (matematicas)
-- [ ] numero-aleatorio-sorteo — número aleatorio entre dos valores para sorteos, sin repetir (matematicas)
-- [ ] fraccion-a-porcentaje — pasar una fracción a porcentaje y a decimal (matematicas)
-- [ ] capacidad-deposito-litros — litros de un depósito cilíndrico o rectangular según sus medidas y nivel (dia-a-dia)
-- [ ] precio-por-metro-cuadrado — precio por metro cuadrado de un piso y comparar viviendas (dia-a-dia)
 - [ ] proporcion-cafe-agua — gramos de café y agua según el método (filtro, prensa francesa, espresso) (dia-a-dia)
 - [ ] tiempo-coccion-huevos — tiempo para cocer huevos pasados por agua, mollet o duros según tamaño (dia-a-dia)
 - [ ] macronutrientes — repartir las calorías diarias en proteínas, hidratos y grasas en gramos (dia-a-dia)
@@ -226,3 +221,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] hora-12h-a-24h — publicada el 2026-12-22
 - [x] newton-a-kilogramos — publicada el 2026-12-22
 - [x] wh-a-mah — publicada el 2026-12-22
+- [x] tabla-de-multiplicar — publicada el 2026-12-22
+- [x] numero-aleatorio-sorteo — publicada el 2026-12-22
+- [x] fraccion-a-porcentaje — publicada el 2026-12-22
+- [x] capacidad-deposito-litros — publicada el 2026-12-22
+- [x] precio-por-metro-cuadrado — publicada el 2026-12-22
