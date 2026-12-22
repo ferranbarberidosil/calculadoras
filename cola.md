@@ -23,14 +23,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] talla-ropa-infantil — talla de ropa de niño o bebé según la edad y la altura (dia-a-dia)
 - [ ] multa-velocidad-dgt — multa y puntos por exceso de velocidad según la tabla de la DGT (dia-a-dia)
 - [ ] cuanto-ahorro-teletrabajo — cuánto ahorro al mes teletrabajando en transporte, comida y tiempo (dia-a-dia)
-- [ ] cuota-hipoteca-con-euribor-negativo-suelo — cuota de una hipoteca variable con cláusula suelo y techo (prestamos-e-hipotecas)
-- [ ] prestamo-cuota-fija-tin-variable-escenarios — cuota de una hipoteca variable en varios escenarios de euríbor a la vez (prestamos-e-hipotecas)
 - [ ] capital-amortizado-por-anio — cuánto capital e intereses pago cada año de la hipoteca, año a año (prestamos-e-hipotecas)
 - [ ] coste-cancelar-hipoteca-registro — gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] prestamo-pagos-irregulares — préstamo con pagos extra en meses concretos (pagas extra de verano y Navidad) (prestamos-e-hipotecas)
-- [ ] interes-real-prestamo-inflacion — coste real de un préstamo descontando la inflación (prestamos-e-hipotecas)
 - [ ] deuda-hacienda-aplazamiento — intereses de aplazar o fraccionar una deuda con Hacienda (necesita fuente de la Agencia Tributaria) (prestamos-e-hipotecas)
-- [ ] hipoteca-cuota-vs-alquiler — cuota de hipoteca frente al alquiler que pagas ahora (prestamos-e-hipotecas)
 - [ ] tasa-de-usura-prestamo — si el interés de un préstamo o una tarjeta podría ser usurario, comparado con el tipo medio del Banco de España (necesita fuente del Banco de España) (prestamos-e-hipotecas)
 - [ ] prestamo-con-periodo-de-gracia-total — préstamo con carencia total: los intereses se suman a la deuda (prestamos-e-hipotecas)
 
@@ -469,3 +464,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] hipoteca-cuota-creciente — publicada el 2026-12-22
 - [x] financiar-coche-o-pagar-al-contado — publicada el 2026-12-22
 - [x] coste-factoring — publicada el 2026-12-22
+- [x] clausula-suelo-hipoteca — publicada el 2026-12-23 (en la cola como cuota-hipoteca-con-euribor-negativo-suelo)
+- [x] hipoteca-variable-escenarios-euribor — publicada el 2026-12-23 (en la cola como prestamo-cuota-fija-tin-variable-escenarios)
+- [x] prestamo-pagos-extra — publicada el 2026-12-23 (en la cola como prestamo-pagos-irregulares)
+- [x] coste-real-prestamo-inflacion — publicada el 2026-12-23 (en la cola como interes-real-prestamo-inflacion)
+- [x] hipoteca-o-alquiler-cuota — publicada el 2026-12-23 (en la cola como hipoteca-cuota-vs-alquiler)

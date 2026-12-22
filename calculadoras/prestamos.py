@@ -2560,4 +2560,271 @@ return [
         ],
         "relacionadas": ["descuento-pagare", "intereses-poliza-credito", "descuento-pronto-pago", "coste-aval-bancario"],
     },
+{
+        "slug": "clausula-suelo-hipoteca",
+        "titulo": "Calculadora de cláusula suelo y techo de una hipoteca",
+        "titulo_seo": "Cláusula suelo: cuánto pagas de más en tu hipoteca variable",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de tu hipoteca variable con cláusula suelo o techo y cuánto pagas de más al mes y al año por culpa del suelo.",
+        "palabras": ["clausula suelo", "calcular clausula suelo", "clausula techo hipoteca", "cuanto pago de mas clausula suelo", "devolucion clausula suelo", "suelo hipoteca euribor"],
+        "intro": "Escribe lo que te queda por pagar, los años que faltan, el euríbor, el diferencial y el suelo y el techo de tu contrato. Verás qué interés te aplican y cuánto te cuesta el suelo.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital pendiente", "valor": 120000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "anios", "etiqueta": "Años que quedan", "valor": 20, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "eur", "etiqueta": "Euríbor", "valor": 2.2, "unidad": "%", "paso": 0.01},
+            {"id": "dif", "etiqueta": "Diferencial", "valor": 0.75, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "suelo", "etiqueta": "Suelo del contrato", "valor": 3.5, "unidad": "%", "min": 0, "paso": 0.05, "ayuda": "Pon 0 si no tienes suelo."},
+            {"id": "techo", "etiqueta": "Techo del contrato", "valor": 0, "unidad": "%", "min": 0, "paso": 0.05, "ayuda": "Pon 0 si no tienes techo."},
+        ],
+        "calculo": r"""
+var C = Number(v.cap), n = Math.round(Number(v.anios) * 12), e = Number(v.eur) || 0, d = Number(v.dif) || 0, s = Number(v.suelo) || 0, t = Number(v.techo) || 0;
+if (!(C > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los años que quedan.";
+if (t > 0 && s > t) return "El suelo no puede ser mayor que el techo.";
+var libre = e + d, apl = libre;
+if (s > 0 && apl < s) apl = s;
+if (t > 0 && apl > t) apl = t;
+var cuota = function (r) { var i = r / 1200; return Math.abs(i) < 1e-12 ? C / n : C * i / (1 - Math.pow(1 + i, -n)); };
+var cA = cuota(apl), cL = cuota(Math.max(libre, 0)), dm = cA - cL;
+var est = apl > libre ? "Se aplica el suelo" : (apl < libre ? "Se aplica el techo" : "No se aplica ni suelo ni techo");
+return [
+  ["Cuota que pagas", cA, "eur"],
+  ["Interés aplicado", apl, "pct"],
+  ["Interés sin suelo ni techo (euríbor + diferencial)", libre, "pct"],
+  ["Cuota sin suelo ni techo", cL, "eur"],
+  [dm >= 0 ? "Pagas de más al mes" : "Te ahorras al mes", Math.abs(dm), "eur"],
+  [dm >= 0 ? "Pagas de más al año" : "Te ahorras al año", Math.abs(dm) * 12, "eur"],
+  ["Situación", est, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona la cláusula suelo</h2>
+<p>En una hipoteca variable el interés es el euríbor más el diferencial. La cláusula suelo fija un mínimo: aunque el euríbor baje, nunca pagas menos de ese interés. La cláusula techo es lo contrario: un máximo que te protege si el euríbor sube mucho.</p>
+<code class="formula">Interés aplicado = mín(máx(euríbor + diferencial, suelo), techo)</code>
+<p>La cuota se calcula con el sistema francés sobre el capital pendiente y los meses que quedan. La diferencia entre la cuota con suelo y la cuota con el interés libre es lo que te cuesta la cláusula.</p>
+<h2>Ejemplo</h2>
+<p>120.000 € pendientes a 20 años, euríbor del 2,2 % y diferencial del 0,75 %: el interés libre sería del 2,95 %, pero con un suelo del 3,5 % pagas 695,95 € en lugar de 662,52 €. Son 33,43 € más al mes, unos 401 € al año.</p>
+<h2>¿Se puede reclamar?</h2>
+<p>El Tribunal Supremo declaró nulas en 2013 las cláusulas suelo que no se explicaron con transparencia, y el Tribunal de Justicia de la Unión Europea dijo en diciembre de 2016 que hay que devolver todo lo cobrado de más desde el principio. El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2017-653" rel="nofollow">Real Decreto-ley 1/2017</a> regula cómo reclamarlo al banco antes de ir a juicio. Cada caso depende del contrato y de cómo se firmó: consulta con un abogado o una asociación de consumidores.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si mi hipoteca tiene cláusula suelo?", "Búscalo en la escritura, en el apartado de intereses variables: suele aparecer como «límite a la variación del tipo de interés» o «tipo mínimo»."),
+            ("¿Cuánto me devolverían si la anulan?", "La diferencia entre lo que pagaste con el suelo y lo que habrías pagado sin él en cada revisión, más los intereses legales. Esta calculadora te da la diferencia del periodo actual."),
+            ("¿El techo también es abusivo?", "Un techo muy alto apenas protege y suele ir de la mano de un suelo para aparentar equilibrio. Lo que se valora es si el banco te informó con claridad."),
+        ],
+        "relacionadas": ["euribor-revision-hipoteca", "hipoteca-fija-vs-variable", "cambiar-hipoteca-de-banco", "hipoteca"],
+    },
+    {
+        "slug": "hipoteca-variable-escenarios-euribor",
+        "titulo": "Cuota de la hipoteca variable con varios euríbor",
+        "titulo_seo": "Cuota de mi hipoteca variable si el euríbor sube o baja: varios escenarios",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara de un vistazo la cuota de tu hipoteca variable con varios valores del euríbor: cuánto subiría o bajaría al mes y al año en cada escenario.",
+        "palabras": ["cuota hipoteca si sube el euribor", "simulador euribor hipoteca", "escenarios euribor", "cuanto sube mi hipoteca", "hipoteca variable euribor 1 2 3 4", "subida euribor cuota"],
+        "intro": "Escribe el capital que te queda, los años, tu diferencial, el euríbor de tu última revisión y los valores del euríbor que quieres probar.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital pendiente", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "anios", "etiqueta": "Años que quedan", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "dif", "etiqueta": "Diferencial", "valor": 0.8, "unidad": "%", "paso": 0.05},
+            {"id": "act", "etiqueta": "Euríbor de tu última revisión", "valor": 2.2, "unidad": "%", "paso": 0.01},
+            {"id": "esc", "etiqueta": "Euríbor que quieres probar (separados por espacios)", "tipo": "texto", "valor": "0 1 2 3 4 5", "ejemplo": "Por ejemplo: 0 1 2 3 4 5"},
+        ],
+        "calculo": r"""
+var C = Number(v.cap), n = Math.round(Number(v.anios) * 12), d = Number(v.dif) || 0, a = Number(v.act) || 0;
+if (!(C > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los años que quedan.";
+var esc = String(v.esc).split(/[\s;]+/).filter(function (x) { return x !== ""; }).map(function (x) { return parseFloat(x.replace(",", ".")); });
+if (!esc.length || esc.some(function (x) { return !isFinite(x); })) return "Escribe los valores del euríbor separados por espacios, por ejemplo: 0 1 2 3 4.";
+if (esc.length > 15) return "Prueba como máximo 15 valores.";
+var cuota = function (r) { var i = Math.max(r, 0) / 1200; return i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n)); };
+var e = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; };
+var p = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " %"; };
+var c0 = cuota(a + d);
+var r = [["Cuota actual (euríbor " + p(a) + ")", c0, "eur"]];
+esc.forEach(function (x) {
+  var c = cuota(x + d), df = c - c0;
+  r.push(["Con euríbor al " + p(x) + " (interés " + p(Math.max(x + d, 0)) + ")", e(c) + " al mes · " + (df >= 0 ? "+" : "−") + e(Math.abs(df)) + " al mes · " + (df >= 0 ? "+" : "−") + e(Math.abs(df) * 12) + " al año", "texto"]);
+});
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En cada revisión, el banco recalcula la cuota con el nuevo interés (euríbor + diferencial) sobre el capital que queda y los meses que faltan, con el sistema francés:</p>
+<code class="formula">Cuota = C · i / (1 − (1 + i)<sup>−n</sup>)</code>
+<p>donde <strong>C</strong> es el capital pendiente, <strong>i</strong> el interés anual entre 12 y <strong>n</strong> los meses que quedan. Si el euríbor más el diferencial queda por debajo de 0, se toma 0 %, porque la mayoría de contratos no permiten intereses negativos.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € a 25 años con un diferencial del 0,8 % y el euríbor al 2,2 %: la cuota es de 711,32 €. Si el euríbor subiera al 4 %, la cuota pasaría a 859,50 €, unos 148 € más al mes. Si bajara al 1 %, quedaría en 621,28 €.</p>
+<h2>Para qué sirve</h2>
+<p>Para saber si tu presupuesto aguantaría una subida fuerte del euríbor y decidir si te conviene pasarte a tipo fijo o amortizar antes. Ten en cuenta que entre revisiones también baja el capital pendiente, así que las cifras reales serán algo menores en las próximas revisiones.</p>
+""",
+        "faq": [
+            ("¿Qué euríbor se usa en la revisión?", "Normalmente el euríbor a 12 meses publicado uno o dos meses antes de la fecha de revisión. Lo dice tu escritura."),
+            ("¿Cada cuánto cambia la cuota?", "Cada 6 o 12 meses, según el contrato. Entre revisiones la cuota no cambia aunque el euríbor se mueva."),
+            ("¿Y si tengo cláusula suelo?", "Usa la calculadora de cláusula suelo: el interés nunca baja del suelo aunque el euríbor caiga."),
+        ],
+        "relacionadas": ["euribor-revision-hipoteca", "clausula-suelo-hipoteca", "hipoteca-fija-vs-variable", "hipoteca-mixta"],
+    },
+    {
+        "slug": "prestamo-pagos-extra",
+        "titulo": "Hipoteca o préstamo con pagos extra en las pagas",
+        "titulo_seo": "Amortizar la hipoteca con las pagas extra de junio y diciembre: cuánto ahorro",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto antes terminas tu hipoteca o préstamo y cuántos intereses ahorras si haces pagos extra en junio y diciembre, cada trimestre o una vez al año.",
+        "palabras": ["amortizar con pagas extra", "pagos extra hipoteca", "amortizar hipoteca cada año", "aportaciones extraordinarias prestamo", "reducir plazo hipoteca pagas extra", "amortizacion parcial periodica"],
+        "intro": "Escribe el préstamo, el interés, el plazo y cuánto quieres pagar de más en ciertos meses. Verás en cuántos años lo terminas y cuánto te ahorras en intereses.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Capital pendiente", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo que queda", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "extra", "etiqueta": "Pago extra cada vez", "valor": 1000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "cuando", "etiqueta": "Cuándo haces el pago extra", "tipo": "opciones", "valor": "6",
+             "opciones": [("6", "Dos veces al año (junio y diciembre)"), ("12", "Una vez al año (diciembre)"), ("3", "Cada trimestre"), ("1", "Todos los meses")]},
+            {"id": "com", "etiqueta": "Comisión por amortizar", "valor": 0, "unidad": "%", "min": 0, "paso": 0.05, "ayuda": "Lo que cobra el banco sobre cada pago extra. Pon 0 si no cobra."},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), X = Number(v.extra) || 0, k = Math.round(Number(v.cuando)) || 6, cm = (Number(v.com) || 0) / 100;
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var intBase = c * n - P;
+var d = P, m = 0, intT = 0, extraT = 0, comT = 0;
+while (d > 0.005 && m < n) {
+  m++;
+  var im = d * i; intT += im;
+  var cap = Math.min(c - im, d); d -= cap;
+  if (d > 0.005 && m % k === 0 && X > 0) { var x = Math.min(X, d); d -= x; extraT += x; comT += x * cm; }
+}
+var ah = intBase - intT - comT;
+return [
+  ["Intereses que te ahorras", ah, "eur"],
+  ["Plazo con los pagos extra", m / 12, "anios"],
+  ["Tiempo que acortas", (n - m) / 12, "anios"],
+  ["Cuota mensual (no cambia)", c, "eur"],
+  ["Intereses sin pagos extra", intBase, "eur"],
+  ["Intereses con pagos extra", intT, "eur"],
+  ["Total aportado en pagos extra", extraT, "eur"],
+  ["Comisiones pagadas", comT, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se simula el préstamo mes a mes con el sistema francés. Cada mes pagas la cuota normal; en los meses elegidos haces además un pago extra que se descuenta directamente del capital. La cuota se mantiene, así que el préstamo se acaba antes:</p>
+<code class="formula">Intereses del mes = deuda pendiente × TIN ÷ 12</code>
+<p>El ahorro es la diferencia entre los intereses del préstamo original y los del préstamo con pagos extra, menos las comisiones que cobre el banco por amortizar.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € al 3 % a 25 años (cuota de 711,32 €) con 1.000 € extra en junio y diciembre: terminas en 18 años y 8 meses en lugar de 25, y te ahorras unos 17.200 € de intereses.</p>
+<h2>Comisiones</h2>
+<p>En hipotecas firmadas desde junio de 2019, la comisión por amortizar parcialmente está limitada por la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="nofollow">Ley 5/2019</a>: en tipo variable, como máximo un 0,25 % los 3 primeros años o un 0,15 % los 5 primeros, y nada después; en tipo fijo, un 2 % los 10 primeros años y un 1,5 % después. Muchos bancos no cobran nada.</p>
+""",
+        "faq": [
+            ("¿Es mejor reducir plazo o cuota?", "Reducir plazo ahorra más intereses. Reducir cuota te deja más dinero cada mes. Esta calculadora supone que mantienes la cuota y acortas el plazo."),
+            ("¿Tengo que avisar al banco?", "Sí. Cada amortización anticipada se pide al banco, normalmente desde la banca online, indicando si quieres reducir plazo o cuota."),
+            ("¿Y si en vez de amortizar invierto ese dinero?", "Depende de si la inversión rinde más que el interés de tu hipoteca después de impuestos. Compáralo con la calculadora de amortizar o invertir."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "pagar-mas-cada-mes-hipoteca", "pagar-hipoteca-o-invertir", "comision-amortizacion-anticipada"],
+    },
+    {
+        "slug": "coste-real-prestamo-inflacion",
+        "titulo": "Coste real de un préstamo descontando la inflación",
+        "titulo_seo": "Interés real de un préstamo o hipoteca descontando la inflación",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el interés real de tu préstamo o hipoteca después de la inflación y cuánto te cuestan de verdad los intereses en dinero de hoy.",
+        "palabras": ["interes real prestamo", "inflacion hipoteca", "coste real prestamo", "tipo de interes real", "deuda e inflacion", "hipoteca con inflacion alta"],
+        "intro": "Escribe el préstamo, el interés, el plazo y la inflación que esperas. Verás el interés real y lo que pagas de verdad, en euros de hoy.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 5, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "inf", "etiqueta": "Inflación media esperada", "valor": 2.5, "unidad": "%", "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), t = (Number(v.tin) || 0) / 100, n = Math.round(Number(v.anios) * 12), pi = (Number(v.inf) || 0) / 100;
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(pi > -1)) return "La inflación no puede ser −100 % o menos.";
+var i = t / 12, c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var q = Math.pow(1 + pi, 1 / 12) - 1;
+var vr = q === 0 ? c * n : c * (1 - Math.pow(1 + q, -n)) / q;
+var tae = Math.pow(1 + i, 12) - 1, real = (1 + tae) / (1 + pi) - 1;
+return [
+  ["Interés real anual", real * 100, "pct"],
+  ["Cuota mensual", c, "eur"],
+  ["Intereses que pagas (en euros de cada momento)", c * n - P, "eur"],
+  ["Lo que devuelves en euros de hoy", vr, "eur"],
+  ["Coste real en euros de hoy", vr - P, "eur"],
+  ["Valor de la última cuota en euros de hoy", c / Math.pow(1 + q, n), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con inflación, cada euro que devuelves en el futuro vale menos que un euro de hoy. Por eso el coste real de un préstamo es menor que los intereses que pagas. El interés real se obtiene con la fórmula de Fisher, a partir del interés efectivo anual del préstamo:</p>
+<code class="formula">Interés real = (1 + interés efectivo) ÷ (1 + inflación) − 1</code>
+<p>Para el coste en euros de hoy, cada cuota se divide por la inflación acumulada hasta el mes en que se paga, y se suman todas.</p>
+<h2>Ejemplo</h2>
+<p>20.000 € al 6 % a 5 años: la cuota es de 386,66 € y pagas 3.199 € de intereses. Con una inflación media del 2,5 %, lo que devuelves equivale a unos 21.800 € de hoy: el coste real se queda en unos 1.800 €, y el interés real es de alrededor del 3,6 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el interés real es negativo, la inflación «se come» la deuda: devuelves menos poder adquisitivo del que te prestaron. Esto solo te favorece si tus ingresos suben con la inflación; si tu sueldo se queda igual, la cuota pesa lo mismo cada mes.</p>
+""",
+        "faq": [
+            ("¿Qué inflación pongo?", "Una media razonable para el plazo del préstamo. El objetivo del Banco Central Europeo es el 2 % a medio plazo."),
+            ("¿Con hipoteca variable también funciona?", "Solo como aproximación, porque el interés cambia en cada revisión y suele moverse con la inflación."),
+            ("¿Por qué uso la TAE y no el TIN?", "Porque la inflación es una tasa anual efectiva. Se compara con el interés efectivo anual del préstamo, que incluye el pago mensual."),
+        ],
+        "relacionadas": ["rentabilidad-real-inflacion", "inflacion", "prestamo-personal", "perdida-poder-adquisitivo"],
+    },
+    {
+        "slug": "hipoteca-o-alquiler-cuota",
+        "titulo": "¿Qué piso podría comprar pagando lo mismo que de alquiler?",
+        "titulo_seo": "Cuota de hipoteca frente a alquiler: qué piso compro pagando lo mismo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula qué precio de vivienda podrías pagar con una cuota de hipoteca igual a tu alquiler y cuánto ahorro necesitas para la entrada y los gastos.",
+        "palabras": ["cuota hipoteca vs alquiler", "pago lo mismo de alquiler que de hipoteca", "que piso puedo comprar con mi alquiler", "hipoteca o alquiler", "cuota hipoteca igual alquiler"],
+        "intro": "Escribe el alquiler que pagas, las condiciones de la hipoteca y, si quieres, el precio de un piso que te interese. Verás qué vivienda podrías comprar y cuánto ahorro te haría falta.",
+        "campos": [
+            {"id": "alq", "etiqueta": "Alquiler que pagas al mes", "valor": 900, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "tin", "etiqueta": "Interés de la hipoteca (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "fin", "etiqueta": "Porcentaje del precio que financia el banco", "valor": 80, "unidad": "%", "min": 1, "max": 100, "paso": 5},
+            {"id": "gas", "etiqueta": "Impuestos y gastos de compra", "valor": 10, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "precio", "etiqueta": "Precio de un piso que te interesa (opcional)", "valor": 0, "unidad": "€", "min": 0, "paso": 1000},
+        ],
+        "calculo": r"""
+var A = Number(v.alq), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), f = (Number(v.fin) || 0) / 100, g = (Number(v.gas) || 0) / 100, Pr = Number(v.precio) || 0;
+if (!(A > 0)) return "Escribe el alquiler que pagas.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(f > 0 && f <= 1)) return "El porcentaje financiado tiene que estar entre 1 y 100 %.";
+var factor = i === 0 ? n : (1 - Math.pow(1 + i, -n)) / i;
+var L = A * factor, precio = L / f;
+var r = [
+  ["Precio de vivienda con cuota igual a tu alquiler", precio, "eur0"],
+  ["Hipoteca que pedirías", L, "eur0"],
+  ["Entrada", precio - L, "eur0"],
+  ["Impuestos y gastos", precio * g, "eur0"],
+  ["Ahorro que necesitas", precio - L + precio * g, "eur0"],
+];
+if (Pr > 0) {
+  var c = Pr * f / factor;
+  r.push(["Cuota del piso que te interesa", c, "eur"]);
+  r.push([c > A ? "Pagarías más que de alquiler" : "Pagarías menos que de alquiler", Math.abs(c - A), "eur"]);
+  r.push(["Ahorro necesario para ese piso", Pr * (1 - f + g), "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se busca el préstamo cuya cuota, con el sistema francés, es igual a tu alquiler. Es la fórmula de la cuota al revés:</p>
+<code class="formula">Préstamo = Alquiler × (1 − (1 + i)<sup>−n</sup>) ÷ i · Precio = Préstamo ÷ % financiado</code>
+<p>donde <strong>i</strong> es el TIN entre 12 y <strong>n</strong> los meses del plazo. La entrada es la parte del precio que no financia el banco, y a ella se suman los impuestos y gastos de la compra.</p>
+<h2>Ejemplo</h2>
+<p>Con un alquiler de 900 € y una hipoteca al 2,8 % a 30 años, la cuota de 900 € corresponde a un préstamo de unos 219.000 €. Si el banco financia el 80 %, podrías comprar un piso de unos 274.000 €, pero necesitarías unos 82.000 € ahorrados entre la entrada y un 10 % de gastos.</p>
+<h2>Lo que no se ve en la cuota</h2>
+<p>Ser propietario tiene gastos que el inquilino no paga: IBI, comunidad, seguro de hogar, derramas y reparaciones, que pueden sumar un 1-2 % del valor de la vivienda al año. Para una comparación completa, usa la calculadora de alquilar o comprar.</p>
+""",
+        "faq": [
+            ("¿Cuánto financian los bancos?", "Normalmente hasta el 80 % del valor de tasación o del precio, el menor de los dos. Más solo con avales o programas para jóvenes."),
+            ("¿Qué gastos tiene comprar un piso?", "El ITP o el IVA según sea de segunda mano o nuevo, más notaría, registro y gestoría. En total, entre un 8 y un 12 % del precio según la comunidad."),
+            ("¿El banco me dará esa hipoteca?", "Los bancos suelen pedir que la cuota no pase del 30-35 % de tus ingresos netos. Compruébalo con la calculadora de cuánta hipoteca puedo pagar."),
+        ],
+        "relacionadas": ["alquilar-o-comprar", "cuanta-hipoteca-puedo-pagar", "ahorro-entrada-piso", "hipoteca"],
+    },
 ]

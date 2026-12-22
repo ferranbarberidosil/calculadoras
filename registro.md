@@ -85,3 +85,4 @@
 | 2026-12-22 | 5 (publicadas directamente: hipoteca en pareja según sueldo y propiedad, coste total de una hipoteca, cuota trimestral, semestral o anual, coste de una tarjeta revolving pagando el mínimo y amortizar o ahorrar) | 450 |
 | 2026-12-22 | 5 (publicadas directamente: descuento de pagarés, hipoteca para una segunda vivienda, pagar más cada mes en la hipoteca, TAE de un préstamo con comisiones y coste de un aval bancario) | 455 |
 | 2026-12-22 | 5 (publicadas directamente: préstamo entre familiares, gastos de constitución de una hipoteca, préstamo con cuota creciente, financiar el coche o pagarlo al contado y coste del factoring) y cola rellenada con 10 ideas de préstamos | 460 |
+| 2026-12-23 | 5 (publicadas directamente: cláusula suelo, cuota con varios euríbor, pagos extra en las pagas, coste real de un préstamo con inflación y qué piso compro pagando lo mismo que de alquiler) | 465 |
