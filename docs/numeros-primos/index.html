@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saber si un número es primo y lista de números primos hasta N | TodoCalcula</title>
+<meta name="description" content="Comprueba si un número es primo, encuentra sus divisores y el primo anterior y siguiente, y obtén la lista de números primos hasta el número que quieras.">
+<link rel="canonical" href="https://todocalcula.es/numeros-primos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saber si un número es primo y lista de números primos hasta N | TodoCalcula">
+<meta property="og:description" content="Comprueba si un número es primo, encuentra sus divisores y el primo anterior y siguiente, y obtén la lista de números primos hasta el número que quieras.">
+<meta property="og:url" content="https://todocalcula.es/numeros-primos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "¿Es primo? Calculadora de números primos", "url": "https://todocalcula.es/numeros-primos/", "description": "Comprueba si un número es primo, encuentra sus divisores y el primo anterior y siguiente, y obtén la lista de números primos hasta el número que quieras.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El 1 es primo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Por definición, un primo tiene exactamente dos divisores distintos, y el 1 solo tiene uno."}}, {"@type": "Question", "name": "¿Cuántos números primos hay?", "acceptedAnswer": {"@type": "Answer", "text": "Infinitos, como ya demostró Euclides. Cada vez son menos frecuentes, pero nunca se acaban."}}, {"@type": "Question", "name": "¿Para qué sirven los números primos?", "acceptedAnswer": {"@type": "Answer", "text": "Son la base de la descomposición en factores, del mcd y el mcm y de la criptografía que protege las compras por internet."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "¿Es primo? Calculadora de números primos", "item": "https://todocalcula.es/numeros-primos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>¿Es primo? Calculadora de números primos</span></nav>
+  <h1>¿Es primo? Calculadora de números primos</h1>
+  <p class="intro">Escribe un número para saber si es primo y hasta dónde quieres la lista de primos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="n"><span class="et">Número que quieres comprobar</span><input type="number" inputmode="decimal" step="1" min="0" id="n" name="n" value="97"></label><label class="campo" for="lim"><span class="et">Lista de primos hasta</span><input type="number" inputmode="decimal" step="1" min="2" max="100000" id="lim" name="lim" value="100"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es un número primo</h2>
+<p>Un número primo es un número natural mayor que 1 que solo se puede dividir exactamente entre 1 y entre sí mismo: 2, 3, 5, 7, 11, 13… Los demás (salvo el 0 y el 1) son <strong>compuestos</strong>, porque tienen más divisores. El 2 es el único primo par.</p>
+<h2>Cómo se comprueba</h2>
+<p>Basta con probar a dividir entre los números hasta la raíz cuadrada. Si ninguno lo divide, es primo. Por ejemplo, para el 97 se prueba con 2, 3, 5 y 7 (√97 ≈ 9,8): ninguno lo divide, así que <strong>97 es primo</strong>. En cambio, 91 = 7 × 13 no lo es.</p>
+<h2>La criba de Eratóstenes</h2>
+<p>Para hacer la lista de primos hasta N se escriben todos los números y se van tachando los múltiplos de 2, de 3, de 5… El que queda sin tachar es primo. Hasta 100 hay 25 primos: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89 y 97.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿El 1 es primo?</summary><p>No. Por definición, un primo tiene exactamente dos divisores distintos, y el 1 solo tiene uno.</p></details><details><summary>¿Cuántos números primos hay?</summary><p>Infinitos, como ya demostró Euclides. Cada vez son menos frecuentes, pero nunca se acaban.</p></details><details><summary>¿Para qué sirven los números primos?</summary><p>Son la base de la descomposición en factores, del mcd y el mcm y de la criptografía que protege las compras por internet.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../descomposicion-factores-primos/"><strong>Descomposición en factores primos</strong><span>Descompón un número en factores primos, comprueba si es primo y obtén todos sus divisores. Con el método paso a paso explicado.</span></a><a class="tarjeta" href="../mcd-mcm/"><strong>Calculadora de MCD y MCM</strong><span>Calcula el máximo común divisor (MCD) y el mínimo común múltiplo (mcm) de dos o tres números enteros.</span></a><a class="tarjeta" href="../raiz-cuadrada/"><strong>Calculadora de raíz cuadrada, cúbica y enésima</strong><span>Calcula la raíz cuadrada, cúbica o de cualquier índice de un número, con decimales, y te dice si es una raíz exacta.</span></a><a class="tarjeta" href="../tabla-de-multiplicar/"><strong>Tabla de multiplicar de cualquier número</strong><span>Genera la tabla de multiplicar de cualquier número, entero o decimal, del 1 al 10 o hasta el número que quieras. Ideal para practicar y repasar.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "n", "tipo": "numero"}, {"id": "lim", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = Math.floor(v.n), lim = Math.floor(v.lim);
+if (!(n >= 0 && n <= 1e14)) return "Escribe un número entero entre 0 y 100 billones.";
+if (!(lim >= 2 && lim <= 100000)) return "La lista puede llegar hasta 100.000 como máximo.";
+var menorDiv = function (x) { if (x % 2 === 0) return 2; if (x % 3 === 0) return 3; for (var d = 5; d * d <= x; d += 6) { if (x % d === 0) return d; if (x % (d + 2) === 0) return d + 2; } return x; };
+var esPrimo = function (x) { return x >= 2 && (x < 4 || menorDiv(x) === x); };
+var fn = function (x) { return x.toLocaleString("es-ES"); };
+var r = [];
+if (n < 2) r.push(["¿Es primo?", "No: el 0 y el 1 no son primos ni compuestos", "texto"]);
+else if (esPrimo(n)) r.push(["¿Es primo?", "Sí, " + fn(n) + " es primo: solo se divide entre 1 y entre sí mismo", "texto"]);
+else {
+  var d = menorDiv(n), fac = [], x = n;
+  while (x > 1) { var q = menorDiv(x); fac.push(q); x = x / q; }
+  r.push(["¿Es primo?", "No, es compuesto: " + fn(n) + " = " + fn(d) + " × " + fn(n / d), "texto"]);
+  var gr = [];
+  fac.forEach(function (q) { var u = gr[gr.length - 1]; if (u && u[0] === q) u[1]++; else gr.push([q, 1]); });
+  r.push(["Factores primos", gr.map(function (g) { return fn(g[0]) + (g[1] > 1 ? "^" + g[1] : ""); }).join(" × "), "texto"]);
+}
+if (n >= 3) { var a = n - 1; while (a >= 2 && !esPrimo(a)) a--; r.push(["Primo anterior", a >= 2 ? fn(a) : "—", "texto"]); }
+var b = n + 1; while (!esPrimo(b)) b++; r.push(["Primo siguiente", fn(b), "texto"]);
+var cr = new Uint8Array(lim + 1), pr = [];
+for (var i = 2; i <= lim; i++) { if (!cr[i]) { pr.push(i); for (var j = i * i; j <= lim; j += i) cr[j] = 1; } }
+r.push(["Cantidad de primos hasta " + fn(lim), pr.length, "int"]);
+r.push(["Primos hasta " + fn(lim), pr.length <= 200 ? pr.join(", ") : pr.slice(0, 100).join(", ") + ", … , " + pr.slice(-20).join(", "), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

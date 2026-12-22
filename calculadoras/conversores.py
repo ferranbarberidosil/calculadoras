@@ -2107,4 +2107,51 @@ return r;
         ],
         "relacionadas": ["autonomia-bateria-mah", "wh-a-mah", "vatios-a-amperios", "tiempo-en-el-movil"],
     },
+    {
+        "slug": "velocidad-angular-rpm",
+        "titulo": "Conversor de rpm a rad/s y velocidad lineal de una rueda",
+        "titulo_seo": "Pasar rpm a rad/s, Hz y grados por segundo, y calcular la velocidad lineal",
+        "categoria": "conversores",
+        "descripcion": "Convierte revoluciones por minuto (rpm) a rad/s, hercios y grados por segundo, y calcula la velocidad lineal en el borde de una rueda o polea.",
+        "palabras": ["rpm a rad/s", "velocidad angular", "revoluciones por minuto", "rad/s a rpm", "velocidad lineal", "rpm a km/h", "hercios", "polea"],
+        "intro": "Escribe la velocidad de giro, elige su unidad y, si quieres la velocidad lineal, el diámetro de la rueda.",
+        "campos": [
+            {"id": "w", "etiqueta": "Velocidad de giro", "valor": 1000, "min": 0, "paso": "any"},
+            {"id": "de", "etiqueta": "Está en", "tipo": "opciones", "valor": "rpm", "opciones": [("rpm", "Revoluciones por minuto (rpm)"), ("rad", "Radianes por segundo (rad/s)"), ("hz", "Vueltas por segundo (Hz)"), ("deg", "Grados por segundo (°/s)")]},
+            {"id": "d", "etiqueta": "Diámetro de la rueda (opcional)", "valor": 60, "min": 0, "paso": "any", "unidad": "cm"},
+        ],
+        "calculo": r"""
+if (!(v.w >= 0)) return "Escribe una velocidad de giro.";
+var k = { rpm: 1 / 60, rad: 1 / (2 * Math.PI), hz: 1, deg: 1 / 360 }[v.de];
+var hz = v.w * k, w = hz * 2 * Math.PI;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var r = [
+  ["Radianes por segundo", f(w) + " rad/s", "texto"],
+  ["Revoluciones por minuto", f(hz * 60) + " rpm", "texto"],
+  ["Vueltas por segundo", f(hz) + " Hz", "texto"],
+  ["Grados por segundo", f(hz * 360) + " °/s", "texto"],
+  ["Tiempo de una vuelta", hz > 0 ? f(1 / hz) + " s" : "—", "texto"],
+];
+if (v.d > 0) {
+  var vl = w * v.d / 200;
+  r.push(["Velocidad lineal en el borde", f(vl) + " m/s (" + f(vl * 3.6) + " km/h)", "texto"]);
+  r.push(["Distancia por vuelta (circunferencia)", f(Math.PI * v.d / 100) + " m", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>Una vuelta completa son 2π radianes o 360°. Por eso:</p>
+<code class="formula">ω (rad/s) = rpm × 2π ÷ 60 · Hz = rpm ÷ 60 · °/s = rpm × 6</code>
+<p>La velocidad lineal en el borde de una rueda de radio r es v = ω · r. Dicho de otra forma: cada vuelta avanza una circunferencia (π × diámetro).</p>
+<h2>Ejemplo</h2>
+<p>1.000 rpm son 1.000 × 2π ÷ 60 ≈ <strong>104,72 rad/s</strong>, 16,67 vueltas por segundo. Una rueda de 60 cm de diámetro a esa velocidad tiene el borde a 104,72 × 0,30 ≈ 31,42 m/s, es decir, unos <strong>113 km/h</strong>.</p>
+""",
+        "faq": [
+            ("¿Cuántos rad/s son 1 rpm?", "1 rpm = 2π ÷ 60 ≈ 0,1047 rad/s. Y al revés, 1 rad/s ≈ 9,55 rpm."),
+            ("¿Cómo paso las rpm de una rueda a km/h?", "Multiplica las rpm por la circunferencia de la rueda (π × diámetro en metros) y por 60 para tener metros por hora; divide entre 1.000 para tener km/h."),
+            ("¿Qué son los hercios en una rotación?", "Las vueltas que da por segundo. Un disco duro de 7.200 rpm gira a 120 Hz."),
+        ],
+        "relacionadas": ["grados-a-radianes", "metros-por-segundo-a-km-h", "velocidad-media", "kw-a-cv"],
+    },
 ]

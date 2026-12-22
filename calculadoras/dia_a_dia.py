@@ -4272,4 +4272,105 @@ return r;
         ],
         "relacionadas": ["rollos-papel-pintado", "metros-cuadrados-habitacion", "litros-pintura", "cm-pulgadas"],
     },
+    {
+        "slug": "grava-arena-m3-toneladas",
+        "titulo": "Cuánta grava, arena o tierra necesito (m³ y toneladas)",
+        "titulo_seo": "Calcular cuánta grava, arena, tierra o zahorra necesito en m³, toneladas y sacos",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula los metros cúbicos y las toneladas de grava, arena, tierra vegetal o zahorra que necesitas para una superficie y un espesor, y cuántos sacos son.",
+        "palabras": ["cuanta grava necesito", "m3 a toneladas grava", "arena m3", "tierra vegetal m3", "zahorra", "gravilla jardin", "big bag", "sacos de arena"],
+        "intro": "Escribe el largo y el ancho de la zona, el espesor de la capa y el material. Te damos el volumen, el peso y los sacos.",
+        "campos": [
+            {"id": "la", "etiqueta": "Largo", "valor": 5, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "an", "etiqueta": "Ancho", "valor": 3, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "es", "etiqueta": "Espesor de la capa", "valor": 5, "min": 0, "paso": "any", "unidad": "cm"},
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "1.6", "opciones": [("1.6", "Grava (1,6 t/m³)"), ("1.5", "Gravilla decorativa (1,5 t/m³)"), ("1.7", "Canto rodado (1,7 t/m³)"), ("1.55", "Arena seca (1,55 t/m³)"), ("1.9", "Arena húmeda (1,9 t/m³)"), ("1.3", "Tierra vegetal (1,3 t/m³)"), ("2", "Zahorra (2 t/m³)")]},
+            {"id": "mar", "etiqueta": "Margen extra (compactación y pérdidas)", "valor": 10, "min": 0, "max": 100, "paso": 1, "unidad": "%"},
+            {"id": "saco", "etiqueta": "Peso de cada saco", "valor": 25, "min": 1, "paso": "any", "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.la > 0 && v.an > 0 && v.es > 0)) return "Escribe el largo, el ancho y el espesor.";
+var d = parseFloat(v.mat), area = v.la * v.an;
+var m3 = area * v.es / 100 * (1 + (v.mar || 0) / 100), t = m3 * d;
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Volumen", f(m3) + " m³", "texto"],
+  ["Peso", f(t) + " toneladas (" + Math.round(t * 1000).toLocaleString("es-ES") + " kg)", "texto"],
+  ["Sacos de " + f(v.saco) + " kg", Math.ceil(t * 1000 / v.saco), "int"],
+  ["Big bags de 1 m³", Math.ceil(m3 - 1e-9), "int"],
+  ["Superficie", f(area) + " m²", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">m³ = largo × ancho × espesor (en m) × (1 + margen) · toneladas = m³ × densidad</code>
+<p>Ejemplo: una zona de 5 × 3 m con 5 cm de grava son 15 × 0,05 = 0,75 m³. Con un 10 % de margen, 0,825 m³. A 1,6 t/m³ pesan <strong>1,32 toneladas</strong>, unos 53 sacos de 25 kg o un big bag.</p>
+<h2>Densidades aproximadas</h2>
+<p>Son densidades aparentes (material suelto, con huecos), que es lo que se compra: grava 1,5–1,7 t/m³, arena seca 1,5–1,6, arena húmeda 1,8–2, tierra vegetal 1,2–1,4 y zahorra 1,9–2,2. Cada proveedor puede dar un valor algo distinto, así que si te lo indica, usa el suyo.</p>
+<h2>Espesores habituales</h2>
+<ul>
+<li>Grava o gravilla decorativa en jardín: 4–6 cm (sobre malla antihierbas).</li>
+<li>Caminos de grava: 8–10 cm.</li>
+<li>Base de zahorra para soleras o accesos: 15–20 cm, compactada.</li>
+<li>Tierra vegetal para césped: 10–15 cm.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuántas toneladas tiene un metro cúbico de grava?", "Alrededor de 1,6 toneladas, aunque varía entre 1,5 y 1,7 según el tamaño de la piedra y la humedad."),
+            ("¿Cuánto pesa un big bag de arena?", "Un big bag de 1 m³ lleno de arena pesa entre 1,5 y 1,6 toneladas. Muchos se venden por peso (1.000 o 1.500 kg), no por volumen."),
+            ("¿Por qué añadir un margen?", "Porque al compactar el material ocupa menos y siempre se pierde algo al extenderlo. Un 10 % suele bastar; para zahorra compactada, hasta un 20–25 %."),
+        ],
+        "relacionadas": ["metros-cubicos-hormigon", "metros-cuadrados-habitacion", "densidad-masa-volumen", "ladrillos-metro-cuadrado"],
+    },
+    {
+        "slug": "edad-en-otros-planetas",
+        "titulo": "Qué edad tendría en otros planetas",
+        "titulo_seo": "¿Cuántos años tendría en Marte, Júpiter y otros planetas? Calculadora de edad planetaria",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula qué edad tendrías en Mercurio, Venus, Marte, Júpiter, Saturno, Urano y Neptuno según tu fecha de nacimiento, y cuándo es tu próximo cumpleaños allí.",
+        "palabras": ["edad en otros planetas", "edad en marte", "cuantos años tendria en jupiter", "año en marte", "edad planetaria", "sistema solar", "años en mercurio"],
+        "intro": "Elige tu fecha de nacimiento y descubre cuántos años tendrías si contaras las vueltas al Sol de otros planetas.",
+        "campos": [
+            {"id": "f", "etiqueta": "Fecha de nacimiento", "tipo": "fecha", "valor": "1990-05-15"},
+        ],
+        "calculo": r"""
+var p = String(v.f).split("-");
+if (p.length !== 3) return "Elige tu fecha de nacimiento.";
+var nac = Date.UTC(+p[0], +p[1] - 1, +p[2]), h = new Date(), hoy = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
+var dias = Math.round((hoy - nac) / 86400000);
+if (!(dias >= 0)) return "La fecha de nacimiento no puede ser futura.";
+var P = [["Mercurio", 87.969], ["Venus", 224.701], ["Tierra", 365.2425], ["Marte", 686.98], ["Júpiter", 4332.59], ["Saturno", 10759.22], ["Urano", 30688.5], ["Neptuno", 60182]];
+var fd = function (ms) { var d = new Date(ms); return d.getUTCDate() + "/" + (d.getUTCMonth() + 1) + "/" + d.getUTCFullYear(); };
+var r = [];
+P.forEach(function (x) {
+  var edad = dias / x[1], prox = nac + Math.ceil((dias + 1e-9) / x[1]) * x[1] * 86400000;
+  var txt = edad.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " años";
+  if (x[0] === "Tierra") {
+    var y = h.getFullYear(), c = Date.UTC(y, +p[1] - 1, +p[2]);
+    if (c < hoy) c = Date.UTC(y + 1, +p[1] - 1, +p[2]);
+    txt += c === hoy ? " · ¡hoy es tu cumpleaños!" : " · próximo cumpleaños: " + fd(c);
+  } else if (x[1] < 40000) txt += " · próximo cumpleaños: " + fd(prox);
+  r.push(["En " + x[0], txt, "texto"]);
+});
+r.push(["Días que has vivido", dias, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un año es el tiempo que tarda un planeta en dar una vuelta completa al Sol. Se cuentan los días que has vivido y se dividen entre la duración del año de cada planeta, en días terrestres:</p>
+<code class="formula">Edad en un planeta = días vividos ÷ días que dura su año</code>
+<ul>
+<li>Mercurio: 88 días · Venus: 224,7 días · Tierra: 365,25 días · Marte: 687 días</li>
+<li>Júpiter: 11,86 años terrestres · Saturno: 29,46 · Urano: 84 · Neptuno: 164,8</li>
+</ul>
+<p>Ejemplo: alguien con 30 años terrestres (10.957 días) tendría 10.957 ÷ 687 ≈ <strong>15,9 años en Marte</strong>, unos 124,6 en Mercurio y solo 2,5 en Júpiter.</p>
+<p>Los periodos orbitales son los publicados por la NASA. La «edad» es solo una forma curiosa de contar: en los planetas gigantes no se podría vivir.</p>
+""",
+        "faq": [
+            ("¿Cuánto dura un año en Marte?", "687 días terrestres, casi el doble que en la Tierra. Un día marciano dura 24 horas y 37 minutos."),
+            ("¿En qué planeta sería más mayor?", "En Mercurio, porque da la vuelta al Sol en solo 88 días: tendrías algo más de cuatro veces tu edad."),
+            ("¿Y en Plutón?", "Plutón es un planeta enano y tarda 248 años en dar una vuelta: nadie ha cumplido aún un año plutoniano."),
+        ],
+        "relacionadas": ["edad", "dias-de-vida", "signo-zodiaco-por-fecha", "edad-en-el-ano"],
+    },
 ]

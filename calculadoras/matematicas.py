@@ -2461,4 +2461,108 @@ return [
         ],
         "relacionadas": ["nota-sobre-10", "nota-examen-final", "nota-media", "probabilidad"],
     },
+    {
+        "slug": "numeros-primos",
+        "titulo": "¿Es primo? Calculadora de números primos",
+        "titulo_seo": "Saber si un número es primo y lista de números primos hasta N",
+        "categoria": "matematicas",
+        "descripcion": "Comprueba si un número es primo, encuentra sus divisores y el primo anterior y siguiente, y obtén la lista de números primos hasta el número que quieras.",
+        "palabras": ["numeros primos", "es primo", "lista de numeros primos", "primos hasta 100", "comprobar si un numero es primo", "numero compuesto", "criba de eratostenes"],
+        "intro": "Escribe un número para saber si es primo y hasta dónde quieres la lista de primos.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número que quieres comprobar", "valor": 97, "min": 0, "paso": 1},
+            {"id": "lim", "etiqueta": "Lista de primos hasta", "valor": 100, "min": 2, "max": 100000, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Math.floor(v.n), lim = Math.floor(v.lim);
+if (!(n >= 0 && n <= 1e14)) return "Escribe un número entero entre 0 y 100 billones.";
+if (!(lim >= 2 && lim <= 100000)) return "La lista puede llegar hasta 100.000 como máximo.";
+var menorDiv = function (x) { if (x % 2 === 0) return 2; if (x % 3 === 0) return 3; for (var d = 5; d * d <= x; d += 6) { if (x % d === 0) return d; if (x % (d + 2) === 0) return d + 2; } return x; };
+var esPrimo = function (x) { return x >= 2 && (x < 4 || menorDiv(x) === x); };
+var fn = function (x) { return x.toLocaleString("es-ES"); };
+var r = [];
+if (n < 2) r.push(["¿Es primo?", "No: el 0 y el 1 no son primos ni compuestos", "texto"]);
+else if (esPrimo(n)) r.push(["¿Es primo?", "Sí, " + fn(n) + " es primo: solo se divide entre 1 y entre sí mismo", "texto"]);
+else {
+  var d = menorDiv(n), fac = [], x = n;
+  while (x > 1) { var q = menorDiv(x); fac.push(q); x = x / q; }
+  r.push(["¿Es primo?", "No, es compuesto: " + fn(n) + " = " + fn(d) + " × " + fn(n / d), "texto"]);
+  var gr = [];
+  fac.forEach(function (q) { var u = gr[gr.length - 1]; if (u && u[0] === q) u[1]++; else gr.push([q, 1]); });
+  r.push(["Factores primos", gr.map(function (g) { return fn(g[0]) + (g[1] > 1 ? "^" + g[1] : ""); }).join(" × "), "texto"]);
+}
+if (n >= 3) { var a = n - 1; while (a >= 2 && !esPrimo(a)) a--; r.push(["Primo anterior", a >= 2 ? fn(a) : "—", "texto"]); }
+var b = n + 1; while (!esPrimo(b)) b++; r.push(["Primo siguiente", fn(b), "texto"]);
+var cr = new Uint8Array(lim + 1), pr = [];
+for (var i = 2; i <= lim; i++) { if (!cr[i]) { pr.push(i); for (var j = i * i; j <= lim; j += i) cr[j] = 1; } }
+r.push(["Cantidad de primos hasta " + fn(lim), pr.length, "int"]);
+r.push(["Primos hasta " + fn(lim), pr.length <= 200 ? pr.join(", ") : pr.slice(0, 100).join(", ") + ", … , " + pr.slice(-20).join(", "), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es un número primo</h2>
+<p>Un número primo es un número natural mayor que 1 que solo se puede dividir exactamente entre 1 y entre sí mismo: 2, 3, 5, 7, 11, 13… Los demás (salvo el 0 y el 1) son <strong>compuestos</strong>, porque tienen más divisores. El 2 es el único primo par.</p>
+<h2>Cómo se comprueba</h2>
+<p>Basta con probar a dividir entre los números hasta la raíz cuadrada. Si ninguno lo divide, es primo. Por ejemplo, para el 97 se prueba con 2, 3, 5 y 7 (√97 ≈ 9,8): ninguno lo divide, así que <strong>97 es primo</strong>. En cambio, 91 = 7 × 13 no lo es.</p>
+<h2>La criba de Eratóstenes</h2>
+<p>Para hacer la lista de primos hasta N se escriben todos los números y se van tachando los múltiplos de 2, de 3, de 5… El que queda sin tachar es primo. Hasta 100 hay 25 primos: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89 y 97.</p>
+""",
+        "faq": [
+            ("¿El 1 es primo?", "No. Por definición, un primo tiene exactamente dos divisores distintos, y el 1 solo tiene uno."),
+            ("¿Cuántos números primos hay?", "Infinitos, como ya demostró Euclides. Cada vez son menos frecuentes, pero nunca se acaban."),
+            ("¿Para qué sirven los números primos?", "Son la base de la descomposición en factores, del mcd y el mcm y de la criptografía que protege las compras por internet."),
+        ],
+        "relacionadas": ["descomposicion-factores-primos", "mcd-mcm", "raiz-cuadrada", "tabla-de-multiplicar"],
+    },
+    {
+        "slug": "poligono-regular-area",
+        "titulo": "Área, perímetro y ángulos de un polígono regular",
+        "titulo_seo": "Calcular el área, el perímetro, la apotema y los ángulos de un polígono regular",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área, el perímetro, la apotema, el radio y los ángulos de un polígono regular (pentágono, hexágono…) a partir del lado, la apotema o el radio.",
+        "palabras": ["area poligono regular", "apotema", "area hexagono", "area pentagono", "angulo interior", "perimetro poligono", "octogono", "poligono regular"],
+        "intro": "Elige el número de lados, qué medida conoces y escríbela.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de lados", "valor": 6, "min": 3, "max": 1000, "paso": 1},
+            {"id": "dato", "etiqueta": "Medida que conoces", "tipo": "opciones", "valor": "l", "opciones": [("l", "El lado"), ("a", "La apotema"), ("R", "El radio (centro a un vértice)")]},
+            {"id": "x", "etiqueta": "Lado", "valor": 4, "min": 0, "paso": "any", "segun": {"dato": {"l": "Lado", "a": "Apotema", "R": "Radio"}}},
+        ],
+        "calculo": r"""
+var n = Math.floor(v.n);
+if (!(n >= 3 && n <= 1000)) return "El polígono tiene que tener entre 3 y 1.000 lados.";
+if (!(v.x > 0)) return "Escribe una medida mayor que 0.";
+var t = Math.PI / n, l;
+if (v.dato === "l") l = v.x; else if (v.dato === "a") l = 2 * v.x * Math.tan(t); else l = 2 * v.x * Math.sin(t);
+var a = l / (2 * Math.tan(t)), R = l / (2 * Math.sin(t)), P = n * l, A = P * a / 2;
+var nom = { 3: "Triángulo equilátero", 4: "Cuadrado", 5: "Pentágono", 6: "Hexágono", 7: "Heptágono", 8: "Octógono", 9: "Eneágono", 10: "Decágono", 11: "Endecágono", 12: "Dodecágono", 15: "Pentadecágono", 20: "Icoságono" }[n] || ("Polígono de " + n + " lados");
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [
+  ["Área", f(A), "texto"],
+  ["Perímetro", f(P), "texto"],
+  ["Lado", f(l), "texto"],
+  ["Apotema", f(a), "texto"],
+  ["Radio", f(R), "texto"],
+  ["Ángulo interior", f((n - 2) * 180 / n) + "°", "texto"],
+  ["Ángulo central", f(360 / n) + "°", "texto"],
+  ["Suma de los ángulos interiores", f((n - 2) * 180) + "°", "texto"],
+  ["Número de diagonales", n * (n - 3) / 2, "int"],
+  ["Figura", nom, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>En un polígono regular de n lados todos los lados y ángulos son iguales. La <strong>apotema</strong> es la distancia del centro al punto medio de un lado, y el <strong>radio</strong>, la distancia del centro a un vértice.</p>
+<code class="formula">Área = perímetro × apotema ÷ 2 · apotema = lado ÷ (2 · tan(180°/n)) · radio = lado ÷ (2 · sen(180°/n))</code>
+<code class="formula">Ángulo interior = (n − 2) × 180° ÷ n · ángulo central = 360° ÷ n · diagonales = n · (n − 3) ÷ 2</code>
+<h2>Ejemplo: hexágono de lado 4</h2>
+<p>Perímetro = 6 × 4 = 24. Apotema = 4 ÷ (2 · tan 30°) ≈ 3,4641. Área = 24 × 3,4641 ÷ 2 ≈ <strong>41,57</strong>. En el hexágono el radio es igual al lado (4) y cada ángulo interior mide 120°.</p>
+<p>Las unidades del resultado son las de la medida que escribas: si el lado está en cm, el área sale en cm².</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la apotema de un hexágono?", "Con el teorema de Pitágoras o con la fórmula: apotema = lado × √3 ÷ 2. Para un lado de 4, unos 3,46."),
+            ("¿Cuánto suman los ángulos de un pentágono?", "540°: (5 − 2) × 180°. Si es regular, cada ángulo interior mide 108°."),
+            ("¿Qué pasa si el polígono tiene muchos lados?", "Se parece cada vez más a un círculo: su área se acerca a π · R² y su perímetro a 2 · π · R."),
+        ],
+        "relacionadas": ["area-figuras", "perimetro-figuras", "seno-coseno-tangente", "resolver-triangulo"],
+    },
 ]
