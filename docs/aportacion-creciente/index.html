@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interés compuesto con aportaciones que suben cada año | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tendrás si inviertes cada mes y subes la aportación un porcentaje cada año, por ejemplo con tu subida de sueldo o con la inflación.">
+<link rel="canonical" href="https://todocalcula.es/aportacion-creciente/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interés compuesto con aportaciones que suben cada año | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tendrás si inviertes cada mes y subes la aportación un porcentaje cada año, por ejemplo con tu subida de sueldo o con la inflación.">
+<meta property="og:url" content="https://todocalcula.es/aportacion-creciente/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Interés compuesto con aportaciones crecientes", "url": "https://todocalcula.es/aportacion-creciente/", "description": "Calcula cuánto tendrás si inviertes cada mes y subes la aportación un porcentaje cada año, por ejemplo con tu subida de sueldo o con la inflación.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto debería subir la aportación?", "acceptedAnswer": {"@type": "Answer", "text": "Como mínimo la inflación (en torno al 2-3 %) para no perder poder adquisitivo. Si te suben el sueldo más, puedes destinar parte de la subida."}}, {"@type": "Question", "name": "¿La rentabilidad es nominal o real?", "acceptedAnswer": {"@type": "Answer", "text": "Es la que escribas. Si pones una rentabilidad real (descontada la inflación), el resultado estará en euros de hoy."}}, {"@type": "Question", "name": "¿Cuándo se sube la aportación?", "acceptedAnswer": {"@type": "Answer", "text": "Aquí, al principio de cada año a partir del segundo. Los primeros doce meses aportas la cantidad inicial."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Interés compuesto con aportaciones crecientes", "item": "https://todocalcula.es/aportacion-creciente/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Interés compuesto con aportaciones crecientes</span></nav>
+  <h1>Interés compuesto con aportaciones crecientes</h1>
+  <p class="intro">Escribe el capital inicial, lo que aportas al mes ahora, cuánto subirás la aportación cada año, la rentabilidad esperada y el plazo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Capital inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cap" name="cap" value="5000"><span>€</span></div></label><label class="campo" for="ap"><span class="et">Aportación mensual el primer año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="ap" name="ap" value="200"><span>€</span></div></label><label class="campo" for="sub"><span class="et">Subida de la aportación cada año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="sub" name="sub" value="3"><span>%</span></div></label><label class="campo" for="rent"><span class="et">Rentabilidad anual esperada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-50" max="100" id="rent" name="rent" value="6"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="70" id="anios" name="anios" value="20"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Simulamos mes a mes: cada mes el capital crece con la rentabilidad mensual (la anual entre 12) y se suma la aportación. Al empezar cada año, la aportación sube el porcentaje indicado.</p>
+<code class="formula">Capital<sub>mes</sub> = capital<sub>mes anterior</sub> × (1 + rentabilidad ÷ 12) + aportación del año</code>
+<code class="formula">Aportación del año k = aportación inicial × (1 + subida)<sup>k−1</sup></code>
+<h2>Ejemplo</h2>
+<p>Con 5.000 € iniciales, 200 € al mes que suben un 3 % cada año y una rentabilidad del 6 % durante 20 años, el último año aportarías unos 351 € al mes. Comparado con aportar siempre 200 €, terminas con bastante más dinero, y casi sin notarlo si la subida va con tu sueldo.</p>
+<h2>Por qué subir la aportación</h2>
+<p>Si aportas siempre lo mismo, la inflación hace que cada año ahorres menos en términos reales. Subir la aportación con la inflación o con tu sueldo mantiene el esfuerzo y acelera mucho el resultado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto debería subir la aportación?</summary><p>Como mínimo la inflación (en torno al 2-3 %) para no perder poder adquisitivo. Si te suben el sueldo más, puedes destinar parte de la subida.</p></details><details><summary>¿La rentabilidad es nominal o real?</summary><p>Es la que escribas. Si pones una rentabilidad real (descontada la inflación), el resultado estará en euros de hoy.</p></details><details><summary>¿Cuándo se sube la aportación?</summary><p>Aquí, al principio de cada año a partir del segundo. Los primeros doce meses aportas la cantidad inicial.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../aportaciones-periodicas-dca/"><strong>Inversión periódica (DCA): precio medio con aportaciones fijas</strong><span>Calcula cuántas participaciones compras invirtiendo la misma cantidad cada mes a precios distintos, tu precio medio y tu ganancia con el precio actual.</span></a><a class="tarjeta" href="../ahorro-mensual-jubilacion/"><strong>Cuánto ahorrar al mes para la jubilación</strong><span>Calcula cuánto ahorrar cada mes para reunir un capital al jubilarte, según tu edad, lo que ya tienes, la rentabilidad y la inflación.</span></a><a class="tarjeta" href="../coste-empezar-tarde-invertir/"><strong>Lo que pierdes por empezar a invertir tarde</strong><span>Calcula cuánto dinero pierdes por empezar a invertir unos años más tarde y cuánto tendrías que aportar al mes para compensarlo.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "ap", "tipo": "numero"}, {"id": "sub", "tipo": "numero"}, {"id": "rent", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var C = Number(v.cap) || 0, A = Number(v.ap) || 0, g = Number(v.sub) / 100 || 0, r = Number(v.rent) / 100 || 0, n = Math.round(Number(v.anios));
+if (!(n >= 1)) return "El plazo tiene que ser de al menos un año.";
+var i = r / 12, s = C, s0 = C, ap = A, apor = C;
+for (var y = 0; y < n; y++) {
+  for (var m = 0; m < 12; m++) { s = s * (1 + i) + ap; s0 = s0 * (1 + i) + A; apor += ap; }
+  if (y < n - 1) ap = ap * (1 + g);
+}
+return [
+  ["Capital final", s, "eur0"],
+  ["Total aportado", apor, "eur0"],
+  ["Intereses ganados", s - apor, "eur0"],
+  ["Aportación mensual el último año", ap, "eur"],
+  ["Capital final sin subir la aportación", s0, "eur0"],
+  ["Lo que ganas subiendo la aportación", s - s0, "eur0"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

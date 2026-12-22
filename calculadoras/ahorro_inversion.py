@@ -3877,4 +3877,276 @@ return [
         ],
         "relacionadas": ["rentabilidad-inversion", "presupuesto-viaje", "porcentaje", "comparar-depositos"],
     },
+{
+        "slug": "impuesto-ganancias-ahorro",
+        "titulo": "Impuestos de las ganancias del ahorro (IRPF)",
+        "titulo_seo": "Calculadora IRPF del ahorro 2025: impuestos de intereses, dividendos y ganancias",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto IRPF pagas por intereses, dividendos y ganancias de acciones o fondos con los tramos del ahorro (19 % al 30 %) y cuánto te queda por pagar.",
+        "palabras": ["irpf ahorro", "impuestos ganancias patrimoniales", "tramos base del ahorro", "cuanto pago a hacienda por ganancias", "impuestos dividendos", "impuestos intereses deposito", "tributacion venta acciones"],
+        "intro": "Escribe lo que has ganado en el año con intereses, dividendos y ventas de acciones o fondos (ya restadas las pérdidas) y la parte que ya tuvo retención. Verás el impuesto por tramos y lo que te queda por pagar en la renta.",
+        "campos": [
+            {"id": "base", "etiqueta": "Ganancias del ahorro en el año (base del ahorro)", "valor": 20000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "ret", "etiqueta": "Parte de esas ganancias que ya tuvo retención del 19 %", "valor": 5000, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var B = Number(v.base), R = Math.min(Number(v.ret) || 0, B);
+if (!(B > 0)) return "Escribe las ganancias del ahorro del año.";
+var tr = [[6000, 0.19], [50000, 0.21], [200000, 0.23], [300000, 0.27], [Infinity, 0.30]];
+var cuota = 0, ant = 0, marg = 0;
+for (var k = 0; k < tr.length; k++) {
+  if (B > ant) { cuota += (Math.min(B, tr[k][0]) - ant) * tr[k][1]; marg = tr[k][1]; }
+  ant = tr[k][0];
+}
+var retenido = R * 0.19;
+return [
+  ["Impuesto total (IRPF del ahorro)", cuota, "eur"],
+  ["Tipo medio", cuota / B * 100, "pct"],
+  ["Tipo del último tramo", marg * 100, "pct"],
+  ["Ya retenido por el banco o la gestora", retenido, "eur"],
+  ["Te queda por pagar en la renta", cuota - retenido, "eur"],
+  ["Ganancia neta tras impuestos", B - cuota, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los intereses, los dividendos y las ganancias por vender acciones, fondos o criptomonedas forman la <strong>base del ahorro</strong> del IRPF. Se le aplica una escala por tramos: cada tramo paga su tipo solo por la parte que cae dentro de él.</p>
+<table>
+<tr><th>Base del ahorro</th><th>Tipo (estatal + autonómico)</th></tr>
+<tr><td>Hasta 6.000 €</td><td>19 %</td></tr>
+<tr><td>De 6.000 a 50.000 €</td><td>21 %</td></tr>
+<tr><td>De 50.000 a 200.000 €</td><td>23 %</td></tr>
+<tr><td>De 200.000 a 300.000 €</td><td>27 %</td></tr>
+<tr><td>Más de 300.000 €</td><td>30 %</td></tr>
+</table>
+<p>Fuente: Agencia Tributaria, Manual práctico de Renta 2025, gravamen de la base liquidable del ahorro (la mitad estatal: 9,5 %, 10,5 %, 11,5 %, 13,5 % y 15 %; la otra mitad es la autonómica, igual en todas las comunidades). El tramo del 30 % lo añadió la Ley 7/2024 desde el 1 de enero de 2025.</p>
+<p>Los bancos y gestoras suelen retener el 19 % de los intereses, los dividendos y las ganancias de los fondos. Esa retención se descuenta en la declaración: si tu impuesto es mayor, pagas la diferencia.</p>
+<h2>Ejemplo</h2>
+<p>Con 20.000 € de ganancias: 6.000 € al 19 % (1.140 €) y 14.000 € al 21 % (2.940 €). Impuesto: 4.080 €, un tipo medio del 20,4 %. Si 5.000 € ya tuvieron retención (950 €), te quedan 3.130 € por pagar.</p>
+<h2>Qué no tiene en cuenta</h2>
+<ul>
+<li>La compensación de pérdidas de años anteriores: réstalas tú antes de escribir la base.</li>
+<li>La parte del mínimo personal y familiar que se aplica a la base del ahorro cuando la base general es menor que el mínimo.</li>
+<li>Los regímenes forales del País Vasco y Navarra, que tienen sus propios tipos.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Las pérdidas se pueden restar?", "Sí. Las pérdidas por vender acciones o fondos se compensan con las ganancias del mismo año y, si sobran, con hasta el 25 % de los intereses y dividendos. Lo que siga sobrando se puede compensar en los cuatro años siguientes."),
+            ("¿Por qué el banco me retiene el 19 % si pago más?", "La retención es un pago a cuenta con un tipo fijo. En la declaración se calcula el impuesto real por tramos y se paga la diferencia."),
+            ("¿Tributa igual en todas las comunidades?", "Sí en régimen común: la escala del ahorro es la misma en todas. País Vasco y Navarra tienen la suya."),
+        ],
+        "relacionadas": ["ganancia-perdida-acciones", "intereses-cuenta-remunerada", "dividendos", "ganancia-criptomonedas"],
+    },
+{
+        "slug": "deduccion-donaciones",
+        "titulo": "Deducción por donativos a ONG en la renta",
+        "titulo_seo": "Deducción por donativos a ONG en la renta 2025: cuánto te devuelve Hacienda",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto te devuelve Hacienda por tus donativos a ONG y fundaciones: el 80 % de los primeros 250 € y el 40 % o 45 % del resto.",
+        "palabras": ["deduccion donativos", "desgravar donaciones ong", "cuanto desgrava donar", "donativos renta 80%", "deduccion donaciones fundaciones", "donar a ong hacienda"],
+        "intro": "Escribe lo que has donado en el año a ONG, fundaciones u otras entidades acogidas a la Ley 49/2002, separando las donaciones que repites a la misma entidad desde hace al menos tres años.",
+        "campos": [
+            {"id": "nr", "etiqueta": "Donativos a entidades nuevas o no recurrentes", "valor": 150, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "r", "etiqueta": "Donativos recurrentes (misma entidad 3 años seguidos, sin bajar el importe)", "valor": 300, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "bl", "etiqueta": "Tu base liquidable en la renta (0 si no la sabes)", "valor": 0, "min": 0, "paso": 100, "unidad": "€"},
+        ],
+        "calculo": r"""
+var NR = Number(v.nr) || 0, RC = Number(v.r) || 0, BL = Number(v.bl) || 0;
+var tot = NR + RC;
+if (!(tot > 0)) return "Escribe al menos un donativo.";
+var f = 1;
+if (BL > 0 && tot > BL * 0.10) f = BL * 0.10 / tot;
+var nr = NR * f, rc = RC * f;
+var tramo1 = Math.min(250, nr + rc);
+var nr1 = Math.min(nr, tramo1), rc1 = tramo1 - nr1;
+var ded = tramo1 * 0.80 + (nr - nr1) * 0.40 + (rc - rc1) * 0.45;
+var res = [
+  ["Te devuelve Hacienda (deducción estatal)", ded, "eur"],
+  ["Coste real de tus donativos", tot - ded, "eur"],
+  ["Porcentaje deducido", ded / tot * 100, "pct"],
+  ["Deducción por los primeros 250 €", tramo1 * 0.80, "eur"],
+  ["Deducción por el resto", ded - tramo1 * 0.80, "eur"],
+];
+if (f < 1) res.push(["Aviso", "Tus donativos superan el 10 % de la base liquidable: solo deduce hasta " + Math.round(BL * 0.10).toLocaleString("es-ES") + " €.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los donativos a entidades acogidas a la Ley 49/2002 (la mayoría de ONG y fundaciones) dan derecho a una deducción en la cuota del IRPF:</p>
+<ul>
+<li><strong>80 %</strong> de los primeros 250 € donados en el año, sumando todas las entidades.</li>
+<li><strong>40 %</strong> de lo que pase de 250 €.</li>
+<li><strong>45 %</strong> de lo que pase de 250 € si donas a la misma entidad al menos tres años seguidos (por ejemplo, en 2023, 2024 y 2025) y el importe de cada año es igual o mayor que el del año anterior.</li>
+</ul>
+<p>La base de la deducción no puede pasar del <strong>10 % de la base liquidable</strong>. Para las actividades prioritarias de mecenazgo los porcentajes suben 5 puntos y el límite llega al 15 %.</p>
+<p>Fuente: Agencia Tributaria, Manual práctico de Renta 2025, deducciones por donativos (artículo 19 de la Ley 49/2002 y artículo 68.3 de la Ley del IRPF).</p>
+<h2>Ejemplo</h2>
+<p>Donas 150 € a una ONG por primera vez y 300 € a una fundación a la que donas desde hace tres años. Los primeros 250 € deducen el 80 % (200 €) y los 200 € restantes, recurrentes, el 45 % (90 €). Hacienda te devuelve 290 €: los 450 € te cuestan 160 €.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>La entidad tiene que comunicar tu donativo a Hacienda con tu DNI; normalmente aparece ya en los datos fiscales.</li>
+<li>Muchas comunidades autónomas tienen deducciones propias por donativos que se suman a esta.</li>
+<li>La deducción reduce lo que pagas de IRPF: si tu cuota es cero, no la puedes aprovechar.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto desgrava donar 250 € a una ONG?", "El 80 %: Hacienda te devuelve 200 € y el donativo te cuesta 50 €, siempre que pagues al menos esa cantidad de IRPF."),
+            ("¿Qué es un donativo recurrente?", "El que haces a la misma entidad al menos tres años seguidos, con un importe igual o mayor cada año. La parte que pasa de 250 € deduce el 45 % en vez del 40 %."),
+            ("¿Desgravan las cuotas de socio?", "Sí, las cuotas de socio de entidades acogidas a la Ley 49/2002 cuentan como donativos."),
+        ],
+        "relacionadas": ["impuesto-ganancias-ahorro", "plan-pensiones-ahorro-fiscal", "presupuesto-mensual", "porcentaje"],
+    },
+{
+        "slug": "rentabilidad-crowdfunding",
+        "titulo": "Rentabilidad de crowdfunding y préstamos P2P",
+        "titulo_seo": "Rentabilidad real del crowdfunding y préstamos P2P contando impagos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad real de invertir en crowdlending, crowdfunding inmobiliario o préstamos P2P descontando impagos, recobros y comisiones.",
+        "palabras": ["rentabilidad crowdfunding", "rentabilidad crowdlending", "prestamos p2p rentabilidad", "crowdfunding inmobiliario rentabilidad real", "impagos crowdlending", "calculadora p2p"],
+        "intro": "Escribe cuánto inviertes, el interés que prometen los préstamos, el porcentaje que suele impagarse cada año, cuánto se recupera de los impagos y la comisión de la plataforma.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Dinero invertido", "valor": 10000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "int", "etiqueta": "Interés anual prometido", "valor": 9, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "imp", "etiqueta": "Impagos al año (sobre el capital)", "valor": 3, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "rec", "etiqueta": "Parte que se recupera de los impagos", "valor": 40, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "com", "etiqueta": "Comisión anual de la plataforma", "valor": 1, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Años reinvirtiendo", "valor": 5, "min": 1, "max": 50, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var C = Number(v.cap), i = Number(v.int) / 100, p = Number(v.imp) / 100, rc = Number(v.rec) / 100, cm = Number(v.com) / 100 || 0, n = Math.round(Number(v.anios));
+if (!(C > 0) || !(n >= 1)) return "Escribe el dinero invertido y los años.";
+var perd = p * (1 - rc), r = i - perd - cm;
+if (r <= -1) return "Con esos impagos perderías todo el capital.";
+var fin = C * Math.pow(1 + r, n), finProm = C * Math.pow(1 + i, n);
+return [
+  ["Rentabilidad neta anual", r * 100, "pct"],
+  ["Capital al final", fin, "eur0"],
+  ["Ganancia neta", fin - C, "eur0"],
+  ["Pérdida anual por impagos", perd * 100, "pct"],
+  ["Capital si no hubiera impagos ni comisiones", finProm, "eur0"],
+  ["Lo que se comen impagos y comisiones", finProm - fin, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El interés que anuncian las plataformas es bruto: parte de los préstamos no se devuelve. La rentabilidad real resta la pérdida por impagos (lo impagado menos lo que se recobra) y la comisión.</p>
+<code class="formula">Rentabilidad neta = interés − impagos × (1 − recuperación) − comisión</code>
+<code class="formula">Capital final = capital × (1 + rentabilidad neta)<sup>años</sup></code>
+<p>Suponemos que reinviertes los intereses y lo devuelto cada año.</p>
+<h2>Ejemplo</h2>
+<p>Con 10.000 € al 9 %, un 3 % de impagos de los que se recupera el 40 % y un 1 % de comisión: la pérdida por impagos es del 1,8 % y la rentabilidad neta, del 6,2 %. En 5 años tendrías unos 13.509 €, frente a 15.386 € si todo se pagara.</p>
+<h2>Riesgos</h2>
+<ul>
+<li>Los impagos se concentran en las crisis: usa una tasa prudente, no la de los años buenos.</li>
+<li>El dinero no está cubierto por el Fondo de Garantía de Depósitos y puede quedar bloqueado hasta que venzan los préstamos.</li>
+<li>Diversifica entre muchos préstamos pequeños para que un impago no pese demasiado.</li>
+<li>Los intereses tributan en la base del ahorro del IRPF (del 19 % en adelante).</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué tasa de impago debo poner?", "Mira las estadísticas de la propia plataforma por año y tipo de préstamo, y usa una cifra conservadora. En préstamos a consumo o pymes es normal ver varios puntos de impago al año."),
+            ("¿Qué es la tasa de recuperación?", "La parte del dinero impagado que la plataforma consigue recobrar, por ejemplo vendiendo el inmueble en garantía o con reclamaciones judiciales."),
+            ("¿Es seguro el crowdlending?", "No es un depósito: puedes perder parte del capital. En España las plataformas deben estar autorizadas por la CNMV; compruébalo antes de invertir."),
+        ],
+        "relacionadas": ["interes-compuesto", "rentabilidad-real-inflacion", "valor-esperado-escenarios", "impuesto-ganancias-ahorro"],
+    },
+{
+        "slug": "aportacion-creciente",
+        "titulo": "Interés compuesto con aportaciones crecientes",
+        "titulo_seo": "Interés compuesto con aportaciones que suben cada año",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto tendrás si inviertes cada mes y subes la aportación un porcentaje cada año, por ejemplo con tu subida de sueldo o con la inflación.",
+        "palabras": ["interes compuesto aportaciones crecientes", "aportacion creciente", "aumentar aportacion cada año", "interes compuesto con inflacion aportaciones", "ahorro creciente calculadora"],
+        "intro": "Escribe el capital inicial, lo que aportas al mes ahora, cuánto subirás la aportación cada año, la rentabilidad esperada y el plazo.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital inicial", "valor": 5000, "min": 0, "paso": 100, "unidad": "€"},
+            {"id": "ap", "etiqueta": "Aportación mensual el primer año", "valor": 200, "min": 0, "paso": 10, "unidad": "€"},
+            {"id": "sub", "etiqueta": "Subida de la aportación cada año", "valor": 3, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "rent", "etiqueta": "Rentabilidad anual esperada", "valor": 6, "min": -50, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 20, "min": 1, "max": 70, "paso": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var C = Number(v.cap) || 0, A = Number(v.ap) || 0, g = Number(v.sub) / 100 || 0, r = Number(v.rent) / 100 || 0, n = Math.round(Number(v.anios));
+if (!(n >= 1)) return "El plazo tiene que ser de al menos un año.";
+var i = r / 12, s = C, s0 = C, ap = A, apor = C;
+for (var y = 0; y < n; y++) {
+  for (var m = 0; m < 12; m++) { s = s * (1 + i) + ap; s0 = s0 * (1 + i) + A; apor += ap; }
+  if (y < n - 1) ap = ap * (1 + g);
+}
+return [
+  ["Capital final", s, "eur0"],
+  ["Total aportado", apor, "eur0"],
+  ["Intereses ganados", s - apor, "eur0"],
+  ["Aportación mensual el último año", ap, "eur"],
+  ["Capital final sin subir la aportación", s0, "eur0"],
+  ["Lo que ganas subiendo la aportación", s - s0, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Simulamos mes a mes: cada mes el capital crece con la rentabilidad mensual (la anual entre 12) y se suma la aportación. Al empezar cada año, la aportación sube el porcentaje indicado.</p>
+<code class="formula">Capital<sub>mes</sub> = capital<sub>mes anterior</sub> × (1 + rentabilidad ÷ 12) + aportación del año</code>
+<code class="formula">Aportación del año k = aportación inicial × (1 + subida)<sup>k−1</sup></code>
+<h2>Ejemplo</h2>
+<p>Con 5.000 € iniciales, 200 € al mes que suben un 3 % cada año y una rentabilidad del 6 % durante 20 años, el último año aportarías unos 351 € al mes. Comparado con aportar siempre 200 €, terminas con bastante más dinero, y casi sin notarlo si la subida va con tu sueldo.</p>
+<h2>Por qué subir la aportación</h2>
+<p>Si aportas siempre lo mismo, la inflación hace que cada año ahorres menos en términos reales. Subir la aportación con la inflación o con tu sueldo mantiene el esfuerzo y acelera mucho el resultado.</p>
+""",
+        "faq": [
+            ("¿Cuánto debería subir la aportación?", "Como mínimo la inflación (en torno al 2-3 %) para no perder poder adquisitivo. Si te suben el sueldo más, puedes destinar parte de la subida."),
+            ("¿La rentabilidad es nominal o real?", "Es la que escribas. Si pones una rentabilidad real (descontada la inflación), el resultado estará en euros de hoy."),
+            ("¿Cuándo se sube la aportación?", "Aquí, al principio de cada año a partir del segundo. Los primeros doce meses aportas la cantidad inicial."),
+        ],
+        "relacionadas": ["interes-compuesto", "aportaciones-periodicas-dca", "ahorro-mensual-jubilacion", "coste-empezar-tarde-invertir"],
+    },
+{
+        "slug": "jubilacion-anticipada-puente",
+        "titulo": "Dinero para jubilarte antes de cobrar la pensión",
+        "titulo_seo": "¿Cuánto dinero necesito para jubilarme antes? Calculadora del puente hasta la pensión",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuánto dinero necesitas tener ahorrado para dejar de trabajar antes y vivir de tus ahorros hasta que empieces a cobrar la pensión.",
+        "palabras": ["jubilacion anticipada ahorros", "cuanto dinero necesito para jubilarme antes", "dejar de trabajar antes de la jubilacion", "puente hasta la pension", "retirarse a los 55", "capital jubilacion anticipada"],
+        "intro": "Escribe a qué edad quieres dejar de trabajar, a qué edad cobrarás la pensión, lo que gastarás al mes y la rentabilidad que dará el dinero mientras lo vas gastando.",
+        "campos": [
+            {"id": "e1", "etiqueta": "Edad a la que dejas de trabajar", "valor": 60, "min": 18, "max": 80, "paso": "any", "unidad": "años"},
+            {"id": "e2", "etiqueta": "Edad a la que empiezas a cobrar la pensión", "valor": 67, "min": 18, "max": 80, "paso": "any", "unidad": "años"},
+            {"id": "g", "etiqueta": "Gasto mensual durante esos años", "valor": 2000, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "ing", "etiqueta": "Otros ingresos mensuales en ese periodo", "valor": 0, "min": 0, "paso": 50, "unidad": "€"},
+            {"id": "r", "etiqueta": "Rentabilidad anual del dinero (descontada la inflación)", "valor": 2, "min": -20, "max": 30, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var e1 = Number(v.e1), e2 = Number(v.e2), G = (Number(v.g) || 0) - (Number(v.ing) || 0), r = Number(v.r) / 100 || 0;
+if (!(e2 > e1)) return "La edad de la pensión tiene que ser mayor que la edad a la que dejas de trabajar.";
+if (!(G > 0)) return "Con esos ingresos no necesitas ahorros para el puente.";
+var m = Math.round((e2 - e1) * 12), i = Math.pow(1 + r, 1 / 12) - 1;
+var cap = i === 0 ? G * m : G * (1 - Math.pow(1 + i, -m)) / i;
+return [
+  ["Capital que necesitas al dejar de trabajar", cap, "eur0"],
+  ["Años sin pensión", m / 12, "anios"],
+  ["Gasto total a cubrir", G * m, "eur0"],
+  ["Lo que aporta la rentabilidad", G * m - cap, "eur0"],
+  ["Retirada mensual de tus ahorros", G, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El capital necesario es el valor actual de todos los meses de gasto que tendrás que pagar con tus ahorros hasta cobrar la pensión. Mientras lo gastas, la parte que queda sigue invertida y rinde.</p>
+<code class="formula">Capital = retirada mensual × (1 − (1 + i)<sup>−meses</sup>) ÷ i</code>
+<p>donde <em>i</em> es la rentabilidad mensual equivalente a la anual y la retirada mensual es el gasto menos los otros ingresos. Al llegar a la edad de la pensión el capital queda a cero.</p>
+<h2>Ejemplo</h2>
+<p>Dejar de trabajar a los 60 y cobrar la pensión a los 67, con un gasto de 2.000 € al mes y una rentabilidad real del 2 %, exige unos 156.700 €, frente a los 168.000 € que gastarás en total.</p>
+<h2>Qué tener en cuenta</h2>
+<ul>
+<li>Dejar de cotizar antes puede bajar tu pensión. Puedes seguir cotizando con un convenio especial con la Seguridad Social: suma su cuota al gasto mensual.</li>
+<li>La edad ordinaria de jubilación depende de los años cotizados; puedes consultarla en la calculadora de días para la jubilación.</li>
+<li>Usa una rentabilidad real (descontada la inflación) para que el gasto mensual se mantenga en euros de hoy.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué rentabilidad debo poner?", "Para un periodo corto conviene ser prudente: un 0-3 % real, porque no puedes esperar a que se recupere una caída de la bolsa si necesitas el dinero ya."),
+            ("¿Qué pasa con la pensión si dejo de trabajar antes?", "La pensión se calcula con las bases de cotización de los últimos años y con los años cotizados. Si dejas de cotizar, puede bajar. El convenio especial permite seguir cotizando por tu cuenta."),
+            ("¿Y después de empezar a cobrar la pensión?", "Esta calculadora solo cubre el puente. Si la pensión no llega para tus gastos, calcula aparte cuánto necesitas con la calculadora de independencia financiera."),
+        ],
+        "relacionadas": ["dias-para-jubilacion", "independencia-financiera", "cuanto-me-dura-mi-ahorro", "coast-fire"],
+    },
 ]

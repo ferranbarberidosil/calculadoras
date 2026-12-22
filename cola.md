@@ -397,3 +397,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ratio-endeudamiento — publicada el 2026-12-22
 - [x] seguro-vida-capital — publicada el 2026-12-22
 - [x] cambio-divisa-comision — publicada el 2026-12-22
+- [x] impuesto-ganancias-ahorro — publicada el 2026-12-22
+- [x] deduccion-donaciones — publicada el 2026-12-22
+- [x] rentabilidad-crowdfunding — publicada el 2026-12-22
+- [x] aportacion-creciente — publicada el 2026-12-22
+- [x] jubilacion-anticipada-puente — publicada el 2026-12-22
