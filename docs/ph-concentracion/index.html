@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el pH a partir de la concentración de H⁺ (y pOH y OH⁻) | TodoCalcula</title>
+<meta name="description" content="Calcula el pH, el pOH y las concentraciones de H⁺ (H₃O⁺) y OH⁻ a partir de cualquiera de ellos, a 25 °C, y si la disolución es ácida o básica.">
+<link rel="canonical" href="https://todocalcula.es/ph-concentracion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el pH a partir de la concentración de H⁺ (y pOH y OH⁻) | TodoCalcula">
+<meta property="og:description" content="Calcula el pH, el pOH y las concentraciones de H⁺ (H₃O⁺) y OH⁻ a partir de cualquiera de ellos, a 25 °C, y si la disolución es ácida o básica.">
+<meta property="og:url" content="https://todocalcula.es/ph-concentracion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de pH, pOH y concentración de iones", "url": "https://todocalcula.es/ph-concentracion/", "description": "Calcula el pH, el pOH y las concentraciones de H⁺ (H₃O⁺) y OH⁻ a partir de cualquiera de ellos, a 25 °C, y si la disolución es ácida o básica.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pH tiene una disolución con [OH⁻] = 0,01 mol/L?", "acceptedAnswer": {"@type": "Answer", "text": "pOH = 2, así que el pH es 14 − 2 = 12: básica."}}, {"@type": "Question", "name": "¿Cuántas veces más ácido es un pH 3 que un pH 5?", "acceptedAnswer": {"@type": "Answer", "text": "100 veces: cada unidad de pH es un factor 10 en la concentración de H⁺."}}, {"@type": "Question", "name": "¿Cómo calculo el pH de un ácido fuerte?", "acceptedAnswer": {"@type": "Answer", "text": "Si se disocia del todo, [H⁺] es igual a la concentración del ácido (o el doble si suelta dos protones, como el sulfúrico en la primera aproximación). HCl 0,01 M tiene pH 2."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de pH, pOH y concentración de iones", "item": "https://todocalcula.es/ph-concentracion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Calculadora de pH, pOH y concentración de iones</span></nav>
+  <h1>Calculadora de pH, pOH y concentración de iones</h1>
+  <p class="intro">Elige el dato que tienes y escríbelo. Las concentraciones van en moles por litro (por ejemplo, 0,001 o 1e-3).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="u"><span class="et">Dato que tengo</span><select id="u" name="u"><option value="ph" selected>pH</option><option value="poh">pOH</option><option value="h">Concentración de H⁺ o H₃O⁺ (mol/L)</option><option value="oh">Concentración de OH⁻ (mol/L)</option></select></label><label class="campo" for="x"><span class="et">Valor</span><input type="number" inputmode="decimal" step="any" id="x" name="x" value="3"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmulas</h2>
+<p>El pH mide la acidez de una disolución a partir de la concentración de iones hidrógeno (H⁺, o más exactamente H₃O⁺), en moles por litro:</p>
+<code class="formula">pH = −log₁₀ [H⁺] · pOH = −log₁₀ [OH⁻] · pH + pOH = 14 (a 25 °C) · [H⁺] = 10^(−pH)</code>
+<p>La suma de 14 viene del producto iónico del agua, Kw = 10⁻¹⁴ a 25 °C. A otras temperaturas Kw cambia y el pH neutro deja de ser exactamente 7 (a 37 °C es de unos 6,8).</p>
+<p>Por debajo de 7 la disolución es <strong>ácida</strong>, a 7 es <strong>neutra</strong> y por encima es <strong>básica</strong> o alcalina. Cada unidad de pH es 10 veces más (o menos) concentración de H⁺. En disoluciones muy concentradas se usaría la actividad en lugar de la concentración, así que el resultado es aproximado.</p>
+<h2>Ejemplo</h2>
+<p>Una disolución con [H⁺] = 0,001 mol/L (10⁻³) tiene un <strong>pH de 3</strong> y un pOH de 11, con [OH⁻] = 10⁻¹¹ mol/L: es ácida, como el vinagre o un refresco de cola.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pH tiene una disolución con [OH⁻] = 0,01 mol/L?</summary><p>pOH = 2, así que el pH es 14 − 2 = 12: básica.</p></details><details><summary>¿Cuántas veces más ácido es un pH 3 que un pH 5?</summary><p>100 veces: cada unidad de pH es un factor 10 en la concentración de H⁺.</p></details><details><summary>¿Cómo calculo el pH de un ácido fuerte?</summary><p>Si se disocia del todo, [H⁺] es igual a la concentración del ácido (o el doble si suelta dos protones, como el sulfúrico en la primera aproximación). HCl 0,01 M tiene pH 2.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../dilucion-concentracion/"><strong>Calculadora de dilución: cuánta agua añadir</strong><span>Calcula cuánto producto concentrado y cuánta agua necesitas para conseguir la concentración que quieres (C1·V1 = C2·V2), con la proporción 1:X.</span></a><a class="tarjeta" href="../ppm-a-mg-l/"><strong>Conversor de ppm a mg/L, porcentaje y mg/m³</strong><span>Pasa una concentración entre ppm, ppb, mg/L, mg/kg y porcentaje en un líquido, o entre ppm y mg/m³ en un gas como el CO₂.</span></a><a class="tarjeta" href="../densidad-masa-volumen/"><strong>Calculadora de densidad, masa y volumen</strong><span>Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "u", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x = Number(v.x);
+if (!isFinite(x)) return "Escribe un número.";
+if ((v.u === "h" || v.u === "oh") && !(x > 0)) return "La concentración tiene que ser mayor que 0.";
+var ph = v.u === "ph" ? x : v.u === "poh" ? 14 - x : v.u === "h" ? -Math.log10(x) : 14 + Math.log10(x);
+var e = function (y) {
+  var s = y.toExponential(3).split("e");
+  return s[0].replace(".", ",") + " × 10^" + Number(s[1]) + " mol/L";
+};
+var r = [
+  ["pH", ph.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), "texto"],
+  ["pOH", (14 - ph).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), "texto"],
+  ["Concentración de H⁺", e(Math.pow(10, -ph)), "texto"],
+  ["Concentración de OH⁻", e(Math.pow(10, ph - 14)), "texto"],
+  ["La disolución es", Math.abs(ph - 7) < 0.005 ? "Neutra" : ph < 7 ? "Ácida" : "Básica (alcalina)", "texto"],
+];
+if (ph < 0 || ph > 14) r.push(["Aviso", "Fuera de 0 a 14: solo es posible en disoluciones muy concentradas, donde estas fórmulas son aproximadas", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

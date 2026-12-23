@@ -20,16 +20,32 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] densidad-kg-m3-g-cm3 — convertir unidades de densidad: kg/m³, g/cm³, g/ml y lb/ft³ (conversores)
-- [ ] awg-a-mm2 — calibre AWG de un cable a milímetros cuadrados y diámetro (conversores)
-- [ ] anos-luz-a-km — años luz, unidades astronómicas, pársecs y kilómetros (conversores)
-- [ ] ph-concentracion — pH, pOH y concentración de iones hidrógeno (conversores)
-- [ ] talla-guantes — talla de guantes según el contorno de la mano (conversores)
+- [ ] gramos-a-moles — pasar de gramos a moles y número de moléculas con la masa molar (conversores)
+- [ ] molaridad-disolucion — molaridad: gramos de soluto, volumen y concentración en mol/L (conversores)
+- [ ] stone-a-kg — stones y libras a kilos, y al revés (peso en el Reino Unido) (conversores)
+- [ ] mmhg-a-kpa — presión en mmHg, kPa, cmH₂O, mbar y torr (conversores)
+- [ ] electronvoltios-a-julios — electronvoltios a julios, y al revés (conversores)
+- [ ] gauss-a-tesla — campo magnético en gauss, tesla y militesla (conversores)
+- [ ] talla-casco — talla de casco de moto o bici según el contorno de la cabeza (conversores)
+- [ ] hex-a-rgb — convertir colores entre HEX, RGB, HSL y CMYK (conversores)
+- [ ] texto-a-binario — texto a binario, hexadecimal y códigos ASCII, y al revés (conversores)
+- [ ] codigo-morse — traductor de texto a código Morse y de Morse a texto (conversores)
+- [ ] toneladas-cortas-largas — toneladas métricas, cortas (EE. UU.) y largas (Reino Unido) (conversores)
+- [ ] onzas-troy-a-gramos — onzas troy de oro y plata a gramos y onzas normales (conversores)
+- [ ] medidas-antiguas-espanolas — vara, pie, palmo y legua castellanos a metros (conversores)
+- [ ] fanegas-a-hectareas — fanegas, celemines y aranzadas a hectáreas y m², según la zona (conversores)
+- [ ] velocidad-sonido-temperatura — velocidad del sonido en el aire según la temperatura (conversores)
+- [ ] viscosidad-cp-cst — viscosidad: centipoise, centistokes, Pa·s y mm²/s (conversores)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] densidad-kg-m3-g-cm3 — publicada el 2026-12-23
+- [x] awg-a-mm2 — publicada el 2026-12-23
+- [x] anos-luz-a-km — publicada el 2026-12-23
+- [x] ph-concentracion — publicada el 2026-12-23
+- [x] talla-guantes — publicada el 2026-12-23
 - [x] grados-brix-densidad — publicada el 2026-12-23
 - [x] tamano-archivo-video — publicada el 2026-12-23
 - [x] dia-del-ano — publicada el 2026-12-23

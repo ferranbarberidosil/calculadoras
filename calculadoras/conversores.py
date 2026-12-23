@@ -3644,4 +3644,245 @@ return r;
         ],
         "relacionadas": ["kw-a-cv", "newton-a-kilogramos", "velocidad-angular-rpm"],
     },
+    {
+        "slug": "densidad-kg-m3-g-cm3",
+        "titulo": "Conversor de unidades de densidad: kg/m³, g/cm³, g/mL y lb/ft³",
+        "titulo_seo": "Convertir densidad de kg/m³ a g/cm³, g/mL, kg/L y lb/ft³ (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte una densidad entre kg/m³, g/cm³, g/mL, kg/L, g/L, t/m³, lb/ft³, lb/gal y lb/in³. Al instante y con la tabla de equivalencias.",
+        "palabras": ["kg/m3 a g/cm3", "g/cm3 a kg/m3", "unidades de densidad", "convertir densidad", "g/ml a kg/m3", "lb/ft3 a kg/m3", "densidad"],
+        "intro": "Escribe la densidad y elige su unidad. Te la damos en todas las demás.",
+        "campos": [
+            {"id": "x", "etiqueta": "Densidad", "valor": 1000, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "kgm3", "opciones": [("kgm3", "kg/m³"), ("gcm3", "g/cm³"), ("gml", "g/mL"), ("kgl", "kg/L"), ("gl", "g/L"), ("tm3", "t/m³"), ("lbft3", "lb/ft³ (libras por pie cúbico)"), ("lbgal", "lb/gal (libras por galón de EE. UU.)"), ("lbin3", "lb/in³ (libras por pulgada cúbica)")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x >= 0)) return "Escribe una densidad de 0 o más.";
+var k = { kgm3: 1, gcm3: 1000, gml: 1000, kgl: 1000, gl: 1, tm3: 1000, lbft3: 16.01846337396, lbgal: 119.8264273167, lbin3: 27679.90471020 };
+var d = x * k[v.u];
+var f = function (y) { return y.toLocaleString("es-ES", { maximumSignificantDigits: 7 }); };
+return [
+  ["En kg/m³", f(d) + " kg/m³", "texto"],
+  ["En g/cm³ (= g/mL = kg/L = t/m³)", f(d / 1000) + " g/cm³", "texto"],
+  ["En g/L", f(d) + " g/L", "texto"],
+  ["En lb/ft³", f(d / k.lbft3) + " lb/ft³", "texto"],
+  ["En lb/gal (EE. UU.)", f(d / k.lbgal) + " lb/gal", "texto"],
+  ["En lb/in³", f(d / k.lbin3) + " lb/in³", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>La densidad es la masa que cabe en un volumen. Muchas unidades valen lo mismo: un gramo por centímetro cúbico es igual que un gramo por mililitro, un kilo por litro o una tonelada por metro cúbico, y todas son 1.000 kg/m³.</p>
+<code class="formula">1 g/cm³ = 1 g/mL = 1 kg/L = 1 t/m³ = 1.000 kg/m³ · 1 g/L = 1 kg/m³</code>
+<code class="formula">1 lb/ft³ = 16,0185 kg/m³ · 1 lb/gal (EE. UU.) = 119,826 kg/m³ · 1 lb/in³ = 27.679,9 kg/m³</code>
+<p>Las unidades anglosajonas salen de la libra (0,45359237 kg), el pie (0,3048 m), la pulgada (2,54 cm) y el galón de EE. UU. (3,785411784 litros).</p>
+<h2>Ejemplo</h2>
+<p>El agua tiene una densidad de 1.000 kg/m³, que son <strong>1 g/cm³</strong>, 62,43 lb/ft³ o 8,345 lb/gal. El acero, de unos 7.850 kg/m³, tiene 7,85 g/cm³ y 490 lb/ft³.</p>
+""",
+        "faq": [
+            ("¿Cómo paso de kg/m³ a g/cm³?", "Divide entre 1.000: 2.700 kg/m³ (aluminio) son 2,7 g/cm³."),
+            ("¿Es lo mismo g/cm³ que g/mL?", "Sí: un mililitro es exactamente un centímetro cúbico."),
+            ("¿Qué densidad tiene el aire?", "Unos 1,2 kg/m³ a nivel del mar y 20 °C, es decir, 0,0012 g/cm³."),
+        ],
+        "relacionadas": ["densidad-masa-volumen", "litros-a-kilos", "metros-cubicos-litros", "grados-brix-densidad"],
+    },
+    {
+        "slug": "awg-a-mm2",
+        "titulo": "Conversor de calibre AWG a mm² y diámetro",
+        "titulo_seo": "Calibre AWG a milímetros cuadrados (mm²) y diámetro, y mm² a AWG",
+        "categoria": "conversores",
+        "descripcion": "Pasa el calibre AWG de un cable a sección en mm² y diámetro en mm, o una sección en mm² al calibre AWG equivalente, con la resistencia del cobre.",
+        "palabras": ["awg a mm2", "mm2 a awg", "calibre awg", "tabla awg", "calibre de cable", "awg 12 a mm2", "seccion cable awg"],
+        "intro": "Elige el calibre AWG para ver su sección en milímetros cuadrados, o escribe la sección en mm² para saber qué AWG le corresponde.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "awg", "opciones": [("awg", "El calibre AWG"), ("mm", "La sección en mm²")]},
+            {"id": "n", "etiqueta": "Calibre AWG", "tipo": "opciones", "valor": 12, "opciones": [(-3, "4/0 (0000)"), (-2, "3/0 (000)"), (-1, "2/0 (00)"), (0, "1/0 (0)")] + [(i, str(i)) for i in range(1, 41)], "segun": {"modo": {"awg": "Calibre AWG", "mm": None}}},
+            {"id": "s", "etiqueta": "Sección del cable", "valor": 2.5, "min": 0, "paso": "any", "unidad": "mm²", "segun": {"modo": {"awg": None, "mm": "Sección del cable"}}},
+        ],
+        "calculo": r"""
+var dia = function (n) { return 0.127 * Math.pow(92, (36 - n) / 39); };
+var area = function (n) { var d = dia(n); return Math.PI / 4 * d * d; };
+var nom = function (n) { return n <= 0 ? (1 - n) + "/0" : String(n); };
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var metr = [0.5, 0.75, 1, 1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+var n;
+if (v.modo === "mm") {
+  var s = Number(v.s);
+  if (!(s > 0)) return "Escribe la sección en mm².";
+  var exacto = 36 - 39 * Math.log(Math.sqrt(4 * s / Math.PI) / 0.127) / Math.log(92);
+  if (exacto < -3.5 || exacto > 40.5) return "Esa sección queda fuera de la tabla AWG (de 4/0 a 40).";
+  n = Math.min(40, Math.max(-3, Math.floor(exacto + 1e-9)));
+  var r = [["Calibre AWG igual o más grueso", "AWG " + nom(n), "texto"], ["Sección de ese AWG", f(area(n), 3) + " mm²", "texto"], ["Diámetro de ese AWG", f(dia(n), 3) + " mm", "texto"], ["Calibre AWG exacto (con decimales)", f(exacto, 2), "texto"]];
+  return r;
+}
+n = Number(v.n);
+var a = area(n), mc = null;
+for (var i = 0; i < metr.length; i++) if (metr[i] >= a * 0.97) { mc = metr[i]; break; }
+return [
+  ["Sección", f(a, 3) + " mm²", "texto"],
+  ["Diámetro del conductor", f(dia(n), 3) + " mm", "texto"],
+  ["Resistencia en cobre a 20 °C", f(17.241 / a, 3) + " Ω/km", "texto"],
+  ["Sección métrica comercial igual o mayor", mc ? mc.toLocaleString("es-ES") + " mm²" : "Mayor de 240 mm²", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona el calibre AWG</h2>
+<p>El AWG (<em>American Wire Gauge</em>) es el sistema de calibres de cable de EE. UU. y de muchos aparatos importados. Cuanto <strong>más alto</strong> es el número, <strong>más fino</strong> es el cable. El calibre 36 mide 0,127 mm de diámetro y el 4/0 (0000), 0,46 pulgadas (11,68 mm); entre los dos hay 39 pasos con la misma proporción:</p>
+<code class="formula">diámetro (mm) = 0,127 × 92^((36 − AWG) / 39) · sección (mm²) = π / 4 × diámetro²</code>
+<p>Cada 3 calibres menos, la sección se duplica más o menos, y cada 6, el diámetro. Para los calibres 1/0, 2/0, 3/0 y 4/0 se usan los números 0, −1, −2 y −3 en la fórmula.</p>
+<p>Al pasar de mm² a AWG damos el calibre de sección igual o mayor, para que el cable no se quede corto. La resistencia es la del cobre recocido a 20 °C (0,017241 Ω·mm²/m).</p>
+<h2>Ejemplo</h2>
+<p>El AWG 12 mide 0,127 × 92^(24/39) = <strong>2,053 mm</strong> de diámetro y tiene <strong>3,31 mm²</strong> de sección. Un cable de 2,5 mm², el habitual de los enchufes en España, queda entre el AWG 14 (2,08 mm²) y el 13 (2,63 mm²).</p>
+""",
+        "faq": [
+            ("¿Cuántos mm² es un cable AWG 10?", "5,26 mm², con 2,59 mm de diámetro. El más parecido en medidas métricas es el de 6 mm²."),
+            ("¿A qué AWG equivale un cable de 1,5 mm²?", "Está entre el AWG 16 (1,31 mm²) y el AWG 15 (1,65 mm²). Si necesitas aguantar la misma corriente, elige el 15 o el 14."),
+            ("¿Sirve para saber qué cable poner en una instalación?", "Solo para convertir medidas. La sección que exige una instalación en España se calcula con el Reglamento Electrotécnico de Baja Tensión; para eso usa la calculadora de sección de cable."),
+        ],
+        "relacionadas": ["seccion-cable-electrico", "vatios-a-amperios", "ley-de-ohm", "pulgadas-a-milimetros"],
+    },
+    {
+        "slug": "anos-luz-a-km",
+        "titulo": "Conversor de años luz a kilómetros, UA y pársecs",
+        "titulo_seo": "Años luz a kilómetros, unidades astronómicas y pársecs (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte distancias astronómicas entre años luz, kilómetros, unidades astronómicas (UA) y pársecs, y calcula cuánto tarda la luz en recorrerlas.",
+        "palabras": ["años luz a km", "cuantos km es un año luz", "parsec a años luz", "unidad astronomica a km", "distancias astronomicas", "año luz"],
+        "intro": "Escribe la distancia y elige su unidad. Te la damos en las demás y te decimos cuánto tarda la luz en recorrerla.",
+        "campos": [
+            {"id": "x", "etiqueta": "Distancia", "valor": 4.24, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "al", "opciones": [("al", "Años luz"), ("pc", "Pársecs"), ("ua", "Unidades astronómicas (UA)"), ("km", "Kilómetros"), ("mkm", "Millones de kilómetros")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe una distancia mayor que 0.";
+var AL = 9460730472580.8, UA = 149597870.7, PC = UA * 648000 / Math.PI, C = 299792.458;
+var km = x * { al: AL, pc: PC, ua: UA, km: 1, mkm: 1e6 }[v.u];
+var f = function (y) {
+  if (y !== 0 && (y >= 1e15 || y < 1e-4)) return y.toExponential(4).replace(".", ",").replace("e+", " × 10^").replace("e-", " × 10^-");
+  return y.toLocaleString("es-ES", { maximumSignificantDigits: 6 });
+};
+var s = km / C, t;
+if (s < 60) t = f(s) + " segundos";
+else if (s < 3600) t = f(s / 60) + " minutos";
+else if (s < 86400) t = f(s / 3600) + " horas";
+else if (s < 86400 * 365.25) t = f(s / 86400) + " días";
+else t = f(s / (86400 * 365.25)) + " años";
+return [
+  ["En kilómetros", f(km) + " km", "texto"],
+  ["En años luz", f(km / AL) + " al", "texto"],
+  ["En pársecs", f(km / PC) + " pc", "texto"],
+  ["En unidades astronómicas", f(km / UA) + " UA", "texto"],
+  ["Tiempo que tarda la luz", t, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Las unidades</h2>
+<ul>
+<li><strong>Unidad astronómica (UA)</strong>: más o menos la distancia media de la Tierra al Sol. La Unión Astronómica Internacional la fijó en 2012 en exactamente 149.597.870,7 km.</li>
+<li><strong>Año luz (al)</strong>: lo que recorre la luz en un año juliano (365,25 días) a 299.792,458 km/s: 9.460.730.472.580,8 km, unos 9,46 billones de kilómetros.</li>
+<li><strong>Pársec (pc)</strong>: la distancia desde la que una UA se ve con un ángulo de un segundo de arco. Son 648.000 / π UA, unos 3,26 años luz o 30,9 billones de km.</li>
+</ul>
+<code class="formula">1 pc = 206.264,8 UA = 3,2616 al · 1 al = 63.241,1 UA · tiempo de la luz = km / 299.792,458 segundos</code>
+<h2>Ejemplo</h2>
+<p>Próxima Centauri, la estrella más cercana al Sol, está a unos 4,24 años luz: 4,24 × 9,4607 billones = <strong>40,1 billones de km</strong>, que son 1,3 pársecs o 268.000 UA. El Sol está a 1 UA: su luz tarda unos 8 minutos y 19 segundos en llegar.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilómetros tiene un año luz?", "9.460.730.472.580,8 km, es decir, unos 9,46 billones de kilómetros."),
+            ("¿Es mayor un pársec o un año luz?", "El pársec: un pársec son unos 3,26 años luz."),
+            ("¿El año luz es una unidad de tiempo?", "No, de distancia: es lo que recorre la luz en un año."),
+        ],
+        "relacionadas": ["km-millas", "millas-nauticas-km", "distancia-entre-coordenadas", "frecuencia-longitud-onda"],
+    },
+    {
+        "slug": "ph-concentracion",
+        "titulo": "Calculadora de pH, pOH y concentración de iones",
+        "titulo_seo": "Calcular el pH a partir de la concentración de H⁺ (y pOH y OH⁻)",
+        "categoria": "conversores",
+        "descripcion": "Calcula el pH, el pOH y las concentraciones de H⁺ (H₃O⁺) y OH⁻ a partir de cualquiera de ellos, a 25 °C, y si la disolución es ácida o básica.",
+        "palabras": ["calcular ph", "ph a partir de concentracion", "concentracion de h+", "poh", "ph y poh", "concentracion de oh", "formula del ph"],
+        "intro": "Elige el dato que tienes y escríbelo. Las concentraciones van en moles por litro (por ejemplo, 0,001 o 1e-3).",
+        "campos": [
+            {"id": "u", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "ph", "opciones": [("ph", "pH"), ("poh", "pOH"), ("h", "Concentración de H⁺ o H₃O⁺ (mol/L)"), ("oh", "Concentración de OH⁻ (mol/L)")]},
+            {"id": "x", "etiqueta": "Valor", "valor": 3, "paso": "any"},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!isFinite(x)) return "Escribe un número.";
+if ((v.u === "h" || v.u === "oh") && !(x > 0)) return "La concentración tiene que ser mayor que 0.";
+var ph = v.u === "ph" ? x : v.u === "poh" ? 14 - x : v.u === "h" ? -Math.log10(x) : 14 + Math.log10(x);
+var e = function (y) {
+  var s = y.toExponential(3).split("e");
+  return s[0].replace(".", ",") + " × 10^" + Number(s[1]) + " mol/L";
+};
+var r = [
+  ["pH", ph.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), "texto"],
+  ["pOH", (14 - ph).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), "texto"],
+  ["Concentración de H⁺", e(Math.pow(10, -ph)), "texto"],
+  ["Concentración de OH⁻", e(Math.pow(10, ph - 14)), "texto"],
+  ["La disolución es", Math.abs(ph - 7) < 0.005 ? "Neutra" : ph < 7 ? "Ácida" : "Básica (alcalina)", "texto"],
+];
+if (ph < 0 || ph > 14) r.push(["Aviso", "Fuera de 0 a 14: solo es posible en disoluciones muy concentradas, donde estas fórmulas son aproximadas", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>El pH mide la acidez de una disolución a partir de la concentración de iones hidrógeno (H⁺, o más exactamente H₃O⁺), en moles por litro:</p>
+<code class="formula">pH = −log₁₀ [H⁺] · pOH = −log₁₀ [OH⁻] · pH + pOH = 14 (a 25 °C) · [H⁺] = 10^(−pH)</code>
+<p>La suma de 14 viene del producto iónico del agua, Kw = 10⁻¹⁴ a 25 °C. A otras temperaturas Kw cambia y el pH neutro deja de ser exactamente 7 (a 37 °C es de unos 6,8).</p>
+<p>Por debajo de 7 la disolución es <strong>ácida</strong>, a 7 es <strong>neutra</strong> y por encima es <strong>básica</strong> o alcalina. Cada unidad de pH es 10 veces más (o menos) concentración de H⁺. En disoluciones muy concentradas se usaría la actividad en lugar de la concentración, así que el resultado es aproximado.</p>
+<h2>Ejemplo</h2>
+<p>Una disolución con [H⁺] = 0,001 mol/L (10⁻³) tiene un <strong>pH de 3</strong> y un pOH de 11, con [OH⁻] = 10⁻¹¹ mol/L: es ácida, como el vinagre o un refresco de cola.</p>
+""",
+        "faq": [
+            ("¿Qué pH tiene una disolución con [OH⁻] = 0,01 mol/L?", "pOH = 2, así que el pH es 14 − 2 = 12: básica."),
+            ("¿Cuántas veces más ácido es un pH 3 que un pH 5?", "100 veces: cada unidad de pH es un factor 10 en la concentración de H⁺."),
+            ("¿Cómo calculo el pH de un ácido fuerte?", "Si se disocia del todo, [H⁺] es igual a la concentración del ácido (o el doble si suelta dos protones, como el sulfúrico en la primera aproximación). HCl 0,01 M tiene pH 2."),
+        ],
+        "relacionadas": ["dilucion-concentracion", "ppm-a-mg-l", "densidad-masa-volumen"],
+    },
+    {
+        "slug": "talla-guantes",
+        "titulo": "Calculadora de talla de guantes",
+        "titulo_seo": "Qué talla de guantes uso: talla según el contorno de la mano (6, 7, 8, 9, 10…)",
+        "categoria": "conversores",
+        "descripcion": "Calcula tu talla de guantes (de la 4 a la 13, y S, M, L, XL orientativas) midiendo el contorno de la mano en centímetros o pulgadas.",
+        "palabras": ["talla de guantes", "que talla de guantes uso", "medir mano guantes", "talla guantes trabajo", "guantes talla 8", "tabla tallas guantes"],
+        "intro": "Mide el contorno de tu mano dominante con una cinta métrica, por los nudillos y sin contar el pulgar, y escríbelo.",
+        "campos": [
+            {"id": "x", "etiqueta": "Contorno de la mano", "valor": 20, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "cm", "opciones": [("cm", "Centímetros"), ("in", "Pulgadas")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe el contorno de la mano.";
+var pulg = v.u === "cm" ? x / 2.54 : x;
+var t = Math.round(pulg);
+if (t < 4 || t > 13) return "Ese contorno queda fuera de las tallas de guante habituales (de la 4, unos 10 cm, a la 13, unos 33 cm). Revisa la medida.";
+var letras = { 4: "XXXS", 5: "XXS", 6: "XS", 7: "S", 8: "M", 9: "L", 10: "XL", 11: "XXL", 12: "3XL", 13: "4XL" };
+var media = Math.round(pulg * 2) / 2;
+var f = function (y) { return y.toLocaleString("es-ES", { maximumFractionDigits: 1 }); };
+return [
+  ["Talla de guante", String(t), "texto"],
+  ["Equivalencia orientativa en letras", letras[t], "texto"],
+  ["Contorno en pulgadas", f(pulg) + " in", "texto"],
+  ["Si la marca tiene medias tallas", f(media), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula la talla</h2>
+<p>La talla de un guante es el <strong>contorno de la mano en pulgadas</strong>, medido alrededor de la palma a la altura de los nudillos y sin el pulgar. Es el sistema de la norma de guantes de protección UNE-EN ISO 21420 (antes EN 420), que recoge el Instituto Nacional de Seguridad y Salud en el Trabajo en sus notas técnicas NTP 747 y NTP 1177, y el que usan también muchas marcas de guantes de vestir y de deporte.</p>
+<code class="formula">talla = contorno de la mano (cm) / 2,54, redondeado</code>
+<p>La norma también tiene en cuenta el largo de la mano (de la muñeca a la punta del dedo corazón), y cada fabricante puede ajustar un poco su tabla. Las letras S, M, L… no están normalizadas: la equivalencia es la más habitual, pero conviene mirar la tabla de cada marca.</p>
+<h2>Ejemplo</h2>
+<p>Una mano de 20 cm de contorno son 20 / 2,54 = 7,9 pulgadas: <strong>talla 8</strong>, que suele corresponder a la M.</p>
+""",
+        "faq": [
+            ("¿Cómo me mido la mano para los guantes?", "Rodea la palma con una cinta métrica a la altura de los nudillos, sin el pulgar y con la mano abierta y los dedos juntos. Mide la mano con la que escribes, que suele ser algo más grande."),
+            ("¿Qué talla de guante es la M?", "Normalmente la 8 (unos 20 cm de contorno). La S suele ser la 7 y la L, la 9."),
+            ("¿Y si estoy entre dos tallas?", "Para guantes de trabajo o de abrigo, mejor la mayor. Para guantes finos de látex o nitrilo, que deben quedar ajustados, la menor."),
+        ],
+        "relacionadas": ["talla-anillo", "talla-ropa", "talla-zapatos", "cm-pulgadas"],
+    },
 ]
