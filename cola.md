@@ -39,6 +39,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] marco-plantacion — publicada el 2026-12-23
+- [x] lena-estereo-kilos — publicada el 2026-12-23
+- [x] rendimiento-cosecha-hectarea — publicada el 2026-12-23
+- [x] vallado-finca — publicada el 2026-12-23
+- [x] dosis-fitosanitario — publicada el 2026-12-23
 - [x] vatios-por-kilo — publicada el 2026-12-23
 - [x] ritmo-natacion — publicada el 2026-12-23
 - [x] desnivel-tiempo-ruta — publicada el 2026-12-23
