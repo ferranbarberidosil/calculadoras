@@ -155,3 +155,4 @@
 | 2026-12-23 | 5 (publicadas directamente, Tecnología e informática: codificar y descodificar Base64, disponibilidad (uptime) y tiempo de caída, FPS a milisegundos, coste de una API de IA por tokens y latencia mínima por distancia) | 800 |
 | 2026-12-23 | 5 (publicadas directamente, primeras de Cocina y recetas: adaptar una receta a otras raciones, cambiar el molde, levadura fresca y seca, hidratación de la masa de pan y proporciones para alimentar la masa madre) | 805 |
 | 2026-12-23 | 5 (publicadas directamente, primeras de Deporte y entrenamiento: repetición máxima (1RM), tabla de porcentajes del 1RM, predicción de tiempo en maratón (Riegel), VO2 máx. con el test de Cooper y zonas de potencia por FTP) | 810 |
+| 2026-12-23 | 5 (publicadas directamente, primeras de Jardín y campo: tiempo de riego por goteo, semillas de césped, litros de sustrato para macetas, agua de lluvia del tejado y cantidad de abono NPK) | 815 |

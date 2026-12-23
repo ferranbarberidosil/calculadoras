@@ -39,6 +39,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] abono-npk — publicada el 2026-12-23
+- [x] deposito-agua-lluvia — publicada el 2026-12-23
+- [x] tierra-macetas-litros — publicada el 2026-12-23
+- [x] semillas-cesped — publicada el 2026-12-23
+- [x] goteo-tiempo-riego — publicada el 2026-12-23
 - [x] ftp-zonas-potencia — publicada el 2026-12-23
 - [x] vo2max-cooper — publicada el 2026-12-23
 - [x] prediccion-tiempo-maraton — publicada el 2026-12-23
