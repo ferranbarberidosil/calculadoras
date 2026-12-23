@@ -3142,4 +3142,261 @@ return [
         ],
         "relacionadas": ["coste-minicredito", "fondo-de-emergencia", "intereses-prestamo-por-dias", "presupuesto-diario-fin-de-mes"],
     },
+{
+        "slug": "prestamo-estudios",
+        "titulo": "Préstamo para estudios o máster con carencia",
+        "titulo_seo": "Préstamo para estudios o un máster: cuota durante y después de estudiar",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un préstamo para estudios o un máster con carencia mientras estudias: lo que pagas durante los estudios, la cuota después y los intereses.",
+        "palabras": ["prestamo para estudios", "prestamo master", "prestamo universitario carencia", "financiar un master", "prestamo estudiantes cuota", "prestamo estudios carencia"],
+        "intro": "Escribe cuánto pides, el interés, los años que dura la carencia mientras estudias y el plazo para devolverlo después. Verás qué pagas en cada etapa.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 12000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "car", "etiqueta": "Carencia mientras estudias", "valor": 2, "unidad": "años", "min": 0, "max": 6, "paso": 0.5},
+            {"id": "tipo", "etiqueta": "Durante la carencia", "tipo": "opciones", "valor": "parcial",
+             "opciones": [("parcial", "Pago solo los intereses"), ("total", "No pago nada (los intereses se suman)")]},
+            {"id": "dev", "etiqueta": "Plazo para devolverlo después", "valor": 6, "unidad": "años", "min": 1, "max": 20, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, c = Math.round((Number(v.car) || 0) * 12), n = Math.round(Number(v.dev) * 12), tot = v.tipo === "total";
+if (!(P > 0)) return "Escribe el importe.";
+if (!(n >= 1)) return "Escribe el plazo para devolverlo.";
+var D = tot ? P * Math.pow(1 + i, c) : P, cc = tot ? 0 : P * i;
+var q = i === 0 ? D / n : D * i / (1 - Math.pow(1 + i, -n));
+var pagado = cc * c + q * n;
+return [
+  ["Cuota después de estudiar", q, "eur"],
+  ["Cuota mientras estudias", cc, "eur"],
+  ["Deuda al terminar la carencia", D, "eur"],
+  ["Intereses totales", pagado - P, "eur"],
+  ["Total que devuelves", pagado, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Muchos préstamos para estudios tienen una carencia mientras estudias. En la <strong>carencia parcial</strong> pagas solo los intereses y la deuda no cambia. En la <strong>carencia total</strong> no pagas nada, pero los intereses se suman a la deuda cada mes:</p>
+<code class="formula">Deuda tras carencia total = P × (1 + i)<sup>meses de carencia</sup></code>
+<p>Después, la deuda se devuelve con cuota fija (sistema francés) en el plazo elegido.</p>
+<h2>Ejemplo</h2>
+<p>12.000 € al 5 % con 2 años de carencia parcial y 6 años para devolverlo: pagas 50 € al mes mientras estudias y luego 193,26 € al mes. Con carencia total, la deuda llega a unos 13.259 € y la cuota sube a 213,54 €.</p>
+<h2>Antes de pedirlo</h2>
+<p>Mira primero las becas del Ministerio y de tu comunidad, y si tu universidad o escuela ofrece pago fraccionado sin intereses. Compara siempre la TAE de los préstamos y si exigen avalista.</p>
+""",
+        "faq": [
+            ("¿Necesito avalista?", "Muchos bancos lo piden a estudiantes sin ingresos. Algunos préstamos con acuerdos con universidades no lo exigen."),
+            ("¿Es mejor carencia parcial o total?", "La parcial sale más barata en total, porque los intereses no crecen. La total solo compensa si de verdad no puedes pagar nada mientras estudias."),
+            ("¿Puedo devolverlo antes?", "Sí. En préstamos al consumo la comisión por amortizar antes tiene un máximo legal del 1 % (o del 0,5 % si queda menos de un año)."),
+        ],
+        "relacionadas": ["hipoteca-carencia", "prestamo-personal", "ahorro-estudios-hijos", "amortizacion-anticipada"],
+    },
+    {
+        "slug": "tarjeta-credito-pago-aplazado",
+        "titulo": "Aplazar una compra con la tarjeta de crédito",
+        "titulo_seo": "Aplazar un pago con tarjeta de crédito: cuotas, intereses y TAE",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagas si aplazas una compra con la tarjeta de crédito en varias cuotas: cuota mensual, intereses, comisión y TAE real.",
+        "palabras": ["aplazar pago tarjeta credito", "fraccionar compra tarjeta", "pago aplazado tarjeta intereses", "aplazar compra en cuotas", "tarjeta credito cuotas tae", "fraccionar recibo tarjeta"],
+        "intro": "Escribe el importe de la compra, en cuántas cuotas la aplazas, el interés y la comisión que cobra el banco por aplazar.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la compra", "valor": 900, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "n", "etiqueta": "Número de cuotas", "valor": 6, "unidad": "meses", "min": 1, "max": 60, "paso": 1},
+            {"id": "tin", "etiqueta": "Interés del aplazamiento (TIN)", "valor": 18, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "com", "etiqueta": "Comisión por aplazar", "valor": 1.5, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), n = Math.round(Number(v.n)), i = (Number(v.tin) || 0) / 1200, C = P * (Number(v.com) || 0) / 100;
+if (!(P > 0)) return "Escribe el importe de la compra.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+if (C >= P) return "La comisión no puede ser mayor que la compra.";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)), neto = P - C;
+var va = function (r) { return r === 0 ? q * n : q * (1 - Math.pow(1 + r, -n)) / r; };
+var lo = 0, hi = 1;
+if (va(0) <= neto) hi = 0;
+else for (var k = 0; k < 200; k++) { var m = (lo + hi) / 2; if (va(m) > neto) lo = m; else hi = m; }
+return [
+  ["Cuota mensual", q, "eur"],
+  ["Intereses", q * n - P, "eur"],
+  ["Comisión", C, "eur"],
+  ["Coste total del aplazamiento", q * n - P + C, "eur"],
+  ["Total que pagas", q * n + C, "eur"],
+  ["TAE real", (Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al aplazar una compra, el banco la convierte en un pequeño préstamo con cuota fija (sistema francés) y suele cobrar una comisión que se carga en el primer recibo:</p>
+<code class="formula">Cuota = P · i / (1 − (1 + i)<sup>−n</sup>)</code>
+<p>La TAE real tiene en cuenta la comisión: es el interés anual que iguala lo que te financian, menos la comisión, con todas las cuotas.</p>
+<h2>Ejemplo</h2>
+<p>Una compra de 900 € aplazada en 6 cuotas al 18 % con un 1,5 % de comisión: pagas 157,98 € al mes, 47,90 € de intereses y 13,50 € de comisión. Son 61,40 € de coste y una TAE real de alrededor del 26 %.</p>
+<h2>Aplazar no es lo mismo que revolving</h2>
+<p>Al aplazar una compra concreta sabes la cuota y cuándo terminas. En el pago revolving pagas una cuota fija o un porcentaje de toda la deuda de la tarjeta, y cada compra nueva alarga la deuda: es mucho más caro y difícil de controlar. Si tu tarjeta está en modo revolving, compruébalo con la calculadora de tarjeta revolving.</p>
+""",
+        "faq": [
+            ("¿Es mejor aplazar con la tarjeta o pedir un préstamo?", "Para importes pequeños y pocos meses, aplazar puede ser cómodo. Para importes grandes, un préstamo personal suele tener mejor TAE."),
+            ("¿Puedo cancelar el aplazamiento antes?", "Normalmente sí, desde la app del banco, pagando lo pendiente. La comisión de aplazamiento ya pagada no se devuelve."),
+            ("¿Las compras en 3 plazos sin intereses son gratis?", "Solo si no hay comisión. Con comisión tienen coste: compruébalo con la calculadora de TAE de una financiación sin intereses."),
+        ],
+        "relacionadas": ["tarjeta-revolving-coste", "financiacion-sin-intereses-tae", "deuda-tarjeta", "financiar-compra-a-plazos"],
+    },
+    {
+        "slug": "seguro-vida-hipoteca-coste",
+        "titulo": "Seguro de vida de la hipoteca: prima única o prima anual",
+        "titulo_seo": "Seguro de vida de la hipoteca: prima única financiada o prima anual, qué sale mejor",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara el coste del seguro de vida de la hipoteca pagado con prima única financiada en el préstamo o con prima anual, contando los intereses.",
+        "palabras": ["seguro de vida hipoteca prima unica", "prima unica o anual seguro vida", "seguro vida hipoteca coste", "prima unica financiada hipoteca", "seguro vinculado hipoteca"],
+        "intro": "Escribe la prima única que te ofrecen, cuántos años cubre y si la financias en la hipoteca, y la prima anual de la alternativa. Verás cuál te sale más barata.",
+        "campos": [
+            {"id": "pu", "etiqueta": "Prima única", "valor": 4000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "anios", "etiqueta": "Años que cubre la prima única", "valor": 10, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "finan", "etiqueta": "La prima única", "tipo": "opciones", "valor": "si", "opciones": [("si", "Se financia en la hipoteca"), ("no", "La pago al contado")]},
+            {"id": "tin", "etiqueta": "Interés de la hipoteca (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "plazo", "etiqueta": "Plazo de la hipoteca", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "pa", "etiqueta": "Prima anual de la alternativa (primer año)", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "var", "etiqueta": "Variación anual de la prima anual", "valor": 0, "unidad": "%", "paso": 0.5, "ayuda": "Positiva si sube con la edad, negativa si baja con el capital pendiente."},
+        ],
+        "calculo": r"""
+var PU = Number(v.pu), a = Math.round(Number(v.anios)), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.plazo) * 12), PA = Number(v.pa) || 0, g = (Number(v.var) || 0) / 100;
+if (!(PU > 0)) return "Escribe la prima única.";
+if (!(a >= 1)) return "Escribe los años que cubre.";
+if (!(n >= 1)) return "Escribe el plazo de la hipoteca.";
+var cu = 0, extra = 0;
+if (v.finan === "si") { extra = i === 0 ? PU / n : PU * i / (1 - Math.pow(1 + i, -n)); cu = extra * n; } else cu = PU;
+var ca = 0;
+for (var k = 0; k < a; k++) ca += PA * Math.pow(1 + g, k);
+var r = [
+  [cu <= ca ? "Sale más barata la prima única" : "Sale más barata la prima anual", Math.abs(ca - cu), "eur"],
+  ["Coste real de la prima única", cu, "eur"],
+  ["Coste de las primas anuales en esos años", ca, "eur"],
+];
+if (v.finan === "si") {
+  r.push(["Intereses por financiar la prima", cu - PU, "eur"]);
+  r.push(["Sube la cuota de la hipoteca", extra, "eur"]);
+  if (n > a * 12) r.push(["Años pagando la prima tras acabar la cobertura", (n - a * 12) / 12, "anios"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con <strong>prima única</strong> pagas de una vez el seguro de varios años. Si se financia en la hipoteca, se suma al préstamo y la pagas con intereses durante todo el plazo, aunque la cobertura acabe mucho antes:</p>
+<code class="formula">Coste prima única financiada = cuota extra × meses de la hipoteca</code>
+<p>Con <strong>prima anual</strong> pagas cada año. Se suman las primas de los años que cubriría la prima única, con la subida o bajada anual que indiques.</p>
+<h2>Ejemplo</h2>
+<p>Una prima única de 4.000 € para 10 años, financiada en una hipoteca al 2,8 % a 30 años, sube la cuota 16,44 € y acaba costando unos 5.917 €, de los que 1.917 € son intereses. Diez primas anuales de 300 € suman 3.000 €: la prima anual sale unos 2.900 € más barata.</p>
+<h2>Lo que conviene saber</h2>
+<p>El banco puede ofrecerte un interés más bajo si contratas su seguro, pero no puede obligarte a contratarlo con él: puedes presentar una póliza de otra aseguradora con coberturas equivalentes, según la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="nofollow">Ley 5/2019 de crédito inmobiliario</a>. Si amortizas o cambias la hipoteca de banco, pregunta por la devolución de la parte de prima única no consumida.</p>
+""",
+        "faq": [
+            ("¿Es obligatorio el seguro de vida en la hipoteca?", "No es obligatorio por ley, pero el banco puede exigirlo o bonificar el interés si lo contratas. Si lo exige, puedes elegir la aseguradora."),
+            ("¿Por qué la prima única sale tan cara?", "Porque al financiarla pagas intereses durante todo el plazo de la hipoteca, a menudo muchos años después de que el seguro haya terminado."),
+            ("¿La prima anual sube cada año?", "Depende de la póliza: en unas sube con la edad y en otras baja porque el capital asegurado es el pendiente de la hipoteca."),
+        ],
+        "relacionadas": ["hipoteca-bonificada-compensa", "seguro-vida-capital", "coste-total-hipoteca", "gastos-constitucion-hipoteca"],
+    },
+    {
+        "slug": "hipoteca-autopromocion",
+        "titulo": "Hipoteca de autopromoción: intereses durante la obra",
+        "titulo_seo": "Hipoteca autopromotor: intereses durante la construcción y cuota final",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula los intereses que pagas mientras se construye tu casa con una hipoteca de autopromoción que se entrega por certificaciones, y la cuota al terminar la obra.",
+        "palabras": ["hipoteca autopromocion", "hipoteca autopromotor", "prestamo construccion vivienda", "intereses durante la obra", "hipoteca por certificaciones", "construir casa hipoteca"],
+        "intro": "Escribe el importe de la hipoteca, el interés, cuánto dura la obra, en cuántas entregas se cobra y el plazo para devolverla. Verás cuánto pagas durante la obra y después.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe total de la hipoteca", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "obra", "etiqueta": "Duración de la obra", "valor": 12, "unidad": "meses", "min": 1, "max": 60, "paso": 1},
+            {"id": "ent", "etiqueta": "Número de entregas (certificaciones de obra)", "valor": 4, "min": 1, "max": 24, "paso": 1},
+            {"id": "anios", "etiqueta": "Plazo para devolverla después de la obra", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, M = Math.round(Number(v.obra)), E = Math.round(Number(v.ent)), n = Math.round(Number(v.anios) * 12);
+if (!(P > 0)) return "Escribe el importe.";
+if (!(M >= 1)) return "Escribe la duración de la obra.";
+if (!(E >= 1 && E <= M)) return "Las entregas tienen que ser entre 1 y los meses de obra.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var t = P / E, I = 0, dis = 0, pmax = 0;
+for (var m = 0; m < M; m++) {
+  if (m % Math.round(M / E) === 0 && dis < P - 1e-6) dis = Math.min(P, dis + t);
+  if (m === M - 1) dis = P;
+  I += dis * i;
+  pmax = Math.max(pmax, dis * i);
+}
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+return [
+  ["Intereses durante la obra", I, "eur"],
+  ["Cuota al terminar la obra", q, "eur"],
+  ["Cuota de intereses en el último mes de obra", pmax, "eur"],
+  ["Importe de cada entrega", t, "eur"],
+  ["Intereses si cobraras todo al principio", P * i * M, "eur"],
+  ["Ahorro por cobrar por certificaciones", P * i * M - I, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>En una hipoteca de autopromoción el banco no te da todo el dinero al principio. Lo entrega por partes, a medida que el arquitecto certifica que la obra avanza. Mientras dura la obra sueles pagar solo los intereses del dinero ya entregado:</p>
+<code class="formula">Intereses del mes = dinero entregado × TIN ÷ 12</code>
+<p>Al terminar la obra empieza la amortización normal, con cuota fija sobre el importe total. Esta calculadora reparte las entregas a partes iguales y a intervalos regulares, y supone que la última llega como tarde en el último mes de obra.</p>
+<h2>Ejemplo</h2>
+<p>200.000 € al 3 % en una obra de 12 meses con 4 entregas de 50.000 € (meses 1, 4, 7 y 10): pagas unos 3.750 € de intereses durante la obra, frente a 6.000 € si recibieras todo al principio. Después, la cuota a 30 años es de 843,21 €.</p>
+<h2>Antes de firmar</h2>
+<p>Los bancos suelen financiar un porcentaje del coste de la obra y del valor del terreno, y piden el proyecto, la licencia de obras y el presupuesto. Ten en cuenta que cada certificación puede llevar una tasación, que también tiene coste.</p>
+""",
+        "faq": [
+            ("¿Qué es una certificación de obra?", "Un documento del arquitecto o del director de obra que acredita lo que se ha construido. El banco entrega dinero según esas certificaciones."),
+            ("¿Necesito tener el terreno pagado?", "Normalmente sí, o al menos una parte. El terreno sirve como garantía y como tu aportación inicial."),
+            ("¿Puedo pedir carencia durante la obra?", "Es lo habitual: durante la construcción solo pagas intereses, como en una carencia parcial."),
+        ],
+        "relacionadas": ["hipoteca-carencia", "hipoteca", "coste-total-hipoteca", "metros-cubicos-hormigon"],
+    },
+    {
+        "slug": "hipoteca-inversa",
+        "titulo": "Calculadora de hipoteca inversa (orientativa)",
+        "titulo_seo": "Hipoteca inversa: renta mensual y deuda que quedaría (cálculo orientativo)",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula de forma orientativa la renta mensual de una hipoteca inversa según el valor de la vivienda y lo que presta el banco, y la deuda que quedaría para los herederos.",
+        "palabras": ["hipoteca inversa", "calculadora hipoteca inversa", "renta hipoteca inversa", "hipoteca inversa mayores 65", "cuanto me dan por hipoteca inversa", "hipoteca inversa herederos"],
+        "intro": "Escribe el valor de la vivienda, el porcentaje que te prestaría el banco, el interés y los años que quieres cobrar la renta. Verás la renta mensual y la deuda que se acumularía.",
+        "campos": [
+            {"id": "val", "etiqueta": "Valor de tasación de la vivienda", "valor": 250000, "unidad": "€", "min": 0, "paso": 5000},
+            {"id": "pct", "etiqueta": "Porcentaje que presta el banco", "valor": 30, "unidad": "%", "min": 1, "max": 80, "paso": 1, "ayuda": "Depende sobre todo de tu edad: cuanto mayor eres, más alto. Pide la cifra a la entidad."},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "anios", "etiqueta": "Años cobrando la renta", "valor": 15, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "rev", "etiqueta": "Revalorización anual de la vivienda", "valor": 2, "unidad": "%", "paso": 0.5},
+        ],
+        "calculo": r"""
+var V = Number(v.val), p = (Number(v.pct) || 0) / 100, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), g = (Number(v.rev) || 0) / 100;
+if (!(V > 0)) return "Escribe el valor de la vivienda.";
+if (!(p > 0 && p < 1)) return "El porcentaje tiene que estar entre 1 y 80 %.";
+if (!(n >= 1)) return "Escribe los años cobrando la renta.";
+var L = V * p, R = i === 0 ? L / n : L * i / (Math.pow(1 + i, n) - 1);
+var Vf = V * Math.pow(1 + g, n / 12);
+return [
+  ["Renta mensual", R, "eur"],
+  ["Total que cobras", R * n, "eur0"],
+  ["Deuda al final (lo cobrado más intereses)", L, "eur0"],
+  ["Intereses acumulados", L - R * n, "eur0"],
+  ["Valor estimado de la vivienda entonces", Vf, "eur0"],
+  ["Lo que quedaría para los herederos", Vf - L, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>En una hipoteca inversa, una persona mayor recibe dinero del banco con la garantía de su vivienda, sin dejar de vivir en ella y sin pagar cuotas. La deuda (lo cobrado más los intereses) crece con los años y la pagan los herederos al fallecer el titular, vendiendo la casa o con su propio dinero. Está regulada en la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-20910" rel="nofollow">disposición adicional primera de la Ley 41/2007</a>, para mayores de 65 años o personas con dependencia severa o gran dependencia.</p>
+<h2>Cómo se calcula aquí</h2>
+<p>Se supone que el banco presta como máximo un porcentaje del valor de tasación y que la renta mensual es la que, con los intereses acumulados, llega justo a ese máximo al final del periodo:</p>
+<code class="formula">Renta = máximo × i ÷ ((1 + i)<sup>n</sup> − 1)</code>
+<h2>Ejemplo</h2>
+<p>Una casa de 250.000 € en la que el banco presta el 30 % (75.000 €) al 5 %, cobrando durante 15 años: la renta es de unos 280 € al mes. En total cobras unos 50.500 € y el resto de la deuda son intereses. Si la casa se revaloriza un 2 % al año, valdría unos 336.000 € y quedarían unos 261.000 € para los herederos.</p>
+<h2>Importante</h2>
+<p>Es un cálculo orientativo: las entidades usan tablas de esperanza de vida, a veces combinan la hipoteca con un seguro de renta vitalicia, y cobran comisiones y tasación. La ley exige que recibas asesoramiento independiente antes de firmar. Compárala con otras opciones, como la venta de la nuda propiedad o una renta vitalicia.</p>
+""",
+        "faq": [
+            ("¿Pierdo la casa con una hipoteca inversa?", "No: sigues siendo el propietario y puedes vivir en ella. La deuda se salda al fallecer, con la venta de la casa o con dinero de los herederos."),
+            ("¿Y si vivo más años que la renta pactada?", "Si la renta es temporal, deja de cobrarse al terminar el plazo, pero sigues en tu casa. Por eso algunas se combinan con una renta vitalicia."),
+            ("¿Qué pasa si la deuda supera el valor de la casa?", "Los herederos pueden aceptar la herencia a beneficio de inventario: responden de la deuda solo con los bienes heredados."),
+        ],
+        "relacionadas": ["retiro-mensual-capital", "revalorizacion-vivienda", "jubilacion-anticipada-puente", "valor-futuro-renta"],
+    },
 ]

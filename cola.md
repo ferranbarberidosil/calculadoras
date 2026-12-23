@@ -16,11 +16,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] multa-velocidad-dgt — multa y puntos por exceso de velocidad según la tabla de la DGT (dia-a-dia)
 - [ ] coste-cancelar-hipoteca-registro — gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
 - [ ] tasa-de-usura-prestamo — si el interés de un préstamo o una tarjeta podría ser usurario, comparado con el tipo medio del Banco de España (necesita fuente del Banco de España) (prestamos-e-hipotecas)
-- [ ] hipoteca-inversa — renta mensual orientativa de una hipoteca inversa según la edad y el valor de la vivienda (prestamos-e-hipotecas)
-- [ ] prestamo-estudios — préstamo para estudios o un máster con carencia mientras estudias (prestamos-e-hipotecas)
-- [ ] seguro-vida-hipoteca-coste — cuánto encarece la hipoteca el seguro de vida vinculado, prima única o anual (prestamos-e-hipotecas)
-- [ ] hipoteca-autopromocion — intereses durante la construcción de una casa con disposiciones por certificaciones (prestamos-e-hipotecas)
-- [ ] tarjeta-credito-pago-aplazado — cuotas e intereses al aplazar una compra con la tarjeta de crédito (prestamos-e-hipotecas)
 
 ## Hechas
 
@@ -479,3 +474,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] precio-maximo-vivienda-ahorros — publicada el 2026-12-23
 - [x] deuda-sin-pagar-crecimiento — publicada el 2026-12-23
 - [x] adelanto-nomina-coste — publicada el 2026-12-23
+- [x] prestamo-estudios — publicada el 2026-12-23
+- [x] tarjeta-credito-pago-aplazado — publicada el 2026-12-23
+- [x] seguro-vida-hipoteca-coste — publicada el 2026-12-23
+- [x] hipoteca-autopromocion — publicada el 2026-12-23
+- [x] hipoteca-inversa — publicada el 2026-12-23
