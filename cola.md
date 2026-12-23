@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] viscosidad-cp-cst — viscosidad: centipoise, centistokes, Pa·s y mm²/s (conversores)
-- [ ] crecimiento-ventas-interanual — crecimiento de las ventas mes a mes y año a año, con la tasa media (compras-y-negocio)
-- [ ] precio-psicologico — precio terminado en ,99 o ,95 y cuánto cambia el margen (compras-y-negocio)
-- [ ] margenes-cadena-distribucion — precio final con los márgenes del fabricante, el distribuidor y la tienda (compras-y-negocio)
-- [ ] objetivo-ventas-beneficio — cuánto tengo que vender para ganar un beneficio concreto (compras-y-negocio)
 - [ ] precio-servicio-coste-hora — precio de un servicio a partir de las horas, el coste por hora y el margen (compras-y-negocio)
 - [ ] entradas-equilibrio-evento — cuántas entradas vender para cubrir los gastos de un evento (compras-y-negocio)
 - [ ] tasa-recompra-clientes — porcentaje de clientes que repiten y frecuencia de compra (compras-y-negocio)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] viscosidad-cp-cst — publicada el 2026-12-23
+- [x] crecimiento-ventas-interanual — publicada el 2026-12-23
+- [x] precio-psicologico — publicada el 2026-12-23
+- [x] margenes-cadena-distribucion — publicada el 2026-12-23
+- [x] objetivo-ventas-beneficio — publicada el 2026-12-23
 - [x] toneladas-cortas-largas — publicada el 2026-12-23
 - [x] onzas-troy-a-gramos — publicada el 2026-12-23
 - [x] medidas-antiguas-espanolas — publicada el 2026-12-23

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de crecimiento de ventas: mensual, interanual y tasa media | TodoCalcula</title>
+<meta name="description" content="Pega las ventas de cada mes y calcula el crecimiento del último mes, el interanual, el total y la tasa media de crecimiento mensual y anual.">
+<link rel="canonical" href="https://todocalcula.es/crecimiento-ventas-interanual/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de crecimiento de ventas: mensual, interanual y tasa media | TodoCalcula">
+<meta property="og:description" content="Pega las ventas de cada mes y calcula el crecimiento del último mes, el interanual, el total y la tasa media de crecimiento mensual y anual.">
+<meta property="og:url" content="https://todocalcula.es/crecimiento-ventas-interanual/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Crecimiento de las ventas mes a mes y año a año", "url": "https://todocalcula.es/crecimiento-ventas-interanual/", "description": "Pega las ventas de cada mes y calcula el crecimiento del último mes, el interanual, el total y la tasa media de crecimiento mensual y anual.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el crecimiento interanual?", "acceptedAnswer": {"@type": "Answer", "text": "El que compara un mes con el mismo mes del año anterior, por ejemplo marzo de este año con marzo del pasado. Así se elimina el efecto de la temporada."}}, {"@type": "Question", "name": "¿Por qué la tasa media no es la media de los crecimientos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque los crecimientos se encadenan. La tasa media compuesta es la que, aplicada cada mes, lleva exactamente de la primera cifra a la última."}}, {"@type": "Question", "name": "¿Puedo usarlo con semanas o años?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: la cuenta es la misma. Solo ten en cuenta que la tasa 'mensual' será entonces semanal o anual, y que el interanual solo tiene sentido con meses."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Crecimiento de las ventas mes a mes y año a año", "item": "https://todocalcula.es/crecimiento-ventas-interanual/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Crecimiento de las ventas mes a mes y año a año</span></nav>
+  <h1>Crecimiento de las ventas mes a mes y año a año</h1>
+  <p class="intro">Escribe las ventas de cada mes, de la más antigua a la más reciente, separadas por punto y coma. Con 13 meses o más te damos también el crecimiento interanual.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="lista"><span class="et">Ventas de cada mes (de la más antigua a la más reciente)</span><input type="text" autocomplete="off" id="lista" name="lista" value="12000; 12500; 11800; 13200; 14000; 13800; 15100" placeholder="Por ejemplo: 12000; 12500; 11800; 13200"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">crecimiento de un mes = ventas del mes / ventas del mes anterior − 1</code>
+<code class="formula">interanual = ventas del mes / ventas del mismo mes del año anterior − 1</code>
+<code class="formula">tasa media mensual = (última / primera)^(1 / (meses − 1)) − 1</code>
+<h2>Ejemplo</h2>
+<p>Con unas ventas de 12.000; 12.500; 11.800; 13.200; 14.000; 13.800 y 15.100 €, el último mes crece un 9,42 % (15.100 / 13.800 − 1). En los seis saltos del periodo las ventas suben un 25,83 % en total, lo que equivale a una tasa media del <strong>3,90 % al mes</strong>, un 58,5 % anual si se mantuviera.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El crecimiento de un mes frente al anterior se ve muy afectado por la estacionalidad: diciembre o agosto no se pueden comparar con el mes de antes. Por eso el interanual, que compara con el mismo mes del año pasado, es la referencia más fiable. La tasa media resume la tendencia sin fijarse en los altibajos intermedios.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el crecimiento interanual?</summary><p>El que compara un mes con el mismo mes del año anterior, por ejemplo marzo de este año con marzo del pasado. Así se elimina el efecto de la temporada.</p></details><details><summary>¿Por qué la tasa media no es la media de los crecimientos?</summary><p>Porque los crecimientos se encadenan. La tasa media compuesta es la que, aplicada cada mes, lleva exactamente de la primera cifra a la última.</p></details><details><summary>¿Puedo usarlo con semanas o años?</summary><p>Sí: la cuenta es la misma. Solo ten en cuenta que la tasa &#x27;mensual&#x27; será entonces semanal o anual, y que el interanual solo tiene sentido con meses.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../crecimiento-anual-cagr/"><strong>Calculadora de CAGR (tasa de crecimiento anual compuesta)</strong><span>Calcula la tasa de crecimiento anual compuesta (CAGR o TACC) entre un valor inicial y uno final en varios años: inversiones, ventas o usuarios.</span></a><a class="tarjeta" href="../variacion-porcentual/"><strong>Calculadora de variación porcentual</strong><span>Calcula el porcentaje de aumento o disminución entre dos valores: precios, ventas, visitas o cualquier dato.</span></a><a class="tarjeta" href="../ticket-medio/"><strong>Ticket medio y ventas necesarias</strong><span>Calcula el ticket medio de tu negocio, los artículos por ticket y cuántas ventas o qué ticket necesitas para llegar a tu objetivo de facturación.</span></a><a class="tarjeta" href="../ingresos-recurrentes-arr/"><strong>ARR, crecimiento y regla del 40</strong><span>Calcula el ARR de una empresa SaaS, su crecimiento anual y mensual medio, la proyección a un año y si cumple la regla del 40.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "lista", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var p = String(v.lista || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+var x = [];
+for (var i = 0; i < p.length; i++) { var n = num(p[i].replace(/[€\s]/g, "")); if (!(n >= 0) || p[i] === "") return "No entiendo el valor '" + p[i] + "'. Escribe solo números separados por punto y coma."; x.push(n); }
+if (x.length < 2) return "Escribe al menos las ventas de dos meses.";
+var k = x.length, u = x[k - 1], a = x[k - 2], ini = x[0];
+var r = [];
+if (a > 0) r.push(["Crecimiento del último mes", (u / a - 1) * 100, "pct"]);
+if (k >= 13 && x[k - 13] > 0) r.push(["Crecimiento interanual (mismo mes del año anterior)", (u / x[k - 13] - 1) * 100, "pct"]);
+if (ini > 0) {
+  r.push(["Crecimiento total del periodo", (u / ini - 1) * 100, "pct"]);
+  var gm = Math.pow(u / ini, 1 / (k - 1)) - 1;
+  r.push(["Tasa media de crecimiento mensual", gm * 100, "pct"]);
+  r.push(["Equivalente anual a ese ritmo", (Math.pow(1 + gm, 12) - 1) * 100, "pct"]);
+}
+var mejor = -Infinity, peor = Infinity, im = 0, ip = 0;
+for (var j = 1; j < k; j++) { if (x[j - 1] > 0) { var g = x[j] / x[j - 1] - 1; if (g > mejor) { mejor = g; im = j; } if (g < peor) { peor = g; ip = j; } } }
+if (isFinite(mejor)) { r.push(["Mejor mes (mes " + (im + 1) + ")", mejor * 100, "pct"]); r.push(["Peor mes (mes " + (ip + 1) + ")", peor * 100, "pct"]); }
+var s = 0; for (var t = 0; t < k; t++) s += x[t];
+r.push(["Ventas totales del periodo", s, "eur"]);
+r.push(["Media mensual", s / k, "eur"]);
+if (!r.length) return "La primera venta no puede ser cero para calcular el crecimiento.";
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

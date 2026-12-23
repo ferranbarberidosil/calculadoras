@@ -3936,4 +3936,212 @@ return r;
         ],
         "relacionadas": ["break-even-restaurante", "rentabilidad-franquicia", "escandallo-coste-plato", "punto-equilibrio"],
     },
+    {
+        "slug": "crecimiento-ventas-interanual",
+        "titulo": "Crecimiento de las ventas mes a mes y año a año",
+        "titulo_seo": "Calculadora de crecimiento de ventas: mensual, interanual y tasa media",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Pega las ventas de cada mes y calcula el crecimiento del último mes, el interanual, el total y la tasa media de crecimiento mensual y anual.",
+        "palabras": ["crecimiento ventas", "crecimiento interanual", "variacion mensual ventas", "tasa de crecimiento media", "crecimiento mes a mes", "evolucion ventas", "yoy"],
+        "intro": "Escribe las ventas de cada mes, de la más antigua a la más reciente, separadas por punto y coma. Con 13 meses o más te damos también el crecimiento interanual.",
+        "campos": [
+            {"id": "lista", "etiqueta": "Ventas de cada mes (de la más antigua a la más reciente)", "tipo": "texto", "valor": "12000; 12500; 11800; 13200; 14000; 13800; 15100", "ejemplo": "Por ejemplo: 12000; 12500; 11800; 13200"},
+        ],
+        "calculo": r"""
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var p = String(v.lista || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+var x = [];
+for (var i = 0; i < p.length; i++) { var n = num(p[i].replace(/[€\s]/g, "")); if (!(n >= 0) || p[i] === "") return "No entiendo el valor '" + p[i] + "'. Escribe solo números separados por punto y coma."; x.push(n); }
+if (x.length < 2) return "Escribe al menos las ventas de dos meses.";
+var k = x.length, u = x[k - 1], a = x[k - 2], ini = x[0];
+var r = [];
+if (a > 0) r.push(["Crecimiento del último mes", (u / a - 1) * 100, "pct"]);
+if (k >= 13 && x[k - 13] > 0) r.push(["Crecimiento interanual (mismo mes del año anterior)", (u / x[k - 13] - 1) * 100, "pct"]);
+if (ini > 0) {
+  r.push(["Crecimiento total del periodo", (u / ini - 1) * 100, "pct"]);
+  var gm = Math.pow(u / ini, 1 / (k - 1)) - 1;
+  r.push(["Tasa media de crecimiento mensual", gm * 100, "pct"]);
+  r.push(["Equivalente anual a ese ritmo", (Math.pow(1 + gm, 12) - 1) * 100, "pct"]);
+}
+var mejor = -Infinity, peor = Infinity, im = 0, ip = 0;
+for (var j = 1; j < k; j++) { if (x[j - 1] > 0) { var g = x[j] / x[j - 1] - 1; if (g > mejor) { mejor = g; im = j; } if (g < peor) { peor = g; ip = j; } } }
+if (isFinite(mejor)) { r.push(["Mejor mes (mes " + (im + 1) + ")", mejor * 100, "pct"]); r.push(["Peor mes (mes " + (ip + 1) + ")", peor * 100, "pct"]); }
+var s = 0; for (var t = 0; t < k; t++) s += x[t];
+r.push(["Ventas totales del periodo", s, "eur"]);
+r.push(["Media mensual", s / k, "eur"]);
+if (!r.length) return "La primera venta no puede ser cero para calcular el crecimiento.";
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">crecimiento de un mes = ventas del mes / ventas del mes anterior − 1</code>
+<code class="formula">interanual = ventas del mes / ventas del mismo mes del año anterior − 1</code>
+<code class="formula">tasa media mensual = (última / primera)^(1 / (meses − 1)) − 1</code>
+<h2>Ejemplo</h2>
+<p>Con unas ventas de 12.000; 12.500; 11.800; 13.200; 14.000; 13.800 y 15.100 €, el último mes crece un 9,42 % (15.100 / 13.800 − 1). En los seis saltos del periodo las ventas suben un 25,83 % en total, lo que equivale a una tasa media del <strong>3,90 % al mes</strong>, un 58,5 % anual si se mantuviera.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El crecimiento de un mes frente al anterior se ve muy afectado por la estacionalidad: diciembre o agosto no se pueden comparar con el mes de antes. Por eso el interanual, que compara con el mismo mes del año pasado, es la referencia más fiable. La tasa media resume la tendencia sin fijarse en los altibajos intermedios.</p>
+""",
+        "faq": [
+            ("¿Qué es el crecimiento interanual?", "El que compara un mes con el mismo mes del año anterior, por ejemplo marzo de este año con marzo del pasado. Así se elimina el efecto de la temporada."),
+            ("¿Por qué la tasa media no es la media de los crecimientos?", "Porque los crecimientos se encadenan. La tasa media compuesta es la que, aplicada cada mes, lleva exactamente de la primera cifra a la última."),
+            ("¿Puedo usarlo con semanas o años?", "Sí: la cuenta es la misma. Solo ten en cuenta que la tasa 'mensual' será entonces semanal o anual, y que el interanual solo tiene sentido con meses."),
+        ],
+        "relacionadas": ["crecimiento-anual-cagr", "variacion-porcentual", "ticket-medio", "ingresos-recurrentes-arr"],
+    },
+    {
+        "slug": "precio-psicologico",
+        "titulo": "Precio psicológico: terminado en ,99 o ,95",
+        "titulo_seo": "Calculadora de precio psicológico: precio terminado en ,99 o ,95 y su efecto en el margen",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Convierte un precio redondo en un precio psicológico terminado en ,99, ,95, ,90 o en 9 y calcula cuánto margen pierdes y cuántas ventas extra necesitas.",
+        "palabras": ["precio psicologico", "precio terminado en 99", "precios 9,99", "precio impar", "precio ,95", "fijar precio psicologico", "precio charm"],
+        "intro": "Escribe el precio redondo que tenías pensado, el coste del producto y el IVA. Te damos el precio psicológico y cuánto cambia tu margen.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio redondo de venta (con IVA)", "valor": 20, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "fin", "etiqueta": "Terminación", "tipo": "opciones", "valor": "99",
+             "opciones": [("99", "En ,99 (19,99)"), ("95", "En ,95 (19,95)"), ("90", "En ,90 (19,90)"), ("9", "En 9 euros (19, 29, 99…)")]},
+            {"id": "c", "etiqueta": "Coste del producto por unidad (sin IVA)", "valor": 8, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "iva", "etiqueta": "IVA incluido en el precio", "valor": 21, "unidad": "%", "min": 0, "paso": 0.1, "ayuda": "Pon 0 si el precio es sin IVA."},
+            {"id": "u", "etiqueta": "Unidades vendidas al mes", "valor": 500, "unidad": "uds.", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Escribe un precio mayor que cero.";
+var q;
+if (v.fin === "9") q = Math.floor((v.p - 9) / 10 + 1e-9) * 10 + 9;
+else { var d = Number(v.fin) / 100; q = Math.floor(v.p - d + 1e-9) + d; }
+if (!(q > 0)) return "El precio es demasiado bajo para esa terminación.";
+var k = 1 + v.iva / 100;
+var m0 = v.p / k - v.c, m1 = q / k - v.c;
+var r = [
+  ["Precio psicológico", q, "eur"],
+  ["Rebaja por unidad", v.p - q, "eur"],
+  ["Rebaja sobre el precio redondo", (1 - q / v.p) * 100, "pct"],
+  ["Margen por unidad con el precio redondo (sin IVA)", m0, "eur"],
+  ["Margen por unidad con el precio psicológico (sin IVA)", m1, "eur"],
+];
+if (m1 > 0 && m0 > 0) {
+  r.push(["Ventas extra necesarias para ganar lo mismo", (m0 / m1 - 1) * 100, "pct"]);
+  if (v.u > 0) r.push(["Margen que pierdes al mes si vendes lo mismo", (m0 - m1) * v.u, "eur"]);
+} else r.push(["Aviso", "Con ese precio no cubres el coste del producto", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se toma el precio más alto con la terminación elegida que no supera tu precio redondo: 20 € pasa a 19,99 €; 25 € con terminación en 9 pasa a 19 €.</p>
+<code class="formula">margen = precio / (1 + IVA) − coste</code>
+<code class="formula">ventas extra necesarias = margen con el precio redondo / margen con el precio psicológico − 1</code>
+<h2>Ejemplo</h2>
+<p>Un producto que pensabas vender a 20 € con IVA y que te cuesta 8 €: a 19,99 € pierdes 0,83 céntimos de margen por unidad (8,529 € frente a 8,521 €). Te basta con vender un <strong>0,10 % más</strong> para ganar lo mismo; con 500 unidades al mes dejas de ganar unos 4 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los precios terminados en 9 se perciben más baratos porque leemos la primera cifra (19 frente a 20). Funcionan mejor en productos de consumo y ofertas; en productos de lujo, un precio redondo transmite más calidad. Si la rebaja es grande, como bajar de 25 a 19 €, comprueba que las ventas extra que necesitas son realistas.</p>
+""",
+        "faq": [
+            ("¿De verdad se vende más con precios acabados en ,99?", "Muchos estudios de marketing lo apuntan, sobre todo cuando cambia la primera cifra (de 20 a 19,99). Si solo cambian los céntimos de la misma decena, el efecto es menor."),
+            ("¿Por qué el margen se calcula sin IVA?", "Porque el IVA que cobras no es tuyo: lo ingresas a Hacienda. Lo que te queda es el precio sin IVA menos el coste."),
+        ],
+        "relacionadas": ["margen-beneficio", "descuento-ventas-extra-necesarias", "margen-vs-markup", "elasticidad-precio-demanda"],
+    },
+    {
+        "slug": "margenes-cadena-distribucion",
+        "titulo": "Precio final con los márgenes de la cadena de distribución",
+        "titulo_seo": "Calculadora de márgenes de distribución: fabricante, distribuidor y tienda hasta el PVP",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el precio de venta al público a partir del coste de fabricación y los márgenes del fabricante, el distribuidor y la tienda, con el IVA.",
+        "palabras": ["cadena de distribucion margenes", "pvp desde coste", "margen distribuidor", "margen tienda", "precio mayorista minorista", "escandallo de precios", "multiplicador de precio"],
+        "intro": "Escribe el coste de fabricación y el margen que pone cada eslabón. Te damos el precio de cada uno, el PVP final y cuánto se lleva cada parte.",
+        "campos": [
+            {"id": "c", "etiqueta": "Coste de fabricación por unidad", "valor": 10, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "m1", "etiqueta": "Margen del fabricante", "valor": 30, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "m2", "etiqueta": "Margen del distribuidor o mayorista", "valor": 20, "unidad": "%", "min": 0, "paso": 0.5, "ayuda": "Pon 0 si vendes directamente a la tienda."},
+            {"id": "m3", "etiqueta": "Margen de la tienda", "valor": 40, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "tipo", "etiqueta": "Los márgenes son…", "tipo": "opciones", "valor": "venta",
+             "opciones": [("venta", "Sobre el precio de venta (margen comercial)"), ("coste", "Sobre el coste (markup o recargo)")]},
+            {"id": "iva", "etiqueta": "IVA del producto", "valor": 21, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var ms = [v.m1, v.m2, v.m3];
+if (v.tipo === "venta" && ms.some(function (m) { return m >= 100; })) return "Un margen sobre el precio de venta tiene que ser menor del 100 %.";
+var sube = function (p, m) { return v.tipo === "venta" ? p / (1 - m / 100) : p * (1 + m / 100); };
+var p1 = sube(v.c, v.m1), p2 = sube(p1, v.m2), p3 = sube(p2, v.m3);
+var pvp = p3 * (1 + v.iva / 100);
+var r = [
+  ["PVP con IVA", pvp, "eur"],
+  ["PVP sin IVA", p3, "eur"],
+  ["Precio de venta del fabricante", p1, "eur"],
+  ["Precio de venta del distribuidor", p2, "eur"],
+];
+if (v.c > 0) r.push(["Multiplicador sobre el coste (PVP sin IVA / coste)", p3 / v.c, "num"]);
+if (pvp > 0) {
+  r.push(["Parte del PVP: coste de fabricación", v.c / pvp * 100, "pct"]);
+  r.push(["Parte del PVP: fabricante", (p1 - v.c) / pvp * 100, "pct"]);
+  r.push(["Parte del PVP: distribuidor", (p2 - p1) / pvp * 100, "pct"]);
+  r.push(["Parte del PVP: tienda", (p3 - p2) / pvp * 100, "pct"]);
+  r.push(["Parte del PVP: IVA", (pvp - p3) / pvp * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada eslabón compra al precio del anterior y le suma su margen:</p>
+<code class="formula">margen sobre la venta: precio = precio de compra / (1 − margen)</code>
+<code class="formula">margen sobre el coste: precio = precio de compra × (1 + margen)</code>
+<code class="formula">PVP = precio de la tienda × (1 + IVA)</code>
+<h2>Ejemplo</h2>
+<p>Un producto que cuesta 10 € fabricar, con márgenes del 30 %, 20 % y 40 % sobre la venta: el fabricante lo vende a 14,29 €, el distribuidor a 17,86 € y la tienda a 29,76 € sin IVA. Con un 21 % de IVA, el PVP es de <strong>36,01 €</strong>, 2,98 veces el coste de fabricación.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada intermediario multiplica el precio, por eso un producto puede costar al público tres o cuatro veces lo que cuesta fabricarlo. Si quieres un PVP concreto, prueba márgenes distintos o quita un eslabón (vender directamente a tiendas o al cliente final).</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre margen y markup?", "El margen se calcula sobre el precio de venta y el markup sobre el coste. Un 40 % de margen equivale a un 66,7 % de markup."),
+            ("¿Cada eslabón paga IVA?", "Sí, pero las empresas se lo deducen. Solo el consumidor final lo soporta de verdad, por eso aquí se suma al final."),
+        ],
+        "relacionadas": ["margen-vs-markup", "margen-beneficio", "precio-dropshipping", "coste-unitario-produccion"],
+    },
+    {
+        "slug": "objetivo-ventas-beneficio",
+        "titulo": "Cuánto tengo que vender para ganar lo que quiero",
+        "titulo_seo": "Calculadora de objetivo de ventas: cuánto vender para ganar un beneficio concreto",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas unidades y cuántos euros tienes que vender al mes para cubrir los gastos fijos y ganar el beneficio que te has propuesto.",
+        "palabras": ["objetivo de ventas", "cuanto tengo que vender", "ventas para ganar", "beneficio objetivo", "unidades a vender", "ventas necesarias beneficio", "meta de ventas"],
+        "intro": "Escribe tus gastos fijos, el beneficio que quieres, el precio de venta y lo que te cuesta cada unidad. Te decimos cuánto tienes que vender.",
+        "campos": [
+            {"id": "gf", "etiqueta": "Gastos fijos del periodo", "valor": 3000, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Alquiler, sueldos, cuotas, seguros… del mes o del periodo que quieras."},
+            {"id": "b", "etiqueta": "Beneficio que quieres ganar", "valor": 2000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "p", "etiqueta": "Precio de venta por unidad (sin IVA)", "valor": 25, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "cv", "etiqueta": "Coste variable por unidad", "valor": 10, "unidad": "€", "min": 0, "paso": 0.01, "ayuda": "Producto, materiales, envío, comisiones por venta."},
+            {"id": "t", "etiqueta": "Impuesto sobre el beneficio (opcional)", "valor": 0, "unidad": "%", "min": 0, "max": 99, "paso": 0.5, "ayuda": "Si el beneficio que quieres es después de impuestos, pon el tipo que pagas."},
+        ],
+        "calculo": r"""
+var mu = v.p - v.cv;
+if (!(mu > 0)) return "El precio tiene que ser mayor que el coste variable: si no, cuanto más vendes más pierdes.";
+var bai = v.b / (1 - v.t / 100);
+var u = (v.gf + bai) / mu;
+var ue = v.gf / mu;
+return [
+  ["Unidades que tienes que vender", Math.ceil(u - 1e-9), "int"],
+  ["Ventas necesarias (sin IVA)", Math.ceil(u - 1e-9) * v.p, "eur"],
+  ["Margen de contribución por unidad", mu, "eur"],
+  ["Beneficio antes de impuestos necesario", bai, "eur"],
+  ["Unidades para no perder dinero (punto de equilibrio)", Math.ceil(ue - 1e-9), "int"],
+  ["Unidades extra sobre el punto de equilibrio", Math.ceil(u - 1e-9) - Math.ceil(ue - 1e-9), "int"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">margen por unidad = precio − coste variable</code>
+<code class="formula">unidades = (gastos fijos + beneficio antes de impuestos) / margen por unidad</code>
+<code class="formula">beneficio antes de impuestos = beneficio deseado / (1 − impuesto)</code>
+<h2>Ejemplo</h2>
+<p>Con 3.000 € de gastos fijos, un producto que vendes a 25 € y te cuesta 10 € deja 15 € por unidad. Para ganar 2.000 € tienes que vender (3.000 + 2.000) / 15 = 333,3, es decir, <strong>334 unidades</strong>: 8.350 € de ventas. Las primeras 200 solo cubren los gastos fijos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el objetivo te parece inalcanzable, tienes tres palancas: subir el precio, bajar el coste variable o recortar gastos fijos. Pruébalas aquí para ver cuál reduce más las unidades necesarias.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay con el punto de equilibrio?", "El punto de equilibrio es lo que tienes que vender para ganar cero. Esta calculadora añade el beneficio que quieres conseguir encima."),
+            ("¿Y si vendo varios productos?", "Usa como precio y coste variable las medias ponderadas por lo que vendes de cada uno, o la calculadora de punto de equilibrio multiproducto."),
+        ],
+        "relacionadas": ["punto-equilibrio", "margen-contribucion", "punto-equilibrio-multiproducto", "apalancamiento-operativo"],
+    },
 ]

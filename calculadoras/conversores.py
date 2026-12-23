@@ -4709,4 +4709,57 @@ return r;
         ],
         "relacionadas": ["distancia-rayo-trueno", "frecuencia-longitud-onda", "metros-por-segundo-a-km-h", "kelvin-celsius"],
     },
+    {
+        "slug": "viscosidad-cp-cst",
+        "titulo": "Conversor de viscosidad: cP, cSt, Pa·s y mm²/s",
+        "titulo_seo": "Conversor de viscosidad: centipoise, centistokes, Pa·s, poise y mm²/s",
+        "categoria": "conversores",
+        "descripcion": "Convierte viscosidad dinámica (cP, mPa·s, Pa·s, poise) y cinemática (cSt, mm²/s, m²/s, stokes), y pasa de una a otra con la densidad.",
+        "palabras": ["viscosidad", "centipoise a centistokes", "cp a cst", "cst a cp", "pa s a cp", "mm2/s", "viscosidad dinamica cinematica", "poise stokes"],
+        "intro": "Escribe la viscosidad, elige su unidad y pon la densidad del líquido. Te damos el valor en todas las unidades de viscosidad dinámica y cinemática.",
+        "campos": [
+            {"id": "x", "etiqueta": "Viscosidad", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "cp",
+             "opciones": [("cp", "Centipoise (cP) = mPa·s"), ("pas", "Pascal segundo (Pa·s)"), ("p", "Poise (P)"), ("cst", "Centistokes (cSt) = mm²/s"), ("m2s", "Metro cuadrado por segundo (m²/s)"), ("st", "Stokes (St)")]},
+            {"id": "rho", "etiqueta": "Densidad del líquido", "valor": 0.9, "unidad": "g/cm³", "min": 0, "paso": "any", "ayuda": "Agua: 1. Aceites: de 0,85 a 0,92 aproximadamente. Solo hace falta para pasar de dinámica a cinemática o al revés."},
+        ],
+        "calculo": r"""
+if (!(v.x >= 0)) return "Escribe una viscosidad válida.";
+var dyn = {cp: 1, pas: 1000, p: 100}, kin = {cst: 1, m2s: 1e6, st: 100};
+var cp, cst;
+if (dyn[v.u]) {
+  cp = v.x * dyn[v.u];
+  cst = v.rho > 0 ? cp / v.rho : NaN;
+} else {
+  cst = v.x * kin[v.u];
+  cp = v.rho > 0 ? cst * v.rho : NaN;
+}
+if (!isFinite(cp) || !isFinite(cst)) return "Pon la densidad del líquido para pasar de viscosidad dinámica a cinemática.";
+return [
+  ["Centipoise (cP) o mPa·s", cp, "num"],
+  ["Centistokes (cSt) o mm²/s", cst, "num"],
+  ["Pascal segundo (Pa·s)", cp / 1000, "num"],
+  ["Poise (P)", cp / 100, "num"],
+  ["Stokes (St)", cst / 100, "num"],
+  ["Metro cuadrado por segundo (m²/s)", cst / 1e6, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La viscosidad <strong>dinámica</strong> mide la resistencia de un fluido a fluir y se expresa en Pa·s, poise o centipoise. La <strong>cinemática</strong> es la dinámica dividida entre la densidad y se expresa en m²/s, stokes o centistokes.</p>
+<code class="formula">1 Pa·s = 10 P = 1.000 cP · 1 cP = 1 mPa·s</code>
+<code class="formula">1 m²/s = 10.000 St = 1.000.000 cSt · 1 cSt = 1 mm²/s</code>
+<code class="formula">cSt = cP / densidad (g/cm³)</code>
+<h2>Ejemplo</h2>
+<p>Un aceite de 100 cP con una densidad de 0,9 g/cm³ tiene una viscosidad cinemática de 100 / 0,9 = <strong>111,11 cSt</strong> (111,11 mm²/s). En Pa·s son 0,1.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El agua a 20 °C tiene alrededor de 1 cP. Las fichas técnicas de aceites de motor e hidráulicos suelen dar la viscosidad cinemática en cSt a 40 °C y a 100 °C, porque la viscosidad cambia mucho con la temperatura: usa la densidad a la misma temperatura que la viscosidad.</p>
+""",
+        "faq": [
+            ("¿Cuál es la diferencia entre cP y cSt?", "El centipoise mide viscosidad dinámica y el centistoke viscosidad cinemática. Para pasar de uno a otro hay que dividir o multiplicar por la densidad en g/cm³."),
+            ("¿Un cSt es lo mismo que un mm²/s?", "Sí: son la misma unidad con dos nombres. Igual que un cP es lo mismo que un mPa·s."),
+            ("¿Para el agua cP y cSt coinciden?", "Casi: como su densidad es de unos 1 g/cm³, los dos números son prácticamente iguales."),
+        ],
+        "relacionadas": ["densidad-kg-m3-g-cm3", "bar-psi", "grados-brix-densidad"],
+    },
 ]
