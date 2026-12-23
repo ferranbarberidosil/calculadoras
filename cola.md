@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] punto-pedido-stock-seguridad — punto de pedido y stock de seguridad (compras-y-negocio)
-- [ ] cantidad-economica-pedido — cantidad económica de pedido (fórmula de Wilson, EOQ) (compras-y-negocio)
-- [ ] tasa-conversion-ecommerce — tasa de conversión de una tienda online y ventas según las visitas (compras-y-negocio)
-- [ ] ticket-medio — ticket medio y ventas necesarias para un objetivo de facturación (compras-y-negocio)
-- [ ] comision-tpv-pasarela — cuánto te cobra el TPV o la pasarela de pago y cuánto cobrar para recibir una cantidad (compras-y-negocio)
 - [ ] cpm-cpc-ctr — CPM, CPC y CTR de una campaña de publicidad (compras-y-negocio)
 - [ ] churn-mrr-suscripciones — churn y evolución de los ingresos recurrentes (MRR) de un negocio de suscripción (compras-y-negocio)
 - [ ] fondo-de-maniobra — fondo de maniobra y ratios de liquidez de una empresa (compras-y-negocio)
@@ -34,6 +29,12 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
+
+- [x] punto-pedido-stock-seguridad — publicada el 2026-12-23
+- [x] cantidad-economica-pedido — publicada el 2026-12-23
+- [x] tasa-conversion-ecommerce — publicada el 2026-12-23
+- [x] ticket-medio — publicada el 2026-12-23
+- [x] comision-tpv-pasarela — publicada el 2026-12-23
 
 - [x] escandallo-coste-plato — publicada el 2026-12-23
 - [x] roas-publicidad — publicada el 2026-12-23

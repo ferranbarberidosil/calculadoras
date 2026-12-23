@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la cantidad económica de pedido (EOQ, fórmula de Wilson) | TodoCalcula</title>
+<meta name="description" content="Calcula con la fórmula de Wilson (EOQ) cuántas unidades pedir cada vez para que el coste de hacer pedidos y de almacenar sea el mínimo.">
+<link rel="canonical" href="https://todocalcula.es/cantidad-economica-pedido/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la cantidad económica de pedido (EOQ, fórmula de Wilson) | TodoCalcula">
+<meta property="og:description" content="Calcula con la fórmula de Wilson (EOQ) cuántas unidades pedir cada vez para que el coste de hacer pedidos y de almacenar sea el mínimo.">
+<meta property="og:url" content="https://todocalcula.es/cantidad-economica-pedido/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cantidad económica de pedido (Wilson)", "url": "https://todocalcula.es/cantidad-economica-pedido/", "description": "Calcula con la fórmula de Wilson (EOQ) cuántas unidades pedir cada vez para que el coste de hacer pedidos y de almacenar sea el mínimo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué incluye el coste de almacenaje?", "acceptedAnswer": {"@type": "Answer", "text": "El alquiler del espacio, los seguros, las mermas y la obsolescencia y lo que te costaría el dinero que tienes parado en stock."}}, {"@type": "Question", "name": "¿Y si el resultado no es un número redondo?", "acceptedAnswer": {"@type": "Answer", "text": "Redondea a la caja o al lote que vende el proveedor. Cerca del óptimo el coste total cambia muy poco."}}, {"@type": "Question", "name": "¿Cuándo hago el pedido?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando el stock baje al punto de pedido, que depende del consumo diario y del plazo de entrega."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Cantidad económica de pedido (Wilson)", "item": "https://todocalcula.es/cantidad-economica-pedido/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Cantidad económica de pedido (Wilson)</span></nav>
+  <h1>Cantidad económica de pedido (Wilson)</h1>
+  <p class="intro">Escribe la demanda anual, lo que cuesta hacer un pedido y lo que cuesta guardar una unidad un año. Te decimos cuánto pedir cada vez y cuántos pedidos hacer.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="d"><span class="et">Demanda al año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="d" name="d" value="12000"><span>unidades</span></div></label><label class="campo" for="s"><span class="et">Coste de hacer un pedido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0.01" id="s" name="s" value="50"><span>€</span></div><small>Transporte fijo, gestión administrativa y recepción de cada pedido, sin contar el precio de la mercancía.</small></label><label class="campo" for="h"><span class="et">Coste de almacenar una unidad un año</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0.01" id="h" name="h" value="2"><span>€</span></div><small>Espacio, seguros, mermas y el coste del dinero inmovilizado. Suele ser entre el 15 % y el 30 % del precio de la unidad.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">Q = √(2 × demanda anual × coste por pedido / coste de almacenaje por unidad y año)</code>
+<p>Pedir poco cada vez obliga a hacer muchos pedidos; pedir mucho llena el almacén. La fórmula de Wilson busca el punto en el que la suma de los dos costes es mínima, que es cuando los dos son iguales.</p>
+<h2>Ejemplo</h2>
+<p>Con una demanda de 12.000 unidades al año, 50 € por pedido y 2 € por unidad almacenada un año, Q = √(2 × 12.000 × 50 / 2) = <strong>775 unidades</strong> por pedido. Son unos 15,5 pedidos al año, uno cada 24 días, con un coste de 775 € en pedidos y 775 € en almacenaje.</p>
+<h2>Limitaciones</h2>
+<p>El modelo supone que la demanda es constante y que el precio no cambia con la cantidad. Si el proveedor hace descuentos por volumen, compara el coste total con y sin descuento antes de decidir.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué incluye el coste de almacenaje?</summary><p>El alquiler del espacio, los seguros, las mermas y la obsolescencia y lo que te costaría el dinero que tienes parado en stock.</p></details><details><summary>¿Y si el resultado no es un número redondo?</summary><p>Redondea a la caja o al lote que vende el proveedor. Cerca del óptimo el coste total cambia muy poco.</p></details><details><summary>¿Cuándo hago el pedido?</summary><p>Cuando el stock baje al punto de pedido, que depende del consumo diario y del plazo de entrega.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../punto-pedido-stock-seguridad/"><strong>Punto de pedido y stock de seguridad</strong><span>Calcula el stock de seguridad y el punto de pedido de un producto según su consumo diario y el plazo de entrega del proveedor.</span></a><a class="tarjeta" href="../rotacion-inventario/"><strong>Rotación de inventario y días de stock</strong><span>Calcula cuántas veces rota tu inventario al año, cuántos días tarda en venderse el stock y el inventario medio de tu negocio.</span></a><a class="tarjeta" href="../precio-unitario-oferta/"><strong>Calculadora de ofertas: 3x2, 2x1 y segunda unidad</strong><span>Calcula el descuento real de las ofertas 2x1, 3x2, 4x3 o segunda unidad rebajada, el precio por unidad y el precio por kilo o litro.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "d", "tipo": "numero"}, {"id": "s", "tipo": "numero"}, {"id": "h", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var q = Math.sqrt(2 * v.d * v.s / v.h);
+var n = v.d / q;
+var cp = n * v.s, ca = q / 2 * v.h;
+return [
+  ["Cantidad económica por pedido", q, "num"],
+  ["Pedidos al año", n, "num"],
+  ["Días entre pedidos", 365 / n, "dias"],
+  ["Coste anual de hacer pedidos", cp, "eur"],
+  ["Coste anual de almacenaje", ca, "eur"],
+  ["Coste anual total", cp + ca, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

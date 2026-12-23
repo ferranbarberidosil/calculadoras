@@ -1623,4 +1623,221 @@ return r;
         ],
         "relacionadas": ["margen-beneficio", "punto-equilibrio", "beneficio-reventa", "margen-vs-markup"],
     },
+    {
+        "slug": "punto-pedido-stock-seguridad",
+        "titulo": "Punto de pedido y stock de seguridad",
+        "titulo_seo": "Calculadora del punto de pedido y el stock de seguridad",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el stock de seguridad y el punto de pedido de un producto según su consumo diario y el plazo de entrega del proveedor.",
+        "palabras": ["punto de pedido", "stock de seguridad formula", "calcular stock de seguridad", "stock minimo", "cuando hacer un pedido", "punto de reorden"],
+        "intro": "Escribe cuánto se consume al día y cuánto tarda tu proveedor, de media y en el peor caso. Te decimos el stock de seguridad y con cuántas unidades hay que pedir.",
+        "campos": [
+            {"id": "cm", "etiqueta": "Consumo medio al día", "valor": 20, "unidad": "unidades", "min": 0, "paso": 1},
+            {"id": "cx", "etiqueta": "Consumo máximo al día", "valor": 30, "unidad": "unidades", "min": 0, "paso": 1},
+            {"id": "pm", "etiqueta": "Plazo de entrega medio", "valor": 5, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "px", "etiqueta": "Plazo de entrega máximo", "valor": 7, "unidad": "días", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.cx < v.cm || v.px < v.pm) return "El consumo y el plazo máximos no pueden ser menores que los medios.";
+var ss = v.cx * v.px - v.cm * v.pm;
+var pp = v.cm * v.pm + ss;
+var r = [
+  ["Punto de pedido", pp, "num"],
+  ["Stock de seguridad", ss, "num"],
+  ["Consumo medio durante el plazo de entrega", v.cm * v.pm, "num"],
+];
+if (v.cm > 0) r.push(["Días que cubre el stock de seguridad", ss / v.cm, "dias"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">stock de seguridad = consumo máximo × plazo máximo − consumo medio × plazo medio</code>
+<code class="formula">punto de pedido = consumo medio × plazo medio + stock de seguridad</code>
+<p>Cuando las existencias bajan hasta el punto de pedido, es el momento de pedir: lo que queda cubre el consumo normal mientras llega el pedido, y el stock de seguridad cubre un consumo más alto o un retraso del proveedor.</p>
+<h2>Ejemplo</h2>
+<p>Si vendes 20 unidades al día (30 en los días fuertes) y el proveedor tarda 5 días (7 como mucho), el stock de seguridad es 30 × 7 − 20 × 5 = 110 unidades y el punto de pedido es 100 + 110 = <strong>210 unidades</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Este método cubre el peor caso a la vez en consumo y en plazo, así que es prudente. Si el stock te sale caro de mantener, revisa los máximos con datos reales y ajústalos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre stock de seguridad y stock mínimo?", "Se suelen usar como sinónimos: es la reserva que no deberías tocar en condiciones normales y que te protege de las roturas de stock."),
+            ("¿De dónde saco el consumo máximo?", "Del historial de ventas: el consumo de los días o semanas más fuertes, sin contar picos excepcionales que no se vayan a repetir."),
+            ("¿Cuánto pido cada vez?", "El punto de pedido dice cuándo pedir; cuánto pedir lo puedes calcular con la cantidad económica de pedido (fórmula de Wilson)."),
+        ],
+        "relacionadas": ["rotacion-inventario", "cantidad-economica-pedido", "punto-equilibrio", "margen-beneficio"],
+    },
+    {
+        "slug": "cantidad-economica-pedido",
+        "titulo": "Cantidad económica de pedido (Wilson)",
+        "titulo_seo": "Calculadora de la cantidad económica de pedido (EOQ, fórmula de Wilson)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula con la fórmula de Wilson (EOQ) cuántas unidades pedir cada vez para que el coste de hacer pedidos y de almacenar sea el mínimo.",
+        "palabras": ["cantidad economica de pedido", "formula de wilson", "eoq", "lote economico de compra", "cuanto pedir cada vez", "modelo de wilson inventario"],
+        "intro": "Escribe la demanda anual, lo que cuesta hacer un pedido y lo que cuesta guardar una unidad un año. Te decimos cuánto pedir cada vez y cuántos pedidos hacer.",
+        "campos": [
+            {"id": "d", "etiqueta": "Demanda al año", "valor": 12000, "unidad": "unidades", "min": 1, "paso": 1},
+            {"id": "s", "etiqueta": "Coste de hacer un pedido", "valor": 50, "unidad": "€", "min": 0.01, "paso": 1, "ayuda": "Transporte fijo, gestión administrativa y recepción de cada pedido, sin contar el precio de la mercancía."},
+            {"id": "h", "etiqueta": "Coste de almacenar una unidad un año", "valor": 2, "unidad": "€", "min": 0.01, "paso": 0.1, "ayuda": "Espacio, seguros, mermas y el coste del dinero inmovilizado. Suele ser entre el 15 % y el 30 % del precio de la unidad."},
+        ],
+        "calculo": r"""
+var q = Math.sqrt(2 * v.d * v.s / v.h);
+var n = v.d / q;
+var cp = n * v.s, ca = q / 2 * v.h;
+return [
+  ["Cantidad económica por pedido", q, "num"],
+  ["Pedidos al año", n, "num"],
+  ["Días entre pedidos", 365 / n, "dias"],
+  ["Coste anual de hacer pedidos", cp, "eur"],
+  ["Coste anual de almacenaje", ca, "eur"],
+  ["Coste anual total", cp + ca, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Q = √(2 × demanda anual × coste por pedido / coste de almacenaje por unidad y año)</code>
+<p>Pedir poco cada vez obliga a hacer muchos pedidos; pedir mucho llena el almacén. La fórmula de Wilson busca el punto en el que la suma de los dos costes es mínima, que es cuando los dos son iguales.</p>
+<h2>Ejemplo</h2>
+<p>Con una demanda de 12.000 unidades al año, 50 € por pedido y 2 € por unidad almacenada un año, Q = √(2 × 12.000 × 50 / 2) = <strong>775 unidades</strong> por pedido. Son unos 15,5 pedidos al año, uno cada 24 días, con un coste de 775 € en pedidos y 775 € en almacenaje.</p>
+<h2>Limitaciones</h2>
+<p>El modelo supone que la demanda es constante y que el precio no cambia con la cantidad. Si el proveedor hace descuentos por volumen, compara el coste total con y sin descuento antes de decidir.</p>
+""",
+        "faq": [
+            ("¿Qué incluye el coste de almacenaje?", "El alquiler del espacio, los seguros, las mermas y la obsolescencia y lo que te costaría el dinero que tienes parado en stock."),
+            ("¿Y si el resultado no es un número redondo?", "Redondea a la caja o al lote que vende el proveedor. Cerca del óptimo el coste total cambia muy poco."),
+            ("¿Cuándo hago el pedido?", "Cuando el stock baje al punto de pedido, que depende del consumo diario y del plazo de entrega."),
+        ],
+        "relacionadas": ["punto-pedido-stock-seguridad", "rotacion-inventario", "precio-unitario-oferta", "punto-equilibrio"],
+    },
+    {
+        "slug": "tasa-conversion-ecommerce",
+        "titulo": "Tasa de conversión de una tienda online",
+        "titulo_seo": "Calculadora de la tasa de conversión de una tienda online y ventas por visita",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la tasa de conversión de tu tienda online, el ingreso por visita y cuánto venderías más si mejoras la conversión.",
+        "palabras": ["tasa de conversion", "calcular tasa de conversion", "conversion ecommerce", "ingreso por visita", "tasa de conversion tienda online", "porcentaje de conversion"],
+        "intro": "Escribe las visitas, los pedidos y el ticket medio de tu tienda. Te damos la tasa de conversión y lo que ganarías subiéndola.",
+        "campos": [
+            {"id": "vis", "etiqueta": "Visitas (sesiones)", "valor": 20000, "unidad": "visitas", "min": 1, "paso": 100},
+            {"id": "ped", "etiqueta": "Pedidos", "valor": 300, "unidad": "pedidos", "min": 0, "paso": 1},
+            {"id": "tic", "etiqueta": "Ticket medio (sin IVA)", "valor": 60, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "obj", "etiqueta": "Tasa de conversión objetivo", "valor": 2, "unidad": "%", "min": 0, "max": 100, "paso": 0.1},
+        ],
+        "calculo": r"""
+var tc = v.ped / v.vis * 100;
+var ventas = v.ped * v.tic;
+var pobj = v.vis * v.obj / 100;
+return [
+  ["Tasa de conversión", tc, "pct"],
+  ["Ventas", ventas, "eur"],
+  ["Ingreso por visita", ventas / v.vis, "eur"],
+  ["Visitas por pedido", v.ped > 0 ? v.vis / v.ped : 0, "num"],
+  ["Pedidos con la conversión objetivo", pobj, "num"],
+  ["Ventas con la conversión objetivo", pobj * v.tic, "eur"],
+  ["Diferencia de ventas", (pobj - v.ped) * v.tic, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">tasa de conversión = pedidos / visitas × 100</code>
+<code class="formula">ingreso por visita = ventas / visitas</code>
+<h2>Ejemplo</h2>
+<p>Una tienda con 20.000 visitas y 300 pedidos tiene una conversión del <strong>1,5 %</strong>. Con un ticket medio de 60 € vende 18.000 €, 0,90 € por visita. Si sube la conversión al 2 % con las mismas visitas, haría 400 pedidos y 24.000 €: 6.000 € más.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las tasas de conversión cambian mucho según el sector, el precio y el origen de las visitas. Lo más útil es comparar tu tienda consigo misma: por meses, por canal (buscadores, anuncios, redes) y por dispositivo.</p>
+""",
+        "faq": [
+            ("¿Qué es una buena tasa de conversión?", "En muchas tiendas online está entre el 1 % y el 3 %. Productos caros o de compra pensada convierten menos; productos baratos o de recompra, más."),
+            ("¿Visitas o usuarios?", "Lo habitual es usar sesiones (visitas). Si usas usuarios únicos, la tasa sale más alta: elige uno y úsalo siempre."),
+            ("¿Qué es más fácil, subir la conversión o las visitas?", "Depende. Mejorar la conversión aprovecha el tráfico que ya pagas, y su efecto se multiplica cuando después consigues más visitas."),
+        ],
+        "relacionadas": ["ticket-medio", "roas-publicidad", "porcentaje", "roi-marketing"],
+    },
+    {
+        "slug": "ticket-medio",
+        "titulo": "Ticket medio y ventas necesarias",
+        "titulo_seo": "Calculadora del ticket medio y de las ventas necesarias para un objetivo",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ticket medio de tu negocio, los artículos por ticket y cuántas ventas o qué ticket necesitas para llegar a tu objetivo de facturación.",
+        "palabras": ["ticket medio", "como calcular el ticket medio", "ticket promedio", "valor medio del pedido", "articulos por ticket", "ventas necesarias objetivo"],
+        "intro": "Escribe lo que has vendido, cuántos tickets has hecho y tu objetivo. Te damos el ticket medio y lo que necesitas para llegar a la meta.",
+        "campos": [
+            {"id": "ven", "etiqueta": "Ventas del periodo", "valor": 45000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tk", "etiqueta": "Número de tickets o pedidos", "valor": 1500, "unidad": "tickets", "min": 1, "paso": 1},
+            {"id": "art", "etiqueta": "Artículos vendidos (opcional)", "valor": 3000, "unidad": "artículos", "min": 0, "paso": 1, "ayuda": "Pon 0 si no lo sabes."},
+            {"id": "obj", "etiqueta": "Objetivo de ventas para el periodo", "valor": 60000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var tm = v.ven / v.tk;
+var r = [
+  ["Ticket medio", tm, "eur"],
+];
+if (v.art > 0) {
+  r.push(["Artículos por ticket", v.art / v.tk, "num"]);
+  r.push(["Precio medio por artículo", v.ven / v.art, "eur"]);
+}
+if (tm > 0) r.push(["Tickets necesarios con tu ticket medio", v.obj / tm, "num"]);
+r.push(["Ticket medio necesario con tus tickets", v.obj / v.tk, "eur"]);
+r.push(["Ventas que faltan", Math.max(0, v.obj - v.ven), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ticket medio = ventas / número de tickets</code>
+<code class="formula">artículos por ticket = artículos vendidos / tickets</code>
+<code class="formula">tickets necesarios = objetivo / ticket medio</code>
+<h2>Ejemplo</h2>
+<p>Una tienda que ha vendido 45.000 € en 1.500 tickets tiene un ticket medio de <strong>30 €</strong>, con 2 artículos por ticket a 15 € cada uno. Para llegar a 60.000 € necesitaría 2.000 tickets con ese ticket medio, o subir el ticket medio a 40 € con los mismos clientes.</p>
+<h2>Cómo subir el ticket medio</h2>
+<p>Las formas más habituales son ofrecer productos complementarios, packs, un umbral de envío gratis algo por encima del ticket actual o versiones superiores del mismo producto.</p>
+""",
+        "faq": [
+            ("¿Incluyo el IVA?", "Puedes calcularlo con o sin IVA, pero usa siempre el mismo criterio. Para analizar márgenes es mejor sin IVA."),
+            ("¿Cuento las devoluciones?", "Lo más correcto es restar las devoluciones de las ventas y no contar como ticket las que se devuelven enteras."),
+            ("¿Qué es mejor, más tickets o un ticket más alto?", "Las dos cosas suben las ventas, pero subir el ticket suele ser más barato que conseguir clientes nuevos."),
+        ],
+        "relacionadas": ["tasa-conversion-ecommerce", "margen-beneficio", "punto-equilibrio", "porcentaje"],
+    },
+    {
+        "slug": "comision-tpv-pasarela",
+        "titulo": "Comisión del TPV o la pasarela de pago",
+        "titulo_seo": "Calculadora de comisiones del TPV, Stripe, PayPal o Bizum: cuánto recibes y cuánto cobrar",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cobra el TPV o la pasarela de pago por cada venta, cuánto recibes y cuánto debes cobrar para recibir una cantidad exacta.",
+        "palabras": ["comision tpv", "comision paypal calculadora", "comision stripe", "cuanto me cobra paypal", "cuanto cobrar para recibir", "comision pasarela de pago"],
+        "intro": "Escribe el importe y la comisión de tu TPV o pasarela de pago (porcentaje y parte fija). Te decimos cuánto te llega y cuánto cobrar para recibir lo que quieres.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la venta", "valor": 100, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "pct", "etiqueta": "Comisión en porcentaje", "valor": 1.4, "unidad": "%", "min": 0, "max": 99, "paso": 0.01, "ayuda": "Mírala en tu contrato o en la web de tu proveedor: cambia según el tipo de tarjeta y el país."},
+            {"id": "fij", "etiqueta": "Comisión fija por operación", "valor": 0.25, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "ops", "etiqueta": "Ventas al mes", "valor": 200, "unidad": "ventas", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var com = v.imp * v.pct / 100 + v.fij;
+var cobrar = (v.imp + v.fij) / (1 - v.pct / 100);
+return [
+  ["Comisión por venta", com, "eur"],
+  ["Lo que recibes", v.imp - com, "eur"],
+  ["Comisión real en porcentaje", v.imp > 0 ? com / v.imp * 100 : 0, "pct"],
+  ["Importe a cobrar para recibir " + String(v.imp).replace(".", ",") + " €", cobrar, "eur"],
+  ["Comisiones al mes", com * v.ops, "eur"],
+  ["Comisiones al año", com * v.ops * 12, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">comisión = importe × porcentaje + parte fija</code>
+<code class="formula">importe a cobrar para recibir X = (X + parte fija) / (1 − porcentaje)</code>
+<p>Para recibir una cantidad exacta no basta con sumarle la comisión, porque la comisión también se cobra sobre lo que añades.</p>
+<h2>Ejemplo</h2>
+<p>Con una comisión del 1,4 % más 0,25 €, una venta de 100 € paga 1,65 € y te llegan 98,35 €. Para recibir 100 € exactos tendrías que cobrar (100 + 0,25) / 0,986 = <strong>101,67 €</strong>. Con 200 ventas al mes, las comisiones suman 330 € al mes y 3.960 € al año.</p>
+<h2>La parte fija pesa en las ventas pequeñas</h2>
+<p>En una venta de 5 €, una comisión fija de 0,25 € es un 5 % por sí sola. Por eso a algunos negocios les compensa poner un importe mínimo para pagar con tarjeta, si su contrato lo permite.</p>
+""",
+        "faq": [
+            ("¿Dónde veo mi comisión?", "En el contrato del TPV con tu banco o en la página de tarifas de la pasarela de pago. Suele variar según la tarjeta (europea o no, de empresa o particular) y la moneda."),
+            ("¿Puedo cobrar la comisión al cliente?", "La directiva europea de servicios de pago (Directiva (UE) 2015/2366, artículo 62), aplicada en España por el Real Decreto-ley 19/2018, no permite aplicar recargos por pagar con las tarjetas de consumo más habituales. Lo habitual es incluir el coste en el precio."),
+            ("¿Las comisiones son gasto deducible?", "Sí: para un negocio son un gasto más de la actividad, como cualquier otro servicio bancario."),
+        ],
+        "relacionadas": ["margen-beneficio", "porcentaje", "precio-venta-amazon", "comision-ventas"],
+    },
 ]
