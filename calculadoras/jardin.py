@@ -489,4 +489,260 @@ return res;
         ],
         "relacionadas": ["dilucion-concentracion", "abono-npk", "regla-de-tres", "goteo-tiempo-riego"],
     },
+    {
+        "slug": "riego-jardin-litros",
+        "titulo": "Calculadora de litros de riego para el jardín",
+        "titulo_seo": "Cuántos litros de agua necesita mi jardín o huerto a la semana",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros de riego a la semana necesita tu jardín, césped o huerto según la superficie, el clima, las plantas, el sistema de riego y la lluvia.",
+        "palabras": ["litros riego jardin", "cuanta agua necesita el cesped", "litros por metro cuadrado riego", "riego semanal jardin", "agua para regar huerto", "evapotranspiracion riego"],
+        "intro": "Pon los metros cuadrados que riegas, elige el clima de la época, el tipo de plantas y el sistema de riego. Si ha llovido, pon los litros de lluvia de la semana.",
+        "campos": [
+            {"id": "m2", "etiqueta": "Superficie que riegas", "valor": 100, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "eto", "etiqueta": "Clima de la época", "tipo": "opciones", "valor": "5",
+             "opciones": [("1.5", "Invierno o fresco y nublado"), ("3", "Primavera u otoño suave"), ("4", "Verano templado (norte, costa)"), ("5", "Verano cálido"), ("6.5", "Verano muy caluroso y seco (interior, sur)")]},
+            {"id": "kc", "etiqueta": "Tipo de plantas", "tipo": "opciones", "valor": "0.8",
+             "opciones": [("0.8", "Césped"), ("1", "Huerto en plena producción"), ("0.6", "Macizos de flores y arbustos"), ("0.5", "Frutales y árboles"), ("0.3", "Plantas mediterráneas o xerojardín")]},
+            {"id": "ef", "etiqueta": "Sistema de riego", "tipo": "opciones", "valor": "0.75",
+             "opciones": [("0.75", "Aspersores o difusores"), ("0.9", "Goteo o exudante"), ("0.6", "Manguera a mano")]},
+            {"id": "ll", "etiqueta": "Lluvia de la semana", "valor": 0, "paso": "any", "min": 0, "unidad": "l/m²"},
+            {"id": "rs", "etiqueta": "Riegos por semana", "valor": 3, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.m2 > 0) || !(v.rs > 0)) return "Pon la superficie y los riegos por semana.";
+var nec = Number(v.eto) * Number(v.kc) * 7;
+var util = Math.max(0, nec - v.ll * 0.75);
+var dosis = util / Number(v.ef), litros = dosis * v.m2;
+return [["Litros de riego a la semana", Math.round(litros), "int"],
+        ["Litros por metro cuadrado a la semana", dosis, "num"],
+        ["Litros en cada riego", Math.round(litros / v.rs), "int"],
+        ["Litros por m² en cada riego", dosis / v.rs, "num"],
+        ["Agua que consumen las plantas (l/m² a la semana)", nec, "num"],
+        ["Litros al mes (30 días)", Math.round(litros / 7 * 30), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las plantas pierden agua por las hojas y el suelo la pierde por evaporación. Los agrónomos lo llaman evapotranspiración: la de referencia (ETo) depende del clima y se mide en milímetros al día, que es lo mismo que litros por metro cuadrado. Cada tipo de planta consume una parte de esa cifra (su coeficiente, Kc).</p>
+<code class="formula">necesidad (l/m² a la semana) = ETo · Kc · 7 − lluvia · 0,75<br>riego = necesidad / eficiencia del riego · superficie</code>
+<p>Contamos solo un 75 % de la lluvia, porque parte se escurre o se evapora. La eficiencia corrige el agua que se pierde por el camino: un aspersor moja también donde no hace falta y parte se la lleva el viento; el goteo pierde muy poco.</p>
+<h2>Valores que usamos</h2>
+<ul>
+<li>ETo: de 1,5 mm/día en invierno a 6,5 mm/día en un verano muy caluroso del interior.</li>
+<li>Kc: césped 0,8; huerto en producción 1; flores y arbustos 0,6; frutales 0,5; plantas mediterráneas 0,3.</li>
+<li>Eficiencia: goteo 90 %, aspersión 75 %, manguera 60 %.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>100 m² de césped en un verano cálido, con aspersores y sin lluvia: 5 · 0,8 · 7 = 28 l/m² a la semana; con la eficiencia, unos 37 l/m², es decir, <strong>unos 3.700 litros a la semana</strong>, en 3 riegos de unos 1.250 litros.</p>
+<p>Si quieres datos de tu zona, el Ministerio de Agricultura publica la ETo diaria de muchas estaciones en la red SiAR.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros por metro cuadrado necesita el césped en verano?", "Entre 25 y 45 litros por metro cuadrado a la semana, según el calor y el tipo de césped. En primavera y otoño, aproximadamente la mitad."),
+            ("¿Es mejor regar poco cada día o mucho pocos días?", "Para el césped y los árboles es mejor regar a fondo 2 o 3 veces por semana: las raíces bajan más y aguantan mejor el calor. Las plantas recién sembradas sí necesitan riegos cortos y frecuentes."),
+            ("¿Cuánto tiempo tengo que dejar el aspersor?", "Divide los litros por m² de cada riego entre la pluviometría del aspersor (litros por m² y hora, viene en su ficha). Por ejemplo, 12 l/m² con un aspersor de 15 l/m²·h son unos 48 minutos."),
+        ],
+        "relacionadas": ["goteo-tiempo-riego", "deposito-agua-lluvia", "consumo-agua-casa"],
+    },
+    {
+        "slug": "compost-proporcion",
+        "titulo": "Calculadora de proporción para el compost: verdes y marrones",
+        "titulo_seo": "Cuánto material marrón añadir al compost según los restos verdes (relación C/N)",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas hojas secas, paja o cartón mezclar con los restos de cocina o el césped para que el compost tenga una relación C/N de 30.",
+        "palabras": ["proporcion compost verde marron", "relacion carbono nitrogeno compost", "compost casero proporciones", "cuanta hoja seca para compost", "compostaje c/n 30", "compost huele mal"],
+        "intro": "Elige el material verde (húmedo y rico en nitrógeno) y cuántos kilos tienes, y el material marrón (seco y rico en carbono) que vas a mezclar.",
+        "campos": [
+            {"id": "ver", "etiqueta": "Material verde", "tipo": "opciones", "valor": "cocina",
+             "opciones": [("cocina", "Restos de fruta y verdura"), ("cesped", "Césped recién cortado"), ("cafe", "Posos de café"), ("estiercol", "Estiércol de vaca o caballo")]},
+            {"id": "kg", "etiqueta": "Kilos de material verde", "valor": 10, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "mar", "etiqueta": "Material marrón", "tipo": "opciones", "valor": "hojas",
+             "opciones": [("hojas", "Hojas secas"), ("paja", "Paja"), ("poda", "Restos de poda triturados"), ("carton", "Cartón o papel troceado")]},
+            {"id": "cn", "etiqueta": "Relación C/N que buscas", "valor": 30, "paso": "any", "min": 20, "max": 40},
+        ],
+        "calculo": r"""
+var V = {cocina: [0.8, 15, 0.45], cesped: [0.8, 20, 0.3], cafe: [0.6, 20, 0.5], estiercol: [0.75, 22, 0.7]};
+var M = {hojas: [0.15, 50, 0.08], paja: [0.12, 80, 0.05], poda: [0.35, 100, 0.25], carton: [0.1, 350, 0.1]};
+var a = V[v.ver], b = M[v.mar], o = v.cn;
+if (!(v.kg > 0) || !(o > a[1]) || !(o < b[1])) return "Pon los kilos de verde y una relación C/N entre 20 y 40.";
+var c1 = v.kg * (1 - a[0]) * 0.45, n1 = c1 / a[1];
+var c2 = (1 - b[0]) * 0.45, n2 = c2 / b[1];
+var x = (c1 - o * n1) / (o * n2 - c2);
+var lv = v.kg / a[2], lm = x / b[2];
+var agua = v.kg * a[0] + x * b[0], hum = agua / (v.kg + x) * 100;
+return [["Material marrón (kg)", x, "num"],
+        ["Material marrón (litros aprox.)", Math.round(lm), "int"],
+        ["Material verde (litros aprox.)", Math.round(lv), "int"],
+        ["Proporción en volumen (marrón por cada parte de verde)", lm / lv, "num"],
+        ["Humedad de la mezcla", hum, "pct"],
+        ["Relación C/N del verde y del marrón", a[1] + " y " + b[1], "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los microorganismos del compost necesitan unas 25-30 partes de carbono por cada parte de nitrógeno (relación C/N). Los materiales verdes tienen mucho nitrógeno y agua; los marrones, mucho carbono y poca agua. Calculamos el carbono y el nitrógeno de cada uno a partir de su humedad y su relación C/N típica (suponiendo un 45 % de carbono en la materia seca) y buscamos la cantidad de marrón que da la relación que quieres:</p>
+<code class="formula">kg de marrón = (C<sub>verde</sub> − C/N · N<sub>verde</sub>) / (C/N · N<sub>marrón</sub> − C<sub>marrón</sub>)</code>
+<h2>Valores orientativos</h2>
+<ul>
+<li>Restos de fruta y verdura: C/N 15, 80 % de agua. Césped: C/N 20. Posos de café: C/N 20. Estiércol: C/N 22.</li>
+<li>Hojas secas: C/N 50. Paja: C/N 80. Restos de poda: C/N 100. Cartón: C/N 350.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>10 kg de restos de cocina necesitan unos <strong>6 kg de hojas secas</strong>. Como las hojas abultan mucho, son unos 75 litros frente a unos 22 litros de restos: más o menos 3 cubos de hojas por cada cubo de verde, que es la regla que se suele dar.</p>
+<h2>La humedad</h2>
+<p>El compost va bien con un 50-60 % de humedad: como una esponja escurrida. Si la mezcla queda por encima del 65 %, se apelmaza y huele; añade más marrón. Si queda por debajo del 40 %, riégala.</p>
+""",
+        "faq": [
+            ("¿Por qué huele mal mi compost?", "Casi siempre por exceso de verde o de agua: falta aire y empieza a pudrirse. Añade material marrón, mézclalo bien y voltéalo para airearlo."),
+            ("¿Por qué no se calienta el compost?", "Suele faltar nitrógeno (demasiado marrón), humedad o volumen. Añade restos verdes, riégalo un poco y procura que el montón tenga al menos un metro cúbico."),
+            ("¿Qué no debo echar al compost doméstico?", "Carne, pescado, lácteos, grasas, excrementos de perros y gatos y plantas enfermas o tratadas con herbicidas."),
+        ],
+        "relacionadas": ["abono-npk", "tierra-macetas-litros", "deposito-agua-lluvia"],
+    },
+    {
+        "slug": "gallinas-huevos",
+        "titulo": "Calculadora de huevos y pienso de gallinas",
+        "titulo_seo": "Cuántos huevos ponen mis gallinas y cuánto me cuesta cada docena",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos huevos ponen tus gallinas a la semana y al año, cuánto pienso comen y cuánto te cuesta cada docena frente a comprarla.",
+        "palabras": ["cuantos huevos pone una gallina", "cuanto come una gallina", "coste huevos caseros", "pienso gallinas kilos", "gallinas ponedoras huevos al año", "merece la pena tener gallinas"],
+        "intro": "Pon cuántas gallinas tienes, el tipo, cuánto pienso comen y su precio. Si quieres comparar, pon lo que te cuesta la docena en la tienda.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de gallinas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "tipo", "etiqueta": "Tipo de gallina", "tipo": "opciones", "valor": "280",
+             "opciones": [("280", "Ponedora híbrida, primer o segundo año (280 huevos al año)"), ("180", "Raza autóctona o rústica (180 huevos al año)"), ("120", "Ornamental o gallina de más de 3 años (120 huevos al año)"), ("otra", "Otra cantidad")]},
+            {"id": "ha", "etiqueta": "Huevos al año por gallina", "valor": 200, "paso": 1, "min": 0,
+             "segun": {"tipo": {"280": None, "180": None, "120": None, "otra": "Huevos al año por gallina"}}},
+            {"id": "g", "etiqueta": "Pienso por gallina y día", "valor": 120, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "pp", "etiqueta": "Precio del pienso", "valor": 0.6, "paso": "any", "min": 0, "unidad": "€/kg"},
+            {"id": "pt", "etiqueta": "Precio de la docena en la tienda", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var ha = v.tipo === "otra" ? v.ha : Number(v.tipo);
+if (!(v.n > 0) || !(ha > 0)) return "Pon las gallinas y los huevos al año.";
+var hy = v.n * ha, kg = v.n * v.g * 365 / 1000, coste = kg * v.pp, doc = hy / 12;
+var r = [["Huevos a la semana", hy / 52, "num"], ["Huevos al año", Math.round(hy), "int"], ["Docenas al año", doc, "num"],
+         ["Pienso al mes (kg)", kg / 12, "num"], ["Pienso al año (kg)", kg, "num"], ["Coste del pienso al año", coste, "eur"],
+         ["Coste de pienso por docena", coste / doc, "eur"]];
+if (v.pt > 0) r.push(["Ahorro al año frente a la tienda (solo pienso)", doc * v.pt - coste, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">huevos al año = gallinas · huevos por gallina &nbsp;&nbsp; pienso al año = gallinas · gramos al día · 365 / 1000<br>coste por docena = coste del pienso / (huevos / 12)</code>
+<h2>Cuántos huevos pone una gallina</h2>
+<p>Una ponedora híbrida joven (las rubias o negras de granja) puede poner unos 280 huevos al año. Una raza autóctona o rústica pone menos, hacia 150-200, y vive más. Con la edad la puesta baja cada año, y casi todas paran en otoño, durante la muda, y en los días cortos de invierno.</p>
+<h2>Cuánto comen</h2>
+<p>Una gallina come entre 100 y 150 g de pienso al día, según su tamaño, el frío y lo que picotee en el campo. Si come hierba y restos de verdura, gasta algo menos de pienso.</p>
+<h2>Ejemplo</h2>
+<p>4 ponedoras híbridas que comen 120 g al día con pienso a 0,60 €/kg: 1.120 huevos al año (más de 21 a la semana) y 175 kg de pienso, que cuestan unos 105 €. Sale a <strong>1,13 € la docena</strong> de pienso.</p>
+<p>El cálculo solo cuenta el pienso. Súmale el gallinero, la paja o viruta para la cama, el grano extra, las vacunas o desparasitaciones y las gallinas que tengas que reponer.</p>
+""",
+        "faq": [
+            ("¿Cuántas gallinas necesito para una familia?", "Para una familia de cuatro que come unos 20 huevos a la semana, bastan 4 o 5 ponedoras jóvenes; con razas rústicas, 6 o 7."),
+            ("¿Necesitan un gallo para poner huevos?", "No. Las gallinas ponen igual sin gallo; solo hace falta para que los huevos estén fecundados."),
+            ("¿Por qué han dejado de poner?", "Lo más habitual es la muda de otoño o la falta de horas de luz en invierno. También influyen el estrés, el calor fuerte, la falta de calcio o de agua y la edad."),
+        ],
+        "relacionadas": ["precio-por-kilo", "rendimiento-cosecha-hectarea", "vallado-finca"],
+    },
+    {
+        "slug": "calendario-siembra-cosecha",
+        "titulo": "Calculadora de fecha de cosecha según la siembra",
+        "titulo_seo": "Cuándo se cosecha: fecha de cosecha del huerto según la fecha de siembra o trasplante",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuándo podrás cosechar tomates, lechugas, calabacines, patatas y otras hortalizas según la fecha de siembra o de trasplante.",
+        "palabras": ["cuando se cosecha", "dias desde siembra hasta cosecha", "fecha cosecha tomate", "cuanto tarda en crecer lechuga", "calendario huerto", "ciclo cultivo hortalizas"],
+        "intro": "Elige el cultivo y pon la fecha en que lo sembraste o trasplantaste (según indica cada cultivo). Te damos la fecha aproximada en que empezarás a cosechar.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "tomate",
+             "opciones": [("tomate", "Tomate (desde el trasplante)"), ("pimiento", "Pimiento (desde el trasplante)"), ("berenjena", "Berenjena (desde el trasplante)"),
+                          ("lechuga", "Lechuga (desde el trasplante)"), ("cebolla", "Cebolla (desde el trasplante)"), ("calabacin", "Calabacín (desde la siembra)"),
+                          ("pepino", "Pepino (desde la siembra)"), ("judia", "Judía verde (desde la siembra)"), ("zanahoria", "Zanahoria (desde la siembra)"),
+                          ("rabano", "Rábano (desde la siembra)"), ("espinaca", "Espinaca (desde la siembra)"), ("guisante", "Guisante (desde la siembra)"),
+                          ("patata", "Patata (desde la plantación)"), ("ajo", "Ajo (desde la plantación de los dientes)"), ("melon", "Melón o sandía (desde la siembra)"),
+                          ("maiz", "Maíz dulce (desde la siembra)")]},
+            {"id": "f", "etiqueta": "Fecha de siembra o trasplante", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var C = {tomate: [70, 90, 60], pimiento: [75, 90, 60], berenjena: [75, 90, 60], lechuga: [45, 60, 0], cebolla: [100, 130, 0],
+  calabacin: [50, 60, 60], pepino: [55, 65, 40], judia: [60, 70, 30], zanahoria: [80, 110, 0], rabano: [25, 35, 0],
+  espinaca: [40, 50, 0], guisante: [75, 95, 30], patata: [90, 120, 0], ajo: [210, 240, 0], melon: [90, 110, 30], maiz: [80, 100, 15]};
+var p = String(v.f).split("-");
+if (p.length !== 3) return "Elige una fecha.";
+var x = C[v.c], y = +p[0], mo = +p[1] - 1, d = +p[2];
+function f(n) { return new Date(y, mo, d + n).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }); }
+var r = [["Empiezas a cosechar hacia el", f(x[0]), "texto"],
+         ["Cosecha principal hasta el", f(x[1]), "texto"],
+         ["Días hasta la primera cosecha", x[0], "int"]];
+if (x[2]) r.push(["Si sigue dando, puedes cosechar hasta el", f(x[1] + x[2]), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada hortaliza tiene un ciclo aproximado desde que se siembra (o se trasplanta el plantel) hasta que da la primera cosecha. Sumamos esos días a la fecha que pones. En los cultivos que siguen produciendo, como el tomate o el calabacín, añadimos el periodo en que suelen seguir dando.</p>
+<h2>Días que usamos</h2>
+<ul>
+<li>Desde el trasplante: tomate 70-90 días, pimiento y berenjena 75-90, lechuga 45-60, cebolla 100-130.</li>
+<li>Desde la siembra: calabacín 50-60, pepino 55-65, judía verde 60-70, zanahoria 80-110, rábano 25-35, espinaca 40-50, guisante 75-95, melón y sandía 90-110, maíz dulce 80-100.</li>
+<li>Desde la plantación: patata 90-120, ajo 210-240.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Si trasplantas las tomateras el 1 de mayo, empezarás a coger tomates hacia el <strong>10 de julio</strong>, y la cosecha fuerte seguirá hasta finales de julio y, si el tiempo acompaña, hasta septiembre.</p>
+<p>Son plazos orientativos para un clima templado. El frío los alarga mucho y el calor los acorta; la variedad también cuenta: mira los días que indica el sobre de semillas, que es lo más fiable.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre siembra y trasplante?", "La siembra es poner la semilla. El trasplante es pasar al huerto el plantel ya nacido en semillero, que suele tener de 4 a 8 semanas. Si siembras tomates en semillero, suma ese tiempo."),
+            ("¿Cómo sé si una hortaliza está lista?", "Por el tamaño y el color propios de la variedad: los tomates, al tomar color; los calabacines, antes de que pasen de 20 cm; las patatas, cuando la planta se seca."),
+            ("¿Puedo escalonar la cosecha?", "Sí: siembra lechugas, rábanos o judías en tandas cada 2-3 semanas para tener cosecha seguida en lugar de todo a la vez."),
+        ],
+        "relacionadas": ["sumar-dias-fecha", "marco-plantacion", "rendimiento-cosecha-hectarea"],
+    },
+    {
+        "slug": "pendiente-terreno-riego",
+        "titulo": "Calculadora de bomba de riego: altura y potencia",
+        "titulo_seo": "Potencia de la bomba de riego según el caudal, la altura y la distancia",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la altura manométrica y la potencia de la bomba que necesitas para regar según el caudal, el desnivel, los metros de tubería y la presión.",
+        "palabras": ["calcular bomba de riego", "potencia bomba agua altura", "altura manometrica calculo", "perdida de carga tuberia", "que bomba necesito para regar", "bomba pozo riego cv"],
+        "intro": "Pon el caudal que quieres sacar, el desnivel desde el agua hasta el punto más alto, los metros y el diámetro interior de la tubería, y la presión que necesitan los goteros o aspersores.",
+        "campos": [
+            {"id": "q", "etiqueta": "Caudal necesario", "valor": 2000, "paso": "any", "min": 0, "unidad": "l/h"},
+            {"id": "h", "etiqueta": "Desnivel desde el nivel del agua hasta el punto más alto", "valor": 15, "paso": "any", "unidad": "m"},
+            {"id": "l", "etiqueta": "Longitud de la tubería", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "d", "etiqueta": "Diámetro interior de la tubería", "valor": 26, "paso": "any", "min": 0, "unidad": "mm", "ayuda": "Un tubo de polietileno de 32 mm tiene unos 26 mm por dentro; uno de 25 mm, unos 20 mm."},
+            {"id": "p", "etiqueta": "Presión necesaria a la salida", "valor": 1.5, "paso": "any", "min": 0, "unidad": "bar", "ayuda": "Goteo: 1-1,5 bar. Aspersores: 2-3 bar."},
+            {"id": "ef", "etiqueta": "Rendimiento de la bomba", "valor": 50, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.q > 0) || !(v.d > 0) || !(v.l >= 0)) return "Pon el caudal, la longitud y el diámetro de la tubería.";
+var Q = v.q / 3600000, D = v.d / 1000;
+var hf = 10.67 * v.l * Math.pow(Q, 1.852) / (Math.pow(140, 1.852) * Math.pow(D, 4.87)) * 1.1;
+var hp = v.p * 10.2, H = v.h + hf + hp;
+var vel = Q / (Math.PI * D * D / 4);
+var kw = 1000 * 9.81 * Q * H / (v.ef / 100) / 1000;
+return [["Altura manométrica total (m)", H, "num"],
+        ["Pérdidas en la tubería y accesorios (m)", hf, "num"],
+        ["Altura equivalente a la presión de salida (m)", hp, "num"],
+        ["Potencia de la bomba (kW)", kw, "num"],
+        ["Potencia de la bomba (CV)", kw / 0.7355, "num"],
+        ["Velocidad del agua en la tubería (m/s)", vel, "num"],
+        ["¿Tubería adecuada?", vel > 2 ? "Demasiado estrecha: usa un diámetro mayor" : vel > 1.5 ? "Justa: pierdes bastante presión" : "Sí", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La bomba tiene que subir el agua el desnivel del terreno, vencer el rozamiento en la tubería y dejar a la salida la presión que piden los goteros o aspersores. La suma, en metros de columna de agua, es la <strong>altura manométrica</strong>:</p>
+<code class="formula">altura manométrica = desnivel + pérdidas de carga + presión de salida · 10,2</code>
+<p>Las pérdidas en la tubería se calculan con la fórmula de Hazen-Williams para polietileno (C = 140), con un 10 % más por codos, llaves y filtros:</p>
+<code class="formula">pérdidas (m) = 10,67 · L · Q<sup>1,852</sup> / (C<sup>1,852</sup> · D<sup>4,87</sup>) · 1,1 &nbsp;&nbsp; (Q en m³/s, D y L en metros)</code>
+<p>Y la potencia que consume la bomba:</p>
+<code class="formula">potencia (kW) = 9,81 · Q (m³/s) · altura (m) / rendimiento</code>
+<h2>Ejemplo</h2>
+<p>2.000 l/h con 15 m de desnivel, 100 m de tubo de 26 mm por dentro y goteo a 1,5 bar: unos 6 m de pérdidas y 15,3 m por la presión, en total unos <strong>36 m de altura manométrica</strong>. Con un rendimiento del 50 %, la bomba consume unos 0,4 kW (algo más de media CV).</p>
+<h2>Cómo elegir la bomba</h2>
+<p>Busca en la curva del fabricante un modelo que dé tu caudal a esa altura manométrica, con algo de margen. Si la velocidad del agua pasa de 1,5 m/s, una tubería más ancha reduce mucho las pérdidas. Las bombas de superficie no aspiran bien a más de 7-8 m de profundidad: para pozos más hondos hace falta una sumergible.</p>
+""",
+        "faq": [
+            ("¿Qué es la altura manométrica?", "La altura total, en metros de agua, que tiene que vencer la bomba: el desnivel más las pérdidas por rozamiento más la presión de salida. Es el dato que aparece en las curvas de las bombas."),
+            ("¿Cuántos metros son un bar?", "Un bar equivale a unos 10,2 metros de columna de agua. Por eso una bomba que da 30 m de altura deja unos 3 bar si no tiene que subir el agua."),
+            ("¿Qué rendimiento pongo?", "Las bombas pequeñas de jardín rinden entre el 30 y el 50 %; las grandes de riego agrícola, entre el 60 y el 75 %. Si no lo sabes, deja el 50 %."),
+        ],
+        "relacionadas": ["goteo-tiempo-riego", "litros-por-minuto-caudal", "potencia-electrica-energia"],
+    },
 ]

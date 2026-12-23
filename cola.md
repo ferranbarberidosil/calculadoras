@@ -39,6 +39,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] riego-jardin-litros — publicada el 2026-12-24
+- [x] compost-proporcion — publicada el 2026-12-24
+- [x] gallinas-huevos — publicada el 2026-12-24
+- [x] calendario-siembra-cosecha — publicada el 2026-12-24
+- [x] pendiente-terreno-riego — publicada el 2026-12-24
 - [x] ritmo-series-entrenamiento — publicada el 2026-12-24
 - [x] calorias-ciclismo — publicada el 2026-12-24
 - [x] handicap-golf — publicada el 2026-12-24
