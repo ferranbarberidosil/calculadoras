@@ -3300,7 +3300,7 @@ return r;
         "titulo": "Hipoteca de autopromoción: intereses durante la obra",
         "titulo_seo": "Hipoteca autopromotor: intereses durante la construcción y cuota final",
         "categoria": "prestamos-e-hipotecas",
-        "descripcion": "Calcula los intereses que pagas mientras se construye tu casa con una hipoteca de autopromoción que se entrega por certificaciones, y la cuota al terminar la obra.",
+        "descripcion": "Calcula los intereses que pagas mientras se construye tu casa con una hipoteca de autopromoción por certificaciones, y la cuota al terminar la obra.",
         "palabras": ["hipoteca autopromocion", "hipoteca autopromotor", "prestamo construccion vivienda", "intereses durante la obra", "hipoteca por certificaciones", "construir casa hipoteca"],
         "intro": "Escribe el importe de la hipoteca, el interés, cuánto dura la obra, en cuántas entregas se cobra y el plazo para devolverla. Verás cuánto pagas durante la obra y después.",
         "campos": [
