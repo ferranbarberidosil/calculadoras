@@ -115,3 +115,4 @@
 | 2026-12-23 | 5 (publicadas directamente: escandallo y coste por ración de un plato, ROAS de una campaña, valor de vida del cliente (LTV), coste de adquisición de clientes (CAC) y rotación de inventario) | 600 |
 | 2026-12-23 | 5 (publicadas directamente: punto de pedido y stock de seguridad, cantidad económica de pedido (Wilson), tasa de conversión de una tienda online, ticket medio y comisión del TPV o la pasarela de pago) | 605 |
 | 2026-12-23 | 5 (publicadas directamente: CPM, CPC y CTR, churn y MRR de suscripciones, fondo de maniobra, periodo medio de cobro y pago y ROE y ROA) y cola rellenada con 10 ideas de compras y negocio | 610 |
+| 2026-12-23 | 5 (publicadas directamente: margen de contribución, EBITDA y margen EBITDA, periodo de recuperación de una inversión, apalancamiento operativo y NPS de clientes) | 615 |

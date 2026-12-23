@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del margen de contribución unitario, total y en porcentaje | TodoCalcula</title>
+<meta name="description" content="Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.">
+<link rel="canonical" href="https://todocalcula.es/margen-contribucion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del margen de contribución unitario, total y en porcentaje | TodoCalcula">
+<meta property="og:description" content="Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.">
+<meta property="og:url" content="https://todocalcula.es/margen-contribucion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Margen de contribución", "url": "https://todocalcula.es/margen-contribucion/", "description": "Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿En qué se diferencia del margen bruto?", "acceptedAnswer": {"@type": "Answer", "text": "El margen bruto resta el coste de la mercancía; el de contribución resta todos los costes variables, incluidos envíos, comisiones de venta o de pago."}}, {"@type": "Question", "name": "¿Es lo mismo que el punto de equilibrio?", "acceptedAnswer": {"@type": "Answer", "text": "Están relacionados: el punto de equilibrio son los costes fijos divididos entre el margen de contribución unitario."}}, {"@type": "Question", "name": "¿Un producto con margen de contribución bajo se debe eliminar?", "acceptedAnswer": {"@type": "Answer", "text": "No necesariamente: si es positivo, ayuda a pagar los fijos. Lo que no tiene sentido es vender por debajo del coste variable, salvo como estrategia puntual."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Margen de contribución", "item": "https://todocalcula.es/margen-contribucion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Margen de contribución</span></nav>
+  <h1>Margen de contribución</h1>
+  <p class="intro">Escribe el precio de venta, el coste variable de cada unidad, las unidades vendidas y tus costes fijos. Te damos el margen de contribución y lo que deja para cubrir los fijos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pre"><span class="et">Precio de venta por unidad (sin IVA)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="pre" name="pre" value="50"><span>€</span></div></label><label class="campo" for="cvu"><span class="et">Coste variable por unidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="cvu" name="cvu" value="30"><span>€</span></div><small>Materia prima, envío, comisiones… todo lo que sube con cada unidad vendida.</small></label><label class="campo" for="uds"><span class="et">Unidades vendidas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="uds" name="uds" value="1000"><span>unidades</span></div></label><label class="campo" for="cf"><span class="et">Costes fijos del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cf" name="cf" value="15000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">margen de contribución unitario = precio − coste variable unitario</code>
+<code class="formula">ratio de contribución = margen unitario / precio × 100</code>
+<code class="formula">beneficio = margen unitario × unidades − costes fijos</code>
+<h2>Ejemplo</h2>
+<p>Un producto que se vende a 50 € y tiene 30 € de costes variables deja <strong>20 €</strong> por unidad, un 40 % del precio. Con 1.000 unidades, el margen de contribución total es de 20.000 €; tras pagar 15.000 € de costes fijos quedan 5.000 € de beneficio. Para cubrir los fijos hacen falta 750 unidades, es decir, 37.500 € de ventas.</p>
+<h2>Para qué sirve</h2>
+<p>El margen de contribución dice cuánto aporta cada venta a pagar los costes fijos y, una vez cubiertos, al beneficio. Sirve para decidir qué productos empujar, si aceptar un pedido con descuento o si conviene dejar de vender algo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿En qué se diferencia del margen bruto?</summary><p>El margen bruto resta el coste de la mercancía; el de contribución resta todos los costes variables, incluidos envíos, comisiones de venta o de pago.</p></details><details><summary>¿Es lo mismo que el punto de equilibrio?</summary><p>Están relacionados: el punto de equilibrio son los costes fijos divididos entre el margen de contribución unitario.</p></details><details><summary>¿Un producto con margen de contribución bajo se debe eliminar?</summary><p>No necesariamente: si es positivo, ayuda a pagar los fijos. Lo que no tiene sentido es vender por debajo del coste variable, salvo como estrategia puntual.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../apalancamiento-operativo/"><strong>Grado de apalancamiento operativo</strong><span>Calcula el grado de apalancamiento operativo de tu negocio y cuánto cambiaría el beneficio si las ventas suben o bajan un porcentaje.</span></a><a class="tarjeta" href="../margen-vs-markup/"><strong>Calculadora de margen y markup (recargo)</strong><span>Convierte el margen sobre el precio de venta en recargo (markup) sobre el coste y al revés, y calcula el precio de venta a partir del coste.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pre", "tipo": "numero"}, {"id": "cvu", "tipo": "numero"}, {"id": "uds", "tipo": "numero"}, {"id": "cf", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.pre <= 0) return "Escribe un precio de venta mayor que 0.";
+var mcu = v.pre - v.cvu;
+var r = [
+  ["Margen de contribución por unidad", mcu, "eur"],
+  ["Ratio de contribución", mcu / v.pre * 100, "pct"],
+  ["Margen de contribución total", mcu * v.uds, "eur"],
+  ["Beneficio tras costes fijos", mcu * v.uds - v.cf, "eur"],
+];
+if (mcu > 0) {
+  r.push(["Unidades para cubrir los costes fijos", v.cf / mcu, "num"]);
+  r.push(["Ventas para cubrir los costes fijos", v.cf / (mcu / v.pre), "eur"]);
+} else r.push(["Aviso", "Cada unidad vendida no cubre ni su coste variable", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] margen-contribucion — margen de contribución unitario y total, y ratio sobre ventas (compras-y-negocio)
-- [ ] ebitda-margen — EBITDA y margen EBITDA a partir de la cuenta de resultados (compras-y-negocio)
-- [ ] periodo-recuperacion-payback — en cuánto tiempo recupero una inversión (payback simple y descontado) (compras-y-negocio)
-- [ ] apalancamiento-operativo — grado de apalancamiento operativo: cuánto sube el beneficio si suben las ventas (compras-y-negocio)
-- [ ] nps-clientes — Net Promoter Score (NPS) de una encuesta de clientes (compras-y-negocio)
 - [ ] descuento-ventas-extra-necesarias — cuánto más tengo que vender para compensar un descuento (compras-y-negocio)
 - [ ] umbral-envio-gratis — a partir de qué importe ofrecer el envío gratis sin perder dinero (compras-y-negocio)
 - [ ] plan-anual-o-mensual — descuento real de pagar un plan anual frente al mensual (compras-y-negocio)
@@ -35,6 +30,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] margen-contribucion — publicada el 2026-12-23
+- [x] ebitda-margen — publicada el 2026-12-23
+- [x] periodo-recuperacion-payback — publicada el 2026-12-23
+- [x] apalancamiento-operativo — publicada el 2026-12-23
+- [x] nps-clientes — publicada el 2026-12-23
 - [x] cpm-cpc-ctr — publicada el 2026-12-23
 - [x] churn-mrr-suscripciones — publicada el 2026-12-23
 - [x] fondo-de-maniobra — publicada el 2026-12-23

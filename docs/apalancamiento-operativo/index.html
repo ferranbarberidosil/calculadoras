@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del apalancamiento operativo: cuánto sube el beneficio si suben las ventas | TodoCalcula</title>
+<meta name="description" content="Calcula el grado de apalancamiento operativo de tu negocio y cuánto cambiaría el beneficio si las ventas suben o bajan un porcentaje.">
+<link rel="canonical" href="https://todocalcula.es/apalancamiento-operativo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del apalancamiento operativo: cuánto sube el beneficio si suben las ventas | TodoCalcula">
+<meta property="og:description" content="Calcula el grado de apalancamiento operativo de tu negocio y cuánto cambiaría el beneficio si las ventas suben o bajan un porcentaje.">
+<meta property="og:url" content="https://todocalcula.es/apalancamiento-operativo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Grado de apalancamiento operativo", "url": "https://todocalcula.es/apalancamiento-operativo/", "description": "Calcula el grado de apalancamiento operativo de tu negocio y cuánto cambiaría el beneficio si las ventas suben o bajan un porcentaje.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es bueno un apalancamiento alto?", "acceptedAnswer": {"@type": "Answer", "text": "Es más riesgo: amplifica las subidas y también las bajadas. Es cómodo si esperas crecer y peligroso si las ventas son inestables."}}, {"@type": "Question", "name": "¿Qué es el margen de seguridad?", "acceptedAnswer": {"@type": "Answer", "text": "Cuánto pueden caer las ventas antes de entrar en pérdidas. Es justo la inversa del GAO."}}, {"@type": "Question", "name": "¿Y el apalancamiento financiero?", "acceptedAnswer": {"@type": "Answer", "text": "Es el mismo efecto pero causado por la deuda: los intereses son un coste fijo más. Juntos forman el apalancamiento total."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Grado de apalancamiento operativo", "item": "https://todocalcula.es/apalancamiento-operativo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Grado de apalancamiento operativo</span></nav>
+  <h1>Grado de apalancamiento operativo</h1>
+  <p class="intro">Escribe tus ventas, los costes variables, los costes fijos y cuánto prevés que cambien las ventas. Te decimos cuánto se movería el beneficio.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ven"><span class="et">Ventas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="1" id="ven" name="ven" value="200000"><span>€</span></div></label><label class="campo" for="cv"><span class="et">Costes variables</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="cv" name="cv" value="120000"><span>€</span></div></label><label class="campo" for="cf"><span class="et">Costes fijos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="cf" name="cf" value="50000"><span>€</span></div></label><label class="campo" for="var"><span class="et">Cambio previsto en las ventas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="-100" id="var" name="var" value="10"><span>%</span></div><small>En negativo si bajan.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">GAO = margen de contribución / beneficio = (ventas − costes variables) / (ventas − costes variables − costes fijos)</code>
+<code class="formula">cambio del beneficio ≈ GAO × cambio de las ventas</code>
+<h2>Ejemplo</h2>
+<p>Con 200.000 € de ventas, 120.000 € de costes variables y 50.000 € de fijos, el margen de contribución es de 80.000 € y el beneficio de 30.000 €. El GAO es 80.000 / 30.000 = <strong>2,67</strong>: si las ventas suben un 10 %, el beneficio sube un 26,7 %, hasta 38.000 €. Si bajan un 10 %, el beneficio cae lo mismo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuantos más costes fijos tiene un negocio, mayor es su apalancamiento: gana mucho cuando las ventas suben y sufre mucho cuando bajan. Cerca del punto de equilibrio el GAO se dispara, porque un pequeño cambio de ventas cambia mucho un beneficio pequeño.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es bueno un apalancamiento alto?</summary><p>Es más riesgo: amplifica las subidas y también las bajadas. Es cómodo si esperas crecer y peligroso si las ventas son inestables.</p></details><details><summary>¿Qué es el margen de seguridad?</summary><p>Cuánto pueden caer las ventas antes de entrar en pérdidas. Es justo la inversa del GAO.</p></details><details><summary>¿Y el apalancamiento financiero?</summary><p>Es el mismo efecto pero causado por la deuda: los intereses son un coste fijo más. Juntos forman el apalancamiento total.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../margen-contribucion/"><strong>Margen de contribución</strong><span>Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../roe-roa-rentabilidad/"><strong>ROE y ROA: rentabilidad financiera y económica</strong><span>Calcula el ROE (rentabilidad financiera) y el ROA (rentabilidad económica) de una empresa a partir del beneficio, el activo y el patrimonio neto.</span></a><a class="tarjeta" href="../ebitda-margen/"><strong>EBITDA y margen EBITDA</strong><span>Calcula el EBITDA y el margen EBITDA de una empresa desde el beneficio neto o desde los ingresos y gastos, con el EBIT y el margen neto.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ven", "tipo": "numero"}, {"id": "cv", "tipo": "numero"}, {"id": "cf", "tipo": "numero"}, {"id": "var", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var mc = v.ven - v.cv;
+var bai = mc - v.cf;
+if (bai <= 0) return "Con estos datos el negocio no tiene beneficio: el apalancamiento operativo solo tiene sentido por encima del punto de equilibrio.";
+var gao = mc / bai;
+var ven2 = v.ven * (1 + v.var / 100);
+var bai2 = (ven2 - v.cv * (1 + v.var / 100)) - v.cf;
+return [
+  ["Grado de apalancamiento operativo", gao, "num"],
+  ["Beneficio actual", bai, "eur"],
+  ["Beneficio con el cambio de ventas", bai2, "eur"],
+  ["Cambio del beneficio", (bai2 - bai) / bai * 100, "pct"],
+  ["Margen de seguridad sobre el punto de equilibrio", bai / mc * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

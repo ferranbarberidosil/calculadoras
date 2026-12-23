@@ -2081,4 +2081,236 @@ return r;
         ],
         "relacionadas": ["fondo-de-maniobra", "deuda-ebitda-empresa", "margen-beneficio", "apalancamiento-rentabilidad"],
     },
+    {
+        "slug": "margen-contribucion",
+        "titulo": "Margen de contribución",
+        "titulo_seo": "Calculadora del margen de contribución unitario, total y en porcentaje",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.",
+        "palabras": ["margen de contribucion", "margen de contribucion unitario", "ratio de contribucion", "costes variables", "contribucion marginal", "calcular margen de contribucion"],
+        "intro": "Escribe el precio de venta, el coste variable de cada unidad, las unidades vendidas y tus costes fijos. Te damos el margen de contribución y lo que deja para cubrir los fijos.",
+        "campos": [
+            {"id": "pre", "etiqueta": "Precio de venta por unidad (sin IVA)", "valor": 50, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "cvu", "etiqueta": "Coste variable por unidad", "valor": 30, "unidad": "€", "min": 0, "paso": 0.5, "ayuda": "Materia prima, envío, comisiones… todo lo que sube con cada unidad vendida."},
+            {"id": "uds", "etiqueta": "Unidades vendidas", "valor": 1000, "unidad": "unidades", "min": 0, "paso": 1},
+            {"id": "cf", "etiqueta": "Costes fijos del periodo", "valor": 15000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+if (v.pre <= 0) return "Escribe un precio de venta mayor que 0.";
+var mcu = v.pre - v.cvu;
+var r = [
+  ["Margen de contribución por unidad", mcu, "eur"],
+  ["Ratio de contribución", mcu / v.pre * 100, "pct"],
+  ["Margen de contribución total", mcu * v.uds, "eur"],
+  ["Beneficio tras costes fijos", mcu * v.uds - v.cf, "eur"],
+];
+if (mcu > 0) {
+  r.push(["Unidades para cubrir los costes fijos", v.cf / mcu, "num"]);
+  r.push(["Ventas para cubrir los costes fijos", v.cf / (mcu / v.pre), "eur"]);
+} else r.push(["Aviso", "Cada unidad vendida no cubre ni su coste variable", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">margen de contribución unitario = precio − coste variable unitario</code>
+<code class="formula">ratio de contribución = margen unitario / precio × 100</code>
+<code class="formula">beneficio = margen unitario × unidades − costes fijos</code>
+<h2>Ejemplo</h2>
+<p>Un producto que se vende a 50 € y tiene 30 € de costes variables deja <strong>20 €</strong> por unidad, un 40 % del precio. Con 1.000 unidades, el margen de contribución total es de 20.000 €; tras pagar 15.000 € de costes fijos quedan 5.000 € de beneficio. Para cubrir los fijos hacen falta 750 unidades, es decir, 37.500 € de ventas.</p>
+<h2>Para qué sirve</h2>
+<p>El margen de contribución dice cuánto aporta cada venta a pagar los costes fijos y, una vez cubiertos, al beneficio. Sirve para decidir qué productos empujar, si aceptar un pedido con descuento o si conviene dejar de vender algo.</p>
+""",
+        "faq": [
+            ("¿En qué se diferencia del margen bruto?", "El margen bruto resta el coste de la mercancía; el de contribución resta todos los costes variables, incluidos envíos, comisiones de venta o de pago."),
+            ("¿Es lo mismo que el punto de equilibrio?", "Están relacionados: el punto de equilibrio son los costes fijos divididos entre el margen de contribución unitario."),
+            ("¿Un producto con margen de contribución bajo se debe eliminar?", "No necesariamente: si es positivo, ayuda a pagar los fijos. Lo que no tiene sentido es vender por debajo del coste variable, salvo como estrategia puntual."),
+        ],
+        "relacionadas": ["punto-equilibrio", "margen-beneficio", "apalancamiento-operativo", "margen-vs-markup"],
+    },
+    {
+        "slug": "ebitda-margen",
+        "titulo": "EBITDA y margen EBITDA",
+        "titulo_seo": "Calculadora de EBITDA y margen EBITDA a partir de la cuenta de resultados",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el EBITDA y el margen EBITDA de una empresa desde el beneficio neto o desde los ingresos y gastos, con el EBIT y el margen neto.",
+        "palabras": ["ebitda", "calcular ebitda", "margen ebitda", "ebit", "beneficio operativo", "resultado de explotacion", "ebitda formula"],
+        "intro": "Escribe el beneficio neto, los impuestos, los intereses, las amortizaciones y las ventas. Te damos el EBITDA, el EBIT y sus márgenes.",
+        "campos": [
+            {"id": "ven", "etiqueta": "Ventas (cifra de negocio)", "valor": 2000000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "bn", "etiqueta": "Beneficio neto", "valor": 150000, "unidad": "€", "paso": 1000},
+            {"id": "imp", "etiqueta": "Impuesto sobre beneficios", "valor": 50000, "unidad": "€", "paso": 1000},
+            {"id": "int", "etiqueta": "Gastos financieros netos (intereses)", "valor": 40000, "unidad": "€", "paso": 1000},
+            {"id": "amo", "etiqueta": "Amortizaciones y deterioros", "valor": 110000, "unidad": "€", "min": 0, "paso": 1000},
+        ],
+        "calculo": r"""
+var ebit = v.bn + v.imp + v.int;
+var ebitda = ebit + v.amo;
+return [
+  ["EBITDA", ebitda, "eur"],
+  ["Margen EBITDA", ebitda / v.ven * 100, "pct"],
+  ["EBIT (resultado de explotación)", ebit, "eur"],
+  ["Margen EBIT", ebit / v.ven * 100, "pct"],
+  ["Beneficio antes de impuestos", v.bn + v.imp, "eur"],
+  ["Margen neto", v.bn / v.ven * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">EBIT = beneficio neto + impuestos + intereses</code>
+<code class="formula">EBITDA = EBIT + amortizaciones y deterioros</code>
+<code class="formula">margen EBITDA = EBITDA / ventas × 100</code>
+<p>Si tienes los ingresos y gastos, también puedes calcularlo de arriba abajo: ventas menos aprovisionamientos, personal y otros gastos de explotación.</p>
+<h2>Ejemplo</h2>
+<p>Una empresa con 2.000.000 € de ventas gana 150.000 € netos tras pagar 50.000 € de impuestos y 40.000 € de intereses. Su EBIT es de 240.000 € y, sumando 110.000 € de amortizaciones, el EBITDA es de <strong>350.000 €</strong>: un margen EBITDA del 17,5 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El EBITDA aproxima lo que genera el negocio con su actividad, antes de cómo se financia, de los impuestos y del desgaste de los activos. Sirve para comparar empresas, pero no es caja: no descuenta las inversiones que hay que hacer para reponer la maquinaria ni lo que se queda en clientes y existencias.</p>
+""",
+        "faq": [
+            ("¿Qué significan las siglas?", "Earnings Before Interest, Taxes, Depreciation and Amortization: beneficio antes de intereses, impuestos, depreciaciones y amortizaciones."),
+            ("¿Qué es un buen margen EBITDA?", "Depende mucho del sector: en distribución y comercio suele ser bajo y en software o infraestructuras, alto. Compáralo con empresas parecidas."),
+            ("¿Los ingresos financieros se restan?", "Sí: si la empresa tiene ingresos financieros, usa los gastos financieros netos (gastos menos ingresos)."),
+        ],
+        "relacionadas": ["deuda-ebitda-empresa", "roe-roa-rentabilidad", "margen-beneficio", "valoracion-dcf"],
+    },
+    {
+        "slug": "periodo-recuperacion-payback",
+        "titulo": "Periodo de recuperación de una inversión (payback)",
+        "titulo_seo": "Calculadora del payback: en cuánto tiempo recupero una inversión, simple y descontado",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula en cuántos años recuperas una inversión con los flujos de caja de cada año, con el payback simple y el descontado a la tasa que elijas.",
+        "palabras": ["payback", "periodo de recuperacion", "plazo de recuperacion de la inversion", "payback descontado", "cuando recupero la inversion", "calcular payback"],
+        "intro": "Escribe la inversión inicial y el dinero que te dejará cada año, separado por punto y coma. Te decimos cuándo la recuperas, con y sin descontar el valor del dinero en el tiempo.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Inversión inicial", "valor": 50000, "unidad": "€", "min": 1, "paso": 100},
+            {"id": "flu", "etiqueta": "Flujos de caja de cada año, separados por punto y coma", "tipo": "texto", "valor": "12000; 15000; 18000; 20000; 20000", "ejemplo": "12000; 15000; 18000; 20000", "ayuda": "Lo que entra menos lo que sale cada año. Si es el mismo todos los años, repítelo."},
+            {"id": "tasa", "etiqueta": "Tasa de descuento", "valor": 8, "unidad": "%", "min": 0, "max": 100, "paso": 0.5, "ayuda": "La rentabilidad que podrías conseguir en otra inversión parecida."},
+        ],
+        "calculo": r"""
+var f = String(v.flu).split(";").map(function (x) { return parseFloat(x.trim().replace(/\./g, "").replace(",", ".")); }).filter(function (x) { return !isNaN(x); });
+if (!f.length) return "Escribe al menos un flujo de caja.";
+function pb(desc) {
+  var acum = -v.inv;
+  for (var i = 0; i < f.length; i++) {
+    var x = desc ? f[i] / Math.pow(1 + v.tasa / 100, i + 1) : f[i];
+    if (acum + x >= 0 && x > 0) return i + (-acum) / x;
+    acum += x;
+  }
+  return null;
+}
+var s = pb(false), d = pb(true);
+var van = -v.inv, tot = 0;
+for (var i = 0; i < f.length; i++) { van += f[i] / Math.pow(1 + v.tasa / 100, i + 1); tot += f[i]; }
+return [
+  ["Payback simple", s === null ? "No se recupera en los años indicados" : s, s === null ? "texto" : "anios"],
+  ["Payback descontado", d === null ? "No se recupera en los años indicados" : d, d === null ? "texto" : "anios"],
+  ["Suma de los flujos", tot, "eur"],
+  ["VAN al " + String(v.tasa).replace(".", ",") + " %", van, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se van sumando los flujos de cada año a la inversión (en negativo) hasta que el acumulado llega a cero. El año en que se cruza se reparte en proporción:</p>
+<code class="formula">payback = años completos + lo que falta por recuperar / flujo del año siguiente</code>
+<p>En el payback descontado, cada flujo se divide antes entre (1 + tasa)<sup>año</sup>, porque un euro dentro de cinco años vale menos que uno hoy.</p>
+<h2>Ejemplo</h2>
+<p>Inviertes 50.000 € y ganas 12.000, 15.000, 18.000, 20.000 y 20.000 € en los cinco años siguientes. Tras tres años llevas 45.000 €; faltan 5.000 € de los 20.000 € del cuarto año, así que el payback simple es de <strong>3,25 años</strong>. Descontando al 8 %, la recuperación se retrasa a unos 3,8 años.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El payback mide el riesgo y la liquidez: cuanto antes recuperas, menos expuesto estás. Pero no dice cuánto ganas después; para eso mira el VAN o la TIR.</p>
+""",
+        "faq": [
+            ("¿Qué payback es bueno?", "Depende del sector y del riesgo. Muchas pymes buscan recuperar las inversiones pequeñas en 2 o 3 años; en infraestructuras se aceptan plazos mucho más largos."),
+            ("¿Por qué es mejor el descontado?", "Porque tiene en cuenta que el dinero futuro vale menos que el de hoy. El simple es más fácil, pero siempre sale más corto."),
+            ("¿Puedo poner flujos negativos?", "Sí: si algún año hay que invertir más, ponlo en negativo y se restará del acumulado."),
+        ],
+        "relacionadas": ["valor-actual-neto-van", "tir-inversion", "roi-marketing", "punto-equilibrio"],
+    },
+    {
+        "slug": "apalancamiento-operativo",
+        "titulo": "Grado de apalancamiento operativo",
+        "titulo_seo": "Calculadora del apalancamiento operativo: cuánto sube el beneficio si suben las ventas",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el grado de apalancamiento operativo de tu negocio y cuánto cambiaría el beneficio si las ventas suben o bajan un porcentaje.",
+        "palabras": ["apalancamiento operativo", "grado de apalancamiento operativo", "gao", "palanca operativa", "costes fijos y beneficio", "sensibilidad del beneficio a las ventas"],
+        "intro": "Escribe tus ventas, los costes variables, los costes fijos y cuánto prevés que cambien las ventas. Te decimos cuánto se movería el beneficio.",
+        "campos": [
+            {"id": "ven", "etiqueta": "Ventas", "valor": 200000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "cv", "etiqueta": "Costes variables", "valor": 120000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "cf", "etiqueta": "Costes fijos", "valor": 50000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "var", "etiqueta": "Cambio previsto en las ventas", "valor": 10, "unidad": "%", "min": -100, "paso": 1, "ayuda": "En negativo si bajan."},
+        ],
+        "calculo": r"""
+var mc = v.ven - v.cv;
+var bai = mc - v.cf;
+if (bai <= 0) return "Con estos datos el negocio no tiene beneficio: el apalancamiento operativo solo tiene sentido por encima del punto de equilibrio.";
+var gao = mc / bai;
+var ven2 = v.ven * (1 + v.var / 100);
+var bai2 = (ven2 - v.cv * (1 + v.var / 100)) - v.cf;
+return [
+  ["Grado de apalancamiento operativo", gao, "num"],
+  ["Beneficio actual", bai, "eur"],
+  ["Beneficio con el cambio de ventas", bai2, "eur"],
+  ["Cambio del beneficio", (bai2 - bai) / bai * 100, "pct"],
+  ["Margen de seguridad sobre el punto de equilibrio", bai / mc * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">GAO = margen de contribución / beneficio = (ventas − costes variables) / (ventas − costes variables − costes fijos)</code>
+<code class="formula">cambio del beneficio ≈ GAO × cambio de las ventas</code>
+<h2>Ejemplo</h2>
+<p>Con 200.000 € de ventas, 120.000 € de costes variables y 50.000 € de fijos, el margen de contribución es de 80.000 € y el beneficio de 30.000 €. El GAO es 80.000 / 30.000 = <strong>2,67</strong>: si las ventas suben un 10 %, el beneficio sube un 26,7 %, hasta 38.000 €. Si bajan un 10 %, el beneficio cae lo mismo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuantos más costes fijos tiene un negocio, mayor es su apalancamiento: gana mucho cuando las ventas suben y sufre mucho cuando bajan. Cerca del punto de equilibrio el GAO se dispara, porque un pequeño cambio de ventas cambia mucho un beneficio pequeño.</p>
+""",
+        "faq": [
+            ("¿Es bueno un apalancamiento alto?", "Es más riesgo: amplifica las subidas y también las bajadas. Es cómodo si esperas crecer y peligroso si las ventas son inestables."),
+            ("¿Qué es el margen de seguridad?", "Cuánto pueden caer las ventas antes de entrar en pérdidas. Es justo la inversa del GAO."),
+            ("¿Y el apalancamiento financiero?", "Es el mismo efecto pero causado por la deuda: los intereses son un coste fijo más. Juntos forman el apalancamiento total."),
+        ],
+        "relacionadas": ["margen-contribucion", "punto-equilibrio", "roe-roa-rentabilidad", "ebitda-margen"],
+    },
+    {
+        "slug": "nps-clientes",
+        "titulo": "NPS (Net Promoter Score) de clientes",
+        "titulo_seo": "Calculadora del NPS (Net Promoter Score): promotores, pasivos y detractores",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el Net Promoter Score de tus clientes a partir de las respuestas de 0 a 10, con el porcentaje de promotores, pasivos y detractores.",
+        "palabras": ["nps", "net promoter score", "calcular nps", "promotores detractores", "satisfaccion del cliente", "indice de recomendacion", "como se calcula el nps"],
+        "intro": "Escribe cuántos clientes han respondido cada grupo de notas en la pregunta «¿Recomendarías nuestra empresa?». Te damos el NPS y su interpretación.",
+        "campos": [
+            {"id": "pro", "etiqueta": "Promotores (respuestas de 9 y 10)", "valor": 120, "unidad": "respuestas", "min": 0, "paso": 1},
+            {"id": "pas", "etiqueta": "Pasivos (respuestas de 7 y 8)", "valor": 50, "unidad": "respuestas", "min": 0, "paso": 1},
+            {"id": "det", "etiqueta": "Detractores (respuestas de 0 a 6)", "valor": 30, "unidad": "respuestas", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var t = v.pro + v.pas + v.det;
+if (t <= 0) return "Escribe al menos una respuesta.";
+var nps = (v.pro - v.det) / t * 100;
+var ver = nps < 0 ? "Negativo: hay más detractores que promotores" : (nps < 30 ? "Positivo, con margen de mejora" : (nps < 70 ? "Bueno" : "Excelente"));
+return [
+  ["NPS", nps, "num"],
+  ["Promotores", v.pro / t * 100, "pct"],
+  ["Pasivos", v.pas / t * 100, "pct"],
+  ["Detractores", v.det / t * 100, "pct"],
+  ["Respuestas totales", t, "int"],
+  ["Valoración orientativa", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se pregunta a los clientes, de 0 a 10, si recomendarían la empresa a un amigo. Las respuestas se agrupan en promotores (9 y 10), pasivos (7 y 8) y detractores (0 a 6).</p>
+<code class="formula">NPS = % de promotores − % de detractores</code>
+<p>El resultado va de −100 (todos detractores) a +100 (todos promotores). Los pasivos no suman ni restan, pero cuentan en el total.</p>
+<h2>Ejemplo</h2>
+<p>Con 120 promotores, 50 pasivos y 30 detractores (200 respuestas), hay un 60 % de promotores y un 15 % de detractores: el NPS es <strong>45</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las referencias de la tabla son orientativas: el NPS cambia mucho entre sectores y países. Lo más útil es seguir tu propio NPS en el tiempo y leer los comentarios de los detractores para saber qué mejorar.</p>
+""",
+        "faq": [
+            ("¿El NPS es un porcentaje?", "No: es una diferencia entre dos porcentajes y se expresa como un número entre −100 y 100."),
+            ("¿Cuántas respuestas necesito?", "Con pocas respuestas el NPS cambia mucho por azar. A partir de unas 100 empieza a ser más estable."),
+            ("¿Y el eNPS?", "Es la misma pregunta hecha a los empleados sobre la empresa como lugar de trabajo. También tenemos calculadora para eso."),
+        ],
+        "relacionadas": ["enps-satisfaccion-empleados", "churn-mrr-suscripciones", "valor-vida-cliente-ltv", "porcentaje"],
+    },
 ]

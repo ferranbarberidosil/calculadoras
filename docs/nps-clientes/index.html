@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del NPS (Net Promoter Score): promotores, pasivos y detractores | TodoCalcula</title>
+<meta name="description" content="Calcula el Net Promoter Score de tus clientes a partir de las respuestas de 0 a 10, con el porcentaje de promotores, pasivos y detractores.">
+<link rel="canonical" href="https://todocalcula.es/nps-clientes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del NPS (Net Promoter Score): promotores, pasivos y detractores | TodoCalcula">
+<meta property="og:description" content="Calcula el Net Promoter Score de tus clientes a partir de las respuestas de 0 a 10, con el porcentaje de promotores, pasivos y detractores.">
+<meta property="og:url" content="https://todocalcula.es/nps-clientes/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "NPS (Net Promoter Score) de clientes", "url": "https://todocalcula.es/nps-clientes/", "description": "Calcula el Net Promoter Score de tus clientes a partir de las respuestas de 0 a 10, con el porcentaje de promotores, pasivos y detractores.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El NPS es un porcentaje?", "acceptedAnswer": {"@type": "Answer", "text": "No: es una diferencia entre dos porcentajes y se expresa como un número entre −100 y 100."}}, {"@type": "Question", "name": "¿Cuántas respuestas necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Con pocas respuestas el NPS cambia mucho por azar. A partir de unas 100 empieza a ser más estable."}}, {"@type": "Question", "name": "¿Y el eNPS?", "acceptedAnswer": {"@type": "Answer", "text": "Es la misma pregunta hecha a los empleados sobre la empresa como lugar de trabajo. También tenemos calculadora para eso."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "NPS (Net Promoter Score) de clientes", "item": "https://todocalcula.es/nps-clientes/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>NPS (Net Promoter Score) de clientes</span></nav>
+  <h1>NPS (Net Promoter Score) de clientes</h1>
+  <p class="intro">Escribe cuántos clientes han respondido cada grupo de notas en la pregunta «¿Recomendarías nuestra empresa?». Te damos el NPS y su interpretación.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pro"><span class="et">Promotores (respuestas de 9 y 10)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="pro" name="pro" value="120"><span>respuestas</span></div></label><label class="campo" for="pas"><span class="et">Pasivos (respuestas de 7 y 8)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="pas" name="pas" value="50"><span>respuestas</span></div></label><label class="campo" for="det"><span class="et">Detractores (respuestas de 0 a 6)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="det" name="det" value="30"><span>respuestas</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Se pregunta a los clientes, de 0 a 10, si recomendarían la empresa a un amigo. Las respuestas se agrupan en promotores (9 y 10), pasivos (7 y 8) y detractores (0 a 6).</p>
+<code class="formula">NPS = % de promotores − % de detractores</code>
+<p>El resultado va de −100 (todos detractores) a +100 (todos promotores). Los pasivos no suman ni restan, pero cuentan en el total.</p>
+<h2>Ejemplo</h2>
+<p>Con 120 promotores, 50 pasivos y 30 detractores (200 respuestas), hay un 60 % de promotores y un 15 % de detractores: el NPS es <strong>45</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las referencias de la tabla son orientativas: el NPS cambia mucho entre sectores y países. Lo más útil es seguir tu propio NPS en el tiempo y leer los comentarios de los detractores para saber qué mejorar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿El NPS es un porcentaje?</summary><p>No: es una diferencia entre dos porcentajes y se expresa como un número entre −100 y 100.</p></details><details><summary>¿Cuántas respuestas necesito?</summary><p>Con pocas respuestas el NPS cambia mucho por azar. A partir de unas 100 empieza a ser más estable.</p></details><details><summary>¿Y el eNPS?</summary><p>Es la misma pregunta hecha a los empleados sobre la empresa como lugar de trabajo. También tenemos calculadora para eso.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../enps-satisfaccion-empleados/"><strong>Calculadora de eNPS</strong><span>Calcula el eNPS (Employee Net Promoter Score) de tu plantilla a partir de las respuestas de 0 a 10 de una encuesta, con su interpretación.</span></a><a class="tarjeta" href="../churn-mrr-suscripciones/"><strong>Churn y MRR de un negocio de suscripción</strong><span>Calcula la tasa de bajas (churn), el MRR, el ARR y cómo evolucionarán tus suscriptores e ingresos en los próximos meses.</span></a><a class="tarjeta" href="../valor-vida-cliente-ltv/"><strong>Valor de vida del cliente (LTV)</strong><span>Calcula el valor de vida de un cliente (LTV) en ventas y en margen, el ratio LTV/CAC y cuánto puedes gastar como máximo en captar un cliente.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pro", "tipo": "numero"}, {"id": "pas", "tipo": "numero"}, {"id": "det", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var t = v.pro + v.pas + v.det;
+if (t <= 0) return "Escribe al menos una respuesta.";
+var nps = (v.pro - v.det) / t * 100;
+var ver = nps < 0 ? "Negativo: hay más detractores que promotores" : (nps < 30 ? "Positivo, con margen de mejora" : (nps < 70 ? "Bueno" : "Excelente"));
+return [
+  ["NPS", nps, "num"],
+  ["Promotores", v.pro / t * 100, "pct"],
+  ["Pasivos", v.pas / t * 100, "pct"],
+  ["Detractores", v.det / t * 100, "pct"],
+  ["Respuestas totales", t, "int"],
+  ["Valoración orientativa", ver, "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

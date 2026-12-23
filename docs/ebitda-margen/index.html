@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de EBITDA y margen EBITDA a partir de la cuenta de resultados | TodoCalcula</title>
+<meta name="description" content="Calcula el EBITDA y el margen EBITDA de una empresa desde el beneficio neto o desde los ingresos y gastos, con el EBIT y el margen neto.">
+<link rel="canonical" href="https://todocalcula.es/ebitda-margen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de EBITDA y margen EBITDA a partir de la cuenta de resultados | TodoCalcula">
+<meta property="og:description" content="Calcula el EBITDA y el margen EBITDA de una empresa desde el beneficio neto o desde los ingresos y gastos, con el EBIT y el margen neto.">
+<meta property="og:url" content="https://todocalcula.es/ebitda-margen/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "EBITDA y margen EBITDA", "url": "https://todocalcula.es/ebitda-margen/", "description": "Calcula el EBITDA y el margen EBITDA de una empresa desde el beneficio neto o desde los ingresos y gastos, con el EBIT y el margen neto.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significan las siglas?", "acceptedAnswer": {"@type": "Answer", "text": "Earnings Before Interest, Taxes, Depreciation and Amortization: beneficio antes de intereses, impuestos, depreciaciones y amortizaciones."}}, {"@type": "Question", "name": "¿Qué es un buen margen EBITDA?", "acceptedAnswer": {"@type": "Answer", "text": "Depende mucho del sector: en distribución y comercio suele ser bajo y en software o infraestructuras, alto. Compáralo con empresas parecidas."}}, {"@type": "Question", "name": "¿Los ingresos financieros se restan?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: si la empresa tiene ingresos financieros, usa los gastos financieros netos (gastos menos ingresos)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "EBITDA y margen EBITDA", "item": "https://todocalcula.es/ebitda-margen/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>EBITDA y margen EBITDA</span></nav>
+  <h1>EBITDA y margen EBITDA</h1>
+  <p class="intro">Escribe el beneficio neto, los impuestos, los intereses, las amortizaciones y las ventas. Te damos el EBITDA, el EBIT y sus márgenes.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ven"><span class="et">Ventas (cifra de negocio)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="1" id="ven" name="ven" value="2000000"><span>€</span></div></label><label class="campo" for="bn"><span class="et">Beneficio neto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" id="bn" name="bn" value="150000"><span>€</span></div></label><label class="campo" for="imp"><span class="et">Impuesto sobre beneficios</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" id="imp" name="imp" value="50000"><span>€</span></div></label><label class="campo" for="int"><span class="et">Gastos financieros netos (intereses)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" id="int" name="int" value="40000"><span>€</span></div></label><label class="campo" for="amo"><span class="et">Amortizaciones y deterioros</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="amo" name="amo" value="110000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">EBIT = beneficio neto + impuestos + intereses</code>
+<code class="formula">EBITDA = EBIT + amortizaciones y deterioros</code>
+<code class="formula">margen EBITDA = EBITDA / ventas × 100</code>
+<p>Si tienes los ingresos y gastos, también puedes calcularlo de arriba abajo: ventas menos aprovisionamientos, personal y otros gastos de explotación.</p>
+<h2>Ejemplo</h2>
+<p>Una empresa con 2.000.000 € de ventas gana 150.000 € netos tras pagar 50.000 € de impuestos y 40.000 € de intereses. Su EBIT es de 240.000 € y, sumando 110.000 € de amortizaciones, el EBITDA es de <strong>350.000 €</strong>: un margen EBITDA del 17,5 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El EBITDA aproxima lo que genera el negocio con su actividad, antes de cómo se financia, de los impuestos y del desgaste de los activos. Sirve para comparar empresas, pero no es caja: no descuenta las inversiones que hay que hacer para reponer la maquinaria ni lo que se queda en clientes y existencias.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significan las siglas?</summary><p>Earnings Before Interest, Taxes, Depreciation and Amortization: beneficio antes de intereses, impuestos, depreciaciones y amortizaciones.</p></details><details><summary>¿Qué es un buen margen EBITDA?</summary><p>Depende mucho del sector: en distribución y comercio suele ser bajo y en software o infraestructuras, alto. Compáralo con empresas parecidas.</p></details><details><summary>¿Los ingresos financieros se restan?</summary><p>Sí: si la empresa tiene ingresos financieros, usa los gastos financieros netos (gastos menos ingresos).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../deuda-ebitda-empresa/"><strong>Ratio deuda neta / EBITDA</strong><span>Calcula el ratio deuda neta/EBITDA de una empresa, cuántos años de beneficio harían falta para devolver la deuda y la cobertura de intereses.</span></a><a class="tarjeta" href="../roe-roa-rentabilidad/"><strong>ROE y ROA: rentabilidad financiera y económica</strong><span>Calcula el ROE (rentabilidad financiera) y el ROA (rentabilidad económica) de una empresa a partir del beneficio, el activo y el patrimonio neto.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../valoracion-dcf/"><strong>Valoración de una empresa por descuento de flujos (DCF)</strong><span>Calcula el valor de una empresa o de una acción descontando sus flujos de caja libres futuros y un valor terminal con crecimiento perpetuo.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ven", "tipo": "numero"}, {"id": "bn", "tipo": "numero"}, {"id": "imp", "tipo": "numero"}, {"id": "int", "tipo": "numero"}, {"id": "amo", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var ebit = v.bn + v.imp + v.int;
+var ebitda = ebit + v.amo;
+return [
+  ["EBITDA", ebitda, "eur"],
+  ["Margen EBITDA", ebitda / v.ven * 100, "pct"],
+  ["EBIT (resultado de explotación)", ebit, "eur"],
+  ["Margen EBIT", ebit / v.ven * 100, "pct"],
+  ["Beneficio antes de impuestos", v.bn + v.imp, "eur"],
+  ["Margen neto", v.bn / v.ven * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
