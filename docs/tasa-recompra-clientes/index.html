@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de tasa de recompra de clientes y frecuencia de compra | TodoCalcula</title>
+<meta name="description" content="Calcula qué porcentaje de tus clientes repite, cuántas veces compra cada cliente de media, el ticket medio y lo que deja cada cliente en el periodo.">
+<link rel="canonical" href="https://todocalcula.es/tasa-recompra-clientes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de tasa de recompra de clientes y frecuencia de compra | TodoCalcula">
+<meta property="og:description" content="Calcula qué porcentaje de tus clientes repite, cuántas veces compra cada cliente de media, el ticket medio y lo que deja cada cliente en el periodo.">
+<meta property="og:url" content="https://todocalcula.es/tasa-recompra-clientes/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tasa de recompra y frecuencia de compra", "url": "https://todocalcula.es/tasa-recompra-clientes/", "description": "Calcula qué porcentaje de tus clientes repite, cuántas veces compra cada cliente de media, el ticket medio y lo que deja cada cliente en el periodo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué periodo uso?", "acceptedAnswer": {"@type": "Answer", "text": "El que tenga sentido para tu producto: un año es lo más habitual. En periodos cortos la tasa sale más baja porque los clientes no han tenido tiempo de volver."}}, {"@type": "Question", "name": "¿Qué es una buena tasa de recompra?", "acceptedAnswer": {"@type": "Answer", "text": "Depende mucho del sector. Lo importante es que suba con el tiempo; compara tu tasa con la del año anterior."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Tasa de recompra y frecuencia de compra", "item": "https://todocalcula.es/tasa-recompra-clientes/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Tasa de recompra y frecuencia de compra</span></nav>
+  <h1>Tasa de recompra y frecuencia de compra</h1>
+  <p class="intro">Escribe cuántos clientes compraron en el periodo, cuántos lo hicieron más de una vez, el número de pedidos y las ventas. Te damos la tasa de recompra y la frecuencia.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cl"><span class="et">Clientes que compraron en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="cl" name="cl" value="1200"><span>clientes</span></div></label><label class="campo" for="rep"><span class="et">Clientes que compraron más de una vez</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="rep" name="rep" value="300"><span>clientes</span></div></label><label class="campo" for="ped"><span class="et">Pedidos totales</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="ped" name="ped" value="1800"><span>pedidos</span></div></label><label class="campo" for="ven"><span class="et">Ventas totales (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="ven" name="ven" value="72000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">tasa de recompra = clientes con más de un pedido / clientes totales</code>
+<code class="formula">frecuencia de compra = pedidos / clientes</code>
+<code class="formula">pedidos de los que repiten = (pedidos − clientes de una sola compra) / clientes que repiten</code>
+<h2>Ejemplo</h2>
+<p>Una tienda online con 1.200 clientes, de los que 300 han comprado más de una vez, y 1.800 pedidos tiene una tasa de recompra del <strong>25 %</strong> y una frecuencia de 1,5 pedidos por cliente. Los 900 clientes de una sola compra hicieron 900 pedidos, así que los 300 que repiten hicieron 900: 3 cada uno, la mitad de todos los pedidos. Con 72.000 € de ventas, el ticket medio es de 40 € y cada cliente deja 60 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Captar un cliente nuevo suele costar bastante más que conseguir que uno vuelva, por eso la recompra es clave para la rentabilidad. Compárala siempre con el mismo periodo (un año, por ejemplo) y en tu sector: en alimentación es mucho más alta que en muebles o electrónica.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué periodo uso?</summary><p>El que tenga sentido para tu producto: un año es lo más habitual. En periodos cortos la tasa sale más baja porque los clientes no han tenido tiempo de volver.</p></details><details><summary>¿Qué es una buena tasa de recompra?</summary><p>Depende mucho del sector. Lo importante es que suba con el tiempo; compara tu tasa con la del año anterior.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tasa-retencion-clientes/"><strong>Tasa de retención y de recompra de clientes</strong><span>Calcula la tasa de retención de clientes de un periodo, la tasa de abandono y el porcentaje de clientes que vuelven a comprar.</span></a><a class="tarjeta" href="../valor-vida-cliente-ltv/"><strong>Valor de vida del cliente (LTV)</strong><span>Calcula el valor de vida de un cliente (LTV) en ventas y en margen, el ratio LTV/CAC y cuánto puedes gastar como máximo en captar un cliente.</span></a><a class="tarjeta" href="../ticket-medio/"><strong>Ticket medio y ventas necesarias</strong><span>Calcula el ticket medio de tu negocio, los artículos por ticket y cuántas ventas o qué ticket necesitas para llegar a tu objetivo de facturación.</span></a><a class="tarjeta" href="../churn-mrr-suscripciones/"><strong>Churn y MRR de un negocio de suscripción</strong><span>Calcula la tasa de bajas (churn), el MRR, el ARR y cómo evolucionarán tus suscriptores e ingresos en los próximos meses.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cl", "tipo": "numero"}, {"id": "rep", "tipo": "numero"}, {"id": "ped", "tipo": "numero"}, {"id": "ven", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.cl > 0)) return "Escribe cuántos clientes compraron.";
+if (v.rep > v.cl) return "Los clientes que repiten no pueden ser más que el total.";
+if (v.ped < v.cl) return "Los pedidos no pueden ser menos que los clientes: cada cliente hizo al menos uno.";
+var r = [
+  ["Tasa de recompra", v.rep / v.cl * 100, "pct"],
+  ["Frecuencia de compra (pedidos por cliente)", v.ped / v.cl, "num"],
+  ["Clientes que compraron una sola vez", v.cl - v.rep, "int"],
+];
+if (v.rep > 0) r.push(["Pedidos medios de los que repiten", (v.ped - (v.cl - v.rep)) / v.rep, "num"]);
+r.push(["Parte de los pedidos que vienen de clientes que repiten", (v.ped - (v.cl - v.rep)) / v.ped * 100, "pct"]);
+if (v.ven > 0) {
+  r.push(["Ticket medio por pedido", v.ven / v.ped, "eur"]);
+  r.push(["Ventas por cliente en el periodo", v.ven / v.cl, "eur"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

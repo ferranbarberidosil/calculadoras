@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] precio-servicio-coste-hora — precio de un servicio a partir de las horas, el coste por hora y el margen (compras-y-negocio)
-- [ ] entradas-equilibrio-evento — cuántas entradas vender para cubrir los gastos de un evento (compras-y-negocio)
-- [ ] tasa-recompra-clientes — porcentaje de clientes que repiten y frecuencia de compra (compras-y-negocio)
-- [ ] coste-por-lead-cpl — coste por lead y coste por venta de una campaña (compras-y-negocio)
-- [ ] valoracion-inventario-fifo-pmp — valor de las existencias y del coste de ventas con FIFO y precio medio ponderado (compras-y-negocio)
 - [ ] descuento-por-volumen — precio por tramos de cantidad y precio medio por unidad (compras-y-negocio)
 - [ ] comision-marketplace — lo que te queda al vender en un marketplace con comisión, envío y pasarela (compras-y-negocio)
 - [ ] factura-autonomo-retencion — factura de autónomo con IVA y retención de IRPF (necesita fuente de la Agencia Tributaria) (compras-y-negocio)
@@ -35,6 +30,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] precio-servicio-coste-hora — publicada el 2026-12-23
+- [x] entradas-equilibrio-evento — publicada el 2026-12-23
+- [x] tasa-recompra-clientes — publicada el 2026-12-23
+- [x] coste-por-lead-cpl — publicada el 2026-12-23
+- [x] valoracion-inventario-fifo-pmp — publicada el 2026-12-23
 - [x] viscosidad-cp-cst — publicada el 2026-12-23
 - [x] crecimiento-ventas-interanual — publicada el 2026-12-23
 - [x] precio-psicologico — publicada el 2026-12-23

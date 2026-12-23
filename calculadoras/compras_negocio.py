@@ -4144,4 +4144,254 @@ return [
         ],
         "relacionadas": ["punto-equilibrio", "margen-contribucion", "punto-equilibrio-multiproducto", "apalancamiento-operativo"],
     },
+    {
+        "slug": "precio-servicio-coste-hora",
+        "titulo": "Precio de un servicio por horas",
+        "titulo_seo": "Calculadora para presupuestar un servicio: horas, coste por hora, materiales y margen",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el precio de un trabajo o servicio a partir de las horas estimadas, tu coste por hora, los materiales, un margen para imprevistos y tu beneficio.",
+        "palabras": ["presupuesto servicio", "precio de un servicio", "cuanto cobrar por un trabajo", "presupuesto por horas", "precio mano de obra", "calcular presupuesto trabajo", "margen servicio"],
+        "intro": "Escribe cuántas horas te llevará el trabajo, cuánto te cuesta cada hora, los materiales y el margen que quieres ganar. Te damos el precio del presupuesto.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas estimadas del trabajo", "valor": 10, "unidad": "h", "min": 0, "paso": 0.25},
+            {"id": "ch", "etiqueta": "Coste por hora", "valor": 30, "unidad": "€/h", "min": 0, "paso": 0.5, "ayuda": "Lo que te cuesta una hora: tu sueldo o el del empleado, más la parte de gastos generales."},
+            {"id": "imp", "etiqueta": "Margen de horas para imprevistos", "valor": 10, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "mat", "etiqueta": "Materiales y otros gastos del trabajo", "valor": 50, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "mg", "etiqueta": "Margen de beneficio sobre el precio", "valor": 25, "unidad": "%", "min": 0, "max": 95, "paso": 1},
+            {"id": "iva", "etiqueta": "IVA a añadir", "valor": 21, "unidad": "%", "min": 0, "paso": 0.1, "ayuda": "Pon 0 si no aplicas IVA a este servicio."},
+        ],
+        "calculo": r"""
+if (!(v.mg < 100)) return "El margen tiene que ser menor del 100 %.";
+var hr = v.h * (1 + v.imp / 100);
+var cmo = hr * v.ch;
+var coste = cmo + v.mat;
+var p = coste / (1 - v.mg / 100);
+var r = [
+  ["Precio sin IVA", p, "eur"],
+  ["Precio con IVA", p * (1 + v.iva / 100), "eur"],
+  ["Horas con imprevistos", hr, "horas"],
+  ["Coste de la mano de obra", cmo, "eur"],
+  ["Coste total del trabajo", coste, "eur"],
+  ["Beneficio", p - coste, "eur"],
+];
+if (v.h > 0) r.push(["Precio por hora estimada (sin IVA)", p / v.h, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas con imprevistos = horas × (1 + % imprevistos)</code>
+<code class="formula">coste = horas con imprevistos × coste por hora + materiales</code>
+<code class="formula">precio sin IVA = coste / (1 − margen)</code>
+<h2>Ejemplo</h2>
+<p>Un trabajo de 10 horas con un 10 % de imprevistos son 11 horas. A 30 € la hora, la mano de obra cuesta 330 €; con 50 € de materiales, el coste es de 380 €. Para ganar un 25 % sobre el precio hay que cobrar 380 / 0,75 = <strong>506,67 € sin IVA</strong> (613,07 € con un 21 % de IVA), unos 50,67 € por cada hora estimada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El error más común al presupuestar es contar solo las horas productivas y olvidar los desplazamientos, las llamadas o las correcciones: por eso conviene un margen para imprevistos. Si el precio por hora resultante es más alto que el del mercado, revisa tu coste por hora o las horas que dedicas.</p>
+""",
+        "faq": [
+            ("¿Qué es el coste por hora?", "Lo que te cuesta de verdad una hora de trabajo: el sueldo (o lo que quieres ganar tú) más la parte de alquiler, seguros, herramientas y demás gastos generales que corresponde a cada hora."),
+            ("¿Margen sobre el precio o sobre el coste?", "Aquí es sobre el precio: un 25 % de margen significa que de cada 100 € que cobras, 25 € son beneficio. Equivale a un recargo del 33,3 % sobre el coste."),
+        ],
+        "relacionadas": ["tarifa-freelance", "tarifa-efectiva-proyecto", "margen-vs-markup", "precio-hora-maquina"],
+    },
+    {
+        "slug": "entradas-equilibrio-evento",
+        "titulo": "Entradas para cubrir los gastos de un evento",
+        "titulo_seo": "Calculadora de punto de equilibrio de un evento: cuántas entradas vender",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas entradas tienes que vender para cubrir los gastos de un concierto, fiesta o evento, qué parte del aforo es y cuánto ganarías.",
+        "palabras": ["punto de equilibrio evento", "cuantas entradas vender", "rentabilidad concierto", "presupuesto evento", "organizar fiesta entradas", "aforo minimo rentable", "beneficio evento"],
+        "intro": "Escribe los gastos fijos del evento, el precio de la entrada y lo que te cuesta cada asistente. Te decimos cuántas entradas necesitas vender para no perder dinero.",
+        "campos": [
+            {"id": "gf", "etiqueta": "Gastos fijos del evento", "valor": 6000, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Sala, artistas, sonido, seguridad, publicidad, permisos…"},
+            {"id": "p", "etiqueta": "Precio de la entrada (sin IVA)", "valor": 20, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "com", "etiqueta": "Comisión de la plataforma de venta", "valor": 5, "unidad": "%", "min": 0, "max": 100, "paso": 0.1},
+            {"id": "cv", "etiqueta": "Coste por asistente", "valor": 3, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Pulseras, consumición incluida, regalo, limpieza…"},
+            {"id": "ex", "etiqueta": "Ingresos extra por asistente", "valor": 4, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Margen medio de la barra o el merchandising por persona."},
+            {"id": "af", "etiqueta": "Aforo", "valor": 800, "unidad": "personas", "min": 0, "paso": 1},
+            {"id": "pr", "etiqueta": "Entradas que esperas vender", "valor": 500, "unidad": "entradas", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var mu = v.p * (1 - v.com / 100) + v.ex - v.cv;
+if (!(mu > 0)) return "Cada asistente te cuesta más de lo que deja: sube el precio o reduce el coste por asistente.";
+var eq = Math.ceil(v.gf / mu - 1e-9);
+var r = [
+  ["Entradas para cubrir los gastos", eq, "int"],
+  ["Lo que deja cada asistente", mu, "eur"],
+];
+if (v.af > 0) {
+  r.push(["Parte del aforo que hay que llenar", eq / v.af * 100, "pct"]);
+  if (eq > v.af) r.push(["Aviso", "Ni llenando el aforo cubres los gastos", "texto"]);
+  r.push(["Beneficio si se llena", v.af * mu - v.gf, "eur"]);
+}
+if (v.pr > 0) r.push(["Beneficio con las entradas previstas", v.pr * mu - v.gf, "eur"]);
+if (v.pr > 0) r.push(["Precio mínimo de la entrada con las previstas", Math.max(0, (v.gf / v.pr + v.cv - v.ex) / (1 - v.com / 100)), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">lo que deja cada asistente = precio × (1 − comisión) + ingresos extra − coste por asistente</code>
+<code class="formula">entradas de equilibrio = gastos fijos / lo que deja cada asistente</code>
+<h2>Ejemplo</h2>
+<p>Un concierto con 6.000 € de gastos fijos y entradas de 20 €: tras un 5 % de comisión quedan 19 €, más 4 € de margen de barra y menos 3 € de coste por persona, cada asistente deja 20 €. Hacen falta <strong>300 entradas</strong>, el 37,5 % de un aforo de 800. Si vendes 500, ganas 4.000 €; si llenas, 10.000 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el equilibrio está por encima del 60 o 70 % del aforo, el evento es arriesgado: un mal día o la lluvia te dejan en pérdidas. El precio mínimo te dice cuánto tendrías que cobrar para no perder dinero con las entradas que esperas vender.</p>
+""",
+        "faq": [
+            ("¿Por qué el precio va sin IVA?", "Porque el IVA de la entrada no es tuyo: lo ingresas a Hacienda. Si el precio que cobras lo incluye, quítalo antes de escribirlo."),
+            ("¿Cuento las invitaciones?", "No como entradas vendidas, pero sí su coste por asistente. Si regalas muchas, súmalas a los gastos fijos."),
+        ],
+        "relacionadas": ["punto-equilibrio", "mesas-para-evento", "break-even-restaurante", "rentabilidad-food-truck"],
+    },
+    {
+        "slug": "tasa-recompra-clientes",
+        "titulo": "Tasa de recompra y frecuencia de compra",
+        "titulo_seo": "Calculadora de tasa de recompra de clientes y frecuencia de compra",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula qué porcentaje de tus clientes repite, cuántas veces compra cada cliente de media, el ticket medio y lo que deja cada cliente en el periodo.",
+        "palabras": ["tasa de recompra", "repeat purchase rate", "frecuencia de compra", "clientes recurrentes", "porcentaje clientes que repiten", "fidelizacion clientes", "pedidos por cliente"],
+        "intro": "Escribe cuántos clientes compraron en el periodo, cuántos lo hicieron más de una vez, el número de pedidos y las ventas. Te damos la tasa de recompra y la frecuencia.",
+        "campos": [
+            {"id": "cl", "etiqueta": "Clientes que compraron en el periodo", "valor": 1200, "unidad": "clientes", "min": 0, "paso": 1},
+            {"id": "rep", "etiqueta": "Clientes que compraron más de una vez", "valor": 300, "unidad": "clientes", "min": 0, "paso": 1},
+            {"id": "ped", "etiqueta": "Pedidos totales", "valor": 1800, "unidad": "pedidos", "min": 0, "paso": 1},
+            {"id": "ven", "etiqueta": "Ventas totales (opcional)", "valor": 72000, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+if (!(v.cl > 0)) return "Escribe cuántos clientes compraron.";
+if (v.rep > v.cl) return "Los clientes que repiten no pueden ser más que el total.";
+if (v.ped < v.cl) return "Los pedidos no pueden ser menos que los clientes: cada cliente hizo al menos uno.";
+var r = [
+  ["Tasa de recompra", v.rep / v.cl * 100, "pct"],
+  ["Frecuencia de compra (pedidos por cliente)", v.ped / v.cl, "num"],
+  ["Clientes que compraron una sola vez", v.cl - v.rep, "int"],
+];
+if (v.rep > 0) r.push(["Pedidos medios de los que repiten", (v.ped - (v.cl - v.rep)) / v.rep, "num"]);
+r.push(["Parte de los pedidos que vienen de clientes que repiten", (v.ped - (v.cl - v.rep)) / v.ped * 100, "pct"]);
+if (v.ven > 0) {
+  r.push(["Ticket medio por pedido", v.ven / v.ped, "eur"]);
+  r.push(["Ventas por cliente en el periodo", v.ven / v.cl, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">tasa de recompra = clientes con más de un pedido / clientes totales</code>
+<code class="formula">frecuencia de compra = pedidos / clientes</code>
+<code class="formula">pedidos de los que repiten = (pedidos − clientes de una sola compra) / clientes que repiten</code>
+<h2>Ejemplo</h2>
+<p>Una tienda online con 1.200 clientes, de los que 300 han comprado más de una vez, y 1.800 pedidos tiene una tasa de recompra del <strong>25 %</strong> y una frecuencia de 1,5 pedidos por cliente. Los 900 clientes de una sola compra hicieron 900 pedidos, así que los 300 que repiten hicieron 900: 3 cada uno, la mitad de todos los pedidos. Con 72.000 € de ventas, el ticket medio es de 40 € y cada cliente deja 60 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Captar un cliente nuevo suele costar bastante más que conseguir que uno vuelva, por eso la recompra es clave para la rentabilidad. Compárala siempre con el mismo periodo (un año, por ejemplo) y en tu sector: en alimentación es mucho más alta que en muebles o electrónica.</p>
+""",
+        "faq": [
+            ("¿Qué periodo uso?", "El que tenga sentido para tu producto: un año es lo más habitual. En periodos cortos la tasa sale más baja porque los clientes no han tenido tiempo de volver."),
+            ("¿Qué es una buena tasa de recompra?", "Depende mucho del sector. Lo importante es que suba con el tiempo; compara tu tasa con la del año anterior."),
+        ],
+        "relacionadas": ["tasa-retencion-clientes", "valor-vida-cliente-ltv", "ticket-medio", "churn-mrr-suscripciones"],
+    },
+    {
+        "slug": "coste-por-lead-cpl",
+        "titulo": "Coste por lead (CPL) y coste por venta",
+        "titulo_seo": "Calculadora de coste por lead (CPL), coste por venta (CPA) y conversión de una campaña",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el coste por lead, el coste por venta y la conversión de una campaña de publicidad, y si los ingresos compensan la inversión.",
+        "palabras": ["coste por lead", "cpl", "cpa", "coste por adquisicion", "coste por contacto", "conversion leads ventas", "campaña captacion leads"],
+        "intro": "Escribe lo que has invertido en la campaña, los clics, los leads (contactos) y las ventas que salieron de ellos. Te damos el coste de cada lead y de cada venta.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Inversión en la campaña", "valor": 2000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "cl", "etiqueta": "Clics o visitas (opcional)", "valor": 4000, "unidad": "clics", "min": 0, "paso": 1},
+            {"id": "ld", "etiqueta": "Leads conseguidos", "valor": 160, "unidad": "leads", "min": 0, "paso": 1, "ayuda": "Formularios, llamadas, registros…"},
+            {"id": "vt", "etiqueta": "Ventas cerradas", "valor": 12, "unidad": "ventas", "min": 0, "paso": 1},
+            {"id": "im", "etiqueta": "Margen bruto medio por venta (opcional)", "valor": 600, "unidad": "€", "min": 0, "paso": 1, "ayuda": "Lo que te deja cada venta antes de la publicidad."},
+        ],
+        "calculo": r"""
+if (!(v.ld > 0)) return "Escribe cuántos leads has conseguido.";
+if (v.vt > v.ld) return "Las ventas no pueden ser más que los leads.";
+var r = [["Coste por lead (CPL)", v.inv / v.ld, "eur"]];
+if (v.vt > 0) r.push(["Coste por venta (CPA)", v.inv / v.vt, "eur"]);
+r.push(["Conversión de lead a venta", v.vt / v.ld * 100, "pct"]);
+if (v.cl > 0) {
+  r.push(["Conversión de clic a lead", v.ld / v.cl * 100, "pct"]);
+  r.push(["Coste por clic", v.inv / v.cl, "eur"]);
+}
+if (v.im > 0) {
+  var mb = v.vt * v.im;
+  r.push(["Margen generado por las ventas", mb, "eur"]);
+  r.push(["Beneficio de la campaña", mb - v.inv, "eur"]);
+  r.push(["CPL máximo para no perder dinero", v.vt / v.ld * v.im, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">CPL = inversión / leads</code>
+<code class="formula">coste por venta = inversión / ventas</code>
+<code class="formula">CPL máximo = conversión de lead a venta × margen por venta</code>
+<h2>Ejemplo</h2>
+<p>Una campaña de 2.000 € que trae 4.000 clics, 160 leads y 12 ventas tiene un coste por lead de <strong>12,50 €</strong> y un coste por venta de 166,67 €. El 4 % de los clics deja sus datos y el 7,5 % de los leads compra. Si cada venta deja 600 € de margen, la campaña genera 7.200 € y un beneficio de 5.200 €; podrías pagar hasta 45 € por lead sin perder dinero.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un CPL bajo no sirve de nada si esos leads no compran: compara campañas por el coste por venta y por el beneficio. El CPL máximo te dice hasta dónde puedes subir la puja en Google o en redes sociales manteniendo la rentabilidad.</p>
+""",
+        "faq": [
+            ("¿Qué es un lead?", "Un contacto interesado que te deja sus datos: un formulario, una llamada, una solicitud de presupuesto o un registro."),
+            ("¿Qué diferencia hay entre CPL y CPA?", "El CPL es lo que pagas por cada contacto y el CPA (o coste por adquisición) lo que pagas por cada cliente que acaba comprando."),
+        ],
+        "relacionadas": ["coste-adquisicion-cliente-cac", "cpm-cpc-ctr", "presupuesto-marketing-leads", "roas-publicidad"],
+    },
+    {
+        "slug": "valoracion-inventario-fifo-pmp",
+        "titulo": "Valoración de existencias: FIFO y precio medio ponderado",
+        "titulo_seo": "Calculadora de valoración de inventario con FIFO y precio medio ponderado (PMP)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el coste de las ventas y el valor de las existencias finales con el método FIFO y con el precio medio ponderado, a partir de tus compras.",
+        "palabras": ["fifo", "precio medio ponderado", "pmp", "valoracion existencias", "valoracion inventario", "coste de ventas", "metodo fifo ejemplo"],
+        "intro": "Escribe las compras del periodo en orden, como 'cantidad a precio', y las unidades vendidas. Te damos el coste de ventas y el valor del stock con los dos métodos.",
+        "campos": [
+            {"id": "lotes", "etiqueta": "Existencias iniciales y compras, en orden (cantidad a precio)", "tipo": "texto", "valor": "100 a 10; 50 a 12; 80 a 13", "ejemplo": "Por ejemplo: 100 a 10; 50 a 12; 80 a 13"},
+            {"id": "vend", "etiqueta": "Unidades vendidas en el periodo", "valor": 170, "unidad": "uds.", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var p = String(v.lotes || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!p.length) return "Escribe al menos una compra, por ejemplo: 100 a 10.";
+var L = [], n = 0, c = 0;
+for (var i = 0; i < p.length; i++) {
+  var m = p[i].replace(/\s+/g, " ").match(/^([\d.,]+)\s*(?:a|x|@|por|\*)\s*([\d.,]+)/i);
+  if (!m) return "No entiendo '" + p[i] + "'. Escríbelo como 'cantidad a precio', por ejemplo: 100 a 10.";
+  var q = num(m[1]), pr = num(m[2]);
+  if (!(q > 0 && pr >= 0)) return "Revisa la compra '" + p[i] + "'.";
+  L.push([q, pr]); n += q; c += q * pr;
+}
+if (!(v.vend >= 0)) return "Escribe las unidades vendidas.";
+if (v.vend > n) return "Has vendido más unidades (" + v.vend + ") de las que tenías (" + n + ").";
+var res = v.vend, cf = 0;
+for (var j = 0; j < L.length && res > 0; j++) { var t = Math.min(res, L[j][0]); cf += t * L[j][1]; res -= t; }
+var pmp = c / n;
+return [
+  ["Coste de las ventas (FIFO)", cf, "eur"],
+  ["Valor de las existencias finales (FIFO)", c - cf, "eur"],
+  ["Precio medio ponderado (PMP)", pmp, "eur"],
+  ["Coste de las ventas (PMP)", v.vend * pmp, "eur"],
+  ["Valor de las existencias finales (PMP)", (n - v.vend) * pmp, "eur"],
+  ["Unidades en existencias al final", n - v.vend, "num"],
+  ["Diferencia de coste de ventas (PMP − FIFO)", v.vend * pmp - cf, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p><strong>FIFO</strong> (lo primero que entra es lo primero que sale): las unidades vendidas se valoran al precio de las compras más antiguas, y el stock que queda al de las más recientes.</p>
+<p><strong>Precio medio ponderado</strong>: todas las unidades se valoran al mismo precio medio.</p>
+<code class="formula">PMP = suma de (cantidad × precio) / unidades totales</code>
+<code class="formula">existencias finales = coste total de las compras − coste de las ventas</code>
+<h2>Ejemplo</h2>
+<p>Con 100 unidades a 10 €, 50 a 12 € y 80 a 13 € (2.640 € y 230 unidades) y 170 vendidas: con FIFO las ventas cuestan 100 × 10 + 50 × 12 + 20 × 13 = <strong>1.860 €</strong> y las 60 que quedan valen 780 €. Con el precio medio ponderado (11,48 €), las ventas cuestan 1.951,30 € y el stock 688,70 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuando los precios suben, FIFO da un coste de ventas más bajo (y más beneficio) y un stock valorado más cerca del precio actual. En España, el Plan General de Contabilidad (Real Decreto 1514/2007, norma 10.ª) usa como regla general el precio medio ponderado y acepta el FIFO para bienes intercambiables; no contempla el LIFO. Esta calculadora usa el precio medio de todo el periodo; si recalculas el medio tras cada compra (PMP móvil), el resultado puede variar.</p>
+""",
+        "faq": [
+            ("¿Puedo usar LIFO en España?", "No: la norma de registro y valoración 10.ª del Plan General de Contabilidad (Real Decreto 1514/2007) fija como regla general el precio medio ponderado y acepta el FIFO para bienes intercambiables; el LIFO no está previsto."),
+            ("¿Dónde pongo las existencias iniciales?", "Como primera línea de la lista, con su cantidad y su precio de valoración."),
+        ],
+        "relacionadas": ["rotacion-inventario", "coste-almacenamiento-inventario", "precio-medio-acciones", "margen-bruto-operativo-neto"],
+    },
 ]

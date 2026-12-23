@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de valoración de inventario con FIFO y precio medio ponderado (PMP) | TodoCalcula</title>
+<meta name="description" content="Calcula el coste de las ventas y el valor de las existencias finales con el método FIFO y con el precio medio ponderado, a partir de tus compras.">
+<link rel="canonical" href="https://todocalcula.es/valoracion-inventario-fifo-pmp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de valoración de inventario con FIFO y precio medio ponderado (PMP) | TodoCalcula">
+<meta property="og:description" content="Calcula el coste de las ventas y el valor de las existencias finales con el método FIFO y con el precio medio ponderado, a partir de tus compras.">
+<meta property="og:url" content="https://todocalcula.es/valoracion-inventario-fifo-pmp/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Valoración de existencias: FIFO y precio medio ponderado", "url": "https://todocalcula.es/valoracion-inventario-fifo-pmp/", "description": "Calcula el coste de las ventas y el valor de las existencias finales con el método FIFO y con el precio medio ponderado, a partir de tus compras.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo usar LIFO en España?", "acceptedAnswer": {"@type": "Answer", "text": "No: la norma de registro y valoración 10.ª del Plan General de Contabilidad (Real Decreto 1514/2007) fija como regla general el precio medio ponderado y acepta el FIFO para bienes intercambiables; el LIFO no está previsto."}}, {"@type": "Question", "name": "¿Dónde pongo las existencias iniciales?", "acceptedAnswer": {"@type": "Answer", "text": "Como primera línea de la lista, con su cantidad y su precio de valoración."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Valoración de existencias: FIFO y precio medio ponderado", "item": "https://todocalcula.es/valoracion-inventario-fifo-pmp/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Valoración de existencias: FIFO y precio medio ponderado</span></nav>
+  <h1>Valoración de existencias: FIFO y precio medio ponderado</h1>
+  <p class="intro">Escribe las compras del periodo en orden, como &#x27;cantidad a precio&#x27;, y las unidades vendidas. Te damos el coste de ventas y el valor del stock con los dos métodos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="lotes"><span class="et">Existencias iniciales y compras, en orden (cantidad a precio)</span><input type="text" autocomplete="off" id="lotes" name="lotes" value="100 a 10; 50 a 12; 80 a 13" placeholder="Por ejemplo: 100 a 10; 50 a 12; 80 a 13"></label><label class="campo" for="vend"><span class="et">Unidades vendidas en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="vend" name="vend" value="170"><span>uds.</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p><strong>FIFO</strong> (lo primero que entra es lo primero que sale): las unidades vendidas se valoran al precio de las compras más antiguas, y el stock que queda al de las más recientes.</p>
+<p><strong>Precio medio ponderado</strong>: todas las unidades se valoran al mismo precio medio.</p>
+<code class="formula">PMP = suma de (cantidad × precio) / unidades totales</code>
+<code class="formula">existencias finales = coste total de las compras − coste de las ventas</code>
+<h2>Ejemplo</h2>
+<p>Con 100 unidades a 10 €, 50 a 12 € y 80 a 13 € (2.640 € y 230 unidades) y 170 vendidas: con FIFO las ventas cuestan 100 × 10 + 50 × 12 + 20 × 13 = <strong>1.860 €</strong> y las 60 que quedan valen 780 €. Con el precio medio ponderado (11,48 €), las ventas cuestan 1.951,30 € y el stock 688,70 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuando los precios suben, FIFO da un coste de ventas más bajo (y más beneficio) y un stock valorado más cerca del precio actual. En España, el Plan General de Contabilidad (Real Decreto 1514/2007, norma 10.ª) usa como regla general el precio medio ponderado y acepta el FIFO para bienes intercambiables; no contempla el LIFO. Esta calculadora usa el precio medio de todo el periodo; si recalculas el medio tras cada compra (PMP móvil), el resultado puede variar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Puedo usar LIFO en España?</summary><p>No: la norma de registro y valoración 10.ª del Plan General de Contabilidad (Real Decreto 1514/2007) fija como regla general el precio medio ponderado y acepta el FIFO para bienes intercambiables; el LIFO no está previsto.</p></details><details><summary>¿Dónde pongo las existencias iniciales?</summary><p>Como primera línea de la lista, con su cantidad y su precio de valoración.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rotacion-inventario/"><strong>Rotación de inventario y días de stock</strong><span>Calcula cuántas veces rota tu inventario al año, cuántos días tarda en venderse el stock y el inventario medio de tu negocio.</span></a><a class="tarjeta" href="../coste-almacenamiento-inventario/"><strong>Coste de mantener el inventario</strong><span>Calcula cuánto te cuesta al año tener mercancía en stock: dinero inmovilizado, almacén, seguros y obsolescencia, en euros y en % del inventario.</span></a><a class="tarjeta" href="../precio-medio-acciones/"><strong>Precio medio de compra de acciones</strong><span>Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.</span></a><a class="tarjeta" href="../margen-bruto-operativo-neto/"><strong>Margen bruto, operativo y neto</strong><span>Calcula el margen bruto, el margen operativo (EBIT) y el margen neto de un negocio a partir de las ventas, los costes, los gastos y los impuestos.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "lotes", "tipo": "texto"}, {"id": "vend", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var p = String(v.lotes || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!p.length) return "Escribe al menos una compra, por ejemplo: 100 a 10.";
+var L = [], n = 0, c = 0;
+for (var i = 0; i < p.length; i++) {
+  var m = p[i].replace(/\s+/g, " ").match(/^([\d.,]+)\s*(?:a|x|@|por|\*)\s*([\d.,]+)/i);
+  if (!m) return "No entiendo '" + p[i] + "'. Escríbelo como 'cantidad a precio', por ejemplo: 100 a 10.";
+  var q = num(m[1]), pr = num(m[2]);
+  if (!(q > 0 && pr >= 0)) return "Revisa la compra '" + p[i] + "'.";
+  L.push([q, pr]); n += q; c += q * pr;
+}
+if (!(v.vend >= 0)) return "Escribe las unidades vendidas.";
+if (v.vend > n) return "Has vendido más unidades (" + v.vend + ") de las que tenías (" + n + ").";
+var res = v.vend, cf = 0;
+for (var j = 0; j < L.length && res > 0; j++) { var t = Math.min(res, L[j][0]); cf += t * L[j][1]; res -= t; }
+var pmp = c / n;
+return [
+  ["Coste de las ventas (FIFO)", cf, "eur"],
+  ["Valor de las existencias finales (FIFO)", c - cf, "eur"],
+  ["Precio medio ponderado (PMP)", pmp, "eur"],
+  ["Coste de las ventas (PMP)", v.vend * pmp, "eur"],
+  ["Valor de las existencias finales (PMP)", (n - v.vend) * pmp, "eur"],
+  ["Unidades en existencias al final", n - v.vend, "num"],
+  ["Diferencia de coste de ventas (PMP − FIFO)", v.vend * pmp - cf, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
