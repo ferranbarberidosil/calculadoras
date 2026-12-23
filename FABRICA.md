@@ -6,6 +6,8 @@ Estas son las instrucciones para Claude (o para cualquier IA que trabaje en este
 
 **Objetivo de Ferran (22/12/2026):** llegar a **100 calculadoras en cada categoría**, una categoría tras otra, empezando por **Ahorro e inversión**. Cuando una categoría llegue a 100, sigue con la que tenga menos calculadoras. Las ideas de la categoría en curso están en `ideas-ferran.md` y tienen prioridad.
 
+**Apartados nuevos (23/12/2026):** Ferran ha pedido más apartados como «Día a día». Se han creado Ciencia, Tecnología e informática, Cocina y recetas, Deporte y entrenamiento y Jardín y campo (en `config.py`). Las calculadoras que ya existen **no se mueven** de apartado. Los nuevos se llenan con calculadoras nuevas, empezando por el que tenga menos, con las ideas de `ideas-ferran.md`. Cada apartado nuevo va en su propio archivo de `calculadoras/` (por ejemplo `ciencia.py`). Un apartado sin calculadoras no sale en la web hasta que tenga la primera.
+
 Hay que ampliar la web con calculadoras útiles que la gente busque en Google, sin perder calidad. Es mejor tener pocas calculadoras correctas que muchas con errores.
 
 ## El ciclo automático (una tanda)

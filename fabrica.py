@@ -74,10 +74,15 @@ def esc(t):
     return html.escape(str(t), quote=True)
 
 
+# Apartados con alguna calculadora publicada: los vacíos no salen en el menú.
+CATS_ACTIVAS = None
+
+
 def cabecera(titulo, descripcion, url, prefijo, extra_head=""):
     verif = f'<meta name="google-site-verification" content="{esc(config.GOOGLE_VERIFICATION)}">' if config.GOOGLE_VERIFICATION else ""
     nav = "".join(
         f'<a href="{prefijo}categoria/{k}/">{esc(v[0])}</a>' for k, v in config.CATEGORIAS.items()
+        if CATS_ACTIVAS is None or k in CATS_ACTIVAS
     )
     return f"""<!doctype html>
 <html lang="es">
@@ -340,8 +345,10 @@ def escribir(ruta, contenido):
 
 
 def generar(todas):
+    global CATS_ACTIVAS
     calcs = [c for c in todas if not c.get("revisar")]
     borradores = [c for c in todas if c.get("revisar")]
+    CATS_ACTIVAS = {c["categoria"] for c in calcs}
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()

@@ -45,6 +45,11 @@ CATEGORIAS = {
     "dia-a-dia": ("Día a día", "Gasolina, electricidad, fechas, edad, propinas y otras cuentas cotidianas."),
     "matematicas": ("Matemáticas", "Regla de tres, fracciones, ecuaciones, áreas, volúmenes y notas medias."),
     "conversores": ("Conversores", "Convierte temperaturas, distancias, pesos, pulgadas y tamaños de archivo."),
+    "ciencia": ("Ciencia", "Física y química: movimiento, fuerzas, gases, disoluciones, calor y ondas."),
+    "tecnologia-e-informatica": ("Tecnología e informática", "Redes, almacenamiento, pantallas, consumo de equipos y herramientas para programadores."),
+    "cocina-y-recetas": ("Cocina y recetas", "Adapta recetas, moldes y raciones, tiempos de cocción, panadería y conservación."),
+    "deporte-y-entrenamiento": ("Deporte y entrenamiento", "Fuerza, running, ciclismo, natación, montaña y marcadores deportivos."),
+    "jardin-y-campo": ("Jardín y campo", "Riego, abono, huerto, césped, leña, animales de granja y trabajos en la finca."),
 }
 
 # Panel de la fábrica (docs/fabrica/)
