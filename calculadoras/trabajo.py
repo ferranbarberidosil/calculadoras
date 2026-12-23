@@ -4679,4 +4679,249 @@ return r;
         ],
         "relacionadas": ["tarifa-freelance", "horas-facturables-ocupacion", "cuota-autonomo", "presupuesto-proyecto-freelance"],
     },
+    {
+        "slug": "ganancias-conductor-vtc",
+        "titulo": "Cuánto gana un conductor de VTC o taxi",
+        "titulo_seo": "Calculadora de ganancias de un conductor de VTC o taxi (Uber, Cabify, Bolt): neto al mes y por hora",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula lo que gana de verdad un conductor de VTC o taxi al mes y por hora tras la comisión de la plataforma, el combustible y los gastos fijos.",
+        "palabras": ["cuanto gana un conductor de uber", "ganancias conductor vtc", "cuanto gana un taxista", "sueldo conductor cabify", "ganancias bolt conductor", "rentabilidad vtc"],
+        "intro": "Escribe lo que facturas a la semana, la comisión, los kilómetros y tus gastos. Te decimos cuánto te queda al mes y por cada hora al volante.",
+        "campos": [
+            {"id": "fac", "etiqueta": "Facturación de los viajes a la semana (sin IVA)", "valor": 1000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "com", "etiqueta": "Comisión de la plataforma o de la empresa", "valor": 25, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "h", "etiqueta": "Horas de trabajo a la semana", "valor": 50, "unidad": "h", "min": 1, "paso": 1, "ayuda": "Cuenta también el tiempo esperando viajes y yendo a recoger clientes."},
+            {"id": "km", "etiqueta": "Kilómetros a la semana", "valor": 1200, "unidad": "km", "min": 0, "paso": 10},
+            {"id": "cons", "etiqueta": "Consumo del coche", "valor": 5.5, "unidad": "L/100 km", "min": 0, "paso": 0.1, "ayuda": "Si el coche es eléctrico, pon los kWh/100 km y el precio del kWh en el campo siguiente."},
+            {"id": "pc", "etiqueta": "Precio del combustible", "valor": 1.55, "unidad": "€/L", "min": 0, "paso": 0.01},
+            {"id": "mant", "etiqueta": "Mantenimiento y neumáticos por km", "valor": 0.03, "unidad": "€/km", "min": 0, "paso": 0.01},
+            {"id": "fijos", "etiqueta": "Gastos fijos al mes (coche o licencia, seguro, cuota de autónomo...)", "valor": 900, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var sm = 52 / 12;
+var ing = v.fac * sm;
+var com = ing * v.com / 100;
+var kmm = v.km * sm;
+var comb = kmm * v.cons / 100 * v.pc;
+var mant = kmm * v.mant;
+var neto = ing - com - comb - mant - v.fijos;
+var hm = v.h * sm;
+return [
+  ["Te queda al mes (antes del IRPF)", neto, "eur"],
+  ["Por hora de trabajo", neto / hm, "eur"],
+  ["Facturación al mes", ing, "eur"],
+  ["Comisión al mes", com, "eur"],
+  ["Combustible al mes", comb, "eur"],
+  ["Mantenimiento al mes", mant, "eur"],
+  ["Coste por km recorrido", kmm > 0 ? (comb + mant + v.fijos) / kmm : 0, "eur"],
+  ["Parte de la facturación que te queda", ing > 0 ? neto / ing * 100 : 0, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Pasamos todo a meses con 52 / 12 = 4,33 semanas por mes.</p>
+<code class="formula">te queda = facturación − comisión − combustible − mantenimiento − gastos fijos</code>
+<code class="formula">combustible = km × consumo / 100 × precio</code>
+<code class="formula">por hora = lo que te queda / horas trabajadas al mes</code>
+<h2>Ejemplo</h2>
+<p>Con 1.000 € de viajes a la semana, un 25 % de comisión, 1.200 km semanales con un coche que gasta 5,5 L/100 km a 1,55 €/L, 0,03 €/km de mantenimiento y 900 € de gastos fijos, al mes facturas 4.333 €, pagas 1.083 € de comisión, 443 € de combustible y 156 € de mantenimiento. Te quedan <strong>1.751 €</strong> antes del IRPF: unos 8,08 € por cada una de las 217 horas del mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado es antes del IRPF. Si trabajas por cuenta ajena para una empresa de VTC, tu nómina sigue otras reglas: compara esta cifra con lo que te ofrecen. Si las horas son muchas y la cifra por hora es baja, lo que más pesa suele ser la comisión o el alquiler del coche o la licencia.</p>
+""",
+        "faq": [
+            ("¿Pongo la facturación con IVA o sin IVA?", "Sin IVA. El IVA que cobras en los viajes no es tuyo: lo ingresas a Hacienda, aunque puedes descontar el IVA de tus gastos del negocio."),
+            ("¿Qué gastos fijos incluyo?", "El alquiler o la cuota del coche, el seguro, la licencia o el alquiler de la autorización, la cuota de autónomo, la gestoría, el teléfono y el lavado del coche."),
+            ("¿Por qué cuenta el tiempo de espera?", "Porque es tiempo que dedicas al trabajo aunque no lleves a nadie. Si solo cuentas las horas con cliente, el sueldo por hora parece mucho mayor de lo que es."),
+        ],
+        "relacionadas": ["ganancias-repartidor-rider", "coste-viaje-coche", "sueldo-por-hora", "cuota-autonomo"],
+    },
+    {
+        "slug": "compensa-trabajar-guarderia",
+        "titulo": "¿Compensa trabajar pagando guardería?",
+        "titulo_seo": "Calculadora: ¿compensa trabajar pagando guardería o cuidadora? Lo que te queda del sueldo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto te queda del sueldo después de pagar la guardería o la cuidadora y los gastos de ir a trabajar, y cuánto ganas de verdad por hora.",
+        "palabras": ["compensa trabajar pagando guarderia", "merece la pena trabajar con guarderia", "sueldo menos guarderia", "cuidadora o dejar de trabajar", "coste guarderia sueldo", "trabajar o cuidar a los hijos"],
+        "intro": "Escribe tu sueldo neto, lo que cuesta la guardería o la cuidadora y los gastos de ir a trabajar. Te decimos cuánto te queda de verdad.",
+        "campos": [
+            {"id": "neto", "etiqueta": "Sueldo neto al mes", "valor": 1400, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Si cobras 14 pagas, multiplica la nómina por 14 y divide entre 12."},
+            {"id": "gu", "etiqueta": "Guardería o cuidadora al mes", "valor": 450, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "tr", "etiqueta": "Transporte, comidas y otros gastos de ir a trabajar al mes", "valor": 120, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "ay", "etiqueta": "Ayudas, cheque guardería o deducciones al mes", "valor": 0, "unidad": "€", "min": 0, "paso": 5, "ayuda": "Lo que recuperas al mes por ayudas de tu comunidad, ayuntamiento o empresa, o por deducciones en la renta."},
+            {"id": "h", "etiqueta": "Horas de trabajo al mes", "valor": 160, "unidad": "h", "min": 1, "paso": 1},
+            {"id": "ht", "etiqueta": "Horas de trayecto al mes", "valor": 20, "unidad": "h", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.neto <= 0) return "Escribe un sueldo neto mayor que 0.";
+var queda = v.neto - v.gu - v.tr + v.ay;
+var horas = v.h + v.ht;
+var ver = queda <= 0 ? "En dinero no compensa: los gastos superan al sueldo" : (queda / v.neto < 0.3 ? "Te queda poco: menos del 30 % del sueldo" : "Te queda una parte importante del sueldo");
+return [
+  ["Te queda al mes", queda, "eur"],
+  ["Te queda al año", queda * 12, "eur0"],
+  ["Parte del sueldo que te queda", queda / v.neto * 100, "pct"],
+  ["Ganancia real por hora (con trayectos)", queda / horas, "eur"],
+  ["Sueldo por hora sin descontar nada", v.neto / v.h, "eur"],
+  ["Veredicto", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">te queda = sueldo neto − guardería − gastos de ir a trabajar + ayudas</code>
+<code class="formula">ganancia real por hora = te queda / (horas de trabajo + horas de trayecto)</code>
+<h2>Ejemplo</h2>
+<p>Con 1.400 € netos, 450 € de guardería y 120 € de transporte y comidas, te quedan <strong>830 € al mes</strong>, el 59 % del sueldo. Contando 160 horas de trabajo y 20 de trayecto, ganas de verdad 4,61 € por hora, frente a los 8,75 € por hora de la nómina.</p>
+<h2>Lo que no sale en la cuenta</h2>
+<p>Aunque en dinero quede poco, trabajar suma años cotizados para la jubilación y el paro, mantiene tu experiencia y tu carrera, y el coste de la guardería suele bajar mucho cuando el niño empieza el colegio. Dejar de trabajar unos años puede costar más a largo plazo de lo que ahorras ahora.</p>
+""",
+        "faq": [
+            ("¿Qué ayudas puedo poner?", "Las que de verdad recibas: ayudas de tu comunidad o ayuntamiento para la escuela infantil, el cheque guardería de tu empresa o lo que recuperes en la renta por deducciones. Divide el importe anual entre 12."),
+            ("¿Por qué cuento las horas de trayecto?", "Porque también son tiempo que dedicas a trabajar y durante el que alguien cuida a tu hijo. Con ellas ves lo que ganas de verdad por cada hora fuera de casa."),
+            ("¿Y si somos dos y solo uno se plantea dejarlo?", "Pon el sueldo de quien se plantea dejar de trabajar y el coste completo de la guardería, que es el gasto que desaparecería."),
+        ],
+        "relacionadas": ["compensa-pagar-ahorrar-tiempo", "sueldo-neto-espana", "comparar-ofertas-trabajo", "precio-hora-canguro"],
+    },
+    {
+        "slug": "valor-dia-vacaciones",
+        "titulo": "Cuánto vale un día de vacaciones o de trabajo",
+        "titulo_seo": "Calculadora: cuánto vale en dinero un día de vacaciones o de trabajo según tu sueldo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto vale en dinero un día de vacaciones, un día laborable y un día de trabajo efectivo a partir de tu sueldo bruto anual.",
+        "palabras": ["cuanto vale un dia de vacaciones", "valor dia de trabajo", "cuanto cobro por dia trabajado", "precio dia laborable sueldo", "cuanto valen mis vacaciones", "salario diario"],
+        "intro": "Escribe tu sueldo bruto anual, tus festivos y tus vacaciones. Te decimos cuánto vale cada día y cuánto valen tus vacaciones.",
+        "campos": [
+            {"id": "an", "etiqueta": "Sueldo bruto anual", "valor": 30000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "lab", "etiqueta": "Días laborables al año (lunes a viernes)", "valor": 261, "unidad": "días", "min": 1, "max": 366, "paso": 1, "ayuda": "Un año tiene 260 o 261 días de lunes a viernes. Si trabajas otros días, pon los que te tocan."},
+            {"id": "fes", "etiqueta": "Festivos que caen en días laborables", "valor": 14, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "vac", "etiqueta": "Días laborables de vacaciones", "valor": 22, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "hd", "etiqueta": "Horas por día", "valor": 8, "unidad": "h", "min": 0.5, "paso": 0.5},
+            {"id": "n", "etiqueta": "Días que quieres valorar", "valor": 1, "unidad": "días", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var tr = v.lab - v.fes - v.vac;
+if (tr <= 0) return "Los festivos y las vacaciones no pueden ser más que los días laborables.";
+var dia = v.an / v.lab;
+return [
+  ["Valor de un día laborable (o de vacaciones)", dia, "eur"],
+  ["Valor de los días que quieres valorar", dia * v.n, "eur"],
+  ["Lo que cobras por cada día trabajado de verdad", v.an / tr, "eur"],
+  ["Valor de todas tus vacaciones", dia * v.vac, "eur"],
+  ["Días trabajados de verdad al año", tr, "int"],
+  ["Sueldo por hora trabajada de verdad", v.an / (tr * v.hd), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">valor de un día laborable = sueldo anual / días laborables</code>
+<code class="formula">días trabajados de verdad = laborables − festivos − vacaciones</code>
+<code class="formula">cobro por día trabajado = sueldo anual / días trabajados de verdad</code>
+<p>Las vacaciones y los festivos se pagan igual que un día de trabajo, así que el valor de un día de vacaciones es el de un día laborable. Pero como no los trabajas, cada día que sí trabajas te sale mejor pagado.</p>
+<h2>Ejemplo</h2>
+<p>Con 30.000 € brutos, 261 días laborables, 14 festivos y 22 días de vacaciones, un día laborable vale <strong>114,94 €</strong> y tus vacaciones, 2.528,74 €. Trabajas de verdad 225 días, así que cobras 133,33 € por cada día trabajado y 16,67 € por hora.</p>
+<h2>Para qué sirve</h2>
+<p>Sirve para saber cuánto te descuentan por un día de permiso sin sueldo, cuánto valen las vacaciones que vendes o compras en un plan de retribución flexible, o para comparar una oferta con más días de vacaciones.</p>
+""",
+        "faq": [
+            ("¿Un día de vacaciones vale lo mismo que uno de trabajo?", "Sí: las vacaciones son retribuidas y se cobran como un día normal. La diferencia es que no trabajas, así que lo que cobras por cada día trabajado de verdad es mayor."),
+            ("¿Cuánto me descuentan por un día de permiso no retribuido?", "Depende de tu convenio y de cómo calcule la nómina tu empresa. Muchas dividen el sueldo mensual entre 30 días naturales; esta calculadora usa los días laborables, que es lo útil para comparar ofertas."),
+            ("¿Uso el sueldo bruto o el neto?", "Para comparar con tu empresa o una oferta, el bruto. Si quieres saber lo que te llega al bolsillo, pon el neto anual."),
+        ],
+        "relacionadas": ["sueldo-por-hora", "vacaciones-proporcionales", "comparar-ofertas-trabajo", "cuanto-gano-por-minuto"],
+    },
+    {
+        "slug": "valor-stock-options",
+        "titulo": "Cuánto valen mis stock options",
+        "titulo_seo": "Calculadora de stock options y phantom shares: cuánto ganas si venden la empresa",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto valen tus stock options o phantom shares si se vende la empresa: precio por acción, ganancia bruta, coste de ejercerlas y neto.",
+        "palabras": ["cuanto valen mis stock options", "calculadora stock options", "phantom shares calculadora", "valor opciones startup", "esop calculadora", "precio de ejercicio opciones"],
+        "intro": "Escribe la valoración de la empresa, las acciones totales, tus opciones y su precio de ejercicio. Te decimos cuánto ganarías en una venta.",
+        "campos": [
+            {"id": "val", "etiqueta": "Valoración de la empresa en la venta", "valor": 20000000, "unidad": "€", "min": 0, "paso": 100000},
+            {"id": "acc", "etiqueta": "Acciones o participaciones totales (diluidas)", "valor": 1000000, "min": 1, "paso": 1000, "ayuda": "Todas las acciones contando las opciones de todos los empleados. Lo pone en tu plan o lo sabe la empresa."},
+            {"id": "op", "etiqueta": "Tus opciones o phantom shares", "valor": 5000, "min": 0, "paso": 100},
+            {"id": "ej", "etiqueta": "Precio de ejercicio por acción", "valor": 2, "unidad": "€", "min": 0, "paso": 0.01, "ayuda": "Lo que pagas por cada acción al ejercer. En las phantom shares suele ser 0 o un valor de referencia."},
+            {"id": "con", "etiqueta": "Parte consolidada (vesting)", "valor": 100, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "imp", "etiqueta": "Impuestos estimados sobre la ganancia", "valor": 40, "unidad": "%", "min": 0, "max": 90, "paso": 1, "ayuda": "Tu tipo marginal aproximado. Depende de tu país, tu renta y el tipo de plan."},
+        ],
+        "calculo": r"""
+var pa = v.val / v.acc;
+var n = v.op * v.con / 100;
+var gu = Math.max(0, pa - v.ej);
+var bruto = n * gu;
+var r = [
+  ["Ganancia neta estimada", bruto * (1 - v.imp / 100), "eur"],
+  ["Precio por acción en la venta", pa, "eur"],
+  ["Opciones consolidadas", n, "num"],
+  ["Ganancia bruta", bruto, "eur"],
+  ["Coste de ejercer las opciones", n * v.ej, "eur"],
+  ["Impuestos estimados", bruto * v.imp / 100, "eur"],
+  ["Tu porcentaje de la empresa", v.op / v.acc * 100, "pct"],
+];
+if (pa <= v.ej) r.push(["Aviso", "El precio por acción no supera el de ejercicio: las opciones no valen nada a esta valoración", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">precio por acción = valoración / acciones totales diluidas</code>
+<code class="formula">ganancia bruta = opciones consolidadas × (precio por acción − precio de ejercicio)</code>
+<code class="formula">ganancia neta ≈ ganancia bruta × (1 − impuestos)</code>
+<h2>Ejemplo</h2>
+<p>Si venden la empresa por 20 millones y hay 1.000.000 de acciones diluidas, cada acción vale 20 €. Con 5.000 opciones consolidadas a 2 € de ejercicio ganas 18 € por opción: 90.000 € brutos. Con un 40 % de impuestos te quedan unos <strong>54.000 €</strong>. Tienes el 0,5 % de la empresa.</p>
+<h2>Lo que puede cambiar el resultado</h2>
+<p>Es una estimación. En una venta real, los inversores suelen cobrar antes gracias a las preferencias de liquidación, y a veces hay deuda o gastos de la operación que reducen lo que llega a los accionistas. Además, la tributación depende de tu país y del plan: en España, por ejemplo, la ganancia de las opciones de empleados suele tributar como rendimiento del trabajo. Consulta las condiciones de tu plan y a un asesor antes de decidir.</p>
+""",
+        "faq": [
+            ("¿Qué son las acciones diluidas?", "Todas las acciones que existirían si se ejercieran todas las opciones y se convirtieran todos los instrumentos de los inversores. Es el número correcto para repartir la valoración."),
+            ("¿En qué se diferencian las stock options de las phantom shares?", "Con las stock options compras acciones reales al precio de ejercicio. Las phantom shares no te dan acciones: la empresa te paga en dinero lo que habrían ganado, normalmente solo si hay una venta o una salida a bolsa."),
+            ("¿Qué es el vesting?", "El calendario con el que vas ganando el derecho a tus opciones, por ejemplo durante 4 años con un primer año de espera (cliff). Solo cuentan las consolidadas, salvo que el plan diga que se aceleran en una venta."),
+        ],
+        "relacionadas": ["comparar-ofertas-trabajo", "bonus-objetivos", "per-acciones", "ganancia-perdida-acciones"],
+    },
+    {
+        "slug": "compa-ratio-banda-salarial",
+        "titulo": "Compa-ratio y banda salarial",
+        "titulo_seo": "Calculadora de compa-ratio: posición de un sueldo dentro de su banda salarial",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el compa-ratio de un sueldo y su posición dentro de la banda salarial: cuánto falta para el punto medio y para el máximo.",
+        "palabras": ["compa ratio", "calculadora compa ratio", "banda salarial", "posicion en la banda salarial", "punto medio banda salarial", "penetracion en banda"],
+        "intro": "Escribe el sueldo y el mínimo y el máximo de la banda. Te decimos el compa-ratio, la posición en la banda y cuánto falta para el punto medio.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto anual", "valor": 38000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "mn", "etiqueta": "Mínimo de la banda", "valor": 35000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "mx", "etiqueta": "Máximo de la banda", "valor": 49000, "unidad": "€", "min": 0, "paso": 500},
+        ],
+        "calculo": r"""
+if (v.mx <= v.mn) return "El máximo de la banda tiene que ser mayor que el mínimo.";
+var mid = (v.mn + v.mx) / 2;
+var cr = v.s / mid * 100;
+var pen = (v.s - v.mn) / (v.mx - v.mn) * 100;
+var ver = v.s < v.mn ? "Por debajo de la banda" : (v.s > v.mx ? "Por encima de la banda" : (cr < 90 ? "En la parte baja de la banda" : (cr <= 110 ? "Cerca del punto medio" : "En la parte alta de la banda")));
+return [
+  ["Compa-ratio", cr, "pct"],
+  ["Posición dentro de la banda", pen, "pct"],
+  ["Punto medio de la banda", mid, "eur0"],
+  ["Diferencia con el punto medio", v.s - mid, "eur0"],
+  ["Margen hasta el máximo", v.mx - v.s, "eur0"],
+  ["Amplitud de la banda", (v.mx - v.mn) / v.mn * 100, "pct"],
+  ["Situación", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">punto medio = (mínimo + máximo) / 2</code>
+<code class="formula">compa-ratio = sueldo / punto medio × 100</code>
+<code class="formula">posición en la banda = (sueldo − mínimo) / (máximo − mínimo) × 100</code>
+<h2>Ejemplo</h2>
+<p>Con una banda de 35.000 a 49.000 €, el punto medio es 42.000 €. Un sueldo de 38.000 € tiene un compa-ratio del <strong>90,48 %</strong>, está en el 21,43 % de la banda y le faltan 4.000 € para el punto medio.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un compa-ratio del 100 % significa que el sueldo está justo en el punto medio, que suele ser lo que la empresa paga a alguien que domina el puesto. Por debajo del 90 % suele estar quien acaba de entrar o está aprendiendo; por encima del 110 %, quien rinde por encima de lo esperado o lleva mucho tiempo en el puesto. Si estás en la parte alta, las subidas suelen ser menores o pasar por un ascenso.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen compa-ratio?", "Entre el 90 % y el 110 % se considera dentro de mercado para alguien con experiencia en el puesto. No es bueno ni malo por sí solo: depende de tu experiencia y tu rendimiento."),
+            ("¿Qué diferencia hay entre compa-ratio y posición en la banda?", "El compa-ratio compara el sueldo con el punto medio; la posición en la banda dice qué parte del recorrido entre el mínimo y el máximo has hecho (0 % en el mínimo, 100 % en el máximo)."),
+            ("¿Y si la banda no tiene el punto medio en el centro?", "Algunas empresas fijan un punto medio distinto. En ese caso, divide tu sueldo entre ese punto medio para obtener el compa-ratio."),
+        ],
+        "relacionadas": ["subida-salarial", "comparar-ofertas-trabajo", "brecha-salarial", "sueldo-por-hora"],
+    },
 ]
