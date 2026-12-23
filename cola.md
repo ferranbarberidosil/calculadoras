@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] coste-devoluciones-ecommerce — cuánto cuestan las devoluciones a una tienda online (compras-y-negocio)
-- [ ] precio-hora-maquina — coste por hora de una máquina con amortización, energía y mantenimiento (compras-y-negocio)
-- [ ] mermas-alimentacion — porcentaje de merma y coste real del producto aprovechable (compras-y-negocio)
-- [ ] break-even-restaurante — cuántos cubiertos al día necesita un restaurante para cubrir gastos (compras-y-negocio)
-- [ ] rentabilidad-maquina-vending — rentabilidad de una máquina de vending (compras-y-negocio)
 - [ ] precio-dropshipping — precio de venta y margen en dropshipping con comisiones y anuncios (compras-y-negocio)
 - [ ] ratio-liquidez-prueba-acida — ratios de liquidez, prueba ácida y tesorería de una empresa (compras-y-negocio)
 - [ ] punto-equilibrio-multiproducto — punto de equilibrio de un negocio con varios productos según el peso de cada uno en las ventas (compras-y-negocio)
@@ -41,6 +36,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] coste-devoluciones-ecommerce — publicada el 2026-12-23
+- [x] precio-hora-maquina — publicada el 2026-12-23
+- [x] mermas-alimentacion — publicada el 2026-12-23
+- [x] break-even-restaurante — publicada el 2026-12-23
+- [x] rentabilidad-maquina-vending — publicada el 2026-12-23
 - [x] coste-unitario-produccion — publicada el 2026-12-23
 - [x] ventas-por-metro-cuadrado — publicada el 2026-12-23
 - [x] ratio-solvencia-endeudamiento-empresa — publicada el 2026-12-23

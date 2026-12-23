@@ -2773,4 +2773,260 @@ return r;
         ],
         "relacionadas": ["ticket-medio", "productividad-por-hora", "ingresos-por-empleado", "objetivo-ventas-diario"],
     },
+    {
+        "slug": "coste-devoluciones-ecommerce",
+        "titulo": "Coste de las devoluciones de una tienda online",
+        "titulo_seo": "Calculadora del coste de las devoluciones en un ecommerce",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto le cuestan las devoluciones a una tienda online al mes y al año: envíos, gestión y producto que no se puede volver a vender.",
+        "palabras": ["coste devoluciones ecommerce", "tasa de devoluciones tienda online", "cuanto cuestan las devoluciones", "logistica inversa coste", "devoluciones gratis coste", "coste por devolucion"],
+        "intro": "Escribe tus pedidos, el valor medio y qué porcentaje se devuelve, y lo que te cuesta cada devolución. Te damos el coste total y su peso sobre las ventas.",
+        "campos": [
+            {"id": "ped", "etiqueta": "Pedidos al mes", "valor": 1000, "unidad": "pedidos", "min": 1, "paso": 1},
+            {"id": "vm", "etiqueta": "Valor medio del pedido (sin IVA)", "valor": 60, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "tasa", "etiqueta": "Pedidos que se devuelven", "valor": 12, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "env", "etiqueta": "Envío de cada devolución que pagas tú", "valor": 6, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Pon 0 si el cliente paga la devolución."},
+            {"id": "ges", "etiqueta": "Gestión de cada devolución", "valor": 3, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Tiempo de revisar, reembolsar y volver a guardar el producto."},
+            {"id": "nr", "etiqueta": "Devoluciones que no se pueden revender", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "cp", "etiqueta": "Coste del producto sobre su precio", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+var dev = v.ped * v.tasa / 100;
+var logistica = dev * (v.env + v.ges);
+var perdida = dev * v.nr / 100 * v.vm * v.cp / 100;
+var total = logistica + perdida;
+var ventas = v.ped * v.vm;
+return [
+  ["Coste de las devoluciones al mes", total, "eur"],
+  ["Coste al año", total * 12, "eur"],
+  ["Devoluciones al mes", dev, "num"],
+  ["Ventas devueltas al mes", dev * v.vm, "eur"],
+  ["Envíos y gestión", logistica, "eur"],
+  ["Producto que no se puede revender", perdida, "eur"],
+  ["Coste medio por devolución", dev > 0 ? total / dev : 0, "eur"],
+  ["Coste sobre las ventas brutas", ventas > 0 ? total / ventas * 100 : 0, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">devoluciones = pedidos × tasa de devolución</code>
+<code class="formula">coste = devoluciones × (envío + gestión) + devoluciones × % no revendible × valor del pedido × coste del producto</code>
+<h2>Ejemplo</h2>
+<p>Con 1.000 pedidos de 60 € y un 12 % de devoluciones, vuelven 120 pedidos al mes (7.200 € de ventas). El envío y la gestión cuestan 9 € por devolución (1.080 €), y el 10 % no se puede revender: 12 productos que te costaron 30 € (360 €). En total, <strong>1.440 € al mes</strong>, 17.280 € al año y el 2,4 % de las ventas brutas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Además de este coste, las ventas devueltas no cuentan como ingreso. Bajar la tasa de devoluciones con buenas fotos, tablas de tallas y descripciones claras suele salir más barato que cobrar las devoluciones.</p>
+""",
+        "faq": [
+            ("¿Qué tasa de devoluciones es normal?", "Varía mucho por sector: en moda y calzado es habitual que sea alta, mientras que en electrónica o alimentación suele ser mucho más baja. Compárate con tiendas de tu mismo sector."),
+            ("¿Compensa ofrecer devoluciones gratis?", "Pueden aumentar las ventas porque dan confianza, pero también las devoluciones. Calcula el coste con las dos tasas y compáralo con las ventas extra que esperas."),
+        ],
+        "relacionadas": ["tasa-conversion-ecommerce", "ticket-medio", "umbral-envio-gratis", "margen-contribucion"],
+    },
+    {
+        "slug": "precio-hora-maquina",
+        "titulo": "Coste por hora de una máquina",
+        "titulo_seo": "Calculadora del coste horario de una máquina: amortización, energía y mantenimiento",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el coste por hora de uso de una máquina sumando amortización, coste del dinero, energía, mantenimiento, seguro y operario.",
+        "palabras": ["coste hora maquina", "precio hora maquina", "coste horario maquinaria", "tarifa hora maquina", "amortizacion por hora", "coste de funcionamiento maquina"],
+        "intro": "Escribe lo que costó la máquina, cuántos años y horas la usarás, lo que consume y sus gastos fijos. Te damos cuánto te cuesta cada hora de uso.",
+        "campos": [
+            {"id": "pc", "etiqueta": "Precio de compra", "valor": 60000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "vr", "etiqueta": "Valor de venta al final de su vida", "valor": 6000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "anios", "etiqueta": "Años de vida útil", "valor": 10, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "h", "etiqueta": "Horas de uso al año", "valor": 1600, "unidad": "horas", "min": 1, "paso": 10},
+            {"id": "i", "etiqueta": "Interés del dinero invertido", "valor": 4, "unidad": "%", "min": 0, "paso": 0.1, "ayuda": "Lo que pagas de préstamo o lo que ganarías con ese dinero. Pon 0 para no contarlo."},
+            {"id": "kw", "etiqueta": "Potencia media consumida", "valor": 15, "unidad": "kW", "min": 0, "paso": 0.1},
+            {"id": "pk", "etiqueta": "Precio de la electricidad", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": 0.01},
+            {"id": "mant", "etiqueta": "Mantenimiento y reparaciones al año", "valor": 2400, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "otros", "etiqueta": "Seguro y otros gastos fijos al año", "valor": 800, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "op", "etiqueta": "Coste por hora del operario", "valor": 0, "unidad": "€/h", "min": 0, "paso": 0.5, "ayuda": "Pon 0 si solo quieres el coste de la máquina."},
+        ],
+        "calculo": r"""
+if (v.vr > v.pc) return "El valor final no puede ser mayor que el precio de compra.";
+var am = (v.pc - v.vr) / (v.anios * v.h);
+var fin = (v.pc + v.vr) / 2 * v.i / 100 / v.h;
+var en = v.kw * v.pk;
+var mt = v.mant / v.h;
+var ot = v.otros / v.h;
+var maq = am + fin + en + mt + ot;
+var r = [
+  ["Coste por hora de la máquina", maq, "eur"],
+  ["Amortización por hora", am, "eur"],
+  ["Coste del dinero por hora", fin, "eur"],
+  ["Energía por hora", en, "eur"],
+  ["Mantenimiento por hora", mt, "eur"],
+  ["Seguro y otros por hora", ot, "eur"],
+];
+if (v.op > 0) r.splice(1, 0, ["Coste por hora con operario", maq + v.op, "eur"]);
+r.push(["Coste al año (sin operario)", maq * v.h, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">amortización por hora = (precio de compra − valor final) / (años × horas al año)</code>
+<code class="formula">coste del dinero por hora = (precio de compra + valor final) / 2 × interés / horas al año</code>
+<code class="formula">energía por hora = potencia (kW) × precio del kWh</code>
+<p>Se suman también el mantenimiento y los gastos fijos anuales divididos entre las horas de uso, y el operario si lo indicas.</p>
+<h2>Ejemplo</h2>
+<p>Una máquina de 60.000 € que se venderá por 6.000 € tras 10 años de 1.600 horas se amortiza a 3,38 € la hora. El dinero invertido al 4 % sobre el capital medio (33.000 €) son 0,83 €/h, la electricidad 2,25 €/h (15 kW a 0,15 €), el mantenimiento 1,50 €/h y el seguro 0,50 €/h. En total, <strong>8,45 € por hora</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Este es el coste mínimo que tiene que cubrir cada hora que la máquina trabaja. Si la usas menos horas de las previstas, el coste por hora sube, porque la amortización y los gastos fijos se reparten entre menos horas.</p>
+""",
+        "faq": [
+            ("¿Por qué se usa el capital medio para el interés?", "Porque el dinero invertido en la máquina va bajando a medida que se amortiza: al principio vale el precio de compra y al final su valor residual. La media de los dos es una buena aproximación."),
+            ("¿Es la misma amortización que la fiscal?", "No necesariamente. Esta es la amortización técnica, según la vida real que esperas. La fiscal tiene límites y coeficientes propios que fija Hacienda."),
+        ],
+        "relacionadas": ["depreciacion-activo", "coste-unitario-produccion", "coste-hora-real-empleado", "punto-equilibrio"],
+    },
+    {
+        "slug": "mermas-alimentacion",
+        "titulo": "Merma y coste real del producto aprovechable",
+        "titulo_seo": "Calculadora de mermas en alimentación: rendimiento y coste por kilo aprovechable",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el porcentaje de merma y el rendimiento de un alimento, su coste real por kilo aprovechable y cuánto comprar para la cantidad que necesitas.",
+        "palabras": ["calcular merma", "porcentaje de merma", "merma en cocina", "rendimiento de un producto", "coste real por kilo", "merma alimentos hosteleria"],
+        "intro": "Escribe cuánto compras, a qué precio y cuánto te queda después de limpiar, deshuesar o cocinar. Te damos la merma y lo que te cuesta de verdad cada kilo.",
+        "campos": [
+            {"id": "bruto", "etiqueta": "Peso comprado", "valor": 10, "unidad": "kg", "min": 0.001, "paso": 0.1},
+            {"id": "precio", "etiqueta": "Precio de compra por kilo", "valor": 12, "unidad": "€/kg", "min": 0, "paso": 0.1},
+            {"id": "neto", "etiqueta": "Peso aprovechable", "valor": 7, "unidad": "kg", "min": 0, "paso": 0.1, "ayuda": "Lo que queda listo para usar o servir."},
+            {"id": "nec", "etiqueta": "Peso aprovechable que necesitas", "valor": 15, "unidad": "kg", "min": 0, "paso": 0.1, "ayuda": "Opcional: para saber cuánto tienes que comprar."},
+        ],
+        "calculo": r"""
+if (v.neto <= 0) return "El peso aprovechable tiene que ser mayor que 0.";
+if (v.neto > v.bruto) return "El peso aprovechable no puede ser mayor que el comprado.";
+var rend = v.neto / v.bruto;
+var r = [
+  ["Merma", (1 - rend) * 100, "pct"],
+  ["Rendimiento", rend * 100, "pct"],
+  ["Coste real por kilo aprovechable", v.precio / rend, "eur"],
+  ["Kilos perdidos", v.bruto - v.neto, "num"],
+  ["Dinero perdido en merma", (v.bruto - v.neto) * v.precio, "eur"],
+];
+if (v.nec > 0) {
+  r.push(["Kilos que tienes que comprar", v.nec / rend, "num"]);
+  r.push(["Coste de esa compra", v.nec / rend * v.precio, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">rendimiento = peso aprovechable / peso comprado</code>
+<code class="formula">merma = 1 − rendimiento</code>
+<code class="formula">coste real por kilo = precio de compra / rendimiento</code>
+<code class="formula">kilos a comprar = kilos aprovechables que necesitas / rendimiento</code>
+<h2>Ejemplo</h2>
+<p>Compras 10 kg de pescado a 12 €/kg y, después de limpiarlo, te quedan 7 kg. La merma es del <strong>30 %</strong> y cada kilo aprovechable te cuesta en realidad 17,14 €. Si necesitas 15 kg limpios, tienes que comprar 21,43 kg, que cuestan 257,14 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El coste real por kilo aprovechable es el que debes usar en el escandallo de tus platos. Si solo usas el precio de compra, te saldrán costes más bajos de lo que son y márgenes que no tienes.</p>
+""",
+        "faq": [
+            ("¿La cocción también es merma?", "Sí. Al cocinar, la carne y el pescado pierden agua y peso. Si vendes por raciones cocinadas, mide el peso después de cocinar."),
+            ("¿Cómo reduzco la merma?", "Comprando piezas con mejor rendimiento, aprovechando recortes para fondos, guisos o croquetas y controlando la conservación para que no se estropee producto."),
+        ],
+        "relacionadas": ["escandallo-coste-plato", "precio-por-kilo", "margen-beneficio", "coste-unitario-produccion"],
+    },
+    {
+        "slug": "break-even-restaurante",
+        "titulo": "Punto de equilibrio de un restaurante",
+        "titulo_seo": "Cuántos cubiertos necesita un restaurante para cubrir gastos",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántos cubiertos al mes y al día necesita un restaurante o bar para cubrir sus gastos fijos, y la rotación de mesas que supone.",
+        "palabras": ["punto de equilibrio restaurante", "break even restaurante", "cuantos cubiertos necesito", "cubiertos al dia para cubrir gastos", "rentabilidad restaurante", "rotacion de mesas"],
+        "intro": "Escribe los gastos fijos del mes, el ticket medio por cubierto, el coste de la comida y los días que abres. Te damos los cubiertos que necesitas para no perder dinero.",
+        "campos": [
+            {"id": "fijos", "etiqueta": "Gastos fijos al mes", "valor": 18000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Alquiler, personal, suministros, seguros, gestoría, cuotas de préstamos…"},
+            {"id": "ticket", "etiqueta": "Ticket medio por cubierto (sin IVA)", "valor": 25, "unidad": "€", "min": 0.01, "paso": 0.5},
+            {"id": "fc", "etiqueta": "Coste de la comida y la bebida (food cost)", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "otv", "etiqueta": "Otros costes variables por cubierto", "valor": 1, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Desechables, lavandería, comisión de la tarjeta…"},
+            {"id": "dias", "etiqueta": "Días abiertos al mes", "valor": 26, "unidad": "días", "min": 1, "max": 31, "paso": 1},
+            {"id": "plazas", "etiqueta": "Plazas del local", "valor": 40, "unidad": "plazas", "min": 0, "paso": 1, "ayuda": "Opcional, para la rotación de mesas."},
+        ],
+        "calculo": r"""
+var mc = v.ticket * (1 - v.fc / 100) - v.otv;
+if (mc <= 0) return "Con estos costes no ganas nada por cubierto: ningún número de clientes cubre los gastos fijos.";
+var mes = v.fijos / mc;
+var dia = mes / v.dias;
+var r = [
+  ["Cubiertos al día necesarios", Math.ceil(dia), "int"],
+  ["Cubiertos al mes necesarios", Math.ceil(mes), "int"],
+  ["Margen por cubierto", mc, "eur"],
+  ["Ventas mínimas al mes (sin IVA)", mes * v.ticket, "eur"],
+];
+if (v.plazas > 0) r.push(["Rotación diaria necesaria (veces que se llena el local)", dia / v.plazas, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">margen por cubierto = ticket medio × (1 − food cost) − otros costes variables</code>
+<code class="formula">cubiertos al mes = gastos fijos / margen por cubierto</code>
+<code class="formula">rotación = cubiertos al día / plazas</code>
+<h2>Ejemplo</h2>
+<p>Un restaurante con 18.000 € de gastos fijos, un ticket de 25 € sin IVA, un food cost del 30 % y 1 € de otros costes gana 16,50 € por cubierto. Necesita 1.091 cubiertos al mes: <strong>42 al día</strong> si abre 26 días. Con 40 plazas, eso es llenar el local algo más de una vez al día. Las ventas mínimas son unos 27.273 € al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por debajo de esos cubiertos el restaurante pierde dinero; cada cubierto de más deja 16,50 € de beneficio antes de impuestos. Si te salen demasiados cubiertos para tu local, revisa el ticket medio, el food cost o los gastos fijos.</p>
+""",
+        "faq": [
+            ("¿Qué es el food cost?", "El porcentaje del precio de venta que se va en materia prima. Puedes calcularlo plato a plato con el escandallo o, en global, dividiendo las compras de comida y bebida del mes entre las ventas."),
+            ("¿El personal es un coste fijo?", "La plantilla de base sí. Si contratas extras los días de más trabajo, esa parte se comporta como un coste variable."),
+        ],
+        "relacionadas": ["escandallo-coste-plato", "punto-equilibrio", "mermas-alimentacion", "ticket-medio"],
+    },
+    {
+        "slug": "rentabilidad-maquina-vending",
+        "titulo": "Rentabilidad de una máquina de vending",
+        "titulo_seo": "Calculadora de la rentabilidad de una máquina expendedora (vending)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el beneficio mensual y anual de una máquina de vending, la rentabilidad sobre la inversión y en cuántos meses la recuperas.",
+        "palabras": ["rentabilidad maquina vending", "cuanto gana una maquina expendedora", "negocio vending rentable", "beneficio maquina de vending", "vending calculadora", "amortizar maquina expendedora"],
+        "intro": "Escribe el precio de la máquina, cuánto vende al día, el precio y el coste de los productos y lo que le das al local. Te damos lo que gana y cuándo la recuperas.",
+        "campos": [
+            {"id": "maq", "etiqueta": "Precio de la máquina", "valor": 4000, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "ud", "etiqueta": "Productos vendidos al día", "valor": 30, "unidad": "unidades", "min": 0, "paso": 1},
+            {"id": "pv", "etiqueta": "Precio medio de venta (sin IVA)", "valor": 1.5, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "cu", "etiqueta": "Coste medio de cada producto", "valor": 0.6, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "com", "etiqueta": "Comisión para el local", "valor": 15, "unidad": "% de las ventas", "min": 0, "max": 100, "paso": 1},
+            {"id": "dias", "etiqueta": "Días de venta al mes", "valor": 30, "unidad": "días", "min": 1, "max": 31, "paso": 1},
+            {"id": "gm", "etiqueta": "Otros gastos al mes", "valor": 120, "unidad": "€", "min": 0, "paso": 5, "ayuda": "Desplazamientos para reponer, electricidad si la pagas tú, datáfono, seguro…"},
+            {"id": "anios", "etiqueta": "Años para amortizar la máquina", "valor": 5, "unidad": "años", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var uds = v.ud * v.dias;
+var ventas = uds * v.pv;
+var coste = uds * v.cu;
+var comision = ventas * v.com / 100;
+var caja = ventas - coste - comision - v.gm;
+var amort = v.maq / (v.anios * 12);
+var neto = caja - amort;
+var r = [
+  ["Beneficio al mes (con amortización)", neto, "eur"],
+  ["Beneficio al año", neto * 12, "eur"],
+  ["Ventas al mes", ventas, "eur"],
+  ["Coste de los productos", coste, "eur"],
+  ["Comisión del local", comision, "eur"],
+  ["Dinero que deja cada mes (antes de amortizar)", caja, "eur"],
+];
+if (v.maq > 0) r.push(["Rentabilidad anual sobre la inversión", neto * 12 / v.maq * 100, "pct"]);
+if (caja > 0 && v.maq > 0) r.push(["Meses para recuperar la máquina", v.maq / caja, "meses"]);
+else if (v.maq > 0) r.push(["Recuperación", "Con estos números la máquina no se recupera", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ventas al mes = productos al día × días × precio de venta</code>
+<code class="formula">dinero que deja = ventas − coste de los productos − comisión del local − otros gastos</code>
+<code class="formula">beneficio = dinero que deja − precio de la máquina / (años × 12)</code>
+<code class="formula">meses para recuperarla = precio de la máquina / dinero que deja al mes</code>
+<h2>Ejemplo</h2>
+<p>Una máquina de 4.000 € que vende 30 productos al día a 1,50 € factura 1.350 € al mes. Los productos cuestan 540 €, el local se queda 202,50 € y hay 120 € de otros gastos: deja 487,50 € al mes y se recupera en <strong>8,2 meses</strong>. Amortizándola en 5 años (66,67 € al mes), el beneficio es de 420,83 € al mes, unos 5.050 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que más cambia el resultado es la ubicación: las ventas diarias. Prueba con una cifra prudente antes de comprar. El beneficio es antes de impuestos y no incluye el valor de tu tiempo reponiendo la máquina.</p>
+""",
+        "faq": [
+            ("¿Por qué el precio sin IVA?", "Porque el IVA que cobras en cada venta no es tuyo: lo ingresas a Hacienda. Si solo sabes el precio con IVA, divídelo entre 1 más el tipo de IVA que corresponda al producto."),
+            ("¿Cuánto vende una máquina de vending?", "Depende muchísimo del sitio: una máquina en una fábrica con turnos o en un hospital puede vender varias veces más que una en una oficina pequeña. Pide datos al local si ya tuvo una."),
+        ],
+        "relacionadas": ["periodo-recuperacion-payback", "punto-equilibrio", "margen-beneficio", "precio-hora-maquina"],
+    },
 ]

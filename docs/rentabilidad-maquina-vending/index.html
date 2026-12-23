@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la rentabilidad de una máquina expendedora (vending) | TodoCalcula</title>
+<meta name="description" content="Calcula el beneficio mensual y anual de una máquina de vending, la rentabilidad sobre la inversión y en cuántos meses la recuperas.">
+<link rel="canonical" href="https://todocalcula.es/rentabilidad-maquina-vending/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la rentabilidad de una máquina expendedora (vending) | TodoCalcula">
+<meta property="og:description" content="Calcula el beneficio mensual y anual de una máquina de vending, la rentabilidad sobre la inversión y en cuántos meses la recuperas.">
+<meta property="og:url" content="https://todocalcula.es/rentabilidad-maquina-vending/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rentabilidad de una máquina de vending", "url": "https://todocalcula.es/rentabilidad-maquina-vending/", "description": "Calcula el beneficio mensual y anual de una máquina de vending, la rentabilidad sobre la inversión y en cuántos meses la recuperas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el precio sin IVA?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el IVA que cobras en cada venta no es tuyo: lo ingresas a Hacienda. Si solo sabes el precio con IVA, divídelo entre 1 más el tipo de IVA que corresponda al producto."}}, {"@type": "Question", "name": "¿Cuánto vende una máquina de vending?", "acceptedAnswer": {"@type": "Answer", "text": "Depende muchísimo del sitio: una máquina en una fábrica con turnos o en un hospital puede vender varias veces más que una en una oficina pequeña. Pide datos al local si ya tuvo una."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Rentabilidad de una máquina de vending", "item": "https://todocalcula.es/rentabilidad-maquina-vending/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Rentabilidad de una máquina de vending</span></nav>
+  <h1>Rentabilidad de una máquina de vending</h1>
+  <p class="intro">Escribe el precio de la máquina, cuánto vende al día, el precio y el coste de los productos y lo que le das al local. Te damos lo que gana y cuándo la recuperas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="maq"><span class="et">Precio de la máquina</span><div class="con-unidad"><input type="number" inputmode="decimal" step="50" min="0" id="maq" name="maq" value="4000"><span>€</span></div></label><label class="campo" for="ud"><span class="et">Productos vendidos al día</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="ud" name="ud" value="30"><span>unidades</span></div></label><label class="campo" for="pv"><span class="et">Precio medio de venta (sin IVA)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="pv" name="pv" value="1.5"><span>€</span></div></label><label class="campo" for="cu"><span class="et">Coste medio de cada producto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="cu" name="cu" value="0.6"><span>€</span></div></label><label class="campo" for="com"><span class="et">Comisión para el local</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="com" name="com" value="15"><span>% de las ventas</span></div></label><label class="campo" for="dias"><span class="et">Días de venta al mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="31" id="dias" name="dias" value="30"><span>días</span></div></label><label class="campo" for="gm"><span class="et">Otros gastos al mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="gm" name="gm" value="120"><span>€</span></div><small>Desplazamientos para reponer, electricidad si la pagas tú, datáfono, seguro…</small></label><label class="campo" for="anios"><span class="et">Años para amortizar la máquina</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="anios" name="anios" value="5"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">ventas al mes = productos al día × días × precio de venta</code>
+<code class="formula">dinero que deja = ventas − coste de los productos − comisión del local − otros gastos</code>
+<code class="formula">beneficio = dinero que deja − precio de la máquina / (años × 12)</code>
+<code class="formula">meses para recuperarla = precio de la máquina / dinero que deja al mes</code>
+<h2>Ejemplo</h2>
+<p>Una máquina de 4.000 € que vende 30 productos al día a 1,50 € factura 1.350 € al mes. Los productos cuestan 540 €, el local se queda 202,50 € y hay 120 € de otros gastos: deja 487,50 € al mes y se recupera en <strong>8,2 meses</strong>. Amortizándola en 5 años (66,67 € al mes), el beneficio es de 420,83 € al mes, unos 5.050 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que más cambia el resultado es la ubicación: las ventas diarias. Prueba con una cifra prudente antes de comprar. El beneficio es antes de impuestos y no incluye el valor de tu tiempo reponiendo la máquina.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el precio sin IVA?</summary><p>Porque el IVA que cobras en cada venta no es tuyo: lo ingresas a Hacienda. Si solo sabes el precio con IVA, divídelo entre 1 más el tipo de IVA que corresponda al producto.</p></details><details><summary>¿Cuánto vende una máquina de vending?</summary><p>Depende muchísimo del sitio: una máquina en una fábrica con turnos o en un hospital puede vender varias veces más que una en una oficina pequeña. Pide datos al local si ya tuvo una.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../periodo-recuperacion-payback/"><strong>Periodo de recuperación de una inversión (payback)</strong><span>Calcula en cuántos años recuperas una inversión con los flujos de caja de cada año, con el payback simple y el descontado a la tasa que elijas.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../precio-hora-maquina/"><strong>Coste por hora de una máquina</strong><span>Calcula el coste por hora de uso de una máquina sumando amortización, coste del dinero, energía, mantenimiento, seguro y operario.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "maq", "tipo": "numero"}, {"id": "ud", "tipo": "numero"}, {"id": "pv", "tipo": "numero"}, {"id": "cu", "tipo": "numero"}, {"id": "com", "tipo": "numero"}, {"id": "dias", "tipo": "numero"}, {"id": "gm", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var uds = v.ud * v.dias;
+var ventas = uds * v.pv;
+var coste = uds * v.cu;
+var comision = ventas * v.com / 100;
+var caja = ventas - coste - comision - v.gm;
+var amort = v.maq / (v.anios * 12);
+var neto = caja - amort;
+var r = [
+  ["Beneficio al mes (con amortización)", neto, "eur"],
+  ["Beneficio al año", neto * 12, "eur"],
+  ["Ventas al mes", ventas, "eur"],
+  ["Coste de los productos", coste, "eur"],
+  ["Comisión del local", comision, "eur"],
+  ["Dinero que deja cada mes (antes de amortizar)", caja, "eur"],
+];
+if (v.maq > 0) r.push(["Rentabilidad anual sobre la inversión", neto * 12 / v.maq * 100, "pct"]);
+if (caja > 0 && v.maq > 0) r.push(["Meses para recuperar la máquina", v.maq / caja, "meses"]);
+else if (v.maq > 0) r.push(["Recuperación", "Con estos números la máquina no se recupera", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
