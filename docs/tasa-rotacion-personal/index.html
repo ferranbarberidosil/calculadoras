@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la tasa de rotación de personal mensual y anual | TodoCalcula</title>
+<meta name="description" content="Calcula la tasa de rotación de personal de tu empresa en un mes, un trimestre o un año a partir de la plantilla y de las bajas.">
+<link rel="canonical" href="https://todocalcula.es/tasa-rotacion-personal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la tasa de rotación de personal mensual y anual | TodoCalcula">
+<meta property="og:description" content="Calcula la tasa de rotación de personal de tu empresa en un mes, un trimestre o un año a partir de la plantilla y de las bajas.">
+<meta property="og:url" content="https://todocalcula.es/tasa-rotacion-personal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tasa de rotación de personal", "url": "https://todocalcula.es/tasa-rotacion-personal/", "description": "Calcula la tasa de rotación de personal de tu empresa en un mes, un trimestre o un año a partir de la plantilla y de las bajas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué tasa de rotación es normal?", "acceptedAnswer": {"@type": "Answer", "text": "Depende mucho del sector: en hostelería, comercio o atención al cliente son habituales tasas anuales altas, y en sectores industriales o en la Administración, bajas. Compárala con tu propio histórico y con empresas parecidas."}}, {"@type": "Question", "name": "¿Cuento las jubilaciones y los fines de contrato?", "acceptedAnswer": {"@type": "Answer", "text": "En la rotación total, sí: cuenta todas las bajas. Si quieres medir solo la rotación voluntaria, pon solo las dimisiones."}}, {"@type": "Question", "name": "¿Cuánto cuesta la rotación?", "acceptedAnswer": {"@type": "Answer", "text": "Para estimar el coste de sustituir a una persona usa la calculadora del coste de reemplazar a un empleado."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Tasa de rotación de personal", "item": "https://todocalcula.es/tasa-rotacion-personal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Tasa de rotación de personal</span></nav>
+  <h1>Tasa de rotación de personal</h1>
+  <p class="intro">Escribe la plantilla al principio y al final del periodo y cuántas personas se han ido. Verás la tasa de rotación y su equivalente anual.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ini"><span class="et">Empleados al principio del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="ini" name="ini" value="100"><span>personas</span></div></label><label class="campo" for="fin"><span class="et">Empleados al final del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="fin" name="fin" value="104"><span>personas</span></div></label><label class="campo" for="bajas"><span class="et">Bajas en el periodo (despidos, dimisiones, fin de contrato)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="bajas" name="bajas" value="3"><span>personas</span></div></label><label class="campo" for="per"><span class="et">Periodo</span><select id="per" name="per"><option value="12" selected>Un mes</option><option value="4">Un trimestre</option><option value="2">Un semestre</option><option value="1">Un año</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La fórmula más usada divide las bajas del periodo entre la plantilla media (la media entre los empleados al principio y al final).</p>
+<code class="formula">rotación (%) = bajas / ((plantilla inicial + plantilla final) / 2) × 100</code>
+<p>Para comparar periodos distintos, la calculadora da también un equivalente anual multiplicando la tasa por el número de periodos que hay en un año (12 meses, 4 trimestres o 2 semestres). Es una aproximación: si la rotación tiene temporadas, la anual real puede ser distinta.</p>
+<h2>Ejemplo</h2>
+<p>Con 100 empleados al principio del mes, 104 al final y 3 bajas, la plantilla media es 102 y la rotación del mes, 3 / 102 = <strong>2,94 %</strong>, unos 35 % al año.</p>
+<p>La retención indica qué parte de los empleados que había al principio sigue al final (suponiendo que las bajas son de ellos y no de los recién llegados).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué tasa de rotación es normal?</summary><p>Depende mucho del sector: en hostelería, comercio o atención al cliente son habituales tasas anuales altas, y en sectores industriales o en la Administración, bajas. Compárala con tu propio histórico y con empresas parecidas.</p></details><details><summary>¿Cuento las jubilaciones y los fines de contrato?</summary><p>En la rotación total, sí: cuenta todas las bajas. Si quieres medir solo la rotación voluntaria, pon solo las dimisiones.</p></details><details><summary>¿Cuánto cuesta la rotación?</summary><p>Para estimar el coste de sustituir a una persona usa la calculadora del coste de reemplazar a un empleado.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coste-rotacion-empleado/"><strong>Coste de reemplazar a un empleado</strong><span>Calcula cuánto le cuesta a una empresa que se vaya un empleado: selección, entrevistas, formación, puesto vacante y tiempo hasta que el nuevo rinde.</span></a><a class="tarjeta" href="../tasa-absentismo/"><strong>Tasa de absentismo laboral</strong><span>Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.</span></a><a class="tarjeta" href="../enps-satisfaccion-empleados/"><strong>Calculadora de eNPS</strong><span>Calcula el eNPS (Employee Net Promoter Score) de tu plantilla a partir de las respuestas de 0 a 10 de una encuesta, con su interpretación.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ini", "tipo": "numero"}, {"id": "fin", "tipo": "numero"}, {"id": "bajas", "tipo": "numero"}, {"id": "per", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var media = (v.ini + v.fin) / 2;
+if (!(media > 0)) return "La plantilla tiene que ser mayor que 0.";
+var tasa = v.bajas / media * 100;
+var anual = tasa * v.per;
+var res = [
+  ["Tasa de rotación del periodo", tasa, "pct"],
+  ["Plantilla media", media, "num"],
+];
+if (v.per !== 1) res.push(["Equivalente anual (aproximado)", anual, "pct"]);
+res.push(["Retención (quienes siguen de los que había)", v.ini > 0 ? Math.max(0, (v.ini - v.bajas) / v.ini * 100) : 0, "pct"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

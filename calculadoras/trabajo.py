@@ -3186,4 +3186,241 @@ return res;
         ],
         "relacionadas": ["comparar-ofertas-trabajo", "subida-salarial", "equivalente-tiempo-completo"],
     },
+    {
+        "slug": "horas-trabajo-mes",
+        "titulo": "Horas de trabajo en un mes",
+        "titulo_seo": "Calculadora de horas de trabajo de un mes según los días laborables",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántos días laborables y horas de trabajo tiene un mes concreto según tu jornada, los días que trabajas y los festivos.",
+        "palabras": ["horas laborables mes", "cuantas horas se trabajan al mes", "horas de trabajo en enero", "dias laborables del mes", "horas mensuales jornada completa", "calcular horas trabajo mes"],
+        "intro": "Elige el mes y el año, tu jornada diaria y los festivos que caen en días de trabajo. Verás los días laborables y las horas de ese mes.",
+        "campos": [
+            {"id": "mes", "etiqueta": "Mes", "tipo": "opciones", "valor": 1, "opciones": [(1, "Enero"), (2, "Febrero"), (3, "Marzo"), (4, "Abril"), (5, "Mayo"), (6, "Junio"), (7, "Julio"), (8, "Agosto"), (9, "Septiembre"), (10, "Octubre"), (11, "Noviembre"), (12, "Diciembre")]},
+            {"id": "anio", "etiqueta": "Año", "valor": 2027, "min": 1900, "max": 2200, "paso": 1},
+            {"id": "dias", "etiqueta": "Días que trabajas", "tipo": "opciones", "valor": 5, "opciones": [(5, "De lunes a viernes"), (6, "De lunes a sábado"), (7, "Todos los días")]},
+            {"id": "h", "etiqueta": "Horas de trabajo al día", "valor": 8, "unidad": "h", "min": 0, "max": 24, "paso": 0.25},
+            {"id": "fest", "etiqueta": "Festivos que caen en tus días de trabajo", "valor": 2, "unidad": "días", "min": 0, "paso": 1, "ayuda": "En enero de 2027, por ejemplo, el 1 (viernes) y el 6 (miércoles) son festivos nacionales."},
+            {"id": "vac", "etiqueta": "Días de vacaciones o permiso ese mes", "valor": 0, "unidad": "días laborables", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var y = Math.round(v.anio), m = Math.round(v.mes);
+if (!(y >= 1900 && y <= 2200)) return "Escribe un año entre 1900 y 2200.";
+var total = new Date(Date.UTC(y, m, 0)).getUTCDate();
+var lab = 0, findes = 0;
+for (var d = 1; d <= total; d++) {
+  var w = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 domingo, 6 sábado
+  var trabaja = v.dias === 7 || (v.dias === 6 && w !== 0) || (v.dias === 5 && w !== 0 && w !== 6);
+  if (trabaja) lab++; else findes++;
+}
+var efectivos = lab - v.fest - v.vac;
+if (efectivos < 0) return "Los festivos y las vacaciones suman más días que los laborables del mes.";
+return [
+  ["Horas de trabajo en el mes", efectivos * v.h, "horas"],
+  ["Días de trabajo efectivos", efectivos, "int"],
+  ["Días laborables antes de festivos y vacaciones", lab, "int"],
+  ["Días de descanso semanal", findes, "int"],
+  ["Días del mes", total, "int"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Contamos los días del mes que caen en tus días de trabajo (de lunes a viernes, de lunes a sábado o todos), restamos los festivos que caen en esos días y las vacaciones, y multiplicamos por las horas de tu jornada.</p>
+<code class="formula">horas del mes = (días laborables − festivos − vacaciones) × horas al día</code>
+<h2>Ejemplo</h2>
+<p>Enero de 2027 empieza en viernes y tiene 21 días de lunes a viernes. Si restamos los festivos del 1 y el 6, quedan 19 días: con jornadas de 8 horas son <strong>152 horas</strong>.</p>
+<p>Los festivos dependen de tu comunidad autónoma y de tu municipio: consulta el calendario laboral oficial y cuenta solo los que caen en tus días de trabajo.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas se trabajan al mes con jornada completa?", "Con 40 horas semanales, de media unas 173 horas (40 × 52 / 12), pero cada mes cambia según sus días laborables y sus festivos: entre unas 150 y 184 horas."),
+            ("¿Cuentan los festivos que caen en sábado?", "Solo si trabajas los sábados. Si trabajas de lunes a viernes, un festivo en sábado no te quita horas."),
+            ("¿Sirve para calcular la nómina por horas?", "Sí: multiplica las horas del mes por tu precio por hora. Si cobras un sueldo mensual fijo, no cambia con las horas del mes."),
+        ],
+        "relacionadas": ["jornada-anual-horas", "dias-laborables-hasta", "horas-trabajadas-semana", "sueldo-por-hora"],
+    },
+    {
+        "slug": "enps-satisfaccion-empleados",
+        "titulo": "Calculadora de eNPS",
+        "titulo_seo": "Calculadora de eNPS: índice de satisfacción de los empleados",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el eNPS (Employee Net Promoter Score) de tu plantilla a partir de las respuestas de 0 a 10 de una encuesta, con su interpretación.",
+        "palabras": ["calcular enps", "enps formula", "employee net promoter score", "indice satisfaccion empleados", "encuesta enps resultado", "que es un buen enps"],
+        "intro": "Escribe cuántas personas han respondido 9 o 10 (promotores), 7 u 8 (pasivos) y de 0 a 6 (detractores). Verás el eNPS y qué significa.",
+        "campos": [
+            {"id": "p", "etiqueta": "Promotores (respuestas 9 y 10)", "valor": 25, "unidad": "personas", "min": 0, "paso": 1},
+            {"id": "n", "etiqueta": "Pasivos (respuestas 7 y 8)", "valor": 15, "unidad": "personas", "min": 0, "paso": 1},
+            {"id": "d", "etiqueta": "Detractores (respuestas de 0 a 6)", "valor": 10, "unidad": "personas", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var t = v.p + v.n + v.d;
+if (!(t > 0)) return "Escribe cuántas personas han respondido en cada grupo.";
+var pp = v.p / t * 100, pd = v.d / t * 100;
+var e = pp - pd;
+var ver;
+if (e < 0) ver = "Negativo: hay más detractores que promotores; conviene investigar las causas";
+else if (e < 10) ver = "Aceptable, pero mejorable";
+else if (e < 30) ver = "Bueno";
+else if (e < 50) ver = "Muy bueno";
+else ver = "Excelente";
+return [
+  ["eNPS", e, "num"],
+  ["Valoración", ver, "texto"],
+  ["Promotores", pp, "pct"],
+  ["Pasivos", v.n / t * 100, "pct"],
+  ["Detractores", pd, "pct"],
+  ["Respuestas", t, "int"],
+];
+""",
+        "explicacion": """
+<h2>Qué es el eNPS</h2>
+<p>El eNPS mide si tu plantilla recomendaría la empresa como lugar para trabajar. Se hace una sola pregunta: «Del 0 al 10, ¿con qué probabilidad recomendarías esta empresa a un amigo como lugar de trabajo?». Las respuestas se agrupan en promotores (9-10), pasivos (7-8) y detractores (0-6).</p>
+<code class="formula">eNPS = % de promotores − % de detractores</code>
+<p>El resultado va de −100 (todos detractores) a +100 (todos promotores). Los pasivos no suman ni restan, pero cuentan en el total.</p>
+<h2>Ejemplo</h2>
+<p>Con 25 promotores, 15 pasivos y 10 detractores (50 respuestas), hay un 50 % de promotores y un 20 % de detractores: el eNPS es <strong>+30</strong>.</p>
+<p>Las valoraciones de la calculadora son orientativas: no hay una escala oficial. Lo más útil es comparar tu eNPS con el de encuestas anteriores y ver si sube o baja.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen eNPS?", "Cualquier valor positivo indica más promotores que detractores. Por encima de +10 se suele considerar bueno y por encima de +30, muy bueno, aunque depende del sector y del país."),
+            ("¿Por qué no cuentan los pasivos?", "No suman ni restan, pero sí cuentan en el total de respuestas: si hay muchos pasivos, los porcentajes de promotores y detractores bajan."),
+            ("¿Cada cuánto hacer la encuesta?", "Muchas empresas la hacen cada trimestre o cada semestre. Debe ser anónima para que las respuestas sean sinceras."),
+        ],
+        "relacionadas": ["tasa-absentismo", "coste-rotacion-empleado", "productividad-por-hora"],
+    },
+    {
+        "slug": "tasa-rotacion-personal",
+        "titulo": "Tasa de rotación de personal",
+        "titulo_seo": "Calculadora de la tasa de rotación de personal mensual y anual",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la tasa de rotación de personal de tu empresa en un mes, un trimestre o un año a partir de la plantilla y de las bajas.",
+        "palabras": ["tasa de rotacion de personal", "formula rotacion de personal", "indice de rotacion empleados", "calcular rotacion plantilla", "turnover empleados", "rotacion anual personal"],
+        "intro": "Escribe la plantilla al principio y al final del periodo y cuántas personas se han ido. Verás la tasa de rotación y su equivalente anual.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Empleados al principio del periodo", "valor": 100, "unidad": "personas", "min": 0, "paso": 1},
+            {"id": "fin", "etiqueta": "Empleados al final del periodo", "valor": 104, "unidad": "personas", "min": 0, "paso": 1},
+            {"id": "bajas", "etiqueta": "Bajas en el periodo (despidos, dimisiones, fin de contrato)", "valor": 3, "unidad": "personas", "min": 0, "paso": 1},
+            {"id": "per", "etiqueta": "Periodo", "tipo": "opciones", "valor": 12, "opciones": [(12, "Un mes"), (4, "Un trimestre"), (2, "Un semestre"), (1, "Un año")]},
+        ],
+        "calculo": r"""
+var media = (v.ini + v.fin) / 2;
+if (!(media > 0)) return "La plantilla tiene que ser mayor que 0.";
+var tasa = v.bajas / media * 100;
+var anual = tasa * v.per;
+var res = [
+  ["Tasa de rotación del periodo", tasa, "pct"],
+  ["Plantilla media", media, "num"],
+];
+if (v.per !== 1) res.push(["Equivalente anual (aproximado)", anual, "pct"]);
+res.push(["Retención (quienes siguen de los que había)", v.ini > 0 ? Math.max(0, (v.ini - v.bajas) / v.ini * 100) : 0, "pct"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La fórmula más usada divide las bajas del periodo entre la plantilla media (la media entre los empleados al principio y al final).</p>
+<code class="formula">rotación (%) = bajas / ((plantilla inicial + plantilla final) / 2) × 100</code>
+<p>Para comparar periodos distintos, la calculadora da también un equivalente anual multiplicando la tasa por el número de periodos que hay en un año (12 meses, 4 trimestres o 2 semestres). Es una aproximación: si la rotación tiene temporadas, la anual real puede ser distinta.</p>
+<h2>Ejemplo</h2>
+<p>Con 100 empleados al principio del mes, 104 al final y 3 bajas, la plantilla media es 102 y la rotación del mes, 3 / 102 = <strong>2,94 %</strong>, unos 35 % al año.</p>
+<p>La retención indica qué parte de los empleados que había al principio sigue al final (suponiendo que las bajas son de ellos y no de los recién llegados).</p>
+""",
+        "faq": [
+            ("¿Qué tasa de rotación es normal?", "Depende mucho del sector: en hostelería, comercio o atención al cliente son habituales tasas anuales altas, y en sectores industriales o en la Administración, bajas. Compárala con tu propio histórico y con empresas parecidas."),
+            ("¿Cuento las jubilaciones y los fines de contrato?", "En la rotación total, sí: cuenta todas las bajas. Si quieres medir solo la rotación voluntaria, pon solo las dimisiones."),
+            ("¿Cuánto cuesta la rotación?", "Para estimar el coste de sustituir a una persona usa la calculadora del coste de reemplazar a un empleado."),
+        ],
+        "relacionadas": ["coste-rotacion-empleado", "tasa-absentismo", "enps-satisfaccion-empleados"],
+    },
+    {
+        "slug": "semana-laboral-4-dias",
+        "titulo": "Semana laboral de 4 días",
+        "titulo_seo": "Calculadora de la semana laboral de 4 días: sueldo por hora y horas libres",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Compara tu jornada actual con una semana de 4 días: sueldo por hora, horas al día y días libres que ganas al año.",
+        "palabras": ["semana laboral 4 dias", "jornada de 4 dias sueldo", "semana de 32 horas", "trabajar 4 dias a la semana", "4 dias 10 horas", "semana 4 dias calculadora"],
+        "intro": "Escribe tu sueldo y tu jornada actual, y las horas y el sueldo que tendrías con la semana de 4 días. Verás cómo cambian el sueldo por hora y tu tiempo libre.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto anual actual", "valor": 30000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "h", "etiqueta": "Horas a la semana ahora", "valor": 40, "unidad": "h", "min": 1, "paso": 0.5},
+            {"id": "d", "etiqueta": "Días de trabajo a la semana ahora", "valor": 5, "unidad": "días", "min": 1, "max": 7, "paso": 1},
+            {"id": "h4", "etiqueta": "Horas a la semana con 4 días", "valor": 32, "unidad": "h", "min": 1, "paso": 0.5, "ayuda": "32 si se reduce la jornada; 40 si se concentran las mismas horas en 4 días."},
+            {"id": "ps", "etiqueta": "Sueldo con la semana de 4 días", "valor": 100, "unidad": "% del actual", "min": 0, "paso": 1},
+            {"id": "sem", "etiqueta": "Semanas trabajadas al año", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.s > 0)) return "Escribe tu sueldo.";
+var s4 = v.s * v.ps / 100;
+var ph = v.s / (v.h * v.sem), ph4 = s4 / (v.h4 * v.sem);
+return [
+  ["Sueldo por hora con 4 días", ph4, "eur"],
+  ["Sueldo por hora ahora", ph, "eur"],
+  ["Cambio del sueldo por hora", (ph4 / ph - 1) * 100, "pct"],
+  ["Horas al día con 4 días", v.h4 / 4, "horas"],
+  ["Horas al día ahora", v.h / v.d, "horas"],
+  ["Días libres más al año", (v.d - 4) * v.sem, "int"],
+  ["Horas de trabajo menos al año", (v.h - v.h4) * v.sem, "horas"],
+  ["Sueldo anual con 4 días", s4, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El sueldo por hora es el sueldo anual entre las horas trabajadas al año (horas semanales × semanas trabajadas). Lo calculamos con tu jornada actual y con la semana de 4 días para compararlos.</p>
+<code class="formula">sueldo por hora = sueldo anual / (horas semanales × semanas trabajadas)</code>
+<p>Hay dos modelos habituales de semana de 4 días: <strong>reducir la jornada</strong> (por ejemplo, de 40 a 32 horas, con el mismo sueldo o con una parte) o <strong>concentrar las mismas horas</strong> en 4 días más largos (4 × 10 horas).</p>
+<h2>Ejemplo</h2>
+<p>Con 30.000 € al año y 40 horas en 5 días durante 46 semanas, cobras 16,30 € por hora. Si pasas a 32 horas en 4 días con el mismo sueldo, cobras 20,38 € por hora (un <strong>25 % más</strong>), trabajas 8 horas al día y ganas 46 días libres al año.</p>
+""",
+        "faq": [
+            ("¿La semana de 4 días es obligatoria en España?", "No. Se aplica solo si la empresa la ofrece o se pacta en el convenio. Ha habido programas piloto, pero no es un derecho general."),
+            ("¿Y si me bajan el sueldo en proporción?", "Pon en el sueldo el porcentaje proporcional (80 % para pasar de 40 a 32 horas): el sueldo por hora se queda igual y solo ganas tiempo libre."),
+            ("¿Cuatro días de 10 horas es mejor?", "Ganas un día libre a la semana sin perder sueldo, pero las jornadas son largas. El sueldo por hora no cambia."),
+        ],
+        "relacionadas": ["reduccion-jornada-sueldo", "sueldo-por-hora", "equivalente-tiempo-completo", "jornada-anual-horas"],
+    },
+    {
+        "slug": "roi-formacion-empleados",
+        "titulo": "Rentabilidad (ROI) de la formación de empleados",
+        "titulo_seo": "Calculadora del ROI de un curso de formación para la plantilla",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el retorno de la inversión (ROI) de una formación para empleados, contando el precio del curso y las horas de trabajo que se dedican.",
+        "palabras": ["roi formacion empleados", "rentabilidad de la formacion", "retorno inversion formacion", "calcular roi curso", "coste formacion plantilla", "roi capacitacion"],
+        "intro": "Escribe el precio del curso, cuántas personas lo hacen, las horas que dedican y el beneficio que esperas al año por persona. Verás el ROI y cuándo se recupera la inversión.",
+        "campos": [
+            {"id": "c", "etiqueta": "Precio del curso por persona", "valor": 400, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "n", "etiqueta": "Personas que lo hacen", "valor": 10, "unidad": "personas", "min": 1, "paso": 1},
+            {"id": "h", "etiqueta": "Horas de formación por persona (en horario de trabajo)", "valor": 20, "unidad": "h", "min": 0, "paso": 1},
+            {"id": "ch", "etiqueta": "Coste por hora de cada empleado para la empresa", "valor": 25, "unidad": "€/h", "min": 0, "paso": 0.5, "ayuda": "Sueldo bruto más Seguridad Social, entre las horas que trabaja al año."},
+            {"id": "otros", "etiqueta": "Otros gastos (sala, viajes, materiales)", "valor": 0, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "b", "etiqueta": "Beneficio esperado al año por persona", "valor": 1500, "unidad": "€", "min": 0, "paso": 50, "ayuda": "Más ventas, menos errores, horas ahorradas… expresado en euros."},
+            {"id": "anios", "etiqueta": "Años que dura el efecto", "valor": 1, "unidad": "años", "min": 0.25, "paso": 0.25},
+        ],
+        "calculo": r"""
+var coste = v.c * v.n + v.h * v.ch * v.n + v.otros;
+if (!(coste > 0)) return "El coste total de la formación tiene que ser mayor que 0.";
+var benAnual = v.b * v.n;
+var ben = benAnual * v.anios;
+var res = [
+  ["ROI", (ben - coste) / coste * 100, "pct"],
+  ["Coste total de la formación", coste, "eur"],
+  ["Coste de las horas de trabajo dedicadas", v.h * v.ch * v.n, "eur"],
+  ["Beneficio total", ben, "eur"],
+  ["Beneficio neto", ben - coste, "eur"],
+];
+if (benAnual > 0) res.push(["Meses para recuperar la inversión", coste / (benAnual / 12), "meses"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste de una formación no es solo el precio del curso: también cuentan las horas en que la plantilla no está trabajando y los gastos de organización.</p>
+<code class="formula">coste = precio × personas + horas × coste por hora × personas + otros gastos</code>
+<code class="formula">ROI (%) = (beneficio − coste) / coste × 100</code>
+<p>El beneficio es lo más difícil de estimar: puede salir de más ventas, menos errores, menos rotación o tareas que se hacen en menos tiempo. Ponlo en euros por persona y año.</p>
+<h2>Ejemplo</h2>
+<p>Un curso de 400 € para 10 personas, con 20 horas cada una a 25 €/h, cuesta 4.000 + 5.000 = 9.000 €. Si cada persona aporta 1.500 € más al año, el beneficio es de 15.000 €: el ROI es del <strong>66,67 %</strong> y la inversión se recupera en unos 7 meses.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ROI de formación?", "Cualquier ROI positivo significa que la formación devuelve más de lo que cuesta. Lo importante es estimar el beneficio con prudencia y medirlo después."),
+            ("¿Se puede bonificar la formación?", "En España, las empresas pueden bonificar parte de la formación en las cotizaciones a través de FUNDAE. Si la bonificas, resta la bonificación por persona del precio del curso."),
+            ("¿Cuento las horas si la formación es fuera del horario?", "Si no se pagan, no. Pon 0 en las horas de formación."),
+        ],
+        "relacionadas": ["coste-empleado", "productividad-por-hora", "coste-rotacion-empleado"],
+    },
 ]

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de eNPS: índice de satisfacción de los empleados | TodoCalcula</title>
+<meta name="description" content="Calcula el eNPS (Employee Net Promoter Score) de tu plantilla a partir de las respuestas de 0 a 10 de una encuesta, con su interpretación.">
+<link rel="canonical" href="https://todocalcula.es/enps-satisfaccion-empleados/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de eNPS: índice de satisfacción de los empleados | TodoCalcula">
+<meta property="og:description" content="Calcula el eNPS (Employee Net Promoter Score) de tu plantilla a partir de las respuestas de 0 a 10 de una encuesta, con su interpretación.">
+<meta property="og:url" content="https://todocalcula.es/enps-satisfaccion-empleados/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de eNPS", "url": "https://todocalcula.es/enps-satisfaccion-empleados/", "description": "Calcula el eNPS (Employee Net Promoter Score) de tu plantilla a partir de las respuestas de 0 a 10 de una encuesta, con su interpretación.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un buen eNPS?", "acceptedAnswer": {"@type": "Answer", "text": "Cualquier valor positivo indica más promotores que detractores. Por encima de +10 se suele considerar bueno y por encima de +30, muy bueno, aunque depende del sector y del país."}}, {"@type": "Question", "name": "¿Por qué no cuentan los pasivos?", "acceptedAnswer": {"@type": "Answer", "text": "No suman ni restan, pero sí cuentan en el total de respuestas: si hay muchos pasivos, los porcentajes de promotores y detractores bajan."}}, {"@type": "Question", "name": "¿Cada cuánto hacer la encuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Muchas empresas la hacen cada trimestre o cada semestre. Debe ser anónima para que las respuestas sean sinceras."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de eNPS", "item": "https://todocalcula.es/enps-satisfaccion-empleados/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Calculadora de eNPS</span></nav>
+  <h1>Calculadora de eNPS</h1>
+  <p class="intro">Escribe cuántas personas han respondido 9 o 10 (promotores), 7 u 8 (pasivos) y de 0 a 6 (detractores). Verás el eNPS y qué significa.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="p"><span class="et">Promotores (respuestas 9 y 10)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="p" name="p" value="25"><span>personas</span></div></label><label class="campo" for="n"><span class="et">Pasivos (respuestas 7 y 8)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="n" name="n" value="15"><span>personas</span></div></label><label class="campo" for="d"><span class="et">Detractores (respuestas de 0 a 6)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="d" name="d" value="10"><span>personas</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el eNPS</h2>
+<p>El eNPS mide si tu plantilla recomendaría la empresa como lugar para trabajar. Se hace una sola pregunta: «Del 0 al 10, ¿con qué probabilidad recomendarías esta empresa a un amigo como lugar de trabajo?». Las respuestas se agrupan en promotores (9-10), pasivos (7-8) y detractores (0-6).</p>
+<code class="formula">eNPS = % de promotores − % de detractores</code>
+<p>El resultado va de −100 (todos detractores) a +100 (todos promotores). Los pasivos no suman ni restan, pero cuentan en el total.</p>
+<h2>Ejemplo</h2>
+<p>Con 25 promotores, 15 pasivos y 10 detractores (50 respuestas), hay un 50 % de promotores y un 20 % de detractores: el eNPS es <strong>+30</strong>.</p>
+<p>Las valoraciones de la calculadora son orientativas: no hay una escala oficial. Lo más útil es comparar tu eNPS con el de encuestas anteriores y ver si sube o baja.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un buen eNPS?</summary><p>Cualquier valor positivo indica más promotores que detractores. Por encima de +10 se suele considerar bueno y por encima de +30, muy bueno, aunque depende del sector y del país.</p></details><details><summary>¿Por qué no cuentan los pasivos?</summary><p>No suman ni restan, pero sí cuentan en el total de respuestas: si hay muchos pasivos, los porcentajes de promotores y detractores bajan.</p></details><details><summary>¿Cada cuánto hacer la encuesta?</summary><p>Muchas empresas la hacen cada trimestre o cada semestre. Debe ser anónima para que las respuestas sean sinceras.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tasa-absentismo/"><strong>Tasa de absentismo laboral</strong><span>Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.</span></a><a class="tarjeta" href="../coste-rotacion-empleado/"><strong>Coste de reemplazar a un empleado</strong><span>Calcula cuánto le cuesta a una empresa que se vaya un empleado: selección, entrevistas, formación, puesto vacante y tiempo hasta que el nuevo rinde.</span></a><a class="tarjeta" href="../productividad-por-hora/"><strong>Productividad por hora y por empleado</strong><span>Calcula la productividad de un negocio o equipo: ventas o unidades por hora trabajada y por empleado, y lo que genera cada euro de coste de personal.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "p", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "d", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var t = v.p + v.n + v.d;
+if (!(t > 0)) return "Escribe cuántas personas han respondido en cada grupo.";
+var pp = v.p / t * 100, pd = v.d / t * 100;
+var e = pp - pd;
+var ver;
+if (e < 0) ver = "Negativo: hay más detractores que promotores; conviene investigar las causas";
+else if (e < 10) ver = "Aceptable, pero mejorable";
+else if (e < 30) ver = "Bueno";
+else if (e < 50) ver = "Muy bueno";
+else ver = "Excelente";
+return [
+  ["eNPS", e, "num"],
+  ["Valoración", ver, "texto"],
+  ["Promotores", pp, "pct"],
+  ["Pasivos", v.n / t * 100, "pct"],
+  ["Detractores", pd, "pct"],
+  ["Respuestas", t, "int"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
