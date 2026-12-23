@@ -4436,4 +4436,247 @@ return [
         ],
         "relacionadas": ["baja-accidente-laboral", "tasa-absentismo", "coste-baja-empresa", "jornada-anual-horas"],
     },
+    {
+        "slug": "turnos-cobertura-24-7",
+        "titulo": "Personas necesarias para cubrir un puesto 24/7",
+        "titulo_seo": "Calculadora de personal para cubrir un puesto 24 horas los 7 días",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántos trabajadores necesitas para cubrir un puesto 24 horas al día, 7 días a la semana, contando vacaciones, festivos y ausencias.",
+        "palabras": ["personas para cubrir 24 horas", "cuantos trabajadores para cubrir 24/7", "cobertura 24x7 personal", "calcular plantilla turnos", "puesto 24 horas cuantas personas", "dimensionar turnos"],
+        "intro": "Escribe cuántos puestos tienen que estar cubiertos a la vez, las horas y días de servicio y la jornada de cada persona. Te decimos cuánta plantilla necesitas.",
+        "campos": [
+            {"id": "p", "etiqueta": "Puestos cubiertos a la vez", "valor": 1, "unidad": "puestos", "min": 1, "paso": 1},
+            {"id": "h", "etiqueta": "Horas de servicio al día", "valor": 24, "unidad": "h", "min": 1, "max": 24, "paso": 0.5},
+            {"id": "d", "etiqueta": "Días de servicio a la semana", "valor": 7, "unidad": "días", "min": 1, "max": 7, "paso": 1},
+            {"id": "js", "etiqueta": "Jornada semanal de cada trabajador", "valor": 40, "unidad": "h", "min": 1, "paso": 0.5},
+            {"id": "aus", "etiqueta": "Días laborables al año sin trabajar (vacaciones, festivos y ausencias)", "valor": 41, "unidad": "días", "min": 0, "paso": 1, "ayuda": "Por ejemplo: 22 de vacaciones + 14 festivos + 5 de bajas y permisos."},
+        ],
+        "calculo": r"""
+var nec = v.p * v.h * v.d * 365 / 7;
+var pers = v.js * 52 - v.aus * v.js / 5;
+if (pers <= 0) return "Con tantos días sin trabajar no queda jornada efectiva.";
+var n = nec / pers;
+return [
+  ["Trabajadores necesarios", Math.ceil(n - 1e-9), "int"],
+  ["Trabajadores necesarios (exacto)", n, "num"],
+  ["Horas a cubrir al año", nec, "horas"],
+  ["Horas efectivas de cada trabajador al año", pers, "horas"],
+  ["Horas que sobran al redondear", Math.ceil(n - 1e-9) * pers - nec, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas a cubrir al año = puestos × horas al día × días a la semana × 365 / 7</code>
+<code class="formula">horas efectivas por persona = jornada semanal × 52 − días sin trabajar × jornada semanal / 5</code>
+<code class="formula">trabajadores = horas a cubrir / horas efectivas por persona</code>
+<h2>Ejemplo</h2>
+<p>Un puesto que tiene que estar cubierto 24 horas los 7 días necesita 8.760 horas al año. Una persona con 40 horas semanales y 41 días laborables sin trabajar (vacaciones, festivos y ausencias) trabaja 2.080 − 328 = 1.752 horas. Hacen falta 8.760 / 1.752 = <strong>5 trabajadores</strong> por cada puesto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el mínimo de plantilla para que las horas cuadren. Al organizar el cuadrante tendrás que respetar el descanso entre jornadas y el descanso semanal que marquen la ley y tu convenio, y puede hacer falta algo más de margen para cubrir bajas largas o picos de trabajo.</p>
+""",
+        "faq": [
+            ("¿Por qué no bastan 4,2 personas (168 horas entre 40)?", "Porque esa cuenta olvida que cada trabajador tiene vacaciones, festivos y ausencias. Esas horas también hay que cubrirlas, y por eso suelen hacer falta unas 5 personas por puesto 24/7."),
+            ("¿Qué días sin trabajar pongo?", "Los días laborables al año que la persona no trabaja: vacaciones, festivos que libra y una estimación de bajas y permisos. Tu convenio dice las vacaciones y la jornada anual."),
+            ("¿Sirve para turnos de 12 horas?", "Sí. El número de personas depende de las horas totales, no de cómo se repartan los turnos, siempre que la jornada semanal media sea la que pones."),
+        ],
+        "relacionadas": ["turnos-rotativos-horas", "jornada-anual-horas", "capacidad-equipo-horas", "tasa-absentismo"],
+    },
+    {
+        "slug": "coste-personal-proyecto",
+        "titulo": "Coste de personal de un proyecto",
+        "titulo_seo": "Calculadora del coste de personal de un proyecto por perfiles y horas",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Suma el coste de personal de un proyecto con varios perfiles, horas y precio por hora, añade un margen de imprevistos y calcula el precio de venta.",
+        "palabras": ["coste de personal proyecto", "presupuesto horas por perfil", "calcular coste proyecto por horas", "coste recursos humanos proyecto", "precio proyecto con margen", "estimacion coste equipo"],
+        "intro": "Escribe las horas y el coste por hora de cada perfil del equipo. Te damos el coste de personal, el colchón para imprevistos y el precio con tu margen.",
+        "campos": [
+            {"id": "perf", "etiqueta": "Perfiles (horas x coste por hora)", "tipo": "texto", "valor": "120 x 45; 80 x 30; 40 x 60", "ejemplo": "Por ejemplo: 120 x 45; 80 x 30 (una pareja de horas y €/hora por perfil)"},
+            {"id": "imp", "etiqueta": "Margen para imprevistos", "valor": 10, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "mar", "etiqueta": "Margen de beneficio sobre el precio", "valor": 20, "unidad": "%", "min": 0, "max": 99, "paso": 1},
+        ],
+        "calculo": r"""
+var partes = String(v.perf || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!partes.length) return "Escribe al menos un perfil, por ejemplo: 120 x 45.";
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var h = 0, c = 0;
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].match(/^([\d.,]+)\s*(?:x|×|\*|a|por)\s*([\d.,]+)/i);
+  if (!m) return "No entiendo '" + partes[i] + "'. Escríbelo como 'horas x coste por hora', por ejemplo: 120 x 45.";
+  var a = num(m[1]), b = num(m[2]);
+  if (!(a >= 0 && b >= 0)) return "Revisa '" + partes[i] + "'.";
+  h += a; c += a * b;
+}
+if (h <= 0) return "Las horas tienen que ser mayores que cero.";
+var imp = c * v.imp / 100;
+var tot = c + imp;
+var precio = tot / (1 - v.mar / 100);
+return [
+  ["Coste de personal", c, "eur"],
+  ["Imprevistos", imp, "eur"],
+  ["Coste total con imprevistos", tot, "eur"],
+  ["Precio de venta con tu margen (sin IVA)", precio, "eur"],
+  ["Beneficio", precio - tot, "eur"],
+  ["Horas totales", h, "horas"],
+  ["Coste medio por hora", c / h, "eur"],
+  ["Precio medio por hora vendida", precio / h, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste de personal = Σ (horas del perfil × coste por hora)</code>
+<code class="formula">coste total = coste de personal × (1 + imprevistos)</code>
+<code class="formula">precio = coste total / (1 − margen)</code>
+<p>El margen se calcula sobre el precio de venta: un 20 % de margen significa que el 20 % de lo que cobras es beneficio.</p>
+<h2>Ejemplo</h2>
+<p>Un proyecto con 120 horas a 45 €, 80 horas a 30 € y 40 horas a 60 € tiene un coste de personal de 5.400 + 2.400 + 2.400 = 10.200 €. Con un 10 % de imprevistos sube a 11.220 €, y con un margen del 20 % el precio es 11.220 / 0,8 = <strong>14.025 €</strong> sin IVA.</p>
+<h2>Qué coste por hora usar</h2>
+<p>Usa el coste real por hora de cada perfil, que incluye el sueldo, las cotizaciones de la empresa y las horas que se pagan pero no se trabajan. Si usas solo el sueldo dividido entre las horas del contrato, el proyecto saldrá más barato de lo que cuesta.</p>
+""",
+        "faq": [
+            ("¿Qué margen de imprevistos pongo?", "En proyectos conocidos suele bastar un 5-10 %. En proyectos nuevos o con requisitos poco claros, un 15-25 %."),
+            ("¿Margen o recargo?", "Esta calculadora usa margen sobre el precio. Un recargo del 20 % sobre el coste da un precio menor (coste × 1,2) que un margen del 20 % (coste / 0,8)."),
+            ("¿Se incluyen otros gastos?", "No: solo el personal. Si el proyecto tiene licencias, viajes o materiales, súmalos aparte al coste total."),
+        ],
+        "relacionadas": ["coste-hora-real-empleado", "presupuesto-proyecto-freelance", "tarifa-efectiva-proyecto", "capacidad-equipo-horas"],
+    },
+    {
+        "slug": "agentes-tickets-correo",
+        "titulo": "Personas para atender tickets o correos",
+        "titulo_seo": "Calculadora de agentes necesarios para atender tickets, correos o chats",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas personas necesitas para atender los tickets, correos o chats que recibes cada día según el tiempo por ticket y las ausencias.",
+        "palabras": ["cuantos agentes necesito tickets", "personal atencion al cliente correos", "dimensionar soporte tickets", "tickets por agente al dia", "calcular plantilla soporte", "agentes backoffice"],
+        "intro": "Escribe cuántos tickets o correos entran al día y cuánto se tarda en cada uno. Te decimos cuántas personas hacen falta y cuántos tickets atiende cada una.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tickets o correos al día", "valor": 300, "unidad": "tickets", "min": 0, "paso": 1},
+            {"id": "min", "etiqueta": "Tiempo medio por ticket", "valor": 8, "unidad": "min", "min": 0.1, "paso": 0.5},
+            {"id": "hd", "etiqueta": "Horas de jornada al día por persona", "valor": 8, "unidad": "h", "min": 0.5, "paso": 0.5},
+            {"id": "prod", "etiqueta": "Tiempo dedicado a tickets", "valor": 75, "unidad": "%", "min": 1, "max": 100, "paso": 1, "ayuda": "El resto se va en pausas, reuniones, formación y otras tareas."},
+            {"id": "aus", "etiqueta": "Ausencias (vacaciones, bajas, permisos)", "valor": 15, "unidad": "%", "min": 0, "max": 90, "paso": 1},
+        ],
+        "calculo": r"""
+var carga = v.t * v.min / 60;
+var cap = v.hd * v.prod / 100;
+var n = carga / cap;
+var nAus = n / (1 - v.aus / 100);
+return [
+  ["Personas necesarias en plantilla", Math.ceil(nAus - 1e-9), "int"],
+  ["Personas trabajando cada día", n, "num"],
+  ["Personas en plantilla (exacto)", nAus, "num"],
+  ["Horas de trabajo al día", carga, "horas"],
+  ["Tickets que atiende cada persona al día", n > 0 ? v.t / n : 0, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">carga diaria = tickets × minutos por ticket / 60</code>
+<code class="formula">horas útiles por persona = jornada × % dedicado a tickets</code>
+<code class="formula">personas cada día = carga diaria / horas útiles por persona</code>
+<code class="formula">plantilla = personas cada día / (1 − % de ausencias)</code>
+<h2>Ejemplo</h2>
+<p>300 tickets al día de 8 minutos son 40 horas de trabajo. Con jornadas de 8 horas y un 75 % del tiempo dedicado a tickets, cada persona aporta 6 horas útiles: hacen falta 6,67 personas cada día, unos 45 tickets por persona. Con un 15 % de ausencias, la plantilla necesaria es 6,67 / 0,85 = 7,84, es decir, <strong>8 personas</strong>.</p>
+<h2>Cuándo usar otra calculadora</h2>
+<p>Esta cuenta sirve para trabajo que puede esperar unas horas, como correos o tickets. Para llamadas o chats en directo, donde el cliente espera en cola, usa el modelo Erlang C, que tiene en cuenta el tiempo de espera.</p>
+""",
+        "faq": [
+            ("¿Cómo sé el tiempo medio por ticket?", "Divide las horas dedicadas a tickets en un periodo entre los tickets cerrados en ese periodo. Muchas herramientas de soporte lo dan directamente."),
+            ("¿Qué pasa si los tickets llegan en picos?", "La media diaria sirve para la plantilla total, pero en los días o las horas punta necesitarás más gente. Calcula también con el volumen de tu día más cargado."),
+            ("¿Qué porcentaje de ausencias es normal?", "Sumando vacaciones, festivos, bajas y permisos, suele estar entre el 12 % y el 20 % de los días laborables."),
+        ],
+        "relacionadas": ["erlang-c-agentes-call-center", "capacidad-equipo-horas", "tasa-absentismo", "productividad-por-hora"],
+    },
+    {
+        "slug": "compensa-pagar-ahorrar-tiempo",
+        "titulo": "¿Compensa pagar para ahorrar tiempo?",
+        "titulo_seo": "Calculadora: ¿compensa pagar por un servicio que te ahorra tiempo? Valor de tu hora",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto vale tu hora y si compensa pagar por la limpieza, la comida a domicilio u otro servicio que te ahorra tiempo.",
+        "palabras": ["cuanto vale mi hora", "compensa pagar limpieza", "valor de mi tiempo", "pagar por ahorrar tiempo", "merece la pena contratar", "cuanto vale tu tiempo calculadora"],
+        "intro": "Escribe lo que ganas, las horas que trabajas y el precio del servicio. Te decimos cuánto vale tu hora y si el servicio te sale a cuenta.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingresos netos al mes", "valor": 2000, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "ht", "etiqueta": "Horas que trabajas al mes", "valor": 160, "unidad": "h", "min": 1, "paso": 1, "ayuda": "Suma también el tiempo de ir y volver del trabajo si quieres el valor real de tu hora."},
+            {"id": "pr", "etiqueta": "Precio del servicio", "valor": 60, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "ha", "etiqueta": "Horas que te ahorra", "valor": 4, "unidad": "h", "min": 0.1, "paso": 0.5},
+        ],
+        "calculo": r"""
+var vh = v.ing / v.ht;
+var ch = v.pr / v.ha;
+var htr = vh > 0 ? v.pr / vh : 0;
+var ver = ch <= vh ? "Compensa: cada hora ahorrada te cuesta menos de lo que ganas en una hora" : "En dinero no compensa: cada hora ahorrada te cuesta más de lo que ganas en una hora";
+return [
+  ["Valor de tu hora", vh, "eur"],
+  ["Coste de cada hora ahorrada", ch, "eur"],
+  ["Horas de trabajo que te cuesta el servicio", htr, "horas"],
+  ["Horas ganadas (ahorradas − trabajadas para pagarlo)", v.ha - htr, "horas"],
+  ["Veredicto", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">valor de tu hora = ingresos netos / horas trabajadas</code>
+<code class="formula">coste de cada hora ahorrada = precio del servicio / horas que te ahorra</code>
+<p>Si cada hora ahorrada cuesta menos que lo que ganas en una hora, el servicio te devuelve más tiempo del que tienes que trabajar para pagarlo.</p>
+<h2>Ejemplo</h2>
+<p>Con 2.000 € netos al mes y 160 horas de trabajo, tu hora vale 12,50 €. Una limpieza de 60 € que te ahorra 4 horas cuesta 15 € por hora ahorrada: tienes que trabajar 4,8 horas para pagarla, así que en dinero <strong>no compensa</strong> por 0,8 horas.</p>
+<h2>Más allá del dinero</h2>
+<p>La cuenta solo compara dinero y tiempo. Puede compensar pagar aunque salga caro si es una tarea que odias, si ese tiempo lo dedicas a descansar o a tu familia o si te permite ganar más trabajando en otra cosa.</p>
+""",
+        "faq": [
+            ("¿Uso el sueldo bruto o el neto?", "El neto: es el dinero que de verdad tienes para pagar el servicio."),
+            ("¿Cuento el tiempo de ir al trabajo?", "Si quieres el valor real de tu hora, sí. Al sumar los trayectos, tu hora vale menos y más servicios dejan de compensar en dinero."),
+            ("¿Y si soy autónomo?", "Usa lo que ganas de verdad por hora trabajada. Si el tiempo ahorrado lo puedes facturar a un cliente, compensa cuando tu tarifa supera el coste por hora ahorrada."),
+        ],
+        "relacionadas": ["cuanto-gano-por-minuto", "horas-trabajo-para-comprar", "sueldo-por-hora", "tiempo-trayecto-al-ano"],
+    },
+    {
+        "slug": "clientes-necesarios-freelance",
+        "titulo": "Clientes que necesito como freelance",
+        "titulo_seo": "Calculadora de clientes o proyectos al mes que necesita un freelance para ganar lo que quiere",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántos clientes o proyectos al mes necesitas como freelance o autónomo para llegar al sueldo neto que quieres, con gastos e impuestos.",
+        "palabras": ["cuantos clientes necesito", "clientes necesarios freelance", "cuanto tengo que facturar autonomo", "proyectos al mes para ganar", "facturacion necesaria freelance", "objetivo de ingresos autonomo"],
+        "intro": "Escribe lo que quieres ganar limpio, tus gastos, tus impuestos y lo que cobras por proyecto. Te decimos cuánto facturar y cuántos clientes necesitas.",
+        "campos": [
+            {"id": "neto", "etiqueta": "Ingreso neto que quieres al mes", "valor": 2500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "gas", "etiqueta": "Gastos fijos al mes (cuota de autónomo incluida)", "valor": 500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "imp", "etiqueta": "Impuestos sobre el beneficio (estimado)", "valor": 20, "unidad": "%", "min": 0, "max": 90, "paso": 1, "ayuda": "Tu tipo medio de IRPF aproximado. Lo puedes ver en tu última declaración."},
+            {"id": "pr", "etiqueta": "Precio medio por cliente o proyecto (sin IVA)", "valor": 800, "unidad": "€", "min": 1, "paso": 10},
+            {"id": "hp", "etiqueta": "Horas por cliente o proyecto", "valor": 20, "unidad": "h", "min": 0, "paso": 1},
+            {"id": "hd", "etiqueta": "Horas facturables disponibles al mes", "valor": 120, "unidad": "h", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var ben = v.neto / (1 - v.imp / 100);
+var fac = ben + v.gas;
+var n = fac / v.pr;
+var hn = n * v.hp;
+var r = [
+  ["Clientes o proyectos al mes", Math.ceil(n - 1e-9), "int"],
+  ["Clientes o proyectos (exacto)", n, "num"],
+  ["Facturación necesaria al mes (sin IVA)", fac, "eur"],
+  ["Facturación necesaria al año (sin IVA)", fac * 12, "eur0"],
+  ["Horas necesarias al mes", hn, "horas"],
+  ["Ocupación de tus horas disponibles", hn / v.hd * 100, "pct"],
+];
+if (v.hp > 0) r.push(["Lo que cobras por hora", v.pr / v.hp, "eur"]);
+if (hn > v.hd) r.push(["Aviso", "No te llegan las horas: sube el precio o reduce las horas por proyecto", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">beneficio necesario = neto que quieres / (1 − impuestos)</code>
+<code class="formula">facturación = beneficio necesario + gastos fijos</code>
+<code class="formula">clientes = facturación / precio por cliente</code>
+<h2>Ejemplo</h2>
+<p>Para ganar 2.500 € netos al mes con 500 € de gastos y un 20 % de impuestos necesitas 3.125 € de beneficio y 3.625 € de facturación. Cobrando 800 € por proyecto son 4,53 proyectos: <strong>5 al mes</strong>. Si cada uno lleva 20 horas, son 91 horas, el 76 % de tus 120 horas facturables, a 40 € la hora.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la ocupación pasa del 80-85 %, te quedará poco margen para buscar clientes, formarte o cubrir imprevistos. En ese caso conviene subir el precio o buscar proyectos más grandes. Los precios son sin IVA: el IVA que cobras no es tuyo, lo ingresas a Hacienda.</p>
+""",
+        "faq": [
+            ("¿Qué tipo de impuestos pongo?", "Una estimación de tu tipo medio de IRPF sobre el beneficio. No es el tipo de retención de tus facturas, sino lo que acabas pagando de verdad en la renta, que depende de tu comunidad y tu situación."),
+            ("¿Qué gastos fijos incluyo?", "La cuota de autónomo, la gestoría, el software, el material, el teléfono, el coworking y cualquier otro gasto mensual del negocio."),
+            ("¿Cuántas horas facturables tengo al mes?", "Menos de las que trabajas: parte del tiempo se va en buscar clientes, administración y formación. Muchos freelance facturan entre el 60 % y el 75 % de sus horas."),
+        ],
+        "relacionadas": ["tarifa-freelance", "horas-facturables-ocupacion", "cuota-autonomo", "presupuesto-proyecto-freelance"],
+    },
 ]

@@ -20,15 +20,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] turnos-cobertura-24-7 — cuántas personas hacen falta para cubrir un puesto 24 horas los 7 días (trabajo-y-sueldo)
-- [ ] coste-personal-proyecto — coste de personal de un proyecto con varios perfiles y horas (trabajo-y-sueldo)
-- [ ] agentes-tickets-correo — personas necesarias para atender tickets o correos según el volumen (trabajo-y-sueldo)
-- [ ] compensa-pagar-ahorrar-tiempo — si compensa pagar por algo que te ahorra tiempo según lo que vale tu hora (trabajo-y-sueldo)
-- [ ] clientes-necesarios-freelance — cuántos clientes o proyectos al mes necesito para ganar lo que quiero (trabajo-y-sueldo)
+- [ ] escandallo-coste-plato — escandallo: coste de un plato o producto por ingredientes, food cost y precio de carta (compras-y-negocio)
+- [ ] roas-publicidad — ROAS de una campaña y ROAS mínimo para no perder dinero según el margen (compras-y-negocio)
+- [ ] valor-vida-cliente-ltv — valor de vida del cliente (LTV) y cuánto puedes gastar en captarlo (compras-y-negocio)
+- [ ] coste-adquisicion-cliente-cac — coste de adquisición de clientes (CAC) y meses para recuperarlo (compras-y-negocio)
+- [ ] rotacion-inventario — rotación de inventario y días de stock (compras-y-negocio)
+- [ ] punto-pedido-stock-seguridad — punto de pedido y stock de seguridad (compras-y-negocio)
+- [ ] cantidad-economica-pedido — cantidad económica de pedido (fórmula de Wilson, EOQ) (compras-y-negocio)
+- [ ] tasa-conversion-ecommerce — tasa de conversión de una tienda online y ventas según las visitas (compras-y-negocio)
+- [ ] ticket-medio — ticket medio y ventas necesarias para un objetivo de facturación (compras-y-negocio)
+- [ ] comision-tpv-pasarela — cuánto te cobra el TPV o la pasarela de pago y cuánto cobrar para recibir una cantidad (compras-y-negocio)
+- [ ] cpm-cpc-ctr — CPM, CPC y CTR de una campaña de publicidad (compras-y-negocio)
+- [ ] churn-mrr-suscripciones — churn y evolución de los ingresos recurrentes (MRR) de un negocio de suscripción (compras-y-negocio)
+- [ ] fondo-de-maniobra — fondo de maniobra y ratios de liquidez de una empresa (compras-y-negocio)
+- [ ] periodo-medio-cobro-pago — periodo medio de cobro y de pago y ciclo de caja (compras-y-negocio)
+- [ ] roe-roa-rentabilidad — ROE y ROA: rentabilidad financiera y económica de una empresa (compras-y-negocio)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
+
+- [x] turnos-cobertura-24-7 — publicada el 2026-12-23
+- [x] coste-personal-proyecto — publicada el 2026-12-23
+- [x] agentes-tickets-correo — publicada el 2026-12-23
+- [x] compensa-pagar-ahorrar-tiempo — publicada el 2026-12-23
+- [x] clientes-necesarios-freelance — publicada el 2026-12-23
 
 - [x] oee-eficiencia-produccion — publicada el 2026-12-23
 - [x] tarifa-efectiva-proyecto — publicada el 2026-12-23
