@@ -39,6 +39,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] ftp-zonas-potencia — publicada el 2026-12-23
+- [x] vo2max-cooper — publicada el 2026-12-23
+- [x] prediccion-tiempo-maraton — publicada el 2026-12-23
+- [x] porcentajes-1rm — publicada el 2026-12-23
+- [x] una-repeticion-maxima — publicada el 2026-12-23
 - [x] masa-madre-proporciones — publicada el 2026-12-23
 - [x] hidratacion-masa-pan — publicada el 2026-12-23
 - [x] levadura-fresca-seca — publicada el 2026-12-23

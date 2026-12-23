@@ -72,13 +72,13 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 
 ### Deporte y entrenamiento (deporte-y-entrenamiento)
 
-- [ ] una-repeticion-maxima — calcular tu 1RM (repetición máxima) en press de banca o sentadilla (deporte-y-entrenamiento)
-- [ ] porcentajes-1rm — tabla de pesos según porcentajes de tu 1RM (deporte-y-entrenamiento)
-- [ ] prediccion-tiempo-maraton — predicción de tiempo en 10 km, media maratón y maratón (fórmula de Riegel) (deporte-y-entrenamiento)
-- [ ] vo2max-cooper — VO2 máx. con el test de Cooper (deporte-y-entrenamiento)
+- [x] una-repeticion-maxima — calcular tu 1RM (repetición máxima) en press de banca o sentadilla (deporte-y-entrenamiento)
+- [x] porcentajes-1rm — tabla de pesos según porcentajes de tu 1RM (deporte-y-entrenamiento)
+- [x] prediccion-tiempo-maraton — predicción de tiempo en 10 km, media maratón y maratón (fórmula de Riegel) (deporte-y-entrenamiento)
+- [x] vo2max-cooper — VO2 máx. con el test de Cooper (deporte-y-entrenamiento)
 - [ ] ritmo-series-entrenamiento — ritmos de entrenamiento según tu marca en 5 km (deporte-y-entrenamiento)
 - [ ] calorias-ciclismo — calorías y potencia en bicicleta según velocidad y pendiente (deporte-y-entrenamiento)
-- [ ] ftp-zonas-potencia — zonas de potencia en ciclismo según el FTP (deporte-y-entrenamiento)
+- [x] ftp-zonas-potencia — zonas de potencia en ciclismo según el FTP (deporte-y-entrenamiento)
 - [ ] vatios-por-kilo — vatios por kilo y nivel en ciclismo (deporte-y-entrenamiento)
 - [ ] ritmo-natacion — ritmo por 100 m y tiempo en natación (deporte-y-entrenamiento)
 - [ ] desnivel-tiempo-ruta — tiempo de una ruta de montaña con desnivel (método MIDE) (deporte-y-entrenamiento)

@@ -154,3 +154,4 @@
 | 2026-12-23 | 5 (publicadas directamente, Tecnología e informática: fuente de alimentación para PC, capacidad de un RAID, tiempo de una copia de seguridad, coste del almacenamiento en la nube y fortaleza de una contraseña) | 795 |
 | 2026-12-23 | 5 (publicadas directamente, Tecnología e informática: codificar y descodificar Base64, disponibilidad (uptime) y tiempo de caída, FPS a milisegundos, coste de una API de IA por tokens y latencia mínima por distancia) | 800 |
 | 2026-12-23 | 5 (publicadas directamente, primeras de Cocina y recetas: adaptar una receta a otras raciones, cambiar el molde, levadura fresca y seca, hidratación de la masa de pan y proporciones para alimentar la masa madre) | 805 |
+| 2026-12-23 | 5 (publicadas directamente, primeras de Deporte y entrenamiento: repetición máxima (1RM), tabla de porcentajes del 1RM, predicción de tiempo en maratón (Riegel), VO2 máx. con el test de Cooper y zonas de potencia por FTP) | 810 |
