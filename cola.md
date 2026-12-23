@@ -18,12 +18,7 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tasa-de-usura-prestamo — si el interés de un préstamo o una tarjeta podría ser usurario, comparado con el tipo medio del Banco de España (necesita fuente del Banco de España) (prestamos-e-hipotecas)
 - [ ] hipoteca-inversa — renta mensual orientativa de una hipoteca inversa según la edad y el valor de la vivienda (prestamos-e-hipotecas)
 - [ ] prestamo-estudios — préstamo para estudios o un máster con carencia mientras estudias (prestamos-e-hipotecas)
-- [ ] financiacion-sin-intereses-tae — TAE real de una financiación «al 0 %» con comisión de apertura o gastos (prestamos-e-hipotecas)
-- [ ] hipoteca-mas-prestamo-entrada — hipoteca del 80 % más un préstamo personal para la entrada: cuota total y coste (prestamos-e-hipotecas)
-- [ ] precio-maximo-vivienda-ahorros — qué precio de piso puedo comprar con mis ahorros contando entrada y gastos (prestamos-e-hipotecas)
 - [ ] seguro-vida-hipoteca-coste — cuánto encarece la hipoteca el seguro de vida vinculado, prima única o anual (prestamos-e-hipotecas)
-- [ ] deuda-sin-pagar-crecimiento — cuánto crece una deuda con intereses si no pagas nada (prestamos-e-hipotecas)
-- [ ] adelanto-nomina-coste — coste y TAE de un adelanto de nómina (prestamos-e-hipotecas)
 - [ ] hipoteca-autopromocion — intereses durante la construcción de una casa con disposiciones por certificaciones (prestamos-e-hipotecas)
 - [ ] tarjeta-credito-pago-aplazado — cuotas e intereses al aplazar una compra con la tarjeta de crédito (prestamos-e-hipotecas)
 
@@ -479,3 +474,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] multiplicar-matrices — publicada el 2026-12-23
 - [x] cuanto-ahorro-teletrabajo — publicada el 2026-12-23
 - [x] coste-calefaccion-pellets — publicada el 2026-12-23
+- [x] financiacion-sin-intereses-tae — publicada el 2026-12-23
+- [x] hipoteca-mas-prestamo-entrada — publicada el 2026-12-23
+- [x] precio-maximo-vivienda-ahorros — publicada el 2026-12-23
+- [x] deuda-sin-pagar-crecimiento — publicada el 2026-12-23
+- [x] adelanto-nomina-coste — publicada el 2026-12-23

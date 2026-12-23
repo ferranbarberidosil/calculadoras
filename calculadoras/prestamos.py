@@ -2880,4 +2880,266 @@ return r2;
         ],
         "relacionadas": ["interes-de-demora", "intereses-prestamo-por-dias", "impuesto-ganancias-ahorro", "prestamo-personal"],
     },
+{
+        "slug": "financiacion-sin-intereses-tae",
+        "titulo": "TAE real de una financiación «sin intereses»",
+        "titulo_seo": "Financiación al 0 % con comisión: cuál es la TAE real",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la TAE real de una compra a plazos «sin intereses» o al 0 % TIN que cobra comisión de apertura o gastos, y cuánto pagas de más.",
+        "palabras": ["financiacion sin intereses tae", "0 % tin tae", "financiacion 0 comision apertura", "compra a plazos sin intereses", "tae real financiacion", "pagar en 12 meses sin intereses"],
+        "intro": "Escribe el precio, los meses, el TIN (0 si dicen «sin intereses») y las comisiones. Verás la cuota, cuánto pagas de más y la TAE real.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe que financias", "valor": 1000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "n", "etiqueta": "Número de cuotas mensuales", "valor": 12, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 0, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "com", "etiqueta": "Comisión de apertura", "valor": 3, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "fijo", "etiqueta": "Otros gastos al firmar", "valor": 0, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "cm", "etiqueta": "Gasto o seguro mensual obligatorio", "valor": 0, "unidad": "€", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), n = Math.round(Number(v.n)), i = (Number(v.tin) || 0) / 1200;
+var G = P * (Number(v.com) || 0) / 100 + (Number(v.fijo) || 0), m = Number(v.cm) || 0;
+if (!(P > 0)) return "Escribe el importe que financias.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+if (G >= P) return "Los gastos iniciales no pueden ser mayores que el importe.";
+var c = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)), pago = c + m, neto = P - G;
+var va = function (r) { return r === 0 ? pago * n : pago * (1 - Math.pow(1 + r, -n)) / r; };
+var lo = 0, hi = 1;
+if (va(0) <= neto) lo = hi = 0;
+else for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; if (va(mid) > neto) lo = mid; else hi = mid; }
+var tae = (Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100, tot = pago * n + G;
+return [
+  ["TAE real", tae, "pct"],
+  ["Cuota mensual", pago, "eur"],
+  ["Total que pagas", tot, "eur"],
+  ["Pagas de más sobre el precio", tot - P, "eur"],
+  ["Comisión y gastos al firmar", G, "eur"],
+  ["Intereses", c * n - P, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Por qué «sin intereses» no siempre es gratis</h2>
+<p>Muchas tiendas financian «al 0 %», pero cobran una comisión de apertura o gastos de gestión. Aunque el TIN sea 0, pagas más de lo que te prestan, y eso tiene un coste que la TAE recoge. La TAE es el interés anual que hace que lo que recibes neto valga lo mismo que todas las cuotas:</p>
+<code class="formula">Importe − gastos iniciales = Σ cuota ÷ (1 + r)<sup>k</sup> · TAE = (1 + r)<sup>12</sup> − 1</code>
+<p>El tipo mensual <strong>r</strong> se busca por tanteo, igual que hacen los bancos.</p>
+<h2>Ejemplo</h2>
+<p>1.000 € en 12 cuotas al 0 % TIN con un 3 % de comisión de apertura: pagas 12 cuotas de 83,33 € y 30 € al firmar, en total 1.030 €. Como en la práctica te prestan 970 €, la TAE real es de casi el 5,8 %.</p>
+<h2>Fíjate en la TAE</h2>
+<p>En los créditos al consumo, la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-10970" rel="nofollow">Ley 16/2011</a> obliga a informar de la TAE, que debe incluir las comisiones y los gastos obligatorios, como un seguro que te exijan para darte la financiación. Pídela siempre por escrito antes de firmar.</p>
+""",
+        "faq": [
+            ("¿Qué es mejor, 0 % TIN con comisión o un pequeño interés sin comisión?", "Compara la TAE de las dos: la que tenga la TAE más baja es la más barata a igualdad de plazo."),
+            ("¿La comisión es mayor si el plazo es corto?", "La comisión cuesta lo mismo en euros, pero en un plazo corto pesa más por año, así que la TAE sube."),
+            ("¿Y si pago antes de tiempo?", "La comisión de apertura no se devuelve, así que la financiación te sale aún más cara en proporción."),
+        ],
+        "relacionadas": ["financiar-compra-a-plazos", "tae-prestamo-comisiones", "tae", "coste-minicredito"],
+    },
+    {
+        "slug": "hipoteca-mas-prestamo-entrada",
+        "titulo": "Hipoteca más préstamo personal para la entrada",
+        "titulo_seo": "Pedir un préstamo personal para la entrada del piso: cuota total y coste",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagarías al mes si pides una hipoteca del 80 % y un préstamo personal para la entrada y los gastos que no cubren tus ahorros.",
+        "palabras": ["prestamo personal para la entrada", "financiar la entrada del piso", "hipoteca y prestamo personal", "no tengo ahorros para la entrada", "pagar entrada piso con prestamo", "cuota hipoteca mas prestamo"],
+        "intro": "Escribe el precio del piso, tus ahorros y las condiciones de la hipoteca y del préstamo personal. Verás cuánto tendrías que pedir y la cuota total al mes.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la vivienda", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "ah", "etiqueta": "Ahorros que aportas", "valor": 25000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "gas", "etiqueta": "Impuestos y gastos de compra", "valor": 10, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "fin", "etiqueta": "Porcentaje que financia la hipoteca", "valor": 80, "unidad": "%", "min": 1, "max": 100, "paso": 5},
+            {"id": "th", "etiqueta": "Interés de la hipoteca (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "ah2", "etiqueta": "Plazo de la hipoteca", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "tp", "etiqueta": "Interés del préstamo personal (TIN)", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "ap", "etiqueta": "Plazo del préstamo personal", "valor": 8, "unidad": "años", "min": 1, "max": 10, "paso": 1},
+        ],
+        "calculo": r"""
+var Pr = Number(v.precio), A = Number(v.ah) || 0, g = (Number(v.gas) || 0) / 100, f = (Number(v.fin) || 0) / 100;
+if (!(Pr > 0)) return "Escribe el precio de la vivienda.";
+if (!(f > 0 && f <= 1)) return "El porcentaje financiado tiene que estar entre 1 y 100 %.";
+var cuota = function (P, t, a) { var i = t / 1200, n = Math.round(a * 12); return P <= 0 ? 0 : (i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n))); };
+var H = Pr * f, nec = Pr * (1 - f) + Pr * g, L = Math.max(nec - A, 0);
+var ch = cuota(H, Number(v.th) || 0, Number(v.ah2)), cp = cuota(L, Number(v.tp) || 0, Number(v.ap));
+var r = [
+  ["Cuota total al mes", ch + cp, "eur"],
+  ["Préstamo personal que necesitas", L, "eur0"],
+  ["Hipoteca", H, "eur0"],
+  ["Cuota de la hipoteca", ch, "eur"],
+  ["Cuota del préstamo personal", cp, "eur"],
+  ["Intereses del préstamo personal", cp * Math.round(Number(v.ap) * 12) - L, "eur"],
+  ["Entrada y gastos que hay que pagar", nec, "eur0"],
+];
+if (L === 0) r.push(["Aviso", "Tus ahorros cubren la entrada y los gastos: no necesitas préstamo personal", "texto"]);
+else r.push(["Cuota a partir del año " + (Math.round(Number(v.ap)) + 1) + " (solo hipoteca)", ch, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La hipoteca suele cubrir como máximo el 80 % del precio. El resto del precio, más los impuestos y gastos de la compra, tiene que salir de tus ahorros; lo que falte lo pedirías con un préstamo personal:</p>
+<code class="formula">Préstamo personal = precio × (1 − % financiado) + gastos − ahorros</code>
+<p>Las dos cuotas se calculan con el sistema francés y se suman. Cuando terminas el préstamo personal, solo queda la cuota de la hipoteca.</p>
+<h2>Ejemplo</h2>
+<p>Piso de 200.000 € con 25.000 € de ahorro y un 10 % de gastos: la hipoteca es de 160.000 € y te faltan 35.000 €. Con la hipoteca al 2,8 % a 30 años (657,43 €) y el préstamo al 7 % a 8 años (477,18 €), pagarías unos 1.135 € al mes los primeros 8 años.</p>
+<h2>Antes de hacerlo</h2>
+<p>Los bancos miran tu endeudamiento total: con las dos cuotas juntas, es fácil pasar del 35 % de los ingresos y que te denieguen la hipoteca. Además, algunos bancos no conceden la hipoteca si la entrada sale de otro préstamo. Pregúntalo antes y compara con opciones como los avales públicos para jóvenes.</p>
+""",
+        "faq": [
+            ("¿El banco sabrá que la entrada es un préstamo?", "Normalmente sí, porque consulta la CIRBE y tus movimientos. Ocultarlo no suele funcionar y puede hacer que te denieguen la hipoteca."),
+            ("¿No es mejor una hipoteca del 100 %?", "Si te la conceden, suele tener mejor interés que un préstamo personal. Pero el banco solo la da con avales o perfiles muy solventes."),
+            ("¿Qué gastos tiene comprar un piso?", "El ITP o el IVA, más notaría, registro y gestoría: entre un 8 y un 12 % del precio según la comunidad."),
+        ],
+        "relacionadas": ["hipoteca", "ahorro-entrada-piso", "porcentaje-financiacion-hipoteca", "prestamo-personal"],
+    },
+    {
+        "slug": "precio-maximo-vivienda-ahorros",
+        "titulo": "¿Qué piso puedo comprar con mis ahorros y mi sueldo?",
+        "titulo_seo": "Qué precio de piso puedo comprar con mis ahorros y mis ingresos",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el precio máximo de vivienda que puedes comprar según tus ahorros para la entrada y los gastos y según la cuota que te permiten tus ingresos.",
+        "palabras": ["que piso puedo comprar", "precio maximo vivienda ahorros", "cuanto piso puedo comprar con mi sueldo", "cuanto ahorro necesito para comprar un piso", "piso que me puedo permitir"],
+        "intro": "Escribe tus ahorros, tus ingresos netos al mes y las condiciones de la hipoteca. Verás el precio máximo que te permiten los ahorros y el que te permite el sueldo.",
+        "campos": [
+            {"id": "ah", "etiqueta": "Ahorros para la compra", "valor": 50000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "ing", "etiqueta": "Ingresos netos al mes (de todos los compradores)", "valor": 2500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "pct", "etiqueta": "Porcentaje máximo de los ingresos para la cuota", "valor": 35, "unidad": "%", "min": 1, "max": 60, "paso": 1},
+            {"id": "deu", "etiqueta": "Otras deudas que pagas al mes", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "tin", "etiqueta": "Interés de la hipoteca (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "fin", "etiqueta": "Porcentaje que financia el banco", "valor": 80, "unidad": "%", "min": 1, "max": 100, "paso": 5},
+            {"id": "gas", "etiqueta": "Impuestos y gastos de compra", "valor": 10, "unidad": "%", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var A = Number(v.ah) || 0, I = Number(v.ing) || 0, p = (Number(v.pct) || 0) / 100, D = Number(v.deu) || 0;
+var i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), f = (Number(v.fin) || 0) / 100, g = (Number(v.gas) || 0) / 100;
+if (!(A > 0)) return "Escribe tus ahorros.";
+if (!(I > 0)) return "Escribe tus ingresos netos.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(f > 0 && f <= 1)) return "El porcentaje financiado tiene que estar entre 1 y 100 %.";
+if (1 - f + g <= 0) return "Con un 100 % de financiación y sin gastos, los ahorros no ponen límite: escribe los gastos de compra.";
+var porAh = A / (1 - f + g);
+var cmax = Math.max(I * p - D, 0), fac = i === 0 ? n : (1 - Math.pow(1 + i, -n)) / i, porIng = cmax * fac / f;
+var pr = Math.min(porAh, porIng), H = pr * f;
+var cuota = H / fac;
+return [
+  ["Precio máximo de vivienda", pr, "eur0"],
+  ["Precio máximo según tus ahorros", porAh, "eur0"],
+  ["Precio máximo según tus ingresos", porIng, "eur0"],
+  ["Lo que te limita", porAh <= porIng ? "Los ahorros" : "Los ingresos", "texto"],
+  ["Hipoteca", H, "eur0"],
+  ["Cuota mensual", cuota, "eur"],
+  ["Cuota máxima que te permiten los ingresos", cmax, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para comprar un piso hacen falta dos cosas: ahorros para la parte que no financia el banco más los gastos, e ingresos suficientes para pagar la cuota. Cada una pone un límite al precio:</p>
+<code class="formula">Por ahorros: precio = ahorros ÷ (1 − % financiado + % gastos)</code>
+<code class="formula">Por ingresos: precio = (ingresos × % máximo − otras deudas) × (1 − (1 + i)<sup>−n</sup>) ÷ i ÷ % financiado</code>
+<p>El precio que te puedes permitir es el menor de los dos.</p>
+<h2>Ejemplo</h2>
+<p>Con 50.000 € ahorrados, 2.500 € netos al mes y una hipoteca al 2,8 % a 30 años: los ahorros dan para un piso de 166.667 € (con un 20 % de entrada y un 10 % de gastos), y los ingresos, con una cuota del 35 %, para uno de unos 266.000 €. El límite son los ahorros: piso de 166.667 € con una cuota de 547,86 €.</p>
+<h2>Qué porcentaje de los ingresos usar</h2>
+<p>Muchos bancos no conceden la hipoteca si las cuotas de todas tus deudas superan el 30-40 % de tus ingresos netos. El Banco de España recomienda tener en cuenta también posibles subidas del interés si la hipoteca es variable.</p>
+""",
+        "faq": [
+            ("¿Cuánto tengo que tener ahorrado?", "Como regla general, alrededor del 30 % del precio: un 20 % de entrada y un 10 % de impuestos y gastos."),
+            ("¿Cuentan las pagas extra en los ingresos?", "Usa los ingresos netos anuales divididos entre 12, así las pagas extra quedan repartidas."),
+            ("¿Y si somos dos?", "Suma los ingresos netos de los dos y los ahorros de los dos. El banco valorará la solvencia conjunta."),
+        ],
+        "relacionadas": ["cuanta-hipoteca-puedo-pagar", "ahorro-entrada-piso", "hipoteca-o-alquiler-cuota", "anos-sueldo-comprar-piso"],
+    },
+    {
+        "slug": "deuda-sin-pagar-crecimiento",
+        "titulo": "¿Cuánto crece una deuda si no la pago?",
+        "titulo_seo": "Cuánto crece una deuda con intereses si no pago nada",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto crece una deuda si dejas de pagar y se acumulan los intereses, con interés simple o compuesto, y en cuántos años se duplica.",
+        "palabras": ["cuanto crece una deuda", "deuda sin pagar intereses", "intereses acumulados deuda", "deuda tarjeta sin pagar", "cuanto se duplica una deuda", "interes compuesto deuda"],
+        "intro": "Escribe lo que debes, el interés anual y el tiempo sin pagar. Verás cuánto deberás y cuánto son intereses.",
+        "campos": [
+            {"id": "d", "etiqueta": "Deuda actual", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t", "etiqueta": "Interés anual (TIN)", "valor": 20, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "anios", "etiqueta": "Tiempo sin pagar", "valor": 3, "unidad": "años", "min": 0, "paso": 0.5},
+            {"id": "cap", "etiqueta": "Cómo se acumulan los intereses", "tipo": "opciones", "valor": "12",
+             "opciones": [("12", "Compuesto, cada mes (tarjetas y préstamos)"), ("1", "Compuesto, cada año"), ("0", "Interés simple (no se suman a la deuda)")]},
+        ],
+        "calculo": r"""
+var D = Number(v.d), t = (Number(v.t) || 0) / 100, a = Number(v.anios) || 0, k = Number(v.cap);
+if (!(D > 0)) return "Escribe la deuda.";
+if (!(a > 0)) return "Escribe el tiempo sin pagar.";
+var F = k === 0 ? D * (1 + t * a) : D * Math.pow(1 + t / k, k * a);
+var dup = t <= 0 ? null : (k === 0 ? 1 / t : Math.log(2) / (k * Math.log(1 + t / k)));
+var r = [
+  ["Deuda al final", F, "eur"],
+  ["Intereses acumulados", F - D, "eur"],
+  ["La deuda crece un", (F / D - 1) * 100, "pct"],
+  ["Intereses del primer mes", D * t / 12, "eur"],
+];
+if (dup) r.push(["Años hasta que la deuda se duplica", dup, "anios"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Si no pagas, los intereses se van sumando. Con interés compuesto, los intereses de cada periodo se añaden a la deuda y generan a su vez intereses:</p>
+<code class="formula">Compuesto: deuda final = D × (1 + TIN ÷ k)<sup>k × años</sup> · Simple: deuda final = D × (1 + TIN × años)</code>
+<p>donde <strong>k</strong> es el número de veces al año que se suman los intereses (12 si es cada mes).</p>
+<h2>Ejemplo</h2>
+<p>3.000 € al 20 % que se capitalizan cada mes: en 3 años debes unos 5.439 €, es decir, 2.439 € de intereses. A ese ritmo, la deuda se duplica en menos de 3 años y medio.</p>
+<h2>Lo que no incluye</h2>
+<p>Si dejas de pagar, además de los intereses ordinarios suelen aplicarse intereses de demora y comisiones por impago, y la deuda puede acabar en un fichero de morosos. En las hipotecas sobre la vivienda, el interés de demora está limitado a tres puntos más que el ordinario. Si no puedes pagar, habla cuanto antes con el acreedor para pactar un plan.</p>
+""",
+        "faq": [
+            ("¿Pueden cobrarme intereses sobre los intereses?", "Sí, si el contrato lo dice: es la capitalización de intereses, habitual en tarjetas de crédito y préstamos."),
+            ("¿Prescribe una deuda?", "Las deudas personales sin plazo especial prescriben a los 5 años en el derecho común, pero cualquier reclamación interrumpe el plazo."),
+            ("¿Qué deudas pago primero?", "Las de interés más alto. Usa el plan para pagar deudas con el método avalancha."),
+        ],
+        "relacionadas": ["plan-pagar-deudas", "deuda-tarjeta", "tarjeta-revolving-coste", "interes-compuesto"],
+    },
+    {
+        "slug": "adelanto-nomina-coste",
+        "titulo": "Coste de un adelanto de nómina",
+        "titulo_seo": "Adelanto de nómina: cuánto cuesta y cuál es su TAE",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto te cuesta un adelanto de nómina del banco, la empresa o una app, con comisión e intereses, y cuál es su TAE equivalente.",
+        "palabras": ["adelanto de nomina", "anticipo de nomina coste", "adelanto nomina tae", "anticipo nomina comision", "adelantar sueldo app", "anticipo de nomina banco"],
+        "intro": "Escribe cuánto te adelantan, la comisión, el interés si lo hay y los días hasta que cobras la nómina. Verás lo que pagas y la TAE equivalente.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del adelanto", "valor": 600, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "comp", "etiqueta": "Comisión en porcentaje", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "come", "etiqueta": "Comisión fija", "valor": 0, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 0, "unidad": "%", "min": 0, "paso": 0.5},
+            {"id": "dias", "etiqueta": "Días hasta cobrar la nómina", "valor": 20, "unidad": "días", "min": 1, "max": 365, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), d = Number(v.dias);
+if (!(P > 0)) return "Escribe el importe del adelanto.";
+if (!(d >= 1)) return "Escribe los días hasta la nómina.";
+var C = P * (Number(v.comp) || 0) / 100 + (Number(v.come) || 0), I = P * (Number(v.tin) || 0) / 100 * d / 365, tot = C + I;
+if (tot >= P) return "El coste no puede ser mayor que el adelanto.";
+return [
+  ["Coste del adelanto", tot, "eur"],
+  ["TAE equivalente", (Math.pow(P / (P - C), 365 / d) * Math.pow(1 + (Number(v.tin) || 0) / 100 * d / 365, 365 / d) - 1) * 100, "pct"],
+  ["Comisión", C, "eur"],
+  ["Intereses", I, "eur"],
+  ["Te descuentan de la nómina", P + I, "eur"],
+  ["Coste sobre lo adelantado", tot / P * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El adelanto se devuelve de una vez, cuando cobras la nómina. El coste es la comisión (fija o en porcentaje) más los intereses de los días que pasan:</p>
+<code class="formula">Coste = comisión + importe × TIN × días ÷ 365</code>
+<p>Para compararlo con otros préstamos se pasa a TAE: se mira lo que recibes de verdad (el importe menos la comisión que pagas al principio) frente a lo que devuelves, y se lleva a un año.</p>
+<code class="formula">TAE = (importe ÷ (importe − comisión))<sup>365 ÷ días</sup> × (1 + TIN × días ÷ 365)<sup>365 ÷ días</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Un adelanto de 600 € con un 2 % de comisión, sin intereses, a 20 días: pagas 12 € de comisión. Parece poco, pero como el plazo es tan corto, la TAE equivalente es de casi el 45 %.</p>
+<h2>Cuándo tiene sentido</h2>
+<p>Para un imprevisto puntual puede ser más barato que entrar en descubierto o usar la tarjeta revolving. Si lo necesitas cada mes, es señal de que hace falta ajustar el presupuesto o tener un pequeño fondo de emergencia. Si es la empresa quien te adelanta la nómina, el <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a29" rel="nofollow">artículo 29 del Estatuto de los Trabajadores</a> te da derecho a pedir anticipos de lo ya trabajado, y normalmente sin coste.</p>
+""",
+        "faq": [
+            ("¿Mi empresa me puede adelantar la nómina?", "Sí: el Estatuto de los Trabajadores te permite pedir un anticipo a cuenta del trabajo ya hecho, sin esperar al día de pago."),
+            ("¿Los bancos cobran por adelantar la nómina?", "Algunos lo ofrecen gratis a clientes con la nómina domiciliada; otros cobran comisión o intereses. Mira las condiciones."),
+            ("¿Por qué la TAE es tan alta si la comisión es pequeña?", "Porque la comisión se paga por pocos días. Si repitieras ese coste todo el año, sería ese porcentaje."),
+        ],
+        "relacionadas": ["coste-minicredito", "fondo-de-emergencia", "intereses-prestamo-por-dias", "presupuesto-diario-fin-de-mes"],
+    },
 ]
