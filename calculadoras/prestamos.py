@@ -4004,4 +4004,248 @@ return [
         ],
         "relacionadas": ["cuota-prestamo-coche", "financiacion-cuota-final-coche", "amortizacion-anticipada", "financiar-coche-o-pagar-al-contado"],
     },
+    {
+        "slug": "sueldo-necesario-hipoteca",
+        "titulo": "Sueldo necesario para una hipoteca",
+        "titulo_seo": "Sueldo necesario para una hipoteca: cuánto tengo que ganar",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el sueldo neto que necesitas para que el banco te dé una hipoteca de un importe, según el interés, el plazo y tus otras deudas.",
+        "palabras": ["sueldo necesario hipoteca", "cuanto tengo que ganar para una hipoteca", "sueldo minimo hipoteca", "ingresos necesarios hipoteca", "cuanto hay que cobrar para hipoteca de 200000"],
+        "intro": "Escribe cuánto quieres pedir, el interés y el plazo. Verás la cuota y el sueldo neto mínimo para que no supere el porcentaje de ingresos que suelen aceptar los bancos.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 180000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "deu", "etiqueta": "Otras deudas al mes (préstamos, tarjetas)", "valor": 150, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "pct", "etiqueta": "Máximo de ingresos para deudas", "valor": 35, "unidad": "%", "min": 10, "max": 60, "paso": 1, "ayuda": "Los bancos suelen pedir que todas las deudas no pasen del 30-40 % del sueldo neto."},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), d = Number(v.deu) || 0, p = Number(v.pct) / 100;
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(p > 0)) return "Escribe el porcentaje máximo de ingresos.";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var s = (q + d) / p;
+return [
+  ["Sueldo neto mensual necesario (12 pagas)", s, "eur"],
+  ["En 14 pagas", s * 12 / 14, "eur"],
+  ["Sueldo neto anual necesario", s * 12, "eur0"],
+  ["Cuota de la hipoteca", q, "eur"],
+  ["Total de deudas al mes", q + d, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula la cuota con el sistema francés. Después se suman tus otras deudas y se divide entre el porcentaje máximo de ingresos que quieres dedicar a pagarlas:</p>
+<code class="formula">Sueldo neto necesario = (cuota + otras deudas) ÷ porcentaje máximo</code>
+<p>Si en pareja pedís la hipoteca juntos, el resultado es la suma de los dos sueldos netos.</p>
+<h2>Ejemplo</h2>
+<p>Una hipoteca de 180.000 € al 2,8 % a 30 años tiene una cuota de 739,61 €. Con 150 € de otras deudas y un máximo del 35 %, necesitas ganar unos 2.541,74 € netos al mes en 12 pagas (unos 2.178,64 € en 14 pagas), es decir, unos 30.500 € netos al año.</p>
+<h2>Qué más mira el banco</h2>
+<p>Además del sueldo, el banco valora la estabilidad del empleo (contrato indefinido, antigüedad), que tengas ahorrado el 20 % del precio y los gastos, y tu historial en los ficheros de morosidad. El porcentaje del 30-40 % es una referencia habitual, no una norma legal.</p>
+""",
+        "faq": [
+            ("¿Cuánto tengo que ganar para una hipoteca de 200.000 €?", "Al 2,8 % a 30 años la cuota es de unos 822 €. Sin otras deudas y con un máximo del 35 %, necesitarías unos 2.350 € netos al mes."),
+            ("¿Cuenta el sueldo bruto o el neto?", "El neto: lo que cobras en la cuenta. Los bancos lo comprueban con las nóminas y la declaración de la renta."),
+            ("¿Y si somos dos?", "Se suman los ingresos netos de los dos titulares, y también las deudas de los dos."),
+        ],
+        "relacionadas": ["cuanta-hipoteca-puedo-pagar", "hipoteca", "cuanto-me-prestan-segun-cuota", "cuota-hipoteca-segun-sueldo-pareja"],
+    },
+    {
+        "slug": "novacion-hipoteca-ahorro",
+        "titulo": "Novación de hipoteca: cuánto ahorro bajando el interés",
+        "titulo_seo": "Novación de hipoteca: ahorro al bajar el interés con tu banco",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto bajas la cuota y cuánto ahorras en intereses al negociar con tu banco un interés más bajo, y si compensan los gastos de la novación.",
+        "palabras": ["novacion hipoteca", "ahorro novacion hipoteca", "bajar interes hipoteca mismo banco", "renegociar hipoteca", "compensa novacion hipoteca", "gastos novacion hipoteca"],
+        "intro": "Escribe lo que te queda por pagar, los años que faltan, el interés actual y el que te ofrece tu banco. Verás la nueva cuota, el ahorro y cuándo recuperas los gastos.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capital pendiente", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "anios", "etiqueta": "Años que faltan", "valor": 20, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "act", "etiqueta": "Interés actual (TIN)", "valor": 3.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "nue", "etiqueta": "Nuevo interés (TIN)", "valor": 2.6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "gas", "etiqueta": "Gastos de la novación", "valor": 1200, "unidad": "€", "min": 0, "paso": 50, "ayuda": "Notaría, registro, gestoría y la comisión de novación si la hay."},
+        ],
+        "calculo": r"""
+var P = Number(v.cap), n = Math.round(Number(v.anios) * 12), a = (Number(v.act) || 0) / 1200, b = (Number(v.nue) || 0) / 1200, g = Number(v.gas) || 0;
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los años que faltan.";
+function cuota(i) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var q1 = cuota(a), q2 = cuota(b), ah = q1 - q2, tot = ah * n;
+var r = [
+  ["Ahorro en la cuota al mes", ah, "eur"],
+  ["Cuota actual", q1, "eur"],
+  ["Nueva cuota", q2, "eur"],
+  ["Ahorro total en intereses", tot, "eur0"],
+  ["Ahorro neto tras los gastos", tot - g, "eur0"],
+];
+if (ah > 0) r.push(["Meses para recuperar los gastos", Math.ceil(g / ah), "meses"]);
+r.push(["Veredicto", ah <= 0 ? "El nuevo interés no es más bajo: no hay ahorro" : (tot > g ? "Compensa: ahorras más de lo que cuesta la novación" : "No compensa: los gastos superan el ahorro"), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota con el sistema francés con el interés actual y con el nuevo, manteniendo el capital pendiente y el plazo que falta:</p>
+<code class="formula">Cuota = P × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>La diferencia por el número de cuotas que quedan es el ahorro en intereses. Restando los gastos de la novación sabes si compensa, y dividiendo los gastos entre el ahorro mensual, cuántos meses tardas en recuperarlos.</p>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € pendientes a 20 años, pasar del 3,5 % al 2,6 % baja la cuota de 869,94 € a 802,18 €: 67,76 € al mes. En 20 años ahorras unos 16.260 € de intereses; con 1.200 € de gastos, el ahorro neto es de unos 15.060 € y los gastos se recuperan en 18 meses.</p>
+<h2>Novación o subrogación</h2>
+<p>La novación se firma con tu propio banco. Si otro banco te ofrece mejores condiciones, puedes cambiar la hipoteca de banco (subrogación), y tu banco tiene derecho a igualar la oferta. En la novación también se puede cambiar el plazo o pasar de interés variable a fijo.</p>
+""",
+        "faq": [
+            ("¿Qué gastos tiene una novación?", "Notaría y registro, la gestoría y, si el contrato la prevé, una comisión de novación. Pide al banco el desglose antes de firmar."),
+            ("¿Puedo negociar sin cambiar de banco?", "Sí. Llevar una oferta de otro banco por escrito suele ayudar a conseguir una rebaja."),
+            ("¿Cambian los seguros vinculados?", "Puede que el banco pida contratar o mantener productos a cambio del nuevo interés. Súmalos para ver el ahorro real."),
+        ],
+        "relacionadas": ["cambiar-hipoteca-de-banco", "hipoteca-bonificada-compensa", "hipoteca", "ampliar-plazo-hipoteca"],
+    },
+    {
+        "slug": "prestamo-pagos-semanales",
+        "titulo": "Préstamo con cuotas semanales o quincenales",
+        "titulo_seo": "Préstamo con pagos semanales o quincenales: cuota e intereses",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un préstamo que se paga cada semana, cada quincena o cada mes, el número de pagos y los intereses totales.",
+        "palabras": ["prestamo pagos semanales", "cuota semanal prestamo", "prestamo quincenal", "calcular pago semanal", "prestamo cuotas quincenales", "credito pagos semanales"],
+        "intro": "Escribe el importe, el interés anual y el plazo, y elige cada cuánto pagas. Verás la cuota de cada pago y lo que pagarás en intereses comparado con pagar al mes.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés anual (TIN)", "valor": 9, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 5, "unidad": "años", "min": 0.25, "max": 30, "paso": 0.25},
+            {"id": "f", "etiqueta": "Frecuencia de pago", "tipo": "opciones", "valor": "52", "opciones": [("52", "Semanal (52 pagos al año)"), ("26", "Cada dos semanas (26 al año)"), ("24", "Quincenal (24 al año)"), ("12", "Mensual (12 al año)")]},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), t = (Number(v.tin) || 0) / 100, A = Number(v.anios), f = Number(v.f);
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(A > 0)) return "Escribe el plazo.";
+function cuota(fr) { var n = Math.round(A * fr), r = t / fr; return [r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n)), n]; }
+var x = cuota(f), m = cuota(12);
+return [
+  ["Cuota de cada pago", x[0], "eur"],
+  ["Número de pagos", x[1], "int"],
+  ["Intereses totales", x[0] * x[1] - P, "eur"],
+  ["Total a devolver", x[0] * x[1], "eur"],
+  ["Cuota si pagaras al mes", m[0], "eur"],
+  ["Intereses pagando al mes", m[0] * m[1] - P, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Es el sistema francés con cuotas fijas, pero el interés de cada periodo es el interés anual dividido entre el número de pagos del año:</p>
+<code class="formula">Cuota = P × r ÷ (1 − (1 + r)<sup>−n</sup>), con r = TIN ÷ pagos al año</code>
+<p>donde <em>n</em> es el número total de pagos (años × pagos al año).</p>
+<h2>Ejemplo</h2>
+<p>Un préstamo de 10.000 € al 9 % a 5 años con pagos semanales tiene 260 cuotas de 47,79 € y unos intereses de 2.426,69 €. Pagando al mes serían 60 cuotas de 207,58 € y 2.455,01 € de intereses: pagar más a menudo ahorra unos 28 €, porque el capital baja antes.</p>
+<h2>Cuándo interesa</h2>
+<p>Los pagos semanales o quincenales encajan con quien cobra por semanas o quincenas y prefiere cuotas pequeñas. El ahorro de intereses es pequeño; lo importante es comparar la TAE, que incluye las comisiones.</p>
+""",
+        "faq": [
+            ("¿Se pagan menos intereses con cuotas semanales?", "Un poco menos con el mismo interés anual, porque devuelves capital antes. La diferencia suele ser pequeña."),
+            ("¿Es lo mismo cada dos semanas que quincenal?", "No del todo: cada dos semanas son 26 pagos al año y quincenal son 24 (dos al mes)."),
+            ("¿Qué interés uso?", "El TIN anual del contrato. Para comparar préstamos entre sí, usa la TAE."),
+        ],
+        "relacionadas": ["prestamo-personal", "hipoteca-pagos-quincenales", "cuadro-amortizacion-prestamo", "tae"],
+    },
+    {
+        "slug": "ratio-cobertura-deuda-dscr",
+        "titulo": "Ratio de cobertura de la deuda (DSCR)",
+        "titulo_seo": "Ratio de cobertura del servicio de la deuda (DSCR): calculadora",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el DSCR de una empresa o un inmueble en alquiler: cuántas veces cubren sus ingresos las cuotas del préstamo y el préstamo máximo.",
+        "palabras": ["dscr", "ratio cobertura servicio deuda", "debt service coverage ratio", "ratio cobertura deuda", "dscr inmueble alquiler", "calcular dscr"],
+        "intro": "Escribe los ingresos netos de explotación al año y las condiciones del préstamo. Verás el DSCR, si el banco lo vería bien y cuánto podrías pedir como máximo.",
+        "campos": [
+            {"id": "noi", "etiqueta": "Ingresos netos de explotación al año", "valor": 60000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Ingresos menos gastos de funcionamiento, antes de pagar el préstamo y los impuestos (en empresas, se suele usar el EBITDA)."},
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 500000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 4, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 20, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "obj", "etiqueta": "DSCR que pide el banco", "valor": 1.25, "min": 1, "max": 3, "paso": 0.05},
+        ],
+        "calculo": r"""
+var N = Number(v.noi), P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), o = Number(v.obj);
+if (!(N > 0)) return "Escribe los ingresos netos de explotación.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(o > 0)) return "Escribe el DSCR objetivo.";
+var q = P > 0 ? (i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n))) : 0;
+var S = q * 12, cm = N / o / 12, Pmax = i === 0 ? cm * n : cm * (1 - Math.pow(1 + i, -n)) / i;
+var r = [];
+if (S > 0) {
+  var d = N / S;
+  r.push(["DSCR", d, "num"]);
+  r.push(["Servicio de la deuda al año", S, "eur0"]);
+  r.push(["Valoración", d < 1 ? "Los ingresos no cubren las cuotas" : (d < o ? "Cubre las cuotas, pero por debajo de lo que pide el banco" : "Buena cobertura: cumple el ratio que pide el banco"), "texto"]);
+}
+r.push(["Cuota mensual máxima para el ratio objetivo", cm, "eur"]);
+r.push(["Préstamo máximo para el ratio objetivo", Pmax, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El DSCR (<em>debt service coverage ratio</em>) compara lo que genera el negocio o el inmueble con lo que hay que pagar del préstamo en un año, sumando intereses y capital:</p>
+<code class="formula">DSCR = ingresos netos de explotación ÷ servicio anual de la deuda</code>
+<p>Un DSCR de 1 significa que los ingresos cubren justo las cuotas. Los bancos suelen pedir 1,2-1,3 o más para tener margen. El préstamo máximo se obtiene buscando la cuota que deja el ratio exacto que pide el banco.</p>
+<h2>Ejemplo</h2>
+<p>Un local que genera 60.000 € netos al año, con un préstamo de 500.000 € al 4 % a 20 años, paga unas cuotas de 36.358,82 € al año: el DSCR es de 1,65. Con un ratio exigido de 1,25, la cuota máxima sería de 4.000 € al mes y el préstamo máximo, de unos 660.087 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por debajo de 1, el negocio necesita poner dinero de otra parte para pagar el préstamo. Entre 1 y el ratio exigido, es ajustado: una bajada de ingresos o una subida de tipos lo deja sin cubrir.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen DSCR?", "A partir de 1,25 se considera cómodo en la mayoría de préstamos a empresas e inmobiliarios. Por debajo de 1 los ingresos no llegan para pagar."),
+            ("¿Qué ingresos se usan?", "Los ingresos de explotación menos los gastos de funcionamiento, sin restar las cuotas del préstamo ni los impuestos. En empresas se usa a menudo el EBITDA."),
+            ("¿En qué se diferencia de deuda/EBITDA?", "El DSCR mira si se pueden pagar las cuotas de cada año; la deuda/EBITDA mira cuántos años de beneficio harían falta para devolver toda la deuda."),
+        ],
+        "relacionadas": ["rentabilidad-con-hipoteca", "prestamo-personal", "cuanto-me-prestan-segun-cuota", "cuadro-amortizacion-prestamo"],
+    },
+    {
+        "slug": "pagos-vivienda-sobre-plano",
+        "titulo": "Pagos de una vivienda sobre plano",
+        "titulo_seo": "Comprar vivienda sobre plano: reserva, pagos durante la obra y entrega",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagas al reservar, al firmar el contrato, cada mes durante la obra y en la entrega al comprar una vivienda nueva sobre plano, con IVA.",
+        "palabras": ["pagos vivienda sobre plano", "comprar piso sobre plano pagos", "cuanto se paga al reservar piso obra nueva", "entrada piso obra nueva", "pagos a cuenta promotora", "iva vivienda nueva"],
+        "intro": "Escribe el precio sin IVA, la reserva y los porcentajes que pide la promotora. Verás cada pago con IVA y lo que tendrás que pagar o financiar en la entrega.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la vivienda sin IVA", "valor": 250000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "iva", "etiqueta": "IVA", "valor": 10, "unidad": "%", "min": 0, "max": 21, "paso": 0.5, "ayuda": "En España, la vivienda nueva tributa al 10 % (4 % solo en vivienda de protección oficial de régimen especial). En Canarias se aplica el IGIC."},
+            {"id": "res", "etiqueta": "Reserva (con IVA)", "valor": 6000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "con", "etiqueta": "Pago al firmar el contrato (incluida la reserva)", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "obra", "etiqueta": "Pagos durante la obra", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "meses", "etiqueta": "Meses de obra con pagos", "valor": 18, "unidad": "meses", "min": 1, "max": 60, "paso": 1},
+        ],
+        "calculo": r"""
+var p = Number(v.precio), iva = (Number(v.iva) || 0) / 100, R = Number(v.res) || 0, c = (Number(v.con) || 0) / 100, o = (Number(v.obra) || 0) / 100, m = Math.round(Number(v.meses));
+if (!(p > 0)) return "Escribe el precio de la vivienda.";
+if (!(m >= 1)) return "Escribe los meses de obra.";
+if (c + o > 1) return "Los porcentajes de contrato y obra suman más del 100 %.";
+var T = p * (1 + iva), C = T * c;
+if (R > C) return "La reserva es mayor que el pago al firmar el contrato: sube el porcentaje del contrato.";
+var O = T * o, E = T - C - O;
+return [
+  ["Precio total con IVA", T, "eur"],
+  ["IVA", T - p, "eur"],
+  ["Reserva", R, "eur"],
+  ["Resto al firmar el contrato", C - R, "eur"],
+  ["Cuota mensual durante la obra", O / m, "eur"],
+  ["Total pagado antes de la entrega", C + O, "eur"],
+  ["Pago en la entrega (escritura)", E, "eur"],
+  ["Porcentaje que queda para la entrega", E / T * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio con IVA se reparte en los pagos que fija la promotora:</p>
+<code class="formula">Precio con IVA = precio × (1 + IVA)</code>
+<p>Al firmar el contrato de compraventa pagas el porcentaje acordado, del que se descuenta la reserva. Durante la obra pagas otro porcentaje en cuotas mensuales, y el resto se paga al firmar la escritura en la entrega, normalmente con la hipoteca.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 250.000 € más el 10 % de IVA cuesta 275.000 €. Con 6.000 € de reserva, un 10 % al contrato y un 10 % en 18 meses de obra, pagas 21.500 € al firmar, 1.527,78 € al mes durante la obra y 55.000 € antes de la entrega. En la entrega quedan 220.000 € (el 80 %), que es lo que se suele financiar con la hipoteca.</p>
+<h2>El IVA y tus cantidades a cuenta</h2>
+<p>La vivienda nueva tributa al tipo reducido del IVA del 10 % (artículo 91 de la Ley 37/1992 del IVA; fuente: Agencia Tributaria, 2026). Cada pago a cuenta lleva su IVA. Por la Ley de Ordenación de la Edificación, la promotora debe garantizar las cantidades entregadas antes de la entrega con un aval o un seguro: pide el certificado de cada pago.</p>
+""",
+        "faq": [
+            ("¿Cuánto se paga al reservar un piso sobre plano?", "Depende de la promotora: suele ser una cantidad fija de entre 3.000 y 10.000 € que luego se descuenta del pago al firmar el contrato."),
+            ("¿Qué IVA tiene una vivienda nueva?", "El 10 % en la península y Baleares. En Canarias se aplica el IGIC. Además, hay que pagar el impuesto de actos jurídicos documentados de la escritura, que depende de la comunidad."),
+            ("¿Y si la promotora no termina la obra?", "Las cantidades entregadas a cuenta deben estar garantizadas por un aval bancario o un seguro, y puedes reclamarlas con sus intereses."),
+        ],
+        "relacionadas": ["hipoteca", "gastos-constitucion-hipoteca", "porcentaje-financiacion-hipoteca", "ahorro-entrada-piso"],
+    },
 ]
