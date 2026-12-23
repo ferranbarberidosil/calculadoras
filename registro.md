@@ -128,3 +128,4 @@
 | 2026-12-23 | 5 (publicadas directamente: producto vectorial, arco y sector circular, sumar y restar ángulos en grados, minutos y segundos, chi cuadrado de una tabla 2x2 y sucesión de Fibonacci) y cola rellenada con 18 ideas de matemáticas | 665 |
 | 2026-12-23 | 5 (publicadas directamente: distribución de Poisson, teorema de Bayes, coeficiente de variación, sistemas de 3 ecuaciones con 3 incógnitas y regla de Ruffini) | 670 |
 | 2026-12-23 | 5 (publicadas directamente: simplificar radicales, divisores de un número, binomio de Newton, esperanza matemática y media, mediana y moda de datos agrupados) | 675 |
+| 2026-12-23 | 5 (publicadas directamente: prueba t de Student, circunferencia que pasa por tres puntos, distancia de un punto a una recta, intersección de dos rectas y área del trapecio, el rombo y el romboide; descartada volumen-piramide-tronco por repetida) y cola rellenada con 12 ideas de matemáticas | 680 |

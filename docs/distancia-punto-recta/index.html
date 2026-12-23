@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distancia de un punto a una recta en el plano y pie de la perpendicular | TodoCalcula</title>
+<meta name="description" content="Calcula la distancia de un punto a una recta dada en forma general (Ax + By + C = 0) o explícita (y = mx + n), y el punto más cercano.">
+<link rel="canonical" href="https://todocalcula.es/distancia-punto-recta/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Distancia de un punto a una recta en el plano y pie de la perpendicular | TodoCalcula">
+<meta property="og:description" content="Calcula la distancia de un punto a una recta dada en forma general (Ax + By + C = 0) o explícita (y = mx + n), y el punto más cercano.">
+<meta property="og:url" content="https://todocalcula.es/distancia-punto-recta/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la distancia de un punto a una recta", "url": "https://todocalcula.es/distancia-punto-recta/", "description": "Calcula la distancia de un punto a una recta dada en forma general (Ax + By + C = 0) o explícita (y = mx + n), y el punto más cercano.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el valor absoluto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque A·x₀ + B·y₀ + C es positivo a un lado de la recta y negativo al otro. El signo dice en qué lado está el punto; la distancia siempre es positiva."}}, {"@type": "Question", "name": "¿Cómo paso y = 2x + 3 a forma general?", "acceptedAnswer": {"@type": "Answer", "text": "Pasa todo a un lado: 2x − y + 3 = 0, así que A = 2, B = −1 y C = 3."}}, {"@type": "Question", "name": "¿Qué pasa si sale 0?", "acceptedAnswer": {"@type": "Answer", "text": "Que el punto está sobre la recta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la distancia de un punto a una recta", "item": "https://todocalcula.es/distancia-punto-recta/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de la distancia de un punto a una recta</span></nav>
+  <h1>Calculadora de la distancia de un punto a una recta</h1>
+  <p class="intro">Elige cómo tienes escrita la recta, escribe sus coeficientes y las coordenadas del punto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="forma"><span class="et">Forma de la recta</span><select id="forma" name="forma"><option value="gen" selected>General: Ax + By + C = 0</option><option value="exp">Explícita: y = mx + n</option></select></label><label class="campo" for="a" data-segun="{&quot;forma&quot;: {&quot;gen&quot;: &quot;A (coeficiente de x)&quot;, &quot;exp&quot;: &quot;Pendiente (m)&quot;}}"><span class="et">A</span><input type="number" inputmode="decimal" step="any" id="a" name="a" value="3"></label><label class="campo" for="b" data-segun="{&quot;forma&quot;: {&quot;gen&quot;: &quot;B (coeficiente de y)&quot;, &quot;exp&quot;: &quot;Ordenada en el origen (n)&quot;}}"><span class="et">B</span><input type="number" inputmode="decimal" step="any" id="b" name="b" value="4"></label><label class="campo" for="c" data-segun="{&quot;forma&quot;: {&quot;gen&quot;: &quot;C (término independiente)&quot;, &quot;exp&quot;: null}}"><span class="et">C</span><input type="number" inputmode="decimal" step="any" id="c" name="c" value="-10"></label><label class="campo" for="x0"><span class="et">Punto: coordenada x</span><input type="number" inputmode="decimal" step="any" id="x0" name="x0" value="5"></label><label class="campo" for="y0"><span class="et">Punto: coordenada y</span><input type="number" inputmode="decimal" step="any" id="y0" name="y0" value="5"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula</h2>
+<code class="formula">d = |A·x₀ + B·y₀ + C| / √(A² + B²)</code>
+<p>Con la recta escrita como Ax + By + C = 0 y el punto P(x₀, y₀). Si la tienes como y = mx + n, pásala a mx − y + n = 0 (A = m, B = −1, C = n); la calculadora lo hace sola.</p>
+<h2>Ejemplo</h2>
+<p>Distancia del punto (5, 5) a la recta 3x + 4y − 10 = 0: |3·5 + 4·5 − 10| / √(9 + 16) = 25 / 5 = <strong>5</strong>. El punto de la recta más cercano es (2, 1), y el simétrico de (5, 5) respecto a la recta es (−1, −3).</p>
+<h2>Pie de la perpendicular</h2>
+<p>La distancia se mide en perpendicular a la recta. El punto donde la perpendicular corta a la recta es (x₀ − A·t, y₀ − B·t), con t = (A·x₀ + B·y₀ + C) / (A² + B²). Para la distancia entre dos rectas paralelas, toma un punto cualquiera de una y calcula su distancia a la otra.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el valor absoluto?</summary><p>Porque A·x₀ + B·y₀ + C es positivo a un lado de la recta y negativo al otro. El signo dice en qué lado está el punto; la distancia siempre es positiva.</p></details><details><summary>¿Cómo paso y = 2x + 3 a forma general?</summary><p>Pasa todo a un lado: 2x − y + 3 = 0, así que A = 2, B = −1 y C = 3.</p></details><details><summary>¿Qué pasa si sale 0?</summary><p>Que el punto está sobre la recta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../interseccion-dos-rectas/"><strong>Punto de corte de dos rectas y ángulo entre ellas</strong><span>Calcula el punto de corte de dos rectas, el ángulo que forman y si son secantes, paralelas, coincidentes o perpendiculares.</span></a><a class="tarjeta" href="../pitagoras/"><strong>Calculadora del teorema de Pitágoras</strong><span>Calcula la hipotenusa o un cateto de un triángulo rectángulo con el teorema de Pitágoras, además del área, el perímetro y los ángulos.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "forma", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "x0", "tipo": "numero"}, {"id": "y0", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var A, B, C;
+if (v.forma === "exp") { A = Number(v.a); B = -1; C = Number(v.b); }
+else { A = Number(v.a); B = Number(v.b); C = Number(v.c); }
+var x0 = Number(v.x0), y0 = Number(v.y0);
+if (![A, B, C, x0, y0].every(isFinite)) return "Rellena todos los datos.";
+var nn = A * A + B * B;
+if (nn === 0) return "A y B no pueden ser 0 a la vez: eso no es una recta.";
+var val = A * x0 + B * y0 + C, d = Math.abs(val) / Math.sqrt(nn), t = val / nn;
+var cl = function (z) { var q = Math.round(z * 1e6) / 1e6; return q === 0 ? 0 : q; };
+var f = function (z) { return cl(z).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var px = x0 - A * t, py = y0 - B * t;
+var term = function (c, l, primero) { c = cl(c); if (c === 0) return ""; var s = (Math.abs(c) === 1 && l ? "" : f(Math.abs(c))) + l; return primero ? (c < 0 ? "−" : "") + s : (c < 0 ? " − " : " + ") + s; };
+var ec = (term(A, "x", true) + term(B, "y", A === 0 || cl(A) === 0) + term(C, "", false)).replace(/^ \+ /, "") + " = 0";
+return [
+  ["Distancia del punto a la recta", d, "num"],
+  ["Punto de la recta más cercano (pie de la perpendicular)", "(" + f(px) + ", " + f(py) + ")", "texto"],
+  ["Recta en forma general", ec, "texto"],
+  ["Posición del punto", Math.abs(val) < 1e-12 ? "El punto está sobre la recta" : "Fuera de la recta", "texto"],
+  ["Punto simétrico respecto a la recta", "(" + f(x0 - 2 * A * t) + ", " + f(y0 - 2 * B * t) + ")", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la intersección de dos rectas, el ángulo que forman y si son paralelas o perpendiculares | TodoCalcula</title>
+<meta name="description" content="Calcula el punto de corte de dos rectas, el ángulo que forman y si son secantes, paralelas, coincidentes o perpendiculares.">
+<link rel="canonical" href="https://todocalcula.es/interseccion-dos-rectas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la intersección de dos rectas, el ángulo que forman y si son paralelas o perpendiculares | TodoCalcula">
+<meta property="og:description" content="Calcula el punto de corte de dos rectas, el ángulo que forman y si son secantes, paralelas, coincidentes o perpendiculares.">
+<meta property="og:url" content="https://todocalcula.es/interseccion-dos-rectas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Punto de corte de dos rectas y ángulo entre ellas", "url": "https://todocalcula.es/interseccion-dos-rectas/", "description": "Calcula el punto de corte de dos rectas, el ángulo que forman y si son secantes, paralelas, coincidentes o perpendiculares.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo escribo una recta vertical, como x = 3?", "acceptedAnswer": {"@type": "Answer", "text": "En forma general: x − 3 = 0, es decir, A = 1, B = 0 y C = −3. Las rectas verticales no tienen pendiente, así que no se pueden escribir en forma explícita."}}, {"@type": "Question", "name": "¿Qué ángulo se da, el agudo o el obtuso?", "acceptedAnswer": {"@type": "Answer", "text": "El agudo (entre 0° y 90°), que es el que se toma como ángulo entre dos rectas. También te damos el suplementario."}}, {"@type": "Question", "name": "¿Cómo sé si dos rectas son paralelas sin calcular?", "acceptedAnswer": {"@type": "Answer", "text": "En forma explícita, si tienen la misma pendiente y distinta ordenada en el origen. Si también coincide la ordenada, son la misma recta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Punto de corte de dos rectas y ángulo entre ellas", "item": "https://todocalcula.es/interseccion-dos-rectas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Punto de corte de dos rectas y ángulo entre ellas</span></nav>
+  <h1>Punto de corte de dos rectas y ángulo entre ellas</h1>
+  <p class="intro">Elige cómo tienes escritas las rectas y escribe los coeficientes de cada una.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="forma"><span class="et">Forma de las rectas</span><select id="forma" name="forma"><option value="exp" selected>Explícita: y = mx + n</option><option value="gen">General: Ax + By + C = 0</option></select></label><label class="campo" for="a1" data-segun="{&quot;forma&quot;: {&quot;exp&quot;: &quot;Recta 1: pendiente (m)&quot;, &quot;gen&quot;: &quot;Recta 1: A (coeficiente de x)&quot;}}"><span class="et">Recta 1: pendiente (m)</span><input type="number" inputmode="decimal" step="any" id="a1" name="a1" value="2"></label><label class="campo" for="b1" data-segun="{&quot;forma&quot;: {&quot;exp&quot;: &quot;Recta 1: ordenada en el origen (n)&quot;, &quot;gen&quot;: &quot;Recta 1: B (coeficiente de y)&quot;}}"><span class="et">Recta 1: ordenada en el origen (n)</span><input type="number" inputmode="decimal" step="any" id="b1" name="b1" value="1"></label><label class="campo" for="c1" data-segun="{&quot;forma&quot;: {&quot;exp&quot;: null, &quot;gen&quot;: &quot;Recta 1: C (término independiente)&quot;}}"><span class="et">Recta 1: C (término independiente)</span><input type="number" inputmode="decimal" step="any" id="c1" name="c1" value="0"></label><label class="campo" for="a2" data-segun="{&quot;forma&quot;: {&quot;exp&quot;: &quot;Recta 2: pendiente (m)&quot;, &quot;gen&quot;: &quot;Recta 2: A (coeficiente de x)&quot;}}"><span class="et">Recta 2: pendiente (m)</span><input type="number" inputmode="decimal" step="any" id="a2" name="a2" value="-1"></label><label class="campo" for="b2" data-segun="{&quot;forma&quot;: {&quot;exp&quot;: &quot;Recta 2: ordenada en el origen (n)&quot;, &quot;gen&quot;: &quot;Recta 2: B (coeficiente de y)&quot;}}"><span class="et">Recta 2: ordenada en el origen (n)</span><input type="number" inputmode="decimal" step="any" id="b2" name="b2" value="4"></label><label class="campo" for="c2" data-segun="{&quot;forma&quot;: {&quot;exp&quot;: null, &quot;gen&quot;: &quot;Recta 2: C (término independiente)&quot;}}"><span class="et">Recta 2: C (término independiente)</span><input type="number" inputmode="decimal" step="any" id="c2" name="c2" value="0"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Punto de corte</h2>
+<p>El punto de corte es la solución del sistema formado por las dos ecuaciones. Con las rectas en forma general A₁x + B₁y + C₁ = 0 y A₂x + B₂y + C₂ = 0:</p>
+<code class="formula">x = (B₁C₂ − B₂C₁) / (A₁B₂ − A₂B₁) · y = (C₁A₂ − C₂A₁) / (A₁B₂ − A₂B₁)</code>
+<p>Si el denominador es 0, las rectas tienen la misma dirección: son paralelas o la misma recta.</p>
+<h2>Ángulo entre dos rectas</h2>
+<code class="formula">cos α = |A₁A₂ + B₁B₂| / (√(A₁² + B₁²) · √(A₂² + B₂²))</code>
+<p>Con pendientes también vale tan α = |(m₁ − m₂) / (1 + m₁m₂)|. Dos rectas son perpendiculares si m₁ · m₂ = −1 (o A₁A₂ + B₁B₂ = 0), y paralelas si tienen la misma pendiente.</p>
+<h2>Ejemplo</h2>
+<p>y = 2x + 1 e y = −x + 4. Igualando: 2x + 1 = −x + 4, así que x = 1 e y = 3. El punto de corte es <strong>(1, 3)</strong>. El ángulo: tan α = |(2 − (−1)) / (1 + 2·(−1))| = 3, α = 71,57°.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo escribo una recta vertical, como x = 3?</summary><p>En forma general: x − 3 = 0, es decir, A = 1, B = 0 y C = −3. Las rectas verticales no tienen pendiente, así que no se pueden escribir en forma explícita.</p></details><details><summary>¿Qué ángulo se da, el agudo o el obtuso?</summary><p>El agudo (entre 0° y 90°), que es el que se toma como ángulo entre dos rectas. También te damos el suplementario.</p></details><details><summary>¿Cómo sé si dos rectas son paralelas sin calcular?</summary><p>En forma explícita, si tienen la misma pendiente y distinta ordenada en el origen. Si también coincide la ordenada, son la misma recta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../sistema-ecuaciones-2x2/"><strong>Calculadora de sistemas de dos ecuaciones con dos incógnitas</strong><span>Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.</span></a><a class="tarjeta" href="../distancia-punto-recta/"><strong>Calculadora de la distancia de un punto a una recta</strong><span>Calcula la distancia de un punto a una recta dada en forma general (Ax + By + C = 0) o explícita (y = mx + n), y el punto más cercano.</span></a><a class="tarjeta" href="../pendiente-porcentaje-grados/"><strong>Calculadora de pendiente en porcentaje y grados</strong><span>Calcula la pendiente de una rampa, un tejado o una carretera en porcentaje y en grados a partir del desnivel, o convierte entre % y grados.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "forma", "tipo": "opciones"}, {"id": "a1", "tipo": "numero"}, {"id": "b1", "tipo": "numero"}, {"id": "c1", "tipo": "numero"}, {"id": "a2", "tipo": "numero"}, {"id": "b2", "tipo": "numero"}, {"id": "c2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var A1, B1, C1, A2, B2, C2;
+if (v.forma === "gen") { A1 = +v.a1; B1 = +v.b1; C1 = +v.c1; A2 = +v.a2; B2 = +v.b2; C2 = +v.c2; }
+else { A1 = +v.a1; B1 = -1; C1 = +v.b1; A2 = +v.a2; B2 = -1; C2 = +v.b2; }
+if (![A1, B1, C1, A2, B2, C2].every(isFinite)) return "Rellena todos los coeficientes.";
+if (A1 === 0 && B1 === 0) return "En la recta 1, A y B no pueden ser 0 a la vez.";
+if (A2 === 0 && B2 === 0) return "En la recta 2, A y B no pueden ser 0 a la vez.";
+var n1 = Math.sqrt(A1 * A1 + B1 * B1), n2 = Math.sqrt(A2 * A2 + B2 * B2);
+var det = A1 * B2 - A2 * B1;
+var cl = function (z) { var q = Math.round(z * 1e6) / 1e6; return q === 0 ? 0 : q; };
+var f = function (z) { return cl(z).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+if (Math.abs(det) < 1e-12 * n1 * n2) {
+  var coinc = Math.abs(A1 * C2 - A2 * C1) < 1e-9 * n1 * n2 * Math.max(1, Math.abs(C1), Math.abs(C2)) && Math.abs(B1 * C2 - B2 * C1) < 1e-9 * n1 * n2 * Math.max(1, Math.abs(C1), Math.abs(C2));
+  var r = [["Posición", coinc ? "Coincidentes: son la misma recta (infinitos puntos en común)" : "Paralelas: no se cortan", "texto"], ["Ángulo entre ellas", 0, "num"]];
+  if (!coinc) r.push(["Distancia entre las rectas", Math.abs(C2 / n2 - C1 / n1 * Math.sign(A1 * A2 + B1 * B2)), "num"]);
+  return r;
+}
+var x = (B1 * C2 - B2 * C1) / det, y = (C1 * A2 - C2 * A1) / det;
+var cos = Math.min(1, Math.abs(A1 * A2 + B1 * B2) / (n1 * n2)), ang = Math.acos(cos) * 180 / Math.PI;
+var perp = Math.abs(A1 * A2 + B1 * B2) < 1e-12 * n1 * n2;
+return [
+  ["Punto de corte", "(" + f(x) + ", " + f(y) + ")", "texto"],
+  ["Ángulo que forman (grados)", perp ? 90 : ang, "num"],
+  ["Ángulo suplementario (grados)", 180 - (perp ? 90 : ang), "num"],
+  ["Posición", perp ? "Secantes y perpendiculares" : "Secantes: se cortan en un punto", "texto"],
+  ["Coordenada x del corte", cl(x), "num"],
+  ["Coordenada y del corte", cl(y), "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

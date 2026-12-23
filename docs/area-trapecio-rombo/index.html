@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el área y el perímetro de un trapecio, un rombo o un romboide (paralelogramo) | TodoCalcula</title>
+<meta name="description" content="Calcula el área y el perímetro de un trapecio (con sus bases y su altura), un rombo (con sus diagonales) o un romboide.">
+<link rel="canonical" href="https://todocalcula.es/area-trapecio-rombo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el área y el perímetro de un trapecio, un rombo o un romboide (paralelogramo) | TodoCalcula">
+<meta property="og:description" content="Calcula el área y el perímetro de un trapecio (con sus bases y su altura), un rombo (con sus diagonales) o un romboide.">
+<meta property="og:url" content="https://todocalcula.es/area-trapecio-rombo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Área y perímetro de un trapecio, un rombo o un romboide", "url": "https://todocalcula.es/area-trapecio-rombo/", "description": "Calcula el área y el perímetro de un trapecio (con sus bases y su altura), un rombo (con sus diagonales) o un romboide.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La altura del trapecio es el lado oblicuo?", "acceptedAnswer": {"@type": "Answer", "text": "No, salvo en el trapecio rectángulo. La altura es la distancia perpendicular entre las dos bases, y el lado oblicuo siempre es igual o más largo."}}, {"@type": "Question", "name": "¿Cómo calculo el área de un rombo si solo sé el lado?", "acceptedAnswer": {"@type": "Answer", "text": "Con el lado solo no basta: hace falta también una diagonal o la altura. Con el lado y la altura, el área es lado · altura."}}, {"@type": "Question", "name": "¿Qué es un trapecio isósceles?", "acceptedAnswer": {"@type": "Answer", "text": "El que tiene los dos lados no paralelos iguales. Es simétrico, y sus ángulos de la base son iguales."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Área y perímetro de un trapecio, un rombo o un romboide", "item": "https://todocalcula.es/area-trapecio-rombo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Área y perímetro de un trapecio, un rombo o un romboide</span></nav>
+  <h1>Área y perímetro de un trapecio, un rombo o un romboide</h1>
+  <p class="intro">Elige la figura y escribe sus medidas. En el trapecio, si dejas los lados oblicuos en 0, lo calculamos como trapecio isósceles.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="fig"><span class="et">Figura</span><select id="fig" name="fig"><option value="trapecio" selected>Trapecio</option><option value="rombo">Rombo</option><option value="romboide">Romboide o paralelogramo</option></select></label><label class="campo" for="u"><span class="et">Unidad de las medidas</span><select id="u" name="u"><option value="cm" selected>Centímetros</option><option value="m">Metros</option><option value="mm">Milímetros</option></select></label><label class="campo" for="a" data-segun="{&quot;fig&quot;: {&quot;trapecio&quot;: &quot;Base mayor&quot;, &quot;rombo&quot;: &quot;Diagonal mayor&quot;, &quot;romboide&quot;: &quot;Base&quot;}}"><span class="et">Base mayor</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="10"></label><label class="campo" for="b" data-segun="{&quot;fig&quot;: {&quot;trapecio&quot;: &quot;Base menor&quot;, &quot;rombo&quot;: &quot;Diagonal menor&quot;, &quot;romboide&quot;: null}}"><span class="et">Base menor</span><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="6"></label><label class="campo" for="h" data-segun="{&quot;fig&quot;: {&quot;trapecio&quot;: &quot;Altura&quot;, &quot;rombo&quot;: null, &quot;romboide&quot;: &quot;Altura&quot;}}"><span class="et">Altura</span><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="4"></label><label class="campo" for="l1" data-segun="{&quot;fig&quot;: {&quot;trapecio&quot;: &quot;Lado oblicuo 1 (0 si es isósceles)&quot;, &quot;rombo&quot;: null, &quot;romboide&quot;: &quot;Lado inclinado&quot;}}"><span class="et">Lado oblicuo 1 (0 si es isósceles)</span><input type="number" inputmode="decimal" step="any" min="0" id="l1" name="l1" value="0"></label><label class="campo" for="l2" data-segun="{&quot;fig&quot;: {&quot;trapecio&quot;: &quot;Lado oblicuo 2 (0 si es isósceles)&quot;, &quot;rombo&quot;: null, &quot;romboide&quot;: null}}"><span class="et">Lado oblicuo 2 (0 si es isósceles)</span><input type="number" inputmode="decimal" step="any" min="0" id="l2" name="l2" value="0"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmulas</h2>
+<code class="formula">Trapecio: A = (B + b) / 2 · h</code>
+<code class="formula">Rombo: A = D · d / 2 · lado = √((D/2)² + (d/2)²)</code>
+<code class="formula">Romboide: A = base · altura</code>
+<p>En el trapecio, B y b son las bases (los lados paralelos) y h la distancia entre ellas. En el rombo, D y d son las diagonales, que se cortan en ángulo recto por la mitad: por eso cada lado es la hipotenusa de un triángulo con catetos D/2 y d/2. El romboide (o paralelogramo) tiene el área de un rectángulo con su misma base y altura.</p>
+<h2>Ejemplos</h2>
+<p><strong>Trapecio</strong> de bases 10 y 6 cm y altura 4 cm: A = (10 + 6) / 2 · 4 = <strong>32 cm²</strong>. Si es isósceles, cada lado oblicuo mide √(4² + 2²) = 4,47 cm y el perímetro es 24,94 cm.</p>
+<p><strong>Rombo</strong> de diagonales 8 y 6 cm: A = 8 · 6 / 2 = 24 cm², lado = √(4² + 3²) = 5 cm, perímetro 20 cm.</p>
+<p><strong>Romboide</strong> de base 8 cm, altura 5 cm y lado inclinado 6 cm: A = 40 cm² y perímetro 2 · (8 + 6) = 28 cm.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿La altura del trapecio es el lado oblicuo?</summary><p>No, salvo en el trapecio rectángulo. La altura es la distancia perpendicular entre las dos bases, y el lado oblicuo siempre es igual o más largo.</p></details><details><summary>¿Cómo calculo el área de un rombo si solo sé el lado?</summary><p>Con el lado solo no basta: hace falta también una diagonal o la altura. Con el lado y la altura, el área es lado · altura.</p></details><details><summary>¿Qué es un trapecio isósceles?</summary><p>El que tiene los dos lados no paralelos iguales. Es simétrico, y sus ángulos de la base son iguales.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../area-figuras/"><strong>Calculadora de áreas y perímetros</strong><span>Calcula el área y el perímetro de un círculo, cuadrado, rectángulo o triángulo. Útil también para calcular metros cuadrados.</span></a><a class="tarjeta" href="../perimetro-figuras/"><strong>Calculadora de perímetro de figuras</strong><span>Calcula el perímetro de un cuadrado, rectángulo, triángulo, círculo (longitud de la circunferencia) o polígono regular.</span></a><a class="tarjeta" href="../poligono-regular-area/"><strong>Área, perímetro y ángulos de un polígono regular</strong><span>Calcula el área, el perímetro, la apotema, el radio y los ángulos de un polígono regular (pentágono, hexágono…) a partir del lado, la apotema o el radio.</span></a><a class="tarjeta" href="../pitagoras/"><strong>Calculadora del teorema de Pitágoras</strong><span>Calcula la hipotenusa o un cateto de un triángulo rectángulo con el teorema de Pitágoras, además del área, el perímetro y los ángulos.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "fig", "tipo": "opciones"}, {"id": "u", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "l1", "tipo": "numero"}, {"id": "l2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var u = v.u || "cm", a = Number(v.a), b = Number(v.b), h = Number(v.h), l1 = Number(v.l1), l2 = Number(v.l2);
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+if (v.fig === "rombo") {
+  if (!(a > 0 && b > 0)) return "Escribe las dos diagonales, mayores que 0.";
+  var lado = Math.sqrt(a * a / 4 + b * b / 4), area = a * b / 2;
+  return [
+    ["Área (" + u + "²)", area, "num"],
+    ["Perímetro (" + u + ")", 4 * lado, "num"],
+    ["Lado (" + u + ")", lado, "num"],
+    ["Altura (" + u + ")", area / lado, "num"],
+    ["Ángulos", f(2 * Math.atan(b / a) * 180 / Math.PI) + "° y " + f(180 - 2 * Math.atan(b / a) * 180 / Math.PI) + "°", "texto"],
+  ];
+}
+if (v.fig === "romboide") {
+  if (!(a > 0 && h > 0)) return "Escribe la base y la altura, mayores que 0.";
+  var r = [["Área (" + u + "²)", a * h, "num"]];
+  if (l1 > 0) {
+    if (l1 < h) return "El lado inclinado no puede ser más corto que la altura.";
+    var ang = Math.asin(h / l1) * 180 / Math.PI;
+    r.push(["Perímetro (" + u + ")", 2 * (a + l1), "num"]);
+    r.push(["Ángulos", f(ang) + "° y " + f(180 - ang) + "°", "texto"]);
+  } else r.push(["Perímetro", "Escribe el lado inclinado para calcularlo", "texto"]);
+  return r;
+}
+if (!(a > 0 && b >= 0 && h > 0)) return "Escribe las bases y la altura del trapecio (mayores que 0).";
+if (b > a) { var t = a; a = b; b = t; }
+var area2 = (a + b) / 2 * h, iso = !(l1 > 0) && !(l2 > 0), c1, c2;
+if (iso) { c1 = c2 = Math.sqrt(h * h + (a - b) * (a - b) / 4); }
+else {
+  c1 = l1; c2 = l2;
+  if (!(c1 > 0 && c2 > 0)) return "Escribe los dos lados oblicuos, o deja los dos en 0 para un trapecio isósceles.";
+  if (c1 < h || c2 < h) return "Los lados oblicuos no pueden ser más cortos que la altura.";
+  var p1 = Math.sqrt(c1 * c1 - h * h), p2 = Math.sqrt(c2 * c2 - h * h);
+  if (Math.abs(p1 + p2 - (a - b)) > 0.01 * Math.max(1, a) && Math.abs(Math.abs(p1 - p2) - (a - b)) > 0.01 * Math.max(1, a)) return "Esas medidas no encajan en un trapecio: revisa los lados oblicuos, las bases y la altura.";
+}
+return [
+  ["Área (" + u + "²)", area2, "num"],
+  ["Perímetro (" + u + ")", a + b + c1 + c2, "num"],
+  ["Lados oblicuos (" + u + ")", f(c1) + " y " + f(c2) + (iso ? " (isósceles)" : ""), "texto"],
+  ["Base media (" + u + ")", (a + b) / 2, "num"],
+  ["Diagonal" + (iso ? "" : "es") + " (" + u + ")", iso ? f(Math.sqrt(h * h + (a + b) * (a + b) / 4)) : "Depende de cómo estén colocados los lados", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -4671,4 +4671,368 @@ return [
         ],
         "relacionadas": ["media-mediana-moda", "percentiles-cuartiles", "desviacion-tipica", "coeficiente-variacion"],
     },
+    {
+        "slug": "prueba-t-student",
+        "titulo": "Calculadora de la prueba t de Student",
+        "titulo_seo": "Prueba t de Student para comparar dos medias: independientes, Welch o pareadas, con valor p",
+        "categoria": "matematicas",
+        "descripcion": "Compara las medias de dos grupos con la prueba t de Student: estadístico t, grados de libertad, valor p y si la diferencia es significativa.",
+        "palabras": ["prueba t de student", "t de student", "comparar dos medias", "test t", "t de welch", "muestras pareadas", "valor p t student"],
+        "intro": "Pega los datos de cada grupo separados por espacios. Elige si los grupos son independientes (personas distintas) o pareados (las mismas personas antes y después).",
+        "campos": [
+            {"id": "a", "etiqueta": "Datos del grupo 1", "tipo": "texto", "valor": "5,1 4,9 5,6 5,8 6,0 5,5 5,3", "ejemplo": "Por ejemplo: 5,1 4,9 5,6 5,8"},
+            {"id": "b", "etiqueta": "Datos del grupo 2", "tipo": "texto", "valor": "4,8 4,5 5,0 4,7 5,2 4,6 4,9", "ejemplo": "Por ejemplo: 4,8 4,5 5,0 4,7"},
+            {"id": "t", "etiqueta": "Tipo de prueba", "tipo": "opciones", "valor": "welch", "opciones": [("welch", "Independientes, sin suponer varianzas iguales (Welch)"), ("igual", "Independientes, con varianzas iguales (Student clásica)"), ("par", "Pareadas: mismos casos medidos dos veces")]},
+        ],
+        "calculo": r"""
+function leer(txt) {
+  var tr = String(txt || "").trim().split(/[\s;]+/), xs = [];
+  for (var i = 0; i < tr.length; i++) {
+    if (tr[i] === "") continue;
+    var n = Number(tr[i].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + tr[i] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+  return xs;
+}
+function lg(x) {
+  var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  var y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t);
+  var s = 1.000000000190015;
+  for (var j = 0; j < 6; j++) s += c[j] / ++y;
+  return -t + Math.log(2.5066282746310005 * s / x);
+}
+function cf(a, b, x) {
+  var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < 1e-300) d = 1e-300;
+  d = 1 / d; var h = d;
+  for (var m = 1; m <= 300; m++) {
+    var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d;
+    var del = d * c; h *= del;
+    if (Math.abs(del - 1) < 1e-12) break;
+  }
+  return h;
+}
+function ibeta(a, b, x) {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  var bt = Math.exp(lg(a + b) - lg(a) - lg(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * cf(a, b, x) / a : 1 - bt * cf(b, a, 1 - x) / b;
+}
+function est(xs) {
+  var n = xs.length, m = xs.reduce(function (s, x) { return s + x; }, 0) / n;
+  var v2 = xs.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (n - 1);
+  return { n: n, m: m, v: v2 };
+}
+var a = leer(v.a), b = leer(v.b);
+if (typeof a === "string") return a;
+if (typeof b === "string") return b;
+if (a.length < 2 || b.length < 2) return "Cada grupo necesita al menos 2 datos.";
+var t, gl, dif, se;
+if (v.t === "par") {
+  if (a.length !== b.length) return "En la prueba pareada los dos grupos tienen que tener los mismos datos (" + a.length + " y " + b.length + ").";
+  var d = est(a.map(function (x, i) { return x - b[i]; }));
+  dif = d.m; se = Math.sqrt(d.v / d.n); gl = d.n - 1;
+} else {
+  var A = est(a), B = est(b);
+  dif = A.m - B.m;
+  if (v.t === "igual") {
+    gl = A.n + B.n - 2;
+    var sp = ((A.n - 1) * A.v + (B.n - 1) * B.v) / gl;
+    se = Math.sqrt(sp * (1 / A.n + 1 / B.n));
+  } else {
+    var qa = A.v / A.n, qb = B.v / B.n;
+    se = Math.sqrt(qa + qb);
+    gl = (qa + qb) * (qa + qb) / (qa * qa / (A.n - 1) + qb * qb / (B.n - 1));
+  }
+}
+if (!(se > 0)) return "Los datos no tienen ninguna variación: la prueba t no se puede calcular.";
+t = dif / se;
+var p = ibeta(gl / 2, 0.5, gl / (gl + t * t));
+var ma = a.reduce(function (s, x) { return s + x; }, 0) / a.length, mb = b.reduce(function (s, x) { return s + x; }, 0) / b.length;
+var fp = function (x) { return x < 0.0001 ? "< 0,0001" : x.toFixed(4).replace(".", ","); };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [
+  ["Estadístico t", t, "num"],
+  ["Valor p (dos colas)", fp(p), "texto"],
+  ["Conclusión (nivel del 5 %)", p < 0.05 ? "Diferencia significativa entre las medias" : "No significativa: no hay pruebas de que las medias sean distintas", "texto"],
+  ["Grados de libertad", f(gl), "texto"],
+  ["Media del grupo 1 y del grupo 2", f(ma) + " y " + f(mb), "texto"],
+  ["Diferencia de medias", dif, "num"],
+  ["Error típico de la diferencia", se, "num"],
+  ["Valor p de una cola", fp(p / 2), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<code class="formula">t = (media₁ − media₂) / error típico</code>
+<p>En la prueba de <strong>Welch</strong>, el error típico es √(s₁²/n₁ + s₂²/n₂) y los grados de libertad se calculan con la fórmula de Welch-Satterthwaite (pueden tener decimales). En la <strong>t de Student clásica</strong> se combina la varianza de los dos grupos, s² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2), y hay n₁ + n₂ − 2 grados de libertad. En la <strong>pareada</strong> se restan los datos de dos en dos y se comprueba si la media de las diferencias es 0, con n − 1 grados de libertad.</p>
+<p>El valor p sale de la distribución t con esos grados de libertad: es la probabilidad de ver una diferencia igual o mayor por puro azar si en realidad las medias fueran iguales.</p>
+<h2>Ejemplo</h2>
+<p>Grupo 1: 5,1 4,9 5,6 5,8 6,0 5,5 5,3 (media 5,457). Grupo 2: 4,8 4,5 5,0 4,7 5,2 4,6 4,9 (media 4,814). La diferencia es 0,643 y con Welch t = 3,73 con 10,05 grados de libertad, y un valor p de 0,0039: la diferencia es <strong>significativa</strong>.</p>
+<h2>Cuándo usar cada una</h2>
+<p>Usa la pareada cuando cada dato del grupo 1 va emparejado con uno del grupo 2 (la misma persona antes y después, el mismo coche con dos neumáticos). Si los grupos son independientes, Welch es la opción más segura y es la que recomiendan hoy muchos estadísticos; la clásica solo es correcta si las varianzas son parecidas. La prueba supone datos aproximadamente normales, algo que importa menos cuanto más grandes son los grupos.</p>
+""",
+        "faq": [
+            ("¿Qué significa un valor p menor que 0,05?", "Que si las medias fueran iguales sería raro (menos de un 5 % de probabilidad) ver una diferencia tan grande. Se dice que la diferencia es estadísticamente significativa, lo que no quiere decir que sea grande o importante."),
+            ("¿Uso una cola o dos?", "Dos colas si te vale una diferencia en cualquier sentido, que es lo habitual. Una cola solo si antes de mirar los datos ya habías decidido que solo te interesaba un sentido."),
+            ("¿Y si tengo más de dos grupos?", "Entonces se usa el análisis de la varianza (ANOVA). Hacer muchas pruebas t de dos en dos aumenta la probabilidad de un falso positivo."),
+        ],
+        "relacionadas": ["intervalo-confianza-media", "prueba-chi-cuadrado", "desviacion-tipica", "tamano-muestra"],
+    },
+    {
+        "slug": "circunferencia-tres-puntos",
+        "titulo": "Ecuación de la circunferencia que pasa por tres puntos",
+        "titulo_seo": "Calcular la circunferencia que pasa por tres puntos: centro, radio y ecuación",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el centro, el radio y la ecuación (reducida y general) de la circunferencia que pasa por tres puntos del plano.",
+        "palabras": ["circunferencia que pasa por tres puntos", "ecuacion de la circunferencia", "centro y radio circunferencia", "circunferencia tres puntos", "circuncentro", "ecuacion general circunferencia"],
+        "intro": "Escribe las coordenadas de los tres puntos. Te damos el centro, el radio y la ecuación de la única circunferencia que pasa por los tres.",
+        "campos": [
+            {"id": "x1", "etiqueta": "Punto A: coordenada x", "valor": 0, "paso": "any"},
+            {"id": "y1", "etiqueta": "Punto A: coordenada y", "valor": 0, "paso": "any"},
+            {"id": "x2", "etiqueta": "Punto B: coordenada x", "valor": 4, "paso": "any"},
+            {"id": "y2", "etiqueta": "Punto B: coordenada y", "valor": 0, "paso": "any"},
+            {"id": "x3", "etiqueta": "Punto C: coordenada x", "valor": 0, "paso": "any"},
+            {"id": "y3", "etiqueta": "Punto C: coordenada y", "valor": 2, "paso": "any"},
+        ],
+        "calculo": r"""
+var x1 = +v.x1, y1 = +v.y1, x2 = +v.x2, y2 = +v.y2, x3 = +v.x3, y3 = +v.y3;
+if (![x1, y1, x2, y2, x3, y3].every(isFinite)) return "Escribe las seis coordenadas.";
+var D = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2));
+var esc = Math.max(1, Math.abs(x1), Math.abs(y1), Math.abs(x2), Math.abs(y2), Math.abs(x3), Math.abs(y3));
+if (Math.abs(D) < 1e-12 * esc * esc) return "Los tres puntos están alineados (o hay dos iguales): no hay ninguna circunferencia que pase por los tres.";
+var s1 = x1 * x1 + y1 * y1, s2 = x2 * x2 + y2 * y2, s3 = x3 * x3 + y3 * y3;
+var a = (s1 * (y2 - y3) + s2 * (y3 - y1) + s3 * (y1 - y2)) / D;
+var b = (s1 * (x3 - x2) + s2 * (x1 - x3) + s3 * (x2 - x1)) / D;
+var r2 = (x1 - a) * (x1 - a) + (y1 - b) * (y1 - b), r = Math.sqrt(r2);
+var cl = function (z) { var q = Math.round(z * 1e6) / 1e6; return q === 0 ? 0 : q; };
+var f = function (z) { return cl(z).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var par = function (l, c) { c = cl(c); return c === 0 ? l + "²" : "(" + l + (c > 0 ? " − " : " + ") + f(Math.abs(c)) + ")²"; };
+var E = -2 * a, F = -2 * b, G = a * a + b * b - r2;
+var term = function (c, l) { c = cl(c); if (c === 0) return ""; return (c > 0 ? " + " : " − ") + (Math.abs(c) === 1 && l ? "" : f(Math.abs(c))) + l; };
+return [
+  ["Centro", "(" + f(a) + ", " + f(b) + ")", "texto"],
+  ["Radio", r, "num"],
+  ["Ecuación reducida", par("x", a) + " + " + par("y", b) + " = " + f(r2), "texto"],
+  ["Ecuación general", "x² + y²" + term(E, "x") + term(F, "y") + term(G, "") + " = 0", "texto"],
+  ["Longitud de la circunferencia", 2 * Math.PI * r, "num"],
+  ["Área del círculo", Math.PI * r2, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El centro de la circunferencia está a la misma distancia de los tres puntos, así que es el punto donde se cortan las mediatrices de los segmentos AB y BC (el <strong>circuncentro</strong> del triángulo ABC). El radio es la distancia del centro a cualquiera de los puntos.</p>
+<code class="formula">(x − a)² + (y − b)² = r²  ⟺  x² + y² + Dx + Ey + F = 0</code>
+<p>con D = −2a, E = −2b y F = a² + b² − r². La calculadora resuelve el sistema que sale de sustituir los tres puntos en la ecuación general.</p>
+<h2>Ejemplo</h2>
+<p>Con A(0, 0), B(4, 0) y C(0, 2): la mediatriz de AB es x = 2 y la de AC es y = 1, así que el centro es <strong>(2, 1)</strong> y el radio √(2² + 1²) = √5 ≈ 2,236. Ecuación: (x − 2)² + (y − 1)² = 5, o x² + y² − 4x − 2y = 0.</p>
+<p>Si los tres puntos están alineados no existe ninguna circunferencia que pase por ellos: las mediatrices son paralelas y no se cortan.</p>
+""",
+        "faq": [
+            ("¿Siempre hay una circunferencia que pase por tres puntos?", "Sí, y solo una, siempre que los tres puntos no estén en línea recta."),
+            ("¿Cómo saco el centro y el radio de la ecuación general?", "De x² + y² + Dx + Ey + F = 0: el centro es (−D/2, −E/2) y el radio, √(D²/4 + E²/4 − F)."),
+            ("¿Para qué sirve en la vida real?", "Para encontrar el centro de un arco o de una pieza redonda de la que solo tienes un trozo, por ejemplo, para hacer una rueda, una mesa o una plantilla."),
+        ],
+        "relacionadas": ["distancia-entre-dos-puntos", "ecuacion-de-la-recta", "arco-sector-circular", "area-figuras"],
+    },
+    {
+        "slug": "distancia-punto-recta",
+        "titulo": "Calculadora de la distancia de un punto a una recta",
+        "titulo_seo": "Distancia de un punto a una recta en el plano y pie de la perpendicular",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la distancia de un punto a una recta dada en forma general (Ax + By + C = 0) o explícita (y = mx + n), y el punto más cercano.",
+        "palabras": ["distancia de un punto a una recta", "distancia punto recta", "formula distancia punto recta", "pie de la perpendicular", "proyeccion de un punto sobre una recta", "distancia ax+by+c"],
+        "intro": "Elige cómo tienes escrita la recta, escribe sus coeficientes y las coordenadas del punto.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma de la recta", "tipo": "opciones", "valor": "gen", "opciones": [("gen", "General: Ax + By + C = 0"), ("exp", "Explícita: y = mx + n")]},
+            {"id": "a", "etiqueta": "A", "valor": 3, "paso": "any", "segun": {"forma": {"gen": "A (coeficiente de x)", "exp": "Pendiente (m)"}}},
+            {"id": "b", "etiqueta": "B", "valor": 4, "paso": "any", "segun": {"forma": {"gen": "B (coeficiente de y)", "exp": "Ordenada en el origen (n)"}}},
+            {"id": "c", "etiqueta": "C", "valor": -10, "paso": "any", "segun": {"forma": {"gen": "C (término independiente)", "exp": None}}},
+            {"id": "x0", "etiqueta": "Punto: coordenada x", "valor": 5, "paso": "any"},
+            {"id": "y0", "etiqueta": "Punto: coordenada y", "valor": 5, "paso": "any"},
+        ],
+        "calculo": r"""
+var A, B, C;
+if (v.forma === "exp") { A = Number(v.a); B = -1; C = Number(v.b); }
+else { A = Number(v.a); B = Number(v.b); C = Number(v.c); }
+var x0 = Number(v.x0), y0 = Number(v.y0);
+if (![A, B, C, x0, y0].every(isFinite)) return "Rellena todos los datos.";
+var nn = A * A + B * B;
+if (nn === 0) return "A y B no pueden ser 0 a la vez: eso no es una recta.";
+var val = A * x0 + B * y0 + C, d = Math.abs(val) / Math.sqrt(nn), t = val / nn;
+var cl = function (z) { var q = Math.round(z * 1e6) / 1e6; return q === 0 ? 0 : q; };
+var f = function (z) { return cl(z).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var px = x0 - A * t, py = y0 - B * t;
+var term = function (c, l, primero) { c = cl(c); if (c === 0) return ""; var s = (Math.abs(c) === 1 && l ? "" : f(Math.abs(c))) + l; return primero ? (c < 0 ? "−" : "") + s : (c < 0 ? " − " : " + ") + s; };
+var ec = (term(A, "x", true) + term(B, "y", A === 0 || cl(A) === 0) + term(C, "", false)).replace(/^ \+ /, "") + " = 0";
+return [
+  ["Distancia del punto a la recta", d, "num"],
+  ["Punto de la recta más cercano (pie de la perpendicular)", "(" + f(px) + ", " + f(py) + ")", "texto"],
+  ["Recta en forma general", ec, "texto"],
+  ["Posición del punto", Math.abs(val) < 1e-12 ? "El punto está sobre la recta" : "Fuera de la recta", "texto"],
+  ["Punto simétrico respecto a la recta", "(" + f(x0 - 2 * A * t) + ", " + f(y0 - 2 * B * t) + ")", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">d = |A·x₀ + B·y₀ + C| / √(A² + B²)</code>
+<p>Con la recta escrita como Ax + By + C = 0 y el punto P(x₀, y₀). Si la tienes como y = mx + n, pásala a mx − y + n = 0 (A = m, B = −1, C = n); la calculadora lo hace sola.</p>
+<h2>Ejemplo</h2>
+<p>Distancia del punto (5, 5) a la recta 3x + 4y − 10 = 0: |3·5 + 4·5 − 10| / √(9 + 16) = 25 / 5 = <strong>5</strong>. El punto de la recta más cercano es (2, 1), y el simétrico de (5, 5) respecto a la recta es (−1, −3).</p>
+<h2>Pie de la perpendicular</h2>
+<p>La distancia se mide en perpendicular a la recta. El punto donde la perpendicular corta a la recta es (x₀ − A·t, y₀ − B·t), con t = (A·x₀ + B·y₀ + C) / (A² + B²). Para la distancia entre dos rectas paralelas, toma un punto cualquiera de una y calcula su distancia a la otra.</p>
+""",
+        "faq": [
+            ("¿Por qué el valor absoluto?", "Porque A·x₀ + B·y₀ + C es positivo a un lado de la recta y negativo al otro. El signo dice en qué lado está el punto; la distancia siempre es positiva."),
+            ("¿Cómo paso y = 2x + 3 a forma general?", "Pasa todo a un lado: 2x − y + 3 = 0, así que A = 2, B = −1 y C = 3."),
+            ("¿Qué pasa si sale 0?", "Que el punto está sobre la recta."),
+        ],
+        "relacionadas": ["distancia-entre-dos-puntos", "ecuacion-de-la-recta", "interseccion-dos-rectas", "pitagoras"],
+    },
+    {
+        "slug": "interseccion-dos-rectas",
+        "titulo": "Punto de corte de dos rectas y ángulo entre ellas",
+        "titulo_seo": "Calcular la intersección de dos rectas, el ángulo que forman y si son paralelas o perpendiculares",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el punto de corte de dos rectas, el ángulo que forman y si son secantes, paralelas, coincidentes o perpendiculares.",
+        "palabras": ["interseccion de dos rectas", "punto de corte de dos rectas", "angulo entre dos rectas", "rectas paralelas", "rectas perpendiculares", "posicion relativa de dos rectas"],
+        "intro": "Elige cómo tienes escritas las rectas y escribe los coeficientes de cada una.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma de las rectas", "tipo": "opciones", "valor": "exp", "opciones": [("exp", "Explícita: y = mx + n"), ("gen", "General: Ax + By + C = 0")]},
+            {"id": "a1", "etiqueta": "Recta 1: pendiente (m)", "valor": 2, "paso": "any", "segun": {"forma": {"exp": "Recta 1: pendiente (m)", "gen": "Recta 1: A (coeficiente de x)"}}},
+            {"id": "b1", "etiqueta": "Recta 1: ordenada en el origen (n)", "valor": 1, "paso": "any", "segun": {"forma": {"exp": "Recta 1: ordenada en el origen (n)", "gen": "Recta 1: B (coeficiente de y)"}}},
+            {"id": "c1", "etiqueta": "Recta 1: C (término independiente)", "valor": 0, "paso": "any", "segun": {"forma": {"exp": None, "gen": "Recta 1: C (término independiente)"}}},
+            {"id": "a2", "etiqueta": "Recta 2: pendiente (m)", "valor": -1, "paso": "any", "segun": {"forma": {"exp": "Recta 2: pendiente (m)", "gen": "Recta 2: A (coeficiente de x)"}}},
+            {"id": "b2", "etiqueta": "Recta 2: ordenada en el origen (n)", "valor": 4, "paso": "any", "segun": {"forma": {"exp": "Recta 2: ordenada en el origen (n)", "gen": "Recta 2: B (coeficiente de y)"}}},
+            {"id": "c2", "etiqueta": "Recta 2: C (término independiente)", "valor": 0, "paso": "any", "segun": {"forma": {"exp": None, "gen": "Recta 2: C (término independiente)"}}},
+        ],
+        "calculo": r"""
+var A1, B1, C1, A2, B2, C2;
+if (v.forma === "gen") { A1 = +v.a1; B1 = +v.b1; C1 = +v.c1; A2 = +v.a2; B2 = +v.b2; C2 = +v.c2; }
+else { A1 = +v.a1; B1 = -1; C1 = +v.b1; A2 = +v.a2; B2 = -1; C2 = +v.b2; }
+if (![A1, B1, C1, A2, B2, C2].every(isFinite)) return "Rellena todos los coeficientes.";
+if (A1 === 0 && B1 === 0) return "En la recta 1, A y B no pueden ser 0 a la vez.";
+if (A2 === 0 && B2 === 0) return "En la recta 2, A y B no pueden ser 0 a la vez.";
+var n1 = Math.sqrt(A1 * A1 + B1 * B1), n2 = Math.sqrt(A2 * A2 + B2 * B2);
+var det = A1 * B2 - A2 * B1;
+var cl = function (z) { var q = Math.round(z * 1e6) / 1e6; return q === 0 ? 0 : q; };
+var f = function (z) { return cl(z).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+if (Math.abs(det) < 1e-12 * n1 * n2) {
+  var coinc = Math.abs(A1 * C2 - A2 * C1) < 1e-9 * n1 * n2 * Math.max(1, Math.abs(C1), Math.abs(C2)) && Math.abs(B1 * C2 - B2 * C1) < 1e-9 * n1 * n2 * Math.max(1, Math.abs(C1), Math.abs(C2));
+  var r = [["Posición", coinc ? "Coincidentes: son la misma recta (infinitos puntos en común)" : "Paralelas: no se cortan", "texto"], ["Ángulo entre ellas", 0, "num"]];
+  if (!coinc) r.push(["Distancia entre las rectas", Math.abs(C2 / n2 - C1 / n1 * Math.sign(A1 * A2 + B1 * B2)), "num"]);
+  return r;
+}
+var x = (B1 * C2 - B2 * C1) / det, y = (C1 * A2 - C2 * A1) / det;
+var cos = Math.min(1, Math.abs(A1 * A2 + B1 * B2) / (n1 * n2)), ang = Math.acos(cos) * 180 / Math.PI;
+var perp = Math.abs(A1 * A2 + B1 * B2) < 1e-12 * n1 * n2;
+return [
+  ["Punto de corte", "(" + f(x) + ", " + f(y) + ")", "texto"],
+  ["Ángulo que forman (grados)", perp ? 90 : ang, "num"],
+  ["Ángulo suplementario (grados)", 180 - (perp ? 90 : ang), "num"],
+  ["Posición", perp ? "Secantes y perpendiculares" : "Secantes: se cortan en un punto", "texto"],
+  ["Coordenada x del corte", cl(x), "num"],
+  ["Coordenada y del corte", cl(y), "num"],
+];
+""",
+        "explicacion": """
+<h2>Punto de corte</h2>
+<p>El punto de corte es la solución del sistema formado por las dos ecuaciones. Con las rectas en forma general A₁x + B₁y + C₁ = 0 y A₂x + B₂y + C₂ = 0:</p>
+<code class="formula">x = (B₁C₂ − B₂C₁) / (A₁B₂ − A₂B₁) · y = (C₁A₂ − C₂A₁) / (A₁B₂ − A₂B₁)</code>
+<p>Si el denominador es 0, las rectas tienen la misma dirección: son paralelas o la misma recta.</p>
+<h2>Ángulo entre dos rectas</h2>
+<code class="formula">cos α = |A₁A₂ + B₁B₂| / (√(A₁² + B₁²) · √(A₂² + B₂²))</code>
+<p>Con pendientes también vale tan α = |(m₁ − m₂) / (1 + m₁m₂)|. Dos rectas son perpendiculares si m₁ · m₂ = −1 (o A₁A₂ + B₁B₂ = 0), y paralelas si tienen la misma pendiente.</p>
+<h2>Ejemplo</h2>
+<p>y = 2x + 1 e y = −x + 4. Igualando: 2x + 1 = −x + 4, así que x = 1 e y = 3. El punto de corte es <strong>(1, 3)</strong>. El ángulo: tan α = |(2 − (−1)) / (1 + 2·(−1))| = 3, α = 71,57°.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo una recta vertical, como x = 3?", "En forma general: x − 3 = 0, es decir, A = 1, B = 0 y C = −3. Las rectas verticales no tienen pendiente, así que no se pueden escribir en forma explícita."),
+            ("¿Qué ángulo se da, el agudo o el obtuso?", "El agudo (entre 0° y 90°), que es el que se toma como ángulo entre dos rectas. También te damos el suplementario."),
+            ("¿Cómo sé si dos rectas son paralelas sin calcular?", "En forma explícita, si tienen la misma pendiente y distinta ordenada en el origen. Si también coincide la ordenada, son la misma recta."),
+        ],
+        "relacionadas": ["ecuacion-de-la-recta", "sistema-ecuaciones-2x2", "distancia-punto-recta", "pendiente-porcentaje-grados"],
+    },
+    {
+        "slug": "area-trapecio-rombo",
+        "titulo": "Área y perímetro de un trapecio, un rombo o un romboide",
+        "titulo_seo": "Calcular el área y el perímetro de un trapecio, un rombo o un romboide (paralelogramo)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área y el perímetro de un trapecio (con sus bases y su altura), un rombo (con sus diagonales) o un romboide.",
+        "palabras": ["area del trapecio", "area del rombo", "area del romboide", "perimetro trapecio", "perimetro rombo", "area paralelogramo", "diagonales del rombo"],
+        "intro": "Elige la figura y escribe sus medidas. En el trapecio, si dejas los lados oblicuos en 0, lo calculamos como trapecio isósceles.",
+        "campos": [
+            {"id": "fig", "etiqueta": "Figura", "tipo": "opciones", "valor": "trapecio", "opciones": [("trapecio", "Trapecio"), ("rombo", "Rombo"), ("romboide", "Romboide o paralelogramo")]},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("cm", "Centímetros"), ("m", "Metros"), ("mm", "Milímetros")]},
+            {"id": "a", "etiqueta": "Base mayor", "valor": 10, "min": 0, "paso": "any", "segun": {"fig": {"trapecio": "Base mayor", "rombo": "Diagonal mayor", "romboide": "Base"}}},
+            {"id": "b", "etiqueta": "Base menor", "valor": 6, "min": 0, "paso": "any", "segun": {"fig": {"trapecio": "Base menor", "rombo": "Diagonal menor", "romboide": None}}},
+            {"id": "h", "etiqueta": "Altura", "valor": 4, "min": 0, "paso": "any", "segun": {"fig": {"trapecio": "Altura", "rombo": None, "romboide": "Altura"}}},
+            {"id": "l1", "etiqueta": "Lado oblicuo 1 (0 si es isósceles)", "valor": 0, "min": 0, "paso": "any", "segun": {"fig": {"trapecio": "Lado oblicuo 1 (0 si es isósceles)", "rombo": None, "romboide": "Lado inclinado"}}},
+            {"id": "l2", "etiqueta": "Lado oblicuo 2 (0 si es isósceles)", "valor": 0, "min": 0, "paso": "any", "segun": {"fig": {"trapecio": "Lado oblicuo 2 (0 si es isósceles)", "rombo": None, "romboide": None}}},
+        ],
+        "calculo": r"""
+var u = v.u || "cm", a = Number(v.a), b = Number(v.b), h = Number(v.h), l1 = Number(v.l1), l2 = Number(v.l2);
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+if (v.fig === "rombo") {
+  if (!(a > 0 && b > 0)) return "Escribe las dos diagonales, mayores que 0.";
+  var lado = Math.sqrt(a * a / 4 + b * b / 4), area = a * b / 2;
+  return [
+    ["Área (" + u + "²)", area, "num"],
+    ["Perímetro (" + u + ")", 4 * lado, "num"],
+    ["Lado (" + u + ")", lado, "num"],
+    ["Altura (" + u + ")", area / lado, "num"],
+    ["Ángulos", f(2 * Math.atan(b / a) * 180 / Math.PI) + "° y " + f(180 - 2 * Math.atan(b / a) * 180 / Math.PI) + "°", "texto"],
+  ];
+}
+if (v.fig === "romboide") {
+  if (!(a > 0 && h > 0)) return "Escribe la base y la altura, mayores que 0.";
+  var r = [["Área (" + u + "²)", a * h, "num"]];
+  if (l1 > 0) {
+    if (l1 < h) return "El lado inclinado no puede ser más corto que la altura.";
+    var ang = Math.asin(h / l1) * 180 / Math.PI;
+    r.push(["Perímetro (" + u + ")", 2 * (a + l1), "num"]);
+    r.push(["Ángulos", f(ang) + "° y " + f(180 - ang) + "°", "texto"]);
+  } else r.push(["Perímetro", "Escribe el lado inclinado para calcularlo", "texto"]);
+  return r;
+}
+if (!(a > 0 && b >= 0 && h > 0)) return "Escribe las bases y la altura del trapecio (mayores que 0).";
+if (b > a) { var t = a; a = b; b = t; }
+var area2 = (a + b) / 2 * h, iso = !(l1 > 0) && !(l2 > 0), c1, c2;
+if (iso) { c1 = c2 = Math.sqrt(h * h + (a - b) * (a - b) / 4); }
+else {
+  c1 = l1; c2 = l2;
+  if (!(c1 > 0 && c2 > 0)) return "Escribe los dos lados oblicuos, o deja los dos en 0 para un trapecio isósceles.";
+  if (c1 < h || c2 < h) return "Los lados oblicuos no pueden ser más cortos que la altura.";
+  var p1 = Math.sqrt(c1 * c1 - h * h), p2 = Math.sqrt(c2 * c2 - h * h);
+  if (Math.abs(p1 + p2 - (a - b)) > 0.01 * Math.max(1, a) && Math.abs(Math.abs(p1 - p2) - (a - b)) > 0.01 * Math.max(1, a)) return "Esas medidas no encajan en un trapecio: revisa los lados oblicuos, las bases y la altura.";
+}
+return [
+  ["Área (" + u + "²)", area2, "num"],
+  ["Perímetro (" + u + ")", a + b + c1 + c2, "num"],
+  ["Lados oblicuos (" + u + ")", f(c1) + " y " + f(c2) + (iso ? " (isósceles)" : ""), "texto"],
+  ["Base media (" + u + ")", (a + b) / 2, "num"],
+  ["Diagonal" + (iso ? "" : "es") + " (" + u + ")", iso ? f(Math.sqrt(h * h + (a + b) * (a + b) / 4)) : "Depende de cómo estén colocados los lados", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<code class="formula">Trapecio: A = (B + b) / 2 · h</code>
+<code class="formula">Rombo: A = D · d / 2 · lado = √((D/2)² + (d/2)²)</code>
+<code class="formula">Romboide: A = base · altura</code>
+<p>En el trapecio, B y b son las bases (los lados paralelos) y h la distancia entre ellas. En el rombo, D y d son las diagonales, que se cortan en ángulo recto por la mitad: por eso cada lado es la hipotenusa de un triángulo con catetos D/2 y d/2. El romboide (o paralelogramo) tiene el área de un rectángulo con su misma base y altura.</p>
+<h2>Ejemplos</h2>
+<p><strong>Trapecio</strong> de bases 10 y 6 cm y altura 4 cm: A = (10 + 6) / 2 · 4 = <strong>32 cm²</strong>. Si es isósceles, cada lado oblicuo mide √(4² + 2²) = 4,47 cm y el perímetro es 24,94 cm.</p>
+<p><strong>Rombo</strong> de diagonales 8 y 6 cm: A = 8 · 6 / 2 = 24 cm², lado = √(4² + 3²) = 5 cm, perímetro 20 cm.</p>
+<p><strong>Romboide</strong> de base 8 cm, altura 5 cm y lado inclinado 6 cm: A = 40 cm² y perímetro 2 · (8 + 6) = 28 cm.</p>
+""",
+        "faq": [
+            ("¿La altura del trapecio es el lado oblicuo?", "No, salvo en el trapecio rectángulo. La altura es la distancia perpendicular entre las dos bases, y el lado oblicuo siempre es igual o más largo."),
+            ("¿Cómo calculo el área de un rombo si solo sé el lado?", "Con el lado solo no basta: hace falta también una diagonal o la altura. Con el lado y la altura, el área es lado · altura."),
+            ("¿Qué es un trapecio isósceles?", "El que tiene los dos lados no paralelos iguales. Es simétrico, y sus ángulos de la base son iguales."),
+        ],
+        "relacionadas": ["area-figuras", "perimetro-figuras", "poligono-regular-area", "pitagoras"],
+    },
 ]

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba t de Student para comparar dos medias: independientes, Welch o pareadas, con valor p | TodoCalcula</title>
+<meta name="description" content="Compara las medias de dos grupos con la prueba t de Student: estadístico t, grados de libertad, valor p y si la diferencia es significativa.">
+<link rel="canonical" href="https://todocalcula.es/prueba-t-student/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prueba t de Student para comparar dos medias: independientes, Welch o pareadas, con valor p | TodoCalcula">
+<meta property="og:description" content="Compara las medias de dos grupos con la prueba t de Student: estadístico t, grados de libertad, valor p y si la diferencia es significativa.">
+<meta property="og:url" content="https://todocalcula.es/prueba-t-student/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la prueba t de Student", "url": "https://todocalcula.es/prueba-t-student/", "description": "Compara las medias de dos grupos con la prueba t de Student: estadístico t, grados de libertad, valor p y si la diferencia es significativa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa un valor p menor que 0,05?", "acceptedAnswer": {"@type": "Answer", "text": "Que si las medias fueran iguales sería raro (menos de un 5 % de probabilidad) ver una diferencia tan grande. Se dice que la diferencia es estadísticamente significativa, lo que no quiere decir que sea grande o importante."}}, {"@type": "Question", "name": "¿Uso una cola o dos?", "acceptedAnswer": {"@type": "Answer", "text": "Dos colas si te vale una diferencia en cualquier sentido, que es lo habitual. Una cola solo si antes de mirar los datos ya habías decidido que solo te interesaba un sentido."}}, {"@type": "Question", "name": "¿Y si tengo más de dos grupos?", "acceptedAnswer": {"@type": "Answer", "text": "Entonces se usa el análisis de la varianza (ANOVA). Hacer muchas pruebas t de dos en dos aumenta la probabilidad de un falso positivo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la prueba t de Student", "item": "https://todocalcula.es/prueba-t-student/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de la prueba t de Student</span></nav>
+  <h1>Calculadora de la prueba t de Student</h1>
+  <p class="intro">Pega los datos de cada grupo separados por espacios. Elige si los grupos son independientes (personas distintas) o pareados (las mismas personas antes y después).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Datos del grupo 1</span><input type="text" autocomplete="off" id="a" name="a" value="5,1 4,9 5,6 5,8 6,0 5,5 5,3" placeholder="Por ejemplo: 5,1 4,9 5,6 5,8"></label><label class="campo" for="b"><span class="et">Datos del grupo 2</span><input type="text" autocomplete="off" id="b" name="b" value="4,8 4,5 5,0 4,7 5,2 4,6 4,9" placeholder="Por ejemplo: 4,8 4,5 5,0 4,7"></label><label class="campo" for="t"><span class="et">Tipo de prueba</span><select id="t" name="t"><option value="welch" selected>Independientes, sin suponer varianzas iguales (Welch)</option><option value="igual">Independientes, con varianzas iguales (Student clásica)</option><option value="par">Pareadas: mismos casos medidos dos veces</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmulas</h2>
+<code class="formula">t = (media₁ − media₂) / error típico</code>
+<p>En la prueba de <strong>Welch</strong>, el error típico es √(s₁²/n₁ + s₂²/n₂) y los grados de libertad se calculan con la fórmula de Welch-Satterthwaite (pueden tener decimales). En la <strong>t de Student clásica</strong> se combina la varianza de los dos grupos, s² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2), y hay n₁ + n₂ − 2 grados de libertad. En la <strong>pareada</strong> se restan los datos de dos en dos y se comprueba si la media de las diferencias es 0, con n − 1 grados de libertad.</p>
+<p>El valor p sale de la distribución t con esos grados de libertad: es la probabilidad de ver una diferencia igual o mayor por puro azar si en realidad las medias fueran iguales.</p>
+<h2>Ejemplo</h2>
+<p>Grupo 1: 5,1 4,9 5,6 5,8 6,0 5,5 5,3 (media 5,457). Grupo 2: 4,8 4,5 5,0 4,7 5,2 4,6 4,9 (media 4,814). La diferencia es 0,643 y con Welch t = 3,73 con 10,05 grados de libertad, y un valor p de 0,0039: la diferencia es <strong>significativa</strong>.</p>
+<h2>Cuándo usar cada una</h2>
+<p>Usa la pareada cuando cada dato del grupo 1 va emparejado con uno del grupo 2 (la misma persona antes y después, el mismo coche con dos neumáticos). Si los grupos son independientes, Welch es la opción más segura y es la que recomiendan hoy muchos estadísticos; la clásica solo es correcta si las varianzas son parecidas. La prueba supone datos aproximadamente normales, algo que importa menos cuanto más grandes son los grupos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significa un valor p menor que 0,05?</summary><p>Que si las medias fueran iguales sería raro (menos de un 5 % de probabilidad) ver una diferencia tan grande. Se dice que la diferencia es estadísticamente significativa, lo que no quiere decir que sea grande o importante.</p></details><details><summary>¿Uso una cola o dos?</summary><p>Dos colas si te vale una diferencia en cualquier sentido, que es lo habitual. Una cola solo si antes de mirar los datos ya habías decidido que solo te interesaba un sentido.</p></details><details><summary>¿Y si tengo más de dos grupos?</summary><p>Entonces se usa el análisis de la varianza (ANOVA). Hacer muchas pruebas t de dos en dos aumenta la probabilidad de un falso positivo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../intervalo-confianza-media/"><strong>Calculadora de intervalo de confianza</strong><span>Calcula el intervalo de confianza al 90, 95 o 99 % de una media (con la t de Student) o de una proporción, con el margen de error.</span></a><a class="tarjeta" href="../prueba-chi-cuadrado/"><strong>Calculadora de chi cuadrado para una tabla 2x2</strong><span>Haz la prueba chi cuadrado de independencia en una tabla de contingencia 2x2: estadístico χ², valor p, corrección de Yates y frecuencias esperadas.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../tamano-muestra/"><strong>Calculadora del tamaño de muestra para una encuesta</strong><span>Calcula cuántas personas hay que encuestar según la población, el nivel de confianza (90, 95 o 99 %) y el margen de error que aceptas.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "texto"}, {"id": "b", "tipo": "texto"}, {"id": "t", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+function leer(txt) {
+  var tr = String(txt || "").trim().split(/[\s;]+/), xs = [];
+  for (var i = 0; i < tr.length; i++) {
+    if (tr[i] === "") continue;
+    var n = Number(tr[i].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + tr[i] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+  return xs;
+}
+function lg(x) {
+  var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  var y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t);
+  var s = 1.000000000190015;
+  for (var j = 0; j < 6; j++) s += c[j] / ++y;
+  return -t + Math.log(2.5066282746310005 * s / x);
+}
+function cf(a, b, x) {
+  var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < 1e-300) d = 1e-300;
+  d = 1 / d; var h = d;
+  for (var m = 1; m <= 300; m++) {
+    var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d;
+    var del = d * c; h *= del;
+    if (Math.abs(del - 1) < 1e-12) break;
+  }
+  return h;
+}
+function ibeta(a, b, x) {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  var bt = Math.exp(lg(a + b) - lg(a) - lg(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * cf(a, b, x) / a : 1 - bt * cf(b, a, 1 - x) / b;
+}
+function est(xs) {
+  var n = xs.length, m = xs.reduce(function (s, x) { return s + x; }, 0) / n;
+  var v2 = xs.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (n - 1);
+  return { n: n, m: m, v: v2 };
+}
+var a = leer(v.a), b = leer(v.b);
+if (typeof a === "string") return a;
+if (typeof b === "string") return b;
+if (a.length < 2 || b.length < 2) return "Cada grupo necesita al menos 2 datos.";
+var t, gl, dif, se;
+if (v.t === "par") {
+  if (a.length !== b.length) return "En la prueba pareada los dos grupos tienen que tener los mismos datos (" + a.length + " y " + b.length + ").";
+  var d = est(a.map(function (x, i) { return x - b[i]; }));
+  dif = d.m; se = Math.sqrt(d.v / d.n); gl = d.n - 1;
+} else {
+  var A = est(a), B = est(b);
+  dif = A.m - B.m;
+  if (v.t === "igual") {
+    gl = A.n + B.n - 2;
+    var sp = ((A.n - 1) * A.v + (B.n - 1) * B.v) / gl;
+    se = Math.sqrt(sp * (1 / A.n + 1 / B.n));
+  } else {
+    var qa = A.v / A.n, qb = B.v / B.n;
+    se = Math.sqrt(qa + qb);
+    gl = (qa + qb) * (qa + qb) / (qa * qa / (A.n - 1) + qb * qb / (B.n - 1));
+  }
+}
+if (!(se > 0)) return "Los datos no tienen ninguna variación: la prueba t no se puede calcular.";
+t = dif / se;
+var p = ibeta(gl / 2, 0.5, gl / (gl + t * t));
+var ma = a.reduce(function (s, x) { return s + x; }, 0) / a.length, mb = b.reduce(function (s, x) { return s + x; }, 0) / b.length;
+var fp = function (x) { return x < 0.0001 ? "< 0,0001" : x.toFixed(4).replace(".", ","); };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [
+  ["Estadístico t", t, "num"],
+  ["Valor p (dos colas)", fp(p), "texto"],
+  ["Conclusión (nivel del 5 %)", p < 0.05 ? "Diferencia significativa entre las medias" : "No significativa: no hay pruebas de que las medias sean distintas", "texto"],
+  ["Grados de libertad", f(gl), "texto"],
+  ["Media del grupo 1 y del grupo 2", f(ma) + " y " + f(mb), "texto"],
+  ["Diferencia de medias", dif, "num"],
+  ["Error típico de la diferencia", se, "num"],
+  ["Valor p de una cola", fp(p / 2), "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -21,19 +21,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 
-- [ ] prueba-t-student — comparar dos medias con la prueba t de Student (matematicas)
-- [ ] circunferencia-tres-puntos — ecuación de la circunferencia que pasa por tres puntos (matematicas)
-- [ ] distancia-punto-recta — distancia de un punto a una recta en el plano (matematicas)
-- [ ] interseccion-dos-rectas — punto de corte de dos rectas y ángulo que forman (matematicas)
-- [ ] area-trapecio-rombo — área y perímetro de un trapecio, un rombo o un romboide (matematicas)
-- [ ] volumen-piramide-tronco — volumen y área de una pirámide y de un tronco de cono o de pirámide (matematicas)
 - [ ] ecuacion-exponencial — resolver ecuaciones exponenciales del tipo a·b^x = c (matematicas)
 - [ ] media-movil — media móvil simple y ponderada de una serie de datos (matematicas)
+- [ ] ecuacion-bicuadrada — resolver ecuaciones bicuadradas ax⁴ + bx² + c = 0 (matematicas)
+- [ ] inecuaciones — resolver inecuaciones de primer y segundo grado, con el intervalo solución (matematicas)
+- [ ] area-poligono-coordenadas — área de un polígono a partir de las coordenadas de sus vértices (fórmula de Gauss) (matematicas)
+- [ ] correlacion-spearman — coeficiente de correlación de Spearman entre dos listas de datos (matematicas)
+- [ ] anova-un-factor — ANOVA de un factor para comparar las medias de tres o más grupos (matematicas)
+- [ ] distribucion-exponencial — probabilidad de tiempos de espera con la distribución exponencial (matematicas)
+- [ ] cifras-significativas — contar las cifras significativas y redondear a n cifras (matematicas)
+- [ ] suma-de-series — suma de los números de 1 a n, de sus cuadrados y de sus cubos (matematicas)
+- [ ] ecuacion-plano-tres-puntos — ecuación del plano que pasa por tres puntos del espacio (matematicas)
+- [ ] tabla-valores-funcion — tabla de valores de una función lineal, cuadrática o exponencial (matematicas)
+- [ ] rango-matriz — rango de una matriz de hasta 4x4 por el método de Gauss (matematicas)
+- [ ] probabilidad-union-interseccion — probabilidad de A o B, de A y B y condicionada (matematicas)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] volumen-piramide-tronco — descartada (repetida con volumen-cono-esfera, que ya calcula la pirámide y el tronco de cono)
+- [x] prueba-t-student — publicada el 2026-12-23
+- [x] circunferencia-tres-puntos — publicada el 2026-12-23
+- [x] distancia-punto-recta — publicada el 2026-12-23
+- [x] interseccion-dos-rectas — publicada el 2026-12-23
+- [x] area-trapecio-rombo — publicada el 2026-12-23
 - [x] simplificar-radicales — publicada el 2026-12-23
 - [x] divisores-de-un-numero — publicada el 2026-12-23
 - [x] binomio-newton — publicada el 2026-12-23
