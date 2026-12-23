@@ -21,12 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] hipoteca-en-divisas — cuota de una hipoteca en otra moneda (francos suizos, dólares) si cambia el tipo de cambio (prestamos-e-hipotecas)
-- [ ] alquiler-con-opcion-a-compra — cuánto pagas de alquiler con opción a compra y cuánto se descuenta del precio final (prestamos-e-hipotecas)
-- [ ] coste-confirming-proveedor — coste de cobrar por anticipado una factura con confirming (prestamos-e-hipotecas)
-- [ ] prestamo-cuota-prepagable — cuota de un préstamo con pagos al principio de cada periodo (prestamos-e-hipotecas)
-- [ ] intereses-regla-78 — reparto de los intereses de un préstamo con la regla del 78 (prestamos-e-hipotecas)
-- [ ] hipoteca-dos-titulares-reparto — cuánto paga cada titular de la hipoteca según su parte del piso (prestamos-e-hipotecas)
 - [ ] diferencial-equivalente-tipo-fijo — qué diferencial sobre el euríbor iguala a una hipoteca a tipo fijo (prestamos-e-hipotecas)
 - [ ] prestamo-tipo-escalonado — préstamo con un tipo de interés que cambia por tramos (prestamos-e-hipotecas)
 - [ ] hipoteca-cuota-globo — hipoteca o préstamo con un pago final grande (cuota globo) (prestamos-e-hipotecas)
@@ -41,6 +35,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] hipoteca-en-divisas — publicada el 2026-12-23
+- [x] alquiler-con-opcion-a-compra — publicada el 2026-12-23
+- [x] coste-confirming-proveedor — publicada el 2026-12-23
+- [x] prestamo-cuota-prepagable — publicada el 2026-12-23
+- [x] intereses-regla-78 — publicada el 2026-12-23
+- [x] hipoteca-dos-titulares-reparto — descartada (repetida con cuota-hipoteca-segun-sueldo-pareja)
 - [x] tarifa-fotografo-sesion — publicada el 2026-12-23
 - [x] coste-viaje-negocios — publicada el 2026-12-23
 - [x] pluriempleo-horas-ingresos — publicada el 2026-12-23

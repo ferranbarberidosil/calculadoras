@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regla del 78: intereses de cada mes y cuánto pierdes al cancelar antes | TodoCalcula</title>
+<meta name="description" content="Reparte los intereses de un préstamo con la regla del 78 (suma de dígitos) y calcula cuánto pagas de más si lo cancelas antes de tiempo.">
+<link rel="canonical" href="https://todocalcula.es/intereses-regla-78/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regla del 78: intereses de cada mes y cuánto pierdes al cancelar antes | TodoCalcula">
+<meta property="og:description" content="Reparte los intereses de un préstamo con la regla del 78 (suma de dígitos) y calcula cuánto pagas de más si lo cancelas antes de tiempo.">
+<meta property="og:url" content="https://todocalcula.es/intereses-regla-78/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Regla del 78: reparto de los intereses de un préstamo", "url": "https://todocalcula.es/intereses-regla-78/", "description": "Reparte los intereses de un préstamo con la regla del 78 (suma de dígitos) y calcula cuánto pagas de más si lo cancelas antes de tiempo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué se llama regla del 78?", "acceptedAnswer": {"@type": "Answer", "text": "Porque en un préstamo de 12 meses la suma de los números del 1 al 12 es 78, y los intereses de cada mes se reparten en 78 partes."}}, {"@type": "Question", "name": "¿Es legal la regla del 78?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del país y del tipo de préstamo. En muchos sitios se ha limitado para préstamos largos porque penaliza la cancelación anticipada."}}, {"@type": "Question", "name": "¿Se parece al sistema francés?", "acceptedAnswer": {"@type": "Answer", "text": "Los dos cobran más intereses al principio, pero el sistema francés los calcula sobre la deuda real de cada mes, mientras que la regla del 78 reparte unos intereses fijados de antemano."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Regla del 78: reparto de los intereses de un préstamo", "item": "https://todocalcula.es/intereses-regla-78/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Regla del 78: reparto de los intereses de un préstamo</span></nav>
+  <h1>Regla del 78: reparto de los intereses de un préstamo</h1>
+  <p class="intro">Escribe lo que te prestaron, los intereses totales del contrato, el plazo y el mes en que quieres cancelar. Verás los intereses que se cobran hasta ese mes con la regla del 78 y con un reparto lineal.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="C"><span class="et">Importe prestado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="C" name="C" value="6000"><span>€</span></div></label><label class="campo" for="I"><span class="et">Intereses totales del préstamo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="I" name="I" value="780"><span>€</span></div><small>Los intereses que figuran en el contrato para todo el plazo.</small></label><label class="campo" for="n"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="600" id="n" name="n" value="12"><span>meses</span></div></label><label class="campo" for="k"><span class="et">Meses pagados al cancelar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="k" name="k" value="3"><span>meses</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La <strong>regla del 78</strong> reparte unos intereses ya calculados dando más peso a los primeros meses. Se suman los números de los meses (en un año, 1 + 2 + … + 12 = 78, de ahí el nombre). El primer mes se cobra 12/78 de los intereses, el segundo 11/78 y así hasta el último, 1/78:</p>
+<code class="formula">suma = n × (n + 1) ÷ 2 · intereses del mes m = intereses × (n − m + 1) ÷ suma</code>
+<h2>Ejemplo</h2>
+<p>Un préstamo a 12 meses con 780 € de intereses: el primer mes se cobran 120 € y el último 10 €. Si lo cancelas tras pagar 3 cuotas, con la regla del 78 ya has pagado <strong>330 €</strong> de intereses, frente a 195 € con un reparto lineal: 135 € más. Te ahorras los 450 € restantes.</p>
+<h2>Ten en cuenta</h2>
+<p>Este método se usa sobre todo en créditos al consumo con intereses fijados desde el principio (frecuentes en Estados Unidos). Perjudica a quien cancela antes, porque la mayor parte de los intereses ya está cobrada. En los préstamos con sistema francés los intereses se calculan cada mes sobre lo que queda por pagar. El capital pendiente que se muestra supone que el capital se devuelve a partes iguales.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué se llama regla del 78?</summary><p>Porque en un préstamo de 12 meses la suma de los números del 1 al 12 es 78, y los intereses de cada mes se reparten en 78 partes.</p></details><details><summary>¿Es legal la regla del 78?</summary><p>Depende del país y del tipo de préstamo. En muchos sitios se ha limitado para préstamos largos porque penaliza la cancelación anticipada.</p></details><details><summary>¿Se parece al sistema francés?</summary><p>Los dos cobran más intereses al principio, pero el sistema francés los calcula sobre la deuda real de cada mes, mientras que la regla del 78 reparte unos intereses fijados de antemano.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../amortizacion-anticipada/"><strong>Calculadora de amortización anticipada</strong><span>Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.</span></a><a class="tarjeta" href="../cuadro-amortizacion-prestamo/"><strong>Cuadro de amortización de un préstamo (sistema francés)</strong><span>Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.</span></a><a class="tarjeta" href="../financiar-compra-a-plazos/"><strong>¿Cuánto cuesta comprar a plazos?</strong><span>Calcula cuánto pagas de más al financiar una compra a plazos y su TAE real, contando la entrada, las cuotas y la comisión de apertura.</span></a><a class="tarjeta" href="../comision-amortizacion-anticipada/"><strong>Comisión por amortización anticipada de la hipoteca</strong><span>Calcula la comisión máxima por amortizar o cancelar tu hipoteca antes de tiempo según los límites legales de la Ley 5/2019 para tipo fijo y variable.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "C", "tipo": "numero"}, {"id": "I", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "k", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var C = Number(v.C) || 0, I = Number(v.I), n = Math.round(Number(v.n)), k = Math.round(Number(v.k) || 0);
+if (!(I >= 0)) return "Escribe los intereses totales.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (k < 0 || k > n) return "Los meses pagados tienen que estar entre 0 y el plazo.";
+var S = n * (n + 1) / 2;
+var pend = I * (n - k) * (n - k + 1) / 2 / S;
+var pag = I - pend, lin = I * k / n;
+var r = [
+  ["Intereses cobrados hasta ese mes (regla del 78)", pag, "eur"],
+  ["Intereses con reparto lineal", lin, "eur"],
+  ["Pagas de más por la regla del 78", pag - lin, "eur"],
+  ["Intereses que te ahorras al cancelar", pend, "eur"],
+  ["Suma de dígitos", S, "int"],
+  ["Intereses del primer mes", I * n / S, "eur"],
+  ["Intereses del último mes", I / S, "eur"],
+  ["Cuota mensual (capital + intereses)", (C + I) / n, "eur"],
+];
+if (C > 0) r.push(["Para cancelar debes (capital pendiente lineal)", C * (n - k) / n, "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -5270,4 +5270,246 @@ return r;
         ],
         "relacionadas": ["intereses-poliza-credito", "leasing-o-prestamo-empresa", "coste-factoring", "descuento-pagare"],
     },
+    {
+        "slug": "hipoteca-en-divisas",
+        "titulo": "Hipoteca en divisas: cuota según el tipo de cambio",
+        "titulo_seo": "Hipoteca en divisas (francos suizos, dólares): cuánto sube la cuota en euros",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de una hipoteca en francos suizos, dólares u otra moneda y cuánto cambia en euros y la deuda si se mueve el tipo de cambio.",
+        "palabras": ["hipoteca en divisas", "hipoteca multidivisa", "hipoteca en francos suizos", "hipoteca en yenes", "prestamo en dolares cuota en euros", "riesgo tipo de cambio hipoteca"],
+        "intro": "Escribe lo que debes en la otra moneda, el interés, el plazo que queda y el tipo de cambio al firmar y ahora. Verás cuánto pagas cada mes en euros y cuánto ha cambiado tu deuda.",
+        "campos": [
+            {"id": "C", "etiqueta": "Capital pendiente en la otra moneda", "valor": 150000, "min": 0, "paso": 1000, "ayuda": "En francos suizos, dólares, yenes… la moneda en que está la hipoteca."},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 2, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo que queda", "valor": 20, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "t0", "etiqueta": "Tipo de cambio al firmar (unidades de la otra moneda por 1 €)", "valor": 1.20, "min": 0, "paso": 0.01, "ayuda": "Por ejemplo, 1,20 si 1 € valía 1,20 francos."},
+            {"id": "t1", "etiqueta": "Tipo de cambio actual (unidades por 1 €)", "valor": 0.94, "min": 0, "paso": 0.01},
+        ],
+        "calculo": r"""
+var C = Number(v.C), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), t0 = Number(v.t0), t1 = Number(v.t1);
+if (!(C > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(t0 > 0) || !(t1 > 0)) return "Escribe los dos tipos de cambio.";
+var c = i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n));
+var e0 = c / t0, e1 = c / t1;
+return [
+  ["Cuota en euros al cambio actual", e1, "eur"],
+  ["Cuota en la otra moneda", c, "num"],
+  ["Cuota en euros al cambio de la firma", e0, "eur"],
+  ["Diferencia de cuota al mes", e1 - e0, "eur"],
+  ["Variación de la cuota en euros", (e1 / e0 - 1) * 100, "pct"],
+  ["Deuda en euros al cambio de la firma", C / t0, "eur"],
+  ["Deuda en euros al cambio actual", C / t1, "eur"],
+  ["Diferencia de deuda en euros", C / t1 - C / t0, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cuota se calcula en la moneda de la hipoteca con el sistema francés, igual que una hipoteca normal. Después se pasa a euros dividiendo por el tipo de cambio (unidades de la otra moneda que te dan por cada euro):</p>
+<code class="formula">cuota en divisa = C × i ÷ (1 − (1 + i)<sup>−n</sup>) · cuota en € = cuota en divisa ÷ tipo de cambio</code>
+<p>Con la deuda pasa lo mismo: lo que debes en euros cambia cada día con la cotización, aunque en la otra moneda vaya bajando.</p>
+<h2>Ejemplo</h2>
+<p>Debes 150.000 francos suizos al 2 % a 20 años: la cuota es de 758,83 francos. Al firmar, con 1,20 francos por euro, eran <strong>632,35 €</strong>; si el euro baja a 0,94 francos, la cuota pasa a <strong>807,26 €</strong>, un 27,7 % más. La deuda, que eran 125.000 €, sube a 159.574,47 €.</p>
+<h2>Ten en cuenta</h2>
+<p>Las hipotecas en divisas suelen tener un interés más bajo, pero el riesgo de cambio puede comerse ese ahorro y más. Si cobras en euros, una caída del euro sube a la vez la cuota y la deuda. Algunos contratos permiten pasar la hipoteca a euros; conviene mirar la comisión y el cambio que aplica el banco.</p>
+""",
+        "faq": [
+            ("¿Por qué sube mi deuda si pago todos los meses?", "Porque la deuda está en otra moneda. Si el euro pierde valor frente a ella, necesitas más euros para devolver la misma cantidad, aunque en la otra moneda haya bajado."),
+            ("¿Cómo se expresa el tipo de cambio?", "Aquí, como unidades de la otra moneda por 1 €, que es como lo publica el Banco Central Europeo (por ejemplo, 0,94 francos por euro)."),
+            ("¿Me conviene pasar la hipoteca a euros?", "Elimina el riesgo de cambio, pero fija la pérdida si el euro está bajo y suele subir el interés. Compara la cuota en euros de las dos opciones con esta calculadora y con la de hipoteca."),
+        ],
+        "relacionadas": ["hipoteca", "cambio-divisa-comision", "rentabilidad-otra-moneda", "novacion-hipoteca-ahorro"],
+    },
+    {
+        "slug": "alquiler-con-opcion-a-compra",
+        "titulo": "Alquiler con opción a compra",
+        "titulo_seo": "Alquiler con opción a compra: cuánto pagas y cuánto se descuenta del precio",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagas en un alquiler con opción a compra, cuánto se descuenta del precio y cuánto te queda por pagar al comprar.",
+        "palabras": ["alquiler con opcion a compra", "alquiler con derecho a compra", "prima opcion de compra", "cuanto se descuenta del alquiler", "rent to own", "opcion de compra vivienda calculadora"],
+        "intro": "Escribe el precio pactado, el alquiler, cuántos meses pasarán hasta comprar, qué parte del alquiler se descuenta y la prima inicial. Verás lo que te queda por pagar y lo que pierdes si no compras.",
+        "campos": [
+            {"id": "P", "etiqueta": "Precio de compra pactado", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "R", "etiqueta": "Alquiler mensual", "valor": 900, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "m", "etiqueta": "Meses hasta ejercer la opción", "valor": 36, "unidad": "meses", "min": 0, "max": 600, "paso": 1},
+            {"id": "d", "etiqueta": "Parte del alquiler que se descuenta del precio", "valor": 70, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "prima", "etiqueta": "Prima de la opción (pago inicial)", "valor": 6000, "unidad": "€", "min": 0, "paso": 500, "ayuda": "Lo que pagas al firmar por el derecho a comprar. Normalmente se descuenta del precio si compras y se pierde si no."},
+            {"id": "dp", "etiqueta": "¿La prima se descuenta del precio?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí"), ("no", "No")]},
+        ],
+        "calculo": r"""
+var P = Number(v.P), R = Number(v.R) || 0, m = Math.round(Number(v.m) || 0), d = (Number(v.d) || 0) / 100, pr = Number(v.prima) || 0;
+if (!(P > 0)) return "Escribe el precio de compra.";
+var alq = R * m, desc = alq * d, dprima = v.dp === "si" ? pr : 0;
+var pend = Math.max(P - desc - dprima, 0);
+var total = pr + alq + pend;
+return [
+  ["Te queda por pagar al comprar", pend, "eur"],
+  ["Total pagado en alquiler", alq, "eur"],
+  ["Alquiler que se descuenta del precio", desc, "eur"],
+  ["Descuento total sobre el precio", desc + dprima, "eur"],
+  ["Coste total si compras (prima + alquiler + resto)", total, "eur"],
+  ["Pagado de más sobre el precio pactado", total - P, "eur"],
+  ["Lo que pierdes si no compras (prima + alquiler)", pr + alq, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un alquiler con opción a compra pagas una <strong>prima</strong> al firmar y un alquiler cada mes. Si al final compras, el contrato suele descontar del precio la prima y una parte de los alquileres pagados:</p>
+<code class="formula">pendiente = precio − prima − alquiler mensual × meses × % que se descuenta</code>
+<p>El coste total es todo lo que pagas: prima, alquileres y lo pendiente. La diferencia con el precio pactado es lo que te cuesta vivir en la casa mientras decides, que corresponde a la parte del alquiler que no se descuenta.</p>
+<h2>Ejemplo</h2>
+<p>Piso a 200.000 € con una prima de 6.000 € y 900 € de alquiler durante 36 meses, del que se descuenta el 70 %. Pagas 32.400 € de alquiler y se descuentan 22.680 €. Al comprar te quedan <strong>171.320 €</strong>. En total pagas 209.720 €, 9.720 € más que el precio. Si no compras, pierdes 38.400 €.</p>
+<h2>Ten en cuenta</h2>
+<p>Al comprar se pagan los impuestos y gastos de cualquier compraventa sobre el precio de la escritura. El banco suele financiar un porcentaje del valor de tasación, no del pendiente, así que tendrás que tener ahorros igualmente. Revisa en el contrato el plazo para ejercer la opción y qué pasa con la prima si no compras.</p>
+""",
+        "faq": [
+            ("¿Qué es la prima de la opción de compra?", "Un pago al firmar a cambio de que el dueño te reserve la casa a un precio fijo durante un plazo. Suele descontarse del precio si compras y perderse si no."),
+            ("¿Se descuenta todo el alquiler?", "Depende del contrato. Lo habitual es descontar una parte, entre el 50 % y el 100 %, y a veces solo de los primeros años."),
+            ("¿Me pueden subir el precio al final?", "No, si el precio está fijado en el contrato de opción. Por eso conviene escribirlo con claridad, junto con el plazo y lo que se descuenta."),
+        ],
+        "relacionadas": ["hipoteca-o-alquiler-cuota", "precio-maximo-vivienda-ahorros", "entrada-hipoteca-cuanto-aportar", "hipoteca"],
+    },
+    {
+        "slug": "coste-confirming-proveedor",
+        "titulo": "Coste del confirming para el proveedor",
+        "titulo_seo": "Coste del confirming: cuánto cobras si adelantas una factura y su TAE",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto cobras si adelantas una factura con confirming, cuánto te cuesta en intereses y comisión y el coste anual equivalente.",
+        "palabras": ["coste confirming", "confirming proveedor calculadora", "anticipo confirming intereses", "descuento confirming", "confirming tae", "adelantar factura confirming"],
+        "intro": "Escribe el importe de la factura, los días que faltan para el vencimiento, el tipo de descuento y la comisión. Verás cuánto cobras hoy y cuánto te cuesta adelantarla.",
+        "campos": [
+            {"id": "F", "etiqueta": "Importe de la factura", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "d", "etiqueta": "Días hasta el vencimiento", "valor": 90, "unidad": "días", "min": 1, "max": 720, "paso": 1},
+            {"id": "t", "etiqueta": "Tipo de descuento anual", "valor": 5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "com", "etiqueta": "Comisión de anticipo", "valor": 0.25, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "base", "etiqueta": "Año comercial", "tipo": "opciones", "valor": 360, "opciones": [(360, "360 días (lo habitual)"), (365, "365 días")]},
+        ],
+        "calculo": r"""
+var F = Number(v.F), d = Number(v.d), t = (Number(v.t) || 0) / 100, com = (Number(v.com) || 0) / 100, b = Number(v.base) || 360;
+if (!(F > 0)) return "Escribe el importe de la factura.";
+if (!(d > 0)) return "Escribe los días hasta el vencimiento.";
+var int = F * t * d / b, cm = F * com, rec = F - int - cm;
+if (!(rec > 0)) return "Con esos datos el coste supera el importe de la factura.";
+var tae = (Math.pow(F / rec, 365 / d) - 1) * 100;
+return [
+  ["Cobras hoy", rec, "eur"],
+  ["Intereses del anticipo", int, "eur"],
+  ["Comisión", cm, "eur"],
+  ["Coste total", int + cm, "eur"],
+  ["Coste sobre la factura", (int + cm) / F * 100, "pct"],
+  ["Coste anual equivalente (TAE)", tae, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con el <strong>confirming</strong>, tu cliente encarga al banco el pago de sus facturas. Si no quieres esperar al vencimiento, el banco te adelanta el dinero descontando intereses por los días que faltan y, a veces, una comisión:</p>
+<code class="formula">intereses = factura × tipo × días ÷ 360 · cobras = factura − intereses − comisión</code>
+<p>El coste anual equivalente compara lo que cobras hoy con lo que cobrarías al vencimiento: <code>TAE = (factura ÷ cobrado)<sup>365/días</sup> − 1</code>.</p>
+<h2>Ejemplo</h2>
+<p>Una factura de 10.000 € que vence en 90 días, al 5 % con un 0,25 % de comisión: los intereses son 125 € y la comisión 25 €. Cobras hoy <strong>9.850 €</strong>. El coste es el 1,5 % de la factura, que equivale a una TAE del <strong>6,3 %</strong>.</p>
+<h2>Ten en cuenta</h2>
+<p>En muchos contratos de confirming el cliente paga el servicio y al proveedor solo le cuesta el anticipo, si lo pide. Compara la TAE con la de otras formas de financiar el circulante, como el factoring, el descuento de pagarés o una póliza de crédito.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre confirming y factoring?", "En el confirming es el cliente (el que paga) quien contrata el servicio con el banco; en el factoring es el proveedor quien cede sus facturas para cobrarlas antes."),
+            ("¿Estoy obligado a adelantar el cobro?", "No. Si esperas al vencimiento cobras la factura entera sin coste. El anticipo es opcional."),
+            ("¿Por qué se usa un año de 360 días?", "Es la costumbre bancaria en operaciones de descuento. Con 360 días el interés sale algo más alto que con 365."),
+        ],
+        "relacionadas": ["coste-factoring", "descuento-pagare", "intereses-poliza-credito", "linea-credito-vs-prestamo-empresa"],
+    },
+    {
+        "slug": "prestamo-cuota-prepagable",
+        "titulo": "Préstamo con cuota prepagable",
+        "titulo_seo": "Cuota prepagable de un préstamo: pagos al principio de cada mes",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un préstamo que se paga al principio de cada periodo (prepagable) y compárala con la cuota normal pospagable.",
+        "palabras": ["cuota prepagable", "renta prepagable prestamo", "prestamo pagos anticipados", "anualidad prepagable", "prepagable vs pospagable", "cuota al principio de mes"],
+        "intro": "Escribe el importe, el interés y el plazo. Verás la cuota si pagas al principio de cada mes, la cuota normal si pagas al final y los intereses de cada caso.",
+        "campos": [
+            {"id": "C", "etiqueta": "Importe del préstamo", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "n", "etiqueta": "Número de cuotas mensuales", "valor": 36, "unidad": "meses", "min": 1, "max": 600, "paso": 1},
+        ],
+        "calculo": r"""
+var C = Number(v.C), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.n));
+if (!(C > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+var pos = i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n));
+var pre = pos / (1 + i);
+return [
+  ["Cuota prepagable (al principio de cada mes)", pre, "eur"],
+  ["Cuota pospagable (al final de cada mes)", pos, "eur"],
+  ["Diferencia de cuota", pos - pre, "eur"],
+  ["Intereses con cuota prepagable", pre * n - C, "eur"],
+  ["Intereses con cuota pospagable", pos * n - C, "eur"],
+  ["Dinero que recibes de verdad (importe − primera cuota)", C - pre, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo normal es pagar la cuota al final de cada mes (<strong>pospagable</strong>). En una renta <strong>prepagable</strong> la primera cuota se paga el mismo día en que recibes el dinero, y cada pago llega un mes antes. Por eso la cuota es la normal dividida por (1 + i):</p>
+<code class="formula">cuota prepagable = C × i ÷ [(1 − (1 + i)<sup>−n</sup>) × (1 + i)] · i = TIN ÷ 12</code>
+<h2>Ejemplo</h2>
+<p>Un préstamo de 10.000 € al 6 % en 36 cuotas: la cuota normal es de 304,22 € y la prepagable de <strong>302,71 €</strong>. Con la prepagable pagas 897,41 € de intereses en lugar de 951,90 €, pero como la primera cuota se paga al firmar, en realidad solo dispones de 9.697,29 €.</p>
+<h2>Ten en cuenta</h2>
+<p>El tipo de interés efectivo es el mismo en los dos casos: pagas menos intereses porque devuelves el dinero antes. Las cuotas prepagables son habituales en el renting, el leasing y los alquileres, donde se paga al principio del periodo.</p>
+""",
+        "faq": [
+            ("¿Qué es una renta prepagable?", "Una serie de pagos que se hacen al principio de cada periodo, como un alquiler que se paga a principio de mes."),
+            ("¿Sale más barato un préstamo prepagable?", "Pagas menos intereses en euros, pero porque adelantas cada pago un mes. El coste efectivo anual es el mismo."),
+            ("¿Dónde se usan las cuotas prepagables?", "Sobre todo en el leasing, el renting y los alquileres. En los préstamos y las hipotecas lo habitual es la cuota pospagable."),
+        ],
+        "relacionadas": ["prestamo-personal", "cuota-leasing", "cuadro-amortizacion-prestamo", "interes-equivalente-periodos"],
+    },
+    {
+        "slug": "intereses-regla-78",
+        "titulo": "Regla del 78: reparto de los intereses de un préstamo",
+        "titulo_seo": "Regla del 78: intereses de cada mes y cuánto pierdes al cancelar antes",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Reparte los intereses de un préstamo con la regla del 78 (suma de dígitos) y calcula cuánto pagas de más si lo cancelas antes de tiempo.",
+        "palabras": ["regla del 78", "regla 78 prestamo", "suma de digitos intereses", "rule of 78", "cancelacion anticipada regla 78", "intereses precalculados prestamo"],
+        "intro": "Escribe lo que te prestaron, los intereses totales del contrato, el plazo y el mes en que quieres cancelar. Verás los intereses que se cobran hasta ese mes con la regla del 78 y con un reparto lineal.",
+        "campos": [
+            {"id": "C", "etiqueta": "Importe prestado", "valor": 6000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "I", "etiqueta": "Intereses totales del préstamo", "valor": 780, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Los intereses que figuran en el contrato para todo el plazo."},
+            {"id": "n", "etiqueta": "Plazo", "valor": 12, "unidad": "meses", "min": 1, "max": 600, "paso": 1},
+            {"id": "k", "etiqueta": "Meses pagados al cancelar", "valor": 3, "unidad": "meses", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var C = Number(v.C) || 0, I = Number(v.I), n = Math.round(Number(v.n)), k = Math.round(Number(v.k) || 0);
+if (!(I >= 0)) return "Escribe los intereses totales.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (k < 0 || k > n) return "Los meses pagados tienen que estar entre 0 y el plazo.";
+var S = n * (n + 1) / 2;
+var pend = I * (n - k) * (n - k + 1) / 2 / S;
+var pag = I - pend, lin = I * k / n;
+var r = [
+  ["Intereses cobrados hasta ese mes (regla del 78)", pag, "eur"],
+  ["Intereses con reparto lineal", lin, "eur"],
+  ["Pagas de más por la regla del 78", pag - lin, "eur"],
+  ["Intereses que te ahorras al cancelar", pend, "eur"],
+  ["Suma de dígitos", S, "int"],
+  ["Intereses del primer mes", I * n / S, "eur"],
+  ["Intereses del último mes", I / S, "eur"],
+  ["Cuota mensual (capital + intereses)", (C + I) / n, "eur"],
+];
+if (C > 0) r.push(["Para cancelar debes (capital pendiente lineal)", C * (n - k) / n, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La <strong>regla del 78</strong> reparte unos intereses ya calculados dando más peso a los primeros meses. Se suman los números de los meses (en un año, 1 + 2 + … + 12 = 78, de ahí el nombre). El primer mes se cobra 12/78 de los intereses, el segundo 11/78 y así hasta el último, 1/78:</p>
+<code class="formula">suma = n × (n + 1) ÷ 2 · intereses del mes m = intereses × (n − m + 1) ÷ suma</code>
+<h2>Ejemplo</h2>
+<p>Un préstamo a 12 meses con 780 € de intereses: el primer mes se cobran 120 € y el último 10 €. Si lo cancelas tras pagar 3 cuotas, con la regla del 78 ya has pagado <strong>330 €</strong> de intereses, frente a 195 € con un reparto lineal: 135 € más. Te ahorras los 450 € restantes.</p>
+<h2>Ten en cuenta</h2>
+<p>Este método se usa sobre todo en créditos al consumo con intereses fijados desde el principio (frecuentes en Estados Unidos). Perjudica a quien cancela antes, porque la mayor parte de los intereses ya está cobrada. En los préstamos con sistema francés los intereses se calculan cada mes sobre lo que queda por pagar. El capital pendiente que se muestra supone que el capital se devuelve a partes iguales.</p>
+""",
+        "faq": [
+            ("¿Por qué se llama regla del 78?", "Porque en un préstamo de 12 meses la suma de los números del 1 al 12 es 78, y los intereses de cada mes se reparten en 78 partes."),
+            ("¿Es legal la regla del 78?", "Depende del país y del tipo de préstamo. En muchos sitios se ha limitado para préstamos largos porque penaliza la cancelación anticipada."),
+            ("¿Se parece al sistema francés?", "Los dos cobran más intereses al principio, pero el sistema francés los calcula sobre la deuda real de cada mes, mientras que la regla del 78 reparte unos intereses fijados de antemano."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "cuadro-amortizacion-prestamo", "financiar-compra-a-plazos", "comision-amortizacion-anticipada"],
+    },
 ]
