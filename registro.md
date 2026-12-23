@@ -151,3 +151,4 @@
 | 2026-12-23 | 5 (publicadas directamente, Ciencia: presión, presión hidrostática, ley de los gases ideales, masa molar y calor específico) | 780 |
 | 2026-12-23 | 5 (publicadas directamente, Ciencia: ley de Snell, periodo de un péndulo, ley de Hooke, desintegración radiactiva y fuerza gravitatoria; corregido el formato de valores muy pequeños en trabajo y potencia, presión y calor específico) | 785 |
 | 2026-12-23 | 5 (publicadas directamente: potencia y energía eléctrica (Ciencia) y las primeras de Tecnología e informática: subredes IP, fotos que caben en el móvil, PPI de una pantalla y consumo de un ordenador o consola) | 790 |
+| 2026-12-23 | 5 (publicadas directamente, Tecnología e informática: fuente de alimentación para PC, capacidad de un RAID, tiempo de una copia de seguridad, coste del almacenamiento en la nube y fortaleza de una contraseña) | 795 |

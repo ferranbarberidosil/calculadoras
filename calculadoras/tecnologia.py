@@ -195,4 +195,262 @@ return [["Coste al año", kwh * v.precio, "eur"], ["Coste al mes", kwh * v.preci
         ],
         "relacionadas": ["consumo-electrico", "consumo-standby", "precio-hora-luz", "consumo-electrodomesticos"],
     },
+    {
+        "slug": "fuente-alimentacion-pc",
+        "titulo": "Calculadora de fuente de alimentación para PC",
+        "titulo_seo": "¿Qué fuente de alimentación necesito? Calculadora de vatios del PC",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos vatios de fuente de alimentación necesita tu PC según el procesador, la tarjeta gráfica, los discos y los ventiladores, con margen de seguridad.",
+        "palabras": ["fuente de alimentacion pc", "cuantos vatios necesito", "calculadora psu", "fuente pc gaming", "watts fuente"],
+        "intro": "Pon el consumo de tu procesador y de tu tarjeta gráfica (vienen en sus especificaciones como TDP o TGP) y cuántos discos y ventiladores llevas.",
+        "campos": [
+            {"id": "cpu", "etiqueta": "Consumo del procesador (TDP)", "valor": 125, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Si el fabricante da un consumo máximo en turbo (PPT o PL2), usa ese."},
+            {"id": "gpu", "etiqueta": "Consumo de la tarjeta gráfica (TGP)", "valor": 220, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Pon 0 si usas la gráfica integrada."},
+            {"id": "ssd", "etiqueta": "Número de SSD", "valor": 2, "paso": 1, "min": 0},
+            {"id": "hdd", "etiqueta": "Número de discos duros mecánicos", "valor": 0, "paso": 1, "min": 0},
+            {"id": "fan", "etiqueta": "Número de ventiladores", "valor": 4, "paso": 1, "min": 0},
+            {"id": "otros", "etiqueta": "Placa base, memoria RAM y USB", "valor": 60, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "margen", "etiqueta": "Margen de seguridad", "valor": 30, "paso": "any", "min": 0, "unidad": "%",
+             "ayuda": "Entre un 20 y un 40 % para picos de consumo y para que la fuente trabaje holgada."},
+        ],
+        "calculo": r"""
+var c = v.cpu + v.gpu + v.ssd * 5 + v.hdd * 9 + v.fan * 3 + v.otros;
+if (c < 0) return "Los consumos no pueden ser negativos.";
+var rec = c * (1 + v.margen / 100);
+var tallas = [300, 400, 450, 500, 550, 650, 750, 850, 1000, 1200, 1300, 1600, 2000], t = "más de 2000 W";
+for (var i = 0; i < tallas.length; i++) if (tallas[i] >= rec) { t = tallas[i] + " W"; break; }
+return [["Fuente recomendada", t, "texto"], ["Consumo máximo estimado (W)", c, "int"],
+        ["Potencia con margen (W)", rec, "int"],
+        ["Carga de la fuente recomendada a consumo máximo", t.indexOf("más") < 0 ? c / parseInt(t, 10) * 100 : NaN, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suma lo que puede consumir cada componente a la vez y se le añade un margen. Después se elige el primer tamaño de fuente comercial que lo cubre:</p>
+<code class="formula">consumo = CPU + GPU + 5 W por SSD + 9 W por disco duro + 3 W por ventilador + placa y RAM</code>
+<code class="formula">fuente ≥ consumo · (1 + margen)</code>
+<h2>Ejemplo</h2>
+<p>Un procesador de 125 W, una gráfica de 220 W, 2 SSD, 4 ventiladores y 60 W de placa y RAM suman 427 W. Con un 30 % de margen salen 555 W, así que la fuente recomendada es de <strong>650 W</strong>.</p>
+<h2>Por qué hace falta margen</h2>
+<p>Las tarjetas gráficas modernas tienen picos de consumo de milisegundos muy por encima de su TGP, y una fuente rinde mejor y hace menos ruido entre el 40 y el 80 % de su carga. Consulta también la fuente mínima que recomienda el fabricante de tu gráfica.</p>
+""",
+        "faq": [
+            ("¿Una fuente de más vatios gasta más luz?", "No: el PC solo toma lo que necesita. Una fuente sobredimensionada solo cuesta más dinero y puede ser algo menos eficiente con poca carga."),
+            ("¿Qué significa la certificación 80 Plus?", "Indica la eficiencia: una fuente 80 Plus Gold pierde en calor menos del 10 % de la energía a media carga. Cuanto mejor la certificación, menos gasta en la pared."),
+            ("¿Dónde veo el consumo de mi gráfica?", "En la ficha del fabricante aparece como TGP, TBP o «consumo de la tarjeta», junto con la fuente mínima recomendada."),
+        ],
+        "relacionadas": ["consumo-ordenador", "vatios-a-amperios", "consumo-electrico"],
+    },
+    {
+        "slug": "raid-capacidad",
+        "titulo": "Calculadora de RAID: capacidad útil de RAID 0, 1, 5, 6 y 10",
+        "titulo_seo": "Calculadora RAID: capacidad útil y discos que pueden fallar",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la capacidad útil de un RAID 0, 1, 5, 6 o 10 según el número y el tamaño de los discos, cuántos pueden fallar y cuánto espacio se pierde.",
+        "palabras": ["calculadora raid", "raid 5 capacidad", "raid 1", "raid 6", "raid 10", "nas discos", "capacidad util raid"],
+        "intro": "Elige el tipo de RAID, cuántos discos vas a usar y la capacidad de cada uno. Si son de tamaños distintos, pon el del más pequeño.",
+        "campos": [
+            {"id": "nivel", "etiqueta": "Tipo de RAID", "tipo": "opciones", "valor": "r5",
+             "opciones": [("r0", "RAID 0 (bandas, sin protección)"), ("r1", "RAID 1 (espejo)"), ("r5", "RAID 5 (paridad simple)"),
+                          ("r6", "RAID 6 (paridad doble)"), ("r10", "RAID 10 (espejo + bandas)")]},
+            {"id": "n", "etiqueta": "Número de discos", "valor": 4, "paso": 1, "min": 1},
+            {"id": "tam", "etiqueta": "Capacidad de cada disco", "valor": 4, "paso": "any", "min": 0, "unidad": "TB"},
+        ],
+        "calculo": r"""
+var n = v.n, t = v.tam, util, fallos;
+if (!(n >= 1) || Math.floor(n) !== n) return "El número de discos tiene que ser un número entero.";
+if (!(t > 0)) return "La capacidad de los discos tiene que ser mayor que 0.";
+if (v.nivel === "r0") { if (n < 2) return "RAID 0 necesita al menos 2 discos."; util = n * t; fallos = "Ninguno: si falla uno, se pierde todo"; }
+else if (v.nivel === "r1") { if (n < 2) return "RAID 1 necesita al menos 2 discos."; util = t; fallos = (n - 1) + (n - 1 === 1 ? " disco" : " discos"); }
+else if (v.nivel === "r5") { if (n < 3) return "RAID 5 necesita al menos 3 discos."; util = (n - 1) * t; fallos = "1 disco"; }
+else if (v.nivel === "r6") { if (n < 4) return "RAID 6 necesita al menos 4 discos."; util = (n - 2) * t; fallos = "2 discos cualesquiera"; }
+else { if (n < 4 || n % 2) return "RAID 10 necesita un número par de discos, al menos 4."; util = n / 2 * t; fallos = "1 seguro; hasta " + n / 2 + " si son de parejas distintas"; }
+return [["Capacidad útil (TB)", util, "num"], ["Capacidad que verá el sistema (TiB)", util * 1e12 / Math.pow(2, 40), "num"],
+        ["Discos que pueden fallar sin perder datos", fallos, "texto"],
+        ["Capacidad bruta (TB)", n * t, "num"], ["Espacio para protección (TB)", n * t - util, "num"],
+        ["Aprovechamiento", util / (n * t) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Capacidad de cada tipo de RAID</h2>
+<p>Con <em>n</em> discos de capacidad <em>C</em> (si son distintos, cuenta el más pequeño):</p>
+<ul>
+<li><strong>RAID 0</strong>: n · C. Reparte los datos entre todos: más velocidad, ninguna protección.</li>
+<li><strong>RAID 1</strong>: C. Todos los discos guardan lo mismo.</li>
+<li><strong>RAID 5</strong>: (n − 1) · C. Un disco de paridad repartido; aguanta el fallo de uno.</li>
+<li><strong>RAID 6</strong>: (n − 2) · C. Doble paridad; aguanta dos fallos.</li>
+<li><strong>RAID 10</strong>: n / 2 · C. Parejas en espejo unidas en bandas.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Cuatro discos de 4 TB en RAID 5 dan 3 · 4 = <strong>12 TB útiles</strong> (un 75 %), que el sistema mostrará como unos 10,9 TiB.</p>
+""",
+        "faq": [
+            ("¿Un RAID es una copia de seguridad?", "No. Protege contra el fallo de un disco, pero no contra borrados, virus, ransomware o un incendio. Hace falta además una copia en otro lugar."),
+            ("¿Por qué mi NAS muestra menos espacio?", "Porque los discos se venden en TB (10¹² bytes) y el sistema cuenta en TiB (2⁴⁰ bytes), un 9 % menos, y además el sistema de archivos reserva algo de espacio."),
+            ("¿RAID 5 o RAID 6 con discos grandes?", "Con discos de más de 8 TB se recomienda RAID 6: la reconstrucción tras un fallo tarda muchas horas y, si falla otro disco en ese tiempo, un RAID 5 pierde los datos."),
+        ],
+        "relacionadas": ["copia-seguridad-tiempo", "mb-gb", "espacio-fotos-movil"],
+    },
+    {
+        "slug": "copia-seguridad-tiempo",
+        "titulo": "¿Cuánto tarda una copia de seguridad?",
+        "titulo_seo": "Calculadora del tiempo de una copia de seguridad",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tarda en hacerse una copia de seguridad completa o incremental según el tamaño de los datos y la velocidad del disco, la red o la nube.",
+        "palabras": ["tiempo copia de seguridad", "cuanto tarda backup", "copiar 1 tb usb 3", "velocidad copia disco", "subir a la nube"],
+        "intro": "Pon cuántos datos vas a copiar y a dónde. Para la nube, la velocidad que cuenta es la de subida de tu conexión.",
+        "campos": [
+            {"id": "tam", "etiqueta": "Datos a copiar", "valor": 500, "paso": "any", "min": 0},
+            {"id": "ud", "etiqueta": "Unidad", "tipo": "opciones", "valor": "GB", "opciones": [("GB", "GB"), ("TB", "TB")]},
+            {"id": "medio", "etiqueta": "Destino de la copia", "tipo": "opciones", "valor": "usb3",
+             "opciones": [("usb2", "Disco externo USB 2.0 (unos 35 MB/s)"), ("usb3", "Disco duro externo USB 3.0 (unos 120 MB/s)"),
+                          ("ssdusb", "SSD externo USB 3.2 (unos 450 MB/s)"), ("nas1g", "NAS por cable Gigabit (unos 110 MB/s)"),
+                          ("wifi", "NAS por wifi (unos 40 MB/s)"), ("nube", "Nube: escribo mi velocidad de subida"),
+                          ("propio", "Otro: escribo la velocidad en MB/s")]},
+            {"id": "mbs", "etiqueta": "Velocidad de copia", "valor": 200, "paso": "any", "min": 0, "unidad": "MB/s",
+             "segun": {"medio": {"usb2": None, "usb3": None, "ssdusb": None, "nas1g": None, "wifi": None, "nube": None}}},
+            {"id": "sub", "etiqueta": "Velocidad de subida", "valor": 100, "paso": "any", "min": 0, "unidad": "Mbps",
+             "segun": {"medio": {"usb2": None, "usb3": None, "ssdusb": None, "nas1g": None, "wifi": None, "propio": None}}},
+            {"id": "cambio", "etiqueta": "Datos que cambian entre copias", "valor": 5, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "Para estimar una copia incremental, que solo copia lo nuevo."},
+        ],
+        "calculo": r"""
+var vel = { usb2: 35, usb3: 120, ssdusb: 450, nas1g: 110, wifi: 40 };
+var r = v.medio === "propio" ? v.mbs : v.medio === "nube" ? v.sub / 8 * 0.9 : vel[v.medio];
+if (!(r > 0)) return "La velocidad tiene que ser mayor que 0.";
+if (v.tam < 0) return "Los datos no pueden ser negativos.";
+var mb = v.tam * (v.ud === "TB" ? 1e6 : 1000), s = mb / r;
+var dur = function (x) {
+  var m = Math.round(x / 60);
+  if (m < 1) return Math.max(1, Math.round(x)) + " s";
+  if (m < 60) return m + " min";
+  var h = Math.floor(m / 60), mi = m % 60;
+  if (h < 48) return h + " h " + mi + " min";
+  return (x / 86400).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " días";
+};
+return [["Copia completa", dur(s), "texto"], ["Copia incremental", dur(s * v.cambio / 100), "texto"],
+        ["Velocidad usada (MB/s)", r, "num"], ["Datos por hora (GB)", r * 3.6, "num"], ["Horas de la copia completa", s / 3600, "horas"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tiempo es el tamaño de los datos dividido entre la velocidad real de copia:</p>
+<code class="formula">tiempo (s) = datos (MB) / velocidad (MB/s)</code>
+<p>Para la nube, la velocidad de subida en megabits se divide entre 8 para pasarla a megabytes y se le quita un 10 % por el protocolo.</p>
+<h2>Ejemplo</h2>
+<p>500 GB a un disco USB 3.0 a 120 MB/s: 500 000 / 120 = 4167 s, es decir, <strong>1 h 9 min</strong>. Subirlos a la nube con 100 Mbps de subida (unos 11,25 MB/s) lleva unas 12 horas y media.</p>
+<h2>Velocidades orientativas</h2>
+<p>Las velocidades de la lista son típicas copiando archivos grandes. Con muchos archivos pequeños (fotos, documentos) la copia puede ir varias veces más lenta.</p>
+""",
+        "faq": [
+            ("¿Qué es una copia incremental?", "Una copia que solo guarda lo que ha cambiado desde la anterior. Tras la primera copia completa, las siguientes suelen tardar minutos."),
+            ("¿Por qué va más lento con muchos archivos?", "Porque por cada archivo el sistema tiene que crear la entrada, leer sus datos y cerrar, y eso añade una pausa fija que con miles de archivos pesa más que el tamaño."),
+            ("¿Qué es la regla 3-2-1?", "Tener 3 copias de tus datos, en 2 soportes distintos y 1 de ellas fuera de casa, por ejemplo en la nube."),
+        ],
+        "relacionadas": ["tiempo-descarga", "megabits-a-megabytes", "raid-capacidad"],
+    },
+    {
+        "slug": "coste-nube-almacenamiento",
+        "titulo": "Calculadora del coste de almacenamiento en la nube",
+        "titulo_seo": "¿Cuánto cuesta guardar archivos en la nube? Calculadora",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto cuesta al año guardar tus archivos en la nube según los GB, lo que crecen cada mes y el precio por GB, con descargas incluidas.",
+        "palabras": ["coste almacenamiento nube", "precio por gb nube", "coste s3", "almacenamiento cloud precio", "cuanto cuesta 1 tb en la nube"],
+        "intro": "Pon cuántos datos guardas hoy, cuánto crecen al mes y el precio por GB y mes de tu proveedor (aparece en su tabla de precios).",
+        "campos": [
+            {"id": "gb", "etiqueta": "Datos guardados hoy", "valor": 500, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "crec", "etiqueta": "Datos nuevos cada mes", "valor": 10, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "precio", "etiqueta": "Precio de almacenamiento", "valor": 0.02, "paso": "any", "min": 0, "unidad": "€/GB al mes"},
+            {"id": "desc", "etiqueta": "Datos descargados al mes", "valor": 0, "paso": "any", "min": 0, "unidad": "GB",
+             "ayuda": "Muchos proveedores cobran la salida de datos aparte."},
+            {"id": "pdesc", "etiqueta": "Precio de descarga", "valor": 0.08, "paso": "any", "min": 0, "unidad": "€/GB"},
+            {"id": "anios", "etiqueta": "Años", "valor": 1, "paso": 1, "min": 1, "max": 50},
+        ],
+        "calculo": r"""
+var M = Math.round(v.anios * 12);
+if (!(M >= 1)) return "Pon al menos 1 año.";
+var gbmes = M * v.gb + v.crec * M * (M - 1) / 2;
+var alm = gbmes * v.precio, sal = v.desc * v.pdesc * M, tot = alm + sal;
+var fin = v.gb + v.crec * (M - 1);
+return [["Coste total", tot, "eur"], ["Coste medio al año", tot / v.anios, "eur"],
+        ["Coste del primer mes", v.gb * v.precio + v.desc * v.pdesc, "eur"],
+        ["Coste del último mes", fin * v.precio + v.desc * v.pdesc, "eur"],
+        ["De ello, descargas", sal, "eur"], ["Datos guardados al final (GB)", fin, "num"],
+        ["Precio por TB al mes", v.precio * 1000, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada mes pagas el precio por GB multiplicado por lo que tienes guardado ese mes. Si cada mes añades lo mismo, lo guardado crece en línea recta:</p>
+<code class="formula">coste = precio · (M · GB iniciales + crecimiento · M · (M − 1) / 2) + descargas</code>
+<p>Donde M es el número de meses. Las descargas se cobran aparte: GB descargados al mes por el precio de descarga y por M.</p>
+<h2>Ejemplo</h2>
+<p>500 GB que crecen 10 GB al mes, a 0,02 €/GB, durante un año: 12 · 500 + 10 · 66 = 6660 GB·mes, que cuestan <strong>133,20 €</strong>. El último mes guardas 610 GB y pagas 12,20 €.</p>
+""",
+        "faq": [
+            ("¿Qué precio pongo?", "El de la tabla de tu proveedor para la clase de almacenamiento que usas. El almacenamiento estándar de los grandes proveedores suele rondar los 2 céntimos por GB y mes, y el de archivo (acceso poco frecuente) cuesta bastante menos."),
+            ("¿Compensa más un plan de cuota fija?", "Los planes personales (por ejemplo 2 TB por una cuota mensual) suelen salir más baratos por GB si llenas buena parte del espacio. El pago por uso compensa cuando guardas poco o para empresas."),
+            ("¿Cuesta lo mismo subir que bajar datos?", "Normalmente subir es gratis y lo que se cobra es la descarga (salida de datos) y el número de operaciones."),
+        ],
+        "relacionadas": ["copia-seguridad-tiempo", "mb-gb", "raid-capacidad"],
+    },
+    {
+        "slug": "fortaleza-contrasena",
+        "titulo": "¿Es segura mi contraseña? Tiempo para adivinarla",
+        "titulo_seo": "Comprobar la fortaleza de una contraseña: tiempo de fuerza bruta",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta, online o con una tarjeta gráfica. Todo se calcula en tu navegador.",
+        "palabras": ["fortaleza contraseña", "es segura mi contraseña", "tiempo fuerza bruta", "entropia contraseña", "cuanto se tarda en hackear una contraseña"],
+        "intro": "Escribe una contraseña parecida a la tuya (mejor no la real: misma longitud y tipos de caracteres). No se envía a ningún sitio: el cálculo se hace en tu navegador.",
+        "campos": [
+            {"id": "pwd", "etiqueta": "Contraseña", "tipo": "texto", "valor": "Gato.Verde-2024", "ejemplo": "Escribe una contraseña de prueba"},
+            {"id": "atq", "etiqueta": "Tipo de ataque", "tipo": "opciones", "valor": "rapido",
+             "opciones": [("online", "Online, contra una web con límite (1000 intentos/s)"),
+                          ("lento", "Robo de la base de datos con hash lento, tipo bcrypt (100 000 intentos/s)"),
+                          ("rapido", "Robo con hash rápido, tipo MD5, con tarjetas gráficas (10 000 millones/s)"),
+                          ("masivo", "Granja de ordenadores muy potente (1 billón/s)")]},
+        ],
+        "calculo": r"""
+var p = String(v.pwd), ch = Array.from(p), L = ch.length;
+if (!L) return "Escribe una contraseña para ver su fortaleza.";
+var low = /[a-z]/.test(p), up = /[A-Z]/.test(p), dig = /[0-9]/.test(p), sym = /[ -\/:-@\[-`{-~]/.test(p), otro = /[^\x20-\x7e]/.test(p);
+var pool = (low ? 26 : 0) + (up ? 26 : 0) + (dig ? 10 : 0) + (sym ? 33 : 0) + (otro ? 100 : 0);
+var bits = L * Math.log2(pool);
+var rate = { online: 1e3, lento: 1e5, rapido: 1e10, masivo: 1e12 }[v.atq];
+var comunes = ["123456", "123456789", "12345678", "password", "qwerty", "111111", "12345", "1234567890", "abc123", "contraseña", "iloveyou", "admin", "000000", "123123", "password1", "qwerty123", "1q2w3e4r", "teamo", "barcelona", "realmadrid"];
+var seg = Math.pow(2, bits - 1) / rate;
+var dur = function (s) {
+  if (s < 1) return "menos de 1 segundo";
+  var u = [[31557600, "años"], [86400, "días"], [3600, "horas"], [60, "minutos"], [1, "segundos"]];
+  for (var i = 0; i < u.length; i++) if (s >= u[i][0]) {
+    var x = s / u[i][0];
+    if (i === 0 && x >= 1e12) return "más de un billón de años";
+    if (i === 0 && x >= 1e6) return (x / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " millones de años";
+    return x.toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " " + u[i][1];
+  }
+};
+var nivel = bits < 28 ? "Muy débil" : bits < 36 ? "Débil" : bits < 60 ? "Aceptable" : bits < 80 ? "Fuerte" : "Muy fuerte";
+var aviso = "Ninguno";
+if (comunes.indexOf(p.toLowerCase()) >= 0) { nivel = "Muy débil"; aviso = "Está entre las contraseñas más usadas: se adivina al instante con un diccionario"; seg = 0; }
+else if (/^(.)\1+$/.test(p)) { nivel = "Muy débil"; aviso = "Es un mismo carácter repetido"; }
+else if (/^[a-zñ]+[0-9]{1,4}$/i.test(p)) aviso = "Una palabra seguida de números es de lo primero que prueban los atacantes";
+return [["Tiempo medio para adivinarla", seg === 0 ? "al instante" : dur(seg), "texto"], ["Nivel", nivel, "texto"],
+        ["Entropía (bits)", bits, "num"], ["Longitud (caracteres)", L, "int"],
+        ["Caracteres posibles por posición", pool, "int"], ["Aviso", aviso, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se mira qué tipos de caracteres usa la contraseña (26 minúsculas, 26 mayúsculas, 10 cifras, 33 símbolos) y se calcula cuántas combinaciones hay de esa longitud. La <strong>entropía</strong> lo expresa en bits:</p>
+<code class="formula">entropía = longitud · log₂(caracteres posibles) &nbsp;&nbsp; tiempo medio = 2^(entropía − 1) / intentos por segundo</code>
+<p>Se divide entre dos porque, de media, el atacante acierta tras probar la mitad de las combinaciones.</p>
+<h2>Ejemplo</h2>
+<p>«Gato.Verde-2024» tiene 15 caracteres de los cuatro tipos (95 posibles): 15 · log₂ 95 = <strong>98,5 bits</strong>. Por fuerza bruta pura tardaría muchísimo incluso a 10 000 millones de intentos por segundo.</p>
+<h2>Límites del cálculo</h2>
+<p>Es el caso de la fuerza bruta pura. Los atacantes reales prueban antes diccionarios, nombres, fechas y contraseñas filtradas, así que una contraseña con palabras conocidas es más débil de lo que indica la entropía. Lo más seguro es una contraseña larga y aleatoria, distinta en cada web, guardada en un gestor de contraseñas.</p>
+""",
+        "faq": [
+            ("¿Se envía mi contraseña a algún sitio?", "No. El cálculo se hace en tu navegador y no se guarda ni se envía. Aun así, es buena costumbre probar con una contraseña parecida y no con la real."),
+            ("¿Qué longitud mínima recomiendan?", "La guía del NIST (SP 800-63B) pide al menos 8 caracteres y recomienda permitir 64 o más. En la práctica, 12 caracteres aleatorios o una frase de 4 o 5 palabras al azar es una buena base."),
+            ("¿Es mejor una frase de palabras?", "Una frase de varias palabras elegidas al azar es larga y fácil de recordar. Si las palabras son aleatorias, es muy difícil de adivinar."),
+        ],
+        "relacionadas": ["generador-de-contrasenas", "texto-a-binario", "combinaciones-permutaciones"],
+    },
 ]

@@ -822,3 +822,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] espacio-fotos-movil — publicada el 2026-12-23
 - [x] ppi-pantalla — publicada el 2026-12-23
 - [x] consumo-ordenador — publicada el 2026-12-23
+- [x] fuente-alimentacion-pc — publicada el 2026-12-23
+- [x] raid-capacidad — publicada el 2026-12-23
+- [x] copia-seguridad-tiempo — publicada el 2026-12-23
+- [x] coste-nube-almacenamiento — publicada el 2026-12-23
+- [x] fortaleza-contrasena — publicada el 2026-12-23
