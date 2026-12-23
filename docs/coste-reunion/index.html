@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del coste de una reunión según asistentes y sueldos | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto le cuesta a la empresa una reunión según el número de asistentes, su sueldo y la duración, y cuánto suma al año si se repite.">
+<link rel="canonical" href="https://todocalcula.es/coste-reunion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del coste de una reunión según asistentes y sueldos | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto le cuesta a la empresa una reunión según el número de asistentes, su sueldo y la duración, y cuánto suma al año si se repite.">
+<meta property="og:url" content="https://todocalcula.es/coste-reunion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Coste de una reunión", "url": "https://todocalcula.es/coste-reunion/", "description": "Calcula cuánto le cuesta a la empresa una reunión según el número de asistentes, su sueldo y la duración, y cuánto suma al año si se repite.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué se suman las cotizaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la empresa paga, además del sueldo bruto, las cotizaciones a la Seguridad Social. El coste real de una hora es mayor que el sueldo por hora."}}, {"@type": "Question", "name": "¿Y si los asistentes cobran muy distinto?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el sueldo medio: suma los sueldos y divide entre el número de asistentes."}}, {"@type": "Question", "name": "¿Cuenta el tiempo de preparación?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si la reunión exige preparación, súmala a la duración para ver el coste completo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Coste de una reunión", "item": "https://todocalcula.es/coste-reunion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Coste de una reunión</span></nav>
+  <h1>Coste de una reunión</h1>
+  <p class="intro">Escribe cuántas personas asisten, su sueldo bruto anual medio, la duración y cada cuánto se repite. Verás el coste de cada reunión y el coste al año.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="n"><span class="et">Número de asistentes</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="6"></label><label class="campo" for="s"><span class="et">Sueldo bruto anual medio de los asistentes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="500" min="0" id="s" name="s" value="35000"><span>€</span></div></label><label class="campo" for="ss"><span class="et">Coste extra de la empresa sobre el sueldo (Seguridad Social)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" max="60" id="ss" name="ss" value="31"><span>%</span></div><small>Las cotizaciones que paga la empresa suelen rondar el 31-33 % del sueldo bruto. Pon 0 si solo quieres contar el sueldo.</small></label><label class="campo" for="ha"><span class="et">Horas de trabajo al año por persona</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="1" id="ha" name="ha" value="1780"><span>horas</span></div></label><label class="campo" for="m"><span class="et">Duración de la reunión</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="1" id="m" name="m" value="60"><span>min</span></div></label><label class="campo" for="f"><span class="et">Cada cuánto se repite</span><select id="f" name="f"><option value="46" selected>Cada semana</option><option value="23">Cada dos semanas</option><option value="11">Cada mes</option><option value="230">Cada día laborable</option><option value="1">Solo una vez</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula lo que cuesta a la empresa una hora de cada persona (sueldo más cotizaciones entre las horas de trabajo del año). Después se multiplica por los asistentes y la duración:</p>
+<code class="formula">coste = (sueldo × (1 + cotizaciones) ÷ horas al año) × asistentes × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una reunión semanal de 60 minutos con 6 personas que cobran de media 35.000 € brutos, con un 31 % de cotizaciones y 1.780 horas al año: cada hora de un asistente cuesta 25,76 €, cada reunión cuesta <strong>154,55 €</strong> y, repetida 46 semanas, unos 7.109 € al año y 276 horas de trabajo.</p>
+<h2>Para qué sirve</h2>
+<p>Ver el coste ayuda a decidir si una reunión hace falta, si pueden ir menos personas o si se puede acortar. Una reunión de 30 minutos en lugar de 60 ahorra la mitad.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué se suman las cotizaciones?</summary><p>Porque la empresa paga, además del sueldo bruto, las cotizaciones a la Seguridad Social. El coste real de una hora es mayor que el sueldo por hora.</p></details><details><summary>¿Y si los asistentes cobran muy distinto?</summary><p>Usa el sueldo medio: suma los sueldos y divide entre el número de asistentes.</p></details><details><summary>¿Cuenta el tiempo de preparación?</summary><p>No. Si la reunión exige preparación, súmala a la duración para ver el coste completo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coste-empleado/"><strong>Calculadora del coste de un empleado para la empresa</strong><span>Calcula cuánto le cuesta a la empresa un trabajador en España en 2026: sueldo bruto más las cotizaciones a la Seguridad Social a cargo de la empresa.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../jornada-anual-horas/"><strong>Horas de trabajo al año</strong><span>Calcula cuántas horas trabajas al año según tu jornada semanal, los días de vacaciones y los festivos que caen en día laborable.</span></a><a class="tarjeta" href="../cuanto-gano-por-minuto/"><strong>Calculadora de cuánto gano por minuto</strong><span>Pasa tu sueldo anual o mensual a lo que ganas por día, por hora, por minuto y por segundo de trabajo, según tu jornada y tus vacaciones.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "n", "tipo": "numero"}, {"id": "s", "tipo": "numero"}, {"id": "ss", "tipo": "numero"}, {"id": "ha", "tipo": "numero"}, {"id": "m", "tipo": "numero"}, {"id": "f", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var n = Math.round(Number(v.n) || 0), S = Number(v.s) || 0, ss = (Number(v.ss) || 0) / 100, ha = Number(v.ha), m = Number(v.m) || 0, f = Number(v.f) || 1;
+if (!(n > 0) || !(S > 0)) return "Escribe los asistentes y el sueldo.";
+if (!(ha > 0) || !(m > 0)) return "Escribe las horas al año y la duración.";
+var ph = S * (1 + ss) / ha, c = ph * n * m / 60;
+return [
+  ["Coste de cada reunión", c, "eur"],
+  ["Coste al año", c * f, "eur0"],
+  ["Coste por minuto de reunión", c / m, "eur"],
+  ["Coste por hora de cada asistente", ph, "eur"],
+  ["Horas de trabajo al año dedicadas (entre todos)", n * m / 60 * f, "horas"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

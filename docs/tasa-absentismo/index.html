@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la tasa de absentismo laboral y su coste | TodoCalcula</title>
+<meta name="description" content="Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.">
+<link rel="canonical" href="https://todocalcula.es/tasa-absentismo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la tasa de absentismo laboral y su coste | TodoCalcula">
+<meta property="og:description" content="Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.">
+<meta property="og:url" content="https://todocalcula.es/tasa-absentismo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tasa de absentismo laboral", "url": "https://todocalcula.es/tasa-absentismo/", "description": "Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se cuentan las vacaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente no: las vacaciones y los permisos retribuidos previstos se restan de las horas pactadas y no se cuentan como ausencias. Lo importante es usar siempre el mismo criterio."}}, {"@type": "Question", "name": "¿Las bajas médicas cuentan como absentismo?", "acceptedAnswer": {"@type": "Answer", "text": "En la mayoría de los indicadores sí, porque son horas que no se trabajan. Muchas empresas calculan dos tasas: con y sin bajas médicas."}}, {"@type": "Question", "name": "¿Qué coste por hora pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que cuesta a la empresa una hora de un trabajador medio: sueldo más cotizaciones dividido entre las horas de trabajo del año."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Tasa de absentismo laboral", "item": "https://todocalcula.es/tasa-absentismo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Tasa de absentismo laboral</span></nav>
+  <h1>Tasa de absentismo laboral</h1>
+  <p class="intro">Escribe el número de personas, las horas que deberían trabajar en el periodo, las horas de ausencia y el coste por hora. Verás la tasa de absentismo y su coste.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="n"><span class="et">Número de trabajadores</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="25"></label><label class="campo" for="hp"><span class="et">Horas pactadas por trabajador en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="hp" name="hp" value="160"><span>horas</span></div><small>Las horas que cada persona debería trabajar en el periodo. Un mes de jornada completa suele tener unas 160-168 horas.</small></label><label class="campo" for="ha"><span class="et">Horas de ausencia de toda la plantilla en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="ha" name="ha" value="180"><span>horas</span></div><small>Bajas, ausencias no justificadas, retrasos, permisos… Según lo que quieras medir, incluye o no las vacaciones y permisos retribuidos (normalmente no se incluyen).</small></label><label class="campo" for="c"><span class="et">Coste por hora para la empresa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="c" name="c" value="22"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La tasa de absentismo es el porcentaje de horas de trabajo que se pierden por ausencias sobre las horas que se debían trabajar:</p>
+<code class="formula">tasa de absentismo = horas de ausencia ÷ (trabajadores × horas pactadas) × 100</code>
+<h2>Ejemplo</h2>
+<p>Una plantilla de 25 personas con 160 horas pactadas al mes suma 4.000 horas. Si en el mes hay 180 horas de ausencia, la tasa es del <strong>4,5 %</strong>. A 22 € la hora, las ausencias cuestan 3.960 € y equivalen a tener 1,1 personas ausentes todo el mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El nivel que se muestra es orientativo: por debajo del 2 % se considera bajo, entre el 2 % y el 5 % moderado y por encima del 5 % alto. Depende mucho del sector y de qué ausencias se cuenten, así que lo más útil es comparar la evolución de tu propia empresa mes a mes con el mismo criterio.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Se cuentan las vacaciones?</summary><p>Normalmente no: las vacaciones y los permisos retribuidos previstos se restan de las horas pactadas y no se cuentan como ausencias. Lo importante es usar siempre el mismo criterio.</p></details><details><summary>¿Las bajas médicas cuentan como absentismo?</summary><p>En la mayoría de los indicadores sí, porque son horas que no se trabajan. Muchas empresas calculan dos tasas: con y sin bajas médicas.</p></details><details><summary>¿Qué coste por hora pongo?</summary><p>Lo que cuesta a la empresa una hora de un trabajador medio: sueldo más cotizaciones dividido entre las horas de trabajo del año.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coste-empleado/"><strong>Calculadora del coste de un empleado para la empresa</strong><span>Calcula cuánto le cuesta a la empresa un trabajador en España en 2026: sueldo bruto más las cotizaciones a la Seguridad Social a cargo de la empresa.</span></a><a class="tarjeta" href="../coste-reunion/"><strong>Coste de una reunión</strong><span>Calcula cuánto le cuesta a la empresa una reunión según el número de asistentes, su sueldo y la duración, y cuánto suma al año si se repite.</span></a><a class="tarjeta" href="../baja-por-enfermedad/"><strong>Calculadora de la baja por enfermedad</strong><span>Calcula cuánto cobrarás durante una baja médica (incapacidad temporal) según los días y tu base de cotización: 60 % y 75 %.</span></a><a class="tarjeta" href="../jornada-anual-horas/"><strong>Horas de trabajo al año</strong><span>Calcula cuántas horas trabajas al año según tu jornada semanal, los días de vacaciones y los festivos que caen en día laborable.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "n", "tipo": "numero"}, {"id": "hp", "tipo": "numero"}, {"id": "ha", "tipo": "numero"}, {"id": "c", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = Math.round(Number(v.n) || 0), hp = Number(v.hp), ha = Number(v.ha) || 0, c = Number(v.c) || 0;
+if (!(n > 0) || !(hp > 0)) return "Escribe los trabajadores y las horas pactadas.";
+var tot = n * hp;
+if (ha > tot) return "Las horas de ausencia no pueden superar las horas pactadas.";
+var tasa = ha / tot * 100;
+var nivel = tasa < 2 ? "Bajo" : (tasa < 5 ? "Moderado" : "Alto");
+return [
+  ["Tasa de absentismo", tasa, "pct"],
+  ["Nivel orientativo", nivel, "texto"],
+  ["Horas pactadas de toda la plantilla", tot, "horas"],
+  ["Horas de ausencia por trabajador", ha / n, "horas"],
+  ["Coste de las horas perdidas", ha * c, "eur"],
+  ["Equivale a trabajadores ausentes todo el periodo", ha / hp, "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

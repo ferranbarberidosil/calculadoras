@@ -1950,4 +1950,259 @@ return r;
         ],
         "relacionadas": ["baja-por-enfermedad", "sueldo-neto-espana", "paro-prestacion", "sueldo-por-dias-trabajados"],
     },
+    {
+        "slug": "retribucion-flexible-ahorro",
+        "titulo": "Ahorro con retribución flexible",
+        "titulo_seo": "Calculadora de retribución flexible: cuánto ahorro en IRPF con tickets, transporte y seguro médico",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto IRPF te ahorras al año pidiendo parte del sueldo en tickets restaurante, tarjeta transporte, seguro médico o guardería, con los límites exentos.",
+        "palabras": ["retribucion flexible ahorro", "cuanto ahorro con tickets restaurante", "tarjeta transporte exenta 1500", "seguro medico empresa exento 500", "retribucion en especie exenta", "plan de retribucion flexible calculadora"],
+        "intro": "Escribe tu sueldo bruto, tu tipo marginal de IRPF y lo que quieres cobrar en cada producto. Verás qué parte está exenta y cuánto IRPF te ahorras al año.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto anual", "valor": 30000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t", "etiqueta": "Tu tipo marginal de IRPF", "valor": 30, "unidad": "%", "min": 0, "max": 60, "paso": 0.5, "ayuda": "El porcentaje del último tramo de tu sueldo. Entre 20.200 € y 35.200 € de base liquidable suele estar en torno al 30 %, según la comunidad."},
+            {"id": "cd", "etiqueta": "Comida: importe al día", "valor": 11, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "cn", "etiqueta": "Comida: días laborables al año", "valor": 220, "unidad": "días", "min": 0, "max": 366, "paso": 1},
+            {"id": "tm", "etiqueta": "Transporte público: importe al mes", "valor": 50, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "tn", "etiqueta": "Transporte público: meses al año", "valor": 11, "unidad": "meses", "min": 0, "max": 12, "paso": 1},
+            {"id": "sp", "etiqueta": "Seguro médico: personas aseguradas (tú, cónyuge e hijos)", "valor": 1, "min": 0, "paso": 1},
+            {"id": "sc", "etiqueta": "Seguro médico: prima anual por persona", "valor": 600, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "g", "etiqueta": "Guardería (0 a 3 años): importe al año", "valor": 0, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var S = Number(v.s), t = (Number(v.t) || 0) / 100;
+if (!(S > 0)) return "Escribe tu sueldo.";
+var cd = Number(v.cd) || 0, cn = Number(v.cn) || 0, tm = Number(v.tm) || 0, tn = Number(v.tn) || 0;
+var sp = Math.round(Number(v.sp) || 0), sc = Number(v.sc) || 0, g = Number(v.g) || 0;
+var cT = cd * cn, cE = Math.min(cd, 11) * cn;
+var tT = tm * tn, tE = Math.min(Math.min(tm, 136.36) * tn, 1500);
+var sT = sp * sc, sE = sp * Math.min(sc, 500);
+var tot = cT + tT + sT + g, ex = cE + tE + sE + g;
+if (tot > S * 0.3) return "La retribución en especie no puede superar el 30 % del sueldo (" + (S * 0.3).toFixed(0) + " €). Reduce los importes.";
+return [
+  ["Ahorro de IRPF al año", ex * t, "eur"],
+  ["Importe exento de IRPF", ex, "eur"],
+  ["Importe que sigue tributando (por encima de los límites)", tot - ex, "eur"],
+  ["Total en retribución flexible", tot, "eur"],
+  ["Comida: exento", cE, "eur"],
+  ["Transporte: exento", tE, "eur"],
+  ["Seguro médico: exento", sE, "eur"],
+  ["Porcentaje del sueldo en especie", tot / S * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con la retribución flexible cambias parte de tu sueldo bruto por productos que pagas igualmente. Hasta ciertos límites, esa parte no tributa en el IRPF, así que te ahorras tu tipo marginal sobre lo exento:</p>
+<code class="formula">ahorro = importe exento × tipo marginal de IRPF</code>
+<h2>Límites exentos</h2>
+<p>Según la Agencia Tributaria (manual de la renta 2025, artículo 42 de la Ley del IRPF y artículos 45 y 46 bis de su reglamento, vigentes en diciembre de 2026):</p>
+<ul>
+<li><strong>Comida</strong> (tickets o tarjeta restaurante): hasta 11 € por día laborable.</li>
+<li><strong>Transporte público</strong>: hasta 136,36 € al mes y 1.500 € al año.</li>
+<li><strong>Seguro médico</strong>: hasta 500 € al año por persona asegurada (tú, tu cónyuge y tus hijos), o 1.500 € si tiene discapacidad.</li>
+<li><strong>Guardería</strong> de 0 a 3 años en centros autorizados: sin límite de importe.</li>
+</ul>
+<p>Además, el artículo 26 del Estatuto de los Trabajadores prohíbe que el salario en especie supere el 30 % de las percepciones salariales.</p>
+<h2>Ejemplo</h2>
+<p>Con un tipo marginal del 30 %, 11 € de comida durante 220 días (2.420 €), 50 € de transporte durante 11 meses (550 €) y un seguro médico de 600 € para ti (500 € exentos): están exentos 3.470 € y te ahorras <strong>1.041 € de IRPF al año</strong>. Los 100 € del seguro por encima del límite siguen tributando.</p>
+<h2>Ten en cuenta</h2>
+<p>La retribución en especie sí cotiza a la Seguridad Social, así que no cambia tus cotizaciones. El ahorro real depende de tu tipo marginal: si tu sueldo es bajo y apenas pagas IRPF, el ahorro es pequeño.</p>
+""",
+        "faq": [
+            ("¿Qué es el tipo marginal?", "El porcentaje de IRPF del tramo más alto al que llega tu sueldo. Es lo que pagarías por cada euro extra, y por eso es lo que te ahorras por cada euro exento."),
+            ("¿Puedo usar los tickets restaurante los días de teletrabajo?", "Desde 2023 la exención también cubre la comida que se consume en el lugar donde teletrabajas, por ejemplo con entrega a domicilio pagada con la tarjeta, siempre que sea un día laborable y no cobres dieta exenta de manutención ese día. Consulta las condiciones de tu tarjeta."),
+            ("¿La retribución flexible me baja la pensión o el paro?", "No, porque sigue cotizando a la Seguridad Social igual que el sueldo en dinero."),
+        ],
+        "relacionadas": ["sueldo-neto-espana", "dietas-kilometraje-exentas", "coste-ir-a-trabajar", "comparar-ofertas-trabajo"],
+    },
+    {
+        "slug": "coste-reunion",
+        "titulo": "Coste de una reunión",
+        "titulo_seo": "Calculadora del coste de una reunión según asistentes y sueldos",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto le cuesta a la empresa una reunión según el número de asistentes, su sueldo y la duración, y cuánto suma al año si se repite.",
+        "palabras": ["coste de una reunion", "cuanto cuesta una reunion", "calculadora reuniones empresa", "coste reuniones semanales", "precio hora reunion", "reuniones improductivas coste"],
+        "intro": "Escribe cuántas personas asisten, su sueldo bruto anual medio, la duración y cada cuánto se repite. Verás el coste de cada reunión y el coste al año.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de asistentes", "valor": 6, "min": 1, "paso": 1},
+            {"id": "s", "etiqueta": "Sueldo bruto anual medio de los asistentes", "valor": 35000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "ss", "etiqueta": "Coste extra de la empresa sobre el sueldo (Seguridad Social)", "valor": 31, "unidad": "%", "min": 0, "max": 60, "paso": 0.5, "ayuda": "Las cotizaciones que paga la empresa suelen rondar el 31-33 % del sueldo bruto. Pon 0 si solo quieres contar el sueldo."},
+            {"id": "ha", "etiqueta": "Horas de trabajo al año por persona", "valor": 1780, "unidad": "horas", "min": 1, "paso": 10},
+            {"id": "m", "etiqueta": "Duración de la reunión", "valor": 60, "unidad": "min", "min": 1, "paso": 5},
+            {"id": "f", "etiqueta": "Cada cuánto se repite", "tipo": "opciones", "valor": 46, "opciones": [(46, "Cada semana"), (23, "Cada dos semanas"), (11, "Cada mes"), (230, "Cada día laborable"), (1, "Solo una vez")]},
+        ],
+        "calculo": r"""
+var n = Math.round(Number(v.n) || 0), S = Number(v.s) || 0, ss = (Number(v.ss) || 0) / 100, ha = Number(v.ha), m = Number(v.m) || 0, f = Number(v.f) || 1;
+if (!(n > 0) || !(S > 0)) return "Escribe los asistentes y el sueldo.";
+if (!(ha > 0) || !(m > 0)) return "Escribe las horas al año y la duración.";
+var ph = S * (1 + ss) / ha, c = ph * n * m / 60;
+return [
+  ["Coste de cada reunión", c, "eur"],
+  ["Coste al año", c * f, "eur0"],
+  ["Coste por minuto de reunión", c / m, "eur"],
+  ["Coste por hora de cada asistente", ph, "eur"],
+  ["Horas de trabajo al año dedicadas (entre todos)", n * m / 60 * f, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula lo que cuesta a la empresa una hora de cada persona (sueldo más cotizaciones entre las horas de trabajo del año). Después se multiplica por los asistentes y la duración:</p>
+<code class="formula">coste = (sueldo × (1 + cotizaciones) ÷ horas al año) × asistentes × minutos ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una reunión semanal de 60 minutos con 6 personas que cobran de media 35.000 € brutos, con un 31 % de cotizaciones y 1.780 horas al año: cada hora de un asistente cuesta 25,76 €, cada reunión cuesta <strong>154,55 €</strong> y, repetida 46 semanas, unos 7.109 € al año y 276 horas de trabajo.</p>
+<h2>Para qué sirve</h2>
+<p>Ver el coste ayuda a decidir si una reunión hace falta, si pueden ir menos personas o si se puede acortar. Una reunión de 30 minutos en lugar de 60 ahorra la mitad.</p>
+""",
+        "faq": [
+            ("¿Por qué se suman las cotizaciones?", "Porque la empresa paga, además del sueldo bruto, las cotizaciones a la Seguridad Social. El coste real de una hora es mayor que el sueldo por hora."),
+            ("¿Y si los asistentes cobran muy distinto?", "Usa el sueldo medio: suma los sueldos y divide entre el número de asistentes."),
+            ("¿Cuenta el tiempo de preparación?", "No. Si la reunión exige preparación, súmala a la duración para ver el coste completo."),
+        ],
+        "relacionadas": ["coste-empleado", "sueldo-por-hora", "jornada-anual-horas", "cuanto-gano-por-minuto"],
+    },
+    {
+        "slug": "tasa-absentismo",
+        "titulo": "Tasa de absentismo laboral",
+        "titulo_seo": "Calculadora de la tasa de absentismo laboral y su coste",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.",
+        "palabras": ["tasa de absentismo", "como calcular el absentismo laboral", "indice de absentismo formula", "absentismo laboral porcentaje", "coste del absentismo", "horas de ausencia"],
+        "intro": "Escribe el número de personas, las horas que deberían trabajar en el periodo, las horas de ausencia y el coste por hora. Verás la tasa de absentismo y su coste.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de trabajadores", "valor": 25, "min": 1, "paso": 1},
+            {"id": "hp", "etiqueta": "Horas pactadas por trabajador en el periodo", "valor": 160, "unidad": "horas", "min": 1, "paso": 1, "ayuda": "Las horas que cada persona debería trabajar en el periodo. Un mes de jornada completa suele tener unas 160-168 horas."},
+            {"id": "ha", "etiqueta": "Horas de ausencia de toda la plantilla en el periodo", "valor": 180, "unidad": "horas", "min": 0, "paso": 1, "ayuda": "Bajas, ausencias no justificadas, retrasos, permisos… Según lo que quieras medir, incluye o no las vacaciones y permisos retribuidos (normalmente no se incluyen)."},
+            {"id": "c", "etiqueta": "Coste por hora para la empresa", "valor": 22, "unidad": "€", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var n = Math.round(Number(v.n) || 0), hp = Number(v.hp), ha = Number(v.ha) || 0, c = Number(v.c) || 0;
+if (!(n > 0) || !(hp > 0)) return "Escribe los trabajadores y las horas pactadas.";
+var tot = n * hp;
+if (ha > tot) return "Las horas de ausencia no pueden superar las horas pactadas.";
+var tasa = ha / tot * 100;
+var nivel = tasa < 2 ? "Bajo" : (tasa < 5 ? "Moderado" : "Alto");
+return [
+  ["Tasa de absentismo", tasa, "pct"],
+  ["Nivel orientativo", nivel, "texto"],
+  ["Horas pactadas de toda la plantilla", tot, "horas"],
+  ["Horas de ausencia por trabajador", ha / n, "horas"],
+  ["Coste de las horas perdidas", ha * c, "eur"],
+  ["Equivale a trabajadores ausentes todo el periodo", ha / hp, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La tasa de absentismo es el porcentaje de horas de trabajo que se pierden por ausencias sobre las horas que se debían trabajar:</p>
+<code class="formula">tasa de absentismo = horas de ausencia ÷ (trabajadores × horas pactadas) × 100</code>
+<h2>Ejemplo</h2>
+<p>Una plantilla de 25 personas con 160 horas pactadas al mes suma 4.000 horas. Si en el mes hay 180 horas de ausencia, la tasa es del <strong>4,5 %</strong>. A 22 € la hora, las ausencias cuestan 3.960 € y equivalen a tener 1,1 personas ausentes todo el mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El nivel que se muestra es orientativo: por debajo del 2 % se considera bajo, entre el 2 % y el 5 % moderado y por encima del 5 % alto. Depende mucho del sector y de qué ausencias se cuenten, así que lo más útil es comparar la evolución de tu propia empresa mes a mes con el mismo criterio.</p>
+""",
+        "faq": [
+            ("¿Se cuentan las vacaciones?", "Normalmente no: las vacaciones y los permisos retribuidos previstos se restan de las horas pactadas y no se cuentan como ausencias. Lo importante es usar siempre el mismo criterio."),
+            ("¿Las bajas médicas cuentan como absentismo?", "En la mayoría de los indicadores sí, porque son horas que no se trabajan. Muchas empresas calculan dos tasas: con y sin bajas médicas."),
+            ("¿Qué coste por hora pongo?", "Lo que cuesta a la empresa una hora de un trabajador medio: sueldo más cotizaciones dividido entre las horas de trabajo del año."),
+        ],
+        "relacionadas": ["coste-empleado", "coste-reunion", "baja-por-enfermedad", "jornada-anual-horas"],
+    },
+    {
+        "slug": "sueldo-equivalente-otra-ciudad",
+        "titulo": "Sueldo equivalente en otra ciudad",
+        "titulo_seo": "¿Cuánto tengo que cobrar en otra ciudad para vivir igual? Calculadora de sueldo equivalente",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula qué sueldo neto necesitas en otra ciudad para mantener tu nivel de vida, según lo que gastas en vivienda y en el resto en cada sitio.",
+        "palabras": ["sueldo equivalente otra ciudad", "cuanto cobrar para mudarme a madrid", "coste de vida ciudades sueldo", "comparar sueldo entre ciudades", "me compensa mudarme por trabajo", "sueldo necesario cambiar de ciudad"],
+        "intro": "Escribe tu sueldo neto actual, lo que pagas de vivienda aquí y allí, y cuánto más cara o más barata es la otra ciudad en el resto de gastos. Verás el sueldo que necesitas allí para ahorrar lo mismo.",
+        "campos": [
+            {"id": "n", "etiqueta": "Sueldo neto mensual actual", "valor": 1800, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "va", "etiqueta": "Vivienda en tu ciudad (alquiler o hipoteca al mes)", "valor": 650, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "vb", "etiqueta": "Vivienda en la otra ciudad al mes", "valor": 1100, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "g", "etiqueta": "Resto de gastos al mes en tu ciudad", "valor": 800, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Comida, transporte, ocio, suministros… todo lo que no es vivienda."},
+            {"id": "d", "etiqueta": "Diferencia de precios en el resto de gastos", "valor": 8, "unidad": "%", "min": -80, "max": 200, "paso": 1, "ayuda": "Positivo si la otra ciudad es más cara; negativo si es más barata."},
+            {"id": "o", "etiqueta": "Sueldo neto mensual que te ofrecen allí (0 si no lo sabes)", "valor": 2200, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var N = Number(v.n), va = Number(v.va) || 0, vb = Number(v.vb) || 0, g = Number(v.g) || 0, d = (Number(v.d) || 0) / 100, o = Number(v.o) || 0;
+if (!(N > 0)) return "Escribe tu sueldo neto actual.";
+var ahorro = N - va - g, gb = g * (1 + d), nec = ahorro + vb + gb;
+var r = [
+  ["Sueldo neto que necesitas allí", nec, "eur"],
+  ["Diferencia con tu sueldo actual", nec - N, "eur"],
+  ["Subida necesaria", (nec / N - 1) * 100, "pct"],
+  ["Lo que te sobra cada mes ahora", ahorro, "eur"],
+  ["Gastos al mes en la otra ciudad", vb + gb, "eur"],
+];
+if (o > 0) {
+  r.unshift(["Lo que te sobraría allí con la oferta", o - vb - gb, "eur"]);
+  r.unshift(["¿Te compensa la oferta?", o >= nec ? "Sí: ganas " + Math.round(o - nec) + " € al mes de margen" : "No: pierdes " + Math.round(nec - o) + " € al mes de margen", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula lo que te sobra cada mes ahora y lo que gastarías en la otra ciudad. El sueldo que necesitas allí es el que te deja el mismo margen:</p>
+<code class="formula">sueldo necesario = (sueldo actual − vivienda actual − resto de gastos) + vivienda allí + resto de gastos × (1 + diferencia de precios)</code>
+<h2>Ejemplo</h2>
+<p>Con 1.800 € netos, 650 € de alquiler y 800 € de otros gastos, te sobran 350 € al mes. En una ciudad con alquiler de 1.100 € y precios un 8 % más altos gastarías 1.964 €, así que necesitas <strong>2.314 € netos</strong> para seguir ahorrando 350 € (un 28,6 % más). Una oferta de 2.200 € netos te dejaría solo 236 € al mes: 114 € menos que ahora.</p>
+<h2>Ten en cuenta</h2>
+<p>Compara siempre sueldos netos: el IRPF cambia algo entre comunidades autónomas. Piensa también en lo que no sale en el cálculo: el tiempo de trayecto, las oportunidades de carrera o la cercanía a la familia.</p>
+""",
+        "faq": [
+            ("¿Cómo sé cuánto más cara es la otra ciudad?", "Compara precios reales de lo que más compras (supermercado, transporte, ocio). El INE publica el IPC por comunidades, y los portales inmobiliarios dan el alquiler medio por ciudad."),
+            ("¿Por qué separo la vivienda?", "Porque es el gasto que más cambia entre ciudades. Si lo metes en un porcentaje general, el resultado sale muy poco preciso."),
+            ("¿Y si teletrabajo y me mudo a una ciudad más barata?", "Pon una diferencia negativa y una vivienda más barata: verás cuánto podrías ahorrar con el mismo sueldo."),
+        ],
+        "relacionadas": ["comparar-ofertas-trabajo", "sueldo-neto-espana", "cuanto-alquiler-puedo-pagar", "coste-ir-a-trabajar"],
+    },
+    {
+        "slug": "equivalente-tiempo-completo",
+        "titulo": "Equivalente a tiempo completo (FTE)",
+        "titulo_seo": "Calculadora de equivalentes a tiempo completo (FTE) de una plantilla",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Convierte una plantilla con jornadas distintas en puestos equivalentes a tiempo completo (FTE o ETC) y calcula la jornada media.",
+        "palabras": ["equivalente a tiempo completo", "calcular fte", "fte plantilla", "etc trabajadores", "plantilla media jornada completa", "full time equivalent calculadora"],
+        "intro": "Escribe la jornada completa de referencia y la lista de jornadas semanales de la plantilla. Verás cuántos puestos a tiempo completo equivalen.",
+        "campos": [
+            {"id": "jc", "etiqueta": "Jornada completa de referencia", "valor": 40, "unidad": "horas/semana", "min": 1, "paso": 0.5},
+            {"id": "lista", "etiqueta": "Horas semanales de cada persona", "tipo": "texto", "valor": "40; 40; 40; 30; 20; 20; 15", "ejemplo": "Por ejemplo: 40; 40; 30; 20 (separadas por punto y coma, espacios o líneas). También vale 3x40 para tres personas de 40 horas."},
+        ],
+        "calculo": r"""
+var jc = Number(v.jc);
+if (!(jc > 0)) return "Escribe la jornada completa.";
+var partes = String(v.lista || "").split(/[;\n\s]+/), n = 0, H = 0, comp = 0;
+for (var k = 0; k < partes.length; k++) {
+  var p = partes[k].trim();
+  if (!p) continue;
+  var m = p.match(/^(?:(\d+)[x×*])?(\d+(?:[.,]\d+)?)$/i);
+  if (!m) return "No entiendo «" + p + "». Escribe las horas separadas por punto y coma, por ejemplo: 40; 30; 20.";
+  var c = m[1] ? Number(m[1]) : 1, h = Number(m[2].replace(",", "."));
+  n += c; H += c * h; if (h >= jc) comp += c;
+}
+if (!n) return "Escribe al menos una jornada.";
+return [
+  ["Equivalentes a tiempo completo (FTE)", H / jc, "num"],
+  ["Personas en plantilla", n, "int"],
+  ["Personas a jornada completa", comp, "int"],
+  ["Personas a tiempo parcial", n - comp, "int"],
+  ["Jornada media", H / n, "horas"],
+  ["Horas semanales en total", H, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman las horas semanales de toda la plantilla y se dividen entre la jornada completa de referencia:</p>
+<code class="formula">FTE = suma de horas semanales ÷ jornada completa</code>
+<h2>Ejemplo</h2>
+<p>Con una jornada completa de 40 horas y una plantilla de 7 personas (tres a 40 horas, una a 30, dos a 20 y una a 15), la suma es de 205 horas semanales: <strong>5,13 puestos a tiempo completo</strong>. La jornada media es de 29,3 horas.</p>
+<h2>Para qué sirve</h2>
+<p>El FTE (en español, ETC: equivalente a tiempo completo) se usa para comparar plantillas, calcular ratios por trabajador, presupuestar personal o rellenar formularios de ayudas y estadísticas que piden la plantilla en jornadas completas. Si te piden la plantilla media de un año, calcula el FTE de cada mes y haz la media.</p>
+""",
+        "faq": [
+            ("¿Qué significa FTE?", "Full Time Equivalent: el número de trabajadores a jornada completa que harían las mismas horas que toda la plantilla."),
+            ("¿Qué jornada completa pongo?", "La de tu convenio. En España la jornada máxima legal es de 40 horas semanales de promedio, pero muchos convenios fijan menos."),
+            ("¿Cómo escribo varias personas con la misma jornada?", "Puedes escribir 3x40 en lugar de 40; 40; 40."),
+        ],
+        "relacionadas": ["jornada-anual-horas", "coste-empleado", "tasa-absentismo", "horas-trabajadas-semana"],
+    },
 ]

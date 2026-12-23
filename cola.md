@@ -13,9 +13,22 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
 - [ ] permiso-nacimiento-fechas — (aplazada el 2026-12-23: el Gobierno ha anunciado una nueva ampliación del permiso a 20 semanas por progenitor; esperar a que la norma esté vigente) fechas del permiso por nacimiento y cuidado de menor (necesita fuente oficial) (trabajo-y-sueldo)
-- [ ] retribucion-flexible-ahorro — cuánto ahorro en IRPF con tickets restaurante, transporte y seguro médico (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
-- [ ] capitalizar-paro — cuánto cobro si capitalizo el paro para emprender (necesita fuente del SEPE) (trabajo-y-sueldo)
-- [ ] sueldo-neto-autonomo — cuánto me queda como autónomo tras cuota, IRPF y gastos (necesita fuente de la Agencia Tributaria y la Seguridad Social) (trabajo-y-sueldo)
+- [ ] capitalizar-paro — (sin fuente: la web del SEPE no se pudo consultar el 2026-12-23) cuánto cobro si capitalizo el paro para emprender (necesita fuente del SEPE) (trabajo-y-sueldo)
+- [ ] sueldo-neto-autonomo — (aplazada el 2026-12-23: necesita las escalas autonómicas del IRPF y los tramos de cotización por ingresos reales; mejor en una tanda dedicada) cuánto me queda como autónomo tras cuota, IRPF y gastos (necesita fuente de la Agencia Tributaria y la Seguridad Social) (trabajo-y-sueldo)
+- [ ] hora-salida-trabajo — a qué hora salgo del trabajo según la hora de entrada, la jornada y la pausa (trabajo-y-sueldo)
+- [ ] horas-facturables-ocupacion — porcentaje de horas facturables (tasa de ocupación) de un profesional o equipo (trabajo-y-sueldo)
+- [ ] coste-rotacion-empleado — cuánto cuesta reemplazar a un empleado que se va (trabajo-y-sueldo)
+- [ ] precio-clases-particulares — cuánto cobrar por hora de clases particulares según gastos y horas (trabajo-y-sueldo)
+- [ ] presupuesto-proyecto-freelance — cuánto cobrar por un proyecto según horas estimadas, tarifa y margen de imprevistos (trabajo-y-sueldo)
+- [ ] jornada-intensiva-verano — horas que se recuperan o se pierden con la jornada intensiva de verano (trabajo-y-sueldo)
+- [ ] objetivo-ventas-diario — cuánto tengo que vender al día para llegar al objetivo del mes (trabajo-y-sueldo)
+- [ ] sueldo-bruto-necesario-neto — qué sueldo bruto pedir para cobrar un neto concreto (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
+- [ ] dias-libres-por-festivos-trabajados — descanso compensatorio por trabajar festivos o domingos según el convenio (trabajo-y-sueldo)
+- [ ] tiempo-trayecto-al-ano — cuántas horas y días al año pasas yendo al trabajo (trabajo-y-sueldo)
+- [ ] subida-sueldo-por-antiguedad — trienios o quinquenios: cuánto sube el sueldo por antigüedad (trabajo-y-sueldo)
+- [ ] coste-baja-empresa — cuánto le cuesta a la empresa una baja por enfermedad común (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
+- [ ] productividad-por-hora — productividad por hora y por empleado: ventas o unidades entre horas trabajadas (trabajo-y-sueldo)
+- [ ] precio-hora-canguro — cuánto pagar a una canguro o niñera por horas y al mes (trabajo-y-sueldo)
 
 ## Hechas
 
@@ -535,3 +548,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] horas-extra-compensadas-descanso — publicada el 2026-12-23
 - [x] dietas-kilometraje-exentas — publicada el 2026-12-23
 - [x] baja-accidente-laboral — publicada el 2026-12-23
+- [x] retribucion-flexible-ahorro — publicada el 2026-12-23
+- [x] coste-reunion — publicada el 2026-12-23
+- [x] tasa-absentismo — publicada el 2026-12-23
+- [x] sueldo-equivalente-otra-ciudad — publicada el 2026-12-23
+- [x] equivalente-tiempo-completo — publicada el 2026-12-23
