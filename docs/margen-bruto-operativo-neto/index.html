@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del margen bruto, operativo y neto de una empresa | TodoCalcula</title>
+<meta name="description" content="Calcula el margen bruto, el margen operativo (EBIT) y el margen neto de un negocio a partir de las ventas, los costes, los gastos y los impuestos.">
+<link rel="canonical" href="https://todocalcula.es/margen-bruto-operativo-neto/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del margen bruto, operativo y neto de una empresa | TodoCalcula">
+<meta property="og:description" content="Calcula el margen bruto, el margen operativo (EBIT) y el margen neto de un negocio a partir de las ventas, los costes, los gastos y los impuestos.">
+<meta property="og:url" content="https://todocalcula.es/margen-bruto-operativo-neto/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Margen bruto, operativo y neto", "url": "https://todocalcula.es/margen-bruto-operativo-neto/", "description": "Calcula el margen bruto, el margen operativo (EBIT) y el margen neto de un negocio a partir de las ventas, los costes, los gastos y los impuestos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre EBIT y EBITDA?", "acceptedAnswer": {"@type": "Answer", "text": "El EBITDA no resta las amortizaciones. Si quieres el EBITDA, saca las amortizaciones de los gastos operativos o usa la calculadora de EBITDA."}}, {"@type": "Question", "name": "¿Qué margen neto es bueno?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del sector: un supermercado puede ganar dinero con un 2 % o 3 %, mientras que una empresa de software puede superar el 20 %. Compara con empresas parecidas."}}, {"@type": "Question", "name": "¿Por qué el impuesto sale 0?", "acceptedAnswer": {"@type": "Answer", "text": "Porque si el beneficio antes de impuestos es negativo no se paga impuesto sobre beneficios en ese año."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Margen bruto, operativo y neto", "item": "https://todocalcula.es/margen-bruto-operativo-neto/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Margen bruto, operativo y neto</span></nav>
+  <h1>Margen bruto, operativo y neto</h1>
+  <p class="intro">Escribe las cifras principales de la cuenta de resultados del año. Te damos los tres márgenes, en euros y en porcentaje sobre las ventas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ve"><span class="et">Ventas (ingresos)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="ve" name="ve" value="500000"><span>€</span></div></label><label class="campo" for="cv"><span class="et">Coste de las ventas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="cv" name="cv" value="300000"><span>€</span></div><small>Mercancía o materia prima consumida y otros costes directos de lo vendido.</small></label><label class="campo" for="go"><span class="et">Gastos operativos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="go" name="go" value="120000"><span>€</span></div><small>Personal, alquiler, suministros, marketing, amortizaciones y demás gastos del negocio.</small></label><label class="campo" for="gf"><span class="et">Gastos financieros netos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" id="gf" name="gf" value="10000"><span>€</span></div><small>Intereses pagados menos intereses cobrados.</small></label><label class="campo" for="ti"><span class="et">Tipo del impuesto sobre beneficios</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" max="100" id="ti" name="ti" value="25"><span>%</span></div><small>El tipo que pague tu empresa, o tu tipo medio si eres autónomo.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">margen bruto = (ventas − coste de las ventas) / ventas</code>
+<code class="formula">margen operativo = (beneficio bruto − gastos operativos) / ventas</code>
+<code class="formula">margen neto = (beneficio operativo − gastos financieros − impuestos) / ventas</code>
+<h2>Ejemplo</h2>
+<p>Con 500.000 € de ventas y 300.000 € de coste de las ventas, el beneficio bruto es 200.000 € (margen bruto del 40 %). Tras 120.000 € de gastos operativos quedan 80.000 € (margen operativo del 16 %). Restando 10.000 € de intereses y un 25 % de impuesto sobre los 70.000 € restantes, el beneficio neto es 52.500 €: un <strong>margen neto del 10,5 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada margen responde a una pregunta. El bruto dice si vendes por encima de lo que te cuesta el producto; el operativo, si el negocio en sí es rentable; y el neto, lo que queda de verdad para los dueños tras pagar la deuda y los impuestos. Si el bruto es bueno y el operativo malo, el problema está en la estructura de gastos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre EBIT y EBITDA?</summary><p>El EBITDA no resta las amortizaciones. Si quieres el EBITDA, saca las amortizaciones de los gastos operativos o usa la calculadora de EBITDA.</p></details><details><summary>¿Qué margen neto es bueno?</summary><p>Depende del sector: un supermercado puede ganar dinero con un 2 % o 3 %, mientras que una empresa de software puede superar el 20 %. Compara con empresas parecidas.</p></details><details><summary>¿Por qué el impuesto sale 0?</summary><p>Porque si el beneficio antes de impuestos es negativo no se paga impuesto sobre beneficios en ese año.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ebitda-margen/"><strong>EBITDA y margen EBITDA</strong><span>Calcula el EBITDA y el margen EBITDA de una empresa desde el beneficio neto o desde los ingresos y gastos, con el EBIT y el margen neto.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../margen-contribucion/"><strong>Margen de contribución</strong><span>Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.</span></a><a class="tarjeta" href="../roe-roa-rentabilidad/"><strong>ROE y ROA: rentabilidad financiera y económica</strong><span>Calcula el ROE (rentabilidad financiera) y el ROA (rentabilidad económica) de una empresa a partir del beneficio, el activo y el patrimonio neto.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ve", "tipo": "numero"}, {"id": "cv", "tipo": "numero"}, {"id": "go", "tipo": "numero"}, {"id": "gf", "tipo": "numero"}, {"id": "ti", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.ve <= 0) return "Escribe las ventas.";
+var mb = v.ve - v.cv, ebit = mb - v.go, bai = ebit - v.gf;
+var imp = bai > 0 ? bai * v.ti / 100 : 0, neto = bai - imp;
+return [
+  ["Margen bruto", mb / v.ve * 100, "pct"],
+  ["Margen operativo (EBIT)", ebit / v.ve * 100, "pct"],
+  ["Margen neto", neto / v.ve * 100, "pct"],
+  ["Beneficio bruto", mb, "eur"],
+  ["Beneficio operativo (EBIT)", ebit, "eur"],
+  ["Beneficio antes de impuestos", bai, "eur"],
+  ["Impuesto sobre beneficios", imp, "eur"],
+  ["Beneficio neto", neto, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del coste de envío y logística por pedido de una tienda online | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto te cuesta de verdad cada pedido: embalaje, preparación, transporte y almacén, y cuánto asumes después de lo que cobras al cliente por el envío.">
+<link rel="canonical" href="https://todocalcula.es/coste-envio-por-pedido/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del coste de envío y logística por pedido de una tienda online | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto te cuesta de verdad cada pedido: embalaje, preparación, transporte y almacén, y cuánto asumes después de lo que cobras al cliente por el envío.">
+<meta property="og:url" content="https://todocalcula.es/coste-envio-por-pedido/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Coste logístico por pedido", "url": "https://todocalcula.es/coste-envio-por-pedido/", "description": "Calcula cuánto te cuesta de verdad cada pedido: embalaje, preparación, transporte y almacén, y cuánto asumes después de lo que cobras al cliente por el envío.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo mido los minutos de preparación?", "acceptedAnswer": {"@type": "Answer", "text": "Cronometra a la persona que prepara los pedidos durante unos días, o divide las horas de almacén del mes entre los pedidos enviados."}}, {"@type": "Question", "name": "¿Compensa externalizar la logística?", "acceptedAnswer": {"@type": "Answer", "text": "Compara el coste real por pedido de esta calculadora con lo que te cobraría el operador logístico por almacenaje, preparación y envío. A partir de cierto volumen suele compensar."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Coste logístico por pedido", "item": "https://todocalcula.es/coste-envio-por-pedido/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Coste logístico por pedido</span></nav>
+  <h1>Coste logístico por pedido</h1>
+  <p class="intro">Escribe cuántos pedidos envías al mes y lo que te cuesta prepararlos y mandarlos. Te damos el coste real por pedido y lo que pagas tú.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ped"><span class="et">Pedidos al mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="1" id="ped" name="ped" value="1000"><span>pedidos</span></div></label><label class="campo" for="emb"><span class="et">Embalaje por pedido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="emb" name="emb" value="0.8"><span>€</span></div><small>Caja, relleno, cinta y etiqueta.</small></label><label class="campo" for="min"><span class="et">Minutos para preparar un pedido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="min" name="min" value="6"><span>min</span></div></label><label class="campo" for="ch"><span class="et">Coste por hora del personal de almacén</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="ch" name="ch" value="15"><span>€/h</span></div></label><label class="campo" for="tr"><span class="et">Transporte medio por pedido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="tr" name="tr" value="4.5"><span>€</span></div></label><label class="campo" for="fijo"><span class="et">Costes fijos de almacén al mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="50" min="0" id="fijo" name="fijo" value="1500"><span>€</span></div><small>Alquiler del espacio, software de envíos y otros gastos que no dependen de los pedidos.</small></label><label class="campo" for="cob"><span class="et">Lo que cobras de media al cliente por el envío</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="cob" name="cob" value="3"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">coste por pedido = embalaje + (minutos / 60 × coste por hora) + transporte + costes fijos / pedidos</code>
+<code class="formula">coste que asumes = coste por pedido − lo que cobras por el envío</code>
+<h2>Ejemplo</h2>
+<p>Con 1.000 pedidos al mes, 0,80 € de embalaje, 6 minutos de preparación a 15 €/hora (1,50 €), 4,50 € de transporte y 1.500 € de costes fijos (1,50 € por pedido), cada pedido cuesta <strong>8,30 €</strong>. Si cobras 3 € de envío de media, asumes 5,30 € por pedido: 5.300 € al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Muchas tiendas solo miran la tarifa del transportista y se olvidan del embalaje, del tiempo de preparación y del almacén. Con el coste real puedes fijar mejor el precio del envío, el pedido mínimo para envío gratis o comparar con una empresa de logística externa que cobre por pedido.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo mido los minutos de preparación?</summary><p>Cronometra a la persona que prepara los pedidos durante unos días, o divide las horas de almacén del mes entre los pedidos enviados.</p></details><details><summary>¿Compensa externalizar la logística?</summary><p>Compara el coste real por pedido de esta calculadora con lo que te cobraría el operador logístico por almacenaje, preparación y envío. A partir de cierto volumen suele compensar.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../umbral-envio-gratis/"><strong>Umbral de envío gratis</strong><span>Calcula a partir de qué importe de pedido puedes ofrecer el envío gratis sin perder dinero, según tu margen y lo que te cuesta cada envío.</span></a><a class="tarjeta" href="../peso-volumetrico/"><strong>Calculadora de peso volumétrico para envíos</strong><span>Calcula el peso volumétrico de un paquete según sus medidas y el divisor de la empresa de mensajería, y qué peso te van a cobrar.</span></a><a class="tarjeta" href="../coste-devoluciones-ecommerce/"><strong>Coste de las devoluciones de una tienda online</strong><span>Calcula cuánto le cuestan las devoluciones a una tienda online al mes y al año: envíos, gestión y producto que no se puede volver a vender.</span></a><a class="tarjeta" href="../ticket-medio/"><strong>Ticket medio y ventas necesarias</strong><span>Calcula el ticket medio de tu negocio, los artículos por ticket y cuántas ventas o qué ticket necesitas para llegar a tu objetivo de facturación.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ped", "tipo": "numero"}, {"id": "emb", "tipo": "numero"}, {"id": "min", "tipo": "numero"}, {"id": "ch", "tipo": "numero"}, {"id": "tr", "tipo": "numero"}, {"id": "fijo", "tipo": "numero"}, {"id": "cob", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.ped <= 0) return "Escribe el número de pedidos.";
+var prep = v.min / 60 * v.ch, fpp = v.fijo / v.ped;
+var tot = v.emb + prep + v.tr + fpp;
+return [
+  ["Coste real por pedido", tot, "eur"],
+  ["Coste que asumes tú por pedido", tot - v.cob, "eur"],
+  ["Coste logístico al mes", tot * v.ped, "eur"],
+  ["Coste que asumes tú al mes", (tot - v.cob) * v.ped, "eur"],
+  ["Preparación por pedido", prep, "eur"],
+  ["Parte de costes fijos por pedido", fpp, "eur"],
+  ["Transporte sobre el coste total", v.tr / tot * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

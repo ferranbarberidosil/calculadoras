@@ -3596,7 +3596,7 @@ return [
         "titulo": "Rentabilidad de una franquicia",
         "titulo_seo": "Calculadora de rentabilidad de una franquicia con canon y royalties",
         "categoria": "compras-y-negocio",
-        "descripcion": "Calcula el beneficio mensual, la rentabilidad anual y en cuántos meses recuperas la inversión de una franquicia, con canon de entrada, royalties y canon de publicidad.",
+        "descripcion": "Calcula el beneficio, la rentabilidad y en cuántos meses recuperas la inversión de una franquicia, con canon de entrada, royalties y publicidad.",
         "palabras": ["rentabilidad franquicia", "es rentable una franquicia", "canon de entrada", "royalties franquicia", "recuperar inversion franquicia", "beneficio franquicia"],
         "intro": "Escribe la inversión, las ventas que esperas y lo que te cobra la central. Te damos el beneficio, la rentabilidad y el plazo de recuperación.",
         "campos": [

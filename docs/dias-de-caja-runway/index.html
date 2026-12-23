@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de runway y burn rate: cuántos meses aguanta tu empresa con su caja | TodoCalcula</title>
+<meta name="description" content="Calcula el burn rate y el runway de una startup o empresa: cuántos meses aguanta con la caja actual según sus ingresos, sus gastos y el crecimiento.">
+<link rel="canonical" href="https://todocalcula.es/dias-de-caja-runway/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de runway y burn rate: cuántos meses aguanta tu empresa con su caja | TodoCalcula">
+<meta property="og:description" content="Calcula el burn rate y el runway de una startup o empresa: cuántos meses aguanta con la caja actual según sus ingresos, sus gastos y el crecimiento.">
+<meta property="og:url" content="https://todocalcula.es/dias-de-caja-runway/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Runway: meses de caja de una empresa", "url": "https://todocalcula.es/dias-de-caja-runway/", "description": "Calcula el burn rate y el runway de una startup o empresa: cuántos meses aguanta con la caja actual según sus ingresos, sus gastos y el crecimiento.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre burn rate bruto y neto?", "acceptedAnswer": {"@type": "Answer", "text": "El bruto es todo lo que gastas al mes. El neto es lo que pierdes de verdad: los gastos menos los ingresos."}}, {"@type": "Question", "name": "¿Cuenta la financiación pendiente de cobrar?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si es segura. Lo prudente es calcular el runway con la caja que ya tienes y añadir aparte un escenario con el dinero que esperas recibir."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Runway: meses de caja de una empresa", "item": "https://todocalcula.es/dias-de-caja-runway/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Runway: meses de caja de una empresa</span></nav>
+  <h1>Runway: meses de caja de una empresa</h1>
+  <p class="intro">Escribe la caja que tienes, los ingresos y los gastos de cada mes y, si quieres, cuánto crecen los ingresos. Te damos cuántos meses de caja te quedan.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="caja"><span class="et">Caja disponible</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="caja" name="caja" value="150000"><span>€</span></div></label><label class="campo" for="ing"><span class="et">Ingresos mensuales</span><div class="con-unidad"><input type="number" inputmode="decimal" step="500" min="0" id="ing" name="ing" value="20000"><span>€</span></div></label><label class="campo" for="gas"><span class="et">Gastos mensuales</span><div class="con-unidad"><input type="number" inputmode="decimal" step="500" min="0" id="gas" name="gas" value="45000"><span>€</span></div></label><label class="campo" for="g"><span class="et">Crecimiento mensual de los ingresos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="-50" max="100" id="g" name="g" value="0"><span>%</span></div><small>Pon 0 para suponer que los ingresos no cambian.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">burn rate neto = gastos mensuales − ingresos mensuales</code>
+<code class="formula">runway = caja disponible / burn rate neto</code>
+<p>Si indicas un crecimiento de los ingresos, la calculadora simula mes a mes: cada mes los ingresos suben ese porcentaje y la pérdida se va reduciendo.</p>
+<h2>Ejemplo</h2>
+<p>Una startup con 150.000 € en el banco, 20.000 € de ingresos y 45.000 € de gastos al mes pierde 25.000 € al mes. Su runway es de <strong>6 meses</strong>. Si los ingresos crecieran un 5 % al mes, aguantaría algo más, porque cada mes perdería un poco menos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Buscar financiación suele llevar entre 3 y 6 meses, así que conviene empezar cuando quedan bastantes más meses de caja. Con poco runway, las dos palancas son reducir gastos o acelerar los ingresos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre burn rate bruto y neto?</summary><p>El bruto es todo lo que gastas al mes. El neto es lo que pierdes de verdad: los gastos menos los ingresos.</p></details><details><summary>¿Cuenta la financiación pendiente de cobrar?</summary><p>Solo si es segura. Lo prudente es calcular el runway con la caja que ya tienes y añadir aparte un escenario con el dinero que esperas recibir.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../fondo-de-maniobra/"><strong>Fondo de maniobra y ratios de liquidez</strong><span>Calcula el fondo de maniobra de una empresa y sus ratios de liquidez, prueba ácida y disponibilidad a partir del balance, con su interpretación.</span></a><a class="tarjeta" href="../periodo-recuperacion-payback/"><strong>Periodo de recuperación de una inversión (payback)</strong><span>Calcula en cuántos años recuperas una inversión con los flujos de caja de cada año, con el payback simple y el descontado a la tasa que elijas.</span></a><a class="tarjeta" href="../churn-mrr-suscripciones/"><strong>Churn y MRR de un negocio de suscripción</strong><span>Calcula la tasa de bajas (churn), el MRR, el ARR y cómo evolucionarán tus suscriptores e ingresos en los próximos meses.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "caja", "tipo": "numero"}, {"id": "ing", "tipo": "numero"}, {"id": "gas", "tipo": "numero"}, {"id": "g", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var neto = v.gas - v.ing;
+if (neto <= 0 && v.g >= 0) return [["Burn rate neto", neto, "eur"], ["Runway", "Ingresas más de lo que gastas: no quemas caja", "texto"]];
+var r = [["Burn rate bruto (gastos al mes)", v.gas, "eur"], ["Burn rate neto (lo que pierdes al mes)", neto, "eur"]];
+if (neto > 0) r.push(["Runway sin crecimiento", v.caja / neto, "meses"]);
+var c = v.caja, ing = v.ing, m = 0, fin = null;
+while (m < 600) {
+  var q = v.gas - ing;
+  if (q > 0 && c < q) { fin = m + c / q; break; }
+  c -= q; m++; ing *= 1 + v.g / 100;
+  if (q <= 0 && v.g >= 0) break;
+}
+if (v.g !== 0) {
+  if (fin !== null) r.push(["Runway con el crecimiento indicado", fin, "meses"]);
+  else r.push(["Runway con el crecimiento indicado", "La empresa deja de perder dinero antes de quedarse sin caja (tras unos " + m + " meses)", "texto"]);
+}
+var meses = fin !== null ? fin : (neto > 0 ? v.caja / neto : 0);
+if (meses > 0 && meses < 6) r.push(["Aviso", "Menos de 6 meses de caja: conviene buscar financiación o recortar gastos ya", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
