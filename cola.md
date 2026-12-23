@@ -16,20 +16,33 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] capitalizar-paro — (sin fuente: la web del SEPE no se pudo consultar el 2026-12-23) cuánto cobro si capitalizo el paro para emprender (necesita fuente del SEPE) (trabajo-y-sueldo)
 - [ ] sueldo-neto-autonomo — (aplazada el 2026-12-23: necesita las escalas autonómicas del IRPF y los tramos de cotización por ingresos reales; mejor en una tanda dedicada) cuánto me queda como autónomo tras cuota, IRPF y gastos (necesita fuente de la Agencia Tributaria y la Seguridad Social) (trabajo-y-sueldo)
 - [ ] sueldo-bruto-necesario-neto — (aplazada el 2026-12-23: necesita las escalas autonómicas del IRPF de cada comunidad; mejor en una tanda dedicada) qué sueldo bruto pedir para cobrar un neto concreto (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
-- [ ] dias-vacaciones-laborables-naturales — pasar los días de vacaciones de naturales a laborables y al revés (trabajo-y-sueldo)
-- [ ] preaviso-despido-objetivo — cuánto me deben si me despiden sin los 15 días de preaviso (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
-- [ ] sueldo-semanal-quincenal-mensual — convertir un sueldo entre semanal, quincenal, mensual y anual (trabajo-y-sueldo)
-- [ ] horas-formacion-anual — horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
-- [ ] permisos-retribuidos-dias — días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
-- [ ] compensacion-gastos-teletrabajo — cuánto deberían compensarme por los gastos de teletrabajar (trabajo-y-sueldo)
-- [ ] pago-guardias-localizadas — cuánto cobro por las guardias localizadas y las intervenciones (trabajo-y-sueldo)
-- [ ] brecha-salarial — brecha salarial entre dos grupos en porcentaje y en euros (trabajo-y-sueldo)
-- [ ] coste-horas-extra-empresa — cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
+- [ ] preaviso-despido-objetivo — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) cuánto me deben si me despiden sin los 15 días de preaviso (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
+- [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
+- [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
+- [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] horas-trabajo-mes — cuántas horas de trabajo tiene un mes según los días laborables y la jornada (trabajo-y-sueldo)
+- [ ] enps-satisfaccion-empleados — eNPS: índice de satisfacción de la plantilla a partir de una encuesta (trabajo-y-sueldo)
+- [ ] tasa-rotacion-personal — tasa de rotación de personal mensual y anual (trabajo-y-sueldo)
+- [ ] semana-laboral-4-dias — cómo cambia el sueldo por hora con la semana de 4 días (trabajo-y-sueldo)
+- [ ] roi-formacion-empleados — rentabilidad (ROI) de un curso de formación para la plantilla (trabajo-y-sueldo)
+- [ ] coste-vacante-sin-cubrir — cuánto pierde la empresa cada día que un puesto está sin cubrir (trabajo-y-sueldo)
+- [ ] coste-por-contratacion — coste medio de cada contratación (trabajo-y-sueldo)
+- [ ] ingresos-por-empleado — ingresos y beneficio por empleado (trabajo-y-sueldo)
+- [ ] horas-extra-o-contratar — pagar horas extra o contratar a otra persona: qué sale más barato (trabajo-y-sueldo)
+- [ ] ganancias-repartidor-rider — cuánto gana de verdad un repartidor por hora tras los gastos (trabajo-y-sueldo)
+- [ ] capacidad-equipo-horas — horas reales disponibles de un equipo en un mes o sprint (trabajo-y-sueldo)
+- [ ] tarifa-traduccion-palabra — tarifa por palabra de un traductor y lo que sale por hora (trabajo-y-sueldo)
+- [ ] calculo-horas-nomina-quincena — horas trabajadas en una quincena con entradas y salidas (trabajo-y-sueldo)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
+
+- [x] dias-vacaciones-laborables-naturales — publicada el 2026-12-23
+- [x] sueldo-semanal-quincenal-mensual — publicada el 2026-12-23
+- [x] compensacion-gastos-teletrabajo — publicada el 2026-12-23
+- [x] pago-guardias-localizadas — publicada el 2026-12-23
+- [x] brecha-salarial — publicada el 2026-12-23
 
 - [x] regla-de-tres — publicada el 2026-12-10
 - [x] fracciones — publicada el 2026-12-10

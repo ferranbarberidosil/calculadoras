@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la brecha salarial entre hombres y mujeres (o entre dos grupos) | TodoCalcula</title>
+<meta name="description" content="Calcula la brecha salarial entre dos grupos en porcentaje y en euros, por ejemplo entre hombres y mujeres, a partir de sus sueldos medios.">
+<link rel="canonical" href="https://todocalcula.es/brecha-salarial/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la brecha salarial entre hombres y mujeres (o entre dos grupos) | TodoCalcula">
+<meta property="og:description" content="Calcula la brecha salarial entre dos grupos en porcentaje y en euros, por ejemplo entre hombres y mujeres, a partir de sus sueldos medios.">
+<meta property="og:url" content="https://todocalcula.es/brecha-salarial/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Brecha salarial", "url": "https://todocalcula.es/brecha-salarial/", "description": "Calcula la brecha salarial entre dos grupos en porcentaje y en euros, por ejemplo entre hombres y mujeres, a partir de sus sueldos medios.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿La brecha salarial significa que cobran distinto por el mismo trabajo?", "acceptedAnswer": {"@type": "Answer", "text": "No necesariamente. La brecha bruta compara sueldos medios de todo un grupo e incluye diferencias de puesto, jornada y antigüedad. Para saber si hay discriminación hay que comparar trabajos de igual valor."}}, {"@type": "Question", "name": "¿Media o mediana?", "acceptedAnswer": {"@type": "Answer", "text": "Las dos sirven. La mediana es el sueldo del que está justo en medio y no se dispara con unos pocos sueldos muy altos."}}, {"@type": "Question", "name": "¿Con sueldo por hora o anual?", "acceptedAnswer": {"@type": "Answer", "text": "Para comparar grupos con distinta jornada (por ejemplo, con mucho tiempo parcial) es mejor usar el sueldo por hora; si no, la brecha anual mezcla sueldo y horas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Brecha salarial", "item": "https://todocalcula.es/brecha-salarial/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Brecha salarial</span></nav>
+  <h1>Brecha salarial</h1>
+  <p class="intro">Escribe el sueldo medio (o mediano) de cada grupo. Verás la brecha en porcentaje, la diferencia en euros y cuántos días al año trabaja gratis el grupo que cobra menos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Sueldo medio del grupo que se toma como referencia (por ejemplo, hombres)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="a" name="a" value="28000"><span>€</span></div></label><label class="campo" for="b"><span class="et">Sueldo medio del otro grupo (por ejemplo, mujeres)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="b" name="b" value="23500"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La brecha salarial se expresa como la diferencia entre los dos sueldos medios dividida entre el sueldo del grupo de referencia (en la brecha de género, el de los hombres).</p>
+<code class="formula">brecha (%) = (sueldo de referencia − sueldo del otro grupo) / sueldo de referencia × 100</code>
+<p>Un resultado positivo significa que el segundo grupo cobra menos; uno negativo, que cobra más. Puedes usar la media o la mediana: la mediana se ve menos afectada por unos pocos sueldos muy altos.</p>
+<h2>Ejemplo</h2>
+<p>Si los hombres cobran de media 28.000 € y las mujeres 23.500 €, la diferencia es de 4.500 € y la brecha, 4.500 / 28.000 = <strong>16,07 %</strong>. Es como si ellas trabajaran gratis unos 59 días al año.</p>
+<h2>El umbral del 25 %</h2>
+<p>En España, el artículo 28.3 del Estatuto de los Trabajadores obliga a las empresas de al menos 50 trabajadores a incluir en el registro salarial una justificación cuando el promedio de las retribuciones de un sexo supera al del otro en un 25 % o más. Ojo: ese 25 % se mide sobre el sueldo más bajo, no sobre el de referencia, así que equivale a una brecha del 20 % calculada como arriba. La brecha bruta no prueba por sí sola una discriminación: para eso hay que comparar trabajos de igual valor.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿La brecha salarial significa que cobran distinto por el mismo trabajo?</summary><p>No necesariamente. La brecha bruta compara sueldos medios de todo un grupo e incluye diferencias de puesto, jornada y antigüedad. Para saber si hay discriminación hay que comparar trabajos de igual valor.</p></details><details><summary>¿Media o mediana?</summary><p>Las dos sirven. La mediana es el sueldo del que está justo en medio y no se dispara con unos pocos sueldos muy altos.</p></details><details><summary>¿Con sueldo por hora o anual?</summary><p>Para comparar grupos con distinta jornada (por ejemplo, con mucho tiempo parcial) es mejor usar el sueldo por hora; si no, la brecha anual mezcla sueldo y horas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../comparar-ofertas-trabajo/"><strong>Comparar dos ofertas de trabajo</strong><span>Compara dos ofertas de trabajo contando el sueldo neto, las horas, los días de oficina, el tiempo de trayecto y el coste del transporte.</span></a><a class="tarjeta" href="../subida-salarial/"><strong>Calculadora de subida salarial</strong><span>Calcula el porcentaje de tu subida de sueldo y si compensa la inflación: subida nominal y subida real.</span></a><a class="tarjeta" href="../equivalente-tiempo-completo/"><strong>Equivalente a tiempo completo (FTE)</strong><span>Convierte una plantilla con jornadas distintas en puestos equivalentes a tiempo completo (FTE o ETC) y calcula la jornada media.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.a > 0) || !(v.b >= 0)) return "Escribe los dos sueldos medios; el de referencia tiene que ser mayor que 0.";
+var dif = v.a - v.b;
+var brecha = dif / v.a * 100;
+var res = [
+  ["Brecha salarial", brecha, "pct"],
+  ["Diferencia al año", dif, "eur"],
+  ["Diferencia al mes (12 pagas)", dif / 12, "eur"],
+];
+if (dif > 0) res.push(["Días al año que el segundo grupo trabaja «gratis»", 365 * brecha / 100, "int"]);
+res.push(["Lo que cobra el segundo grupo por cada 100 € del primero", v.b / v.a * 100, "eur"]);
+var sup = Math.max(v.a, v.b) / Math.min(v.a, v.b) - 1;
+if (Math.min(v.a, v.b) > 0 && sup >= 0.25) res.push(["Aviso", "Un sueldo medio supera al otro en un 25 % o más: en España, una empresa de 50 o más trabajadores debe justificarlo en el registro salarial", "texto"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

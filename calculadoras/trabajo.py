@@ -2934,4 +2934,256 @@ return [
         ],
         "relacionadas": ["finiquito", "vacaciones-proporcionales", "paga-extra", "antiguedad-empresa"],
     },
+    {
+        "slug": "dias-vacaciones-laborables-naturales",
+        "titulo": "Días de vacaciones: naturales a laborables",
+        "titulo_seo": "Calculadora para pasar días de vacaciones naturales a laborables (y al revés)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Convierte tus días de vacaciones de naturales a laborables y al revés según los días que trabajas a la semana. Ejemplo: 30 naturales son unos 22 laborables.",
+        "palabras": ["30 dias naturales cuantos laborables", "vacaciones naturales a laborables", "22 dias laborables vacaciones", "convertir dias vacaciones", "dias laborables de vacaciones", "vacaciones laborables o naturales"],
+        "intro": "Escribe tus días de vacaciones, di si son naturales o laborables y cuántos días trabajas a la semana. Verás su equivalencia en el otro tipo de días.",
+        "campos": [
+            {"id": "d", "etiqueta": "Días de vacaciones", "valor": 30, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "tipo", "etiqueta": "Esos días son", "tipo": "opciones", "valor": "nat", "opciones": [("nat", "Naturales (cuentan todos los días)"), ("lab", "Laborables (solo los días que trabajas)")]},
+            {"id": "ds", "etiqueta": "Días que trabajas a la semana", "valor": 5, "unidad": "días", "min": 1, "max": 7, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.d >= 0)) return "Escribe los días de vacaciones.";
+if (!(v.ds >= 1 && v.ds <= 7)) return "Los días de trabajo a la semana van de 1 a 7.";
+var f = v.ds / 7;
+if (v.tipo === "nat") {
+  return [
+    ["Equivalen a días laborables", v.d * f, "num"],
+    ["Semanas de vacaciones", v.d / 7, "num"],
+    ["Días de vacaciones naturales", v.d, "num"],
+  ];
+}
+return [
+  ["Equivalen a días naturales", v.d / f, "num"],
+  ["Semanas de vacaciones", v.d / v.ds, "num"],
+  ["Días de vacaciones laborables", v.d, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una semana hay 7 días naturales y, si trabajas de lunes a viernes, 5 laborables. Por eso cada día natural de vacaciones equivale a 5/7 de día laborable.</p>
+<code class="formula">días laborables = días naturales × (días que trabajas a la semana / 7)</code>
+<code class="formula">días naturales = días laborables × 7 / días que trabajas a la semana</code>
+<h2>Ejemplo</h2>
+<p>30 días naturales con una semana de 5 días equivalen a 30 × 5/7 = <strong>21,4 días laborables</strong>, es decir, algo más de 4 semanas. Por eso muchos convenios hablan de 22 días laborables cuando la ley habla de 30 naturales.</p>
+<p>El resultado es una media: si coges las vacaciones de lunes a viernes, los fines de semana que quedan en medio pueden contar o no según cómo las pidas. Los festivos que caen dentro de las vacaciones no se descuentan si tu convenio cuenta en días laborables.</p>
+""",
+        "faq": [
+            ("¿Cuántas vacaciones me corresponden por ley en España?", "El artículo 38 del Estatuto de los Trabajadores fija un mínimo de 30 días naturales al año. Tu convenio puede darte más, y puede expresarlas en días laborables."),
+            ("¿30 días naturales son 22 laborables?", "Aproximadamente. La conversión exacta da 21,4 días con una semana de 5 días; muchos convenios redondean a 22."),
+            ("¿Y si trabajo 6 días a la semana?", "Pon 6 en los días de trabajo: 30 días naturales equivalen entonces a unos 25,7 días laborables."),
+        ],
+        "relacionadas": ["vacaciones-proporcionales", "dias-laborables-hasta", "jornada-anual-horas"],
+    },
+    {
+        "slug": "sueldo-semanal-quincenal-mensual",
+        "titulo": "Convertir sueldo semanal, quincenal, mensual y anual",
+        "titulo_seo": "Calculadora para pasar un sueldo semanal a mensual, quincenal o anual",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Pasa un sueldo de semanal a mensual, quincenal, anual, diario o por hora. Elige cada cuánto cobras y cuántas pagas tienes.",
+        "palabras": ["sueldo semanal a mensual", "sueldo quincenal a mensual", "salario mensual a anual", "sueldo anual a mensual", "cuanto es al mes cobrando por semana", "convertir salario"],
+        "intro": "Escribe lo que cobras y cada cuánto lo cobras. Verás lo mismo expresado por semana, quincena, mes, año, día y hora.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo", "valor": 450, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "per", "etiqueta": "Cada cuánto lo cobras", "tipo": "opciones", "valor": "sem", "opciones": [("hora", "Por hora"), ("dia", "Por día trabajado"), ("sem", "Por semana"), ("quin", "Por quincena"), ("mes", "Por mes (12 pagas)"), ("mes14", "Por mes (14 pagas)"), ("anio", "Por año")]},
+            {"id": "h", "etiqueta": "Horas de trabajo a la semana", "valor": 40, "unidad": "h", "min": 1, "paso": 0.5},
+            {"id": "ds", "etiqueta": "Días de trabajo a la semana", "valor": 5, "unidad": "días", "min": 1, "max": 7, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.s >= 0)) return "Escribe el sueldo.";
+if (!(v.h > 0) || !(v.ds >= 1)) return "Las horas y los días de trabajo tienen que ser mayores que 0.";
+var sem = 52;
+var anual;
+if (v.per === "hora") anual = v.s * v.h * sem;
+else if (v.per === "dia") anual = v.s * v.ds * sem;
+else if (v.per === "sem") anual = v.s * sem;
+else if (v.per === "quin") anual = v.s * 24;
+else if (v.per === "mes") anual = v.s * 12;
+else if (v.per === "mes14") anual = v.s * 14;
+else anual = v.s;
+return [
+  ["Al mes (12 pagas)", anual / 12, "eur"],
+  ["Al año", anual, "eur"],
+  ["Al mes (14 pagas)", anual / 14, "eur"],
+  ["Por quincena", anual / 24, "eur"],
+  ["Por semana", anual / sem, "eur"],
+  ["Por día trabajado", anual / sem / v.ds, "eur"],
+  ["Por hora", anual / sem / v.h, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero pasamos lo que cobras a un sueldo anual y luego lo dividimos entre cada periodo. Un año tiene 52 semanas, 24 quincenas y 12 meses.</p>
+<code class="formula">anual = semanal × 52 = quincenal × 24 = mensual × 12 (o × 14 con pagas extra)</code>
+<p>Para el sueldo por día y por hora usamos las 52 semanas del año y los días y horas que trabajas a la semana. No descontamos vacaciones: si cobras también las vacaciones, el precio por hora real de trabajo efectivo es algo mayor.</p>
+<h2>Ejemplo</h2>
+<p>450 € a la semana son 450 × 52 = 23.400 € al año, es decir, <strong>1.950 € al mes</strong> en 12 pagas, 975 € por quincena y 11,25 € por hora con 40 horas semanales.</p>
+<p>Ojo: un mes no son 4 semanas, sino 52/12 = 4,33 semanas. Multiplicar el sueldo semanal por 4 da un sueldo mensual demasiado bajo.</p>
+""",
+        "faq": [
+            ("¿Cuántas semanas tiene un mes?", "De media, 4,33 semanas (52 semanas entre 12 meses). Por eso el sueldo mensual es el semanal por 4,33, no por 4."),
+            ("¿Una quincena es medio mes?", "Sí: hay 24 quincenas al año, dos por mes. El sueldo quincenal es la mitad del mensual."),
+            ("¿Es bruto o neto?", "Lo que escribas: si pones el bruto, todos los resultados son brutos; si pones el neto, son netos."),
+        ],
+        "relacionadas": ["sueldo-por-hora", "sueldo-pagas", "cuanto-gano-por-minuto"],
+    },
+    {
+        "slug": "compensacion-gastos-teletrabajo",
+        "titulo": "Gastos de teletrabajar al mes",
+        "titulo_seo": "Calculadora de los gastos del teletrabajo y la compensación que pedir",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto te cuesta al mes teletrabajar en luz, calefacción, internet y equipo, para saber qué compensación pedir a la empresa.",
+        "palabras": ["compensacion gastos teletrabajo", "cuanto pagar por teletrabajo", "gastos teletrabajo luz internet", "plus teletrabajo", "cuanto cuesta teletrabajar", "compensacion teletrabajo empresa"],
+        "intro": "Escribe lo que consume tu puesto de trabajo en casa y cuántos días teletrabajas. Verás cuánto te cuesta al mes y por día, una buena base para negociar la compensación.",
+        "campos": [
+            {"id": "dias", "etiqueta": "Días de teletrabajo al mes", "valor": 20, "unidad": "días", "min": 0, "max": 31, "paso": 1},
+            {"id": "horas", "etiqueta": "Horas de trabajo al día", "valor": 8, "unidad": "h", "min": 0, "max": 24, "paso": 0.5},
+            {"id": "w", "etiqueta": "Potencia del ordenador, pantalla y luz", "valor": 150, "unidad": "W", "min": 0, "paso": 10, "ayuda": "Un portátil con pantalla y una lámpara suelen sumar entre 100 y 200 W."},
+            {"id": "clima", "etiqueta": "Calefacción o aire acondicionado por día de teletrabajo", "valor": 1.5, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Lo que te cuesta climatizar el despacho las horas en que estarías fuera. Pon 0 si no lo usas."},
+            {"id": "kwh", "etiqueta": "Precio de la luz", "valor": 0.15, "unidad": "€/kWh", "min": 0, "paso": 0.01},
+            {"id": "net", "etiqueta": "Factura de internet al mes", "valor": 35, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "pnet", "etiqueta": "Parte de internet que usas para trabajar", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "equipo", "etiqueta": "Silla, mesa y equipo comprados por ti", "valor": 600, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "vida", "etiqueta": "Años que te durará ese equipo", "valor": 5, "unidad": "años", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+if (!(v.vida > 0)) return "Los años de duración del equipo tienen que ser mayores que 0.";
+var luz = v.w / 1000 * v.horas * v.dias * v.kwh;
+var clima = v.clima * v.dias;
+var net = v.net * v.pnet / 100;
+var eq = v.equipo / v.vida / 12;
+var total = luz + clima + net + eq;
+var res = [
+  ["Gastos de teletrabajar al mes", total, "eur"],
+  ["Electricidad del puesto", luz, "eur"],
+  ["Calefacción o aire acondicionado", clima, "eur"],
+  ["Parte de internet", net, "eur"],
+  ["Equipo y mobiliario (amortización)", eq, "eur"],
+  ["Al año", total * 12, "eur"],
+];
+if (v.dias > 0) res.splice(1, 0, ["Por día de teletrabajo", total / v.dias, "eur"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué se suma</h2>
+<ul>
+<li><strong>Electricidad</strong>: potencia del equipo (en kW) × horas al día × días al mes × precio del kWh.</li>
+<li><strong>Climatización</strong>: lo que pagas de más por tener la casa caliente o fresca en horas en que estarías fuera.</li>
+<li><strong>Internet</strong>: la parte de la factura que corresponde al trabajo.</li>
+<li><strong>Equipo</strong>: lo que pagaste por la silla, la mesa o la pantalla, repartido entre los meses que te va a durar.</li>
+</ul>
+<code class="formula">gasto mensual = luz + climatización + internet × % de uso + equipo / (años × 12)</code>
+<h2>Ejemplo</h2>
+<p>Con 20 días al mes, 8 horas, 150 W y la luz a 0,15 €/kWh, la electricidad son 3,60 €. Sumando 30 € de climatización, 17,50 € de internet y 10 € al mes de equipo (600 € en 5 años), el teletrabajo cuesta <strong>61,10 € al mes</strong>, unos 3,06 € por día.</p>
+<h2>¿Tiene que pagarlo la empresa?</h2>
+<p>En España, la Ley 10/2021 de trabajo a distancia reconoce el derecho a que la empresa compense los gastos del trabajo a distancia regular, y deja la forma de calcularlo al convenio o al acuerdo de teletrabajo. Esta calculadora no da una cifra legal: estima tu coste real para que sepas si la compensación que te ofrecen lo cubre.</p>
+""",
+        "faq": [
+            ("¿Cuánto suele pagar una empresa por teletrabajar?", "Depende del convenio o del acuerdo de teletrabajo: hay compensaciones fijas al mes y otras por día de teletrabajo. Compara la tuya con el resultado de esta calculadora."),
+            ("¿Cuánto gasta un portátil al día?", "Un portátil con pantalla externa consume unos 100-150 W: en 8 horas son 0,8-1,2 kWh, unos 12-18 céntimos con la luz a 0,15 €/kWh."),
+            ("¿Y lo que ahorro por no ir a la oficina?", "Para el ahorro en transporte y comidas usa la calculadora de cuánto ahorro teletrabajando."),
+        ],
+        "relacionadas": ["cuanto-ahorro-teletrabajo", "coste-ir-a-trabajar", "retribucion-flexible-ahorro"],
+    },
+    {
+        "slug": "pago-guardias-localizadas",
+        "titulo": "Pago de guardias localizadas",
+        "titulo_seo": "Calculadora de cuánto cobro por las guardias localizadas y las intervenciones",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobras por las guardias localizadas (disponibilidad) y por las horas de intervención, según lo que pague tu convenio.",
+        "palabras": ["guardias localizadas cuanto se cobra", "pago guardias disponibilidad", "plus de guardia", "calcular guardias trabajo", "horas de guardia localizada", "retén guardia pago"],
+        "intro": "Escribe cuántas horas o días de guardia haces, lo que te pagan por estar disponible y lo que cobras por cada hora de intervención. Verás lo que suman al mes.",
+        "campos": [
+            {"id": "modo", "etiqueta": "La disponibilidad se paga", "tipo": "opciones", "valor": "dia", "opciones": [("dia", "Por día o turno de guardia"), ("hora", "Por hora de guardia")]},
+            {"id": "n", "etiqueta": "Días de guardia al mes", "valor": 7, "unidad": "días", "min": 0, "paso": 1,
+             "segun": {"modo": {"dia": "Días de guardia al mes", "hora": "Horas de guardia al mes"}}},
+            {"id": "p", "etiqueta": "Pago por día de guardia", "valor": 30, "unidad": "€", "min": 0, "paso": 0.5,
+             "segun": {"modo": {"dia": "Pago por día de guardia", "hora": "Pago por hora de guardia"}}},
+            {"id": "hi", "etiqueta": "Horas de intervención al mes", "valor": 6, "unidad": "h", "min": 0, "paso": 0.5, "ayuda": "Horas en las que de verdad te han llamado y has trabajado."},
+            {"id": "pi", "etiqueta": "Pago por hora de intervención", "valor": 22, "unidad": "€", "min": 0, "paso": 0.5, "ayuda": "Muchos convenios las pagan como horas extra."},
+            {"id": "min", "etiqueta": "Mínimo de horas pagadas por cada salida", "valor": 0, "unidad": "h", "min": 0, "paso": 0.5, "ayuda": "Si tu convenio paga un mínimo por cada llamada (por ejemplo, 1 hora), ponlo aquí. Si no, deja 0."},
+            {"id": "sal", "etiqueta": "Número de salidas o llamadas al mes", "valor": 4, "unidad": "salidas", "min": 0, "paso": 1, "ayuda": "Solo cuenta si has puesto un mínimo por salida."},
+        ],
+        "calculo": r"""
+var disp = v.n * v.p;
+var horasPagadas = v.hi;
+if (v.min > 0) horasPagadas = Math.max(v.hi, v.sal * v.min);
+var inter = horasPagadas * v.pi;
+var total = disp + inter;
+return [
+  ["Total de guardias al mes", total, "eur"],
+  ["Por disponibilidad", disp, "eur"],
+  ["Por intervenciones", inter, "eur"],
+  ["Horas de intervención pagadas", horasPagadas, "num"],
+  ["Al año (12 meses)", total * 12, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se paga una guardia localizada</h2>
+<p>En una guardia localizada no estás en el centro de trabajo, pero tienes que estar localizable y listo para acudir o conectarte si te llaman. Normalmente se cobra de dos formas a la vez:</p>
+<ul>
+<li><strong>Disponibilidad</strong>: una cantidad fija por día, por semana o por hora de guardia, aunque no te llamen.</li>
+<li><strong>Intervención</strong>: las horas en que de verdad trabajas, que muchos convenios pagan como horas extra y a veces con un mínimo por salida.</li>
+</ul>
+<code class="formula">total = días u horas de guardia × pago por disponibilidad + horas de intervención × pago por hora</code>
+<h2>Ejemplo</h2>
+<p>7 días de guardia a 30 € son 210 €. Con 6 horas de intervención a 22 € se suman 132 €: en total, <strong>342 € al mes</strong>.</p>
+<p>Las cantidades dependen del convenio colectivo o del acuerdo con la empresa. Las horas de intervención cuentan como tiempo de trabajo; el tiempo de disponibilidad sin intervenir, en general, no.</p>
+""",
+        "faq": [
+            ("¿La guardia localizada cuenta como horas trabajadas?", "En general, solo cuentan como tiempo de trabajo las horas de intervención. Si las restricciones de la guardia son muy fuertes (tienes que presentarte en pocos minutos), los tribunales pueden considerarla tiempo de trabajo."),
+            ("¿Cuánto se paga una guardia?", "No hay una cifra general: la fija tu convenio o tu contrato. Busca en el convenio el plus de disponibilidad o de guardia."),
+            ("¿Las intervenciones son horas extra?", "Si con ellas superas tu jornada, sí. Muchos convenios las pagan directamente al precio de la hora extra."),
+        ],
+        "relacionadas": ["horas-extra", "plus-nocturnidad", "festivos-trabajados-descanso"],
+    },
+    {
+        "slug": "brecha-salarial",
+        "titulo": "Brecha salarial",
+        "titulo_seo": "Calculadora de la brecha salarial entre hombres y mujeres (o entre dos grupos)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la brecha salarial entre dos grupos en porcentaje y en euros, por ejemplo entre hombres y mujeres, a partir de sus sueldos medios.",
+        "palabras": ["brecha salarial calculo", "calcular brecha salarial genero", "brecha salarial hombres mujeres formula", "registro retributivo brecha 25%", "diferencia salarial porcentaje", "auditoria retributiva brecha"],
+        "intro": "Escribe el sueldo medio (o mediano) de cada grupo. Verás la brecha en porcentaje, la diferencia en euros y cuántos días al año trabaja gratis el grupo que cobra menos.",
+        "campos": [
+            {"id": "a", "etiqueta": "Sueldo medio del grupo que se toma como referencia (por ejemplo, hombres)", "valor": 28000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "b", "etiqueta": "Sueldo medio del otro grupo (por ejemplo, mujeres)", "valor": 23500, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+if (!(v.a > 0) || !(v.b >= 0)) return "Escribe los dos sueldos medios; el de referencia tiene que ser mayor que 0.";
+var dif = v.a - v.b;
+var brecha = dif / v.a * 100;
+var res = [
+  ["Brecha salarial", brecha, "pct"],
+  ["Diferencia al año", dif, "eur"],
+  ["Diferencia al mes (12 pagas)", dif / 12, "eur"],
+];
+if (dif > 0) res.push(["Días al año que el segundo grupo trabaja «gratis»", 365 * brecha / 100, "int"]);
+res.push(["Lo que cobra el segundo grupo por cada 100 € del primero", v.b / v.a * 100, "eur"]);
+var sup = Math.max(v.a, v.b) / Math.min(v.a, v.b) - 1;
+if (Math.min(v.a, v.b) > 0 && sup >= 0.25) res.push(["Aviso", "Un sueldo medio supera al otro en un 25 % o más: en España, una empresa de 50 o más trabajadores debe justificarlo en el registro salarial", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La brecha salarial se expresa como la diferencia entre los dos sueldos medios dividida entre el sueldo del grupo de referencia (en la brecha de género, el de los hombres).</p>
+<code class="formula">brecha (%) = (sueldo de referencia − sueldo del otro grupo) / sueldo de referencia × 100</code>
+<p>Un resultado positivo significa que el segundo grupo cobra menos; uno negativo, que cobra más. Puedes usar la media o la mediana: la mediana se ve menos afectada por unos pocos sueldos muy altos.</p>
+<h2>Ejemplo</h2>
+<p>Si los hombres cobran de media 28.000 € y las mujeres 23.500 €, la diferencia es de 4.500 € y la brecha, 4.500 / 28.000 = <strong>16,07 %</strong>. Es como si ellas trabajaran gratis unos 59 días al año.</p>
+<h2>El umbral del 25 %</h2>
+<p>En España, el artículo 28.3 del Estatuto de los Trabajadores obliga a las empresas de al menos 50 trabajadores a incluir en el registro salarial una justificación cuando el promedio de las retribuciones de un sexo supera al del otro en un 25 % o más. Ojo: ese 25 % se mide sobre el sueldo más bajo, no sobre el de referencia, así que equivale a una brecha del 20 % calculada como arriba. La brecha bruta no prueba por sí sola una discriminación: para eso hay que comparar trabajos de igual valor.</p>
+""",
+        "faq": [
+            ("¿La brecha salarial significa que cobran distinto por el mismo trabajo?", "No necesariamente. La brecha bruta compara sueldos medios de todo un grupo e incluye diferencias de puesto, jornada y antigüedad. Para saber si hay discriminación hay que comparar trabajos de igual valor."),
+            ("¿Media o mediana?", "Las dos sirven. La mediana es el sueldo del que está justo en medio y no se dispara con unos pocos sueldos muy altos."),
+            ("¿Con sueldo por hora o anual?", "Para comparar grupos con distinta jornada (por ejemplo, con mucho tiempo parcial) es mejor usar el sueldo por hora; si no, la brecha anual mezcla sueldo y horas."),
+        ],
+        "relacionadas": ["comparar-ofertas-trabajo", "subida-salarial", "equivalente-tiempo-completo"],
+    },
 ]

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora para pasar días de vacaciones naturales a laborables (y al revés) | TodoCalcula</title>
+<meta name="description" content="Convierte tus días de vacaciones de naturales a laborables y al revés según los días que trabajas a la semana. Ejemplo: 30 naturales son unos 22 laborables.">
+<link rel="canonical" href="https://todocalcula.es/dias-vacaciones-laborables-naturales/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora para pasar días de vacaciones naturales a laborables (y al revés) | TodoCalcula">
+<meta property="og:description" content="Convierte tus días de vacaciones de naturales a laborables y al revés según los días que trabajas a la semana. Ejemplo: 30 naturales son unos 22 laborables.">
+<meta property="og:url" content="https://todocalcula.es/dias-vacaciones-laborables-naturales/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Días de vacaciones: naturales a laborables", "url": "https://todocalcula.es/dias-vacaciones-laborables-naturales/", "description": "Convierte tus días de vacaciones de naturales a laborables y al revés según los días que trabajas a la semana. Ejemplo: 30 naturales son unos 22 laborables.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas vacaciones me corresponden por ley en España?", "acceptedAnswer": {"@type": "Answer", "text": "El artículo 38 del Estatuto de los Trabajadores fija un mínimo de 30 días naturales al año. Tu convenio puede darte más, y puede expresarlas en días laborables."}}, {"@type": "Question", "name": "¿30 días naturales son 22 laborables?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente. La conversión exacta da 21,4 días con una semana de 5 días; muchos convenios redondean a 22."}}, {"@type": "Question", "name": "¿Y si trabajo 6 días a la semana?", "acceptedAnswer": {"@type": "Answer", "text": "Pon 6 en los días de trabajo: 30 días naturales equivalen entonces a unos 25,7 días laborables."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Días de vacaciones: naturales a laborables", "item": "https://todocalcula.es/dias-vacaciones-laborables-naturales/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Días de vacaciones: naturales a laborables</span></nav>
+  <h1>Días de vacaciones: naturales a laborables</h1>
+  <p class="intro">Escribe tus días de vacaciones, di si son naturales o laborables y cuántos días trabajas a la semana. Verás su equivalencia en el otro tipo de días.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="d"><span class="et">Días de vacaciones</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="d" name="d" value="30"><span>días</span></div></label><label class="campo" for="tipo"><span class="et">Esos días son</span><select id="tipo" name="tipo"><option value="nat" selected>Naturales (cuentan todos los días)</option><option value="lab">Laborables (solo los días que trabajas)</option></select></label><label class="campo" for="ds"><span class="et">Días que trabajas a la semana</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="7" id="ds" name="ds" value="5"><span>días</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En una semana hay 7 días naturales y, si trabajas de lunes a viernes, 5 laborables. Por eso cada día natural de vacaciones equivale a 5/7 de día laborable.</p>
+<code class="formula">días laborables = días naturales × (días que trabajas a la semana / 7)</code>
+<code class="formula">días naturales = días laborables × 7 / días que trabajas a la semana</code>
+<h2>Ejemplo</h2>
+<p>30 días naturales con una semana de 5 días equivalen a 30 × 5/7 = <strong>21,4 días laborables</strong>, es decir, algo más de 4 semanas. Por eso muchos convenios hablan de 22 días laborables cuando la ley habla de 30 naturales.</p>
+<p>El resultado es una media: si coges las vacaciones de lunes a viernes, los fines de semana que quedan en medio pueden contar o no según cómo las pidas. Los festivos que caen dentro de las vacaciones no se descuentan si tu convenio cuenta en días laborables.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántas vacaciones me corresponden por ley en España?</summary><p>El artículo 38 del Estatuto de los Trabajadores fija un mínimo de 30 días naturales al año. Tu convenio puede darte más, y puede expresarlas en días laborables.</p></details><details><summary>¿30 días naturales son 22 laborables?</summary><p>Aproximadamente. La conversión exacta da 21,4 días con una semana de 5 días; muchos convenios redondean a 22.</p></details><details><summary>¿Y si trabajo 6 días a la semana?</summary><p>Pon 6 en los días de trabajo: 30 días naturales equivalen entonces a unos 25,7 días laborables.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../vacaciones-proporcionales/"><strong>Calculadora de vacaciones proporcionales</strong><span>Calcula los días de vacaciones que te corresponden según el tiempo trabajado en el año y los que te quedan por disfrutar.</span></a><a class="tarjeta" href="../dias-laborables-hasta/"><strong>Calculadora de días laborables hasta una fecha</strong><span>Calcula cuántos días laborables quedan desde hoy hasta una fecha, sin contar fines de semana y restando los festivos que indiques.</span></a><a class="tarjeta" href="../jornada-anual-horas/"><strong>Horas de trabajo al año</strong><span>Calcula cuántas horas trabajas al año según tu jornada semanal, los días de vacaciones y los festivos que caen en día laborable.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "d", "tipo": "numero"}, {"id": "tipo", "tipo": "opciones"}, {"id": "ds", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.d >= 0)) return "Escribe los días de vacaciones.";
+if (!(v.ds >= 1 && v.ds <= 7)) return "Los días de trabajo a la semana van de 1 a 7.";
+var f = v.ds / 7;
+if (v.tipo === "nat") {
+  return [
+    ["Equivalen a días laborables", v.d * f, "num"],
+    ["Semanas de vacaciones", v.d / 7, "num"],
+    ["Días de vacaciones naturales", v.d, "num"],
+  ];
+}
+return [
+  ["Equivalen a días naturales", v.d / f, "num"],
+  ["Semanas de vacaciones", v.d / v.ds, "num"],
+  ["Días de vacaciones laborables", v.d, "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
