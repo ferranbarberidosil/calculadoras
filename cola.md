@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] horas-trabajo-para-comprar — cuántas horas de trabajo cuesta una compra según el sueldo neto (trabajo-y-sueldo)
-- [ ] rentabilidad-master — cuánto tardo en recuperar lo que cuesta un máster con la subida de sueldo (trabajo-y-sueldo)
-- [ ] ganancias-carrera-profesional — cuánto ganaré en toda mi vida laboral con subidas de sueldo (trabajo-y-sueldo)
-- [ ] tarifa-redactor-articulo — cuánto cobrar por un artículo o por palabra como redactor (trabajo-y-sueldo)
-- [ ] pomodoros-jornada — plan de pomodoros y descansos para la jornada (trabajo-y-sueldo)
 - [ ] oee-eficiencia-produccion — OEE: disponibilidad, rendimiento y calidad de una máquina o línea (trabajo-y-sueldo)
 - [ ] tarifa-efectiva-proyecto — lo que gano por hora de verdad en un proyecto a precio cerrado (trabajo-y-sueldo)
 - [ ] embudo-seleccion-candidatos — cuántos candidatos necesito para cubrir un puesto (trabajo-y-sueldo)
@@ -39,6 +34,12 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
+
+- [x] horas-trabajo-para-comprar — publicada el 2026-12-23
+- [x] rentabilidad-master — publicada el 2026-12-23
+- [x] ganancias-carrera-profesional — publicada el 2026-12-23
+- [x] tarifa-redactor-articulo — publicada el 2026-12-23
+- [x] pomodoros-jornada — publicada el 2026-12-23
 
 - [x] capacidad-equipo-horas — publicada el 2026-12-23
 - [x] tarifa-traduccion-palabra — publicada el 2026-12-23

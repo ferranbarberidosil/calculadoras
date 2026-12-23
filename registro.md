@@ -109,3 +109,4 @@
 | 2026-12-23 | 5 (publicadas directamente: horas de trabajo de un mes, eNPS, tasa de rotación de personal, semana laboral de 4 días y ROI de la formación) | 570 |
 | 2026-12-23 | 5 (publicadas directamente: coste de un puesto sin cubrir, coste por contratación, ingresos por empleado, horas extra o contratar y cuánto gana un repartidor por hora) | 575 |
 | 2026-12-23 | 5 (publicadas directamente: capacidad de un equipo en horas, tarifa de traducción por palabra, horas trabajadas en una quincena, agentes de un call center con Erlang C y sprints para terminar el backlog) y cola rellenada con 15 ideas de trabajo | 580 |
+| 2026-12-23 | 5 (publicadas directamente: horas de trabajo que cuesta una compra, rentabilidad de un máster, cuánto ganaré en toda mi vida laboral, tarifa de redactor por artículo y plan de pomodoros) | 585 |

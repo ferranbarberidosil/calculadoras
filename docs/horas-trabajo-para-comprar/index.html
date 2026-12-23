@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de cuántas horas tengo que trabajar para pagar algo | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas horas y días de trabajo te cuesta un capricho o una compra según tu sueldo neto y tu jornada.">
+<link rel="canonical" href="https://todocalcula.es/horas-trabajo-para-comprar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de cuántas horas tengo que trabajar para pagar algo | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas horas y días de trabajo te cuesta un capricho o una compra según tu sueldo neto y tu jornada.">
+<meta property="og:url" content="https://todocalcula.es/horas-trabajo-para-comprar/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cuántas horas de trabajo cuesta una compra", "url": "https://todocalcula.es/horas-trabajo-para-comprar/", "description": "Calcula cuántas horas y días de trabajo te cuesta un capricho o una compra según tu sueldo neto y tu jornada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Uso el sueldo bruto o el neto?", "acceptedAnswer": {"@type": "Answer", "text": "El neto, lo que te ingresan. El bruto incluye impuestos y cotizaciones que nunca llegas a gastar."}}, {"@type": "Question", "name": "¿Y si cobro 14 pagas?", "acceptedAnswer": {"@type": "Answer", "text": "Suma lo que cobras en todo el año, con las pagas extra, y divídelo entre 12. Así la hora sale con su valor real."}}, {"@type": "Question", "name": "¿Por qué contar el trayecto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque es tiempo que dedicas al trabajo aunque no te lo paguen. Con él ves lo que vale de verdad cada hora de tu vida laboral."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Cuántas horas de trabajo cuesta una compra", "item": "https://todocalcula.es/horas-trabajo-para-comprar/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Cuántas horas de trabajo cuesta una compra</span></nav>
+  <h1>Cuántas horas de trabajo cuesta una compra</h1>
+  <p class="intro">Escribe el precio de lo que quieres comprar, tu sueldo neto y tus horas de trabajo. Verás cuántas horas y días tienes que trabajar para pagarlo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="precio"><span class="et">Precio de la compra</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="precio" name="precio" value="1000"><span>€</span></div></label><label class="campo" for="neto"><span class="et">Sueldo neto al mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="50" min="0" id="neto" name="neto" value="1600"><span>€</span></div><small>Si cobras pagas extra aparte, reparte lo que cobras al año entre 12.</small></label><label class="campo" for="hs"><span class="et">Horas de trabajo a la semana</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="1" id="hs" name="hs" value="40"><span>h</span></div></label><label class="campo" for="tray"><span class="et">Tiempo de ida y vuelta al trabajo al día</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="tray" name="tray" value="0"><span>min</span></div><small>Opcional. Si lo pones, se suma a tus horas de trabajo porque también es tiempo que dedicas a ganar el sueldo.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">horas al mes = (horas semanales + trayectos de la semana) × 52 / 12</code>
+<code class="formula">lo que ganas por hora = sueldo neto mensual / horas al mes</code>
+<code class="formula">horas que cuesta = precio / lo que ganas por hora</code>
+<p>Usamos el sueldo neto, porque es el dinero que de verdad tienes para gastar. Si añades el tiempo de trayecto, tu hora real vale menos y las compras te cuestan más horas.</p>
+<h2>Ejemplo</h2>
+<p>Con un sueldo neto de 1.600 € y 40 horas a la semana trabajas unas 173 horas al mes: ganas 9,23 € por hora. Un móvil de 1.000 € te cuesta <strong>108 horas de trabajo</strong>, unos 13,5 días de 8 horas: más de la mitad del sueldo de un mes.</p>
+<h2>Para qué sirve</h2>
+<p>Pensar en horas de trabajo en vez de en euros ayuda a decidir si una compra merece la pena. Para los gastos pequeños que se repiten, prueba la calculadora de gastos hormiga.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Uso el sueldo bruto o el neto?</summary><p>El neto, lo que te ingresan. El bruto incluye impuestos y cotizaciones que nunca llegas a gastar.</p></details><details><summary>¿Y si cobro 14 pagas?</summary><p>Suma lo que cobras en todo el año, con las pagas extra, y divídelo entre 12. Así la hora sale con su valor real.</p></details><details><summary>¿Por qué contar el trayecto?</summary><p>Porque es tiempo que dedicas al trabajo aunque no te lo paguen. Con él ves lo que vale de verdad cada hora de tu vida laboral.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../gastos-hormiga/"><strong>Gastos hormiga: cuánto suman los pequeños gastos diarios</strong><span>Calcula cuánto suman al mes, al año y en 10 años los pequeños gastos diarios (cafés, snacks, suscripciones) y cuánto tendrías si los invirtieras.</span></a><a class="tarjeta" href="../coste-oportunidad/"><strong>Coste de oportunidad de un gasto</strong><span>Calcula el coste de oportunidad de una compra: cuánto dinero tendrías dentro de unos años si en vez de gastarlo lo invirtieras.</span></a><a class="tarjeta" href="../tiempo-ahorrar-compra/"><strong>Cuánto tardo en ahorrar para comprar algo</strong><span>Calcula cuántos meses tardarás en ahorrar para un móvil, un coche, un viaje o cualquier compra, y en qué fecha lo tendrás.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "precio", "tipo": "numero"}, {"id": "neto", "tipo": "numero"}, {"id": "hs", "tipo": "numero"}, {"id": "tray", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.neto <= 0) return "Escribe tu sueldo neto al mes.";
+var hMes = (v.hs + v.tray / 60 * 5) * 52 / 12;
+var porHora = v.neto / hMes;
+var horas = v.precio / porHora;
+var jornada = v.hs / 5;
+return [
+  ["Horas de trabajo que cuesta", horas, "horas"],
+  ["Días de trabajo (jornadas de " + jornada.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " h)", horas / (jornada + v.tray / 60), "num"],
+  ["Lo que ganas de verdad por hora", porHora, "eur"],
+  ["Parte de tu sueldo del mes", v.precio / v.neto * 100, "pct"],
+  ["Semanas de trabajo", horas / (v.hs + v.tray / 60 * 5), "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

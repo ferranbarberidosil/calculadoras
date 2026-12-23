@@ -3943,4 +3943,252 @@ return [
         ],
         "relacionadas": ["capacidad-equipo-horas", "productividad-por-hora", "presupuesto-proyecto-freelance", "horas-facturables-ocupacion"],
     },
+    {
+        "slug": "horas-trabajo-para-comprar",
+        "titulo": "Cuántas horas de trabajo cuesta una compra",
+        "titulo_seo": "Calculadora de cuántas horas tengo que trabajar para pagar algo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas horas y días de trabajo te cuesta un capricho o una compra según tu sueldo neto y tu jornada.",
+        "palabras": ["cuantas horas tengo que trabajar para comprar", "precio en horas de trabajo", "horas de trabajo para pagar", "cuanto me cuesta en horas", "valor del tiempo compras", "dias de trabajo para comprar"],
+        "intro": "Escribe el precio de lo que quieres comprar, tu sueldo neto y tus horas de trabajo. Verás cuántas horas y días tienes que trabajar para pagarlo.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la compra", "valor": 1000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "neto", "etiqueta": "Sueldo neto al mes", "valor": 1600, "unidad": "€", "min": 0, "paso": 50, "ayuda": "Si cobras pagas extra aparte, reparte lo que cobras al año entre 12."},
+            {"id": "hs", "etiqueta": "Horas de trabajo a la semana", "valor": 40, "unidad": "h", "min": 1, "paso": 0.5},
+            {"id": "tray", "etiqueta": "Tiempo de ida y vuelta al trabajo al día", "valor": 0, "unidad": "min", "min": 0, "paso": 5, "ayuda": "Opcional. Si lo pones, se suma a tus horas de trabajo porque también es tiempo que dedicas a ganar el sueldo."},
+        ],
+        "calculo": r"""
+if (v.neto <= 0) return "Escribe tu sueldo neto al mes.";
+var hMes = (v.hs + v.tray / 60 * 5) * 52 / 12;
+var porHora = v.neto / hMes;
+var horas = v.precio / porHora;
+var jornada = v.hs / 5;
+return [
+  ["Horas de trabajo que cuesta", horas, "horas"],
+  ["Días de trabajo (jornadas de " + jornada.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " h)", horas / (jornada + v.tray / 60), "num"],
+  ["Lo que ganas de verdad por hora", porHora, "eur"],
+  ["Parte de tu sueldo del mes", v.precio / v.neto * 100, "pct"],
+  ["Semanas de trabajo", horas / (v.hs + v.tray / 60 * 5), "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas al mes = (horas semanales + trayectos de la semana) × 52 / 12</code>
+<code class="formula">lo que ganas por hora = sueldo neto mensual / horas al mes</code>
+<code class="formula">horas que cuesta = precio / lo que ganas por hora</code>
+<p>Usamos el sueldo neto, porque es el dinero que de verdad tienes para gastar. Si añades el tiempo de trayecto, tu hora real vale menos y las compras te cuestan más horas.</p>
+<h2>Ejemplo</h2>
+<p>Con un sueldo neto de 1.600 € y 40 horas a la semana trabajas unas 173 horas al mes: ganas 9,23 € por hora. Un móvil de 1.000 € te cuesta <strong>108 horas de trabajo</strong>, unos 13,5 días de 8 horas: más de la mitad del sueldo de un mes.</p>
+<h2>Para qué sirve</h2>
+<p>Pensar en horas de trabajo en vez de en euros ayuda a decidir si una compra merece la pena. Para los gastos pequeños que se repiten, prueba la calculadora de gastos hormiga.</p>
+""",
+        "faq": [
+            ("¿Uso el sueldo bruto o el neto?", "El neto, lo que te ingresan. El bruto incluye impuestos y cotizaciones que nunca llegas a gastar."),
+            ("¿Y si cobro 14 pagas?", "Suma lo que cobras en todo el año, con las pagas extra, y divídelo entre 12. Así la hora sale con su valor real."),
+            ("¿Por qué contar el trayecto?", "Porque es tiempo que dedicas al trabajo aunque no te lo paguen. Con él ves lo que vale de verdad cada hora de tu vida laboral."),
+        ],
+        "relacionadas": ["gastos-hormiga", "coste-oportunidad", "tiempo-ahorrar-compra", "sueldo-por-hora"],
+    },
+    {
+        "slug": "rentabilidad-master",
+        "titulo": "Cuánto tardo en recuperar lo que cuesta un máster",
+        "titulo_seo": "Calculadora de rentabilidad de un máster: años para recuperar la inversión",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula si te compensa hacer un máster: lo que cuesta de verdad, cuántos años tardas en recuperarlo con la subida de sueldo y lo que ganas a largo plazo.",
+        "palabras": ["merece la pena un master", "rentabilidad de un master", "cuanto tardo en recuperar un master", "compensa hacer un master", "retorno inversion master", "roi master mba"],
+        "intro": "Escribe lo que cuesta el máster, el sueldo que dejas de ganar mientras estudias y cuánto esperas cobrar de más después. Verás en cuántos años lo recuperas.",
+        "campos": [
+            {"id": "mat", "etiqueta": "Precio del máster", "valor": 8000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "otros", "etiqueta": "Otros gastos (libros, alojamiento, viajes)", "valor": 2000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "meses", "etiqueta": "Meses que dejas de trabajar", "valor": 0, "unidad": "meses", "min": 0, "paso": 1},
+            {"id": "neto", "etiqueta": "Sueldo neto al mes que dejarías de cobrar", "valor": 1500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "sub", "etiqueta": "Cuánto más cobrarás al año, en neto, gracias al máster", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "anios", "etiqueta": "Años de vida laboral que te quedan", "valor": 30, "unidad": "años", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var dejas = v.meses * v.neto;
+var coste = v.mat + v.otros + dejas;
+if (v.sub <= 0) return "Si el máster no te sube el sueldo, nunca recuperarás económicamente lo que cuesta (" + coste.toLocaleString("es-ES") + " €).";
+var rec = coste / v.sub;
+var gan = v.sub * v.anios - coste;
+var res = [
+  ["Años para recuperar lo que cuesta", rec, "anios"],
+  ["Coste total del máster", coste, "eur"],
+  ["Sueldo que dejas de ganar", dejas, "eur"],
+  ["Ganancia neta en tu vida laboral", gan, "eur"],
+  ["Rentabilidad total (ROI)", coste > 0 ? gan / coste * 100 : 0, "pct"],
+];
+res.push(["Veredicto", rec <= 3 ? "Se recupera rápido: económicamente compensa" : (rec <= v.anios ? "Se recupera, pero tarda; valora si la subida de sueldo es realista" : "No se recupera en tu vida laboral"), "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste total = precio + otros gastos + meses sin trabajar × sueldo neto</code>
+<code class="formula">años para recuperarlo = coste total / subida de sueldo neto al año</code>
+<code class="formula">ganancia en la vida laboral = subida anual × años que te quedan − coste total</code>
+<p>El sueldo que dejas de cobrar mientras estudias es un coste tan real como la matrícula, y a menudo el más alto.</p>
+<h2>Ejemplo</h2>
+<p>Un máster de 8.000 € con 2.000 € de otros gastos, compatible con el trabajo, cuesta 10.000 €. Si después cobras 3.000 € netos más al año, lo recuperas en <strong>3,3 años</strong>. En 30 años de vida laboral te deja 80.000 € de ganancia: un 800 % de rentabilidad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo difícil es saber cuánto subirá tu sueldo. Mira las ofertas de empleo de tu sector con y sin el máster, o pregunta a antiguos alumnos. La calculadora no tiene en cuenta otras ventajas, como los contactos o el cambio de sector, ni las becas o deducciones que puedas tener.</p>
+""",
+        "faq": [
+            ("¿Cuento la subida en bruto o en neto?", "En neto, lo que de verdad te llega, porque el máster también lo pagas con dinero neto."),
+            ("¿Qué pasa si tengo que dejar de trabajar?", "Pon los meses que no vas a cobrar y tu sueldo neto. Ese dinero que no ganas suele pesar más que el precio del máster."),
+            ("¿Y si mi empresa paga una parte?", "Resta del precio lo que pague tu empresa. Si te pide permanencia a cambio, tenlo en cuenta antes de decidir."),
+        ],
+        "relacionadas": ["subida-salarial", "comparar-ofertas-trabajo", "roi-formacion-empleados", "coste-oportunidad"],
+    },
+    {
+        "slug": "ganancias-carrera-profesional",
+        "titulo": "Cuánto ganaré en toda mi vida laboral",
+        "titulo_seo": "Calculadora de cuánto dinero ganarás en toda tu vida laboral",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto dinero ganarás trabajando hasta la jubilación según tu sueldo, tu edad y las subidas de cada año, también en euros de hoy.",
+        "palabras": ["cuanto ganare en mi vida", "dinero que ganare hasta jubilarme", "ganancias vida laboral", "cuanto gana una persona en su vida", "sueldo acumulado hasta la jubilacion", "ingresos de toda la vida"],
+        "intro": "Escribe tu sueldo, tu edad y la edad a la que piensas jubilarte. Verás cuánto dinero pasará por tus manos en toda tu vida laboral.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto anual actual", "valor": 25000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "e", "etiqueta": "Edad actual", "valor": 30, "unidad": "años", "min": 14, "max": 80, "paso": 1},
+            {"id": "j", "etiqueta": "Edad a la que te jubilarás", "valor": 67, "unidad": "años", "min": 15, "max": 80, "paso": 1},
+            {"id": "sub", "etiqueta": "Subida media del sueldo cada año", "valor": 2, "unidad": "%", "min": -10, "max": 30, "paso": 0.1},
+            {"id": "inf", "etiqueta": "Inflación media prevista", "valor": 2.5, "unidad": "%", "min": -5, "max": 30, "paso": 0.1, "ayuda": "Para traducir el total a euros de hoy."},
+        ],
+        "calculo": r"""
+var n = Math.round(v.j - v.e);
+if (n <= 0) return "La edad de jubilación tiene que ser mayor que tu edad actual.";
+var tot = 0, real = 0, s = v.s;
+for (var k = 0; k < n; k++) {
+  s = v.s * Math.pow(1 + v.sub / 100, k);
+  tot += s;
+  real += s / Math.pow(1 + v.inf / 100, k);
+}
+return [
+  ["Total bruto que ganarás", tot, "eur0"],
+  ["El mismo total en euros de hoy", real, "eur0"],
+  ["Años que te quedan de trabajo", n, "int"],
+  ["Sueldo en tu último año", s, "eur0"],
+  ["Sueldo medio al año", tot / n, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Sumamos el sueldo de cada año desde ahora hasta la jubilación, haciendo crecer el sueldo con la subida media:</p>
+<code class="formula">total = Σ sueldo × (1 + subida)<sup>k</sup>, para k = 0 … años − 1</code>
+<p>Para expresarlo en euros de hoy, cada año se divide entre (1 + inflación)<sup>k</sup>. Así ves lo que podrás comprar con ese dinero a precios actuales.</p>
+<h2>Ejemplo</h2>
+<p>Con 30 años, un sueldo de 25.000 € brutos y subidas del 2 % al año, hasta los 67 trabajarás 37 años y ganarás <strong>1,35 millones de euros</strong> brutos. Con una inflación del 2,5 %, en euros de hoy son unos 848.000 €, porque las subidas no llegan a compensar la subida de precios.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una cifra bruta: de ella salen impuestos, cotizaciones y todos tus gastos. Sirve para darse cuenta de que lo importante no es solo cuánto ganas, sino qué parte consigues ahorrar e invertir. No tiene en cuenta periodos sin trabajo, cambios de empleo ni ascensos.</p>
+""",
+        "faq": [
+            ("¿Qué subida de sueldo pongo?", "Si no sabes qué poner, usa una cifra parecida a la inflación (2-3 %). Si esperas ascensos, sube un poco la cifra."),
+            ("¿Por qué sale menos en euros de hoy?", "Porque con los años los precios suben. Si tu sueldo crece menos que la inflación, pierdes poder adquisitivo aunque cobres más euros."),
+            ("¿Incluye la pensión?", "No: solo los sueldos hasta la edad de jubilación que escribas."),
+        ],
+        "relacionadas": ["perdida-poder-adquisitivo", "subida-salarial", "dias-para-jubilacion", "jornada-anual-horas"],
+    },
+    {
+        "slug": "tarifa-redactor-articulo",
+        "titulo": "Cuánto cobrar por un artículo como redactor",
+        "titulo_seo": "Calculadora de tarifa de redactor: cuánto cobrar por artículo o por palabra",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por un artículo o por palabra según el tiempo que te lleva escribirlo y lo que quieres ganar por hora.",
+        "palabras": ["cuanto cobrar por un articulo", "tarifa redactor por palabra", "precio articulo blog", "cuanto cobra un redactor freelance", "precio por palabra redaccion", "tarifa copywriter"],
+        "intro": "Escribe la longitud del artículo, lo rápido que escribes y lo que quieres ganar por hora. Verás el precio por artículo, por palabra y cuántos necesitas al mes.",
+        "campos": [
+            {"id": "pal", "etiqueta": "Palabras del artículo", "valor": 1500, "unidad": "palabras", "min": 1, "paso": 100},
+            {"id": "vel", "etiqueta": "Palabras que escribes por hora", "valor": 500, "unidad": "palabras", "min": 1, "paso": 50},
+            {"id": "doc", "etiqueta": "Horas de documentación, SEO e imágenes por artículo", "valor": 1.5, "unidad": "h", "min": 0, "paso": 0.25},
+            {"id": "cam", "etiqueta": "Horas de revisión y cambios del cliente", "valor": 0.5, "unidad": "h", "min": 0, "paso": 0.25},
+            {"id": "ph", "etiqueta": "Lo que quieres ganar por hora", "valor": 30, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "obj", "etiqueta": "Ingresos que quieres al mes", "valor": 2000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var h = v.pal / v.vel + v.doc + v.cam;
+var precio = h * v.ph;
+var res = [
+  ["Precio del artículo", precio, "eur"],
+  ["Precio por palabra", precio / v.pal, "num"],
+  ["Precio por cada 1.000 palabras", precio / v.pal * 1000, "eur"],
+  ["Horas por artículo", h, "horas"],
+];
+if (precio > 0 && v.obj > 0) {
+  var n = Math.ceil(v.obj / precio);
+  res.push(["Artículos al mes para tus ingresos", n, "int"]);
+  res.push(["Horas al mes que te llevarán", n * h, "horas"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas por artículo = palabras / palabras por hora + documentación + cambios</code>
+<code class="formula">precio = horas por artículo × lo que quieres ganar por hora</code>
+<p>El tiempo de escribir es solo una parte: buscar información, preparar el SEO, elegir imágenes y atender los cambios del cliente también son horas de trabajo que hay que cobrar.</p>
+<h2>Ejemplo</h2>
+<p>Un artículo de 1.500 palabras, escribiendo a 500 por hora, son 3 horas de redacción. Con 1,5 horas de documentación y SEO y media hora de cambios, son 5 horas. A 30 € la hora, el artículo vale <strong>150 €</strong>: 0,10 € por palabra. Para ganar 2.000 € al mes necesitas 14 artículos, unas 70 horas.</p>
+<h2>Cómo usarlo</h2>
+<p>Si el cliente paga por palabra, compara su oferta con el precio por palabra que te sale. Para saber cuánto tienes que ganar por hora para cubrir impuestos, cuota y vacaciones, usa la calculadora de tarifa freelance.</p>
+""",
+        "faq": [
+            ("¿Es mejor cobrar por palabra o por artículo?", "Por palabra es fácil de comparar, pero no premia los textos que exigen mucha investigación. Un precio por artículo, calculado con las horas reales, suele ser más justo."),
+            ("¿Cuántas palabras escribe un redactor por hora?", "Entre 400 y 800 palabras por hora en temas que conoce bien; bastante menos si tiene que documentarse mucho o el tema es técnico."),
+            ("¿El precio incluye impuestos?", "No. Es tu precio sin IVA ni retenciones; añade los impuestos que correspondan en la factura."),
+        ],
+        "relacionadas": ["tarifa-freelance", "tarifa-traduccion-palabra", "contador-de-palabras", "presupuesto-proyecto-freelance"],
+    },
+    {
+        "slug": "pomodoros-jornada",
+        "titulo": "Plan de pomodoros para la jornada",
+        "titulo_seo": "Calculadora pomodoro: cuántos pomodoros caben en tu jornada y a qué hora",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántos pomodoros caben en tu tiempo de trabajo y a qué hora empieza cada uno, con descansos cortos y largos.",
+        "palabras": ["tecnica pomodoro", "cuantos pomodoros en un dia", "horario pomodoro", "calculadora pomodoro", "plan pomodoro 25 5", "pomodoros en 8 horas"],
+        "intro": "Escribe a qué hora empiezas y cuánto tiempo tienes. Te decimos cuántos pomodoros caben y el horario de cada uno.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Hora de empezar", "tipo": "texto", "valor": "9:00", "ejemplo": "9:00"},
+            {"id": "tiempo", "etiqueta": "Tiempo disponible", "valor": 4, "unidad": "h", "min": 0.5, "max": 24, "paso": 0.25},
+            {"id": "pom", "etiqueta": "Duración de cada pomodoro", "valor": 25, "unidad": "min", "min": 5, "paso": 5},
+            {"id": "dc", "etiqueta": "Descanso corto", "valor": 5, "unidad": "min", "min": 0, "paso": 1},
+            {"id": "dl", "etiqueta": "Descanso largo", "valor": 15, "unidad": "min", "min": 0, "paso": 5},
+            {"id": "cada", "etiqueta": "Descanso largo cada", "valor": 4, "unidad": "pomodoros", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var m = String(v.ini || "").trim().match(/^(\d{1,2})(?:[:.h](\d{2}))?$/);
+if (!m || +m[1] > 23) return "Escribe la hora de empezar así: 9:00.";
+var base = +m[1] * 60 + +(m[2] || 0), total = v.tiempo * 60;
+function hora(x) { x = Math.round(base + x) % 1440; return Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
+var t = 0, n = 0, desc = 0, plan = [];
+while (t + v.pom <= total + 1e-9) {
+  plan.push(hora(t) + "–" + hora(t + v.pom));
+  t += v.pom; n++;
+  var d = n % v.cada === 0 ? v.dl : v.dc;
+  if (t + d + v.pom > total + 1e-9) break;
+  t += d; desc += d;
+}
+if (!n) return "No te cabe ni un pomodoro en ese tiempo.";
+return [
+  ["Pomodoros que caben", n, "int"],
+  ["Tiempo de concentración", n * v.pom / 60, "horas"],
+  ["Tiempo de descanso (minutos)", desc, "int"],
+  ["Hora a la que terminas el último", hora(t), "texto"],
+  ["Horario", plan.join(" · "), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona la técnica pomodoro</h2>
+<p>Trabajas concentrado durante un bloque de tiempo, el pomodoro (normalmente 25 minutos), y descansas unos minutos. Cada cierto número de pomodoros (normalmente 4) haces un descanso más largo.</p>
+<h2>Cómo se calcula</h2>
+<p>Vamos colocando pomodoros y descansos desde la hora de empezar mientras quepa un pomodoro entero en el tiempo disponible. Después del último no se cuenta descanso.</p>
+<code class="formula">un ciclo = cada × pomodoro + (cada − 1) × descanso corto + descanso largo</code>
+<h2>Ejemplo</h2>
+<p>Empezando a las 9:00 con 4 horas, pomodoros de 25 minutos, descansos de 5 y uno largo de 15 cada 4: caben <strong>7 pomodoros</strong>, casi 3 horas de concentración, y el último termina a las 12:35. El tiempo de descanso se da en minutos.</p>
+""",
+        "faq": [
+            ("¿Cuántos pomodoros se pueden hacer en un día?", "En una jornada de 8 horas caben unos 14 o 15, pero mucha gente hace entre 8 y 12 de concentración real y dedica el resto a reuniones y tareas pequeñas."),
+            ("¿Puedo cambiar la duración de los pomodoros?", "Sí. Hay quien prefiere bloques de 50 minutos con 10 de descanso. Pon la duración que te funcione."),
+            ("¿Qué hago en el descanso?", "Levántate, estira las piernas o mira lejos de la pantalla. Lo importante es desconectar de la tarea para volver con la cabeza fresca."),
+        ],
+        "relacionadas": ["planificador-de-estudio", "hora-salida-trabajo", "productividad-por-hora", "calculadora-horas"],
+    },
 ]
