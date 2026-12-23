@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del tiempo de una copia de seguridad | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tarda en hacerse una copia de seguridad completa o incremental según el tamaño de los datos y la velocidad del disco, la red o la nube.">
+<link rel="canonical" href="https://todocalcula.es/copia-seguridad-tiempo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del tiempo de una copia de seguridad | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tarda en hacerse una copia de seguridad completa o incremental según el tamaño de los datos y la velocidad del disco, la red o la nube.">
+<meta property="og:url" content="https://todocalcula.es/copia-seguridad-tiempo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "¿Cuánto tarda una copia de seguridad?", "url": "https://todocalcula.es/copia-seguridad-tiempo/", "description": "Calcula cuánto tarda en hacerse una copia de seguridad completa o incremental según el tamaño de los datos y la velocidad del disco, la red o la nube.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es una copia incremental?", "acceptedAnswer": {"@type": "Answer", "text": "Una copia que solo guarda lo que ha cambiado desde la anterior. Tras la primera copia completa, las siguientes suelen tardar minutos."}}, {"@type": "Question", "name": "¿Por qué va más lento con muchos archivos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque por cada archivo el sistema tiene que crear la entrada, leer sus datos y cerrar, y eso añade una pausa fija que con miles de archivos pesa más que el tamaño."}}, {"@type": "Question", "name": "¿Qué es la regla 3-2-1?", "acceptedAnswer": {"@type": "Answer", "text": "Tener 3 copias de tus datos, en 2 soportes distintos y 1 de ellas fuera de casa, por ejemplo en la nube."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "¿Cuánto tarda una copia de seguridad?", "item": "https://todocalcula.es/copia-seguridad-tiempo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>¿Cuánto tarda una copia de seguridad?</span></nav>
+  <h1>¿Cuánto tarda una copia de seguridad?</h1>
+  <p class="intro">Pon cuántos datos vas a copiar y a dónde. Para la nube, la velocidad que cuenta es la de subida de tu conexión.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tam"><span class="et">Datos a copiar</span><input type="number" inputmode="decimal" step="any" min="0" id="tam" name="tam" value="500"></label><label class="campo" for="ud"><span class="et">Unidad</span><select id="ud" name="ud"><option value="GB" selected>GB</option><option value="TB">TB</option></select></label><label class="campo" for="medio"><span class="et">Destino de la copia</span><select id="medio" name="medio"><option value="usb2">Disco externo USB 2.0 (unos 35 MB/s)</option><option value="usb3" selected>Disco duro externo USB 3.0 (unos 120 MB/s)</option><option value="ssdusb">SSD externo USB 3.2 (unos 450 MB/s)</option><option value="nas1g">NAS por cable Gigabit (unos 110 MB/s)</option><option value="wifi">NAS por wifi (unos 40 MB/s)</option><option value="nube">Nube: escribo mi velocidad de subida</option><option value="propio">Otro: escribo la velocidad en MB/s</option></select></label><label class="campo" for="mbs" data-segun="{&quot;medio&quot;: {&quot;usb2&quot;: null, &quot;usb3&quot;: null, &quot;ssdusb&quot;: null, &quot;nas1g&quot;: null, &quot;wifi&quot;: null, &quot;nube&quot;: null}}"><span class="et">Velocidad de copia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mbs" name="mbs" value="200"><span>MB/s</span></div></label><label class="campo" for="sub" data-segun="{&quot;medio&quot;: {&quot;usb2&quot;: null, &quot;usb3&quot;: null, &quot;ssdusb&quot;: null, &quot;nas1g&quot;: null, &quot;wifi&quot;: null, &quot;propio&quot;: null}}"><span class="et">Velocidad de subida</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="sub" name="sub" value="100"><span>Mbps</span></div></label><label class="campo" for="cambio"><span class="et">Datos que cambian entre copias</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="cambio" name="cambio" value="5"><span>%</span></div><small>Para estimar una copia incremental, que solo copia lo nuevo.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El tiempo es el tamaño de los datos dividido entre la velocidad real de copia:</p>
+<code class="formula">tiempo (s) = datos (MB) / velocidad (MB/s)</code>
+<p>Para la nube, la velocidad de subida en megabits se divide entre 8 para pasarla a megabytes y se le quita un 10 % por el protocolo.</p>
+<h2>Ejemplo</h2>
+<p>500 GB a un disco USB 3.0 a 120 MB/s: 500 000 / 120 = 4167 s, es decir, <strong>1 h 9 min</strong>. Subirlos a la nube con 100 Mbps de subida (unos 11,25 MB/s) lleva unas 12 horas y media.</p>
+<h2>Velocidades orientativas</h2>
+<p>Las velocidades de la lista son típicas copiando archivos grandes. Con muchos archivos pequeños (fotos, documentos) la copia puede ir varias veces más lenta.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es una copia incremental?</summary><p>Una copia que solo guarda lo que ha cambiado desde la anterior. Tras la primera copia completa, las siguientes suelen tardar minutos.</p></details><details><summary>¿Por qué va más lento con muchos archivos?</summary><p>Porque por cada archivo el sistema tiene que crear la entrada, leer sus datos y cerrar, y eso añade una pausa fija que con miles de archivos pesa más que el tamaño.</p></details><details><summary>¿Qué es la regla 3-2-1?</summary><p>Tener 3 copias de tus datos, en 2 soportes distintos y 1 de ellas fuera de casa, por ejemplo en la nube.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tiempo-descarga/"><strong>Calculadora de tiempo de descarga</strong><span>Calcula cuánto tarda en descargarse un archivo, juego o película según su tamaño y la velocidad de tu fibra o de tus datos móviles.</span></a><a class="tarjeta" href="../megabits-a-megabytes/"><strong>Pasar Mbps a MB/s (megabits a megabytes por segundo)</strong><span>Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.</span></a><a class="tarjeta" href="../raid-capacidad/"><strong>Calculadora de RAID: capacidad útil de RAID 0, 1, 5, 6 y 10</strong><span>Calcula la capacidad útil de un RAID 0, 1, 5, 6 o 10 según el número y el tamaño de los discos, cuántos pueden fallar y cuánto espacio se pierde.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tam", "tipo": "numero"}, {"id": "ud", "tipo": "opciones"}, {"id": "medio", "tipo": "opciones"}, {"id": "mbs", "tipo": "numero"}, {"id": "sub", "tipo": "numero"}, {"id": "cambio", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var vel = { usb2: 35, usb3: 120, ssdusb: 450, nas1g: 110, wifi: 40 };
+var r = v.medio === "propio" ? v.mbs : v.medio === "nube" ? v.sub / 8 * 0.9 : vel[v.medio];
+if (!(r > 0)) return "La velocidad tiene que ser mayor que 0.";
+if (v.tam < 0) return "Los datos no pueden ser negativos.";
+var mb = v.tam * (v.ud === "TB" ? 1e6 : 1000), s = mb / r;
+var dur = function (x) {
+  var m = Math.round(x / 60);
+  if (m < 1) return Math.max(1, Math.round(x)) + " s";
+  if (m < 60) return m + " min";
+  var h = Math.floor(m / 60), mi = m % 60;
+  if (h < 48) return h + " h " + mi + " min";
+  return (x / 86400).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " días";
+};
+return [["Copia completa", dur(s), "texto"], ["Copia incremental", dur(s * v.cambio / 100), "texto"],
+        ["Velocidad usada (MB/s)", r, "num"], ["Datos por hora (GB)", r * 3.6, "num"], ["Horas de la copia completa", s / 3600, "horas"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

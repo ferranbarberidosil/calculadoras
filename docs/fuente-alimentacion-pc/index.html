@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué fuente de alimentación necesito? Calculadora de vatios del PC | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos vatios de fuente de alimentación necesita tu PC según el procesador, la tarjeta gráfica, los discos y los ventiladores, con margen de seguridad.">
+<link rel="canonical" href="https://todocalcula.es/fuente-alimentacion-pc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Qué fuente de alimentación necesito? Calculadora de vatios del PC | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos vatios de fuente de alimentación necesita tu PC según el procesador, la tarjeta gráfica, los discos y los ventiladores, con margen de seguridad.">
+<meta property="og:url" content="https://todocalcula.es/fuente-alimentacion-pc/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de fuente de alimentación para PC", "url": "https://todocalcula.es/fuente-alimentacion-pc/", "description": "Calcula cuántos vatios de fuente de alimentación necesita tu PC según el procesador, la tarjeta gráfica, los discos y los ventiladores, con margen de seguridad.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Una fuente de más vatios gasta más luz?", "acceptedAnswer": {"@type": "Answer", "text": "No: el PC solo toma lo que necesita. Una fuente sobredimensionada solo cuesta más dinero y puede ser algo menos eficiente con poca carga."}}, {"@type": "Question", "name": "¿Qué significa la certificación 80 Plus?", "acceptedAnswer": {"@type": "Answer", "text": "Indica la eficiencia: una fuente 80 Plus Gold pierde en calor menos del 10 % de la energía a media carga. Cuanto mejor la certificación, menos gasta en la pared."}}, {"@type": "Question", "name": "¿Dónde veo el consumo de mi gráfica?", "acceptedAnswer": {"@type": "Answer", "text": "En la ficha del fabricante aparece como TGP, TBP o «consumo de la tarjeta», junto con la fuente mínima recomendada."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de fuente de alimentación para PC", "item": "https://todocalcula.es/fuente-alimentacion-pc/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de fuente de alimentación para PC</span></nav>
+  <h1>Calculadora de fuente de alimentación para PC</h1>
+  <p class="intro">Pon el consumo de tu procesador y de tu tarjeta gráfica (vienen en sus especificaciones como TDP o TGP) y cuántos discos y ventiladores llevas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cpu"><span class="et">Consumo del procesador (TDP)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="cpu" name="cpu" value="125"><span>W</span></div><small>Si el fabricante da un consumo máximo en turbo (PPT o PL2), usa ese.</small></label><label class="campo" for="gpu"><span class="et">Consumo de la tarjeta gráfica (TGP)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="gpu" name="gpu" value="220"><span>W</span></div><small>Pon 0 si usas la gráfica integrada.</small></label><label class="campo" for="ssd"><span class="et">Número de SSD</span><input type="number" inputmode="decimal" step="1" min="0" id="ssd" name="ssd" value="2"></label><label class="campo" for="hdd"><span class="et">Número de discos duros mecánicos</span><input type="number" inputmode="decimal" step="1" min="0" id="hdd" name="hdd" value="0"></label><label class="campo" for="fan"><span class="et">Número de ventiladores</span><input type="number" inputmode="decimal" step="1" min="0" id="fan" name="fan" value="4"></label><label class="campo" for="otros"><span class="et">Placa base, memoria RAM y USB</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="otros" name="otros" value="60"><span>W</span></div></label><label class="campo" for="margen"><span class="et">Margen de seguridad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="margen" name="margen" value="30"><span>%</span></div><small>Entre un 20 y un 40 % para picos de consumo y para que la fuente trabaje holgada.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Se suma lo que puede consumir cada componente a la vez y se le añade un margen. Después se elige el primer tamaño de fuente comercial que lo cubre:</p>
+<code class="formula">consumo = CPU + GPU + 5 W por SSD + 9 W por disco duro + 3 W por ventilador + placa y RAM</code>
+<code class="formula">fuente ≥ consumo · (1 + margen)</code>
+<h2>Ejemplo</h2>
+<p>Un procesador de 125 W, una gráfica de 220 W, 2 SSD, 4 ventiladores y 60 W de placa y RAM suman 427 W. Con un 30 % de margen salen 555 W, así que la fuente recomendada es de <strong>650 W</strong>.</p>
+<h2>Por qué hace falta margen</h2>
+<p>Las tarjetas gráficas modernas tienen picos de consumo de milisegundos muy por encima de su TGP, y una fuente rinde mejor y hace menos ruido entre el 40 y el 80 % de su carga. Consulta también la fuente mínima que recomienda el fabricante de tu gráfica.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Una fuente de más vatios gasta más luz?</summary><p>No: el PC solo toma lo que necesita. Una fuente sobredimensionada solo cuesta más dinero y puede ser algo menos eficiente con poca carga.</p></details><details><summary>¿Qué significa la certificación 80 Plus?</summary><p>Indica la eficiencia: una fuente 80 Plus Gold pierde en calor menos del 10 % de la energía a media carga. Cuanto mejor la certificación, menos gasta en la pared.</p></details><details><summary>¿Dónde veo el consumo de mi gráfica?</summary><p>En la ficha del fabricante aparece como TGP, TBP o «consumo de la tarjeta», junto con la fuente mínima recomendada.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../consumo-ordenador/"><strong>¿Cuánto gasta de luz un ordenador o una consola?</strong><span>Calcula cuánto gasta de luz al mes y al año tu PC, portátil, PlayStation, Xbox o Switch según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../vatios-a-amperios/"><strong>Calculadora de vatios a amperios (y amperios a vatios)</strong><span>Convierte vatios a amperios o amperios a vatios en corriente continua, monofásica (230 V) o trifásica (400 V), con el factor de potencia.</span></a><a class="tarjeta" href="../consumo-electrico/"><strong>Calculadora de consumo eléctrico</strong><span>Calcula cuánto gasta un electrodoméstico en luz al día, al mes y al año según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cpu", "tipo": "numero"}, {"id": "gpu", "tipo": "numero"}, {"id": "ssd", "tipo": "numero"}, {"id": "hdd", "tipo": "numero"}, {"id": "fan", "tipo": "numero"}, {"id": "otros", "tipo": "numero"}, {"id": "margen", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var c = v.cpu + v.gpu + v.ssd * 5 + v.hdd * 9 + v.fan * 3 + v.otros;
+if (c < 0) return "Los consumos no pueden ser negativos.";
+var rec = c * (1 + v.margen / 100);
+var tallas = [300, 400, 450, 500, 550, 650, 750, 850, 1000, 1200, 1300, 1600, 2000], t = "más de 2000 W";
+for (var i = 0; i < tallas.length; i++) if (tallas[i] >= rec) { t = tallas[i] + " W"; break; }
+return [["Fuente recomendada", t, "texto"], ["Consumo máximo estimado (W)", c, "int"],
+        ["Potencia con margen (W)", rec, "int"],
+        ["Carga de la fuente recomendada a consumo máximo", t.indexOf("más") < 0 ? c / parseInt(t, 10) * 100 : NaN, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

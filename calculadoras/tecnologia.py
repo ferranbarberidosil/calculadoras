@@ -397,7 +397,7 @@ return [["Coste total", tot, "eur"], ["Coste medio al año", tot / v.anios, "eur
         "titulo": "¿Es segura mi contraseña? Tiempo para adivinarla",
         "titulo_seo": "Comprobar la fortaleza de una contraseña: tiempo de fuerza bruta",
         "categoria": "tecnologia-e-informatica",
-        "descripcion": "Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta, online o con una tarjeta gráfica. Todo se calcula en tu navegador.",
+        "descripcion": "Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta. Se calcula en tu navegador, sin enviarla.",
         "palabras": ["fortaleza contraseña", "es segura mi contraseña", "tiempo fuerza bruta", "entropia contraseña", "cuanto se tarda en hackear una contraseña"],
         "intro": "Escribe una contraseña parecida a la tuya (mejor no la real: misma longitud y tipos de caracteres). No se envía a ningún sitio: el cálculo se hace en tu navegador.",
         "campos": [

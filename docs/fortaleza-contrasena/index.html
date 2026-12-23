@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprobar la fortaleza de una contraseña: tiempo de fuerza bruta | TodoCalcula</title>
+<meta name="description" content="Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta. Se calcula en tu navegador, sin enviarla.">
+<link rel="canonical" href="https://todocalcula.es/fortaleza-contrasena/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comprobar la fortaleza de una contraseña: tiempo de fuerza bruta | TodoCalcula">
+<meta property="og:description" content="Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta. Se calcula en tu navegador, sin enviarla.">
+<meta property="og:url" content="https://todocalcula.es/fortaleza-contrasena/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "¿Es segura mi contraseña? Tiempo para adivinarla", "url": "https://todocalcula.es/fortaleza-contrasena/", "description": "Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta. Se calcula en tu navegador, sin enviarla.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se envía mi contraseña a algún sitio?", "acceptedAnswer": {"@type": "Answer", "text": "No. El cálculo se hace en tu navegador y no se guarda ni se envía. Aun así, es buena costumbre probar con una contraseña parecida y no con la real."}}, {"@type": "Question", "name": "¿Qué longitud mínima recomiendan?", "acceptedAnswer": {"@type": "Answer", "text": "La guía del NIST (SP 800-63B) pide al menos 8 caracteres y recomienda permitir 64 o más. En la práctica, 12 caracteres aleatorios o una frase de 4 o 5 palabras al azar es una buena base."}}, {"@type": "Question", "name": "¿Es mejor una frase de palabras?", "acceptedAnswer": {"@type": "Answer", "text": "Una frase de varias palabras elegidas al azar es larga y fácil de recordar. Si las palabras son aleatorias, es muy difícil de adivinar."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "¿Es segura mi contraseña? Tiempo para adivinarla", "item": "https://todocalcula.es/fortaleza-contrasena/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>¿Es segura mi contraseña? Tiempo para adivinarla</span></nav>
+  <h1>¿Es segura mi contraseña? Tiempo para adivinarla</h1>
+  <p class="intro">Escribe una contraseña parecida a la tuya (mejor no la real: misma longitud y tipos de caracteres). No se envía a ningún sitio: el cálculo se hace en tu navegador.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pwd"><span class="et">Contraseña</span><input type="text" autocomplete="off" id="pwd" name="pwd" value="Gato.Verde-2024" placeholder="Escribe una contraseña de prueba"></label><label class="campo" for="atq"><span class="et">Tipo de ataque</span><select id="atq" name="atq"><option value="online">Online, contra una web con límite (1000 intentos/s)</option><option value="lento">Robo de la base de datos con hash lento, tipo bcrypt (100 000 intentos/s)</option><option value="rapido" selected>Robo con hash rápido, tipo MD5, con tarjetas gráficas (10 000 millones/s)</option><option value="masivo">Granja de ordenadores muy potente (1 billón/s)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Se mira qué tipos de caracteres usa la contraseña (26 minúsculas, 26 mayúsculas, 10 cifras, 33 símbolos) y se calcula cuántas combinaciones hay de esa longitud. La <strong>entropía</strong> lo expresa en bits:</p>
+<code class="formula">entropía = longitud · log₂(caracteres posibles) &nbsp;&nbsp; tiempo medio = 2^(entropía − 1) / intentos por segundo</code>
+<p>Se divide entre dos porque, de media, el atacante acierta tras probar la mitad de las combinaciones.</p>
+<h2>Ejemplo</h2>
+<p>«Gato.Verde-2024» tiene 15 caracteres de los cuatro tipos (95 posibles): 15 · log₂ 95 = <strong>98,5 bits</strong>. Por fuerza bruta pura tardaría muchísimo incluso a 10 000 millones de intentos por segundo.</p>
+<h2>Límites del cálculo</h2>
+<p>Es el caso de la fuerza bruta pura. Los atacantes reales prueban antes diccionarios, nombres, fechas y contraseñas filtradas, así que una contraseña con palabras conocidas es más débil de lo que indica la entropía. Lo más seguro es una contraseña larga y aleatoria, distinta en cada web, guardada en un gestor de contraseñas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Se envía mi contraseña a algún sitio?</summary><p>No. El cálculo se hace en tu navegador y no se guarda ni se envía. Aun así, es buena costumbre probar con una contraseña parecida y no con la real.</p></details><details><summary>¿Qué longitud mínima recomiendan?</summary><p>La guía del NIST (SP 800-63B) pide al menos 8 caracteres y recomienda permitir 64 o más. En la práctica, 12 caracteres aleatorios o una frase de 4 o 5 palabras al azar es una buena base.</p></details><details><summary>¿Es mejor una frase de palabras?</summary><p>Una frase de varias palabras elegidas al azar es larga y fácil de recordar. Si las palabras son aleatorias, es muy difícil de adivinar.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../generador-de-contrasenas/"><strong>Generador de contraseñas seguras</strong><span>Genera una contraseña aleatoria y segura con la longitud y los tipos de caracteres que elijas, y mira su fortaleza y cuánto se tardaría en romperla.</span></a><a class="tarjeta" href="../texto-a-binario/"><strong>Conversor de texto a binario</strong><span>Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.</span></a><a class="tarjeta" href="../combinaciones-permutaciones/"><strong>Calculadora de combinaciones, variaciones y permutaciones</strong><span>Calcula combinaciones, variaciones y permutaciones, con y sin repetición, a partir de n elementos tomados de k en k. Con las fórmulas de combinatoria.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pwd", "tipo": "texto"}, {"id": "atq", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var p = String(v.pwd), ch = Array.from(p), L = ch.length;
+if (!L) return "Escribe una contraseña para ver su fortaleza.";
+var low = /[a-z]/.test(p), up = /[A-Z]/.test(p), dig = /[0-9]/.test(p), sym = /[ -\/:-@\[-`{-~]/.test(p), otro = /[^\x20-\x7e]/.test(p);
+var pool = (low ? 26 : 0) + (up ? 26 : 0) + (dig ? 10 : 0) + (sym ? 33 : 0) + (otro ? 100 : 0);
+var bits = L * Math.log2(pool);
+var rate = { online: 1e3, lento: 1e5, rapido: 1e10, masivo: 1e12 }[v.atq];
+var comunes = ["123456", "123456789", "12345678", "password", "qwerty", "111111", "12345", "1234567890", "abc123", "contraseña", "iloveyou", "admin", "000000", "123123", "password1", "qwerty123", "1q2w3e4r", "teamo", "barcelona", "realmadrid"];
+var seg = Math.pow(2, bits - 1) / rate;
+var dur = function (s) {
+  if (s < 1) return "menos de 1 segundo";
+  var u = [[31557600, "años"], [86400, "días"], [3600, "horas"], [60, "minutos"], [1, "segundos"]];
+  for (var i = 0; i < u.length; i++) if (s >= u[i][0]) {
+    var x = s / u[i][0];
+    if (i === 0 && x >= 1e12) return "más de un billón de años";
+    if (i === 0 && x >= 1e6) return (x / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " millones de años";
+    return x.toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " " + u[i][1];
+  }
+};
+var nivel = bits < 28 ? "Muy débil" : bits < 36 ? "Débil" : bits < 60 ? "Aceptable" : bits < 80 ? "Fuerte" : "Muy fuerte";
+var aviso = "Ninguno";
+if (comunes.indexOf(p.toLowerCase()) >= 0) { nivel = "Muy débil"; aviso = "Está entre las contraseñas más usadas: se adivina al instante con un diccionario"; seg = 0; }
+else if (/^(.)\1+$/.test(p)) { nivel = "Muy débil"; aviso = "Es un mismo carácter repetido"; }
+else if (/^[a-zñ]+[0-9]{1,4}$/i.test(p)) aviso = "Una palabra seguida de números es de lo primero que prueban los atacantes";
+return [["Tiempo medio para adivinarla", seg === 0 ? "al instante" : dur(seg), "texto"], ["Nivel", nivel, "texto"],
+        ["Entropía (bits)", bits, "num"], ["Longitud (caracteres)", L, "int"],
+        ["Caracteres posibles por posición", pool, "int"], ["Aviso", aviso, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
