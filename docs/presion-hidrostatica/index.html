@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de presión hidrostática a una profundidad | TodoCalcula</title>
+<meta name="description" content="Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.">
+<link rel="canonical" href="https://todocalcula.es/presion-hidrostatica/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de presión hidrostática a una profundidad | TodoCalcula">
+<meta property="og:description" content="Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.">
+<meta property="og:url" content="https://todocalcula.es/presion-hidrostatica/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de presión hidrostática", "url": "https://todocalcula.es/presion-hidrostatica/", "description": "Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Importa la forma del recipiente?", "acceptedAnswer": {"@type": "Answer", "text": "No. La presión hidrostática solo depende de la profundidad y de la densidad del líquido, no de la forma ni de la cantidad de líquido (paradoja hidrostática)."}}, {"@type": "Question", "name": "¿Por qué en el mar hay algo más de presión que en un lago?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el agua salada es más densa (unos 1025 kg/m³ frente a 1000 kg/m³), así que a la misma profundidad pesa más."}}, {"@type": "Question", "name": "¿Qué presión marca un manómetro?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente la presión relativa (la del líquido, sin la atmósfera). La absoluta es la que importa, por ejemplo, en buceo para calcular el aire."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de presión hidrostática", "item": "https://todocalcula.es/presion-hidrostatica/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de presión hidrostática</span></nav>
+  <h1>Calculadora de presión hidrostática</h1>
+  <p class="intro">Elige el líquido y pon la profundidad. Obtienes la presión que hace el líquido y la presión total sumando la atmósfera.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="liq"><span class="et">Líquido</span><select id="liq" name="liq"><option value="1000" selected>Agua dulce (1000 kg/m³)</option><option value="1025">Agua de mar (1025 kg/m³)</option><option value="920">Aceite (920 kg/m³)</option><option value="13595">Mercurio (13 595 kg/m³)</option><option value="otro">Otro (escribo la densidad)</option></select></label><label class="campo" for="rho" data-segun="{&quot;liq&quot;: {&quot;1000&quot;: null, &quot;1025&quot;: null, &quot;920&quot;: null, &quot;13595&quot;: null, &quot;otro&quot;: &quot;Densidad del líquido&quot;}}"><span class="et">Densidad del líquido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rho" name="rho" value="1000"><span>kg/m³</span></div></label><label class="campo" for="h"><span class="et">Profundidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="10"><span>m</span></div></label><label class="campo" for="patm"><span class="et">Presión atmosférica en la superficie</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="patm" name="patm" value="1013.25"><span>hPa</span></div><small>A nivel del mar, 1013,25 hPa. En montaña es menor.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula de la presión hidrostática</h2>
+<p>Un líquido en reposo empuja más cuanto más profundo estás, porque tienes encima más peso de líquido:</p>
+<code class="formula">P = ρ · g · h</code>
+<p>ρ es la densidad del líquido (kg/m³), g la gravedad (9,80665 m/s²) y h la profundidad (m). El resultado sale en pascales.</p>
+<p>La <strong>presión absoluta</strong> suma además la presión del aire en la superficie: P<sub>abs</sub> = P<sub>atm</sub> + ρ · g · h.</p>
+<h2>Ejemplo</h2>
+<p>A 10 m en agua dulce: 1000 · 9,80665 · 10 = 98 066 Pa, unos <strong>0,98 bar</strong>. Sumando la atmósfera (1,013 bar), la presión total es <strong>1,99 bar</strong>: casi el doble que en la superficie. Por eso se dice que cada 10 m de agua añaden una atmósfera.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Importa la forma del recipiente?</summary><p>No. La presión hidrostática solo depende de la profundidad y de la densidad del líquido, no de la forma ni de la cantidad de líquido (paradoja hidrostática).</p></details><details><summary>¿Por qué en el mar hay algo más de presión que en un lago?</summary><p>Porque el agua salada es más densa (unos 1025 kg/m³ frente a 1000 kg/m³), así que a la misma profundidad pesa más.</p></details><details><summary>¿Qué presión marca un manómetro?</summary><p>Normalmente la presión relativa (la del líquido, sin la atmósfera). La absoluta es la que importa, por ejemplo, en buceo para calcular el aire.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../presion-fuerza-area/"><strong>Calculadora de presión (fuerza entre superficie)</strong><span>Calcula la presión que ejerce una fuerza sobre una superficie (P = F / A) en pascales, kPa, bar, atmósferas, psi y kg/cm².</span></a><a class="tarjeta" href="../pascales-atmosferas/"><strong>Conversor de presión: pascales, atmósferas, mmHg, hPa y bar</strong><span>Convierte presión entre pascales, kPa, hPa (milibares), bar, atmósferas, mmHg, kg/cm², psi y metros de columna de agua.</span></a><a class="tarjeta" href="../densidad-masa-volumen/"><strong>Calculadora de densidad, masa y volumen</strong><span>Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "liq", "tipo": "opciones"}, {"id": "rho", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "patm", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var rho = v.liq === "otro" ? v.rho : Number(v.liq);
+if (!(rho > 0)) return "La densidad tiene que ser mayor que 0.";
+if (v.h < 0) return "La profundidad no puede ser negativa.";
+var p = rho * 9.80665 * v.h, pa = v.patm * 100, tot = p + pa;
+return [["Presión del líquido (bar)", p / 1e5, "num"], ["Presión absoluta total (bar)", tot / 1e5, "num"],
+        ["Presión del líquido (Pa)", p, "num"], ["Presión absoluta total (atm)", tot / 101325, "num"],
+        ["Presión del líquido (kPa)", p / 1000, "num"],
+        ["Metros de profundidad por cada bar", 1e5 / (rho * 9.80665), "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

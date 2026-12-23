@@ -251,4 +251,250 @@ return [["Trabajo (J)", w, "num"], ["Potencia (W)", p, "num"], ["Potencia (CV)",
         ],
         "relacionadas": ["energia-cinetica-potencial", "kw-a-cv", "julios-a-calorias-kwh"],
     },
+    {
+        "slug": "presion-fuerza-area",
+        "titulo": "Calculadora de presión (fuerza entre superficie)",
+        "titulo_seo": "Calculadora de presión P = F / A en pascales, bar y atm",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la presión que ejerce una fuerza sobre una superficie (P = F / A) en pascales, kPa, bar, atmósferas, psi y kg/cm².",
+        "palabras": ["presion", "p = f / a", "fuerza superficie", "pascales", "calcular presion", "kg/cm2"],
+        "intro": "Pon la fuerza (o el peso en kilos) y la superficie sobre la que se reparte. Cuanto más pequeña es la superficie, más presión.",
+        "campos": [
+            {"id": "f", "etiqueta": "Fuerza", "valor": 700, "paso": "any", "min": 0},
+            {"id": "uf", "etiqueta": "Unidad de la fuerza", "tipo": "opciones", "valor": "n",
+             "opciones": [("n", "Newtons (N)"), ("kg", "Kilos de peso (kgf)"), ("kn", "Kilonewtons (kN)")]},
+            {"id": "a", "etiqueta": "Superficie", "valor": 350, "paso": "any", "min": 0},
+            {"id": "ua", "etiqueta": "Unidad de la superficie", "tipo": "opciones", "valor": "cm2",
+             "opciones": [("m2", "Metros cuadrados (m²)"), ("cm2", "Centímetros cuadrados (cm²)"), ("mm2", "Milímetros cuadrados (mm²)")]},
+        ],
+        "calculo": r"""
+var fN = v.f * ({n: 1, kg: 9.80665, kn: 1000})[v.uf];
+var a = v.a * ({m2: 1, cm2: 1e-4, mm2: 1e-6})[v.ua];
+if (!(a > 0)) return "La superficie tiene que ser mayor que 0.";
+if (fN < 0) return "La fuerza no puede ser negativa.";
+var p = fN / a;
+return [["Presión (Pa = N/m²)", p, "num"], ["Presión (kPa)", p / 1000, "num"], ["Presión (bar)", p / 1e5, "num"],
+        ["Presión (atm)", p / 101325, "num"], ["Presión (psi)", p / 6894.757, "num"], ["Presión (kg/cm²)", p / 98066.5, "num"],
+        ["Fuerza (N)", fN, "num"], ["Superficie (m²)", a, "num"]];
+""",
+        "explicacion": """
+<h2>Qué es la presión</h2>
+<p>La presión mide cuánta fuerza se reparte en cada unidad de superficie:</p>
+<code class="formula">P = F / A</code>
+<p>En el Sistema Internacional se mide en <strong>pascales (Pa)</strong>: 1 Pa es 1 newton repartido en 1 m². Es una unidad muy pequeña, por eso se usan mucho los kPa, los bar (100 000 Pa) y las atmósferas (101 325 Pa).</p>
+<h2>Ejemplo</h2>
+<p>Una persona de unos 71 kg pesa 700 N. De pie sobre dos zapatos que suman 350 cm² (0,035 m²) ejerce 700 / 0,035 = <strong>20 000 Pa</strong> (0,2 bar). Si se pone unos tacones con 20 cm² de apoyo, la presión sube a 350 000 Pa: 17,5 veces más con el mismo peso.</p>
+<p>Si pones la fuerza en «kilos de peso», se multiplica por 9,80665 para pasarla a newtons.</p>
+""",
+        "faq": [
+            ("¿Por qué un cuchillo afilado corta mejor?", "Porque el filo tiene muy poca superficie: con la misma fuerza, la presión es mucho mayor."),
+            ("¿Cuántos pascales es un bar?", "1 bar son 100 000 Pa, casi lo mismo que una atmósfera (101 325 Pa)."),
+            ("¿Qué es la unidad kg/cm²?", "Es la presión de 1 kg de peso sobre 1 cm²: 98 066,5 Pa, casi 1 bar. Se usa todavía en manómetros y neumáticos."),
+        ],
+        "relacionadas": ["pascales-atmosferas", "bar-psi", "newton-a-kilogramos"],
+    },
+    {
+        "slug": "presion-hidrostatica",
+        "titulo": "Calculadora de presión hidrostática",
+        "titulo_seo": "Calculadora de presión hidrostática a una profundidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.",
+        "palabras": ["presion hidrostatica", "presion profundidad", "presion buceo", "rho g h", "presion agua de mar"],
+        "intro": "Elige el líquido y pon la profundidad. Obtienes la presión que hace el líquido y la presión total sumando la atmósfera.",
+        "campos": [
+            {"id": "liq", "etiqueta": "Líquido", "tipo": "opciones", "valor": "1000",
+             "opciones": [("1000", "Agua dulce (1000 kg/m³)"), ("1025", "Agua de mar (1025 kg/m³)"),
+                          ("920", "Aceite (920 kg/m³)"), ("13595", "Mercurio (13 595 kg/m³)"), ("otro", "Otro (escribo la densidad)")]},
+            {"id": "rho", "etiqueta": "Densidad del líquido", "valor": 1000, "paso": "any", "min": 0, "unidad": "kg/m³",
+             "segun": {"liq": {"1000": None, "1025": None, "920": None, "13595": None, "otro": "Densidad del líquido"}}},
+            {"id": "h", "etiqueta": "Profundidad", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "patm", "etiqueta": "Presión atmosférica en la superficie", "valor": 1013.25, "paso": "any", "min": 0, "unidad": "hPa",
+             "ayuda": "A nivel del mar, 1013,25 hPa. En montaña es menor."},
+        ],
+        "calculo": r"""
+var rho = v.liq === "otro" ? v.rho : Number(v.liq);
+if (!(rho > 0)) return "La densidad tiene que ser mayor que 0.";
+if (v.h < 0) return "La profundidad no puede ser negativa.";
+var p = rho * 9.80665 * v.h, pa = v.patm * 100, tot = p + pa;
+return [["Presión del líquido (bar)", p / 1e5, "num"], ["Presión absoluta total (bar)", tot / 1e5, "num"],
+        ["Presión del líquido (Pa)", p, "num"], ["Presión absoluta total (atm)", tot / 101325, "num"],
+        ["Presión del líquido (kPa)", p / 1000, "num"],
+        ["Metros de profundidad por cada bar", 1e5 / (rho * 9.80665), "num"]];
+""",
+        "explicacion": """
+<h2>Fórmula de la presión hidrostática</h2>
+<p>Un líquido en reposo empuja más cuanto más profundo estás, porque tienes encima más peso de líquido:</p>
+<code class="formula">P = ρ · g · h</code>
+<p>ρ es la densidad del líquido (kg/m³), g la gravedad (9,80665 m/s²) y h la profundidad (m). El resultado sale en pascales.</p>
+<p>La <strong>presión absoluta</strong> suma además la presión del aire en la superficie: P<sub>abs</sub> = P<sub>atm</sub> + ρ · g · h.</p>
+<h2>Ejemplo</h2>
+<p>A 10 m en agua dulce: 1000 · 9,80665 · 10 = 98 066 Pa, unos <strong>0,98 bar</strong>. Sumando la atmósfera (1,013 bar), la presión total es <strong>1,99 bar</strong>: casi el doble que en la superficie. Por eso se dice que cada 10 m de agua añaden una atmósfera.</p>
+""",
+        "faq": [
+            ("¿Importa la forma del recipiente?", "No. La presión hidrostática solo depende de la profundidad y de la densidad del líquido, no de la forma ni de la cantidad de líquido (paradoja hidrostática)."),
+            ("¿Por qué en el mar hay algo más de presión que en un lago?", "Porque el agua salada es más densa (unos 1025 kg/m³ frente a 1000 kg/m³), así que a la misma profundidad pesa más."),
+            ("¿Qué presión marca un manómetro?", "Normalmente la presión relativa (la del líquido, sin la atmósfera). La absoluta es la que importa, por ejemplo, en buceo para calcular el aire."),
+        ],
+        "relacionadas": ["presion-fuerza-area", "pascales-atmosferas", "densidad-masa-volumen"],
+    },
+    {
+        "slug": "ley-gases-ideales",
+        "titulo": "Calculadora de la ley de los gases ideales (PV = nRT)",
+        "titulo_seo": "Calculadora PV = nRT: presión, volumen, moles y temperatura",
+        "categoria": "ciencia",
+        "descripcion": "Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.",
+        "palabras": ["gases ideales", "pv = nrt", "ecuacion de estado", "ley de los gases", "constante r", "quimica"],
+        "intro": "Elige qué quieres calcular y pon los otros tres datos. La presión va en atmósferas, el volumen en litros y la temperatura en grados Celsius.",
+        "campos": [
+            {"id": "que", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "p",
+             "opciones": [("p", "La presión (P)"), ("vol", "El volumen (V)"), ("n", "Los moles (n)"), ("t", "La temperatura (T)")]},
+            {"id": "p", "etiqueta": "Presión", "valor": 1, "paso": "any", "min": 0, "unidad": "atm", "segun": {"que": {"p": None}}},
+            {"id": "vol", "etiqueta": "Volumen", "valor": 22.4, "paso": "any", "min": 0, "unidad": "L", "segun": {"que": {"vol": None}}},
+            {"id": "n", "etiqueta": "Cantidad de gas", "valor": 1, "paso": "any", "min": 0, "unidad": "mol", "segun": {"que": {"n": None}}},
+            {"id": "t", "etiqueta": "Temperatura", "valor": 0, "paso": "any", "unidad": "°C", "segun": {"que": {"t": None}}},
+        ],
+        "calculo": r"""
+var R = 0.082057366, p = v.p, V = v.vol, n = v.n, T = v.t + 273.15;
+if (v.que !== "t" && !(T > 0)) return "La temperatura tiene que estar por encima del cero absoluto (−273,15 °C).";
+if (v.que === "p") { if (!(V > 0)) return "El volumen tiene que ser mayor que 0."; p = n * R * T / V; }
+else if (v.que === "vol") { if (!(p > 0)) return "La presión tiene que ser mayor que 0."; V = n * R * T / p; }
+else if (v.que === "n") { n = p * V / (R * T); }
+else { if (!(n > 0)) return "Los moles tienen que ser mayores que 0."; T = p * V / (n * R); }
+if (p < 0 || V < 0 || n < 0) return "Los datos no pueden ser negativos.";
+return [["Presión (atm)", p, "num"], ["Presión (kPa)", p * 101.325, "num"], ["Volumen (L)", V, "num"],
+        ["Moles (mol)", n, "num"], ["Temperatura (K)", T, "num"], ["Temperatura (°C)", T - 273.15, "num"]];
+""",
+        "explicacion": """
+<h2>La ecuación de los gases ideales</h2>
+<p>Relaciona la presión, el volumen, la cantidad y la temperatura de un gas:</p>
+<code class="formula">P · V = n · R · T</code>
+<p>Con la presión en atmósferas y el volumen en litros, la constante vale <strong>R = 0,082057 atm·L/(mol·K)</strong>. En el Sistema Internacional es 8,314 J/(mol·K). La temperatura siempre va en kelvin: K = °C + 273,15.</p>
+<h2>Ejemplo</h2>
+<p>1 mol de gas a 0 °C (273,15 K) en 22,4 L ejerce P = 1 · 0,082057 · 273,15 / 22,4 = <strong>1,0006 atm</strong>. Es el famoso volumen molar de 22,4 L en condiciones normales.</p>
+<p>Los gases reales se parecen mucho al ideal a presiones bajas y temperaturas altas. A presiones muy altas o cerca de licuarse, el resultado es solo aproximado.</p>
+""",
+        "faq": [
+            ("¿Por qué la temperatura va en kelvin?", "Porque la ecuación necesita una escala que empiece en el cero absoluto. Con grados Celsius saldrían presiones negativas por debajo de 0 °C."),
+            ("¿Cuánto vale R?", "0,082057 atm·L/(mol·K), o 8,314 J/(mol·K) en unidades del Sistema Internacional. Es el mismo valor en unidades distintas."),
+            ("¿Qué son las condiciones normales?", "0 °C y 1 atm. En ellas 1 mol de gas ideal ocupa unos 22,4 L. La IUPAC usa ahora 0 °C y 1 bar, con 22,7 L por mol."),
+        ],
+        "relacionadas": ["gramos-a-moles", "kelvin-celsius", "pascales-atmosferas"],
+    },
+    {
+        "slug": "masa-molar",
+        "titulo": "Calculadora de masa molar",
+        "titulo_seo": "Calculadora de masa molar y composición centesimal",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la masa molar de una fórmula química (H2SO4, Ca(OH)2, CuSO4·5H2O…) y el porcentaje en masa de cada elemento.",
+        "palabras": ["masa molar", "peso molecular", "composicion centesimal", "g/mol", "formula quimica", "porcentaje en masa"],
+        "intro": "Escribe la fórmula respetando mayúsculas y minúsculas (Co es cobalto, CO es monóxido de carbono). Admite paréntesis y aguas de hidratación con punto.",
+        "campos": [
+            {"id": "formula", "etiqueta": "Fórmula química", "tipo": "texto", "valor": "H2SO4",
+             "ejemplo": "Por ejemplo: H2O, C6H12O6, Ca(OH)2, Al2(SO4)3, CuSO4·5H2O"},
+        ],
+        "calculo": r"""
+var P = {H:1.008,He:4.0026,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Ne:20.180,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,Ar:39.95,K:39.098,Ca:40.078,Sc:44.956,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.630,As:74.922,Se:78.971,Br:79.904,Kr:83.798,Rb:85.468,Sr:87.62,Y:88.906,Zr:91.224,Nb:92.906,Mo:95.95,Ru:101.07,Rh:102.91,Pd:106.42,Ag:107.87,Cd:112.41,In:114.82,Sn:118.71,Sb:121.76,Te:127.60,I:126.90,Xe:131.29,Cs:132.91,Ba:137.33,La:138.91,Ce:140.12,Pr:140.91,Nd:144.24,Sm:150.36,Eu:151.96,Gd:157.25,Tb:158.93,Dy:162.50,Ho:164.93,Er:167.26,Tm:168.93,Yb:173.05,Lu:174.97,Hf:178.49,Ta:180.95,W:183.84,Re:186.21,Os:190.23,Ir:192.22,Pt:195.08,Au:196.97,Hg:200.59,Tl:204.38,Pb:207.2,Bi:208.98,Th:232.04,Pa:231.04,U:238.03};
+var txt = String(v.formula || "").replace(/\s/g, "");
+if (!txt) return "Escribe una fórmula química.";
+var cuenta = {}, orden = [];
+var partes = txt.split(/[·*.•]/);
+for (var k = 0; k < partes.length; k++) {
+  var p = partes[k], i = 0, coef = 1, m = p.match(/^\d+/);
+  if (!p) return "La fórmula no es válida: revisa los puntos de hidratación.";
+  if (m) { coef = Number(m[0]); i = m[0].length; }
+  var pila = [{}];
+  while (i < p.length) {
+    var ch = p[i];
+    if (ch === "(" || ch === "[") { pila.push({}); i++; }
+    else if (ch === ")" || ch === "]") {
+      if (pila.length < 2) return "Hay un paréntesis de cierre sin abrir.";
+      i++; var n = ""; while (i < p.length && /\d/.test(p[i])) n += p[i++];
+      var sub = pila.pop(), mult = n ? Number(n) : 1, top = pila[pila.length - 1];
+      for (var e in sub) top[e] = (top[e] || 0) + sub[e] * mult;
+    } else if (/[A-Z]/.test(ch)) {
+      var el = ch; i++; if (i < p.length && /[a-z]/.test(p[i])) el += p[i++];
+      if (!(el in P)) return "No reconozco el elemento «" + el + "». Revisa las mayúsculas y minúsculas.";
+      var n2 = ""; while (i < p.length && /\d/.test(p[i])) n2 += p[i++];
+      var t2 = pila[pila.length - 1]; t2[el] = (t2[el] || 0) + (n2 ? Number(n2) : 1);
+    } else return "La fórmula tiene un carácter que no entiendo: «" + ch + "».";
+  }
+  if (pila.length !== 1) return "Falta cerrar un paréntesis.";
+  for (var e2 in pila[0]) { if (!(e2 in cuenta)) { cuenta[e2] = 0; orden.push(e2); } cuenta[e2] += pila[0][e2] * coef; }
+}
+var total = 0, atomos = 0;
+orden.forEach(function (e) { total += cuenta[e] * P[e]; atomos += cuenta[e]; });
+if (!(total > 0)) return "La fórmula no es válida.";
+var fmt = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var res = [["Masa molar (g/mol)", total, "num"], ["Átomos por molécula (o unidad fórmula)", atomos, "num"]];
+orden.forEach(function (e) {
+  res.push(["% de " + e + " (" + fmt(cuenta[e], 2) + " × " + fmt(P[e], 3) + ")", cuenta[e] * P[e] / total * 100, "pct"]);
+});
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la masa molar</h2>
+<p>La masa molar de un compuesto es la suma de las masas atómicas de todos sus átomos, en gramos por mol (g/mol):</p>
+<code class="formula">M = Σ (número de átomos × masa atómica)</code>
+<p>Usamos las masas atómicas estándar abreviadas de la IUPAC.</p>
+<h2>Ejemplo: ácido sulfúrico (H₂SO₄)</h2>
+<p>2 · 1,008 + 32,06 + 4 · 15,999 = <strong>98,072 g/mol</strong>.</p>
+<p>La <strong>composición centesimal</strong> es el porcentaje de la masa que aporta cada elemento: el oxígeno es 63,996 / 98,072 = 65,25 %, el azufre 32,69 % y el hidrógeno 2,06 %.</p>
+<h2>Paréntesis e hidratos</h2>
+<p>En Ca(OH)₂ el subíndice 2 multiplica todo el paréntesis. En CuSO₄·5H₂O se suman cinco moléculas de agua a la sal: escribe el punto (o un asterisco) entre las dos partes.</p>
+""",
+        "faq": [
+            ("¿Masa molar y peso molecular son lo mismo?", "Tienen el mismo número. La masa molecular se expresa en unidades de masa atómica (u) para una molécula y la masa molar en g/mol para un mol de moléculas."),
+            ("¿Por qué importan las mayúsculas?", "Porque cada elemento empieza por mayúscula: Co es cobalto, pero CO es un carbono y un oxígeno."),
+            ("¿Para qué sirve la masa molar?", "Para pasar de gramos a moles y al revés, preparar disoluciones y hacer cálculos estequiométricos."),
+        ],
+        "relacionadas": ["gramos-a-moles", "molaridad-disolucion", "ley-gases-ideales"],
+    },
+    {
+        "slug": "calor-especifico",
+        "titulo": "Calculadora de calor específico (Q = m · c · ΔT)",
+        "titulo_seo": "Calculadora de calor: energía para calentar agua u otra sustancia",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el calor necesario para calentar o enfriar una sustancia (Q = m · c · ΔT) en julios, kcal y kWh, y cuánto tarda con una potencia dada.",
+        "palabras": ["calor especifico", "q = m c t", "energia para calentar agua", "calorimetria", "cuanto tarda en hervir"],
+        "intro": "Elige la sustancia, pon la masa y las temperaturas inicial y final. Si pones la potencia del aparato, verás cuánto tardaría en el mejor de los casos.",
+        "campos": [
+            {"id": "sus", "etiqueta": "Sustancia", "tipo": "opciones", "valor": "4186",
+             "opciones": [("4186", "Agua líquida (4186 J/kg·°C)"), ("2090", "Hielo (2090 J/kg·°C)"), ("1970", "Aceite de oliva (1970 J/kg·°C)"),
+                          ("1005", "Aire (1005 J/kg·°C)"), ("897", "Aluminio (897 J/kg·°C)"), ("840", "Vidrio (840 J/kg·°C)"),
+                          ("449", "Hierro (449 J/kg·°C)"), ("385", "Cobre (385 J/kg·°C)"), ("otro", "Otra (escribo el calor específico)")]},
+            {"id": "c", "etiqueta": "Calor específico", "valor": 4186, "paso": "any", "min": 0, "unidad": "J/kg·°C",
+             "segun": {"sus": {"4186": None, "2090": None, "1970": None, "1005": None, "897": None, "840": None, "449": None, "385": None, "otro": "Calor específico"}}},
+            {"id": "m", "etiqueta": "Masa", "valor": 1, "paso": "any", "min": 0, "unidad": "kg", "ayuda": "1 litro de agua pesa 1 kg."},
+            {"id": "ti", "etiqueta": "Temperatura inicial", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "tf", "etiqueta": "Temperatura final", "valor": 100, "paso": "any", "unidad": "°C"},
+            {"id": "pot", "etiqueta": "Potencia del aparato (opcional)", "valor": 2000, "paso": "any", "min": 0, "unidad": "W"},
+        ],
+        "calculo": r"""
+var c = v.sus === "otro" ? v.c : Number(v.sus);
+if (!(c > 0)) return "El calor específico tiene que ser mayor que 0.";
+if (!(v.m > 0)) return "La masa tiene que ser mayor que 0.";
+var dT = v.tf - v.ti, q = v.m * c * dT;
+var res = [["Calor necesario (kJ)", q / 1000, "num"], ["Calor necesario (J)", q, "num"], ["Calor necesario (kcal)", q / 4184, "num"],
+           ["Energía (kWh)", q / 3600000, "num"], ["Diferencia de temperatura (°C)", dT, "num"]];
+if (v.pot > 0) res.push(["Tiempo mínimo con esa potencia (min)", Math.abs(q) / v.pot / 60, "num"]);
+if (q < 0) res.push(["Nota", "Es negativo: la sustancia pierde calor al enfriarse.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Fórmula del calor</h2>
+<p>El calor que hay que dar a una sustancia para cambiar su temperatura, sin que cambie de estado, es:</p>
+<code class="formula">Q = m · c · ΔT</code>
+<p>m es la masa (kg), c el calor específico (J/kg·°C), que indica cuánta energía hace falta para subir 1 °C un kilo de esa sustancia, y ΔT la diferencia de temperatura (final − inicial).</p>
+<h2>Ejemplo: calentar un litro de agua</h2>
+<p>Subir 1 kg de agua de 20 °C a 100 °C: Q = 1 · 4186 · 80 = <strong>334 880 J</strong> (335 kJ, 80 kcal o 0,093 kWh). Con un hervidor de 2000 W tardaría como mínimo 334 880 / 2000 = 167 s, unos <strong>2,8 minutos</strong>. En la práctica tarda algo más porque parte del calor se pierde.</p>
+<h2>Cambios de estado</h2>
+<p>Esta fórmula no incluye el calor para fundir o evaporar. Para convertir 1 kg de agua a 100 °C en vapor hacen falta además unos 2 257 kJ (calor latente).</p>
+""",
+        "faq": [
+            ("¿Por qué el agua tarda tanto en calentarse?", "Porque tiene un calor específico muy alto (4186 J/kg·°C): necesita mucha energía por cada grado. Por eso también tarda en enfriarse y suaviza el clima de la costa."),
+            ("¿Qué es una caloría?", "La energía para subir 1 g de agua 1 °C: 4,184 J. La kilocaloría (kcal), la de los alimentos, son 1000 calorías."),
+            ("¿El tiempo calculado es exacto?", "Es el mínimo teórico, si toda la potencia se convierte en calor dentro de la sustancia. Siempre hay pérdidas, así que en la realidad tarda más."),
+        ],
+        "relacionadas": ["julios-a-calorias-kwh", "trabajo-y-potencia-fisica", "kelvin-celsius"],
+    },
 ]

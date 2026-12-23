@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora PV = nRT: presión, volumen, moles y temperatura | TodoCalcula</title>
+<meta name="description" content="Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.">
+<link rel="canonical" href="https://todocalcula.es/ley-gases-ideales/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora PV = nRT: presión, volumen, moles y temperatura | TodoCalcula">
+<meta property="og:description" content="Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.">
+<meta property="og:url" content="https://todocalcula.es/ley-gases-ideales/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ley de los gases ideales (PV = nRT)", "url": "https://todocalcula.es/ley-gases-ideales/", "description": "Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué la temperatura va en kelvin?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la ecuación necesita una escala que empiece en el cero absoluto. Con grados Celsius saldrían presiones negativas por debajo de 0 °C."}}, {"@type": "Question", "name": "¿Cuánto vale R?", "acceptedAnswer": {"@type": "Answer", "text": "0,082057 atm·L/(mol·K), o 8,314 J/(mol·K) en unidades del Sistema Internacional. Es el mismo valor en unidades distintas."}}, {"@type": "Question", "name": "¿Qué son las condiciones normales?", "acceptedAnswer": {"@type": "Answer", "text": "0 °C y 1 atm. En ellas 1 mol de gas ideal ocupa unos 22,4 L. La IUPAC usa ahora 0 °C y 1 bar, con 22,7 L por mol."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ley de los gases ideales (PV = nRT)", "item": "https://todocalcula.es/ley-gases-ideales/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ley de los gases ideales (PV = nRT)</span></nav>
+  <h1>Calculadora de la ley de los gases ideales (PV = nRT)</h1>
+  <p class="intro">Elige qué quieres calcular y pon los otros tres datos. La presión va en atmósferas, el volumen en litros y la temperatura en grados Celsius.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="que"><span class="et">¿Qué quieres calcular?</span><select id="que" name="que"><option value="p" selected>La presión (P)</option><option value="vol">El volumen (V)</option><option value="n">Los moles (n)</option><option value="t">La temperatura (T)</option></select></label><label class="campo" for="p" data-segun="{&quot;que&quot;: {&quot;p&quot;: null}}"><span class="et">Presión</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="1"><span>atm</span></div></label><label class="campo" for="vol" data-segun="{&quot;que&quot;: {&quot;vol&quot;: null}}"><span class="et">Volumen</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vol" name="vol" value="22.4"><span>L</span></div></label><label class="campo" for="n" data-segun="{&quot;que&quot;: {&quot;n&quot;: null}}"><span class="et">Cantidad de gas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="n" name="n" value="1"><span>mol</span></div></label><label class="campo" for="t" data-segun="{&quot;que&quot;: {&quot;t&quot;: null}}"><span class="et">Temperatura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t" name="t" value="0"><span>°C</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ecuación de los gases ideales</h2>
+<p>Relaciona la presión, el volumen, la cantidad y la temperatura de un gas:</p>
+<code class="formula">P · V = n · R · T</code>
+<p>Con la presión en atmósferas y el volumen en litros, la constante vale <strong>R = 0,082057 atm·L/(mol·K)</strong>. En el Sistema Internacional es 8,314 J/(mol·K). La temperatura siempre va en kelvin: K = °C + 273,15.</p>
+<h2>Ejemplo</h2>
+<p>1 mol de gas a 0 °C (273,15 K) en 22,4 L ejerce P = 1 · 0,082057 · 273,15 / 22,4 = <strong>1,0006 atm</strong>. Es el famoso volumen molar de 22,4 L en condiciones normales.</p>
+<p>Los gases reales se parecen mucho al ideal a presiones bajas y temperaturas altas. A presiones muy altas o cerca de licuarse, el resultado es solo aproximado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué la temperatura va en kelvin?</summary><p>Porque la ecuación necesita una escala que empiece en el cero absoluto. Con grados Celsius saldrían presiones negativas por debajo de 0 °C.</p></details><details><summary>¿Cuánto vale R?</summary><p>0,082057 atm·L/(mol·K), o 8,314 J/(mol·K) en unidades del Sistema Internacional. Es el mismo valor en unidades distintas.</p></details><details><summary>¿Qué son las condiciones normales?</summary><p>0 °C y 1 atm. En ellas 1 mol de gas ideal ocupa unos 22,4 L. La IUPAC usa ahora 0 °C y 1 bar, con 22,7 L por mol.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../gramos-a-moles/"><strong>Conversor de gramos a moles</strong><span>Convierte gramos a moles y moles a gramos. Escribe la fórmula química (H2O, NaCl, CuSO4·5H2O…) y calculamos la masa molar y el número de moléculas.</span></a><a class="tarjeta" href="../kelvin-celsius/"><strong>Conversor de Kelvin a Celsius y Fahrenheit</strong><span>Convierte temperaturas entre kelvin (K), grados Celsius, Fahrenheit y Rankine, con la fórmula y aviso si bajas del cero absoluto.</span></a><a class="tarjeta" href="../pascales-atmosferas/"><strong>Conversor de presión: pascales, atmósferas, mmHg, hPa y bar</strong><span>Convierte presión entre pascales, kPa, hPa (milibares), bar, atmósferas, mmHg, kg/cm², psi y metros de columna de agua.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "que", "tipo": "opciones"}, {"id": "p", "tipo": "numero"}, {"id": "vol", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var R = 0.082057366, p = v.p, V = v.vol, n = v.n, T = v.t + 273.15;
+if (v.que !== "t" && !(T > 0)) return "La temperatura tiene que estar por encima del cero absoluto (−273,15 °C).";
+if (v.que === "p") { if (!(V > 0)) return "El volumen tiene que ser mayor que 0."; p = n * R * T / V; }
+else if (v.que === "vol") { if (!(p > 0)) return "La presión tiene que ser mayor que 0."; V = n * R * T / p; }
+else if (v.que === "n") { n = p * V / (R * T); }
+else { if (!(n > 0)) return "Los moles tienen que ser mayores que 0."; T = p * V / (n * R); }
+if (p < 0 || V < 0 || n < 0) return "Los datos no pueden ser negativos.";
+return [["Presión (atm)", p, "num"], ["Presión (kPa)", p * 101.325, "num"], ["Volumen (L)", V, "num"],
+        ["Moles (mol)", n, "num"], ["Temperatura (K)", T, "num"], ["Temperatura (°C)", T - 273.15, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

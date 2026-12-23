@@ -807,3 +807,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tiro-parabolico — publicada el 2026-12-23
 - [x] segunda-ley-newton — publicada el 2026-12-23
 - [x] trabajo-y-potencia-fisica — publicada el 2026-12-23
+- [x] presion-fuerza-area — publicada el 2026-12-23
+- [x] presion-hidrostatica — publicada el 2026-12-23
+- [x] ley-gases-ideales — publicada el 2026-12-23
+- [x] masa-molar — publicada el 2026-12-23
+- [x] calor-especifico — publicada el 2026-12-23

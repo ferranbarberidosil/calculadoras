@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de presión P = F / A en pascales, bar y atm | TodoCalcula</title>
+<meta name="description" content="Calcula la presión que ejerce una fuerza sobre una superficie (P = F / A) en pascales, kPa, bar, atmósferas, psi y kg/cm².">
+<link rel="canonical" href="https://todocalcula.es/presion-fuerza-area/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de presión P = F / A en pascales, bar y atm | TodoCalcula">
+<meta property="og:description" content="Calcula la presión que ejerce una fuerza sobre una superficie (P = F / A) en pascales, kPa, bar, atmósferas, psi y kg/cm².">
+<meta property="og:url" content="https://todocalcula.es/presion-fuerza-area/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de presión (fuerza entre superficie)", "url": "https://todocalcula.es/presion-fuerza-area/", "description": "Calcula la presión que ejerce una fuerza sobre una superficie (P = F / A) en pascales, kPa, bar, atmósferas, psi y kg/cm².", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué un cuchillo afilado corta mejor?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el filo tiene muy poca superficie: con la misma fuerza, la presión es mucho mayor."}}, {"@type": "Question", "name": "¿Cuántos pascales es un bar?", "acceptedAnswer": {"@type": "Answer", "text": "1 bar son 100 000 Pa, casi lo mismo que una atmósfera (101 325 Pa)."}}, {"@type": "Question", "name": "¿Qué es la unidad kg/cm²?", "acceptedAnswer": {"@type": "Answer", "text": "Es la presión de 1 kg de peso sobre 1 cm²: 98 066,5 Pa, casi 1 bar. Se usa todavía en manómetros y neumáticos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de presión (fuerza entre superficie)", "item": "https://todocalcula.es/presion-fuerza-area/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de presión (fuerza entre superficie)</span></nav>
+  <h1>Calculadora de presión (fuerza entre superficie)</h1>
+  <p class="intro">Pon la fuerza (o el peso en kilos) y la superficie sobre la que se reparte. Cuanto más pequeña es la superficie, más presión.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="f"><span class="et">Fuerza</span><input type="number" inputmode="decimal" step="any" min="0" id="f" name="f" value="700"></label><label class="campo" for="uf"><span class="et">Unidad de la fuerza</span><select id="uf" name="uf"><option value="n" selected>Newtons (N)</option><option value="kg">Kilos de peso (kgf)</option><option value="kn">Kilonewtons (kN)</option></select></label><label class="campo" for="a"><span class="et">Superficie</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="350"></label><label class="campo" for="ua"><span class="et">Unidad de la superficie</span><select id="ua" name="ua"><option value="m2">Metros cuadrados (m²)</option><option value="cm2" selected>Centímetros cuadrados (cm²)</option><option value="mm2">Milímetros cuadrados (mm²)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la presión</h2>
+<p>La presión mide cuánta fuerza se reparte en cada unidad de superficie:</p>
+<code class="formula">P = F / A</code>
+<p>En el Sistema Internacional se mide en <strong>pascales (Pa)</strong>: 1 Pa es 1 newton repartido en 1 m². Es una unidad muy pequeña, por eso se usan mucho los kPa, los bar (100 000 Pa) y las atmósferas (101 325 Pa).</p>
+<h2>Ejemplo</h2>
+<p>Una persona de unos 71 kg pesa 700 N. De pie sobre dos zapatos que suman 350 cm² (0,035 m²) ejerce 700 / 0,035 = <strong>20 000 Pa</strong> (0,2 bar). Si se pone unos tacones con 20 cm² de apoyo, la presión sube a 350 000 Pa: 17,5 veces más con el mismo peso.</p>
+<p>Si pones la fuerza en «kilos de peso», se multiplica por 9,80665 para pasarla a newtons.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué un cuchillo afilado corta mejor?</summary><p>Porque el filo tiene muy poca superficie: con la misma fuerza, la presión es mucho mayor.</p></details><details><summary>¿Cuántos pascales es un bar?</summary><p>1 bar son 100 000 Pa, casi lo mismo que una atmósfera (101 325 Pa).</p></details><details><summary>¿Qué es la unidad kg/cm²?</summary><p>Es la presión de 1 kg de peso sobre 1 cm²: 98 066,5 Pa, casi 1 bar. Se usa todavía en manómetros y neumáticos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../pascales-atmosferas/"><strong>Conversor de presión: pascales, atmósferas, mmHg, hPa y bar</strong><span>Convierte presión entre pascales, kPa, hPa (milibares), bar, atmósferas, mmHg, kg/cm², psi y metros de columna de agua.</span></a><a class="tarjeta" href="../bar-psi/"><strong>Conversor de presión de neumáticos: bar, psi y kPa</strong><span>Convierte la presión de los neumáticos o de un compresor entre bar, psi, kPa, atmósferas y kg/cm². Útil en la gasolinera y para la bici.</span></a><a class="tarjeta" href="../newton-a-kilogramos/"><strong>Conversor de newtons a kilogramos-fuerza y peso en otros planetas</strong><span>Convierte fuerzas entre newtons, kilonewtons, kilogramos-fuerza y libras-fuerza, y calcula cuánto pesa una masa en la Luna, Marte o Júpiter.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "f", "tipo": "numero"}, {"id": "uf", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "ua", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var fN = v.f * ({n: 1, kg: 9.80665, kn: 1000})[v.uf];
+var a = v.a * ({m2: 1, cm2: 1e-4, mm2: 1e-6})[v.ua];
+if (!(a > 0)) return "La superficie tiene que ser mayor que 0.";
+if (fN < 0) return "La fuerza no puede ser negativa.";
+var p = fN / a;
+return [["Presión (Pa = N/m²)", p, "num"], ["Presión (kPa)", p / 1000, "num"], ["Presión (bar)", p / 1e5, "num"],
+        ["Presión (atm)", p / 101325, "num"], ["Presión (psi)", p / 6894.757, "num"], ["Presión (kg/cm²)", p / 98066.5, "num"],
+        ["Fuerza (N)", fN, "num"], ["Superficie (m²)", a, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
