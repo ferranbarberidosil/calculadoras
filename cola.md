@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] escandallo-coste-plato — escandallo: coste de un plato o producto por ingredientes, food cost y precio de carta (compras-y-negocio)
-- [ ] roas-publicidad — ROAS de una campaña y ROAS mínimo para no perder dinero según el margen (compras-y-negocio)
-- [ ] valor-vida-cliente-ltv — valor de vida del cliente (LTV) y cuánto puedes gastar en captarlo (compras-y-negocio)
-- [ ] coste-adquisicion-cliente-cac — coste de adquisición de clientes (CAC) y meses para recuperarlo (compras-y-negocio)
-- [ ] rotacion-inventario — rotación de inventario y días de stock (compras-y-negocio)
 - [ ] punto-pedido-stock-seguridad — punto de pedido y stock de seguridad (compras-y-negocio)
 - [ ] cantidad-economica-pedido — cantidad económica de pedido (fórmula de Wilson, EOQ) (compras-y-negocio)
 - [ ] tasa-conversion-ecommerce — tasa de conversión de una tienda online y ventas según las visitas (compras-y-negocio)
@@ -39,6 +34,12 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
+
+- [x] escandallo-coste-plato — publicada el 2026-12-23
+- [x] roas-publicidad — publicada el 2026-12-23
+- [x] valor-vida-cliente-ltv — publicada el 2026-12-23
+- [x] coste-adquisicion-cliente-cac — publicada el 2026-12-23
+- [x] rotacion-inventario — publicada el 2026-12-23
 
 - [x] turnos-cobertura-24-7 — publicada el 2026-12-23
 - [x] coste-personal-proyecto — publicada el 2026-12-23

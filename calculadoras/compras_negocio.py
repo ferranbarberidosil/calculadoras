@@ -1383,4 +1383,244 @@ return [
         ],
         "relacionadas": ["interes-simple", "dias-entre-fechas", "deuda-tarjeta", "descuento-pronto-pago"],
     },
+    {
+        "slug": "escandallo-coste-plato",
+        "titulo": "Escandallo: coste de un plato",
+        "titulo_seo": "Calculadora de escandallo: coste por ración, food cost y precio de un plato",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Haz el escandallo de un plato o producto: coste de los ingredientes con merma, coste por ración y precio de venta según el food cost que buscas.",
+        "palabras": ["escandallo", "calcular escandallo plato", "food cost", "coste por racion", "precio de un plato restaurante", "escandallo de cocina"],
+        "intro": "Escribe la cantidad y el precio de cada ingrediente, cuántas raciones salen y el food cost que quieres. Te damos el coste por ración y el precio de venta.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingredientes (cantidad x precio por unidad o kilo)", "tipo": "texto", "valor": "0,5 x 12; 0,2 x 3; 0,1 x 8", "ejemplo": "Por ejemplo: 0,5 x 12; 0,2 x 3 (0,5 kg a 12 €/kg; 0,2 kg a 3 €/kg)"},
+            {"id": "rac", "etiqueta": "Raciones que salen", "valor": 4, "unidad": "raciones", "min": 1, "paso": 1},
+            {"id": "mer", "etiqueta": "Merma (lo que se pierde al limpiar y cocinar)", "valor": 10, "unidad": "%", "min": 0, "max": 90, "paso": 1},
+            {"id": "fc", "etiqueta": "Food cost que buscas", "valor": 30, "unidad": "%", "min": 1, "max": 100, "paso": 1, "ayuda": "Qué parte del precio de venta se va en ingredientes. En restauración suele estar entre el 25 % y el 35 %."},
+        ],
+        "calculo": r"""
+var partes = String(v.ing || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!partes.length) return "Escribe al menos un ingrediente, por ejemplo: 0,5 x 12.";
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var c = 0;
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].match(/^([\d.,]+)\s*(?:x|×|\*|a|por)\s*([\d.,]+)/i);
+  if (!m) return "No entiendo '" + partes[i] + "'. Escríbelo como 'cantidad x precio', por ejemplo: 0,5 x 12.";
+  var a = num(m[1]), b = num(m[2]);
+  if (!(a >= 0 && b >= 0)) return "Revisa '" + partes[i] + "'.";
+  c += a * b;
+}
+var cm = c / (1 - v.mer / 100);
+var cr = cm / v.rac;
+var pv = cr / (v.fc / 100);
+return [
+  ["Coste por ración", cr, "eur"],
+  ["Precio de venta por ración (sin IVA)", pv, "eur"],
+  ["Margen bruto por ración", pv - cr, "eur"],
+  ["Coste de los ingredientes", c, "eur"],
+  ["Coste de la receta con merma", cm, "eur"],
+  ["Multiplicador sobre el coste", pv / cr, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste de ingredientes = Σ (cantidad × precio)</code>
+<code class="formula">coste con merma = coste de ingredientes / (1 − merma)</code>
+<code class="formula">coste por ración = coste con merma / raciones</code>
+<code class="formula">precio de venta = coste por ración / food cost</code>
+<h2>Ejemplo</h2>
+<p>Una receta con 0,5 kg a 12 €/kg, 0,2 kg a 3 €/kg y 0,1 kg a 8 €/kg cuesta 6 + 0,60 + 0,80 = 7,40 €. Con un 10 % de merma sube a 8,22 €. Si salen 4 raciones, cada una cuesta 2,06 €, y para un food cost del 30 % el precio debe ser 2,06 / 0,30 = <strong>6,85 € sin IVA</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El food cost solo cubre la materia prima. El resto del precio tiene que pagar el personal, el local, la energía y dejar beneficio. Al precio de venta hay que añadirle el IVA que corresponda antes de ponerlo en la carta.</p>
+""",
+        "faq": [
+            ("¿Qué es el food cost?", "El porcentaje del precio de venta que se gasta en ingredientes. Un plato que se vende a 10 € y cuesta 3 € tiene un food cost del 30 %."),
+            ("¿Cómo calculo la merma?", "Pesa el producto antes y después de limpiarlo y cocinarlo. Si compras 1 kg y aprovechas 800 g, la merma es del 20 %."),
+            ("¿Por qué la merma sube el coste y no lo baja?", "Porque pagas el producto entero pero solo aprovechas una parte. El coste de lo que sí sirve es mayor que el precio de compra."),
+        ],
+        "relacionadas": ["margen-beneficio", "margen-vs-markup", "precio-por-kilo", "punto-equilibrio"],
+    },
+    {
+        "slug": "roas-publicidad",
+        "titulo": "ROAS de una campaña de publicidad",
+        "titulo_seo": "Calculadora de ROAS y ROAS mínimo (break-even) para no perder dinero",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ROAS de tus anuncios, el ROAS mínimo para no perder dinero según tu margen y el beneficio real de la campaña.",
+        "palabras": ["calcular roas", "roas formula", "roas minimo", "break even roas", "retorno de la inversion publicitaria", "roas facebook ads google ads"],
+        "intro": "Escribe lo que has invertido en anuncios, lo que has vendido con ellos y tu margen. Te decimos el ROAS, el mínimo que necesitas y si ganas dinero.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Inversión en publicidad", "valor": 1000, "unidad": "€", "min": 0.01, "paso": 10},
+            {"id": "ing", "etiqueta": "Ventas atribuidas a los anuncios (sin IVA)", "valor": 4000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "mar", "etiqueta": "Margen bruto de lo que vendes", "valor": 40, "unidad": "%", "min": 0.1, "max": 100, "paso": 1, "ayuda": "Lo que te queda de cada venta tras pagar el producto, el envío y las comisiones."},
+        ],
+        "calculo": r"""
+var roas = v.ing / v.inv;
+var be = 100 / v.mar;
+var ben = v.ing * v.mar / 100 - v.inv;
+var ver = roas > be + 1e-9 ? "La campaña gana dinero" : (Math.abs(roas - be) <= 1e-9 ? "La campaña ni gana ni pierde" : "La campaña pierde dinero");
+return [
+  ["ROAS", roas, "num"],
+  ["ROAS en porcentaje", roas * 100, "pct"],
+  ["ROAS mínimo para no perder", be, "num"],
+  ["Beneficio de la campaña", ben, "eur"],
+  ["ROI de la campaña", ben / v.inv * 100, "pct"],
+  ["Ventas mínimas para cubrir la inversión", v.inv * be, "eur"],
+  ["Veredicto", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ROAS = ventas atribuidas / inversión en publicidad</code>
+<code class="formula">ROAS mínimo = 1 / margen bruto</code>
+<code class="formula">beneficio = ventas × margen − inversión</code>
+<h2>Ejemplo</h2>
+<p>Con 1.000 € de anuncios que generan 4.000 € en ventas, el ROAS es 4 (400 %). Si tu margen es del 40 %, esas ventas te dejan 1.600 €: ganas 600 € y el ROI es del 60 %. El ROAS mínimo para no perder es 1 / 0,40 = <strong>2,5</strong>.</p>
+<h2>ROAS y ROI no son lo mismo</h2>
+<p>El ROAS compara ventas con inversión; el ROI compara beneficio con inversión. Un ROAS de 2 parece bueno, pero con un margen del 30 % estás perdiendo dinero. Por eso lo importante es superar tu ROAS mínimo.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ROAS?", "El que supera tu ROAS mínimo con margen suficiente. Con un margen del 50 % necesitas más de 2; con un 25 %, más de 4."),
+            ("¿Incluyo el IVA en las ventas?", "No. El IVA no es tuyo: usa las ventas sin IVA para que la cuenta sea real."),
+            ("¿Y si el cliente vuelve a comprar?", "El ROAS de una campaña solo cuenta la primera venta. Si tus clientes repiten, puedes aceptar un ROAS algo menor; para eso es útil calcular el valor de vida del cliente."),
+        ],
+        "relacionadas": ["roi-marketing", "margen-beneficio", "punto-equilibrio", "porcentaje"],
+    },
+    {
+        "slug": "valor-vida-cliente-ltv",
+        "titulo": "Valor de vida del cliente (LTV)",
+        "titulo_seo": "Calculadora del valor de vida del cliente (LTV o CLV) y ratio LTV/CAC",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el valor de vida de un cliente (LTV) en ventas y en margen, el ratio LTV/CAC y cuánto puedes gastar como máximo en captar un cliente.",
+        "palabras": ["ltv cliente", "customer lifetime value", "valor de vida del cliente", "calcular clv", "ratio ltv cac", "cuanto gastar en captar un cliente"],
+        "intro": "Escribe lo que gasta un cliente cada vez, cuántas veces compra al año, cuántos años sigue contigo y tu margen. Te damos su valor y lo que puedes invertir en captarlo.",
+        "campos": [
+            {"id": "tic", "etiqueta": "Gasto medio por compra (sin IVA)", "valor": 50, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "fr", "etiqueta": "Compras al año por cliente", "valor": 4, "unidad": "compras", "min": 0, "paso": 0.5},
+            {"id": "an", "etiqueta": "Años que sigue siendo cliente", "valor": 3, "unidad": "años", "min": 0.1, "paso": 0.5},
+            {"id": "mar", "etiqueta": "Margen bruto", "valor": 40, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "cac", "etiqueta": "Coste de captar un cliente (CAC)", "valor": 60, "unidad": "€", "min": 0, "paso": 1, "ayuda": "Pon 0 si no lo sabes."},
+        ],
+        "calculo": r"""
+var ventas = v.tic * v.fr * v.an;
+var ltv = ventas * v.mar / 100;
+var r = [
+  ["Valor de vida del cliente (en margen)", ltv, "eur"],
+  ["Ventas totales de un cliente", ventas, "eur"],
+  ["Margen por cliente y año", v.tic * v.fr * v.mar / 100, "eur"],
+  ["CAC máximo recomendado (LTV / 3)", ltv / 3, "eur"],
+];
+if (v.cac > 0) {
+  var ratio = ltv / v.cac;
+  r.push(["Ratio LTV/CAC", ratio, "num"]);
+  r.push(["Valoración", ratio >= 3 ? "Buena: cada cliente deja al menos 3 veces lo que cuesta captarlo" : (ratio >= 1 ? "Justa: recuperas lo que cuesta captarlo, pero con poco margen" : "Mala: captar cada cliente cuesta más de lo que deja"), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ventas por cliente = gasto por compra × compras al año × años</code>
+<code class="formula">LTV = ventas por cliente × margen bruto</code>
+<code class="formula">ratio LTV/CAC = LTV / coste de captar un cliente</code>
+<p>Usamos el LTV en margen, no en ventas, porque es lo que el cliente deja de verdad para pagar la captación y el resto de gastos.</p>
+<h2>Ejemplo</h2>
+<p>Un cliente que gasta 50 € cuatro veces al año durante 3 años compra 600 €. Con un 40 % de margen deja <strong>240 €</strong>. Si captarlo cuesta 60 €, el ratio LTV/CAC es 4, y como regla general podrías gastar hasta 80 € en captar cada cliente.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un ratio LTV/CAC de 3 o más se considera sano. Por debajo de 1 pierdes dinero con cada cliente nuevo. Si el ratio es muy alto, quizá estés invirtiendo poco en crecer.</p>
+""",
+        "faq": [
+            ("¿Cómo sé cuántos años sigue un cliente?", "Si sabes qué porcentaje de clientes pierdes al año (churn), la duración media es 1 / churn. Con un 25 % de bajas al año, unos 4 años."),
+            ("¿LTV en ventas o en margen?", "Para decidir cuánto gastar en captar clientes, en margen. El LTV en ventas exagera lo que vale un cliente."),
+            ("¿Por qué el CAC máximo es un tercio del LTV?", "Es una regla práctica muy usada: deja dos tercios del margen para cubrir el resto de gastos y el beneficio."),
+        ],
+        "relacionadas": ["roas-publicidad", "roi-marketing", "margen-beneficio", "punto-equilibrio"],
+    },
+    {
+        "slug": "coste-adquisicion-cliente-cac",
+        "titulo": "Coste de adquisición de clientes (CAC)",
+        "titulo_seo": "Calculadora del CAC: coste de adquisición de clientes y meses para recuperarlo",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el coste de adquisición de cliente (CAC) con tus gastos de marketing y ventas, y los meses que tardas en recuperarlo con el margen de cada cliente.",
+        "palabras": ["cac", "coste de adquisicion de clientes", "calcular cac", "customer acquisition cost", "payback cac", "meses recuperar cac"],
+        "intro": "Escribe lo que has gastado en marketing y ventas y los clientes nuevos que has conseguido. Te damos el CAC y cuántos meses tardas en recuperarlo.",
+        "campos": [
+            {"id": "mk", "etiqueta": "Gasto en marketing del periodo", "valor": 5000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Anuncios, herramientas, agencias y el sueldo de quien hace marketing."},
+            {"id": "vt", "etiqueta": "Gasto en ventas del periodo", "valor": 3000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Sueldos y comisiones comerciales, viajes y herramientas de ventas."},
+            {"id": "cl", "etiqueta": "Clientes nuevos en el periodo", "valor": 40, "unidad": "clientes", "min": 1, "paso": 1},
+            {"id": "im", "etiqueta": "Ingreso mensual por cliente (sin IVA)", "valor": 50, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "mar", "etiqueta": "Margen bruto", "valor": 80, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+var cac = (v.mk + v.vt) / v.cl;
+var mm = v.im * v.mar / 100;
+var r = [
+  ["Coste de adquisición por cliente (CAC)", cac, "eur"],
+  ["Gasto total de captación", v.mk + v.vt, "eur"],
+  ["Margen mensual por cliente", mm, "eur"],
+];
+if (mm > 0) {
+  var meses = cac / mm;
+  r.push(["Meses para recuperar el CAC", meses, "meses"]);
+  r.push(["Valoración", meses <= 12 ? "Buena: recuperas lo invertido en un año o menos" : (meses <= 24 ? "Aceptable si los clientes se quedan varios años" : "Lenta: necesitas clientes que duren mucho para que compense"), "texto"]);
+} else r.push(["Meses para recuperar el CAC", "Sin margen no se recupera", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">CAC = (gasto en marketing + gasto en ventas) / clientes nuevos</code>
+<code class="formula">meses para recuperarlo = CAC / (ingreso mensual por cliente × margen bruto)</code>
+<h2>Ejemplo</h2>
+<p>Si en un trimestre gastas 5.000 € en marketing y 3.000 € en ventas y consigues 40 clientes, el CAC es <strong>200 €</strong>. Si cada cliente paga 50 € al mes con un 80 % de margen, te deja 40 € al mes: tardas 5 meses en recuperar lo que costó captarlo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En negocios de suscripción se considera bueno recuperar el CAC en menos de 12 meses. Compara el CAC por canal (anuncios, ferias, comerciales) para saber dónde invertir más.</p>
+""",
+        "faq": [
+            ("¿Qué gastos entran en el CAC?", "Todos los que sirven para conseguir clientes nuevos: publicidad, herramientas, agencias y la parte del sueldo del equipo de marketing y ventas dedicada a captar."),
+            ("¿Qué periodo uso?", "El mismo para gastos y clientes. Si las ventas tardan en cerrarse, usa un periodo largo (un trimestre o un año) para que los datos cuadren."),
+            ("¿Cómo se relaciona con el LTV?", "El valor de vida del cliente (LTV) debería ser al menos tres veces el CAC para que el negocio sea rentable."),
+        ],
+        "relacionadas": ["valor-vida-cliente-ltv", "roas-publicidad", "roi-marketing", "margen-beneficio"],
+    },
+    {
+        "slug": "rotacion-inventario",
+        "titulo": "Rotación de inventario y días de stock",
+        "titulo_seo": "Calculadora de rotación de inventario y días de stock",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas veces rota tu inventario al año, cuántos días tarda en venderse el stock y el inventario medio de tu negocio.",
+        "palabras": ["rotacion de inventario", "rotacion de stock formula", "dias de inventario", "indice de rotacion de existencias", "cobertura de stock", "calcular rotacion inventario"],
+        "intro": "Escribe el coste de lo que has vendido en el año y el valor del inventario al principio y al final. Te damos la rotación y los días de stock.",
+        "campos": [
+            {"id": "cv", "etiqueta": "Coste de las ventas del año", "valor": 240000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Lo que te costó la mercancía que vendiste, no el precio al que la vendiste."},
+            {"id": "ii", "etiqueta": "Inventario al principio del año", "valor": 50000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "fin", "etiqueta": "Inventario al final del año", "valor": 30000, "unidad": "€", "min": 0, "paso": 1000},
+        ],
+        "calculo": r"""
+var med = (v.ii + v.fin) / 2;
+if (med <= 0) return "El inventario medio tiene que ser mayor que cero.";
+var rot = v.cv / med;
+var r = [
+  ["Rotación del inventario", rot, "num"],
+  ["Inventario medio", med, "eur"],
+];
+if (rot > 0) {
+  r.push(["Días que tarda en venderse el stock", 365 / rot, "dias"]);
+  r.push(["Semanas de stock", 52 / rot, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">inventario medio = (inventario inicial + inventario final) / 2</code>
+<code class="formula">rotación = coste de las ventas / inventario medio</code>
+<code class="formula">días de stock = 365 / rotación</code>
+<h2>Ejemplo</h2>
+<p>Una tienda que ha vendido mercancía que le costó 240.000 € y tenía 50.000 € de stock en enero y 30.000 € en diciembre tiene un inventario medio de 40.000 €. Su inventario rota <strong>6 veces al año</strong>: el stock tarda unos 61 días en venderse.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una rotación alta significa que el dinero está poco tiempo parado en el almacén. Una rotación baja puede indicar exceso de stock o productos que no se venden. Lo normal depende mucho del sector: un supermercado rota mucho más que una joyería.</p>
+""",
+        "faq": [
+            ("¿Por qué uso el coste de las ventas y no las ventas?", "Porque el inventario está valorado a precio de coste. Si usas las ventas, la rotación sale más alta de lo que es."),
+            ("¿Puedo calcularla por meses?", "Sí, con el coste de las ventas del mes. Para pasarla a días, divide 30 entre la rotación en lugar de 365."),
+            ("¿Y si solo tengo un dato de inventario?", "Pon el mismo valor al principio y al final. Si el stock varía mucho a lo largo del año, es mejor hacer la media de varios meses."),
+        ],
+        "relacionadas": ["margen-beneficio", "punto-equilibrio", "beneficio-reventa", "margen-vs-markup"],
+    },
 ]
