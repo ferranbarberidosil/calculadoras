@@ -5171,4 +5171,271 @@ return [
         ],
         "relacionadas": ["ganancias-youtube-tiktok", "ingresos-patreon-suscriptores", "cpm-cpc-ctr", "ingresos-adsense-blog"],
     },
+    {
+        "slug": "tarifa-fotografo-sesion",
+        "titulo": "Precio de una sesión de fotos o una boda",
+        "titulo_seo": "Calculadora de tarifa de fotógrafo: cuánto cobrar por una sesión de fotos o un reportaje de boda",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por una sesión de fotos o un reportaje de boda según las horas de sesión y edición, los gastos y el desgaste del equipo.",
+        "palabras": ["cuanto cobrar por una sesion de fotos", "precio fotografo boda", "tarifa fotografo", "cuanto cobra un fotografo", "presupuesto reportaje fotografico", "precio sesion fotografica"],
+        "intro": "Escribe las horas de sesión, de edición y de gestión, lo que quieres cobrar por hora y tus gastos. Te decimos el precio de la sesión con y sin IVA.",
+        "campos": [
+            {"id": "hs", "etiqueta": "Horas de sesión o de reportaje", "valor": 8, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "he", "etiqueta": "Horas de edición y selección", "valor": 20, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "ho", "etiqueta": "Horas de reuniones, desplazamiento y entrega", "valor": 4, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "th", "etiqueta": "Lo que quieres cobrar por hora", "valor": 35, "unidad": "€", "min": 0, "paso": 1, "ayuda": "Lo que necesitas por hora para cubrir tu sueldo, la cuota de autónomo y los gastos generales."},
+            {"id": "gd", "etiqueta": "Gastos de esta sesión (álbum, impresión, viaje, segundo fotógrafo...)", "valor": 250, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "eq", "etiqueta": "Valor de tu equipo", "valor": 6000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "sa", "etiqueta": "Sesiones al año", "valor": 30, "min": 1, "paso": 1},
+            {"id": "vu", "etiqueta": "Años que te dura el equipo", "valor": 4, "unidad": "años", "min": 1, "paso": 1},
+            {"id": "iva", "etiqueta": "IVA", "valor": 21, "unidad": "%", "min": 0, "max": 100, "paso": 1, "ayuda": "En España se aplica el tipo general del 21 % (artículo 90 de la Ley 37/1992 del IVA). Pon 0 si no aplicas IVA."},
+        ],
+        "calculo": r"""
+var h = v.hs + v.he + v.ho;
+var am = v.eq / (v.sa * v.vu);
+var precio = h * v.th + v.gd + am;
+return [
+  ["Precio de la sesión sin IVA", precio, "eur"],
+  ["Precio con IVA", precio * (1 + v.iva / 100), "eur"],
+  ["Horas totales de trabajo", h, "horas"],
+  ["Tu trabajo", h * v.th, "eur"],
+  ["Desgaste del equipo por sesión", am, "eur"],
+  ["Precio por hora de sesión", v.hs > 0 ? precio / v.hs : 0, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas totales = sesión + edición + reuniones y desplazamientos</code>
+<code class="formula">desgaste del equipo = valor del equipo / (sesiones al año × años de uso)</code>
+<code class="formula">precio = horas totales × precio por hora + gastos + desgaste del equipo</code>
+<h2>Ejemplo</h2>
+<p>Una boda con 8 horas de reportaje, 20 de edición y 4 de reuniones son 32 horas. A 35 € la hora son 1.120 €. Con 250 € de álbum y gastos y 50 € de desgaste del equipo (6.000 € entre 30 bodas al año durante 4 años), el precio es <strong>1.420 € sin IVA</strong> y 1.718,20 € con un 21 % de IVA.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El error más común es cobrar solo las horas de la sesión. Por cada hora con la cámara suele haber dos o tres de edición y gestión, por eso el precio por hora de sesión sale mucho más alto que tu precio por hora. Si el resultado está muy por encima de lo que se cobra en tu zona, revisa las horas de edición o el número de sesiones que haces al año.</p>
+""",
+        "faq": [
+            ("¿Cuánto cobrar por hora como fotógrafo?", "Lo que necesitas para cubrir tu sueldo, la cuota de autónomo, el seguro, el software y la publicidad, dividido entre las horas que de verdad trabajas en encargos. La calculadora de tarifa de freelance te ayuda a sacarlo."),
+            ("¿Por qué incluir el desgaste del equipo?", "Porque las cámaras, los objetivos y el ordenador se gastan y hay que renovarlos. Si no lo repartes entre las sesiones, acabarás pagándolo de tu sueldo."),
+            ("¿El precio lleva IVA?", "Si eres autónomo en España, normalmente sí. A particulares conviene dar el precio con IVA incluido para que no haya sorpresas."),
+        ],
+        "relacionadas": ["tarifa-freelance", "presupuesto-proyecto-freelance", "precio-servicio-coste-hora", "cuota-autonomo"],
+    },
+    {
+        "slug": "coste-viaje-negocios",
+        "titulo": "Presupuesto de un viaje de trabajo",
+        "titulo_seo": "Calculadora de presupuesto de un viaje de negocios: transporte, hotel, comidas y coste por día",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el presupuesto de un viaje de trabajo: transporte, hotel, comidas y gastos en destino, con el coste total, por día y por persona.",
+        "palabras": ["presupuesto viaje de negocios", "coste viaje de trabajo", "calcular gastos viaje empresa", "presupuesto viaje corporativo", "cuanto cuesta un viaje de trabajo", "gastos de viaje por dia"],
+        "intro": "Escribe los días, las personas y lo que cuesta cada parte del viaje. Te decimos el coste total, por día y por persona.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas que viajan", "valor": 1, "min": 1, "paso": 1},
+            {"id": "d", "etiqueta": "Días de viaje", "valor": 3, "unidad": "días", "min": 1, "paso": 1},
+            {"id": "n", "etiqueta": "Noches de hotel", "valor": 2, "unidad": "noches", "min": 0, "paso": 1},
+            {"id": "tr", "etiqueta": "Transporte de ida y vuelta por persona (avión, tren...)", "valor": 180, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "ho", "etiqueta": "Hotel por noche y habitación", "valor": 95, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "hab", "etiqueta": "Personas por habitación", "valor": 1, "min": 1, "paso": 1},
+            {"id": "co", "etiqueta": "Comidas por persona y día", "valor": 45, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "tl", "etiqueta": "Taxis y transporte en destino por día", "valor": 20, "unidad": "€", "min": 0, "paso": 1, "ayuda": "Para todo el grupo."},
+            {"id": "ot", "etiqueta": "Otros gastos (inscripción, aparcamiento, imprevistos)", "valor": 50, "unidad": "€", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var habs = Math.ceil(v.p / v.hab);
+var tr = v.tr * v.p;
+var ho = v.ho * v.n * habs;
+var co = v.co * v.p * v.d;
+var tl = v.tl * v.d;
+var tot = tr + ho + co + tl + v.ot;
+return [
+  ["Coste total del viaje", tot, "eur"],
+  ["Por día", tot / v.d, "eur"],
+  ["Por persona", tot / v.p, "eur"],
+  ["Transporte", tr, "eur"],
+  ["Hotel (" + habs + (habs == 1 ? " habitación)" : " habitaciones)"), ho, "eur"],
+  ["Comidas", co, "eur"],
+  ["Transporte en destino", tl, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">transporte = billete por persona × personas</code>
+<code class="formula">hotel = precio por noche × noches × habitaciones</code>
+<code class="formula">comidas = precio por persona y día × personas × días</code>
+<code class="formula">total = transporte + hotel + comidas + transporte en destino + otros</code>
+<h2>Ejemplo</h2>
+<p>Una persona, 3 días y 2 noches: 180 € de tren, 190 € de hotel, 135 € de comidas, 60 € de taxis y 50 € de otros gastos. En total, <strong>615 €</strong>, 205 € por día.</p>
+<h2>Para qué sirve</h2>
+<p>Te ayuda a pedir la aprobación de un viaje, a comparar si compensa ir en persona o hacer una videollamada, o a calcular cuánto cobrar a un cliente por desplazarte. Si la empresa paga dietas en lugar de los gastos reales, mira la calculadora de dietas y kilometraje.</p>
+""",
+        "faq": [
+            ("¿Las dietas que paga la empresa tributan?", "Hasta ciertos importes por día están exentas de IRPF si se cumplen los requisitos del reglamento del impuesto. Consulta la calculadora de dietas y kilometraje exentas."),
+            ("¿Cuánto margen dejo para imprevistos?", "Un 10 % del total suele bastar para un viaje corto. Ponlo en otros gastos."),
+            ("¿Cómo comparo con hacer la reunión por videollamada?", "Suma al coste del viaje las horas de trabajo que se pierden en los trayectos, multiplicadas por el coste por hora de cada persona."),
+        ],
+        "relacionadas": ["dietas-kilometraje-exentas", "presupuesto-viaje", "coste-viaje-coche", "coste-hora-real-empleado"],
+    },
+    {
+        "slug": "pluriempleo-horas-ingresos",
+        "titulo": "Horas e ingresos con varios trabajos",
+        "titulo_seo": "Calculadora de pluriempleo: horas, ingresos totales y sueldo por hora con dos o más trabajos",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Suma las horas y los ingresos de dos o tres trabajos y calcula tu sueldo medio por hora, con y sin trayectos, y cuál te paga mejor.",
+        "palabras": ["pluriempleo calculadora", "dos trabajos horas", "sueldo por hora dos trabajos", "cuanto gano con dos trabajos", "compensa un segundo trabajo", "horas totales varios empleos"],
+        "intro": "Escribe las horas a la semana y lo que cobras en cada trabajo. Te decimos cuántas horas haces en total, cuánto ganas y cuál te paga mejor por hora.",
+        "campos": [
+            {"id": "h1", "etiqueta": "Trabajo 1: horas a la semana", "valor": 30, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "s1", "etiqueta": "Trabajo 1: sueldo neto al mes", "valor": 1200, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "h2", "etiqueta": "Trabajo 2: horas a la semana", "valor": 12, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "s2", "etiqueta": "Trabajo 2: sueldo neto al mes", "valor": 500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "h3", "etiqueta": "Trabajo 3: horas a la semana", "valor": 0, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "s3", "etiqueta": "Trabajo 3: sueldo neto al mes", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "tt", "etiqueta": "Horas de trayectos a la semana (todos los trabajos)", "valor": 5, "unidad": "h", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var sm = 52 / 12;
+var hs = v.h1 + v.h2 + v.h3;
+if (hs <= 0) return "Escribe las horas de al menos un trabajo.";
+var ing = v.s1 + v.s2 + v.s3;
+var hm = hs * sm;
+var r = [
+  ["Ingresos totales al mes", ing, "eur"],
+  ["Horas de trabajo a la semana", hs, "horas"],
+  ["Horas de trabajo al mes", hm, "horas"],
+  ["Sueldo medio por hora", ing / hm, "eur"],
+  ["Sueldo por hora contando trayectos", ing / ((hs + v.tt) * sm), "eur"],
+];
+var mejor = 0, mj = "";
+[[v.h1, v.s1, "Trabajo 1"], [v.h2, v.s2, "Trabajo 2"], [v.h3, v.s3, "Trabajo 3"]].forEach(function (t) {
+  if (t[0] > 0) {
+    var ph = t[1] / (t[0] * sm);
+    r.push([t[2] + ": por hora", ph, "eur"]);
+    if (ph > mejor) { mejor = ph; mj = t[2]; }
+  }
+});
+r.push(["El que mejor paga por hora", mj, "texto"]);
+if (hs + v.tt > 60) r.push(["Aviso", "Más de 60 horas a la semana con trayectos: vigila el descanso", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Pasamos las horas semanales a horas al mes con 52 / 12 = 4,33 semanas por mes.</p>
+<code class="formula">sueldo medio por hora = ingresos totales / horas totales al mes</code>
+<code class="formula">por hora de cada trabajo = sueldo / (horas a la semana × 4,33)</code>
+<h2>Ejemplo</h2>
+<p>Con un trabajo de 30 horas por 1.200 € y otro de 12 horas por 500 €, ganas <strong>1.700 € al mes</strong> por 42 horas a la semana, 182 al mes: 9,34 € por hora. El primero paga 9,23 € por hora y el segundo, 9,62 €. Con 5 horas de trayectos a la semana, tu hora real baja a 8,35 €.</p>
+<h2>A tener en cuenta</h2>
+<p>Con pluriempleo en España cotizas en cada empresa por separado y, si la suma de tus bases supera la base máxima, puedes pedir la devolución del exceso. En la renta, tener dos pagadores puede obligarte a declarar y hacer que salga a pagar, porque cada empresa te retiene como si fuera tu único sueldo. Ten en cuenta también los límites de horas y descansos.</p>
+""",
+        "faq": [
+            ("¿Por qué me sale a pagar la renta con dos trabajos?", "Porque cada empresa calcula tu retención como si solo cobraras su sueldo. Al sumar los dos, el tipo que te corresponde es más alto que el que te han retenido."),
+            ("¿Puedo pedir que me retengan más?", "Sí. Puedes pedir a una de las empresas un tipo de retención mayor para no llevarte un susto en la renta."),
+            ("¿Cuento el tiempo de trayecto?", "Si quieres saber lo que de verdad ganas por cada hora que dedicas a trabajar, sí. Un segundo trabajo con trayectos largos puede compensar mucho menos de lo que parece."),
+        ],
+        "relacionadas": ["sueldo-por-hora", "comparar-ofertas-trabajo", "horas-trabajadas-semana", "sueldo-neto-espana"],
+    },
+    {
+        "slug": "ganancias-profesor-online",
+        "titulo": "Cuánto gana un profesor online",
+        "titulo_seo": "Calculadora de ingresos de un profesor online en plataformas con comisión (neto y por hora)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas dando clases online en plataformas como Preply o Superprof tras la comisión, la preparación, los gastos y los impuestos.",
+        "palabras": ["cuanto gana un profesor online", "ganancias preply", "comision plataforma clases online", "cuanto cobrar clases online", "ingresos profesor particular online", "superprof cuanto se gana"],
+        "intro": "Escribe las clases que das, su precio y la comisión de la plataforma. Te decimos cuánto te queda al mes y por cada hora que dedicas.",
+        "campos": [
+            {"id": "cs", "etiqueta": "Clases a la semana", "valor": 20, "min": 0, "paso": 1},
+            {"id": "du", "etiqueta": "Duración de cada clase", "valor": 1, "unidad": "h", "min": 0.25, "paso": 0.25},
+            {"id": "pr", "etiqueta": "Precio de cada clase", "valor": 18, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "com", "etiqueta": "Comisión de la plataforma", "valor": 18, "unidad": "%", "min": 0, "max": 100, "paso": 1, "ayuda": "Mira la tuya: en muchas plataformas baja cuantas más horas das."},
+            {"id": "hp", "etiqueta": "Horas de preparación a la semana", "valor": 4, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "gas", "etiqueta": "Gastos al mes (internet, material, software)", "valor": 30, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "imp", "etiqueta": "Impuestos y cotización estimados", "valor": 15, "unidad": "%", "min": 0, "max": 90, "paso": 1},
+        ],
+        "calculo": r"""
+var sm = 52 / 12;
+var cm = v.cs * sm;
+var bruto = cm * v.pr;
+var com = bruto * v.com / 100;
+var antes = bruto - com - v.gas;
+var neto = antes * (1 - v.imp / 100);
+var hm = (v.cs * v.du + v.hp) * sm;
+return [
+  ["Te queda al mes", neto, "eur"],
+  ["Por hora dedicada (clases y preparación)", hm > 0 ? neto / hm : 0, "eur"],
+  ["Cobrado por las clases al mes", bruto, "eur"],
+  ["Comisión de la plataforma al mes", com, "eur"],
+  ["Antes de impuestos", antes, "eur"],
+  ["Clases al mes", cm, "num"],
+  ["Te queda de cada clase (antes de impuestos)", v.pr * (1 - v.com / 100), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Pasamos las clases semanales a meses con 52 / 12 = 4,33 semanas por mes.</p>
+<code class="formula">cobrado = clases al mes × precio</code>
+<code class="formula">te queda = (cobrado − comisión − gastos) × (1 − impuestos)</code>
+<code class="formula">por hora = te queda / (horas de clase + horas de preparación)</code>
+<h2>Ejemplo</h2>
+<p>Con 20 clases de una hora a la semana a 18 €, al mes das 86,7 clases y cobras 1.560 €. La plataforma se queda un 18 % (280,80 €) y tienes 30 € de gastos: 1.249,20 € antes de impuestos. Con un 15 % de impuestos te quedan <strong>1.061,82 €</strong>, unos 10,21 € por cada una de las 104 horas que dedicas al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La preparación, los mensajes con los alumnos y las clases canceladas no se pagan, así que tu sueldo real por hora es menor que el precio de la clase menos la comisión. Algunas plataformas se quedan entera la primera clase con cada alumno nuevo: si captas muchos, cuéntalo como un gasto más.</p>
+""",
+        "faq": [
+            ("¿Cuánto se queda la plataforma?", "Depende de la plataforma y, en algunas, de las horas que llevas dadas: la comisión suele bajar a medida que das más clases. Mira las condiciones de tu cuenta."),
+            ("¿Tengo que darme de alta como autónomo?", "Si das clases de forma habitual, normalmente sí, y los ingresos se declaran en la renta. Consulta tu caso con un asesor."),
+            ("¿Compensa dar clases fuera de la plataforma?", "Te ahorras la comisión, pero tienes que buscar tú a los alumnos y cobrarles. Muchas plataformas prohíben llevarse a sus alumnos fuera."),
+        ],
+        "relacionadas": ["precio-clases-particulares", "tarifa-freelance", "sueldo-por-hora", "ingresos-curso-online"],
+    },
+    {
+        "slug": "ingresos-curso-online",
+        "titulo": "Ingresos de vender un curso online",
+        "titulo_seo": "Calculadora de ingresos de un curso online: beneficio neto según ventas, comisiones y publicidad",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas vendiendo un curso online según el precio, las ventas, las comisiones, las devoluciones y la publicidad, y cuándo recuperas lo invertido.",
+        "palabras": ["cuanto se gana con un curso online", "ingresos curso online", "rentabilidad infoproducto", "vender curso hotmart comision", "beneficio curso online calculadora", "cuanto cobrar por un curso online"],
+        "intro": "Escribe el precio del curso, las ventas al mes, las comisiones y lo que gastas en publicidad. Te decimos el beneficio y cuándo recuperas lo invertido.",
+        "campos": [
+            {"id": "pr", "etiqueta": "Precio del curso (sin IVA)", "valor": 97, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "v", "etiqueta": "Ventas al mes", "valor": 30, "min": 0, "paso": 1},
+            {"id": "cp", "etiqueta": "Comisión de la plataforma", "valor": 5, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "cpa", "etiqueta": "Comisión de pago", "valor": 3, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "dev", "etiqueta": "Devoluciones", "valor": 5, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "pub", "etiqueta": "Publicidad al mes", "valor": 800, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "her", "etiqueta": "Herramientas y otros gastos al mes", "valor": 50, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "ini", "etiqueta": "Inversión para crear el curso", "valor": 3000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Equipo, edición, diseño y lo que valoras tu tiempo de grabación."},
+        ],
+        "calculo": r"""
+var val = v.v * (1 - v.dev / 100);
+var ing = val * v.pr;
+var com = ing * (v.cp + v.cpa) / 100;
+var ben = ing - com - v.pub - v.her;
+var r = [
+  ["Beneficio al mes", ben, "eur"],
+  ["Beneficio al año", ben * 12, "eur0"],
+  ["Ingresos al mes (sin devoluciones)", ing, "eur"],
+  ["Comisiones al mes", com, "eur"],
+  ["Coste de publicidad por venta", v.v > 0 ? v.pub / v.v : 0, "eur"],
+  ["Te queda de cada venta (antes de publicidad)", v.pr * (1 - (v.cp + v.cpa) / 100), "eur"],
+];
+if (ben > 0) r.push(["Meses para recuperar la inversión", v.ini / ben, "meses"]);
+else r.push(["Aviso", "Con estos números pierdes dinero cada mes: sube el precio o baja la publicidad", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ingresos = ventas × (1 − devoluciones) × precio</code>
+<code class="formula">beneficio = ingresos − comisiones − publicidad − herramientas</code>
+<code class="formula">meses para recuperar = inversión inicial / beneficio al mes</code>
+<h2>Ejemplo</h2>
+<p>Con un curso de 97 €, 30 ventas al mes y un 5 % de devoluciones, ingresas 2.764,50 €. Las comisiones (8 %) son 221,16 € y gastas 800 € en publicidad y 50 € en herramientas: te quedan <strong>1.693,34 € al mes</strong>. Recuperas los 3.000 € invertidos en 1,8 meses. Cada venta te cuesta 26,67 € de publicidad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La cifra clave es el coste de publicidad por venta frente a lo que te queda de cada venta: si se acercan, cada venta deja muy poco. Los precios son sin IVA: si vendes a particulares de la Unión Europea, en general tienes que cobrar el IVA del país del comprador, aunque algunas plataformas lo gestionan por ti.</p>
+""",
+        "faq": [
+            ("¿Qué comisiones cobran las plataformas de cursos?", "Varía mucho: algunas cobran una cuota mensual y una comisión baja, y otras solo un porcentaje por venta más la comisión de pago. Si vendes con afiliados, súmales su comisión."),
+            ("¿Cuánto cobrar por un curso online?", "Depende del problema que resuelve y del público. Prueba precios distintos: un precio más alto con menos ventas a menudo deja más beneficio porque la publicidad por venta pesa menos."),
+            ("¿Incluyo mi tiempo en la inversión?", "Sí, si quieres saber si de verdad te compensa. Multiplica las horas de preparación y grabación por lo que valoras tu hora."),
+        ],
+        "relacionadas": ["ganancias-profesor-online", "ganancias-afiliacion", "roi-marketing", "punto-equilibrio"],
+    },
 ]

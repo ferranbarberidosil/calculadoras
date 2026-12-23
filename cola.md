@@ -21,16 +21,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] tarifa-fotografo-sesion — precio de una sesión de fotos o un reportaje de boda según horas, edición y gastos (trabajo-y-sueldo)
-- [ ] coste-viaje-negocios — presupuesto de un viaje de trabajo: transporte, hotel, comidas y coste por día (trabajo-y-sueldo)
-- [ ] pluriempleo-horas-ingresos — horas e ingresos totales con dos o más trabajos y sueldo medio por hora (trabajo-y-sueldo)
-- [ ] ganancias-profesor-online — ingresos netos dando clases online en plataformas con comisión (trabajo-y-sueldo)
-- [ ] ingresos-curso-online — ingresos netos de vender un curso online según las ventas, la comisión de la plataforma y la publicidad (trabajo-y-sueldo)
+- [ ] hipoteca-en-divisas — cuota de una hipoteca en otra moneda (francos suizos, dólares) si cambia el tipo de cambio (prestamos-e-hipotecas)
+- [ ] alquiler-con-opcion-a-compra — cuánto pagas de alquiler con opción a compra y cuánto se descuenta del precio final (prestamos-e-hipotecas)
+- [ ] coste-confirming-proveedor — coste de cobrar por anticipado una factura con confirming (prestamos-e-hipotecas)
+- [ ] prestamo-cuota-prepagable — cuota de un préstamo con pagos al principio de cada periodo (prestamos-e-hipotecas)
+- [ ] intereses-regla-78 — reparto de los intereses de un préstamo con la regla del 78 (prestamos-e-hipotecas)
+- [ ] hipoteca-dos-titulares-reparto — cuánto paga cada titular de la hipoteca según su parte del piso (prestamos-e-hipotecas)
+- [ ] diferencial-equivalente-tipo-fijo — qué diferencial sobre el euríbor iguala a una hipoteca a tipo fijo (prestamos-e-hipotecas)
+- [ ] prestamo-tipo-escalonado — préstamo con un tipo de interés que cambia por tramos (prestamos-e-hipotecas)
+- [ ] hipoteca-cuota-globo — hipoteca o préstamo con un pago final grande (cuota globo) (prestamos-e-hipotecas)
+- [ ] coste-efectivo-prestamo-tir — coste efectivo (TIR) de un préstamo con pagos irregulares (prestamos-e-hipotecas)
+- [ ] compensa-refinanciar-prestamo — si compensa refinanciar un préstamo pagando gastos (prestamos-e-hipotecas)
+- [ ] prestamo-moto-cuota — cuota y coste total de financiar una moto (prestamos-e-hipotecas)
+- [ ] interes-legal-dinero-deuda — intereses de una deuda al interés legal del dinero (necesita fuente: Ley de Presupuestos en el BOE) (prestamos-e-hipotecas)
+- [ ] compra-ahora-paga-despues — coste real de pagar en plazos (BNPL) con recargos por retraso (prestamos-e-hipotecas)
+- [ ] ahorro-bajar-tipo-interes — cuánto ahorro si me bajan el tipo de interés del préstamo unos puntos (prestamos-e-hipotecas)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] tarifa-fotografo-sesion — publicada el 2026-12-23
+- [x] coste-viaje-negocios — publicada el 2026-12-23
+- [x] pluriempleo-horas-ingresos — publicada el 2026-12-23
+- [x] ganancias-profesor-online — publicada el 2026-12-23
+- [x] ingresos-curso-online — publicada el 2026-12-23
 - [x] ingresos-adsense-blog — publicada el 2026-12-23
 - [x] ganancias-afiliacion — publicada el 2026-12-23
 - [x] ganancias-streamer-twitch — publicada el 2026-12-23
