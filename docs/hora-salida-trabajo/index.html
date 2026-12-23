@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de hora de salida del trabajo según entrada, jornada y pausa | TodoCalcula</title>
+<meta name="description" content="Calcula a qué hora sales del trabajo según la hora de entrada, las horas de tu jornada y la pausa para comer o el descanso.">
+<link rel="canonical" href="https://todocalcula.es/hora-salida-trabajo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de hora de salida del trabajo según entrada, jornada y pausa | TodoCalcula">
+<meta property="og:description" content="Calcula a qué hora sales del trabajo según la hora de entrada, las horas de tu jornada y la pausa para comer o el descanso.">
+<meta property="og:url" content="https://todocalcula.es/hora-salida-trabajo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "¿A qué hora salgo del trabajo?", "url": "https://todocalcula.es/hora-salida-trabajo/", "description": "Calcula a qué hora sales del trabajo según la hora de entrada, las horas de tu jornada y la pausa para comer o el descanso.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Si entro a las 9 y trabajo 8 horas, ¿a qué hora salgo?", "acceptedAnswer": {"@type": "Answer", "text": "A las 17:00 si la pausa cuenta como trabajo, o más tarde si no: con una hora para comer, a las 18:00."}}, {"@type": "Question", "name": "¿El bocadillo cuenta como horas de trabajo?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si lo dice tu convenio o tu contrato. Si no, es un descanso que no se paga y alarga el tiempo que pasas en el trabajo."}}, {"@type": "Question", "name": "¿Y si la jornada termina después de medianoche?", "acceptedAnswer": {"@type": "Answer", "text": "La calculadora lo indica con «del día siguiente», útil para turnos de tarde y noche."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "¿A qué hora salgo del trabajo?", "item": "https://todocalcula.es/hora-salida-trabajo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>¿A qué hora salgo del trabajo?</span></nav>
+  <h1>¿A qué hora salgo del trabajo?</h1>
+  <p class="intro">Escribe a qué hora entras, cuántas horas dura tu jornada y cuánto dura la pausa. Verás la hora exacta a la que puedes fichar la salida.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ent"><span class="et">Hora de entrada</span><input type="text" autocomplete="off" id="ent" name="ent" value="08:00" placeholder="Por ejemplo: 08:00 o 7:45"></label><label class="campo" for="jor"><span class="et">Horas de trabajo al día</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.25" min="0.5" max="16" id="jor" name="jor" value="8"><span>horas</span></div></label><label class="campo" for="pau"><span class="et">Pausa (comida o descanso)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="pau" name="pau" value="30"><span>min</span></div></label><label class="campo" for="cuenta"><span class="et">¿La pausa cuenta como tiempo de trabajo?</span><select id="cuenta" name="cuenta"><option value="no" selected>No: se recupera al final</option><option value="si">Sí: es tiempo de trabajo efectivo</option></select></label><label class="campo" for="dias"><span class="et">Días de trabajo a la semana</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="7" id="dias" name="dias" value="5"><span>días</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>A la hora de entrada se le suman las horas de la jornada. Si la pausa no cuenta como tiempo de trabajo, también se suma, porque hay que recuperarla al final del día:</p>
+<code class="formula">hora de salida = hora de entrada + jornada + pausa (si no es tiempo de trabajo)</code>
+<h2>Ejemplo</h2>
+<p>Si entras a las 08:00, tu jornada es de 8 horas y tienes 30 minutos para comer que no cuentan como trabajo, sales a las <strong>16:30</strong>: pasas 8 horas y media en el trabajo. Con 5 días a la semana haces 40 horas.</p>
+<h2>¿La pausa cuenta como trabajo?</h2>
+<p>En España, cuando la jornada diaria continuada pasa de seis horas, el trabajador tiene derecho a un descanso de al menos 15 minutos; los menores de 18 años tienen derecho a 30 minutos si su jornada continuada pasa de cuatro horas y media. Ese descanso solo cuenta como tiempo de trabajo efectivo si lo dice el convenio colectivo o el contrato (artículo 34.4 del Estatuto de los Trabajadores). Mira tu convenio para saber si debes recuperarlo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>Si entro a las 9 y trabajo 8 horas, ¿a qué hora salgo?</summary><p>A las 17:00 si la pausa cuenta como trabajo, o más tarde si no: con una hora para comer, a las 18:00.</p></details><details><summary>¿El bocadillo cuenta como horas de trabajo?</summary><p>Solo si lo dice tu convenio o tu contrato. Si no, es un descanso que no se paga y alarga el tiempo que pasas en el trabajo.</p></details><details><summary>¿Y si la jornada termina después de medianoche?</summary><p>La calculadora lo indica con «del día siguiente», útil para turnos de tarde y noche.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../horas-trabajadas-semana/"><strong>Calculadora de horas trabajadas en la semana</strong><span>Suma las horas trabajadas cada día de la semana con entrada, salida y descanso, y calcula el total, las horas extra y lo que cobras.</span></a><a class="tarjeta" href="../calculadora-horas/"><strong>Calculadora de horas y minutos</strong><span>Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.</span></a><a class="tarjeta" href="../jornada-anual-horas/"><strong>Horas de trabajo al año</strong><span>Calcula cuántas horas trabajas al año según tu jornada semanal, los días de vacaciones y los festivos que caen en día laborable.</span></a><a class="tarjeta" href="../turnos-rotativos-horas/"><strong>Horas con turnos rotativos</strong><span>Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ent", "tipo": "texto"}, {"id": "jor", "tipo": "numero"}, {"id": "pau", "tipo": "numero"}, {"id": "cuenta", "tipo": "opciones"}, {"id": "dias", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var m = String(v.ent || "").trim().match(/^(\d{1,2})(?:[:h.](\d{2}))?$/);
+if (!m || +m[1] > 23 || (m[2] && +m[2] > 59)) return "Escribe la hora de entrada como 08:00.";
+if (!(v.jor > 0)) return "Escribe las horas de trabajo.";
+var ent = +m[1] * 60 + (m[2] ? +m[2] : 0);
+var pausa = v.cuenta === "si" ? 0 : Number(v.pau) || 0;
+var sal = ent + Math.round(v.jor * 60) + pausa;
+var hora = function (x) { var d = Math.floor(x / 1440); x = x % 1440; var h = Math.floor(x / 60), mi = x % 60; return (h < 10 ? "0" : "") + h + ":" + (mi < 10 ? "0" : "") + mi + (d > 0 ? " (del día siguiente)" : ""); };
+var dur = function (x) { var h = Math.floor(x / 60), mi = Math.round(x % 60); return h + " h" + (mi ? " " + mi + " min" : ""); };
+return [
+  ["Sales a las", hora(sal), "texto"],
+  ["Tiempo total en el trabajo", dur(sal - ent), "texto"],
+  ["Horas de trabajo efectivo al día", v.jor, "horas"],
+  ["Horas de trabajo a la semana", v.jor * v.dias, "horas"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

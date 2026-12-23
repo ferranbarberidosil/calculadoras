@@ -2205,4 +2205,246 @@ return [
         ],
         "relacionadas": ["jornada-anual-horas", "coste-empleado", "tasa-absentismo", "horas-trabajadas-semana"],
     },
+    {
+        "slug": "hora-salida-trabajo",
+        "titulo": "¿A qué hora salgo del trabajo?",
+        "titulo_seo": "Calculadora de hora de salida del trabajo según entrada, jornada y pausa",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula a qué hora sales del trabajo según la hora de entrada, las horas de tu jornada y la pausa para comer o el descanso.",
+        "palabras": ["a que hora salgo del trabajo", "hora de salida trabajo", "calcular hora salida jornada", "si entro a las 8 a que hora salgo", "jornada 8 horas hora salida", "hora fichaje salida"],
+        "intro": "Escribe a qué hora entras, cuántas horas dura tu jornada y cuánto dura la pausa. Verás la hora exacta a la que puedes fichar la salida.",
+        "campos": [
+            {"id": "ent", "etiqueta": "Hora de entrada", "tipo": "texto", "valor": "08:00", "ejemplo": "Por ejemplo: 08:00 o 7:45"},
+            {"id": "jor", "etiqueta": "Horas de trabajo al día", "valor": 8, "unidad": "horas", "min": 0.5, "max": 16, "paso": 0.25},
+            {"id": "pau", "etiqueta": "Pausa (comida o descanso)", "valor": 30, "unidad": "min", "min": 0, "paso": 5},
+            {"id": "cuenta", "etiqueta": "¿La pausa cuenta como tiempo de trabajo?", "tipo": "opciones", "valor": "no", "opciones": [("no", "No: se recupera al final"), ("si", "Sí: es tiempo de trabajo efectivo")]},
+            {"id": "dias", "etiqueta": "Días de trabajo a la semana", "valor": 5, "unidad": "días", "min": 1, "max": 7, "paso": 1},
+        ],
+        "calculo": r"""
+var m = String(v.ent || "").trim().match(/^(\d{1,2})(?:[:h.](\d{2}))?$/);
+if (!m || +m[1] > 23 || (m[2] && +m[2] > 59)) return "Escribe la hora de entrada como 08:00.";
+if (!(v.jor > 0)) return "Escribe las horas de trabajo.";
+var ent = +m[1] * 60 + (m[2] ? +m[2] : 0);
+var pausa = v.cuenta === "si" ? 0 : Number(v.pau) || 0;
+var sal = ent + Math.round(v.jor * 60) + pausa;
+var hora = function (x) { var d = Math.floor(x / 1440); x = x % 1440; var h = Math.floor(x / 60), mi = x % 60; return (h < 10 ? "0" : "") + h + ":" + (mi < 10 ? "0" : "") + mi + (d > 0 ? " (del día siguiente)" : ""); };
+var dur = function (x) { var h = Math.floor(x / 60), mi = Math.round(x % 60); return h + " h" + (mi ? " " + mi + " min" : ""); };
+return [
+  ["Sales a las", hora(sal), "texto"],
+  ["Tiempo total en el trabajo", dur(sal - ent), "texto"],
+  ["Horas de trabajo efectivo al día", v.jor, "horas"],
+  ["Horas de trabajo a la semana", v.jor * v.dias, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>A la hora de entrada se le suman las horas de la jornada. Si la pausa no cuenta como tiempo de trabajo, también se suma, porque hay que recuperarla al final del día:</p>
+<code class="formula">hora de salida = hora de entrada + jornada + pausa (si no es tiempo de trabajo)</code>
+<h2>Ejemplo</h2>
+<p>Si entras a las 08:00, tu jornada es de 8 horas y tienes 30 minutos para comer que no cuentan como trabajo, sales a las <strong>16:30</strong>: pasas 8 horas y media en el trabajo. Con 5 días a la semana haces 40 horas.</p>
+<h2>¿La pausa cuenta como trabajo?</h2>
+<p>En España, cuando la jornada diaria continuada pasa de seis horas, el trabajador tiene derecho a un descanso de al menos 15 minutos; los menores de 18 años tienen derecho a 30 minutos si su jornada continuada pasa de cuatro horas y media. Ese descanso solo cuenta como tiempo de trabajo efectivo si lo dice el convenio colectivo o el contrato (artículo 34.4 del Estatuto de los Trabajadores). Mira tu convenio para saber si debes recuperarlo.</p>
+""",
+        "faq": [
+            ("Si entro a las 9 y trabajo 8 horas, ¿a qué hora salgo?", "A las 17:00 si la pausa cuenta como trabajo, o más tarde si no: con una hora para comer, a las 18:00."),
+            ("¿El bocadillo cuenta como horas de trabajo?", "Solo si lo dice tu convenio o tu contrato. Si no, es un descanso que no se paga y alarga el tiempo que pasas en el trabajo."),
+            ("¿Y si la jornada termina después de medianoche?", "La calculadora lo indica con «del día siguiente», útil para turnos de tarde y noche."),
+        ],
+        "relacionadas": ["horas-trabajadas-semana", "calculadora-horas", "jornada-anual-horas", "turnos-rotativos-horas"],
+    },
+    {
+        "slug": "horas-facturables-ocupacion",
+        "titulo": "Horas facturables y tasa de ocupación",
+        "titulo_seo": "Calculadora de horas facturables y tasa de ocupación (utilization rate)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el porcentaje de horas facturables de un profesional o equipo, lo que ingresa por hora trabajada y lo que deja de ganar frente a su objetivo.",
+        "palabras": ["horas facturables", "tasa de ocupacion", "utilization rate", "porcentaje horas facturables", "ocupacion consultor", "horas facturables abogado"],
+        "intro": "Escribe las horas que trabajas, las que facturas a clientes y tu tarifa. Verás tu tasa de ocupación y cuánto ganas de verdad por cada hora trabajada.",
+        "campos": [
+            {"id": "ht", "etiqueta": "Horas trabajadas en el periodo", "valor": 40, "unidad": "horas", "min": 0, "paso": 0.5, "ayuda": "Todas: facturables, reuniones internas, formación, comercial, administración…"},
+            {"id": "hf", "etiqueta": "Horas facturadas a clientes", "valor": 28, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "tar", "etiqueta": "Tarifa por hora facturada", "valor": 50, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "obj", "etiqueta": "Tasa de ocupación objetivo", "valor": 75, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+var ht = Number(v.ht), hf = Number(v.hf), t = Number(v.tar), o = Number(v.obj);
+if (!(ht > 0)) return "Escribe las horas trabajadas.";
+if (hf > ht) return "Las horas facturadas no pueden ser más que las trabajadas.";
+var ing = hf * t, ingObj = ht * o / 100 * t;
+return [
+  ["Tasa de ocupación", hf / ht * 100, "pct"],
+  ["Horas no facturables", ht - hf, "horas"],
+  ["Ingresos facturados", ing, "eur"],
+  ["Ingreso real por hora trabajada", ing / ht, "eur"],
+  ["Ingresos con la ocupación objetivo", ingObj, "eur"],
+  ["Diferencia con el objetivo", ing - ingObj, "eur"],
+  ["Horas facturables que faltan para el objetivo", Math.max(0, ht * o / 100 - hf), "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La tasa de ocupación (en inglés, <em>utilization rate</em>) es el porcentaje de las horas trabajadas que se facturan a clientes:</p>
+<code class="formula">ocupación = horas facturadas ÷ horas trabajadas × 100</code>
+<p>El ingreso real por hora trabajada es lo facturado dividido entre todas las horas, no solo las facturables. Es lo que de verdad cobras por cada hora de tu tiempo.</p>
+<h2>Ejemplo</h2>
+<p>Con 40 horas trabajadas, 28 facturadas y una tarifa de 50 €, la ocupación es del <strong>70 %</strong>. Facturas 1.400 €, que son 35 € por hora trabajada. Con un objetivo del 75 % facturarías 30 horas (1.500 €): te faltan 2 horas facturables y 100 €.</p>
+<h2>¿Qué ocupación es buena?</h2>
+<p>Depende del puesto. En consultoras y despachos es habitual pedir entre un 70 % y un 85 % a los técnicos, y bastante menos a los responsables, que dedican más tiempo a vender y a dirigir. Un autónomo rara vez pasa del 60-70 %, porque tiene que buscar clientes y llevar su administración.</p>
+""",
+        "faq": [
+            ("¿Qué horas cuentan como facturables?", "Las que cobras a un cliente. Las reuniones internas, la formación, las propuestas comerciales y la administración son horas no facturables, aunque sean necesarias."),
+            ("¿Por qué mi ingreso por hora es menor que mi tarifa?", "Porque las horas no facturables también son tiempo de trabajo. Con una ocupación del 70 %, cobras el 70 % de tu tarifa por cada hora trabajada."),
+            ("¿Cómo subo la tasa de ocupación?", "Reduciendo tareas internas, agrupando la administración, automatizando presupuestos y facturas, o cobrando aparte trabajos que hoy haces gratis."),
+        ],
+        "relacionadas": ["tarifa-freelance", "sueldo-por-hora", "coste-reunion", "equivalente-tiempo-completo"],
+    },
+    {
+        "slug": "coste-rotacion-empleado",
+        "titulo": "Coste de reemplazar a un empleado",
+        "titulo_seo": "Calculadora del coste de rotación: cuánto cuesta reemplazar a un empleado",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto le cuesta a una empresa que se vaya un empleado: selección, entrevistas, formación, puesto vacante y tiempo hasta que el nuevo rinde.",
+        "palabras": ["coste rotacion empleado", "cuanto cuesta reemplazar un empleado", "coste de la rotacion de personal", "coste sustituir trabajador", "coste contratacion nuevo empleado", "turnover cost"],
+        "intro": "Escribe el sueldo del puesto y los costes del proceso de sustitución. Verás el coste total de la rotación y qué parte del sueldo anual representa.",
+        "campos": [
+            {"id": "b", "etiqueta": "Sueldo bruto anual del puesto", "valor": 30000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "ss", "etiqueta": "Sobrecoste de la empresa sobre el bruto", "valor": 32, "unidad": "%", "min": 0, "max": 60, "paso": 0.5, "ayuda": "Cotizaciones a cargo de la empresa. Suele estar entre el 31 % y el 33 %."},
+            {"id": "sel", "etiqueta": "Gastos de selección (anuncios, agencia, pruebas)", "valor": 1500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "he", "etiqueta": "Horas internas de entrevistas y gestión", "valor": 20, "unidad": "horas", "min": 0, "paso": 1},
+            {"id": "ch", "etiqueta": "Coste por hora de quien entrevista", "valor": 35, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "fo", "etiqueta": "Formación e incorporación (material, cursos, equipo)", "valor": 1000, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "sv", "etiqueta": "Semanas con el puesto vacante", "valor": 6, "unidad": "semanas", "min": 0, "paso": 1},
+            {"id": "pv", "etiqueta": "Trabajo que se pierde mientras está vacante", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "La parte del trabajo que no cubren los compañeros."},
+            {"id": "ma", "etiqueta": "Meses hasta que el nuevo rinde al 100 %", "valor": 3, "unidad": "meses", "min": 0, "paso": 1},
+            {"id": "pa", "etiqueta": "Rendimiento medio del nuevo en esos meses", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "ind", "etiqueta": "Finiquito o indemnización a cargo de la empresa (si la hay)", "valor": 0, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var anual = v.b * (1 + v.ss / 100);
+if (!(anual > 0)) return "Escribe el sueldo del puesto.";
+var ent = v.he * v.ch;
+var vac = v.sv * anual / 52 * v.pv / 100;
+var ada = v.ma * anual / 12 * (1 - v.pa / 100);
+var tot = Number(v.sel) + ent + Number(v.fo) + vac + ada + Number(v.ind);
+return [
+  ["Coste total de reemplazar al empleado", tot, "eur"],
+  ["En porcentaje del sueldo bruto anual", tot / v.b * 100, "pct"],
+  ["Selección y entrevistas", Number(v.sel) + ent, "eur"],
+  ["Formación e incorporación", Number(v.fo), "eur"],
+  ["Trabajo perdido con el puesto vacante", vac, "eur"],
+  ["Rendimiento perdido mientras aprende", ada, "eur"],
+  ["Coste anual del puesto para la empresa", anual, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman los gastos directos (selección, horas de entrevistas, formación, indemnización) y dos costes ocultos que se valoran con el coste del puesto para la empresa (sueldo bruto más cotizaciones):</p>
+<code class="formula">puesto vacante = semanas × coste anual ÷ 52 × % de trabajo perdido</code>
+<code class="formula">aprendizaje = meses × coste anual ÷ 12 × (100 % − rendimiento medio)</code>
+<h2>Ejemplo</h2>
+<p>Un puesto de 30.000 € brutos con un 32 % de cotizaciones cuesta 39.600 € al año. Con 1.500 € de selección, 20 horas de entrevistas a 35 € (700 €), 1.000 € de formación, 6 semanas vacante perdiendo la mitad del trabajo (2.284,62 €) y 3 meses al 50 % de rendimiento (4.950 €), el coste total es de <strong>10.434,62 €</strong>: un 34,8 % del sueldo bruto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: el trabajo perdido se valora a precio de coste, aunque ese trabajo suele generar más valor del que cuesta. Aun así, ayuda a comparar con lo que costaría retener a la persona (una subida, formación, flexibilidad).</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta de media reemplazar a un empleado?", "Depende mucho del puesto: en puestos sencillos puede ser un 15-30 % del sueldo anual, y en puestos técnicos o directivos, bastante más, porque la selección y el aprendizaje son más largos."),
+            ("¿Qué es la tasa de rotación?", "El porcentaje de la plantilla que se va en un año. Multiplica las salidas por el coste de cada una para ver lo que te cuesta la rotación al año."),
+            ("¿Qué sobrecoste pongo?", "El de tu empresa. Con la calculadora de coste de un empleado puedes calcularlo con los tipos de cotización vigentes."),
+        ],
+        "relacionadas": ["coste-empleado", "tasa-absentismo", "coste-reunion", "comparar-ofertas-trabajo"],
+    },
+    {
+        "slug": "precio-clases-particulares",
+        "titulo": "Cuánto cobrar por clases particulares",
+        "titulo_seo": "Calculadora de precio por hora de clases particulares",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por hora de clases particulares para ganar lo que quieres al mes, con gastos, impuestos, preparación y meses sin clases.",
+        "palabras": ["cuanto cobrar clases particulares", "precio clases particulares", "precio hora clases particulares", "tarifa profesor particular", "cuanto cobra un profesor particular", "clases repaso precio hora"],
+        "intro": "Escribe cuánto quieres ganar limpio al mes, las horas de clase que das y tus gastos. Verás el precio mínimo por hora que te sale a cuenta.",
+        "campos": [
+            {"id": "neto", "etiqueta": "Lo que quieres ganar limpio al mes (de media)", "valor": 800, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "hs", "etiqueta": "Horas de clase a la semana", "valor": 12, "unidad": "horas", "min": 0.5, "paso": 0.5},
+            {"id": "sem", "etiqueta": "Semanas al año con clases", "valor": 40, "unidad": "semanas", "min": 1, "max": 52, "paso": 1, "ayuda": "El curso escolar tiene unas 36-40 semanas; en verano suele haber menos alumnos."},
+            {"id": "gas", "etiqueta": "Gastos al mes (material, desplazamientos, plataformas)", "valor": 60, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "fij", "etiqueta": "Cuota de autónomo u otros pagos fijos al mes", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "imp", "etiqueta": "Impuestos estimados sobre el beneficio", "valor": 15, "unidad": "%", "min": 0, "max": 60, "paso": 1},
+            {"id": "prep", "etiqueta": "Preparación por cada hora de clase", "valor": 15, "unidad": "min", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var horas = v.hs * v.sem;
+if (!(horas > 0)) return "Escribe las horas de clase y las semanas.";
+if (v.imp >= 100) return "Los impuestos tienen que ser menores del 100 %.";
+var benef = v.neto * 12 / (1 - v.imp / 100);
+var ingresos = benef + (Number(v.gas) + Number(v.fij)) * 12;
+var p = ingresos / horas;
+return [
+  ["Precio mínimo por hora de clase", p, "eur"],
+  ["Ingresos necesarios al año", ingresos, "eur"],
+  ["Ingresos medios al mes", ingresos / 12, "eur"],
+  ["Horas de clase al año", horas, "int"],
+  ["Lo que ganas limpio por hora trabajada (con preparación)", v.neto * 12 / (horas * (1 + v.prep / 60)), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que quieres ganar limpio en un año se sube para cubrir los impuestos, se le suman los gastos y se divide entre las horas de clase del año:</p>
+<code class="formula">precio por hora = (neto mensual × 12 ÷ (1 − impuestos) + gastos mensuales × 12) ÷ (horas semanales × semanas)</code>
+<h2>Ejemplo</h2>
+<p>Para ganar 800 € limpios al mes de media dando 12 horas de clase a la semana durante 40 semanas (480 horas al año), con 60 € de gastos al mes y un 15 % de impuestos, necesitas ingresar 12.014,12 € al año. El precio mínimo es de <strong>25,03 € por hora</strong>. Con 15 minutos de preparación por clase, ganas 20,02 € limpios por cada hora de trabajo real.</p>
+<h2>Ten en cuenta</h2>
+<p>Los meses sin clases se reparten en el resto del año: por eso el precio sube si solo das clase durante el curso. Si das clases de forma habitual, tienes que declarar los ingresos y, normalmente, darte de alta como autónomo; pon tu cuota en el campo de pagos fijos. Compara el resultado con lo que cobran otros profesores de tu zona y tu materia.</p>
+""",
+        "faq": [
+            ("¿Cuánto se cobra por una clase particular?", "Depende de la ciudad, el nivel y la materia. Las de primaria suelen ser más baratas que las de bachillerato, selectividad, universidad o idiomas. Usa este resultado como precio mínimo y compáralo con tu zona."),
+            ("¿Cobro más por clases en grupo?", "Lo habitual es cobrar algo menos a cada alumno, pero más en total por hora. Si das clase a 3 alumnos a la vez, puedes dividir el precio por hora entre menos de 3."),
+            ("¿Qué impuesto pongo?", "Una estimación de lo que pagarás de IRPF por esos ingresos. Si no lo sabes, un 15-20 % es una referencia prudente."),
+        ],
+        "relacionadas": ["tarifa-freelance", "cuota-autonomo", "sueldo-por-hora", "presupuesto-proyecto-freelance"],
+    },
+    {
+        "slug": "presupuesto-proyecto-freelance",
+        "titulo": "Presupuesto de un proyecto freelance",
+        "titulo_seo": "Calculadora de presupuesto de proyecto para freelance: horas, imprevistos e IVA",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por un proyecto según las horas estimadas, tu tarifa, un margen para imprevistos, los gastos y el IVA.",
+        "palabras": ["presupuesto proyecto freelance", "cuanto cobrar por un proyecto", "calcular presupuesto freelance", "precio proyecto por horas", "presupuesto diseño web precio", "presupuestar proyecto autonomo"],
+        "intro": "Escribe las horas que calculas que te llevará el proyecto, tu tarifa por hora y el margen para imprevistos. Verás el precio del presupuesto, con y sin IVA.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas estimadas del proyecto", "valor": 40, "unidad": "horas", "min": 0, "paso": 1},
+            {"id": "t", "etiqueta": "Tarifa por hora", "valor": 45, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "m", "etiqueta": "Margen para imprevistos y cambios", "valor": 20, "unidad": "%", "min": 0, "max": 200, "paso": 5},
+            {"id": "g", "etiqueta": "Gastos del proyecto (licencias, subcontratas, materiales)", "valor": 150, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "iva", "etiqueta": "IVA", "tipo": "opciones", "valor": 21, "opciones": [(21, "21 % (tipo general en España)"), (0, "Sin IVA (exento o cliente de fuera de la UE)")]},
+        ],
+        "calculo": r"""
+if (!(v.h > 0) || !(v.t > 0)) return "Escribe las horas y la tarifa.";
+var hm = v.h * (1 + v.m / 100);
+var hon = hm * v.t;
+var base = hon + Number(v.g);
+var iva = base * Number(v.iva) / 100;
+return [
+  ["Precio del presupuesto sin IVA", base, "eur"],
+  ["IVA", iva, "eur"],
+  ["Total con IVA", base + iva, "eur"],
+  ["Horas presupuestadas (con margen)", hm, "horas"],
+  ["Honorarios", hon, "eur"],
+  ["Lo que cobras por hora si no hay imprevistos", hon / v.h, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>A las horas estimadas se les suma un margen para imprevistos, se multiplican por la tarifa y se añaden los gastos del proyecto. Sobre el total se aplica el IVA:</p>
+<code class="formula">presupuesto = horas × (1 + margen) × tarifa + gastos</code>
+<h2>Ejemplo</h2>
+<p>Un proyecto de 40 horas a 45 € con un 20 % de margen se presupuesta en 48 horas: 2.160 € de honorarios. Con 150 € de licencias, la base es de <strong>2.310 €</strong>, y con el 21 % de IVA (485,10 €), el total es de 2.795,10 €. Si no surge ningún imprevisto, cobras 54 € por cada hora real.</p>
+<h2>Ten en cuenta</h2>
+<p>Casi todos los proyectos llevan más horas de las previstas: revisiones, reuniones, correos. Un margen del 15-30 % es habitual. El IVA general en España es del 21 % (Ley 37/1992 del IVA, art. 90). Si el cliente es una empresa o un profesional, en la factura también se aplica la retención de IRPF que te corresponda, que se resta del total pero no cambia el precio del presupuesto.</p>
+""",
+        "faq": [
+            ("¿Presupuesto por horas o precio cerrado?", "Un precio cerrado da seguridad al cliente, pero el riesgo de pasarte de horas es tuyo: por eso conviene el margen de imprevistos y limitar las rondas de cambios."),
+            ("¿Qué margen de imprevistos pongo?", "Entre un 15 % y un 30 % en proyectos conocidos. Si es la primera vez que haces algo parecido, pon más."),
+            ("¿Qué tarifa por hora uso?", "La que te cubra sueldo, gastos, impuestos y horas no facturables. Puedes calcularla con la calculadora de tarifa freelance."),
+        ],
+        "relacionadas": ["tarifa-freelance", "horas-facturables-ocupacion", "iva", "cuota-autonomo"],
+    },
 ]

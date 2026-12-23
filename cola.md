@@ -15,11 +15,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permiso-nacimiento-fechas — (aplazada el 2026-12-23: el Gobierno ha anunciado una nueva ampliación del permiso a 20 semanas por progenitor; esperar a que la norma esté vigente) fechas del permiso por nacimiento y cuidado de menor (necesita fuente oficial) (trabajo-y-sueldo)
 - [ ] capitalizar-paro — (sin fuente: la web del SEPE no se pudo consultar el 2026-12-23) cuánto cobro si capitalizo el paro para emprender (necesita fuente del SEPE) (trabajo-y-sueldo)
 - [ ] sueldo-neto-autonomo — (aplazada el 2026-12-23: necesita las escalas autonómicas del IRPF y los tramos de cotización por ingresos reales; mejor en una tanda dedicada) cuánto me queda como autónomo tras cuota, IRPF y gastos (necesita fuente de la Agencia Tributaria y la Seguridad Social) (trabajo-y-sueldo)
-- [ ] hora-salida-trabajo — a qué hora salgo del trabajo según la hora de entrada, la jornada y la pausa (trabajo-y-sueldo)
-- [ ] horas-facturables-ocupacion — porcentaje de horas facturables (tasa de ocupación) de un profesional o equipo (trabajo-y-sueldo)
-- [ ] coste-rotacion-empleado — cuánto cuesta reemplazar a un empleado que se va (trabajo-y-sueldo)
-- [ ] precio-clases-particulares — cuánto cobrar por hora de clases particulares según gastos y horas (trabajo-y-sueldo)
-- [ ] presupuesto-proyecto-freelance — cuánto cobrar por un proyecto según horas estimadas, tarifa y margen de imprevistos (trabajo-y-sueldo)
 - [ ] jornada-intensiva-verano — horas que se recuperan o se pierden con la jornada intensiva de verano (trabajo-y-sueldo)
 - [ ] objetivo-ventas-diario — cuánto tengo que vender al día para llegar al objetivo del mes (trabajo-y-sueldo)
 - [ ] sueldo-bruto-necesario-neto — qué sueldo bruto pedir para cobrar un neto concreto (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
@@ -553,3 +548,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tasa-absentismo — publicada el 2026-12-23
 - [x] sueldo-equivalente-otra-ciudad — publicada el 2026-12-23
 - [x] equivalente-tiempo-completo — publicada el 2026-12-23
+- [x] hora-salida-trabajo — publicada el 2026-12-23
+- [x] horas-facturables-ocupacion — publicada el 2026-12-23
+- [x] coste-rotacion-empleado — publicada el 2026-12-23
+- [x] precio-clases-particulares — publicada el 2026-12-23
+- [x] presupuesto-proyecto-freelance — publicada el 2026-12-23

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de horas facturables y tasa de ocupación (utilization rate) | TodoCalcula</title>
+<meta name="description" content="Calcula el porcentaje de horas facturables de un profesional o equipo, lo que ingresa por hora trabajada y lo que deja de ganar frente a su objetivo.">
+<link rel="canonical" href="https://todocalcula.es/horas-facturables-ocupacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de horas facturables y tasa de ocupación (utilization rate) | TodoCalcula">
+<meta property="og:description" content="Calcula el porcentaje de horas facturables de un profesional o equipo, lo que ingresa por hora trabajada y lo que deja de ganar frente a su objetivo.">
+<meta property="og:url" content="https://todocalcula.es/horas-facturables-ocupacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Horas facturables y tasa de ocupación", "url": "https://todocalcula.es/horas-facturables-ocupacion/", "description": "Calcula el porcentaje de horas facturables de un profesional o equipo, lo que ingresa por hora trabajada y lo que deja de ganar frente a su objetivo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué horas cuentan como facturables?", "acceptedAnswer": {"@type": "Answer", "text": "Las que cobras a un cliente. Las reuniones internas, la formación, las propuestas comerciales y la administración son horas no facturables, aunque sean necesarias."}}, {"@type": "Question", "name": "¿Por qué mi ingreso por hora es menor que mi tarifa?", "acceptedAnswer": {"@type": "Answer", "text": "Porque las horas no facturables también son tiempo de trabajo. Con una ocupación del 70 %, cobras el 70 % de tu tarifa por cada hora trabajada."}}, {"@type": "Question", "name": "¿Cómo subo la tasa de ocupación?", "acceptedAnswer": {"@type": "Answer", "text": "Reduciendo tareas internas, agrupando la administración, automatizando presupuestos y facturas, o cobrando aparte trabajos que hoy haces gratis."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Horas facturables y tasa de ocupación", "item": "https://todocalcula.es/horas-facturables-ocupacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Horas facturables y tasa de ocupación</span></nav>
+  <h1>Horas facturables y tasa de ocupación</h1>
+  <p class="intro">Escribe las horas que trabajas, las que facturas a clientes y tu tarifa. Verás tu tasa de ocupación y cuánto ganas de verdad por cada hora trabajada.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ht"><span class="et">Horas trabajadas en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="ht" name="ht" value="40"><span>horas</span></div><small>Todas: facturables, reuniones internas, formación, comercial, administración…</small></label><label class="campo" for="hf"><span class="et">Horas facturadas a clientes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="hf" name="hf" value="28"><span>horas</span></div></label><label class="campo" for="tar"><span class="et">Tarifa por hora facturada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="tar" name="tar" value="50"><span>€</span></div></label><label class="campo" for="obj"><span class="et">Tasa de ocupación objetivo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="obj" name="obj" value="75"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La tasa de ocupación (en inglés, <em>utilization rate</em>) es el porcentaje de las horas trabajadas que se facturan a clientes:</p>
+<code class="formula">ocupación = horas facturadas ÷ horas trabajadas × 100</code>
+<p>El ingreso real por hora trabajada es lo facturado dividido entre todas las horas, no solo las facturables. Es lo que de verdad cobras por cada hora de tu tiempo.</p>
+<h2>Ejemplo</h2>
+<p>Con 40 horas trabajadas, 28 facturadas y una tarifa de 50 €, la ocupación es del <strong>70 %</strong>. Facturas 1.400 €, que son 35 € por hora trabajada. Con un objetivo del 75 % facturarías 30 horas (1.500 €): te faltan 2 horas facturables y 100 €.</p>
+<h2>¿Qué ocupación es buena?</h2>
+<p>Depende del puesto. En consultoras y despachos es habitual pedir entre un 70 % y un 85 % a los técnicos, y bastante menos a los responsables, que dedican más tiempo a vender y a dirigir. Un autónomo rara vez pasa del 60-70 %, porque tiene que buscar clientes y llevar su administración.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué horas cuentan como facturables?</summary><p>Las que cobras a un cliente. Las reuniones internas, la formación, las propuestas comerciales y la administración son horas no facturables, aunque sean necesarias.</p></details><details><summary>¿Por qué mi ingreso por hora es menor que mi tarifa?</summary><p>Porque las horas no facturables también son tiempo de trabajo. Con una ocupación del 70 %, cobras el 70 % de tu tarifa por cada hora trabajada.</p></details><details><summary>¿Cómo subo la tasa de ocupación?</summary><p>Reduciendo tareas internas, agrupando la administración, automatizando presupuestos y facturas, o cobrando aparte trabajos que hoy haces gratis.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tarifa-freelance/"><strong>Calculadora de tarifa por hora para freelance</strong><span>Calcula cuánto cobrar por hora o por día como autónomo o freelance para llegar a los ingresos que quieres y cubrir tus gastos.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../coste-reunion/"><strong>Coste de una reunión</strong><span>Calcula cuánto le cuesta a la empresa una reunión según el número de asistentes, su sueldo y la duración, y cuánto suma al año si se repite.</span></a><a class="tarjeta" href="../equivalente-tiempo-completo/"><strong>Equivalente a tiempo completo (FTE)</strong><span>Convierte una plantilla con jornadas distintas en puestos equivalentes a tiempo completo (FTE o ETC) y calcula la jornada media.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ht", "tipo": "numero"}, {"id": "hf", "tipo": "numero"}, {"id": "tar", "tipo": "numero"}, {"id": "obj", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var ht = Number(v.ht), hf = Number(v.hf), t = Number(v.tar), o = Number(v.obj);
+if (!(ht > 0)) return "Escribe las horas trabajadas.";
+if (hf > ht) return "Las horas facturadas no pueden ser más que las trabajadas.";
+var ing = hf * t, ingObj = ht * o / 100 * t;
+return [
+  ["Tasa de ocupación", hf / ht * 100, "pct"],
+  ["Horas no facturables", ht - hf, "horas"],
+  ["Ingresos facturados", ing, "eur"],
+  ["Ingreso real por hora trabajada", ing / ht, "eur"],
+  ["Ingresos con la ocupación objetivo", ingObj, "eur"],
+  ["Diferencia con el objetivo", ing - ingObj, "eur"],
+  ["Horas facturables que faltan para el objetivo", Math.max(0, ht * o / 100 - hf), "horas"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
