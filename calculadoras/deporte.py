@@ -219,4 +219,246 @@ return res;
         ],
         "relacionadas": ["zonas-frecuencia-cardiaca", "vo2max-cooper", "calorias-quemadas"],
     },
+    {
+        "slug": "vatios-por-kilo",
+        "titulo": "Calculadora de vatios por kilo en ciclismo",
+        "titulo_seo": "Vatios por kilo (W/kg): calcula tu relación potencia-peso en bici",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tus vatios por kilo a partir de tu potencia (FTP) y tu peso, qué nivel orientativo supone y cuánta potencia o peso necesitas para un objetivo.",
+        "palabras": ["vatios por kilo", "w/kg ciclismo", "relacion potencia peso", "ftp por kilo", "calcular vatios kilo", "nivel ciclista vatios"],
+        "intro": "Pon tu potencia umbral (FTP, la que aguantas cerca de una hora) o la de otro esfuerzo, tu peso y, si quieres, un objetivo de vatios por kilo.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia (FTP)", "valor": 230, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "kg", "etiqueta": "Tu peso", "valor": 72, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "bici", "etiqueta": "Peso de la bici y el equipo", "valor": 9, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "obj", "etiqueta": "Objetivo de vatios por kilo (opcional)", "valor": 3.5, "paso": "any", "min": 0, "unidad": "W/kg"},
+        ],
+        "calculo": r"""
+if (!(v.w > 0) || !(v.kg > 0)) return "Pon tu potencia y tu peso.";
+var wk = v.w / v.kg, niv;
+if (wk < 2) niv = "Principiante o poco entrenado";
+else if (wk < 3) niv = "Aficionado";
+else if (wk < 4) niv = "Aficionado bien entrenado";
+else if (wk < 5) niv = "Competidor amateur de buen nivel";
+else if (wk < 6) niv = "Élite o profesional";
+else niv = "Nivel de los mejores profesionales";
+var res = [["Vatios por kilo (W/kg)", wk, "num"],
+           ["Nivel orientativo (FTP en hombres)", niv, "texto"],
+           ["Vatios por kilo contando la bici y el equipo", v.w / (v.kg + (v.bici || 0)), "num"]];
+if (v.obj > 0) {
+  res.push(["Potencia que necesitas para el objetivo con tu peso (W)", v.obj * v.kg, "num"]);
+  res.push(["Peso con el que llegarías al objetivo con tu potencia (kg)", v.w / v.obj, "num"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">W/kg = potencia (W) / peso del ciclista (kg)</code>
+<p>En las subidas, lo que más cuenta es cuánta potencia mueves por cada kilo, porque casi todo el esfuerzo va a vencer la gravedad. En llano importa más la potencia absoluta y la aerodinámica.</p>
+<h2>Ejemplo</h2>
+<p>Con un FTP de 230 W y 72 kg tienes <strong>3,19 W/kg</strong>. Para llegar a 3,5 W/kg necesitarías 252 W con el mismo peso, o pesar 65,7 kg con la misma potencia.</p>
+<h2>Cómo interpretar el nivel</h2>
+<p>Los niveles son orientativos y para el FTP de hombres: por debajo de 2 W/kg, principiante; de 2 a 3, aficionado; de 3 a 4, aficionado bien entrenado; de 4 a 5, competidor amateur de buen nivel; a partir de 5, élite y profesionales, y los mejores escaladores del mundo superan los 6 W/kg. En mujeres, a igual nivel, los valores suelen ser algo más bajos. La edad y los años de entrenamiento también cuentan: compárate sobre todo contigo mismo.</p>
+<p>Bajar de peso solo mejora los vatios por kilo si no pierdes potencia: perder músculo o comer poco puede hacer que rindas menos.</p>
+""",
+        "faq": [
+            ("¿Qué es el FTP?", "La potencia umbral funcional: los vatios más altos que puedes mantener durante cerca de una hora. Se suele estimar con un test de 20 minutos, tomando el 95 % de su potencia media."),
+            ("¿Se cuenta el peso de la bici?", "Los vatios por kilo se dan con el peso del ciclista. La bici y el equipo también hay que subirlos, así que la calculadora te da los dos valores."),
+            ("¿Cuántos W/kg tiene un ciclista profesional?", "Los profesionales tienen un FTP de unos 5 a 6,5 W/kg; en subidas de 20 minutos, los mejores superan los 6 W/kg."),
+        ],
+        "relacionadas": ["ftp-zonas-potencia", "vo2max-cooper", "velocidad-media"],
+    },
+    {
+        "slug": "ritmo-natacion",
+        "titulo": "Calculadora de ritmo de natación por 100 metros",
+        "titulo_seo": "Ritmo de natación por 100 m y velocidad crítica de nado (CSS)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu ritmo de natación por cada 100 metros y tu velocidad, o tu velocidad crítica de nado (CSS) con los tiempos de 400 y 200 metros.",
+        "palabras": ["ritmo natacion 100 metros", "calcular ritmo nadando", "css natacion", "velocidad critica de nado", "tiempo por 100 natacion", "ritmo piscina"],
+        "intro": "Elige qué quieres calcular. Para tu ritmo, pon la distancia y el tiempo. Para la CSS, nada 400 m y, tras descansar, 200 m, los dos a tope, y pon los dos tiempos.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "ritmo",
+             "opciones": [("ritmo", "Ritmo de un tiempo y una distancia"), ("css", "Velocidad crítica (test de 400 y 200 m)")]},
+            {"id": "d", "etiqueta": "Distancia nadada", "valor": 1500, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"modo": {"ritmo": "Distancia nadada", "css": None}}},
+            {"id": "m1", "etiqueta": "Minutos", "valor": 30, "paso": 1, "min": 0, "unidad": "min",
+             "segun": {"modo": {"ritmo": "Minutos", "css": "Minutos en los 400 m"}}},
+            {"id": "s1", "etiqueta": "Segundos", "valor": 0, "paso": "any", "min": 0, "max": 59.99, "unidad": "s",
+             "segun": {"modo": {"ritmo": "Segundos", "css": "Segundos en los 400 m"}}},
+            {"id": "m2", "etiqueta": "Minutos en los 200 m", "valor": 3, "paso": 1, "min": 0, "unidad": "min",
+             "segun": {"modo": {"ritmo": None, "css": "Minutos en los 200 m"}}},
+            {"id": "s2", "etiqueta": "Segundos en los 200 m", "valor": 30, "paso": "any", "min": 0, "max": 59.99, "unidad": "s",
+             "segun": {"modo": {"ritmo": None, "css": "Segundos en los 200 m"}}},
+        ],
+        "calculo": r"""
+var fmt = function (s) { var r = Math.round(s); return Math.floor(r / 60) + ":" + String(r % 60).padStart(2, "0"); };
+var t1 = (v.m1 || 0) * 60 + (v.s1 || 0);
+if (v.modo === "ritmo") {
+  if (!(v.d > 0) || !(t1 > 0)) return "Pon la distancia y el tiempo.";
+  var p = t1 / v.d * 100;
+  return [["Ritmo por 100 m (min:s)", fmt(p), "texto"],
+          ["Segundos por 100 m", p, "num"],
+          ["Velocidad (km/h)", v.d / t1 * 3.6, "num"],
+          ["Velocidad (m/s)", v.d / t1, "num"],
+          ["Tiempo en 1500 m a ese ritmo (min:s)", fmt(p * 15), "texto"]];
+}
+var t2 = (v.m2 || 0) * 60 + (v.s2 || 0);
+if (!(t1 > 0) || !(t2 > 0)) return "Pon los tiempos de los 400 y los 200 metros.";
+if (t1 <= t2) return "El tiempo de los 400 m tiene que ser mayor que el de los 200 m.";
+var css = 200 / (t1 - t2), p2 = (t1 - t2) / 2;
+return [["Ritmo CSS por 100 m (min:s)", fmt(p2), "texto"],
+        ["Segundos por 100 m", p2, "num"],
+        ["Velocidad crítica (m/s)", css, "num"],
+        ["Ritmo de la prueba de 400 m por 100 m (min:s)", fmt(t1 / 4), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el ritmo</h2>
+<code class="formula">ritmo por 100 m = tiempo (s) / distancia (m) · 100 &nbsp;&nbsp; velocidad (km/h) = distancia (m) / tiempo (s) · 3,6</code>
+<p>Si nadas 1500 m en 30 minutos (1800 s), tu ritmo es de 120 s cada 100 m: <strong>2:00 por 100 m</strong>, a 3 km/h.</p>
+<h2>La velocidad crítica de nado (CSS)</h2>
+<p>La CSS es la velocidad que podrías mantener mucho rato sin acumular fatiga rápida, parecida al umbral en carrera. Se calcula con la diferencia entre un 400 y un 200 a tope:</p>
+<code class="formula">CSS (m/s) = 200 / (t₄₀₀ − t₂₀₀) &nbsp;&nbsp; ritmo CSS por 100 m = (t₄₀₀ − t₂₀₀) / 2</code>
+<p>Con 7:30 en los 400 m y 3:30 en los 200 m, la diferencia es de 240 s: tu ritmo CSS es de <strong>2:00 por 100 m</strong> (0,83 m/s). Se usa para series: por ejemplo, repeticiones de 100 o 200 m a ritmo CSS con descansos cortos.</p>
+<p>Haz el test calentando bien, con el 400 primero y descansando unos minutos antes del 200. Repítelo cada pocas semanas para ver cómo mejoras.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ritmo de natación?", "Depende mucho de la técnica: un nadador aficionado en crol suele ir a 2:00-2:30 por 100 m en distancias largas; uno entrenado, por debajo de 1:45, y los nadadores de élite de fondo, cerca de 1:00."),
+            ("¿Sirve para aguas abiertas?", "Sí, aunque en el mar o el lago suele ir algo más lento por las olas, la orientación y la falta de virajes, y más rápido con traje de neopreno."),
+            ("¿Cuenta el descanso entre series?", "Para el ritmo, usa solo el tiempo nadando. Si incluyes los descansos, obtendrás un ritmo medio de la sesión, más lento."),
+        ],
+        "relacionadas": ["ritmo-carrera", "velocidad-media", "calorias-quemadas"],
+    },
+    {
+        "slug": "desnivel-tiempo-ruta",
+        "titulo": "Calculadora de tiempo de una ruta de montaña (método MIDE)",
+        "titulo_seo": "Cuánto se tarda en una ruta de senderismo según la distancia y el desnivel",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto tardarás en una ruta de senderismo o montaña según los kilómetros, el desnivel de subida y el de bajada, con el método MIDE.",
+        "palabras": ["tiempo ruta montaña", "calcular tiempo senderismo", "metodo mide", "cuanto se tarda en una ruta", "desnivel tiempo", "horario ruta montaña"],
+        "intro": "Pon la distancia de la ruta, los metros que se suben y los que se bajan en total (los ves en el mapa, la guía o el track). Las velocidades por defecto son las del método MIDE para un excursionista medio con poca carga.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia", "valor": 14, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "sub", "etiqueta": "Desnivel de subida acumulado", "valor": 900, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "baj", "etiqueta": "Desnivel de bajada acumulado", "valor": 900, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "vh", "etiqueta": "Velocidad en llano", "valor": 5, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "vs", "etiqueta": "Velocidad de subida", "valor": 400, "paso": "any", "min": 0, "unidad": "m/h"},
+            {"id": "vb", "etiqueta": "Velocidad de bajada", "valor": 600, "paso": "any", "min": 0, "unidad": "m/h"},
+            {"id": "par", "etiqueta": "Paradas (comer, descansar, fotos)", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.km > 0)) return "Pon la distancia de la ruta.";
+if (!(v.vh > 0) || !(v.vs > 0) || !(v.vb > 0)) return "Pon las tres velocidades.";
+var th = v.km / v.vh, tv = (v.sub || 0) / v.vs + (v.baj || 0) / v.vb;
+var t = Math.max(th, tv) + Math.min(th, tv) / 2, tt = t + (v.par || 0) / 60;
+var hm = function (h) { var m = Math.round(h * 60); return Math.floor(m / 60) + " h " + (m % 60) + " min"; };
+return [["Tiempo en marcha", hm(t), "texto"],
+        ["Tiempo total con paradas", hm(tt), "texto"],
+        ["Tiempo por la distancia", hm(th), "texto"],
+        ["Tiempo por el desnivel", hm(tv), "texto"],
+        ["Tiempo en marcha (horas)", t, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El MIDE (Método de Información de Excursiones), muy usado en España para valorar rutas, calcula por separado lo que tardarías por la distancia y por el desnivel, con estas velocidades de referencia para un excursionista medio con poca carga: 5 km/h en llano, 400 m de desnivel por hora subiendo y 600 m por hora bajando. Luego se combinan sumando al mayor de los dos tiempos la mitad del menor:</p>
+<code class="formula">t. distancia = km / 5 &nbsp;&nbsp; t. desnivel = subida / 400 + bajada / 600 &nbsp;&nbsp; tiempo = mayor + menor / 2</code>
+<h2>Ejemplo</h2>
+<p>Una ruta de 14 km con 900 m de subida y 900 de bajada: por distancia, 2,8 h; por desnivel, 2,25 + 1,5 = 3,75 h. El tiempo es 3,75 + 2,8 / 2 = 5,15 h, es decir, <strong>5 h 9 min</strong> caminando, sin contar paradas. Con 45 minutos de paradas, casi 6 horas.</p>
+<h2>Ajústalo a ti</h2>
+<p>Si sueles ir más rápido o más lento que los horarios de las guías, cambia las velocidades. Con mochila pesada, mal tiempo, nieve, terreno muy roto o niños, tarda más. Planifica la ruta para volver con luz de sobra y consulta la previsión meteorológica antes de salir.</p>
+""",
+        "faq": [
+            ("¿Por qué no se suman los dos tiempos?", "Porque mientras subes o bajas también avanzas en distancia. Sumarlos daría un tiempo demasiado largo; el MIDE suma la mitad del menor como compromiso."),
+            ("¿Qué es el desnivel acumulado?", "La suma de todos los metros que se suben (o se bajan) en la ruta, no solo la diferencia entre el punto más alto y el más bajo. Una ruta con varias subidas y bajadas acumula más desnivel."),
+            ("¿Incluye las paradas?", "No: el MIDE da el tiempo en marcha. Por eso la calculadora te deja sumar el tiempo de paradas aparte."),
+        ],
+        "relacionadas": ["pendiente-porcentaje-grados", "calorias-quemadas", "velocidad-media", "a-que-hora-salir"],
+    },
+    {
+        "slug": "volumen-entrenamiento",
+        "titulo": "Calculadora de volumen de entrenamiento de fuerza",
+        "titulo_seo": "Volumen total de un entrenamiento: series × repeticiones × kilos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el volumen total (tonelaje) de tu entrenamiento de fuerza sumando series, repeticiones y kilos, y la intensidad media frente a tu 1RM.",
+        "palabras": ["volumen entrenamiento", "tonelaje gimnasio", "series por repeticiones por peso", "calcular volumen entreno", "volumen de carga", "kilos levantados entrenamiento"],
+        "intro": "Escribe cada bloque de series como «series x repeticiones x kilos», separados por punto y coma. Si quieres la intensidad media, pon tu 1RM del ejercicio.",
+        "campos": [
+            {"id": "ser", "etiqueta": "Series (series x repeticiones x kilos)", "tipo": "texto", "valor": "1 x 10 x 40; 4 x 8 x 70; 2 x 12 x 55",
+             "ejemplo": "Por ejemplo: 4 x 8 x 70; 2 x 12 x 55 (4 series de 8 con 70 kg; 2 series de 12 con 55 kg)"},
+            {"id": "rm", "etiqueta": "Tu 1RM en este ejercicio (opcional)", "valor": 100, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var partes = String(v.ser || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!partes.length) return "Escribe al menos un bloque, por ejemplo: 4 x 8 x 70.";
+var num = function (s) { return Number(s.replace(",", ".")); };
+var vol = 0, reps = 0, series = 0;
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].replace(/\s+/g, "").match(/^([\d.,]+)[x×*]([\d.,]+)[x×*]([\d.,]+)(?:kg)?$/i);
+  if (!m) return "No entiendo '" + partes[i] + "'. Escríbelo como 'series x repeticiones x kilos', por ejemplo: 4 x 8 x 70.";
+  var s = num(m[1]), r = num(m[2]), k = num(m[3]);
+  if (!(s > 0) || !(r > 0) || !(k >= 0)) return "Revisa el bloque '" + partes[i] + "'.";
+  series += s; reps += s * r; vol += s * r * k;
+}
+var res = [["Volumen total (kg)", vol, "num"],
+           ["Series", series, "num"],
+           ["Repeticiones", reps, "num"],
+           ["Peso medio por repetición (kg)", vol / reps, "num"]];
+if (v.rm > 0) res.push(["Intensidad media (% del 1RM)", vol / reps / v.rm * 100, "pct"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen, o tonelaje, es el total de kilos que has movido:</p>
+<code class="formula">volumen = Σ (series · repeticiones · kilos) &nbsp;&nbsp; intensidad media = (volumen / repeticiones) / 1RM</code>
+<h2>Ejemplo</h2>
+<p>Una serie de calentamiento de 10 con 40 kg, 4 series de 8 con 70 kg y 2 de 12 con 55 kg: 400 + 2240 + 1320 = <strong>3960 kg</strong> en 66 repeticiones, con un peso medio de 60 kg por repetición. Con un 1RM de 100 kg, la intensidad media es del 60 %.</p>
+<h2>Para qué sirve</h2>
+<p>Comparar el volumen de una semana con otra te ayuda a progresar poco a poco y a no pasarte: subirlo de golpe aumenta la fatiga y el riesgo de lesión. Compara siempre el mismo ejercicio, porque mover 3000 kg en sentadilla no es lo mismo que en curl de bíceps. Muchos entrenadores cuentan también las series efectivas por grupo muscular a la semana, sin contar el calentamiento.</p>
+""",
+        "faq": [
+            ("¿Cuento las series de calentamiento?", "Puedes contarlas para el tonelaje total, pero para seguir tu progreso es más útil compararlas sin ellas, solo con las series de trabajo."),
+            ("¿Cómo cuento los ejercicios con el peso corporal?", "Puedes poner tu peso como kilos (o una parte de él) o seguirlos solo por series y repeticiones."),
+            ("¿Más volumen es siempre mejor?", "No: hay un punto a partir del cual no ganas más fuerza ni músculo y solo acumulas fatiga. Lo importante es progresar de forma gradual y recuperarte bien."),
+        ],
+        "relacionadas": ["una-repeticion-maxima", "porcentajes-1rm", "calorias-quemadas"],
+    },
+    {
+        "slug": "indice-masa-libre-grasa",
+        "titulo": "Calculadora del FFMI: índice de masa libre de grasa",
+        "titulo_seo": "FFMI: calcula tu índice de masa libre de grasa y tu masa magra",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu FFMI (índice de masa libre de grasa), tu masa magra y el FFMI ajustado a la altura a partir de tu peso, tu estatura y tu porcentaje de grasa.",
+        "palabras": ["ffmi", "indice de masa libre de grasa", "calculadora ffmi", "masa magra", "ffmi natural", "fat free mass index"],
+        "intro": "Pon tu peso, tu altura y tu porcentaje de grasa corporal (de una báscula de bioimpedancia, un plicómetro o una estimación con la calculadora de grasa corporal).",
+        "campos": [
+            {"id": "kg", "etiqueta": "Peso", "valor": 80, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "cm", "etiqueta": "Altura", "valor": 178, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "gr", "etiqueta": "Grasa corporal", "valor": 15, "paso": "any", "min": 0, "max": 70, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0) || !(v.cm > 0)) return "Pon tu peso y tu altura.";
+if (!(v.gr >= 0 && v.gr < 100)) return "Pon un porcentaje de grasa entre 0 y 100.";
+var h = v.cm / 100, mag = v.kg * (1 - v.gr / 100), f = mag / (h * h);
+return [["FFMI", f, "num"],
+        ["FFMI ajustado a 1,80 m", f + 6.1 * (1.8 - h), "num"],
+        ["Masa libre de grasa (kg)", mag, "num"],
+        ["Masa grasa (kg)", v.kg - mag, "num"],
+        ["IMC, para comparar", v.kg / (h * h), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El FFMI es como el IMC, pero solo con la masa libre de grasa (músculo, huesos, órganos y agua). Así distingue a una persona musculada de una con sobrepeso:</p>
+<code class="formula">masa libre de grasa = peso · (1 − % grasa / 100) &nbsp;&nbsp; FFMI = masa libre de grasa / altura² &nbsp;&nbsp; ajustado = FFMI + 6,1 · (1,8 − altura)</code>
+<p>El ajuste, propuesto por Kouri y su equipo en 1995 en un estudio con culturistas, corrige que las personas altas tienden a tener un FFMI algo más bajo.</p>
+<h2>Ejemplo</h2>
+<p>80 kg, 1,78 m y un 15 % de grasa: masa libre de grasa de 68 kg, FFMI de 68 / 1,78² = <strong>21,5</strong> y ajustado de 21,6. El IMC de esa persona sería 25,2, en el límite del sobrepeso, aunque su grasa es normal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación en hombres, un FFMI de 18 a 20 es habitual sin entrenar; de 20 a 22, de alguien que entrena; de 22 a 25, de un deportista muy musculado. En el estudio de Kouri, los culturistas que no usaban esteroides no pasaron de un FFMI ajustado de unos 25. En mujeres, los valores son unos 3 o 4 puntos más bajos. El resultado depende mucho de lo bien medida que esté la grasa corporal, y las básculas domésticas pueden fallar bastante.</p>
+""",
+        "faq": [
+            ("¿Qué FFMI se considera natural?", "El estudio de Kouri (1995) encontró que los culturistas sin esteroides no superaban un FFMI ajustado de 25. Es una referencia orientativa: algunas personas con genética excepcional pueden pasarlo."),
+            ("¿Cómo mido mi grasa corporal?", "Con una báscula de bioimpedancia, un plicómetro, la fórmula de la Marina de EE. UU. con perímetros o, con más precisión, una densitometría (DEXA)."),
+            ("¿Por qué es mejor que el IMC para deportistas?", "Porque el IMC no distingue el músculo de la grasa, y una persona musculada puede salir con sobrepeso. El FFMI solo mide la masa magra."),
+        ],
+        "relacionadas": ["grasa-corporal", "imc", "peso-ideal"],
+    },
 ]

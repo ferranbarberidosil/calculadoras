@@ -39,6 +39,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] vatios-por-kilo — publicada el 2026-12-23
+- [x] ritmo-natacion — publicada el 2026-12-23
+- [x] desnivel-tiempo-ruta — publicada el 2026-12-23
+- [x] volumen-entrenamiento — publicada el 2026-12-23
+- [x] indice-masa-libre-grasa — publicada el 2026-12-23
 - [x] calorias-receta — publicada el 2026-12-23
 - [x] salmuera-sal — publicada el 2026-12-23
 - [x] azucar-almibar — publicada el 2026-12-23
