@@ -20,15 +20,32 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-
-- [ ] ecuacion-plano-tres-puntos — ecuación del plano que pasa por tres puntos del espacio (matematicas)
-- [ ] tabla-valores-funcion — tabla de valores de una función lineal, cuadrática o exponencial (matematicas)
-- [ ] rango-matriz — rango de una matriz de hasta 4x4 por el método de Gauss (matematicas)
+- [ ] decibelios-sumar — sumar y restar niveles de ruido en decibelios (varias fuentes de sonido) (conversores)
+- [ ] ppm-a-mg-l — convertir ppm, mg/L, porcentaje y mg/kg de una concentración (conversores)
+- [ ] lux-a-lumenes — cuántos lúmenes necesita una habitación según los lux y los metros cuadrados (conversores)
+- [ ] mpg-a-l100km — millas por galón a litros a los 100 km y al revés (conversores)
+- [ ] frecuencia-longitud-onda — frecuencia, longitud de onda y periodo de una onda (luz, sonido, radio) (conversores)
+- [ ] grados-brix-densidad — grados Brix, densidad y grados Baumé de un líquido azucarado (conversores)
+- [ ] tamano-archivo-video — cuánto ocupa un vídeo o un audio según el bitrate y la duración (conversores)
+- [ ] dia-del-ano — qué número de día del año es una fecha y cuántos días quedan (conversores)
+- [ ] timestamp-unix-a-fecha — convertir un timestamp Unix a fecha y hora, y al revés (conversores)
+- [ ] unidades-informaticas-kib-kb — diferencia entre KB y KiB, MB y MiB, GB y GiB (conversores)
+- [ ] par-motor-nm-kgm — par motor en newton metro, kilográmetro y libra pie (conversores)
+- [ ] densidad-kg-m3-g-cm3 — convertir unidades de densidad: kg/m³, g/cm³, g/ml y lb/ft³ (conversores)
+- [ ] awg-a-mm2 — calibre AWG de un cable a milímetros cuadrados y diámetro (conversores)
+- [ ] anos-luz-a-km — años luz, unidades astronómicas, pársecs y kilómetros (conversores)
+- [ ] ph-concentracion — pH, pOH y concentración de iones hidrógeno (conversores)
+- [ ] talla-guantes — talla de guantes según el contorno de la mano (conversores)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] ecuacion-plano-tres-puntos — publicada el 2026-12-23
+- [x] tabla-valores-funcion — publicada el 2026-12-23
+- [x] rango-matriz — publicada el 2026-12-23
+- [x] tamanos-papel-din — publicada el 2026-12-23
+- [x] lumenes-a-vatios — publicada el 2026-12-23
 - [x] correlacion-spearman — publicada el 2026-12-23
 - [x] anova-un-factor — publicada el 2026-12-23
 - [x] distribucion-exponencial — publicada el 2026-12-23

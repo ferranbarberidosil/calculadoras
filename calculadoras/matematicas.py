@@ -5714,4 +5714,195 @@ return [
         ],
         "relacionadas": ["progresion-aritmetica-geometrica", "sucesion-fibonacci", "potencias", "factorial"],
     },
+    {
+        "slug": "ecuacion-plano-tres-puntos",
+        "titulo": "Ecuación del plano que pasa por tres puntos",
+        "titulo_seo": "Calcular la ecuación del plano que pasa por tres puntos del espacio",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la ecuación general del plano que pasa por tres puntos, su vector normal, las ecuaciones paramétricas y la distancia al origen.",
+        "palabras": ["ecuacion del plano", "plano que pasa por tres puntos", "ecuacion general del plano", "vector normal del plano", "ecuaciones parametricas plano", "geometria en el espacio"],
+        "intro": "Escribe las coordenadas (x, y, z) de los tres puntos. No pueden estar en la misma recta.",
+        "campos": [
+            {"id": "ax", "etiqueta": "Punto A: x", "valor": 1, "paso": "any"},
+            {"id": "ay", "etiqueta": "Punto A: y", "valor": 2, "paso": "any"},
+            {"id": "az", "etiqueta": "Punto A: z", "valor": 3, "paso": "any"},
+            {"id": "bx", "etiqueta": "Punto B: x", "valor": 2, "paso": "any"},
+            {"id": "by", "etiqueta": "Punto B: y", "valor": 3, "paso": "any"},
+            {"id": "bz", "etiqueta": "Punto B: z", "valor": 1, "paso": "any"},
+            {"id": "cx", "etiqueta": "Punto C: x", "valor": 3, "paso": "any"},
+            {"id": "cy", "etiqueta": "Punto C: y", "valor": 1, "paso": "any"},
+            {"id": "cz", "etiqueta": "Punto C: z", "valor": 2, "paso": "any"},
+        ],
+        "calculo": r"""
+var A = [Number(v.ax), Number(v.ay), Number(v.az)], B = [Number(v.bx), Number(v.by), Number(v.bz)], C = [Number(v.cx), Number(v.cy), Number(v.cz)];
+if (A.concat(B, C).some(function (z) { return !isFinite(z); })) return "Escribe las tres coordenadas de cada punto.";
+var u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
+var n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+var nn = Math.hypot(n[0], n[1], n[2]), escala = Math.max(1, Math.hypot(u[0], u[1], u[2]) * Math.hypot(w[0], w[1], w[2]));
+if (nn < 1e-12 * escala) return "Los tres puntos están en la misma recta (o se repiten): por ellos pasan infinitos planos.";
+var d = -(n[0] * A[0] + n[1] * A[1] + n[2] * A[2]);
+var todos = n.concat([d]);
+if (todos.every(function (z) { return Math.abs(z - Math.round(z)) < 1e-9; })) {
+  var mcd = function (p, q) { p = Math.abs(Math.round(p)); q = Math.abs(Math.round(q)); while (q) { var t = p % q; p = q; q = t; } return p; };
+  var g = todos.reduce(function (p, q) { return mcd(p, q); }, 0);
+  var prim = n[0] !== 0 ? n[0] : (n[1] !== 0 ? n[1] : n[2]);
+  if (g > 0) { if (prim < 0) g = -g; n = n.map(function (z) { return Math.round(z) / g; }); d = Math.round(d) / g; }
+}
+var f = function (z) { var q = Math.round(z * 1e6) / 1e6; return (q === 0 ? 0 : q).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var ec = "", vars = ["x", "y", "z"];
+for (var i = 0; i < 3; i++) {
+  if (Math.abs(n[i]) < 1e-12) continue;
+  var m = Math.abs(n[i]), t2 = (Math.abs(m - 1) < 1e-12 ? "" : f(m)) + vars[i];
+  ec += ec === "" ? (n[i] < 0 ? "−" : "") + t2 : (n[i] < 0 ? " − " : " + ") + t2;
+}
+if (Math.abs(d) > 1e-12) ec += (d < 0 ? " − " : " + ") + f(Math.abs(d));
+ec += " = 0";
+var param = "x = " + f(A[0]) + " + " + f(u[0]) + "λ + " + f(w[0]) + "μ · y = " + f(A[1]) + " + " + f(u[1]) + "λ + " + f(w[1]) + "μ · z = " + f(A[2]) + " + " + f(u[2]) + "λ + " + f(w[2]) + "μ";
+return [
+  ["Ecuación general del plano", ec, "texto"],
+  ["Vector normal", "(" + n.map(f).join(", ") + ")", "texto"],
+  ["Vectores directores AB y AC", "(" + u.map(f).join(", ") + ") y (" + w.map(f).join(", ") + ")", "texto"],
+  ["Ecuaciones paramétricas", param.replace(/\+ -/g, "− ").replace(/([+−] )1([λμ])/g, "$1$2"), "texto"],
+  ["Distancia del plano al origen", Math.abs(d) / Math.hypot(n[0], n[1], n[2]), "num"],
+  ["Área del triángulo ABC", nn / 2, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con tres puntos A, B y C no alineados se forman dos vectores del plano, AB y AC. Su producto vectorial da un vector <strong>normal</strong> n = (a, b, c), perpendicular al plano. La ecuación general es:</p>
+<code class="formula">n = AB × AC = (a, b, c) · ax + by + cz + d = 0, con d = −(a·x_A + b·y_A + c·z_A)</code>
+<p>Las ecuaciones paramétricas usan un punto y los dos vectores directores: (x, y, z) = A + λ·AB + μ·AC. La distancia del plano al origen es |d| / √(a² + b² + c²), y la mitad del módulo del vector normal es el área del triángulo ABC.</p>
+<h2>Ejemplo</h2>
+<p>A(1, 2, 3), B(2, 3, 1) y C(3, 1, 2). AB = (1, 1, −2) y AC = (2, −1, −1). El producto vectorial da (−3, −3, −3), que simplificado es (1, 1, 1). Con A: 1 + 2 + 3 + d = 0, así que d = −6. El plano es <strong>x + y + z − 6 = 0</strong>. Comprobación con B: 2 + 3 + 1 − 6 = 0.</p>
+""",
+        "faq": [
+            ("¿Por qué no pueden estar alineados los tres puntos?", "Porque por una recta pasan infinitos planos (como las páginas de un libro abierto alrededor del lomo). Hace falta un tercer punto fuera de la recta para fijar uno solo."),
+            ("¿La ecuación del plano es única?", "No del todo: se puede multiplicar por cualquier número distinto de 0 y sigue siendo el mismo plano. Por eso la simplificamos dividiendo entre el máximo común divisor cuando los coeficientes son enteros."),
+            ("¿Cómo compruebo si un cuarto punto está en el plano?", "Sustituye sus coordenadas en la ecuación: si da 0, está en el plano. Si da otro número, ese número dividido entre el módulo del vector normal es su distancia con signo."),
+        ],
+        "relacionadas": ["producto-vectorial", "producto-escalar-vectores", "determinante-matriz", "distancia-punto-recta"],
+    },
+    {
+        "slug": "tabla-valores-funcion",
+        "titulo": "Tabla de valores de una función",
+        "titulo_seo": "Hacer la tabla de valores de una función lineal, cuadrática o exponencial",
+        "categoria": "matematicas",
+        "descripcion": "Genera la tabla de valores de una función lineal, cuadrática o exponencial entre dos valores de x, con el paso que quieras. Ideal para dibujar la gráfica.",
+        "palabras": ["tabla de valores", "tabla de valores de una funcion", "tabla de valores funcion cuadratica", "tabla de valores funcion lineal", "valores para graficar", "funcion exponencial tabla"],
+        "intro": "Elige el tipo de función, escribe sus coeficientes y el intervalo de x. Te damos los pares (x, y) para dibujar la gráfica.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de función", "tipo": "opciones", "valor": "cuadratica", "opciones": [("lineal", "Lineal: y = m·x + n"), ("cuadratica", "Cuadrática: y = a·x² + b·x + c"), ("exponencial", "Exponencial: y = a·bˣ")]},
+            {"id": "a", "etiqueta": "a", "valor": 1, "paso": "any", "segun": {"tipo": {"lineal": "Pendiente m", "cuadratica": "Coeficiente a (de x²)", "exponencial": "Coeficiente a"}}},
+            {"id": "b", "etiqueta": "b", "valor": -2, "paso": "any", "segun": {"tipo": {"lineal": "Ordenada en el origen n", "cuadratica": "Coeficiente b (de x)", "exponencial": "Base b (positiva)"}}},
+            {"id": "c", "etiqueta": "Término independiente c", "valor": -3, "paso": "any", "segun": {"tipo": {"lineal": None, "cuadratica": "Término independiente c", "exponencial": None}}},
+            {"id": "x1", "etiqueta": "x desde", "valor": -2, "paso": "any"},
+            {"id": "x2", "etiqueta": "x hasta", "valor": 4, "paso": "any"},
+            {"id": "paso", "etiqueta": "Paso (cada cuánto)", "valor": 1, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var t = v.tipo || "cuadratica", a = Number(v.a), b = Number(v.b), c = Number(v.c) || 0, x1 = Number(v.x1), x2 = Number(v.x2), p = Number(v.paso);
+if (![a, b, x1, x2, p].every(isFinite)) return "Rellena todos los campos con números.";
+if (!(p > 0)) return "El paso tiene que ser mayor que 0.";
+if (x2 < x1) { var tt = x1; x1 = x2; x2 = tt; }
+var filas = Math.floor((x2 - x1) / p + 1e-9) + 1;
+if (filas > 201) return "Salen " + filas + " filas: aumenta el paso o reduce el intervalo (máximo 201).";
+if (t === "exponencial" && !(b > 0)) return "En la función exponencial la base tiene que ser positiva.";
+var fn = t === "lineal" ? function (x) { return a * x + b; } : t === "cuadratica" ? function (x) { return a * x * x + b * x + c; } : function (x) { return a * Math.pow(b, x); };
+var f = function (z) { var q = Math.round(z * 1e6) / 1e6; return (q === 0 ? 0 : q).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var pares = [], ys = [];
+for (var i = 0; i < filas; i++) { var x = Math.round((x1 + i * p) * 1e9) / 1e9, y = fn(x); ys.push(y); pares.push("(" + f(x) + ", " + f(y) + ")"); }
+var r = [
+  ["Tabla de valores (x, y)", pares.join(" · "), "texto"],
+  ["Número de puntos", filas, "int"],
+  ["y mínima y máxima de la tabla", f(Math.min.apply(null, ys)) + " y " + f(Math.max.apply(null, ys)), "texto"],
+  ["Corte con el eje y (x = 0)", t === "lineal" ? b : t === "cuadratica" ? c : a, "num"],
+];
+if (t === "cuadratica" && a !== 0) r.push(["Vértice de la parábola", "(" + f(-b / (2 * a)) + ", " + f(fn(-b / (2 * a))) + ")", "texto"]);
+if (t === "lineal" && a !== 0) r.push(["Corte con el eje x", -b / a, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Para qué sirve una tabla de valores</h2>
+<p>Para dibujar la gráfica de una función a mano: se eligen varios valores de x, se calcula la y de cada uno y se marcan los puntos (x, y) en los ejes. Después se unen con una línea (recta en la lineal, curva en las demás).</p>
+<code class="formula">Lineal: y = m·x + n · Cuadrática: y = a·x² + b·x + c · Exponencial: y = a·bˣ</code>
+<p>En la lineal bastan dos puntos, pero conviene poner tres para comprobar. En la cuadrática es útil incluir el vértice, x = −b / 2a, y algunos valores a cada lado, porque la parábola es simétrica. En la exponencial, si b > 1 crece cada vez más deprisa, y si 0 < b < 1 decrece hacia 0.</p>
+<h2>Ejemplo</h2>
+<p>y = x² − 2x − 3 entre −2 y 4: los puntos son (−2, 5), (−1, 0), (0, −3), (1, −4), (2, −3), (3, 0) y (4, 5). El vértice es <strong>(1, −4)</strong> y la parábola corta el eje x en −1 y 3.</p>
+""",
+        "faq": [
+            ("¿Cuántos puntos necesito para dibujar la gráfica?", "Para una recta, 2 (mejor 3). Para una parábola, al menos 5 incluyendo el vértice. Para una exponencial, unos 5 o 6 repartidos a los dos lados de x = 0."),
+            ("¿Puedo usar decimales en el paso?", "Sí. Con un paso de 0,5 o 0,25 la tabla tiene más puntos y la curva sale más precisa."),
+            ("¿Qué pasa si a = 0 en la cuadrática?", "Deja de ser una parábola y queda una recta, y = b·x + c. La tabla se calcula igual."),
+        ],
+        "relacionadas": ["vertice-parabola", "ecuacion-de-la-recta", "ecuacion-segundo-grado", "logaritmos"],
+    },
+    {
+        "slug": "rango-matriz",
+        "titulo": "Rango de una matriz",
+        "titulo_seo": "Calcular el rango de una matriz por el método de Gauss, paso a paso",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el rango de una matriz de cualquier tamaño hasta 6x6 por el método de Gauss y muestra la matriz escalonada.",
+        "palabras": ["rango de una matriz", "calcular rango matriz", "rango por gauss", "matriz escalonada", "rango matriz 3x3", "rango matriz 4x4", "filas linealmente independientes"],
+        "intro": "Escribe la matriz fila a fila: los números de cada fila separados por espacios y las filas separadas por punto y coma.",
+        "campos": [
+            {"id": "m", "etiqueta": "Matriz (fila; fila; fila)", "tipo": "texto", "valor": "1 2 3; 2 4 6; 1 0 1", "ejemplo": "Por ejemplo: 1 2 3; 2 4 6; 1 0 1", "ayuda": "Hasta 6 filas y 6 columnas. Los decimales con coma o punto, y también valen fracciones como 1/2."},
+        ],
+        "calculo": r"""
+var filas = String(v.m || "").split(/[;\n]+/), M = [];
+for (var i = 0; i < filas.length; i++) {
+  var t = filas[i].trim();
+  if (t === "") continue;
+  var fila = t.split(/\s+/).map(function (s) {
+    s = s.replace(",", ".");
+    if (/^-?\d*\.?\d+\/\d*\.?\d+$/.test(s)) { var pq = s.split("/"); return Number(pq[0]) / Number(pq[1]); }
+    return Number(s);
+  });
+  if (fila.some(function (z) { return !isFinite(z); })) return "No entiendo la fila «" + t + "». Escribe solo números separados por espacios.";
+  M.push(fila);
+}
+if (M.length === 0) return "Escribe la matriz.";
+var nc = M[0].length;
+if (M.some(function (r) { return r.length !== nc; })) return "Todas las filas tienen que tener el mismo número de elementos.";
+if (M.length > 6 || nc > 6) return "Como máximo 6 filas y 6 columnas.";
+var nf = M.length, E = M.map(function (r) { return r.slice(); }), maxAbs = 0;
+E.forEach(function (r) { r.forEach(function (z) { maxAbs = Math.max(maxAbs, Math.abs(z)); }); });
+var eps = 1e-10 * Math.max(1, maxAbs), rango = 0, pivotes = [];
+for (var col = 0; col < nc && rango < nf; col++) {
+  var piv = rango;
+  for (var k = rango + 1; k < nf; k++) if (Math.abs(E[k][col]) > Math.abs(E[piv][col])) piv = k;
+  if (Math.abs(E[piv][col]) < eps) continue;
+  var tmp = E[piv]; E[piv] = E[rango]; E[rango] = tmp;
+  for (var j = rango + 1; j < nf; j++) {
+    var fac = E[j][col] / E[rango][col];
+    for (var c2 = col; c2 < nc; c2++) { E[j][c2] -= fac * E[rango][c2]; if (Math.abs(E[j][c2]) < eps) E[j][c2] = 0; }
+  }
+  pivotes.push(col + 1);
+  rango++;
+}
+var f = function (z) { var q = Math.round(z * 1e4) / 1e4; return (q === 0 ? 0 : q).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var maxR = Math.min(nf, nc);
+return [
+  ["Rango", rango, "int"],
+  ["Tamaño de la matriz", nf + " × " + nc, "texto"],
+  ["¿Rango máximo?", rango === maxR ? "Sí: rango máximo (" + maxR + ")" : "No: el máximo posible sería " + maxR, "texto"],
+  ["Filas linealmente independientes", rango + " de " + nf, "texto"],
+  ["Columnas con pivote", pivotes.length ? pivotes.join(", ") : "Ninguna (matriz nula)", "texto"],
+  ["Matriz escalonada", E.map(function (r) { return "[" + r.map(f).join("  ") + "]"; }).join(" · "), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué es el rango</h2>
+<p>El rango de una matriz es el número de filas (o de columnas, da lo mismo) linealmente independientes: las que no se pueden obtener combinando las demás. También es el tamaño del mayor menor (determinante de una submatriz cuadrada) distinto de cero.</p>
+<h2>Método de Gauss</h2>
+<p>Se hacen operaciones elementales con las filas (intercambiarlas, multiplicar una por un número distinto de 0 y sumarle a una fila un múltiplo de otra) hasta dejar la matriz <strong>escalonada</strong>: con ceros debajo de cada primer elemento no nulo. Estas operaciones no cambian el rango. El rango es el número de filas que no quedan enteras a cero.</p>
+<h2>Ejemplo</h2>
+<p>En la matriz con filas (1, 2, 3), (2, 4, 6) y (1, 0, 1), la segunda fila es el doble de la primera. Al escalonar, esa fila se anula y quedan dos filas no nulas: el rango es <strong>2</strong>. Su determinante es 0, por eso el rango no llega a 3.</p>
+""",
+        "faq": [
+            ("¿Para qué sirve el rango?", "Para saber si un sistema de ecuaciones tiene solución (teorema de Rouché-Frobenius: si el rango de la matriz de coeficientes y el de la ampliada coinciden, es compatible), y si unos vectores son linealmente independientes."),
+            ("¿Cuál es el rango máximo de una matriz?", "El menor entre el número de filas y el de columnas. Una matriz 3 × 4 tiene como mucho rango 3."),
+            ("¿Qué relación hay con el determinante?", "Una matriz cuadrada n × n tiene rango n si y solo si su determinante es distinto de 0."),
+        ],
+        "relacionadas": ["determinante-matriz", "multiplicar-matrices", "sistema-ecuaciones-3x3", "sistema-ecuaciones-2x2"],
+    },
 ]

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacer la tabla de valores de una función lineal, cuadrática o exponencial | TodoCalcula</title>
+<meta name="description" content="Genera la tabla de valores de una función lineal, cuadrática o exponencial entre dos valores de x, con el paso que quieras. Ideal para dibujar la gráfica.">
+<link rel="canonical" href="https://todocalcula.es/tabla-valores-funcion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hacer la tabla de valores de una función lineal, cuadrática o exponencial | TodoCalcula">
+<meta property="og:description" content="Genera la tabla de valores de una función lineal, cuadrática o exponencial entre dos valores de x, con el paso que quieras. Ideal para dibujar la gráfica.">
+<meta property="og:url" content="https://todocalcula.es/tabla-valores-funcion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Tabla de valores de una función", "url": "https://todocalcula.es/tabla-valores-funcion/", "description": "Genera la tabla de valores de una función lineal, cuadrática o exponencial entre dos valores de x, con el paso que quieras. Ideal para dibujar la gráfica.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos puntos necesito para dibujar la gráfica?", "acceptedAnswer": {"@type": "Answer", "text": "Para una recta, 2 (mejor 3). Para una parábola, al menos 5 incluyendo el vértice. Para una exponencial, unos 5 o 6 repartidos a los dos lados de x = 0."}}, {"@type": "Question", "name": "¿Puedo usar decimales en el paso?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Con un paso de 0,5 o 0,25 la tabla tiene más puntos y la curva sale más precisa."}}, {"@type": "Question", "name": "¿Qué pasa si a = 0 en la cuadrática?", "acceptedAnswer": {"@type": "Answer", "text": "Deja de ser una parábola y queda una recta, y = b·x + c. La tabla se calcula igual."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Tabla de valores de una función", "item": "https://todocalcula.es/tabla-valores-funcion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Tabla de valores de una función</span></nav>
+  <h1>Tabla de valores de una función</h1>
+  <p class="intro">Elige el tipo de función, escribe sus coeficientes y el intervalo de x. Te damos los pares (x, y) para dibujar la gráfica.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Tipo de función</span><select id="tipo" name="tipo"><option value="lineal">Lineal: y = m·x + n</option><option value="cuadratica" selected>Cuadrática: y = a·x² + b·x + c</option><option value="exponencial">Exponencial: y = a·bˣ</option></select></label><label class="campo" for="a" data-segun="{&quot;tipo&quot;: {&quot;lineal&quot;: &quot;Pendiente m&quot;, &quot;cuadratica&quot;: &quot;Coeficiente a (de x²)&quot;, &quot;exponencial&quot;: &quot;Coeficiente a&quot;}}"><span class="et">a</span><input type="number" inputmode="decimal" step="any" id="a" name="a" value="1"></label><label class="campo" for="b" data-segun="{&quot;tipo&quot;: {&quot;lineal&quot;: &quot;Ordenada en el origen n&quot;, &quot;cuadratica&quot;: &quot;Coeficiente b (de x)&quot;, &quot;exponencial&quot;: &quot;Base b (positiva)&quot;}}"><span class="et">b</span><input type="number" inputmode="decimal" step="any" id="b" name="b" value="-2"></label><label class="campo" for="c" data-segun="{&quot;tipo&quot;: {&quot;lineal&quot;: null, &quot;cuadratica&quot;: &quot;Término independiente c&quot;, &quot;exponencial&quot;: null}}"><span class="et">Término independiente c</span><input type="number" inputmode="decimal" step="any" id="c" name="c" value="-3"></label><label class="campo" for="x1"><span class="et">x desde</span><input type="number" inputmode="decimal" step="any" id="x1" name="x1" value="-2"></label><label class="campo" for="x2"><span class="et">x hasta</span><input type="number" inputmode="decimal" step="any" id="x2" name="x2" value="4"></label><label class="campo" for="paso"><span class="et">Paso (cada cuánto)</span><input type="number" inputmode="decimal" step="any" min="0" id="paso" name="paso" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Para qué sirve una tabla de valores</h2>
+<p>Para dibujar la gráfica de una función a mano: se eligen varios valores de x, se calcula la y de cada uno y se marcan los puntos (x, y) en los ejes. Después se unen con una línea (recta en la lineal, curva en las demás).</p>
+<code class="formula">Lineal: y = m·x + n · Cuadrática: y = a·x² + b·x + c · Exponencial: y = a·bˣ</code>
+<p>En la lineal bastan dos puntos, pero conviene poner tres para comprobar. En la cuadrática es útil incluir el vértice, x = −b / 2a, y algunos valores a cada lado, porque la parábola es simétrica. En la exponencial, si b > 1 crece cada vez más deprisa, y si 0 < b < 1 decrece hacia 0.</p>
+<h2>Ejemplo</h2>
+<p>y = x² − 2x − 3 entre −2 y 4: los puntos son (−2, 5), (−1, 0), (0, −3), (1, −4), (2, −3), (3, 0) y (4, 5). El vértice es <strong>(1, −4)</strong> y la parábola corta el eje x en −1 y 3.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos puntos necesito para dibujar la gráfica?</summary><p>Para una recta, 2 (mejor 3). Para una parábola, al menos 5 incluyendo el vértice. Para una exponencial, unos 5 o 6 repartidos a los dos lados de x = 0.</p></details><details><summary>¿Puedo usar decimales en el paso?</summary><p>Sí. Con un paso de 0,5 o 0,25 la tabla tiene más puntos y la curva sale más precisa.</p></details><details><summary>¿Qué pasa si a = 0 en la cuadrática?</summary><p>Deja de ser una parábola y queda una recta, y = b·x + c. La tabla se calcula igual.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../vertice-parabola/"><strong>Vértice de una parábola y cortes con los ejes</strong><span>Calcula el vértice, el eje de simetría, el máximo o mínimo y los puntos de corte con los ejes de la función cuadrática y = ax² + bx + c.</span></a><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a><a class="tarjeta" href="../logaritmos/"><strong>Calculadora de logaritmos</strong><span>Calcula el logaritmo de un número en base 10, en base e (neperiano o ln), en base 2 o en cualquier otra base, con la comprobación.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "x1", "tipo": "numero"}, {"id": "x2", "tipo": "numero"}, {"id": "paso", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var t = v.tipo || "cuadratica", a = Number(v.a), b = Number(v.b), c = Number(v.c) || 0, x1 = Number(v.x1), x2 = Number(v.x2), p = Number(v.paso);
+if (![a, b, x1, x2, p].every(isFinite)) return "Rellena todos los campos con números.";
+if (!(p > 0)) return "El paso tiene que ser mayor que 0.";
+if (x2 < x1) { var tt = x1; x1 = x2; x2 = tt; }
+var filas = Math.floor((x2 - x1) / p + 1e-9) + 1;
+if (filas > 201) return "Salen " + filas + " filas: aumenta el paso o reduce el intervalo (máximo 201).";
+if (t === "exponencial" && !(b > 0)) return "En la función exponencial la base tiene que ser positiva.";
+var fn = t === "lineal" ? function (x) { return a * x + b; } : t === "cuadratica" ? function (x) { return a * x * x + b * x + c; } : function (x) { return a * Math.pow(b, x); };
+var f = function (z) { var q = Math.round(z * 1e6) / 1e6; return (q === 0 ? 0 : q).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var pares = [], ys = [];
+for (var i = 0; i < filas; i++) { var x = Math.round((x1 + i * p) * 1e9) / 1e9, y = fn(x); ys.push(y); pares.push("(" + f(x) + ", " + f(y) + ")"); }
+var r = [
+  ["Tabla de valores (x, y)", pares.join(" · "), "texto"],
+  ["Número de puntos", filas, "int"],
+  ["y mínima y máxima de la tabla", f(Math.min.apply(null, ys)) + " y " + f(Math.max.apply(null, ys)), "texto"],
+  ["Corte con el eje y (x = 0)", t === "lineal" ? b : t === "cuadratica" ? c : a, "num"],
+];
+if (t === "cuadratica" && a !== 0) r.push(["Vértice de la parábola", "(" + f(-b / (2 * a)) + ", " + f(fn(-b / (2 * a))) + ")", "texto"]);
+if (t === "lineal" && a !== 0) r.push(["Corte con el eje x", -b / a, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

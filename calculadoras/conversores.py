@@ -2979,4 +2979,119 @@ return r;
         ],
         "relacionadas": ["vatios-a-amperios", "ley-de-ohm", "kva-a-kw", "potencia-contratada-luz"],
     },
+    {
+        "slug": "tamanos-papel-din",
+        "titulo": "Medidas de los tamaños de papel A4, A3, A5 y demás",
+        "titulo_seo": "Medidas del papel A4, A3, A5, B y C en mm, cm, pulgadas y píxeles",
+        "categoria": "conversores",
+        "descripcion": "Medidas de los tamaños de papel DIN (A0 a A10, B y C) y carta en milímetros, centímetros, pulgadas y píxeles, con el peso de la hoja según el gramaje.",
+        "palabras": ["medidas a4", "tamaño a4 en cm", "medidas a3", "tamaño a5", "a4 en pixeles", "tamaños de papel din", "medidas papel carta", "gramaje papel peso"],
+        "intro": "Elige el tamaño de papel. Te damos sus medidas en varias unidades, en píxeles para la resolución que quieras y el peso de cada hoja.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tamaño de papel", "tipo": "opciones", "valor": "A4", "opciones": [("A0", "A0"), ("A1", "A1"), ("A2", "A2"), ("A3", "A3"), ("A4", "A4 (folio de impresora)"), ("A5", "A5 (cuartilla)"), ("A6", "A6 (postal)"), ("A7", "A7"), ("A8", "A8"), ("A9", "A9"), ("A10", "A10"), ("B0", "B0"), ("B1", "B1"), ("B2", "B2"), ("B3", "B3"), ("B4", "B4"), ("B5", "B5"), ("B6", "B6"), ("C4", "C4 (sobre para A4)"), ("C5", "C5 (sobre para A5 o A4 doblado)"), ("C6", "C6 (sobre para A6)"), ("DL", "DL (sobre americano, 110 × 220)"), ("carta", "Carta (Letter, EE. UU. y México)"), ("oficio", "Oficio (Legal, EE. UU.)")]},
+            {"id": "ppp", "etiqueta": "Resolución para pasar a píxeles", "valor": 300, "min": 1, "unidad": "ppp"},
+            {"id": "g", "etiqueta": "Gramaje del papel", "valor": 80, "min": 0, "unidad": "g/m²"},
+        ],
+        "calculo": r"""
+var T = {A0: [841, 1189], A1: [594, 841], A2: [420, 594], A3: [297, 420], A4: [210, 297], A5: [148, 210], A6: [105, 148], A7: [74, 105], A8: [52, 74], A9: [37, 52], A10: [26, 37],
+  B0: [1000, 1414], B1: [707, 1000], B2: [500, 707], B3: [353, 500], B4: [250, 353], B5: [176, 250], B6: [125, 176],
+  C4: [229, 324], C5: [162, 229], C6: [114, 162], DL: [110, 220], carta: [215.9, 279.4], oficio: [215.9, 355.6]};
+var m = T[v.t];
+if (!m) return "Elige un tamaño de papel.";
+var ppp = Number(v.ppp), g = Number(v.g);
+if (!(ppp > 0)) return "Escribe una resolución mayor que 0.";
+var f = function (z, d) { return z.toLocaleString("es-ES", { maximumFractionDigits: d === undefined ? 2 : d }); };
+var area = m[0] * m[1] / 1e6;
+var r = [
+  ["Medidas en milímetros", f(m[0], 1) + " × " + f(m[1], 1) + " mm", "texto"],
+  ["Medidas en centímetros", f(m[0] / 10) + " × " + f(m[1] / 10) + " cm", "texto"],
+  ["Medidas en pulgadas", f(m[0] / 25.4) + " × " + f(m[1] / 25.4) + " in", "texto"],
+  ["En píxeles a " + f(ppp, 0) + " ppp", Math.round(m[0] / 25.4 * ppp).toLocaleString("es-ES") + " × " + Math.round(m[1] / 25.4 * ppp).toLocaleString("es-ES") + " px", "texto"],
+  ["Superficie (m²)", area, "num"],
+];
+if (g > 0) {
+  r.push(["Peso de una hoja (g)", area * g, "num"]);
+  r.push(["Peso de un paquete de 500 hojas (kg)", area * g * 500 / 1000, "num"]);
+}
+if (/^A\d+$/.test(v.t)) {
+  var k = Number(v.t.slice(1));
+  r.push(["Hojas que salen de un A0", Math.pow(2, k), "int"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funcionan los tamaños DIN</h2>
+<p>Los tamaños A, B y C son los de la norma internacional ISO 216 (y la ISO 269 para los sobres), que viene de la norma alemana DIN 476. Todos tienen la misma proporción, 1 : √2 (aproximadamente 1 : 1,414), así que al doblar una hoja por la mitad sale la siguiente con la misma forma: un A3 doblado es un A4, y un A4 doblado, un A5.</p>
+<p>El A0 mide 1 m² (841 × 1189 mm). Cada número más es la mitad: el A4 es 1/16 de metro cuadrado. Los tamaños B son intermedios entre dos A, y los C son los sobres en los que cabe el A del mismo número (un A4 entra plano en un sobre C4).</p>
+<code class="formula">píxeles = milímetros / 25,4 × ppp · peso de la hoja = superficie (m²) × gramaje (g/m²)</code>
+<h2>Ejemplo</h2>
+<p>El A4 mide <strong>210 × 297 mm</strong> (21 × 29,7 cm). A 300 ppp son 2480 × 3508 píxeles. Con papel de 80 g/m², cada hoja pesa 0,06237 m² × 80 = 4,99 g, y un paquete de 500 hojas, unos 2,5 kg.</p>
+""",
+        "faq": [
+            ("¿Cuánto mide un folio?", "En España se llama folio, de forma coloquial, a la hoja A4 de impresora (21 × 29,7 cm). El folio tradicional era algo más estrecho y largo, de 21,5 × 31,5 cm, y hoy casi no se usa."),
+            ("¿Qué diferencia hay entre A4 y carta?", "La carta (Letter), habitual en EE. UU., México y otros países de América, mide 21,59 × 27,94 cm: es 6 mm más ancha y casi 2 cm más corta que el A4."),
+            ("¿Cuántos píxeles tiene un A4 para imprimir bien?", "A 300 ppp, la calidad de impresión habitual, 2480 × 3508 píxeles. A 150 ppp, suficiente para carteles que se miran de lejos, 1240 × 1754."),
+        ],
+        "relacionadas": ["pixeles-a-centimetros", "cm-pulgadas", "relacion-de-aspecto", "pulgadas-a-milimetros"],
+    },
+    {
+        "slug": "lumenes-a-vatios",
+        "titulo": "Conversor de lúmenes a vatios: equivalencia de bombillas LED",
+        "titulo_seo": "Lúmenes a vatios: qué bombilla LED equivale a una incandescente de 40, 60 o 100 W",
+        "categoria": "conversores",
+        "descripcion": "Pasa de vatios de bombilla incandescente a lúmenes y a vatios LED, o al revés, con la tabla oficial de equivalencias de la UE y el ahorro al año.",
+        "palabras": ["lumenes a vatios", "equivalencia led incandescente", "bombilla led equivalente 60w", "cuantos lumenes tiene una bombilla de 60w", "vatios a lumenes", "lumenes bombilla"],
+        "intro": "Elige qué dato tienes: los vatios de la bombilla antigua o los lúmenes de la nueva. La eficacia de la LED viene en su caja (lúmenes por vatio).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "w", "opciones": [("w", "Vatios de la bombilla incandescente antigua"), ("lm", "Lúmenes de la bombilla nueva")]},
+            {"id": "x", "etiqueta": "Vatios de la incandescente", "valor": 60, "min": 0, "paso": "any", "segun": {"modo": {"w": "Vatios de la incandescente", "lm": "Lúmenes"}}},
+            {"id": "ef", "etiqueta": "Eficacia de la bombilla LED", "valor": 100, "min": 1, "paso": "any", "unidad": "lm/W", "ayuda": "Viene en la caja o se calcula dividiendo lúmenes entre vatios. Las LED normales dan entre 80 y 150 lm/W."},
+            {"id": "h", "etiqueta": "Horas encendida al día", "valor": 4, "min": 0, "max": 24, "paso": "any"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "min": 0, "paso": "any", "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var W = [15, 25, 40, 60, 75, 100, 150, 200], L = [136, 249, 470, 806, 1055, 1521, 2452, 3452];
+var x = Number(v.x), ef = Number(v.ef), h = Number(v.h), p = Number(v.p);
+if (!(x > 0)) return "Escribe un valor mayor que 0.";
+if (!(ef > 0)) return "Escribe la eficacia de la LED (lúmenes por vatio).";
+var interp = function (xs, ys, z) {
+  if (z <= xs[0]) return ys[0] * z / xs[0];
+  for (var i = 1; i < xs.length; i++) if (z <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (z - xs[i - 1]) / (xs[i] - xs[i - 1]);
+  var n = xs.length - 1; return ys[n] + (ys[n] - ys[n - 1]) * (z - xs[n]) / (xs[n] - xs[n - 1]);
+};
+var lm, wInc;
+if (v.modo === "lm") { lm = x; wInc = interp(L, W, x); } else { wInc = x; lm = interp(W, L, x); }
+var wLed = lm / ef;
+var r = [
+  ["Lúmenes", lm, "int"],
+  ["Equivale a una incandescente de (W)", wInc, "num"],
+  ["Potencia de la LED (W)", wLed, "num"],
+];
+if (h > 0 && p >= 0) {
+  var kwh = (wInc - wLed) * h * 365 / 1000;
+  r.push(["Ahorro de energía al año (kWh)", kwh, "num"]);
+  r.push(["Ahorro al año", kwh * p, "eur"]);
+}
+var fuera = (v.modo === "lm" ? x < L[0] || x > L[L.length - 1] : x < W[0] || x > W[W.length - 1]);
+r.push(["Nota", fuera ? "Fuera de la tabla oficial (15 a 200 W): valor extrapolado, solo orientativo" : "Según la tabla de equivalencias del Reglamento (CE) 244/2009", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Lúmenes, no vatios</h2>
+<p>Los <strong>vatios</strong> miden la electricidad que gasta una bombilla y los <strong>lúmenes</strong>, la luz que da. Con las incandescentes, que gastaban casi todo en calor, se compraba por vatios. Con las LED hay que fijarse en los lúmenes: una LED de 8 o 9 W da la misma luz que una incandescente de 60 W.</p>
+<h2>Tabla oficial de equivalencias</h2>
+<p>El Reglamento (CE) 244/2009 de la Comisión Europea (anexo II, cuadro 6) fija cuántos lúmenes tiene que dar una bombilla LED para anunciar que equivale a una incandescente:</p>
+<p>15 W → 136 lm · 25 W → 249 lm · 40 W → 470 lm · 60 W → 806 lm · 75 W → 1055 lm · 100 W → 1521 lm · 150 W → 2452 lm · 200 W → 3452 lm.</p>
+<p>Entre dos valores de la tabla interpolamos en línea recta. La potencia de la LED se calcula con su eficacia:</p>
+<code class="formula">vatios LED = lúmenes / eficacia (lm/W) · ahorro (kWh/año) = (W incandescente − W LED) × horas al día × 365 / 1000</code>
+<h2>Ejemplo</h2>
+<p>Para cambiar una bombilla de 60 W necesitas una LED de unos <strong>806 lúmenes</strong>. Con una eficacia de 100 lm/W, la LED gasta 8,06 W. Encendida 4 horas al día, ahorras (60 − 8,06) × 4 × 365 / 1000 = 75,8 kWh al año: unos 11,37 € con la luz a 0,15 €/kWh.</p>
+""",
+        "faq": [
+            ("¿Cuántos lúmenes tiene una bombilla de 60 W?", "Una incandescente de 60 W daba unos 806 lúmenes, que es lo que tiene que dar una LED para anunciarse como equivalente a 60 W."),
+            ("¿Cuántos lúmenes necesito para una habitación?", "Como orientación, unos 100 a 150 lúmenes por metro cuadrado en un salón o dormitorio y de 250 a 300 en la cocina o una zona de trabajo."),
+            ("¿Las halógenas y las de bajo consumo siguen la misma tabla?", "No: el mismo reglamento tiene columnas propias para las fluorescentes compactas y las halógenas, con valores algo más bajos. Esta calculadora usa la de las LED y demás lámparas."),
+        ],
+        "relacionadas": ["vatios-a-amperios", "julios-a-calorias-kwh", "kva-a-kw", "ley-de-ohm"],
+    },
 ]
