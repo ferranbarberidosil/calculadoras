@@ -4480,4 +4480,233 @@ return r;
         ],
         "relacionadas": ["texto-a-binario", "numeros-romanos", "contador-de-palabras", "binario-decimal-hexadecimal"],
     },
+    {
+        "slug": "toneladas-cortas-largas",
+        "titulo": "Conversor de toneladas métricas, cortas y largas",
+        "titulo_seo": "Toneladas métricas, toneladas cortas (EE. UU.) y largas (Reino Unido): conversor",
+        "categoria": "conversores",
+        "descripcion": "Convierte entre tonelada métrica, tonelada corta de EE. UU. (short ton), tonelada larga británica (long ton), kilos y libras.",
+        "palabras": ["tonelada corta", "tonelada larga", "short ton a kg", "long ton a toneladas", "tonelada americana", "tonelada britanica", "toneladas a libras"],
+        "intro": "Escribe el peso y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Peso", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "st", "opciones": [("st", "Toneladas cortas (EE. UU., short ton)"), ("lt", "Toneladas largas (Reino Unido, long ton)"), ("t", "Toneladas métricas"), ("kg", "Kilos"), ("lb", "Libras")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x >= 0)) return "Escribe un peso de 0 o más.";
+var LB = 0.45359237, U = { st: 2000 * LB, lt: 2240 * LB, t: 1000, kg: 1, lb: LB };
+var kg = x * U[v.u];
+var f = function (y) { return y.toLocaleString("es-ES", { maximumSignificantDigits: 7 }); };
+var nom = [["t", "En toneladas métricas", " t"], ["st", "En toneladas cortas", " short tons"], ["lt", "En toneladas largas", " long tons"], ["kg", "En kilos", " kg"], ["lb", "En libras", " lb"]];
+var r = [];
+for (var i = 0; i < nom.length; i++) if (nom[i][0] !== v.u) r.push([nom[i][1], f(kg / U[nom[i][0]]) + nom[i][2], "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Tres toneladas distintas</h2>
+<ul>
+<li><strong>Tonelada métrica</strong> (t): 1.000 kg. Es la de España, Latinoamérica y el comercio internacional.</li>
+<li><strong>Tonelada corta</strong> (<em>short ton</em>): 2.000 libras = 907,18474 kg. Es la que se llama simplemente «ton» en Estados Unidos.</li>
+<li><strong>Tonelada larga</strong> (<em>long ton</em>): 2.240 libras = 1.016,0469 kg. Es la tonelada imperial británica y se usa todavía en el desplazamiento de barcos.</li>
+</ul>
+<code class="formula">kilos = toneladas cortas × 907,18474 = toneladas largas × 1.016,0469088 · 1 libra = 0,45359237 kg</code>
+<h2>Ejemplo</h2>
+<p>Una camioneta estadounidense con «1 ton» de carga útil admite 2.000 libras: <strong>907 kg</strong>, es decir, 0,907 toneladas métricas o 0,893 toneladas largas.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos tiene una tonelada americana?", "907,18 kg: son 2.000 libras."),
+            ("¿Qué pesa más, una tonelada métrica o una larga?", "La larga, por poco: 1.016 kg frente a 1.000 kg. La corta es la más ligera, con 907 kg."),
+            ("¿Qué tonelada se usa en los barcos?", "El desplazamiento de muchos buques se da en toneladas largas. El arqueo bruto (GT) no es un peso sino un volumen."),
+        ],
+        "relacionadas": ["kg-libras", "stone-a-kg", "onzas-gramos", "grava-arena-m3-toneladas"],
+    },
+    {
+        "slug": "onzas-troy-a-gramos",
+        "titulo": "Conversor de onzas troy a gramos",
+        "titulo_seo": "Onzas troy a gramos (y gramos a onzas troy): oro, plata y metales preciosos",
+        "categoria": "conversores",
+        "descripcion": "Convierte onzas troy de oro y plata a gramos, kilos y onzas normales, y al revés. Si pones el precio de la onza, calcula el precio del gramo.",
+        "palabras": ["onza troy a gramos", "onza troy", "cuantos gramos tiene una onza de oro", "gramos a onzas troy", "onza de plata gramos", "precio gramo oro onza"],
+        "intro": "Escribe la cantidad y su unidad. Si quieres pasar el precio de la onza a precio por gramo, escríbelo también.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "ozt", "opciones": [("ozt", "Onzas troy (oz t)"), ("g", "Gramos"), ("kg", "Kilos"), ("oz", "Onzas normales (avoirdupois)"), ("dwt", "Pennyweights (dwt)")]},
+            {"id": "p", "etiqueta": "Precio de la onza troy (opcional)", "valor": 0, "min": 0, "paso": "any", "unidad": "€/oz t"},
+        ],
+        "calculo": r"""
+var x = Number(v.x), p = Number(v.p) || 0;
+if (!(x > 0)) return "Escribe una cantidad mayor que 0.";
+var OZT = 31.1034768, U = { ozt: OZT, g: 1, kg: 1000, oz: 28.349523125, dwt: OZT / 20 };
+var g = x * U[v.u];
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var r = [];
+if (v.u !== "g") r.push(["En gramos", f(g, 3) + " g", "texto"]);
+if (v.u !== "ozt") r.push(["En onzas troy", f(g / OZT, 4) + " oz t", "texto"]);
+if (v.u !== "oz") r.push(["En onzas normales", f(g / U.oz, 4) + " oz", "texto"]);
+if (v.u !== "kg") r.push(["En kilos", f(g / 1000, 6) + " kg", "texto"]);
+if (v.u !== "dwt") r.push(["En pennyweights", f(g / U.dwt, 3) + " dwt", "texto"]);
+if (p > 0) {
+  r.push(["Precio por gramo", p / OZT, "eur"]);
+  r.push(["Valor de esta cantidad", p * g / OZT, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>El oro, la plata, el platino y el paladio se cotizan en <strong>onzas troy</strong>, que pesan algo más que la onza normal (avoirdupois) que se usa en la cocina en EE. UU.:</p>
+<code class="formula">1 onza troy = 31,1034768 g · 1 onza normal = 28,349523125 g · 1 pennyweight = 1/20 onza troy = 1,555 g</code>
+<p>Una onza troy son 1,097 onzas normales. Para pasar el precio de la cotización a euros por gramo, se divide por 31,1035.</p>
+<h2>Ejemplo</h2>
+<p>Un lingote de 1 kg tiene 1.000 / 31,1035 = <strong>32,15 onzas troy</strong>. Si el oro cotiza a 2.500 € la onza, el gramo de oro puro sale a 2.500 / 31,1035 = 80,38 €.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos tiene una onza de oro?", "31,1 gramos (31,1034768 g). Una moneda de una onza de oro, como el Krugerrand, contiene esa cantidad de oro puro aunque pese algo más por la aleación."),
+            ("¿Por qué la onza troy es distinta de la onza normal?", "Son dos sistemas antiguos ingleses diferentes. El troy se quedó para los metales preciosos y el avoirdupois para todo lo demás."),
+            ("¿Cuántas onzas troy tiene un kilo?", "32,15 onzas troy."),
+        ],
+        "relacionadas": ["valor-oro-gramos", "onzas-gramos", "kg-libras"],
+    },
+    {
+        "slug": "medidas-antiguas-espanolas",
+        "titulo": "Conversor de medidas antiguas castellanas",
+        "titulo_seo": "Medidas antiguas españolas: vara, pie, palmo, legua y braza castellanos a metros",
+        "categoria": "conversores",
+        "descripcion": "Convierte las medidas antiguas de longitud de Castilla (vara, pie, palmo, pulgada, codo, paso, braza y legua) a metros y kilómetros, y al revés.",
+        "palabras": ["vara castellana en metros", "medidas antiguas", "cuanto mide una vara", "legua en km", "palmo en cm", "pie castellano", "braza en metros"],
+        "intro": "Escribe la medida y elige la unidad. Puedes pasar de una medida antigua a metros o de metros a todas las antiguas.",
+        "campos": [
+            {"id": "x", "etiqueta": "Medida", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "vara", "opciones": [("vara", "Varas"), ("pie", "Pies"), ("palmo", "Palmos"), ("pulgada", "Pulgadas castellanas"), ("dedo", "Dedos"), ("codo", "Codos"), ("paso", "Pasos"), ("braza", "Brazas"), ("legua", "Leguas (de 20.000 pies)"), ("m", "Metros")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe una medida mayor que 0.";
+var V = 0.835905;
+var U = { vara: V, pie: V / 3, palmo: V / 4, pulgada: V / 36, dedo: V / 48, codo: V / 2, paso: V * 5 / 3, braza: V * 2, legua: V * 20000 / 3, m: 1 };
+var m = x * U[v.u];
+var f = function (y) { return y.toLocaleString("es-ES", { maximumSignificantDigits: 6 }); };
+var r = [];
+if (v.u !== "m") {
+  r.push(["En metros", f(m) + " m", "texto"]);
+  if (m >= 1000) r.push(["En kilómetros", f(m / 1000) + " km", "texto"]);
+  if (m < 1) r.push(["En centímetros", f(m * 100) + " cm", "texto"]);
+}
+var nom = [["vara", "varas"], ["pie", "pies"], ["palmo", "palmos"], ["pulgada", "pulgadas"], ["braza", "brazas"], ["legua", "leguas"]];
+for (var i = 0; i < nom.length; i++) if (nom[i][0] !== v.u) r.push(["En " + nom[i][1], f(m / U[nom[i][0]]), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Las medidas de Castilla</h2>
+<p>Antes del sistema métrico, la unidad de longitud de Castilla era la <strong>vara de Burgos</strong>. La Real Orden de 9 de diciembre de 1852, que publicó las tablas de correspondencia con el sistema métrico, le dio un valor de <strong>0,835905 metros</strong>. Las demás medidas son fracciones o múltiplos de la vara:</p>
+<table><tr><th>Medida</th><th>En varas</th><th>En metros</th></tr>
+<tr><td>Dedo</td><td>1/48</td><td>0,0174</td></tr>
+<tr><td>Pulgada</td><td>1/36</td><td>0,0232</td></tr>
+<tr><td>Palmo (cuarta)</td><td>1/4</td><td>0,2090</td></tr>
+<tr><td>Pie</td><td>1/3</td><td>0,2786</td></tr>
+<tr><td>Codo</td><td>1/2</td><td>0,4180</td></tr>
+<tr><td>Paso (5 pies)</td><td>5/3</td><td>1,3932</td></tr>
+<tr><td>Braza</td><td>2</td><td>1,6718</td></tr>
+<tr><td>Legua (20.000 pies)</td><td>6.666,67</td><td>5.572,7</td></tr></table>
+<p>Cada provincia tenía sus propias varas (en las tablas de 1852 van de unos 0,77 a más de 0,9 metros) y había leguas de distintas longitudes, así que en documentos antiguos de una zona concreta el valor puede no coincidir. Estas son las medidas castellanas de referencia.</p>
+<h2>Ejemplo</h2>
+<p>Una finca de 50 varas de frente mide 50 × 0,835905 = <strong>41,8 metros</strong>. Una distancia de 3 leguas son 16,7 km.</p>
+""",
+        "faq": [
+            ("¿Cuánto mide una vara castellana?", "0,835905 metros, unos 83,6 cm."),
+            ("¿Cuántos kilómetros es una legua?", "La legua castellana de 20.000 pies mide 5,57 km. Había otras leguas: la legua legal antigua, de 15.000 pies, medía 4,18 km."),
+            ("¿Cuánto mide un palmo?", "El palmo castellano es la cuarta parte de la vara: 20,9 cm."),
+        ],
+        "relacionadas": ["fanegas-a-hectareas", "metros-pies", "pulgadas-a-milimetros", "km-millas"],
+    },
+    {
+        "slug": "fanegas-a-hectareas",
+        "titulo": "Conversor de fanegas a hectáreas",
+        "titulo_seo": "Fanegas, celemines y aranzadas a hectáreas y metros cuadrados",
+        "categoria": "conversores",
+        "descripcion": "Convierte fanegas de marco real, celemines, cuartillos, aranzadas y estadales a hectáreas y m², o usa la fanega de tu zona.",
+        "palabras": ["fanega a hectareas", "cuanto es una fanega", "fanega en metros cuadrados", "celemin en metros", "aranzada a hectareas", "hectareas a fanegas", "medidas agrarias antiguas"],
+        "intro": "Escribe la superficie y su unidad. Si en tu pueblo la fanega mide otra cosa, elige «Fanega de mi zona» y escribe cuántos m² tiene.",
+        "campos": [
+            {"id": "x", "etiqueta": "Superficie", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "fan", "opciones": [("fan", "Fanegas de marco real (Castilla)"), ("cel", "Celemines"), ("cua", "Cuartillos"), ("ara", "Aranzadas (de 400 estadales)"), ("est", "Estadales cuadrados"), ("zona", "Fanega de mi zona"), ("ha", "Hectáreas"), ("m2", "Metros cuadrados")]},
+            {"id": "fz", "etiqueta": "Metros cuadrados de la fanega de tu zona", "valor": 6440, "min": 0, "paso": "any", "unidad": "m²", "segun": {"u": {"fan": None, "cel": None, "cua": None, "ara": None, "est": None, "zona": "Metros cuadrados de la fanega de tu zona", "ha": None, "m2": None}}},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe una superficie mayor que 0.";
+var V = 0.835905, EST = Math.pow(4 * V, 2), FAN = 576 * EST;
+var U = { fan: FAN, cel: FAN / 12, cua: FAN / 48, ara: 400 * EST, est: EST, ha: 10000, m2: 1 };
+if (v.u === "zona") { var fz = Number(v.fz); if (!(fz > 0)) return "Escribe los m² de la fanega de tu zona."; U.zona = fz; }
+var m2 = x * U[v.u];
+var f = function (y) { return y.toLocaleString("es-ES", { maximumSignificantDigits: 6 }); };
+var r = [];
+if (v.u !== "ha") r.push(["En hectáreas", f(m2 / 10000) + " ha", "texto"]);
+if (v.u !== "m2") r.push(["En metros cuadrados", f(m2) + " m²", "texto"]);
+var nom = [["fan", "En fanegas de marco real"], ["cel", "En celemines"], ["ara", "En aranzadas"], ["est", "En estadales"]];
+for (var i = 0; i < nom.length; i++) if (nom[i][0] !== v.u) r.push([nom[i][1], f(m2 / U[nom[i][0]]), "texto"]);
+if (v.u !== "zona" && v.u !== "fan") r.push(["Aviso", "La fanega, la aranzada y el celemín cambiaban de una comarca a otra: comprueba la de tu zona", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La fanega de marco real</h2>
+<p>La fanega era una medida de capacidad para el grano que pasó a usarse como medida de tierra: la superficie que se sembraba con una fanega de trigo. La de referencia en Castilla es la <strong>fanega de marco real</strong>, de 9.216 varas cuadradas (576 estadales), que según las tablas oficiales de la Real Orden de 9 de diciembre de 1852 equivale a <strong>64 áreas y 39,56 centiáreas: 6.439,56 m²</strong>.</p>
+<code class="formula">estadal = 4 varas (3,3436 m) → 11,18 m² · fanega = 576 estadales = 6.439,56 m² · celemín = 1/12 fanega = 536,63 m² · cuartillo = 1/4 celemín = 134,16 m² · aranzada = 400 estadales = 4.471,92 m²</code>
+<p>Pero la fanega no era igual en todas partes: según el pueblo y la calidad de la tierra podía medir desde unos 3.000 hasta más de 6.500 m², y lo mismo pasa con la aranzada (en Córdoba, por ejemplo, unos 3.672 m²). Si sabes cuánto mide la fanega de tu zona (el catastro, el registro o el ayuntamiento suelen saberlo), elige «Fanega de mi zona».</p>
+<h2>Ejemplo</h2>
+<p>Una finca de 10 fanegas de marco real son 10 × 6.439,56 = 64.395,6 m²: <strong>6,44 hectáreas</strong>. Al revés, una hectárea son 1,55 fanegas.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros cuadrados tiene una fanega?", "La fanega de marco real de Castilla, 6.439,56 m². En muchas comarcas la fanega local era distinta, a menudo menor."),
+            ("¿Cuántas fanegas tiene una hectárea?", "1,55 fanegas de marco real."),
+            ("¿Cuánto es un celemín de tierra?", "La doceava parte de la fanega: 536,6 m² si es de marco real."),
+        ],
+        "relacionadas": ["hectareas-metros", "acres-a-hectareas", "medidas-antiguas-espanolas", "area-terreno-irregular"],
+    },
+    {
+        "slug": "velocidad-sonido-temperatura",
+        "titulo": "Calculadora de la velocidad del sonido según la temperatura",
+        "titulo_seo": "Velocidad del sonido en el aire según la temperatura (m/s y km/h)",
+        "categoria": "conversores",
+        "descripcion": "Calcula la velocidad del sonido en el aire a una temperatura dada, en m/s y km/h, y la distancia que recorre en un tiempo, por ejemplo con un eco.",
+        "palabras": ["velocidad del sonido", "velocidad del sonido temperatura", "velocidad del sonido en km/h", "mach 1", "distancia eco", "velocidad sonido 20 grados"],
+        "intro": "Escribe la temperatura del aire. Si quieres saber qué distancia recorre el sonido, escribe también el tiempo.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "s", "etiqueta": "Tiempo (opcional)", "valor": 0, "min": 0, "paso": "any", "unidad": "segundos"},
+            {"id": "eco", "etiqueta": "Ese tiempo es", "tipo": "opciones", "valor": "ida", "opciones": [("ida", "Solo de ida"), ("eco", "De ida y vuelta (un eco)")]},
+        ],
+        "calculo": r"""
+var t = Number(v.t), s = Number(v.s) || 0;
+if (!isFinite(t)) return "Escribe la temperatura.";
+if (t <= -273.15) return "La temperatura tiene que estar por encima del cero absoluto (−273,15 °C).";
+var c = 331.3 * Math.sqrt(1 + t / 273.15);
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var r = [
+  ["Velocidad del sonido", f(c, 1) + " m/s", "texto"],
+  ["En km/h (Mach 1 a esa temperatura)", f(c * 3.6, 0) + " km/h", "texto"],
+  ["Tiempo en recorrer 1 km", f(1000 / c, 2) + " segundos", "texto"],
+];
+if (s > 0) {
+  var d = c * s / (v.eco === "eco" ? 2 : 1);
+  r.push([v.eco === "eco" ? "Distancia hasta lo que produce el eco" : "Distancia recorrida", d >= 1000 ? f(d / 1000, 2) + " km" : f(d, 1) + " m", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<p>En el aire, la velocidad del sonido depende casi solo de la <strong>temperatura</strong>: cuanto más caliente, más deprisa se mueven las moléculas y antes se transmite la onda. Usamos la aproximación del gas ideal para el aire seco:</p>
+<code class="formula">c = 331,3 × √(1 + T / 273,15) m/s, con T en °C</code>
+<p>A 0 °C son 331,3 m/s, y por cada grado más sube unos 0,6 m/s. La presión no influye y la humedad apenas cambia el resultado (menos de un 0,5 % en condiciones normales). En el agua el sonido va unas 4,3 veces más rápido (unos 1.480 m/s) y en el acero, a más de 5.000 m/s.</p>
+<p>Para un eco, el sonido va y vuelve, así que la distancia hasta la pared o la montaña es la mitad de lo que recorre.</p>
+<h2>Ejemplo</h2>
+<p>A 20 °C, c = 331,3 × √(1 + 20 / 273,15) = <strong>343,2 m/s</strong>, que son 1.236 km/h. Si el eco de un grito vuelve a los 2 segundos, la pared está a 343,2 × 2 / 2 = 343 m.</p>
+""",
+        "faq": [
+            ("¿Cuál es la velocidad del sonido a 20 °C?", "343 m/s, unos 1.236 km/h."),
+            ("¿Cuántos km/h es Mach 1?", "Depende de la temperatura: unos 1.225 km/h a 15 °C a nivel del mar, y unos 1.063 km/h a −56 °C, la temperatura habitual a 11 km de altura."),
+            ("¿Cómo calculo a qué distancia ha caído un rayo?", "Cuenta los segundos entre el relámpago y el trueno y multiplica por la velocidad del sonido: unos 3 segundos por kilómetro. Tienes la calculadora de distancia de un rayo."),
+        ],
+        "relacionadas": ["distancia-rayo-trueno", "frecuencia-longitud-onda", "metros-por-segundo-a-km-h", "kelvin-celsius"],
+    },
 ]

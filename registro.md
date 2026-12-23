@@ -137,3 +137,4 @@
 | 2026-12-23 | 5 (publicadas directamente: unidades de densidad, calibre AWG a mm², años luz a km, pH y concentración de iones y talla de guantes según la UNE-EN ISO 21420) y cola rellenada con 16 ideas de conversores | 710 |
 | 2026-12-23 | 5 (publicadas directamente: gramos a moles con la fórmula química, molaridad de una disolución, stones a kilos, mmHg a kPa y cmH₂O y electronvoltios a julios) | 715 |
 | 2026-12-23 | 5 (publicadas directamente: gauss a tesla, talla de casco de moto o bici, colores HEX, RGB, HSL y CMYK, texto a binario y traductor de código Morse) | 720 |
+| 2026-12-23 | 5 (publicadas directamente: toneladas cortas y largas, onzas troy a gramos, medidas antiguas castellanas, fanegas a hectáreas con la Real Orden de 1852 y velocidad del sonido según la temperatura); Conversores llega a 103 y cola rellenada con 14 ideas de compras y negocio, ahora la categoría con menos calculadoras | 725 |
