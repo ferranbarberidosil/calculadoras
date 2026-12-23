@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 
-- [ ] distribucion-binomial — probabilidad de k éxitos en n intentos con la distribución binomial (matematicas)
-- [ ] intervalo-confianza-media — intervalo de confianza de una media o una proporción (matematicas)
-- [ ] numeros-complejos — sumar, restar, multiplicar y dividir números complejos, con módulo y argumento (matematicas)
-- [ ] derivada-polinomio — derivada de un polinomio y su valor en un punto (matematicas)
-- [ ] integral-definida-polinomio — integral definida de un polinomio entre dos límites (área bajo la curva) (matematicas)
 - [ ] producto-vectorial — producto vectorial de dos vectores en 3D y área del paralelogramo (matematicas)
 - [ ] arco-sector-circular — longitud de arco, área del sector y del segmento circular (matematicas)
 - [ ] grados-minutos-segundos — sumar, restar y convertir ángulos en grados, minutos y segundos (matematicas)
@@ -36,6 +31,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] distribucion-binomial — publicada el 2026-12-23
+- [x] intervalo-confianza-media — publicada el 2026-12-23
+- [x] numeros-complejos — publicada el 2026-12-23
+- [x] derivada-polinomio — publicada el 2026-12-23
+- [x] integral-definida-polinomio — publicada el 2026-12-23
 - [x] factorial — publicada el 2026-12-23
 - [x] ecuacion-tercer-grado — publicada el 2026-12-23
 - [x] media-armonica — publicada el 2026-12-23

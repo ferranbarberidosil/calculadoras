@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derivar un polinomio online: derivada, segunda derivada y recta tangente en un punto | TodoCalcula</title>
+<meta name="description" content="Calcula la derivada y la segunda derivada de un polinomio, su valor en un punto y la ecuación de la recta tangente en ese punto.">
+<link rel="canonical" href="https://todocalcula.es/derivada-polinomio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Derivar un polinomio online: derivada, segunda derivada y recta tangente en un punto | TodoCalcula">
+<meta property="og:description" content="Calcula la derivada y la segunda derivada de un polinomio, su valor en un punto y la ecuación de la recta tangente en ese punto.">
+<meta property="og:url" content="https://todocalcula.es/derivada-polinomio/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de derivadas de polinomios", "url": "https://todocalcula.es/derivada-polinomio/", "description": "Calcula la derivada y la segunda derivada de un polinomio, su valor en un punto y la ecuación de la recta tangente en ese punto.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo escribo el polinomio?", "acceptedAnswer": {"@type": "Answer", "text": "Con x como variable y ^ para los exponentes: 4x^3 - x + 7. Puedes usar decimales con punto o coma (0.5x^2) y repetir potencias, que se suman."}}, {"@type": "Question", "name": "¿Sirve para otras funciones, como seno o logaritmos?", "acceptedAnswer": {"@type": "Answer", "text": "No, solo para polinomios con exponentes enteros positivos. Para fracciones de polinomios o raíces hace falta la regla del cociente o de la cadena."}}, {"@type": "Question", "name": "¿Cómo encuentro los máximos y mínimos?", "acceptedAnswer": {"@type": "Answer", "text": "Igualando la derivada a 0 y resolviendo la ecuación. Si la derivada es de grado 2, puedes usar la calculadora de ecuaciones de segundo grado."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de derivadas de polinomios", "item": "https://todocalcula.es/derivada-polinomio/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de derivadas de polinomios</span></nav>
+  <h1>Calculadora de derivadas de polinomios</h1>
+  <p class="intro">Escribe el polinomio usando x y ^ para las potencias, por ejemplo 3x^3 - 2x^2 + 5, y el punto en el que quieres evaluarlo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pol"><span class="et">Polinomio f(x)</span><input type="text" autocomplete="off" id="pol" name="pol" value="3x^3 - 2x^2 + 5" placeholder="Por ejemplo: 3x^3 - 2x^2 + 5"></label><label class="campo" for="x0"><span class="et">Punto x</span><input type="number" inputmode="decimal" step="any" id="x0" name="x0" value="2"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La regla de la potencia</h2>
+<code class="formula">(a·xⁿ)′ = n·a·xⁿ⁻¹</code>
+<p>Para derivar un polinomio se deriva cada término por separado: se baja el exponente multiplicando al coeficiente y se le resta 1. La derivada de un número suelto es 0 y la de a·x es a.</p>
+<h2>Ejemplo</h2>
+<p>f(x) = 3x³ − 2x² + 5. Su derivada es f′(x) = 9x² − 4x y la segunda derivada, f″(x) = 18x − 4. En x = 2: f(2) = 24 − 8 + 5 = 21, f′(2) = 36 − 8 = 28 y f″(2) = 32.</p>
+<h2>Recta tangente</h2>
+<code class="formula">y = f(x₀) + f′(x₀) · (x − x₀)</code>
+<p>En el ejemplo, y = 21 + 28 (x − 2), es decir, <strong>y = 28x − 35</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>f′(x₀) es la pendiente de la curva en ese punto: si es positiva, la función crece; si es negativa, decrece; si es 0, puede haber un máximo o un mínimo. La segunda derivada dice la curvatura: positiva, la curva es cóncava hacia arriba (un mínimo si f′ = 0); negativa, hacia abajo (un máximo).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo escribo el polinomio?</summary><p>Con x como variable y ^ para los exponentes: 4x^3 - x + 7. Puedes usar decimales con punto o coma (0.5x^2) y repetir potencias, que se suman.</p></details><details><summary>¿Sirve para otras funciones, como seno o logaritmos?</summary><p>No, solo para polinomios con exponentes enteros positivos. Para fracciones de polinomios o raíces hace falta la regla del cociente o de la cadena.</p></details><details><summary>¿Cómo encuentro los máximos y mínimos?</summary><p>Igualando la derivada a 0 y resolviendo la ecuación. Si la derivada es de grado 2, puedes usar la calculadora de ecuaciones de segundo grado.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../integral-definida-polinomio/"><strong>Calculadora de integrales definidas de polinomios</strong><span>Calcula la integral definida de un polinomio entre dos límites, su primitiva y el área entre la curva y el eje X, contando las zonas negativas.</span></a><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../vertice-parabola/"><strong>Vértice de una parábola y cortes con los ejes</strong><span>Calcula el vértice, el eje de simetría, el máximo o mínimo y los puntos de corte con los ejes de la función cuadrática y = ax² + bx + c.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pol", "tipo": "texto"}, {"id": "x0", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+function leerPol(s) {
+  var t = String(s || "").replace(/\s+/g, "").replace(/−/g, "-").replace(/\*/g, "").replace(/,/g, ".").toLowerCase();
+  if (t === "") return "Escribe un polinomio.";
+  var partes = t.match(/[+-]?[^+-]+/g), co = {};
+  if (!partes || partes.join("") !== t) return "No entiendo el polinomio. Escríbelo como 3x^3 - 2x^2 + 5.";
+  for (var i = 0; i < partes.length; i++) {
+    var m = partes[i].match(/^([+-]?)(\d*\.?\d*)(x(\^(\d+))?)?$/);
+    if (!m || (m[2] === "" && !m[3]) || m[2] === ".") return "No entiendo «" + partes[i] + "». Usa x y ^ para las potencias, por ejemplo 4x^2.";
+    var c = m[2] === "" ? 1 : Number(m[2]);
+    if (m[1] === "-") c = -c;
+    var e = m[3] ? (m[5] ? Number(m[5]) : 1) : 0;
+    if (e > 50) return "El exponente máximo es 50.";
+    co[e] = (co[e] || 0) + c;
+  }
+  return co;
+}
+var sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+function texto(co) {
+  var es = Object.keys(co).map(Number).filter(function (e) { return Math.abs(co[e]) > 1e-12; }).sort(function (x, y) { return y - x; });
+  if (!es.length) return "0";
+  var out = "";
+  es.forEach(function (e, i) {
+    var c = co[e], ab = Math.abs(c);
+    var num = (Math.round(ab * 1e6) / 1e6).toString().replace(".", ",");
+    var pot = e === 0 ? "" : "x" + (e === 1 ? "" : String(e).split("").map(function (d) { return sup[d]; }).join(""));
+    var cuerpo = (ab === 1 && e > 0) ? pot : num + pot;
+    out += (i === 0 ? (c < 0 ? "−" : "") : (c < 0 ? " − " : " + ")) + cuerpo;
+  });
+  return out;
+}
+function deriv(co) { var d = {}; for (var e in co) { e = Number(e); if (e > 0) d[e - 1] = (d[e - 1] || 0) + co[e] * e; } return d; }
+function val(co, x) { var s = 0; for (var e in co) s += co[e] * Math.pow(x, Number(e)); return s; }
+var p = leerPol(v.pol);
+if (typeof p === "string") return p;
+var x0 = Number(v.x0), d1 = deriv(p), d2 = deriv(d1);
+var y0 = val(p, x0), m = val(d1, x0), n0 = y0 - m * x0;
+var f = function (z) { if (Math.abs(z) < 1e-12) z = 0; return (Math.round(z * 1e6) / 1e6).toString().replace(".", ","); };
+var tang = "y = " + (m === 0 ? f(n0) : f(m) + "x" + (n0 < 0 ? " − " + f(-n0) : n0 > 0 ? " + " + f(n0) : ""));
+return [
+  ["Derivada f′(x)", texto(d1), "texto"],
+  ["f′(" + f(x0) + "), pendiente de la tangente", m, "num"],
+  ["f(" + f(x0) + ")", y0, "num"],
+  ["Segunda derivada f″(x)", texto(d2), "texto"],
+  ["f″(" + f(x0) + ")", val(d2, x0), "num"],
+  ["Recta tangente en x = " + f(x0), tang, "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

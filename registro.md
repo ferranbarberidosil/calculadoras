@@ -124,3 +124,4 @@
 | 2026-12-23 | 5 (publicadas directamente: margen bruto, operativo y neto, coste logístico por pedido, rentabilidad de una franquicia, precio del menú del día y runway de una empresa) | 645 |
 | 2026-12-23 | 5 (publicadas directamente: ciclo de conversión del efectivo, coste de financiar el stock con una póliza, ARR y regla del 40, rentabilidad de un food truck y regresión lineal) y cola rellenada con 16 ideas de matemáticas, la categoría con menos calculadoras | 650 |
 | 2026-12-23 | 5 (publicadas directamente: factorial y doble factorial, ecuaciones de tercer grado, media armónica, distribución normal y puntuación z; descartada inversa-matriz por repetida con determinante-matriz) | 655 |
+| 2026-12-23 | 5 (publicadas directamente: distribución binomial, intervalo de confianza de una media o una proporción, números complejos, derivada de un polinomio con recta tangente e integral definida de un polinomio con el área bajo la curva) | 660 |

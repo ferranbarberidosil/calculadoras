@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el intervalo de confianza de una media o una proporción (90, 95 y 99 %) | TodoCalcula</title>
+<meta name="description" content="Calcula el intervalo de confianza al 90, 95 o 99 % de una media (con la t de Student) o de una proporción, con el margen de error.">
+<link rel="canonical" href="https://todocalcula.es/intervalo-confianza-media/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el intervalo de confianza de una media o una proporción (90, 95 y 99 %) | TodoCalcula">
+<meta property="og:description" content="Calcula el intervalo de confianza al 90, 95 o 99 % de una media (con la t de Student) o de una proporción, con el margen de error.">
+<meta property="og:url" content="https://todocalcula.es/intervalo-confianza-media/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de intervalo de confianza", "url": "https://todocalcula.es/intervalo-confianza-media/", "description": "Calcula el intervalo de confianza al 90, 95 o 99 % de una media (con la t de Student) o de una proporción, con el margen de error.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué se usa la t de Student y no la normal?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la desviación típica se estima con la propia muestra. La t tiene en cuenta esa incertidumbre extra; con más de 100 datos la diferencia con la normal es casi nula."}}, {"@type": "Question", "name": "¿Qué nivel de confianza elijo?", "acceptedAnswer": {"@type": "Answer", "text": "El 95 % es el habitual. El 99 % da más seguridad, pero un intervalo más ancho; el 90 %, uno más estrecho pero menos seguro."}}, {"@type": "Question", "name": "¿Cuántos datos necesito para un margen concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Usa la calculadora del tamaño de muestra: le dices el margen de error y el nivel de confianza y te dice cuántas personas encuestar."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de intervalo de confianza", "item": "https://todocalcula.es/intervalo-confianza-media/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de intervalo de confianza</span></nav>
+  <h1>Calculadora de intervalo de confianza</h1>
+  <p class="intro">Elige si quieres estimar una media o una proporción y escribe los datos de tu muestra. Te damos entre qué valores está, probablemente, el valor real.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">¿Qué quieres estimar?</span><select id="tipo" name="tipo"><option value="media" selected>Una media (por ejemplo, la altura media)</option><option value="prop">Una proporción (por ejemplo, el % que votará sí)</option></select></label><label class="campo" for="m" data-segun="{&quot;tipo&quot;: {&quot;media&quot;: &quot;Media de la muestra&quot;, &quot;prop&quot;: &quot;Casos con la característica (éxitos)&quot;}}"><span class="et">Media de la muestra</span><input type="number" inputmode="decimal" step="any" id="m" name="m" value="50"></label><label class="campo" for="s" data-segun="{&quot;tipo&quot;: {&quot;media&quot;: &quot;Desviación típica de la muestra&quot;, &quot;prop&quot;: null}}"><span class="et">Desviación típica de la muestra</span><input type="number" inputmode="decimal" step="any" min="0" id="s" name="s" value="10"></label><label class="campo" for="n"><span class="et">Tamaño de la muestra (n)</span><input type="number" inputmode="decimal" step="1" min="2" id="n" name="n" value="25"></label><label class="campo" for="nivel"><span class="et">Nivel de confianza</span><select id="nivel" name="nivel"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="99">99 %</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Para una media</h2>
+<code class="formula">x̄ ± t · s / √n</code>
+<p>x̄ es la media de la muestra, s su desviación típica y n el número de datos. t es el valor crítico de la t de Student con n − 1 grados de libertad: con muestras grandes se parece mucho al de la normal (1,96 al 95 %), pero con muestras pequeñas es mayor para compensar la incertidumbre.</p>
+<h2>Para una proporción</h2>
+<code class="formula">p̂ ± z · √(p̂ (1 − p̂) / n)</code>
+<p>p̂ es la proporción observada (éxitos / n) y z el valor crítico de la normal: 1,645 al 90 %, 1,96 al 95 % y 2,576 al 99 %.</p>
+<h2>Ejemplos</h2>
+<p><strong>Media:</strong> 25 personas con una media de 50 y desviación 10. Al 95 %, t con 24 grados de libertad es 2,064, el margen es 2,064 · 10 / 5 = 4,13 y el intervalo va de <strong>45,87 a 54,13</strong>.</p>
+<p><strong>Proporción:</strong> 40 de 100 encuestados dicen que sí. p̂ = 0,4 y el margen al 95 % es 1,96 · √(0,4 · 0,6 / 100) = 9,6 puntos: el intervalo va del <strong>30,4 % al 49,6 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un intervalo al 95 % significa que, si repitieras el muestreo muchas veces, el 95 % de los intervalos calculados así contendrían el valor real. Para reducir el margen a la mitad hace falta una muestra cuatro veces mayor. El cálculo supone una muestra aleatoria; si la muestra está sesgada, el intervalo no lo corrige.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué se usa la t de Student y no la normal?</summary><p>Porque la desviación típica se estima con la propia muestra. La t tiene en cuenta esa incertidumbre extra; con más de 100 datos la diferencia con la normal es casi nula.</p></details><details><summary>¿Qué nivel de confianza elijo?</summary><p>El 95 % es el habitual. El 99 % da más seguridad, pero un intervalo más ancho; el 90 %, uno más estrecho pero menos seguro.</p></details><details><summary>¿Cuántos datos necesito para un margen concreto?</summary><p>Usa la calculadora del tamaño de muestra: le dices el margen de error y el nivel de confianza y te dice cuántas personas encuestar.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tamano-muestra/"><strong>Calculadora del tamaño de muestra para una encuesta</strong><span>Calcula cuántas personas hay que encuestar según la población, el nivel de confianza (90, 95 o 99 %) y el margen de error que aceptas.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../distribucion-normal/"><strong>Calculadora de distribución normal</strong><span>Calcula la probabilidad de que una variable con distribución normal caiga entre dos valores, por debajo o por encima, a partir de la media y la desviación.</span></a><a class="tarjeta" href="../puntuacion-z/"><strong>Calculadora de puntuación z</strong><span>Calcula la puntuación z de un dato a partir de la media y la desviación típica, y en qué percentil queda dentro de una distribución normal.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "s", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "nivel", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var n = Number(v.n), m = Number(v.m), s = Number(v.s);
+var zt = { "90": 1.6448536, "95": 1.9599640, "99": 2.5758293 };
+var conf = Number(v.nivel) / 100, z = zt[v.nivel];
+if (!(n >= 2) || Math.floor(n) !== n) return "El tamaño de la muestra tiene que ser un entero de 2 o más.";
+if (v.tipo === "prop") {
+  if (!(m >= 0 && m <= n)) return "Los éxitos tienen que estar entre 0 y el tamaño de la muestra.";
+  var ph = m / n, e = z * Math.sqrt(ph * (1 - ph) / n);
+  var r = [
+    ["Intervalo de confianza", (Math.max(0, ph - e) * 100).toFixed(2).replace(".", ",") + " % a " + (Math.min(1, ph + e) * 100).toFixed(2).replace(".", ",") + " %", "texto"],
+    ["Proporción de la muestra", ph * 100, "pct"],
+    ["Margen de error (±)", e * 100, "pct"],
+    ["Valor crítico z", z, "num"],
+  ];
+  if (m < 5 || n - m < 5) r.push(["Aviso", "Con menos de 5 éxitos o 5 fracasos este método es poco fiable", "texto"]);
+  return r;
+}
+if (!(s >= 0)) return "La desviación típica no puede ser negativa.";
+var g = n - 1, t, a = 1 - (1 - conf) / 2;
+if (g === 1) t = Math.tan(Math.PI * (a - 0.5));
+else if (g === 2) t = (2 * a - 1) / Math.sqrt(2 * a * (1 - a));
+else {
+  var z2 = z * z;
+  t = z + (z2 * z + z) / (4 * g) + (5 * z2 * z2 * z + 16 * z2 * z + 3 * z) / (96 * g * g)
+    + (3 * Math.pow(z, 7) + 19 * Math.pow(z, 5) + 17 * z2 * z - 15 * z) / (384 * g * g * g)
+    + (79 * Math.pow(z, 9) + 776 * Math.pow(z, 7) + 1482 * Math.pow(z, 5) - 1920 * z2 * z - 945 * z) / (92160 * g * g * g * g);
+}
+var err = t * s / Math.sqrt(n);
+var f = function (x) { return (Math.round(x * 10000) / 10000).toString().replace(".", ","); };
+return [
+  ["Intervalo de confianza", f(m - err) + " a " + f(m + err), "texto"],
+  ["Margen de error (±)", err, "num"],
+  ["Error típico (s / √n)", s / Math.sqrt(n), "num"],
+  ["Valor crítico t (" + g + " grados de libertad)", t, "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

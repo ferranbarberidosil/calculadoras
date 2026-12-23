@@ -3367,4 +3367,368 @@ return [
         ],
         "relacionadas": ["distribucion-normal", "desviacion-tipica", "percentiles-cuartiles", "media-mediana-moda"],
     },
+    {
+        "slug": "distribucion-binomial",
+        "titulo": "Calculadora de distribución binomial",
+        "titulo_seo": "Calculadora de distribución binomial: probabilidad de k éxitos en n intentos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la probabilidad de obtener exactamente k éxitos en n intentos, como máximo k o al menos k, con la distribución binomial. Incluye media y desviación.",
+        "palabras": ["distribucion binomial", "calculadora binomial", "probabilidad binomial", "k exitos en n intentos", "probabilidad de acertar", "bernoulli"],
+        "intro": "Escribe cuántos intentos hay, la probabilidad de éxito en cada uno y cuántos éxitos te interesan. Los intentos tienen que ser independientes.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de intentos (n)", "valor": 10, "min": 1, "paso": 1},
+            {"id": "p", "etiqueta": "Probabilidad de éxito en cada intento", "valor": 50, "min": 0, "max": 100, "paso": "any", "unidad": "%"},
+            {"id": "k", "etiqueta": "Número de éxitos (k)", "valor": 5, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Number(v.n), p = Number(v.p) / 100, k = Number(v.k);
+if (!(n >= 1) || Math.floor(n) !== n) return "El número de intentos tiene que ser un entero mayor que 0.";
+if (n > 100000) return "El máximo es 100.000 intentos.";
+if (!(p >= 0 && p <= 1)) return "La probabilidad tiene que estar entre 0 y 100 %.";
+if (!(k >= 0) || Math.floor(k) !== k || k > n) return "Los éxitos tienen que ser un entero entre 0 y el número de intentos.";
+var lf = [0];
+for (var i = 1; i <= n; i++) lf.push(lf[i - 1] + Math.log(i));
+var pmf = function (j) {
+  if (p === 0) return j === 0 ? 1 : 0;
+  if (p === 1) return j === n ? 1 : 0;
+  return Math.exp(lf[n] - lf[j] - lf[n - j] + j * Math.log(p) + (n - j) * Math.log(1 - p));
+};
+var exacta = pmf(k), menos = 0, mas = 0;
+for (var j = 0; j <= n; j++) { var q = pmf(j); if (j <= k) menos += q; if (j >= k) mas += q; }
+menos = Math.min(1, menos); mas = Math.min(1, mas);
+var f6 = function (x) { return x === 0 ? "0" : x < 0.0001 ? x.toExponential(4).replace(".", ",") : (Math.round(x * 1e6) / 1e6).toString().replace(".", ","); };
+return [
+  ["P(X = " + k + "), exactamente " + k + (k === 1 ? " éxito" : " éxitos"), exacta * 100, "pct"],
+  ["P(X ≤ " + k + "), como máximo " + k, menos * 100, "pct"],
+  ["P(X ≥ " + k + "), al menos " + k, mas * 100, "pct"],
+  ["P(X = " + k + ") en tanto por uno", f6(exacta), "texto"],
+  ["Media (n · p)", n * p, "num"],
+  ["Desviación típica", Math.sqrt(n * p * (1 - p)), "num"],
+];
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">P(X = k) = C(n, k) · p^k · (1 − p)^(n − k)</code>
+<p>C(n, k) = n! / (k! (n − k)!) es el número de formas de elegir en qué k intentos llegan los éxitos. Para «como máximo k» se suman las probabilidades de 0, 1, …, k éxitos, y para «al menos k», las de k, k + 1, …, n.</p>
+<h2>Ejemplo</h2>
+<p>Lanzas una moneda 10 veces. La probabilidad de sacar exactamente 5 caras es C(10, 5) · 0,5^10 = 252 / 1.024 = <strong>24,61 %</strong>. La de sacar como máximo 5 caras es 638 / 1.024 = 62,30 %. La media es 10 · 0,5 = 5 caras, con una desviación de 1,58.</p>
+<h2>Cuándo se puede usar</h2>
+<ul>
+<li>Hay un número fijo de intentos.</li>
+<li>Cada intento solo tiene dos resultados: éxito o fracaso.</li>
+<li>La probabilidad de éxito es la misma en todos.</li>
+<li>Los intentos son independientes: uno no influye en otro.</li>
+</ul>
+<p>Si sacas sin devolver de un grupo pequeño (cartas de una baraja, por ejemplo), la probabilidad cambia en cada intento y lo correcto es la distribución hipergeométrica.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre «exactamente», «como máximo» y «al menos»?", "Exactamente k es solo ese número de éxitos. Como máximo k incluye de 0 a k. Al menos k incluye de k a n. Por eso las dos últimas siempre suman 100 % más la probabilidad exacta de k."),
+            ("¿Cuál es la probabilidad de al menos un éxito?", "Pon k = 1 y mira «al menos». También se calcula como 1 − (1 − p)^n: con 10 intentos al 10 % es 1 − 0,9^10 = 65,13 %."),
+            ("¿Cuándo se parece a una normal?", "Cuando n · p y n · (1 − p) son ambos mayores que 5 o 10. Entonces se puede aproximar por una normal de media n · p y desviación √(n · p · (1 − p))."),
+        ],
+        "relacionadas": ["probabilidad", "combinaciones-permutaciones", "distribucion-normal", "factorial"],
+    },
+    {
+        "slug": "intervalo-confianza-media",
+        "titulo": "Calculadora de intervalo de confianza",
+        "titulo_seo": "Calcular el intervalo de confianza de una media o una proporción (90, 95 y 99 %)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el intervalo de confianza al 90, 95 o 99 % de una media (con la t de Student) o de una proporción, con el margen de error.",
+        "palabras": ["intervalo de confianza", "intervalo de confianza para la media", "intervalo de confianza proporcion", "margen de error", "t de student", "nivel de confianza 95"],
+        "intro": "Elige si quieres estimar una media o una proporción y escribe los datos de tu muestra. Te damos entre qué valores está, probablemente, el valor real.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "¿Qué quieres estimar?", "tipo": "opciones", "valor": "media",
+             "opciones": [("media", "Una media (por ejemplo, la altura media)"), ("prop", "Una proporción (por ejemplo, el % que votará sí)")]},
+            {"id": "m", "etiqueta": "Media de la muestra", "valor": 50, "paso": "any",
+             "segun": {"tipo": {"media": "Media de la muestra", "prop": "Casos con la característica (éxitos)"}}},
+            {"id": "s", "etiqueta": "Desviación típica de la muestra", "valor": 10, "min": 0, "paso": "any",
+             "segun": {"tipo": {"media": "Desviación típica de la muestra", "prop": None}}},
+            {"id": "n", "etiqueta": "Tamaño de la muestra (n)", "valor": 25, "min": 2, "paso": 1},
+            {"id": "nivel", "etiqueta": "Nivel de confianza", "tipo": "opciones", "valor": "95",
+             "opciones": [("90", "90 %"), ("95", "95 %"), ("99", "99 %")]},
+        ],
+        "calculo": r"""
+var n = Number(v.n), m = Number(v.m), s = Number(v.s);
+var zt = { "90": 1.6448536, "95": 1.9599640, "99": 2.5758293 };
+var conf = Number(v.nivel) / 100, z = zt[v.nivel];
+if (!(n >= 2) || Math.floor(n) !== n) return "El tamaño de la muestra tiene que ser un entero de 2 o más.";
+if (v.tipo === "prop") {
+  if (!(m >= 0 && m <= n)) return "Los éxitos tienen que estar entre 0 y el tamaño de la muestra.";
+  var ph = m / n, e = z * Math.sqrt(ph * (1 - ph) / n);
+  var r = [
+    ["Intervalo de confianza", (Math.max(0, ph - e) * 100).toFixed(2).replace(".", ",") + " % a " + (Math.min(1, ph + e) * 100).toFixed(2).replace(".", ",") + " %", "texto"],
+    ["Proporción de la muestra", ph * 100, "pct"],
+    ["Margen de error (±)", e * 100, "pct"],
+    ["Valor crítico z", z, "num"],
+  ];
+  if (m < 5 || n - m < 5) r.push(["Aviso", "Con menos de 5 éxitos o 5 fracasos este método es poco fiable", "texto"]);
+  return r;
+}
+if (!(s >= 0)) return "La desviación típica no puede ser negativa.";
+var g = n - 1, t, a = 1 - (1 - conf) / 2;
+if (g === 1) t = Math.tan(Math.PI * (a - 0.5));
+else if (g === 2) t = (2 * a - 1) / Math.sqrt(2 * a * (1 - a));
+else {
+  var z2 = z * z;
+  t = z + (z2 * z + z) / (4 * g) + (5 * z2 * z2 * z + 16 * z2 * z + 3 * z) / (96 * g * g)
+    + (3 * Math.pow(z, 7) + 19 * Math.pow(z, 5) + 17 * z2 * z - 15 * z) / (384 * g * g * g)
+    + (79 * Math.pow(z, 9) + 776 * Math.pow(z, 7) + 1482 * Math.pow(z, 5) - 1920 * z2 * z - 945 * z) / (92160 * g * g * g * g);
+}
+var err = t * s / Math.sqrt(n);
+var f = function (x) { return (Math.round(x * 10000) / 10000).toString().replace(".", ","); };
+return [
+  ["Intervalo de confianza", f(m - err) + " a " + f(m + err), "texto"],
+  ["Margen de error (±)", err, "num"],
+  ["Error típico (s / √n)", s / Math.sqrt(n), "num"],
+  ["Valor crítico t (" + g + " grados de libertad)", t, "num"],
+];
+""",
+        "explicacion": """
+<h2>Para una media</h2>
+<code class="formula">x̄ ± t · s / √n</code>
+<p>x̄ es la media de la muestra, s su desviación típica y n el número de datos. t es el valor crítico de la t de Student con n − 1 grados de libertad: con muestras grandes se parece mucho al de la normal (1,96 al 95 %), pero con muestras pequeñas es mayor para compensar la incertidumbre.</p>
+<h2>Para una proporción</h2>
+<code class="formula">p̂ ± z · √(p̂ (1 − p̂) / n)</code>
+<p>p̂ es la proporción observada (éxitos / n) y z el valor crítico de la normal: 1,645 al 90 %, 1,96 al 95 % y 2,576 al 99 %.</p>
+<h2>Ejemplos</h2>
+<p><strong>Media:</strong> 25 personas con una media de 50 y desviación 10. Al 95 %, t con 24 grados de libertad es 2,064, el margen es 2,064 · 10 / 5 = 4,13 y el intervalo va de <strong>45,87 a 54,13</strong>.</p>
+<p><strong>Proporción:</strong> 40 de 100 encuestados dicen que sí. p̂ = 0,4 y el margen al 95 % es 1,96 · √(0,4 · 0,6 / 100) = 9,6 puntos: el intervalo va del <strong>30,4 % al 49,6 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un intervalo al 95 % significa que, si repitieras el muestreo muchas veces, el 95 % de los intervalos calculados así contendrían el valor real. Para reducir el margen a la mitad hace falta una muestra cuatro veces mayor. El cálculo supone una muestra aleatoria; si la muestra está sesgada, el intervalo no lo corrige.</p>
+""",
+        "faq": [
+            ("¿Por qué se usa la t de Student y no la normal?", "Porque la desviación típica se estima con la propia muestra. La t tiene en cuenta esa incertidumbre extra; con más de 100 datos la diferencia con la normal es casi nula."),
+            ("¿Qué nivel de confianza elijo?", "El 95 % es el habitual. El 99 % da más seguridad, pero un intervalo más ancho; el 90 %, uno más estrecho pero menos seguro."),
+            ("¿Cuántos datos necesito para un margen concreto?", "Usa la calculadora del tamaño de muestra: le dices el margen de error y el nivel de confianza y te dice cuántas personas encuestar."),
+        ],
+        "relacionadas": ["tamano-muestra", "desviacion-tipica", "distribucion-normal", "puntuacion-z"],
+    },
+    {
+        "slug": "numeros-complejos",
+        "titulo": "Calculadora de números complejos",
+        "titulo_seo": "Calculadora de números complejos: suma, resta, multiplicación, división y forma polar",
+        "categoria": "matematicas",
+        "descripcion": "Suma, resta, multiplica y divide números complejos en forma binómica, con el resultado en forma polar, su módulo, su argumento y su conjugado.",
+        "palabras": ["numeros complejos", "calculadora numeros complejos", "dividir numeros complejos", "multiplicar complejos", "modulo y argumento", "forma polar", "forma binomica"],
+        "intro": "Escribe la parte real y la imaginaria de los dos números complejos (a + bi y c + di) y elige la operación.",
+        "campos": [
+            {"id": "a", "etiqueta": "Parte real del primero (a)", "valor": 3, "paso": "any"},
+            {"id": "b", "etiqueta": "Parte imaginaria del primero (b)", "valor": 4, "paso": "any"},
+            {"id": "op", "etiqueta": "Operación", "tipo": "opciones", "valor": "mul",
+             "opciones": [("sum", "Sumar (+)"), ("res", "Restar (−)"), ("mul", "Multiplicar (×)"), ("div", "Dividir (÷)")]},
+            {"id": "c", "etiqueta": "Parte real del segundo (c)", "valor": 1, "paso": "any"},
+            {"id": "d", "etiqueta": "Parte imaginaria del segundo (d)", "valor": -2, "paso": "any"},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b), c = Number(v.c), d = Number(v.d), x, y;
+if (v.op === "sum") { x = a + c; y = b + d; }
+else if (v.op === "res") { x = a - c; y = b - d; }
+else if (v.op === "mul") { x = a * c - b * d; y = a * d + b * c; }
+else {
+  var den = c * c + d * d;
+  if (den === 0) return "No se puede dividir entre 0 + 0i.";
+  x = (a * c + b * d) / den; y = (b * c - a * d) / den;
+}
+var f = function (z) { if (Math.abs(z) < 1e-12) z = 0; return (Math.round(z * 1e6) / 1e6).toString().replace(".", ",").replace("-", "−"); };
+var bin = function (re, im) { return f(re) + (im < 0 && Math.abs(im) >= 1e-12 ? " − " : " + ") + f(Math.abs(im)) + "i"; };
+var mod = Math.hypot(x, y), arg = Math.atan2(y, x) * 180 / Math.PI;
+if (Math.abs(arg) < 1e-12) arg = 0;
+return [
+  ["Resultado", bin(x, y), "texto"],
+  ["Módulo |z|", mod, "num"],
+  ["Argumento (grados)", arg, "num"],
+  ["Argumento (radianes)", Math.atan2(y, x), "num"],
+  ["Forma polar", f(mod) + " ∠ " + f(arg) + "°", "texto"],
+  ["Conjugado", bin(x, -y), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>Con z₁ = a + bi y z₂ = c + di, y recordando que i² = −1:</p>
+<code class="formula">Suma: (a + c) + (b + d)i    Resta: (a − c) + (b − d)i</code>
+<code class="formula">Producto: (ac − bd) + (ad + bc)i</code>
+<code class="formula">División: [(ac + bd) + (bc − ad)i] / (c² + d²)</code>
+<p>Para dividir se multiplican el numerador y el denominador por el conjugado del denominador (c − di), y así desaparece la i de abajo.</p>
+<h2>Forma polar</h2>
+<code class="formula">|z| = √(x² + y²)    θ = atan2(y, x)</code>
+<p>El módulo es la distancia al origen en el plano complejo y el argumento, el ángulo con el eje real positivo, entre −180° y 180°.</p>
+<h2>Ejemplo</h2>
+<p>(3 + 4i) × (1 − 2i) = 3 − 6i + 4i − 8i² = 3 + 8 − 2i = <strong>11 − 2i</strong>. Su módulo es √(121 + 4) = 11,18 y su argumento, atan2(−2, 11) = −10,30°.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo un número real o uno imaginario puro?", "Un real tiene parte imaginaria 0 (5 = 5 + 0i) y un imaginario puro tiene parte real 0 (3i = 0 + 3i)."),
+            ("¿Qué es el conjugado?", "El mismo número con la parte imaginaria cambiada de signo: el conjugado de 11 − 2i es 11 + 2i. Un número por su conjugado da siempre un real: el módulo al cuadrado."),
+            ("¿Cómo se multiplican en forma polar?", "Se multiplican los módulos y se suman los argumentos. Para dividir, se dividen los módulos y se restan los argumentos."),
+        ],
+        "relacionadas": ["ecuacion-segundo-grado", "ecuacion-tercer-grado", "seno-coseno-tangente", "raiz-cuadrada"],
+    },
+    {
+        "slug": "derivada-polinomio",
+        "titulo": "Calculadora de derivadas de polinomios",
+        "titulo_seo": "Derivar un polinomio online: derivada, segunda derivada y recta tangente en un punto",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la derivada y la segunda derivada de un polinomio, su valor en un punto y la ecuación de la recta tangente en ese punto.",
+        "palabras": ["derivada de un polinomio", "calculadora de derivadas", "derivar online", "recta tangente", "segunda derivada", "derivada en un punto", "pendiente de la tangente"],
+        "intro": "Escribe el polinomio usando x y ^ para las potencias, por ejemplo 3x^3 - 2x^2 + 5, y el punto en el que quieres evaluarlo.",
+        "campos": [
+            {"id": "pol", "etiqueta": "Polinomio f(x)", "tipo": "texto", "valor": "3x^3 - 2x^2 + 5", "ejemplo": "Por ejemplo: 3x^3 - 2x^2 + 5"},
+            {"id": "x0", "etiqueta": "Punto x", "valor": 2, "paso": "any"},
+        ],
+        "calculo": r"""
+function leerPol(s) {
+  var t = String(s || "").replace(/\s+/g, "").replace(/−/g, "-").replace(/\*/g, "").replace(/,/g, ".").toLowerCase();
+  if (t === "") return "Escribe un polinomio.";
+  var partes = t.match(/[+-]?[^+-]+/g), co = {};
+  if (!partes || partes.join("") !== t) return "No entiendo el polinomio. Escríbelo como 3x^3 - 2x^2 + 5.";
+  for (var i = 0; i < partes.length; i++) {
+    var m = partes[i].match(/^([+-]?)(\d*\.?\d*)(x(\^(\d+))?)?$/);
+    if (!m || (m[2] === "" && !m[3]) || m[2] === ".") return "No entiendo «" + partes[i] + "». Usa x y ^ para las potencias, por ejemplo 4x^2.";
+    var c = m[2] === "" ? 1 : Number(m[2]);
+    if (m[1] === "-") c = -c;
+    var e = m[3] ? (m[5] ? Number(m[5]) : 1) : 0;
+    if (e > 50) return "El exponente máximo es 50.";
+    co[e] = (co[e] || 0) + c;
+  }
+  return co;
+}
+var sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+function texto(co) {
+  var es = Object.keys(co).map(Number).filter(function (e) { return Math.abs(co[e]) > 1e-12; }).sort(function (x, y) { return y - x; });
+  if (!es.length) return "0";
+  var out = "";
+  es.forEach(function (e, i) {
+    var c = co[e], ab = Math.abs(c);
+    var num = (Math.round(ab * 1e6) / 1e6).toString().replace(".", ",");
+    var pot = e === 0 ? "" : "x" + (e === 1 ? "" : String(e).split("").map(function (d) { return sup[d]; }).join(""));
+    var cuerpo = (ab === 1 && e > 0) ? pot : num + pot;
+    out += (i === 0 ? (c < 0 ? "−" : "") : (c < 0 ? " − " : " + ")) + cuerpo;
+  });
+  return out;
+}
+function deriv(co) { var d = {}; for (var e in co) { e = Number(e); if (e > 0) d[e - 1] = (d[e - 1] || 0) + co[e] * e; } return d; }
+function val(co, x) { var s = 0; for (var e in co) s += co[e] * Math.pow(x, Number(e)); return s; }
+var p = leerPol(v.pol);
+if (typeof p === "string") return p;
+var x0 = Number(v.x0), d1 = deriv(p), d2 = deriv(d1);
+var y0 = val(p, x0), m = val(d1, x0), n0 = y0 - m * x0;
+var f = function (z) { if (Math.abs(z) < 1e-12) z = 0; return (Math.round(z * 1e6) / 1e6).toString().replace(".", ","); };
+var tang = "y = " + (m === 0 ? f(n0) : f(m) + "x" + (n0 < 0 ? " − " + f(-n0) : n0 > 0 ? " + " + f(n0) : ""));
+return [
+  ["Derivada f′(x)", texto(d1), "texto"],
+  ["f′(" + f(x0) + "), pendiente de la tangente", m, "num"],
+  ["f(" + f(x0) + ")", y0, "num"],
+  ["Segunda derivada f″(x)", texto(d2), "texto"],
+  ["f″(" + f(x0) + ")", val(d2, x0), "num"],
+  ["Recta tangente en x = " + f(x0), tang, "texto"],
+];
+""",
+        "explicacion": """
+<h2>La regla de la potencia</h2>
+<code class="formula">(a·xⁿ)′ = n·a·xⁿ⁻¹</code>
+<p>Para derivar un polinomio se deriva cada término por separado: se baja el exponente multiplicando al coeficiente y se le resta 1. La derivada de un número suelto es 0 y la de a·x es a.</p>
+<h2>Ejemplo</h2>
+<p>f(x) = 3x³ − 2x² + 5. Su derivada es f′(x) = 9x² − 4x y la segunda derivada, f″(x) = 18x − 4. En x = 2: f(2) = 24 − 8 + 5 = 21, f′(2) = 36 − 8 = 28 y f″(2) = 32.</p>
+<h2>Recta tangente</h2>
+<code class="formula">y = f(x₀) + f′(x₀) · (x − x₀)</code>
+<p>En el ejemplo, y = 21 + 28 (x − 2), es decir, <strong>y = 28x − 35</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>f′(x₀) es la pendiente de la curva en ese punto: si es positiva, la función crece; si es negativa, decrece; si es 0, puede haber un máximo o un mínimo. La segunda derivada dice la curvatura: positiva, la curva es cóncava hacia arriba (un mínimo si f′ = 0); negativa, hacia abajo (un máximo).</p>
+""",
+        "faq": [
+            ("¿Cómo escribo el polinomio?", "Con x como variable y ^ para los exponentes: 4x^3 - x + 7. Puedes usar decimales con punto o coma (0.5x^2) y repetir potencias, que se suman."),
+            ("¿Sirve para otras funciones, como seno o logaritmos?", "No, solo para polinomios con exponentes enteros positivos. Para fracciones de polinomios o raíces hace falta la regla del cociente o de la cadena."),
+            ("¿Cómo encuentro los máximos y mínimos?", "Igualando la derivada a 0 y resolviendo la ecuación. Si la derivada es de grado 2, puedes usar la calculadora de ecuaciones de segundo grado."),
+        ],
+        "relacionadas": ["integral-definida-polinomio", "ecuacion-de-la-recta", "vertice-parabola", "ecuacion-segundo-grado"],
+    },
+    {
+        "slug": "integral-definida-polinomio",
+        "titulo": "Calculadora de integrales definidas de polinomios",
+        "titulo_seo": "Calcular la integral definida de un polinomio y el área bajo la curva",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la integral definida de un polinomio entre dos límites, su primitiva y el área entre la curva y el eje X, contando las zonas negativas.",
+        "palabras": ["integral definida", "calculadora de integrales", "area bajo la curva", "integral de un polinomio", "primitiva", "regla de barrow", "integrar online"],
+        "intro": "Escribe el polinomio usando x y ^ para las potencias, por ejemplo 3x^2 - 2x + 1, y los dos límites de integración.",
+        "campos": [
+            {"id": "pol", "etiqueta": "Polinomio f(x)", "tipo": "texto", "valor": "3x^2 - 2x + 1", "ejemplo": "Por ejemplo: 3x^2 - 2x + 1"},
+            {"id": "a", "etiqueta": "Límite inferior (a)", "valor": 0, "paso": "any"},
+            {"id": "b", "etiqueta": "Límite superior (b)", "valor": 2, "paso": "any"},
+        ],
+        "calculo": r"""
+function leerPol(s) {
+  var t = String(s || "").replace(/\s+/g, "").replace(/−/g, "-").replace(/\*/g, "").replace(/,/g, ".").toLowerCase();
+  if (t === "") return "Escribe un polinomio.";
+  var partes = t.match(/[+-]?[^+-]+/g), co = {};
+  if (!partes || partes.join("") !== t) return "No entiendo el polinomio. Escríbelo como 3x^2 - 2x + 1.";
+  for (var i = 0; i < partes.length; i++) {
+    var m = partes[i].match(/^([+-]?)(\d*\.?\d*)(x(\^(\d+))?)?$/);
+    if (!m || (m[2] === "" && !m[3]) || m[2] === ".") return "No entiendo «" + partes[i] + "». Usa x y ^ para las potencias, por ejemplo 4x^2.";
+    var c = m[2] === "" ? 1 : Number(m[2]);
+    if (m[1] === "-") c = -c;
+    var e = m[3] ? (m[5] ? Number(m[5]) : 1) : 0;
+    if (e > 50) return "El exponente máximo es 50.";
+    co[e] = (co[e] || 0) + c;
+  }
+  return co;
+}
+var sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+function mcd(x, y) { while (y) { var t = y; y = x % y; x = t; } return x; }
+function coefTxt(c, den) {
+  if (Math.floor(c) === c && Math.abs(c) < 1e9) {
+    var g = mcd(Math.abs(c), den), nu = Math.abs(c) / g, de = den / g;
+    return de === 1 ? (nu === 1 ? "" : String(nu)) : "(" + nu + "/" + de + ")";
+  }
+  return (Math.round(Math.abs(c) / den * 1e6) / 1e6).toString().replace(".", ",");
+}
+var p = leerPol(v.pol);
+if (typeof p === "string") return p;
+var es = Object.keys(p).map(Number).filter(function (e) { return p[e] !== 0; }).sort(function (x, y) { return y - x; });
+var prim = "";
+es.forEach(function (e, i) {
+  var c = p[e], n1 = e + 1;
+  var pot = "x" + (n1 === 1 ? "" : String(n1).split("").map(function (d) { return sup[d]; }).join(""));
+  prim += (i === 0 ? (c < 0 ? "−" : "") : (c < 0 ? " − " : " + ")) + coefTxt(c, n1) + pot;
+});
+prim = (prim || "0") + " + C";
+var F = function (x) { var s = 0; for (var e in p) s += p[e] * Math.pow(x, Number(e) + 1) / (Number(e) + 1); return s; };
+var f = function (x) { var s = 0; for (var e in p) s += p[e] * Math.pow(x, Number(e)); return s; };
+var a = Number(v.a), b = Number(v.b);
+var I = F(b) - F(a);
+var lo = Math.min(a, b), hi = Math.max(a, b), N = 4000, h = (hi - lo) / N, pts = [lo];
+for (var k = 0; k < N; k++) {
+  var x0 = lo + k * h, x1 = x0 + h;
+  if (f(x0) * f(x1) <= 0) {
+    for (var it = 0; it < 60; it++) { var mm = (x0 + x1) / 2; if (f(x0) * f(mm) <= 0) x1 = mm; else x0 = mm; }
+    pts.push((x0 + x1) / 2);
+  }
+}
+pts.push(hi);
+var area = 0;
+for (var q = 0; q + 1 < pts.length; q++) area += Math.abs(F(pts[q + 1]) - F(pts[q]));
+var r = [
+  ["Integral definida de " + String(a).replace(".", ",") + " a " + String(b).replace(".", ","), I, "num"],
+  ["Primitiva F(x)", prim, "texto"],
+  ["F(b) − F(a)", (function () { var g = function (z) { z = Math.round(z * 1e4) / 1e4; var t = String(Math.abs(z)).replace(".", ","); return z < 0 ? "(−" + t + ")" : t; }; return g(F(b)) + " − " + g(F(a)); })(), "texto"],
+  ["Área entre la curva y el eje X", area, "num"],
+];
+if (Math.abs(area - Math.abs(I)) > 1e-6 * Math.max(1, area)) r.push(["Ojo", "La curva cruza el eje X: las zonas por debajo restan en la integral pero suman en el área", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se busca una primitiva F(x) de cada término con la regla de la potencia, y luego se aplica la regla de Barrow:</p>
+<code class="formula">∫ a·xⁿ dx = a·xⁿ⁺¹ / (n + 1) + C</code>
+<code class="formula">∫ₐᵇ f(x) dx = F(b) − F(a)</code>
+<h2>Ejemplo</h2>
+<p>Para f(x) = 3x² − 2x + 1 entre 0 y 2, la primitiva es F(x) = x³ − x² + x. Entonces F(2) − F(0) = (8 − 4 + 2) − 0 = <strong>6</strong>. Como la parábola está siempre por encima del eje X, el área también es 6.</p>
+<h2>Integral y área no siempre coinciden</h2>
+<p>Donde la curva está por debajo del eje X, la integral cuenta en negativo. Por eso la integral de x entre −1 y 1 es 0, aunque el área encerrada sea 1. La calculadora da las dos cosas: la integral exacta con Barrow y el área total, sumando en positivo las zonas de debajo del eje (calculada numéricamente con mucha precisión).</p>
+""",
+        "faq": [
+            ("¿Qué es la constante C?", "Al derivar, cualquier número suelto desaparece, así que una función tiene infinitas primitivas que se diferencian en una constante. En la integral definida C se anula al restar F(b) − F(a)."),
+            ("¿Qué pasa si pongo el límite inferior mayor que el superior?", "La integral cambia de signo: ∫ₐᵇ f = −∫ᵦₐ f. El área sigue siendo positiva."),
+            ("¿Cómo escribo el polinomio?", "Con x y ^ para los exponentes: x^4 - 3x + 2. Los decimales pueden ir con punto o coma."),
+        ],
+        "relacionadas": ["derivada-polinomio", "area-figuras", "area-terreno-irregular", "vertice-parabola"],
+    },
 ]
