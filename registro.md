@@ -92,3 +92,4 @@
 | 2026-12-23 | 5 (publicadas directamente: préstamo para estudios con carencia, aplazar una compra con la tarjeta, seguro de vida de la hipoteca con prima única o anual, hipoteca de autopromoción e hipoteca inversa) | 485 |
 | 2026-12-23 | 5 (publicadas directamente: alcohol en sangre, talla de ropa infantil, multa por exceso de velocidad, tasa de usura y sistema francés o alemán; aplazada coste-cancelar-hipoteca-registro) y cola rellenada con 10 ideas de préstamos | 490 |
 | 2026-12-23 | 5 (publicadas directamente: hipoteca con pagos quincenales, préstamo puente, vender un piso con hipoteca, préstamo para reforma o ampliar la hipoteca y plazo máximo según la edad) | 495 |
+| 2026-12-23 | 5 (publicadas directamente: cuota para liquidar la tarjeta, cuánto poner de entrada, hipoteca al jubilarse, cuota por cada 1.000 € y vender un coche financiado) y cola rellenada con 10 ideas de préstamos | 500 |

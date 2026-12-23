@@ -3750,4 +3750,258 @@ return r;
         ],
         "relacionadas": ["cuanta-hipoteca-puedo-pagar", "cuota-hipoteca-por-plazo", "hipoteca", "ampliar-plazo-hipoteca"],
     },
+    {
+        "slug": "cuota-pagar-tarjeta-en-meses",
+        "titulo": "Cuánto pagar al mes para liquidar la tarjeta",
+        "titulo_seo": "Cuota para pagar la deuda de la tarjeta de crédito en X meses",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto tienes que pagar al mes para liquidar la deuda de tu tarjeta de crédito en los meses que elijas, y los intereses que te ahorras.",
+        "palabras": ["pagar tarjeta de credito", "liquidar deuda tarjeta", "cuanto pagar al mes tarjeta", "salir de la deuda de la tarjeta", "cuota tarjeta credito meses", "pagar revolving"],
+        "intro": "Escribe la deuda, el interés de la tarjeta, en cuántos meses quieres liquidarla y lo que pagas ahora cada mes. Verás la cuota necesaria y lo que ahorras frente a seguir igual.",
+        "campos": [
+            {"id": "deu", "etiqueta": "Deuda de la tarjeta", "valor": 4000, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "tin", "etiqueta": "Interés de la tarjeta (TIN anual)", "valor": 20, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "mes", "etiqueta": "Meses en los que quieres liquidarla", "valor": 12, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "act", "etiqueta": "Lo que pagas ahora cada mes", "valor": 100, "unidad": "€", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var D = Number(v.deu), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.mes)), a = Number(v.act) || 0;
+if (!(D > 0)) return "Escribe la deuda.";
+if (!(n >= 1)) return "Escribe los meses.";
+var q = i === 0 ? D / n : D * i / (1 - Math.pow(1 + i, -n)), I = q * n - D;
+var r = [
+  ["Cuota mensual necesaria", q, "eur"],
+  ["Intereses que pagarás", I, "eur"],
+  ["Total que pagarás", q * n, "eur"],
+];
+if (a > 0) {
+  if (a <= D * i) { r.push(["Pagando lo de ahora", "No llegas a cubrir los intereses: la deuda no baja nunca", "texto"]); return r; }
+  var m = i === 0 ? D / a : -Math.log(1 - D * i / a) / Math.log(1 + i);
+  var Ia = Math.max(0, a * m - D);
+  r.push(["Meses pagando lo de ahora", Math.ceil(m), "meses"]);
+  r.push(["Intereses pagando lo de ahora", Ia, "eur"]);
+  r.push(["Intereses que te ahorras con el nuevo plan", Ia - I, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para liquidar la deuda en un número fijo de meses, la cuota se calcula como la de un préstamo, con el sistema francés:</p>
+<code class="formula">Cuota = deuda × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>donde <em>i</em> es el interés mensual (TIN ÷ 12) y <em>n</em> los meses. Para saber cuánto tardarías pagando lo de ahora:</p>
+<code class="formula">Meses = −ln(1 − deuda × i ÷ pago) ÷ ln(1 + i)</code>
+<p>Si el pago no supera los intereses del mes (deuda × i), la deuda no baja nunca.</p>
+<h2>Ejemplo</h2>
+<p>4.000 € al 20 %: para liquidarlos en 12 meses hay que pagar unos 370,54 € al mes, y pagas unos 447 € de intereses. Pagando 100 € al mes tardarías 67 meses y pagarías unos 2.650 € de intereses: el plan de 12 meses te ahorra unos 2.200 €.</p>
+<h2>Consejos</h2>
+<p>Cambia la tarjeta a pago a fin de mes para no generar más deuda, y no la uses mientras la liquidas. Si el interés es muy alto, un préstamo personal más barato para cancelarla puede ahorrarte dinero.</p>
+""",
+        "faq": [
+            ("¿Por qué no baja mi deuda si pago todos los meses?", "Porque con una cuota baja casi todo el pago se va en intereses. Si además sigues usando la tarjeta, la deuda puede no bajar nunca."),
+            ("¿Puedo pagar más de la cuota de la tarjeta?", "Sí: puedes cambiar la cuota o hacer ingresos extra en cualquier momento. Todo lo que pagas de más reduce la deuda."),
+            ("¿Me conviene un préstamo para pagar la tarjeta?", "Si su TAE es claramente más baja y no vuelves a usar la tarjeta, sí. Compara el coste total de las dos opciones."),
+        ],
+        "relacionadas": ["deuda-tarjeta", "tarjeta-revolving-coste", "plan-pagar-deudas", "reunificar-deudas"],
+    },
+    {
+        "slug": "entrada-hipoteca-cuanto-aportar",
+        "titulo": "Cuánto poner de entrada en la hipoteca",
+        "titulo_seo": "Entrada de la hipoteca: cuota e intereses según lo que aportes",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara dos entradas para comprar un piso: cuánto pides de hipoteca, la cuota, los intereses y los ahorros que te quedan con cada una.",
+        "palabras": ["entrada hipoteca", "cuanto dar de entrada piso", "entrada 20 o 30 por ciento", "aportar mas entrada hipoteca", "ahorros para comprar piso", "cuanto pagar de entrada"],
+        "intro": "Escribe el precio del piso, tus ahorros, los gastos de compra y dos entradas que quieras comparar. Verás la hipoteca, la cuota y el colchón que te queda con cada una.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del piso", "valor": 250000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "aho", "etiqueta": "Ahorros que tienes", "valor": 90000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "gas", "etiqueta": "Gastos de compra (impuestos, notaría, registro…)", "valor": 10, "unidad": "%", "min": 0, "max": 20, "paso": 0.5},
+            {"id": "ea", "etiqueta": "Entrada A", "valor": 20, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "eb", "etiqueta": "Entrada B", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "tin", "etiqueta": "Interés de la hipoteca (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+        ],
+        "calculo": r"""
+var V = Number(v.precio), S = Number(v.aho) || 0, G = V * (Number(v.gas) || 0) / 100, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+if (!(V > 0)) return "Escribe el precio del piso.";
+if (!(n >= 1)) return "Escribe el plazo.";
+function op(p) { var E = V * p / 100, P = V - E, q = P <= 0 ? 0 : (i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n))); return {E: E, P: P, q: q, I: q * n - Math.max(P, 0), col: S - E - G}; }
+var A = op(Number(v.ea) || 0), B = op(Number(v.eb) || 0);
+var r = [
+  ["Hipoteca con la entrada A", A.P, "eur0"],
+  ["Cuota con la entrada A", A.q, "eur"],
+  ["Ahorros que te quedan con A", A.col, "eur0"],
+  ["Hipoteca con la entrada B", B.P, "eur0"],
+  ["Cuota con la entrada B", B.q, "eur"],
+  ["Ahorros que te quedan con B", B.col, "eur0"],
+  ["Diferencia de cuota al mes", Math.abs(A.q - B.q), "eur"],
+  ["Diferencia de intereses en total", Math.abs(A.I - B.I), "eur0"],
+];
+if (A.col < 0 || B.col < 0) r.unshift(["Atención", "Con " + (A.col < 0 && B.col < 0 ? "las dos entradas" : (A.col < 0 ? "la entrada A" : "la entrada B")) + " tus ahorros no cubren la entrada y los gastos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada entrada se calcula lo que pides al banco y la cuota con el sistema francés:</p>
+<code class="formula">Hipoteca = precio − entrada · Ahorros que quedan = ahorros − entrada − gastos</code>
+<p>Los gastos de compra (impuestos, notaría, registro y gestoría) no los financia el banco, así que salen también de tus ahorros. Suelen ser entre un 8 % y un 12 % del precio, según la comunidad y si la vivienda es nueva o usada.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 250.000 € con 90.000 € ahorrados y un 10 % de gastos: con un 20 % de entrada pides 200.000 €, pagas unos 822 € al mes y te quedan 15.000 € de colchón. Con un 30 % pides 175.000 €, la cuota baja a unos 719 €, pero te faltarían 10.000 € para cubrir la entrada y los gastos.</p>
+<h2>¿Más entrada o más colchón?</h2>
+<p>Más entrada significa menos cuota y menos intereses. Pero conviene no quedarse sin ahorros: guarda un fondo de emergencia de varios meses de gastos para imprevistos, muebles o reformas. La mayoría de bancos financian como máximo el 80 % del valor de tasación en vivienda habitual.</p>
+""",
+        "faq": [
+            ("¿Cuánto hay que tener ahorrado para comprar un piso?", "Normalmente el 20 % del precio para la entrada más un 10 % aproximado de gastos: alrededor del 30 % del precio."),
+            ("¿Es mejor poner más entrada?", "Ahorras intereses, pero no a costa de quedarte sin colchón. Primero asegura un fondo de emergencia y luego aporta el resto."),
+            ("¿Y si no tengo el 20 %?", "Algunos bancos financian más con avales públicos para jóvenes o con garantías adicionales, como un avalista o una segunda vivienda."),
+        ],
+        "relacionadas": ["ahorro-entrada-piso", "porcentaje-financiacion-hipoteca", "fondo-de-emergencia", "hipoteca"],
+    },
+    {
+        "slug": "hipoteca-al-jubilarse",
+        "titulo": "Hipoteca al jubilarse: cuánto me quedará",
+        "titulo_seo": "¿Cuánta hipoteca me quedará al jubilarme? Deuda y cuota sobre la pensión",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto te quedará por pagar de hipoteca cuando te jubiles, cuántos años seguirás pagando y qué parte de tu pensión se llevará la cuota.",
+        "palabras": ["hipoteca jubilacion", "hipoteca al jubilarse", "pagar hipoteca con la pension", "jubilarme con hipoteca", "deuda hipoteca al jubilarme", "hipoteca despues de jubilarse"],
+        "intro": "Escribe tu edad, la de jubilación, lo que debes de hipoteca, el interés, los años que faltan y la pensión que esperas. Verás la deuda al jubilarte y el peso de la cuota.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Tu edad", "valor": 52, "unidad": "años", "min": 18, "max": 90, "paso": 1},
+            {"id": "jub", "etiqueta": "Edad a la que te jubilarás", "valor": 67, "unidad": "años", "min": 50, "max": 75, "paso": 1},
+            {"id": "deu", "etiqueta": "Capital pendiente de la hipoteca", "valor": 140000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Años que faltan de hipoteca", "valor": 22, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "pen", "etiqueta": "Pensión neta mensual que esperas", "valor": 1600, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var e = Number(v.edad), j = Number(v.jub), P = Number(v.deu), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), pen = Number(v.pen) || 0;
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los años que faltan.";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var k = Math.max(0, Math.round((j - e) * 12));
+if (k >= n) return [["Resultado", "Acabarás de pagar la hipoteca a los " + (e + n / 12).toLocaleString("es-ES", {maximumFractionDigits: 1}) + " años, antes de jubilarte", "texto"], ["Cuota actual", q, "eur"]];
+var B = i === 0 ? P - q * k : P * Math.pow(1 + i, k) - q * (Math.pow(1 + i, k) - 1) / i;
+var r = [
+  ["Deuda pendiente al jubilarte", B, "eur0"],
+  ["Años que seguirás pagando jubilado", (n - k) / 12, "anios"],
+  ["Edad al terminar de pagar", e + n / 12, "anios"],
+  ["Cuota mensual", q, "eur"],
+];
+if (pen > 0) {
+  var p = q / pen * 100;
+  r.push(["Parte de la pensión que se lleva la cuota", p, "pct"]);
+  r.push(["Te queda de pensión tras la cuota", pen - q, "eur"]);
+  r.push(["Valoración", p > 35 ? "La cuota pesa demasiado: plantéate amortizar antes de jubilarte" : (p > 25 ? "Asumible, pero ajustada" : "Asumible"), "texto"]);
+}
+r.push(["Para acabar al jubilarte, pagarías al mes", i === 0 ? P / Math.max(k, 1) : P * i / (1 - Math.pow(1 + i, -Math.max(k, 1))), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota de tu hipoteca con el sistema francés y lo que quedará por pagar en la fecha de jubilación:</p>
+<code class="formula">Deuda tras k meses = P × (1 + i)<sup>k</sup> − cuota × ((1 + i)<sup>k</sup> − 1) ÷ i</code>
+<p>Después se compara la cuota con la pensión que esperas cobrar. Como orientación, se suele recomendar que las deudas no superen el 30-35 % de los ingresos netos.</p>
+<h2>Ejemplo</h2>
+<p>Con 52 años, 140.000 € pendientes al 2,8 % y 22 años de hipoteca, la cuota es de unos 711 €. Al jubilarte a los 67 te quedarán unos 54.200 € por pagar durante 7 años más. Con una pensión de 1.600 €, la cuota se llevaría un 44 %: demasiado. Para acabarla al jubilarte, la cuota tendría que subir a unos 950 €.</p>
+<h2>Qué puedes hacer</h2>
+<p>Amortizar anticipadamente reduciendo plazo en los años de más ingresos, destinar parte de los ahorros a cancelarla al jubilarte o revisar si te compensa acortar el plazo ahora. Calcula tu pensión estimada en el simulador de la Seguridad Social.</p>
+""",
+        "faq": [
+            ("¿Puedo tener hipoteca jubilado?", "Sí. El banco ya calculó la edad máxima al firmarla. Lo importante es que la cuota no se coma una parte excesiva de la pensión."),
+            ("¿Es mejor cancelar la hipoteca antes de jubilarse?", "Suele dar tranquilidad y reduce gastos fijos, pero no a costa de quedarte sin ahorros. Compara el interés de la hipoteca con lo que te rinden los ahorros."),
+            ("¿Qué pasa si no puedo pagarla?", "Habla pronto con el banco: puede alargar el plazo o pactar una carencia. Vender y mudarse a una vivienda más pequeña es otra opción."),
+        ],
+        "relacionadas": ["cuanto-me-queda-de-hipoteca", "plazo-maximo-hipoteca-edad", "amortizacion-anticipada", "dias-para-jubilacion"],
+    },
+    {
+        "slug": "cuota-por-cada-mil-euros",
+        "titulo": "Cuota por cada 1.000 € prestados",
+        "titulo_seo": "Cuota mensual por cada 1.000 euros de préstamo o hipoteca",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagas al mes por cada 1.000 € de préstamo o hipoteca según el interés y el plazo, y cuánto cuesta cada 1.000 € de más que pidas.",
+        "palabras": ["cuota por cada 1000 euros", "cuanto se paga por 1000 euros de hipoteca", "cuota por mil euros prestamo", "cuanto sube la cuota por 10000 euros", "factor cuota hipoteca"],
+        "intro": "Escribe el interés y el plazo. Verás la cuota por cada 1.000 € y, si pones el importe, la cuota total y lo que sube por cada 10.000 € de más.",
+        "campos": [
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "imp", "etiqueta": "Importe del préstamo (opcional)", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+        ],
+        "calculo": r"""
+var i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), P = Number(v.imp) || 0;
+if (!(n >= 1)) return "Escribe el plazo.";
+var f = i === 0 ? 1000 / n : 1000 * i / (1 - Math.pow(1 + i, -n));
+var r = [
+  ["Cuota por cada 1.000 €", f, "eur"],
+  ["Intereses por cada 1.000 €", f * n - 1000, "eur"],
+  ["Cuota extra por cada 10.000 € de más", f * 10, "eur"],
+];
+if (P > 0) { r.push(["Cuota de tu préstamo", f * P / 1000, "eur"]); r.push(["Intereses totales de tu préstamo", (f * n - 1000) * P / 1000, "eur0"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con el sistema francés, la cuota es proporcional al importe: si pides el doble, pagas el doble. Por eso basta con calcular la cuota de 1.000 € y multiplicar:</p>
+<code class="formula">Cuota por 1.000 € = 1.000 × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>donde <em>i</em> es el interés mensual (TIN ÷ 12) y <em>n</em> el número de cuotas.</p>
+<h2>Ejemplo</h2>
+<p>Al 3 % a 30 años, cada 1.000 € cuestan 4,22 € al mes. Una hipoteca de 200.000 € tiene una cuota de 843,21 €, y cada 10.000 € de más la suben 42,16 €. A 20 años, cada 1.000 € costarían 5,55 € al mes.</p>
+<h2>Para qué sirve</h2>
+<p>Es una forma rápida de ver cuánto te cuesta pedir algo más (por ejemplo, para muebles o reformas) o de comparar el efecto del plazo y del interés sin hacer toda la cuenta.</p>
+""",
+        "faq": [
+            ("¿Cuánto sube la cuota por pedir 10.000 € más?", "Depende del interés y del plazo: al 3 % a 30 años, unos 42 € al mes; a 20 años, unos 55 €."),
+            ("¿Sirve para préstamos personales?", "Sí, para cualquier préstamo con cuota fija. Solo cambia el interés y el plazo."),
+            ("¿Incluye seguros o comisiones?", "No: es la cuota del préstamo. Los seguros vinculados y las comisiones se pagan aparte."),
+        ],
+        "relacionadas": ["hipoteca", "prestamo-personal", "cuota-hipoteca-por-plazo", "cuanto-me-prestan-segun-cuota"],
+    },
+    {
+        "slug": "vender-coche-financiado",
+        "titulo": "Vender un coche financiado: cuánto debo y qué me queda",
+        "titulo_seo": "Vender coche financiado: deuda pendiente, cancelación y dinero que queda",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto te queda por pagar del préstamo de tu coche, cuánto cuesta cancelarlo y si al venderlo te sobra dinero o tienes que poner la diferencia.",
+        "palabras": ["vender coche financiado", "cancelar prestamo coche", "cuanto debo del coche", "vender coche con prestamo", "reserva de dominio coche", "deuda coche al venderlo"],
+        "intro": "Escribe las condiciones de tu préstamo, cuántas cuotas has pagado y por cuánto vas a vender el coche. Verás la deuda pendiente, el coste de cancelar y lo que te queda.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe financiado al principio", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 8, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "plazo", "etiqueta": "Plazo total", "valor": 72, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "pag", "etiqueta": "Cuotas ya pagadas", "valor": 24, "unidad": "meses", "min": 0, "paso": 1},
+            {"id": "com", "etiqueta": "Comisión por cancelación anticipada", "valor": 1, "unidad": "%", "min": 0, "max": 5, "paso": 0.1, "ayuda": "Mira el porcentaje en tu contrato."},
+            {"id": "venta", "etiqueta": "Precio por el que vendes el coche", "valor": 13000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.plazo)), k = Math.round(Number(v.pag) || 0), c = (Number(v.com) || 0) / 100, V = Number(v.venta) || 0;
+if (!(P > 0)) return "Escribe el importe financiado.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (k >= n) return "Si ya has pagado todas las cuotas, no debes nada: pide la carta de pago para levantar la reserva de dominio.";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var B = i === 0 ? P - q * k : P * Math.pow(1 + i, k) - q * (Math.pow(1 + i, k) - 1) / i;
+var C = B * c, T = B + C, Q = V - T;
+return [
+  ["Deuda pendiente", B, "eur"],
+  ["Comisión de cancelación", C, "eur"],
+  ["Total para cancelar el préstamo", T, "eur"],
+  [Q >= 0 ? "Te queda tras la venta" : "Tienes que poner de tu bolsillo", Math.abs(Q), "eur"],
+  ["Cuota mensual que dejas de pagar", q, "eur"],
+  ["Intereses que te ahorras al cancelar", q * (n - k) - B, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con la cuota fija del sistema francés, la deuda pendiente tras <em>k</em> cuotas es:</p>
+<code class="formula">Deuda = P × (1 + i)<sup>k</sup> − cuota × ((1 + i)<sup>k</sup> − 1) ÷ i</code>
+<p>A esa deuda se suma la comisión por cancelación anticipada de tu contrato. Lo que te queda es el precio de venta menos el total para cancelar.</p>
+<h2>Ejemplo</h2>
+<p>Financiaste 20.000 € al 8 % a 72 meses (cuota de unos 351 €) y llevas 24 cuotas: debes unos 14.360 €. Con un 1 % de comisión, cancelar cuesta unos 14.510 €. Si vendes el coche por 13.000 €, tendrías que poner unos 1.510 € de tu bolsillo, pero dejas de pagar unos 2.470 € de intereses.</p>
+<h2>La reserva de dominio</h2>
+<p>Muchos coches financiados tienen una <strong>reserva de dominio</strong> a favor de la financiera inscrita en el Registro de Bienes Muebles: hasta que no cancelas el préstamo y la levantas, no puedes transferir el coche a otra persona. Lo habitual es cancelar el préstamo con el dinero del comprador o de la venta al concesionario, que muchas veces se encarga del trámite.</p>
+""",
+        "faq": [
+            ("¿Puedo vender un coche que no he terminado de pagar?", "Sí, pero si tiene reserva de dominio primero hay que cancelar el préstamo y levantarla. Muchos concesionarios lo gestionan al aceptarlo como parte del pago."),
+            ("¿Por qué debo más de lo que vale el coche?", "Porque un coche pierde valor muy rápido los primeros años, más deprisa de lo que baja la deuda con plazos largos."),
+            ("¿Cómo sé si mi coche tiene reserva de dominio?", "Pide una nota informativa al Registro de Bienes Muebles o un informe del vehículo en la DGT."),
+        ],
+        "relacionadas": ["cuota-prestamo-coche", "financiacion-cuota-final-coche", "amortizacion-anticipada", "financiar-coche-o-pagar-al-contado"],
+    },
 ]

@@ -12,11 +12,16 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] cuota-pagar-tarjeta-en-meses — cuánto pagar al mes para liquidar la tarjeta de crédito en un plazo (prestamos-e-hipotecas)
-- [ ] entrada-hipoteca-cuanto-aportar — cuánto poner de entrada: cuota e intereses según la aportación (prestamos-e-hipotecas)
-- [ ] hipoteca-al-jubilarse — cuánta hipoteca me quedará al jubilarme y qué parte de la pensión se lleva (prestamos-e-hipotecas)
-- [ ] cuota-por-cada-mil-euros — cuota mensual por cada 1.000 € prestados según interés y plazo (prestamos-e-hipotecas)
-- [ ] vender-coche-financiado — cuánto debo al vender un coche financiado y si me queda dinero (prestamos-e-hipotecas)
+- [ ] sueldo-necesario-hipoteca — sueldo neto necesario para pedir una hipoteca de un importe (prestamos-e-hipotecas)
+- [ ] novacion-hipoteca-ahorro — bajar el interés de la hipoteca con el mismo banco: ahorro y gastos de la novación (prestamos-e-hipotecas)
+- [ ] prestamo-pagos-semanales — préstamo con cuotas semanales o quincenales (prestamos-e-hipotecas)
+- [ ] ratio-cobertura-deuda-dscr — ratio de cobertura del servicio de la deuda (DSCR) de una empresa o un inmueble (prestamos-e-hipotecas)
+- [ ] pagos-vivienda-sobre-plano — pagos a cuenta de una vivienda sobre plano hasta la entrega (prestamos-e-hipotecas)
+- [ ] cuota-real-hipoteca-con-seguros — cuota real de la hipoteca sumando los seguros vinculados (prestamos-e-hipotecas)
+- [ ] coste-descubierto-cuenta — cuánto cuesta un descubierto en la cuenta corriente (prestamos-e-hipotecas)
+- [ ] comparar-ofertas-hipoteca — comparar tres ofertas de hipoteca con bonificaciones y gastos (prestamos-e-hipotecas)
+- [ ] deuda-ebitda-empresa — ratio deuda neta/EBITDA y años para devolver la deuda (prestamos-e-hipotecas)
+- [ ] prestamo-personal-por-plazos — cuota e intereses de un préstamo personal a distintos plazos (prestamos-e-hipotecas)
 
 ## Hechas
 
@@ -490,3 +495,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] vender-piso-con-hipoteca — publicada el 2026-12-23
 - [x] prestamo-reforma-o-ampliar-hipoteca — publicada el 2026-12-23
 - [x] plazo-maximo-hipoteca-edad — publicada el 2026-12-23
+- [x] cuota-pagar-tarjeta-en-meses — publicada el 2026-12-23
+- [x] entrada-hipoteca-cuanto-aportar — publicada el 2026-12-23
+- [x] hipoteca-al-jubilarse — publicada el 2026-12-23
+- [x] cuota-por-cada-mil-euros — publicada el 2026-12-23
+- [x] vender-coche-financiado — publicada el 2026-12-23
