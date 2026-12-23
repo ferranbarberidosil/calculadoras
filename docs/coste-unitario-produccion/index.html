@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del coste unitario de producción de un lote | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto te cuesta fabricar cada unidad de un lote sumando materiales, mano de obra y costes fijos, y a qué precio venderla.">
+<link rel="canonical" href="https://todocalcula.es/coste-unitario-produccion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del coste unitario de producción de un lote | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto te cuesta fabricar cada unidad de un lote sumando materiales, mano de obra y costes fijos, y a qué precio venderla.">
+<meta property="og:url" content="https://todocalcula.es/coste-unitario-produccion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Coste unitario de producción", "url": "https://todocalcula.es/coste-unitario-produccion/", "description": "Calcula cuánto te cuesta fabricar cada unidad de un lote sumando materiales, mano de obra y costes fijos, y a qué precio venderla.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo reparto los costes fijos entre lotes?", "acceptedAnswer": {"@type": "Answer", "text": "Lo más sencillo es repartir los costes fijos del mes según las horas o las unidades de cada lote. Lo importante es que al final del año todos los costes fijos estén repartidos."}}, {"@type": "Question", "name": "¿Incluyo las unidades defectuosas?", "acceptedAnswer": {"@type": "Answer", "text": "Pon en unidades solo las que puedes vender. Así el coste de las defectuosas se reparte entre las buenas, que es lo que pasa en la realidad."}}, {"@type": "Question", "name": "¿El margen es lo mismo que el recargo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Un margen del 40 % sobre el precio equivale a un recargo del 66,7 % sobre el coste. Esta calculadora usa el margen sobre el precio de venta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Coste unitario de producción", "item": "https://todocalcula.es/coste-unitario-produccion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Coste unitario de producción</span></nav>
+  <h1>Coste unitario de producción</h1>
+  <p class="intro">Escribe los costes de un lote y cuántas unidades salen de él. Te damos el coste de cada unidad y el precio de venta para el margen que buscas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="uds"><span class="et">Unidades del lote</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="uds" name="uds" value="500"><span>unidades</span></div></label><label class="campo" for="mat"><span class="et">Materiales y materias primas del lote</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="mat" name="mat" value="2500"><span>€</span></div></label><label class="campo" for="horas"><span class="et">Horas de mano de obra del lote</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="horas" name="horas" value="40"><span>horas</span></div></label><label class="campo" for="ch"><span class="et">Coste por hora de mano de obra</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="ch" name="ch" value="18"><span>€/h</span></div><small>Lo que cuesta de verdad cada hora: sueldo más cotizaciones.</small></label><label class="campo" for="fijos"><span class="et">Costes fijos asignados al lote</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="fijos" name="fijos" value="1200"><span>€</span></div><small>La parte del alquiler, la luz, las máquinas y otros gastos generales que corresponde a este lote.</small></label><label class="campo" for="m"><span class="et">Margen que quieres sobre el precio de venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="95" id="m" name="m" value="40"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">coste del lote = materiales + horas × coste por hora + costes fijos asignados</code>
+<code class="formula">coste por unidad = coste del lote / unidades</code>
+<code class="formula">precio de venta = coste por unidad / (1 − margen)</code>
+<h2>Ejemplo</h2>
+<p>Un lote de 500 unidades lleva 2.500 € de materiales, 40 horas de trabajo a 18 € (720 €) y 1.200 € de costes fijos: 4.420 € en total. Cada unidad cuesta <strong>8,84 €</strong>. Para ganar un 40 % sobre el precio de venta tendrías que venderla a 14,73 € sin IVA.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La parte variable es lo que cuesta de más cada unidad que fabricas; la fija se reparte y baja cuantas más unidades salen del lote. Por eso los lotes grandes suelen tener un coste unitario menor.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo reparto los costes fijos entre lotes?</summary><p>Lo más sencillo es repartir los costes fijos del mes según las horas o las unidades de cada lote. Lo importante es que al final del año todos los costes fijos estén repartidos.</p></details><details><summary>¿Incluyo las unidades defectuosas?</summary><p>Pon en unidades solo las que puedes vender. Así el coste de las defectuosas se reparte entre las buenas, que es lo que pasa en la realidad.</p></details><details><summary>¿El margen es lo mismo que el recargo?</summary><p>No. Un margen del 40 % sobre el precio equivale a un recargo del 66,7 % sobre el coste. Esta calculadora usa el margen sobre el precio de venta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../margen-vs-markup/"><strong>Calculadora de margen y markup (recargo)</strong><span>Convierte el margen sobre el precio de venta en recargo (markup) sobre el coste y al revés, y calcula el precio de venta a partir del coste.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../escandallo-coste-plato/"><strong>Escandallo: coste de un plato</strong><span>Haz el escandallo de un plato o producto: coste de los ingredientes con merma, coste por ración y precio de venta según el food cost que buscas.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "uds", "tipo": "numero"}, {"id": "mat", "tipo": "numero"}, {"id": "horas", "tipo": "numero"}, {"id": "ch", "tipo": "numero"}, {"id": "fijos", "tipo": "numero"}, {"id": "m", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var mo = v.horas * v.ch;
+var total = v.mat + mo + v.fijos;
+if (total <= 0) return "Escribe algún coste mayor que 0.";
+var cu = total / v.uds;
+var cv = (v.mat + mo) / v.uds;
+return [
+  ["Coste por unidad", cu, "eur"],
+  ["Coste total del lote", total, "eur"],
+  ["Parte variable por unidad (materiales y mano de obra)", cv, "eur"],
+  ["Parte fija por unidad", v.fijos / v.uds, "eur"],
+  ["Mano de obra del lote", mo, "eur"],
+  ["Precio de venta para tu margen (sin IVA)", cu / (1 - v.m / 100), "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ventas y beneficio por metro cuadrado de un comercio | TodoCalcula</title>
+<meta name="description" content="Calcula las ventas, el beneficio y el alquiler por metro cuadrado de una tienda, y qué parte de las ventas se va en alquiler.">
+<link rel="canonical" href="https://todocalcula.es/ventas-por-metro-cuadrado/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ventas y beneficio por metro cuadrado de un comercio | TodoCalcula">
+<meta property="og:description" content="Calcula las ventas, el beneficio y el alquiler por metro cuadrado de una tienda, y qué parte de las ventas se va en alquiler.">
+<meta property="og:url" content="https://todocalcula.es/ventas-por-metro-cuadrado/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ventas por metro cuadrado de una tienda", "url": "https://todocalcula.es/ventas-por-metro-cuadrado/", "description": "Calcula las ventas, el beneficio y el alquiler por metro cuadrado de una tienda, y qué parte de las ventas se va en alquiler.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué porcentaje de las ventas es razonable pagar de alquiler?", "acceptedAnswer": {"@type": "Answer", "text": "Depende mucho del sector y del margen. En comercio se suele considerar cómodo que el alquiler no pase de una décima parte de las ventas, pero con márgenes altos se puede asumir más."}}, {"@type": "Question", "name": "¿Cuento el almacén?", "acceptedAnswer": {"@type": "Answer", "text": "Para las ventas por metro cuadrado se usa la superficie de venta. Si quieres saber cuánto pagas por todo el local, divide el alquiler entre la superficie total."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Ventas por metro cuadrado de una tienda", "item": "https://todocalcula.es/ventas-por-metro-cuadrado/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Ventas por metro cuadrado de una tienda</span></nav>
+  <h1>Ventas por metro cuadrado de una tienda</h1>
+  <p class="intro">Escribe las ventas y el beneficio de un año, la superficie de venta y el alquiler. Te damos cuánto rinde cada metro cuadrado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ventas"><span class="et">Ventas anuales (sin IVA)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="ventas" name="ventas" value="360000"><span>€</span></div></label><label class="campo" for="m2"><span class="et">Superficie de venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="m2" name="m2" value="120"><span>m²</span></div><small>Solo la zona abierta al público, sin almacén ni oficinas.</small></label><label class="campo" for="ben"><span class="et">Beneficio anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" id="ben" name="ben" value="36000"><span>€</span></div></label><label class="campo" for="alq"><span class="et">Alquiler mensual del local</span><div class="con-unidad"><input type="number" inputmode="decimal" step="50" min="0" id="alq" name="alq" value="3000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">ventas por m² = ventas anuales / superficie de venta</code>
+<code class="formula">alquiler sobre ventas = alquiler anual / ventas anuales × 100</code>
+<h2>Ejemplo</h2>
+<p>Una tienda de 120 m² vende 360.000 € al año: <strong>3.000 € por m²</strong>, 250 € por m² al mes. Gana 36.000 € (300 € por m²) y paga 3.000 € al mes de alquiler, 25 € por m², que son el 10 % de sus ventas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las ventas por metro cuadrado sirven para comparar tiendas de distinto tamaño, o un local con otro antes de mudarte. Compara siempre con negocios del mismo sector: una joyería y un supermercado tienen cifras muy distintas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué porcentaje de las ventas es razonable pagar de alquiler?</summary><p>Depende mucho del sector y del margen. En comercio se suele considerar cómodo que el alquiler no pase de una décima parte de las ventas, pero con márgenes altos se puede asumir más.</p></details><details><summary>¿Cuento el almacén?</summary><p>Para las ventas por metro cuadrado se usa la superficie de venta. Si quieres saber cuánto pagas por todo el local, divide el alquiler entre la superficie total.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ticket-medio/"><strong>Ticket medio y ventas necesarias</strong><span>Calcula el ticket medio de tu negocio, los artículos por ticket y cuántas ventas o qué ticket necesitas para llegar a tu objetivo de facturación.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../margen-contribucion/"><strong>Margen de contribución</strong><span>Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.</span></a><a class="tarjeta" href="../precio-por-metro-cuadrado/"><strong>Calculadora de precio por metro cuadrado de un piso</strong><span>Calcula el precio por metro cuadrado de un piso o un local y compara dos viviendas para saber cuál sale más barata por m².</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ventas", "tipo": "numero"}, {"id": "m2", "tipo": "numero"}, {"id": "ben", "tipo": "numero"}, {"id": "alq", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var alqAnual = v.alq * 12;
+var r = [
+  ["Ventas por m² al año", v.ventas / v.m2, "eur"],
+  ["Ventas por m² al mes", v.ventas / v.m2 / 12, "eur"],
+  ["Beneficio por m² al año", v.ben / v.m2, "eur"],
+  ["Alquiler por m² al mes", v.alq / v.m2, "eur"],
+];
+if (v.ventas > 0) r.push(["Alquiler sobre las ventas", alqAnual / v.ventas * 100, "pct"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

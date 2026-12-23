@@ -2535,4 +2535,242 @@ return [
         ],
         "relacionadas": ["variacion-porcentual", "descuento-ventas-extra-necesarias", "margen-contribucion", "porcentaje-de-aumento-precio"],
     },
+    {
+        "slug": "coste-unitario-produccion",
+        "titulo": "Coste unitario de producción",
+        "titulo_seo": "Calculadora del coste unitario de producción de un lote",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cuesta fabricar cada unidad de un lote sumando materiales, mano de obra y costes fijos, y a qué precio venderla.",
+        "palabras": ["coste unitario de produccion", "como calcular el coste unitario", "coste por unidad", "coste de fabricacion por unidad", "coste de un lote", "coste unitario producto"],
+        "intro": "Escribe los costes de un lote y cuántas unidades salen de él. Te damos el coste de cada unidad y el precio de venta para el margen que buscas.",
+        "campos": [
+            {"id": "uds", "etiqueta": "Unidades del lote", "valor": 500, "unidad": "unidades", "min": 1, "paso": 1},
+            {"id": "mat", "etiqueta": "Materiales y materias primas del lote", "valor": 2500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "horas", "etiqueta": "Horas de mano de obra del lote", "valor": 40, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "ch", "etiqueta": "Coste por hora de mano de obra", "valor": 18, "unidad": "€/h", "min": 0, "paso": 0.5, "ayuda": "Lo que cuesta de verdad cada hora: sueldo más cotizaciones."},
+            {"id": "fijos", "etiqueta": "Costes fijos asignados al lote", "valor": 1200, "unidad": "€", "min": 0, "paso": 10, "ayuda": "La parte del alquiler, la luz, las máquinas y otros gastos generales que corresponde a este lote."},
+            {"id": "m", "etiqueta": "Margen que quieres sobre el precio de venta", "valor": 40, "unidad": "%", "min": 0, "max": 95, "paso": 1},
+        ],
+        "calculo": r"""
+var mo = v.horas * v.ch;
+var total = v.mat + mo + v.fijos;
+if (total <= 0) return "Escribe algún coste mayor que 0.";
+var cu = total / v.uds;
+var cv = (v.mat + mo) / v.uds;
+return [
+  ["Coste por unidad", cu, "eur"],
+  ["Coste total del lote", total, "eur"],
+  ["Parte variable por unidad (materiales y mano de obra)", cv, "eur"],
+  ["Parte fija por unidad", v.fijos / v.uds, "eur"],
+  ["Mano de obra del lote", mo, "eur"],
+  ["Precio de venta para tu margen (sin IVA)", cu / (1 - v.m / 100), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste del lote = materiales + horas × coste por hora + costes fijos asignados</code>
+<code class="formula">coste por unidad = coste del lote / unidades</code>
+<code class="formula">precio de venta = coste por unidad / (1 − margen)</code>
+<h2>Ejemplo</h2>
+<p>Un lote de 500 unidades lleva 2.500 € de materiales, 40 horas de trabajo a 18 € (720 €) y 1.200 € de costes fijos: 4.420 € en total. Cada unidad cuesta <strong>8,84 €</strong>. Para ganar un 40 % sobre el precio de venta tendrías que venderla a 14,73 € sin IVA.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La parte variable es lo que cuesta de más cada unidad que fabricas; la fija se reparte y baja cuantas más unidades salen del lote. Por eso los lotes grandes suelen tener un coste unitario menor.</p>
+""",
+        "faq": [
+            ("¿Cómo reparto los costes fijos entre lotes?", "Lo más sencillo es repartir los costes fijos del mes según las horas o las unidades de cada lote. Lo importante es que al final del año todos los costes fijos estén repartidos."),
+            ("¿Incluyo las unidades defectuosas?", "Pon en unidades solo las que puedes vender. Así el coste de las defectuosas se reparte entre las buenas, que es lo que pasa en la realidad."),
+            ("¿El margen es lo mismo que el recargo?", "No. Un margen del 40 % sobre el precio equivale a un recargo del 66,7 % sobre el coste. Esta calculadora usa el margen sobre el precio de venta."),
+        ],
+        "relacionadas": ["margen-beneficio", "margen-vs-markup", "punto-equilibrio", "escandallo-coste-plato"],
+    },
+    {
+        "slug": "ventas-por-metro-cuadrado",
+        "titulo": "Ventas por metro cuadrado de una tienda",
+        "titulo_seo": "Calculadora de ventas y beneficio por metro cuadrado de un comercio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula las ventas, el beneficio y el alquiler por metro cuadrado de una tienda, y qué parte de las ventas se va en alquiler.",
+        "palabras": ["ventas por metro cuadrado", "ventas por m2", "rentabilidad por metro cuadrado", "beneficio por metro cuadrado tienda", "alquiler sobre ventas", "productividad del espacio comercial"],
+        "intro": "Escribe las ventas y el beneficio de un año, la superficie de venta y el alquiler. Te damos cuánto rinde cada metro cuadrado.",
+        "campos": [
+            {"id": "ventas", "etiqueta": "Ventas anuales (sin IVA)", "valor": 360000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "m2", "etiqueta": "Superficie de venta", "valor": 120, "unidad": "m²", "min": 1, "paso": 1, "ayuda": "Solo la zona abierta al público, sin almacén ni oficinas."},
+            {"id": "ben", "etiqueta": "Beneficio anual", "valor": 36000, "unidad": "€", "paso": 100},
+            {"id": "alq", "etiqueta": "Alquiler mensual del local", "valor": 3000, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var alqAnual = v.alq * 12;
+var r = [
+  ["Ventas por m² al año", v.ventas / v.m2, "eur"],
+  ["Ventas por m² al mes", v.ventas / v.m2 / 12, "eur"],
+  ["Beneficio por m² al año", v.ben / v.m2, "eur"],
+  ["Alquiler por m² al mes", v.alq / v.m2, "eur"],
+];
+if (v.ventas > 0) r.push(["Alquiler sobre las ventas", alqAnual / v.ventas * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ventas por m² = ventas anuales / superficie de venta</code>
+<code class="formula">alquiler sobre ventas = alquiler anual / ventas anuales × 100</code>
+<h2>Ejemplo</h2>
+<p>Una tienda de 120 m² vende 360.000 € al año: <strong>3.000 € por m²</strong>, 250 € por m² al mes. Gana 36.000 € (300 € por m²) y paga 3.000 € al mes de alquiler, 25 € por m², que son el 10 % de sus ventas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las ventas por metro cuadrado sirven para comparar tiendas de distinto tamaño, o un local con otro antes de mudarte. Compara siempre con negocios del mismo sector: una joyería y un supermercado tienen cifras muy distintas.</p>
+""",
+        "faq": [
+            ("¿Qué porcentaje de las ventas es razonable pagar de alquiler?", "Depende mucho del sector y del margen. En comercio se suele considerar cómodo que el alquiler no pase de una décima parte de las ventas, pero con márgenes altos se puede asumir más."),
+            ("¿Cuento el almacén?", "Para las ventas por metro cuadrado se usa la superficie de venta. Si quieres saber cuánto pagas por todo el local, divide el alquiler entre la superficie total."),
+        ],
+        "relacionadas": ["ticket-medio", "punto-equilibrio", "margen-contribucion", "precio-por-metro-cuadrado"],
+    },
+    {
+        "slug": "ratio-solvencia-endeudamiento-empresa",
+        "titulo": "Ratios de solvencia y endeudamiento de una empresa",
+        "titulo_seo": "Calculadora de ratios de solvencia, endeudamiento y autonomía financiera",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la solvencia, el endeudamiento, la autonomía financiera y la calidad de la deuda de una empresa a partir de su balance.",
+        "palabras": ["ratio de solvencia", "ratio de endeudamiento", "autonomia financiera", "calidad de la deuda", "ratios financieros balance", "ratio de garantia"],
+        "intro": "Escribe el activo total y las deudas a largo y a corto plazo del balance. Te damos los principales ratios de solvencia y endeudamiento.",
+        "campos": [
+            {"id": "act", "etiqueta": "Activo total", "valor": 1000000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "pnc", "etiqueta": "Pasivo no corriente (deudas a largo plazo)", "valor": 300000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "pc", "etiqueta": "Pasivo corriente (deudas a corto plazo)", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+        ],
+        "calculo": r"""
+var pas = v.pnc + v.pc;
+var pn = v.act - pas;
+if (pas <= 0) return "La empresa no tiene deudas: los ratios de endeudamiento son 0.";
+var r = [
+  ["Patrimonio neto (activo − pasivo)", pn, "eur"],
+  ["Solvencia o garantía (activo / pasivo)", v.act / pas, "num"],
+  ["Endeudamiento (pasivo / activo)", pas / v.act, "num"],
+  ["Calidad de la deuda (pasivo corriente / pasivo)", v.pc / pas, "num"],
+  ["Activo financiado con fondos propios", pn / v.act * 100, "pct"],
+];
+if (pn > 0) {
+  r.splice(3, 0, ["Endeudamiento sobre fondos propios (pasivo / patrimonio neto)", pas / pn, "num"]);
+  r.splice(4, 0, ["Autonomía financiera (patrimonio neto / pasivo)", pn / pas, "num"]);
+}
+var veredicto = pn <= 0 ? "Patrimonio neto negativo: las deudas superan al activo" :
+  (v.act / pas < 1.5 ? "Solvencia ajustada: mucha deuda para el activo que tiene" :
+  (pas / v.act > 0.6 ? "Endeudamiento alto" : "Estructura financiera equilibrada"));
+r.push(["Valoración orientativa", veredicto, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">patrimonio neto = activo − (pasivo no corriente + pasivo corriente)</code>
+<code class="formula">solvencia = activo total / pasivo total</code>
+<code class="formula">endeudamiento = pasivo total / activo total</code>
+<code class="formula">autonomía financiera = patrimonio neto / pasivo total</code>
+<code class="formula">calidad de la deuda = pasivo corriente / pasivo total</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 1.000.000 € de activo, 300.000 € de deudas a largo y 200.000 € a corto tiene 500.000 € de patrimonio neto. Su solvencia es <strong>2</strong> (tiene 2 € de bienes por cada euro que debe), su endeudamiento 0,5 y su autonomía financiera 1. El 40 % de sus deudas vence a corto plazo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación, se suele considerar sana una solvencia por encima de 1,5 y un endeudamiento entre 0,4 y 0,6. Una calidad de la deuda baja es mejor: significa que la mayor parte de la deuda vence a largo plazo. Los valores normales cambian mucho según el sector, así que compara con empresas parecidas.</p>
+""",
+        "faq": [
+            ("¿Dónde encuentro estos datos?", "En el balance de situación de las cuentas anuales. Las de cualquier sociedad se pueden pedir en el Registro Mercantil."),
+            ("¿Qué significa una solvencia menor que 1?", "Que el activo no alcanza para pagar todas las deudas: el patrimonio neto es negativo. Es una situación delicada que conviene analizar con un asesor."),
+            ("¿Es malo tener deuda?", "No necesariamente. Una deuda moderada puede aumentar la rentabilidad de los fondos propios, pero también el riesgo si las cosas van mal."),
+        ],
+        "relacionadas": ["fondo-de-maniobra", "roe-roa-rentabilidad", "deuda-ebitda-empresa", "periodo-medio-cobro-pago"],
+    },
+    {
+        "slug": "tasa-retencion-clientes",
+        "titulo": "Tasa de retención y de recompra de clientes",
+        "titulo_seo": "Calculadora de la tasa de retención de clientes y de la tasa de recompra",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la tasa de retención de clientes de un periodo, la tasa de abandono y el porcentaje de clientes que vuelven a comprar.",
+        "palabras": ["tasa de retencion de clientes", "como calcular la retencion de clientes", "customer retention rate", "tasa de recompra", "clientes recurrentes", "repeat purchase rate"],
+        "intro": "Escribe los clientes que tenías al empezar y al acabar el periodo y los nuevos que llegaron. Si quieres, añade cuántos compraron más de una vez.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Clientes al inicio del periodo", "valor": 800, "unidad": "clientes", "min": 1, "paso": 1},
+            {"id": "fin", "etiqueta": "Clientes al final del periodo", "valor": 850, "unidad": "clientes", "min": 0, "paso": 1},
+            {"id": "nue", "etiqueta": "Clientes nuevos en el periodo", "valor": 150, "unidad": "clientes", "min": 0, "paso": 1},
+            {"id": "comp", "etiqueta": "Clientes que compraron en el periodo", "valor": 1000, "unidad": "clientes", "min": 0, "paso": 1, "ayuda": "Opcional, para la tasa de recompra. Déjalo en 0 si no lo sabes."},
+            {"id": "rep", "etiqueta": "De ellos, los que compraron más de una vez", "valor": 280, "unidad": "clientes", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.nue > v.fin) return "Los clientes nuevos no pueden ser más que los clientes al final.";
+var quedan = v.fin - v.nue;
+if (quedan > v.ini) return "Los clientes que siguen (final − nuevos) no pueden ser más que los del inicio.";
+var ret = quedan / v.ini * 100;
+var r = [
+  ["Tasa de retención", ret, "pct"],
+  ["Tasa de abandono (churn)", 100 - ret, "pct"],
+  ["Clientes que se han quedado", quedan, "int"],
+  ["Clientes perdidos", v.ini - quedan, "int"],
+  ["Crecimiento neto de clientes", (v.fin - v.ini) / v.ini * 100, "pct"],
+];
+if (v.comp > 0) {
+  if (v.rep > v.comp) return "Los clientes que repiten no pueden ser más que los que compraron.";
+  r.push(["Tasa de recompra", v.rep / v.comp * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">retención = (clientes al final − clientes nuevos) / clientes al inicio × 100</code>
+<code class="formula">abandono = 100 − retención</code>
+<code class="formula">recompra = clientes que compraron más de una vez / clientes que compraron × 100</code>
+<h2>Ejemplo</h2>
+<p>Empiezas el año con 800 clientes, llegan 150 nuevos y acabas con 850. De los 800 iniciales siguen 700: la retención es del <strong>87,5 %</strong> y has perdido el 12,5 %. Si de 1.000 compradores 280 repitieron, la tasa de recompra es del 28 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se restan los clientes nuevos para medir solo cuántos de los que ya tenías se han quedado. Conseguir un cliente nuevo suele costar bastante más que conservar uno, por eso subir unos puntos la retención puede tener mucho efecto en el beneficio.</p>
+""",
+        "faq": [
+            ("¿Qué es un cliente activo?", "Depende del negocio: en una suscripción, el que sigue pagando; en una tienda, por ejemplo, el que ha comprado en los últimos 12 meses. Usa siempre la misma definición para comparar periodos."),
+            ("¿Qué periodo uso?", "El que se ajuste a tu ritmo de compra: mensual para suscripciones, anual para la mayoría de tiendas."),
+        ],
+        "relacionadas": ["churn-mrr-suscripciones", "valor-vida-cliente-ltv", "coste-adquisicion-cliente-cac", "nps-clientes"],
+    },
+    {
+        "slug": "rentabilidad-por-empleado-hora-tienda",
+        "titulo": "Ventas por hora y por empleado de una tienda",
+        "titulo_seo": "Calculadora de ventas por hora de apertura y por empleado de un comercio",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula las ventas por hora de apertura, por hora trabajada y por empleado de un comercio, los tickets por hora y el peso del coste de personal.",
+        "palabras": ["ventas por hora", "ventas por empleado", "productividad tienda", "ventas por hora trabajada", "coste de personal sobre ventas", "kpi comercio"],
+        "intro": "Escribe las ventas de un mes, el horario de apertura, las horas que ha trabajado el personal y lo que cuesta. Te damos los indicadores de productividad.",
+        "campos": [
+            {"id": "ventas", "etiqueta": "Ventas del mes (sin IVA)", "valor": 45000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "dias", "etiqueta": "Días abiertos en el mes", "valor": 26, "unidad": "días", "min": 1, "max": 31, "paso": 1},
+            {"id": "hd", "etiqueta": "Horas de apertura al día", "valor": 10, "unidad": "horas", "min": 0.5, "max": 24, "paso": 0.5},
+            {"id": "ht", "etiqueta": "Horas trabajadas por todo el personal en el mes", "valor": 780, "unidad": "horas", "min": 1, "paso": 1},
+            {"id": "emp", "etiqueta": "Número de empleados", "valor": 5, "unidad": "personas", "min": 1, "paso": 1},
+            {"id": "cp", "etiqueta": "Coste de personal del mes", "valor": 12000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Sueldos más cotizaciones a la Seguridad Social."},
+            {"id": "tk", "etiqueta": "Tickets (ventas) del mes", "valor": 2500, "unidad": "tickets", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var ha = v.dias * v.hd;
+var r = [
+  ["Ventas por hora de apertura", v.ventas / ha, "eur"],
+  ["Ventas por hora trabajada", v.ventas / v.ht, "eur"],
+  ["Ventas por empleado al mes", v.ventas / v.emp, "eur"],
+  ["Horas de apertura al mes", ha, "horas"],
+];
+if (v.tk > 0) {
+  r.push(["Tickets por hora de apertura", v.tk / ha, "num"]);
+  r.push(["Ticket medio", v.ventas / v.tk, "eur"]);
+}
+if (v.ventas > 0) r.push(["Coste de personal sobre ventas", v.cp / v.ventas * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ventas por hora de apertura = ventas / (días abiertos × horas al día)</code>
+<code class="formula">ventas por hora trabajada = ventas / horas trabajadas por el personal</code>
+<code class="formula">coste de personal sobre ventas = coste de personal / ventas × 100</code>
+<h2>Ejemplo</h2>
+<p>Una tienda abre 26 días a 10 horas (260 horas al mes) y vende 45.000 €: <strong>173,08 € por hora de apertura</strong>. El personal trabaja 780 horas, así que cada hora trabajada genera 57,69 €, y cada uno de los 5 empleados vende 9.000 € al mes. Con 2.500 tickets atiende 9,6 por hora, y el personal cuesta el 26,7 % de las ventas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si calculas estos datos por franjas horarias o por días, verás en qué momentos sobra o falta personal. Un coste de personal que sube sobre las ventas es una señal de alerta, aunque los valores normales dependen mucho del sector.</p>
+""",
+        "faq": [
+            ("¿Por qué separar horas de apertura y horas trabajadas?", "Porque una tienda abierta 10 horas puede tener a tres personas a la vez. Las ventas por hora trabajada miden la productividad del equipo; las ventas por hora de apertura, la del horario."),
+            ("¿Cómo mejoro las ventas por hora?", "Ajustando el horario y los turnos a las horas con más clientes, y subiendo el ticket medio con productos complementarios."),
+        ],
+        "relacionadas": ["ticket-medio", "productividad-por-hora", "ingresos-por-empleado", "objetivo-ventas-diario"],
+    },
 ]

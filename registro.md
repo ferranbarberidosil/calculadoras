@@ -117,3 +117,4 @@
 | 2026-12-23 | 5 (publicadas directamente: CPM, CPC y CTR, churn y MRR de suscripciones, fondo de maniobra, periodo medio de cobro y pago y ROE y ROA) y cola rellenada con 10 ideas de compras y negocio | 610 |
 | 2026-12-23 | 5 (publicadas directamente: margen de contribución, EBITDA y margen EBITDA, periodo de recuperación de una inversión, apalancamiento operativo y NPS de clientes) | 615 |
 | 2026-12-23 | 5 (publicadas directamente: ventas extra para compensar un descuento, umbral de envío gratis, plan anual o mensual, cuota de mercado y elasticidad precio de la demanda) y cola rellenada con 12 ideas de compras y negocio | 620 |
+| 2026-12-23 | 5 (publicadas directamente: coste unitario de producción, ventas por metro cuadrado, ratios de solvencia y endeudamiento, tasa de retención de clientes y ventas por hora y por empleado de una tienda; descartada precio-venta-con-margen por repetida) y cola rellenada con 10 ideas de compras y negocio | 625 |
