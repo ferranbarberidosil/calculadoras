@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la molaridad (mol/L): gramos de soluto, volumen y concentración | TodoCalcula</title>
+<meta name="description" content="Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.">
+<link rel="canonical" href="https://todocalcula.es/molaridad-disolucion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la molaridad (mol/L): gramos de soluto, volumen y concentración | TodoCalcula">
+<meta property="og:description" content="Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.">
+<meta property="og:url" content="https://todocalcula.es/molaridad-disolucion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de molaridad de una disolución", "url": "https://todocalcula.es/molaridad-disolucion/", "description": "Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre molaridad y molalidad?", "acceptedAnswer": {"@type": "Answer", "text": "La molaridad divide por los litros de disolución y la molalidad por los kilos de disolvente. En disoluciones acuosas diluidas dan casi lo mismo."}}, {"@type": "Question", "name": "¿Cuántos gramos de NaOH necesito para 1 L de disolución 1 M?", "acceptedAnswer": {"@type": "Answer", "text": "El NaOH tiene una masa molar de 40,00 g/mol, así que 40 g."}}, {"@type": "Question", "name": "¿Cómo diluyo una disolución que ya tengo?", "acceptedAnswer": {"@type": "Answer", "text": "Con C₁ × V₁ = C₂ × V₂. Para eso tienes la calculadora de dilución."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de molaridad de una disolución", "item": "https://todocalcula.es/molaridad-disolucion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Calculadora de molaridad de una disolución</span></nav>
+  <h1>Calculadora de molaridad de una disolución</h1>
+  <p class="intro">Elige qué quieres calcular y escribe los datos. Necesitas la masa molar del soluto (si no la sabes, mírala con el conversor de gramos a moles).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Quiero calcular</span><select id="modo" name="modo"><option value="M" selected>La molaridad (tengo los gramos)</option><option value="g">Los gramos que hay que pesar</option><option value="V">El volumen que hay que preparar</option></select></label><label class="campo" for="mm"><span class="et">Masa molar del soluto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mm" name="mm" value="58.44"><span>g/mol</span></div></label><label class="campo" for="g" data-segun="{&quot;modo&quot;: {&quot;M&quot;: &quot;Gramos de soluto&quot;, &quot;g&quot;: null, &quot;V&quot;: &quot;Gramos de soluto&quot;}}"><span class="et">Gramos de soluto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="g" name="g" value="5.844"><span>g</span></div></label><label class="campo" for="vol" data-segun="{&quot;modo&quot;: {&quot;M&quot;: &quot;Volumen de disolución&quot;, &quot;g&quot;: &quot;Volumen de disolución&quot;, &quot;V&quot;: null}}"><span class="et">Volumen de disolución</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vol" name="vol" value="500"><span>mL</span></div></label><label class="campo" for="c" data-segun="{&quot;modo&quot;: {&quot;M&quot;: null, &quot;g&quot;: &quot;Molaridad deseada&quot;, &quot;V&quot;: &quot;Molaridad deseada&quot;}}"><span class="et">Molaridad deseada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="0.2"><span>mol/L</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula</h2>
+<p>La <strong>molaridad</strong> (M) es el número de moles de soluto por cada litro de disolución (no de disolvente):</p>
+<code class="formula">M = moles / litros = (gramos / masa molar) / litros · gramos = M × litros × masa molar</code>
+<p>Para preparar una disolución se pesan los gramos de soluto, se disuelven en menos agua de la necesaria y luego se completa hasta el volumen final (en un matraz aforado, si se quiere precisión). La concentración en g/L es la misma información sin dividir por la masa molar.</p>
+<h2>Ejemplo</h2>
+<p>5,844 g de cloruro sódico (58,44 g/mol) son 0,1 mol. Disueltos hasta 500 mL (0,5 L) dan una disolución <strong>0,2 M</strong>, es decir, 11,69 g/L.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre molaridad y molalidad?</summary><p>La molaridad divide por los litros de disolución y la molalidad por los kilos de disolvente. En disoluciones acuosas diluidas dan casi lo mismo.</p></details><details><summary>¿Cuántos gramos de NaOH necesito para 1 L de disolución 1 M?</summary><p>El NaOH tiene una masa molar de 40,00 g/mol, así que 40 g.</p></details><details><summary>¿Cómo diluyo una disolución que ya tengo?</summary><p>Con C₁ × V₁ = C₂ × V₂. Para eso tienes la calculadora de dilución.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../gramos-a-moles/"><strong>Conversor de gramos a moles</strong><span>Convierte gramos a moles y moles a gramos. Escribe la fórmula química (H2O, NaCl, CuSO4·5H2O…) y calculamos la masa molar y el número de moléculas.</span></a><a class="tarjeta" href="../dilucion-concentracion/"><strong>Calculadora de dilución: cuánta agua añadir</strong><span>Calcula cuánto producto concentrado y cuánta agua necesitas para conseguir la concentración que quieres (C1·V1 = C2·V2), con la proporción 1:X.</span></a><a class="tarjeta" href="../ph-concentracion/"><strong>Calculadora de pH, pOH y concentración de iones</strong><span>Calcula el pH, el pOH y las concentraciones de H⁺ (H₃O⁺) y OH⁻ a partir de cualquiera de ellos, a 25 °C, y si la disolución es ácida o básica.</span></a><a class="tarjeta" href="../ppm-a-mg-l/"><strong>Conversor de ppm a mg/L, porcentaje y mg/m³</strong><span>Pasa una concentración entre ppm, ppb, mg/L, mg/kg y porcentaje en un líquido, o entre ppm y mg/m³ en un gas como el CO₂.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "mm", "tipo": "numero"}, {"id": "g", "tipo": "numero"}, {"id": "vol", "tipo": "numero"}, {"id": "c", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var mm = Number(v.mm), g = Number(v.g), vol = Number(v.vol) / 1000, c = Number(v.c);
+if (!(mm > 0)) return "Escribe la masa molar del soluto.";
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var M, gr, L;
+if (v.modo === "M") {
+  if (!(g > 0) || !(vol > 0)) return "Escribe los gramos de soluto y el volumen.";
+  M = g / mm / vol; gr = g; L = vol;
+} else if (v.modo === "g") {
+  if (!(c > 0) || !(vol > 0)) return "Escribe la molaridad y el volumen.";
+  M = c; L = vol; gr = c * vol * mm;
+} else {
+  if (!(c > 0) || !(g > 0)) return "Escribe la molaridad y los gramos de soluto.";
+  M = c; gr = g; L = g / mm / c;
+}
+var r = [];
+if (v.modo === "M") r.push(["Molaridad", f(M, 4) + " mol/L (M)", "texto"]);
+if (v.modo === "g") r.push(["Gramos que hay que pesar", f(gr, 4) + " g", "texto"]);
+if (v.modo === "V") r.push(["Volumen de disolución", f(L * 1000, 2) + " mL", "texto"]);
+r.push(["Moles de soluto", f(gr / mm, 6) + " mol", "texto"]);
+r.push(["Concentración en masa", f(gr / L, 3) + " g/L", "texto"]);
+r.push(["Milimolar", f(M * 1000, 3) + " mM", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

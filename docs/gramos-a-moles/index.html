@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar de gramos a moles (y de moles a gramos) con la fórmula química | TodoCalcula</title>
+<meta name="description" content="Convierte gramos a moles y moles a gramos. Escribe la fórmula química (H2O, NaCl, CuSO4·5H2O…) y calculamos la masa molar y el número de moléculas.">
+<link rel="canonical" href="https://todocalcula.es/gramos-a-moles/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pasar de gramos a moles (y de moles a gramos) con la fórmula química | TodoCalcula">
+<meta property="og:description" content="Convierte gramos a moles y moles a gramos. Escribe la fórmula química (H2O, NaCl, CuSO4·5H2O…) y calculamos la masa molar y el número de moléculas.">
+<meta property="og:url" content="https://todocalcula.es/gramos-a-moles/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Conversor de gramos a moles", "url": "https://todocalcula.es/gramos-a-moles/", "description": "Convierte gramos a moles y moles a gramos. Escribe la fórmula química (H2O, NaCl, CuSO4·5H2O…) y calculamos la masa molar y el número de moléculas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos moles hay en 100 g de NaCl?", "acceptedAnswer": {"@type": "Answer", "text": "La sal tiene una masa molar de 22,990 + 35,45 = 58,44 g/mol, así que 100 g son 100 / 58,44 = 1,711 mol."}}, {"@type": "Question", "name": "¿Cuánto pesa un mol de glucosa (C6H12O6)?", "acceptedAnswer": {"@type": "Answer", "text": "6 × 12,011 + 12 × 1,008 + 6 × 15,999 = 180,16 g."}}, {"@type": "Question", "name": "¿Para un gas sirve igual?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, la relación entre gramos y moles es la misma. En un gas ideal, además, un mol ocupa unos 22,4 litros a 0 °C y 1 atmósfera."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de gramos a moles", "item": "https://todocalcula.es/gramos-a-moles/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Conversor de gramos a moles</span></nav>
+  <h1>Conversor de gramos a moles</h1>
+  <p class="intro">Escribe la fórmula química (o la masa molar si ya la sabes), elige qué tienes y escribe la cantidad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="formula"><span class="et">Fórmula química</span><input type="text" autocomplete="off" id="formula" name="formula" value="H2O" placeholder="Por ejemplo: H2O, NaCl, C6H12O6, Ca(OH)2, CuSO4·5H2O"></label><label class="campo" for="mm"><span class="et">Masa molar (opcional, si no pones fórmula)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mm" name="mm" value="0"><span>g/mol</span></div></label><label class="campo" for="modo"><span class="et">Tengo</span><select id="modo" name="modo"><option value="g" selected>Gramos y quiero moles</option><option value="mol">Moles y quiero gramos</option></select></label><label class="campo" for="x" data-segun="{&quot;modo&quot;: {&quot;g&quot;: &quot;Masa en gramos&quot;, &quot;mol&quot;: &quot;Número de moles&quot;}}"><span class="et">Cantidad</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="36"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula</h2>
+<p>Un mol de cualquier sustancia pesa, en gramos, lo que su <strong>masa molar</strong>, que es la suma de las masas atómicas de los átomos de la fórmula. Para pasar de gramos a moles se divide por la masa molar, y para pasar de moles a gramos se multiplica:</p>
+<code class="formula">moles = gramos / masa molar · gramos = moles × masa molar · moléculas = moles × 6,02214076 × 10²³</code>
+<p>El número de Avogadro (6,02214076 × 10²³) tiene un valor exacto desde la revisión del Sistema Internacional de 2019. Las masas atómicas son los valores estándar abreviados de la IUPAC. La fórmula admite paréntesis, como en Ca(OH)₂, y agua de cristalización separada con un punto, como en CuSO₄·5H₂O.</p>
+<h2>Ejemplo</h2>
+<p>El agua (H₂O) tiene una masa molar de 2 × 1,008 + 15,999 = <strong>18,015 g/mol</strong>. En 36 g de agua hay 36 / 18,015 = <strong>1,998 mol</strong>, es decir, unos 1,2 × 10²⁴ moléculas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos moles hay en 100 g de NaCl?</summary><p>La sal tiene una masa molar de 22,990 + 35,45 = 58,44 g/mol, así que 100 g son 100 / 58,44 = 1,711 mol.</p></details><details><summary>¿Cuánto pesa un mol de glucosa (C6H12O6)?</summary><p>6 × 12,011 + 12 × 1,008 + 6 × 15,999 = 180,16 g.</p></details><details><summary>¿Para un gas sirve igual?</summary><p>Sí, la relación entre gramos y moles es la misma. En un gas ideal, además, un mol ocupa unos 22,4 litros a 0 °C y 1 atmósfera.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../molaridad-disolucion/"><strong>Calculadora de molaridad de una disolución</strong><span>Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.</span></a><a class="tarjeta" href="../dilucion-concentracion/"><strong>Calculadora de dilución: cuánta agua añadir</strong><span>Calcula cuánto producto concentrado y cuánta agua necesitas para conseguir la concentración que quieres (C1·V1 = C2·V2), con la proporción 1:X.</span></a><a class="tarjeta" href="../ph-concentracion/"><strong>Calculadora de pH, pOH y concentración de iones</strong><span>Calcula el pH, el pOH y las concentraciones de H⁺ (H₃O⁺) y OH⁻ a partir de cualquiera de ellos, a 25 °C, y si la disolución es ácida o básica.</span></a><a class="tarjeta" href="../notacion-cientifica/"><strong>Calculadora de notación científica</strong><span>Pasa un número a notación científica (3,45 × 10⁻⁴) o de notación científica a número decimal normal, con la mantisa y el exponente.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "formula", "tipo": "texto"}, {"id": "mm", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = {H:1.008,He:4.0026,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Ne:20.180,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,Ar:39.948,K:39.098,Ca:40.078,Sc:44.956,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.630,As:74.922,Se:78.971,Br:79.904,Kr:83.798,Rb:85.468,Sr:87.62,Y:88.906,Zr:91.224,Nb:92.906,Mo:95.95,Pd:106.42,Ag:107.87,Cd:112.41,Sn:118.71,Sb:121.76,Te:127.60,I:126.90,Xe:131.29,Cs:132.91,Ba:137.33,La:138.91,Ce:140.12,W:183.84,Pt:195.08,Au:196.97,Hg:200.59,Pb:207.2,Bi:208.98,U:238.03};
+var NA = 6.02214076e23;
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var e = function (y) { var s = y.toExponential(4).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var masa = function (txt) {
+  var total = 0, partes = txt.replace(/\s/g, "").split(/[·*.•]/);
+  for (var k = 0; k < partes.length; k++) {
+    var p = partes[k], i = 0, coef = 1, m = p.match(/^\d+/);
+    if (m) { coef = Number(m[0]); i = m[0].length; }
+    var pila = [0];
+    while (i < p.length) {
+      var ch = p[i];
+      if (ch === "(" || ch === "[") { pila.push(0); i++; }
+      else if (ch === ")" || ch === "]") {
+        if (pila.length < 2) return null;
+        i++; var n = ""; while (i < p.length && /\d/.test(p[i])) n += p[i++];
+        var sub = pila.pop() * (n ? Number(n) : 1); pila[pila.length - 1] += sub;
+      } else if (/[A-Z]/.test(ch)) {
+        var el = ch; i++; if (i < p.length && /[a-z]/.test(p[i])) el += p[i++];
+        if (!(el in P)) return "?" + el;
+        var n2 = ""; while (i < p.length && /\d/.test(p[i])) n2 += p[i++];
+        pila[pila.length - 1] += P[el] * (n2 ? Number(n2) : 1);
+      } else return null;
+    }
+    if (pila.length !== 1) return null;
+    total += coef * pila[0];
+  }
+  return total;
+};
+var mm = Number(v.mm), x = Number(v.x), txt = String(v.formula || "").trim();
+if (txt) {
+  var r = masa(txt);
+  if (r === null) return "No entiendo la fórmula. Escribe los símbolos con mayúscula y minúscula (Na, Cl), los subíndices como números y los paréntesis cerrados: Ca(OH)2.";
+  if (typeof r === "string") return "No conozco el elemento " + r.slice(1) + ". Escribe la masa molar a mano y deja la fórmula vacía.";
+  mm = r;
+}
+if (!(mm > 0)) return "Escribe una fórmula química o la masa molar.";
+if (!(x > 0)) return "Escribe una cantidad mayor que 0.";
+var moles = v.modo === "g" ? x / mm : x, gramos = v.modo === "g" ? x : x * mm;
+var res = [];
+res.push(v.modo === "g" ? ["Moles", f(moles, 6) + " mol", "texto"] : ["Gramos", f(gramos, 4) + " g", "texto"]);
+res.push(["Masa molar", f(mm, 3) + " g/mol", "texto"]);
+res.push(["Número de moléculas (o unidades)", e(moles * NA), "texto"]);
+res.push(["Milimoles", f(moles * 1000, 4) + " mmol", "texto"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

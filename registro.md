@@ -135,3 +135,4 @@
 | 2026-12-23 | 5 (publicadas directamente: sumar decibelios, ppm a mg/L, lux a lúmenes, millas por galón a L/100 km y frecuencia y longitud de onda; descartada unidades-informaticas-kib-kb por repetida con mb-gb) | 700 |
 | 2026-12-23 | 5 (publicadas directamente: grados Brix a densidad y Baumé, tamaño de un vídeo según el bitrate, día del año, timestamp Unix a fecha y par motor en Nm, kgm y lb·ft) | 705 |
 | 2026-12-23 | 5 (publicadas directamente: unidades de densidad, calibre AWG a mm², años luz a km, pH y concentración de iones y talla de guantes según la UNE-EN ISO 21420) y cola rellenada con 16 ideas de conversores | 710 |
+| 2026-12-23 | 5 (publicadas directamente: gramos a moles con la fórmula química, molaridad de una disolución, stones a kilos, mmHg a kPa y cmH₂O y electronvoltios a julios) | 715 |

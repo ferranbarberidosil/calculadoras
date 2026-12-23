@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] gramos-a-moles — pasar de gramos a moles y número de moléculas con la masa molar (conversores)
-- [ ] molaridad-disolucion — molaridad: gramos de soluto, volumen y concentración en mol/L (conversores)
-- [ ] stone-a-kg — stones y libras a kilos, y al revés (peso en el Reino Unido) (conversores)
-- [ ] mmhg-a-kpa — presión en mmHg, kPa, cmH₂O, mbar y torr (conversores)
-- [ ] electronvoltios-a-julios — electronvoltios a julios, y al revés (conversores)
 - [ ] gauss-a-tesla — campo magnético en gauss, tesla y militesla (conversores)
 - [ ] talla-casco — talla de casco de moto o bici según el contorno de la cabeza (conversores)
 - [ ] hex-a-rgb — convertir colores entre HEX, RGB, HSL y CMYK (conversores)
@@ -41,6 +36,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] gramos-a-moles — publicada el 2026-12-23
+- [x] molaridad-disolucion — publicada el 2026-12-23
+- [x] stone-a-kg — publicada el 2026-12-23
+- [x] mmhg-a-kpa — publicada el 2026-12-23
+- [x] electronvoltios-a-julios — publicada el 2026-12-23
 - [x] densidad-kg-m3-g-cm3 — publicada el 2026-12-23
 - [x] awg-a-mm2 — publicada el 2026-12-23
 - [x] anos-luz-a-km — publicada el 2026-12-23

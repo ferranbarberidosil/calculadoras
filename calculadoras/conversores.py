@@ -3885,4 +3885,269 @@ return [
         ],
         "relacionadas": ["talla-anillo", "talla-ropa", "talla-zapatos", "cm-pulgadas"],
     },
+    {
+        "slug": "gramos-a-moles",
+        "titulo": "Conversor de gramos a moles",
+        "titulo_seo": "Pasar de gramos a moles (y de moles a gramos) con la fórmula química",
+        "categoria": "conversores",
+        "descripcion": "Convierte gramos a moles y moles a gramos. Escribe la fórmula química (H2O, NaCl, CuSO4·5H2O…) y calculamos la masa molar y el número de moléculas.",
+        "palabras": ["gramos a moles", "moles a gramos", "masa molar", "calcular moles", "numero de moleculas", "numero de avogadro", "como pasar de gramos a moles"],
+        "intro": "Escribe la fórmula química (o la masa molar si ya la sabes), elige qué tienes y escribe la cantidad.",
+        "campos": [
+            {"id": "formula", "etiqueta": "Fórmula química", "tipo": "texto", "valor": "H2O", "ejemplo": "Por ejemplo: H2O, NaCl, C6H12O6, Ca(OH)2, CuSO4·5H2O"},
+            {"id": "mm", "etiqueta": "Masa molar (opcional, si no pones fórmula)", "valor": 0, "min": 0, "paso": "any", "unidad": "g/mol"},
+            {"id": "modo", "etiqueta": "Tengo", "tipo": "opciones", "valor": "g", "opciones": [("g", "Gramos y quiero moles"), ("mol", "Moles y quiero gramos")]},
+            {"id": "x", "etiqueta": "Cantidad", "valor": 36, "min": 0, "paso": "any", "segun": {"modo": {"g": "Masa en gramos", "mol": "Número de moles"}}},
+        ],
+        "calculo": r"""
+var P = {H:1.008,He:4.0026,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Ne:20.180,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,Ar:39.948,K:39.098,Ca:40.078,Sc:44.956,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.630,As:74.922,Se:78.971,Br:79.904,Kr:83.798,Rb:85.468,Sr:87.62,Y:88.906,Zr:91.224,Nb:92.906,Mo:95.95,Pd:106.42,Ag:107.87,Cd:112.41,Sn:118.71,Sb:121.76,Te:127.60,I:126.90,Xe:131.29,Cs:132.91,Ba:137.33,La:138.91,Ce:140.12,W:183.84,Pt:195.08,Au:196.97,Hg:200.59,Pb:207.2,Bi:208.98,U:238.03};
+var NA = 6.02214076e23;
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var e = function (y) { var s = y.toExponential(4).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var masa = function (txt) {
+  var total = 0, partes = txt.replace(/\s/g, "").split(/[·*.•]/);
+  for (var k = 0; k < partes.length; k++) {
+    var p = partes[k], i = 0, coef = 1, m = p.match(/^\d+/);
+    if (m) { coef = Number(m[0]); i = m[0].length; }
+    var pila = [0];
+    while (i < p.length) {
+      var ch = p[i];
+      if (ch === "(" || ch === "[") { pila.push(0); i++; }
+      else if (ch === ")" || ch === "]") {
+        if (pila.length < 2) return null;
+        i++; var n = ""; while (i < p.length && /\d/.test(p[i])) n += p[i++];
+        var sub = pila.pop() * (n ? Number(n) : 1); pila[pila.length - 1] += sub;
+      } else if (/[A-Z]/.test(ch)) {
+        var el = ch; i++; if (i < p.length && /[a-z]/.test(p[i])) el += p[i++];
+        if (!(el in P)) return "?" + el;
+        var n2 = ""; while (i < p.length && /\d/.test(p[i])) n2 += p[i++];
+        pila[pila.length - 1] += P[el] * (n2 ? Number(n2) : 1);
+      } else return null;
+    }
+    if (pila.length !== 1) return null;
+    total += coef * pila[0];
+  }
+  return total;
+};
+var mm = Number(v.mm), x = Number(v.x), txt = String(v.formula || "").trim();
+if (txt) {
+  var r = masa(txt);
+  if (r === null) return "No entiendo la fórmula. Escribe los símbolos con mayúscula y minúscula (Na, Cl), los subíndices como números y los paréntesis cerrados: Ca(OH)2.";
+  if (typeof r === "string") return "No conozco el elemento " + r.slice(1) + ". Escribe la masa molar a mano y deja la fórmula vacía.";
+  mm = r;
+}
+if (!(mm > 0)) return "Escribe una fórmula química o la masa molar.";
+if (!(x > 0)) return "Escribe una cantidad mayor que 0.";
+var moles = v.modo === "g" ? x / mm : x, gramos = v.modo === "g" ? x : x * mm;
+var res = [];
+res.push(v.modo === "g" ? ["Moles", f(moles, 6) + " mol", "texto"] : ["Gramos", f(gramos, 4) + " g", "texto"]);
+res.push(["Masa molar", f(mm, 3) + " g/mol", "texto"]);
+res.push(["Número de moléculas (o unidades)", e(moles * NA), "texto"]);
+res.push(["Milimoles", f(moles * 1000, 4) + " mmol", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<p>Un mol de cualquier sustancia pesa, en gramos, lo que su <strong>masa molar</strong>, que es la suma de las masas atómicas de los átomos de la fórmula. Para pasar de gramos a moles se divide por la masa molar, y para pasar de moles a gramos se multiplica:</p>
+<code class="formula">moles = gramos / masa molar · gramos = moles × masa molar · moléculas = moles × 6,02214076 × 10²³</code>
+<p>El número de Avogadro (6,02214076 × 10²³) tiene un valor exacto desde la revisión del Sistema Internacional de 2019. Las masas atómicas son los valores estándar abreviados de la IUPAC. La fórmula admite paréntesis, como en Ca(OH)₂, y agua de cristalización separada con un punto, como en CuSO₄·5H₂O.</p>
+<h2>Ejemplo</h2>
+<p>El agua (H₂O) tiene una masa molar de 2 × 1,008 + 15,999 = <strong>18,015 g/mol</strong>. En 36 g de agua hay 36 / 18,015 = <strong>1,998 mol</strong>, es decir, unos 1,2 × 10²⁴ moléculas.</p>
+""",
+        "faq": [
+            ("¿Cuántos moles hay en 100 g de NaCl?", "La sal tiene una masa molar de 22,990 + 35,45 = 58,44 g/mol, así que 100 g son 100 / 58,44 = 1,711 mol."),
+            ("¿Cuánto pesa un mol de glucosa (C6H12O6)?", "6 × 12,011 + 12 × 1,008 + 6 × 15,999 = 180,16 g."),
+            ("¿Para un gas sirve igual?", "Sí, la relación entre gramos y moles es la misma. En un gas ideal, además, un mol ocupa unos 22,4 litros a 0 °C y 1 atmósfera."),
+        ],
+        "relacionadas": ["molaridad-disolucion", "dilucion-concentracion", "ph-concentracion", "notacion-cientifica"],
+    },
+    {
+        "slug": "molaridad-disolucion",
+        "titulo": "Calculadora de molaridad de una disolución",
+        "titulo_seo": "Calcular la molaridad (mol/L): gramos de soluto, volumen y concentración",
+        "categoria": "conversores",
+        "descripcion": "Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.",
+        "palabras": ["molaridad", "calcular molaridad", "mol/l", "concentracion molar", "preparar disolucion", "gramos de soluto", "formula de la molaridad"],
+        "intro": "Elige qué quieres calcular y escribe los datos. Necesitas la masa molar del soluto (si no la sabes, mírala con el conversor de gramos a moles).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Quiero calcular", "tipo": "opciones", "valor": "M", "opciones": [("M", "La molaridad (tengo los gramos)"), ("g", "Los gramos que hay que pesar"), ("V", "El volumen que hay que preparar")]},
+            {"id": "mm", "etiqueta": "Masa molar del soluto", "valor": 58.44, "min": 0, "paso": "any", "unidad": "g/mol"},
+            {"id": "g", "etiqueta": "Gramos de soluto", "valor": 5.844, "min": 0, "paso": "any", "unidad": "g", "segun": {"modo": {"M": "Gramos de soluto", "g": None, "V": "Gramos de soluto"}}},
+            {"id": "vol", "etiqueta": "Volumen de disolución", "valor": 500, "min": 0, "paso": "any", "unidad": "mL", "segun": {"modo": {"M": "Volumen de disolución", "g": "Volumen de disolución", "V": None}}},
+            {"id": "c", "etiqueta": "Molaridad deseada", "valor": 0.2, "min": 0, "paso": "any", "unidad": "mol/L", "segun": {"modo": {"M": None, "g": "Molaridad deseada", "V": "Molaridad deseada"}}},
+        ],
+        "calculo": r"""
+var mm = Number(v.mm), g = Number(v.g), vol = Number(v.vol) / 1000, c = Number(v.c);
+if (!(mm > 0)) return "Escribe la masa molar del soluto.";
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var M, gr, L;
+if (v.modo === "M") {
+  if (!(g > 0) || !(vol > 0)) return "Escribe los gramos de soluto y el volumen.";
+  M = g / mm / vol; gr = g; L = vol;
+} else if (v.modo === "g") {
+  if (!(c > 0) || !(vol > 0)) return "Escribe la molaridad y el volumen.";
+  M = c; L = vol; gr = c * vol * mm;
+} else {
+  if (!(c > 0) || !(g > 0)) return "Escribe la molaridad y los gramos de soluto.";
+  M = c; gr = g; L = g / mm / c;
+}
+var r = [];
+if (v.modo === "M") r.push(["Molaridad", f(M, 4) + " mol/L (M)", "texto"]);
+if (v.modo === "g") r.push(["Gramos que hay que pesar", f(gr, 4) + " g", "texto"]);
+if (v.modo === "V") r.push(["Volumen de disolución", f(L * 1000, 2) + " mL", "texto"]);
+r.push(["Moles de soluto", f(gr / mm, 6) + " mol", "texto"]);
+r.push(["Concentración en masa", f(gr / L, 3) + " g/L", "texto"]);
+r.push(["Milimolar", f(M * 1000, 3) + " mM", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<p>La <strong>molaridad</strong> (M) es el número de moles de soluto por cada litro de disolución (no de disolvente):</p>
+<code class="formula">M = moles / litros = (gramos / masa molar) / litros · gramos = M × litros × masa molar</code>
+<p>Para preparar una disolución se pesan los gramos de soluto, se disuelven en menos agua de la necesaria y luego se completa hasta el volumen final (en un matraz aforado, si se quiere precisión). La concentración en g/L es la misma información sin dividir por la masa molar.</p>
+<h2>Ejemplo</h2>
+<p>5,844 g de cloruro sódico (58,44 g/mol) son 0,1 mol. Disueltos hasta 500 mL (0,5 L) dan una disolución <strong>0,2 M</strong>, es decir, 11,69 g/L.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre molaridad y molalidad?", "La molaridad divide por los litros de disolución y la molalidad por los kilos de disolvente. En disoluciones acuosas diluidas dan casi lo mismo."),
+            ("¿Cuántos gramos de NaOH necesito para 1 L de disolución 1 M?", "El NaOH tiene una masa molar de 40,00 g/mol, así que 40 g."),
+            ("¿Cómo diluyo una disolución que ya tengo?", "Con C₁ × V₁ = C₂ × V₂. Para eso tienes la calculadora de dilución."),
+        ],
+        "relacionadas": ["gramos-a-moles", "dilucion-concentracion", "ph-concentracion", "ppm-a-mg-l"],
+    },
+    {
+        "slug": "stone-a-kg",
+        "titulo": "Conversor de stones a kilos",
+        "titulo_seo": "Stones y libras a kilos (y kilos a stones): peso en el Reino Unido",
+        "categoria": "conversores",
+        "descripcion": "Convierte el peso en stones y libras (st lb), como se usa en el Reino Unido e Irlanda, a kilos, y de kilos a stones y libras.",
+        "palabras": ["stone a kg", "stones a kilos", "kilos a stones", "cuanto es un stone", "st lb a kg", "peso reino unido", "stone libras"],
+        "intro": "Elige el sentido de la conversión y escribe el peso.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Convertir", "tipo": "opciones", "valor": "st", "opciones": [("st", "Stones y libras a kilos"), ("kg", "Kilos a stones y libras")]},
+            {"id": "st", "etiqueta": "Stones", "valor": 11, "min": 0, "paso": "any", "unidad": "st", "segun": {"modo": {"st": "Stones", "kg": None}}},
+            {"id": "lb", "etiqueta": "Libras", "valor": 4, "min": 0, "paso": "any", "unidad": "lb", "segun": {"modo": {"st": "Libras", "kg": None}}},
+            {"id": "kg", "etiqueta": "Kilos", "valor": 70, "min": 0, "paso": "any", "unidad": "kg", "segun": {"modo": {"st": None, "kg": "Kilos"}}},
+        ],
+        "calculo": r"""
+var LB = 0.45359237;
+var f = function (y, d) { return y.toLocaleString("es-ES", { maximumFractionDigits: d }); };
+var libras;
+if (v.modo === "st") {
+  var st = Number(v.st) || 0, lb = Number(v.lb) || 0;
+  if (st < 0 || lb < 0 || st + lb <= 0) return "Escribe los stones y las libras.";
+  libras = st * 14 + lb;
+} else {
+  var kg = Number(v.kg);
+  if (!(kg > 0)) return "Escribe los kilos.";
+  libras = kg / LB;
+}
+var s = Math.floor(libras / 14 + 1e-9), resto = libras - s * 14;
+var r = [];
+if (v.modo === "st") r.push(["En kilos", f(libras * LB, 2) + " kg", "texto"]);
+r.push(["En stones y libras", s + " st " + f(resto, 1) + " lb", "texto"]);
+r.push(["En stones con decimales", f(libras / 14, 2) + " st", "texto"]);
+r.push(["En libras", f(libras, 1) + " lb", "texto"]);
+if (v.modo === "kg") r.push(["En kilos", f(libras * LB, 2) + " kg", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>En el Reino Unido e Irlanda el peso de las personas se sigue diciendo en <strong>stones y libras</strong>: «I'm 11 stone 4» quiere decir 11 stones y 4 libras. Un stone son exactamente 14 libras, y la libra internacional vale exactamente 0,45359237 kg:</p>
+<code class="formula">1 st = 14 lb = 6,35029318 kg · kilos = (stones × 14 + libras) × 0,45359237</code>
+<h2>Ejemplo</h2>
+<p>11 st 4 lb son 11 × 14 + 4 = 158 libras, y 158 × 0,45359237 = <strong>71,67 kg</strong>. Al revés, 70 kg son 154,3 libras: 11 stones y 0,3 libras.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos es un stone?", "6,35 kg (exactamente 6,35029318 kg)."),
+            ("¿Se usa el stone en Estados Unidos?", "No. En EE. UU. el peso corporal se da solo en libras: 158 lb en lugar de 11 st 4 lb."),
+            ("¿Cuántos stones son 100 kg?", "100 kg son 220,5 libras: 15 stones y 10,5 libras."),
+        ],
+        "relacionadas": ["kg-libras", "onzas-gramos", "imc", "peso-ideal"],
+    },
+    {
+        "slug": "mmhg-a-kpa",
+        "titulo": "Conversor de mmHg a kPa, cmH₂O, mbar y torr",
+        "titulo_seo": "Convertir mmHg a kPa, cmH₂O, mbar, torr e inHg (presión arterial y de gases)",
+        "categoria": "conversores",
+        "descripcion": "Convierte presiones entre milímetros de mercurio (mmHg), kPa, centímetros de agua (cmH₂O), mbar, hPa, torr y pulgadas de mercurio, como la tensión arterial.",
+        "palabras": ["mmhg a kpa", "kpa a mmhg", "cmh2o a mmhg", "mbar a mmhg", "torr a mmhg", "presion arterial kpa", "pulgadas de mercurio"],
+        "intro": "Escribe la presión y elige en qué unidad está.",
+        "campos": [
+            {"id": "x", "etiqueta": "Presión", "valor": 120, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "mmhg", "opciones": [("mmhg", "mmHg (milímetros de mercurio)"), ("kpa", "kPa (kilopascales)"), ("cmh2o", "cmH₂O (centímetros de agua)"), ("mbar", "mbar o hPa"), ("torr", "Torr"), ("inhg", "inHg (pulgadas de mercurio)"), ("pa", "Pa (pascales)")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!isFinite(x)) return "Escribe una presión.";
+var U = { mmhg: 133.322387415, kpa: 1000, cmh2o: 98.0665, mbar: 100, torr: 101325 / 760, inhg: 3386.389, pa: 1 };
+var pa = x * U[v.u];
+var f = function (y) { return y.toLocaleString("es-ES", { maximumSignificantDigits: 6 }); };
+var nombres = [["mmhg", "En mmHg", " mmHg"], ["kpa", "En kPa", " kPa"], ["cmh2o", "En cmH₂O", " cmH₂O"], ["mbar", "En mbar o hPa", " mbar"], ["torr", "En torr", " Torr"], ["inhg", "En pulgadas de mercurio", " inHg"], ["pa", "En pascales", " Pa"]];
+var r = [];
+for (var i = 0; i < nombres.length; i++) if (nombres[i][0] !== v.u) r.push([nombres[i][1], f(pa / U[nombres[i][0]]) + nombres[i][2], "texto"]);
+r.push(["En atmósferas", f(pa / 101325) + " atm", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>El <strong>milímetro de mercurio</strong> (mmHg) es la unidad de la tensión arterial; el <strong>centímetro de agua</strong> (cmH₂O), la de los respiradores y las máquinas de CPAP; el <strong>milibar</strong> o hectopascal, la de la presión atmosférica en los mapas del tiempo, y el <strong>kPa</strong> es la unidad del Sistema Internacional que se usa en muchos países para todo lo anterior.</p>
+<code class="formula">1 mmHg = 133,322 Pa · 1 Torr = 101.325 / 760 Pa = 133,322 Pa · 1 cmH₂O = 98,0665 Pa · 1 mbar = 1 hPa = 100 Pa · 1 inHg = 3.386,39 Pa</code>
+<p>El torr y el mmHg son casi iguales: se diferencian en menos de una parte por millón. 1 kPa son 7,50 mmHg y 1 mmHg son 1,36 cmH₂O.</p>
+<h2>Ejemplo</h2>
+<p>Una tensión de 120/80 mmHg es <strong>16,0/10,7 kPa</strong>. La presión atmosférica normal, 1.013,25 hPa, son 760 mmHg o 29,92 pulgadas de mercurio.</p>
+""",
+        "faq": [
+            ("¿Cuántos kPa son 120 mmHg?", "16 kPa (120 × 0,1333 = 15,999 kPa)."),
+            ("¿Cuántos mmHg es un cmH₂O?", "0,7356 mmHg. Al revés, 1 mmHg son 1,3595 cmH₂O."),
+            ("¿Es lo mismo mmHg que torr?", "En la práctica sí: 1 mmHg son 1,00000014 torr."),
+        ],
+        "relacionadas": ["pascales-atmosferas", "bar-psi", "newton-a-kilogramos", "punto-de-rocio"],
+    },
+    {
+        "slug": "electronvoltios-a-julios",
+        "titulo": "Conversor de electronvoltios a julios",
+        "titulo_seo": "Electronvoltios (eV, keV, MeV) a julios y kJ/mol (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte energía entre electronvoltios (eV, keV, MeV, GeV), julios y kJ/mol o kcal/mol, y calcula la longitud de onda de un fotón con esa energía.",
+        "palabras": ["electronvoltios a julios", "ev a julios", "julios a ev", "mev a julios", "ev a kj/mol", "electronvoltio", "energia del foton"],
+        "intro": "Escribe la energía y elige su unidad. Puedes usar notación científica, como 1.6e-19.",
+        "campos": [
+            {"id": "x", "etiqueta": "Energía", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "ev", "opciones": [("ev", "Electronvoltios (eV)"), ("kev", "keV"), ("mev", "MeV"), ("gev", "GeV"), ("j", "Julios (J)"), ("kjmol", "kJ/mol"), ("kcalmol", "kcal/mol")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe una energía mayor que 0.";
+var E = 1.602176634e-19, NA = 6.02214076e23, H = 6.62607015e-34, C = 299792458;
+var ev = { ev: x, kev: x * 1e3, mev: x * 1e6, gev: x * 1e9, j: x / E, kjmol: x * 1000 / (E * NA), kcalmol: x * 4184 / (E * NA) }[v.u];
+var f = function (y) {
+  if (y !== 0 && (y >= 1e9 || y < 1e-3)) { var s = y.toExponential(5).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); }
+  return y.toLocaleString("es-ES", { maximumSignificantDigits: 6 });
+};
+var lam = H * C / (ev * E) * 1e9;
+var r = [
+  ["En julios", f(ev * E) + " J", "texto"],
+  ["En electronvoltios", f(ev) + " eV", "texto"],
+  ["En MeV", f(ev / 1e6) + " MeV", "texto"],
+  ["Por mol", f(ev * E * NA / 1000) + " kJ/mol (" + f(ev * E * NA / 4184) + " kcal/mol)", "texto"],
+  ["Longitud de onda de un fotón con esa energía", f(lam) + " nm", "texto"],
+];
+return r;
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>Un <strong>electronvoltio</strong> es la energía que gana un electrón al atravesar una diferencia de potencial de 1 voltio. Como la carga del electrón tiene un valor exacto desde 2019, la equivalencia también lo es:</p>
+<code class="formula">1 eV = 1,602176634 × 10⁻¹⁹ J · 1 eV por partícula = 96,485 kJ/mol = 23,061 kcal/mol · λ (nm) = 1.239,84 / E (eV)</code>
+<p>El paso a kJ/mol multiplica por el número de Avogadro: sirve para comparar energías de enlace o de ionización con las tablas de química. La longitud de onda es la de un fotón con esa energía (E = h·c / λ).</p>
+<h2>Ejemplo</h2>
+<p>1 eV son 1,602 × 10⁻¹⁹ J, 96,49 kJ/mol y un fotón infrarrojo de 1.240 nm. Un fotón de luz verde de 550 nm tiene 1.239,84 / 550 = <strong>2,25 eV</strong>.</p>
+""",
+        "faq": [
+            ("¿Cuántos julios es un MeV?", "1,602 × 10⁻¹³ J."),
+            ("¿Cuántos eV tiene un julio?", "6,242 × 10¹⁸ eV."),
+            ("¿Qué energía tienen los rayos X?", "Del orden de los keV: unos 0,1 a 100 keV, con longitudes de onda de 12 a 0,012 nm."),
+        ],
+        "relacionadas": ["julios-a-calorias-kwh", "frecuencia-longitud-onda", "energia-cinetica-potencial", "notacion-cientifica"],
+    },
 ]
