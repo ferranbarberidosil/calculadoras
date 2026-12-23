@@ -3355,7 +3355,7 @@ return [
         "titulo": "Calculadora de hipoteca inversa (orientativa)",
         "titulo_seo": "Hipoteca inversa: renta mensual y deuda que quedaría (cálculo orientativo)",
         "categoria": "prestamos-e-hipotecas",
-        "descripcion": "Calcula de forma orientativa la renta mensual de una hipoteca inversa según el valor de la vivienda y lo que presta el banco, y la deuda que quedaría para los herederos.",
+        "descripcion": "Calcula de forma orientativa la renta mensual de una hipoteca inversa según el valor de tu casa, y la deuda que quedaría para los herederos.",
         "palabras": ["hipoteca inversa", "calculadora hipoteca inversa", "renta hipoteca inversa", "hipoteca inversa mayores 65", "cuanto me dan por hipoteca inversa", "hipoteca inversa herederos"],
         "intro": "Escribe el valor de la vivienda, el porcentaje que te prestaría el banco, el interés y los años que quieres cobrar la renta. Verás la renta mensual y la deuda que se acumularía.",
         "campos": [
