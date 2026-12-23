@@ -150,3 +150,4 @@
 | 2026-12-23 | 5 (publicadas directamente, primeras del apartado Ciencia: movimiento rectilíneo uniforme, MRUA, tiro parabólico, segunda ley de Newton y trabajo y potencia) | 775 |
 | 2026-12-23 | 5 (publicadas directamente, Ciencia: presión, presión hidrostática, ley de los gases ideales, masa molar y calor específico) | 780 |
 | 2026-12-23 | 5 (publicadas directamente, Ciencia: ley de Snell, periodo de un péndulo, ley de Hooke, desintegración radiactiva y fuerza gravitatoria; corregido el formato de valores muy pequeños en trabajo y potencia, presión y calor específico) | 785 |
+| 2026-12-23 | 5 (publicadas directamente: potencia y energía eléctrica (Ciencia) y las primeras de Tecnología e informática: subredes IP, fotos que caben en el móvil, PPI de una pantalla y consumo de un ordenador o consola) | 790 |

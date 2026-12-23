@@ -817,3 +817,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ley-de-hooke — publicada el 2026-12-23
 - [x] desintegracion-radiactiva — publicada el 2026-12-23
 - [x] fuerza-gravitatoria — publicada el 2026-12-23
+- [x] potencia-electrica-energia — publicada el 2026-12-23
+- [x] calculadora-subredes-ip — publicada el 2026-12-23
+- [x] espacio-fotos-movil — publicada el 2026-12-23
+- [x] ppi-pantalla — publicada el 2026-12-23
+- [x] consumo-ordenador — publicada el 2026-12-23

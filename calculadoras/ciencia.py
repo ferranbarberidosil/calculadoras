@@ -760,4 +760,55 @@ return [["Fuerza de atracción (N)", g(F), "texto"], ["Equivale al peso de (kg)"
         ],
         "relacionadas": ["segunda-ley-newton", "notacion-cientifica", "caida-libre"],
     },
+    {
+        "slug": "potencia-electrica-energia",
+        "titulo": "Calculadora de potencia y energía eléctrica (julios y kWh)",
+        "titulo_seo": "Potencia y energía eléctrica: P = V · I y E = P · t",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la potencia de un aparato (P = V · I) y la energía que consume en julios y en kWh según el tiempo que funciona, con su coste.",
+        "palabras": ["potencia electrica", "energia electrica", "julios a kwh", "p = v i", "e = p t", "vatios hora"],
+        "intro": "Pon la potencia del aparato, o la tensión y la corriente, y cuánto tiempo funciona. Verás la energía en julios, vatios hora y kWh.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Conozco", "tipo": "opciones", "valor": "p",
+             "opciones": [("p", "La potencia en vatios"), ("vi", "La tensión y la corriente")]},
+            {"id": "p", "etiqueta": "Potencia", "valor": 2000, "paso": "any", "min": 0, "unidad": "W", "segun": {"modo": {"vi": None}}},
+            {"id": "volt", "etiqueta": "Tensión", "valor": 230, "paso": "any", "min": 0, "unidad": "V", "segun": {"modo": {"p": None}}},
+            {"id": "amp", "etiqueta": "Corriente", "valor": 5, "paso": "any", "min": 0, "unidad": "A", "segun": {"modo": {"p": None}}},
+            {"id": "t", "etiqueta": "Tiempo de funcionamiento", "valor": 30, "paso": "any", "min": 0},
+            {"id": "ut", "etiqueta": "Unidad del tiempo", "tipo": "opciones", "valor": "min",
+             "opciones": [("s", "Segundos"), ("min", "Minutos"), ("h", "Horas")]},
+            {"id": "precio", "etiqueta": "Precio de la luz (opcional)", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh",
+             "ayuda": "Ponlo a 0 si solo quieres la energía."},
+        ],
+        "calculo": r"""
+var P = v.modo === "vi" ? v.volt * v.amp : v.p;
+if (P < 0 || v.t < 0) return "La potencia y el tiempo no pueden ser negativos.";
+var seg = v.t * (v.ut === "h" ? 3600 : v.ut === "min" ? 60 : 1);
+var J = P * seg, kWh = J / 3.6e6;
+var res = [["Energía consumida (kWh)", kWh.toLocaleString("es-ES", { maximumFractionDigits: 4 }), "texto"],
+           ["Energía (julios)", J, "int"], ["Energía (kilojulios)", J / 1000, "num"],
+           ["Energía (vatios hora)", J / 3600, "num"], ["Potencia (W)", P, "num"],
+           ["Energía (kilocalorías)", J / 4184, "num"]];
+if (v.modo === "vi" && v.volt > 0) res.push(["Resistencia equivalente (Ω)", v.volt / (v.amp || NaN), "num"]);
+if (v.precio > 0) res.push(["Coste de la energía", kWh * v.precio, "eur"]);
+return res;
+""",
+        "explicacion": """
+<h2>Potencia eléctrica</h2>
+<p>La potencia es la energía que consume un aparato por segundo. Se mide en vatios (W) y se obtiene multiplicando la tensión por la corriente:</p>
+<code class="formula">P = V · I</code>
+<h2>Energía consumida</h2>
+<p>La energía es la potencia por el tiempo. En el Sistema Internacional se mide en julios (1 J = 1 W durante 1 s); en las facturas de la luz se usa el kilovatio hora:</p>
+<code class="formula">E (J) = P (W) · t (s) &nbsp;&nbsp; 1 kWh = 3 600 000 J</code>
+<h2>Ejemplo</h2>
+<p>Un secador de 2000 W encendido 30 minutos (1800 s) consume 2000 · 1800 = 3 600 000 J, es decir, <strong>1 kWh</strong>. A 0,15 €/kWh cuesta 0,15 €.</p>
+<p>Con tensión y corriente: un aparato a 230 V que toma 5 A tiene 230 · 5 = 1150 W de potencia.</p>
+""",
+        "faq": [
+            ("¿Cuántos julios tiene un kWh?", "3 600 000 julios (3,6 MJ): 1000 vatios durante 3600 segundos."),
+            ("¿Qué diferencia hay entre potencia y energía?", "La potencia es el ritmo al que se consume la energía (W); la energía es el total consumido en un tiempo (J o kWh). Un aparato potente apenas gasta si funciona poco rato."),
+            ("¿La fórmula P = V · I vale para cualquier aparato?", "Vale en corriente continua y en aparatos resistivos (estufas, hervidores). En motores o fuentes de alimentación en alterna hay que multiplicar además por el factor de potencia, que suele estar entre 0,8 y 1."),
+        ],
+        "relacionadas": ["consumo-electrico", "julios-a-calorias-kwh", "ley-de-ohm", "vatios-a-amperios"],
+    },
 ]

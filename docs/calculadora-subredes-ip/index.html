@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de subredes IPv4: máscara, red, broadcast y hosts | TodoCalcula</title>
+<meta name="description" content="Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.">
+<link rel="canonical" href="https://todocalcula.es/calculadora-subredes-ip/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de subredes IPv4: máscara, red, broadcast y hosts | TodoCalcula">
+<meta property="og:description" content="Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.">
+<meta property="og:url" content="https://todocalcula.es/calculadora-subredes-ip/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de subredes IP (máscara, rango y hosts)", "url": "https://todocalcula.es/calculadora-subredes-ip/", "description": "Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué máscara corresponde a cada prefijo?", "acceptedAnswer": {"@type": "Answer", "text": "/8 es 255.0.0.0, /16 es 255.255.0.0, /24 es 255.255.255.0, /25 es 255.255.255.128, /26 es 255.255.255.192, /27 es 255.255.255.224 y /28 es 255.255.255.240."}}, {"@type": "Question", "name": "¿Qué IP son privadas?", "acceptedAnswer": {"@type": "Answer", "text": "Las de los rangos 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16 (RFC 1918). Se usan en redes de casa y de empresa y no salen a internet sin NAT."}}, {"@type": "Question", "name": "¿Sirve para IPv6?", "acceptedAnswer": {"@type": "Answer", "text": "No: esta calculadora es para IPv4. En IPv6 las subredes suelen ser /64 y no hay dirección de broadcast."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de subredes IP (máscara, rango y hosts)", "item": "https://todocalcula.es/calculadora-subredes-ip/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de subredes IP (máscara, rango y hosts)</span></nav>
+  <h1>Calculadora de subredes IP (máscara, rango y hosts)</h1>
+  <p class="intro">Escribe una dirección IPv4 y el prefijo de la subred (el número que va tras la barra, como /24). También puedes escribirlo junto: 192.168.1.10/24.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ip"><span class="et">Dirección IP</span><input type="text" autocomplete="off" id="ip" name="ip" value="192.168.1.10" placeholder="192.168.1.10/24"></label><label class="campo" for="pre"><span class="et">Prefijo de red (CIDR)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="32" id="pre" name="pre" value="24"><span>/</span></div><small>Si lo escribes en la IP con barra, se usa ese.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula una subred</h2>
+<p>Una dirección IPv4 tiene 32 bits. El <strong>prefijo</strong> (/24, /16…) dice cuántos de esos bits son de la red; el resto identifica a cada equipo dentro de ella.</p>
+<code class="formula">direcciones = 2^(32 − prefijo) &nbsp;&nbsp; hosts útiles = direcciones − 2</code>
+<p>Se restan dos porque la primera dirección es la <strong>de red</strong> y la última es la de <strong>broadcast</strong> (difusión a todos). La máscara son los bits de red a 1: un /24 es 255.255.255.0.</p>
+<h2>Ejemplo</h2>
+<p>192.168.1.10/24: la red es 192.168.1.0, el broadcast 192.168.1.255 y los equipos pueden usar de 192.168.1.1 a 192.168.1.254, es decir, <strong>254 hosts</strong>.</p>
+<p>Casos especiales: un /31 se usa en enlaces entre dos routers y sus dos direcciones son útiles (RFC 3021), y un /32 es un único equipo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué máscara corresponde a cada prefijo?</summary><p>/8 es 255.0.0.0, /16 es 255.255.0.0, /24 es 255.255.255.0, /25 es 255.255.255.128, /26 es 255.255.255.192, /27 es 255.255.255.224 y /28 es 255.255.255.240.</p></details><details><summary>¿Qué IP son privadas?</summary><p>Las de los rangos 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16 (RFC 1918). Se usan en redes de casa y de empresa y no salen a internet sin NAT.</p></details><details><summary>¿Sirve para IPv6?</summary><p>No: esta calculadora es para IPv4. En IPv6 las subredes suelen ser /64 y no hay dirección de broadcast.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../megabits-a-megabytes/"><strong>Pasar Mbps a MB/s (megabits a megabytes por segundo)</strong><span>Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.</span></a><a class="tarjeta" href="../velocidad-internet-necesaria/"><strong>Qué velocidad de fibra necesito en casa</strong><span>Calcula cuántos megas de fibra necesitas según cuántas personas ven series en 4K o HD, juegan online, teletrabajan o hacen videollamadas a la vez.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a><a class="tarjeta" href="../consumo-ordenador/"><strong>¿Cuánto gasta de luz un ordenador o una consola?</strong><span>Calcula cuánto gasta de luz al mes y al año tu PC, portátil, PlayStation, Xbox o Switch según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ip", "tipo": "texto"}, {"id": "pre", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var s = String(v.ip).trim(), pre = v.pre;
+if (s.indexOf("/") >= 0) { var pp = s.split("/"); s = pp[0].trim(); pre = Number(pp[1]); }
+var o = s.split(".");
+if (o.length !== 4) return "Escribe una IP con cuatro números separados por puntos, como 192.168.1.10.";
+var ip = 0;
+for (var i = 0; i < 4; i++) {
+  if (!/^\d{1,3}$/.test(o[i]) || Number(o[i]) > 255) return "Cada número de la IP tiene que ir de 0 a 255.";
+  ip = ip * 256 + Number(o[i]);
+}
+if (!(pre >= 0 && pre <= 32 && Math.floor(pre) === pre)) return "El prefijo tiene que ser un número entero entre 0 y 32.";
+var total = Math.pow(2, 32 - pre), red = Math.floor(ip / total) * total, bc = red + total - 1;
+var aIP = function (n) { return [Math.floor(n / 16777216) % 256, Math.floor(n / 65536) % 256, Math.floor(n / 256) % 256, n % 256].join("."); };
+var hosts = pre <= 30 ? total - 2 : (pre === 31 ? 2 : 1);
+var ini = pre <= 30 ? red + 1 : red, fin = pre <= 30 ? bc - 1 : bc;
+var a = Math.floor(ip / 16777216), b = Math.floor(ip / 65536) % 256;
+var tipo = "Pública";
+if (a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)) tipo = "Privada (RFC 1918)";
+else if (a === 127) tipo = "Loopback (el propio equipo)";
+else if (a === 169 && b === 254) tipo = "Enlace local (APIPA)";
+else if (a === 100 && b >= 64 && b <= 127) tipo = "Compartida CGNAT (RFC 6598)";
+else if (a >= 224 && a <= 239) tipo = "Multicast";
+else if (a >= 240) tipo = "Reservada";
+var clase = a < 128 ? "A" : a < 192 ? "B" : a < 224 ? "C" : a < 240 ? "D" : "E";
+return [["Rango de IP útiles", aIP(ini) + " – " + aIP(fin), "texto"],
+        ["Máscara de subred", aIP(4294967296 - total) + " (/" + pre + ")", "texto"],
+        ["Dirección de red", aIP(red), "texto"],
+        ["Dirección de broadcast", pre <= 30 ? aIP(bc) : "No tiene (/" + pre + ")", "texto"],
+        ["Hosts útiles", hosts, "int"], ["Direcciones en total", total, "int"],
+        ["Máscara comodín (wildcard)", aIP(total - 1), "texto"],
+        ["Tipo de dirección", tipo + " · clase " + clase, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
