@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de capacidad de un equipo: horas reales disponibles en un mes o sprint | TodoCalcula</title>
+<meta name="description" content="Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.">
+<link rel="canonical" href="https://todocalcula.es/capacidad-equipo-horas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de capacidad de un equipo: horas reales disponibles en un mes o sprint | TodoCalcula">
+<meta property="og:description" content="Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.">
+<meta property="og:url" content="https://todocalcula.es/capacidad-equipo-horas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Capacidad de un equipo en horas", "url": "https://todocalcula.es/capacidad-equipo-horas/", "description": "Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué porcentaje de la jornada se va en reuniones?", "acceptedAnswer": {"@type": "Answer", "text": "Depende mucho del equipo, pero entre un 10 % y un 25 % es habitual. Mira el calendario de una semana normal para calcular el vuestro."}}, {"@type": "Question", "name": "¿Por qué reservar un margen para imprevistos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque siempre surgen incidencias, dudas o ayudas a otros equipos. Si planificáis el 100 % de las horas, casi nunca terminaréis lo previsto."}}, {"@type": "Question", "name": "¿Cuento los festivos como ausencias?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si caen en días que habéis contado como laborables. Si ya los has quitado de los días laborables, no los sumes otra vez."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Capacidad de un equipo en horas", "item": "https://todocalcula.es/capacidad-equipo-horas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Capacidad de un equipo en horas</span></nav>
+  <h1>Capacidad de un equipo en horas</h1>
+  <p class="intro">Escribe cuántas personas sois, los días del periodo y las ausencias. Verás las horas que de verdad podéis dedicar al trabajo planificado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="p"><span class="et">Personas en el equipo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="p" name="p" value="5"><span>personas</span></div></label><label class="campo" for="d"><span class="et">Días laborables del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="d" name="d" value="10"><span>días</span></div><small>Un sprint de dos semanas tiene 10; un mes, unos 21.</small></label><label class="campo" for="h"><span class="et">Horas de jornada al día</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="h" name="h" value="8"><span>h</span></div></label><label class="campo" for="aus"><span class="et">Días de ausencia de todo el equipo (vacaciones, festivos, bajas)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="aus" name="aus" value="4"><span>días</span></div><small>Suma los días que falta cada persona. Si dos personas faltan 2 días, pon 4.</small></label><label class="campo" for="reu"><span class="et">Tiempo en reuniones y tareas fijas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="reu" name="reu" value="15"><span>%</span></div></label><label class="campo" for="imp"><span class="et">Margen para imprevistos y soporte</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="imp" name="imp" value="10"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">horas brutas = personas × días laborables × horas al día</code>
+<code class="formula">horas disponibles = (horas brutas − ausencias × horas al día) × (1 − % reuniones) × (1 − % imprevistos)</code>
+<p>Primero se quitan los días que falta cada persona; después, la parte de la jornada que se va en reuniones, correo y tareas fijas; y por último un margen para imprevistos, incidencias o soporte.</p>
+<h2>Ejemplo</h2>
+<p>Un equipo de 5 personas en un sprint de 10 días, con jornadas de 8 horas, tiene 400 horas brutas. Con 4 días de ausencias se quedan en 368. Si un 15 % se va en reuniones quedan 312,8, y reservando un 10 % para imprevistos quedan <strong>281,52 horas</strong>: unas 56,3 horas por persona, el 70 % de las horas brutas.</p>
+<h2>Cómo usarlo</h2>
+<p>Compara las horas disponibles con las estimaciones de las tareas que queréis hacer. Si planificáis por puntos de historia, la calculadora de velocidad del sprint os dirá cuántos sprints necesitáis.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué porcentaje de la jornada se va en reuniones?</summary><p>Depende mucho del equipo, pero entre un 10 % y un 25 % es habitual. Mira el calendario de una semana normal para calcular el vuestro.</p></details><details><summary>¿Por qué reservar un margen para imprevistos?</summary><p>Porque siempre surgen incidencias, dudas o ayudas a otros equipos. Si planificáis el 100 % de las horas, casi nunca terminaréis lo previsto.</p></details><details><summary>¿Cuento los festivos como ausencias?</summary><p>Sí, si caen en días que habéis contado como laborables. Si ya los has quitado de los días laborables, no los sumes otra vez.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../horas-trabajo-mes/"><strong>Horas de trabajo en un mes</strong><span>Calcula cuántos días laborables y horas de trabajo tiene un mes concreto según tu jornada, los días que trabajas y los festivos.</span></a><a class="tarjeta" href="../equivalente-tiempo-completo/"><strong>Equivalente a tiempo completo (FTE)</strong><span>Convierte una plantilla con jornadas distintas en puestos equivalentes a tiempo completo (FTE o ETC) y calcula la jornada media.</span></a><a class="tarjeta" href="../horas-facturables-ocupacion/"><strong>Horas facturables y tasa de ocupación</strong><span>Calcula el porcentaje de horas facturables de un profesional o equipo, lo que ingresa por hora trabajada y lo que deja de ganar frente a su objetivo.</span></a><a class="tarjeta" href="../productividad-por-hora/"><strong>Productividad por hora y por empleado</strong><span>Calcula la productividad de un negocio o equipo: ventas o unidades por hora trabajada y por empleado, y lo que genera cada euro de coste de personal.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "p", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "aus", "tipo": "numero"}, {"id": "reu", "tipo": "numero"}, {"id": "imp", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var bruto = v.p * v.d * v.h;
+var ausH = v.aus * v.h;
+if (ausH > bruto) return "Las ausencias no pueden sumar más días que los que tiene el equipo en el periodo.";
+var presencia = bruto - ausH;
+var trasReu = presencia * (1 - v.reu / 100);
+var neto = trasReu * (1 - v.imp / 100);
+return [
+  ["Horas disponibles para el trabajo planificado", neto, "horas"],
+  ["Por persona", neto / v.p, "horas"],
+  ["Por persona y día laborable", neto / v.p / v.d, "horas"],
+  ["Horas brutas del equipo", bruto, "horas"],
+  ["Horas perdidas por ausencias", ausH, "horas"],
+  ["Horas en reuniones y tareas fijas", presencia - trasReu, "horas"],
+  ["Horas reservadas para imprevistos", trasReu - neto, "horas"],
+  ["Capacidad real sobre las horas brutas", bruto > 0 ? neto / bruto * 100 : 0, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

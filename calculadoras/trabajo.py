@@ -3658,4 +3658,289 @@ return res;
         ],
         "relacionadas": ["sueldo-por-hora", "cuota-autonomo", "tarifa-freelance", "sueldo-a-destajo"],
     },
+    {
+        "slug": "capacidad-equipo-horas",
+        "titulo": "Capacidad de un equipo en horas",
+        "titulo_seo": "Calculadora de capacidad de un equipo: horas reales disponibles en un mes o sprint",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.",
+        "palabras": ["capacidad del equipo", "capacidad sprint horas", "horas disponibles equipo", "planificar capacidad equipo", "capacity planning", "horas reales de trabajo equipo"],
+        "intro": "Escribe cuántas personas sois, los días del periodo y las ausencias. Verás las horas que de verdad podéis dedicar al trabajo planificado.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas en el equipo", "valor": 5, "unidad": "personas", "min": 1, "paso": 1},
+            {"id": "d", "etiqueta": "Días laborables del periodo", "valor": 10, "unidad": "días", "min": 1, "paso": 1, "ayuda": "Un sprint de dos semanas tiene 10; un mes, unos 21."},
+            {"id": "h", "etiqueta": "Horas de jornada al día", "valor": 8, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "aus", "etiqueta": "Días de ausencia de todo el equipo (vacaciones, festivos, bajas)", "valor": 4, "unidad": "días", "min": 0, "paso": 0.5, "ayuda": "Suma los días que falta cada persona. Si dos personas faltan 2 días, pon 4."},
+            {"id": "reu", "etiqueta": "Tiempo en reuniones y tareas fijas", "valor": 15, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "imp", "etiqueta": "Margen para imprevistos y soporte", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+var bruto = v.p * v.d * v.h;
+var ausH = v.aus * v.h;
+if (ausH > bruto) return "Las ausencias no pueden sumar más días que los que tiene el equipo en el periodo.";
+var presencia = bruto - ausH;
+var trasReu = presencia * (1 - v.reu / 100);
+var neto = trasReu * (1 - v.imp / 100);
+return [
+  ["Horas disponibles para el trabajo planificado", neto, "horas"],
+  ["Por persona", neto / v.p, "horas"],
+  ["Por persona y día laborable", neto / v.p / v.d, "horas"],
+  ["Horas brutas del equipo", bruto, "horas"],
+  ["Horas perdidas por ausencias", ausH, "horas"],
+  ["Horas en reuniones y tareas fijas", presencia - trasReu, "horas"],
+  ["Horas reservadas para imprevistos", trasReu - neto, "horas"],
+  ["Capacidad real sobre las horas brutas", bruto > 0 ? neto / bruto * 100 : 0, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas brutas = personas × días laborables × horas al día</code>
+<code class="formula">horas disponibles = (horas brutas − ausencias × horas al día) × (1 − % reuniones) × (1 − % imprevistos)</code>
+<p>Primero se quitan los días que falta cada persona; después, la parte de la jornada que se va en reuniones, correo y tareas fijas; y por último un margen para imprevistos, incidencias o soporte.</p>
+<h2>Ejemplo</h2>
+<p>Un equipo de 5 personas en un sprint de 10 días, con jornadas de 8 horas, tiene 400 horas brutas. Con 4 días de ausencias se quedan en 368. Si un 15 % se va en reuniones quedan 312,8, y reservando un 10 % para imprevistos quedan <strong>281,52 horas</strong>: unas 56,3 horas por persona, el 70 % de las horas brutas.</p>
+<h2>Cómo usarlo</h2>
+<p>Compara las horas disponibles con las estimaciones de las tareas que queréis hacer. Si planificáis por puntos de historia, la calculadora de velocidad del sprint os dirá cuántos sprints necesitáis.</p>
+""",
+        "faq": [
+            ("¿Qué porcentaje de la jornada se va en reuniones?", "Depende mucho del equipo, pero entre un 10 % y un 25 % es habitual. Mira el calendario de una semana normal para calcular el vuestro."),
+            ("¿Por qué reservar un margen para imprevistos?", "Porque siempre surgen incidencias, dudas o ayudas a otros equipos. Si planificáis el 100 % de las horas, casi nunca terminaréis lo previsto."),
+            ("¿Cuento los festivos como ausencias?", "Sí, si caen en días que habéis contado como laborables. Si ya los has quitado de los días laborables, no los sumes otra vez."),
+        ],
+        "relacionadas": ["horas-trabajo-mes", "equivalente-tiempo-completo", "horas-facturables-ocupacion", "productividad-por-hora"],
+    },
+    {
+        "slug": "tarifa-traduccion-palabra",
+        "titulo": "Tarifa de traducción por palabra",
+        "titulo_seo": "Calculadora de tarifa de traducción: precio por palabra, presupuesto y lo que sale por hora",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el presupuesto de una traducción según las palabras y la tarifa, con descuento por repeticiones, y cuánto ganas por hora y por día.",
+        "palabras": ["tarifa traduccion por palabra", "cuanto cobrar por traducir", "precio traduccion por palabra", "presupuesto traduccion", "cuanto gana un traductor por hora", "tarifa traductor freelance"],
+        "intro": "Escribe cuántas palabras tiene el texto, tu tarifa y cuántas palabras traduces por hora. Verás el presupuesto, el tiempo que te llevará y lo que ganas por hora.",
+        "campos": [
+            {"id": "pal", "etiqueta": "Palabras del texto original", "valor": 5000, "unidad": "palabras", "min": 0, "paso": 100},
+            {"id": "tar", "etiqueta": "Tarifa por palabra", "valor": 0.08, "unidad": "€", "min": 0, "paso": 0.005},
+            {"id": "rep", "etiqueta": "Palabras repetidas o de la memoria de traducción", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "desc", "etiqueta": "Descuento que aplicas a esas palabras", "valor": 70, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "Muchas agencias pagan las repeticiones a un 30 % de la tarifa, es decir, con un 70 % de descuento."},
+            {"id": "vel", "etiqueta": "Palabras que traduces por hora", "valor": 400, "unidad": "palabras", "min": 1, "paso": 25},
+            {"id": "rev", "etiqueta": "Tiempo extra de revisión", "valor": 20, "unidad": "%", "min": 0, "paso": 5},
+            {"id": "hd", "etiqueta": "Horas que traduces al día", "valor": 6, "unidad": "h", "min": 0.5, "paso": 0.5},
+        ],
+        "calculo": r"""
+if (v.pal <= 0) return "Escribe cuántas palabras tiene el texto.";
+var nuevas = v.pal * (1 - v.rep / 100);
+var reps = v.pal * v.rep / 100;
+var precio = nuevas * v.tar + reps * v.tar * (1 - v.desc / 100);
+var horas = (nuevas / v.vel + reps / v.vel * 0.2) * (1 + v.rev / 100);
+return [
+  ["Presupuesto de la traducción", precio, "eur"],
+  ["Tarifa media por palabra", precio / v.pal, "num"],
+  ["Horas de trabajo estimadas", horas, "horas"],
+  ["Días de trabajo", horas / v.hd, "num"],
+  ["Lo que ganas por hora", horas > 0 ? precio / horas : 0, "eur"],
+  ["Por cada 1.000 palabras", precio / v.pal * 1000, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">presupuesto = palabras nuevas × tarifa + palabras repetidas × tarifa × (1 − descuento)</code>
+<code class="formula">horas = (palabras nuevas / velocidad + palabras repetidas / velocidad × 0,2) × (1 + % revisión)</code>
+<p>Las palabras repetidas o que ya están en tu memoria de traducción se cobran con descuento, y suponemos que te llevan una quinta parte del tiempo de una palabra nueva. A todo se le añade el tiempo de revisión.</p>
+<h2>Ejemplo</h2>
+<p>Un texto de 5.000 palabras a 0,08 € con un 10 % de repeticiones: 4.500 palabras nuevas son 360 € y las 500 repetidas, con un 70 % de descuento, 12 €. El presupuesto es de <strong>372 €</strong>. A 400 palabras por hora y con un 20 % de revisión tardarás unas 13,8 horas, así que ganas unos 27 € por hora.</p>
+<h2>Cómo usarlo</h2>
+<p>Si lo que ganas por hora no te llega para cubrir tus gastos e impuestos, sube la tarifa o negocia el descuento por repeticiones. La calculadora de tarifa freelance te dice cuánto necesitas cobrar por hora.</p>
+""",
+        "faq": [
+            ("¿Cuántas palabras traduce un traductor por hora?", "Depende del tema y de la pareja de idiomas, pero suele estar entre 300 y 500 palabras por hora en textos generales, y bastante menos en textos técnicos o jurídicos."),
+            ("¿Se cobra por palabra del original o de la traducción?", "Lo más habitual es cobrar por palabra del texto original, porque se conoce antes de empezar y permite dar un presupuesto cerrado."),
+            ("¿El precio incluye IVA?", "No. La calculadora da el precio sin impuestos; súmale el IVA o aplica la retención que corresponda según tu situación y la del cliente."),
+        ],
+        "relacionadas": ["tarifa-freelance", "presupuesto-proyecto-freelance", "contador-de-palabras", "horas-facturables-ocupacion"],
+    },
+    {
+        "slug": "calculo-horas-nomina-quincena",
+        "titulo": "Horas trabajadas en una quincena",
+        "titulo_seo": "Calculadora de horas trabajadas en una quincena con horas de entrada y salida",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Suma las horas trabajadas en una quincena a partir de las horas de entrada y salida de cada día, resta las pausas y calcula el pago.",
+        "palabras": ["horas trabajadas quincena", "calcular horas quincena", "sumar horas de entrada y salida", "horas trabajadas por quincena", "calculo de horas para nomina", "pago quincenal por horas"],
+        "intro": "Escribe la hora de entrada y de salida de cada día de la quincena. Sumamos las horas, restamos las pausas y te decimos cuánto cobras.",
+        "campos": [
+            {"id": "dias", "etiqueta": "Entrada y salida de cada día", "tipo": "texto", "valor": "8:00-16:00; 8:00-16:00; 8:00-17:30; 8:00-16:00; 9:00-14:00; 8:00-16:00; 8:00-16:00; 8:00-16:00; 8:00-18:00; 8:00-16:00", "ejemplo": "Por ejemplo: 8:00-16:00; 8:00-14:00 16:00-19:00; 22:00-6:00", "ayuda": "Separa los días con punto y coma. Si un día tienes jornada partida, escribe los dos tramos separados por un espacio. Si sales después de medianoche, también vale."},
+            {"id": "pausa", "etiqueta": "Pausa sin pagar cada día", "valor": 0, "unidad": "min", "min": 0, "paso": 5},
+            {"id": "ord", "etiqueta": "Horas ordinarias de la quincena", "valor": 80, "unidad": "h", "min": 0, "paso": 1, "ayuda": "Las que marca tu contrato para la quincena. Lo que pase de ahí cuenta como horas extra."},
+            {"id": "ph", "etiqueta": "Precio de la hora ordinaria", "valor": 10, "unidad": "€", "min": 0, "paso": 0.25},
+            {"id": "phe", "etiqueta": "Precio de la hora extra", "valor": 12, "unidad": "€", "min": 0, "paso": 0.25},
+        ],
+        "calculo": r"""
+var dias = String(v.dias || "").split(/[;\n]+/), total = 0, n = 0, malo = "";
+for (var i = 0; i < dias.length; i++) {
+  var d = dias[i].trim();
+  if (!d) continue;
+  var tramos = d.match(/\d{1,2}[:.h]?\d{0,2}\s*-\s*\d{1,2}[:.h]?\d{0,2}/g);
+  if (!tramos) { malo = d; break; }
+  var mins = 0;
+  for (var j = 0; j < tramos.length; j++) {
+    var p = tramos[j].split("-").map(function (s) {
+      var m = s.trim().match(/^(\d{1,2})(?:[:.h](\d{1,2}))?$/);
+      if (!m) return NaN;
+      var hh = +m[1], mm = m[2] ? +m[2] : 0;
+      return hh <= 24 && mm < 60 ? hh * 60 + mm : NaN;
+    });
+    if (isNaN(p[0]) || isNaN(p[1])) { malo = tramos[j]; break; }
+    var dur = p[1] - p[0];
+    if (dur <= 0) dur += 1440;
+    mins += dur;
+  }
+  if (malo) break;
+  mins = Math.max(0, mins - v.pausa);
+  total += mins; n++;
+}
+if (malo) return "No entiendo «" + malo + "». Escribe cada día así: 8:00-16:00.";
+if (!n) return "Escribe al menos un día con su hora de entrada y de salida.";
+var h = total / 60;
+var hOrd = Math.min(h, v.ord), hExt = Math.max(0, h - v.ord);
+return [
+  ["Horas trabajadas en la quincena", h, "horas"],
+  ["Días trabajados", n, "int"],
+  ["Media de horas por día", h / n, "horas"],
+  ["Horas ordinarias", hOrd, "horas"],
+  ["Horas extra", hExt, "horas"],
+  ["Pago de las horas ordinarias", hOrd * v.ph, "eur"],
+  ["Pago de las horas extra", hExt * v.phe, "eur"],
+  ["Total bruto de la quincena", hOrd * v.ph + hExt * v.phe, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada día restamos la hora de entrada a la de salida. Si la salida es anterior a la entrada (por ejemplo, de 22:00 a 6:00), entendemos que has salido al día siguiente y sumamos 24 horas. A cada día le quitamos la pausa que no se paga.</p>
+<code class="formula">horas extra = horas trabajadas − horas ordinarias de la quincena (si sale positivo)</code>
+<code class="formula">pago = horas ordinarias × precio + horas extra × precio de la hora extra</code>
+<h2>Ejemplo</h2>
+<p>Con los 10 días del ejemplo salen 80,5 horas: siete días de 8 horas, uno de 9,5, uno de 10 y uno de 5. Con 80 horas ordinarias a 10 € y 0,5 horas extra a 12 €, la quincena es de <strong>806 € brutos</strong>.</p>
+<p>El resultado es bruto: de él se descuentan las cotizaciones y las retenciones que correspondan en tu nómina.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo una jornada partida?", "Pon los dos tramos del día separados por un espacio, por ejemplo: 8:00-14:00 16:00-19:00. Se suman los dos."),
+            ("¿Y si trabajo de noche?", "Escribe la entrada y la salida tal cual, por ejemplo 22:00-6:00. La calculadora entiende que sales al día siguiente y cuenta 8 horas."),
+            ("¿Cuántas horas tiene una quincena?", "Con una jornada de 40 horas semanales, una quincena de dos semanas tiene 80 horas ordinarias. Si cobras por quincenas naturales (del 1 al 15), depende de los días laborables de cada mes."),
+        ],
+        "relacionadas": ["calculadora-horas", "horas-trabajadas-semana", "horas-trabajo-mes", "sueldo-semanal-quincenal-mensual"],
+    },
+    {
+        "slug": "erlang-c-agentes-call-center",
+        "titulo": "Agentes necesarios en un call center (Erlang C)",
+        "titulo_seo": "Calculadora Erlang C: cuántos agentes necesita un call center o atención al cliente",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula con la fórmula de Erlang C cuántos agentes necesitas para atender las llamadas con el nivel de servicio que quieres y el tiempo medio de espera.",
+        "palabras": ["calculadora erlang", "erlang c", "cuantos agentes necesito call center", "dimensionamiento call center", "nivel de servicio 80/20", "calculo de agentes atencion al cliente"],
+        "intro": "Escribe cuántas llamadas recibes en una hora, cuánto dura cada una y el nivel de servicio que buscas. Te decimos cuántos agentes necesitas en esa hora.",
+        "campos": [
+            {"id": "ll", "etiqueta": "Llamadas en la hora", "valor": 100, "unidad": "llamadas", "min": 0, "paso": 1},
+            {"id": "aht", "etiqueta": "Duración media de cada llamada (con el trabajo posterior)", "valor": 180, "unidad": "s", "min": 1, "paso": 5, "ayuda": "El tiempo medio de gestión (AHT): conversación, espera y lo que tarda el agente en cerrar la llamada."},
+            {"id": "obj", "etiqueta": "Porcentaje de llamadas que quieres atender a tiempo", "valor": 80, "unidad": "%", "min": 1, "max": 99.9, "paso": 1},
+            {"id": "t", "etiqueta": "En cuántos segundos como máximo", "valor": 20, "unidad": "s", "min": 0, "paso": 5},
+            {"id": "shr", "etiqueta": "Tiempo de los agentes no disponible (pausas, formación, ausencias)", "valor": 30, "unidad": "%", "min": 0, "max": 90, "paso": 1},
+        ],
+        "calculo": r"""
+var A = v.ll * v.aht / 3600;
+if (A <= 0) return "Escribe cuántas llamadas recibes y cuánto duran.";
+function datos(N) {
+  // Erlang C con sumas iterativas para no desbordar
+  var term = 1, suma = 1;
+  for (var k = 1; k < N; k++) { term = term * A / k; suma += term; }
+  var ultimo = term * A / N * N / (N - A);
+  var pw = ultimo / (suma + ultimo);
+  var sl = 1 - pw * Math.exp(-(N - A) * v.t / v.aht);
+  var asa = pw * v.aht / (N - A);
+  return [pw, sl, asa];
+}
+var N = Math.floor(A) + 1, r = datos(N);
+while (r[1] < v.obj / 100 && N < 5000) { N++; r = datos(N); }
+var tot = Math.ceil(N / (1 - v.shr / 100));
+return [
+  ["Agentes atendiendo en esa hora", N, "int"],
+  ["Agentes en plantilla para esa hora (con pausas y ausencias)", tot, "int"],
+  ["Nivel de servicio conseguido", r[1] * 100, "pct"],
+  ["Llamadas que tendrán que esperar", r[0] * 100, "pct"],
+  ["Tiempo medio de espera (segundos)", r[2], "num"],
+  ["Tráfico (erlangs)", A, "num"],
+  ["Ocupación de los agentes", A / N * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tráfico, en erlangs, son las horas de llamadas que llegan en una hora:</p>
+<code class="formula">A = llamadas por hora × duración media (s) / 3.600</code>
+<p>Con N agentes, la fórmula de Erlang C da la probabilidad de que una llamada tenga que esperar (P<sub>w</sub>). A partir de ella:</p>
+<code class="formula">nivel de servicio = 1 − P<sub>w</sub> × e<sup>−(N − A) × tiempo objetivo / duración media</sup></code>
+<code class="formula">espera media (s) = P<sub>w</sub> × duración media / (N − A)</code>
+<p>La calculadora prueba con 1, 2, 3… agentes más que el tráfico hasta llegar al nivel de servicio que pides. Después divide por el tiempo disponible para saber cuántas personas tienen que estar en el turno.</p>
+<h2>Ejemplo</h2>
+<p>100 llamadas en una hora de 3 minutos cada una son 5 erlangs. Para atender el 80 % en menos de 20 segundos hacen falta <strong>8 agentes</strong> atendiendo: con ellos se atiende a tiempo alrededor del 88 % y la espera media es de unos 10 segundos. Con un 30 % de tiempo no disponible, en el turno tienen que estar 12 personas.</p>
+<h2>Limitaciones</h2>
+<p>Erlang C supone que nadie cuelga mientras espera y que las llamadas llegan al azar. En la práctica algunos clientes abandonan, así que el resultado es un poco conservador. Calcula cada franja horaria por separado: las horas punta necesitan más agentes.</p>
+""",
+        "faq": [
+            ("¿Qué es el nivel de servicio 80/20?", "Que el 80 % de las llamadas se atiendan en menos de 20 segundos. Es el objetivo más habitual en atención al cliente, aunque cada empresa fija el suyo."),
+            ("¿Qué es un erlang?", "Una unidad de tráfico: una hora de llamadas atendidas en una hora. Si llegan 5 erlangs, como mínimo necesitas 5 agentes ocupados todo el tiempo."),
+            ("¿Sirve para chats o correos?", "Para chats con una conversación por agente, sí. Para correos o tickets, que no exigen respuesta inmediata, es mejor calcular por volumen de trabajo y horas disponibles."),
+            ("¿Qué es el shrinkage?", "El porcentaje del tiempo pagado en el que los agentes no atienden: descansos, formación, reuniones, vacaciones y bajas. Suele estar entre el 25 % y el 35 %."),
+        ],
+        "relacionadas": ["capacidad-equipo-horas", "equivalente-tiempo-completo", "turnos-rotativos-horas", "tasa-absentismo"],
+    },
+    {
+        "slug": "velocidad-sprint-backlog",
+        "titulo": "Cuántos sprints faltan para terminar el backlog",
+        "titulo_seo": "Calculadora de velocidad del equipo: sprints y fecha para terminar el backlog",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la velocidad media de tu equipo con los últimos sprints y estima cuántos sprints y qué fecha necesitáis para terminar el backlog.",
+        "palabras": ["velocidad del equipo scrum", "cuantos sprints faltan", "calcular velocidad sprint", "fecha fin proyecto scrum", "puntos de historia por sprint", "release planning"],
+        "intro": "Escribe los puntos que completasteis en los últimos sprints y los que quedan en el backlog. Verás cuántos sprints faltan en el mejor, el medio y el peor caso.",
+        "campos": [
+            {"id": "vel", "etiqueta": "Puntos completados en los últimos sprints", "tipo": "texto", "valor": "21 18 25 20 23", "ejemplo": "Por ejemplo: 21 18 25 20", "ayuda": "Separados por espacios. Cuantos más sprints pongas, mejor la estimación."},
+            {"id": "back", "etiqueta": "Puntos que quedan en el backlog", "valor": 150, "unidad": "puntos", "min": 0, "paso": 1},
+            {"id": "sem", "etiqueta": "Duración del sprint", "valor": 2, "unidad": "semanas", "min": 1, "paso": 1},
+            {"id": "ini", "etiqueta": "Fecha de inicio del próximo sprint", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var nums = String(v.vel || "").replace(/,/g, ".").split(/[\s;]+/).filter(function (s) { return s !== ""; }).map(Number);
+if (!nums.length || nums.some(function (x) { return !isFinite(x) || x < 0; })) return "Escribe los puntos de cada sprint separados por espacios, por ejemplo: 21 18 25.";
+var media = nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
+var mn = Math.min.apply(null, nums), mx = Math.max.apply(null, nums);
+if (media <= 0 || mn <= 0) return "Los puntos de cada sprint tienen que ser mayores que 0.";
+var sMed = Math.ceil(v.back / media), sOpt = Math.ceil(v.back / mx), sPes = Math.ceil(v.back / mn);
+function fecha(s) {
+  var d = new Date(v.ini + "T12:00:00");
+  if (isNaN(d)) return "-";
+  d.setDate(d.getDate() + s * v.sem * 7 - 1);
+  return d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+}
+return [
+  ["Sprints necesarios (velocidad media)", sMed, "int"],
+  ["Fecha estimada de fin", fecha(sMed), "texto"],
+  ["Velocidad media", media, "num"],
+  ["Mejor caso (velocidad máxima)", sOpt + " sprints, hasta el " + fecha(sOpt), "texto"],
+  ["Peor caso (velocidad mínima)", sPes + " sprints, hasta el " + fecha(sPes), "texto"],
+  ["Semanas necesarias (velocidad media)", sMed * v.sem, "int"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">velocidad media = suma de los puntos completados / número de sprints</code>
+<code class="formula">sprints necesarios = puntos del backlog / velocidad (redondeando hacia arriba)</code>
+<p>Para dar un rango, repetimos el cálculo con el mejor sprint (caso optimista) y con el peor (caso pesimista). La fecha de fin es el último día del último sprint, contando desde la fecha de inicio que escribas.</p>
+<h2>Ejemplo</h2>
+<p>Con sprints de 21, 18, 25, 20 y 23 puntos, la velocidad media es de 21,4 puntos. Para un backlog de 150 puntos hacen falta 150 / 21,4 = 7,01, es decir, <strong>8 sprints</strong> (16 semanas). En el mejor caso, con 25 puntos por sprint, bastarían 6; en el peor, con 18, harían falta 9.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad solo sirve para estimar con el mismo equipo y la misma forma de puntuar. Si cambia la plantilla o hay vacaciones, ajusta la velocidad con la calculadora de capacidad del equipo. Y recuerda que el backlog suele crecer mientras trabajáis.</p>
+""",
+        "faq": [
+            ("¿Cuántos sprints uso para la velocidad media?", "Entre 3 y 6 de los más recientes. Muy pocos dan una media poco fiable y muchos incluyen etapas en las que el equipo trabajaba de otra forma."),
+            ("¿Cuento los puntos de historias a medio terminar?", "No. En Scrum solo cuentan las historias terminadas según la definición de hecho; lo que queda a medias pasa al siguiente sprint."),
+            ("¿Puedo comparar la velocidad de dos equipos?", "No es buena idea: cada equipo puntúa a su manera. La velocidad sirve para planificar dentro del mismo equipo."),
+        ],
+        "relacionadas": ["capacidad-equipo-horas", "productividad-por-hora", "presupuesto-proyecto-freelance", "horas-facturables-ocupacion"],
+    },
 ]

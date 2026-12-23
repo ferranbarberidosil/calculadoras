@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de horas trabajadas en una quincena con horas de entrada y salida | TodoCalcula</title>
+<meta name="description" content="Suma las horas trabajadas en una quincena a partir de las horas de entrada y salida de cada día, resta las pausas y calcula el pago.">
+<link rel="canonical" href="https://todocalcula.es/calculo-horas-nomina-quincena/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de horas trabajadas en una quincena con horas de entrada y salida | TodoCalcula">
+<meta property="og:description" content="Suma las horas trabajadas en una quincena a partir de las horas de entrada y salida de cada día, resta las pausas y calcula el pago.">
+<meta property="og:url" content="https://todocalcula.es/calculo-horas-nomina-quincena/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Horas trabajadas en una quincena", "url": "https://todocalcula.es/calculo-horas-nomina-quincena/", "description": "Suma las horas trabajadas en una quincena a partir de las horas de entrada y salida de cada día, resta las pausas y calcula el pago.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo escribo una jornada partida?", "acceptedAnswer": {"@type": "Answer", "text": "Pon los dos tramos del día separados por un espacio, por ejemplo: 8:00-14:00 16:00-19:00. Se suman los dos."}}, {"@type": "Question", "name": "¿Y si trabajo de noche?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe la entrada y la salida tal cual, por ejemplo 22:00-6:00. La calculadora entiende que sales al día siguiente y cuenta 8 horas."}}, {"@type": "Question", "name": "¿Cuántas horas tiene una quincena?", "acceptedAnswer": {"@type": "Answer", "text": "Con una jornada de 40 horas semanales, una quincena de dos semanas tiene 80 horas ordinarias. Si cobras por quincenas naturales (del 1 al 15), depende de los días laborables de cada mes."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Horas trabajadas en una quincena", "item": "https://todocalcula.es/calculo-horas-nomina-quincena/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Horas trabajadas en una quincena</span></nav>
+  <h1>Horas trabajadas en una quincena</h1>
+  <p class="intro">Escribe la hora de entrada y de salida de cada día de la quincena. Sumamos las horas, restamos las pausas y te decimos cuánto cobras.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="dias"><span class="et">Entrada y salida de cada día</span><input type="text" autocomplete="off" id="dias" name="dias" value="8:00-16:00; 8:00-16:00; 8:00-17:30; 8:00-16:00; 9:00-14:00; 8:00-16:00; 8:00-16:00; 8:00-16:00; 8:00-18:00; 8:00-16:00" placeholder="Por ejemplo: 8:00-16:00; 8:00-14:00 16:00-19:00; 22:00-6:00"><small>Separa los días con punto y coma. Si un día tienes jornada partida, escribe los dos tramos separados por un espacio. Si sales después de medianoche, también vale.</small></label><label class="campo" for="pausa"><span class="et">Pausa sin pagar cada día</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="pausa" name="pausa" value="0"><span>min</span></div></label><label class="campo" for="ord"><span class="et">Horas ordinarias de la quincena</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="ord" name="ord" value="80"><span>h</span></div><small>Las que marca tu contrato para la quincena. Lo que pase de ahí cuenta como horas extra.</small></label><label class="campo" for="ph"><span class="et">Precio de la hora ordinaria</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.25" min="0" id="ph" name="ph" value="10"><span>€</span></div></label><label class="campo" for="phe"><span class="et">Precio de la hora extra</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.25" min="0" id="phe" name="phe" value="12"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Para cada día restamos la hora de entrada a la de salida. Si la salida es anterior a la entrada (por ejemplo, de 22:00 a 6:00), entendemos que has salido al día siguiente y sumamos 24 horas. A cada día le quitamos la pausa que no se paga.</p>
+<code class="formula">horas extra = horas trabajadas − horas ordinarias de la quincena (si sale positivo)</code>
+<code class="formula">pago = horas ordinarias × precio + horas extra × precio de la hora extra</code>
+<h2>Ejemplo</h2>
+<p>Con los 10 días del ejemplo salen 80,5 horas: siete días de 8 horas, uno de 9,5, uno de 10 y uno de 5. Con 80 horas ordinarias a 10 € y 0,5 horas extra a 12 €, la quincena es de <strong>806 € brutos</strong>.</p>
+<p>El resultado es bruto: de él se descuentan las cotizaciones y las retenciones que correspondan en tu nómina.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo escribo una jornada partida?</summary><p>Pon los dos tramos del día separados por un espacio, por ejemplo: 8:00-14:00 16:00-19:00. Se suman los dos.</p></details><details><summary>¿Y si trabajo de noche?</summary><p>Escribe la entrada y la salida tal cual, por ejemplo 22:00-6:00. La calculadora entiende que sales al día siguiente y cuenta 8 horas.</p></details><details><summary>¿Cuántas horas tiene una quincena?</summary><p>Con una jornada de 40 horas semanales, una quincena de dos semanas tiene 80 horas ordinarias. Si cobras por quincenas naturales (del 1 al 15), depende de los días laborables de cada mes.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../calculadora-horas/"><strong>Calculadora de horas y minutos</strong><span>Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.</span></a><a class="tarjeta" href="../horas-trabajadas-semana/"><strong>Calculadora de horas trabajadas en la semana</strong><span>Suma las horas trabajadas cada día de la semana con entrada, salida y descanso, y calcula el total, las horas extra y lo que cobras.</span></a><a class="tarjeta" href="../horas-trabajo-mes/"><strong>Horas de trabajo en un mes</strong><span>Calcula cuántos días laborables y horas de trabajo tiene un mes concreto según tu jornada, los días que trabajas y los festivos.</span></a><a class="tarjeta" href="../sueldo-semanal-quincenal-mensual/"><strong>Convertir sueldo semanal, quincenal, mensual y anual</strong><span>Pasa un sueldo de semanal a mensual, quincenal, anual, diario o por hora. Elige cada cuánto cobras y cuántas pagas tienes.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "dias", "tipo": "texto"}, {"id": "pausa", "tipo": "numero"}, {"id": "ord", "tipo": "numero"}, {"id": "ph", "tipo": "numero"}, {"id": "phe", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var dias = String(v.dias || "").split(/[;\n]+/), total = 0, n = 0, malo = "";
+for (var i = 0; i < dias.length; i++) {
+  var d = dias[i].trim();
+  if (!d) continue;
+  var tramos = d.match(/\d{1,2}[:.h]?\d{0,2}\s*-\s*\d{1,2}[:.h]?\d{0,2}/g);
+  if (!tramos) { malo = d; break; }
+  var mins = 0;
+  for (var j = 0; j < tramos.length; j++) {
+    var p = tramos[j].split("-").map(function (s) {
+      var m = s.trim().match(/^(\d{1,2})(?:[:.h](\d{1,2}))?$/);
+      if (!m) return NaN;
+      var hh = +m[1], mm = m[2] ? +m[2] : 0;
+      return hh <= 24 && mm < 60 ? hh * 60 + mm : NaN;
+    });
+    if (isNaN(p[0]) || isNaN(p[1])) { malo = tramos[j]; break; }
+    var dur = p[1] - p[0];
+    if (dur <= 0) dur += 1440;
+    mins += dur;
+  }
+  if (malo) break;
+  mins = Math.max(0, mins - v.pausa);
+  total += mins; n++;
+}
+if (malo) return "No entiendo «" + malo + "». Escribe cada día así: 8:00-16:00.";
+if (!n) return "Escribe al menos un día con su hora de entrada y de salida.";
+var h = total / 60;
+var hOrd = Math.min(h, v.ord), hExt = Math.max(0, h - v.ord);
+return [
+  ["Horas trabajadas en la quincena", h, "horas"],
+  ["Días trabajados", n, "int"],
+  ["Media de horas por día", h / n, "horas"],
+  ["Horas ordinarias", hOrd, "horas"],
+  ["Horas extra", hExt, "horas"],
+  ["Pago de las horas ordinarias", hOrd * v.ph, "eur"],
+  ["Pago de las horas extra", hExt * v.phe, "eur"],
+  ["Total bruto de la quincena", hOrd * v.ph + hExt * v.phe, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de velocidad del equipo: sprints y fecha para terminar el backlog | TodoCalcula</title>
+<meta name="description" content="Calcula la velocidad media de tu equipo con los últimos sprints y estima cuántos sprints y qué fecha necesitáis para terminar el backlog.">
+<link rel="canonical" href="https://todocalcula.es/velocidad-sprint-backlog/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de velocidad del equipo: sprints y fecha para terminar el backlog | TodoCalcula">
+<meta property="og:description" content="Calcula la velocidad media de tu equipo con los últimos sprints y estima cuántos sprints y qué fecha necesitáis para terminar el backlog.">
+<meta property="og:url" content="https://todocalcula.es/velocidad-sprint-backlog/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Cuántos sprints faltan para terminar el backlog", "url": "https://todocalcula.es/velocidad-sprint-backlog/", "description": "Calcula la velocidad media de tu equipo con los últimos sprints y estima cuántos sprints y qué fecha necesitáis para terminar el backlog.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos sprints uso para la velocidad media?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 3 y 6 de los más recientes. Muy pocos dan una media poco fiable y muchos incluyen etapas en las que el equipo trabajaba de otra forma."}}, {"@type": "Question", "name": "¿Cuento los puntos de historias a medio terminar?", "acceptedAnswer": {"@type": "Answer", "text": "No. En Scrum solo cuentan las historias terminadas según la definición de hecho; lo que queda a medias pasa al siguiente sprint."}}, {"@type": "Question", "name": "¿Puedo comparar la velocidad de dos equipos?", "acceptedAnswer": {"@type": "Answer", "text": "No es buena idea: cada equipo puntúa a su manera. La velocidad sirve para planificar dentro del mismo equipo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Cuántos sprints faltan para terminar el backlog", "item": "https://todocalcula.es/velocidad-sprint-backlog/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Cuántos sprints faltan para terminar el backlog</span></nav>
+  <h1>Cuántos sprints faltan para terminar el backlog</h1>
+  <p class="intro">Escribe los puntos que completasteis en los últimos sprints y los que quedan en el backlog. Verás cuántos sprints faltan en el mejor, el medio y el peor caso.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="vel"><span class="et">Puntos completados en los últimos sprints</span><input type="text" autocomplete="off" id="vel" name="vel" value="21 18 25 20 23" placeholder="Por ejemplo: 21 18 25 20"><small>Separados por espacios. Cuantos más sprints pongas, mejor la estimación.</small></label><label class="campo" for="back"><span class="et">Puntos que quedan en el backlog</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="back" name="back" value="150"><span>puntos</span></div></label><label class="campo" for="sem"><span class="et">Duración del sprint</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="sem" name="sem" value="2"><span>semanas</span></div></label><label class="campo" for="ini"><span class="et">Fecha de inicio del próximo sprint</span><input type="date" id="ini" name="ini" value="2026-12-23" data-hoy="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">velocidad media = suma de los puntos completados / número de sprints</code>
+<code class="formula">sprints necesarios = puntos del backlog / velocidad (redondeando hacia arriba)</code>
+<p>Para dar un rango, repetimos el cálculo con el mejor sprint (caso optimista) y con el peor (caso pesimista). La fecha de fin es el último día del último sprint, contando desde la fecha de inicio que escribas.</p>
+<h2>Ejemplo</h2>
+<p>Con sprints de 21, 18, 25, 20 y 23 puntos, la velocidad media es de 21,4 puntos. Para un backlog de 150 puntos hacen falta 150 / 21,4 = 7,01, es decir, <strong>8 sprints</strong> (16 semanas). En el mejor caso, con 25 puntos por sprint, bastarían 6; en el peor, con 18, harían falta 9.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad solo sirve para estimar con el mismo equipo y la misma forma de puntuar. Si cambia la plantilla o hay vacaciones, ajusta la velocidad con la calculadora de capacidad del equipo. Y recuerda que el backlog suele crecer mientras trabajáis.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos sprints uso para la velocidad media?</summary><p>Entre 3 y 6 de los más recientes. Muy pocos dan una media poco fiable y muchos incluyen etapas en las que el equipo trabajaba de otra forma.</p></details><details><summary>¿Cuento los puntos de historias a medio terminar?</summary><p>No. En Scrum solo cuentan las historias terminadas según la definición de hecho; lo que queda a medias pasa al siguiente sprint.</p></details><details><summary>¿Puedo comparar la velocidad de dos equipos?</summary><p>No es buena idea: cada equipo puntúa a su manera. La velocidad sirve para planificar dentro del mismo equipo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../capacidad-equipo-horas/"><strong>Capacidad de un equipo en horas</strong><span>Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.</span></a><a class="tarjeta" href="../productividad-por-hora/"><strong>Productividad por hora y por empleado</strong><span>Calcula la productividad de un negocio o equipo: ventas o unidades por hora trabajada y por empleado, y lo que genera cada euro de coste de personal.</span></a><a class="tarjeta" href="../presupuesto-proyecto-freelance/"><strong>Presupuesto de un proyecto freelance</strong><span>Calcula cuánto cobrar por un proyecto según las horas estimadas, tu tarifa, un margen para imprevistos, los gastos y el IVA.</span></a><a class="tarjeta" href="../horas-facturables-ocupacion/"><strong>Horas facturables y tasa de ocupación</strong><span>Calcula el porcentaje de horas facturables de un profesional o equipo, lo que ingresa por hora trabajada y lo que deja de ganar frente a su objetivo.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "vel", "tipo": "texto"}, {"id": "back", "tipo": "numero"}, {"id": "sem", "tipo": "numero"}, {"id": "ini", "tipo": "fecha"}]};
+window.CALC.calcular = function (v) {
+var nums = String(v.vel || "").replace(/,/g, ".").split(/[\s;]+/).filter(function (s) { return s !== ""; }).map(Number);
+if (!nums.length || nums.some(function (x) { return !isFinite(x) || x < 0; })) return "Escribe los puntos de cada sprint separados por espacios, por ejemplo: 21 18 25.";
+var media = nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
+var mn = Math.min.apply(null, nums), mx = Math.max.apply(null, nums);
+if (media <= 0 || mn <= 0) return "Los puntos de cada sprint tienen que ser mayores que 0.";
+var sMed = Math.ceil(v.back / media), sOpt = Math.ceil(v.back / mx), sPes = Math.ceil(v.back / mn);
+function fecha(s) {
+  var d = new Date(v.ini + "T12:00:00");
+  if (isNaN(d)) return "-";
+  d.setDate(d.getDate() + s * v.sem * 7 - 1);
+  return d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+}
+return [
+  ["Sprints necesarios (velocidad media)", sMed, "int"],
+  ["Fecha estimada de fin", fecha(sMed), "texto"],
+  ["Velocidad media", media, "num"],
+  ["Mejor caso (velocidad máxima)", sOpt + " sprints, hasta el " + fecha(sOpt), "texto"],
+  ["Peor caso (velocidad mínima)", sPes + " sprints, hasta el " + fecha(sPes), "texto"],
+  ["Semanas necesarias (velocidad media)", sMed * v.sem, "int"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

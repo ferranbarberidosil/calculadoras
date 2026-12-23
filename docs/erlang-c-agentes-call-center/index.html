@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora Erlang C: cuántos agentes necesita un call center o atención al cliente | TodoCalcula</title>
+<meta name="description" content="Calcula con la fórmula de Erlang C cuántos agentes necesitas para atender las llamadas con el nivel de servicio que quieres y el tiempo medio de espera.">
+<link rel="canonical" href="https://todocalcula.es/erlang-c-agentes-call-center/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora Erlang C: cuántos agentes necesita un call center o atención al cliente | TodoCalcula">
+<meta property="og:description" content="Calcula con la fórmula de Erlang C cuántos agentes necesitas para atender las llamadas con el nivel de servicio que quieres y el tiempo medio de espera.">
+<meta property="og:url" content="https://todocalcula.es/erlang-c-agentes-call-center/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Agentes necesarios en un call center (Erlang C)", "url": "https://todocalcula.es/erlang-c-agentes-call-center/", "description": "Calcula con la fórmula de Erlang C cuántos agentes necesitas para atender las llamadas con el nivel de servicio que quieres y el tiempo medio de espera.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el nivel de servicio 80/20?", "acceptedAnswer": {"@type": "Answer", "text": "Que el 80 % de las llamadas se atiendan en menos de 20 segundos. Es el objetivo más habitual en atención al cliente, aunque cada empresa fija el suyo."}}, {"@type": "Question", "name": "¿Qué es un erlang?", "acceptedAnswer": {"@type": "Answer", "text": "Una unidad de tráfico: una hora de llamadas atendidas en una hora. Si llegan 5 erlangs, como mínimo necesitas 5 agentes ocupados todo el tiempo."}}, {"@type": "Question", "name": "¿Sirve para chats o correos?", "acceptedAnswer": {"@type": "Answer", "text": "Para chats con una conversación por agente, sí. Para correos o tickets, que no exigen respuesta inmediata, es mejor calcular por volumen de trabajo y horas disponibles."}}, {"@type": "Question", "name": "¿Qué es el shrinkage?", "acceptedAnswer": {"@type": "Answer", "text": "El porcentaje del tiempo pagado en el que los agentes no atienden: descansos, formación, reuniones, vacaciones y bajas. Suele estar entre el 25 % y el 35 %."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Agentes necesarios en un call center (Erlang C)", "item": "https://todocalcula.es/erlang-c-agentes-call-center/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Agentes necesarios en un call center (Erlang C)</span></nav>
+  <h1>Agentes necesarios en un call center (Erlang C)</h1>
+  <p class="intro">Escribe cuántas llamadas recibes en una hora, cuánto dura cada una y el nivel de servicio que buscas. Te decimos cuántos agentes necesitas en esa hora.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ll"><span class="et">Llamadas en la hora</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="ll" name="ll" value="100"><span>llamadas</span></div></label><label class="campo" for="aht"><span class="et">Duración media de cada llamada (con el trabajo posterior)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="1" id="aht" name="aht" value="180"><span>s</span></div><small>El tiempo medio de gestión (AHT): conversación, espera y lo que tarda el agente en cerrar la llamada.</small></label><label class="campo" for="obj"><span class="et">Porcentaje de llamadas que quieres atender a tiempo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="99.9" id="obj" name="obj" value="80"><span>%</span></div></label><label class="campo" for="t"><span class="et">En cuántos segundos como máximo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="t" name="t" value="20"><span>s</span></div></label><label class="campo" for="shr"><span class="et">Tiempo de los agentes no disponible (pausas, formación, ausencias)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="90" id="shr" name="shr" value="30"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El tráfico, en erlangs, son las horas de llamadas que llegan en una hora:</p>
+<code class="formula">A = llamadas por hora × duración media (s) / 3.600</code>
+<p>Con N agentes, la fórmula de Erlang C da la probabilidad de que una llamada tenga que esperar (P<sub>w</sub>). A partir de ella:</p>
+<code class="formula">nivel de servicio = 1 − P<sub>w</sub> × e<sup>−(N − A) × tiempo objetivo / duración media</sup></code>
+<code class="formula">espera media (s) = P<sub>w</sub> × duración media / (N − A)</code>
+<p>La calculadora prueba con 1, 2, 3… agentes más que el tráfico hasta llegar al nivel de servicio que pides. Después divide por el tiempo disponible para saber cuántas personas tienen que estar en el turno.</p>
+<h2>Ejemplo</h2>
+<p>100 llamadas en una hora de 3 minutos cada una son 5 erlangs. Para atender el 80 % en menos de 20 segundos hacen falta <strong>8 agentes</strong> atendiendo: con ellos se atiende a tiempo alrededor del 88 % y la espera media es de unos 10 segundos. Con un 30 % de tiempo no disponible, en el turno tienen que estar 12 personas.</p>
+<h2>Limitaciones</h2>
+<p>Erlang C supone que nadie cuelga mientras espera y que las llamadas llegan al azar. En la práctica algunos clientes abandonan, así que el resultado es un poco conservador. Calcula cada franja horaria por separado: las horas punta necesitan más agentes.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el nivel de servicio 80/20?</summary><p>Que el 80 % de las llamadas se atiendan en menos de 20 segundos. Es el objetivo más habitual en atención al cliente, aunque cada empresa fija el suyo.</p></details><details><summary>¿Qué es un erlang?</summary><p>Una unidad de tráfico: una hora de llamadas atendidas en una hora. Si llegan 5 erlangs, como mínimo necesitas 5 agentes ocupados todo el tiempo.</p></details><details><summary>¿Sirve para chats o correos?</summary><p>Para chats con una conversación por agente, sí. Para correos o tickets, que no exigen respuesta inmediata, es mejor calcular por volumen de trabajo y horas disponibles.</p></details><details><summary>¿Qué es el shrinkage?</summary><p>El porcentaje del tiempo pagado en el que los agentes no atienden: descansos, formación, reuniones, vacaciones y bajas. Suele estar entre el 25 % y el 35 %.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../capacidad-equipo-horas/"><strong>Capacidad de un equipo en horas</strong><span>Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.</span></a><a class="tarjeta" href="../equivalente-tiempo-completo/"><strong>Equivalente a tiempo completo (FTE)</strong><span>Convierte una plantilla con jornadas distintas en puestos equivalentes a tiempo completo (FTE o ETC) y calcula la jornada media.</span></a><a class="tarjeta" href="../turnos-rotativos-horas/"><strong>Horas con turnos rotativos</strong><span>Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.</span></a><a class="tarjeta" href="../tasa-absentismo/"><strong>Tasa de absentismo laboral</strong><span>Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ll", "tipo": "numero"}, {"id": "aht", "tipo": "numero"}, {"id": "obj", "tipo": "numero"}, {"id": "t", "tipo": "numero"}, {"id": "shr", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var A = v.ll * v.aht / 3600;
+if (A <= 0) return "Escribe cuántas llamadas recibes y cuánto duran.";
+function datos(N) {
+  // Erlang C con sumas iterativas para no desbordar
+  var term = 1, suma = 1;
+  for (var k = 1; k < N; k++) { term = term * A / k; suma += term; }
+  var ultimo = term * A / N * N / (N - A);
+  var pw = ultimo / (suma + ultimo);
+  var sl = 1 - pw * Math.exp(-(N - A) * v.t / v.aht);
+  var asa = pw * v.aht / (N - A);
+  return [pw, sl, asa];
+}
+var N = Math.floor(A) + 1, r = datos(N);
+while (r[1] < v.obj / 100 && N < 5000) { N++; r = datos(N); }
+var tot = Math.ceil(N / (1 - v.shr / 100));
+return [
+  ["Agentes atendiendo en esa hora", N, "int"],
+  ["Agentes en plantilla para esa hora (con pausas y ausencias)", tot, "int"],
+  ["Nivel de servicio conseguido", r[1] * 100, "pct"],
+  ["Llamadas que tendrán que esperar", r[0] * 100, "pct"],
+  ["Tiempo medio de espera (segundos)", r[2], "num"],
+  ["Tráfico (erlangs)", A, "num"],
+  ["Ocupación de los agentes", A / N * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
