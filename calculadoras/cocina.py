@@ -482,4 +482,260 @@ return [["Tiempo en tu microondas", Math.floor(r / 60) + " min " + (r % 60) + " 
         ],
         "relacionadas": ["temperatura-horno-gas", "escalar-receta", "consumo-electrodomesticos"],
     },
+    {
+        "slug": "arroz-agua-proporcion",
+        "titulo": "Calculadora de agua para el arroz",
+        "titulo_seo": "Cuánta agua o caldo lleva el arroz según el tipo: blanco, basmati, integral, paella",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta agua o caldo necesita el arroz según el tipo (largo, basmati, jazmín, integral, bomba, meloso o caldoso) y cuánto tarda en hacerse.",
+        "palabras": ["cuanta agua lleva el arroz", "proporcion agua arroz", "agua para arroz basmati", "caldo para paella", "arroz integral agua", "medida arroz agua"],
+        "intro": "Elige el tipo de arroz y pon cuánto vas a cocinar, en gramos o en vasos. Te decimos cuánta agua o caldo poner y el tiempo aproximado.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de arroz y plato", "tipo": "opciones", "valor": "largo",
+             "opciones": [("largo", "Blanco de grano largo, en cazuela"), ("basmati", "Basmati"), ("jazmin", "Jazmín"), ("integral", "Integral"),
+                          ("paella", "Redondo en paella (seco)"), ("bomba", "Bomba en paella (seco)"), ("risotto", "Risotto (arborio o carnaroli)"),
+                          ("meloso", "Meloso"), ("caldoso", "Caldoso")]},
+            {"id": "uni", "etiqueta": "Cómo mides el arroz", "tipo": "opciones", "valor": "g", "opciones": [("g", "En gramos"), ("vaso", "En vasos o tazas")]},
+            {"id": "c", "etiqueta": "Gramos de arroz", "valor": 300, "paso": "any", "min": 0,
+             "segun": {"uni": {"g": "Gramos de arroz", "vaso": "Vasos o tazas de arroz"}}},
+            {"id": "vaso", "etiqueta": "Capacidad del vaso", "valor": 250, "paso": "any", "min": 0, "unidad": "ml"},
+        ],
+        "calculo": r"""
+var T = {largo: [2, "18 minutos y 5 de reposo"], basmati: [1.5, "12 minutos y 10 de reposo, tapado"], jazmin: [1.25, "12 minutos y 10 de reposo, tapado"],
+  integral: [2.5, "35 a 40 minutos"], paella: [2.5, "17 a 18 minutos y 5 de reposo"], bomba: [3, "18 a 20 minutos y 5 de reposo"],
+  risotto: [3, "16 a 18 minutos, añadiendo el caldo poco a poco"], meloso: [3.5, "16 a 18 minutos"], caldoso: [4, "16 a 18 minutos"]};
+var t = T[v.tipo];
+if (!(v.c > 0) || !(v.vaso > 0)) return "Pon la cantidad de arroz y la capacidad del vaso.";
+var ml = v.uni === "g" ? v.c / 0.85 : v.c * v.vaso;
+var g = ml * 0.85, agua = ml * t[0];
+return [["Agua o caldo (ml)", Math.round(agua), "int"],
+        ["Agua o caldo (vasos)", agua / v.vaso, "num"],
+        ["Proporción en volumen", "1 de arroz por " + String(t[0]).replace(".", ",") + " de líquido", "texto"],
+        ["Arroz (gramos aproximados)", Math.round(g), "int"],
+        ["Raciones de plato principal (unos 80 g)", g / 80, "num"],
+        ["Tiempo de cocción", t[1], "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La proporción tradicional se mide en volumen: un vaso de arroz por tantos vasos de líquido. Si pones el arroz en gramos, lo pasamos a volumen con una densidad aproximada de 0,85 g/ml (un vaso de 250 ml lleva unos 210 g de arroz).</p>
+<code class="formula">líquido = volumen de arroz · proporción del tipo de arroz</code>
+<h2>Proporciones que usamos</h2>
+<ul>
+<li>Grano largo en cazuela: 1 por 2.</li>
+<li>Basmati: 1 por 1,5. Jazmín: 1 por 1,25 (son arroces que absorben poco y se pasan enseguida).</li>
+<li>Integral: 1 por 2,5, porque la cáscara tarda más en ablandarse.</li>
+<li>Paella con arroz redondo: 1 por 2,5; con bomba, 1 por 3, porque absorbe más caldo sin abrirse.</li>
+<li>Risotto: 1 por 3. Meloso: 1 por 3,5. Caldoso: 1 por 4.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>300 g de arroz largo son unos 350 ml de arroz, así que necesitas unos <strong>700 ml de agua</strong>. Da para unas 3 o 4 raciones.</p>
+<p>Son orientaciones: el fuego, el tamaño de la olla y la marca del arroz cambian un poco el resultado. En una paella ancha se evapora más que en una cazuela tapada; ten un poco de caldo caliente a mano.</p>
+""",
+        "faq": [
+            ("¿Hay que lavar el arroz?", "El basmati y el jazmín quedan más sueltos si se lavan hasta que el agua salga casi clara. El de paella o risotto no se lava, porque el almidón ayuda a ligar el caldo."),
+            ("¿El caldo de la paella se pone todo de golpe?", "Sí, en la paella se añade todo el caldo hirviendo antes del arroz y no se remueve. En el risotto, en cambio, se añade poco a poco y se remueve."),
+            ("¿Y si uso olla arrocera?", "Las arroceras suelen necesitar algo menos de agua, porque casi no se evapora. Sigue la marca del recipiente o resta un 10-15 %."),
+        ],
+        "relacionadas": ["cantidad-pasta-arroz-por-persona", "gramos-tazas-cocina", "escalar-receta"],
+    },
+    {
+        "slug": "gelatina-hojas-polvo",
+        "titulo": "Calculadora de gelatina: hojas, polvo y agar-agar",
+        "titulo_seo": "Cuántas hojas de gelatina por litro y cómo pasarlas a gelatina en polvo o agar-agar",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas hojas de gelatina, gramos de gelatina en polvo o de agar-agar necesitas para un líquido según la textura, o convierte entre ellas.",
+        "palabras": ["hojas de gelatina por litro", "gelatina en polvo equivalencia hojas", "agar agar equivalencia gelatina", "cuantas hojas de gelatina", "sustituir gelatina por agar agar", "gramos gelatina neutra"],
+        "intro": "Elige si quieres saber cuánta gelatina poner a un líquido o convertir unas hojas que pide la receta a gelatina en polvo o agar-agar.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "dosis", "opciones": [("dosis", "Cuánta gelatina poner a un líquido"), ("hojas", "Convertir hojas de gelatina")]},
+            {"id": "l", "etiqueta": "Líquido de la receta", "valor": 0.5, "paso": "any", "min": 0, "unidad": "litros",
+             "segun": {"modo": {"dosis": "Líquido de la receta", "hojas": None}}},
+            {"id": "tex", "etiqueta": "Textura", "tipo": "opciones", "valor": "18",
+             "opciones": [("12", "Suave, sin desmoldar (panna cotta, mousse)"), ("18", "Firme, para desmoldar"), ("30", "Muy firme, para cortar en dados o gominolas")],
+             "segun": {"modo": {"dosis": "Textura", "hojas": None}}},
+            {"id": "n", "etiqueta": "Hojas de gelatina que pide la receta", "valor": 6, "paso": "any", "min": 0,
+             "segun": {"modo": {"dosis": None, "hojas": "Hojas de gelatina que pide la receta"}}},
+            {"id": "ph", "etiqueta": "Peso de cada hoja", "valor": 2, "paso": "any", "min": 0, "unidad": "g", "ayuda": "Las más comunes en España pesan 2 g; míralo en el envase."},
+        ],
+        "calculo": r"""
+if (!(v.ph > 0)) return "Pon el peso de cada hoja.";
+var g;
+if (v.modo === "dosis") { if (!(v.l > 0)) return "Pon los litros de líquido."; g = v.l * Number(v.tex); }
+else { if (!(v.n > 0)) return "Pon el número de hojas."; g = v.n * v.ph; }
+var res = [["Hojas de gelatina", g / v.ph, "num"],
+           ["Gelatina en polvo neutra (g)", g, "num"],
+           ["Agar-agar en polvo (g)", g / 8, "num"],
+           ["Cucharaditas rasas de agar-agar (unos 2 g cada una)", g / 8 / 2, "num"]];
+if (v.modo === "hojas") res.push(["Líquido que cuaja firme con esa gelatina (litros)", g / 18, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La gelatina en hojas y la gelatina en polvo neutra cuajan más o menos lo mismo a igualdad de peso, así que basta con saber cuánto pesa cada hoja. El agar-agar es mucho más potente: como orientación, 1 g de agar-agar cuaja lo mismo que unos 8 g de gelatina.</p>
+<code class="formula">gelatina (g) = litros · dosis por litro &nbsp;&nbsp; hojas = gelatina / peso de la hoja &nbsp;&nbsp; agar-agar = gelatina / 8</code>
+<h2>Dosis por litro que usamos</h2>
+<ul>
+<li>Suave: 12 g por litro (6 hojas de 2 g).</li>
+<li>Firme para desmoldar: 18 g por litro (9 hojas).</li>
+<li>Muy firme: 30 g por litro (15 hojas).</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Para medio litro de nata que quieres desmoldar: 9 g de gelatina, es decir, <strong>4,5 hojas de 2 g</strong>, o algo más de 1 g de agar-agar.</p>
+<h2>Cómo se usa cada una</h2>
+<p>Las hojas se hidratan 5-10 minutos en agua fría, se escurren y se disuelven en el líquido caliente sin que llegue a hervir. El agar-agar, en cambio, tiene que hervir 1 o 2 minutos para activarse y cuaja al enfriarse, incluso a temperatura ambiente. Su textura es más quebradiza que la de la gelatina.</p>
+""",
+        "faq": [
+            ("¿Por qué no me cuaja la gelatina con piña o kiwi?", "La piña, el kiwi, la papaya y el mango frescos tienen enzimas que deshacen la gelatina. Usa la fruta cocida o en almíbar, o agar-agar, que no se ve afectado."),
+            ("¿El agar-agar es vegano?", "Sí, sale de algas. La gelatina normal se hace con colágeno de origen animal."),
+            ("¿Un sobre de gelatina en polvo cuántas hojas son?", "Depende del peso del sobre: divide los gramos del sobre entre el peso de cada hoja. Un sobre de 10 g equivale a unas 5 hojas de 2 g."),
+        ],
+        "relacionadas": ["escalar-receta", "azucar-almibar", "gramos-tazas-cocina"],
+    },
+    {
+        "slug": "cantidad-paella-personas",
+        "titulo": "Calculadora de paella por personas",
+        "titulo_seo": "Cantidades de paella para X personas: arroz, caldo, ingredientes y tamaño de la paellera",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto arroz, caldo e ingredientes necesitas para una paella valenciana o de marisco según las personas, y qué tamaño de paellera usar.",
+        "palabras": ["paella para 10 personas cantidades", "cuanto arroz paella por persona", "tamaño paellera personas", "ingredientes paella valenciana", "paella de marisco cantidades", "caldo para paella"],
+        "intro": "Pon cuántas personas comen, el tipo de paella y el arroz que vas a usar. Te damos la lista de la compra y la paellera que necesitas.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "tipo", "etiqueta": "Tipo de paella", "tipo": "opciones", "valor": "val", "opciones": [("val", "Valenciana (pollo y conejo)"), ("mar", "De marisco")]},
+            {"id": "arroz", "etiqueta": "Arroz", "tipo": "opciones", "valor": "2.9", "opciones": [("2.9", "Redondo normal"), ("3.5", "Bomba")]},
+            {"id": "gp", "etiqueta": "Arroz por persona", "valor": 100, "paso": "any", "min": 0, "unidad": "g", "ayuda": "100 g si es el plato principal; 70-80 g si hay entrantes."},
+        ],
+        "calculo": r"""
+if (!(v.p > 0) || !(v.gp > 0)) return "Pon las personas y el arroz por persona.";
+var p = v.p, a = p * v.gp, caldo = a * Number(v.arroz) / 1000;
+var P = [[30, 2], [34, 3], [38, 4], [42, 5], [46, 6], [50, 8], [55, 10], [60, 12], [65, 15], [70, 18], [80, 25], [90, 32], [100, 40]];
+var d = "más de 100 cm (o dos paellas)";
+for (var i = 0; i < P.length; i++) if (P[i][1] >= p) { d = P[i][0] + " cm"; break; }
+var r = [["Arroz (g)", Math.round(a), "int"], ["Caldo o agua (litros)", caldo, "num"], ["Paellera recomendada (diámetro)", d, "texto"]];
+if (v.tipo === "val") r.push(["Pollo (g)", Math.round(p * 150), "int"], ["Conejo (g)", Math.round(p * 100), "int"],
+  ["Judía verde plana (g)", Math.round(p * 50), "int"], ["Garrofó (g)", Math.round(p * 30), "int"]);
+else r.push(["Gambas o langostinos (g)", Math.round(p * 100), "int"], ["Sepia o calamar (g)", Math.round(p * 75), "int"],
+  ["Mejillones (g)", Math.round(p * 100), "int"], ["Almejas (g)", Math.round(p * 50), "int"]);
+r.push(["Tomate rallado (g)", Math.round(p * 25), "int"], ["Aceite de oliva (ml)", Math.round(p * 20), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Partimos de los gramos de arroz por persona. El caldo depende del arroz: unos 2,9 ml por gramo con arroz redondo normal y unos 3,5 ml con bomba, que absorbe más. Equivale a la proporción clásica de 1 vaso de arroz por 2,5 o 3 vasos de caldo.</p>
+<code class="formula">arroz = personas · gramos por persona &nbsp;&nbsp; caldo = arroz · ml por gramo</code>
+<h2>Ingredientes por persona que usamos</h2>
+<ul>
+<li>Valenciana: 150 g de pollo, 100 g de conejo, 50 g de judía verde plana, 30 g de garrofó, 25 g de tomate y 20 ml de aceite, más sal, pimentón y azafrán.</li>
+<li>Marisco: 100 g de gambas, 75 g de sepia o calamar, 100 g de mejillones y 50 g de almejas, con caldo de pescado.</li>
+</ul>
+<h2>El tamaño de la paellera</h2>
+<p>La gracia de la paella es que el arroz quede en una capa fina. Por eso la paellera crece con las personas: unos 38 cm para 4, 46 cm para 6, 55 cm para 10 y 70 cm para 18. Si la paellera es más pequeña, el arroz queda alto y se hace mal; si es mucho más grande, el caldo se evapora demasiado rápido.</p>
+<h2>Ejemplo</h2>
+<p>Para 6 personas con arroz redondo: 600 g de arroz, unos <strong>1,7 litros de caldo</strong> y una paellera de 46 cm.</p>
+""",
+        "faq": [
+            ("¿Cuánto arroz se pone por persona en una paella?", "Lo habitual es entre 80 y 100 g por persona. Con 100 g sale una ración generosa de plato único."),
+            ("¿Qué pasa si se me acaba el caldo antes de tiempo?", "Añade un poco de caldo caliente por los bordes, sin remover. Por eso conviene tener algo más del que sale en la calculadora."),
+            ("¿El fuego influye?", "Mucho. Un fuego que no cubre toda la paellera hace que el centro se cueza antes; en paelleras grandes hace falta un quemador ancho o leña bien repartida."),
+        ],
+        "relacionadas": ["arroz-agua-proporcion", "escalar-receta", "calorias-receta"],
+    },
+    {
+        "slug": "freidora-de-aire",
+        "titulo": "Conversor de horno a freidora de aire",
+        "titulo_seo": "Pasar temperatura y tiempo del horno a la freidora de aire",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Convierte la temperatura y el tiempo de una receta de horno a la freidora de aire, con el momento de dar la vuelta o agitar la cesta.",
+        "palabras": ["horno a freidora de aire", "convertir receta freidora de aire", "temperatura freidora de aire", "tiempo freidora de aire", "airfryer conversion", "freidora sin aceite tiempos"],
+        "intro": "Pon la temperatura y el tiempo que indica la receta para el horno, y si es un horno normal o con ventilador.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del horno en la receta", "valor": 200, "paso": "any", "min": 0, "unidad": "°C"},
+            {"id": "min", "etiqueta": "Tiempo en el horno", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "h", "etiqueta": "La receta es para un horno", "tipo": "opciones", "valor": "conv", "opciones": [("conv", "Convencional (arriba y abajo)"), ("vent", "Con ventilador o aire")]},
+            {"id": "max", "etiqueta": "Temperatura máxima de tu freidora", "valor": 200, "paso": "any", "min": 0, "unidad": "°C"},
+        ],
+        "calculo": r"""
+if (!(v.t > 0) || !(v.min > 0)) return "Pon la temperatura y el tiempo del horno.";
+var baja = v.h === "conv" ? 20 : 10;
+var tf = Math.round((v.t - baja) / 5) * 5, aviso = "No";
+if (v.max > 0 && tf > v.max) { tf = v.max; aviso = "Sí: usa la máxima y vigila el final"; }
+var mf = v.min * 0.8;
+return [["Temperatura en la freidora (°C)", tf, "int"],
+        ["Tiempo en la freidora (min)", Math.round(mf), "int"],
+        ["Revisa, agita o da la vuelta a los (min)", Math.round(mf / 2), "int"],
+        ["Empieza a comprobar a los (min)", Math.round(mf * 0.8), "int"],
+        ["¿Supera la temperatura máxima?", aviso, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La freidora de aire es como un horno de ventilador muy pequeño: el aire caliente circula más rápido y más cerca de la comida, así que cocina antes. La regla práctica que se usa es:</p>
+<code class="formula">temperatura = temperatura del horno − 20 °C (o − 10 °C si la receta ya es para horno con ventilador) &nbsp;&nbsp; tiempo = tiempo del horno · 0,8</code>
+<p>Redondeamos la temperatura a múltiplos de 5 °C, que es como suelen ir los mandos.</p>
+<h2>Ejemplo</h2>
+<p>Unas patatas que van 30 minutos a 200 °C en horno convencional: <strong>180 °C durante unos 24 minutos</strong>, agitando la cesta a los 12.</p>
+<h2>Consejos</h2>
+<ul>
+<li>No llenes la cesta: si los trozos se tapan unos a otros, tardan más y quedan menos crujientes.</li>
+<li>Las piezas grandes (un pollo entero, un asado) pueden necesitar casi el mismo tiempo que en el horno; usa un termómetro.</li>
+<li>Es una orientación: cada modelo calienta distinto. Comprueba la comida unos minutos antes del final la primera vez.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Hay que precalentar la freidora de aire?", "No siempre, pero 3-5 minutos de precalentado ayudan a que las cosas queden crujientes y a que los tiempos se parezcan más a los de la receta."),
+            ("¿Puedo usar papel de horno en la freidora?", "Sí, siempre que tenga comida encima. Si está suelto, el aire lo levanta y puede tocar la resistencia."),
+            ("¿Y si mi freidora no llega a la temperatura?", "Usa la máxima y alarga un poco el tiempo, vigilando el punto."),
+        ],
+        "relacionadas": ["temperatura-horno-gas", "microondas-potencia", "coste-cocinar-induccion-gas"],
+    },
+    {
+        "slug": "coccion-legumbres",
+        "titulo": "Calculadora de remojo y cocción de legumbres",
+        "titulo_seo": "Tiempo de remojo y cocción de garbanzos, lentejas y alubias en olla normal o exprés",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto remojo y cuánto tiempo de cocción necesitan garbanzos, lentejas, alubias o habas en olla normal o exprés, y cuánta legumbre poner por persona.",
+        "palabras": ["tiempo coccion garbanzos", "garbanzos olla expres tiempo", "remojo alubias horas", "lentejas tiempo coccion", "cuanta legumbre por persona", "alubias olla rapida"],
+        "intro": "Elige la legumbre, la olla y cuántas personas comen. Te decimos cuántas horas de remojo, cuánto tiempo de cocción y cuánta legumbre seca poner.",
+        "campos": [
+            {"id": "leg", "etiqueta": "Legumbre", "tipo": "opciones", "valor": "garbanzo",
+             "opciones": [("garbanzo", "Garbanzos"), ("pardina", "Lentejas pardinas"), ("rubia", "Lentejas rubias"), ("roja", "Lentejas rojas peladas"),
+                          ("blanca", "Alubias blancas"), ("pinta", "Alubias pintas o rojas"), ("judion", "Judiones"), ("haba", "Habas secas"), ("guisante", "Guisantes secos partidos")]},
+            {"id": "olla", "etiqueta": "Olla", "tipo": "opciones", "valor": "normal", "opciones": [("normal", "Olla normal"), ("expres", "Olla exprés o rápida")]},
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "gp", "etiqueta": "Legumbre seca por persona", "valor": 80, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+var L = {garbanzo: [12, 150, 20, 2.5], pardina: [0, 35, 10, 2.5], rubia: [0, 50, 15, 2.5], roja: [0, 15, 5, 2.2],
+  blanca: [12, 90, 25, 2.6], pinta: [12, 90, 25, 2.6], judion: [24, 150, 35, 2.6], haba: [24, 120, 30, 2.4], guisante: [0, 45, 12, 2.4]};
+var x = L[v.leg];
+if (!(v.p > 0) || !(v.gp > 0)) return "Pon las personas y la legumbre por persona.";
+var seco = v.p * v.gp, t = v.olla === "normal" ? x[1] : x[2];
+return [["Horas de remojo", x[0] ? x[0] + " horas" : "No necesita", "texto"],
+        ["Tiempo de cocción (min)", t, "int"],
+        ["Tiempo de cocción", Math.floor(t / 60) + " h " + (t % 60) + " min", "texto"],
+        ["Legumbre seca (g)", Math.round(seco), "int"],
+        ["Legumbre cocida que sale (g, aprox.)", Math.round(seco * x[3]), "int"],
+        ["Agua para el remojo (litros)", x[0] ? seco * 3 / 1000 : 0, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada legumbre tiene un tiempo de remojo y de cocción orientativo. En la olla exprés el agua hierve a unos 115-120 °C por la presión, así que el tiempo se reduce a la quinta o la sexta parte. El tiempo de la exprés se cuenta desde que sube la válvula.</p>
+<h2>Tiempos que usamos</h2>
+<ul>
+<li>Garbanzos: 12 h de remojo; 2 h 30 min en olla normal y 20 min en exprés.</li>
+<li>Alubias blancas, pintas o rojas: 12 h de remojo; 1 h 30 min y 25 min.</li>
+<li>Judiones: 24 h de remojo; 2 h 30 min y 35 min. Habas secas: 24 h; 2 h y 30 min.</li>
+<li>Lentejas pardinas: sin remojo; 35 min y 10 min. Rubias: 50 y 15 min. Rojas peladas: 15 y 5 min.</li>
+<li>Guisantes secos partidos: sin remojo; 45 y 12 min.</li>
+</ul>
+<h2>Cuánta legumbre poner</h2>
+<p>De plato principal se calculan unos 70-80 g de legumbre seca por persona. Al cocerse absorben agua y pesan unas dos veces y media más, así que 320 g de garbanzos secos dan unos 800 g cocidos.</p>
+<p>Los tiempos varían según la variedad, lo vieja que sea la legumbre y la dureza del agua. Pruébalas antes de apagar el fuego.</p>
+""",
+        "faq": [
+            ("¿Los garbanzos se echan con el agua fría o caliente?", "La tradición es echar los garbanzos con el agua ya hirviendo y las alubias con el agua fría. Lo importante es no cortar la cocción con agua fría a mitad: si hace falta, añade agua caliente."),
+            ("¿Qué pasa si me olvido de ponerlas en remojo?", "Puedes hacer un remojo rápido: hervirlas 2 minutos, apagar y dejarlas tapadas una hora. Después cuécelas normalmente; tardarán algo más."),
+            ("¿Por qué no se ablandan?", "Las legumbres viejas o el agua muy dura tardan mucho más. La sal y los ingredientes ácidos, como el tomate, también endurecen la piel si se echan al principio."),
+        ],
+        "relacionadas": ["escalar-receta", "cantidad-pasta-arroz-por-persona", "calorias-receta"],
+    },
 ]

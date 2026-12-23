@@ -39,6 +39,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] arroz-agua-proporcion — publicada el 2026-12-24
+- [x] gelatina-hojas-polvo — publicada el 2026-12-24
+- [x] cantidad-paella-personas — publicada el 2026-12-24
+- [x] freidora-de-aire — publicada el 2026-12-24
+- [x] coccion-legumbres — publicada el 2026-12-24
+- [x] cafe-espresso-ratio — descartada (repetida con proporcion-cafe-agua)
 - [x] marco-plantacion — publicada el 2026-12-23
 - [x] lena-estereo-kilos — publicada el 2026-12-23
 - [x] rendimiento-cosecha-hectarea — publicada el 2026-12-23

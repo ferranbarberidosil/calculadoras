@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasar temperatura y tiempo del horno a la freidora de aire | TodoCalcula</title>
+<meta name="description" content="Convierte la temperatura y el tiempo de una receta de horno a la freidora de aire, con el momento de dar la vuelta o agitar la cesta.">
+<link rel="canonical" href="https://todocalcula.es/freidora-de-aire/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pasar temperatura y tiempo del horno a la freidora de aire | TodoCalcula">
+<meta property="og:description" content="Convierte la temperatura y el tiempo de una receta de horno a la freidora de aire, con el momento de dar la vuelta o agitar la cesta.">
+<meta property="og:url" content="https://todocalcula.es/freidora-de-aire/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Conversor de horno a freidora de aire", "url": "https://todocalcula.es/freidora-de-aire/", "description": "Convierte la temperatura y el tiempo de una receta de horno a la freidora de aire, con el momento de dar la vuelta o agitar la cesta.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Hay que precalentar la freidora de aire?", "acceptedAnswer": {"@type": "Answer", "text": "No siempre, pero 3-5 minutos de precalentado ayudan a que las cosas queden crujientes y a que los tiempos se parezcan más a los de la receta."}}, {"@type": "Question", "name": "¿Puedo usar papel de horno en la freidora?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, siempre que tenga comida encima. Si está suelto, el aire lo levanta y puede tocar la resistencia."}}, {"@type": "Question", "name": "¿Y si mi freidora no llega a la temperatura?", "acceptedAnswer": {"@type": "Answer", "text": "Usa la máxima y alarga un poco el tiempo, vigilando el punto."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Cocina y recetas", "item": "https://todocalcula.es/categoria/cocina-y-recetas/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de horno a freidora de aire", "item": "https://todocalcula.es/freidora-de-aire/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/cocina-y-recetas/">Cocina y recetas</a> › <span>Conversor de horno a freidora de aire</span></nav>
+  <h1>Conversor de horno a freidora de aire</h1>
+  <p class="intro">Pon la temperatura y el tiempo que indica la receta para el horno, y si es un horno normal o con ventilador.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="t"><span class="et">Temperatura del horno en la receta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="t" name="t" value="200"><span>°C</span></div></label><label class="campo" for="min"><span class="et">Tiempo en el horno</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="min" name="min" value="30"><span>min</span></div></label><label class="campo" for="h"><span class="et">La receta es para un horno</span><select id="h" name="h"><option value="conv" selected>Convencional (arriba y abajo)</option><option value="vent">Con ventilador o aire</option></select></label><label class="campo" for="max"><span class="et">Temperatura máxima de tu freidora</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="max" name="max" value="200"><span>°C</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La freidora de aire es como un horno de ventilador muy pequeño: el aire caliente circula más rápido y más cerca de la comida, así que cocina antes. La regla práctica que se usa es:</p>
+<code class="formula">temperatura = temperatura del horno − 20 °C (o − 10 °C si la receta ya es para horno con ventilador) &nbsp;&nbsp; tiempo = tiempo del horno · 0,8</code>
+<p>Redondeamos la temperatura a múltiplos de 5 °C, que es como suelen ir los mandos.</p>
+<h2>Ejemplo</h2>
+<p>Unas patatas que van 30 minutos a 200 °C en horno convencional: <strong>180 °C durante unos 24 minutos</strong>, agitando la cesta a los 12.</p>
+<h2>Consejos</h2>
+<ul>
+<li>No llenes la cesta: si los trozos se tapan unos a otros, tardan más y quedan menos crujientes.</li>
+<li>Las piezas grandes (un pollo entero, un asado) pueden necesitar casi el mismo tiempo que en el horno; usa un termómetro.</li>
+<li>Es una orientación: cada modelo calienta distinto. Comprueba la comida unos minutos antes del final la primera vez.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Hay que precalentar la freidora de aire?</summary><p>No siempre, pero 3-5 minutos de precalentado ayudan a que las cosas queden crujientes y a que los tiempos se parezcan más a los de la receta.</p></details><details><summary>¿Puedo usar papel de horno en la freidora?</summary><p>Sí, siempre que tenga comida encima. Si está suelto, el aire lo levanta y puede tocar la resistencia.</p></details><details><summary>¿Y si mi freidora no llega a la temperatura?</summary><p>Usa la máxima y alarga un poco el tiempo, vigilando el punto.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../temperatura-horno-gas/"><strong>Temperatura del horno: marcas de gas, °F y °C</strong><span>Pasa la temperatura de una receta de horno de marca de gas (Gas Mark) o grados Fahrenheit a grados Celsius, con el ajuste para horno con ventilador.</span></a><a class="tarjeta" href="../microondas-potencia/"><strong>Calculadora de tiempo de microondas según la potencia</strong><span>Ajusta el tiempo de un plato preparado o una receta al microondas de tu casa cuando tiene otra potencia en vatios (700, 800, 900 o 1000 W).</span></a><a class="tarjeta" href="../coste-cocinar-induccion-gas/"><strong>Cuánto cuesta cocinar: inducción, vitrocerámica o gas</strong><span>Compara cuánto cuesta cocinar al día, al mes y al año con placa de inducción, vitrocerámica, gas natural o bombona de butano.</span></a><a class="tarjeta" href="../escalar-receta/"><strong>Calculadora para adaptar una receta a más o menos raciones</strong><span>Escribe los ingredientes de tu receta y las raciones que quieres: te da las cantidades nuevas de cada uno, multiplicadas o divididas.</span></a><a class="tarjeta" href="../cambiar-molde-receta/"><strong>Calculadora para adaptar una receta a un molde de otro tamaño</strong><span>Calcula por cuánto multiplicar los ingredientes de una tarta o bizcocho al pasar a un molde redondo, cuadrado o rectangular de otro tamaño.</span></a><a class="tarjeta" href="../levadura-fresca-seca/"><strong>Conversor de levadura fresca, seca y de panadero instantánea</strong><span>Convierte gramos de levadura fresca a levadura seca activa o instantánea, y al revés, para pan, pizza y bollería.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "t", "tipo": "numero"}, {"id": "min", "tipo": "numero"}, {"id": "h", "tipo": "opciones"}, {"id": "max", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.t > 0) || !(v.min > 0)) return "Pon la temperatura y el tiempo del horno.";
+var baja = v.h === "conv" ? 20 : 10;
+var tf = Math.round((v.t - baja) / 5) * 5, aviso = "No";
+if (v.max > 0 && tf > v.max) { tf = v.max; aviso = "Sí: usa la máxima y vigila el final"; }
+var mf = v.min * 0.8;
+return [["Temperatura en la freidora (°C)", tf, "int"],
+        ["Tiempo en la freidora (min)", Math.round(mf), "int"],
+        ["Revisa, agita o da la vuelta a los (min)", Math.round(mf / 2), "int"],
+        ["Empieza a comprobar a los (min)", Math.round(mf * 0.8), "int"],
+        ["¿Supera la temperatura máxima?", aviso, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
