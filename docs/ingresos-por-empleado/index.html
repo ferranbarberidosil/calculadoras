@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ingresos y beneficio por empleado de una empresa | TodoCalcula</title>
+<meta name="description" content="Calcula los ingresos, el beneficio y el coste de personal por empleado de una empresa, y qué parte de los ingresos se va en sueldos.">
+<link rel="canonical" href="https://todocalcula.es/ingresos-por-empleado/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ingresos y beneficio por empleado de una empresa | TodoCalcula">
+<meta property="og:description" content="Calcula los ingresos, el beneficio y el coste de personal por empleado de una empresa, y qué parte de los ingresos se va en sueldos.">
+<meta property="og:url" content="https://todocalcula.es/ingresos-por-empleado/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ingresos y beneficio por empleado", "url": "https://todocalcula.es/ingresos-por-empleado/", "description": "Calcula los ingresos, el beneficio y el coste de personal por empleado de una empresa, y qué parte de los ingresos se va en sueldos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué son los empleados equivalentes a tiempo completo?", "acceptedAnswer": {"@type": "Answer", "text": "La suma de las jornadas de la plantilla expresada en jornadas completas. Puedes calcularlo con la calculadora del equivalente a tiempo completo."}}, {"@type": "Question", "name": "¿Dónde encuentro estos datos?", "acceptedAnswer": {"@type": "Answer", "text": "En la cuenta de pérdidas y ganancias de la empresa: importe neto de la cifra de negocios, gastos de personal y resultado del ejercicio."}}, {"@type": "Question", "name": "¿Puede salir negativo el beneficio por empleado?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si la empresa tiene pérdidas. Escribe el beneficio con signo menos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Ingresos y beneficio por empleado", "item": "https://todocalcula.es/ingresos-por-empleado/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Ingresos y beneficio por empleado</span></nav>
+  <h1>Ingresos y beneficio por empleado</h1>
+  <p class="intro">Escribe la facturación, el beneficio y los gastos de personal de la empresa, y cuántos empleados tiene. Verás cuánto genera y cuesta cada uno.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ing"><span class="et">Ingresos anuales (facturación)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10000" min="0" id="ing" name="ing" value="2000000"><span>€</span></div></label><label class="campo" for="ben"><span class="et">Beneficio neto anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" id="ben" name="ben" value="150000"><span>€</span></div></label><label class="campo" for="gp"><span class="et">Gastos de personal anuales (sueldos y Seguridad Social)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="gp" name="gp" value="700000"><span>€</span></div></label><label class="campo" for="n"><span class="et">Empleados (equivalentes a tiempo completo)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0.5" id="n" name="n" value="20"><span>empleados</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Se divide cada magnitud entre el número de empleados. Para que la comparación sea justa, cuenta los empleados a tiempo parcial en proporción (dos medias jornadas son un empleado equivalente).</p>
+<code class="formula">ingresos por empleado = ingresos / empleados</code>
+<code class="formula">peso del personal = gastos de personal / ingresos × 100</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 2 millones de facturación, 150.000 € de beneficio, 700.000 € de gastos de personal y 20 empleados ingresa <strong>100.000 € por empleado</strong>, gana 7.500 € por empleado y dedica el 35 % de los ingresos al personal.</p>
+<p>Estas cifras solo tienen sentido comparadas con empresas del mismo sector: una consultora y un supermercado tienen ingresos por empleado muy distintos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué son los empleados equivalentes a tiempo completo?</summary><p>La suma de las jornadas de la plantilla expresada en jornadas completas. Puedes calcularlo con la calculadora del equivalente a tiempo completo.</p></details><details><summary>¿Dónde encuentro estos datos?</summary><p>En la cuenta de pérdidas y ganancias de la empresa: importe neto de la cifra de negocios, gastos de personal y resultado del ejercicio.</p></details><details><summary>¿Puede salir negativo el beneficio por empleado?</summary><p>Sí, si la empresa tiene pérdidas. Escribe el beneficio con signo menos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../productividad-por-hora/"><strong>Productividad por hora y por empleado</strong><span>Calcula la productividad de un negocio o equipo: ventas o unidades por hora trabajada y por empleado, y lo que genera cada euro de coste de personal.</span></a><a class="tarjeta" href="../equivalente-tiempo-completo/"><strong>Equivalente a tiempo completo (FTE)</strong><span>Convierte una plantilla con jornadas distintas en puestos equivalentes a tiempo completo (FTE o ETC) y calcula la jornada media.</span></a><a class="tarjeta" href="../coste-empleado/"><strong>Calculadora del coste de un empleado para la empresa</strong><span>Calcula cuánto le cuesta a la empresa un trabajador en España en 2026: sueldo bruto más las cotizaciones a la Seguridad Social a cargo de la empresa.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ing", "tipo": "numero"}, {"id": "ben", "tipo": "numero"}, {"id": "gp", "tipo": "numero"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.n > 0)) return "El número de empleados tiene que ser mayor que 0.";
+var res = [
+  ["Ingresos por empleado", v.ing / v.n, "eur"],
+  ["Beneficio por empleado", v.ben / v.n, "eur"],
+  ["Coste de personal por empleado", v.gp / v.n, "eur"],
+];
+if (v.ing > 0) {
+  res.push(["Gastos de personal sobre ingresos", v.gp / v.ing * 100, "pct"]);
+  res.push(["Margen neto", v.ben / v.ing * 100, "pct"]);
+}
+if (v.gp > 0) res.push(["Ingresos por cada euro de coste de personal", v.ing / v.gp, "num"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

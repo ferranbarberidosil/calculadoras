@@ -3423,4 +3423,239 @@ return res;
         ],
         "relacionadas": ["coste-empleado", "productividad-por-hora", "coste-rotacion-empleado"],
     },
+    {
+        "slug": "coste-vacante-sin-cubrir",
+        "titulo": "Coste de un puesto sin cubrir",
+        "titulo_seo": "Calculadora del coste de una vacante sin cubrir para la empresa",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto pierde la empresa cada día que un puesto está vacante: producción perdida, horas extra de otros y sueldo que se ahorra.",
+        "palabras": ["coste de una vacante", "cost of vacancy", "coste puesto sin cubrir", "cuanto cuesta una vacante", "coste vacante dia", "tiempo de contratacion coste"],
+        "intro": "Escribe lo que aporta el puesto al año, cuántos días lleva sin cubrir y lo que pagas en horas extra para suplirlo. Verás el coste por día y el total.",
+        "campos": [
+            {"id": "val", "etiqueta": "Lo que aporta el puesto al año (ingresos o producción)", "valor": 60000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Si no lo sabes, una estimación habitual es entre 1,5 y 3 veces su sueldo bruto."},
+            {"id": "dl", "etiqueta": "Días laborables al año", "valor": 220, "unidad": "días", "min": 1, "max": 365, "paso": 1},
+            {"id": "dv", "etiqueta": "Días laborables que el puesto está vacante", "valor": 45, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "he", "etiqueta": "Horas extra semanales de otros para cubrirlo", "valor": 5, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "phe", "etiqueta": "Coste de cada hora extra para la empresa", "valor": 20, "unidad": "€/h", "min": 0, "paso": 0.5},
+            {"id": "coste", "etiqueta": "Coste anual del puesto para la empresa (sueldo + Seguridad Social)", "valor": 35000, "unidad": "€", "min": 0, "paso": 500, "ayuda": "Es lo que te ahorras mientras el puesto está vacío."},
+        ],
+        "calculo": r"""
+if (!(v.dl > 0)) return "Los días laborables al año tienen que ser mayores que 0.";
+var porDia = v.val / v.dl;
+var perdido = porDia * v.dv;
+var extra = v.dv / 5 * v.he * v.phe;
+var ahorro = v.coste / v.dl * v.dv;
+var neto = perdido + extra - ahorro;
+return [
+  ["Coste neto de la vacante", neto, "eur"],
+  ["Producción o ingresos perdidos", perdido, "eur"],
+  ["Coste de las horas extra", extra, "eur"],
+  ["Sueldo que se ahorra", -ahorro, "eur"],
+  ["Coste neto por día de vacante", v.dv > 0 ? neto / v.dv : porDia + v.he / 5 * v.phe - v.coste / v.dl, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Mientras un puesto está vacante, la empresa deja de ingresar o producir lo que aporta esa persona y suele pagar horas extra a otros para cubrir parte del trabajo. A cambio, se ahorra su sueldo.</p>
+<code class="formula">coste = aportación diaria × días vacante + horas extra − coste diario del puesto × días vacante</code>
+<p>La aportación diaria es lo que aporta el puesto al año entre los días laborables. Las horas extra se cuentan por semanas de vacante (días laborables / 5).</p>
+<h2>Ejemplo</h2>
+<p>Un puesto que aporta 60.000 € al año (272,73 € por día laborable) y está vacante 45 días deja de generar 12.272,73 €. Si se pagan 5 horas extra semanales a 20 € durante 9 semanas (900 €) y se ahorran 7.159,09 € de sueldo, el coste neto es de <strong>6.013,64 €</strong>, unos 134 € por día.</p>
+<p>Si el resultado es negativo, el puesto aporta menos de lo que cuesta o la estimación de su aportación es demasiado baja.</p>
+""",
+        "faq": [
+            ("¿Cómo sé lo que aporta un puesto?", "En puestos comerciales, por las ventas. En otros, una regla habitual es estimarlo entre 1,5 y 3 veces el sueldo bruto, o dividir los ingresos de la empresa entre la plantilla."),
+            ("¿Incluye el coste de contratar?", "No. Los anuncios, las agencias y las horas de selección se calculan en la calculadora del coste por contratación."),
+            ("¿Por qué restar el sueldo?", "Porque mientras el puesto está vacío no se paga. Lo que de verdad cuesta la vacante es la diferencia entre lo que deja de aportar y lo que se ahorra."),
+        ],
+        "relacionadas": ["coste-por-contratacion", "coste-rotacion-empleado", "coste-empleado"],
+    },
+    {
+        "slug": "coste-por-contratacion",
+        "titulo": "Coste por contratación",
+        "titulo_seo": "Calculadora del coste por contratación (cost per hire)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el coste medio de cada contratación sumando anuncios, agencias, pruebas y las horas que dedica tu equipo a seleccionar.",
+        "palabras": ["coste por contratacion", "cost per hire", "cuanto cuesta contratar a un empleado", "coste proceso de seleccion", "coste reclutamiento", "calcular coste seleccion personal"],
+        "intro": "Escribe lo que has gastado en el proceso de selección y cuántas personas has contratado. Verás el coste medio de cada contratación.",
+        "campos": [
+            {"id": "anu", "etiqueta": "Anuncios y portales de empleo", "valor": 600, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "ag", "etiqueta": "Agencias o headhunters", "valor": 0, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "h", "etiqueta": "Horas internas dedicadas (cribar, entrevistar, decidir)", "valor": 40, "unidad": "h", "min": 0, "paso": 1},
+            {"id": "ch", "etiqueta": "Coste por hora de quienes seleccionan", "valor": 30, "unidad": "€/h", "min": 0, "paso": 0.5},
+            {"id": "otros", "etiqueta": "Otros gastos (pruebas, viajes, acogida)", "valor": 200, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "n", "etiqueta": "Personas contratadas", "valor": 2, "unidad": "personas", "min": 1, "paso": 1},
+            {"id": "sb", "etiqueta": "Sueldo bruto anual medio de los contratados (opcional)", "valor": 25000, "unidad": "€", "min": 0, "paso": 500},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Tiene que haber al menos una persona contratada.";
+var interno = v.h * v.ch;
+var externo = v.anu + v.ag + v.otros;
+var total = interno + externo;
+var res = [
+  ["Coste por contratación", total / v.n, "eur"],
+  ["Coste total del proceso", total, "eur"],
+  ["Costes internos (horas del equipo)", interno, "eur"],
+  ["Costes externos", externo, "eur"],
+];
+if (v.sb > 0) res.push(["Coste por contratación sobre el sueldo anual", total / v.n / v.sb * 100, "pct"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste por contratación suma todo lo que cuesta un proceso de selección y lo divide entre las personas contratadas.</p>
+<code class="formula">coste por contratación = (costes externos + horas internas × coste por hora) / contrataciones</code>
+<ul>
+<li><strong>Externos</strong>: anuncios, portales de empleo, agencias, pruebas, viajes de los candidatos.</li>
+<li><strong>Internos</strong>: el tiempo de las personas que criban currículos, entrevistan y deciden, valorado a su coste por hora.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con 600 € de anuncios, 40 horas internas a 30 €/h (1.200 €) y 200 € de otros gastos, el proceso cuesta 2.000 €. Si has contratado a 2 personas, cada contratación cuesta <strong>1.000 €</strong>, un 4 % de un sueldo de 25.000 €.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta contratar a una persona?", "Depende mucho del puesto: un perfil sencillo con anuncios gratuitos puede costar unos cientos de euros, y un directivo con headhunter, una parte importante de su sueldo anual."),
+            ("¿Se incluye la formación inicial?", "Hay empresas que la incluyen y otras que no. Si quieres contarla, súmala en otros gastos."),
+            ("¿Y el tiempo que el puesto está vacío?", "Eso es el coste de la vacante: calcúlalo aparte con la calculadora del coste de un puesto sin cubrir."),
+        ],
+        "relacionadas": ["coste-vacante-sin-cubrir", "coste-rotacion-empleado", "tasa-rotacion-personal"],
+    },
+    {
+        "slug": "ingresos-por-empleado",
+        "titulo": "Ingresos y beneficio por empleado",
+        "titulo_seo": "Calculadora de ingresos y beneficio por empleado de una empresa",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula los ingresos, el beneficio y el coste de personal por empleado de una empresa, y qué parte de los ingresos se va en sueldos.",
+        "palabras": ["ingresos por empleado", "facturacion por empleado", "beneficio por empleado", "revenue per employee", "productividad por empleado empresa", "gastos de personal sobre ventas"],
+        "intro": "Escribe la facturación, el beneficio y los gastos de personal de la empresa, y cuántos empleados tiene. Verás cuánto genera y cuesta cada uno.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingresos anuales (facturación)", "valor": 2000000, "unidad": "€", "min": 0, "paso": 10000},
+            {"id": "ben", "etiqueta": "Beneficio neto anual", "valor": 150000, "unidad": "€", "paso": 1000},
+            {"id": "gp", "etiqueta": "Gastos de personal anuales (sueldos y Seguridad Social)", "valor": 700000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "n", "etiqueta": "Empleados (equivalentes a tiempo completo)", "valor": 20, "unidad": "empleados", "min": 0.5, "paso": 0.5},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "El número de empleados tiene que ser mayor que 0.";
+var res = [
+  ["Ingresos por empleado", v.ing / v.n, "eur"],
+  ["Beneficio por empleado", v.ben / v.n, "eur"],
+  ["Coste de personal por empleado", v.gp / v.n, "eur"],
+];
+if (v.ing > 0) {
+  res.push(["Gastos de personal sobre ingresos", v.gp / v.ing * 100, "pct"]);
+  res.push(["Margen neto", v.ben / v.ing * 100, "pct"]);
+}
+if (v.gp > 0) res.push(["Ingresos por cada euro de coste de personal", v.ing / v.gp, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se divide cada magnitud entre el número de empleados. Para que la comparación sea justa, cuenta los empleados a tiempo parcial en proporción (dos medias jornadas son un empleado equivalente).</p>
+<code class="formula">ingresos por empleado = ingresos / empleados</code>
+<code class="formula">peso del personal = gastos de personal / ingresos × 100</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 2 millones de facturación, 150.000 € de beneficio, 700.000 € de gastos de personal y 20 empleados ingresa <strong>100.000 € por empleado</strong>, gana 7.500 € por empleado y dedica el 35 % de los ingresos al personal.</p>
+<p>Estas cifras solo tienen sentido comparadas con empresas del mismo sector: una consultora y un supermercado tienen ingresos por empleado muy distintos.</p>
+""",
+        "faq": [
+            ("¿Qué son los empleados equivalentes a tiempo completo?", "La suma de las jornadas de la plantilla expresada en jornadas completas. Puedes calcularlo con la calculadora del equivalente a tiempo completo."),
+            ("¿Dónde encuentro estos datos?", "En la cuenta de pérdidas y ganancias de la empresa: importe neto de la cifra de negocios, gastos de personal y resultado del ejercicio."),
+            ("¿Puede salir negativo el beneficio por empleado?", "Sí, si la empresa tiene pérdidas. Escribe el beneficio con signo menos."),
+        ],
+        "relacionadas": ["productividad-por-hora", "equivalente-tiempo-completo", "coste-empleado"],
+    },
+    {
+        "slug": "horas-extra-o-contratar",
+        "titulo": "¿Horas extra o contratar a alguien?",
+        "titulo_seo": "Calculadora: pagar horas extra o contratar a otra persona, qué sale más barato",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Compara lo que cuesta cubrir trabajo con horas extra de la plantilla o contratando a una persona nueva, y a partir de cuántas horas compensa contratar.",
+        "palabras": ["horas extra o contratar", "compensa contratar o pagar horas extra", "coste horas extra vs nuevo empleado", "contratar media jornada o horas extra", "cuando contratar otro empleado"],
+        "intro": "Escribe cuántas horas extra hacen falta a la semana y lo que cuestan, y lo que costaría contratar a alguien. Verás qué opción es más barata.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas extra necesarias a la semana", "valor": 15, "unidad": "h", "min": 0, "paso": 0.5},
+            {"id": "ph", "etiqueta": "Coste de cada hora extra para la empresa", "valor": 22, "unidad": "€/h", "min": 0, "paso": 0.5, "ayuda": "Precio de la hora extra más la Seguridad Social que paga la empresa por ella."},
+            {"id": "sem", "etiqueta": "Semanas al año con esa necesidad", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1},
+            {"id": "cn", "etiqueta": "Coste anual de la persona nueva (sueldo + Seguridad Social)", "valor": 14000, "unidad": "€", "min": 0, "paso": 500, "ayuda": "Con la jornada que contratarías: por ejemplo, una media jornada."},
+            {"id": "cc", "etiqueta": "Coste único de contratar y formar", "valor": 1000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var cHe = v.h * v.ph * v.sem;
+var cNuevo1 = v.cn + v.cc;
+var res = [
+  ["Horas extra al año", cHe, "eur"],
+  ["Contratar: primer año", cNuevo1, "eur"],
+  ["Contratar: años siguientes", v.cn, "eur"],
+  ["Diferencia el primer año (horas extra − contratar)", cHe - cNuevo1, "eur"],
+];
+if (v.ph > 0) res.push(["Horas extra semanales a partir de las que compensa contratar", v.cn / (v.ph * v.sem), "horas"]);
+var ver = cHe > cNuevo1 ? "Sale más barato contratar, ya desde el primer año" : (cHe > v.cn ? "El primer año salen más baratas las horas extra; a partir del segundo, contratar" : "Salen más baratas las horas extra");
+res.push(["Veredicto", ver, "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste de las horas extra = horas a la semana × coste por hora × semanas</code>
+<code class="formula">coste de contratar = coste anual de la persona nueva (+ coste de contratar el primer año)</code>
+<p>El punto de equilibrio es el número de horas extra semanales con el que ambas opciones cuestan lo mismo (sin contar el coste único de contratar): coste anual de la persona nueva / (coste por hora extra × semanas).</p>
+<h2>Ejemplo</h2>
+<p>15 horas extra a la semana a 22 € durante 46 semanas cuestan 15.180 € al año. Contratar a una persona a media jornada por 14.000 € más 1.000 € de selección y formación cuesta 15.000 € el primer año: <strong>contratar sale más barato</strong> desde el primer año, y compensa a partir de unas 13,8 horas extra semanales.</p>
+<h2>Más allá del coste</h2>
+<p>El Estatuto de los Trabajadores y los convenios limitan las horas extra que puede hacer cada trabajador al año, y muchas horas extra seguidas aumentan el cansancio y las bajas. Si la necesidad es estable, suele ser mejor contratar; si es puntual, las horas extra dan más flexibilidad.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta una hora extra a la empresa?", "Lo que se paga al trabajador (como mínimo, el precio de la hora ordinaria o su compensación con descanso) más la cotización a la Seguridad Social, que tiene tipos propios para las horas extra."),
+            ("¿Hay un límite de horas extra?", "Sí: el Estatuto de los Trabajadores fija un máximo anual por trabajador, sin contar las compensadas con descanso. Revisa también tu convenio."),
+            ("¿Y si compenso las horas extra con descanso?", "Entonces no las pagas, pero pierdes esas horas de trabajo más adelante. Usa la calculadora de horas extra compensadas con descanso."),
+        ],
+        "relacionadas": ["horas-extra", "horas-extra-compensadas-descanso", "coste-empleado", "coste-por-contratacion"],
+    },
+    {
+        "slug": "ganancias-repartidor-rider",
+        "titulo": "Cuánto gana un repartidor por hora",
+        "titulo_seo": "Calculadora de lo que gana de verdad un repartidor o rider por hora",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas de verdad como repartidor por hora, a la semana y al mes, restando combustible, mantenimiento y gastos fijos.",
+        "palabras": ["cuanto gana un rider", "cuanto gana un repartidor", "repartidor glovo ganancias", "rider por hora", "ganancias repartidor por pedido", "cuanto se gana repartiendo comida"],
+        "intro": "Escribe lo que cobras por pedido, cuántos haces por hora y tus gastos. Verás lo que te queda limpio por hora y al mes.",
+        "campos": [
+            {"id": "pp", "etiqueta": "Lo que cobras por pedido", "valor": 4, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "ph", "etiqueta": "Pedidos por hora", "valor": 2.5, "unidad": "pedidos", "min": 0, "paso": 0.1},
+            {"id": "h", "etiqueta": "Horas conectado a la semana", "valor": 30, "unidad": "h", "min": 0, "paso": 1},
+            {"id": "prop", "etiqueta": "Propinas a la semana", "valor": 15, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "km", "etiqueta": "Kilómetros por pedido (ida y vuelta)", "valor": 4, "unidad": "km", "min": 0, "paso": 0.5},
+            {"id": "ckm", "etiqueta": "Coste por kilómetro (combustible y mantenimiento)", "valor": 0.08, "unidad": "€/km", "min": 0, "paso": 0.01, "ayuda": "Una moto suele costar unos 0,05-0,10 €/km; una bici, casi nada; un coche, bastante más."},
+            {"id": "fijos", "etiqueta": "Gastos fijos al mes (seguro, móvil, cuota de autónomo…)", "valor": 350, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var bruto = v.pp * v.ph * v.h + v.prop;
+var cKm = v.ph * v.h * v.km * v.ckm;
+var cFijo = v.fijos * 12 / 52;
+var neto = bruto - cKm - cFijo;
+var res = [
+  ["Ganancia neta por hora", v.h > 0 ? neto / v.h : 0, "eur"],
+  ["Ganancia neta a la semana", neto, "eur"],
+  ["Ganancia neta al mes", neto * 52 / 12, "eur"],
+  ["Ingresos brutos a la semana", bruto, "eur"],
+  ["Gasto en kilómetros a la semana", cKm, "eur"],
+  ["Gastos fijos por semana", cFijo, "eur"],
+  ["Pedidos a la semana", v.ph * v.h, "num"],
+];
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Sumamos lo que cobras por los pedidos y las propinas, y restamos lo que te cuesta cada kilómetro y la parte semanal de tus gastos fijos.</p>
+<code class="formula">neto semanal = pedidos × precio por pedido + propinas − km × coste por km − gastos fijos × 12 / 52</code>
+<p>El precio por hora se calcula sobre las horas conectado, no solo las que estás repartiendo: los tiempos de espera también son tu tiempo.</p>
+<h2>Ejemplo</h2>
+<p>Con 4 € por pedido, 2,5 pedidos por hora y 30 horas a la semana haces 75 pedidos y cobras 300 €, más 15 € de propinas. Los 300 km a 0,08 €/km cuestan 24 € y los 350 € de gastos fijos al mes son 80,77 € por semana. Te quedan 210,23 € a la semana: <strong>7,01 € por hora</strong> y unos 911 € al mes.</p>
+<p>Si trabajas como asalariado de la plataforma o de una empresa de reparto, cobras un sueldo según tu contrato y esta calculadora solo te sirve para estimar tus gastos.</p>
+""",
+        "faq": [
+            ("¿Es antes o después de impuestos?", "Antes del IRPF. Si eres autónomo, incluye la cuota de autónomo en los gastos fijos y aparta una parte para la declaración de la renta."),
+            ("¿Cuánto cuesta cada kilómetro en moto?", "Contando gasolina, aceite, neumáticos y revisiones, una moto pequeña suele costar entre 5 y 10 céntimos por kilómetro."),
+            ("¿Cuento las horas de espera?", "Sí: pon todas las horas que estás conectado. Si no, el precio por hora sale más alto de lo real."),
+        ],
+        "relacionadas": ["sueldo-por-hora", "cuota-autonomo", "tarifa-freelance", "sueldo-a-destajo"],
+    },
 ]
