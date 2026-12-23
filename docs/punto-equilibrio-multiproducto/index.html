@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del punto de equilibrio multiproducto con mezcla de ventas | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas unidades de cada producto tienes que vender para cubrir los costes fijos de un negocio con varios productos, según el peso de cada uno.">
+<link rel="canonical" href="https://todocalcula.es/punto-equilibrio-multiproducto/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del punto de equilibrio multiproducto con mezcla de ventas | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas unidades de cada producto tienes que vender para cubrir los costes fijos de un negocio con varios productos, según el peso de cada uno.">
+<meta property="og:url" content="https://todocalcula.es/punto-equilibrio-multiproducto/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Punto de equilibrio con varios productos", "url": "https://todocalcula.es/punto-equilibrio-multiproducto/", "description": "Calcula cuántas unidades de cada producto tienes que vender para cubrir los costes fijos de un negocio con varios productos, según el peso de cada uno.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De dónde saco los pesos?", "acceptedAnswer": {"@type": "Answer", "text": "De tus ventas pasadas: divide las unidades vendidas de cada producto entre el total. Si vas a lanzar algo nuevo, usa una previsión prudente."}}, {"@type": "Question", "name": "¿Puedo usar el peso en euros en vez de en unidades?", "acceptedAnswer": {"@type": "Answer", "text": "Esta calculadora usa el peso en unidades. Si solo tienes el peso en euros, puedes convertirlo dividiendo las ventas de cada producto entre su precio."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Punto de equilibrio con varios productos", "item": "https://todocalcula.es/punto-equilibrio-multiproducto/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Punto de equilibrio con varios productos</span></nav>
+  <h1>Punto de equilibrio con varios productos</h1>
+  <p class="intro">Escribe los costes fijos y, para cada producto, su precio, su coste variable y qué parte de las unidades vendidas supone. Te damos el punto de equilibrio de cada uno.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cf"><span class="et">Costes fijos del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cf" name="cf" value="30000"><span>€</span></div></label><label class="campo" for="p1"><span class="et">Producto 1: precio de venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="p1" name="p1" value="20"><span>€</span></div></label><label class="campo" for="c1"><span class="et">Producto 1: coste variable por unidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="c1" name="c1" value="12"><span>€</span></div></label><label class="campo" for="w1"><span class="et">Producto 1: peso en las unidades vendidas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="w1" name="w1" value="50"><span>%</span></div></label><label class="campo" for="p2"><span class="et">Producto 2: precio de venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="p2" name="p2" value="35"><span>€</span></div></label><label class="campo" for="c2"><span class="et">Producto 2: coste variable por unidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="c2" name="c2" value="20"><span>€</span></div></label><label class="campo" for="w2"><span class="et">Producto 2: peso en las unidades vendidas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="w2" name="w2" value="30"><span>%</span></div></label><label class="campo" for="p3"><span class="et">Producto 3: precio de venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="p3" name="p3" value="10"><span>€</span></div></label><label class="campo" for="c3"><span class="et">Producto 3: coste variable por unidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="c3" name="c3" value="4"><span>€</span></div></label><label class="campo" for="w3"><span class="et">Producto 3: peso en las unidades vendidas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="w3" name="w3" value="20"><span>%</span></div><small>Pon 0 si solo tienes dos productos. Los tres pesos tienen que sumar 100 %.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">margen medio = Σ peso de cada producto × (precio − coste variable)</code>
+<code class="formula">unidades totales = costes fijos / margen medio</code>
+<code class="formula">unidades de cada producto = unidades totales × su peso</code>
+<h2>Ejemplo</h2>
+<p>Con 30.000 € de costes fijos y tres productos que dejan 8 €, 15 € y 6 € de margen y suponen el 50 %, el 30 % y el 20 % de las unidades, el margen medio es 9,70 €. Hay que vender <strong>3.093 unidades</strong> en total: unas 1.546 del primero, 928 del segundo y 619 del tercero, que suman unos 69.588 € de ventas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado solo vale si se mantiene la mezcla de ventas. Si vendes más del producto con menos margen, necesitarás más unidades para cubrir los mismos costes; si vendes más del de mayor margen, menos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿De dónde saco los pesos?</summary><p>De tus ventas pasadas: divide las unidades vendidas de cada producto entre el total. Si vas a lanzar algo nuevo, usa una previsión prudente.</p></details><details><summary>¿Puedo usar el peso en euros en vez de en unidades?</summary><p>Esta calculadora usa el peso en unidades. Si solo tienes el peso en euros, puedes convertirlo dividiendo las ventas de cada producto entre su precio.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../margen-contribucion/"><strong>Margen de contribución</strong><span>Calcula el margen de contribución por unidad, el total, el ratio sobre ventas y cuántas unidades necesitas vender para cubrir los costes fijos.</span></a><a class="tarjeta" href="../apalancamiento-operativo/"><strong>Grado de apalancamiento operativo</strong><span>Calcula el grado de apalancamiento operativo de tu negocio y cuánto cambiaría el beneficio si las ventas suben o bajan un porcentaje.</span></a><a class="tarjeta" href="../break-even-restaurante/"><strong>Punto de equilibrio de un restaurante</strong><span>Calcula cuántos cubiertos al mes y al día necesita un restaurante o bar para cubrir sus gastos fijos, y la rotación de mesas que supone.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cf", "tipo": "numero"}, {"id": "p1", "tipo": "numero"}, {"id": "c1", "tipo": "numero"}, {"id": "w1", "tipo": "numero"}, {"id": "p2", "tipo": "numero"}, {"id": "c2", "tipo": "numero"}, {"id": "w2", "tipo": "numero"}, {"id": "p3", "tipo": "numero"}, {"id": "c3", "tipo": "numero"}, {"id": "w3", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var s = v.w1 + v.w2 + v.w3;
+if (Math.abs(s - 100) > 0.5) return "Los pesos de los productos tienen que sumar 100 % (ahora suman " + s + " %).";
+var w = [v.w1 / 100, v.w2 / 100, v.w3 / 100], p = [v.p1, v.p2, v.p3], c = [v.c1, v.c2, v.c3];
+var mp = 0, pm = 0;
+for (var i = 0; i < 3; i++) { mp += w[i] * (p[i] - c[i]); pm += w[i] * p[i]; }
+if (mp <= 0) return "El margen medio por unidad es 0 o negativo: con estos precios nunca se cubren los costes fijos.";
+var tot = v.cf / mp;
+var r = [
+  ["Unidades totales para cubrir costes", tot, "num"],
+  ["Ventas en el punto de equilibrio", tot * pm, "eur"],
+  ["Margen de contribución medio por unidad", mp, "eur"],
+];
+for (var j = 0; j < 3; j++) if (w[j] > 0) r.push(["Producto " + (j + 1) + ": unidades", tot * w[j], "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -3029,4 +3029,242 @@ return r;
         ],
         "relacionadas": ["periodo-recuperacion-payback", "punto-equilibrio", "margen-beneficio", "precio-hora-maquina"],
     },
+    {
+        "slug": "precio-dropshipping",
+        "titulo": "Precio de venta en dropshipping",
+        "titulo_seo": "Calculadora de precio y margen en dropshipping con comisiones y publicidad",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula a qué precio vender un producto de dropshipping para ganar el margen que quieres, contando proveedor, envío, comisiones y publicidad.",
+        "palabras": ["calculadora dropshipping", "precio de venta dropshipping", "margen dropshipping", "beneficio dropshipping", "roas break even", "cuanto cobrar dropshipping"],
+        "intro": "Escribe lo que pagas al proveedor, el envío, las comisiones y lo que te cuesta conseguir cada venta en anuncios. Te damos el precio que necesitas y el ROAS mínimo.",
+        "campos": [
+            {"id": "prov", "etiqueta": "Precio del proveedor por unidad", "valor": 12, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "env", "etiqueta": "Envío al cliente", "valor": 4, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "comp", "etiqueta": "Comisiones de la tienda y del pago", "valor": 5, "unidad": "% del precio", "min": 0, "max": 50, "paso": 0.1},
+            {"id": "comf", "etiqueta": "Comisión fija por pedido", "valor": 0.3, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "cpa", "etiqueta": "Publicidad por cada venta (CPA)", "valor": 8, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "m", "etiqueta": "Beneficio que quieres sobre el precio", "valor": 20, "unidad": "%", "min": 0, "max": 90, "paso": 1},
+            {"id": "iva", "etiqueta": "IVA que se añade al precio", "valor": 21, "unidad": "%", "min": 0, "max": 30, "paso": 1, "ayuda": "21 % es el tipo general en España (artículo 90 de la Ley 37/1992 del IVA, Agencia Tributaria, 2026). Pon 0 si no cobras IVA."},
+        ],
+        "calculo": r"""
+var fijos = v.prov + v.env + v.comf + v.cpa;
+var den = 1 - v.comp / 100 - v.m / 100;
+if (den <= 0) return "Las comisiones y el beneficio suman el 100 % o más del precio: baja alguno de los dos.";
+var p = fijos / den;
+var com = p * v.comp / 100;
+var antesAds = p - v.prov - v.env - v.comf - com;
+var r = [
+  ["Precio de venta (sin IVA)", p, "eur"],
+  ["Precio de venta con IVA", p * (1 + v.iva / 100), "eur"],
+  ["Beneficio por venta", p - fijos - com, "eur"],
+  ["Comisiones por venta", com + v.comf, "eur"],
+  ["Margen antes de publicidad", antesAds, "eur"],
+];
+if (antesAds > 0) r.push(["ROAS mínimo para no perder dinero", p / antesAds, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">precio = (proveedor + envío + comisión fija + publicidad por venta) / (1 − comisión % − beneficio %)</code>
+<code class="formula">ROAS mínimo = precio / (precio − proveedor − envío − comisiones)</code>
+<h2>Ejemplo</h2>
+<p>Un producto que cuesta 12 € más 4 € de envío, con un 5 % y 0,30 € de comisiones y 8 € de anuncios por venta, tiene que venderse a <strong>32,40 € sin IVA</strong> (39,20 € con el 21 %) para ganar el 20 %: 6,48 € por venta. Antes de pagar la publicidad quedan 14,48 €, así que necesitas un ROAS de al menos 2,24 para no perder dinero.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El dato clave del dropshipping suele ser el coste de publicidad por venta: si sube, el beneficio desaparece rápido. Vigila el ROAS real de tus campañas y compáralo con el mínimo que te da esta calculadora.</p>
+""",
+        "faq": [
+            ("¿Qué es el ROAS?", "Las ventas que consigues por cada euro de publicidad. Un ROAS de 3 significa que por cada euro en anuncios vendes 3 €."),
+            ("¿Tengo que cobrar IVA si el proveedor está fuera de la UE?", "Las ventas a consumidores de la UE llevan IVA y las importaciones pueden tener aranceles y gastos de aduana. Consulta con un asesor o con la Agencia Tributaria cómo se aplica en tu caso."),
+            ("¿Y las devoluciones?", "No están incluidas. Si tienes muchas, súmalas al coste de publicidad por venta o reserva un porcentaje para ellas."),
+        ],
+        "relacionadas": ["roas-publicidad", "precio-venta-amazon", "coste-devoluciones-ecommerce", "margen-beneficio"],
+    },
+    {
+        "slug": "ratio-liquidez-prueba-acida",
+        "titulo": "Ratios de liquidez, prueba ácida y tesorería",
+        "titulo_seo": "Calculadora del ratio de liquidez, la prueba ácida y el ratio de tesorería",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ratio de liquidez general, la prueba ácida, el ratio de disponibilidad y el fondo de maniobra de una empresa a partir de su balance.",
+        "palabras": ["ratio de liquidez", "prueba acida", "acid test", "ratio de tesoreria", "ratio de disponibilidad", "liquidez empresa balance"],
+        "intro": "Escribe el activo corriente, las existencias, el efectivo y las deudas a corto plazo del balance. Te damos los ratios para saber si la empresa puede pagar lo que vence pronto.",
+        "campos": [
+            {"id": "ac", "etiqueta": "Activo corriente", "valor": 300000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Existencias, clientes, inversiones a corto plazo y efectivo."},
+            {"id": "ex", "etiqueta": "Existencias", "valor": 120000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "ef", "etiqueta": "Efectivo y equivalentes", "valor": 40000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "pc", "etiqueta": "Pasivo corriente (deudas a corto plazo)", "valor": 200000, "unidad": "€", "min": 1, "paso": 1000},
+        ],
+        "calculo": r"""
+if (v.ex + v.ef > v.ac) return "Las existencias y el efectivo forman parte del activo corriente: no pueden sumar más que él.";
+var liq = v.ac / v.pc;
+var acida = (v.ac - v.ex) / v.pc;
+var disp = v.ef / v.pc;
+var ver = liq < 1 ? "Riesgo: el activo corriente no cubre las deudas a corto plazo" :
+  (acida < 0.8 ? "Liquidez ajustada: depende de vender las existencias" :
+  (liq > 2.5 ? "Liquidez holgada: quizá hay recursos ociosos" : "Liquidez adecuada"));
+return [
+  ["Liquidez general (activo corriente / pasivo corriente)", liq, "num"],
+  ["Prueba ácida ((activo corriente − existencias) / pasivo corriente)", acida, "num"],
+  ["Disponibilidad o tesorería inmediata (efectivo / pasivo corriente)", disp, "num"],
+  ["Fondo de maniobra", v.ac - v.pc, "eur"],
+  ["Valoración orientativa", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">liquidez general = activo corriente / pasivo corriente</code>
+<code class="formula">prueba ácida = (activo corriente − existencias) / pasivo corriente</code>
+<code class="formula">disponibilidad = efectivo / pasivo corriente</code>
+<code class="formula">fondo de maniobra = activo corriente − pasivo corriente</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 300.000 € de activo corriente (120.000 € en existencias y 40.000 € en efectivo) y 200.000 € de deudas a corto plazo tiene una liquidez general de <strong>1,5</strong>, una prueba ácida de 0,9 y una disponibilidad de 0,2. Su fondo de maniobra es de 100.000 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como referencia orientativa, se suele considerar razonable una liquidez general entre 1,5 y 2 y una prueba ácida cercana a 1. La prueba ácida quita las existencias porque son lo más difícil de convertir en dinero rápido. Un comercio que cobra al contado puede funcionar bien con ratios más bajos que una industria; compara siempre con tu sector.</p>
+""",
+        "faq": [
+            ("¿Una liquidez muy alta es buena?", "No siempre: puede indicar dinero parado en caja, en existencias o en clientes que tardan en pagar, que no está generando rentabilidad."),
+            ("¿Qué diferencia hay con el fondo de maniobra?", "El fondo de maniobra es la diferencia en euros entre activo y pasivo corriente; el ratio de liquidez es la misma comparación en forma de cociente, útil para comparar empresas de distinto tamaño."),
+        ],
+        "relacionadas": ["fondo-de-maniobra", "ratio-solvencia-endeudamiento-empresa", "periodo-medio-cobro-pago", "rotacion-inventario"],
+    },
+    {
+        "slug": "punto-equilibrio-multiproducto",
+        "titulo": "Punto de equilibrio con varios productos",
+        "titulo_seo": "Calculadora del punto de equilibrio multiproducto con mezcla de ventas",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas unidades de cada producto tienes que vender para cubrir los costes fijos de un negocio con varios productos, según el peso de cada uno.",
+        "palabras": ["punto de equilibrio multiproducto", "punto de equilibrio varios productos", "mezcla de ventas", "margen de contribucion ponderado", "umbral de rentabilidad varios productos", "break even multiproducto"],
+        "intro": "Escribe los costes fijos y, para cada producto, su precio, su coste variable y qué parte de las unidades vendidas supone. Te damos el punto de equilibrio de cada uno.",
+        "campos": [
+            {"id": "cf", "etiqueta": "Costes fijos del periodo", "valor": 30000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "p1", "etiqueta": "Producto 1: precio de venta", "valor": 20, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "c1", "etiqueta": "Producto 1: coste variable por unidad", "valor": 12, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "w1", "etiqueta": "Producto 1: peso en las unidades vendidas", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "p2", "etiqueta": "Producto 2: precio de venta", "valor": 35, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "c2", "etiqueta": "Producto 2: coste variable por unidad", "valor": 20, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "w2", "etiqueta": "Producto 2: peso en las unidades vendidas", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "p3", "etiqueta": "Producto 3: precio de venta", "valor": 10, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "c3", "etiqueta": "Producto 3: coste variable por unidad", "valor": 4, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "w3", "etiqueta": "Producto 3: peso en las unidades vendidas", "valor": 20, "unidad": "%", "min": 0, "max": 100, "paso": 1, "ayuda": "Pon 0 si solo tienes dos productos. Los tres pesos tienen que sumar 100 %."},
+        ],
+        "calculo": r"""
+var s = v.w1 + v.w2 + v.w3;
+if (Math.abs(s - 100) > 0.5) return "Los pesos de los productos tienen que sumar 100 % (ahora suman " + s + " %).";
+var w = [v.w1 / 100, v.w2 / 100, v.w3 / 100], p = [v.p1, v.p2, v.p3], c = [v.c1, v.c2, v.c3];
+var mp = 0, pm = 0;
+for (var i = 0; i < 3; i++) { mp += w[i] * (p[i] - c[i]); pm += w[i] * p[i]; }
+if (mp <= 0) return "El margen medio por unidad es 0 o negativo: con estos precios nunca se cubren los costes fijos.";
+var tot = v.cf / mp;
+var r = [
+  ["Unidades totales para cubrir costes", tot, "num"],
+  ["Ventas en el punto de equilibrio", tot * pm, "eur"],
+  ["Margen de contribución medio por unidad", mp, "eur"],
+];
+for (var j = 0; j < 3; j++) if (w[j] > 0) r.push(["Producto " + (j + 1) + ": unidades", tot * w[j], "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">margen medio = Σ peso de cada producto × (precio − coste variable)</code>
+<code class="formula">unidades totales = costes fijos / margen medio</code>
+<code class="formula">unidades de cada producto = unidades totales × su peso</code>
+<h2>Ejemplo</h2>
+<p>Con 30.000 € de costes fijos y tres productos que dejan 8 €, 15 € y 6 € de margen y suponen el 50 %, el 30 % y el 20 % de las unidades, el margen medio es 9,70 €. Hay que vender <strong>3.093 unidades</strong> en total: unas 1.546 del primero, 928 del segundo y 619 del tercero, que suman unos 69.588 € de ventas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado solo vale si se mantiene la mezcla de ventas. Si vendes más del producto con menos margen, necesitarás más unidades para cubrir los mismos costes; si vendes más del de mayor margen, menos.</p>
+""",
+        "faq": [
+            ("¿De dónde saco los pesos?", "De tus ventas pasadas: divide las unidades vendidas de cada producto entre el total. Si vas a lanzar algo nuevo, usa una previsión prudente."),
+            ("¿Puedo usar el peso en euros en vez de en unidades?", "Esta calculadora usa el peso en unidades. Si solo tienes el peso en euros, puedes convertirlo dividiendo las ventas de cada producto entre su precio."),
+        ],
+        "relacionadas": ["punto-equilibrio", "margen-contribucion", "apalancamiento-operativo", "break-even-restaurante"],
+    },
+    {
+        "slug": "tasa-abandono-carrito",
+        "titulo": "Tasa de abandono del carrito",
+        "titulo_seo": "Calculadora de la tasa de abandono del carrito y las ventas recuperables",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la tasa de abandono del carrito de tu tienda online, cuánto dinero se queda en los carritos y cuánto podrías recuperar con recordatorios.",
+        "palabras": ["tasa de abandono del carrito", "abandono de carrito", "cart abandonment rate", "carritos abandonados", "recuperar carritos abandonados", "como calcular abandono carrito"],
+        "intro": "Escribe los carritos creados y las compras terminadas en un periodo, el valor medio y qué parte crees que podrías recuperar. Te damos el abandono y el dinero en juego.",
+        "campos": [
+            {"id": "car", "etiqueta": "Carritos creados", "valor": 2000, "unidad": "carritos", "min": 1, "paso": 1},
+            {"id": "com", "etiqueta": "Compras completadas", "valor": 600, "unidad": "compras", "min": 0, "paso": 1},
+            {"id": "vm", "etiqueta": "Valor medio del carrito", "valor": 70, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "rec", "etiqueta": "Carritos abandonados que podrías recuperar", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 0.5, "ayuda": "Con correos de recordatorio, mejoras en el pago o en los gastos de envío."},
+            {"id": "mg", "etiqueta": "Margen sobre las ventas", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.com > v.car) return "Las compras no pueden ser más que los carritos creados.";
+var ab = v.car - v.com;
+var rec = ab * v.rec / 100 * v.vm;
+return [
+  ["Tasa de abandono del carrito", ab / v.car * 100, "pct"],
+  ["Carritos abandonados", ab, "int"],
+  ["Dinero que se queda en los carritos", ab * v.vm, "eur"],
+  ["Ventas que podrías recuperar", rec, "eur"],
+  ["Beneficio que podrías recuperar", rec * v.mg / 100, "eur"],
+  ["Tasa de finalización de compra", v.com / v.car * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">tasa de abandono = (carritos creados − compras completadas) / carritos creados × 100</code>
+<code class="formula">ventas recuperables = carritos abandonados × % recuperable × valor medio</code>
+<h2>Ejemplo</h2>
+<p>De 2.000 carritos creados, solo 600 terminan en compra: la tasa de abandono es del <strong>70 %</strong>. Los 1.400 carritos abandonados suman 98.000 €. Si recuperas el 10 %, son 9.800 € más de ventas y, con un margen del 30 %, 2.940 € de beneficio.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las tiendas online suelen tener tasas de abandono altas, porque mucha gente usa el carrito para comparar o guardar productos. Lo útil es seguir tu propia tasa mes a mes y ver si baja al cambiar algo: gastos de envío visibles desde el principio, menos pasos en el pago o más formas de pago.</p>
+""",
+        "faq": [
+            ("¿Por qué abandona la gente el carrito?", "Las causas más habituales son gastos de envío inesperados, tener que crear una cuenta, un proceso de pago largo o pocas formas de pago."),
+            ("¿Dónde veo los carritos creados?", "En las estadísticas de tu plataforma de tienda online o en tu herramienta de analítica, como el evento de añadir al carrito."),
+        ],
+        "relacionadas": ["tasa-conversion-ecommerce", "ticket-medio", "umbral-envio-gratis", "coste-devoluciones-ecommerce"],
+    },
+    {
+        "slug": "valoracion-empresa-multiplos",
+        "titulo": "Valor de una empresa por múltiplos",
+        "titulo_seo": "Calculadora del valor de una empresa por múltiplos de EBITDA y de ventas",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula un valor orientativo de una empresa o negocio con múltiplos de EBITDA y de ventas, restando la deuda neta para llegar al valor de las acciones.",
+        "palabras": ["valor de una empresa por multiplos", "valoracion por multiplos", "multiplo ebitda", "cuanto vale mi empresa", "valorar un negocio", "enterprise value equity value"],
+        "intro": "Escribe el EBITDA, las ventas y la deuda neta de la empresa, y los múltiplos que se pagan en su sector. Te damos el valor de la empresa y el de sus participaciones.",
+        "campos": [
+            {"id": "eb", "etiqueta": "EBITDA anual", "valor": 250000, "unidad": "€", "paso": 1000},
+            {"id": "ve", "etiqueta": "Ventas anuales", "valor": 2000000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "dn", "etiqueta": "Deuda financiera neta", "valor": 300000, "unidad": "€", "paso": 1000, "ayuda": "Préstamos y créditos menos la caja. Si tiene más caja que deuda, ponla en negativo."},
+            {"id": "me", "etiqueta": "Múltiplo de EBITDA", "valor": 6, "unidad": "veces", "min": 0, "paso": 0.1},
+            {"id": "mv", "etiqueta": "Múltiplo de ventas", "valor": 0.8, "unidad": "veces", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+var evE = v.eb * v.me, evV = v.ve * v.mv;
+var r = [];
+if (v.eb > 0) {
+  r.push(["Valor de la empresa por EBITDA", evE, "eur"]);
+  r.push(["Valor de las acciones por EBITDA", evE - v.dn, "eur"]);
+}
+r.push(["Valor de la empresa por ventas", evV, "eur"]);
+r.push(["Valor de las acciones por ventas", evV - v.dn, "eur"]);
+if (v.eb > 0 && v.ve > 0) {
+  r.push(["Margen EBITDA", v.eb / v.ve * 100, "pct"]);
+  r.push(["Múltiplo de EBITDA implícito en la valoración por ventas", evV / v.eb, "num"]);
+}
+if (v.eb <= 0) r.push(["Aviso", "Con EBITDA negativo no tiene sentido valorar por múltiplo de EBITDA", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">valor de la empresa = EBITDA × múltiplo de EBITDA (o ventas × múltiplo de ventas)</code>
+<code class="formula">valor de las acciones = valor de la empresa − deuda financiera neta</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 250.000 € de EBITDA, valorada a 6 veces, vale <strong>1.500.000 €</strong>. Como tiene 300.000 € de deuda neta, sus acciones o participaciones valen 1.200.000 €. Por ventas, 2 millones a 0,8 veces dan 1.600.000 € y 1.300.000 € para los socios.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una valoración rápida y orientativa. Los múltiplos cambian mucho según el sector, el tamaño, el crecimiento y el riesgo: las empresas pequeñas suelen venderse a múltiplos más bajos que las grandes cotizadas. Para una compraventa real conviene completarla con un descuento de flujos de caja y con la ayuda de un experto.</p>
+""",
+        "faq": [
+            ("¿Qué múltiplo uso?", "El de operaciones recientes de empresas parecidas de tu sector y tamaño. Los publican algunos informes de firmas de asesoramiento y bases de datos de transacciones."),
+            ("¿Por qué se resta la deuda?", "Porque el valor de la empresa es para todos los que la financian. Quien compra las acciones asume también la deuda, así que paga el valor de la empresa menos lo que se debe."),
+        ],
+        "relacionadas": ["valoracion-dcf", "ebitda-margen", "deuda-ebitda-empresa", "per-acciones"],
+    },
 ]

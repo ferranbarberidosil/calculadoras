@@ -20,22 +20,30 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] precio-dropshipping — precio de venta y margen en dropshipping con comisiones y anuncios (compras-y-negocio)
-- [ ] ratio-liquidez-prueba-acida — ratios de liquidez, prueba ácida y tesorería de una empresa (compras-y-negocio)
-- [ ] punto-equilibrio-multiproducto — punto de equilibrio de un negocio con varios productos según el peso de cada uno en las ventas (compras-y-negocio)
-- [ ] tasa-abandono-carrito — tasa de abandono del carrito y ventas que podrías recuperar (compras-y-negocio)
-- [ ] valoracion-empresa-multiplos — valor orientativo de una empresa por múltiplos de EBITDA o de ventas (compras-y-negocio)
 - [ ] coste-almacenamiento-inventario — coste anual de mantener el inventario: capital inmovilizado, almacén, seguros y obsolescencia (compras-y-negocio)
 - [ ] roi-email-marketing — rentabilidad de una campaña de email: aperturas, clics, ventas y ROI (compras-y-negocio)
 - [ ] conversion-freemium — usuarios gratuitos necesarios y ingresos según la conversión freemium a pago (compras-y-negocio)
 - [ ] presupuesto-marketing-leads — presupuesto de marketing necesario para un objetivo de ventas según la conversión de leads (compras-y-negocio)
 - [ ] utilizacion-capacidad-produccion — tasa de utilización de la capacidad productiva y unidades que faltan (compras-y-negocio)
 - [ ] margen-bruto-operativo-neto — margen bruto, operativo y neto a partir de la cuenta de resultados (compras-y-negocio)
+- [ ] coste-envio-por-pedido — coste logístico medio por pedido: embalaje, preparación y transporte (compras-y-negocio)
+- [ ] rentabilidad-franquicia — rentabilidad y recuperación de la inversión de una franquicia con canon y royalties (compras-y-negocio)
+- [ ] precio-menu-del-dia — precio del menú del día según el coste de los platos y el margen (compras-y-negocio)
+- [ ] dias-de-caja-runway — cuántos meses aguanta una empresa con la caja que tiene (runway y burn rate) (compras-y-negocio)
+- [ ] ciclo-conversion-efectivo — ciclo de conversión del efectivo: días de inventario, cobro y pago (compras-y-negocio)
+- [ ] coste-financiar-stock — cuánto cuesta financiar el stock con una póliza de crédito (compras-y-negocio)
+- [ ] ingresos-recurrentes-arr — ARR, crecimiento mensual y regla del 40 de una empresa SaaS (compras-y-negocio)
+- [ ] rentabilidad-food-truck — rentabilidad de un food truck por evento y al mes (compras-y-negocio)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] precio-dropshipping — publicada el 2026-12-23
+- [x] ratio-liquidez-prueba-acida — publicada el 2026-12-23
+- [x] punto-equilibrio-multiproducto — publicada el 2026-12-23
+- [x] tasa-abandono-carrito — publicada el 2026-12-23
+- [x] valoracion-empresa-multiplos — publicada el 2026-12-23
 - [x] coste-devoluciones-ecommerce — publicada el 2026-12-23
 - [x] precio-hora-maquina — publicada el 2026-12-23
 - [x] mermas-alimentacion — publicada el 2026-12-23
