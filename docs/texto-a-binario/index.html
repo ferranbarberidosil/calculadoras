@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traductor de texto a binario, hexadecimal y ASCII (y de binario a texto) | TodoCalcula</title>
+<meta name="description" content="Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.">
+<link rel="canonical" href="https://todocalcula.es/texto-a-binario/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Traductor de texto a binario, hexadecimal y ASCII (y de binario a texto) | TodoCalcula">
+<meta property="og:description" content="Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.">
+<meta property="og:url" content="https://todocalcula.es/texto-a-binario/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Conversor de texto a binario", "url": "https://todocalcula.es/texto-a-binario/", "description": "Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se escribe «hola» en binario?", "acceptedAnswer": {"@type": "Answer", "text": "En minúsculas: 01101000 01101111 01101100 01100001. La H mayúscula cambia el primer byte a 01001000."}}, {"@type": "Question", "name": "¿Por qué la ñ ocupa dos bytes?", "acceptedAnswer": {"@type": "Answer", "text": "Porque no está en el ASCII original de 128 caracteres. En UTF-8 se escribe como C3 B1 (11000011 10110001)."}}, {"@type": "Question", "name": "¿Puedo pegar el binario sin espacios?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: si no hay espacios lo cortamos en grupos de 8 cifras. Para hexadecimal, en grupos de 2."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de texto a binario", "item": "https://todocalcula.es/texto-a-binario/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Conversor de texto a binario</span></nav>
+  <h1>Conversor de texto a binario</h1>
+  <p class="intro">Elige el sentido y escribe el texto o el código. En binario, separa los bytes con espacios (01001000 01101111).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Convertir</span><select id="modo" name="modo"><option value="t" selected>Texto a binario, hexadecimal y ASCII</option><option value="b">Binario a texto</option><option value="h">Hexadecimal a texto</option></select></label><label class="campo" for="x"><span class="et">Texto o código</span><input type="text" autocomplete="off" id="x" name="x" value="Hola" placeholder="Por ejemplo: Hola, o 01001000 01101111 01101100 01100001"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funciona</h2>
+<p>Un ordenador guarda cada letra como uno o varios <strong>bytes</strong>, y cada byte es un número de 0 a 255 que se puede escribir con 8 cifras binarias (ceros y unos) o con 2 cifras hexadecimales. Qué número corresponde a cada letra lo fija la codificación:</p>
+<ul>
+<li>Las letras sin tilde, los números y los signos básicos usan el código <strong>ASCII</strong>: A = 65 = 01000001, a = 97 = 01100001, espacio = 32.</li>
+<li>Las letras con tilde, la ñ y los emojis usan varios bytes en <strong>UTF-8</strong>, la codificación de casi todas las webs: ñ = C3 B1 (dos bytes), € = E2 82 AC (tres bytes).</li>
+</ul>
+<code class="formula">byte = b₇×128 + b₆×64 + b₅×32 + b₄×16 + b₃×8 + b₂×4 + b₁×2 + b₀</code>
+<h2>Ejemplo</h2>
+<p>«Hola» es H = 72, o = 111, l = 108, a = 97: en binario, <strong>01001000 01101111 01101100 01100001</strong>, y en hexadecimal, 48 6F 6C 61.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo se escribe «hola» en binario?</summary><p>En minúsculas: 01101000 01101111 01101100 01100001. La H mayúscula cambia el primer byte a 01001000.</p></details><details><summary>¿Por qué la ñ ocupa dos bytes?</summary><p>Porque no está en el ASCII original de 128 caracteres. En UTF-8 se escribe como C3 B1 (11000011 10110001).</p></details><details><summary>¿Puedo pegar el binario sin espacios?</summary><p>Sí: si no hay espacios lo cortamos en grupos de 8 cifras. Para hexadecimal, en grupos de 2.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../codigo-morse/"><strong>Traductor de código Morse</strong><span>Traduce texto a código Morse internacional y código Morse a texto, con letras, números, signos y la ñ, y calcula cuánto tarda en transmitirse.</span></a><a class="tarjeta" href="../contador-de-palabras/"><strong>Contador de palabras y caracteres</strong><span>Pega un texto y cuenta sus palabras, caracteres con y sin espacios, frases y el tiempo que se tarda en leerlo y en decirlo en voz alta.</span></a><a class="tarjeta" href="../megabits-a-megabytes/"><strong>Pasar Mbps a MB/s (megabits a megabytes por segundo)</strong><span>Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var s = String(v.x || "");
+if (!s.trim()) return "Escribe un texto o un código.";
+var bytes = [];
+if (v.modo === "t") {
+  var u = unescape(encodeURIComponent(s));
+  for (var i = 0; i < u.length; i++) bytes.push(u.charCodeAt(i));
+  if (bytes.length > 2000) return "El texto es demasiado largo: escribe como mucho unos 2.000 caracteres.";
+  var bin = bytes.map(function (y) { return ("0000000" + y.toString(2)).slice(-8); }).join(" ");
+  var hex = bytes.map(function (y) { return ("0" + y.toString(16)).slice(-2).toUpperCase(); }).join(" ");
+  return [
+    ["En binario", bin, "texto"],
+    ["En hexadecimal", hex, "texto"],
+    ["Códigos decimales (ASCII / UTF-8)", bytes.join(" "), "texto"],
+    ["Número de bytes", String(bytes.length) + " bytes (" + bytes.length * 8 + " bits)", "texto"],
+  ];
+}
+var limpio = s.replace(/\s+/g, " ").trim(), partes;
+if (v.modo === "b") {
+  if (/[^01 ]/.test(limpio)) return "El binario solo puede tener ceros, unos y espacios.";
+  partes = limpio.indexOf(" ") >= 0 ? limpio.split(" ") : limpio.match(/.{1,8}/g);
+  if (partes.some(function (p) { return p.length > 8; })) return "Cada byte tiene como mucho 8 cifras: sepáralos con espacios.";
+  bytes = partes.map(function (p) { return parseInt(p, 2); });
+} else {
+  var h = limpio.replace(/0x/gi, "");
+  if (/[^0-9a-fA-F ]/.test(h)) return "El hexadecimal solo puede tener cifras de 0 a 9, letras de la A a la F y espacios.";
+  partes = h.indexOf(" ") >= 0 ? h.split(" ") : h.match(/.{1,2}/g);
+  if (partes.some(function (p) { return p.length > 2; })) return "Cada byte son dos cifras hexadecimales: sepáralos con espacios.";
+  bytes = partes.map(function (p) { return parseInt(p, 16); });
+}
+var raw = bytes.map(function (y) { return String.fromCharCode(y); }).join(""), texto;
+try { texto = decodeURIComponent(escape(raw)); } catch (e) { texto = raw; }
+return [
+  ["Texto", texto, "texto"],
+  ["Códigos decimales", bytes.join(" "), "texto"],
+  ["Número de bytes", String(bytes.length), "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

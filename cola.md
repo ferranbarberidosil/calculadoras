@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] gauss-a-tesla — campo magnético en gauss, tesla y militesla (conversores)
-- [ ] talla-casco — talla de casco de moto o bici según el contorno de la cabeza (conversores)
-- [ ] hex-a-rgb — convertir colores entre HEX, RGB, HSL y CMYK (conversores)
-- [ ] texto-a-binario — texto a binario, hexadecimal y códigos ASCII, y al revés (conversores)
-- [ ] codigo-morse — traductor de texto a código Morse y de Morse a texto (conversores)
 - [ ] toneladas-cortas-largas — toneladas métricas, cortas (EE. UU.) y largas (Reino Unido) (conversores)
 - [ ] onzas-troy-a-gramos — onzas troy de oro y plata a gramos y onzas normales (conversores)
 - [ ] medidas-antiguas-espanolas — vara, pie, palmo y legua castellanos a metros (conversores)
@@ -36,6 +31,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] gauss-a-tesla — publicada el 2026-12-23
+- [x] talla-casco — publicada el 2026-12-23
+- [x] hex-a-rgb — publicada el 2026-12-23
+- [x] texto-a-binario — publicada el 2026-12-23
+- [x] codigo-morse — publicada el 2026-12-23
 - [x] gramos-a-moles — publicada el 2026-12-23
 - [x] molaridad-disolucion — publicada el 2026-12-23
 - [x] stone-a-kg — publicada el 2026-12-23

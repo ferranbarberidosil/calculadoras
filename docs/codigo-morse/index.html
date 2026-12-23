@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traductor de código Morse: de texto a Morse y de Morse a texto | TodoCalcula</title>
+<meta name="description" content="Traduce texto a código Morse internacional y código Morse a texto, con letras, números, signos y la ñ, y calcula cuánto tarda en transmitirse.">
+<link rel="canonical" href="https://todocalcula.es/codigo-morse/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Traductor de código Morse: de texto a Morse y de Morse a texto | TodoCalcula">
+<meta property="og:description" content="Traduce texto a código Morse internacional y código Morse a texto, con letras, números, signos y la ñ, y calcula cuánto tarda en transmitirse.">
+<meta property="og:url" content="https://todocalcula.es/codigo-morse/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Traductor de código Morse", "url": "https://todocalcula.es/codigo-morse/", "description": "Traduce texto a código Morse internacional y código Morse a texto, con letras, números, signos y la ñ, y calcula cuánto tarda en transmitirse.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se escribe SOS en Morse?", "acceptedAnswer": {"@type": "Answer", "text": "... --- ... (tres puntos, tres rayas y tres puntos), y en la práctica se transmite seguido, sin la pausa entre letras."}}, {"@type": "Question", "name": "¿Cómo separo letras y palabras al escribir Morse?", "acceptedAnswer": {"@type": "Answer", "text": "Con un espacio entre letras y una barra (/) entre palabras, por ejemplo: .... --- .-.. .- / -- ..- -. -.. ---."}}, {"@type": "Question", "name": "¿Qué velocidad es normal?", "acceptedAnswer": {"@type": "Answer", "text": "Unas 5 palabras por minuto para quien empieza, de 15 a 20 para radioaficionados con práctica y más de 30 para los muy expertos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Traductor de código Morse", "item": "https://todocalcula.es/codigo-morse/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Traductor de código Morse</span></nav>
+  <h1>Traductor de código Morse</h1>
+  <p class="intro">Elige el sentido y escribe el texto o el código. En Morse, separa las letras con un espacio y las palabras con una barra (/).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Traducir</span><select id="modo" name="modo"><option value="t" selected>Texto a Morse</option><option value="m">Morse a texto</option></select></label><label class="campo" for="x"><span class="et">Texto o código Morse</span><input type="text" autocomplete="off" id="x" name="x" value="SOS" placeholder="Por ejemplo: Hola mundo, o .... --- .-.. .- / -- ..- -. -.. ---"></label><label class="campo" for="ppm"><span class="et">Velocidad de transmisión</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" id="ppm" name="ppm" value="15"><span>palabras/min</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funciona el código Morse</h2>
+<p>El código Morse internacional, recogido por la Unión Internacional de Telecomunicaciones en la recomendación UIT-R M.1677, representa cada letra con puntos (señales cortas) y rayas (señales largas). Los tiempos se miden en <strong>unidades</strong>:</p>
+<ul>
+<li>punto = 1 unidad; raya = 3 unidades;</li>
+<li>espacio entre señales de una letra = 1; entre letras = 3; entre palabras = 7.</li>
+</ul>
+<code class="formula">duración de una unidad (segundos) = 1,2 / palabras por minuto</code>
+<p>La fórmula toma como palabra de referencia «PARIS», que dura justo 50 unidades contando la pausa hasta la palabra siguiente. Las tildes se quitan (en Morse internacional no existen) y la ñ se escribe --.--, como es tradición en español.</p>
+<h2>Ejemplo</h2>
+<p><strong>SOS</strong> es ... --- ...: 3 puntos, 3 rayas y 3 puntos. Ocupa 27 unidades, que a 15 palabras por minuto (0,08 s por unidad) son 2,2 segundos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo se escribe SOS en Morse?</summary><p>... --- ... (tres puntos, tres rayas y tres puntos), y en la práctica se transmite seguido, sin la pausa entre letras.</p></details><details><summary>¿Cómo separo letras y palabras al escribir Morse?</summary><p>Con un espacio entre letras y una barra (/) entre palabras, por ejemplo: .... --- .-.. .- / -- ..- -. -.. ---.</p></details><details><summary>¿Qué velocidad es normal?</summary><p>Unas 5 palabras por minuto para quien empieza, de 15 a 20 para radioaficionados con práctica y más de 30 para los muy expertos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../texto-a-binario/"><strong>Conversor de texto a binario</strong><span>Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.</span></a><a class="tarjeta" href="../numeros-romanos/"><strong>Conversor de números romanos</strong><span>Convierte números normales a números romanos y números romanos a normales, del 1 al 3.999, con la explicación paso a paso.</span></a><a class="tarjeta" href="../contador-de-palabras/"><strong>Contador de palabras y caracteres</strong><span>Pega un texto y cuenta sus palabras, caracteres con y sin espacios, frases y el tiempo que se tarda en leerlo y en decirlo en voz alta.</span></a><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "texto"}, {"id": "ppm", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var M = {A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","Ñ":"--.--","0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.",".":".-.-.-",",":"--..--","?":"..--..","'":".----.","!":"-.-.--","/":"-..-.","(":"-.--.",")":"-.--.-","&":".-...",":":"---...",";":"-.-.-.","=":"-...-","+":".-.-.","-":"-....-","_":"..--.-","\"":".-..-.","$":"...-..-","@":".--.-."};
+var s = String(v.x || "").trim(), ppm = Number(v.ppm);
+if (!s) return "Escribe un texto o un código Morse.";
+var morse, texto, raros = [];
+if (v.modo === "t") {
+  var limpio = s.toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ");
+  var palabras = limpio.split(/\s+/);
+  morse = palabras.map(function (p) {
+    return p.split("").map(function (ch) { if (M[ch]) return M[ch]; raros.push(ch); return null; }).filter(Boolean).join(" ");
+  }).filter(Boolean).join(" / ");
+  texto = limpio;
+} else {
+  var inv = {}; for (var k in M) inv[M[k]] = k;
+  var cod = s.replace(/[·•]/g, ".").replace(/[—–_−]/g, "-").replace(/\s*\/\s*|\s*\|\s*|\s{3,}/g, " / ");
+  if (/[^.\- \/]/.test(cod)) return "El código Morse solo puede tener puntos (.), rayas (-), espacios y barras (/).";
+  morse = cod.trim();
+  texto = morse.split(" / ").map(function (p) {
+    return p.trim().split(/\s+/).filter(Boolean).map(function (c) { if (inv[c]) return inv[c]; raros.push(c); return "?"; }).join("");
+  }).join(" ");
+}
+if (!morse) return "No hay ningún carácter que se pueda pasar a Morse.";
+var u = 0, w = morse.split(" / ");
+for (var i = 0; i < w.length; i++) {
+  var ls = w[i].split(" ");
+  for (var j = 0; j < ls.length; j++) {
+    for (var q = 0; q < ls[j].length; q++) u += (ls[j][q] === "." ? 1 : 3) + (q < ls[j].length - 1 ? 1 : 0);
+    if (j < ls.length - 1) u += 3;
+  }
+  if (i < w.length - 1) u += 7;
+}
+var r = [];
+r.push(v.modo === "t" ? ["En código Morse", morse, "texto"] : ["Texto", texto, "texto"]);
+if (ppm > 0) {
+  var seg = u * 1.2 / ppm;
+  r.push(["Tiempo de transmisión a " + ppm.toLocaleString("es-ES") + " palabras/min", seg.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " segundos", "texto"]);
+}
+r.push(["Duración en unidades (puntos)", String(u), "texto"]);
+if (raros.length) r.push(["Aviso", (v.modo === "t" ? "Se han omitido caracteres que no tienen Morse: " : "Códigos que no reconozco: ") + raros.slice(0, 10).join(" "), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

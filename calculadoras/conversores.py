@@ -4150,4 +4150,334 @@ return r;
         ],
         "relacionadas": ["julios-a-calorias-kwh", "frecuencia-longitud-onda", "energia-cinetica-potencial", "notacion-cientifica"],
     },
+    {
+        "slug": "gauss-a-tesla",
+        "titulo": "Conversor de gauss a tesla",
+        "titulo_seo": "Gauss a tesla, militesla y microtesla (y al revés): campo magnético",
+        "categoria": "conversores",
+        "descripcion": "Convierte la intensidad de un campo magnético entre gauss, miligauss, tesla, militesla, microtesla y nanotesla, con ejemplos para compararla.",
+        "palabras": ["gauss a tesla", "tesla a gauss", "militesla", "microtesla a miligauss", "campo magnetico unidades", "fuerza de un iman", "gauss"],
+        "intro": "Escribe la intensidad del campo magnético y elige su unidad.",
+        "campos": [
+            {"id": "x", "etiqueta": "Campo magnético", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "g", "opciones": [("g", "Gauss (G)"), ("mg", "Miligauss (mG)"), ("t", "Tesla (T)"), ("mt", "Militesla (mT)"), ("ut", "Microtesla (µT)"), ("nt", "Nanotesla (nT)")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x >= 0)) return "Escribe un valor de 0 o más.";
+var U = { g: 1e-4, mg: 1e-7, t: 1, mt: 1e-3, ut: 1e-6, nt: 1e-9 };
+var t = x * U[v.u];
+var f = function (y) {
+  if (y !== 0 && (y >= 1e9 || y < 1e-4)) { var s = y.toExponential(4).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); }
+  return y.toLocaleString("es-ES", { maximumSignificantDigits: 6 });
+};
+var cmp;
+if (t < 1e-6) cmp = "Más débil que el campo magnético de la Tierra";
+else if (t < 1e-4) cmp = "Del orden del campo magnético de la Tierra (25 a 65 µT)";
+else if (t < 1e-2) cmp = "Como un imán de nevera (unos 5 mT)";
+else if (t < 0.5) cmp = "Como un imán de neodimio pequeño (de 0,1 a 0,5 T en la superficie)";
+else if (t < 4) cmp = "Como una resonancia magnética de hospital (1,5 o 3 T)";
+else cmp = "Campo muy intenso, propio de imanes de laboratorio";
+var nom = [["g", "En gauss", " G"], ["mg", "En miligauss", " mG"], ["t", "En tesla", " T"], ["mt", "En militesla", " mT"], ["ut", "En microtesla", " µT"], ["nt", "En nanotesla", " nT"]];
+var r = [];
+for (var i = 0; i < nom.length; i++) if (nom[i][0] !== v.u) r.push([nom[i][1], f(t / U[nom[i][0]]) + nom[i][2], "texto"]);
+r.push(["Para hacerte una idea", cmp, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>El <strong>tesla</strong> (T) es la unidad de densidad de flujo magnético del Sistema Internacional, y el <strong>gauss</strong> (G), la del antiguo sistema cegesimal, que se sigue usando en imanes, sondas y medidores de campos electromagnéticos (en miligauss):</p>
+<code class="formula">1 T = 10.000 G · 1 G = 0,1 mT = 100 µT · 1 µT = 10 mG</code>
+<h2>Valores de referencia</h2>
+<ul>
+<li>Campo magnético de la Tierra: de 25 a 65 µT (0,25 a 0,65 G), según el lugar.</li>
+<li>Imán de nevera: unos 5 mT (50 G).</li>
+<li>Imán de neodimio: de 0,1 a 0,5 T en la superficie, según el tamaño.</li>
+<li>Resonancia magnética: 1,5 o 3 T.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un imán de 1 G son 0,0001 T, es decir, <strong>0,1 mT o 100 µT</strong>: unas dos veces el campo de la Tierra en España.</p>
+""",
+        "faq": [
+            ("¿Cuántos gauss es un tesla?", "10.000 gauss."),
+            ("¿Cuántos miligauss son un microtesla?", "10 mG. Los medidores de campos electromagnéticos de casa suelen dar el resultado en mG o en µT."),
+            ("¿Es lo mismo gauss que oersted?", "No exactamente: el oersted mide la intensidad del campo (H) y el gauss la densidad de flujo (B). En el vacío y en el aire, 1 Oe produce 1 G, por eso a veces se confunden."),
+        ],
+        "relacionadas": ["frecuencia-longitud-onda", "ley-de-ohm", "notacion-cientifica", "electronvoltios-a-julios"],
+    },
+    {
+        "slug": "talla-casco",
+        "titulo": "Calculadora de talla de casco de moto o bici",
+        "titulo_seo": "Qué talla de casco necesito: talla según el contorno de la cabeza (moto y bici)",
+        "categoria": "conversores",
+        "descripcion": "Calcula la talla de casco de moto o de bicicleta (XS, S, M, L, XL…) a partir del contorno de la cabeza en centímetros o pulgadas.",
+        "palabras": ["talla casco", "talla casco moto", "talla casco bici", "medir cabeza casco", "tabla tallas cascos", "que talla de casco necesito"],
+        "intro": "Mide el contorno de la cabeza con una cinta métrica, justo por encima de las cejas y las orejas, por la parte más ancha de la nuca, y escríbelo.",
+        "campos": [
+            {"id": "x", "etiqueta": "Contorno de la cabeza", "valor": 57, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "cm", "opciones": [("cm", "Centímetros"), ("in", "Pulgadas")]},
+            {"id": "tipo", "etiqueta": "Tipo de casco", "tipo": "opciones", "valor": "moto", "opciones": [("moto", "Moto"), ("bici", "Bicicleta")]},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe el contorno de la cabeza.";
+var cm = v.u === "cm" ? x : x * 2.54;
+if (cm < 45 || cm > 68) return "Ese contorno queda fuera de las tallas de casco de adulto (de unos 48 a 66 cm). Revisa la medida.";
+var c = Math.round(cm), talla, rango, aviso = "";
+if (v.tipo === "moto") {
+  var T = [[48, 50, "3XS"], [51, 52, "XXS"], [53, 54, "XS"], [55, 56, "S"], [57, 58, "M"], [59, 60, "L"], [61, 62, "XL"], [63, 64, "XXL"], [65, 66, "3XL"]];
+  for (var i = 0; i < T.length; i++) if (c <= T[i][1]) { talla = T[i][2]; rango = T[i][0] + " a " + T[i][1] + " cm"; break; }
+  if (!talla) { talla = "3XL o mayor"; rango = "65 cm o más"; }
+  if (c < 48) { talla = "3XS o casco infantil"; rango = "menos de 48 cm"; }
+  if (c % 2 === 0 && c >= 50 && c <= 64) aviso = "Estás en el límite superior de la talla: pruébate también la siguiente";
+} else {
+  if (cm < 51) { talla = "XS o casco juvenil"; rango = "menos de 51 cm"; }
+  else if (cm < 55) { talla = "S"; rango = "51 a 55 cm"; }
+  else if (cm < 59) { talla = "M"; rango = "55 a 59 cm"; }
+  else if (cm < 62) { talla = "L"; rango = "59 a 62 cm"; }
+  else { talla = "XL"; rango = "62 cm o más"; }
+  if ([55, 59, 62].some(function (b) { return Math.abs(cm - b) <= 1; })) aviso = "Estás cerca del límite entre dos tallas: el casco de bici se ajusta con la rueda trasera, pero pruébate las dos";
+}
+var r = [
+  ["Talla de casco", talla, "texto"],
+  ["Contorno de esa talla (orientativo)", rango, "texto"],
+  ["Tu contorno", cm.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " cm (" + (cm / 2.54).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " in)", "texto"],
+  ["Talla numérica (muchas marcas la usan)", String(c), "texto"],
+];
+if (aviso) r.push(["Consejo", aviso, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se elige la talla</h2>
+<p>La talla de un casco depende del <strong>contorno de la cabeza</strong>, medido con una cinta métrica justo por encima de las cejas y de las orejas y por la parte más saliente de la nuca. En los cascos de moto la talla numérica es directamente ese contorno en centímetros (talla 57 = 57 cm), y las letras van de 2 en 2 cm. Esta es la tabla más habitual:</p>
+<table><tr><th>Talla</th><th>Moto (cm)</th><th>Bici (cm, orientativo)</th></tr>
+<tr><td>XS</td><td>53-54</td><td>menos de 51</td></tr>
+<tr><td>S</td><td>55-56</td><td>51-55</td></tr>
+<tr><td>M</td><td>57-58</td><td>55-59</td></tr>
+<tr><td>L</td><td>59-60</td><td>59-62</td></tr>
+<tr><td>XL</td><td>61-62</td><td>62 o más</td></tr>
+<tr><td>XXL</td><td>63-64</td><td>-</td></tr></table>
+<p>Cada marca tiene su propia tabla y su forma de horma, así que el resultado es orientativo: compara con la tabla del fabricante y pruébatelo. Un casco de moto bien ajustado no se mueve al girar la cabeza con la correa abrochada y no deja dedos entre la frente y el acolchado. Si está flojo, en un golpe protege menos.</p>
+<h2>Ejemplo</h2>
+<p>Una cabeza de 57 cm es la <strong>talla M</strong> de casco de moto (57-58 cm) y también la M de casco de bici (55-59 cm).</p>
+""",
+        "faq": [
+            ("¿Qué talla de casco es la 58?", "La M en la mayoría de marcas de moto (57-58 cm). Si estás en 58,5, prueba también la L."),
+            ("¿Y si estoy entre dos tallas?", "En moto, el casco se ajusta un poco al usarse porque el acolchado cede: suele convenir la talla menor si no aprieta de forma dolorosa. En bici, la rueda de ajuste trasera permite usar cualquiera de las dos."),
+            ("¿Cómo me mido la cabeza solo?", "Con una cinta métrica de costura delante de un espejo, sin apretar. Si no tienes cinta, usa una cuerda y mídela después con una regla."),
+        ],
+        "relacionadas": ["talla-guantes", "talla-bicicleta", "talla-ropa", "cm-pulgadas"],
+    },
+    {
+        "slug": "hex-a-rgb",
+        "titulo": "Conversor de colores HEX, RGB, HSL y CMYK",
+        "titulo_seo": "Convertir colores de HEX a RGB, HSL y CMYK (y de RGB a HEX)",
+        "categoria": "conversores",
+        "descripcion": "Convierte un color entre código hexadecimal (#1E90FF), RGB, HSL y CMYK. Escribe el color en cualquiera de esos formatos.",
+        "palabras": ["hex a rgb", "rgb a hex", "codigo de color", "convertir color", "rgb a cmyk", "hex a hsl", "codigo hexadecimal color"],
+        "intro": "Escribe el color como código hexadecimal (#1E90FF o 1E90FF), como RGB (30, 144, 255) o como HSL (hsl(210, 100%, 56%)).",
+        "campos": [
+            {"id": "c", "etiqueta": "Color", "tipo": "texto", "valor": "#1E90FF", "ejemplo": "Por ejemplo: #1E90FF, 30, 144, 255 o hsl(210, 100%, 56%)"},
+        ],
+        "calculo": r"""
+var s = String(v.c || "").trim().toLowerCase(), r, g, b;
+var n = function (y) { return Math.round(y); };
+if (/^hsl/.test(s)) {
+  var p = s.replace(/[^\d.,\s]/g, " ").split(/[\s,]+/).filter(Boolean).map(Number);
+  if (p.length < 3 || p.some(isNaN)) return "Escribe el HSL así: hsl(210, 100%, 56%).";
+  var h = ((p[0] % 360) + 360) % 360 / 360, sa = p[1] / 100, l = p[2] / 100;
+  if (sa < 0 || sa > 1 || l < 0 || l > 1) return "La saturación y la luminosidad van de 0 % a 100 %.";
+  var q = l < 0.5 ? l * (1 + sa) : l + sa - l * sa, pp = 2 * l - q;
+  var hue = function (t) { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1 / 6) return pp + (q - pp) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return pp + (q - pp) * (2 / 3 - t) * 6; return pp; };
+  r = n(hue(h + 1 / 3) * 255); g = n(hue(h) * 255); b = n(hue(h - 1 / 3) * 255);
+} else if (/^#?[0-9a-f]{3}$|^#?[0-9a-f]{6}$/.test(s)) {
+  var hx = s.replace("#", "");
+  if (hx.length === 3) hx = hx[0] + hx[0] + hx[1] + hx[1] + hx[2] + hx[2];
+  r = parseInt(hx.slice(0, 2), 16); g = parseInt(hx.slice(2, 4), 16); b = parseInt(hx.slice(4, 6), 16);
+} else {
+  var q2 = s.replace(/^rgba?/, "").replace(/[()]/g, "").split(/[\s,;]+/).filter(Boolean).map(Number);
+  if (q2.length < 3 || q2.slice(0, 3).some(function (y) { return isNaN(y) || y < 0 || y > 255; })) return "No reconozco el color. Escribe un código como #1E90FF o tres números de 0 a 255 como 30, 144, 255.";
+  r = n(q2[0]); g = n(q2[1]); b = n(q2[2]);
+}
+var hex = "#" + [r, g, b].map(function (y) { return ("0" + y.toString(16)).slice(-2); }).join("").toUpperCase();
+var R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), L = (mx + mn) / 2, H = 0, S = 0, d = mx - mn;
+if (d > 0) {
+  S = d / (1 - Math.abs(2 * L - 1));
+  if (mx === R) H = 60 * (((G - B) / d) % 6); else if (mx === G) H = 60 * ((B - R) / d + 2); else H = 60 * ((R - G) / d + 4);
+  if (H < 0) H += 360;
+}
+var K = 1 - mx, C = 0, M = 0, Y = 0;
+if (K < 1) { C = (1 - R - K) / (1 - K); M = (1 - G - K) / (1 - K); Y = (1 - B - K) / (1 - K); }
+var pc = function (y) { return n(y * 100) + " %"; };
+var lum = function (y) { return y <= 0.03928 ? y / 12.92 : Math.pow((y + 0.055) / 1.055, 2.4); };
+var Lr = 0.2126 * lum(R) + 0.7152 * lum(G) + 0.0722 * lum(B);
+return [
+  ["HEX", hex, "texto"],
+  ["RGB", "rgb(" + r + ", " + g + ", " + b + ")", "texto"],
+  ["HSL", "hsl(" + n(H) + ", " + n(S * 100) + "%, " + n(L * 100) + "%)", "texto"],
+  ["CMYK (aproximado)", "C " + pc(C) + " · M " + pc(M) + " · Y " + pc(Y) + " · K " + pc(K), "texto"],
+  ["Texto que se lee mejor encima", Lr > 0.179 ? "Negro" : "Blanco", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Los formatos</h2>
+<ul>
+<li><strong>RGB</strong>: cantidad de rojo, verde y azul, de 0 a 255 cada uno. Es como se forman los colores en una pantalla.</li>
+<li><strong>HEX</strong>: los mismos tres números escritos en hexadecimal (00 a FF) y pegados: rgb(30, 144, 255) es #1E90FF. Es el formato de CSS y de la mayoría de programas de diseño.</li>
+<li><strong>HSL</strong>: tono (de 0 a 360°, la vuelta al círculo cromático), saturación y luminosidad en porcentaje. Sirve para sacar variantes más claras u oscuras de un color.</li>
+<li><strong>CMYK</strong>: porcentajes de tinta cian, magenta, amarilla y negra para imprimir.</li>
+</ul>
+<code class="formula">K = 1 − máx(R, G, B) · C = (1 − R − K) / (1 − K), y lo mismo con M y G, Y y B (R, G y B de 0 a 1)</code>
+<p>El CMYK que se obtiene así es una conversión matemática sencilla: en imprenta, el resultado real depende del perfil de color (por ejemplo, FOGRA39) y del papel. Para elegir el color del texto comparamos la luminancia relativa del color, como en las pautas de accesibilidad WCAG.</p>
+<h2>Ejemplo</h2>
+<p>#1E90FF son 1E = 30, 90 = 144 y FF = 255: <strong>rgb(30, 144, 255)</strong>, que en HSL es hsl(210, 100%, 56%) y en CMYK, C 88 % · M 44 % · Y 0 % · K 0 %.</p>
+""",
+        "faq": [
+            ("¿Cómo paso un color de HEX a RGB a mano?", "Separa el código en tres parejas y pasa cada una de hexadecimal a decimal: en #FF8000, FF = 255, 80 = 128 y 00 = 0, así que es rgb(255, 128, 0)."),
+            ("¿Qué es un código HEX de 3 cifras?", "Una forma abreviada en la que cada cifra se repite: #F80 es #FF8800."),
+            ("¿Por qué el color impreso no se ve igual que en la pantalla?", "La pantalla mezcla luz (RGB) y la impresora mezcla tintas (CMYK), que no llegan a algunos colores muy vivos. Además, cada impresora y papel tienen su perfil de color."),
+        ],
+        "relacionadas": ["binario-decimal-hexadecimal", "pixeles-a-centimetros", "relacion-de-aspecto"],
+    },
+    {
+        "slug": "texto-a-binario",
+        "titulo": "Conversor de texto a binario",
+        "titulo_seo": "Traductor de texto a binario, hexadecimal y ASCII (y de binario a texto)",
+        "categoria": "conversores",
+        "descripcion": "Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.",
+        "palabras": ["texto a binario", "binario a texto", "traductor binario", "texto a ascii", "codigo ascii", "texto a hexadecimal", "palabras en binario"],
+        "intro": "Elige el sentido y escribe el texto o el código. En binario, separa los bytes con espacios (01001000 01101111).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Convertir", "tipo": "opciones", "valor": "t", "opciones": [("t", "Texto a binario, hexadecimal y ASCII"), ("b", "Binario a texto"), ("h", "Hexadecimal a texto")]},
+            {"id": "x", "etiqueta": "Texto o código", "tipo": "texto", "valor": "Hola", "ejemplo": "Por ejemplo: Hola, o 01001000 01101111 01101100 01100001"},
+        ],
+        "calculo": r"""
+var s = String(v.x || "");
+if (!s.trim()) return "Escribe un texto o un código.";
+var bytes = [];
+if (v.modo === "t") {
+  var u = unescape(encodeURIComponent(s));
+  for (var i = 0; i < u.length; i++) bytes.push(u.charCodeAt(i));
+  if (bytes.length > 2000) return "El texto es demasiado largo: escribe como mucho unos 2.000 caracteres.";
+  var bin = bytes.map(function (y) { return ("0000000" + y.toString(2)).slice(-8); }).join(" ");
+  var hex = bytes.map(function (y) { return ("0" + y.toString(16)).slice(-2).toUpperCase(); }).join(" ");
+  return [
+    ["En binario", bin, "texto"],
+    ["En hexadecimal", hex, "texto"],
+    ["Códigos decimales (ASCII / UTF-8)", bytes.join(" "), "texto"],
+    ["Número de bytes", String(bytes.length) + " bytes (" + bytes.length * 8 + " bits)", "texto"],
+  ];
+}
+var limpio = s.replace(/\s+/g, " ").trim(), partes;
+if (v.modo === "b") {
+  if (/[^01 ]/.test(limpio)) return "El binario solo puede tener ceros, unos y espacios.";
+  partes = limpio.indexOf(" ") >= 0 ? limpio.split(" ") : limpio.match(/.{1,8}/g);
+  if (partes.some(function (p) { return p.length > 8; })) return "Cada byte tiene como mucho 8 cifras: sepáralos con espacios.";
+  bytes = partes.map(function (p) { return parseInt(p, 2); });
+} else {
+  var h = limpio.replace(/0x/gi, "");
+  if (/[^0-9a-fA-F ]/.test(h)) return "El hexadecimal solo puede tener cifras de 0 a 9, letras de la A a la F y espacios.";
+  partes = h.indexOf(" ") >= 0 ? h.split(" ") : h.match(/.{1,2}/g);
+  if (partes.some(function (p) { return p.length > 2; })) return "Cada byte son dos cifras hexadecimales: sepáralos con espacios.";
+  bytes = partes.map(function (p) { return parseInt(p, 16); });
+}
+var raw = bytes.map(function (y) { return String.fromCharCode(y); }).join(""), texto;
+try { texto = decodeURIComponent(escape(raw)); } catch (e) { texto = raw; }
+return [
+  ["Texto", texto, "texto"],
+  ["Códigos decimales", bytes.join(" "), "texto"],
+  ["Número de bytes", String(bytes.length), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>Un ordenador guarda cada letra como uno o varios <strong>bytes</strong>, y cada byte es un número de 0 a 255 que se puede escribir con 8 cifras binarias (ceros y unos) o con 2 cifras hexadecimales. Qué número corresponde a cada letra lo fija la codificación:</p>
+<ul>
+<li>Las letras sin tilde, los números y los signos básicos usan el código <strong>ASCII</strong>: A = 65 = 01000001, a = 97 = 01100001, espacio = 32.</li>
+<li>Las letras con tilde, la ñ y los emojis usan varios bytes en <strong>UTF-8</strong>, la codificación de casi todas las webs: ñ = C3 B1 (dos bytes), € = E2 82 AC (tres bytes).</li>
+</ul>
+<code class="formula">byte = b₇×128 + b₆×64 + b₅×32 + b₄×16 + b₃×8 + b₂×4 + b₁×2 + b₀</code>
+<h2>Ejemplo</h2>
+<p>«Hola» es H = 72, o = 111, l = 108, a = 97: en binario, <strong>01001000 01101111 01101100 01100001</strong>, y en hexadecimal, 48 6F 6C 61.</p>
+""",
+        "faq": [
+            ("¿Cómo se escribe «hola» en binario?", "En minúsculas: 01101000 01101111 01101100 01100001. La H mayúscula cambia el primer byte a 01001000."),
+            ("¿Por qué la ñ ocupa dos bytes?", "Porque no está en el ASCII original de 128 caracteres. En UTF-8 se escribe como C3 B1 (11000011 10110001)."),
+            ("¿Puedo pegar el binario sin espacios?", "Sí: si no hay espacios lo cortamos en grupos de 8 cifras. Para hexadecimal, en grupos de 2."),
+        ],
+        "relacionadas": ["binario-decimal-hexadecimal", "codigo-morse", "contador-de-palabras", "megabits-a-megabytes"],
+    },
+    {
+        "slug": "codigo-morse",
+        "titulo": "Traductor de código Morse",
+        "titulo_seo": "Traductor de código Morse: de texto a Morse y de Morse a texto",
+        "categoria": "conversores",
+        "descripcion": "Traduce texto a código Morse internacional y código Morse a texto, con letras, números, signos y la ñ, y calcula cuánto tarda en transmitirse.",
+        "palabras": ["codigo morse", "traductor morse", "texto a morse", "morse a texto", "alfabeto morse", "sos en morse", "abecedario morse"],
+        "intro": "Elige el sentido y escribe el texto o el código. En Morse, separa las letras con un espacio y las palabras con una barra (/).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Traducir", "tipo": "opciones", "valor": "t", "opciones": [("t", "Texto a Morse"), ("m", "Morse a texto")]},
+            {"id": "x", "etiqueta": "Texto o código Morse", "tipo": "texto", "valor": "SOS", "ejemplo": "Por ejemplo: Hola mundo, o .... --- .-.. .- / -- ..- -. -.. ---"},
+            {"id": "ppm", "etiqueta": "Velocidad de transmisión", "valor": 15, "min": 1, "paso": "any", "unidad": "palabras/min"},
+        ],
+        "calculo": r"""
+var M = {A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..","Ñ":"--.--","0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.",".":".-.-.-",",":"--..--","?":"..--..","'":".----.","!":"-.-.--","/":"-..-.","(":"-.--.",")":"-.--.-","&":".-...",":":"---...",";":"-.-.-.","=":"-...-","+":".-.-.","-":"-....-","_":"..--.-","\"":".-..-.","$":"...-..-","@":".--.-."};
+var s = String(v.x || "").trim(), ppm = Number(v.ppm);
+if (!s) return "Escribe un texto o un código Morse.";
+var morse, texto, raros = [];
+if (v.modo === "t") {
+  var limpio = s.toUpperCase().replace(/Ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "Ñ");
+  var palabras = limpio.split(/\s+/);
+  morse = palabras.map(function (p) {
+    return p.split("").map(function (ch) { if (M[ch]) return M[ch]; raros.push(ch); return null; }).filter(Boolean).join(" ");
+  }).filter(Boolean).join(" / ");
+  texto = limpio;
+} else {
+  var inv = {}; for (var k in M) inv[M[k]] = k;
+  var cod = s.replace(/[·•]/g, ".").replace(/[—–_−]/g, "-").replace(/\s*\/\s*|\s*\|\s*|\s{3,}/g, " / ");
+  if (/[^.\- \/]/.test(cod)) return "El código Morse solo puede tener puntos (.), rayas (-), espacios y barras (/).";
+  morse = cod.trim();
+  texto = morse.split(" / ").map(function (p) {
+    return p.trim().split(/\s+/).filter(Boolean).map(function (c) { if (inv[c]) return inv[c]; raros.push(c); return "?"; }).join("");
+  }).join(" ");
+}
+if (!morse) return "No hay ningún carácter que se pueda pasar a Morse.";
+var u = 0, w = morse.split(" / ");
+for (var i = 0; i < w.length; i++) {
+  var ls = w[i].split(" ");
+  for (var j = 0; j < ls.length; j++) {
+    for (var q = 0; q < ls[j].length; q++) u += (ls[j][q] === "." ? 1 : 3) + (q < ls[j].length - 1 ? 1 : 0);
+    if (j < ls.length - 1) u += 3;
+  }
+  if (i < w.length - 1) u += 7;
+}
+var r = [];
+r.push(v.modo === "t" ? ["En código Morse", morse, "texto"] : ["Texto", texto, "texto"]);
+if (ppm > 0) {
+  var seg = u * 1.2 / ppm;
+  r.push(["Tiempo de transmisión a " + ppm.toLocaleString("es-ES") + " palabras/min", seg.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " segundos", "texto"]);
+}
+r.push(["Duración en unidades (puntos)", String(u), "texto"]);
+if (raros.length) r.push(["Aviso", (v.modo === "t" ? "Se han omitido caracteres que no tienen Morse: " : "Códigos que no reconozco: ") + raros.slice(0, 10).join(" "), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona el código Morse</h2>
+<p>El código Morse internacional, recogido por la Unión Internacional de Telecomunicaciones en la recomendación UIT-R M.1677, representa cada letra con puntos (señales cortas) y rayas (señales largas). Los tiempos se miden en <strong>unidades</strong>:</p>
+<ul>
+<li>punto = 1 unidad; raya = 3 unidades;</li>
+<li>espacio entre señales de una letra = 1; entre letras = 3; entre palabras = 7.</li>
+</ul>
+<code class="formula">duración de una unidad (segundos) = 1,2 / palabras por minuto</code>
+<p>La fórmula toma como palabra de referencia «PARIS», que dura justo 50 unidades contando la pausa hasta la palabra siguiente. Las tildes se quitan (en Morse internacional no existen) y la ñ se escribe --.--, como es tradición en español.</p>
+<h2>Ejemplo</h2>
+<p><strong>SOS</strong> es ... --- ...: 3 puntos, 3 rayas y 3 puntos. Ocupa 27 unidades, que a 15 palabras por minuto (0,08 s por unidad) son 2,2 segundos.</p>
+""",
+        "faq": [
+            ("¿Cómo se escribe SOS en Morse?", "... --- ... (tres puntos, tres rayas y tres puntos), y en la práctica se transmite seguido, sin la pausa entre letras."),
+            ("¿Cómo separo letras y palabras al escribir Morse?", "Con un espacio entre letras y una barra (/) entre palabras, por ejemplo: .... --- .-.. .- / -- ..- -. -.. ---."),
+            ("¿Qué velocidad es normal?", "Unas 5 palabras por minuto para quien empieza, de 15 a 20 para radioaficionados con práctica y más de 30 para los muy expertos."),
+        ],
+        "relacionadas": ["texto-a-binario", "numeros-romanos", "contador-de-palabras", "binario-decimal-hexadecimal"],
+    },
 ]
