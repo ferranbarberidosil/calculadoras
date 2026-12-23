@@ -3371,4 +3371,277 @@ return r;
         ],
         "relacionadas": ["velocidad-angular-rpm", "distancia-rayo-trueno", "decibelios-sumar"],
     },
+    {
+        "slug": "grados-brix-densidad",
+        "titulo": "Conversor de grados Brix, densidad y grados Baumé",
+        "titulo_seo": "Grados Brix a densidad y Baumé (y al revés): mosto, zumo, almíbar y cerveza",
+        "categoria": "conversores",
+        "descripcion": "Convierte grados Brix, densidad relativa (gravedad específica) y grados Baumé de un mosto, un zumo, un almíbar o la cerveza, con el azúcar por litro.",
+        "palabras": ["grados brix", "brix a densidad", "densidad a brix", "grados baume", "brix a baume", "gravedad especifica", "refractometro brix", "azucar mosto"],
+        "intro": "Elige qué medida tienes (la del refractómetro, el densímetro o el pesajarabes) y escríbela. Te damos las otras dos y el azúcar aproximado.",
+        "campos": [
+            {"id": "u", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "brix", "opciones": [("brix", "Grados Brix (°Bx)"), ("sg", "Densidad relativa o gravedad específica (por ejemplo, 1,083)"), ("be", "Grados Baumé (°Bé)")]},
+            {"id": "x", "etiqueta": "Valor", "valor": 20, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+var sgDe = function (b) { return 1 + b / (258.6 - (b / 258.2) * 227.1); };
+var sg, brix;
+if (v.u === "brix") {
+  if (!(x >= 0 && x <= 85)) return "Escribe unos grados Brix entre 0 y 85.";
+  brix = x; sg = sgDe(x);
+} else {
+  sg = v.u === "sg" ? x : 145 / (145 - x);
+  if (v.u === "be" && !(x >= 0 && x < 50)) return "Escribe unos grados Baumé entre 0 y 50.";
+  if (!(sg >= 1 && sg <= sgDe(85))) return "La densidad relativa tiene que estar entre 1 y " + sgDe(85).toLocaleString("es-ES", { maximumFractionDigits: 3 }) + ".";
+  var a = 0, b = 85;
+  for (var i = 0; i < 60; i++) { var m = (a + b) / 2; if (sgDe(m) < sg) a = m; else b = m; }
+  brix = (a + b) / 2;
+}
+var n = function (y, d) { return y.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+return [
+  ["Grados Brix", n(brix, 1) + " °Bx", "texto"],
+  ["Densidad relativa (a 20 °C)", n(sg, 4), "texto"],
+  ["Grados Baumé", n(145 - 145 / sg, 1) + " °Bé", "texto"],
+  ["Azúcar disuelto (aproximado)", n(brix * sg * 10, 0) + " g/L", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué mide cada escala</h2>
+<p>Los <strong>grados Brix</strong> son los gramos de azúcar (sacarosa) que hay en 100 gramos de líquido: un zumo de 12 °Bx tiene un 12 % de azúcar en peso. Se miden con un refractómetro. La <strong>densidad relativa</strong> o gravedad específica compara el peso del líquido con el del agua y se mide con un densímetro. Los <strong>grados Baumé</strong> son otra escala de densidad, típica del vino y la industria.</p>
+<h2>Fórmulas</h2>
+<p>Para pasar de Brix a densidad usamos una aproximación muy usada en enología y cervecería, que se ajusta bien a las tablas de sacarosa a 20 °C. Para el camino contrario resolvemos la misma fórmula. Los Baumé son los de la escala para líquidos más densos que el agua:</p>
+<code class="formula">densidad = 1 + Brix / (258,6 − (Brix / 258,2) × 227,1) · Baumé = 145 − 145 / densidad · azúcar (g/L) ≈ Brix × densidad × 10</code>
+<p>En mostos y zumos hay otras sustancias disueltas además del azúcar (ácidos, sales), así que los gramos de azúcar son una aproximación.</p>
+<h2>Ejemplo</h2>
+<p>Un mosto de 20 °Bx tiene una densidad de 1 + 20 / (258,6 − 17,59) = <strong>1,0830</strong>, equivale a 11,1 °Bé y lleva unos 20 × 1,083 × 10 = 217 gramos de azúcar por litro.</p>
+""",
+        "faq": [
+            ("¿Cuántos grados Brix tiene un mosto para vino?", "Las uvas de vino se suelen vendimiar entre 20 y 26 °Bx, según el tipo de vino y la zona."),
+            ("¿Cómo paso de densidad de mosto a grados Brix?", "Elige 'densidad relativa' y escribe la lectura del densímetro (por ejemplo, 1,090): salen unos 21,6 °Bx."),
+            ("¿Sirve para la cerveza?", "Sí, para el mosto antes de fermentar. Con el alcohol ya formado, el refractómetro marca de menos y hace falta corregir la lectura."),
+        ],
+        "relacionadas": ["densidad-masa-volumen", "dilucion-concentracion", "litros-a-kilos"],
+    },
+    {
+        "slug": "tamano-archivo-video",
+        "titulo": "Cuánto ocupa un vídeo o un audio según el bitrate",
+        "titulo_seo": "Calculadora de tamaño de vídeo: cuánto ocupa según el bitrate y la duración",
+        "categoria": "conversores",
+        "descripcion": "Calcula cuántos MB o GB ocupa un vídeo, una grabación o un audio según el bitrate y la duración, o el bitrate máximo para que quepa en un tamaño.",
+        "palabras": ["tamaño de video", "cuanto ocupa un video", "bitrate a mb", "calculadora bitrate", "peso video", "cuanto ocupa una hora de video", "tamaño archivo audio"],
+        "intro": "Escribe el bitrate del vídeo y del audio (en kilobits por segundo) y la duración. También puedes calcular el bitrate que necesitas para no pasar de un tamaño.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres saber", "tipo": "opciones", "valor": "tam", "opciones": [("tam", "Cuánto ocupa (sé el bitrate)"), ("bit", "Qué bitrate necesito para que quepa en un tamaño")]},
+            {"id": "bv", "etiqueta": "Bitrate del vídeo", "valor": 5000, "min": 0, "paso": "any", "unidad": "kbps", "ayuda": "Pon 0 si es solo audio. Orientativo: 1080p en streaming, 4.000 a 8.000 kbps; 4K, 15.000 a 40.000 kbps.", "segun": {"modo": {"tam": "Bitrate del vídeo", "bit": None}}},
+            {"id": "ba", "etiqueta": "Bitrate del audio", "valor": 128, "min": 0, "paso": "any", "unidad": "kbps", "ayuda": "MP3 o AAC: 128 a 320 kbps. Pon 0 si el vídeo no tiene sonido."},
+            {"id": "h", "etiqueta": "Horas", "valor": 0, "min": 0, "paso": 1},
+            {"id": "m", "etiqueta": "Minutos", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "min": 0, "paso": "any"},
+            {"id": "obj", "etiqueta": "Tamaño máximo del archivo", "valor": 700, "min": 0, "paso": "any", "unidad": "MB", "segun": {"modo": {"tam": None, "bit": "Tamaño máximo del archivo"}}},
+        ],
+        "calculo": r"""
+var ba = Number(v.ba), t = Number(v.h) * 3600 + Number(v.m) * 60 + Number(v.s);
+if (!(t > 0)) return "Escribe la duración.";
+if (!(ba >= 0)) return "Escribe el bitrate del audio (0 si no tiene).";
+if (v.modo === "bit") {
+  var obj = Number(v.obj);
+  if (!(obj > 0)) return "Escribe el tamaño máximo en MB.";
+  var total = obj * 8000 / t;
+  if (total <= ba) return "Con ese tamaño no cabe ni el audio: necesitarías un bitrate de audio menor de " + total.toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " kbps.";
+  return [["Bitrate máximo del vídeo (kbps)", total - ba, "int"], ["Bitrate total (vídeo + audio, kbps)", total, "int"], ["Bitrate del vídeo (Mbps)", (total - ba) / 1000, "num"]];
+}
+var bv = Number(v.bv);
+if (!(bv >= 0) || bv + ba <= 0) return "Escribe el bitrate del vídeo o del audio.";
+var bytes = (bv + ba) * 1000 * t / 8;
+return [
+  ["Tamaño del archivo (MB)", bytes / 1e6, "num"],
+  ["En GB", bytes / 1e9, "num"],
+  ["En MiB (como lo cuenta Windows)", bytes / 1048576, "num"],
+  ["Por cada minuto (MB)", bytes / 1e6 / (t / 60), "num"],
+  ["Por cada hora (GB)", bytes / 1e9 / (t / 3600), "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>bitrate</strong> es la cantidad de datos que usa cada segundo de vídeo o audio, en kilobits por segundo (kbps). Basta con multiplicarlo por la duración y pasar de bits a bytes (8 bits son 1 byte):</p>
+<code class="formula">tamaño (MB) = (bitrate vídeo + bitrate audio) en kbps × segundos / 8 / 1.000</code>
+<p>Para el cálculo contrario, el bitrate total que cabe es tamaño (MB) × 8.000 / segundos, y al vídeo le queda lo que sobra después del audio.</p>
+<p>El tamaño real puede variar un poco: el contenedor (MP4, MKV) añade algo de espacio y muchos vídeos usan bitrate variable, que cambia según la escena. Windows cuenta en MiB (1.048.576 bytes), por eso muestra cifras algo menores.</p>
+<h2>Ejemplo</h2>
+<p>Un vídeo de 10 minutos a 5.000 kbps con audio de 128 kbps: 5.128 × 1.000 × 600 / 8 = 384.600.000 bytes, es decir, <strong>384,6 MB</strong> (366,8 MiB). Una hora con esa calidad ocupa unos 2,3 GB.</p>
+""",
+        "faq": [
+            ("¿Cuánto ocupa una hora de vídeo en 1080p?", "Depende del bitrate: a 5.000 kbps, unos 2,3 GB; a 8.000 kbps, unos 3,6 GB. Un móvil que graba en 1080p a unos 17.000 kbps llega a unos 7,6 GB por hora."),
+            ("¿Cuánto ocupa una canción en MP3?", "A 320 kbps, unos 2,4 MB por minuto; a 128 kbps, menos de 1 MB por minuto."),
+            ("¿Dónde veo el bitrate de un vídeo?", "En las propiedades del archivo (Windows: botón derecho, Propiedades, Detalles) o en programas como VLC (Herramientas, Información del códec)."),
+        ],
+        "relacionadas": ["mb-gb", "megabits-a-megabytes", "tiempo-descarga", "datos-moviles"],
+    },
+    {
+        "slug": "dia-del-ano",
+        "titulo": "Qué día del año es hoy (y cuántos días quedan)",
+        "titulo_seo": "¿Qué número de día del año es hoy? Días que quedan para acabar el año",
+        "categoria": "conversores",
+        "descripcion": "Calcula qué número de día del año es una fecha (del 1 al 365 o 366), cuántos días quedan para fin de año y el porcentaje del año que ha pasado.",
+        "palabras": ["dia del año", "que dia del año es hoy", "numero de dia del año", "dias que quedan para fin de año", "dia juliano", "porcentaje del año"],
+        "intro": "Elige una fecha y te decimos qué número de día del año es. O escribe el número de día y te decimos la fecha.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres saber", "tipo": "opciones", "valor": "num", "opciones": [("num", "El número de día de una fecha"), ("fecha", "La fecha de un número de día")]},
+            {"id": "f", "etiqueta": "Fecha", "tipo": "fecha", "valor": "hoy", "segun": {"modo": {"num": "Fecha", "fecha": None}}},
+            {"id": "n", "etiqueta": "Número de día del año", "valor": 100, "min": 1, "max": 366, "paso": 1, "segun": {"modo": {"num": None, "fecha": "Número de día del año"}}},
+            {"id": "y", "etiqueta": "Año", "valor": 2027, "min": 1, "paso": 1, "segun": {"modo": {"num": None, "fecha": "Año"}}},
+        ],
+        "calculo": r"""
+var bis = function (y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; };
+var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+var dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+if (v.modo === "fecha") {
+  var y = Number(v.y), n = Number(v.n);
+  if (!(y >= 1 && y === Math.floor(y))) return "Escribe un año válido.";
+  var tot = bis(y) ? 366 : 365;
+  if (!(n >= 1 && n <= tot && n === Math.floor(n))) return "En " + y + " el número de día va de 1 a " + tot + ".";
+  var d = new Date(Date.UTC(2000, 0, 1)); d.setUTCFullYear(y, 0, n);
+  return [["Fecha", dias[d.getUTCDay()] + ", " + d.getUTCDate() + " de " + meses[d.getUTCMonth()] + " de " + y, "texto"], ["Días que quedan del año", tot - n, "int"], ["Días del año " + y, tot, "int"]];
+}
+var p = String(v.f).split("-");
+if (p.length !== 3) return "Elige una fecha.";
+var Y = +p[0], M = +p[1] - 1, D = +p[2];
+var t0 = new Date(Date.UTC(2000, 0, 1)); t0.setUTCFullYear(Y, 0, 1);
+var t1 = new Date(Date.UTC(2000, 0, 1)); t1.setUTCFullYear(Y, M, D);
+var num = Math.round((t1 - t0) / 86400000) + 1, T = bis(Y) ? 366 : 365;
+return [
+  ["Día del año", num, "int"],
+  ["Días que quedan para acabar el año", T - num, "int"],
+  ["Porcentaje del año que ha pasado", num / T * 100, "pct"],
+  ["Días del año " + Y, T, "int"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se cuenta</h2>
+<p>El 1 de enero es el día 1 y el 31 de diciembre es el día 365, o el 366 en los años bisiestos (los divisibles entre 4, salvo los que acaban en 00 y no son divisibles entre 400: 2000 fue bisiesto y 2100 no lo será).</p>
+<code class="formula">día del año = días transcurridos desde el 1 de enero + 1 · días que quedan = días del año − día del año</code>
+<p>El porcentaje del año que ha pasado cuenta el día elegido como terminado. A este número se le llama a veces «día juliano», aunque en astronomía el día juliano es otra cosa: un recuento continuo de días desde el año 4713 antes de Cristo.</p>
+<h2>Ejemplo</h2>
+<p>El 1 de marzo es el día 60 en un año normal (31 de enero + 28 de febrero + 1) y el día 61 en un año bisiesto. El día 256 del año, el «día del programador», cae el 13 de septiembre en los años normales y el 12 en los bisiestos.</p>
+""",
+        "faq": [
+            ("¿Qué día del año es el 31 de diciembre?", "El 365 en un año normal y el 366 en un año bisiesto."),
+            ("¿Cuál es el día 100 del año?", "El 10 de abril en un año normal y el 9 de abril en un año bisiesto."),
+            ("¿Es lo mismo que el número de semana?", "No. Si buscas la semana del año (de la 1 a la 52 o 53), usa la calculadora del número de semana."),
+        ],
+        "relacionadas": ["numero-de-semana", "dia-de-la-semana", "minutos-a-horas"],
+    },
+    {
+        "slug": "timestamp-unix-a-fecha",
+        "titulo": "Conversor de timestamp Unix a fecha y hora",
+        "titulo_seo": "Convertir timestamp Unix (epoch) a fecha y hora, y fecha a timestamp",
+        "categoria": "conversores",
+        "descripcion": "Convierte un timestamp Unix (en segundos o milisegundos) a fecha y hora en UTC y en hora de España, o una fecha y hora a timestamp.",
+        "palabras": ["timestamp a fecha", "unix timestamp", "epoch a fecha", "fecha a timestamp", "convertir timestamp", "tiempo unix", "epoch converter"],
+        "intro": "Pega el timestamp y te damos la fecha y la hora. O elige una fecha y una hora y te damos su timestamp.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres convertir", "tipo": "opciones", "valor": "ts", "opciones": [("ts", "Timestamp a fecha"), ("fecha", "Fecha y hora a timestamp")]},
+            {"id": "ts", "etiqueta": "Timestamp Unix", "valor": 1798761600, "paso": "any", "ayuda": "Si tiene 13 cifras, está en milisegundos.", "segun": {"modo": {"ts": "Timestamp Unix", "fecha": None}}},
+            {"id": "u", "etiqueta": "El timestamp está en", "tipo": "opciones", "valor": "auto", "opciones": [("auto", "Detectar (segundos o milisegundos)"), ("s", "Segundos"), ("ms", "Milisegundos")], "segun": {"modo": {"ts": "El timestamp está en", "fecha": None}}},
+            {"id": "f", "etiqueta": "Fecha", "tipo": "fecha", "valor": "hoy", "segun": {"modo": {"ts": None, "fecha": "Fecha"}}},
+            {"id": "hora", "etiqueta": "Hora", "tipo": "texto", "valor": "12:00:00", "ejemplo": "Por ejemplo: 12:00:00 o 08:30", "segun": {"modo": {"ts": None, "fecha": "Hora"}}},
+            {"id": "zona", "etiqueta": "Zona horaria de esa hora", "tipo": "opciones", "valor": "Europe/Madrid", "opciones": [("UTC", "UTC"), ("Europe/Madrid", "España peninsular y Baleares"), ("Atlantic/Canary", "Canarias"), ("America/Mexico_City", "Ciudad de México"), ("America/Bogota", "Bogotá"), ("America/Argentina/Buenos_Aires", "Buenos Aires")], "segun": {"modo": {"ts": None, "fecha": "Zona horaria de esa hora"}}},
+        ],
+        "calculo": r"""
+var fmt = function (ms, zona) {
+  return new Date(ms).toLocaleString("es-ES", { timeZone: zona, year: "numeric", month: "long", day: "numeric", weekday: "long", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+};
+var desfase = function (ms, zona) {
+  var p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: zona, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = +x.value; });
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+};
+if (v.modo === "fecha") {
+  var d = String(v.f).split("-"), h = String(v.hora).trim().split(":");
+  if (d.length !== 3) return "Elige una fecha.";
+  if (h.length < 2 || h.length > 3 || h.some(function (x) { return !/^\d{1,2}$/.test(x); })) return "Escribe la hora como 12:00 o 12:00:00.";
+  var H = +h[0], Mi = +h[1], Se = h.length === 3 ? +h[2] : 0;
+  if (H > 23 || Mi > 59 || Se > 59) return "La hora no es válida.";
+  var local = Date.UTC(+d[0], +d[1] - 1, +d[2], H, Mi, Se);
+  var ms = local - desfase(local, v.zona);
+  ms = local - desfase(ms, v.zona);
+  return [["Timestamp Unix (segundos)", String(Math.round(ms / 1000)), "texto"], ["En milisegundos", String(Math.round(ms)), "texto"], ["Fecha y hora en UTC", fmt(ms, "UTC"), "texto"]];
+}
+var x = Number(v.ts);
+if (!isFinite(x)) return "Escribe el timestamp.";
+var enMs = v.u === "ms" || (v.u === "auto" && Math.abs(x) >= 1e11);
+var t = enMs ? x : x * 1000;
+if (Math.abs(t) > 8.64e15) return "El timestamp está fuera del rango de fechas que se puede representar.";
+return [
+  ["Fecha y hora en UTC", fmt(t, "UTC"), "texto"],
+  ["En España peninsular", fmt(t, "Europe/Madrid"), "texto"],
+  ["En Canarias", fmt(t, "Atlantic/Canary"), "texto"],
+  ["Formato ISO 8601 (UTC)", new Date(t).toISOString(), "texto"],
+  ["Leído en", enMs ? "milisegundos" : "segundos", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué es un timestamp Unix</h2>
+<p>El tiempo Unix (o <em>epoch</em>) cuenta los segundos que han pasado desde el <strong>1 de enero de 1970 a las 00:00:00 UTC</strong>, sin contar los segundos intercalares. Lo usan los sistemas operativos, las bases de datos y casi todos los lenguajes de programación. JavaScript y Java lo dan en milisegundos (13 cifras en fechas actuales); Unix, PHP y Python, en segundos (10 cifras).</p>
+<code class="formula">fecha = 1/1/1970 00:00:00 UTC + timestamp segundos · timestamp = (fecha en UTC − 1/1/1970) en segundos</code>
+<p>El timestamp es el mismo en todo el mundo; lo que cambia es cómo se lee en cada zona horaria. España peninsular está en UTC+1 en invierno y UTC+2 en verano, y Canarias, una hora menos. La conversión tiene en cuenta el horario de verano de cada fecha.</p>
+<h2>Ejemplo</h2>
+<p>El timestamp 1798761600 son 20.819 días exactos desde 1970: el <strong>1 de enero de 2027 a las 00:00:00 UTC</strong>, que en Madrid es la 01:00 del mismo día.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si el timestamp está en segundos o en milisegundos?", "Por el número de cifras: las fechas actuales tienen 10 cifras en segundos y 13 en milisegundos. Con la opción 'Detectar' lo hacemos solos."),
+            ("¿Qué es el problema del año 2038?", "Los sistemas que guardan el timestamp en un entero de 32 bits con signo solo llegan hasta 2147483647: el 19 de enero de 2038 a las 03:14:07 UTC. Después se desbordan."),
+            ("¿El timestamp tiene en cuenta la zona horaria?", "No: siempre se cuenta en UTC. La zona solo cambia cómo se muestra la fecha."),
+        ],
+        "relacionadas": ["hora-12h-a-24h", "binario-decimal-hexadecimal", "minutos-a-horas", "dia-del-ano"],
+    },
+    {
+        "slug": "par-motor-nm-kgm",
+        "titulo": "Conversor de par motor: Nm, kgm y lb·ft",
+        "titulo_seo": "Convertir par motor de Nm a kgm y lb·ft (y potencia según las rpm)",
+        "categoria": "conversores",
+        "descripcion": "Convierte el par motor entre newton metro (Nm), kilográmetro (kgm) y libra pie (lb·ft), y calcula la potencia en kW y CV a unas rpm.",
+        "palabras": ["par motor", "nm a kgm", "kgm a nm", "newton metro a kilogrametro", "lb ft a nm", "par de apriete", "par y potencia", "torque"],
+        "intro": "Escribe el par y su unidad. Si pones las revoluciones, te damos también la potencia del motor a ese régimen.",
+        "campos": [
+            {"id": "x", "etiqueta": "Par", "valor": 250, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "nm", "opciones": [("nm", "Newton metro (Nm)"), ("kgm", "Kilográmetro (kgm o kgf·m)"), ("lbft", "Libra pie (lb·ft)"), ("lbin", "Libra pulgada (lb·in)")]},
+            {"id": "rpm", "etiqueta": "Revoluciones (opcional)", "valor": 1800, "min": 0, "paso": "any", "unidad": "rpm", "ayuda": "Pon 0 si no quieres la potencia."},
+        ],
+        "calculo": r"""
+var x = Number(v.x), rpm = Number(v.rpm);
+if (!(x > 0)) return "Escribe un par mayor que 0.";
+var k = { nm: 1, kgm: 9.80665, lbft: 1.3558179483314004, lbin: 0.1129848290276167 };
+var nm = x * k[v.u];
+var f = function (y) { return y.toLocaleString("es-ES", { maximumFractionDigits: 3 }); };
+var r = [
+  ["En newton metro", f(nm) + " Nm", "texto"],
+  ["En kilográmetros", f(nm / k.kgm) + " kgm", "texto"],
+  ["En libras pie", f(nm / k.lbft) + " lb·ft", "texto"],
+  ["En libras pulgada", f(nm / k.lbin) + " lb·in", "texto"],
+];
+if (rpm > 0) {
+  var kw = nm * rpm * 2 * Math.PI / 60 / 1000;
+  r.push(["Potencia a " + f(rpm) + " rpm", f(kw) + " kW = " + f(kw / 0.73549875) + " CV", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>El <strong>par motor</strong> es la fuerza de giro que da un motor (o la que se aplica al apretar un tornillo). En el Sistema Internacional se mide en newton metro (Nm). En fichas antiguas aparece en kilográmetros (kgm), y en coches estadounidenses, en libras pie (lb·ft).</p>
+<code class="formula">1 kgm = 9,80665 Nm · 1 lb·ft = 1,355818 Nm · 1 lb·in = 0,112985 Nm</code>
+<h2>Par y potencia</h2>
+<p>La potencia es el par multiplicado por la velocidad de giro (en radianes por segundo):</p>
+<code class="formula">potencia (kW) = par (Nm) × rpm × 2π / 60 / 1.000 ≈ par × rpm / 9.549 · CV = kW / 0,7355</code>
+<h2>Ejemplo</h2>
+<p>Un motor diésel de 250 Nm da 250 / 9,80665 = <strong>25,49 kgm</strong> o 184,4 lb·ft. Si da ese par a 1.800 rpm, entrega en ese punto 250 × 1.800 × 2π / 60.000 = 47,1 kW, unos 64 CV.</p>
+""",
+        "faq": [
+            ("¿Cuántos Nm es 1 kgm?", "9,80665 Nm, porque un kilogramo-fuerza pesa 9,80665 newtons con la gravedad estándar. Para cuentas rápidas, multiplica por 10."),
+            ("¿Por qué la potencia máxima no coincide con el par máximo?", "Porque la potencia depende del par y de las rpm: el par máximo suele llegar a medio régimen y la potencia máxima, más arriba, cuando el par ya baja pero el motor gira mucho más rápido."),
+            ("¿Sirve para la llave dinamométrica?", "Sí: los pares de apriete de tornillos y ruedas se dan en Nm, y algunas llaves antiguas o americanas marcan en kgm o lb·ft."),
+        ],
+        "relacionadas": ["kw-a-cv", "newton-a-kilogramos", "velocidad-angular-rpm"],
+    },
 ]

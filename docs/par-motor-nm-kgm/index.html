@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir par motor de Nm a kgm y lb·ft (y potencia según las rpm) | TodoCalcula</title>
+<meta name="description" content="Convierte el par motor entre newton metro (Nm), kilográmetro (kgm) y libra pie (lb·ft), y calcula la potencia en kW y CV a unas rpm.">
+<link rel="canonical" href="https://todocalcula.es/par-motor-nm-kgm/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convertir par motor de Nm a kgm y lb·ft (y potencia según las rpm) | TodoCalcula">
+<meta property="og:description" content="Convierte el par motor entre newton metro (Nm), kilográmetro (kgm) y libra pie (lb·ft), y calcula la potencia en kW y CV a unas rpm.">
+<meta property="og:url" content="https://todocalcula.es/par-motor-nm-kgm/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Conversor de par motor: Nm, kgm y lb·ft", "url": "https://todocalcula.es/par-motor-nm-kgm/", "description": "Convierte el par motor entre newton metro (Nm), kilográmetro (kgm) y libra pie (lb·ft), y calcula la potencia en kW y CV a unas rpm.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos Nm es 1 kgm?", "acceptedAnswer": {"@type": "Answer", "text": "9,80665 Nm, porque un kilogramo-fuerza pesa 9,80665 newtons con la gravedad estándar. Para cuentas rápidas, multiplica por 10."}}, {"@type": "Question", "name": "¿Por qué la potencia máxima no coincide con el par máximo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la potencia depende del par y de las rpm: el par máximo suele llegar a medio régimen y la potencia máxima, más arriba, cuando el par ya baja pero el motor gira mucho más rápido."}}, {"@type": "Question", "name": "¿Sirve para la llave dinamométrica?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: los pares de apriete de tornillos y ruedas se dan en Nm, y algunas llaves antiguas o americanas marcan en kgm o lb·ft."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de par motor: Nm, kgm y lb·ft", "item": "https://todocalcula.es/par-motor-nm-kgm/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Conversor de par motor: Nm, kgm y lb·ft</span></nav>
+  <h1>Conversor de par motor: Nm, kgm y lb·ft</h1>
+  <p class="intro">Escribe el par y su unidad. Si pones las revoluciones, te damos también la potencia del motor a ese régimen.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x"><span class="et">Par</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="250"></label><label class="campo" for="u"><span class="et">Está en</span><select id="u" name="u"><option value="nm" selected>Newton metro (Nm)</option><option value="kgm">Kilográmetro (kgm o kgf·m)</option><option value="lbft">Libra pie (lb·ft)</option><option value="lbin">Libra pulgada (lb·in)</option></select></label><label class="campo" for="rpm"><span class="et">Revoluciones (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rpm" name="rpm" value="1800"><span>rpm</span></div><small>Pon 0 si no quieres la potencia.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Equivalencias</h2>
+<p>El <strong>par motor</strong> es la fuerza de giro que da un motor (o la que se aplica al apretar un tornillo). En el Sistema Internacional se mide en newton metro (Nm). En fichas antiguas aparece en kilográmetros (kgm), y en coches estadounidenses, en libras pie (lb·ft).</p>
+<code class="formula">1 kgm = 9,80665 Nm · 1 lb·ft = 1,355818 Nm · 1 lb·in = 0,112985 Nm</code>
+<h2>Par y potencia</h2>
+<p>La potencia es el par multiplicado por la velocidad de giro (en radianes por segundo):</p>
+<code class="formula">potencia (kW) = par (Nm) × rpm × 2π / 60 / 1.000 ≈ par × rpm / 9.549 · CV = kW / 0,7355</code>
+<h2>Ejemplo</h2>
+<p>Un motor diésel de 250 Nm da 250 / 9,80665 = <strong>25,49 kgm</strong> o 184,4 lb·ft. Si da ese par a 1.800 rpm, entrega en ese punto 250 × 1.800 × 2π / 60.000 = 47,1 kW, unos 64 CV.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos Nm es 1 kgm?</summary><p>9,80665 Nm, porque un kilogramo-fuerza pesa 9,80665 newtons con la gravedad estándar. Para cuentas rápidas, multiplica por 10.</p></details><details><summary>¿Por qué la potencia máxima no coincide con el par máximo?</summary><p>Porque la potencia depende del par y de las rpm: el par máximo suele llegar a medio régimen y la potencia máxima, más arriba, cuando el par ya baja pero el motor gira mucho más rápido.</p></details><details><summary>¿Sirve para la llave dinamométrica?</summary><p>Sí: los pares de apriete de tornillos y ruedas se dan en Nm, y algunas llaves antiguas o americanas marcan en kgm o lb·ft.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../kw-a-cv/"><strong>Conversor de kW a CV (y de CV a kW)</strong><span>Convierte la potencia de un coche o un motor entre kilovatios (kW), caballos de vapor (CV) y caballos ingleses (hp). Con la fórmula exacta.</span></a><a class="tarjeta" href="../newton-a-kilogramos/"><strong>Conversor de newtons a kilogramos-fuerza y peso en otros planetas</strong><span>Convierte fuerzas entre newtons, kilonewtons, kilogramos-fuerza y libras-fuerza, y calcula cuánto pesa una masa en la Luna, Marte o Júpiter.</span></a><a class="tarjeta" href="../velocidad-angular-rpm/"><strong>Conversor de rpm a rad/s y velocidad lineal de una rueda</strong><span>Convierte revoluciones por minuto (rpm) a rad/s, hercios y grados por segundo, y calcula la velocidad lineal en el borde de una rueda o polea.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}, {"id": "rpm", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x = Number(v.x), rpm = Number(v.rpm);
+if (!(x > 0)) return "Escribe un par mayor que 0.";
+var k = { nm: 1, kgm: 9.80665, lbft: 1.3558179483314004, lbin: 0.1129848290276167 };
+var nm = x * k[v.u];
+var f = function (y) { return y.toLocaleString("es-ES", { maximumFractionDigits: 3 }); };
+var r = [
+  ["En newton metro", f(nm) + " Nm", "texto"],
+  ["En kilográmetros", f(nm / k.kgm) + " kgm", "texto"],
+  ["En libras pie", f(nm / k.lbft) + " lb·ft", "texto"],
+  ["En libras pulgada", f(nm / k.lbin) + " lb·in", "texto"],
+];
+if (rpm > 0) {
+  var kw = nm * rpm * 2 * Math.PI / 60 / 1000;
+  r.push(["Potencia a " + f(rpm) + " rpm", f(kw) + " kW = " + f(kw / 0.73549875) + " CV", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

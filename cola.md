@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] grados-brix-densidad — grados Brix, densidad y grados Baumé de un líquido azucarado (conversores)
-- [ ] tamano-archivo-video — cuánto ocupa un vídeo o un audio según el bitrate y la duración (conversores)
-- [ ] dia-del-ano — qué número de día del año es una fecha y cuántos días quedan (conversores)
-- [ ] timestamp-unix-a-fecha — convertir un timestamp Unix a fecha y hora, y al revés (conversores)
-- [ ] par-motor-nm-kgm — par motor en newton metro, kilográmetro y libra pie (conversores)
 - [ ] densidad-kg-m3-g-cm3 — convertir unidades de densidad: kg/m³, g/cm³, g/ml y lb/ft³ (conversores)
 - [ ] awg-a-mm2 — calibre AWG de un cable a milímetros cuadrados y diámetro (conversores)
 - [ ] anos-luz-a-km — años luz, unidades astronómicas, pársecs y kilómetros (conversores)
@@ -35,6 +30,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] grados-brix-densidad — publicada el 2026-12-23
+- [x] tamano-archivo-video — publicada el 2026-12-23
+- [x] dia-del-ano — publicada el 2026-12-23
+- [x] timestamp-unix-a-fecha — publicada el 2026-12-23
+- [x] par-motor-nm-kgm — publicada el 2026-12-23
 - [x] decibelios-sumar — publicada el 2026-12-23
 - [x] ppm-a-mg-l — publicada el 2026-12-23
 - [x] lux-a-lumenes — publicada el 2026-12-23

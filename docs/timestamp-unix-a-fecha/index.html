@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir timestamp Unix (epoch) a fecha y hora, y fecha a timestamp | TodoCalcula</title>
+<meta name="description" content="Convierte un timestamp Unix (en segundos o milisegundos) a fecha y hora en UTC y en hora de España, o una fecha y hora a timestamp.">
+<link rel="canonical" href="https://todocalcula.es/timestamp-unix-a-fecha/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convertir timestamp Unix (epoch) a fecha y hora, y fecha a timestamp | TodoCalcula">
+<meta property="og:description" content="Convierte un timestamp Unix (en segundos o milisegundos) a fecha y hora en UTC y en hora de España, o una fecha y hora a timestamp.">
+<meta property="og:url" content="https://todocalcula.es/timestamp-unix-a-fecha/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Conversor de timestamp Unix a fecha y hora", "url": "https://todocalcula.es/timestamp-unix-a-fecha/", "description": "Convierte un timestamp Unix (en segundos o milisegundos) a fecha y hora en UTC y en hora de España, o una fecha y hora a timestamp.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé si el timestamp está en segundos o en milisegundos?", "acceptedAnswer": {"@type": "Answer", "text": "Por el número de cifras: las fechas actuales tienen 10 cifras en segundos y 13 en milisegundos. Con la opción 'Detectar' lo hacemos solos."}}, {"@type": "Question", "name": "¿Qué es el problema del año 2038?", "acceptedAnswer": {"@type": "Answer", "text": "Los sistemas que guardan el timestamp en un entero de 32 bits con signo solo llegan hasta 2147483647: el 19 de enero de 2038 a las 03:14:07 UTC. Después se desbordan."}}, {"@type": "Question", "name": "¿El timestamp tiene en cuenta la zona horaria?", "acceptedAnswer": {"@type": "Answer", "text": "No: siempre se cuenta en UTC. La zona solo cambia cómo se muestra la fecha."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de timestamp Unix a fecha y hora", "item": "https://todocalcula.es/timestamp-unix-a-fecha/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Conversor de timestamp Unix a fecha y hora</span></nav>
+  <h1>Conversor de timestamp Unix a fecha y hora</h1>
+  <p class="intro">Pega el timestamp y te damos la fecha y la hora. O elige una fecha y una hora y te damos su timestamp.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Qué quieres convertir</span><select id="modo" name="modo"><option value="ts" selected>Timestamp a fecha</option><option value="fecha">Fecha y hora a timestamp</option></select></label><label class="campo" for="ts" data-segun="{&quot;modo&quot;: {&quot;ts&quot;: &quot;Timestamp Unix&quot;, &quot;fecha&quot;: null}}"><span class="et">Timestamp Unix</span><input type="number" inputmode="decimal" step="any" id="ts" name="ts" value="1798761600"><small>Si tiene 13 cifras, está en milisegundos.</small></label><label class="campo" for="u" data-segun="{&quot;modo&quot;: {&quot;ts&quot;: &quot;El timestamp está en&quot;, &quot;fecha&quot;: null}}"><span class="et">El timestamp está en</span><select id="u" name="u"><option value="auto" selected>Detectar (segundos o milisegundos)</option><option value="s">Segundos</option><option value="ms">Milisegundos</option></select></label><label class="campo" for="f" data-segun="{&quot;modo&quot;: {&quot;ts&quot;: null, &quot;fecha&quot;: &quot;Fecha&quot;}}"><span class="et">Fecha</span><input type="date" id="f" name="f" value="2026-12-23" data-hoy="1"></label><label class="campo" for="hora" data-segun="{&quot;modo&quot;: {&quot;ts&quot;: null, &quot;fecha&quot;: &quot;Hora&quot;}}"><span class="et">Hora</span><input type="text" autocomplete="off" id="hora" name="hora" value="12:00:00" placeholder="Por ejemplo: 12:00:00 o 08:30"></label><label class="campo" for="zona" data-segun="{&quot;modo&quot;: {&quot;ts&quot;: null, &quot;fecha&quot;: &quot;Zona horaria de esa hora&quot;}}"><span class="et">Zona horaria de esa hora</span><select id="zona" name="zona"><option value="UTC">UTC</option><option value="Europe/Madrid" selected>España peninsular y Baleares</option><option value="Atlantic/Canary">Canarias</option><option value="America/Mexico_City">Ciudad de México</option><option value="America/Bogota">Bogotá</option><option value="America/Argentina/Buenos_Aires">Buenos Aires</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es un timestamp Unix</h2>
+<p>El tiempo Unix (o <em>epoch</em>) cuenta los segundos que han pasado desde el <strong>1 de enero de 1970 a las 00:00:00 UTC</strong>, sin contar los segundos intercalares. Lo usan los sistemas operativos, las bases de datos y casi todos los lenguajes de programación. JavaScript y Java lo dan en milisegundos (13 cifras en fechas actuales); Unix, PHP y Python, en segundos (10 cifras).</p>
+<code class="formula">fecha = 1/1/1970 00:00:00 UTC + timestamp segundos · timestamp = (fecha en UTC − 1/1/1970) en segundos</code>
+<p>El timestamp es el mismo en todo el mundo; lo que cambia es cómo se lee en cada zona horaria. España peninsular está en UTC+1 en invierno y UTC+2 en verano, y Canarias, una hora menos. La conversión tiene en cuenta el horario de verano de cada fecha.</p>
+<h2>Ejemplo</h2>
+<p>El timestamp 1798761600 son 20.819 días exactos desde 1970: el <strong>1 de enero de 2027 a las 00:00:00 UTC</strong>, que en Madrid es la 01:00 del mismo día.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo sé si el timestamp está en segundos o en milisegundos?</summary><p>Por el número de cifras: las fechas actuales tienen 10 cifras en segundos y 13 en milisegundos. Con la opción &#x27;Detectar&#x27; lo hacemos solos.</p></details><details><summary>¿Qué es el problema del año 2038?</summary><p>Los sistemas que guardan el timestamp en un entero de 32 bits con signo solo llegan hasta 2147483647: el 19 de enero de 2038 a las 03:14:07 UTC. Después se desbordan.</p></details><details><summary>¿El timestamp tiene en cuenta la zona horaria?</summary><p>No: siempre se cuenta en UTC. La zona solo cambia cómo se muestra la fecha.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../hora-12h-a-24h/"><strong>Conversor de hora de 12 horas (a. m. / p. m.) a 24 horas</strong><span>Convierte una hora con a. m. o p. m. al formato de 24 horas, o una hora de 24 horas a 12 horas. Aclara las dudas de las 12 a. m. y 12 p. m.</span></a><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../minutos-a-horas/"><strong>Conversor de minutos a horas (y horas decimales)</strong><span>Convierte minutos a horas y minutos, a horas decimales (para nóminas y facturas) y a segundos, o pasa horas decimales a horas y minutos.</span></a><a class="tarjeta" href="../dia-del-ano/"><strong>Qué día del año es hoy (y cuántos días quedan)</strong><span>Calcula qué número de día del año es una fecha (del 1 al 365 o 366), cuántos días quedan para fin de año y el porcentaje del año que ha pasado.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "ts", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}, {"id": "f", "tipo": "fecha"}, {"id": "hora", "tipo": "texto"}, {"id": "zona", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var fmt = function (ms, zona) {
+  return new Date(ms).toLocaleString("es-ES", { timeZone: zona, year: "numeric", month: "long", day: "numeric", weekday: "long", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+};
+var desfase = function (ms, zona) {
+  var p = {};
+  new Intl.DateTimeFormat("en-US", { timeZone: zona, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = +x.value; });
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+};
+if (v.modo === "fecha") {
+  var d = String(v.f).split("-"), h = String(v.hora).trim().split(":");
+  if (d.length !== 3) return "Elige una fecha.";
+  if (h.length < 2 || h.length > 3 || h.some(function (x) { return !/^\d{1,2}$/.test(x); })) return "Escribe la hora como 12:00 o 12:00:00.";
+  var H = +h[0], Mi = +h[1], Se = h.length === 3 ? +h[2] : 0;
+  if (H > 23 || Mi > 59 || Se > 59) return "La hora no es válida.";
+  var local = Date.UTC(+d[0], +d[1] - 1, +d[2], H, Mi, Se);
+  var ms = local - desfase(local, v.zona);
+  ms = local - desfase(ms, v.zona);
+  return [["Timestamp Unix (segundos)", String(Math.round(ms / 1000)), "texto"], ["En milisegundos", String(Math.round(ms)), "texto"], ["Fecha y hora en UTC", fmt(ms, "UTC"), "texto"]];
+}
+var x = Number(v.ts);
+if (!isFinite(x)) return "Escribe el timestamp.";
+var enMs = v.u === "ms" || (v.u === "auto" && Math.abs(x) >= 1e11);
+var t = enMs ? x : x * 1000;
+if (Math.abs(t) > 8.64e15) return "El timestamp está fuera del rango de fechas que se puede representar.";
+return [
+  ["Fecha y hora en UTC", fmt(t, "UTC"), "texto"],
+  ["En España peninsular", fmt(t, "Europe/Madrid"), "texto"],
+  ["En Canarias", fmt(t, "Atlantic/Canary"), "texto"],
+  ["Formato ISO 8601 (UTC)", new Date(t).toISOString(), "texto"],
+  ["Leído en", enMs ? "milisegundos" : "segundos", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
