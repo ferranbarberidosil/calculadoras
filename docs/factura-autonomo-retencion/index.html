@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de factura de autónomo con IVA y retención de IRPF (15 % o 7 %) | TodoCalcula</title>
+<meta name="description" content="Calcula el IVA, la retención de IRPF y el total a cobrar de una factura de autónomo con el 15 % o el 7 %, o la base a partir del total que quieres cobrar.">
+<link rel="canonical" href="https://todocalcula.es/factura-autonomo-retencion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de factura de autónomo con IVA y retención de IRPF (15 % o 7 %) | TodoCalcula">
+<meta property="og:description" content="Calcula el IVA, la retención de IRPF y el total a cobrar de una factura de autónomo con el 15 % o el 7 %, o la base a partir del total que quieres cobrar.">
+<meta property="og:url" content="https://todocalcula.es/factura-autonomo-retencion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Factura de autónomo con IVA y retención de IRPF", "url": "https://todocalcula.es/factura-autonomo-retencion/", "description": "Calcula el IVA, la retención de IRPF y el total a cobrar de una factura de autónomo con el 15 % o el 7 %, o la base a partir del total que quieres cobrar.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuándo puedo aplicar el 7 %?", "acceptedAnswer": {"@type": "Answer", "text": "Si empiezas una actividad profesional y no la has ejercido en el año anterior, durante el año de inicio y los dos siguientes. Tienes que comunicárselo por escrito a tu cliente."}}, {"@type": "Question", "name": "¿Tengo que poner retención si facturo a un particular?", "acceptedAnswer": {"@type": "Answer", "text": "No: los particulares no practican retenciones. Tampoco se aplica, en general, a las actividades empresariales en estimación directa."}}, {"@type": "Question", "name": "¿La retención se calcula sobre la base o sobre el total con IVA?", "acceptedAnswer": {"@type": "Answer", "text": "Sobre la base imponible, sin el IVA."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Factura de autónomo con IVA y retención de IRPF", "item": "https://todocalcula.es/factura-autonomo-retencion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Factura de autónomo con IVA y retención de IRPF</span></nav>
+  <h1>Factura de autónomo con IVA y retención de IRPF</h1>
+  <p class="intro">Escribe la base de la factura (o lo que quieres cobrar), el IVA y la retención. Te damos el desglose completo de la factura.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x"><span class="et">Importe</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.01" min="0" id="x" name="x" value="1000"><span>€</span></div></label><label class="campo" for="modo"><span class="et">El importe es…</span><select id="modo" name="modo"><option value="base" selected>La base imponible (antes de IVA y retención)</option><option value="total">El total que quiero cobrar (líquido)</option></select></label><label class="campo" for="iva"><span class="et">IVA</span><select id="iva" name="iva"><option value="21" selected>21 % (general)</option><option value="10">10 % (reducido)</option><option value="4">4 % (superreducido)</option><option value="0">Sin IVA (exento o no sujeto)</option></select></label><label class="campo" for="ret"><span class="et">Retención de IRPF</span><select id="ret" name="ret"><option value="15" selected>15 % (profesionales, general)</option><option value="7">7 % (nuevo autónomo: año de inicio y los dos siguientes)</option><option value="1">1 % (actividades en módulos que retienen)</option><option value="0">Sin retención (factura a particulares o actividad empresarial)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">total a cobrar = base + IVA − retención de IRPF</code>
+<code class="formula">base a partir del total = total / (1 + IVA − retención)</code>
+<p>Tipos de retención de 2026 según el cuadro de la Agencia Tributaria: <strong>15 %</strong> con carácter general para actividades profesionales, <strong>7 %</strong> para profesionales de nuevo inicio en el año de inicio y los dos siguientes, y <strong>1 %</strong> para determinadas actividades empresariales en estimación objetiva (módulos). El IVA general es del 21 %, el reducido del 10 % y el superreducido del 4 %.</p>
+<h2>Ejemplo</h2>
+<p>Una factura de 1.000 € de base con un 21 % de IVA y un 15 % de retención: IVA de 210 €, retención de 150 € y un total a cobrar de <strong>1.060 €</strong>. El IVA lo ingresas en el modelo 303 y la retención la ingresa tu cliente a cuenta de tu IRPF.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La retención no es un gasto: es un adelanto de tu IRPF que se descuenta en la declaración de la renta. Solo se aplica cuando facturas a empresas o a otros autónomos por actividades profesionales; a los particulares no se les practica retención.</p>
+<p>Fuente: <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf" rel="nofollow">Agencia Tributaria, cuadro de tipos de retención del IRPF de 2026</a>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuándo puedo aplicar el 7 %?</summary><p>Si empiezas una actividad profesional y no la has ejercido en el año anterior, durante el año de inicio y los dos siguientes. Tienes que comunicárselo por escrito a tu cliente.</p></details><details><summary>¿Tengo que poner retención si facturo a un particular?</summary><p>No: los particulares no practican retenciones. Tampoco se aplica, en general, a las actividades empresariales en estimación directa.</p></details><details><summary>¿La retención se calcula sobre la base o sobre el total con IVA?</summary><p>Sobre la base imponible, sin el IVA.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../cuota-autonomo/"><strong>Calculadora de cuota de autónomos 2026</strong><span>Calcula tu cuota de autónomos en 2026 según tus rendimientos netos, con la tabla oficial de tramos y bases de cotización de la Seguridad Social.</span></a><a class="tarjeta" href="../tarifa-freelance/"><strong>Calculadora de tarifa por hora para freelance</strong><span>Calcula cuánto cobrar por hora o por día como autónomo o freelance para llegar a los ingresos que quieres y cubrir tus gastos.</span></a><a class="tarjeta" href="../recargo-equivalencia/"><strong>IVA con recargo de equivalencia</strong><span>Calcula el IVA y el recargo de equivalencia de una factura de compra de un comercio minorista, y el margen que te queda al vender.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}, {"id": "iva", "tipo": "opciones"}, {"id": "ret", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var i = Number(v.iva) / 100, t = Number(v.ret) / 100;
+if (!(v.x > 0)) return "Escribe un importe mayor que cero.";
+var base = v.modo === "total" ? v.x / (1 + i - t) : v.x;
+var cuota = base * i, rt = base * t;
+return [
+  ["Total a cobrar (líquido)", base + cuota - rt, "eur"],
+  ["Base imponible", base, "eur"],
+  ["IVA (" + v.iva + " %)", cuota, "eur"],
+  ["Retención de IRPF (" + v.ret + " %)", rt, "eur"],
+  ["Total de la factura (base + IVA)", base + cuota, "eur"],
+  ["Lo que te queda tras ingresar el IVA", base - rt, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

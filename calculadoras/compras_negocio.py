@@ -4394,4 +4394,284 @@ return [
         ],
         "relacionadas": ["rotacion-inventario", "coste-almacenamiento-inventario", "precio-medio-acciones", "margen-bruto-operativo-neto"],
     },
+    {
+        "slug": "descuento-por-volumen",
+        "titulo": "Descuento por volumen: precio por tramos de cantidad",
+        "titulo_seo": "Calculadora de descuento por volumen: precio por tramos y precio medio por unidad",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el total y el precio medio por unidad de un pedido con precios por tramos de cantidad, y cuánto costaría llegar al siguiente tramo.",
+        "palabras": ["descuento por volumen", "precio por tramos", "precio por cantidad", "descuento por cantidad", "tarifa escalonada", "precio mayorista por unidades", "rappel"],
+        "intro": "Escribe la tabla de precios por tramos ('desde cantidad: precio') y la cantidad que quieres comprar. Te damos el total y el precio medio por unidad.",
+        "campos": [
+            {"id": "tr", "etiqueta": "Tramos (desde cantidad: precio por unidad)", "tipo": "texto", "valor": "1: 10; 50: 9; 100: 8; 500: 7", "ejemplo": "Por ejemplo: 1: 10; 50: 9; 100: 8"},
+            {"id": "q", "etiqueta": "Cantidad que quieres comprar", "valor": 120, "unidad": "uds.", "min": 1, "paso": 1},
+            {"id": "modo", "etiqueta": "Cómo se aplica el descuento", "tipo": "opciones", "valor": "todo",
+             "opciones": [("todo", "Todas las unidades al precio del tramo alcanzado"), ("escalonado", "Escalonado: cada tramo a su precio")]},
+        ],
+        "calculo": r"""
+var num = function (s) { return Number(s.indexOf(",") >= 0 || /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s); };
+var p = String(v.tr || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+var T = [];
+for (var i = 0; i < p.length; i++) {
+  var m = p[i].replace(/\s+/g, " ").match(/^([\d.,]+)\s*[:=]\s*([\d.,]+)/);
+  if (!m) return "No entiendo el tramo '" + p[i] + "'. Escríbelo como 'desde cantidad: precio', por ejemplo: 50: 9.";
+  var d = num(m[1]), pr = num(m[2]);
+  if (!(d >= 0 && pr >= 0)) return "Revisa el tramo '" + p[i] + "'.";
+  T.push([d, pr]);
+}
+if (!T.length) return "Escribe al menos un tramo, por ejemplo: 1: 10.";
+T.sort(function (a, b) { return a[0] - b[0]; });
+if (T[0][0] > 1) T.unshift([1, T[0][1]]);
+var q = Math.floor(v.q);
+if (!(q >= 1)) return "Escribe una cantidad de al menos 1 unidad.";
+var precioDe = function (n) { var r = T[0][1]; for (var k = 0; k < T.length; k++) if (n >= T[k][0]) r = T[k][1]; return r; };
+var totalDe = function (n) {
+  if (v.modo !== "escalonado") return n * precioDe(n);
+  var t = 0;
+  for (var k = 0; k < T.length; k++) {
+    var desde = Math.max(T[k][0], 1), hasta = k + 1 < T.length ? T[k + 1][0] - 1 : Infinity;
+    if (n < desde) break;
+    t += (Math.min(n, hasta) - desde + 1) * T[k][1];
+  }
+  return t;
+};
+var tot = totalDe(q), base = q * T[0][1];
+var r = [
+  ["Total del pedido", tot, "eur"],
+  ["Precio medio por unidad", tot / q, "eur"],
+  ["Ahorro frente al precio sin descuento", base - tot, "eur"],
+  ["Descuento medio", base > 0 ? (1 - tot / base) * 100 : 0, "pct"],
+];
+var sig = null;
+for (var k2 = 0; k2 < T.length; k2++) if (T[k2][0] > q) { sig = T[k2]; break; }
+if (sig) {
+  var ts = totalDe(sig[0]);
+  r.push(["Siguiente tramo", "desde " + sig[0] + " unidades a " + String(sig[1]).replace(".", ",") + " €", "texto"]);
+  r.push(["Unidades que faltan para llegar", sig[0] - q, "int"]);
+  r.push(["Total si compras " + sig[0] + " unidades", ts, "eur"]);
+  if (ts >= tot) r.push(["Diferencia que pagarías por llegar", ts - tot, "eur"]);
+  else r.push(["Comprar " + sig[0] + " unidades te sale más barato: ahorras", tot - ts, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Hay dos formas habituales de aplicar los descuentos por volumen:</p>
+<ul>
+<li><strong>Todo al precio del tramo</strong>: si llegas a 100 unidades, todas se cobran al precio de ese tramo.</li>
+<li><strong>Escalonado</strong>: las primeras unidades se cobran al precio del primer tramo, las siguientes al del segundo, y así sucesivamente (como los tramos del IRPF).</li>
+</ul>
+<code class="formula">precio medio por unidad = total del pedido / unidades</code>
+<h2>Ejemplo</h2>
+<p>Con los tramos 1: 10 €, 50: 9 €, 100: 8 € y 500: 7 €, un pedido de 120 unidades cuesta <strong>960 €</strong> (8 € la unidad) si todo va al precio del tramo, frente a 1.200 € sin descuento. En modo escalonado cuesta 49 × 10 + 50 × 9 + 21 × 8 = 1.108 €, 9,23 € de media.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuando todas las unidades bajan de precio al cambiar de tramo, a veces comprar unas pocas más sale más barato que quedarse justo debajo: por ejemplo, 49 unidades a 10 € cuestan 490 € y 50 a 9 € solo 450 €. Fíjate en la diferencia que pagarías por llegar al siguiente tramo, pero compra solo lo que vayas a vender o usar.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo los tramos?", "Cada tramo como 'cantidad desde la que se aplica: precio', separados por punto y coma. Por ejemplo: 1: 10; 50: 9; 100: 8."),
+            ("¿Qué es un rappel?", "Un descuento por volumen que se calcula sobre lo comprado en un periodo, normalmente un año, y se paga al final como abono. La cuenta de tramos es la misma."),
+        ],
+        "relacionadas": ["descuento", "precio-unitario-oferta", "cantidad-economica-pedido", "descuento-sucesivo"],
+    },
+    {
+        "slug": "comision-marketplace",
+        "titulo": "Cuánto te queda al vender en un marketplace",
+        "titulo_seo": "Calculadora de comisiones de marketplace: lo que te queda tras comisión, envío e IVA",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula lo que te queda de cada venta en Amazon, Etsy, eBay u otro marketplace después de la comisión, la tarifa fija, el envío, la pasarela y el IVA.",
+        "palabras": ["comision marketplace", "cuanto me queda vender amazon", "comisiones etsy", "comision ebay", "beneficio por venta marketplace", "tarifas vendedor", "calculadora comisiones venta online"],
+        "intro": "Escribe el precio al que vendes (con IVA), las comisiones del marketplace, el envío y lo que te cuesta el producto. Te decimos cuánto te queda y tu margen real.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio de venta al cliente (con IVA)", "valor": 30, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "iva", "etiqueta": "IVA incluido en el precio", "valor": 21, "unidad": "%", "min": 0, "paso": 0.1, "ayuda": "Pon 0 si no repercutes IVA."},
+            {"id": "com", "etiqueta": "Comisión del marketplace", "valor": 15, "unidad": "%", "min": 0, "max": 100, "paso": 0.1, "ayuda": "Porcentaje sobre el precio total que paga el cliente. Mira las tarifas de tu categoría."},
+            {"id": "fija", "etiqueta": "Tarifa fija por venta", "valor": 0.5, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "pas", "etiqueta": "Comisión de la pasarela de pago", "valor": 0, "unidad": "%", "min": 0, "max": 100, "paso": 0.1, "ayuda": "Solo si el marketplace la cobra aparte."},
+            {"id": "env", "etiqueta": "Coste del envío que pagas tú", "valor": 4, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "c", "etiqueta": "Coste del producto", "valor": 8, "unidad": "€", "min": 0, "paso": 0.01},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Escribe el precio de venta.";
+var base = v.p / (1 + v.iva / 100);
+var cuota = v.p - base;
+var comis = v.p * v.com / 100 + v.fija + v.p * v.pas / 100;
+var cobras = v.p - comis;
+var queda = base - comis - v.env;
+var ben = queda - v.c;
+var r = [
+  ["Beneficio por venta", ben, "eur"],
+  ["Margen sobre el precio sin IVA", base > 0 ? ben / base * 100 : 0, "pct"],
+  ["Lo que te ingresa el marketplace", cobras, "eur"],
+  ["IVA que tienes que ingresar a Hacienda", cuota, "eur"],
+  ["Comisiones totales", comis, "eur"],
+  ["Lo que te queda tras IVA, comisiones y envío", queda, "eur"],
+  ["Parte del precio que se lleva el marketplace", comis / v.p * 100, "pct"],
+];
+var m = 1 - v.com / 100 - v.pas / 100 - (1 - 1 / (1 + v.iva / 100));
+if (m > 0) r.push(["Precio mínimo para no perder dinero (con IVA)", (v.fija + v.env + v.c) / m, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">precio sin IVA = precio / (1 + IVA)</code>
+<code class="formula">comisiones = precio × (comisión + pasarela) + tarifa fija</code>
+<code class="formula">beneficio = precio sin IVA − comisiones − envío − coste del producto</code>
+<h2>Ejemplo</h2>
+<p>Un producto vendido a 30 € con IVA incluido (24,79 € sin IVA): el marketplace cobra un 15 % sobre los 30 € más 0,50 €, en total 5 €. Si pagas 4 € de envío y el producto te cuesta 8 €, te quedan <strong>7,79 € de beneficio</strong>, un 31,4 % del precio sin IVA. Para no perder dinero tendrías que venderlo al menos a 18,48 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La mayoría de marketplaces calculan la comisión sobre el precio total que paga el cliente, IVA incluido, así que el IVA también te cuesta comisión. Además, las comisiones suelen llevar su propio IVA, que una empresa o autónomo puede deducirse: por eso aquí no se suma. Revisa las tarifas de tu categoría, porque cambian mucho de un producto a otro.</p>
+""",
+        "faq": [
+            ("¿La comisión se calcula con o sin IVA?", "En la mayoría de marketplaces, sobre el precio total que paga el cliente, IVA y a veces envío incluidos. Comprueba las condiciones de la tuya."),
+            ("¿Y si el cliente paga el envío?", "Súmalo al precio de venta si la comisión también se cobra sobre él, y pon en el coste del envío lo que te cuesta a ti."),
+        ],
+        "relacionadas": ["precio-venta-amazon", "comision-tpv-pasarela", "precio-dropshipping", "coste-envio-por-pedido"],
+    },
+    {
+        "slug": "factura-autonomo-retencion",
+        "titulo": "Factura de autónomo con IVA y retención de IRPF",
+        "titulo_seo": "Calculadora de factura de autónomo con IVA y retención de IRPF (15 % o 7 %)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA, la retención de IRPF y el total a cobrar de una factura de autónomo con el 15 % o el 7 %, o la base a partir del total que quieres cobrar.",
+        "palabras": ["factura autonomo", "factura con retencion", "retencion irpf factura", "factura 15 irpf", "factura 7 irpf nuevo autonomo", "calcular factura iva irpf", "base imponible factura"],
+        "intro": "Escribe la base de la factura (o lo que quieres cobrar), el IVA y la retención. Te damos el desglose completo de la factura.",
+        "campos": [
+            {"id": "x", "etiqueta": "Importe", "valor": 1000, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "modo", "etiqueta": "El importe es…", "tipo": "opciones", "valor": "base",
+             "opciones": [("base", "La base imponible (antes de IVA y retención)"), ("total", "El total que quiero cobrar (líquido)")]},
+            {"id": "iva", "etiqueta": "IVA", "tipo": "opciones", "valor": "21",
+             "opciones": [("21", "21 % (general)"), ("10", "10 % (reducido)"), ("4", "4 % (superreducido)"), ("0", "Sin IVA (exento o no sujeto)")]},
+            {"id": "ret", "etiqueta": "Retención de IRPF", "tipo": "opciones", "valor": "15",
+             "opciones": [("15", "15 % (profesionales, general)"), ("7", "7 % (nuevo autónomo: año de inicio y los dos siguientes)"), ("1", "1 % (actividades en módulos que retienen)"), ("0", "Sin retención (factura a particulares o actividad empresarial)")]},
+        ],
+        "calculo": r"""
+var i = Number(v.iva) / 100, t = Number(v.ret) / 100;
+if (!(v.x > 0)) return "Escribe un importe mayor que cero.";
+var base = v.modo === "total" ? v.x / (1 + i - t) : v.x;
+var cuota = base * i, rt = base * t;
+return [
+  ["Total a cobrar (líquido)", base + cuota - rt, "eur"],
+  ["Base imponible", base, "eur"],
+  ["IVA (" + v.iva + " %)", cuota, "eur"],
+  ["Retención de IRPF (" + v.ret + " %)", rt, "eur"],
+  ["Total de la factura (base + IVA)", base + cuota, "eur"],
+  ["Lo que te queda tras ingresar el IVA", base - rt, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">total a cobrar = base + IVA − retención de IRPF</code>
+<code class="formula">base a partir del total = total / (1 + IVA − retención)</code>
+<p>Tipos de retención de 2026 según el cuadro de la Agencia Tributaria: <strong>15 %</strong> con carácter general para actividades profesionales, <strong>7 %</strong> para profesionales de nuevo inicio en el año de inicio y los dos siguientes, y <strong>1 %</strong> para determinadas actividades empresariales en estimación objetiva (módulos). El IVA general es del 21 %, el reducido del 10 % y el superreducido del 4 %.</p>
+<h2>Ejemplo</h2>
+<p>Una factura de 1.000 € de base con un 21 % de IVA y un 15 % de retención: IVA de 210 €, retención de 150 € y un total a cobrar de <strong>1.060 €</strong>. El IVA lo ingresas en el modelo 303 y la retención la ingresa tu cliente a cuenta de tu IRPF.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La retención no es un gasto: es un adelanto de tu IRPF que se descuenta en la declaración de la renta. Solo se aplica cuando facturas a empresas o a otros autónomos por actividades profesionales; a los particulares no se les practica retención.</p>
+<p>Fuente: <a href="https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/CUADRO_TIPOS_RETENCION_IRPF_2026.pdf" rel="nofollow">Agencia Tributaria, cuadro de tipos de retención del IRPF de 2026</a>.</p>
+""",
+        "faq": [
+            ("¿Cuándo puedo aplicar el 7 %?", "Si empiezas una actividad profesional y no la has ejercido en el año anterior, durante el año de inicio y los dos siguientes. Tienes que comunicárselo por escrito a tu cliente."),
+            ("¿Tengo que poner retención si facturo a un particular?", "No: los particulares no practican retenciones. Tampoco se aplica, en general, a las actividades empresariales en estimación directa."),
+            ("¿La retención se calcula sobre la base o sobre el total con IVA?", "Sobre la base imponible, sin el IVA."),
+        ],
+        "relacionadas": ["iva", "cuota-autonomo", "tarifa-freelance", "recargo-equivalencia"],
+    },
+    {
+        "slug": "recargo-equivalencia",
+        "titulo": "IVA con recargo de equivalencia",
+        "titulo_seo": "Calculadora de recargo de equivalencia: 5,2 %, 1,4 %, 0,5 % y 1,75 %",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el IVA y el recargo de equivalencia de una factura de compra de un comercio minorista, y el margen que te queda al vender.",
+        "palabras": ["recargo de equivalencia", "calcular recargo equivalencia", "recargo 5,2", "recargo equivalencia 1,4", "factura con recargo de equivalencia", "comercio minorista iva", "re iva"],
+        "intro": "Escribe la base de la compra y elige el tipo de IVA. Te damos el IVA, el recargo de equivalencia y el total de la factura. Si quieres, añade el precio de venta para ver tu margen.",
+        "campos": [
+            {"id": "b", "etiqueta": "Base imponible de la compra", "valor": 1000, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "tipo", "etiqueta": "Tipo de IVA del producto", "tipo": "opciones", "valor": "21",
+             "opciones": [("21", "IVA 21 % → recargo 5,2 %"), ("10", "IVA 10 % → recargo 1,4 %"), ("4", "IVA 4 % → recargo 0,5 %"), ("tabaco", "Labores del tabaco: IVA 21 % → recargo 1,75 %")]},
+            {"id": "pvp", "etiqueta": "Lo que cobrarás al vender esa mercancía, IVA incluido (opcional)", "valor": 1800, "unidad": "€", "min": 0, "paso": 0.01},
+        ],
+        "calculo": r"""
+var T = {"21": [21, 5.2], "10": [10, 1.4], "4": [4, 0.5], "tabaco": [21, 1.75]};
+var t = T[v.tipo];
+if (!t) return "Elige un tipo de IVA.";
+if (!(v.b >= 0)) return "Escribe la base de la compra.";
+var iva = v.b * t[0] / 100, re = v.b * t[1] / 100, tot = v.b + iva + re;
+var r = [
+  ["Total de la factura de compra", tot, "eur"],
+  ["IVA (" + String(t[0]).replace(".", ",") + " %)", iva, "eur"],
+  ["Recargo de equivalencia (" + String(t[1]).replace(".", ",") + " %)", re, "eur"],
+];
+if (v.pvp > 0) {
+  r.push(["Beneficio bruto al vender", v.pvp - tot, "eur"]);
+  r.push(["Margen sobre lo cobrado", (v.pvp - tot) / v.pvp * 100, "pct"]);
+  r.push(["Precio de venta mínimo para no perder (con IVA)", tot, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En el régimen especial del recargo de equivalencia, el proveedor cobra al comerciante minorista el IVA y, además, un recargo. El comerciante no presenta declaraciones de IVA: no se deduce el IVA que paga ni ingresa el que cobra a sus clientes.</p>
+<code class="formula">total de la factura = base + base × IVA + base × recargo</code>
+<p>Tipos vigentes según la Agencia Tributaria: <strong>5,2 %</strong> para el IVA del 21 %, <strong>1,4 %</strong> para el del 10 %, <strong>0,5 %</strong> para el del 4 % y <strong>1,75 %</strong> para las labores del tabaco.</p>
+<h2>Ejemplo</h2>
+<p>Una compra de 1.000 € de base al 21 %: IVA de 210 €, recargo de 52 € y una factura de <strong>1.262 €</strong>. Si vendes esa mercancía por 1.800 € con IVA incluido, te quedan 538 € de beneficio bruto, porque el IVA que cobras al cliente no se ingresa: ya lo pagaste con el recargo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para un minorista en este régimen, el coste de la mercancía es el total de la factura con IVA y recargo. Fija tus precios a partir de esa cifra. Ten en cuenta que, al vender, el ticket al cliente lleva el IVA incluido como cualquier otro comercio.</p>
+<p>Fuente: <a href="https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2024/capitulo-06-regimenes-especiales-iva/regimen-especial-recargo-equivalencia/tipos-recargo-equivalencia.html" rel="nofollow">Agencia Tributaria, manual práctico de IVA: tipos del recargo de equivalencia</a>.</p>
+""",
+        "faq": [
+            ("¿Quién está en recargo de equivalencia?", "Los comerciantes minoristas personas físicas (autónomos) y algunas entidades en atribución de rentas que venden a consumidores sin transformar los productos. Hay excepciones, como joyerías, concesionarios o venta de maquinaria industrial."),
+            ("¿Tengo que presentar el modelo 303?", "No por las ventas de los productos en este régimen: el IVA y el recargo ya los ingresa tu proveedor. Sí si tienes otras actividades en régimen general o haces compras intracomunitarias."),
+        ],
+        "relacionadas": ["iva", "factura-autonomo-retencion", "margen-beneficio", "margen-vs-markup"],
+    },
+    {
+        "slug": "ocupacion-hotel-revpar",
+        "titulo": "Ocupación, ADR y RevPAR de un hotel",
+        "titulo_seo": "Calculadora de ocupación hotelera, tarifa media (ADR) y RevPAR",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el porcentaje de ocupación, la tarifa media diaria (ADR) y el RevPAR de un hotel, hostal o apartamentos turísticos en un periodo.",
+        "palabras": ["revpar", "adr hotel", "tarifa media diaria", "ocupacion hotelera", "calcular ocupacion hotel", "indicadores hoteleros", "ingreso por habitacion disponible"],
+        "intro": "Escribe las habitaciones del establecimiento, los días del periodo, las noches vendidas y los ingresos por alojamiento. Te damos la ocupación, el ADR y el RevPAR.",
+        "campos": [
+            {"id": "hab", "etiqueta": "Habitaciones o apartamentos disponibles", "valor": 40, "unidad": "habitaciones", "min": 0, "paso": 1},
+            {"id": "dias", "etiqueta": "Días del periodo", "valor": 30, "unidad": "días", "min": 1, "paso": 1},
+            {"id": "ven", "etiqueta": "Noches de habitación vendidas", "valor": 900, "unidad": "noches", "min": 0, "paso": 1},
+            {"id": "ing", "etiqueta": "Ingresos por alojamiento (sin IVA)", "valor": 81000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "gop", "etiqueta": "Coste por habitación ocupada (opcional)", "valor": 25, "unidad": "€", "min": 0, "paso": 0.5, "ayuda": "Limpieza, lavandería, amenities, suministros por noche vendida."},
+        ],
+        "calculo": r"""
+var disp = v.hab * v.dias;
+if (!(disp > 0)) return "Escribe las habitaciones y los días del periodo.";
+if (v.ven > disp) return "No puedes vender más noches (" + v.ven + ") de las disponibles (" + disp + ").";
+var r = [
+  ["Ocupación", v.ven / disp * 100, "pct"],
+  ["Tarifa media diaria (ADR)", v.ven > 0 ? v.ing / v.ven : 0, "eur"],
+  ["RevPAR (ingreso por habitación disponible)", v.ing / disp, "eur"],
+  ["Noches disponibles", disp, "int"],
+  ["Noches libres", disp - v.ven, "int"],
+];
+if (v.gop > 0) {
+  var mg = v.ing - v.gop * v.ven;
+  r.push(["Ingresos menos el coste de las habitaciones ocupadas", mg, "eur"]);
+  r.push(["Margen por habitación disponible", mg / disp, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ocupación = noches vendidas / (habitaciones × días)</code>
+<code class="formula">ADR = ingresos por alojamiento / noches vendidas</code>
+<code class="formula">RevPAR = ingresos por alojamiento / noches disponibles = ADR × ocupación</code>
+<h2>Ejemplo</h2>
+<p>Un hotel de 40 habitaciones tiene 1.200 noches disponibles en un mes de 30 días. Si vende 900 noches por 81.000 €, su ocupación es del <strong>75 %</strong>, su tarifa media (ADR) de 90 € y su RevPAR de 67,50 €. Con 25 € de coste por habitación ocupada, le quedan 58.500 €, 48,75 € por habitación disponible.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El RevPAR combina precio y ocupación en una sola cifra y es el indicador que más se usa para comparar hoteles y temporadas: subir el precio puede bajar la ocupación y viceversa. Si llenas con tarifas muy bajas, el RevPAR lo delata. Calcula siempre sin IVA y solo con los ingresos del alojamiento, sin desayunos ni otros servicios.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre ADR y RevPAR?", "El ADR es el precio medio de las habitaciones que vendes. El RevPAR reparte los ingresos entre todas las habitaciones, también las vacías, así que tiene en cuenta la ocupación."),
+            ("¿Sirve para un piso turístico?", "Sí: con un solo apartamento, la ocupación es el porcentaje de noches alquiladas y el ADR el precio medio por noche."),
+        ],
+        "relacionadas": ["rentabilidad-airbnb", "utilizacion-capacidad-produccion", "ticket-medio", "break-even-restaurante"],
+    },
 ]

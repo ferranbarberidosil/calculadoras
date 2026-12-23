@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ocupación hotelera, tarifa media (ADR) y RevPAR | TodoCalcula</title>
+<meta name="description" content="Calcula el porcentaje de ocupación, la tarifa media diaria (ADR) y el RevPAR de un hotel, hostal o apartamentos turísticos en un periodo.">
+<link rel="canonical" href="https://todocalcula.es/ocupacion-hotel-revpar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ocupación hotelera, tarifa media (ADR) y RevPAR | TodoCalcula">
+<meta property="og:description" content="Calcula el porcentaje de ocupación, la tarifa media diaria (ADR) y el RevPAR de un hotel, hostal o apartamentos turísticos en un periodo.">
+<meta property="og:url" content="https://todocalcula.es/ocupacion-hotel-revpar/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ocupación, ADR y RevPAR de un hotel", "url": "https://todocalcula.es/ocupacion-hotel-revpar/", "description": "Calcula el porcentaje de ocupación, la tarifa media diaria (ADR) y el RevPAR de un hotel, hostal o apartamentos turísticos en un periodo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre ADR y RevPAR?", "acceptedAnswer": {"@type": "Answer", "text": "El ADR es el precio medio de las habitaciones que vendes. El RevPAR reparte los ingresos entre todas las habitaciones, también las vacías, así que tiene en cuenta la ocupación."}}, {"@type": "Question", "name": "¿Sirve para un piso turístico?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: con un solo apartamento, la ocupación es el porcentaje de noches alquiladas y el ADR el precio medio por noche."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Ocupación, ADR y RevPAR de un hotel", "item": "https://todocalcula.es/ocupacion-hotel-revpar/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Ocupación, ADR y RevPAR de un hotel</span></nav>
+  <h1>Ocupación, ADR y RevPAR de un hotel</h1>
+  <p class="intro">Escribe las habitaciones del establecimiento, los días del periodo, las noches vendidas y los ingresos por alojamiento. Te damos la ocupación, el ADR y el RevPAR.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="hab"><span class="et">Habitaciones o apartamentos disponibles</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="hab" name="hab" value="40"><span>habitaciones</span></div></label><label class="campo" for="dias"><span class="et">Días del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="dias" name="dias" value="30"><span>días</span></div></label><label class="campo" for="ven"><span class="et">Noches de habitación vendidas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="ven" name="ven" value="900"><span>noches</span></div></label><label class="campo" for="ing"><span class="et">Ingresos por alojamiento (sin IVA)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="ing" name="ing" value="81000"><span>€</span></div></label><label class="campo" for="gop"><span class="et">Coste por habitación ocupada (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="gop" name="gop" value="25"><span>€</span></div><small>Limpieza, lavandería, amenities, suministros por noche vendida.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">ocupación = noches vendidas / (habitaciones × días)</code>
+<code class="formula">ADR = ingresos por alojamiento / noches vendidas</code>
+<code class="formula">RevPAR = ingresos por alojamiento / noches disponibles = ADR × ocupación</code>
+<h2>Ejemplo</h2>
+<p>Un hotel de 40 habitaciones tiene 1.200 noches disponibles en un mes de 30 días. Si vende 900 noches por 81.000 €, su ocupación es del <strong>75 %</strong>, su tarifa media (ADR) de 90 € y su RevPAR de 67,50 €. Con 25 € de coste por habitación ocupada, le quedan 58.500 €, 48,75 € por habitación disponible.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El RevPAR combina precio y ocupación en una sola cifra y es el indicador que más se usa para comparar hoteles y temporadas: subir el precio puede bajar la ocupación y viceversa. Si llenas con tarifas muy bajas, el RevPAR lo delata. Calcula siempre sin IVA y solo con los ingresos del alojamiento, sin desayunos ni otros servicios.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre ADR y RevPAR?</summary><p>El ADR es el precio medio de las habitaciones que vendes. El RevPAR reparte los ingresos entre todas las habitaciones, también las vacías, así que tiene en cuenta la ocupación.</p></details><details><summary>¿Sirve para un piso turístico?</summary><p>Sí: con un solo apartamento, la ocupación es el porcentaje de noches alquiladas y el ADR el precio medio por noche.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rentabilidad-airbnb/"><strong>Rentabilidad de un piso turístico o alquiler vacacional</strong><span>Calcula la rentabilidad de un piso turístico según el precio por noche, la ocupación, las comisiones de la plataforma, la limpieza y los gastos fijos.</span></a><a class="tarjeta" href="../utilizacion-capacidad-produccion/"><strong>Utilización de la capacidad productiva</strong><span>Calcula qué porcentaje de tu capacidad de producción usas, cuánta capacidad está ociosa, cuánto cuesta y cuántas unidades faltan para tu objetivo.</span></a><a class="tarjeta" href="../ticket-medio/"><strong>Ticket medio y ventas necesarias</strong><span>Calcula el ticket medio de tu negocio, los artículos por ticket y cuántas ventas o qué ticket necesitas para llegar a tu objetivo de facturación.</span></a><a class="tarjeta" href="../break-even-restaurante/"><strong>Punto de equilibrio de un restaurante</strong><span>Calcula cuántos cubiertos al mes y al día necesita un restaurante o bar para cubrir sus gastos fijos, y la rotación de mesas que supone.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "hab", "tipo": "numero"}, {"id": "dias", "tipo": "numero"}, {"id": "ven", "tipo": "numero"}, {"id": "ing", "tipo": "numero"}, {"id": "gop", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var disp = v.hab * v.dias;
+if (!(disp > 0)) return "Escribe las habitaciones y los días del periodo.";
+if (v.ven > disp) return "No puedes vender más noches (" + v.ven + ") de las disponibles (" + disp + ").";
+var r = [
+  ["Ocupación", v.ven / disp * 100, "pct"],
+  ["Tarifa media diaria (ADR)", v.ven > 0 ? v.ing / v.ven : 0, "eur"],
+  ["RevPAR (ingreso por habitación disponible)", v.ing / disp, "eur"],
+  ["Noches disponibles", disp, "int"],
+  ["Noches libres", disp - v.ven, "int"],
+];
+if (v.gop > 0) {
+  var mg = v.ing - v.gop * v.ven;
+  r.push(["Ingresos menos el coste de las habitaciones ocupadas", mg, "eur"]);
+  r.push(["Margen por habitación disponible", mg / disp, "eur"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
