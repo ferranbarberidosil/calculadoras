@@ -4248,4 +4248,252 @@ return [
         ],
         "relacionadas": ["hipoteca", "gastos-constitucion-hipoteca", "porcentaje-financiacion-hipoteca", "ahorro-entrada-piso"],
     },
+    {
+        "slug": "cuota-real-hipoteca-con-seguros",
+        "titulo": "Cuota real de la hipoteca con seguros",
+        "titulo_seo": "Cuota real de la hipoteca sumando los seguros vinculados",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula lo que pagas de verdad cada mes por tu hipoteca sumando a la cuota los seguros de hogar y vida y los demás productos vinculados.",
+        "palabras": ["cuota real hipoteca", "hipoteca con seguros", "coste seguros vinculados hipoteca", "cuota hipoteca mas seguro vida y hogar", "cuanto pago de verdad por la hipoteca"],
+        "intro": "Escribe las condiciones de la hipoteca y lo que pagas por los seguros y otros productos que te pide el banco. Verás la cuota real al mes y el interés que equivale a pagarlo todo.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 2.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "hog", "etiqueta": "Seguro de hogar al año", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "vida", "etiqueta": "Seguro de vida al año", "valor": 400, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "otros", "etiqueta": "Otros productos al mes (alarma, tarjeta, cuenta)", "valor": 15, "unidad": "€", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), t = Number(v.tin) || 0, n = Math.round(Number(v.anios) * 12);
+var s = (Number(v.hog) || 0) / 12 + (Number(v.vida) || 0) / 12 + (Number(v.otros) || 0);
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo.";
+function cuota(tt) { var i = tt / 1200; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var q = cuota(t), Q = q + s, lo = 0, hi = 100;
+for (var k = 0; k < 100; k++) { var mid = (lo + hi) / 2; if (cuota(mid) < Q) lo = mid; else hi = mid; }
+return [
+  ["Cuota real al mes", Q, "eur"],
+  ["Cuota de la hipoteca", q, "eur"],
+  ["Seguros y productos al mes", s, "eur"],
+  ["Coste de los seguros en todo el plazo", s * n, "eur0"],
+  ["Interés que equivale a pagarlo todo", (lo + hi) / 2, "pct"],
+  ["Parte de la cuota real que son seguros", s / Q * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cuota de la hipoteca se calcula con el sistema francés. A ella se suman los seguros pasados a mes y los demás productos:</p>
+<code class="formula">Cuota real = cuota + (seguro de hogar + seguro de vida) ÷ 12 + otros productos al mes</code>
+<p>El <strong>interés equivalente</strong> es el tipo al que tendrías que pagar una hipoteca sin seguros para que la cuota fuera igual que tu cuota real. Sirve para comparar una oferta bonificada con otra sin productos.</p>
+<h2>Ejemplo</h2>
+<p>Una hipoteca de 200.000 € al 2,5 % a 30 años tiene una cuota de 790,24 €. Con 300 € de seguro de hogar, 400 € de seguro de vida al año y 15 € de otros productos, pagas 73,33 € más: la cuota real es de 863,58 €. Es como pagar una hipoteca sin seguros al 3,19 %.</p>
+<h2>Ten en cuenta</h2>
+<p>El seguro de hogar (al menos de daños) es obligatorio en una hipoteca, pero no tienes por qué contratarlo con el banco salvo que lo exija para la bonificación. El seguro de vida suele encarecerse con la edad, así que el coste real a largo plazo puede ser mayor que el calculado.</p>
+""",
+        "faq": [
+            ("¿Son obligatorios los seguros de la hipoteca?", "Solo el seguro de daños del inmueble. El de vida y los demás productos son voluntarios, aunque el banco puede bajar el interés si los contratas."),
+            ("¿Puedo cambiar de seguro sin perder la bonificación?", "Depende del contrato. Algunos bancos aceptan seguros de otra compañía con las mismas coberturas; otros pierden la bonificación."),
+            ("¿Qué es el interés equivalente?", "El tipo de una hipoteca sin productos con la misma cuota que tu cuota real. Si una oferta sin vinculación tiene un interés menor, te sale más barata."),
+        ],
+        "relacionadas": ["hipoteca-bonificada-compensa", "seguro-vida-hipoteca-coste", "hipoteca", "coste-total-hipoteca"],
+    },
+    {
+        "slug": "coste-descubierto-cuenta",
+        "titulo": "Coste de un descubierto en la cuenta",
+        "titulo_seo": "Cuánto cuesta un descubierto en cuenta: intereses, comisión y límite legal",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto te cobra el banco por quedarte en números rojos: intereses, comisión por descubierto, TAE y si supera el límite legal para consumidores.",
+        "palabras": ["coste descubierto cuenta", "numeros rojos cuenta", "comision descubierto", "intereses descubierto", "limite legal descubierto", "descubierto tacito tae"],
+        "intro": "Escribe cuánto dinero has dejado en negativo, cuántos días y lo que dice tu contrato. Verás lo que te cobran y si la TAE supera el límite legal.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Saldo en negativo", "valor": 500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "dias", "etiqueta": "Días en descubierto", "valor": 10, "unidad": "días", "min": 1, "max": 365, "paso": 1},
+            {"id": "int", "etiqueta": "Interés anual del descubierto", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "com", "etiqueta": "Comisión por descubierto", "valor": 4.5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "min", "etiqueta": "Comisión mínima", "valor": 15, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "legal", "etiqueta": "Interés legal del dinero", "valor": 3.25, "unidad": "%", "min": 0, "paso": 0.05, "ayuda": "3,25 % en 2026 (Ley de Presupuestos prorrogada)."},
+        ],
+        "calculo": r"""
+var I = Number(v.imp), D = Math.round(Number(v.dias)), t = (Number(v.int) || 0) / 100, c = (Number(v.com) || 0) / 100, mn = Number(v.min) || 0, L = (Number(v.legal) || 0) * 2.5;
+if (!(I > 0)) return "Escribe el saldo en negativo.";
+if (!(D >= 1)) return "Escribe los días en descubierto.";
+var it = I * t * D / 365, cm = c > 0 || mn > 0 ? Math.max(I * c, mn) : 0, C = it + cm;
+var tae = (Math.pow(1 + C / I, 365 / D) - 1) * 100;
+var tope = I * (Math.pow(1 + L / 100, D / 365) - 1);
+var r = [
+  ["Coste total del descubierto", C, "eur"],
+  ["Intereses", it, "eur"],
+  ["Comisión", cm, "eur"],
+  ["TAE del descubierto", tae, "pct"],
+  ["TAE máxima legal (2,5 × interés legal)", L, "pct"],
+  ["Coste máximo legal para este descubierto", tope, "eur"],
+];
+r.push(["Valoración", tae > L ? "Supera el límite legal para consumidores: puedes reclamar al banco lo cobrado de más" : "Dentro del límite legal", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los intereses se calculan por días sobre el saldo negativo, y la comisión es un porcentaje del saldo con un mínimo:</p>
+<code class="formula">Intereses = saldo × interés × días ÷ 365</code>
+<p>Con el coste total se calcula la TAE: <code>TAE = (1 + coste ÷ saldo)<sup>365 ÷ días</sup> − 1</code>.</p>
+<h2>El límite legal</h2>
+<p>En los descubiertos tácitos en cuentas de consumidores, los intereses más las comisiones no pueden dar una TAE superior a <strong>2,5 veces el interés legal del dinero</strong> (artículo 20.4 de la Ley 16/2011 de contratos de crédito al consumo; fuente: Banco de España, Portal del Cliente Bancario). Con el interés legal del 3,25 % vigente en 2026, el tope es una TAE del 8,125 %.</p>
+<h2>Ejemplo</h2>
+<p>Quedarse 500 € en negativo 10 días con un 7 % de interés y una comisión del 4,5 % (mínimo 15 €) supondría 0,96 € de intereses y 22,50 € de comisión: 23,46 €. Eso equivale a una TAE de más del 400 %, muy por encima del 8,125 %: con el límite legal, ese descubierto no podría costar más de unos 1,07 €.</p>
+""",
+        "faq": [
+            ("¿Me pueden cobrar comisión por un descubierto?", "Sí, si está en el contrato, pero si eres consumidor la suma de intereses y comisiones no puede superar una TAE de 2,5 veces el interés legal del dinero."),
+            ("¿Qué hago si me han cobrado de más?", "Reclama primero al servicio de atención al cliente del banco. Si no te responde en el plazo legal o no te da la razón, puedes acudir al Banco de España."),
+            ("¿Se aplica también a empresas y autónomos?", "No. El límite de la Ley 16/2011 protege a los consumidores. Para empresas rige lo pactado en el contrato."),
+        ],
+        "relacionadas": ["tasa-de-usura-prestamo", "deuda-tarjeta", "intereses-prestamo-por-dias", "tae"],
+    },
+    {
+        "slug": "comparar-ofertas-hipoteca",
+        "titulo": "Comparar tres ofertas de hipoteca",
+        "titulo_seo": "Comparar ofertas de hipoteca con bonificaciones y gastos",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara tres ofertas de hipoteca con su interés, los gastos iniciales y el coste de los productos vinculados, y descubre cuál te sale más barata en total.",
+        "palabras": ["comparar ofertas hipoteca", "comparar hipotecas", "que hipoteca es mejor", "comparador hipotecas bonificaciones", "hipoteca mas barata coste total"],
+        "intro": "Escribe el importe y el plazo, y para cada oferta el interés, los gastos al firmar y lo que pagas al año por seguros y otros productos. Verás el coste total de cada una.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "t1", "etiqueta": "Oferta A: interés (TIN)", "valor": 2.3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "g1", "etiqueta": "Oferta A: gastos al firmar", "valor": 1500, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "p1", "etiqueta": "Oferta A: productos vinculados al año", "valor": 600, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "t2", "etiqueta": "Oferta B: interés (TIN)", "valor": 2.6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "g2", "etiqueta": "Oferta B: gastos al firmar", "valor": 800, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "p2", "etiqueta": "Oferta B: productos vinculados al año", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "t3", "etiqueta": "Oferta C: interés (TIN)", "valor": 2.45, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "g3", "etiqueta": "Oferta C: gastos al firmar", "valor": 0, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "p3", "etiqueta": "Oferta C: productos vinculados al año", "valor": 350, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), A = Number(v.anios), n = Math.round(A * 12);
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo.";
+function cuota(t) { var i = t / 1200; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var L = ["A", "B", "C"], tot = [], r = [];
+for (var k = 1; k <= 3; k++) {
+  var q = cuota(Number(v["t" + k]) || 0), T = q * n + (Number(v["g" + k]) || 0) + (Number(v["p" + k]) || 0) * A;
+  tot.push(T);
+  r.push(["Oferta " + L[k - 1] + ": cuota + productos al mes", q + (Number(v["p" + k]) || 0) / 12, "eur"]);
+  r.push(["Oferta " + L[k - 1] + ": coste total", T, "eur0"]);
+}
+var b = tot.indexOf(Math.min.apply(null, tot)), s = tot.slice().sort(function (x, y) { return x - y; });
+r.unshift(["Diferencia con la segunda más barata", s[1] - s[0], "eur0"]);
+r.unshift(["La más barata", "Oferta " + L[b], "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada oferta se calcula la cuota con el sistema francés y se suma todo lo que pagarás durante el plazo:</p>
+<code class="formula">Coste total = cuota × meses + gastos al firmar + productos vinculados al año × años</code>
+<p>Los gastos al firmar incluyen la tasación, la comisión de apertura si la hay y cualquier otro pago que te toque (por ley, el banco paga la notaría, el registro, la gestoría y el impuesto de la escritura de la hipoteca).</p>
+<h2>Ejemplo</h2>
+<p>Para 200.000 € a 30 años: la oferta A (2,30 %, 1.500 € de gastos y 600 € al año en productos) cuesta unos 296.557 €; la B (2,60 % sin productos y 800 € de gastos), unos 289.045 €; y la C (2,45 % y 350 € al año), unos 293.119 €. La más barata es la B, aunque tiene el interés más alto, porque no obliga a contratar productos.</p>
+<h2>Consejos para comparar</h2>
+<p>Pide a cada banco la FEIN (Ficha Europea de Información Normalizada), que recoge la TAE y el coste de los productos. Comprueba qué pasa si dejas un producto: cuánto sube el interés. Y ten en cuenta que el precio de los seguros puede cambiar con los años.</p>
+""",
+        "faq": [
+            ("¿Basta con comparar la TAE?", "Es un buen punto de partida, pero la TAE de las ofertas bonificadas no siempre incluye todo el coste de los seguros a lo largo de los años. Sumar el coste total lo deja más claro."),
+            ("¿Qué gastos paga el cliente al firmar una hipoteca?", "Con la Ley 5/2019, el cliente paga la tasación y las copias de la escritura que pida; el banco paga notaría, registro, gestoría y el impuesto de actos jurídicos documentados."),
+            ("¿Puedo comparar una hipoteca fija con una variable?", "Aquí se supone que el interés no cambia. Para una variable, usa la calculadora de escenarios del euríbor."),
+        ],
+        "relacionadas": ["hipoteca-bonificada-compensa", "cuota-real-hipoteca-con-seguros", "comparar-prestamos", "coste-total-hipoteca"],
+    },
+    {
+        "slug": "deuda-ebitda-empresa",
+        "titulo": "Ratio deuda neta / EBITDA",
+        "titulo_seo": "Ratio deuda neta/EBITDA: calculadora y años para devolver la deuda",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el ratio deuda neta/EBITDA de una empresa, cuántos años de beneficio harían falta para devolver la deuda y la cobertura de intereses.",
+        "palabras": ["deuda neta ebitda", "ratio deuda ebitda", "calcular deuda neta", "apalancamiento empresa", "cobertura de intereses", "endeudamiento empresa ratio"],
+        "intro": "Escribe la deuda financiera, la caja, el EBITDA anual y lo que paga la empresa en intereses. Verás el ratio, una valoración y la cobertura de intereses.",
+        "campos": [
+            {"id": "deu", "etiqueta": "Deuda financiera (préstamos, créditos, bonos)", "valor": 900000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "caja", "etiqueta": "Caja e inversiones líquidas", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "ebitda", "etiqueta": "EBITDA anual", "valor": 300000, "unidad": "€", "paso": 1000, "ayuda": "Beneficio antes de intereses, impuestos, amortizaciones y depreciaciones."},
+            {"id": "gf", "etiqueta": "Gastos financieros al año (opcional)", "valor": 40000, "unidad": "€", "min": 0, "paso": 500},
+        ],
+        "calculo": r"""
+var D = Number(v.deu) || 0, C = Number(v.caja) || 0, E = Number(v.ebitda), G = Number(v.gf) || 0;
+if (!(E > 0)) return "Con un EBITDA cero o negativo el ratio no tiene sentido: la empresa no genera beneficio de explotación para pagar la deuda.";
+var N = D - C, x = N / E;
+var r = [
+  ["Deuda neta / EBITDA", x, "num"],
+  ["Deuda neta", N, "eur0"],
+  ["Valoración", x <= 0 ? "Sin deuda neta: la caja supera la deuda" : (x < 2 ? "Endeudamiento bajo" : (x < 3 ? "Endeudamiento moderado" : (x < 4 ? "Endeudamiento elevado" : "Endeudamiento muy alto: a los bancos les costará prestar más"))), "texto"],
+];
+if (N > 0) r.push(["Años de EBITDA para devolver la deuda neta", x, "anios"]);
+if (G > 0) r.push(["Cobertura de intereses (EBITDA / gastos financieros)", E / G, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La deuda neta es la deuda con coste (préstamos, pólizas, bonos, leasing) menos el dinero en caja. Se compara con el EBITDA, que es lo que genera el negocio antes de intereses, impuestos y amortizaciones:</p>
+<code class="formula">Ratio = (deuda financiera − caja) ÷ EBITDA</code>
+<p>El resultado se lee como los años que tardaría la empresa en devolver la deuda si dedicara todo su EBITDA a ello. La <strong>cobertura de intereses</strong> (EBITDA ÷ gastos financieros) indica cuántas veces cubre el negocio los intereses que paga.</p>
+<h2>Ejemplo</h2>
+<p>Una empresa con 900.000 € de deuda, 150.000 € en caja y 300.000 € de EBITDA tiene una deuda neta de 750.000 € y un ratio de 2,5: endeudamiento moderado. Si paga 40.000 € de intereses, su cobertura es de 7,5 veces.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como referencia general, por debajo de 2 se considera un endeudamiento bajo, entre 2 y 3 moderado y por encima de 3-4 elevado, aunque depende mucho del sector: las empresas con ingresos muy estables (energía, infraestructuras) suelen soportar ratios más altos.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ratio deuda/EBITDA?", "Por debajo de 2-3 suele considerarse sano. Muchos préstamos a empresas incluyen una cláusula que obliga a mantenerlo por debajo de 3 o 3,5."),
+            ("¿Por qué se usa la deuda neta?", "Porque la caja podría usarse para devolver parte de la deuda. Dos empresas con la misma deuda no están igual si una tiene mucho más dinero en el banco."),
+            ("¿Qué pasa si el ratio es negativo?", "Significa que la empresa tiene más caja que deuda financiera: no tiene deuda neta."),
+        ],
+        "relacionadas": ["ratio-cobertura-deuda-dscr", "coste-factoring", "intereses-poliza-credito", "valoracion-dcf"],
+    },
+    {
+        "slug": "prestamo-personal-por-plazos",
+        "titulo": "Préstamo personal a distintos plazos",
+        "titulo_seo": "Préstamo personal: cuota e intereses a 1, 2, 3, 5 u 8 años",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara de un vistazo la cuota mensual y los intereses de un préstamo personal a 12, 24, 36, 48, 60, 72, 84 y 96 meses.",
+        "palabras": ["prestamo personal plazos", "cuota prestamo segun plazo", "prestamo 12 24 36 48 60 meses", "cuanto pago al mes por un prestamo de 12000", "tabla cuotas prestamo"],
+        "intro": "Escribe el importe, el interés y la comisión de apertura. Verás en una tabla la cuota y lo que pagas de intereses con cada plazo.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 12000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 7.5, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "ap", "etiqueta": "Comisión de apertura", "valor": 0, "unidad": "%", "min": 0, "max": 5, "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, a = (Number(v.ap) || 0) / 100;
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+function e(x) { return x.toLocaleString("es-ES", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €"; }
+var r = [], ps = [12, 24, 36, 48, 60, 72, 84, 96];
+for (var k = 0; k < ps.length; k++) {
+  var n = ps[k], q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+  r.push(["A " + n + " meses (" + n / 12 + (n === 12 ? " año" : " años") + ")", "cuota " + e(q) + " · intereses " + e(q * n - P), "texto"]);
+}
+if (a > 0) r.push(["Comisión de apertura (se paga aparte)", P * a, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada plazo se calcula la cuota con el sistema francés y los intereses que pagas en total:</p>
+<code class="formula">Cuota = P × i ÷ (1 − (1 + i)<sup>−n</sup>); intereses = cuota × n − P</code>
+<p>donde <em>i</em> es el interés mensual (TIN ÷ 12) y <em>n</em> el número de meses.</p>
+<h2>Ejemplo</h2>
+<p>Un préstamo de 12.000 € al 7,5 %:</p>
+<ul>
+<li>A 12 meses: cuota de 1.041,09 € e intereses de 493,07 €.</li>
+<li>A 36 meses: cuota de 373,27 € e intereses de 1.437,89 €.</li>
+<li>A 60 meses: cuota de 240,46 € e intereses de 2.427,32 €.</li>
+<li>A 96 meses: cuota de 166,61 € e intereses de 3.994,22 €.</li>
+</ul>
+<h2>Qué plazo elegir</h2>
+<p>Alargar el plazo baja la cuota pero dispara los intereses: pasar de 5 a 8 años baja la cuota unos 74 € y te cuesta unos 1.567 € más. Lo ideal es el plazo más corto con una cuota que puedas pagar con holgura (que tus deudas no pasen del 30-35 % de tus ingresos).</p>
+""",
+        "faq": [
+            ("¿Qué plazo me conviene?", "El más corto que puedas pagar con comodidad. Cuanto más largo, más intereses pagas en total."),
+            ("¿Puedo devolverlo antes?", "Sí. En préstamos al consumo la comisión por amortización anticipada no puede superar el 1 % de lo que devuelves (0,5 % si queda menos de un año)."),
+            ("¿El interés cambia según el plazo?", "A veces sí: algunos bancos ofrecen un TIN distinto según el plazo. Pruébalo cambiando el interés."),
+        ],
+        "relacionadas": ["prestamo-personal", "comparar-prestamos", "tae-prestamo-comisiones", "plazo-prestamo-segun-cuota"],
+    },
 ]
