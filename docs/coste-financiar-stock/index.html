@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del coste de financiar el stock con una póliza de crédito | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto te cuesta financiar una compra de mercancía con una póliza de crédito: intereses, comisiones y qué parte del margen se come la financiación.">
+<link rel="canonical" href="https://todocalcula.es/coste-financiar-stock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del coste de financiar el stock con una póliza de crédito | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto te cuesta financiar una compra de mercancía con una póliza de crédito: intereses, comisiones y qué parte del margen se come la financiación.">
+<meta property="og:url" content="https://todocalcula.es/coste-financiar-stock/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Coste de financiar el stock con una póliza", "url": "https://todocalcula.es/coste-financiar-stock/", "description": "Calcula cuánto te cuesta financiar una compra de mercancía con una póliza de crédito: intereses, comisiones y qué parte del margen se come la financiación.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es una póliza de crédito?", "acceptedAnswer": {"@type": "Answer", "text": "Una línea de dinero que el banco pone a tu disposición hasta un límite. Solo pagas intereses por lo que usas, pero suele haber comisión de apertura y de no disposición."}}, {"@type": "Question", "name": "¿Este cálculo vale para un préstamo?", "acceptedAnswer": {"@type": "Answer", "text": "En parte. En un préstamo recibes todo el dinero de golpe y pagas intereses por todo desde el primer día, sin comisión de no disposición."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Coste de financiar el stock con una póliza", "item": "https://todocalcula.es/coste-financiar-stock/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Coste de financiar el stock con una póliza</span></nav>
+  <h1>Coste de financiar el stock con una póliza</h1>
+  <p class="intro">Escribe cuánto stock financias, cuánto tarda en venderse y las condiciones de la póliza. Te damos el coste total y lo que reduce tu margen.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="st"><span class="et">Importe del stock que financias</span><div class="con-unidad"><input type="number" inputmode="decimal" step="500" min="0" id="st" name="st" value="50000"><span>€</span></div></label><label class="campo" for="me"><span class="et">Meses hasta venderlo y devolver el dinero</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0.5" id="me" name="me" value="4"><span>meses</span></div></label><label class="campo" for="lim"><span class="et">Límite de la póliza</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="lim" name="lim" value="80000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Tipo de interés de la póliza (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="tin" name="tin" value="7"><span>% anual</span></div></label><label class="campo" for="ap"><span class="et">Comisión de apertura sobre el límite</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="ap" name="ap" value="0.5"><span>%</span></div></label><label class="campo" for="nd"><span class="et">Comisión de no disposición</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="nd" name="nd" value="0.15"><span>% anual</span></div><small>Se cobra sobre la parte del límite que no usas.</small></label><label class="campo" for="mg"><span class="et">Margen bruto al vender ese stock</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="mg" name="mg" value="30"><span>%</span></div><small>Margen sobre el precio de venta.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">intereses = importe dispuesto × TIN × meses / 12</code>
+<code class="formula">no disposición = (límite − dispuesto) × comisión × meses / 12</code>
+<code class="formula">coste total = intereses + comisión de apertura + comisión de no disposición</code>
+<h2>Ejemplo</h2>
+<p>Financiar 50.000 € de mercancía durante 4 meses con una póliza de 80.000 € al 7 % cuesta 1.166,67 € de intereses, 400 € de apertura y 15 € de no disposición: <strong>1.581,67 €</strong>, unos 3,16 € por cada 100 € de stock. Si al venderlo ganas un 30 % sobre el precio de venta, el margen es de 21.428,57 € y la financiación se lleva un 7,4 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El coste anual equivalente suele ser bastante mayor que el TIN cuando la póliza se usa poco tiempo, porque la comisión de apertura se paga entera. Compara ese coste con el descuento que te da el proveedor por comprar más o por pagar al contado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es una póliza de crédito?</summary><p>Una línea de dinero que el banco pone a tu disposición hasta un límite. Solo pagas intereses por lo que usas, pero suele haber comisión de apertura y de no disposición.</p></details><details><summary>¿Este cálculo vale para un préstamo?</summary><p>En parte. En un préstamo recibes todo el dinero de golpe y pagas intereses por todo desde el primer día, sin comisión de no disposición.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../intereses-poliza-credito/"><strong>Intereses de una póliza de crédito</strong><span>Calcula lo que cuesta una póliza o línea de crédito: intereses por lo dispuesto, comisión por lo no dispuesto, comisión de apertura y coste real anual.</span></a><a class="tarjeta" href="../coste-almacenamiento-inventario/"><strong>Coste de mantener el inventario</strong><span>Calcula cuánto te cuesta al año tener mercancía en stock: dinero inmovilizado, almacén, seguros y obsolescencia, en euros y en % del inventario.</span></a><a class="tarjeta" href="../rotacion-inventario/"><strong>Rotación de inventario y días de stock</strong><span>Calcula cuántas veces rota tu inventario al año, cuántos días tarda en venderse el stock y el inventario medio de tu negocio.</span></a><a class="tarjeta" href="../descuento-pronto-pago/"><strong>Descuento por pronto pago</strong><span>Calcula cuánto ahorras con un descuento por pronto pago y qué interés anual equivale, para saber si te conviene pagar antes o financiarte.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "st", "tipo": "numero"}, {"id": "me", "tipo": "numero"}, {"id": "lim", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "ap", "tipo": "numero"}, {"id": "nd", "tipo": "numero"}, {"id": "mg", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.st > v.lim) return "El stock que financias no puede ser mayor que el límite de la póliza.";
+var t = v.me / 12;
+var itr = v.st * v.tin / 100 * t, ap = v.lim * v.ap / 100, nd = (v.lim - v.st) * v.nd / 100 * t;
+var tot = itr + ap + nd;
+var r = [
+  ["Coste total de la financiación", tot, "eur"],
+  ["Intereses", itr, "eur"],
+  ["Comisión de apertura", ap, "eur"],
+  ["Comisión de no disposición", nd, "eur"],
+];
+if (v.st > 0) {
+  r.push(["Coste por cada 100 € de stock", tot / v.st * 100, "eur"]);
+  r.push(["Coste anual equivalente", tot / v.st / t * 100, "pct"]);
+}
+if (v.mg > 0 && v.mg < 100 && v.st > 0) {
+  var mb = v.st / (1 - v.mg / 100) - v.st;
+  r.push(["Margen bruto de vender el stock", mb, "eur"]);
+  r.push(["Parte del margen que se come la financiación", tot / mb * 100, "pct"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

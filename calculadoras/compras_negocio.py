@@ -3739,4 +3739,201 @@ return r;
         ],
         "relacionadas": ["fondo-de-maniobra", "periodo-recuperacion-payback", "churn-mrr-suscripciones", "punto-equilibrio"],
     },
+    {
+        "slug": "ciclo-conversion-efectivo",
+        "titulo": "Ciclo de conversión del efectivo",
+        "titulo_seo": "Calculadora del ciclo de conversión del efectivo: días de inventario, cobro y pago",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ciclo de conversión del efectivo de una empresa: días de inventario, de cobro a clientes y de pago a proveedores, y el dinero inmovilizado.",
+        "palabras": ["ciclo de conversion del efectivo", "ciclo de caja", "cash conversion cycle", "periodo medio de maduracion", "dias de inventario", "dio dso dpo"],
+        "intro": "Escribe los saldos medios de existencias, clientes y proveedores y las cifras anuales de ventas, coste de ventas y compras. Te damos los días de cada fase y el ciclo completo.",
+        "campos": [
+            {"id": "ex", "etiqueta": "Existencias medias", "valor": 60000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "cv", "etiqueta": "Coste de las ventas anual", "valor": 365000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "cl", "etiqueta": "Saldo medio de clientes (pendiente de cobro)", "valor": 50000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "ve", "etiqueta": "Ventas anuales", "valor": 600000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "pr", "etiqueta": "Saldo medio de proveedores (pendiente de pago)", "valor": 40000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "co", "etiqueta": "Compras anuales", "valor": 300000, "unidad": "€", "min": 0, "paso": 1000},
+        ],
+        "calculo": r"""
+if (v.cv <= 0 || v.ve <= 0 || v.co <= 0) return "Las ventas, el coste de las ventas y las compras tienen que ser mayores que 0.";
+var dio = v.ex / v.cv * 365, dso = v.cl / v.ve * 365, dpo = v.pr / v.co * 365;
+var ccc = dio + dso - dpo;
+var r = [
+  ["Ciclo de conversión del efectivo", ccc, "dias"],
+  ["Días de inventario (DIO)", dio, "dias"],
+  ["Días de cobro a clientes (DSO)", dso, "dias"],
+  ["Días de pago a proveedores (DPO)", dpo, "dias"],
+  ["Periodo de maduración (inventario + cobro)", dio + dso, "dias"],
+  ["Dinero inmovilizado (existencias + clientes − proveedores)", v.ex + v.cl - v.pr, "eur"],
+];
+if (ccc < 0) r.push(["Interpretación", "Ciclo negativo: cobras antes de pagar a tus proveedores, y son ellos quienes te financian", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">días de inventario = existencias medias / coste de las ventas × 365</code>
+<code class="formula">días de cobro = saldo de clientes / ventas × 365</code>
+<code class="formula">días de pago = saldo de proveedores / compras × 365</code>
+<code class="formula">ciclo de conversión del efectivo = días de inventario + días de cobro − días de pago</code>
+<h2>Ejemplo</h2>
+<p>Con 60.000 € de existencias y 365.000 € de coste de ventas, la mercancía tarda 60 días en venderse. Con 50.000 € pendientes de cobro sobre 600.000 € de ventas, los clientes pagan en 30,4 días. Y con 40.000 € pendientes con proveedores sobre 300.000 € de compras, se les paga en 48,7 días. El ciclo es de <strong>41,8 días</strong>: el tiempo que el dinero está fuera de la caja.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más corto, mejor: menos dinero atado al negocio y menos necesidad de financiación. Para acortarlo puedes vender el stock más deprisa, cobrar antes o negociar pagar más tarde. Los supermercados suelen tener ciclos negativos porque cobran al contado y pagan a 60 días o más.</p>
+""",
+        "faq": [
+            ("¿Por qué el inventario se divide entre el coste de las ventas?", "Porque las existencias están valoradas a precio de coste. Dividirlas entre las ventas, que llevan el margen, daría menos días de los reales."),
+            ("¿Si no tengo el dato de compras?", "Puedes usar el coste de las ventas como aproximación, sabiendo que el resultado será menos exacto si el stock ha cambiado mucho durante el año."),
+        ],
+        "relacionadas": ["periodo-medio-cobro-pago", "rotacion-inventario", "fondo-de-maniobra", "ratio-liquidez-prueba-acida"],
+    },
+    {
+        "slug": "coste-financiar-stock",
+        "titulo": "Coste de financiar el stock con una póliza",
+        "titulo_seo": "Calculadora del coste de financiar el stock con una póliza de crédito",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cuesta financiar una compra de mercancía con una póliza de crédito: intereses, comisiones y qué parte del margen se come la financiación.",
+        "palabras": ["financiar stock", "coste financiar inventario", "poliza de credito stock", "intereses poliza de credito", "financiar compra de mercancia", "coste financiero existencias"],
+        "intro": "Escribe cuánto stock financias, cuánto tarda en venderse y las condiciones de la póliza. Te damos el coste total y lo que reduce tu margen.",
+        "campos": [
+            {"id": "st", "etiqueta": "Importe del stock que financias", "valor": 50000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "me", "etiqueta": "Meses hasta venderlo y devolver el dinero", "valor": 4, "unidad": "meses", "min": 0.5, "paso": 0.5},
+            {"id": "lim", "etiqueta": "Límite de la póliza", "valor": 80000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Tipo de interés de la póliza (TIN)", "valor": 7, "unidad": "% anual", "min": 0, "paso": 0.1},
+            {"id": "ap", "etiqueta": "Comisión de apertura sobre el límite", "valor": 0.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "nd", "etiqueta": "Comisión de no disposición", "valor": 0.15, "unidad": "% anual", "min": 0, "paso": 0.05, "ayuda": "Se cobra sobre la parte del límite que no usas."},
+            {"id": "mg", "etiqueta": "Margen bruto al vender ese stock", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 1, "ayuda": "Margen sobre el precio de venta."},
+        ],
+        "calculo": r"""
+if (v.st > v.lim) return "El stock que financias no puede ser mayor que el límite de la póliza.";
+var t = v.me / 12;
+var itr = v.st * v.tin / 100 * t, ap = v.lim * v.ap / 100, nd = (v.lim - v.st) * v.nd / 100 * t;
+var tot = itr + ap + nd;
+var r = [
+  ["Coste total de la financiación", tot, "eur"],
+  ["Intereses", itr, "eur"],
+  ["Comisión de apertura", ap, "eur"],
+  ["Comisión de no disposición", nd, "eur"],
+];
+if (v.st > 0) {
+  r.push(["Coste por cada 100 € de stock", tot / v.st * 100, "eur"]);
+  r.push(["Coste anual equivalente", tot / v.st / t * 100, "pct"]);
+}
+if (v.mg > 0 && v.mg < 100 && v.st > 0) {
+  var mb = v.st / (1 - v.mg / 100) - v.st;
+  r.push(["Margen bruto de vender el stock", mb, "eur"]);
+  r.push(["Parte del margen que se come la financiación", tot / mb * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">intereses = importe dispuesto × TIN × meses / 12</code>
+<code class="formula">no disposición = (límite − dispuesto) × comisión × meses / 12</code>
+<code class="formula">coste total = intereses + comisión de apertura + comisión de no disposición</code>
+<h2>Ejemplo</h2>
+<p>Financiar 50.000 € de mercancía durante 4 meses con una póliza de 80.000 € al 7 % cuesta 1.166,67 € de intereses, 400 € de apertura y 15 € de no disposición: <strong>1.581,67 €</strong>, unos 3,16 € por cada 100 € de stock. Si al venderlo ganas un 30 % sobre el precio de venta, el margen es de 21.428,57 € y la financiación se lleva un 7,4 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El coste anual equivalente suele ser bastante mayor que el TIN cuando la póliza se usa poco tiempo, porque la comisión de apertura se paga entera. Compara ese coste con el descuento que te da el proveedor por comprar más o por pagar al contado.</p>
+""",
+        "faq": [
+            ("¿Qué es una póliza de crédito?", "Una línea de dinero que el banco pone a tu disposición hasta un límite. Solo pagas intereses por lo que usas, pero suele haber comisión de apertura y de no disposición."),
+            ("¿Este cálculo vale para un préstamo?", "En parte. En un préstamo recibes todo el dinero de golpe y pagas intereses por todo desde el primer día, sin comisión de no disposición."),
+        ],
+        "relacionadas": ["intereses-poliza-credito", "coste-almacenamiento-inventario", "rotacion-inventario", "descuento-pronto-pago"],
+    },
+    {
+        "slug": "ingresos-recurrentes-arr",
+        "titulo": "ARR, crecimiento y regla del 40",
+        "titulo_seo": "Calculadora de ARR, crecimiento mensual y regla del 40 de una empresa SaaS",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ARR de una empresa SaaS, su crecimiento anual y mensual medio, la proyección a un año y si cumple la regla del 40.",
+        "palabras": ["arr", "ingresos recurrentes anuales", "regla del 40", "rule of 40", "crecimiento mrr", "cmgr", "metricas saas"],
+        "intro": "Escribe los ingresos recurrentes mensuales (MRR) de ahora y de hace un año, y tu margen de beneficio. Te damos el ARR, el crecimiento y la regla del 40.",
+        "campos": [
+            {"id": "mrr", "etiqueta": "MRR actual", "valor": 50000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Ingresos recurrentes de este mes, sin cobros puntuales."},
+            {"id": "ant", "etiqueta": "MRR hace 12 meses", "valor": 35000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "mg", "etiqueta": "Margen de beneficio", "valor": -10, "unidad": "%", "min": -200, "max": 100, "paso": 1, "ayuda": "Margen EBITDA o de flujo de caja libre. En negativo si hay pérdidas."},
+        ],
+        "calculo": r"""
+var arr = v.mrr * 12;
+var r = [["ARR (ingresos recurrentes anuales)", arr, "eur"]];
+if (v.ant <= 0) { r.push(["Aviso", "Sin MRR de hace un año no se puede calcular el crecimiento", "texto"]); return r; }
+var ga = (v.mrr / v.ant - 1) * 100;
+var gm = (Math.pow(v.mrr / v.ant, 1 / 12) - 1) * 100;
+var r40 = ga + v.mg;
+r.push(["Crecimiento anual", ga, "pct"]);
+r.push(["Crecimiento mensual medio (CMGR)", gm, "pct"]);
+r.push(["ARR dentro de un año al mismo ritmo", arr * v.mrr / v.ant, "eur"]);
+r.push(["Regla del 40 (crecimiento + margen)", r40, "num"]);
+r.push(["Veredicto", r40 >= 40 ? "Cumple la regla del 40" : "No llega a 40: le faltan " + (40 - r40).toFixed(1).replace(".", ",") + " puntos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ARR = MRR × 12</code>
+<code class="formula">crecimiento mensual medio = (MRR actual / MRR de hace 12 meses)^(1/12) − 1</code>
+<code class="formula">regla del 40 = crecimiento anual (%) + margen de beneficio (%)</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con un MRR de 50.000 € tiene un ARR de 600.000 €. Si hace un año su MRR era de 35.000 €, ha crecido un 42,9 % anual, un 3,0 % al mes de media. Con un margen del −10 %, su regla del 40 da <strong>32,9</strong>: no la cumple por 7,1 puntos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La regla del 40 es una referencia que usan muchos inversores en software: una empresa sana puede crecer mucho perdiendo dinero o crecer poco siendo muy rentable, pero la suma de ambas cosas debería llegar a 40. Es orientativa y pesa más en empresas ya consolidadas que en las que empiezan.</p>
+""",
+        "faq": [
+            ("¿Qué entra en el MRR?", "Solo las cuotas recurrentes: suscripciones mensuales y la parte mensual de las anuales. No entran instalaciones, consultoría ni cobros puntuales."),
+            ("¿Qué margen uso para la regla del 40?", "Lo más habitual es el margen EBITDA o el margen de flujo de caja libre. Usa siempre el mismo para comparar de un año a otro."),
+        ],
+        "relacionadas": ["churn-mrr-suscripciones", "crecimiento-anual-cagr", "valor-vida-cliente-ltv", "conversion-freemium"],
+    },
+    {
+        "slug": "rentabilidad-food-truck",
+        "titulo": "Rentabilidad de un food truck",
+        "titulo_seo": "Calculadora de rentabilidad de un food truck por evento y al mes",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto gana un food truck por evento y al mes según los clientes, el ticket, el coste del producto y los gastos, y cuándo recuperas la inversión.",
+        "palabras": ["rentabilidad food truck", "cuanto gana un food truck", "beneficio food truck", "negocio food truck", "foodtruck eventos", "montar un food truck"],
+        "intro": "Escribe cuántos eventos haces al mes, los clientes y el ticket de cada uno, y tus gastos. Te damos el beneficio por evento, al mes y el plazo para recuperar la inversión.",
+        "campos": [
+            {"id": "ev", "etiqueta": "Eventos o días de venta al mes", "valor": 8, "unidad": "eventos", "min": 0, "paso": 1},
+            {"id": "cli", "etiqueta": "Clientes por evento", "valor": 250, "unidad": "clientes", "min": 0, "paso": 5},
+            {"id": "tk", "etiqueta": "Ticket medio por cliente", "valor": 9, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Sin IVA."},
+            {"id": "cp", "etiqueta": "Coste del producto sobre ventas", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "pl", "etiqueta": "Precio de la plaza o canon del evento", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "pe", "etiqueta": "Personal por evento", "valor": 250, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "cg", "etiqueta": "Combustible, gas y desplazamiento por evento", "valor": 60, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "gf", "etiqueta": "Gastos fijos mensuales", "valor": 900, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Seguro, cuota de financiación, licencias, mantenimiento, gestoría."},
+            {"id": "inv", "etiqueta": "Inversión inicial (vehículo y equipamiento)", "valor": 45000, "unidad": "€", "min": 0, "paso": 500},
+        ],
+        "calculo": r"""
+var ve = v.cli * v.tk;
+var bev = ve * (1 - v.cp / 100) - v.pl - v.pe - v.cg;
+var bm = bev * v.ev - v.gf;
+var r = [
+  ["Beneficio por evento", bev, "eur"],
+  ["Beneficio al mes", bm, "eur"],
+  ["Ventas por evento", ve, "eur"],
+  ["Ventas al mes", ve * v.ev, "eur"],
+];
+if (bev > 0) r.push(["Eventos al mes para cubrir los gastos fijos", v.gf / bev, "num"]);
+else r.push(["Aviso", "Cada evento pierde dinero: sube el ticket, atrae más clientes o busca plazas más baratas", "texto"]);
+var mu = v.tk * (1 - v.cp / 100);
+if (mu > 0) r.push(["Clientes por evento para no perder dinero en él", (v.pl + v.pe + v.cg) / mu, "num"]);
+if (bm > 0 && v.inv > 0) r.push(["Meses para recuperar la inversión", v.inv / bm, "meses"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">beneficio por evento = clientes × ticket × (1 − % coste del producto) − plaza − personal − combustible</code>
+<code class="formula">beneficio mensual = beneficio por evento × eventos − gastos fijos</code>
+<h2>Ejemplo</h2>
+<p>Un food truck que atiende a 250 clientes con un ticket de 9 € vende 2.250 € por evento. Tras un 30 % de coste del producto, 300 € de plaza, 250 € de personal y 60 € de combustible, gana 965 € por evento. Con 8 eventos y 900 € de gastos fijos, deja <strong>6.820 € al mes</strong> antes de impuestos, y recupera 45.000 € de inversión en unos 6,6 meses.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La rentabilidad depende sobre todo de los eventos: los grandes festivales traen muchos clientes pero cobran plazas caras, y los mercados pequeños al revés. Calcula cada tipo de evento por separado y quédate con los que dejan más beneficio por día de trabajo. Ten en cuenta que en invierno suele haber menos eventos.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta una plaza en un evento?", "Varía mucho: desde un canon fijo pequeño en mercados locales hasta cantidades altas o un porcentaje de las ventas en festivales grandes. Pregunta siempre antes de comprometerte."),
+            ("¿El resultado incluye impuestos?", "No: es el beneficio antes de impuestos y, si trabajas tú en el camión, antes de tu propio sueldo, salvo que lo incluyas en el personal."),
+        ],
+        "relacionadas": ["break-even-restaurante", "rentabilidad-franquicia", "escandallo-coste-plato", "punto-equilibrio"],
+    },
 ]

@@ -20,10 +20,23 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] ciclo-conversion-efectivo — ciclo de conversión del efectivo: días de inventario, cobro y pago (compras-y-negocio)
-- [ ] coste-financiar-stock — cuánto cuesta financiar el stock con una póliza de crédito (compras-y-negocio)
-- [ ] ingresos-recurrentes-arr — ARR, crecimiento mensual y regla del 40 de una empresa SaaS (compras-y-negocio)
-- [ ] rentabilidad-food-truck — rentabilidad de un food truck por evento y al mes (compras-y-negocio)
+
+- [ ] factorial — factorial de un número y doble factorial (matematicas)
+- [ ] ecuacion-tercer-grado — resolver ecuaciones de tercer grado (cúbicas) con sus raíces reales y complejas (matematicas)
+- [ ] media-armonica — media armónica de una lista de números, con la aritmética y la geométrica para comparar (matematicas)
+- [ ] distribucion-normal — probabilidad entre dos valores en una distribución normal (matematicas)
+- [ ] puntuacion-z — puntuación z (tipificada) de un dato y su percentil (matematicas)
+- [ ] distribucion-binomial — probabilidad de k éxitos en n intentos con la distribución binomial (matematicas)
+- [ ] intervalo-confianza-media — intervalo de confianza de una media o una proporción (matematicas)
+- [ ] numeros-complejos — sumar, restar, multiplicar y dividir números complejos, con módulo y argumento (matematicas)
+- [ ] derivada-polinomio — derivada de un polinomio y su valor en un punto (matematicas)
+- [ ] integral-definida-polinomio — integral definida de un polinomio entre dos límites (área bajo la curva) (matematicas)
+- [ ] inversa-matriz — matriz inversa de una matriz 2x2 o 3x3 (matematicas)
+- [ ] producto-vectorial — producto vectorial de dos vectores en 3D y área del paralelogramo (matematicas)
+- [ ] arco-sector-circular — longitud de arco, área del sector y del segmento circular (matematicas)
+- [ ] grados-minutos-segundos — sumar, restar y convertir ángulos en grados, minutos y segundos (matematicas)
+- [ ] prueba-chi-cuadrado — prueba chi cuadrado de independencia en una tabla 2x2 (matematicas)
+- [ ] sucesion-fibonacci — término n de la sucesión de Fibonacci y lista de términos (matematicas)
 
 ## Hechas
 
@@ -658,3 +671,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] rentabilidad-franquicia — publicada el 2026-12-23
 - [x] precio-menu-del-dia — publicada el 2026-12-23
 - [x] dias-de-caja-runway — publicada el 2026-12-23
+- [x] ciclo-conversion-efectivo — publicada el 2026-12-23
+- [x] coste-financiar-stock — publicada el 2026-12-23
+- [x] ingresos-recurrentes-arr — publicada el 2026-12-23
+- [x] rentabilidad-food-truck — publicada el 2026-12-23
+- [x] regresion-lineal — publicada el 2026-12-23

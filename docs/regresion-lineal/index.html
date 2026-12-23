@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de regresión lineal simple: recta de mínimos cuadrados, r y R² | TodoCalcula</title>
+<meta name="description" content="Calcula la recta de regresión lineal por mínimos cuadrados de dos listas de datos, con la pendiente, la ordenada, la correlación r, R² y una predicción.">
+<link rel="canonical" href="https://todocalcula.es/regresion-lineal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de regresión lineal simple: recta de mínimos cuadrados, r y R² | TodoCalcula">
+<meta property="og:description" content="Calcula la recta de regresión lineal por mínimos cuadrados de dos listas de datos, con la pendiente, la ordenada, la correlación r, R² y una predicción.">
+<meta property="og:url" content="https://todocalcula.es/regresion-lineal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de regresión lineal", "url": "https://todocalcula.es/regresion-lineal/", "description": "Calcula la recta de regresión lineal por mínimos cuadrados de dos listas de datos, con la pendiente, la ordenada, la correlación r, R² y una predicción.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre r y R²?", "acceptedAnswer": {"@type": "Answer", "text": "r va de −1 a 1 y dice si la relación es creciente o decreciente y lo fuerte que es. R² es r al cuadrado, va de 0 a 1 y se lee como el porcentaje de la variación de Y que explica la recta."}}, {"@type": "Question", "name": "¿Cuántos datos necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Con dos puntos siempre sale una recta perfecta, así que no dice nada. Para sacar conclusiones conviene tener bastantes más, al menos diez o veinte pares."}}, {"@type": "Question", "name": "¿Por qué se llama de mínimos cuadrados?", "acceptedAnswer": {"@type": "Answer", "text": "Porque es la recta que hace más pequeña la suma de los cuadrados de las distancias verticales entre cada punto y la recta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de regresión lineal", "item": "https://todocalcula.es/regresion-lineal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de regresión lineal</span></nav>
+  <h1>Calculadora de regresión lineal</h1>
+  <p class="intro">Escribe los valores de X y los de Y en el mismo orden, separados por espacios o punto y coma. Te damos la recta que mejor se ajusta y lo bien que se ajusta.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="xs"><span class="et">Valores de X</span><input type="text" autocomplete="off" id="xs" name="xs" value="1 2 3 4 5" placeholder="Por ejemplo: 1 2 3 4 5"></label><label class="campo" for="ys"><span class="et">Valores de Y</span><input type="text" autocomplete="off" id="ys" name="ys" value="2 4 5 4 5" placeholder="Por ejemplo: 2 4 5 4 5"></label><label class="campo" for="x0"><span class="et">X para la que quieres predecir Y</span><input type="number" inputmode="decimal" step="0.1" id="x0" name="x0" value="6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">pendiente b = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²</code>
+<code class="formula">ordenada a = ȳ − b · x̄</code>
+<code class="formula">r = Σ(x − x̄)(y − ȳ) / √(Σ(x − x̄)² · Σ(y − ȳ)²)</code>
+<h2>Ejemplo</h2>
+<p>Con X = 1, 2, 3, 4, 5 e Y = 2, 4, 5, 4, 5, las medias son 3 y 4. Σ(x − x̄)(y − ȳ) = 6 y Σ(x − x̄)² = 10, así que la pendiente es 0,6 y la ordenada 4 − 0,6 · 3 = 2,2. La recta es <strong>y = 2,2 + 0,6·x</strong>, con r = 0,775 y R² = 0,6. Para x = 6 predice y = 5,8.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La pendiente dice cuánto cambia Y, de media, cuando X sube una unidad. R² indica qué parte de la variación de Y explica la recta: 0,6 significa el 60 %. Un r cercano a 1 o a −1 indica una relación lineal fuerte; cercano a 0, débil. Una buena correlación no demuestra que X cause Y, y las predicciones lejos de los datos son poco fiables.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre r y R²?</summary><p>r va de −1 a 1 y dice si la relación es creciente o decreciente y lo fuerte que es. R² es r al cuadrado, va de 0 a 1 y se lee como el porcentaje de la variación de Y que explica la recta.</p></details><details><summary>¿Cuántos datos necesito?</summary><p>Con dos puntos siempre sale una recta perfecta, así que no dice nada. Para sacar conclusiones conviene tener bastantes más, al menos diez o veinte pares.</p></details><details><summary>¿Por qué se llama de mínimos cuadrados?</summary><p>Porque es la recta que hace más pequeña la suma de los cuadrados de las distancias verticales entre cada punto y la recta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../interpolacion-lineal/"><strong>Interpolación lineal entre dos puntos</strong><span>Calcula un valor intermedio entre dos puntos de una tabla con interpolación lineal. También extrapola fuera del intervalo y da la pendiente.</span></a><a class="tarjeta" href="../media-mediana-moda/"><strong>Calculadora de media, mediana y moda</strong><span>Calcula la media, la mediana, la moda, el rango y la desviación típica de una lista de números. Pega los datos y listo.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "xs", "tipo": "texto"}, {"id": "ys", "tipo": "texto"}, {"id": "x0", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+function leer(s) {
+  var tr = String(s || "").trim().split(/[\s;]+/), out = [];
+  for (var i = 0; i < tr.length; i++) {
+    var t = tr[i];
+    if (t === "") continue;
+    var n = Number(t.replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + t + "». Escribe solo números separados por espacios o punto y coma.";
+    out.push(n);
+  }
+  return out;
+}
+var x = leer(v.xs), y = leer(v.ys);
+if (typeof x === "string") return x;
+if (typeof y === "string") return y;
+if (x.length !== y.length) return "Hay " + x.length + " valores de X y " + y.length + " de Y: tienen que ser los mismos.";
+var n = x.length;
+if (n < 2) return "Escribe al menos dos pares de datos.";
+var mx = 0, my = 0;
+for (var i = 0; i < n; i++) { mx += x[i] / n; my += y[i] / n; }
+var sxy = 0, sxx = 0, syy = 0;
+for (var j = 0; j < n; j++) { sxy += (x[j] - mx) * (y[j] - my); sxx += (x[j] - mx) * (x[j] - mx); syy += (y[j] - my) * (y[j] - my); }
+if (sxx === 0) return "Todos los valores de X son iguales: no se puede ajustar una recta.";
+var b = sxy / sxx, a = my - b * mx;
+var f = function (z) { return (Math.round(z * 10000) / 10000).toString().replace(".", ","); };
+var r = [
+  ["Recta de regresión", "y = " + f(a) + (b < 0 ? " − " : " + ") + f(Math.abs(b)) + "·x", "texto"],
+  ["Pendiente (b)", b, "num"],
+  ["Ordenada en el origen (a)", a, "num"],
+];
+if (syy > 0) {
+  var rr = sxy / Math.sqrt(sxx * syy);
+  r.push(["Coeficiente de correlación (r)", rr, "num"]);
+  r.push(["Coeficiente de determinación (R²)", rr * rr, "num"]);
+}
+r.push(["Predicción de Y para X = " + String(v.x0).replace(".", ","), a + b * v.x0, "num"]);
+r.push(["Número de pares", n, "int"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

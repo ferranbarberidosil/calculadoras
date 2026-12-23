@@ -122,3 +122,4 @@
 | 2026-12-23 | 5 (publicadas directamente: precio en dropshipping, ratios de liquidez y prueba ácida, punto de equilibrio con varios productos, tasa de abandono del carrito y valor de una empresa por múltiplos) y cola rellenada con 8 ideas de compras y negocio | 635 |
 | 2026-12-23 | 5 (publicadas directamente: coste de mantener el inventario, ROI del email marketing, conversión freemium a pago, presupuesto de marketing según los leads y utilización de la capacidad productiva) | 640 |
 | 2026-12-23 | 5 (publicadas directamente: margen bruto, operativo y neto, coste logístico por pedido, rentabilidad de una franquicia, precio del menú del día y runway de una empresa) | 645 |
+| 2026-12-23 | 5 (publicadas directamente: ciclo de conversión del efectivo, coste de financiar el stock con una póliza, ARR y regla del 40, rentabilidad de un food truck y regresión lineal) y cola rellenada con 16 ideas de matemáticas, la categoría con menos calculadoras | 650 |

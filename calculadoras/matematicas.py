@@ -3008,4 +3008,73 @@ return res;
         ],
         "relacionadas": ["determinante-matriz", "sistema-ecuaciones-2x2", "producto-escalar-vectores", "calculadora-basica"],
     },
+    {
+        "slug": "regresion-lineal",
+        "titulo": "Calculadora de regresión lineal",
+        "titulo_seo": "Calculadora de regresión lineal simple: recta de mínimos cuadrados, r y R²",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la recta de regresión lineal por mínimos cuadrados de dos listas de datos, con la pendiente, la ordenada, la correlación r, R² y una predicción.",
+        "palabras": ["regresion lineal", "recta de regresion", "minimos cuadrados", "coeficiente de correlacion", "r cuadrado", "pendiente y ordenada en el origen", "ajuste lineal"],
+        "intro": "Escribe los valores de X y los de Y en el mismo orden, separados por espacios o punto y coma. Te damos la recta que mejor se ajusta y lo bien que se ajusta.",
+        "campos": [
+            {"id": "xs", "etiqueta": "Valores de X", "tipo": "texto", "valor": "1 2 3 4 5", "ejemplo": "Por ejemplo: 1 2 3 4 5"},
+            {"id": "ys", "etiqueta": "Valores de Y", "tipo": "texto", "valor": "2 4 5 4 5", "ejemplo": "Por ejemplo: 2 4 5 4 5"},
+            {"id": "x0", "etiqueta": "X para la que quieres predecir Y", "valor": 6, "paso": 0.1},
+        ],
+        "calculo": r"""
+function leer(s) {
+  var tr = String(s || "").trim().split(/[\s;]+/), out = [];
+  for (var i = 0; i < tr.length; i++) {
+    var t = tr[i];
+    if (t === "") continue;
+    var n = Number(t.replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + t + "». Escribe solo números separados por espacios o punto y coma.";
+    out.push(n);
+  }
+  return out;
+}
+var x = leer(v.xs), y = leer(v.ys);
+if (typeof x === "string") return x;
+if (typeof y === "string") return y;
+if (x.length !== y.length) return "Hay " + x.length + " valores de X y " + y.length + " de Y: tienen que ser los mismos.";
+var n = x.length;
+if (n < 2) return "Escribe al menos dos pares de datos.";
+var mx = 0, my = 0;
+for (var i = 0; i < n; i++) { mx += x[i] / n; my += y[i] / n; }
+var sxy = 0, sxx = 0, syy = 0;
+for (var j = 0; j < n; j++) { sxy += (x[j] - mx) * (y[j] - my); sxx += (x[j] - mx) * (x[j] - mx); syy += (y[j] - my) * (y[j] - my); }
+if (sxx === 0) return "Todos los valores de X son iguales: no se puede ajustar una recta.";
+var b = sxy / sxx, a = my - b * mx;
+var f = function (z) { return (Math.round(z * 10000) / 10000).toString().replace(".", ","); };
+var r = [
+  ["Recta de regresión", "y = " + f(a) + (b < 0 ? " − " : " + ") + f(Math.abs(b)) + "·x", "texto"],
+  ["Pendiente (b)", b, "num"],
+  ["Ordenada en el origen (a)", a, "num"],
+];
+if (syy > 0) {
+  var rr = sxy / Math.sqrt(sxx * syy);
+  r.push(["Coeficiente de correlación (r)", rr, "num"]);
+  r.push(["Coeficiente de determinación (R²)", rr * rr, "num"]);
+}
+r.push(["Predicción de Y para X = " + String(v.x0).replace(".", ","), a + b * v.x0, "num"]);
+r.push(["Número de pares", n, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">pendiente b = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)²</code>
+<code class="formula">ordenada a = ȳ − b · x̄</code>
+<code class="formula">r = Σ(x − x̄)(y − ȳ) / √(Σ(x − x̄)² · Σ(y − ȳ)²)</code>
+<h2>Ejemplo</h2>
+<p>Con X = 1, 2, 3, 4, 5 e Y = 2, 4, 5, 4, 5, las medias son 3 y 4. Σ(x − x̄)(y − ȳ) = 6 y Σ(x − x̄)² = 10, así que la pendiente es 0,6 y la ordenada 4 − 0,6 · 3 = 2,2. La recta es <strong>y = 2,2 + 0,6·x</strong>, con r = 0,775 y R² = 0,6. Para x = 6 predice y = 5,8.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La pendiente dice cuánto cambia Y, de media, cuando X sube una unidad. R² indica qué parte de la variación de Y explica la recta: 0,6 significa el 60 %. Un r cercano a 1 o a −1 indica una relación lineal fuerte; cercano a 0, débil. Una buena correlación no demuestra que X cause Y, y las predicciones lejos de los datos son poco fiables.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre r y R²?", "r va de −1 a 1 y dice si la relación es creciente o decreciente y lo fuerte que es. R² es r al cuadrado, va de 0 a 1 y se lee como el porcentaje de la variación de Y que explica la recta."),
+            ("¿Cuántos datos necesito?", "Con dos puntos siempre sale una recta perfecta, así que no dice nada. Para sacar conclusiones conviene tener bastantes más, al menos diez o veinte pares."),
+            ("¿Por qué se llama de mínimos cuadrados?", "Porque es la recta que hace más pequeña la suma de los cuadrados de las distancias verticales entre cada punto y la recta."),
+        ],
+        "relacionadas": ["ecuacion-de-la-recta", "desviacion-tipica", "interpolacion-lineal", "media-mediana-moda"],
+    },
 ]

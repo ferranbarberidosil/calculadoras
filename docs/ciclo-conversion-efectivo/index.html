@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del ciclo de conversión del efectivo: días de inventario, cobro y pago | TodoCalcula</title>
+<meta name="description" content="Calcula el ciclo de conversión del efectivo de una empresa: días de inventario, de cobro a clientes y de pago a proveedores, y el dinero inmovilizado.">
+<link rel="canonical" href="https://todocalcula.es/ciclo-conversion-efectivo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del ciclo de conversión del efectivo: días de inventario, cobro y pago | TodoCalcula">
+<meta property="og:description" content="Calcula el ciclo de conversión del efectivo de una empresa: días de inventario, de cobro a clientes y de pago a proveedores, y el dinero inmovilizado.">
+<meta property="og:url" content="https://todocalcula.es/ciclo-conversion-efectivo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ciclo de conversión del efectivo", "url": "https://todocalcula.es/ciclo-conversion-efectivo/", "description": "Calcula el ciclo de conversión del efectivo de una empresa: días de inventario, de cobro a clientes y de pago a proveedores, y el dinero inmovilizado.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el inventario se divide entre el coste de las ventas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque las existencias están valoradas a precio de coste. Dividirlas entre las ventas, que llevan el margen, daría menos días de los reales."}}, {"@type": "Question", "name": "¿Si no tengo el dato de compras?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes usar el coste de las ventas como aproximación, sabiendo que el resultado será menos exacto si el stock ha cambiado mucho durante el año."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Ciclo de conversión del efectivo", "item": "https://todocalcula.es/ciclo-conversion-efectivo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Ciclo de conversión del efectivo</span></nav>
+  <h1>Ciclo de conversión del efectivo</h1>
+  <p class="intro">Escribe los saldos medios de existencias, clientes y proveedores y las cifras anuales de ventas, coste de ventas y compras. Te damos los días de cada fase y el ciclo completo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ex"><span class="et">Existencias medias</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="ex" name="ex" value="60000"><span>€</span></div></label><label class="campo" for="cv"><span class="et">Coste de las ventas anual</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="cv" name="cv" value="365000"><span>€</span></div></label><label class="campo" for="cl"><span class="et">Saldo medio de clientes (pendiente de cobro)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cl" name="cl" value="50000"><span>€</span></div></label><label class="campo" for="ve"><span class="et">Ventas anuales</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="ve" name="ve" value="600000"><span>€</span></div></label><label class="campo" for="pr"><span class="et">Saldo medio de proveedores (pendiente de pago)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="pr" name="pr" value="40000"><span>€</span></div></label><label class="campo" for="co"><span class="et">Compras anuales</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="co" name="co" value="300000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">días de inventario = existencias medias / coste de las ventas × 365</code>
+<code class="formula">días de cobro = saldo de clientes / ventas × 365</code>
+<code class="formula">días de pago = saldo de proveedores / compras × 365</code>
+<code class="formula">ciclo de conversión del efectivo = días de inventario + días de cobro − días de pago</code>
+<h2>Ejemplo</h2>
+<p>Con 60.000 € de existencias y 365.000 € de coste de ventas, la mercancía tarda 60 días en venderse. Con 50.000 € pendientes de cobro sobre 600.000 € de ventas, los clientes pagan en 30,4 días. Y con 40.000 € pendientes con proveedores sobre 300.000 € de compras, se les paga en 48,7 días. El ciclo es de <strong>41,8 días</strong>: el tiempo que el dinero está fuera de la caja.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más corto, mejor: menos dinero atado al negocio y menos necesidad de financiación. Para acortarlo puedes vender el stock más deprisa, cobrar antes o negociar pagar más tarde. Los supermercados suelen tener ciclos negativos porque cobran al contado y pagan a 60 días o más.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el inventario se divide entre el coste de las ventas?</summary><p>Porque las existencias están valoradas a precio de coste. Dividirlas entre las ventas, que llevan el margen, daría menos días de los reales.</p></details><details><summary>¿Si no tengo el dato de compras?</summary><p>Puedes usar el coste de las ventas como aproximación, sabiendo que el resultado será menos exacto si el stock ha cambiado mucho durante el año.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../periodo-medio-cobro-pago/"><strong>Periodo medio de cobro, de pago y ciclo de caja</strong><span>Calcula cuántos días tardas de media en cobrar a tus clientes y en pagar a tus proveedores, los días de existencias y el ciclo de caja.</span></a><a class="tarjeta" href="../rotacion-inventario/"><strong>Rotación de inventario y días de stock</strong><span>Calcula cuántas veces rota tu inventario al año, cuántos días tarda en venderse el stock y el inventario medio de tu negocio.</span></a><a class="tarjeta" href="../fondo-de-maniobra/"><strong>Fondo de maniobra y ratios de liquidez</strong><span>Calcula el fondo de maniobra de una empresa y sus ratios de liquidez, prueba ácida y disponibilidad a partir del balance, con su interpretación.</span></a><a class="tarjeta" href="../ratio-liquidez-prueba-acida/"><strong>Ratios de liquidez, prueba ácida y tesorería</strong><span>Calcula el ratio de liquidez general, la prueba ácida, el ratio de disponibilidad y el fondo de maniobra de una empresa a partir de su balance.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ex", "tipo": "numero"}, {"id": "cv", "tipo": "numero"}, {"id": "cl", "tipo": "numero"}, {"id": "ve", "tipo": "numero"}, {"id": "pr", "tipo": "numero"}, {"id": "co", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.cv <= 0 || v.ve <= 0 || v.co <= 0) return "Las ventas, el coste de las ventas y las compras tienen que ser mayores que 0.";
+var dio = v.ex / v.cv * 365, dso = v.cl / v.ve * 365, dpo = v.pr / v.co * 365;
+var ccc = dio + dso - dpo;
+var r = [
+  ["Ciclo de conversión del efectivo", ccc, "dias"],
+  ["Días de inventario (DIO)", dio, "dias"],
+  ["Días de cobro a clientes (DSO)", dso, "dias"],
+  ["Días de pago a proveedores (DPO)", dpo, "dias"],
+  ["Periodo de maduración (inventario + cobro)", dio + dso, "dias"],
+  ["Dinero inmovilizado (existencias + clientes − proveedores)", v.ex + v.cl - v.pr, "eur"],
+];
+if (ccc < 0) r.push(["Interpretación", "Ciclo negativo: cobras antes de pagar a tus proveedores, y son ellos quienes te financian", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
