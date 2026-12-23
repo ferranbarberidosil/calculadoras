@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ROI de una campaña de email marketing: aperturas, clics y ventas | TodoCalcula</title>
+<meta name="description" content="Calcula las aperturas, los clics, las ventas y la rentabilidad (ROI) de una campaña de email marketing a partir de sus tasas y su coste.">
+<link rel="canonical" href="https://todocalcula.es/roi-email-marketing/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de ROI de una campaña de email marketing: aperturas, clics y ventas | TodoCalcula">
+<meta property="og:description" content="Calcula las aperturas, los clics, las ventas y la rentabilidad (ROI) de una campaña de email marketing a partir de sus tasas y su coste.">
+<meta property="og:url" content="https://todocalcula.es/roi-email-marketing/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ROI del email marketing", "url": "https://todocalcula.es/roi-email-marketing/", "description": "Calcula las aperturas, los clics, las ventas y la rentabilidad (ROI) de una campaña de email marketing a partir de sus tasas y su coste.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el CTOR?", "acceptedAnswer": {"@type": "Answer", "text": "Es el porcentaje de personas que hacen clic de entre las que abrieron el correo. Mide si el contenido interesa, sin depender de cuántos lo abrieron."}}, {"@type": "Question", "name": "¿La tasa de apertura es fiable?", "acceptedAnswer": {"@type": "Answer", "text": "Cada vez menos, porque algunos programas de correo abren los mensajes automáticamente. Por eso conviene fijarse más en los clics y en las ventas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "ROI del email marketing", "item": "https://todocalcula.es/roi-email-marketing/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>ROI del email marketing</span></nav>
+  <h1>ROI del email marketing</h1>
+  <p class="intro">Escribe los correos enviados, las tasas de apertura, clic y compra, el ticket medio y lo que cuesta la campaña. Te damos las ventas y el ROI.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="env"><span class="et">Correos entregados</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="env" name="env" value="20000"><span>correos</span></div></label><label class="campo" for="ap"><span class="et">Tasa de apertura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="ap" name="ap" value="30"><span>%</span></div></label><label class="campo" for="ctor"><span class="et">Clics sobre los correos abiertos (CTOR)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="ctor" name="ctor" value="15"><span>%</span></div></label><label class="campo" for="cv"><span class="et">Compras sobre los clics</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" max="100" id="cv" name="cv" value="4"><span>%</span></div></label><label class="campo" for="tm"><span class="et">Ticket medio de la compra</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="tm" name="tm" value="70"><span>€</span></div></label><label class="campo" for="mg"><span class="et">Margen sobre la venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="mg" name="mg" value="40"><span>%</span></div></label><label class="campo" for="coste"><span class="et">Coste de la campaña</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="coste" name="coste" value="250"><span>€</span></div><small>Herramienta de envío, diseño, redacción y horas dedicadas.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">aperturas = entregados × tasa de apertura · clics = aperturas × CTOR · ventas = clics × tasa de compra</code>
+<code class="formula">ROI = (ventas × ticket medio × margen − coste) / coste × 100</code>
+<h2>Ejemplo</h2>
+<p>De 20.000 correos se abren 6.000 (30 %), hacen clic 900 (15 % de los abiertos) y compran 36 (4 % de los clics). Con un ticket de 70 € son 2.520 € de ventas y 1.008 € de margen. Si la campaña cuesta 250 €, el beneficio es 758 € y el <strong>ROI, del 303 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ROI se calcula sobre el margen, no sobre las ventas, porque vender 2.520 € no significa ganarlos. Si quieres mejorar la campaña, mira qué paso del embudo es más débil: el asunto influye en la apertura, el contenido en los clics y la página de destino en la compra.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el CTOR?</summary><p>Es el porcentaje de personas que hacen clic de entre las que abrieron el correo. Mide si el contenido interesa, sin depender de cuántos lo abrieron.</p></details><details><summary>¿La tasa de apertura es fiable?</summary><p>Cada vez menos, porque algunos programas de correo abren los mensajes automáticamente. Por eso conviene fijarse más en los clics y en las ventas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../roi-marketing/"><strong>Calculadora de ROI y ROAS de una campaña de publicidad</strong><span>Calcula el ROAS, el ROI real, el coste por venta (CPA) y el ROAS mínimo para no perder dinero en una campaña de publicidad online.</span></a><a class="tarjeta" href="../tasa-conversion-ecommerce/"><strong>Tasa de conversión de una tienda online</strong><span>Calcula la tasa de conversión de tu tienda online, el ingreso por visita y cuánto venderías más si mejoras la conversión.</span></a><a class="tarjeta" href="../cpm-cpc-ctr/"><strong>CPM, CPC y CTR de una campaña</strong><span>Calcula el CPM, el CPC, el CTR y el coste por conversión de una campaña de publicidad a partir de la inversión, las impresiones y los clics.</span></a><a class="tarjeta" href="../coste-adquisicion-cliente-cac/"><strong>Coste de adquisición de clientes (CAC)</strong><span>Calcula el coste de adquisición de cliente (CAC) con tus gastos de marketing y ventas, y los meses que tardas en recuperarlo con el margen de cada cliente.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "env", "tipo": "numero"}, {"id": "ap", "tipo": "numero"}, {"id": "ctor", "tipo": "numero"}, {"id": "cv", "tipo": "numero"}, {"id": "tm", "tipo": "numero"}, {"id": "mg", "tipo": "numero"}, {"id": "coste", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var ab = v.env * v.ap / 100, cl = ab * v.ctor / 100, ve = cl * v.cv / 100;
+var ing = ve * v.tm, mb = ing * v.mg / 100;
+var r = [
+  ["Ventas conseguidas", ve, "num"],
+  ["Ingresos de la campaña", ing, "eur"],
+  ["Margen generado", mb, "eur"],
+  ["Beneficio neto de la campaña", mb - v.coste, "eur"],
+];
+if (v.coste > 0) {
+  r.push(["ROI (sobre el margen)", (mb - v.coste) / v.coste * 100, "pct"]);
+  r.push(["Ingresos por cada euro invertido", ing / v.coste, "eur"]);
+}
+r.push(["Correos abiertos", ab, "int"]);
+r.push(["Clics", cl, "int"]);
+if (v.env > 0) r.push(["Ingresos por correo entregado", ing / v.env, "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

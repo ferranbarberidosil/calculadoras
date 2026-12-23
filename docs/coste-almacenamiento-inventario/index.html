@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del coste de almacenamiento y mantenimiento del inventario | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto te cuesta al año tener mercancía en stock: dinero inmovilizado, almacén, seguros y obsolescencia, en euros y en % del inventario.">
+<link rel="canonical" href="https://todocalcula.es/coste-almacenamiento-inventario/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del coste de almacenamiento y mantenimiento del inventario | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto te cuesta al año tener mercancía en stock: dinero inmovilizado, almacén, seguros y obsolescencia, en euros y en % del inventario.">
+<meta property="og:url" content="https://todocalcula.es/coste-almacenamiento-inventario/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Coste de mantener el inventario", "url": "https://todocalcula.es/coste-almacenamiento-inventario/", "description": "Calcula cuánto te cuesta al año tener mercancía en stock: dinero inmovilizado, almacén, seguros y obsolescencia, en euros y en % del inventario.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo saco el valor medio del inventario?", "acceptedAnswer": {"@type": "Answer", "text": "Suma el valor del stock al principio y al final del año y divide entre dos. Si tienes el dato de cada mes, haz la media de los doce."}}, {"@type": "Question", "name": "¿Qué pongo como coste del dinero?", "acceptedAnswer": {"@type": "Answer", "text": "Si el stock se financia con un préstamo o una póliza, su tipo de interés. Si se paga con fondos propios, la rentabilidad que podrías conseguir con ese dinero en otra parte."}}, {"@type": "Question", "name": "¿Cómo bajo este coste?", "acceptedAnswer": {"@type": "Answer", "text": "Reduciendo el stock medio: pedidos más pequeños y frecuentes, liquidar el género que no rota y ajustar el stock de seguridad."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Coste de mantener el inventario", "item": "https://todocalcula.es/coste-almacenamiento-inventario/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Coste de mantener el inventario</span></nav>
+  <h1>Coste de mantener el inventario</h1>
+  <p class="intro">Escribe el valor medio de tu inventario y lo que te cuesta guardarlo. Te damos el coste anual de tener ese stock y qué porcentaje supone sobre su valor.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="vi"><span class="et">Valor medio del inventario (a precio de coste)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="vi" name="vi" value="50000"><span>€</span></div></label><label class="campo" for="cc"><span class="et">Coste del dinero inmovilizado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="cc" name="cc" value="8"><span>% anual</span></div><small>El interés que pagas por financiarte o lo que ganarías invirtiendo ese dinero.</small></label><label class="campo" for="alm"><span class="et">Coste anual del almacén</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="alm" name="alm" value="6000"><span>€</span></div><small>Alquiler o amortización del espacio, luz, personal de almacén.</small></label><label class="campo" for="seg"><span class="et">Seguros e impuestos sobre el stock</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="seg" name="seg" value="1"><span>% anual</span></div></label><label class="campo" for="obs"><span class="et">Obsolescencia, roturas y robos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="obs" name="obs" value="3"><span>% anual</span></div></label><label class="campo" for="otros"><span class="et">Otros costes anuales</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="otros" name="otros" value="1000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">coste anual = valor del inventario × (coste del dinero + seguros + obsolescencia) + almacén + otros</code>
+<code class="formula">tasa de mantenimiento = coste anual / valor del inventario × 100</code>
+<h2>Ejemplo</h2>
+<p>Con 50.000 € de stock medio, un 8 % de coste del dinero, un 1 % de seguros, un 3 % de obsolescencia, 6.000 € de almacén y 1.000 € de otros gastos, mantener el inventario cuesta <strong>13.000 € al año</strong>: un 26 % de su valor. Cada 100 € de mercancía parada cuestan 26 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En muchos negocios este coste está entre el 15 % y el 35 % del valor del stock, y a menudo no se ve porque está repartido en varias partidas. Sirve para decidir si compensa comprar más cantidad para conseguir un descuento: el descuento tiene que ser mayor que el coste de tener esa mercancía más tiempo en el almacén.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo saco el valor medio del inventario?</summary><p>Suma el valor del stock al principio y al final del año y divide entre dos. Si tienes el dato de cada mes, haz la media de los doce.</p></details><details><summary>¿Qué pongo como coste del dinero?</summary><p>Si el stock se financia con un préstamo o una póliza, su tipo de interés. Si se paga con fondos propios, la rentabilidad que podrías conseguir con ese dinero en otra parte.</p></details><details><summary>¿Cómo bajo este coste?</summary><p>Reduciendo el stock medio: pedidos más pequeños y frecuentes, liquidar el género que no rota y ajustar el stock de seguridad.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../rotacion-inventario/"><strong>Rotación de inventario y días de stock</strong><span>Calcula cuántas veces rota tu inventario al año, cuántos días tarda en venderse el stock y el inventario medio de tu negocio.</span></a><a class="tarjeta" href="../cantidad-economica-pedido/"><strong>Cantidad económica de pedido (Wilson)</strong><span>Calcula con la fórmula de Wilson (EOQ) cuántas unidades pedir cada vez para que el coste de hacer pedidos y de almacenar sea el mínimo.</span></a><a class="tarjeta" href="../punto-pedido-stock-seguridad/"><strong>Punto de pedido y stock de seguridad</strong><span>Calcula el stock de seguridad y el punto de pedido de un producto según su consumo diario y el plazo de entrega del proveedor.</span></a><a class="tarjeta" href="../fondo-de-maniobra/"><strong>Fondo de maniobra y ratios de liquidez</strong><span>Calcula el fondo de maniobra de una empresa y sus ratios de liquidez, prueba ácida y disponibilidad a partir del balance, con su interpretación.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "vi", "tipo": "numero"}, {"id": "cc", "tipo": "numero"}, {"id": "alm", "tipo": "numero"}, {"id": "seg", "tipo": "numero"}, {"id": "obs", "tipo": "numero"}, {"id": "otros", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.vi <= 0) return "Escribe el valor medio del inventario.";
+var cap = v.vi * v.cc / 100, seg = v.vi * v.seg / 100, obs = v.vi * v.obs / 100;
+var tot = cap + seg + obs + v.alm + v.otros;
+return [
+  ["Coste anual de mantener el inventario", tot, "eur"],
+  ["Tasa de mantenimiento (sobre el valor del stock)", tot / v.vi * 100, "pct"],
+  ["Coste al mes", tot / 12, "eur"],
+  ["Coste del dinero inmovilizado", cap, "eur"],
+  ["Coste de seguros e impuestos", seg, "eur"],
+  ["Coste de obsolescencia y pérdidas", obs, "eur"],
+  ["Coste por cada 100 € de stock al año", tot / v.vi * 100, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

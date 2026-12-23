@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la tasa de utilización de la capacidad de producción | TodoCalcula</title>
+<meta name="description" content="Calcula qué porcentaje de tu capacidad de producción usas, cuánta capacidad está ociosa, cuánto cuesta y cuántas unidades faltan para tu objetivo.">
+<link rel="canonical" href="https://todocalcula.es/utilizacion-capacidad-produccion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la tasa de utilización de la capacidad de producción | TodoCalcula">
+<meta property="og:description" content="Calcula qué porcentaje de tu capacidad de producción usas, cuánta capacidad está ociosa, cuánto cuesta y cuántas unidades faltan para tu objetivo.">
+<meta property="og:url" content="https://todocalcula.es/utilizacion-capacidad-produccion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Utilización de la capacidad productiva", "url": "https://todocalcula.es/utilizacion-capacidad-produccion/", "description": "Calcula qué porcentaje de tu capacidad de producción usas, cuánta capacidad está ociosa, cuánto cuesta y cuántas unidades faltan para tu objetivo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo mido la capacidad máxima?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica las horas disponibles de la máquina o de la línea que limita la producción por las unidades que saca por hora, descontando paradas programadas."}}, {"@type": "Question", "name": "¿Es lo mismo que el OEE?", "acceptedAnswer": {"@type": "Answer", "text": "No. El OEE tiene en cuenta también la velocidad real y los defectos. La utilización solo compara lo que produces con lo que podrías producir."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Utilización de la capacidad productiva", "item": "https://todocalcula.es/utilizacion-capacidad-produccion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Utilización de la capacidad productiva</span></nav>
+  <h1>Utilización de la capacidad productiva</h1>
+  <p class="intro">Escribe la producción máxima posible, lo que produces de verdad y tus costes fijos. Te damos el grado de utilización y lo que te cuesta la capacidad que no usas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Capacidad máxima del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="1" id="cap" name="cap" value="10000"><span>unidades</span></div></label><label class="campo" for="prod"><span class="et">Producción real del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="0" id="prod" name="prod" value="7800"><span>unidades</span></div></label><label class="campo" for="obj"><span class="et">Utilización objetivo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="100" id="obj" name="obj" value="85"><span>%</span></div></label><label class="campo" for="cf"><span class="et">Costes fijos de producción del periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="cf" name="cf" value="50000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">utilización = producción real / capacidad máxima × 100</code>
+<code class="formula">coste de la capacidad ociosa = costes fijos × (1 − utilización)</code>
+<h2>Ejemplo</h2>
+<p>Una planta que puede fabricar 10.000 unidades y fabrica 7.800 trabaja al <strong>78 % de su capacidad</strong>. Le sobran 2.200 unidades de capacidad y, para llegar a un 85 %, tendría que fabricar 700 más. Con 50.000 € de costes fijos, la parte que no se aprovecha cuesta 11.000 €, y cada unidad carga con 6,41 € de costes fijos en lugar de 5 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una utilización baja encarece cada unidad, porque los costes fijos se reparten entre menos producción. Una utilización cercana al 100 % tampoco es ideal: deja poco margen para averías, pedidos urgentes o mantenimiento. Muchas empresas se marcan un objetivo entre el 80 % y el 90 %.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo mido la capacidad máxima?</summary><p>Multiplica las horas disponibles de la máquina o de la línea que limita la producción por las unidades que saca por hora, descontando paradas programadas.</p></details><details><summary>¿Es lo mismo que el OEE?</summary><p>No. El OEE tiene en cuenta también la velocidad real y los defectos. La utilización solo compara lo que produces con lo que podrías producir.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../oee-eficiencia-produccion/"><strong>Calculadora de OEE (eficiencia global de los equipos)</strong><span>Calcula el OEE de una máquina o línea de producción a partir de las paradas, el tiempo de ciclo y las piezas defectuosas, con su valoración.</span></a><a class="tarjeta" href="../coste-unitario-produccion/"><strong>Coste unitario de producción</strong><span>Calcula cuánto te cuesta fabricar cada unidad de un lote sumando materiales, mano de obra y costes fijos, y a qué precio venderla.</span></a><a class="tarjeta" href="../precio-hora-maquina/"><strong>Coste por hora de una máquina</strong><span>Calcula el coste por hora de uso de una máquina sumando amortización, coste del dinero, energía, mantenimiento, seguro y operario.</span></a><a class="tarjeta" href="../punto-equilibrio/"><strong>Calculadora de punto de equilibrio</strong><span>Calcula cuántas unidades necesitas vender para cubrir los costes fijos de tu negocio y cuánto facturar para no perder dinero.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "prod", "tipo": "numero"}, {"id": "obj", "tipo": "numero"}, {"id": "cf", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.cap <= 0) return "Escribe la capacidad máxima.";
+var u = v.prod / v.cap;
+var r = [
+  ["Utilización de la capacidad", u * 100, "pct"],
+  ["Capacidad ociosa", Math.max(0, v.cap - v.prod), "int"],
+  ["Unidades que faltan para el objetivo", Math.max(0, v.cap * v.obj / 100 - v.prod), "int"],
+  ["Coste de la capacidad ociosa", v.cf * Math.max(0, 1 - u), "eur"],
+];
+if (v.prod > 0) r.push(["Coste fijo por unidad producida", v.cf / v.prod, "eur"]);
+r.push(["Coste fijo por unidad a plena capacidad", v.cf / v.cap, "eur"]);
+if (u > 1) r.push(["Aviso", "Produces por encima de la capacidad indicada: revisa el dato o cuenta las horas extra", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

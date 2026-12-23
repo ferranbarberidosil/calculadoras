@@ -3267,4 +3267,235 @@ return r;
         ],
         "relacionadas": ["valoracion-dcf", "ebitda-margen", "deuda-ebitda-empresa", "per-acciones"],
     },
+    {
+        "slug": "coste-almacenamiento-inventario",
+        "titulo": "Coste de mantener el inventario",
+        "titulo_seo": "Calculadora del coste de almacenamiento y mantenimiento del inventario",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cuesta al año tener mercancía en stock: dinero inmovilizado, almacén, seguros y obsolescencia, en euros y en % del inventario.",
+        "palabras": ["coste de mantener inventario", "coste de almacenamiento", "coste de posesion del stock", "holding cost", "tasa de mantenimiento inventario", "cuanto cuesta tener stock"],
+        "intro": "Escribe el valor medio de tu inventario y lo que te cuesta guardarlo. Te damos el coste anual de tener ese stock y qué porcentaje supone sobre su valor.",
+        "campos": [
+            {"id": "vi", "etiqueta": "Valor medio del inventario (a precio de coste)", "valor": 50000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "cc", "etiqueta": "Coste del dinero inmovilizado", "valor": 8, "unidad": "% anual", "min": 0, "paso": 0.1, "ayuda": "El interés que pagas por financiarte o lo que ganarías invirtiendo ese dinero."},
+            {"id": "alm", "etiqueta": "Coste anual del almacén", "valor": 6000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Alquiler o amortización del espacio, luz, personal de almacén."},
+            {"id": "seg", "etiqueta": "Seguros e impuestos sobre el stock", "valor": 1, "unidad": "% anual", "min": 0, "paso": 0.1},
+            {"id": "obs", "etiqueta": "Obsolescencia, roturas y robos", "valor": 3, "unidad": "% anual", "min": 0, "paso": 0.1},
+            {"id": "otros", "etiqueta": "Otros costes anuales", "valor": 1000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+if (v.vi <= 0) return "Escribe el valor medio del inventario.";
+var cap = v.vi * v.cc / 100, seg = v.vi * v.seg / 100, obs = v.vi * v.obs / 100;
+var tot = cap + seg + obs + v.alm + v.otros;
+return [
+  ["Coste anual de mantener el inventario", tot, "eur"],
+  ["Tasa de mantenimiento (sobre el valor del stock)", tot / v.vi * 100, "pct"],
+  ["Coste al mes", tot / 12, "eur"],
+  ["Coste del dinero inmovilizado", cap, "eur"],
+  ["Coste de seguros e impuestos", seg, "eur"],
+  ["Coste de obsolescencia y pérdidas", obs, "eur"],
+  ["Coste por cada 100 € de stock al año", tot / v.vi * 100, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste anual = valor del inventario × (coste del dinero + seguros + obsolescencia) + almacén + otros</code>
+<code class="formula">tasa de mantenimiento = coste anual / valor del inventario × 100</code>
+<h2>Ejemplo</h2>
+<p>Con 50.000 € de stock medio, un 8 % de coste del dinero, un 1 % de seguros, un 3 % de obsolescencia, 6.000 € de almacén y 1.000 € de otros gastos, mantener el inventario cuesta <strong>13.000 € al año</strong>: un 26 % de su valor. Cada 100 € de mercancía parada cuestan 26 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En muchos negocios este coste está entre el 15 % y el 35 % del valor del stock, y a menudo no se ve porque está repartido en varias partidas. Sirve para decidir si compensa comprar más cantidad para conseguir un descuento: el descuento tiene que ser mayor que el coste de tener esa mercancía más tiempo en el almacén.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el valor medio del inventario?", "Suma el valor del stock al principio y al final del año y divide entre dos. Si tienes el dato de cada mes, haz la media de los doce."),
+            ("¿Qué pongo como coste del dinero?", "Si el stock se financia con un préstamo o una póliza, su tipo de interés. Si se paga con fondos propios, la rentabilidad que podrías conseguir con ese dinero en otra parte."),
+            ("¿Cómo bajo este coste?", "Reduciendo el stock medio: pedidos más pequeños y frecuentes, liquidar el género que no rota y ajustar el stock de seguridad."),
+        ],
+        "relacionadas": ["rotacion-inventario", "cantidad-economica-pedido", "punto-pedido-stock-seguridad", "fondo-de-maniobra"],
+    },
+    {
+        "slug": "roi-email-marketing",
+        "titulo": "ROI del email marketing",
+        "titulo_seo": "Calculadora de ROI de una campaña de email marketing: aperturas, clics y ventas",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula las aperturas, los clics, las ventas y la rentabilidad (ROI) de una campaña de email marketing a partir de sus tasas y su coste.",
+        "palabras": ["roi email marketing", "rentabilidad campaña email", "tasa de apertura", "ctor", "ventas newsletter", "calculadora email marketing"],
+        "intro": "Escribe los correos enviados, las tasas de apertura, clic y compra, el ticket medio y lo que cuesta la campaña. Te damos las ventas y el ROI.",
+        "campos": [
+            {"id": "env", "etiqueta": "Correos entregados", "valor": 20000, "unidad": "correos", "min": 0, "paso": 100},
+            {"id": "ap", "etiqueta": "Tasa de apertura", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 0.1},
+            {"id": "ctor", "etiqueta": "Clics sobre los correos abiertos (CTOR)", "valor": 15, "unidad": "%", "min": 0, "max": 100, "paso": 0.1},
+            {"id": "cv", "etiqueta": "Compras sobre los clics", "valor": 4, "unidad": "%", "min": 0, "max": 100, "paso": 0.1},
+            {"id": "tm", "etiqueta": "Ticket medio de la compra", "valor": 70, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "mg", "etiqueta": "Margen sobre la venta", "valor": 40, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "coste", "etiqueta": "Coste de la campaña", "valor": 250, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Herramienta de envío, diseño, redacción y horas dedicadas."},
+        ],
+        "calculo": r"""
+var ab = v.env * v.ap / 100, cl = ab * v.ctor / 100, ve = cl * v.cv / 100;
+var ing = ve * v.tm, mb = ing * v.mg / 100;
+var r = [
+  ["Ventas conseguidas", ve, "num"],
+  ["Ingresos de la campaña", ing, "eur"],
+  ["Margen generado", mb, "eur"],
+  ["Beneficio neto de la campaña", mb - v.coste, "eur"],
+];
+if (v.coste > 0) {
+  r.push(["ROI (sobre el margen)", (mb - v.coste) / v.coste * 100, "pct"]);
+  r.push(["Ingresos por cada euro invertido", ing / v.coste, "eur"]);
+}
+r.push(["Correos abiertos", ab, "int"]);
+r.push(["Clics", cl, "int"]);
+if (v.env > 0) r.push(["Ingresos por correo entregado", ing / v.env, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">aperturas = entregados × tasa de apertura · clics = aperturas × CTOR · ventas = clics × tasa de compra</code>
+<code class="formula">ROI = (ventas × ticket medio × margen − coste) / coste × 100</code>
+<h2>Ejemplo</h2>
+<p>De 20.000 correos se abren 6.000 (30 %), hacen clic 900 (15 % de los abiertos) y compran 36 (4 % de los clics). Con un ticket de 70 € son 2.520 € de ventas y 1.008 € de margen. Si la campaña cuesta 250 €, el beneficio es 758 € y el <strong>ROI, del 303 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ROI se calcula sobre el margen, no sobre las ventas, porque vender 2.520 € no significa ganarlos. Si quieres mejorar la campaña, mira qué paso del embudo es más débil: el asunto influye en la apertura, el contenido en los clics y la página de destino en la compra.</p>
+""",
+        "faq": [
+            ("¿Qué es el CTOR?", "Es el porcentaje de personas que hacen clic de entre las que abrieron el correo. Mide si el contenido interesa, sin depender de cuántos lo abrieron."),
+            ("¿La tasa de apertura es fiable?", "Cada vez menos, porque algunos programas de correo abren los mensajes automáticamente. Por eso conviene fijarse más en los clics y en las ventas."),
+        ],
+        "relacionadas": ["roi-marketing", "tasa-conversion-ecommerce", "cpm-cpc-ctr", "coste-adquisicion-cliente-cac"],
+    },
+    {
+        "slug": "conversion-freemium",
+        "titulo": "Conversión freemium a pago",
+        "titulo_seo": "Calculadora freemium: usuarios gratuitos necesarios según la conversión a pago",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántos usuarios gratuitos necesitas para llegar a unos ingresos mensuales según el precio y la tasa de conversión a la versión de pago.",
+        "palabras": ["conversion freemium", "tasa de conversion freemium", "usuarios gratuitos a pago", "modelo freemium ingresos", "cuantos usuarios necesito", "free to paid"],
+        "intro": "Escribe cuánto quieres ingresar al mes, el precio de tu plan de pago y qué porcentaje de usuarios acaba pagando. Te damos los usuarios que necesitas.",
+        "campos": [
+            {"id": "obj", "etiqueta": "Ingresos mensuales objetivo", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "p", "etiqueta": "Precio del plan de pago al mes", "valor": 15, "unidad": "€", "min": 0.01, "paso": 0.5},
+            {"id": "cv", "etiqueta": "Usuarios que pasan a pago", "valor": 3, "unidad": "%", "min": 0.01, "max": 100, "paso": 0.1, "ayuda": "Usuarios de pago sobre el total de usuarios activos."},
+            {"id": "ua", "etiqueta": "Usuarios activos que tienes ahora", "valor": 8000, "unidad": "usuarios", "min": 0, "paso": 100},
+            {"id": "cu", "etiqueta": "Coste mensual de cada usuario gratuito", "valor": 0.1, "unidad": "€", "min": 0, "paso": 0.01, "ayuda": "Servidores, soporte y otros costes que genera cada usuario. Pon 0 si no lo sabes."},
+        ],
+        "calculo": r"""
+if (v.p <= 0 || v.cv <= 0) return "El precio y la conversión tienen que ser mayores que 0.";
+var pago = Math.ceil(v.obj / v.p - 1e-9);
+var tot = Math.ceil(pago / (v.cv / 100) - 1e-9);
+var falta = Math.max(0, tot - v.ua);
+var ingAct = v.ua * v.cv / 100 * v.p;
+return [
+  ["Usuarios activos necesarios en total", tot, "int"],
+  ["De ellos, usuarios de pago", pago, "int"],
+  ["Usuarios que te faltan", falta, "int"],
+  ["Ingresos mensuales actuales", ingAct, "eur"],
+  ["Ingresos medios por usuario activo", v.p * v.cv / 100, "eur"],
+  ["Coste mensual de los usuarios gratuitos al llegar al objetivo", (tot - pago) * v.cu, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">usuarios de pago = ingresos objetivo / precio</code>
+<code class="formula">usuarios totales = usuarios de pago / tasa de conversión</code>
+<h2>Ejemplo</h2>
+<p>Para ingresar 10.000 € al mes con un plan de 15 € hacen falta 667 clientes de pago. Si paga el 3 % de los usuarios, necesitas <strong>22.234 usuarios activos</strong>. Con 8.000 hoy ingresas unos 3.600 € y te faltan 14.234 usuarios.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada usuario activo te aporta de media el precio por la conversión: 0,45 € al mes en el ejemplo. Ese número tiene que ser mayor que lo que cuesta atraerlo y mantenerlo. Subir la conversión un punto suele valer tanto como conseguir miles de usuarios nuevos.</p>
+""",
+        "faq": [
+            ("¿Qué conversión es normal en un freemium?", "Muchos productos se mueven entre el 1 % y el 5 %, aunque depende mucho de lo generoso que sea el plan gratuito y del tipo de cliente."),
+            ("¿Cuento los usuarios registrados o los activos?", "Mejor los activos: muchos registrados no vuelven nunca y harían que la conversión pareciera más baja de lo que es."),
+        ],
+        "relacionadas": ["churn-mrr-suscripciones", "valor-vida-cliente-ltv", "coste-adquisicion-cliente-cac", "plan-anual-o-mensual"],
+    },
+    {
+        "slug": "presupuesto-marketing-leads",
+        "titulo": "Presupuesto de marketing según los leads",
+        "titulo_seo": "Calculadora del presupuesto de marketing para un objetivo de ventas según los leads",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántos leads y cuánto presupuesto de marketing necesitas para llegar a un objetivo de ventas, según el ticket, la conversión y el coste por lead.",
+        "palabras": ["presupuesto de marketing", "cuantos leads necesito", "coste por lead", "embudo de ventas", "objetivo de ventas leads", "cpl"],
+        "intro": "Escribe cuánto quieres vender, el ticket medio, qué parte de los leads acaba comprando y cuánto te cuesta cada lead. Te damos los leads y el presupuesto necesarios.",
+        "campos": [
+            {"id": "obj", "etiqueta": "Objetivo de ventas", "valor": 100000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "t", "etiqueta": "Ticket medio por cliente", "valor": 2000, "unidad": "€", "min": 0.01, "paso": 10},
+            {"id": "cl", "etiqueta": "Leads que llegan a cualificarse", "valor": 40, "unidad": "%", "min": 0.01, "max": 100, "paso": 1, "ayuda": "Pon 100 si no distingues entre leads y leads cualificados."},
+            {"id": "cv", "etiqueta": "Leads cualificados que acaban comprando", "valor": 25, "unidad": "%", "min": 0.01, "max": 100, "paso": 0.5},
+            {"id": "cpl", "etiqueta": "Coste por lead", "valor": 40, "unidad": "€", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.t <= 0) return "Escribe el ticket medio.";
+var cli = Math.ceil(v.obj / v.t - 1e-9);
+var lq = Math.ceil(cli / (v.cv / 100) - 1e-9);
+var leads = Math.ceil(lq / (v.cl / 100) - 1e-9);
+var pres = leads * v.cpl;
+var r = [
+  ["Presupuesto de marketing necesario", pres, "eur"],
+  ["Leads necesarios", leads, "int"],
+  ["Leads cualificados", lq, "int"],
+  ["Clientes necesarios", cli, "int"],
+  ["Coste de captar cada cliente (CAC)", cli > 0 ? pres / cli : 0, "eur"],
+];
+if (v.obj > 0) r.push(["Presupuesto sobre las ventas", pres / v.obj * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">clientes = ventas objetivo / ticket medio</code>
+<code class="formula">leads = clientes / % de compra / % de cualificación</code>
+<code class="formula">presupuesto = leads × coste por lead</code>
+<h2>Ejemplo</h2>
+<p>Para vender 100.000 € con un ticket de 2.000 € hacen falta 50 clientes. Si compra el 25 % de los leads cualificados y se cualifica el 40 % de los leads, necesitas 200 cualificados y <strong>500 leads</strong>. A 40 € cada uno, el presupuesto es de 20.000 €: un 20 % de las ventas y 400 € por cliente.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Compara el coste por cliente con el margen que te deja cada cliente a lo largo del tiempo. Si el presupuesto sale demasiado alto, puedes bajar el coste por lead, mejorar la cualificación o subir la conversión del equipo de ventas: cualquiera de las tres reduce el gasto.</p>
+""",
+        "faq": [
+            ("¿Qué es un lead cualificado?", "Un contacto que encaja con tu cliente ideal y tiene interés real en comprar: por ejemplo, alguien que pide presupuesto, no solo quien descarga una guía."),
+            ("¿De dónde saco el coste por lead?", "Divide lo que gastaste en una campaña entre los contactos que consiguió. Las plataformas de anuncios lo muestran como coste por resultado."),
+        ],
+        "relacionadas": ["coste-adquisicion-cliente-cac", "roi-marketing", "valor-vida-cliente-ltv", "cpm-cpc-ctr"],
+    },
+    {
+        "slug": "utilizacion-capacidad-produccion",
+        "titulo": "Utilización de la capacidad productiva",
+        "titulo_seo": "Calculadora de la tasa de utilización de la capacidad de producción",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula qué porcentaje de tu capacidad de producción usas, cuánta capacidad está ociosa, cuánto cuesta y cuántas unidades faltan para tu objetivo.",
+        "palabras": ["utilizacion de la capacidad", "tasa de utilizacion capacidad productiva", "capacidad ociosa", "coste capacidad ociosa", "capacidad instalada", "grado de utilizacion"],
+        "intro": "Escribe la producción máxima posible, lo que produces de verdad y tus costes fijos. Te damos el grado de utilización y lo que te cuesta la capacidad que no usas.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capacidad máxima del periodo", "valor": 10000, "unidad": "unidades", "min": 1, "paso": 10},
+            {"id": "prod", "etiqueta": "Producción real del periodo", "valor": 7800, "unidad": "unidades", "min": 0, "paso": 10},
+            {"id": "obj", "etiqueta": "Utilización objetivo", "valor": 85, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "cf", "etiqueta": "Costes fijos de producción del periodo", "valor": 50000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+if (v.cap <= 0) return "Escribe la capacidad máxima.";
+var u = v.prod / v.cap;
+var r = [
+  ["Utilización de la capacidad", u * 100, "pct"],
+  ["Capacidad ociosa", Math.max(0, v.cap - v.prod), "int"],
+  ["Unidades que faltan para el objetivo", Math.max(0, v.cap * v.obj / 100 - v.prod), "int"],
+  ["Coste de la capacidad ociosa", v.cf * Math.max(0, 1 - u), "eur"],
+];
+if (v.prod > 0) r.push(["Coste fijo por unidad producida", v.cf / v.prod, "eur"]);
+r.push(["Coste fijo por unidad a plena capacidad", v.cf / v.cap, "eur"]);
+if (u > 1) r.push(["Aviso", "Produces por encima de la capacidad indicada: revisa el dato o cuenta las horas extra", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">utilización = producción real / capacidad máxima × 100</code>
+<code class="formula">coste de la capacidad ociosa = costes fijos × (1 − utilización)</code>
+<h2>Ejemplo</h2>
+<p>Una planta que puede fabricar 10.000 unidades y fabrica 7.800 trabaja al <strong>78 % de su capacidad</strong>. Le sobran 2.200 unidades de capacidad y, para llegar a un 85 %, tendría que fabricar 700 más. Con 50.000 € de costes fijos, la parte que no se aprovecha cuesta 11.000 €, y cada unidad carga con 6,41 € de costes fijos en lugar de 5 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una utilización baja encarece cada unidad, porque los costes fijos se reparten entre menos producción. Una utilización cercana al 100 % tampoco es ideal: deja poco margen para averías, pedidos urgentes o mantenimiento. Muchas empresas se marcan un objetivo entre el 80 % y el 90 %.</p>
+""",
+        "faq": [
+            ("¿Cómo mido la capacidad máxima?", "Multiplica las horas disponibles de la máquina o de la línea que limita la producción por las unidades que saca por hora, descontando paradas programadas."),
+            ("¿Es lo mismo que el OEE?", "No. El OEE tiene en cuenta también la velocidad real y los defectos. La utilización solo compara lo que produces con lo que podrías producir."),
+        ],
+        "relacionadas": ["oee-eficiencia-produccion", "coste-unitario-produccion", "precio-hora-maquina", "punto-equilibrio"],
+    },
 ]

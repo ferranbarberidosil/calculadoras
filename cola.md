@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] coste-almacenamiento-inventario — coste anual de mantener el inventario: capital inmovilizado, almacén, seguros y obsolescencia (compras-y-negocio)
-- [ ] roi-email-marketing — rentabilidad de una campaña de email: aperturas, clics, ventas y ROI (compras-y-negocio)
-- [ ] conversion-freemium — usuarios gratuitos necesarios y ingresos según la conversión freemium a pago (compras-y-negocio)
-- [ ] presupuesto-marketing-leads — presupuesto de marketing necesario para un objetivo de ventas según la conversión de leads (compras-y-negocio)
-- [ ] utilizacion-capacidad-produccion — tasa de utilización de la capacidad productiva y unidades que faltan (compras-y-negocio)
 - [ ] margen-bruto-operativo-neto — margen bruto, operativo y neto a partir de la cuenta de resultados (compras-y-negocio)
 - [ ] coste-envio-por-pedido — coste logístico medio por pedido: embalaje, preparación y transporte (compras-y-negocio)
 - [ ] rentabilidad-franquicia — rentabilidad y recuperación de la inversión de una franquicia con canon y royalties (compras-y-negocio)
@@ -658,3 +653,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] coste-baja-empresa — publicada el 2026-12-23
 - [x] sueldo-a-destajo — publicada el 2026-12-23
 - [x] descuento-falta-preaviso — publicada el 2026-12-23
+- [x] coste-almacenamiento-inventario — publicada el 2026-12-23
+- [x] roi-email-marketing — publicada el 2026-12-23
+- [x] conversion-freemium — publicada el 2026-12-23
+- [x] presupuesto-marketing-leads — publicada el 2026-12-23
+- [x] utilizacion-capacidad-produccion — publicada el 2026-12-23
