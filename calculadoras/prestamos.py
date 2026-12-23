@@ -5512,4 +5512,285 @@ return r;
         ],
         "relacionadas": ["amortizacion-anticipada", "cuadro-amortizacion-prestamo", "financiar-compra-a-plazos", "comision-amortizacion-anticipada"],
     },
+    {
+        "slug": "prestamo-tipo-escalonado",
+        "titulo": "Préstamo con tipo de interés escalonado",
+        "titulo_seo": "Préstamo o hipoteca con tipo escalonado: cuota de cada tramo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de cada tramo de un préstamo o hipoteca cuyo interés cambia por tramos de años y los intereses totales que pagarás.",
+        "palabras": ["prestamo tipo escalonado", "hipoteca tipo escalonado", "interes por tramos prestamo", "hipoteca tramos de interes", "cuota por tramos", "prestamo interes creciente"],
+        "intro": "Escribe el importe, el plazo y los tramos: cuántos años dura cada uno y su interés. Verás la cuota de cada tramo, lo que queda por pagar al cambiar y los intereses totales.",
+        "campos": [
+            {"id": "C", "etiqueta": "Importe del préstamo", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "anios", "etiqueta": "Plazo total", "valor": 25, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+            {"id": "tr", "etiqueta": "Tramos: años e interés de cada uno", "tipo": "texto", "valor": "2 1,5; 3 3; 20 4", "ejemplo": "Por ejemplo: 2 1,5; 3 3; 20 4 (2 años al 1,5 %, 3 al 3 % y 20 al 4 %)", "ayuda": "Separa los tramos con punto y coma. Si los tramos suman menos años que el plazo, el último interés se mantiene hasta el final."},
+        ],
+        "calculo": r"""
+var C = Number(v.C), N = Math.round(Number(v.anios) * 12);
+if (!(C > 0)) return "Escribe el importe del préstamo.";
+if (!(N >= 1)) return "Escribe el plazo.";
+var partes = String(v.tr || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+if (!partes.length) return "Escribe al menos un tramo.";
+var tramos = [];
+for (var k = 0; k < partes.length; k++) {
+  var p = partes[k].replace(/,/g, ".").split(/\s+/);
+  var a = Number(p[0]), t = Number(p[1]);
+  if (p.length < 2 || !(a > 0) || !(t >= 0)) return "Revisa el tramo " + (k + 1) + ": escribe los años y el interés.";
+  tramos.push([Math.round(a * 12), t]);
+}
+var tot = tramos.reduce(function (s, x) { return s + x[0]; }, 0);
+if (tot > N) return "Los tramos suman más años que el plazo.";
+if (tot < N) tramos[tramos.length - 1][0] += N - tot;
+var saldo = C, quedan = N, mes = 0, intereses = 0, r = [], cuotas = [];
+for (var k = 0; k < tramos.length; k++) {
+  var m = tramos[k][0], i = tramos[k][1] / 1200;
+  var c = i === 0 ? saldo / quedan : saldo * i / (1 - Math.pow(1 + i, -quedan));
+  var ini = saldo;
+  for (var j = 0; j < m; j++) { var it = saldo * i; intereses += it; saldo -= c - it; }
+  r.push(["Cuota del tramo " + (k + 1) + " (años " + (mes / 12 + 1).toLocaleString("es-ES", {maximumFractionDigits: 1}) + " a " + ((mes + m) / 12).toLocaleString("es-ES", {maximumFractionDigits: 1}) + ", " + tramos[k][1].toLocaleString("es-ES") + " %)", c, "eur"]);
+  r.push(["Pendiente al empezar el tramo " + (k + 1), ini, "eur"]);
+  cuotas.push(c);
+  mes += m; quedan -= m;
+}
+r.unshift(["Intereses totales", intereses, "eur"]);
+r.push(["Total pagado", C + intereses, "eur"]);
+r.push(["Diferencia entre la cuota más alta y la más baja", Math.max.apply(null, cuotas) - Math.min.apply(null, cuotas), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un préstamo con <strong>tipo escalonado</strong> el interés cambia en fechas fijadas en el contrato. Al empezar cada tramo, la cuota se recalcula con el sistema francés sobre lo que queda por pagar, los meses que faltan y el nuevo interés:</p>
+<code class="formula">cuota = pendiente × i ÷ (1 − (1 + i)<sup>−meses que faltan</sup>) · i = interés del tramo ÷ 12</code>
+<p>Después se suman los intereses de todos los meses.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € a 25 años: 2 años al 1,5 %, 3 al 3 % y 20 al 4 %. La cuota empieza en 599,90 €, sube a 702,62 € y acaba en 767,71 €. Pagas en total <strong>73.942,69 €</strong> de intereses.</p>
+<h2>Ten en cuenta</h2>
+<p>Los tipos escalonados se usan como gancho: un interés bajo los primeros años que luego sube. Compara siempre el coste total y la cuota más alta, no solo la del primer año. Si los tramos son de euríbor más diferencial, prueba varios euríbor con la calculadora de escenarios.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo los tramos?", "Cada tramo es un número de años y un interés separados por un espacio, y los tramos se separan con punto y coma: «2 1,5; 3 3; 20 4»."),
+            ("¿Qué pasa si los tramos no llegan al plazo?", "Se supone que el interés del último tramo se mantiene hasta el final."),
+            ("¿Es lo mismo que una hipoteca mixta?", "Una hipoteca mixta es un caso concreto con dos tramos: unos años a tipo fijo y el resto a variable. Aquí puedes poner tantos tramos como quieras."),
+        ],
+        "relacionadas": ["hipoteca-mixta", "hipoteca-variable-escenarios-euribor", "hipoteca", "cuadro-amortizacion-prestamo"],
+    },
+    {
+        "slug": "hipoteca-cuota-globo",
+        "titulo": "Préstamo o hipoteca con cuota globo",
+        "titulo_seo": "Cuota globo: préstamo o hipoteca con un pago final grande",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de un préstamo o hipoteca con un pago final grande (cuota globo) y cuántos intereses de más pagas frente a uno normal.",
+        "palabras": ["cuota globo", "prestamo cuota globo", "hipoteca con cuota final", "pago balloon", "prestamo con valor residual", "cuota final prestamo calculadora"],
+        "intro": "Escribe el importe, el interés, el plazo y qué parte se deja para el pago final. Verás la cuota mensual, el pago final y la comparación con un préstamo sin cuota globo.",
+        "campos": [
+            {"id": "C", "etiqueta": "Importe del préstamo", "valor": 100000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 4, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "n", "etiqueta": "Número de cuotas mensuales", "valor": 120, "unidad": "meses", "min": 1, "max": 600, "paso": 1},
+            {"id": "g", "etiqueta": "Cuota globo (parte del importe que se paga al final)", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+        ],
+        "calculo": r"""
+var C = Number(v.C), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.n)), g = (Number(v.g) || 0) / 100;
+if (!(C > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el número de cuotas.";
+var B = C * g;
+var f = i === 0 ? 1 / n : i / (1 - Math.pow(1 + i, -n));
+var c = (C - B * Math.pow(1 + i, -n)) * f;
+var c0 = C * f;
+var ig = c * n + B - C, i0 = c0 * n - C;
+return [
+  ["Cuota mensual con cuota globo", c, "eur"],
+  ["Pago final (cuota globo)", B, "eur"],
+  ["Cuota mensual sin cuota globo", c0, "eur"],
+  ["Rebaja de la cuota al mes", c0 - c, "eur"],
+  ["Intereses con cuota globo", ig, "eur"],
+  ["Intereses sin cuota globo", i0, "eur"],
+  ["Intereses de más por la cuota globo", ig - i0, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un préstamo con <strong>cuota globo</strong> (o <em>balloon</em>) una parte del capital no se devuelve en las cuotas, sino en un pago único al final. Durante el plazo pagas intereses por esa parte, pero no la amortizas:</p>
+<code class="formula">cuota = (C − B × (1 + i)<sup>−n</sup>) × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>donde C es el importe, B el pago final, i el TIN mensual y n el número de cuotas.</p>
+<h2>Ejemplo</h2>
+<p>100.000 € al 4 % en 120 cuotas, dejando un 30 % para el final: la cuota baja de 1.012,45 € a <strong>808,72 €</strong>, pero al final hay que pagar 30.000 € de golpe. Los intereses suben de 21.494,17 € a 27.045,92 €: <strong>5.551,75 €</strong> más.</p>
+<h2>Ten en cuenta</h2>
+<p>La cuota globo abarata cada mes a costa de un pago final que tendrás que tener ahorrado o refinanciar, quizá a un interés peor. Se usa mucho en la financiación de coches (la cuota final o valor futuro garantizado) y en préstamos a empresas.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si no puedo pagar la cuota globo?", "Tendrás que refinanciarla con otro préstamo o vender el bien. Conviene planificar desde el principio cómo vas a pagarla."),
+            ("¿Por qué pago más intereses?", "Porque la parte que dejas para el final no baja en todo el plazo y genera intereses todos los meses."),
+            ("¿Es lo mismo que un préstamo americano?", "El préstamo americano es el caso extremo: todo el capital se paga al final y las cuotas son solo intereses. Equivale a poner aquí un 100 %."),
+        ],
+        "relacionadas": ["financiacion-cuota-final-coche", "prestamo-americano", "prestamo-personal", "hipoteca"],
+    },
+    {
+        "slug": "coste-efectivo-prestamo-tir",
+        "titulo": "Coste efectivo (TIR) de un préstamo con pagos irregulares",
+        "titulo_seo": "TIR de un préstamo con pagos irregulares: coste efectivo y TAE",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el interés efectivo (TIR) y la TAE de un préstamo con cuotas distintas, carencias o pagos extra, a partir de lo que recibes y lo que pagas.",
+        "palabras": ["tir prestamo", "coste efectivo prestamo", "tae pagos irregulares", "tasa interna de retorno prestamo", "calcular interes real prestamo", "tae con carencia"],
+        "intro": "Escribe el dinero que recibes de verdad y la lista de pagos en orden. Para repetir un pago usa una x: «300x12» son doce pagos de 300 €. Verás el interés efectivo y la TAE.",
+        "campos": [
+            {"id": "R", "etiqueta": "Dinero que recibes (importe menos comisiones y gastos)", "valor": 9800, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "pagos", "etiqueta": "Pagos en orden, uno por periodo", "tipo": "texto", "valor": "50x3 460x21 1000", "ejemplo": "Por ejemplo: 50x3 460x21 1000 (3 pagos de 50 €, 21 de 460 € y uno de 1.000 €)", "ayuda": "Separa los pagos con espacios. Un 0 es un periodo sin pago."},
+            {"id": "p", "etiqueta": "Cada cuánto se paga", "tipo": "opciones", "valor": 12, "opciones": [(12, "Cada mes"), (4, "Cada trimestre"), (2, "Cada semestre"), (1, "Cada año")]},
+        ],
+        "calculo": r"""
+var R = Number(v.R), p = Number(v.p) || 12;
+if (!(R > 0)) return "Escribe el dinero que recibes.";
+var toks = String(v.pagos || "").replace(/;/g, " ").trim().split(/\s+/), F = [];
+for (var k = 0; k < toks.length; k++) {
+  if (!toks[k]) continue;
+  var m = toks[k].replace(/\./g, "").replace(",", ".").split(/[x×*]/i);
+  var a = Number(m[0]), veces = m.length > 1 ? Math.round(Number(m[1])) : 1;
+  if (!(a >= 0) || !(veces >= 1) || veces > 2000) return "Revisa el pago «" + toks[k] + "».";
+  for (var j = 0; j < veces; j++) F.push(a);
+}
+if (!F.length) return "Escribe los pagos.";
+if (F.length > 2000) return "Demasiados pagos.";
+var tot = F.reduce(function (s, x) { return s + x; }, 0);
+if (!(tot > R)) return "Los pagos tienen que sumar más que el dinero recibido.";
+function vp(r) { var s = 0; for (var t = 0; t < F.length; t++) s += F[t] / Math.pow(1 + r, t + 1); return s; }
+var lo = 0, hi = 1;
+while (vp(hi) > R && hi < 1e6) hi *= 2;
+for (var it = 0; it < 200; it++) { var mid = (lo + hi) / 2; if (vp(mid) > R) lo = mid; else hi = mid; }
+var r = (lo + hi) / 2;
+return [
+  ["TAE (coste efectivo anual)", (Math.pow(1 + r, p) - 1) * 100, "pct"],
+  ["Interés por periodo (TIR)", r * 100, "pct"],
+  ["Interés nominal anual equivalente (TIN)", r * p * 100, "pct"],
+  ["Total que pagas", tot, "eur"],
+  ["Coste total (pagos − recibido)", tot - R, "eur"],
+  ["Número de pagos", F.length, "int"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste efectivo de un préstamo es el interés que iguala lo que recibes con el valor actual de todo lo que pagas. Es la <strong>tasa interna de rentabilidad (TIR)</strong> de la operación:</p>
+<code class="formula">recibido = Σ pago<sub>t</sub> ÷ (1 + r)<sup>t</sup> · TAE = (1 + r)<sup>periodos al año</sup> − 1</code>
+<p>La calculadora busca ese interés r por aproximaciones sucesivas. Sirve para préstamos con carencia, cuotas que cambian, pagos extra o un pago final grande, donde las fórmulas normales no valen.</p>
+<h2>Ejemplo</h2>
+<p>Recibes 9.800 € (10.000 € menos 200 € de comisión) y pagas 3 cuotas de 50 €, 21 de 460 € y una final de 1.000 €. En total pagas 10.810 €. El interés mensual efectivo es del 0,67 % y la <strong>TAE, del 8,34 %</strong>.</p>
+<h2>Ten en cuenta</h2>
+<p>Pon como dinero recibido lo que llega de verdad a tu cuenta: el importe menos comisiones de apertura, gastos de estudio y otros cobros al firmar. Si hay gastos que se pagan con cada cuota, como un seguro obligatorio, súmalos a los pagos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre TIR y TAE?", "La TIR es el interés efectivo de cada periodo (por ejemplo, mensual). La TAE es ese mismo interés pasado a un año con capitalización compuesta."),
+            ("¿Cómo pongo una carencia?", "Escribe los pagos de esos meses: si solo pagas intereses, su importe; si no pagas nada, un 0. Por ejemplo, «0x6 300x30»."),
+            ("¿Coincide con la TAE del banco?", "Debería ser muy parecida si incluyes los mismos gastos. La TAE oficial puede diferir algo por los días exactos de cada mes."),
+        ],
+        "relacionadas": ["tae-prestamo-comisiones", "tae", "hipoteca-carencia", "interes-prestamo-segun-cuota"],
+    },
+    {
+        "slug": "compensa-refinanciar-prestamo",
+        "titulo": "¿Compensa refinanciar un préstamo?",
+        "titulo_seo": "¿Compensa refinanciar un préstamo? Ahorro real restando gastos",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara seguir con tu préstamo o refinanciarlo con otro a distinto interés y plazo, contando la comisión de cancelación y los gastos.",
+        "palabras": ["compensa refinanciar prestamo", "refinanciar prestamo personal", "cambiar prestamo a otro banco", "subrogar prestamo personal", "refinanciacion ahorro", "comision cancelacion prestamo"],
+        "intro": "Escribe lo que te queda por pagar, el interés y los meses de tu préstamo, y las condiciones del nuevo. Verás la cuota de cada opción, lo que pagarás en total y si compensa.",
+        "campos": [
+            {"id": "D", "etiqueta": "Lo que te queda por pagar", "valor": 12000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t1", "etiqueta": "Interés del préstamo actual (TIN)", "valor": 9, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "m1", "etiqueta": "Meses que te quedan", "valor": 48, "unidad": "meses", "min": 1, "max": 600, "paso": 1},
+            {"id": "t2", "etiqueta": "Interés del préstamo nuevo (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "m2", "etiqueta": "Plazo del préstamo nuevo", "valor": 48, "unidad": "meses", "min": 1, "max": 600, "paso": 1},
+            {"id": "cc", "etiqueta": "Comisión por cancelar el préstamo actual", "valor": 1, "unidad": "%", "min": 0, "paso": 0.1, "ayuda": "Sobre lo que te queda por pagar. Mira tu contrato."},
+            {"id": "g", "etiqueta": "Gastos del préstamo nuevo (apertura, estudio…)", "valor": 150, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var D = Number(v.D), i1 = (Number(v.t1) || 0) / 1200, n1 = Math.round(Number(v.m1)), i2 = (Number(v.t2) || 0) / 1200, n2 = Math.round(Number(v.m2)), cc = (Number(v.cc) || 0) / 100, g = Number(v.g) || 0;
+if (!(D > 0)) return "Escribe lo que te queda por pagar.";
+if (!(n1 >= 1) || !(n2 >= 1)) return "Escribe los plazos.";
+function cuota(C, i, n) { return i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n)); }
+var c1 = cuota(D, i1, n1), c2 = cuota(D, i2, n2);
+var gastos = D * cc + g;
+var tot1 = c1 * n1, tot2 = c2 * n2 + gastos;
+var ah = tot1 - tot2;
+var r = [
+  ["¿Compensa refinanciar?", ah > 0 ? "Sí: ahorras dinero en total" : (ah < 0 ? "No: pagarías más en total" : "Da igual"), "texto"],
+  ["Ahorro total (negativo si pierdes)", ah, "eur"],
+  ["Cuota actual", c1, "eur"],
+  ["Cuota con el préstamo nuevo", c2, "eur"],
+  ["Diferencia de cuota al mes", c1 - c2, "eur"],
+  ["Total que pagarás si sigues", tot1, "eur"],
+  ["Total que pagarás si refinancias (con gastos)", tot2, "eur"],
+  ["Gastos del cambio", gastos, "eur"],
+];
+if (c2 < c1 && gastos > 0) r.push(["Meses para recuperar los gastos con la rebaja de cuota", gastos / (c1 - c2), "meses"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota de cada opción con el sistema francés sobre lo que te queda por pagar y se compara todo lo que pagarás hasta el final. A la opción de refinanciar se le suman la comisión de cancelación del préstamo actual y los gastos del nuevo:</p>
+<code class="formula">ahorro = cuota actual × meses que quedan − (cuota nueva × plazo nuevo + comisión de cancelación + gastos)</code>
+<h2>Ejemplo</h2>
+<p>Te quedan 12.000 € al 9 % durante 48 meses (cuota de 298,62 €). Un préstamo nuevo al 6 % a 48 meses tiene una cuota de 281,82 €. Con un 1 % de cancelación (120 €) y 150 € de gastos, pagas en total 13.797,38 € en lugar de 14.333,78 €: <strong>ahorras 536,41 €</strong> y recuperas los gastos en 16 meses.</p>
+<h2>Ten en cuenta</h2>
+<p>Alargar el plazo baja la cuota pero suele subir el total pagado, aunque el interés sea menor: la calculadora te lo muestra. Revisa en tu contrato la comisión por amortización anticipada; en los préstamos al consumo la ley la limita, y en muchos contratos no se cobra.</p>
+""",
+        "faq": [
+            ("¿Compensa refinanciar si solo baja la cuota?", "No necesariamente. Si la cuota baja porque alargas el plazo, puedes acabar pagando más en total. Mira el ahorro total, no solo la cuota."),
+            ("¿Qué gastos tiene refinanciar?", "La comisión de cancelación del préstamo actual y los gastos del nuevo: apertura, estudio y, a veces, un seguro vinculado."),
+            ("¿Y si refinancio para pagar varias deudas?", "Usa la calculadora de reunificar deudas, que compara varias deudas con un solo préstamo."),
+        ],
+        "relacionadas": ["reunificar-deudas", "cambiar-hipoteca-de-banco", "comision-amortizacion-anticipada", "comparar-prestamos"],
+    },
+    {
+        "slug": "prestamo-moto-cuota",
+        "titulo": "Cuota de un préstamo para una moto",
+        "titulo_seo": "Financiar una moto: cuota, intereses, TAE y coste al mes con el seguro",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota mensual de financiar una moto, los intereses, la TAE con la comisión de apertura y lo que te cuesta al mes contando el seguro.",
+        "palabras": ["financiar moto", "cuota prestamo moto", "financiacion moto calculadora", "prestamo para moto", "cuanto pago al mes por una moto", "financiar scooter"],
+        "intro": "Escribe el precio de la moto, la entrada, el interés, el plazo, la comisión y el seguro. Verás la cuota, lo que pagas de intereses y lo que te cuesta la moto cada mes.",
+        "campos": [
+            {"id": "P", "etiqueta": "Precio de la moto", "valor": 8000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "E", "etiqueta": "Entrada", "valor": 1000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "n", "etiqueta": "Plazo", "valor": 48, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "ap", "etiqueta": "Comisión de apertura", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "seg", "etiqueta": "Seguro de la moto al año", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var P = Number(v.P), E = Number(v.E) || 0, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.n)), ap = (Number(v.ap) || 0) / 100, seg = Number(v.seg) || 0;
+if (!(P > 0)) return "Escribe el precio de la moto.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var C = P - E;
+if (!(C > 0)) return "La entrada cubre el precio: no hace falta financiar.";
+function cuota(C, i, n) { return i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n)); }
+var c = cuota(C, i, n), com = C * ap;
+var lo = 0, hi = 1, R = C - com;
+for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; var vp = mid === 0 ? c * n : c * (1 - Math.pow(1 + mid, -n)) / mid; if (vp > R) lo = mid; else hi = mid; }
+var tae = (Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100;
+return [
+  ["Cuota mensual", c, "eur"],
+  ["Coste al mes con el seguro", c + seg / 12, "eur"],
+  ["Importe financiado", C, "eur"],
+  ["Intereses", c * n - C, "eur"],
+  ["Comisión de apertura", com, "eur"],
+  ["TAE aproximada", tae, "pct"],
+  ["Total pagado por la moto (entrada + cuotas + comisión)", E + c * n + com, "eur"],
+  ["Sobrecoste frente a pagar al contado", c * n + com - C, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se financia el precio menos la entrada. La cuota se calcula con el sistema francés, igual que la de cualquier préstamo:</p>
+<code class="formula">cuota = financiado × i ÷ (1 − (1 + i)<sup>−n</sup>) · i = TIN ÷ 12</code>
+<p>La TAE tiene en cuenta que la comisión de apertura se paga al firmar: es el interés anual con el que lo que recibes de verdad (financiado menos comisión) iguala a las cuotas.</p>
+<h2>Ejemplo</h2>
+<p>Una moto de 8.000 € con 1.000 € de entrada, al 8 % a 48 meses y con un 2 % de comisión: financias 7.000 € y la cuota es de <strong>170,89 €</strong>. Con un seguro de 300 € al año, la moto te cuesta 195,89 € al mes. Pagas 1.202,74 € de intereses y 140 € de comisión; la TAE es del 9,4 %.</p>
+<h2>Ten en cuenta</h2>
+<p>Muchos concesionarios ofrecen financiación con un TIN bajo pero con comisiones o un seguro obligatorio que suben la TAE. Compara siempre la TAE y el total pagado, y pregunta si puedes amortizar antes sin comisión.</p>
+""",
+        "faq": [
+            ("¿Es mejor financiar la moto en el concesionario o con un préstamo personal?", "Depende de la TAE y de las condiciones. La del concesionario a veces lleva descuentos en el precio, pero también comisiones o seguros vinculados. Compara el total pagado."),
+            ("¿El seguro entra en la cuota?", "No, salvo que lo financies. Aquí lo sumamos aparte para que veas lo que te cuesta la moto cada mes."),
+            ("¿Cuánta entrada conviene dar?", "Cuanta más entrada, menos intereses. Pero no te quedes sin colchón para imprevistos."),
+        ],
+        "relacionadas": ["cuota-prestamo-coche", "financiar-coche-o-pagar-al-contado", "tae-prestamo-comisiones", "prestamo-personal"],
+    },
 ]

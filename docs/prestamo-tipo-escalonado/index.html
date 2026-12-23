@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préstamo o hipoteca con tipo escalonado: cuota de cada tramo | TodoCalcula</title>
+<meta name="description" content="Calcula la cuota de cada tramo de un préstamo o hipoteca cuyo interés cambia por tramos de años y los intereses totales que pagarás.">
+<link rel="canonical" href="https://todocalcula.es/prestamo-tipo-escalonado/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Préstamo o hipoteca con tipo escalonado: cuota de cada tramo | TodoCalcula">
+<meta property="og:description" content="Calcula la cuota de cada tramo de un préstamo o hipoteca cuyo interés cambia por tramos de años y los intereses totales que pagarás.">
+<meta property="og:url" content="https://todocalcula.es/prestamo-tipo-escalonado/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Préstamo con tipo de interés escalonado", "url": "https://todocalcula.es/prestamo-tipo-escalonado/", "description": "Calcula la cuota de cada tramo de un préstamo o hipoteca cuyo interés cambia por tramos de años y los intereses totales que pagarás.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo escribo los tramos?", "acceptedAnswer": {"@type": "Answer", "text": "Cada tramo es un número de años y un interés separados por un espacio, y los tramos se separan con punto y coma: «2 1,5; 3 3; 20 4»."}}, {"@type": "Question", "name": "¿Qué pasa si los tramos no llegan al plazo?", "acceptedAnswer": {"@type": "Answer", "text": "Se supone que el interés del último tramo se mantiene hasta el final."}}, {"@type": "Question", "name": "¿Es lo mismo que una hipoteca mixta?", "acceptedAnswer": {"@type": "Answer", "text": "Una hipoteca mixta es un caso concreto con dos tramos: unos años a tipo fijo y el resto a variable. Aquí puedes poner tantos tramos como quieras."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Préstamo con tipo de interés escalonado", "item": "https://todocalcula.es/prestamo-tipo-escalonado/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Préstamo con tipo de interés escalonado</span></nav>
+  <h1>Préstamo con tipo de interés escalonado</h1>
+  <p class="intro">Escribe el importe, el plazo y los tramos: cuántos años dura cada uno y su interés. Verás la cuota de cada tramo, lo que queda por pagar al cambiar y los intereses totales.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="C"><span class="et">Importe del préstamo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="C" name="C" value="150000"><span>€</span></div></label><label class="campo" for="anios"><span class="et">Plazo total</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="50" id="anios" name="anios" value="25"><span>años</span></div></label><label class="campo" for="tr"><span class="et">Tramos: años e interés de cada uno</span><input type="text" autocomplete="off" id="tr" name="tr" value="2 1,5; 3 3; 20 4" placeholder="Por ejemplo: 2 1,5; 3 3; 20 4 (2 años al 1,5 %, 3 al 3 % y 20 al 4 %)"><small>Separa los tramos con punto y coma. Si los tramos suman menos años que el plazo, el último interés se mantiene hasta el final.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En un préstamo con <strong>tipo escalonado</strong> el interés cambia en fechas fijadas en el contrato. Al empezar cada tramo, la cuota se recalcula con el sistema francés sobre lo que queda por pagar, los meses que faltan y el nuevo interés:</p>
+<code class="formula">cuota = pendiente × i ÷ (1 − (1 + i)<sup>−meses que faltan</sup>) · i = interés del tramo ÷ 12</code>
+<p>Después se suman los intereses de todos los meses.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € a 25 años: 2 años al 1,5 %, 3 al 3 % y 20 al 4 %. La cuota empieza en 599,90 €, sube a 702,62 € y acaba en 767,71 €. Pagas en total <strong>73.942,69 €</strong> de intereses.</p>
+<h2>Ten en cuenta</h2>
+<p>Los tipos escalonados se usan como gancho: un interés bajo los primeros años que luego sube. Compara siempre el coste total y la cuota más alta, no solo la del primer año. Si los tramos son de euríbor más diferencial, prueba varios euríbor con la calculadora de escenarios.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo escribo los tramos?</summary><p>Cada tramo es un número de años y un interés separados por un espacio, y los tramos se separan con punto y coma: «2 1,5; 3 3; 20 4».</p></details><details><summary>¿Qué pasa si los tramos no llegan al plazo?</summary><p>Se supone que el interés del último tramo se mantiene hasta el final.</p></details><details><summary>¿Es lo mismo que una hipoteca mixta?</summary><p>Una hipoteca mixta es un caso concreto con dos tramos: unos años a tipo fijo y el resto a variable. Aquí puedes poner tantos tramos como quieras.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../hipoteca-mixta/"><strong>Calculadora de hipoteca mixta</strong><span>Calcula la cuota de una hipoteca mixta en los años a tipo fijo y después con euríbor más diferencial, y cuánto pagarás de intereses en total.</span></a><a class="tarjeta" href="../hipoteca-variable-escenarios-euribor/"><strong>Cuota de la hipoteca variable con varios euríbor</strong><span>Compara de un vistazo la cuota de tu hipoteca variable con varios valores del euríbor: cuánto subiría o bajaría al mes y al año en cada escenario.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuadro-amortizacion-prestamo/"><strong>Cuadro de amortización de un préstamo (sistema francés)</strong><span>Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "C", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "tr", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var C = Number(v.C), N = Math.round(Number(v.anios) * 12);
+if (!(C > 0)) return "Escribe el importe del préstamo.";
+if (!(N >= 1)) return "Escribe el plazo.";
+var partes = String(v.tr || "").split(";").map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+if (!partes.length) return "Escribe al menos un tramo.";
+var tramos = [];
+for (var k = 0; k < partes.length; k++) {
+  var p = partes[k].replace(/,/g, ".").split(/\s+/);
+  var a = Number(p[0]), t = Number(p[1]);
+  if (p.length < 2 || !(a > 0) || !(t >= 0)) return "Revisa el tramo " + (k + 1) + ": escribe los años y el interés.";
+  tramos.push([Math.round(a * 12), t]);
+}
+var tot = tramos.reduce(function (s, x) { return s + x[0]; }, 0);
+if (tot > N) return "Los tramos suman más años que el plazo.";
+if (tot < N) tramos[tramos.length - 1][0] += N - tot;
+var saldo = C, quedan = N, mes = 0, intereses = 0, r = [], cuotas = [];
+for (var k = 0; k < tramos.length; k++) {
+  var m = tramos[k][0], i = tramos[k][1] / 1200;
+  var c = i === 0 ? saldo / quedan : saldo * i / (1 - Math.pow(1 + i, -quedan));
+  var ini = saldo;
+  for (var j = 0; j < m; j++) { var it = saldo * i; intereses += it; saldo -= c - it; }
+  r.push(["Cuota del tramo " + (k + 1) + " (años " + (mes / 12 + 1).toLocaleString("es-ES", {maximumFractionDigits: 1}) + " a " + ((mes + m) / 12).toLocaleString("es-ES", {maximumFractionDigits: 1}) + ", " + tramos[k][1].toLocaleString("es-ES") + " %)", c, "eur"]);
+  r.push(["Pendiente al empezar el tramo " + (k + 1), ini, "eur"]);
+  cuotas.push(c);
+  mes += m; quedan -= m;
+}
+r.unshift(["Intereses totales", intereses, "eur"]);
+r.push(["Total pagado", C + intereses, "eur"]);
+r.push(["Diferencia entre la cuota más alta y la más baja", Math.max.apply(null, cuotas) - Math.min.apply(null, cuotas), "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

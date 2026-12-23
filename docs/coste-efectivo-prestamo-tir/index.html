@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIR de un préstamo con pagos irregulares: coste efectivo y TAE | TodoCalcula</title>
+<meta name="description" content="Calcula el interés efectivo (TIR) y la TAE de un préstamo con cuotas distintas, carencias o pagos extra, a partir de lo que recibes y lo que pagas.">
+<link rel="canonical" href="https://todocalcula.es/coste-efectivo-prestamo-tir/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TIR de un préstamo con pagos irregulares: coste efectivo y TAE | TodoCalcula">
+<meta property="og:description" content="Calcula el interés efectivo (TIR) y la TAE de un préstamo con cuotas distintas, carencias o pagos extra, a partir de lo que recibes y lo que pagas.">
+<meta property="og:url" content="https://todocalcula.es/coste-efectivo-prestamo-tir/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Coste efectivo (TIR) de un préstamo con pagos irregulares", "url": "https://todocalcula.es/coste-efectivo-prestamo-tir/", "description": "Calcula el interés efectivo (TIR) y la TAE de un préstamo con cuotas distintas, carencias o pagos extra, a partir de lo que recibes y lo que pagas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre TIR y TAE?", "acceptedAnswer": {"@type": "Answer", "text": "La TIR es el interés efectivo de cada periodo (por ejemplo, mensual). La TAE es ese mismo interés pasado a un año con capitalización compuesta."}}, {"@type": "Question", "name": "¿Cómo pongo una carencia?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe los pagos de esos meses: si solo pagas intereses, su importe; si no pagas nada, un 0. Por ejemplo, «0x6 300x30»."}}, {"@type": "Question", "name": "¿Coincide con la TAE del banco?", "acceptedAnswer": {"@type": "Answer", "text": "Debería ser muy parecida si incluyes los mismos gastos. La TAE oficial puede diferir algo por los días exactos de cada mes."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Coste efectivo (TIR) de un préstamo con pagos irregulares", "item": "https://todocalcula.es/coste-efectivo-prestamo-tir/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Coste efectivo (TIR) de un préstamo con pagos irregulares</span></nav>
+  <h1>Coste efectivo (TIR) de un préstamo con pagos irregulares</h1>
+  <p class="intro">Escribe el dinero que recibes de verdad y la lista de pagos en orden. Para repetir un pago usa una x: «300x12» son doce pagos de 300 €. Verás el interés efectivo y la TAE.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="R"><span class="et">Dinero que recibes (importe menos comisiones y gastos)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="R" name="R" value="9800"><span>€</span></div></label><label class="campo" for="pagos"><span class="et">Pagos en orden, uno por periodo</span><input type="text" autocomplete="off" id="pagos" name="pagos" value="50x3 460x21 1000" placeholder="Por ejemplo: 50x3 460x21 1000 (3 pagos de 50 €, 21 de 460 € y uno de 1.000 €)"><small>Separa los pagos con espacios. Un 0 es un periodo sin pago.</small></label><label class="campo" for="p"><span class="et">Cada cuánto se paga</span><select id="p" name="p"><option value="12" selected>Cada mes</option><option value="4">Cada trimestre</option><option value="2">Cada semestre</option><option value="1">Cada año</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El coste efectivo de un préstamo es el interés que iguala lo que recibes con el valor actual de todo lo que pagas. Es la <strong>tasa interna de rentabilidad (TIR)</strong> de la operación:</p>
+<code class="formula">recibido = Σ pago<sub>t</sub> ÷ (1 + r)<sup>t</sup> · TAE = (1 + r)<sup>periodos al año</sup> − 1</code>
+<p>La calculadora busca ese interés r por aproximaciones sucesivas. Sirve para préstamos con carencia, cuotas que cambian, pagos extra o un pago final grande, donde las fórmulas normales no valen.</p>
+<h2>Ejemplo</h2>
+<p>Recibes 9.800 € (10.000 € menos 200 € de comisión) y pagas 3 cuotas de 50 €, 21 de 460 € y una final de 1.000 €. En total pagas 10.810 €. El interés mensual efectivo es del 0,67 % y la <strong>TAE, del 8,34 %</strong>.</p>
+<h2>Ten en cuenta</h2>
+<p>Pon como dinero recibido lo que llega de verdad a tu cuenta: el importe menos comisiones de apertura, gastos de estudio y otros cobros al firmar. Si hay gastos que se pagan con cada cuota, como un seguro obligatorio, súmalos a los pagos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre TIR y TAE?</summary><p>La TIR es el interés efectivo de cada periodo (por ejemplo, mensual). La TAE es ese mismo interés pasado a un año con capitalización compuesta.</p></details><details><summary>¿Cómo pongo una carencia?</summary><p>Escribe los pagos de esos meses: si solo pagas intereses, su importe; si no pagas nada, un 0. Por ejemplo, «0x6 300x30».</p></details><details><summary>¿Coincide con la TAE del banco?</summary><p>Debería ser muy parecida si incluyes los mismos gastos. La TAE oficial puede diferir algo por los días exactos de cada mes.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tae-prestamo-comisiones/"><strong>TAE de un préstamo con comisiones</strong><span>Calcula la TAE real de un préstamo a partir del TIN, la comisión de apertura, los gastos iniciales y los gastos mensuales, como el seguro.</span></a><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../hipoteca-carencia/"><strong>Calculadora de préstamo o hipoteca con carencia</strong><span>Calcula la cuota de un préstamo o hipoteca con carencia: lo que pagas durante la carencia, la cuota después y cuántos intereses de más te cuesta.</span></a><a class="tarjeta" href="../interes-prestamo-segun-cuota/"><strong>¿Qué interés me cobran? Calcula el TIN y la TAE según la cuota</strong><span>Descubre el TIN y la TAE reales de un préstamo a partir del importe, la cuota mensual y el número de cuotas, con la comisión de apertura si la hay.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "R", "tipo": "numero"}, {"id": "pagos", "tipo": "texto"}, {"id": "p", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var R = Number(v.R), p = Number(v.p) || 12;
+if (!(R > 0)) return "Escribe el dinero que recibes.";
+var toks = String(v.pagos || "").replace(/;/g, " ").trim().split(/\s+/), F = [];
+for (var k = 0; k < toks.length; k++) {
+  if (!toks[k]) continue;
+  var m = toks[k].replace(/\./g, "").replace(",", ".").split(/[x×*]/i);
+  var a = Number(m[0]), veces = m.length > 1 ? Math.round(Number(m[1])) : 1;
+  if (!(a >= 0) || !(veces >= 1) || veces > 2000) return "Revisa el pago «" + toks[k] + "».";
+  for (var j = 0; j < veces; j++) F.push(a);
+}
+if (!F.length) return "Escribe los pagos.";
+if (F.length > 2000) return "Demasiados pagos.";
+var tot = F.reduce(function (s, x) { return s + x; }, 0);
+if (!(tot > R)) return "Los pagos tienen que sumar más que el dinero recibido.";
+function vp(r) { var s = 0; for (var t = 0; t < F.length; t++) s += F[t] / Math.pow(1 + r, t + 1); return s; }
+var lo = 0, hi = 1;
+while (vp(hi) > R && hi < 1e6) hi *= 2;
+for (var it = 0; it < 200; it++) { var mid = (lo + hi) / 2; if (vp(mid) > R) lo = mid; else hi = mid; }
+var r = (lo + hi) / 2;
+return [
+  ["TAE (coste efectivo anual)", (Math.pow(1 + r, p) - 1) * 100, "pct"],
+  ["Interés por periodo (TIR)", r * 100, "pct"],
+  ["Interés nominal anual equivalente (TIN)", r * p * 100, "pct"],
+  ["Total que pagas", tot, "eur"],
+  ["Coste total (pagos − recibido)", tot - R, "eur"],
+  ["Número de pagos", F.length, "int"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
