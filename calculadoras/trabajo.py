@@ -1700,4 +1700,254 @@ return [
         ],
         "relacionadas": ["subida-salarial", "perdida-poder-adquisitivo", "sueldo-neto-espana", "comparar-ofertas-trabajo"],
     },
+    {
+        "slug": "salario-minimo-por-horas",
+        "titulo": "Salario mínimo por horas, día y mes",
+        "titulo_seo": "Salario mínimo 2026 y 2027 por hora, por día y al mes (también a media jornada)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el salario mínimo interprofesional (SMI) de 2026 o 2027 que te corresponde por mes, por día y por hora según tus horas semanales.",
+        "palabras": ["salario minimo por horas", "smi 2027", "smi 2026", "salario minimo media jornada", "cuanto es el salario minimo por hora", "smi jornada parcial"],
+        "intro": "Elige el año y escribe tus horas semanales. Verás el salario mínimo que te corresponde al mes (en 14 o en 12 pagas), al año, por día y una aproximación por hora.",
+        "campos": [
+            {"id": "a", "etiqueta": "Año", "tipo": "opciones", "valor": 2027, "opciones": [(2027, "2027 (Real Decreto 1013/2026)"), (2026, "2026 (Real Decreto 126/2026)")]},
+            {"id": "h", "etiqueta": "Horas semanales de tu contrato", "valor": 40, "unidad": "horas", "min": 0, "max": 40, "paso": 0.5, "ayuda": "La jornada completa son 40 horas. Si tu convenio fija una jornada completa menor, el mínimo se calcula sobre esa jornada."},
+            {"id": "jc", "etiqueta": "Jornada completa de tu convenio", "valor": 40, "unidad": "horas", "min": 1, "max": 40, "paso": 0.5},
+        ],
+        "calculo": r"""
+var t = Number(v.a) === 2026 ? {dia: 40.70, mes: 1221, an: 17094} : {dia: 42.87, mes: 1286, an: 18004};
+var h = Number(v.h), jc = Number(v.jc);
+if (!(h > 0)) return "Escribe tus horas semanales.";
+if (!(jc > 0)) return "Escribe la jornada completa.";
+if (h > jc) return "Las horas de tu contrato no pueden superar la jornada completa.";
+var p = h / jc, an = t.an * p;
+return [
+  ["Salario mínimo al mes (14 pagas)", t.mes * p, "eur"],
+  ["Salario mínimo al mes (12 pagas, extras prorrateadas)", an / 12, "eur"],
+  ["Salario mínimo al año", an, "eur"],
+  ["Salario mínimo por día", t.dia * p, "eur"],
+  ["Por hora pagada, aproximado (incluye vacaciones y pagas)", an / (h * 365 / 7), "eur"],
+  ["Proporción de jornada", p * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El salario mínimo interprofesional se fija para la jornada completa. Si trabajas menos horas, cobras la parte proporcional:</p>
+<code class="formula">SMI que te corresponde = SMI de jornada completa × horas de tu contrato ÷ horas de la jornada completa</code>
+<h2>Cuantías oficiales</h2>
+<ul>
+<li><strong>2027</strong> (Real Decreto 1013/2026, BOE del 19 de noviembre de 2026, en vigor del 1 de enero al 31 de diciembre de 2027): 42,87 €/día o 1.286 €/mes, con un mínimo de 18.004 € al año.</li>
+<li><strong>2026</strong> (Real Decreto 126/2026, BOE): 40,70 €/día o 1.221 €/mes, con un mínimo de 17.094 € al año.</li>
+</ul>
+<p>El salario mensual se cobra en 14 pagas (12 meses y 2 pagas extra). La ley no fija un SMI por hora para el trabajo general: la cifra por hora de esta calculadora es una aproximación que reparte el salario anual entre todas las horas pagadas del año, vacaciones incluidas. Solo las empleadas y empleados de hogar que trabajan por horas tienen un precio por hora oficial.</p>
+<h2>Ejemplo</h2>
+<p>En 2027, con un contrato de 20 horas semanales sobre 40, te corresponden como mínimo <strong>643 € al mes en 14 pagas</strong>, 9.002 € al año y 21,44 € por día.</p>
+""",
+        "faq": [
+            ("¿El SMI es bruto o neto?", "Es bruto: de él se descuentan las cotizaciones a la Seguridad Social. Con el SMI no se suele pagar IRPF."),
+            ("¿Cuánto es el SMI en 12 pagas?", "En 2027, 18.004 € ÷ 12 = 1.500,33 € al mes con las pagas extra prorrateadas. En 2026 eran 1.424,50 €."),
+            ("¿Y el precio por hora de una empleada de hogar?", "Para empleadas de hogar por horas en régimen externo, el mínimo es de 10,06 € por hora trabajada en 2027 (9,55 € en 2026). Usa la calculadora del precio por hora de una empleada del hogar."),
+        ],
+        "relacionadas": ["precio-hora-empleada-hogar", "sueldo-por-hora", "sueldo-neto-espana", "sueldo-pagas"],
+    },
+    {
+        "slug": "precio-hora-empleada-hogar",
+        "titulo": "Precio por hora de una empleada del hogar",
+        "titulo_seo": "Sueldo mínimo de una empleada del hogar por horas en 2026 y 2027",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el sueldo mínimo de una empleada o empleado del hogar por horas según las horas a la semana, con el precio por hora oficial de 2026 y 2027.",
+        "palabras": ["precio hora empleada hogar 2027", "salario minimo empleada de hogar por horas", "cuanto pagar a una asistenta por hora", "sueldo empleada hogar", "empleada hogar 10,06 euros hora", "precio hora limpieza casa"],
+        "intro": "Elige el año y escribe las horas a la semana y el precio por hora que pagas. Verás el mínimo legal, lo que pagas al mes y si estás por encima del salario mínimo.",
+        "campos": [
+            {"id": "a", "etiqueta": "Año", "tipo": "opciones", "valor": 2027, "opciones": [(2027, "2027"), (2026, "2026")]},
+            {"id": "h", "etiqueta": "Horas de trabajo a la semana", "valor": 6, "unidad": "horas", "min": 0, "max": 60, "paso": 0.5},
+            {"id": "p", "etiqueta": "Precio por hora que pagas (0 = el mínimo)", "valor": 0, "unidad": "€", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var min = Number(v.a) === 2026 ? 9.55 : 10.06, h = Number(v.h), p = Number(v.p) || 0;
+if (!(h > 0)) return "Escribe las horas a la semana.";
+var pr = p > 0 ? p : min, sem = h * pr, mes = sem * 52 / 12;
+var r = [
+  ["Precio mínimo por hora (" + v.a + ")", min, "eur"],
+  ["Lo que pagas a la semana", sem, "eur"],
+  ["Lo que pagas al mes (media)", mes, "eur"],
+  ["Lo que pagas al año", sem * 52, "eur"],
+];
+if (p > 0) r.unshift(["¿Cumple el mínimo?", p >= min ? "Sí, pagas " + (p - min).toFixed(2).replace(".", ",") + " € por hora por encima" : "No: faltan " + (min - p).toFixed(2).replace(".", ",") + " € por hora", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para las empleadas y empleados de hogar que trabajan por horas en régimen externo, el salario mínimo se fija por hora efectivamente trabajada. Ese precio ya incluye la parte proporcional del descanso semanal, las vacaciones y las pagas extra:</p>
+<code class="formula">sueldo al mes = horas a la semana × precio por hora × 52 ÷ 12</code>
+<h2>Cuantías oficiales</h2>
+<ul>
+<li><strong>2027</strong>: 10,06 € por hora trabajada (artículo 4.2 del Real Decreto 1013/2026, BOE del 19 de noviembre de 2026).</li>
+<li><strong>2026</strong>: 9,55 € por hora trabajada (artículo 4.2 del Real Decreto 126/2026, BOE).</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con 6 horas a la semana en 2027, el mínimo es de 60,36 € a la semana, unos <strong>261,56 € al mes</strong> y 3.138,72 € al año.</p>
+<h2>Ten en cuenta</h2>
+<p>Además del sueldo, quien contrata tiene que dar de alta a la persona en la Seguridad Social (Sistema Especial para Empleados de Hogar) y pagar las cotizaciones, que no están en este cálculo. Si la empleada trabaja a jornada completa o es interna, se aplica el salario mínimo mensual, no el precio por hora.</p>
+""",
+        "faq": [
+            ("¿El precio por hora incluye vacaciones y pagas extra?", "Sí. El precio mínimo por hora del real decreto ya incluye la parte proporcional del descanso semanal, las vacaciones y las dos pagas extra."),
+            ("¿Tengo que darla de alta si solo trabaja unas horas?", "Sí. Desde 2012 el alta corresponde siempre a quien la contrata, aunque trabaje pocas horas a la semana."),
+            ("¿Qué pasa si una semana trabaja más horas?", "Se pagan las horas reales trabajadas a su precio. Si acordáis un sueldo mensual fijo, no puede quedar por debajo del mínimo por las horas trabajadas."),
+        ],
+        "relacionadas": ["salario-minimo-por-horas", "sueldo-por-hora", "coste-empleado", "horas-trabajadas-semana"],
+    },
+    {
+        "slug": "horas-extra-compensadas-descanso",
+        "titulo": "Horas extra compensadas con descanso",
+        "titulo_seo": "Horas extra compensadas con descanso: días libres que me corresponden",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas horas y días libres te corresponden por tus horas extra y hasta qué fecha tienes que disfrutarlos según el Estatuto de los Trabajadores.",
+        "palabras": ["horas extra compensadas con descanso", "compensar horas extra con dias libres", "cuantos dias libres por horas extra", "horas extra descanso 4 meses", "horas extraordinarias compensacion", "bolsa de horas extra"],
+        "intro": "Escribe las horas extra que has hecho, cuántas horas de descanso da tu convenio por cada una, la duración de tu jornada y la fecha en que las hiciste. Verás los días libres y la fecha límite.",
+        "campos": [
+            {"id": "he", "etiqueta": "Horas extra realizadas", "valor": 12, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "eq", "etiqueta": "Horas de descanso por cada hora extra", "valor": 1, "unidad": "horas", "min": 0, "paso": 0.25, "ayuda": "Lo fija tu convenio o el contrato. Si no dice nada, se suele compensar hora por hora; algunos convenios dan 1,25 o 1,5 horas de descanso por cada hora extra."},
+            {"id": "jd", "etiqueta": "Horas de tu jornada diaria", "valor": 8, "unidad": "horas", "min": 0.5, "max": 24, "paso": 0.5},
+            {"id": "f", "etiqueta": "Fecha en que hiciste las horas extra", "tipo": "fecha", "valor": "hoy"},
+            {"id": "pag", "etiqueta": "Horas extra pagadas (no compensadas) este año", "valor": 0, "unidad": "horas", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var he = Number(v.he) || 0, eq = Number(v.eq) || 0, jd = Number(v.jd), pag = Number(v.pag) || 0;
+if (!(he > 0)) return "Escribe las horas extra.";
+if (!(jd > 0)) return "Escribe tu jornada diaria.";
+var p = String(v.f || "").split("-");
+if (p.length !== 3) return "Escribe la fecha.";
+var d = new Date(+p[0], p[1] - 1, +p[2]);
+if (isNaN(d)) return "Escribe la fecha.";
+var lim = new Date(d.getFullYear(), d.getMonth() + 4, d.getDate());
+if (lim.getDate() !== d.getDate()) lim = new Date(d.getFullYear(), d.getMonth() + 5, 0);
+var desc = he * eq;
+var fl = ("0" + lim.getDate()).slice(-2) + "/" + ("0" + (lim.getMonth() + 1)).slice(-2) + "/" + lim.getFullYear();
+return [
+  ["Horas de descanso que te corresponden", desc, "horas"],
+  ["Días libres completos", Math.floor(desc / jd + 1e-9), "dias"],
+  ["Horas sueltas que sobran", desc - Math.floor(desc / jd + 1e-9) * jd, "horas"],
+  ["Fecha límite para disfrutarlas (4 meses, si no hay pacto)", fl, "texto"],
+  ["Horas extra pagadas que te quedan hasta el límite de 80 al año", Math.max(0, 80 - pag), "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada hora extra se convierte en horas de descanso según la equivalencia de tu convenio, y esas horas se pasan a días dividiendo entre tu jornada diaria:</p>
+<code class="formula">horas de descanso = horas extra × equivalencia · días libres = horas de descanso ÷ horas de tu jornada</code>
+<h2>Qué dice la ley</h2>
+<p>Según el artículo 35 del Estatuto de los Trabajadores (texto vigente en diciembre de 2026, BOE), el convenio o el contrato decide si las horas extra se pagan o se compensan con tiempo de descanso retribuido. Si no hay pacto, se entiende que se compensan con descanso dentro de los <strong>cuatro meses siguientes</strong> a hacerlas. Además, no se pueden hacer más de 80 horas extra al año, pero no cuentan para ese límite las compensadas con descanso dentro de esos cuatro meses.</p>
+<h2>Ejemplo</h2>
+<p>Si haces 12 horas extra y tu convenio da 1 hora de descanso por cada una, con jornadas de 8 horas te corresponden 12 horas: <strong>1 día libre y 4 horas sueltas</strong>. Si las hiciste el 15 de enero, tendrías que disfrutarlas como tarde el 15 de mayo (si no hay otro pacto).</p>
+""",
+        "faq": [
+            ("¿Cuántas horas de descanso da cada hora extra?", "Las que diga el convenio o el contrato. El artículo 35 habla de «tiempos equivalentes de descanso retribuido»; muchos convenios fijan una hora por hora y otros mejoran esa equivalencia."),
+            ("¿Las horas compensadas cuentan para el límite de 80?", "No, si se compensan con descanso dentro de los cuatro meses siguientes. Las horas extra pagadas sí cuentan."),
+            ("¿Quién decide cuándo libro?", "Normalmente se acuerda entre empresa y trabajador, salvo que el convenio fije otra cosa. Conviene dejarlo por escrito."),
+        ],
+        "relacionadas": ["horas-extra", "jornada-anual-horas", "horas-trabajadas-semana", "turnos-rotativos-horas"],
+    },
+    {
+        "slug": "dietas-kilometraje-exentas",
+        "titulo": "Dietas y kilometraje exentos de IRPF",
+        "titulo_seo": "Calculadora de dietas y kilometraje exentos de IRPF: 0,26 €/km y manutención",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula qué parte de las dietas y del kilometraje que te paga la empresa está exenta de IRPF y qué parte tributa, con los límites oficiales.",
+        "palabras": ["dietas exentas irpf", "kilometraje exento 0,26", "dieta manutencion exenta", "cuanto se paga el kilometraje", "dietas con pernocta sin pernocta", "dietas tributan irpf"],
+        "intro": "Elige si el viaje es en España o en el extranjero y si duermes fuera, y escribe los días, la dieta diaria, los kilómetros y lo que te pagan por kilómetro. Verás la parte exenta y la que tributa.",
+        "campos": [
+            {"id": "lug", "etiqueta": "Destino", "tipo": "opciones", "valor": "es", "opciones": [("es", "España"), ("ex", "Extranjero")]},
+            {"id": "per", "etiqueta": "¿Duermes fuera (pernocta en otro municipio)?", "tipo": "opciones", "valor": "no", "opciones": [("no", "No, vuelvo a dormir a casa"), ("si", "Sí, duermo fuera")]},
+            {"id": "d", "etiqueta": "Días de desplazamiento", "valor": 10, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "dm", "etiqueta": "Dieta de manutención que te pagan al día", "valor": 30, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "km", "etiqueta": "Kilómetros recorridos con tu vehículo", "valor": 500, "unidad": "km", "min": 0, "paso": 1},
+            {"id": "pk", "etiqueta": "Lo que te pagan por kilómetro", "valor": 0.30, "unidad": "€/km", "min": 0, "paso": 0.01},
+        ],
+        "calculo": r"""
+var lim = v.lug === "ex" ? (v.per === "si" ? 91.35 : 48.08) : (v.per === "si" ? 53.34 : 26.67);
+var d = Number(v.d) || 0, dm = Number(v.dm) || 0, km = Number(v.km) || 0, pk = Number(v.pk) || 0;
+if (!(d > 0) && !(km > 0)) return "Escribe los días o los kilómetros.";
+var manT = d * dm, manE = d * Math.min(dm, lim), kmT = km * pk, kmE = km * Math.min(pk, 0.26);
+return [
+  ["Total exento de IRPF", manE + kmE, "eur"],
+  ["Total que tributa como sueldo", (manT - manE) + (kmT - kmE), "eur"],
+  ["Límite diario exento de manutención", lim, "eur"],
+  ["Manutención: exenta", manE, "eur"],
+  ["Manutención: tributa", manT - manE, "eur"],
+  ["Kilometraje: exento (0,26 €/km)", kmE, "eur"],
+  ["Kilometraje: tributa", kmT - kmE, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que la empresa te paga por dietas y kilometraje está exento de IRPF hasta unos límites. Lo que pasa de esos límites tributa como sueldo:</p>
+<code class="formula">exento = días × mínimo(dieta diaria, límite) + km × mínimo(precio por km, 0,26 €)</code>
+<h2>Límites oficiales</h2>
+<p>Según el artículo 9 del Reglamento del IRPF (Real Decreto 439/2007) y la Orden HFP/792/2023, que recoge la Agencia Tributaria y siguen vigentes en diciembre de 2026:</p>
+<ul>
+<li><strong>Manutención sin dormir fuera:</strong> 26,67 € al día en España y 48,08 € en el extranjero.</li>
+<li><strong>Manutención durmiendo fuera:</strong> 53,34 € al día en España y 91,35 € en el extranjero.</li>
+<li><strong>Alojamiento:</strong> exento lo que se justifique con factura.</li>
+<li><strong>Vehículo propio:</strong> 0,26 € por kilómetro, más los peajes y el aparcamiento justificados.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con 10 días en España sin dormir fuera y una dieta de 30 € al día, están exentos 266,70 € y tributan 33,30 €. Si haces 500 km y te pagan 0,30 €/km, están exentos 130 € y tributan 20 €. En total, <strong>396,70 € exentos</strong> y 53,30 € que tributan.</p>
+<h2>Ten en cuenta</h2>
+<p>Para que haya exención, el desplazamiento tiene que ser a un municipio distinto del de tu trabajo habitual y de tu casa, y la empresa debe poder acreditar el día, el lugar y el motivo. Los desplazamientos de más de nueve meses seguidos en el mismo municipio no se consideran dietas exentas.</p>
+""",
+        "faq": [
+            ("¿La empresa está obligada a pagar 0,26 €/km?", "No. 0,26 € es el límite exento de IRPF, no un mínimo obligatorio. Lo que pagues depende del convenio o del acuerdo con la empresa."),
+            ("¿Las dietas de comida dentro de mi ciudad están exentas?", "No. Las dietas solo están exentas por desplazamientos a un municipio distinto al de tu centro de trabajo habitual y al de tu residencia."),
+            ("¿Qué pasa con la parte que supera el límite?", "Se suma a tu sueldo en la nómina y lleva su retención de IRPF y sus cotizaciones."),
+        ],
+        "relacionadas": ["coste-ir-a-trabajar", "sueldo-neto-espana", "coste-viaje-coche", "comparar-ofertas-trabajo"],
+    },
+    {
+        "slug": "baja-accidente-laboral",
+        "titulo": "Baja por accidente laboral",
+        "titulo_seo": "Cuánto cobro de baja por accidente de trabajo: 75 % desde el día siguiente",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobras de baja por accidente de trabajo o enfermedad profesional según tu base de cotización, las horas extra y los días de baja.",
+        "palabras": ["baja por accidente laboral cuanto cobro", "baja accidente de trabajo 75%", "incapacidad temporal accidente trabajo", "calcular baja accidente laboral", "base reguladora accidente de trabajo", "baja enfermedad profesional"],
+        "intro": "Escribe tu base de cotización por contingencias profesionales del mes anterior (sale en la nómina), las horas extra del año pasado y los días de baja. Verás lo que cobras de prestación.",
+        "campos": [
+            {"id": "b", "etiqueta": "Base de cotización por contingencias profesionales del mes anterior", "valor": 2000, "unidad": "€", "min": 0, "paso": 10, "ayuda": "Aparece en tu nómina como «base de accidentes de trabajo y enfermedades profesionales» o «base AT y EP»."},
+            {"id": "hx", "etiqueta": "Horas extra cobradas en ese mes (incluidas en la base)", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "hxa", "etiqueta": "Horas extra cobradas el año natural anterior", "valor": 0, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "div", "etiqueta": "Cómo cobras el sueldo", "tipo": "opciones", "valor": 30, "opciones": [(30, "Sueldo mensual (se divide entre 30)"), (31, "Por días, mes de 31 días"), (28, "Por días, mes de 28 días"), (29, "Por días, mes de 29 días")]},
+            {"id": "d", "etiqueta": "Días de baja", "valor": 20, "unidad": "días", "min": 1, "paso": 1},
+            {"id": "comp", "etiqueta": "Complemento de la empresa hasta este % (0 = sin complemento)", "valor": 0, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "Muchos convenios obligan a la empresa a completar la prestación hasta el 100 % del sueldo en las bajas por accidente de trabajo."},
+        ],
+        "calculo": r"""
+var b = Number(v.b) || 0, hx = Number(v.hx) || 0, hxa = Number(v.hxa) || 0, div = Number(v.div) || 30, d = Math.round(Number(v.d) || 0), c = Number(v.comp) || 0;
+if (!(b > 0)) return "Escribe tu base de cotización.";
+if (hx > b) return "Las horas extra no pueden superar la base.";
+if (!(d > 0)) return "Escribe los días de baja.";
+var br = (b - hx) / div + hxa / 365, pd = br * 0.75, dp = d - 1;
+var r = [
+  ["Prestación total (desde el día siguiente a la baja)", pd * dp, "eur"],
+  ["Base reguladora diaria", br, "eur"],
+  ["Prestación por día (75 %)", pd, "eur"],
+  ["Días con prestación", dp, "dias"],
+];
+if (c > 75) r.push(["Con el complemento de la empresa hasta el " + c + " %", br * c / 100 * dp, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una baja por accidente de trabajo o enfermedad profesional, la Seguridad Social paga el <strong>75 % de la base reguladora desde el día siguiente a la baja</strong>. El día del accidente lo paga la empresa como un día de trabajo normal. La base reguladora diaria se calcula así:</p>
+<code class="formula">base reguladora = (base por contingencias profesionales del mes anterior − horas extra de ese mes) ÷ 30 + horas extra del año anterior ÷ 365</code>
+<p>Si cobras por días, en lugar de 30 se divide entre los días que tenía el mes anterior.</p>
+<h2>Fuente</h2>
+<p>Seguridad Social, «Prestación de Incapacidad Temporal» (consultada en diciembre de 2026): en accidente de trabajo y enfermedad profesional, el 75 % de la base reguladora desde el día siguiente al de la baja. La baja dura como máximo 365 días, prorrogables 180 más si se prevé la curación.</p>
+<h2>Ejemplo</h2>
+<p>Con una base de 2.000 € sin horas extra y sueldo mensual, la base reguladora es de 66,67 € al día y la prestación, de 50 € al día. En una baja de 20 días cobras <strong>950 €</strong> de prestación por 19 días, además del sueldo del día del accidente. Si tu convenio te complementa hasta el 100 %, cobrarías 1.266,67 € por esos 19 días.</p>
+""",
+        "faq": [
+            ("¿Desde qué día se cobra la baja por accidente de trabajo?", "Desde el día siguiente a la baja. El día del accidente la empresa te paga el salario completo."),
+            ("¿Necesito un mínimo de cotización?", "No. Al contrario que en la enfermedad común, en el accidente de trabajo no se exige un periodo mínimo cotizado."),
+            ("¿Quién me paga la baja?", "Normalmente la empresa te la adelanta en la nómina (pago delegado) y luego la descuenta de sus cotizaciones. La prestación la cubre la mutua o el INSS."),
+        ],
+        "relacionadas": ["baja-por-enfermedad", "sueldo-neto-espana", "paro-prestacion", "sueldo-por-dias-trabajados"],
+    },
 ]

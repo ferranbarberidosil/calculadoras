@@ -12,14 +12,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] horas-extra-compensadas-descanso — horas extra compensadas con descanso: días libres que me corresponden (trabajo-y-sueldo)
-- [ ] precio-hora-empleada-hogar — sueldo y precio por hora de una empleada del hogar con el salario mínimo vigente (necesita fuente oficial) (trabajo-y-sueldo)
-- [ ] dietas-kilometraje-exentas — dietas y kilometraje exentos de IRPF por desplazamientos de trabajo (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
-- [ ] permiso-nacimiento-fechas — fechas del permiso por nacimiento y cuidado de menor (necesita fuente oficial) (trabajo-y-sueldo)
+- [ ] permiso-nacimiento-fechas — (aplazada el 2026-12-23: el Gobierno ha anunciado una nueva ampliación del permiso a 20 semanas por progenitor; esperar a que la norma esté vigente) fechas del permiso por nacimiento y cuidado de menor (necesita fuente oficial) (trabajo-y-sueldo)
 - [ ] retribucion-flexible-ahorro — cuánto ahorro en IRPF con tickets restaurante, transporte y seguro médico (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
-- [ ] baja-accidente-laboral — cuánto cobro de baja por accidente de trabajo (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] capitalizar-paro — cuánto cobro si capitalizo el paro para emprender (necesita fuente del SEPE) (trabajo-y-sueldo)
-- [ ] salario-minimo-por-horas — salario mínimo por hora, día y mes con el SMI vigente (necesita fuente oficial) (trabajo-y-sueldo)
 - [ ] sueldo-neto-autonomo — cuánto me queda como autónomo tras cuota, IRPF y gastos (necesita fuente de la Agencia Tributaria y la Seguridad Social) (trabajo-y-sueldo)
 
 ## Hechas
@@ -535,3 +530,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] coste-ir-a-trabajar — publicada el 2026-12-23
 - [x] subida-salarial-revision-ipc — publicada el 2026-12-23
 - [x] dias-vacaciones-pendientes — descartada (repetida)
+- [x] salario-minimo-por-horas — publicada el 2026-12-23
+- [x] precio-hora-empleada-hogar — publicada el 2026-12-23
+- [x] horas-extra-compensadas-descanso — publicada el 2026-12-23
+- [x] dietas-kilometraje-exentas — publicada el 2026-12-23
+- [x] baja-accidente-laboral — publicada el 2026-12-23
