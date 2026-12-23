@@ -5343,4 +5343,375 @@ return r;
         ],
         "relacionadas": ["area-terreno-irregular", "area-figuras", "distancia-entre-dos-puntos", "determinante-matriz"],
     },
+    {
+        "slug": "correlacion-spearman",
+        "titulo": "Coeficiente de correlación de Spearman",
+        "titulo_seo": "Calcular el coeficiente de correlación de Spearman (rho) entre dos listas de datos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el coeficiente de correlación de rangos de Spearman (rho) entre dos variables, con los rangos, el valor p y su interpretación.",
+        "palabras": ["correlacion de spearman", "coeficiente de spearman", "rho de spearman", "correlacion por rangos", "correlacion no parametrica", "spearman calculadora"],
+        "intro": "Pega los valores de las dos variables en el mismo orden: el primero de X va con el primero de Y, y así sucesivamente.",
+        "campos": [
+            {"id": "x", "etiqueta": "Valores de la variable X", "tipo": "texto", "valor": "2 4 5 1 3 6 8 7 10 9", "ejemplo": "Por ejemplo: horas de estudio 2 4 5 1 3"},
+            {"id": "y", "etiqueta": "Valores de la variable Y (mismo orden)", "tipo": "texto", "valor": "5 6 7,5 4 5,5 7 9 8,5 9,5 6", "ejemplo": "Por ejemplo: notas 5 6 7,5 4 5,5"},
+        ],
+        "calculo": r"""
+function leer(txt) {
+  var tr = String(txt || "").trim().split(/[\s;]+/), xs = [];
+  for (var i = 0; i < tr.length; i++) {
+    if (tr[i] === "") continue;
+    var n = Number(tr[i].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + tr[i] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+  return xs;
+}
+function rangos(xs) {
+  var idx = xs.map(function (x, i) { return i; }).sort(function (a, b) { return xs[a] - xs[b]; }), r = new Array(xs.length), i = 0, emp = false;
+  while (i < idx.length) {
+    var j = i;
+    while (j + 1 < idx.length && xs[idx[j + 1]] === xs[idx[i]]) j++;
+    if (j > i) emp = true;
+    for (var k = i; k <= j; k++) r[idx[k]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return { r: r, emp: emp };
+}
+function lg(x) {
+  var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  var y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t);
+  var s = 1.000000000190015;
+  for (var j = 0; j < 6; j++) s += c[j] / ++y;
+  return -t + Math.log(2.5066282746310005 * s / x);
+}
+function cf(a, b, x) {
+  var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < 1e-300) d = 1e-300;
+  d = 1 / d; var h = d;
+  for (var m = 1; m <= 300; m++) {
+    var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d;
+    var del = d * c; h *= del;
+    if (Math.abs(del - 1) < 1e-12) break;
+  }
+  return h;
+}
+function ibeta(a, b, x) {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  var bt = Math.exp(lg(a + b) - lg(a) - lg(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * cf(a, b, x) / a : 1 - bt * cf(b, a, 1 - x) / b;
+}
+var X = leer(v.x), Y = leer(v.y);
+if (typeof X === "string") return X;
+if (typeof Y === "string") return Y;
+if (X.length !== Y.length) return "Las dos listas tienen que tener los mismos datos (ahora hay " + X.length + " y " + Y.length + ").";
+var n = X.length;
+if (n < 3) return "Hacen falta al menos 3 parejas de datos.";
+var RX = rangos(X), RY = rangos(Y), rx = RX.r, ry = RY.r, m = (n + 1) / 2, sxy = 0, sxx = 0, syy = 0, d2 = 0;
+for (var i = 0; i < n; i++) { sxy += (rx[i] - m) * (ry[i] - m); sxx += (rx[i] - m) * (rx[i] - m); syy += (ry[i] - m) * (ry[i] - m); d2 += (rx[i] - ry[i]) * (rx[i] - ry[i]); }
+if (sxx === 0 || syy === 0) return "Una de las variables tiene todos los valores iguales: la correlación no se puede calcular.";
+var rho = sxy / Math.sqrt(sxx * syy), ab = Math.abs(rho);
+var fuerza = ab >= 0.9 ? "muy fuerte" : ab >= 0.7 ? "fuerte" : ab >= 0.4 ? "moderada" : ab >= 0.2 ? "débil" : "muy débil o nula";
+var gl = n - 2, p;
+if (ab >= 1 - 1e-12) p = 0;
+else { var t = rho * Math.sqrt(gl / (1 - rho * rho)); p = ibeta(gl / 2, 0.5, gl / (gl + t * t)); }
+var fp = function (x) { return x < 0.0001 ? "< 0,0001" : x.toFixed(4).replace(".", ","); };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Coeficiente de Spearman (rho)", rho, "num"],
+  ["Interpretación", rho === 0 ? "Sin relación monótona" : "Relación " + (rho > 0 ? "creciente" : "decreciente") + " " + fuerza, "texto"],
+  ["Valor p (dos colas, aproximación t)", fp(p), "texto"],
+  ["¿Significativa al 5 %?", p < 0.05 ? "Sí" : "No", "texto"],
+  ["Número de parejas", n, "int"],
+  ["Suma de d² (diferencias de rangos)", d2, "num"],
+  ["Rangos de X", rx.map(f).join(" · "), "texto"],
+  ["Rangos de Y", ry.map(f).join(" · "), "texto"],
+  ["Empates", RX.emp || RY.emp ? "Hay empates: se usa el rango medio y la correlación de Pearson de los rangos" : "No hay empates", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué mide</h2>
+<p>El coeficiente de Spearman (ρ, rho) mide si dos variables suben o bajan a la vez, aunque la relación no sea una línea recta. En lugar de usar los valores, usa su <strong>orden</strong> (los rangos): el valor más pequeño tiene rango 1, el siguiente 2, etc. Va de −1 a 1.</p>
+<code class="formula">ρ = 1 − 6 · Σd² / (n · (n² − 1))</code>
+<p>d es la diferencia entre el rango de X y el de Y de cada pareja. Esta fórmula sirve cuando no hay empates; si los hay, a los valores repetidos se les da el rango medio y ρ se calcula como la correlación de Pearson de los rangos, que es lo que hace esta calculadora.</p>
+<h2>Cómo se interpreta</h2>
+<p>ρ cerca de 1: cuando una sube, la otra también. Cerca de −1: cuando una sube, la otra baja. Cerca de 0: no hay relación monótona. Como guía: por encima de 0,7 en valor absoluto es fuerte, entre 0,4 y 0,7 moderada y por debajo de 0,4 débil. El valor p dice si la relación podría deberse al azar; con menos de 10 parejas es solo orientativo.</p>
+<h2>Ejemplo</h2>
+<p>Con 5 alumnos cuyos rangos en horas de estudio son 1, 2, 3, 4, 5 y en nota 2, 1, 3, 5, 4, las diferencias al cuadrado suman 1 + 1 + 0 + 1 + 1 = 4, y ρ = 1 − 6 · 4 / (5 · 24) = <strong>0,8</strong>.</p>
+""",
+        "faq": [
+            ("¿Cuándo uso Spearman en vez de Pearson?", "Cuando los datos son ordinales (puestos, valoraciones de 1 a 5), cuando hay valores muy extremos o cuando la relación es creciente pero no lineal. Pearson mide solo relaciones en línea recta."),
+            ("¿Una correlación alta significa que una variable causa la otra?", "No. Solo dice que se mueven juntas. Puede haber una tercera variable que influya en las dos, o ser casualidad."),
+            ("¿Qué hago con los valores repetidos?", "Nada: la calculadora les asigna el rango medio. Por ejemplo, si dos valores empatan en los puestos 3 y 4, los dos reciben el rango 3,5."),
+        ],
+        "relacionadas": ["regresion-lineal", "prueba-t-student", "prueba-chi-cuadrado", "percentiles-cuartiles"],
+    },
+    {
+        "slug": "anova-un-factor",
+        "titulo": "ANOVA de un factor",
+        "titulo_seo": "Calculadora de ANOVA de un factor: comparar las medias de tres o más grupos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el ANOVA de un factor para comparar las medias de varios grupos: tabla con sumas de cuadrados, F, valor p y conclusión.",
+        "palabras": ["anova", "anova de un factor", "analisis de la varianza", "anova calculadora", "comparar medias de varios grupos", "estadistico f", "tabla anova"],
+        "intro": "Escribe los datos de cada grupo separados por espacios y separa un grupo de otro con punto y coma.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Datos de los grupos (grupo; grupo; grupo)", "tipo": "texto", "valor": "6 8 4 5 3 4; 8 12 9 11 6 8; 13 9 11 8 7 12", "ejemplo": "Por ejemplo: 6 8 4; 8 12 9; 13 9 11", "ayuda": "Los números de un grupo van separados por espacios y los grupos por punto y coma. Los decimales, con coma o punto."},
+            {"id": "alfa", "etiqueta": "Nivel de significación", "tipo": "opciones", "valor": "0.05", "opciones": [("0.05", "5 % (el habitual)"), ("0.01", "1 %"), ("0.1", "10 %")]},
+        ],
+        "calculo": r"""
+function lg(x) {
+  var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  var y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t);
+  var s = 1.000000000190015;
+  for (var j = 0; j < 6; j++) s += c[j] / ++y;
+  return -t + Math.log(2.5066282746310005 * s / x);
+}
+function cf(a, b, x) {
+  var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < 1e-300) d = 1e-300;
+  d = 1 / d; var h = d;
+  for (var m = 1; m <= 300; m++) {
+    var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d;
+    var del = d * c; h *= del;
+    if (Math.abs(del - 1) < 1e-12) break;
+  }
+  return h;
+}
+function ibeta(a, b, x) {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  var bt = Math.exp(lg(a + b) - lg(a) - lg(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * cf(a, b, x) / a : 1 - bt * cf(b, a, 1 - x) / b;
+}
+var bloques = String(v.datos || "").split(/[;\n]+/), G = [];
+for (var i = 0; i < bloques.length; i++) {
+  var tr = bloques[i].trim();
+  if (tr === "") continue;
+  var xs = [], ps = tr.split(/\s+/);
+  for (var j = 0; j < ps.length; j++) {
+    var n = Number(ps[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + ps[j] + "» en el grupo " + (G.length + 1) + ". Separa los números con espacios y los grupos con punto y coma.";
+    xs.push(n);
+  }
+  G.push(xs);
+}
+var k = G.length;
+if (k < 2) return "Hacen falta al menos 2 grupos, separados por punto y coma.";
+var N = 0, total = 0;
+for (var g = 0; g < k; g++) { if (G[g].length < 1) return "Cada grupo necesita al menos un dato."; N += G[g].length; total += G[g].reduce(function (s, x) { return s + x; }, 0); }
+if (N - k < 1) return "Hace falta algún grupo con más de un dato.";
+var M = total / N, scb = 0, scw = 0, medias = [];
+G.forEach(function (xs) {
+  var m = xs.reduce(function (s, x) { return s + x; }, 0) / xs.length;
+  medias.push(m);
+  scb += xs.length * (m - M) * (m - M);
+  xs.forEach(function (x) { scw += (x - m) * (x - m); });
+});
+var gl1 = k - 1, gl2 = N - k, cmb = scb / gl1, cmw = scw / gl2;
+if (!(cmw > 0)) return "No hay variación dentro de los grupos: el ANOVA no se puede calcular.";
+var F = cmb / cmw, p = ibeta(gl2 / 2, gl1 / 2, gl2 / (gl2 + gl1 * F)), alfa = Number(v.alfa) || 0.05;
+var fp = function (x) { return x < 0.0001 ? "< 0,0001" : x.toFixed(4).replace(".", ","); };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [
+  ["Estadístico F", F, "num"],
+  ["Valor p", fp(p), "texto"],
+  ["Conclusión (nivel del " + f(alfa * 100) + " %)", p < alfa ? "Hay diferencias significativas entre las medias de los grupos" : "No hay pruebas de que las medias sean distintas", "texto"],
+  ["Medias de los grupos", medias.map(function (m, i) { return "G" + (i + 1) + ": " + f(m); }).join(" · "), "texto"],
+  ["Media general", M, "num"],
+  ["Suma de cuadrados entre grupos (gl " + gl1 + ")", scb, "num"],
+  ["Suma de cuadrados dentro de los grupos (gl " + gl2 + ")", scw, "num"],
+  ["Cuadrado medio entre / dentro", f(cmb) + " / " + f(cmw), "texto"],
+  ["Eta cuadrado (tamaño del efecto)", scb / (scb + scw), "num"],
+];
+""",
+        "explicacion": """
+<h2>Para qué sirve</h2>
+<p>El ANOVA (análisis de la varianza) de un factor comprueba si las medias de tres o más grupos son iguales o si al menos una es distinta. Por ejemplo, si tres métodos de estudio dan notas medias diferentes. Hacer varias pruebas t por parejas aumentaría el riesgo de encontrar diferencias por casualidad; el ANOVA lo hace en una sola prueba.</p>
+<h2>Cómo se calcula</h2>
+<code class="formula">SC entre = Σ nᵢ · (x̄ᵢ − x̄)² · SC dentro = Σ Σ (x − x̄ᵢ)²</code>
+<code class="formula">F = (SC entre / (k − 1)) / (SC dentro / (N − k))</code>
+<p>k es el número de grupos y N el total de datos. Si las medias fueran iguales, F estaría cerca de 1. Cuanto mayor es F, más se separan las medias en comparación con la variación dentro de cada grupo. El valor p sale de la distribución F con (k − 1, N − k) grados de libertad.</p>
+<h2>Ejemplo</h2>
+<p>Con los grupos 6 8 4 5 3 4 (media 5), 8 12 9 11 6 8 (media 9) y 13 9 11 8 7 12 (media 10), la media general es 8. SC entre = 6 · (9 + 1 + 4) = 84 y SC dentro = 68. F = (84 / 2) / (68 / 15) = <strong>9,26</strong>, con un valor p de 0,0024: las medias son distintas.</p>
+""",
+        "faq": [
+            ("¿El ANOVA dice qué grupo es diferente?", "No: solo dice si hay alguna diferencia. Para saber entre qué grupos, se hacen pruebas posteriores (post hoc), como la de Tukey o pruebas t con la corrección de Bonferroni."),
+            ("¿Qué condiciones tienen que cumplir los datos?", "Que las observaciones sean independientes, que cada grupo siga aproximadamente una distribución normal y que las varianzas de los grupos sean parecidas. Con grupos de tamaño similar, el ANOVA tolera bien pequeñas desviaciones."),
+            ("¿Qué es el eta cuadrado?", "La proporción de la variación total que se explica por pertenecer a un grupo u otro. Como orientación, 0,01 es un efecto pequeño, 0,06 mediano y 0,14 grande."),
+        ],
+        "relacionadas": ["prueba-t-student", "desviacion-tipica", "prueba-chi-cuadrado", "intervalo-confianza-media"],
+    },
+    {
+        "slug": "distribucion-exponencial",
+        "titulo": "Distribución exponencial",
+        "titulo_seo": "Calculadora de la distribución exponencial: probabilidad de tiempos de espera",
+        "categoria": "matematicas",
+        "descripcion": "Calcula probabilidades con la distribución exponencial: que un tiempo de espera sea menor, mayor o esté entre dos valores, con la media o la tasa.",
+        "palabras": ["distribucion exponencial", "probabilidad exponencial", "tiempo de espera probabilidad", "tasa lambda", "exponencial calculadora", "tiempo entre llegadas"],
+        "intro": "Escribe el tiempo medio de espera (o la tasa λ) y los tiempos que quieres consultar, en la misma unidad (minutos, horas, años…).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato que conoces", "tipo": "opciones", "valor": "media", "opciones": [("media", "Tiempo medio de espera (μ)"), ("tasa", "Tasa de sucesos por unidad de tiempo (λ)")]},
+            {"id": "p", "etiqueta": "Tiempo medio μ", "valor": 10, "min": 0, "paso": "any", "segun": {"modo": {"media": "Tiempo medio μ", "tasa": "Tasa λ (sucesos por unidad de tiempo)"}}},
+            {"id": "x1", "etiqueta": "Tiempo x", "valor": 5, "min": 0, "paso": "any"},
+            {"id": "x2", "etiqueta": "Segundo tiempo (para «entre x y este»; 0 para no usarlo)", "valor": 15, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var p = Number(v.p), x1 = Number(v.x1), x2 = Number(v.x2);
+if (!(p > 0)) return "Escribe un tiempo medio o una tasa mayor que 0.";
+if (!(x1 >= 0)) return "El tiempo x tiene que ser 0 o mayor.";
+var l = v.modo === "tasa" ? p : 1 / p, mu = 1 / l;
+var F = function (x) { return 1 - Math.exp(-l * x); };
+var pc = function (x) { return (x * 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " %"; };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var r = [
+  ["P(X ≤ " + f(x1) + "): esperar como mucho " + f(x1), F(x1), "num"],
+  ["P(X > " + f(x1) + "): esperar más de " + f(x1), pc(1 - F(x1)), "texto"],
+];
+if (x2 > 0) {
+  var a = Math.min(x1, x2), b = Math.max(x1, x2);
+  r.push(["P(" + f(a) + " < X < " + f(b) + ")", pc(F(b) - F(a)), "texto"]);
+}
+r.push(["Como porcentaje, P(X ≤ " + f(x1) + ")", pc(F(x1)), "texto"]);
+r.push(["Tasa λ", l, "num"]);
+r.push(["Media y desviación típica", mu, "num"]);
+r.push(["Mediana (la mitad espera menos que esto)", mu * Math.LN2, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es la distribución exponencial</h2>
+<p>Describe el tiempo que pasa hasta que ocurre un suceso que llega al azar y a un ritmo constante: el próximo cliente en una tienda, la siguiente llamada a un centro de atención o la avería de un componente electrónico. Es la pareja de la distribución de Poisson: si los sucesos por unidad de tiempo siguen una Poisson de tasa λ, el tiempo entre ellos es exponencial.</p>
+<code class="formula">P(X ≤ x) = 1 − e^(−λx) · P(X > x) = e^(−λx) · media = 1 / λ</code>
+<p>La media y la desviación típica son iguales (1/λ), y la mediana es ln 2 / λ ≈ 0,693 · media: más de la mitad de las esperas son más cortas que la media.</p>
+<h2>Ejemplo</h2>
+<p>A una ventanilla llega de media un cliente cada 10 minutos (λ = 0,1 por minuto). La probabilidad de que el siguiente llegue en menos de 5 minutos es 1 − e<sup>−0,5</sup> = <strong>0,3935</strong> (39,35 %). La de que tarde entre 5 y 15 minutos es e<sup>−0,5</sup> − e<sup>−1,5</sup> = 38,34 %.</p>
+<p>La exponencial «no tiene memoria»: si ya llevas 10 minutos esperando, la probabilidad de esperar 5 más es la misma que al principio.</p>
+""",
+        "faq": [
+            ("¿Cómo paso de la media a la tasa λ?", "λ = 1 / media. Si llega un autobús cada 20 minutos de media, λ = 1/20 = 0,05 autobuses por minuto, o 3 por hora."),
+            ("¿Qué significa que no tiene memoria?", "Que el tiempo ya esperado no cambia lo que queda: P(X > s + t | X > s) = P(X > t). Por eso sirve para sucesos al azar, pero no para cosas que se desgastan con el tiempo."),
+            ("¿Qué diferencia hay con la distribución de Poisson?", "La de Poisson cuenta cuántos sucesos hay en un intervalo (un número entero); la exponencial mide el tiempo entre un suceso y el siguiente (un número continuo)."),
+        ],
+        "relacionadas": ["distribucion-poisson", "distribucion-normal", "distribucion-binomial", "probabilidad"],
+    },
+    {
+        "slug": "cifras-significativas",
+        "titulo": "Contador de cifras significativas",
+        "titulo_seo": "Contar las cifras significativas de un número y redondear a n cifras significativas",
+        "categoria": "matematicas",
+        "descripcion": "Cuenta las cifras significativas de un número, te dice cuáles son y lo redondea a las cifras significativas que quieras, también en notación científica.",
+        "palabras": ["cifras significativas", "contar cifras significativas", "cuantas cifras significativas tiene", "redondear cifras significativas", "ceros significativos", "notacion cientifica"],
+        "intro": "Escribe el número tal como aparece (con los ceros que tenga, sin separador de miles). Los decimales, con coma o punto.",
+        "campos": [
+            {"id": "num", "etiqueta": "Número", "tipo": "texto", "valor": "0,004560", "ejemplo": "Por ejemplo: 0,004560 o 12300 o 3,20e5"},
+            {"id": "n", "etiqueta": "Redondear a estas cifras significativas", "valor": 2, "min": 1, "max": 15, "paso": 1},
+        ],
+        "calculo": r"""
+var s = String(v.num || "").trim().replace(/\s/g, "").replace(/×10\^?/i, "e").replace(/^\+/, "");
+if (s === "") return "Escribe un número.";
+var m = s.match(/^(-?)(\d*)(?:[.,](\d*))?(?:[eE]([+-]?\d+))?$/);
+if (!m || (m[2] === "" && (m[3] === undefined || m[3] === ""))) return "No entiendo «" + v.num + "». Escribe un número sin separador de miles, como 0,0450 o 12300.";
+var ent = m[2], dec = m[3], conComa = dec !== undefined, todos = ent + (dec || "");
+var primero = todos.search(/[1-9]/);
+if (primero < 0) return [["Cifras significativas", 0, "int"], ["Nota", "El cero no tiene cifras significativas (salvo que se escriba con decimales que indiquen la precisión, como 0,00).", "texto"]];
+var cifras, ambiguo = false;
+if (conComa) cifras = todos.slice(primero);
+else {
+  var sinFin = ent.replace(/0+$/, "");
+  cifras = ent.slice(primero, sinFin.length);
+  ambiguo = sinFin.length < ent.length;
+}
+var x = Number((m[1] || "") + (ent || "0") + "." + (dec || "") + (m[4] ? "e" + m[4] : ""));
+var n = Math.round(Number(v.n));
+if (!(n >= 1 && n <= 15)) return "Elige entre 1 y 15 cifras significativas para redondear.";
+var r = Number(x.toPrecision(n)), e = Math.floor(Math.log10(Math.abs(r)));
+var dd = Math.max(0, n - 1 - e), red = dd > 20 ? r.toExponential(n - 1) : r.toFixed(dd);
+var cien = r.toExponential(n - 1).split("e");
+var res = [
+  ["Cifras significativas", cifras.length, "int"],
+  ["Cuáles son", cifras.split("").join(" "), "texto"],
+];
+if (ambiguo) res.push(["Ceros finales", "Los ceros del final de un número entero son ambiguos: aquí no se cuentan. Si son medidos, escríbelo en notación científica (" + Number(x).toExponential(ent.length - primero - 1).replace(".", ",").replace(/e\+?/, " × 10^") + " tendría " + (ent.length - primero) + ").", "texto"]);
+res.push(["Redondeado a " + n + " cifras significativas", red.replace(".", ","), "texto"]);
+res.push(["En notación científica", cien[0].replace(".", ",") + " × 10^" + Number(cien[1]), "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Reglas para contar cifras significativas</h2>
+<ul>
+<li>Todas las cifras distintas de cero son significativas: 456 tiene 3.</li>
+<li>Los ceros entre cifras significativas también: 4,05 tiene 3.</li>
+<li>Los ceros a la izquierda nunca cuentan, solo indican la posición de la coma: 0,0045 tiene 2.</li>
+<li>Los ceros a la derecha de la coma decimal sí cuentan, porque indican precisión: 4,50 tiene 3 y 0,004560 tiene 4.</li>
+<li>Los ceros al final de un número entero son ambiguos: 12 300 puede tener 3, 4 o 5. Para dejarlo claro se usa la notación científica: 1,230 × 10⁴ tiene 4.</li>
+</ul>
+<h2>Redondear a n cifras significativas</h2>
+<p>Se cuentan n cifras desde la primera distinta de cero y se redondea la última mirando la siguiente: si es 5 o más, sube. Ejemplo: 0,004560 a 2 cifras significativas es <strong>0,0046</strong>, y 123 456 a 3 es 123 000 (1,23 × 10⁵).</p>
+<p>En física y química, el resultado de una multiplicación o división se da con tantas cifras significativas como el dato que menos tenga.</p>
+""",
+        "faq": [
+            ("¿Cuántas cifras significativas tiene 0,0050?", "Dos: el 5 y el cero final. Los ceros de la izquierda solo marcan la posición de la coma."),
+            ("¿Y 100?", "Depende de cómo se midió. Escrito así es ambiguo; por convenio se dice que tiene 1. Si quieres indicar 3, escríbelo como 1,00 × 10²."),
+            ("¿Qué diferencia hay entre decimales y cifras significativas?", "Los decimales se cuentan desde la coma; las cifras significativas, desde la primera cifra distinta de cero. 0,0046 tiene 4 decimales pero solo 2 cifras significativas."),
+        ],
+        "relacionadas": ["redondear-numeros", "notacion-cientifica", "porcentaje-de-error", "decimal-a-fraccion"],
+    },
+    {
+        "slug": "suma-de-series",
+        "titulo": "Suma de los números de 1 a n, de sus cuadrados y de sus cubos",
+        "titulo_seo": "Calcular la suma de 1 a n, la suma de cuadrados, de cubos, de pares y de impares",
+        "categoria": "matematicas",
+        "descripcion": "Suma los números enteros de 1 a n (o entre dos números), sus cuadrados y sus cubos, y los pares e impares, con las fórmulas de Gauss.",
+        "palabras": ["suma de 1 a n", "suma de los primeros n numeros", "suma de cuadrados", "suma de cubos", "formula de gauss suma", "suma de numeros pares", "suma de impares", "sumatorio"],
+        "intro": "Escribe hasta qué número quieres sumar. Si no empiezas en 1, cambia el número inicial.",
+        "campos": [
+            {"id": "m", "etiqueta": "Desde el número", "valor": 1, "min": 0, "paso": 1},
+            {"id": "n", "etiqueta": "Hasta el número", "valor": 100, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var m = Number(v.m), n = Number(v.n);
+if (!(Number.isInteger(m) && Number.isInteger(n))) return "Escribe números enteros.";
+if (m < 0 || n < 0) return "Usa números de 0 en adelante.";
+if (m > n) return "El número inicial no puede ser mayor que el final.";
+if (n > 1e9) return "Elige un número final de hasta mil millones.";
+var B = function (x) { return BigInt(x); };
+var S1 = function (x) { x = B(x); return x * (x + 1n) / 2n; };
+var S2 = function (x) { x = B(x); return x * (x + 1n) * (2n * x + 1n) / 6n; };
+var S3 = function (x) { var s = S1(x); return s * s; };
+var Sp = function (x) { var k = B(Math.floor(x / 2)); return k * (k + 1n); };
+var Si = function (x) { var k = B(Math.floor((x + 1) / 2)); return k * k; };
+var a = Math.max(m - 1, 0);
+var t = function (F) { return (F(n) - F(a)).toLocaleString("es-ES"); };
+var cuantos = n - m + 1;
+return [
+  ["Suma de " + m.toLocaleString("es-ES") + " a " + n.toLocaleString("es-ES"), Number(S1(n) - S1(a)), "int"],
+  ["Suma exacta", t(S1), "texto"],
+  ["Suma de los cuadrados", t(S2), "texto"],
+  ["Suma de los cubos", t(S3), "texto"],
+  ["Suma de los pares", t(Sp), "texto"],
+  ["Suma de los impares", t(Si), "texto"],
+  ["Cuántos números se suman", cuantos, "int"],
+  ["Media de los números", (m + n) / 2, "num"],
+];
+""",
+        "explicacion": """
+<h2>Las fórmulas</h2>
+<code class="formula">1 + 2 + … + n = n · (n + 1) / 2</code>
+<code class="formula">1² + 2² + … + n² = n · (n + 1) · (2n + 1) / 6</code>
+<code class="formula">1³ + 2³ + … + n³ = [n · (n + 1) / 2]²</code>
+<p>La primera es la de Gauss: se cuenta que, de niño, sumó los números de 1 a 100 emparejando el primero con el último (1 + 100), el segundo con el penúltimo (2 + 99)… Son 50 parejas que suman 101: 5050. La suma de los cubos es justo el cuadrado de la suma de los números.</p>
+<p>La suma de los n primeros impares es n² (1 + 3 + 5 + 7 = 16 = 4²) y la de los n primeros pares es n · (n + 1).</p>
+<h2>Sumar entre dos números</h2>
+<p>Para sumar de m a n se resta la suma hasta m − 1: por ejemplo, de 50 a 100 es 5050 − 1225 = 3825. Con 1 a 100: la suma es <strong>5050</strong>, la de cuadrados 338 350 y la de cubos 25 502 500.</p>
+""",
+        "faq": [
+            ("¿Cuánto suman los números del 1 al 100?", "5050: 100 · 101 / 2."),
+            ("¿Cuánto suman los números del 1 al 1000?", "500 500: 1000 · 1001 / 2."),
+            ("¿Esto es una progresión aritmética?", "Sí: los números de 1 a n son una progresión aritmética de diferencia 1. Para otras diferencias, usa la calculadora de progresiones."),
+        ],
+        "relacionadas": ["progresion-aritmetica-geometrica", "sucesion-fibonacci", "potencias", "factorial"],
+    },
 ]

@@ -130,3 +130,4 @@
 | 2026-12-23 | 5 (publicadas directamente: simplificar radicales, divisores de un número, binomio de Newton, esperanza matemática y media, mediana y moda de datos agrupados) | 675 |
 | 2026-12-23 | 5 (publicadas directamente: prueba t de Student, circunferencia que pasa por tres puntos, distancia de un punto a una recta, intersección de dos rectas y área del trapecio, el rombo y el romboide; descartada volumen-piramide-tronco por repetida) y cola rellenada con 12 ideas de matemáticas | 680 |
 | 2026-12-23 | 5 (publicadas directamente: ecuaciones exponenciales, media móvil, ecuaciones bicuadradas, inecuaciones de primer y segundo grado y área de un polígono por coordenadas; descartada probabilidad-union-interseccion por repetida con probabilidad) | 685 |
+| 2026-12-23 | 5 (publicadas directamente: correlación de Spearman, ANOVA de un factor, distribución exponencial, contador de cifras significativas y suma de 1 a n, de cuadrados y de cubos) | 690 |

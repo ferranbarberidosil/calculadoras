@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el coeficiente de correlación de Spearman (rho) entre dos listas de datos | TodoCalcula</title>
+<meta name="description" content="Calcula el coeficiente de correlación de rangos de Spearman (rho) entre dos variables, con los rangos, el valor p y su interpretación.">
+<link rel="canonical" href="https://todocalcula.es/correlacion-spearman/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el coeficiente de correlación de Spearman (rho) entre dos listas de datos | TodoCalcula">
+<meta property="og:description" content="Calcula el coeficiente de correlación de rangos de Spearman (rho) entre dos variables, con los rangos, el valor p y su interpretación.">
+<meta property="og:url" content="https://todocalcula.es/correlacion-spearman/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Coeficiente de correlación de Spearman", "url": "https://todocalcula.es/correlacion-spearman/", "description": "Calcula el coeficiente de correlación de rangos de Spearman (rho) entre dos variables, con los rangos, el valor p y su interpretación.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuándo uso Spearman en vez de Pearson?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando los datos son ordinales (puestos, valoraciones de 1 a 5), cuando hay valores muy extremos o cuando la relación es creciente pero no lineal. Pearson mide solo relaciones en línea recta."}}, {"@type": "Question", "name": "¿Una correlación alta significa que una variable causa la otra?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo dice que se mueven juntas. Puede haber una tercera variable que influya en las dos, o ser casualidad."}}, {"@type": "Question", "name": "¿Qué hago con los valores repetidos?", "acceptedAnswer": {"@type": "Answer", "text": "Nada: la calculadora les asigna el rango medio. Por ejemplo, si dos valores empatan en los puestos 3 y 4, los dos reciben el rango 3,5."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Coeficiente de correlación de Spearman", "item": "https://todocalcula.es/correlacion-spearman/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Coeficiente de correlación de Spearman</span></nav>
+  <h1>Coeficiente de correlación de Spearman</h1>
+  <p class="intro">Pega los valores de las dos variables en el mismo orden: el primero de X va con el primero de Y, y así sucesivamente.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x"><span class="et">Valores de la variable X</span><input type="text" autocomplete="off" id="x" name="x" value="2 4 5 1 3 6 8 7 10 9" placeholder="Por ejemplo: horas de estudio 2 4 5 1 3"></label><label class="campo" for="y"><span class="et">Valores de la variable Y (mismo orden)</span><input type="text" autocomplete="off" id="y" name="y" value="5 6 7,5 4 5,5 7 9 8,5 9,5 6" placeholder="Por ejemplo: notas 5 6 7,5 4 5,5"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué mide</h2>
+<p>El coeficiente de Spearman (ρ, rho) mide si dos variables suben o bajan a la vez, aunque la relación no sea una línea recta. En lugar de usar los valores, usa su <strong>orden</strong> (los rangos): el valor más pequeño tiene rango 1, el siguiente 2, etc. Va de −1 a 1.</p>
+<code class="formula">ρ = 1 − 6 · Σd² / (n · (n² − 1))</code>
+<p>d es la diferencia entre el rango de X y el de Y de cada pareja. Esta fórmula sirve cuando no hay empates; si los hay, a los valores repetidos se les da el rango medio y ρ se calcula como la correlación de Pearson de los rangos, que es lo que hace esta calculadora.</p>
+<h2>Cómo se interpreta</h2>
+<p>ρ cerca de 1: cuando una sube, la otra también. Cerca de −1: cuando una sube, la otra baja. Cerca de 0: no hay relación monótona. Como guía: por encima de 0,7 en valor absoluto es fuerte, entre 0,4 y 0,7 moderada y por debajo de 0,4 débil. El valor p dice si la relación podría deberse al azar; con menos de 10 parejas es solo orientativo.</p>
+<h2>Ejemplo</h2>
+<p>Con 5 alumnos cuyos rangos en horas de estudio son 1, 2, 3, 4, 5 y en nota 2, 1, 3, 5, 4, las diferencias al cuadrado suman 1 + 1 + 0 + 1 + 1 = 4, y ρ = 1 − 6 · 4 / (5 · 24) = <strong>0,8</strong>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuándo uso Spearman en vez de Pearson?</summary><p>Cuando los datos son ordinales (puestos, valoraciones de 1 a 5), cuando hay valores muy extremos o cuando la relación es creciente pero no lineal. Pearson mide solo relaciones en línea recta.</p></details><details><summary>¿Una correlación alta significa que una variable causa la otra?</summary><p>No. Solo dice que se mueven juntas. Puede haber una tercera variable que influya en las dos, o ser casualidad.</p></details><details><summary>¿Qué hago con los valores repetidos?</summary><p>Nada: la calculadora les asigna el rango medio. Por ejemplo, si dos valores empatan en los puestos 3 y 4, los dos reciben el rango 3,5.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../regresion-lineal/"><strong>Calculadora de regresión lineal</strong><span>Calcula la recta de regresión lineal por mínimos cuadrados de dos listas de datos, con la pendiente, la ordenada, la correlación r, R² y una predicción.</span></a><a class="tarjeta" href="../prueba-t-student/"><strong>Calculadora de la prueba t de Student</strong><span>Compara las medias de dos grupos con la prueba t de Student: estadístico t, grados de libertad, valor p y si la diferencia es significativa.</span></a><a class="tarjeta" href="../prueba-chi-cuadrado/"><strong>Calculadora de chi cuadrado para una tabla 2x2</strong><span>Haz la prueba chi cuadrado de independencia en una tabla de contingencia 2x2: estadístico χ², valor p, corrección de Yates y frecuencias esperadas.</span></a><a class="tarjeta" href="../percentiles-cuartiles/"><strong>Calculadora de percentiles y cuartiles</strong><span>Calcula los cuartiles (Q1, Q2 y Q3), el rango intercuartílico, los valores atípicos y cualquier percentil de una lista de números.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x", "tipo": "texto"}, {"id": "y", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+function leer(txt) {
+  var tr = String(txt || "").trim().split(/[\s;]+/), xs = [];
+  for (var i = 0; i < tr.length; i++) {
+    if (tr[i] === "") continue;
+    var n = Number(tr[i].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + tr[i] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+  return xs;
+}
+function rangos(xs) {
+  var idx = xs.map(function (x, i) { return i; }).sort(function (a, b) { return xs[a] - xs[b]; }), r = new Array(xs.length), i = 0, emp = false;
+  while (i < idx.length) {
+    var j = i;
+    while (j + 1 < idx.length && xs[idx[j + 1]] === xs[idx[i]]) j++;
+    if (j > i) emp = true;
+    for (var k = i; k <= j; k++) r[idx[k]] = (i + j) / 2 + 1;
+    i = j + 1;
+  }
+  return { r: r, emp: emp };
+}
+function lg(x) {
+  var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  var y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t);
+  var s = 1.000000000190015;
+  for (var j = 0; j < 6; j++) s += c[j] / ++y;
+  return -t + Math.log(2.5066282746310005 * s / x);
+}
+function cf(a, b, x) {
+  var qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < 1e-300) d = 1e-300;
+  d = 1 / d; var h = d;
+  for (var m = 1; m <= 300; m++) {
+    var m2 = 2 * m, aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d;
+    var del = d * c; h *= del;
+    if (Math.abs(del - 1) < 1e-12) break;
+  }
+  return h;
+}
+function ibeta(a, b, x) {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  var bt = Math.exp(lg(a + b) - lg(a) - lg(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * cf(a, b, x) / a : 1 - bt * cf(b, a, 1 - x) / b;
+}
+var X = leer(v.x), Y = leer(v.y);
+if (typeof X === "string") return X;
+if (typeof Y === "string") return Y;
+if (X.length !== Y.length) return "Las dos listas tienen que tener los mismos datos (ahora hay " + X.length + " y " + Y.length + ").";
+var n = X.length;
+if (n < 3) return "Hacen falta al menos 3 parejas de datos.";
+var RX = rangos(X), RY = rangos(Y), rx = RX.r, ry = RY.r, m = (n + 1) / 2, sxy = 0, sxx = 0, syy = 0, d2 = 0;
+for (var i = 0; i < n; i++) { sxy += (rx[i] - m) * (ry[i] - m); sxx += (rx[i] - m) * (rx[i] - m); syy += (ry[i] - m) * (ry[i] - m); d2 += (rx[i] - ry[i]) * (rx[i] - ry[i]); }
+if (sxx === 0 || syy === 0) return "Una de las variables tiene todos los valores iguales: la correlación no se puede calcular.";
+var rho = sxy / Math.sqrt(sxx * syy), ab = Math.abs(rho);
+var fuerza = ab >= 0.9 ? "muy fuerte" : ab >= 0.7 ? "fuerte" : ab >= 0.4 ? "moderada" : ab >= 0.2 ? "débil" : "muy débil o nula";
+var gl = n - 2, p;
+if (ab >= 1 - 1e-12) p = 0;
+else { var t = rho * Math.sqrt(gl / (1 - rho * rho)); p = ibeta(gl / 2, 0.5, gl / (gl + t * t)); }
+var fp = function (x) { return x < 0.0001 ? "< 0,0001" : x.toFixed(4).replace(".", ","); };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Coeficiente de Spearman (rho)", rho, "num"],
+  ["Interpretación", rho === 0 ? "Sin relación monótona" : "Relación " + (rho > 0 ? "creciente" : "decreciente") + " " + fuerza, "texto"],
+  ["Valor p (dos colas, aproximación t)", fp(p), "texto"],
+  ["¿Significativa al 5 %?", p < 0.05 ? "Sí" : "No", "texto"],
+  ["Número de parejas", n, "int"],
+  ["Suma de d² (diferencias de rangos)", d2, "num"],
+  ["Rangos de X", rx.map(f).join(" · "), "texto"],
+  ["Rangos de Y", ry.map(f).join(" · "), "texto"],
+  ["Empates", RX.emp || RY.emp ? "Hay empates: se usa el rango medio y la correlación de Pearson de los rangos" : "No hay empates", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

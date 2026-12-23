@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la distribución exponencial: probabilidad de tiempos de espera | TodoCalcula</title>
+<meta name="description" content="Calcula probabilidades con la distribución exponencial: que un tiempo de espera sea menor, mayor o esté entre dos valores, con la media o la tasa.">
+<link rel="canonical" href="https://todocalcula.es/distribucion-exponencial/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la distribución exponencial: probabilidad de tiempos de espera | TodoCalcula">
+<meta property="og:description" content="Calcula probabilidades con la distribución exponencial: que un tiempo de espera sea menor, mayor o esté entre dos valores, con la media o la tasa.">
+<meta property="og:url" content="https://todocalcula.es/distribucion-exponencial/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Distribución exponencial", "url": "https://todocalcula.es/distribucion-exponencial/", "description": "Calcula probabilidades con la distribución exponencial: que un tiempo de espera sea menor, mayor o esté entre dos valores, con la media o la tasa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo paso de la media a la tasa λ?", "acceptedAnswer": {"@type": "Answer", "text": "λ = 1 / media. Si llega un autobús cada 20 minutos de media, λ = 1/20 = 0,05 autobuses por minuto, o 3 por hora."}}, {"@type": "Question", "name": "¿Qué significa que no tiene memoria?", "acceptedAnswer": {"@type": "Answer", "text": "Que el tiempo ya esperado no cambia lo que queda: P(X > s + t | X > s) = P(X > t). Por eso sirve para sucesos al azar, pero no para cosas que se desgastan con el tiempo."}}, {"@type": "Question", "name": "¿Qué diferencia hay con la distribución de Poisson?", "acceptedAnswer": {"@type": "Answer", "text": "La de Poisson cuenta cuántos sucesos hay en un intervalo (un número entero); la exponencial mide el tiempo entre un suceso y el siguiente (un número continuo)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Distribución exponencial", "item": "https://todocalcula.es/distribucion-exponencial/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Distribución exponencial</span></nav>
+  <h1>Distribución exponencial</h1>
+  <p class="intro">Escribe el tiempo medio de espera (o la tasa λ) y los tiempos que quieres consultar, en la misma unidad (minutos, horas, años…).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Dato que conoces</span><select id="modo" name="modo"><option value="media" selected>Tiempo medio de espera (μ)</option><option value="tasa">Tasa de sucesos por unidad de tiempo (λ)</option></select></label><label class="campo" for="p" data-segun="{&quot;modo&quot;: {&quot;media&quot;: &quot;Tiempo medio μ&quot;, &quot;tasa&quot;: &quot;Tasa λ (sucesos por unidad de tiempo)&quot;}}"><span class="et">Tiempo medio μ</span><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="10"></label><label class="campo" for="x1"><span class="et">Tiempo x</span><input type="number" inputmode="decimal" step="any" min="0" id="x1" name="x1" value="5"></label><label class="campo" for="x2"><span class="et">Segundo tiempo (para «entre x y este»; 0 para no usarlo)</span><input type="number" inputmode="decimal" step="any" min="0" id="x2" name="x2" value="15"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la distribución exponencial</h2>
+<p>Describe el tiempo que pasa hasta que ocurre un suceso que llega al azar y a un ritmo constante: el próximo cliente en una tienda, la siguiente llamada a un centro de atención o la avería de un componente electrónico. Es la pareja de la distribución de Poisson: si los sucesos por unidad de tiempo siguen una Poisson de tasa λ, el tiempo entre ellos es exponencial.</p>
+<code class="formula">P(X ≤ x) = 1 − e^(−λx) · P(X > x) = e^(−λx) · media = 1 / λ</code>
+<p>La media y la desviación típica son iguales (1/λ), y la mediana es ln 2 / λ ≈ 0,693 · media: más de la mitad de las esperas son más cortas que la media.</p>
+<h2>Ejemplo</h2>
+<p>A una ventanilla llega de media un cliente cada 10 minutos (λ = 0,1 por minuto). La probabilidad de que el siguiente llegue en menos de 5 minutos es 1 − e<sup>−0,5</sup> = <strong>0,3935</strong> (39,35 %). La de que tarde entre 5 y 15 minutos es e<sup>−0,5</sup> − e<sup>−1,5</sup> = 38,34 %.</p>
+<p>La exponencial «no tiene memoria»: si ya llevas 10 minutos esperando, la probabilidad de esperar 5 más es la misma que al principio.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo paso de la media a la tasa λ?</summary><p>λ = 1 / media. Si llega un autobús cada 20 minutos de media, λ = 1/20 = 0,05 autobuses por minuto, o 3 por hora.</p></details><details><summary>¿Qué significa que no tiene memoria?</summary><p>Que el tiempo ya esperado no cambia lo que queda: P(X &gt; s + t | X &gt; s) = P(X &gt; t). Por eso sirve para sucesos al azar, pero no para cosas que se desgastan con el tiempo.</p></details><details><summary>¿Qué diferencia hay con la distribución de Poisson?</summary><p>La de Poisson cuenta cuántos sucesos hay en un intervalo (un número entero); la exponencial mide el tiempo entre un suceso y el siguiente (un número continuo).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../distribucion-poisson/"><strong>Calculadora de la distribución de Poisson</strong><span>Calcula con la distribución de Poisson la probabilidad de que ocurran exactamente k sucesos, como máximo k o al menos k, sabiendo la media λ.</span></a><a class="tarjeta" href="../distribucion-normal/"><strong>Calculadora de distribución normal</strong><span>Calcula la probabilidad de que una variable con distribución normal caiga entre dos valores, por debajo o por encima, a partir de la media y la desviación.</span></a><a class="tarjeta" href="../distribucion-binomial/"><strong>Calculadora de distribución binomial</strong><span>Calcula la probabilidad de obtener exactamente k éxitos en n intentos, como máximo k o al menos k, con la distribución binomial. Incluye media y desviación.</span></a><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "p", "tipo": "numero"}, {"id": "x1", "tipo": "numero"}, {"id": "x2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var p = Number(v.p), x1 = Number(v.x1), x2 = Number(v.x2);
+if (!(p > 0)) return "Escribe un tiempo medio o una tasa mayor que 0.";
+if (!(x1 >= 0)) return "El tiempo x tiene que ser 0 o mayor.";
+var l = v.modo === "tasa" ? p : 1 / p, mu = 1 / l;
+var F = function (x) { return 1 - Math.exp(-l * x); };
+var pc = function (x) { return (x * 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " %"; };
+var f = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var r = [
+  ["P(X ≤ " + f(x1) + "): esperar como mucho " + f(x1), F(x1), "num"],
+  ["P(X > " + f(x1) + "): esperar más de " + f(x1), pc(1 - F(x1)), "texto"],
+];
+if (x2 > 0) {
+  var a = Math.min(x1, x2), b = Math.max(x1, x2);
+  r.push(["P(" + f(a) + " < X < " + f(b) + ")", pc(F(b) - F(a)), "texto"]);
+}
+r.push(["Como porcentaje, P(X ≤ " + f(x1) + ")", pc(F(x1)), "texto"]);
+r.push(["Tasa λ", l, "num"]);
+r.push(["Media y desviación típica", mu, "num"]);
+r.push(["Mediana (la mitad espera menos que esto)", mu * Math.LN2, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

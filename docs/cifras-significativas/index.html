@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contar las cifras significativas de un número y redondear a n cifras significativas | TodoCalcula</title>
+<meta name="description" content="Cuenta las cifras significativas de un número, te dice cuáles son y lo redondea a las cifras significativas que quieras, también en notación científica.">
+<link rel="canonical" href="https://todocalcula.es/cifras-significativas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contar las cifras significativas de un número y redondear a n cifras significativas | TodoCalcula">
+<meta property="og:description" content="Cuenta las cifras significativas de un número, te dice cuáles son y lo redondea a las cifras significativas que quieras, también en notación científica.">
+<meta property="og:url" content="https://todocalcula.es/cifras-significativas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contador de cifras significativas", "url": "https://todocalcula.es/cifras-significativas/", "description": "Cuenta las cifras significativas de un número, te dice cuáles son y lo redondea a las cifras significativas que quieras, también en notación científica.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas cifras significativas tiene 0,0050?", "acceptedAnswer": {"@type": "Answer", "text": "Dos: el 5 y el cero final. Los ceros de la izquierda solo marcan la posición de la coma."}}, {"@type": "Question", "name": "¿Y 100?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de cómo se midió. Escrito así es ambiguo; por convenio se dice que tiene 1. Si quieres indicar 3, escríbelo como 1,00 × 10²."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre decimales y cifras significativas?", "acceptedAnswer": {"@type": "Answer", "text": "Los decimales se cuentan desde la coma; las cifras significativas, desde la primera cifra distinta de cero. 0,0046 tiene 4 decimales pero solo 2 cifras significativas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Contador de cifras significativas", "item": "https://todocalcula.es/cifras-significativas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Contador de cifras significativas</span></nav>
+  <h1>Contador de cifras significativas</h1>
+  <p class="intro">Escribe el número tal como aparece (con los ceros que tenga, sin separador de miles). Los decimales, con coma o punto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="num"><span class="et">Número</span><input type="text" autocomplete="off" id="num" name="num" value="0,004560" placeholder="Por ejemplo: 0,004560 o 12300 o 3,20e5"></label><label class="campo" for="n"><span class="et">Redondear a estas cifras significativas</span><input type="number" inputmode="decimal" step="1" min="1" max="15" id="n" name="n" value="2"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Reglas para contar cifras significativas</h2>
+<ul>
+<li>Todas las cifras distintas de cero son significativas: 456 tiene 3.</li>
+<li>Los ceros entre cifras significativas también: 4,05 tiene 3.</li>
+<li>Los ceros a la izquierda nunca cuentan, solo indican la posición de la coma: 0,0045 tiene 2.</li>
+<li>Los ceros a la derecha de la coma decimal sí cuentan, porque indican precisión: 4,50 tiene 3 y 0,004560 tiene 4.</li>
+<li>Los ceros al final de un número entero son ambiguos: 12 300 puede tener 3, 4 o 5. Para dejarlo claro se usa la notación científica: 1,230 × 10⁴ tiene 4.</li>
+</ul>
+<h2>Redondear a n cifras significativas</h2>
+<p>Se cuentan n cifras desde la primera distinta de cero y se redondea la última mirando la siguiente: si es 5 o más, sube. Ejemplo: 0,004560 a 2 cifras significativas es <strong>0,0046</strong>, y 123 456 a 3 es 123 000 (1,23 × 10⁵).</p>
+<p>En física y química, el resultado de una multiplicación o división se da con tantas cifras significativas como el dato que menos tenga.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántas cifras significativas tiene 0,0050?</summary><p>Dos: el 5 y el cero final. Los ceros de la izquierda solo marcan la posición de la coma.</p></details><details><summary>¿Y 100?</summary><p>Depende de cómo se midió. Escrito así es ambiguo; por convenio se dice que tiene 1. Si quieres indicar 3, escríbelo como 1,00 × 10².</p></details><details><summary>¿Qué diferencia hay entre decimales y cifras significativas?</summary><p>Los decimales se cuentan desde la coma; las cifras significativas, desde la primera cifra distinta de cero. 0,0046 tiene 4 decimales pero solo 2 cifras significativas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../redondear-numeros/"><strong>Calculadora para redondear números</strong><span>Redondea un número a los decimales que quieras, a la unidad, decena, centena o millar, o a cifras significativas. También redondeo hacia arriba y hacia abajo.</span></a><a class="tarjeta" href="../notacion-cientifica/"><strong>Calculadora de notación científica</strong><span>Pasa un número a notación científica (3,45 × 10⁻⁴) o de notación científica a número decimal normal, con la mantisa y el exponente.</span></a><a class="tarjeta" href="../porcentaje-de-error/"><strong>Calculadora de error absoluto y relativo</strong><span>Calcula el error absoluto, el error relativo y el porcentaje de error entre un valor medido y el valor real o teórico.</span></a><a class="tarjeta" href="../decimal-a-fraccion/"><strong>Calculadora de decimal a fracción</strong><span>Convierte un número decimal en fracción simplificada, incluidos los decimales periódicos como 0,333… o 0,1666…, con el número mixto.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "num", "tipo": "texto"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var s = String(v.num || "").trim().replace(/\s/g, "").replace(/×10\^?/i, "e").replace(/^\+/, "");
+if (s === "") return "Escribe un número.";
+var m = s.match(/^(-?)(\d*)(?:[.,](\d*))?(?:[eE]([+-]?\d+))?$/);
+if (!m || (m[2] === "" && (m[3] === undefined || m[3] === ""))) return "No entiendo «" + v.num + "». Escribe un número sin separador de miles, como 0,0450 o 12300.";
+var ent = m[2], dec = m[3], conComa = dec !== undefined, todos = ent + (dec || "");
+var primero = todos.search(/[1-9]/);
+if (primero < 0) return [["Cifras significativas", 0, "int"], ["Nota", "El cero no tiene cifras significativas (salvo que se escriba con decimales que indiquen la precisión, como 0,00).", "texto"]];
+var cifras, ambiguo = false;
+if (conComa) cifras = todos.slice(primero);
+else {
+  var sinFin = ent.replace(/0+$/, "");
+  cifras = ent.slice(primero, sinFin.length);
+  ambiguo = sinFin.length < ent.length;
+}
+var x = Number((m[1] || "") + (ent || "0") + "." + (dec || "") + (m[4] ? "e" + m[4] : ""));
+var n = Math.round(Number(v.n));
+if (!(n >= 1 && n <= 15)) return "Elige entre 1 y 15 cifras significativas para redondear.";
+var r = Number(x.toPrecision(n)), e = Math.floor(Math.log10(Math.abs(r)));
+var dd = Math.max(0, n - 1 - e), red = dd > 20 ? r.toExponential(n - 1) : r.toFixed(dd);
+var cien = r.toExponential(n - 1).split("e");
+var res = [
+  ["Cifras significativas", cifras.length, "int"],
+  ["Cuáles son", cifras.split("").join(" "), "texto"],
+];
+if (ambiguo) res.push(["Ceros finales", "Los ceros del final de un número entero son ambiguos: aquí no se cuentan. Si son medidos, escríbelo en notación científica (" + Number(x).toExponential(ent.length - primero - 1).replace(".", ",").replace(/e\+?/, " × 10^") + " tendría " + (ent.length - primero) + ").", "texto"]);
+res.push(["Redondeado a " + n + " cifras significativas", red.replace(".", ","), "texto"]);
+res.push(["En notación científica", cien[0].replace(".", ",") + " × 10^" + Number(cien[1]), "texto"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

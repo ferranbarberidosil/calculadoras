@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 
-- [ ] correlacion-spearman — coeficiente de correlación de Spearman entre dos listas de datos (matematicas)
-- [ ] anova-un-factor — ANOVA de un factor para comparar las medias de tres o más grupos (matematicas)
-- [ ] distribucion-exponencial — probabilidad de tiempos de espera con la distribución exponencial (matematicas)
-- [ ] cifras-significativas — contar las cifras significativas y redondear a n cifras (matematicas)
-- [ ] suma-de-series — suma de los números de 1 a n, de sus cuadrados y de sus cubos (matematicas)
 - [ ] ecuacion-plano-tres-puntos — ecuación del plano que pasa por tres puntos del espacio (matematicas)
 - [ ] tabla-valores-funcion — tabla de valores de una función lineal, cuadrática o exponencial (matematicas)
 - [ ] rango-matriz — rango de una matriz de hasta 4x4 por el método de Gauss (matematicas)
@@ -34,6 +29,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] correlacion-spearman — publicada el 2026-12-23
+- [x] anova-un-factor — publicada el 2026-12-23
+- [x] distribucion-exponencial — publicada el 2026-12-23
+- [x] cifras-significativas — publicada el 2026-12-23
+- [x] suma-de-series — publicada el 2026-12-23
 - [x] probabilidad-union-interseccion — descartada (repetida con probabilidad, que ya calcula la unión, la intersección y la condicionada)
 - [x] ecuacion-exponencial — publicada el 2026-12-23
 - [x] media-movil — publicada el 2026-12-23
