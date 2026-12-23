@@ -812,3 +812,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ley-gases-ideales — publicada el 2026-12-23
 - [x] masa-molar — publicada el 2026-12-23
 - [x] calor-especifico — publicada el 2026-12-23
+- [x] ley-de-snell — publicada el 2026-12-23
+- [x] periodo-pendulo — publicada el 2026-12-23
+- [x] ley-de-hooke — publicada el 2026-12-23
+- [x] desintegracion-radiactiva — publicada el 2026-12-23
+- [x] fuerza-gravitatoria — publicada el 2026-12-23

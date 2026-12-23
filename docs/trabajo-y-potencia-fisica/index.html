@@ -72,8 +72,9 @@ if (!(v.t > 0)) return "El tiempo tiene que ser mayor que 0.";
 var w = v.f * v.d * Math.cos(v.ang * Math.PI / 180);
 if (Math.abs(w) < 1e-9 * Math.abs(v.f * v.d)) w = 0;
 var p = w / v.t;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
 return [["Trabajo (J)", w, "num"], ["Potencia (W)", p, "num"], ["Potencia (CV)", p / 735.49875, "num"],
-        ["Trabajo (kWh)", w / 3600000, "num"], ["Trabajo (kcal)", w / 4184, "num"]];
+        ["Trabajo (kWh)", g(w / 3600000), "texto"], ["Trabajo (kcal)", w / 4184, "num"]];
 };</script>
 <script src="../assets/app.js"></script>
 <footer class="pie">

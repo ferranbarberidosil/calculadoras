@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de la ley de Snell: ángulo de refracción y ángulo límite | TodoCalcula</title>
+<meta name="description" content="Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.">
+<link rel="canonical" href="https://todocalcula.es/ley-de-snell/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de la ley de Snell: ángulo de refracción y ángulo límite | TodoCalcula">
+<meta property="og:description" content="Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.">
+<meta property="og:url" content="https://todocalcula.es/ley-de-snell/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ley de Snell (refracción de la luz)", "url": "https://todocalcula.es/ley-de-snell/", "description": "Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué un lápiz parece roto dentro de un vaso de agua?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la luz que sale del agua se desvía al pasar al aire, y el ojo ve la parte sumergida en un sitio distinto del real."}}, {"@type": "Question", "name": "¿Qué es el índice de refracción?", "acceptedAnswer": {"@type": "Answer", "text": "La relación entre la velocidad de la luz en el vacío y en el medio. En el agua es 1,333: la luz va 1,333 veces más despacio que en el vacío."}}, {"@type": "Question", "name": "¿El índice depende del color de la luz?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, un poco: por eso un prisma separa los colores. Los valores habituales se dan para la luz amarilla (589 nm)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ley de Snell (refracción de la luz)", "item": "https://todocalcula.es/ley-de-snell/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ley de Snell (refracción de la luz)</span></nav>
+  <h1>Calculadora de la ley de Snell (refracción de la luz)</h1>
+  <p class="intro">Elige el medio de donde viene la luz y el medio al que entra, y pon el ángulo de incidencia medido desde la normal (la perpendicular a la superficie).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m1"><span class="et">Medio de origen</span><select id="m1" name="m1"><option value="1.0003" selected>Aire (n = 1,0003)</option><option value="1.333">Agua (n = 1,333)</option><option value="1.36">Alcohol etílico (n = 1,36)</option><option value="1.49">Metacrilato (n = 1,49)</option><option value="1.52">Vidrio común (n = 1,52)</option><option value="2.42">Diamante (n = 2,42)</option><option value="otro">Otro (escribo el índice)</option></select></label><label class="campo" for="n1" data-segun="{&quot;m1&quot;: {&quot;1.0003&quot;: null, &quot;1.333&quot;: null, &quot;1.36&quot;: null, &quot;1.49&quot;: null, &quot;1.52&quot;: null, &quot;2.42&quot;: null, &quot;otro&quot;: &quot;Índice de refracción del medio de origen&quot;}}"><span class="et">Índice de refracción del medio de origen</span><input type="number" inputmode="decimal" step="any" min="1" id="n1" name="n1" value="1"></label><label class="campo" for="m2"><span class="et">Medio al que entra</span><select id="m2" name="m2"><option value="1.0003">Aire (n = 1,0003)</option><option value="1.333" selected>Agua (n = 1,333)</option><option value="1.36">Alcohol etílico (n = 1,36)</option><option value="1.49">Metacrilato (n = 1,49)</option><option value="1.52">Vidrio común (n = 1,52)</option><option value="2.42">Diamante (n = 2,42)</option><option value="otro">Otro (escribo el índice)</option></select></label><label class="campo" for="n2" data-segun="{&quot;m2&quot;: {&quot;1.0003&quot;: null, &quot;1.333&quot;: null, &quot;1.36&quot;: null, &quot;1.49&quot;: null, &quot;1.52&quot;: null, &quot;2.42&quot;: null, &quot;otro&quot;: &quot;Índice de refracción del medio al que entra&quot;}}"><span class="et">Índice de refracción del medio al que entra</span><input type="number" inputmode="decimal" step="any" min="1" id="n2" name="n2" value="1.5"></label><label class="campo" for="ang"><span class="et">Ángulo de incidencia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="90" id="ang" name="ang" value="30"><span>°</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ley de Snell</h2>
+<p>Cuando la luz pasa de un medio a otro cambia de velocidad y se desvía. La ley de Snell relaciona los ángulos con los índices de refracción de los dos medios:</p>
+<code class="formula">n₁ · sen θ₁ = n₂ · sen θ₂</code>
+<p>Los ángulos se miden desde la <strong>normal</strong>, la línea perpendicular a la superficie. El índice de refracción es n = c / v: cuántas veces más despacio va la luz en ese medio que en el vacío.</p>
+<h2>Ejemplo</h2>
+<p>Un rayo pasa del aire (n = 1,0003) al agua (n = 1,333) con 30°: sen θ₂ = 1,0003 · 0,5 / 1,333 = 0,3752, así que θ₂ = <strong>22,04°</strong>. La luz se acerca a la normal.</p>
+<h2>Ángulo límite y reflexión total</h2>
+<p>Si la luz va de un medio con más índice a otro con menos (del agua al aire), hay un ángulo a partir del cual ya no sale: toda la luz se refleja. Ese ángulo límite es sen θ<sub>L</sub> = n₂ / n₁. Del agua al aire vale unos 48,6°. Así funciona la fibra óptica.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué un lápiz parece roto dentro de un vaso de agua?</summary><p>Porque la luz que sale del agua se desvía al pasar al aire, y el ojo ve la parte sumergida en un sitio distinto del real.</p></details><details><summary>¿Qué es el índice de refracción?</summary><p>La relación entre la velocidad de la luz en el vacío y en el medio. En el agua es 1,333: la luz va 1,333 veces más despacio que en el vacío.</p></details><details><summary>¿El índice depende del color de la luz?</summary><p>Sí, un poco: por eso un prisma separa los colores. Los valores habituales se dan para la luz amarilla (589 nm).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../frecuencia-longitud-onda/"><strong>Frecuencia y longitud de onda: calculadora de ondas</strong><span>Pasa de frecuencia a longitud de onda y periodo, o al revés, para la luz, las ondas de radio o el sonido en el aire o el agua. Con la energía del fotón.</span></a><a class="tarjeta" href="../seno-coseno-tangente/"><strong>Calculadora de seno, coseno y tangente</strong><span>Calcula el seno, el coseno y la tangente de un ángulo en grados o radianes, o el ángulo a partir de su valor (arcoseno, arcocoseno y arcotangente).</span></a><a class="tarjeta" href="../grados-a-radianes/"><strong>Conversor de grados a radianes (y radianes a grados)</strong><span>Convierte ángulos entre grados, radianes y grados, minutos y segundos (GMS). Muestra el resultado en múltiplos de π.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m1", "tipo": "opciones"}, {"id": "n1", "tipo": "numero"}, {"id": "m2", "tipo": "opciones"}, {"id": "n2", "tipo": "numero"}, {"id": "ang", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n1 = v.m1 === "otro" ? v.n1 : Number(v.m1), n2 = v.m2 === "otro" ? v.n2 : Number(v.m2);
+if (!(n1 > 0) || !(n2 > 0)) return "Los índices de refracción tienen que ser mayores que 0.";
+if (v.ang < 0 || v.ang >= 90) return "El ángulo de incidencia tiene que estar entre 0° y 90° (sin llegar a 90°).";
+var s = n1 * Math.sin(v.ang * Math.PI / 180) / n2;
+var lim = n1 > n2 ? Math.asin(n2 / n1) * 180 / Math.PI : null;
+var res = [];
+if (s > 1) {
+  res.push(["Ángulo de refracción", "No hay: reflexión total interna", "texto"]);
+} else {
+  var r = Math.asin(s) * 180 / Math.PI;
+  res.push(["Ángulo de refracción (°)", r, "num"]);
+  res.push(["La luz se desvía", r < v.ang ? "Hacia la normal (entra en un medio más denso ópticamente)" : (r > v.ang ? "Alejándose de la normal" : "No se desvía"), "texto"]);
+}
+res.push(["Ángulo límite (°)", lim === null ? "No hay (solo existe si el primer medio tiene mayor índice)" : lim.toLocaleString("es-ES", { maximumFractionDigits: 2 }), "texto"]);
+res.push(["Velocidad de la luz en el medio de origen (km/s)", 299792.458 / n1, "num"]);
+res.push(["Velocidad de la luz en el medio al que entra (km/s)", 299792.458 / n2, "num"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

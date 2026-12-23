@@ -69,8 +69,9 @@ var c = v.sus === "otro" ? v.c : Number(v.sus);
 if (!(c > 0)) return "El calor específico tiene que ser mayor que 0.";
 if (!(v.m > 0)) return "La masa tiene que ser mayor que 0.";
 var dT = v.tf - v.ti, q = v.m * c * dT;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
 var res = [["Calor necesario (kJ)", q / 1000, "num"], ["Calor necesario (J)", q, "num"], ["Calor necesario (kcal)", q / 4184, "num"],
-           ["Energía (kWh)", q / 3600000, "num"], ["Diferencia de temperatura (°C)", dT, "num"]];
+           ["Energía (kWh)", g(q / 3600000), "texto"], ["Diferencia de temperatura (°C)", dT, "num"]];
 if (v.pot > 0) res.push(["Tiempo mínimo con esa potencia (min)", Math.abs(q) / v.pot / 60, "num"]);
 if (q < 0) res.push(["Nota", "Es negativo: la sustancia pierde calor al enfriarse.", "texto"]);
 return res;

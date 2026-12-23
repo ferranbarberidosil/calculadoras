@@ -229,8 +229,9 @@ if (!(v.t > 0)) return "El tiempo tiene que ser mayor que 0.";
 var w = v.f * v.d * Math.cos(v.ang * Math.PI / 180);
 if (Math.abs(w) < 1e-9 * Math.abs(v.f * v.d)) w = 0;
 var p = w / v.t;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
 return [["Trabajo (J)", w, "num"], ["Potencia (W)", p, "num"], ["Potencia (CV)", p / 735.49875, "num"],
-        ["Trabajo (kWh)", w / 3600000, "num"], ["Trabajo (kcal)", w / 4184, "num"]];
+        ["Trabajo (kWh)", g(w / 3600000), "texto"], ["Trabajo (kcal)", w / 4184, "num"]];
 """,
         "explicacion": """
 <h2>Trabajo de una fuerza</h2>
@@ -273,9 +274,10 @@ var a = v.a * ({m2: 1, cm2: 1e-4, mm2: 1e-6})[v.ua];
 if (!(a > 0)) return "La superficie tiene que ser mayor que 0.";
 if (fN < 0) return "La fuerza no puede ser negativa.";
 var p = fN / a;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
 return [["Presión (Pa = N/m²)", p, "num"], ["Presión (kPa)", p / 1000, "num"], ["Presión (bar)", p / 1e5, "num"],
         ["Presión (atm)", p / 101325, "num"], ["Presión (psi)", p / 6894.757, "num"], ["Presión (kg/cm²)", p / 98066.5, "num"],
-        ["Fuerza (N)", fN, "num"], ["Superficie (m²)", a, "num"]];
+        ["Fuerza (N)", fN, "num"], ["Superficie (m²)", g(a), "texto"]];
 """,
         "explicacion": """
 <h2>Qué es la presión</h2>
@@ -474,8 +476,9 @@ var c = v.sus === "otro" ? v.c : Number(v.sus);
 if (!(c > 0)) return "El calor específico tiene que ser mayor que 0.";
 if (!(v.m > 0)) return "La masa tiene que ser mayor que 0.";
 var dT = v.tf - v.ti, q = v.m * c * dT;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
 var res = [["Calor necesario (kJ)", q / 1000, "num"], ["Calor necesario (J)", q, "num"], ["Calor necesario (kcal)", q / 4184, "num"],
-           ["Energía (kWh)", q / 3600000, "num"], ["Diferencia de temperatura (°C)", dT, "num"]];
+           ["Energía (kWh)", g(q / 3600000), "texto"], ["Diferencia de temperatura (°C)", dT, "num"]];
 if (v.pot > 0) res.push(["Tiempo mínimo con esa potencia (min)", Math.abs(q) / v.pot / 60, "num"]);
 if (q < 0) res.push(["Nota", "Es negativo: la sustancia pierde calor al enfriarse.", "texto"]);
 return res;
@@ -496,5 +499,265 @@ return res;
             ("¿El tiempo calculado es exacto?", "Es el mínimo teórico, si toda la potencia se convierte en calor dentro de la sustancia. Siempre hay pérdidas, así que en la realidad tarda más."),
         ],
         "relacionadas": ["julios-a-calorias-kwh", "trabajo-y-potencia-fisica", "kelvin-celsius"],
+    },
+    {
+        "slug": "ley-de-snell",
+        "titulo": "Calculadora de la ley de Snell (refracción de la luz)",
+        "titulo_seo": "Calculadora de la ley de Snell: ángulo de refracción y ángulo límite",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.",
+        "palabras": ["ley de snell", "refraccion", "angulo de refraccion", "indice de refraccion", "angulo limite", "reflexion total"],
+        "intro": "Elige el medio de donde viene la luz y el medio al que entra, y pon el ángulo de incidencia medido desde la normal (la perpendicular a la superficie).",
+        "campos": [
+            {"id": "m1", "etiqueta": "Medio de origen", "tipo": "opciones", "valor": "1.0003",
+             "opciones": [("1.0003", "Aire (n = 1,0003)"), ("1.333", "Agua (n = 1,333)"), ("1.36", "Alcohol etílico (n = 1,36)"), ("1.49", "Metacrilato (n = 1,49)"),
+                          ("1.52", "Vidrio común (n = 1,52)"), ("2.42", "Diamante (n = 2,42)"), ("otro", "Otro (escribo el índice)")]},
+            {"id": "n1", "etiqueta": "Índice de refracción del medio de origen", "valor": 1, "paso": "any", "min": 1,
+             "segun": {"m1": {"1.0003": None, "1.333": None, "1.36": None, "1.49": None, "1.52": None, "2.42": None, "otro": "Índice de refracción del medio de origen"}}},
+            {"id": "m2", "etiqueta": "Medio al que entra", "tipo": "opciones", "valor": "1.333",
+             "opciones": [("1.0003", "Aire (n = 1,0003)"), ("1.333", "Agua (n = 1,333)"), ("1.36", "Alcohol etílico (n = 1,36)"), ("1.49", "Metacrilato (n = 1,49)"),
+                          ("1.52", "Vidrio común (n = 1,52)"), ("2.42", "Diamante (n = 2,42)"), ("otro", "Otro (escribo el índice)")]},
+            {"id": "n2", "etiqueta": "Índice de refracción del medio al que entra", "valor": 1.5, "paso": "any", "min": 1,
+             "segun": {"m2": {"1.0003": None, "1.333": None, "1.36": None, "1.49": None, "1.52": None, "2.42": None, "otro": "Índice de refracción del medio al que entra"}}},
+            {"id": "ang", "etiqueta": "Ángulo de incidencia", "valor": 30, "paso": "any", "min": 0, "max": 90, "unidad": "°"},
+        ],
+        "calculo": r"""
+var n1 = v.m1 === "otro" ? v.n1 : Number(v.m1), n2 = v.m2 === "otro" ? v.n2 : Number(v.m2);
+if (!(n1 > 0) || !(n2 > 0)) return "Los índices de refracción tienen que ser mayores que 0.";
+if (v.ang < 0 || v.ang >= 90) return "El ángulo de incidencia tiene que estar entre 0° y 90° (sin llegar a 90°).";
+var s = n1 * Math.sin(v.ang * Math.PI / 180) / n2;
+var lim = n1 > n2 ? Math.asin(n2 / n1) * 180 / Math.PI : null;
+var res = [];
+if (s > 1) {
+  res.push(["Ángulo de refracción", "No hay: reflexión total interna", "texto"]);
+} else {
+  var r = Math.asin(s) * 180 / Math.PI;
+  res.push(["Ángulo de refracción (°)", r, "num"]);
+  res.push(["La luz se desvía", r < v.ang ? "Hacia la normal (entra en un medio más denso ópticamente)" : (r > v.ang ? "Alejándose de la normal" : "No se desvía"), "texto"]);
+}
+res.push(["Ángulo límite (°)", lim === null ? "No hay (solo existe si el primer medio tiene mayor índice)" : lim.toLocaleString("es-ES", { maximumFractionDigits: 2 }), "texto"]);
+res.push(["Velocidad de la luz en el medio de origen (km/s)", 299792.458 / n1, "num"]);
+res.push(["Velocidad de la luz en el medio al que entra (km/s)", 299792.458 / n2, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>La ley de Snell</h2>
+<p>Cuando la luz pasa de un medio a otro cambia de velocidad y se desvía. La ley de Snell relaciona los ángulos con los índices de refracción de los dos medios:</p>
+<code class="formula">n₁ · sen θ₁ = n₂ · sen θ₂</code>
+<p>Los ángulos se miden desde la <strong>normal</strong>, la línea perpendicular a la superficie. El índice de refracción es n = c / v: cuántas veces más despacio va la luz en ese medio que en el vacío.</p>
+<h2>Ejemplo</h2>
+<p>Un rayo pasa del aire (n = 1,0003) al agua (n = 1,333) con 30°: sen θ₂ = 1,0003 · 0,5 / 1,333 = 0,3752, así que θ₂ = <strong>22,04°</strong>. La luz se acerca a la normal.</p>
+<h2>Ángulo límite y reflexión total</h2>
+<p>Si la luz va de un medio con más índice a otro con menos (del agua al aire), hay un ángulo a partir del cual ya no sale: toda la luz se refleja. Ese ángulo límite es sen θ<sub>L</sub> = n₂ / n₁. Del agua al aire vale unos 48,6°. Así funciona la fibra óptica.</p>
+""",
+        "faq": [
+            ("¿Por qué un lápiz parece roto dentro de un vaso de agua?", "Porque la luz que sale del agua se desvía al pasar al aire, y el ojo ve la parte sumergida en un sitio distinto del real."),
+            ("¿Qué es el índice de refracción?", "La relación entre la velocidad de la luz en el vacío y en el medio. En el agua es 1,333: la luz va 1,333 veces más despacio que en el vacío."),
+            ("¿El índice depende del color de la luz?", "Sí, un poco: por eso un prisma separa los colores. Los valores habituales se dan para la luz amarilla (589 nm)."),
+        ],
+        "relacionadas": ["frecuencia-longitud-onda", "seno-coseno-tangente", "grados-a-radianes"],
+    },
+    {
+        "slug": "periodo-pendulo",
+        "titulo": "Calculadora del periodo de un péndulo simple",
+        "titulo_seo": "Calculadora del periodo de un péndulo: T = 2π√(L/g)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el periodo y la frecuencia de un péndulo simple según su longitud, o la longitud que necesita para un periodo dado.",
+        "palabras": ["periodo pendulo", "pendulo simple", "t = 2 pi raiz l g", "longitud pendulo", "frecuencia pendulo"],
+        "intro": "Pon la longitud del hilo (desde el punto de sujeción hasta el centro de la masa) o el periodo que quieres conseguir.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "periodo",
+             "opciones": [("periodo", "El periodo a partir de la longitud"), ("longitud", "La longitud para un periodo")]},
+            {"id": "l", "etiqueta": "Longitud del péndulo", "valor": 1, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"modo": {"longitud": None}}},
+            {"id": "t", "etiqueta": "Periodo deseado (ida y vuelta)", "valor": 2, "paso": "any", "min": 0, "unidad": "s",
+             "segun": {"modo": {"periodo": None}}},
+            {"id": "amp", "etiqueta": "Amplitud (ángulo máximo)", "valor": 10, "paso": "any", "min": 0, "max": 90, "unidad": "°",
+             "ayuda": "Con ángulos pequeños el periodo casi no depende de la amplitud."},
+            {"id": "g", "etiqueta": "Gravedad", "valor": 9.81, "paso": "any", "min": 0, "unidad": "m/s²"},
+        ],
+        "calculo": r"""
+if (!(v.g > 0)) return "La gravedad tiene que ser mayor que 0.";
+if (v.amp < 0 || v.amp > 90) return "La amplitud tiene que estar entre 0° y 90°.";
+var th = v.amp * Math.PI / 180, corr = 1 + th * th / 16 + 11 * Math.pow(th, 4) / 3072;
+var L, T0;
+if (v.modo === "periodo") {
+  L = v.l; if (!(L > 0)) return "La longitud tiene que ser mayor que 0.";
+  T0 = 2 * Math.PI * Math.sqrt(L / v.g);
+} else {
+  if (!(v.t > 0)) return "El periodo tiene que ser mayor que 0.";
+  T0 = v.t / corr; L = v.g * Math.pow(T0 / (2 * Math.PI), 2);
+}
+var T = T0 * corr;
+return [["Periodo con la amplitud indicada (s)", T, "num"], ["Periodo para oscilaciones pequeñas (s)", T0, "num"],
+        ["Longitud (m)", L, "num"], ["Frecuencia (Hz)", 1 / T, "num"], ["Oscilaciones por minuto", 60 / T, "num"]];
+""",
+        "explicacion": """
+<h2>Fórmula del péndulo simple</h2>
+<p>Para oscilaciones pequeñas (menos de unos 15°), el periodo de un péndulo solo depende de su longitud y de la gravedad:</p>
+<code class="formula">T = 2π · √(L / g)</code>
+<p>No depende de la masa que cuelga. Con amplitudes mayores el periodo crece un poco; lo corregimos con la aproximación T ≈ T₀ · (1 + θ²/16 + 11θ⁴/3072), con θ en radianes.</p>
+<h2>Ejemplo</h2>
+<p>Un péndulo de 1 m en la Tierra: T = 2π · √(1 / 9,81) = <strong>2,006 s</strong>. Con 10° de amplitud sube a 2,010 s. Un «péndulo que bate segundos» (1 s por cada lado, 2 s de periodo) mide unos 99,4 cm.</p>
+<p>Para despejar la longitud: L = g · (T / 2π)².</p>
+""",
+        "faq": [
+            ("¿Influye la masa en el periodo?", "No. Un péndulo de plomo y uno de madera con la misma longitud oscilan igual (si el aire no los frena)."),
+            ("¿Qué es el periodo?", "El tiempo de una oscilación completa: ir y volver al punto de partida. La frecuencia es su inversa: oscilaciones por segundo."),
+            ("¿Por qué los relojes de péndulo se ajustan con la longitud?", "Porque el periodo depende de la longitud: alargando el péndulo el reloj va más lento y acortándolo va más rápido."),
+        ],
+        "relacionadas": ["raiz-cuadrada", "caida-libre", "frecuencia-longitud-onda"],
+    },
+    {
+        "slug": "ley-de-hooke",
+        "titulo": "Calculadora de la ley de Hooke (muelles)",
+        "titulo_seo": "Calculadora de la ley de Hooke: fuerza, constante y alargamiento",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza de un muelle, su constante elástica o cuánto se estira con la ley de Hooke (F = k · x), y la energía elástica.",
+        "palabras": ["ley de hooke", "f = k x", "constante elastica", "muelle", "resorte", "alargamiento", "energia elastica"],
+        "intro": "Elige qué quieres calcular. El alargamiento es lo que se estira o se comprime el muelle respecto a su longitud en reposo.",
+        "campos": [
+            {"id": "que", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "fuerza",
+             "opciones": [("fuerza", "La fuerza"), ("k", "La constante elástica (k)"), ("x", "El alargamiento")]},
+            {"id": "f", "etiqueta": "Fuerza aplicada", "valor": 10, "paso": "any", "min": 0, "unidad": "N", "segun": {"que": {"fuerza": None}}},
+            {"id": "k", "etiqueta": "Constante elástica (k)", "valor": 200, "paso": "any", "min": 0, "unidad": "N/m", "segun": {"que": {"k": None}}},
+            {"id": "x", "etiqueta": "Alargamiento", "valor": 5, "paso": "any", "min": 0, "unidad": "cm", "segun": {"que": {"x": None}}},
+        ],
+        "calculo": r"""
+var f = v.f, k = v.k, x = v.x / 100;
+if (v.que === "fuerza") { if (k < 0 || x < 0) return "Los datos no pueden ser negativos."; f = k * x; }
+else if (v.que === "k") { if (!(x > 0)) return "El alargamiento tiene que ser mayor que 0."; k = f / x; }
+else { if (!(k > 0)) return "La constante tiene que ser mayor que 0."; x = f / k; }
+if (f < 0 || k < 0 || x < 0) return "Los datos no pueden ser negativos.";
+return [["Fuerza (N)", f, "num"], ["Constante elástica (N/m)", k, "num"], ["Alargamiento (cm)", x * 100, "num"],
+        ["Energía elástica almacenada (J)", 0.5 * k * x * x, "num"], ["Masa que colgada daría esa fuerza (kg)", f / 9.80665, "num"]];
+""",
+        "explicacion": """
+<h2>La ley de Hooke</h2>
+<p>Un muelle se estira en proporción a la fuerza que tira de él, mientras no se pase de su límite elástico:</p>
+<code class="formula">F = k · x</code>
+<p>k es la <strong>constante elástica</strong> (N/m): cuanto mayor, más duro es el muelle. x es el alargamiento en metros. La energía que guarda el muelle estirado es E = ½ · k · x².</p>
+<h2>Ejemplo</h2>
+<p>Un muelle de 200 N/m estirado 5 cm (0,05 m) hace una fuerza de 200 · 0,05 = <strong>10 N</strong>, lo mismo que pesa una masa de 1,02 kg. Guarda ½ · 200 · 0,05² = 0,25 J.</p>
+<h2>Cómo medir k en casa</h2>
+<p>Cuelga una masa conocida del muelle y mide cuánto se estira. Si 0,5 kg (4,9 N) lo estiran 2,5 cm, k = 4,9 / 0,025 = 196 N/m.</p>
+""",
+        "faq": [
+            ("¿Siempre se cumple la ley de Hooke?", "Solo en la zona elástica. Si estiras demasiado, el muelle se deforma para siempre y deja de ser proporcional."),
+            ("¿Vale también para comprimir?", "Sí. Al comprimir un muelle, x es lo que se acorta y la fuerza empuja hacia fuera con el mismo valor k · x."),
+            ("¿Cómo se combinan dos muelles?", "En paralelo las constantes se suman (k₁ + k₂). En serie se suman sus inversas: 1/k = 1/k₁ + 1/k₂."),
+        ],
+        "relacionadas": ["segunda-ley-newton", "newton-a-kilogramos", "energia-cinetica-potencial"],
+    },
+    {
+        "slug": "desintegracion-radiactiva",
+        "titulo": "Calculadora de desintegración radiactiva y vida media",
+        "titulo_seo": "Calculadora de desintegración radiactiva y datación por carbono 14",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto queda de un isótopo radiactivo tras un tiempo según su semivida, o la antigüedad de una muestra (datación por carbono 14).",
+        "palabras": ["desintegracion radiactiva", "vida media", "semivida", "periodo de semidesintegracion", "carbono 14", "datacion"],
+        "intro": "Elige el isótopo (o escribe su semivida) y qué quieres saber: cuánto queda tras un tiempo o cuánto tiempo ha pasado según lo que queda.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "queda",
+             "opciones": [("queda", "Cuánto queda tras un tiempo"), ("edad", "Cuánto tiempo ha pasado (datación)")]},
+            {"id": "iso", "etiqueta": "Isótopo", "tipo": "opciones", "valor": "5730",
+             "opciones": [("5730", "Carbono 14 (5730 años)"), ("12.32", "Tritio, hidrógeno 3 (12,32 años)"), ("28.79", "Estroncio 90 (28,79 años)"),
+                          ("30.08", "Cesio 137 (30,08 años)"), ("0.021972", "Yodo 131 (8,02 días)"), ("1600", "Radio 226 (1600 años)"),
+                          ("24110", "Plutonio 239 (24 110 años)"), ("4.468e9", "Uranio 238 (4468 millones de años)"), ("otro", "Otro (escribo la semivida)")]},
+            {"id": "semi", "etiqueta": "Semivida", "valor": 10, "paso": "any", "min": 0,
+             "segun": {"iso": {"5730": None, "12.32": None, "28.79": None, "30.08": None, "0.021972": None, "1600": None, "24110": None, "4.468e9": None, "otro": "Semivida (en la unidad de tiempo elegida)"}}},
+            {"id": "ut", "etiqueta": "Unidad de tiempo", "tipo": "opciones", "valor": "a",
+             "opciones": [("a", "Años"), ("d", "Días"), ("h", "Horas"), ("min", "Minutos"), ("s", "Segundos")]},
+            {"id": "n0", "etiqueta": "Cantidad inicial", "valor": 100, "paso": "any", "min": 0, "ayuda": "En gramos, átomos o lo que quieras: el resultado sale en la misma unidad.",
+             "segun": {"modo": {"edad": None}}},
+            {"id": "t", "etiqueta": "Tiempo transcurrido", "valor": 11460, "paso": "any", "min": 0, "segun": {"modo": {"edad": None}}},
+            {"id": "pr", "etiqueta": "Porcentaje que queda", "valor": 25, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"modo": {"queda": None}}},
+        ],
+        "calculo": r"""
+var anio = {a: 1, d: 1 / 365.25, h: 1 / 8766, min: 1 / 525960, s: 1 / 31557600}[v.ut];
+var nombre = {a: "años", d: "días", h: "horas", min: "minutos", s: "segundos"}[v.ut];
+var semi = v.iso === "otro" ? v.semi : Number(v.iso) / anio;
+if (!(semi > 0)) return "La semivida tiene que ser mayor que 0.";
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var lam = Math.LN2 / semi, res = [];
+if (v.modo === "queda") {
+  if (v.t < 0 || v.n0 < 0) return "Los datos no pueden ser negativos.";
+  var f = Math.pow(0.5, v.t / semi);
+  res = [["Cantidad que queda", v.n0 * f, "num"], ["Porcentaje que queda", f * 100, "pct"],
+         ["Cantidad desintegrada", v.n0 * (1 - f), "num"], ["Semividas transcurridas", v.t / semi, "num"]];
+} else {
+  if (!(v.pr > 0) || v.pr > 100) return "El porcentaje que queda tiene que estar entre 0 y 100 (sin ser 0).";
+  var t = semi * Math.log(100 / v.pr) / Math.LN2;
+  res = [["Tiempo transcurrido (" + nombre + ")", g(t), "texto"], ["Semividas transcurridas", t / semi, "num"]];
+}
+res.push(["Semivida (" + nombre + ")", g(semi), "texto"]);
+res.push(["Constante de desintegración λ (1/" + nombre.replace(/s$/, "").replace(/e$/, "") + ")", g(lam), "texto"]);
+res.push(["Vida media τ (" + nombre + ")", g(1 / lam), "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Ley de la desintegración radiactiva</h2>
+<p>Un isótopo radiactivo pierde la mitad de sus átomos cada cierto tiempo, llamado <strong>semivida</strong> o periodo de semidesintegración (T½):</p>
+<code class="formula">N = N₀ · (½)^(t / T½)</code>
+<p>La constante de desintegración es λ = ln 2 / T½ y la <strong>vida media</strong> (el tiempo medio que vive un átomo) es τ = 1 / λ = T½ / ln 2, un 44 % mayor que la semivida.</p>
+<h2>Ejemplo: carbono 14</h2>
+<p>El carbono 14 tiene una semivida de 5730 años. De 100 g, tras 11 460 años (dos semividas) quedan 100 · ¼ = <strong>25 g</strong>.</p>
+<h2>Datación</h2>
+<p>Al revés, si una muestra conserva el 25 % del carbono 14 que tenía un ser vivo, han pasado t = T½ · log₂(100 / 25) = 2 · 5730 = <strong>11 460 años</strong>. El método sirve hasta unos 50 000 años.</p>
+""",
+        "faq": [
+            ("¿Semivida y vida media son lo mismo?", "No, aunque a menudo se confunden. La semivida es el tiempo en que queda la mitad; la vida media es 1/λ, unas 1,44 veces la semivida."),
+            ("¿Llega a desaparecer del todo?", "En teoría nunca llega a cero, pero tras 10 semividas queda menos del 0,1 %, y en la práctica se considera inapreciable."),
+            ("¿Por qué el carbono 14 no sirve para fechar dinosaurios?", "Porque tras unos 50 000 años queda tan poco que no se puede medir. Para rocas antiguas se usan isótopos de semivida larga, como el uranio o el potasio 40."),
+        ],
+        "relacionadas": ["ecuacion-exponencial", "logaritmos", "notacion-cientifica"],
+    },
+    {
+        "slug": "fuerza-gravitatoria",
+        "titulo": "Calculadora de fuerza gravitatoria (ley de gravitación universal)",
+        "titulo_seo": "Calculadora de la ley de gravitación universal de Newton",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza de atracción gravitatoria entre dos masas con la ley de Newton, F = G · m₁ · m₂ / r², y la gravedad en la superficie.",
+        "palabras": ["fuerza gravitatoria", "gravitacion universal", "ley de newton gravedad", "constante g", "atraccion entre masas"],
+        "intro": "Elige un ejemplo o escribe las dos masas y la distancia entre sus centros. Puedes usar notación científica: 5.972e24 es 5,972 × 10²⁴.",
+        "campos": [
+            {"id": "caso", "etiqueta": "Ejemplo", "tipo": "opciones", "valor": "propio",
+             "opciones": [("propio", "Escribo mis datos"), ("tl", "Tierra y Luna"), ("ts", "Tierra y Sol"), ("pt", "Persona de 70 kg en la superficie de la Tierra")]},
+            {"id": "m1", "etiqueta": "Masa 1", "valor": 70, "paso": "any", "min": 0, "unidad": "kg", "segun": {"caso": {"tl": None, "ts": None, "pt": None}}},
+            {"id": "m2", "etiqueta": "Masa 2", "valor": 60, "paso": "any", "min": 0, "unidad": "kg", "segun": {"caso": {"tl": None, "ts": None, "pt": None}}},
+            {"id": "r", "etiqueta": "Distancia entre los centros", "valor": 1, "paso": "any", "min": 0, "segun": {"caso": {"tl": None, "ts": None, "pt": None}}},
+            {"id": "ur", "etiqueta": "Unidad de la distancia", "tipo": "opciones", "valor": "m",
+             "opciones": [("m", "Metros"), ("km", "Kilómetros")], "segun": {"caso": {"tl": None, "ts": None, "pt": None}}},
+        ],
+        "calculo": r"""
+var G = 6.6743e-11, m1 = v.m1, m2 = v.m2, r = v.r * (v.ur === "km" ? 1000 : 1);
+if (v.caso === "tl") { m1 = 5.972e24; m2 = 7.342e22; r = 3.844e8; }
+else if (v.caso === "ts") { m1 = 5.972e24; m2 = 1.989e30; r = 1.496e11; }
+else if (v.caso === "pt") { m1 = 5.972e24; m2 = 70; r = 6.371e6; }
+if (!(r > 0)) return "La distancia tiene que ser mayor que 0.";
+if (m1 < 0 || m2 < 0) return "Las masas no pueden ser negativas.";
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var F = G * m1 * m2 / (r * r);
+return [["Fuerza de atracción (N)", g(F), "texto"], ["Equivale al peso de (kg)", g(F / 9.80665), "texto"],
+        ["Aceleración que sufre la masa 1 (m/s²)", m1 > 0 ? g(F / m1) : "—", "texto"],
+        ["Aceleración que sufre la masa 2 (m/s²)", m2 > 0 ? g(F / m2) : "—", "texto"],
+        ["Masa 1 (kg)", g(m1), "texto"], ["Masa 2 (kg)", g(m2), "texto"], ["Distancia (m)", g(r), "texto"]];
+""",
+        "explicacion": """
+<h2>Ley de gravitación universal</h2>
+<p>Dos masas cualesquiera se atraen con una fuerza proporcional al producto de sus masas e inversamente proporcional al cuadrado de la distancia entre sus centros:</p>
+<code class="formula">F = G · m₁ · m₂ / r²</code>
+<p>G es la constante de gravitación universal: <strong>6,6743 × 10⁻¹¹ N·m²/kg²</strong> (valor CODATA 2018).</p>
+<h2>Ejemplos</h2>
+<p>Dos personas de 70 y 60 kg a 1 m se atraen con 6,6743 × 10⁻¹¹ · 70 · 60 = <strong>2,8 × 10⁻⁷ N</strong>: imperceptible. En cambio, la Tierra atrae a una persona de 70 kg con unos 687 N, que es su peso, y la aceleración que le da es la gravedad, unos 9,82 m/s².</p>
+<p>Si duplicas la distancia, la fuerza se divide entre cuatro.</p>
+""",
+        "faq": [
+            ("¿Por qué no notamos la atracción entre objetos?", "Porque G es diminuta. Solo masas enormes, como planetas y estrellas, producen fuerzas apreciables."),
+            ("¿La Tierra también es atraída por mí?", "Sí, con la misma fuerza (tercera ley de Newton). Pero como la masa de la Tierra es enorme, su aceleración es despreciable."),
+            ("¿Qué distancia hay que poner?", "La distancia entre los centros de las dos masas. Para un objeto en la superficie de la Tierra, el radio terrestre (unos 6371 km)."),
+        ],
+        "relacionadas": ["segunda-ley-newton", "notacion-cientifica", "caida-libre"],
     },
 ]

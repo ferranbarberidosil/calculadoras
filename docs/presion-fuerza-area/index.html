@@ -69,9 +69,10 @@ var a = v.a * ({m2: 1, cm2: 1e-4, mm2: 1e-6})[v.ua];
 if (!(a > 0)) return "La superficie tiene que ser mayor que 0.";
 if (fN < 0) return "La fuerza no puede ser negativa.";
 var p = fN / a;
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
 return [["Presión (Pa = N/m²)", p, "num"], ["Presión (kPa)", p / 1000, "num"], ["Presión (bar)", p / 1e5, "num"],
         ["Presión (atm)", p / 101325, "num"], ["Presión (psi)", p / 6894.757, "num"], ["Presión (kg/cm²)", p / 98066.5, "num"],
-        ["Fuerza (N)", fN, "num"], ["Superficie (m²)", a, "num"]];
+        ["Fuerza (N)", fN, "num"], ["Superficie (m²)", g(a), "texto"]];
 };</script>
 <script src="../assets/app.js"></script>
 <footer class="pie">
