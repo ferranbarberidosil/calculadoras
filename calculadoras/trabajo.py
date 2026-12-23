@@ -1194,4 +1194,255 @@ return [
         ],
         "relacionadas": ["sueldo-por-hora", "sueldo-pagas", "sueldo-neto-espana", "horas-trabajadas-semana"],
     },
+{
+        "slug": "reduccion-jornada-sueldo",
+        "titulo": "Sueldo con reducción de jornada",
+        "titulo_seo": "Reducción de jornada: cuánto cobraré y qué porcentaje reduzco",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrarás con una reducción de jornada por cuidado de hijos o familiares, el porcentaje de reducción y si está dentro del límite legal.",
+        "palabras": ["reduccion de jornada sueldo", "cuanto cobro con reduccion de jornada", "reduccion jornada cuidado hijos calculo", "porcentaje reduccion jornada", "jornada reducida salario", "reduccion de jornada guarda legal"],
+        "intro": "Escribe tu sueldo bruto, tu jornada completa y las horas que quieres trabajar. Verás tu nuevo sueldo, el porcentaje de reducción y si encaja en lo que permite el Estatuto de los Trabajadores.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto anual con jornada completa", "valor": 24000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "pagas", "etiqueta": "Número de pagas", "tipo": "opciones", "valor": 14, "opciones": [(12, "12 pagas"), (14, "14 pagas")]},
+            {"id": "h", "etiqueta": "Horas semanales de tu jornada completa", "valor": 40, "unidad": "horas", "min": 1, "paso": 0.5},
+            {"id": "hn", "etiqueta": "Horas semanales que quieres trabajar", "valor": 30, "unidad": "horas", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var S = Number(v.s), p = Number(v.pagas), H = Number(v.h), Hn = Number(v.hn);
+if (!(S > 0)) return "Escribe tu sueldo.";
+if (!(H > 0)) return "Escribe tu jornada completa.";
+if (!(Hn >= 0) || Hn >= H) return "Las horas que quieres trabajar tienen que ser menos que tu jornada completa.";
+var red = 1 - Hn / H, N = S * Hn / H;
+var ok = red >= 0.125 - 1e-9 && red <= 0.5 + 1e-9;
+return [
+  ["Nuevo sueldo bruto anual", N, "eur"],
+  ["Nuevo sueldo bruto por paga", N / p, "eur"],
+  ["Sueldo bruto por paga ahora", S / p, "eur"],
+  ["Lo que dejas de cobrar por paga", (S - N) / p, "eur"],
+  ["Porcentaje de reducción", red * 100, "pct"],
+  ["¿Dentro del límite legal (de 1/8 a 1/2)?", ok ? "Sí" : (red < 0.125 ? "No: la reducción mínima es de 1/8 (12,5 %)" : "No: la reducción máxima es de la mitad (50 %)"), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con una reducción de jornada, el sueldo baja en la misma proporción que las horas:</p>
+<code class="formula">reducción = 1 − horas nuevas ÷ horas de jornada completa · nuevo sueldo = sueldo × horas nuevas ÷ horas de jornada completa</code>
+<p>El artículo 37.6 del Estatuto de los Trabajadores (texto vigente en diciembre de 2026, BOE) permite reducir la jornada por cuidado de menores de 12 años o de familiares que no puedan valerse por sí mismos, con una disminución proporcional del salario de <strong>entre un octavo y la mitad</strong> de la jornada.</p>
+<h2>Ejemplo</h2>
+<p>Con 24.000 € brutos en 14 pagas y 40 horas semanales, si pasas a 30 horas reduces un 25 %: cobrarás <strong>18.000 € al año</strong>, 1.285,71 € por paga en lugar de 1.714,29 €. Dejas de cobrar 428,57 € brutos por paga.</p>
+<h2>Ten en cuenta</h2>
+<p>El cálculo es del sueldo bruto: el neto baja algo menos, porque con menos sueldo la retención de IRPF suele ser menor. Algunos complementos, como el plus de transporte, pueden no reducirse según tu convenio. Hay otros casos de reducción con reglas propias, como el cuidado de un menor con una enfermedad grave.</p>
+""",
+        "faq": [
+            ("¿Cuánto puedo reducir la jornada?", "Por guarda legal, entre un octavo y la mitad de tu jornada. Con 40 horas semanales, entre 5 y 20 horas menos."),
+            ("¿La empresa me puede negar la reducción?", "La reducción por guarda legal es un derecho individual. La empresa puede discutir el horario concreto si hay razones de organización, pero no el derecho en sí."),
+            ("¿Afecta a mi pensión?", "La ley protege la cotización durante los primeros años de reducción por cuidado de hijos: se computa como si hubieras trabajado a jornada completa durante un tiempo. Consulta tu caso con la Seguridad Social."),
+        ],
+        "relacionadas": ["sueldo-neto-espana", "sueldo-pagas", "sueldo-por-hora", "horas-trabajadas-semana"],
+    },
+    {
+        "slug": "comparar-ofertas-trabajo",
+        "titulo": "Comparar dos ofertas de trabajo",
+        "titulo_seo": "Comparar ofertas de trabajo: sueldo, desplazamiento y teletrabajo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Compara dos ofertas de trabajo contando el sueldo neto, las horas, los días de oficina, el tiempo de trayecto y el coste del transporte.",
+        "palabras": ["comparar ofertas de trabajo", "que oferta de trabajo me conviene", "sueldo vs teletrabajo", "cuanto vale el tiempo de desplazamiento", "comparar sueldos trabajo", "elegir entre dos trabajos"],
+        "intro": "Escribe los datos de cada oferta: sueldo neto, pagas, horas, días que vas a la oficina, minutos de trayecto y gasto en transporte. Verás cuánto ganas de verdad por cada hora que dedicas al trabajo.",
+        "campos": [
+            {"id": "na", "etiqueta": "Oferta A: sueldo neto por paga", "valor": 1800, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "pa", "etiqueta": "Oferta A: número de pagas", "valor": 14, "min": 1, "max": 16, "paso": 1},
+            {"id": "ha", "etiqueta": "Oferta A: horas semanales", "valor": 40, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "da", "etiqueta": "Oferta A: días de oficina por semana", "valor": 5, "unidad": "días", "min": 0, "max": 7, "paso": 1},
+            {"id": "ma", "etiqueta": "Oferta A: minutos de trayecto (solo ida)", "valor": 40, "unidad": "min", "min": 0, "paso": 5},
+            {"id": "ta", "etiqueta": "Oferta A: gasto mensual en transporte", "valor": 60, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "nb", "etiqueta": "Oferta B: sueldo neto por paga", "valor": 1650, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "pb", "etiqueta": "Oferta B: número de pagas", "valor": 14, "min": 1, "max": 16, "paso": 1},
+            {"id": "hb", "etiqueta": "Oferta B: horas semanales", "valor": 40, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "db", "etiqueta": "Oferta B: días de oficina por semana", "valor": 2, "unidad": "días", "min": 0, "max": 7, "paso": 1},
+            {"id": "mb", "etiqueta": "Oferta B: minutos de trayecto (solo ida)", "valor": 20, "unidad": "min", "min": 0, "paso": 5},
+            {"id": "tb", "etiqueta": "Oferta B: gasto mensual en transporte", "valor": 20, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "sem", "etiqueta": "Semanas trabajadas al año", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1, "ayuda": "52 menos vacaciones y festivos. Con 30 días de vacaciones y 14 festivos salen unas 46."},
+        ],
+        "calculo": r"""
+var W = Number(v.sem);
+if (!(W > 0)) return "Escribe las semanas trabajadas.";
+function of(n, p, h, d, m, t) {
+  n = Number(n) || 0; p = Number(p) || 0; h = Number(h) || 0; d = Number(d) || 0; m = Number(m) || 0; t = Number(t) || 0;
+  var an = n * p, tray = d * W * 2 * m / 60, horas = h * W + tray, neto = an - t * 12;
+  return {an: an, tray: tray, horas: horas, neto: neto, ph: horas > 0 ? neto / horas : 0};
+}
+var A = of(v.na, v.pa, v.ha, v.da, v.ma, v.ta), B = of(v.nb, v.pb, v.hb, v.db, v.mb, v.tb);
+if (!(A.horas > 0) || !(B.horas > 0)) return "Escribe las horas de cada oferta.";
+return [
+  ["Mejor pagada por hora dedicada", A.ph > B.ph ? "Oferta A" : (B.ph > A.ph ? "Oferta B" : "Iguales"), "texto"],
+  ["Oferta A: neto al año menos transporte", A.neto, "eur0"],
+  ["Oferta A: horas al año (trabajo + trayectos)", A.horas, "horas"],
+  ["Oferta A: lo que ganas por hora dedicada", A.ph, "eur"],
+  ["Oferta B: neto al año menos transporte", B.neto, "eur0"],
+  ["Oferta B: horas al año (trabajo + trayectos)", B.horas, "horas"],
+  ["Oferta B: lo que ganas por hora dedicada", B.ph, "eur"],
+  ["Diferencia de horas en trayectos al año", Math.abs(A.tray - B.tray), "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>A cada oferta se le resta lo que gastas en ir a trabajar y se suman las horas de trayecto a las de trabajo. Así sale lo que ganas de verdad por cada hora que dedicas al trabajo:</p>
+<code class="formula">€ por hora dedicada = (neto por paga × pagas − transporte × 12) ÷ (horas semanales × semanas + días de oficina × semanas × 2 × trayecto)</code>
+<h2>Ejemplo</h2>
+<p>La oferta A paga 1.800 € netos en 14 pagas, con 5 días de oficina a 40 minutos y 60 € de transporte al mes: 24.480 € y 2.146,7 horas al año, <strong>11,40 € por hora</strong>. La oferta B paga 1.650 € con 2 días de oficina a 20 minutos y 20 € al mes: 22.860 € y 1.901,3 horas, <strong>12,02 € por hora</strong>. Aunque B paga 2.100 € menos al año, te ahorra unas 245 horas de trayecto.</p>
+<h2>Lo que no está en el cálculo</h2>
+<p>Hay cosas que no se ven en el sueldo: la estabilidad, las posibilidades de crecer, el ambiente, la flexibilidad horaria o beneficios como seguro médico o tickets de comida. Úsalo como una parte de la decisión.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el sueldo neto de cada oferta?", "Si te dan el bruto, calcula el neto con la calculadora de sueldo neto y escríbelo aquí."),
+            ("¿Cuánto vale el tiempo de trayecto?", "Esta calculadora lo trata como tiempo dedicado al trabajo. Si para ti tiene valor (lees o descansas en el tren), puedes reducir los minutos."),
+            ("¿Y los gastos de teletrabajar?", "Si teletrabajas, gastas algo más de luz o calefacción en casa. Puedes sumarlo al gasto mensual de esa oferta."),
+        ],
+        "relacionadas": ["sueldo-neto-espana", "sueldo-por-hora", "cuanto-gano-por-minuto", "horas-trabajadas-semana"],
+    },
+    {
+        "slug": "plus-nocturnidad",
+        "titulo": "Plus de nocturnidad",
+        "titulo_seo": "Calculadora del plus de nocturnidad: cuánto cobro por trabajar de noche",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobras de plus de nocturnidad al mes y al año según tus horas nocturnas, el precio de tu hora y el recargo de tu convenio.",
+        "palabras": ["plus nocturnidad", "calcular nocturnidad", "cuanto se cobra por trabajar de noche", "horas nocturnas precio", "recargo nocturno", "plus de noche nomina"],
+        "intro": "Escribe tu sueldo bruto anual, tu jornada, las horas que trabajas de noche al mes y el recargo que marca tu convenio. Verás el plus de nocturnidad al mes y al año.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto anual (sin pluses)", "valor": 20000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "ha", "etiqueta": "Horas de trabajo al año según tu convenio", "valor": 1780, "unidad": "horas", "min": 1, "paso": 10, "ayuda": "La jornada anual que fija tu convenio. Con 40 horas semanales suelen ser entre 1.750 y 1.800."},
+            {"id": "hn", "etiqueta": "Horas nocturnas al mes (de 22:00 a 6:00)", "valor": 40, "unidad": "horas", "min": 0, "paso": 1},
+            {"id": "rec", "etiqueta": "Recargo por hora nocturna", "valor": 25, "unidad": "%", "min": 0, "paso": 1, "ayuda": "Lo fija tu convenio colectivo. Un 25 % es habitual, pero cada convenio tiene el suyo."},
+        ],
+        "calculo": r"""
+var S = Number(v.s), HA = Number(v.ha), hn = Number(v.hn) || 0, r = (Number(v.rec) || 0) / 100;
+if (!(S > 0)) return "Escribe tu sueldo.";
+if (!(HA > 0)) return "Escribe las horas al año.";
+var ph = S / HA, plusH = ph * r, mes = plusH * hn;
+return [
+  ["Plus de nocturnidad al mes", mes, "eur"],
+  ["Plus de nocturnidad al año (12 meses)", mes * 12, "eur"],
+  ["Precio de tu hora normal", ph, "eur"],
+  ["Plus por cada hora nocturna", plusH, "eur"],
+  ["Precio de la hora nocturna", ph + plusH, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula el precio de tu hora normal dividiendo el sueldo anual entre las horas de trabajo del año. El plus de cada hora nocturna es el recargo de tu convenio sobre ese precio:</p>
+<code class="formula">hora normal = sueldo anual ÷ horas al año · plus al mes = hora normal × recargo × horas nocturnas</code>
+<p>El artículo 36 del Estatuto de los Trabajadores (texto vigente en diciembre de 2026, BOE) considera trabajo nocturno el que se hace entre las 22:00 y las 6:00 y dice que tendrá una retribución específica que fija la negociación colectiva, salvo que el salario ya se haya establecido teniendo en cuenta que el trabajo es nocturno por su propia naturaleza.</p>
+<h2>Ejemplo</h2>
+<p>Con 20.000 € brutos al año y 1.780 horas, tu hora normal vale 11,24 €. Con un recargo del 25 %, cada hora nocturna lleva 2,81 € de plus. Si haces 40 horas nocturnas al mes, cobras <strong>112,36 € de plus al mes</strong> y 1.348,31 € al año.</p>
+<h2>Ten en cuenta</h2>
+<p>Muchos convenios fijan el plus como una cantidad fija por hora o por noche, o lo calculan sobre el salario base en lugar del sueldo total. Si es así, pon en el sueldo solo el salario base o ajusta el recargo. El plus es salario: cotiza y tributa como el resto de la nómina.</p>
+""",
+        "faq": [
+            ("¿Es obligatorio pagar plus de nocturnidad?", "El Estatuto exige una retribución específica para el trabajo nocturno, salvo que el sueldo ya se haya fijado teniendo en cuenta que el puesto es nocturno por naturaleza (como un vigilante de noche) o se compense con descansos."),
+            ("¿Qué horas cuentan como nocturnas?", "Las trabajadas entre las 22:00 y las 6:00. Algunos convenios amplían esa franja."),
+            ("¿Cuánto es el recargo nocturno?", "La ley no fija un porcentaje: lo decide cada convenio. Un 25 % sobre el salario base es frecuente."),
+        ],
+        "relacionadas": ["horas-extra", "sueldo-por-hora", "sueldo-neto-espana", "horas-trabajadas-semana"],
+    },
+    {
+        "slug": "bonus-objetivos",
+        "titulo": "Bonus por objetivos",
+        "titulo_seo": "Calculadora de bonus por objetivos: variable según cumplimiento",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrarás de bonus o retribución variable según el cumplimiento y el peso de cada objetivo, con umbral mínimo y tope.",
+        "palabras": ["calcular bonus objetivos", "retribucion variable calculo", "bonus anual cumplimiento", "variable por objetivos", "cuanto cobro de bonus", "ponderacion objetivos bonus"],
+        "intro": "Escribe tu bonus al 100 %, el peso y el cumplimiento de cada objetivo, el mínimo para cobrar y el tope. Verás cuánto cobras por cada objetivo y en total.",
+        "campos": [
+            {"id": "b", "etiqueta": "Bonus anual si cumples al 100 %", "valor": 4000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "w1", "etiqueta": "Objetivo 1: peso", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "k1", "etiqueta": "Objetivo 1: cumplimiento", "valor": 110, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "w2", "etiqueta": "Objetivo 2: peso", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "k2", "etiqueta": "Objetivo 2: cumplimiento", "valor": 90, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "w3", "etiqueta": "Objetivo 3: peso", "valor": 20, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "k3", "etiqueta": "Objetivo 3: cumplimiento", "valor": 70, "unidad": "%", "min": 0, "paso": 1},
+            {"id": "um", "etiqueta": "Cumplimiento mínimo para cobrar un objetivo", "valor": 80, "unidad": "%", "min": 0, "paso": 5},
+            {"id": "tope", "etiqueta": "Cumplimiento máximo que se paga (tope)", "valor": 120, "unidad": "%", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var B = Number(v.b) || 0, um = Number(v.um) || 0, tope = Number(v.tope) || 0;
+if (!(B > 0)) return "Escribe el bonus al 100 %.";
+var sw = 0, tot = 0, r = [];
+for (var k = 1; k <= 3; k++) {
+  var w = (Number(v["w" + k]) || 0) / 100, c = Number(v["k" + k]) || 0;
+  sw += w;
+  if (w === 0) continue;
+  var cp = c < um ? 0 : (tope > 0 ? Math.min(c, tope) : c);
+  var x = B * w * cp / 100;
+  tot += x;
+  r.push(["Objetivo " + k + ": bonus", x, "eur"]);
+}
+if (Math.abs(sw - 1) > 0.001) return "Los pesos de los objetivos tienen que sumar 100 % (ahora suman " + Math.round(sw * 100) + " %).";
+r.unshift(["Porcentaje del bonus que cobras", tot / B * 100, "pct"]);
+r.unshift(["Bonus total", tot, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada objetivo vale una parte del bonus (su peso). Esa parte se multiplica por el porcentaje de cumplimiento, siempre que llegue al mínimo y sin pasar del tope:</p>
+<code class="formula">bonus del objetivo = bonus al 100 % × peso × cumplimiento pagado · cumplimiento pagado = 0 si no llega al mínimo, o mínimo(cumplimiento, tope)</code>
+<h2>Ejemplo</h2>
+<p>Con un bonus de 4.000 €, un mínimo del 80 % y un tope del 120 %: el objetivo 1 (peso 50 %) cumplido al 110 % da 2.200 €; el objetivo 2 (peso 30 %) al 90 % da 1.080 €, y el objetivo 3 (peso 20 %) al 70 % no llega al mínimo y da 0 €. El bonus total es de <strong>3.280 €</strong>, el 82 % del bonus objetivo.</p>
+<h2>Ten en cuenta</h2>
+<p>Cada empresa tiene sus reglas: algunas pagan en escala (por ejemplo, el 50 % del bonus al llegar al mínimo) o exigen un objetivo de empresa antes de pagar los individuales. Adapta los datos a tu política de variable. El bonus es salario y tributa en el IRPF y cotiza como el resto del sueldo.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si no llego al mínimo en un objetivo?", "Ese objetivo no paga nada, pero los demás sí, según su cumplimiento."),
+            ("¿Para qué sirve el tope?", "Limita lo que se paga por superar un objetivo. Con un tope del 120 %, cumplir al 150 % se paga como el 120 %."),
+            ("¿Me pueden quitar el bonus si me voy?", "Depende de lo que diga el contrato o la política de variable. Si has generado el derecho durante el periodo trabajado, suele corresponderte la parte proporcional."),
+        ],
+        "relacionadas": ["comision-ventas", "plus-nocturnidad", "sueldo-neto-espana", "subida-salarial"],
+    },
+    {
+        "slug": "reparto-propinas",
+        "titulo": "Reparto de propinas por horas trabajadas",
+        "titulo_seo": "Repartir el bote de propinas según las horas de cada trabajador",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Reparte el bote de propinas entre el equipo de un bar o restaurante en proporción a las horas que ha trabajado cada persona.",
+        "palabras": ["reparto de propinas", "repartir bote propinas", "propinas por horas", "como repartir propinas restaurante", "calculadora propinas camareros", "bote de propinas bar"],
+        "intro": "Escribe el total del bote y la lista del equipo con las horas de cada uno. Verás cuánto le toca a cada persona.",
+        "campos": [
+            {"id": "bote", "etiqueta": "Total del bote de propinas", "valor": 300, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "lista", "etiqueta": "Personas y horas trabajadas", "tipo": "texto", "valor": "Ana 30; Luis 20; Marta 25; Pablo 15", "ejemplo": "Por ejemplo: Ana 30; Luis 20; Marta 25 (nombre y horas, separados por punto y coma o en líneas)"},
+        ],
+        "calculo": r"""
+var B = Number(v.bote) || 0;
+if (!(B > 0)) return "Escribe el total del bote.";
+var partes = String(v.lista || "").split(/[;\n]+/), gente = [], H = 0;
+for (var k = 0; k < partes.length; k++) {
+  var p = partes[k].trim();
+  if (!p) continue;
+  var m = p.match(/^(.*?)[\s:=]+(\d+(?:[.,]\d+)?)\s*h?$/i);
+  if (!m) return "No entiendo «" + p + "». Escribe el nombre y las horas, por ejemplo: Ana 30.";
+  var h = Number(m[2].replace(",", "."));
+  gente.push([m[1].trim() || ("Persona " + (gente.length + 1)), h]);
+  H += h;
+}
+if (!gente.length || !(H > 0)) return "Escribe al menos una persona con sus horas.";
+var r = [["Propina por hora trabajada", B / H, "eur"]];
+for (var j = 0; j < gente.length; j++) r.push([gente[j][0] + " (" + String(gente[j][1]).replace(".", ",") + " h)", B * gente[j][1] / H, "eur"]);
+r.push(["Total de horas", H, "horas"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se divide el bote entre todas las horas trabajadas para saber cuánto vale cada hora, y cada persona recibe esa cantidad por sus horas:</p>
+<code class="formula">propina por hora = bote ÷ total de horas · lo de cada persona = propina por hora × sus horas</code>
+<h2>Ejemplo</h2>
+<p>Un bote de 300 € entre Ana (30 h), Luis (20 h), Marta (25 h) y Pablo (15 h) suma 90 horas: cada hora vale 3,33 €. A Ana le tocan <strong>100 €</strong>, a Luis 66,67 €, a Marta 83,33 € y a Pablo 50 €.</p>
+<h2>Otras formas de repartir</h2>
+<p>Algunos equipos reparten a partes iguales, otros por puntos según el puesto (sala, barra, cocina) o separan primero un porcentaje para cocina. El reparto por horas es el más usado porque premia el tiempo trabajado. Lo importante es que el equipo acuerde las reglas antes.</p>
+""",
+        "faq": [
+            ("¿Las propinas tienen que repartirse con cocina?", "No hay una norma general: depende del acuerdo del equipo o de lo que diga el convenio. Muchos locales incluyen a cocina porque también influye en el servicio."),
+            ("¿Las propinas pagan impuestos?", "Las propinas que reparte la empresa como parte de la nómina tributan y cotizan como salario. Consulta tu caso con un asesor."),
+            ("¿Puedo poner horas con decimales?", "Sí: escribe por ejemplo «Ana 7,5» o «Ana 7.5»."),
+        ],
+        "relacionadas": ["propina", "sueldo-por-hora", "horas-trabajadas-semana", "repartir-gastos-viaje"],
+    },
 ]
