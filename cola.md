@@ -15,10 +15,17 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permiso-nacimiento-fechas — (aplazada el 2026-12-23: el Gobierno ha anunciado una nueva ampliación del permiso a 20 semanas por progenitor; esperar a que la norma esté vigente) fechas del permiso por nacimiento y cuidado de menor (necesita fuente oficial) (trabajo-y-sueldo)
 - [ ] capitalizar-paro — (sin fuente: la web del SEPE no se pudo consultar el 2026-12-23) cuánto cobro si capitalizo el paro para emprender (necesita fuente del SEPE) (trabajo-y-sueldo)
 - [ ] sueldo-neto-autonomo — (aplazada el 2026-12-23: necesita las escalas autonómicas del IRPF y los tramos de cotización por ingresos reales; mejor en una tanda dedicada) cuánto me queda como autónomo tras cuota, IRPF y gastos (necesita fuente de la Agencia Tributaria y la Seguridad Social) (trabajo-y-sueldo)
-- [ ] sueldo-bruto-necesario-neto — qué sueldo bruto pedir para cobrar un neto concreto (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
-- [ ] coste-baja-empresa — cuánto le cuesta a la empresa una baja por enfermedad común (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] productividad-por-hora — productividad por hora y por empleado: ventas o unidades entre horas trabajadas (trabajo-y-sueldo)
-- [ ] precio-hora-canguro — cuánto pagar a una canguro o niñera por horas y al mes (trabajo-y-sueldo)
+- [ ] sueldo-bruto-necesario-neto — (aplazada el 2026-12-23: necesita las escalas autonómicas del IRPF de cada comunidad; mejor en una tanda dedicada) qué sueldo bruto pedir para cobrar un neto concreto (necesita fuente de la Agencia Tributaria) (trabajo-y-sueldo)
+- [ ] dias-vacaciones-laborables-naturales — pasar los días de vacaciones de naturales a laborables y al revés (trabajo-y-sueldo)
+- [ ] preaviso-despido-objetivo — cuánto me deben si me despiden sin los 15 días de preaviso (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
+- [ ] sueldo-semanal-quincenal-mensual — convertir un sueldo entre semanal, quincenal, mensual y anual (trabajo-y-sueldo)
+- [ ] horas-formacion-anual — horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
+- [ ] permisos-retribuidos-dias — días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
+- [ ] compensacion-gastos-teletrabajo — cuánto deberían compensarme por los gastos de teletrabajar (trabajo-y-sueldo)
+- [ ] pago-guardias-localizadas — cuánto cobro por las guardias localizadas y las intervenciones (trabajo-y-sueldo)
+- [ ] brecha-salarial — brecha salarial entre dos grupos en porcentaje y en euros (trabajo-y-sueldo)
+- [ ] coste-horas-extra-empresa — cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
+- [ ] horas-trabajo-mes — cuántas horas de trabajo tiene un mes según los días laborables y la jornada (trabajo-y-sueldo)
 
 ## Hechas
 
@@ -553,3 +560,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] festivos-trabajados-descanso — publicada el 2026-12-23
 - [x] tiempo-trayecto-al-ano — publicada el 2026-12-23
 - [x] subida-sueldo-por-antiguedad — publicada el 2026-12-23
+- [x] productividad-por-hora — publicada el 2026-12-23
+- [x] precio-hora-canguro — publicada el 2026-12-23
+- [x] coste-baja-empresa — publicada el 2026-12-23
+- [x] sueldo-a-destajo — publicada el 2026-12-23
+- [x] descuento-falta-preaviso — publicada el 2026-12-23

@@ -2689,4 +2689,249 @@ return r;
         ],
         "relacionadas": ["antiguedad-empresa", "subida-salarial", "sueldo-pagas", "paga-extra"],
     },
+    {
+        "slug": "productividad-por-hora",
+        "titulo": "Productividad por hora y por empleado",
+        "titulo_seo": "Calculadora de productividad por hora trabajada y por empleado",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la productividad de un negocio o equipo: ventas o unidades por hora trabajada y por empleado, y lo que genera cada euro de coste de personal.",
+        "palabras": ["productividad por hora", "calcular productividad", "productividad por empleado", "ventas por empleado", "productividad laboral formula", "ventas por hora trabajada"],
+        "intro": "Escribe lo que ha producido o vendido el equipo en un periodo, cuántas personas son y las horas que ha trabajado cada una. Verás la productividad por hora y por persona.",
+        "campos": [
+            {"id": "que", "etiqueta": "Qué mides", "tipo": "opciones", "valor": "eur", "opciones": [("eur", "Ventas o facturación (€)"), ("ud", "Unidades producidas o atendidas")]},
+            {"id": "p", "etiqueta": "Producción del periodo", "valor": 250000, "min": 0, "paso": 100,
+             "segun": {"que": {"eur": "Ventas del periodo (€)", "ud": "Unidades del periodo"}}},
+            {"id": "e", "etiqueta": "Número de empleados", "valor": 5, "unidad": "personas", "min": 0.1, "paso": 0.1, "ayuda": "Puedes poner decimales si hay gente a tiempo parcial (equivalentes a tiempo completo)."},
+            {"id": "h", "etiqueta": "Horas trabajadas por empleado en el periodo", "valor": 1700, "unidad": "horas", "min": 0, "paso": 1, "ayuda": "Por ejemplo, unas 1.700-1.800 horas en un año, o unas 160 en un mes."},
+            {"id": "c", "etiqueta": "Coste de personal del periodo (opcional)", "valor": 150000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Sueldos más cotizaciones. Déjalo en 0 si no lo quieres usar."},
+        ],
+        "calculo": r"""
+var H = v.e * v.h;
+if (!(H > 0)) return "Escribe los empleados y las horas.";
+var f = v.que === "eur" ? "eur" : "num";
+var r = [
+  ["Productividad por hora trabajada", v.p / H, f],
+  ["Productividad por empleado", v.p / v.e, f],
+  ["Horas trabajadas en total", H, "int"],
+];
+if (v.c > 0) {
+  r.push(["Coste de personal por hora", v.c / H, "eur"]);
+  if (v.que === "eur") r.push(["Ventas por cada euro de coste de personal", v.p / v.c, "num"]);
+  else r.push(["Coste de personal por unidad", v.c / v.p, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La productividad del trabajo es lo que se produce dividido entre el trabajo usado para producirlo:</p>
+<code class="formula">productividad por hora = producción ÷ (empleados × horas por empleado)</code>
+<code class="formula">productividad por empleado = producción ÷ empleados</code>
+<h2>Ejemplo</h2>
+<p>Un equipo de 5 personas que trabaja 1.700 horas al año cada una (8.500 horas en total) y factura 250.000 € tiene una productividad de <strong>29,41 € por hora</strong> y 50.000 € por empleado. Si el coste de personal es de 150.000 €, cada hora cuesta 17,65 € y cada euro de coste de personal genera 1,67 € de ventas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La productividad por hora es mejor medida que la productividad por empleado cuando hay jornadas distintas, porque no penaliza a los equipos con más tiempo parcial. Compárala con periodos anteriores de tu negocio o con empresas de tu mismo sector: entre sectores distintos no es comparable.</p>
+""",
+        "faq": [
+            ("¿Uso ventas o beneficio?", "Las ventas son fáciles de medir, pero no tienen en cuenta lo que compras. Si tienes el dato, el valor añadido (ventas menos compras y servicios externos) es la medida que usan los economistas."),
+            ("¿Qué horas pongo?", "Las efectivamente trabajadas, sin vacaciones ni bajas. Para un año, entre 1.600 y 1.800 horas por persona a jornada completa."),
+            ("¿Cómo mejoro la productividad?", "Produciendo lo mismo con menos horas (mejores procesos, herramientas, menos reuniones) o más con las mismas horas (subir precios, vender productos de más valor)."),
+        ],
+        "relacionadas": ["equivalente-tiempo-completo", "jornada-anual-horas", "coste-empleado", "objetivo-ventas-diario"],
+    },
+    {
+        "slug": "precio-hora-canguro",
+        "titulo": "Cuánto pagar a una canguro",
+        "titulo_seo": "Calculadora de precio de canguro o niñera por horas y al mes",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto pagar a una canguro o niñera por semana y al mes según el precio por hora, los niños, las horas nocturnas y los gastos extra.",
+        "palabras": ["cuanto pagar a una canguro", "precio hora canguro", "precio niñera por horas", "cuanto cobra una canguro", "sueldo niñera al mes", "canguro precio noche"],
+        "intro": "Escribe el precio por hora que acordáis, las horas y los niños. Verás lo que cuesta a la semana y al mes, con los suplementos.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio por hora (un niño)", "valor": 10, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "n", "etiqueta": "Número de niños", "valor": 2, "unidad": "niños", "min": 1, "paso": 1},
+            {"id": "sn", "etiqueta": "Suplemento por hora por cada niño más", "valor": 2, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "hd", "etiqueta": "Horas al día", "valor": 4, "unidad": "horas", "min": 0, "max": 24, "paso": 0.5},
+            {"id": "d", "etiqueta": "Días a la semana", "valor": 5, "unidad": "días", "min": 0, "max": 7, "paso": 1},
+            {"id": "hn", "etiqueta": "De esas horas, nocturnas o en festivo a la semana", "valor": 0, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "rn", "etiqueta": "Recargo por hora nocturna o en festivo", "valor": 25, "unidad": "%", "min": 0, "paso": 5},
+            {"id": "g", "etiqueta": "Otros gastos al mes (transporte, comidas)", "valor": 0, "unidad": "€", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var t = Number(v.p) + Math.max(0, v.n - 1) * v.sn;
+var hs = v.hd * v.d;
+if (!(hs > 0) || !(t > 0)) return "Escribe el precio, las horas y los días.";
+if (v.hn > hs) return "Las horas nocturnas no pueden ser más que las horas de la semana.";
+var sem = hs * t + v.hn * t * v.rn / 100;
+var mes = sem * 52 / 12 + Number(v.g);
+return [
+  ["Coste al mes", mes, "eur"],
+  ["Coste a la semana", sem, "eur"],
+  ["Precio por hora con todos los niños", t, "eur"],
+  ["Horas a la semana", hs, "horas"],
+  ["Horas al mes (de media)", hs * 52 / 12, "horas"],
+  ["Coste al año", mes * 12, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al precio por hora se le suma el suplemento de cada niño a partir del segundo. Las horas de la semana se multiplican por ese precio, se añade el recargo de las horas nocturnas o en festivo y se pasa a meses (un mes tiene de media 52 ÷ 12 = 4,33 semanas):</p>
+<code class="formula">coste al mes = (horas semanales × precio + horas nocturnas × precio × recargo) × 4,33 + gastos</code>
+<h2>Ejemplo</h2>
+<p>Con 10 € la hora, 2 niños (2 € más por hora) y 4 horas al día de lunes a viernes, el precio es de 12 € la hora: 240 € a la semana y <strong>1.040 € al mes</strong> de media.</p>
+<h2>Ten en cuenta</h2>
+<p>Si la canguro trabaja para ti de forma habitual, es una relación laboral del servicio del hogar familiar: tienes que darla de alta en la Seguridad Social y pagar al menos el salario mínimo por hora. Calcula el mínimo legal y las cotizaciones con la calculadora de precio por hora de una empleada del hogar.</p>
+""",
+        "faq": [
+            ("¿Cuánto se paga a una canguro por hora?", "Depende de la ciudad, la experiencia y los niños. Lo habitual es acordar un precio por hora para un niño y un pequeño suplemento por cada niño más, y algo más por noches y festivos."),
+            ("¿Tengo que dar de alta a la canguro?", "Si trabaja para ti de forma regular, sí: es una empleada del hogar. Las ayudas muy esporádicas suelen tratarse de otra forma; consulta tu caso con la Seguridad Social."),
+            ("¿Cobra más por la noche?", "Es habitual pagar un recargo por las horas nocturnas, los fines de semana y los festivos. Acordadlo antes de empezar."),
+        ],
+        "relacionadas": ["precio-hora-empleada-hogar", "sueldo-por-hora", "salario-minimo-por-horas", "plus-nocturnidad"],
+    },
+    {
+        "slug": "coste-baja-empresa",
+        "titulo": "Coste de una baja por enfermedad para la empresa",
+        "titulo_seo": "Calculadora de cuánto le cuesta a la empresa una baja por enfermedad",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula lo que le cuesta a la empresa una baja médica: prestación de los días 4 a 15, cotizaciones durante la baja y complemento del convenio.",
+        "palabras": ["coste baja empresa", "cuanto le cuesta a la empresa una baja", "baja por enfermedad coste empresa", "quien paga la baja dias 4 a 15", "complemento it convenio empresa", "coste incapacidad temporal empresa"],
+        "intro": "Escribe la base de cotización del trabajador, los días de baja y si el convenio obliga a completar el sueldo. Verás qué parte paga la empresa y qué parte la Seguridad Social o la mutua.",
+        "campos": [
+            {"id": "b", "etiqueta": "Base de cotización del mes anterior a la baja", "valor": 2000, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "d", "etiqueta": "Días de baja", "valor": 30, "unidad": "días", "min": 1, "max": 545, "paso": 1},
+            {"id": "tipo", "etiqueta": "Tipo de baja", "tipo": "opciones", "valor": "comun", "opciones": [("comun", "Enfermedad común o accidente no laboral"), ("prof", "Accidente de trabajo o enfermedad profesional")]},
+            {"id": "tc", "etiqueta": "Cotización a cargo de la empresa", "valor": 32.15, "unidad": "%", "min": 0, "max": 50, "paso": 0.05, "ayuda": "En 2026: 23,60 % + 5,50 % de desempleo (indefinidos) + 0,20 % + 0,60 % + 0,75 % de MEI + la tarifa de accidentes de tu actividad."},
+            {"id": "comp", "etiqueta": "El convenio obliga a completar hasta este % del sueldo (0 si no)", "valor": 0, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+        ],
+        "calculo": r"""
+var br = v.b / 30, d = Math.floor(v.d);
+if (!(br > 0) || !(d > 0)) return "Escribe la base de cotización y los días de baja.";
+var emp = 0, ss = 0, comp = 0, c = Number(v.comp) / 100;
+for (var i = 1; i <= d; i++) {
+  var pct, aEmp;
+  if (v.tipo === "comun") { pct = i <= 3 ? 0 : (i <= 20 ? 0.6 : 0.75); aEmp = i >= 4 && i <= 15; }
+  else { pct = i === 1 ? 1 : 0.75; aEmp = i === 1; }
+  if (aEmp) emp += pct * br; else ss += pct * br;
+  if (c > pct) comp += (c - pct) * br;
+}
+var cot = br * d * v.tc / 100;
+return [
+  ["Coste total para la empresa", emp + cot + comp, "eur"],
+  ["Prestación a cargo de la empresa", emp, "eur"],
+  ["Cotizaciones de la empresa durante la baja", cot, "eur"],
+  ["Complemento del convenio", comp, "eur"],
+  ["Lo paga la Seguridad Social o la mutua", ss, "eur"],
+  ["Base reguladora diaria", br, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Qué paga la empresa</h2>
+<ul>
+<li><strong>Enfermedad común o accidente no laboral:</strong> los 3 primeros días no hay prestación. Del día 4 al 20 se cobra el 60 % de la base reguladora y desde el día 21, el 75 %. Los días 4 a 15 los paga la empresa a su cargo; desde el día 16 paga la Seguridad Social o la mutua, aunque normalmente lo adelanta la empresa en la nómina y luego lo descuenta de sus cotizaciones (pago delegado).</li>
+<li><strong>Accidente de trabajo o enfermedad profesional:</strong> el día de la baja la empresa paga el sueldo completo; desde el día siguiente, la mutua paga el 75 %.</li>
+<li><strong>Cotizaciones:</strong> durante la baja la empresa sigue cotizando por el trabajador, con la base del mes anterior.</li>
+<li><strong>Complemento:</strong> muchos convenios obligan a completar la prestación hasta el 100 % del sueldo (a veces desde el primer día). Ese complemento lo paga la empresa.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con una base de 2.000 € (66,67 € al día) y 30 días de baja por enfermedad común, la empresa paga 12 días al 60 % (480 €) y 643 € de cotizaciones al 32,15 %: <strong>1.123 €</strong>. La Seguridad Social paga 700 € (5 días al 60 % y 10 al 75 %). Si el convenio obliga a completar hasta el 100 % desde el primer día, la empresa paga además 820 € de complemento.</p>
+<p>Se usa la base del mes anterior entre 30, como en los sueldos mensuales. Fuentes: Ley General de la Seguridad Social (arts. 169 a 173) e información de la Seguridad Social sobre la incapacidad temporal; tipos de cotización de la Orden PJC/297/2026 (BOE). Datos vigentes en 2026.</p>
+""",
+        "faq": [
+            ("¿Quién paga los días 4 a 15 de una baja?", "La empresa, a su cargo, al 60 % de la base reguladora. Desde el día 16, la Seguridad Social o la mutua."),
+            ("¿La empresa sigue cotizando durante la baja?", "Sí: tiene que seguir pagando sus cotizaciones durante toda la incapacidad temporal."),
+            ("¿Cuánto cobra el trabajador?", "Puedes calcularlo con la calculadora de baja por enfermedad, que usa los mismos porcentajes."),
+        ],
+        "relacionadas": ["baja-por-enfermedad", "coste-empleado", "tasa-absentismo", "baja-accidente-laboral"],
+    },
+    {
+        "slug": "sueldo-a-destajo",
+        "titulo": "Sueldo a destajo (pago por pieza)",
+        "titulo_seo": "Calculadora de sueldo a destajo: cuánto gano por pieza al día y al mes",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas trabajando a destajo según el precio por pieza y lo que produces, cuánto sale por hora y cuántas piezas necesitas para tu objetivo.",
+        "palabras": ["sueldo a destajo", "trabajo a destajo calculadora", "pago por pieza", "cuanto gano por pieza", "salario por produccion", "destajo precio por unidad"],
+        "intro": "Escribe lo que te pagan por pieza (o caja, kilo, unidad), cuántas haces al día y las horas que trabajas. Verás lo que ganas al día, al mes y por hora.",
+        "campos": [
+            {"id": "pp", "etiqueta": "Precio por pieza, caja o kilo", "valor": 0.8, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "pd", "etiqueta": "Piezas al día", "valor": 120, "unidad": "piezas", "min": 0, "paso": 1},
+            {"id": "hd", "etiqueta": "Horas de trabajo al día", "valor": 8, "unidad": "horas", "min": 0.5, "max": 24, "paso": 0.5},
+            {"id": "dm", "etiqueta": "Días trabajados al mes", "valor": 21, "unidad": "días", "min": 1, "max": 31, "paso": 1},
+            {"id": "obj", "etiqueta": "Lo que quieres ganar al mes (opcional)", "valor": 1500, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+if (!(v.pp > 0)) return "Escribe el precio por pieza.";
+var dia = v.pp * v.pd;
+var r = [
+  ["Ganas al día", dia, "eur"],
+  ["Ganas al mes", dia * v.dm, "eur"],
+  ["Ganas por hora", dia / v.hd, "eur"],
+  ["Piezas por hora", v.pd / v.hd, "num"],
+];
+if (v.obj > 0) {
+  var nec = Math.ceil(v.obj / v.dm / v.pp);
+  r.push(["Piezas al día para ganar tu objetivo", nec, "int"]);
+  r.push(["Piezas por hora para tu objetivo", nec / v.hd, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">sueldo al día = precio por pieza × piezas al día</code>
+<code class="formula">piezas necesarias al día = objetivo mensual ÷ días trabajados ÷ precio por pieza</code>
+<h2>Ejemplo</h2>
+<p>A 0,80 € la pieza y 120 piezas al día, ganas 96 € al día: 12 € por hora con una jornada de 8 horas y <strong>2.016 € al mes</strong> en 21 días. Para ganar 1.500 € al mes te bastan 90 piezas al día (11,25 por hora).</p>
+<h2>Ten en cuenta</h2>
+<p>El salario por unidad de obra (destajo) es legal en España si así lo fija el convenio o el contrato, pero el trabajador por cuenta ajena no puede cobrar menos del salario mínimo interprofesional ni del mínimo de su convenio por la jornada trabajada, aunque produzca poco. Compara tu resultado por hora con el salario mínimo por horas. Las cifras son brutas: de ellas se descuentan las cotizaciones y el IRPF.</p>
+""",
+        "faq": [
+            ("¿Es legal trabajar a destajo?", "Sí, como forma de calcular el sueldo, siempre que se respeten el salario mínimo, la jornada máxima y los descansos."),
+            ("¿Cuánto debería ganar como mínimo?", "Al menos el salario mínimo interprofesional o el de tu convenio por las horas que trabajas. Compáralo con la calculadora de salario mínimo por horas."),
+            ("¿Sirve para la recogida de fruta por kilos o cajas?", "Sí: pon el precio por kilo o por caja y lo que recoges al día."),
+        ],
+        "relacionadas": ["salario-minimo-por-horas", "sueldo-por-hora", "sueldo-por-dias-trabajados", "productividad-por-hora"],
+    },
+    {
+        "slug": "descuento-falta-preaviso",
+        "titulo": "Descuento por no dar el preaviso",
+        "titulo_seo": "Calculadora del descuento en el finiquito por no avisar con 15 días",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto te pueden descontar del finiquito si te vas de la empresa sin avisar con los días de preaviso que exige tu convenio.",
+        "palabras": ["descuento falta de preaviso", "no avisar 15 dias finiquito", "preaviso baja voluntaria", "cuanto me descuentan por no avisar", "dias de preaviso dimision", "penalizacion preaviso"],
+        "intro": "Escribe tu sueldo, los días de preaviso que exige tu convenio y con cuántos días has avisado. Verás cuánto pueden descontarte del finiquito.",
+        "campos": [
+            {"id": "b", "etiqueta": "Sueldo bruto anual (con pagas extra)", "valor": 25000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "pr", "etiqueta": "Días de preaviso que exige el convenio", "valor": 15, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "av", "etiqueta": "Días con los que has avisado", "valor": 5, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "tipo", "etiqueta": "Cómo cuenta los días el convenio", "tipo": "opciones", "valor": "nat", "opciones": [("nat", "Días naturales"), ("lab", "Días laborables")]},
+            {"id": "dl", "etiqueta": "Días laborables al año (si cuenta laborables)", "valor": 250, "unidad": "días", "min": 1, "max": 365, "paso": 1,
+             "segun": {"tipo": {"nat": None, "lab": "Días laborables al año"}}},
+        ],
+        "calculo": r"""
+var falta = Math.max(0, v.pr - v.av);
+if (!(v.b > 0)) return "Escribe tu sueldo.";
+var diario = v.tipo === "lab" ? v.b / v.dl : v.b / 365;
+if (falta === 0) return [["Descuento por falta de preaviso", 0, "eur"], ["Resultado", "Has avisado con tiempo suficiente: no te pueden descontar nada", "texto"]];
+return [
+  ["Descuento máximo por falta de preaviso", falta * diario, "eur"],
+  ["Días de preaviso que faltan", falta, "int"],
+  ["Salario por día", diario, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Qué dice la ley</h2>
+<p>El trabajador puede dejar su empresa en cualquier momento, pero tiene que avisar con el preaviso que fijen el convenio colectivo o la costumbre del lugar (artículo 49.1.d del Estatuto de los Trabajadores). Lo más habitual son 15 días, aunque en puestos técnicos o directivos puede ser un mes o más. Si no se cumple, muchos convenios permiten descontar del finiquito el salario de los días que faltan.</p>
+<h2>Cómo se calcula</h2>
+<code class="formula">descuento = (días de preaviso − días avisados) × salario diario</code>
+<p>El salario diario es el sueldo anual con pagas extra entre 365 días naturales (o entre los días laborables del año, si el convenio cuenta así el preaviso).</p>
+<h2>Ejemplo</h2>
+<p>Con 25.000 € brutos al año (68,49 € al día), un preaviso de 15 días y un aviso de solo 5, faltan 10 días: el descuento máximo es de <strong>684,93 €</strong>.</p>
+<p>Revisa lo que dice tu convenio: algunos no prevén descuento, y la empresa puede renunciar al preaviso. El descuento sale del finiquito (vacaciones no disfrutadas, partes de pagas extra), no de tu última nómina por días trabajados.</p>
+""",
+        "faq": [
+            ("¿Cuántos días de preaviso hay que dar?", "Los que diga tu convenio o tu contrato. Si no dicen nada, se sigue la costumbre del lugar, que suele ser de 15 días."),
+            ("¿Y si estoy en periodo de prueba?", "Durante el periodo de prueba puedes irte sin preaviso y sin descuento, salvo que se haya pactado otra cosa."),
+            ("¿La empresa me puede obligar a irme antes?", "Puede dispensarte del preaviso, pero entonces no puede descontarte esos días."),
+        ],
+        "relacionadas": ["finiquito", "vacaciones-proporcionales", "paga-extra", "antiguedad-empresa"],
+    },
 ]
