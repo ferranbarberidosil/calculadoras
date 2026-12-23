@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicción de tiempo en maratón, media y 10 km (fórmula de Riegel) | TodoCalcula</title>
+<meta name="description" content="Predice tu tiempo y tu ritmo en 5 km, 10 km, media maratón y maratón a partir de una carrera reciente, con la fórmula de Riegel.">
+<link rel="canonical" href="https://todocalcula.es/prediccion-tiempo-maraton/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Predicción de tiempo en maratón, media y 10 km (fórmula de Riegel) | TodoCalcula">
+<meta property="og:description" content="Predice tu tiempo y tu ritmo en 5 km, 10 km, media maratón y maratón a partir de una carrera reciente, con la fórmula de Riegel.">
+<meta property="og:url" content="https://todocalcula.es/prediccion-tiempo-maraton/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de predicción de tiempo en 10 km, media maratón y maratón", "url": "https://todocalcula.es/prediccion-tiempo-maraton/", "description": "Predice tu tiempo y tu ritmo en 5 km, 10 km, media maratón y maratón a partir de una carrera reciente, con la fórmula de Riegel.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué carrera uso de referencia?", "acceptedAnswer": {"@type": "Answer", "text": "Una reciente (de los últimos dos meses) en la que fuiste a tope, con un recorrido llano. Una media maratón predice mejor la maratón que un 5 km."}}, {"@type": "Question", "name": "¿Por qué no me sale el tiempo previsto en la maratón?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la maratón depende mucho del volumen de entrenamiento, la alimentación y el calor. Si entrenas menos de 50-60 km a la semana, suma un margen de varios minutos."}}, {"@type": "Question", "name": "¿Sirve para trail o montaña?", "acceptedAnswer": {"@type": "Answer", "text": "No: el desnivel y el terreno cambian mucho los tiempos. La fórmula es para carreras en asfalto o pista."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de predicción de tiempo en 10 km, media maratón y maratón", "item": "https://todocalcula.es/prediccion-tiempo-maraton/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de predicción de tiempo en 10 km, media maratón y maratón</span></nav>
+  <h1>Calculadora de predicción de tiempo en 10 km, media maratón y maratón</h1>
+  <p class="intro">Pon la distancia y el tiempo de una carrera reciente en la que fuiste a tope. Cuanto más parecida a la distancia objetivo, más fiable es la predicción.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="dist"><span class="et">Distancia de tu carrera</span><select id="dist" name="dist"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="21.0975">Media maratón (21,1 km)</option><option value="42.195">Maratón (42,2 km)</option><option value="otra">Otra distancia</option></select></label><label class="campo" for="km" data-segun="{&quot;dist&quot;: {&quot;5&quot;: null, &quot;10&quot;: null, &quot;21.0975&quot;: null, &quot;42.195&quot;: null, &quot;otra&quot;: &quot;Distancia de tu carrera&quot;}}"><span class="et">Distancia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="km" name="km" value="15"><span>km</span></div></label><label class="campo" for="h"><span class="et">Horas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="h" name="h" value="0"><span>h</span></div></label><label class="campo" for="m"><span class="et">Minutos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="m" name="m" value="50"><span>min</span></div></label><label class="campo" for="s"><span class="et">Segundos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="s" name="s" value="0"><span>s</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La fórmula de Riegel</h2>
+<p>El ingeniero Peter Riegel publicó en 1977 una fórmula que relaciona los tiempos en distancias distintas. El exponente 1,06 refleja que al alargar la distancia el ritmo baja un poco:</p>
+<code class="formula">tiempo 2 = tiempo 1 · (distancia 2 / distancia 1)<sup>1,06</sup></code>
+<h2>Ejemplo</h2>
+<p>Si corres 10 km en 50:00, la predicción para la media maratón es 50 · (21,0975 / 10)<sup>1,06</sup> = 110,3 minutos, es decir, <strong>1:50:19</strong> (5:14 min/km). Para la maratón da 3:50:01.</p>
+<h2>Cómo interpretarla</h2>
+<p>La predicción supone que has entrenado específicamente para la distancia objetivo. En la maratón, muchos corredores populares van más lentos de lo que dice la fórmula, sobre todo si no han hecho tiradas largas suficientes. Tómala como el mejor tiempo posible con un buen entrenamiento y un día bueno.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué carrera uso de referencia?</summary><p>Una reciente (de los últimos dos meses) en la que fuiste a tope, con un recorrido llano. Una media maratón predice mejor la maratón que un 5 km.</p></details><details><summary>¿Por qué no me sale el tiempo previsto en la maratón?</summary><p>Porque la maratón depende mucho del volumen de entrenamiento, la alimentación y el calor. Si entrenas menos de 50-60 km a la semana, suma un margen de varios minutos.</p></details><details><summary>¿Sirve para trail o montaña?</summary><p>No: el desnivel y el terreno cambian mucho los tiempos. La fórmula es para carreras en asfalto o pista.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ritmo-carrera/"><strong>Calculadora de ritmo de carrera</strong><span>Calcula tu ritmo en minutos por kilómetro y tu velocidad a partir de la distancia y el tiempo. Con estimación para 5K, 10K y maratón.</span></a><a class="tarjeta" href="../velocidad-a-ritmo/"><strong>Conversor de velocidad a ritmo (km/h a min/km)</strong><span>Pasa la velocidad de la cinta en km/h a ritmo en minutos por kilómetro y por milla, o el ritmo a km/h, para correr o caminar.</span></a><a class="tarjeta" href="../vo2max-cooper/"><strong>Calculadora de VO2 máx. con el test de Cooper</strong><span>Calcula tu consumo máximo de oxígeno (VO2 máx.) a partir de los metros que recorres corriendo en 12 minutos en el test de Cooper.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a><a class="tarjeta" href="../ftp-zonas-potencia/"><strong>Calculadora de zonas de potencia en ciclismo según el FTP</strong><span>Calcula tus 7 zonas de entrenamiento en vatios según tu FTP (modelo de Coggan) y tus vatios por kilo. También desde un test de 20 minutos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "dist", "tipo": "opciones"}, {"id": "km", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "m", "tipo": "numero"}, {"id": "s", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var d1 = v.dist === "otra" ? v.km : Number(v.dist), t1 = v.h * 3600 + v.m * 60 + v.s;
+if (!(d1 > 0) || !(t1 > 0)) return "Pon la distancia y el tiempo de tu carrera.";
+var hms = function (t) { t = Math.round(t); var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s; };
+var dist = [["Maratón", 42.195], ["Media maratón", 21.0975], ["10 km", 10], ["5 km", 5]], res = [];
+for (var i = 0; i < dist.length; i++) {
+  var t2 = t1 * Math.pow(dist[i][1] / d1, 1.06);
+  res.push([dist[i][0] + ": tiempo", hms(t2), "texto"]);
+  res.push([dist[i][0] + ": ritmo por km", hms(t2 / dist[i][1]) + " min/km", "texto"]);
+}
+res.push(["Tu ritmo en la carrera", hms(t1 / d1) + " min/km", "texto"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

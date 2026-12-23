@@ -178,7 +178,7 @@ return [["VO2 máx. estimado (ml/kg/min)", vo2, "num"],
         "titulo": "Calculadora de zonas de potencia en ciclismo según el FTP",
         "titulo_seo": "Zonas de potencia de ciclismo por FTP (modelo de Coggan) y vatios por kilo",
         "categoria": "deporte-y-entrenamiento",
-        "descripcion": "Calcula tus 7 zonas de entrenamiento en vatios a partir de tu FTP, con el modelo de Coggan, y tus vatios por kilo. También estima el FTP desde un test de 20 minutos.",
+        "descripcion": "Calcula tus 7 zonas de entrenamiento en vatios según tu FTP (modelo de Coggan) y tus vatios por kilo. También desde un test de 20 minutos.",
         "palabras": ["zonas de potencia", "ftp ciclismo", "zonas coggan", "calcular ftp", "test 20 minutos ftp", "vatios por kilo", "zonas entrenamiento bici"],
         "intro": "Pon tu FTP en vatios o la potencia media de un test de 20 minutos a tope. Si añades tu peso, verás también los vatios por kilo.",
         "campos": [
