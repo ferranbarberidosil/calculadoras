@@ -3094,4 +3094,281 @@ return r;
         ],
         "relacionadas": ["vatios-a-amperios", "julios-a-calorias-kwh", "kva-a-kw", "ley-de-ohm"],
     },
+    {
+        "slug": "decibelios-sumar",
+        "titulo": "Sumar decibelios: nivel de ruido de varias fuentes",
+        "titulo_seo": "Sumar y restar decibelios: cuánto ruido hacen varias fuentes juntas",
+        "categoria": "conversores",
+        "descripcion": "Suma niveles de ruido en decibelios (dos máquinas no hacen el doble de dB) o resta el ruido de fondo de una medición. Con la fórmula explicada.",
+        "palabras": ["sumar decibelios", "suma de decibelios", "restar decibelios", "ruido de fondo", "suma logaritmica db", "dos fuentes de ruido", "db mas db"],
+        "intro": "Los decibelios no se suman como números normales. Escribe los niveles de cada fuente separados por punto y coma, o resta el ruido de fondo a una medición.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres hacer", "tipo": "opciones", "valor": "sumar", "opciones": [("sumar", "Sumar varias fuentes de ruido"), ("restar", "Restar el ruido de fondo de una medición")]},
+            {"id": "lista", "etiqueta": "Nivel de cada fuente (dB)", "tipo": "texto", "valor": "60; 65; 70", "ejemplo": "Por ejemplo: 60; 65; 70", "segun": {"modo": {"sumar": "Nivel de cada fuente (dB)", "restar": None}}},
+            {"id": "total", "etiqueta": "Nivel total medido", "valor": 75, "paso": "any", "unidad": "dB", "segun": {"modo": {"sumar": None, "restar": "Nivel total medido"}}},
+            {"id": "fondo", "etiqueta": "Ruido de fondo (con la fuente apagada)", "valor": 70, "paso": "any", "unidad": "dB", "segun": {"modo": {"sumar": None, "restar": "Ruido de fondo (con la fuente apagada)"}}},
+        ],
+        "calculo": r"""
+if (v.modo === "restar") {
+  var t = Number(v.total), b = Number(v.fondo);
+  if (!isFinite(t) || !isFinite(b)) return "Escribe el nivel total y el ruido de fondo.";
+  if (t <= b) return "El nivel total tiene que ser mayor que el ruido de fondo.";
+  var s = 10 * Math.log10(Math.pow(10, t / 10) - Math.pow(10, b / 10));
+  var r = [["Nivel de la fuente sola (dB)", s, "num"], ["Corrección aplicada (dB)", t - s, "num"]];
+  r.push(["Fiabilidad", t - b < 3 ? "Poco fiable: el total supera al fondo en menos de 3 dB" : t - b < 10 ? "Correcta: conviene restar el fondo" : "El fondo casi no influye (diferencia de 10 dB o más)", "texto"]);
+  return r;
+}
+var trozos = String(v.lista).split(/[;\s]+|,\s+/).filter(function (x) { return x !== ""; });
+var L = trozos.map(function (x) { return parseFloat(x.replace(",", ".")); });
+if (!L.length || L.some(function (x) { return !isFinite(x); })) return "Escribe los niveles en dB separados por punto y coma, por ejemplo: 60; 65; 70.";
+var suma = 0, max = -Infinity;
+L.forEach(function (x) { suma += Math.pow(10, x / 10); if (x > max) max = x; });
+var tot = 10 * Math.log10(suma);
+return [
+  ["Nivel total (dB)", tot, "num"],
+  ["Aumento sobre la fuente más fuerte (dB)", tot - max, "num"],
+  ["Nivel medio energético (dB)", 10 * Math.log10(suma / L.length), "num"],
+  ["Fuentes sumadas", L.length, "int"],
+];
+""",
+        "explicacion": """
+<h2>Por qué 60 dB + 60 dB no son 120 dB</h2>
+<p>El decibelio es una escala logarítmica: cada 10 dB más es 10 veces más energía sonora. Para sumar ruidos hay que pasar cada nivel a energía, sumar y volver a decibelios:</p>
+<code class="formula">L total = 10 × log₁₀ (10^(L₁/10) + 10^(L₂/10) + … + 10^(Lₙ/10))</code>
+<p>Por eso dos fuentes iguales suben el nivel solo 3 dB (60 + 60 = 63 dB), y si una es 10 dB más fuerte que la otra, la más débil apenas cuenta (70 + 60 = 70,4 dB).</p>
+<h2>Restar el ruido de fondo</h2>
+<p>Si mides una máquina con otro ruido de fondo, el nivel de la máquina sola es:</p>
+<code class="formula">L fuente = 10 × log₁₀ (10^(L total/10) − 10^(L fondo/10))</code>
+<p>Si la diferencia entre el total y el fondo es menor de 3 dB, el resultado es poco fiable: el fondo tapa casi toda la medición.</p>
+<h2>Ejemplo</h2>
+<p>Tres fuentes de 60, 65 y 70 dB: 10⁶ + 10⁶·⁵ + 10⁷ = 14.162.278. Su logaritmo en base 10 es 7,151, así que el total es <strong>71,51 dB</strong>, solo 1,5 dB más que la más ruidosa.</p>
+""",
+        "faq": [
+            ("¿Cuánto suben dos ruidos iguales?", "3 dB. Dos aparatos de 50 dB juntos dan 53 dB, y cuatro iguales, 56 dB."),
+            ("¿Cuántos decibelios hay que bajar para oír la mitad de ruido?", "El oído percibe como la mitad de fuerte una bajada de unos 10 dB, aunque la energía sonora ya se ha dividido entre 2 con solo 3 dB menos."),
+            ("¿Sirve para dB(A)?", "Sí, siempre que todos los niveles estén en la misma ponderación (todos en dB(A) o todos en dB)."),
+        ],
+        "relacionadas": ["distancia-rayo-trueno", "vatios-a-amperios", "frecuencia-longitud-onda"],
+    },
+    {
+        "slug": "ppm-a-mg-l",
+        "titulo": "Conversor de ppm a mg/L, porcentaje y mg/m³",
+        "titulo_seo": "Convertir ppm a mg/L, mg/kg, ppb y porcentaje (y ppm de un gas a mg/m³)",
+        "categoria": "conversores",
+        "descripcion": "Pasa una concentración entre ppm, ppb, mg/L, mg/kg y porcentaje en un líquido, o entre ppm y mg/m³ en un gas como el CO₂.",
+        "palabras": ["ppm a mg/l", "mg/l a ppm", "ppm a porcentaje", "ppm a mg/m3", "partes por millon", "ppb a ppm", "mg/kg a ppm", "ppm co2"],
+        "intro": "Elige si la sustancia está disuelta en un líquido o mezclada en un gas, escribe la concentración y su unidad.",
+        "campos": [
+            {"id": "medio", "etiqueta": "Dónde está la sustancia", "tipo": "opciones", "valor": "liq", "opciones": [("liq", "En agua u otro líquido"), ("gas", "En el aire u otro gas")]},
+            {"id": "x", "etiqueta": "Concentración", "valor": 250, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "ppm", "opciones": [("ppm", "ppm (partes por millón)"), ("ppb", "ppb (partes por mil millones)"), ("pct", "Porcentaje (%)"), ("mg", "mg/L en un líquido o mg/m³ en un gas")]},
+            {"id": "d", "etiqueta": "Densidad del líquido", "valor": 1, "min": 0, "paso": "any", "unidad": "g/mL", "ayuda": "El agua y las disoluciones diluidas tienen 1 g/mL. El agua de mar, unos 1,025.", "segun": {"medio": {"liq": "Densidad del líquido", "gas": None}}},
+            {"id": "M", "etiqueta": "Masa molar del gas", "valor": 44.01, "min": 0, "paso": "any", "unidad": "g/mol", "ayuda": "CO₂: 44,01 · CO: 28,01 · NO₂: 46,01 · O₃: 48,00 · NH₃: 17,03 · metano: 16,04", "segun": {"medio": {"liq": None, "gas": "Masa molar del gas"}}},
+            {"id": "T", "etiqueta": "Temperatura del gas", "valor": 25, "paso": "any", "unidad": "°C", "segun": {"medio": {"liq": None, "gas": "Temperatura del gas"}}},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x >= 0)) return "Escribe una concentración de 0 o más.";
+var f = function (n) { return n.toLocaleString("es-ES", { maximumSignificantDigits: 6 }); };
+if (v.medio === "gas") {
+  var M = Number(v.M), T = Number(v.T);
+  if (!(M > 0)) return "Escribe la masa molar del gas.";
+  if (!(T > -273.15)) return "La temperatura no es válida.";
+  var Vm = 0.0820574 * (T + 273.15);
+  var ppm = v.u === "ppm" ? x : v.u === "ppb" ? x / 1000 : v.u === "pct" ? x * 10000 : x * Vm / M;
+  return [
+    ["Partes por millón (en volumen)", f(ppm) + " ppm", "texto"],
+    ["Miligramos por metro cúbico", f(ppm * M / Vm) + " mg/m³", "texto"],
+    ["Microgramos por metro cúbico", f(ppm * M / Vm * 1000) + " µg/m³", "texto"],
+    ["Partes por mil millones", f(ppm * 1000) + " ppb", "texto"],
+    ["Porcentaje en volumen", f(ppm / 10000) + " %", "texto"],
+    ["Volumen molar usado (1 atm)", f(Vm) + " L/mol", "texto"],
+  ];
+}
+var d = Number(v.d);
+if (!(d > 0)) return "Escribe la densidad del líquido.";
+var p = v.u === "ppm" ? x : v.u === "ppb" ? x / 1000 : v.u === "pct" ? x * 10000 : x / d;
+return [
+  ["Miligramos por litro", f(p * d) + " mg/L", "texto"],
+  ["Partes por millón (en masa)", f(p) + " ppm = " + f(p) + " mg/kg", "texto"],
+  ["Gramos por litro", f(p * d / 1000) + " g/L", "texto"],
+  ["Partes por mil millones", f(p * 1000) + " ppb = " + f(p * 1000) + " µg/kg", "texto"],
+  ["Porcentaje en masa", f(p / 10000) + " %", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Qué son las ppm</h2>
+<p>Una <strong>parte por millón</strong> (ppm) es una unidad de una sustancia por cada millón de unidades de la mezcla. En líquidos se cuenta en masa: 1 ppm = 1 mg por kilo. Como un litro de agua pesa un kilo, en agua <strong>1 ppm = 1 mg/L</strong>.</p>
+<code class="formula">mg/L = ppm × densidad (g/mL) · % = ppm / 10.000 · ppb = ppm × 1.000</code>
+<p>Si el líquido es más denso que el agua (salmuera, agua de mar, jarabes), un litro pesa más de un kilo y los mg/L son algo más que las ppm.</p>
+<h2>En gases, las ppm son de volumen</h2>
+<p>En el aire, las ppm cuentan moléculas (o volumen). Para pasarlas a masa hace falta la masa molar del gas y el volumen que ocupa un mol, que depende de la temperatura (ley de los gases ideales, a 1 atmósfera):</p>
+<code class="formula">mg/m³ = ppm × masa molar / volumen molar · volumen molar = 0,082057 × (T + 273,15) L/mol</code>
+<h2>Ejemplos</h2>
+<p>Agua con 250 ppm de cloruros: 250 mg/L, 0,25 g/L o 0,025 %. Aire con 400 ppm de CO₂ a 25 °C: el volumen molar es 24,47 L/mol, así que hay 400 × 44,01 / 24,47 = <strong>719,5 mg/m³</strong>.</p>
+""",
+        "faq": [
+            ("¿1 ppm es lo mismo que 1 mg/L?", "En agua y disoluciones diluidas, sí, porque un litro pesa un kilo. En líquidos más densos o en gases, no."),
+            ("¿Cuántas ppm son un 1 %?", "10.000 ppm. Y 1 ppm es un 0,0001 %."),
+            ("¿Qué son las ppm de CO₂ de un medidor?", "Partes por millón en volumen de CO₂ en el aire. Al aire libre hay unas 420 ppm; en interiores, valores por encima de 1.000 ppm indican que hace falta ventilar."),
+        ],
+        "relacionadas": ["dilucion-concentracion", "densidad-masa-volumen", "litros-a-kilos"],
+    },
+    {
+        "slug": "lux-a-lumenes",
+        "titulo": "Lux a lúmenes: cuánta luz necesita una habitación",
+        "titulo_seo": "Lux a lúmenes: cuántos lúmenes necesita una habitación según los metros cuadrados",
+        "categoria": "conversores",
+        "descripcion": "Calcula los lúmenes que necesita una habitación según los lux y los metros cuadrados, cuántas bombillas poner, o los lux que dan tus lámparas.",
+        "palabras": ["lux a lumenes", "lumenes a lux", "cuantos lumenes necesito", "lumenes por metro cuadrado", "iluminacion habitacion", "cuantas bombillas necesito", "lux"],
+        "intro": "Escribe los metros cuadrados y los lux que quieres. Te decimos cuántos lúmenes hacen falta y cuántas bombillas poner. También al revés.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres saber", "tipo": "opciones", "valor": "lm", "opciones": [("lm", "Los lúmenes que necesito (sé los lux)"), ("lux", "Los lux que tengo (sé los lúmenes)")]},
+            {"id": "a", "etiqueta": "Superficie de la habitación", "valor": 12, "min": 0, "paso": "any", "unidad": "m²"},
+            {"id": "lux", "etiqueta": "Lux que quieres", "valor": 150, "min": 0, "paso": "any", "unidad": "lx", "ayuda": "Orientativo: pasillo, 100 · salón o dormitorio, 100 a 200 · cocina o baño, 200 a 300 · escritorio, 500.", "segun": {"modo": {"lm": "Lux que quieres", "lux": None}}},
+            {"id": "lm", "etiqueta": "Lúmenes de todas las lámparas", "valor": 2400, "min": 0, "paso": "any", "unidad": "lm", "segun": {"modo": {"lm": None, "lux": "Lúmenes de todas las lámparas"}}},
+            {"id": "ap", "etiqueta": "Luz que llega a la superficie", "valor": 100, "min": 1, "max": 100, "paso": "any", "unidad": "%", "ayuda": "Pon 100 para el cálculo teórico. En una habitación real llega menos, porque las paredes, el techo y las pantallas absorben parte: con paredes claras, cuenta con un 70 a 80 %."},
+            {"id": "b", "etiqueta": "Lúmenes de cada bombilla", "valor": 806, "min": 0, "paso": "any", "unidad": "lm", "ayuda": "Una LED equivalente a 60 W da unos 806 lm. Opcional: pon 0 si no quieres saber cuántas bombillas.", "segun": {"modo": {"lm": "Lúmenes de cada bombilla", "lux": None}}},
+        ],
+        "calculo": r"""
+var a = Number(v.a), ap = Number(v.ap) / 100;
+if (!(a > 0)) return "Escribe la superficie en metros cuadrados.";
+if (!(ap > 0 && ap <= 1)) return "La luz que llega tiene que estar entre 1 y 100 %.";
+if (v.modo === "lux") {
+  var lm = Number(v.lm);
+  if (!(lm >= 0)) return "Escribe los lúmenes.";
+  return [["Iluminación media (lux)", lm * ap / a, "int"], ["Lúmenes por metro cuadrado", lm / a, "int"]];
+}
+var lux = Number(v.lux), b = Number(v.b);
+if (!(lux >= 0)) return "Escribe los lux.";
+var nec = lux * a / ap;
+var r = [["Lúmenes necesarios", nec, "int"], ["Lúmenes por metro cuadrado", nec / a, "int"]];
+if (b > 0) r.push(["Bombillas necesarias", Math.ceil(nec / b - 1e-9), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Lux y lúmenes</h2>
+<p>El <strong>lumen</strong> (lm) mide la luz que da una bombilla. El <strong>lux</strong> (lx) mide la luz que llega a una superficie: un lux es un lumen repartido en un metro cuadrado.</p>
+<code class="formula">lúmenes necesarios = lux × m² / (luz que llega / 100) · lux = lúmenes × (luz que llega / 100) / m²</code>
+<p>Con la luz que llega al 100 % sale el cálculo teórico. En la realidad, parte de la luz se queda en las paredes, el techo y las pantallas de las lámparas, así que conviene contar con un 70 u 80 % en habitaciones de paredes claras y menos si son oscuras.</p>
+<h2>Cuántos lux poner</h2>
+<p>Son valores orientativos para una casa: unos 100 lux en pasillos, de 100 a 200 en el salón y los dormitorios, de 200 a 300 en la cocina y el baño, y unos 500 lux en la mesa donde se lee o se trabaja.</p>
+<h2>Ejemplo</h2>
+<p>Un dormitorio de 12 m² con 150 lux necesita 150 × 12 = <strong>1.800 lúmenes</strong>. Con bombillas LED de 806 lm (las equivalentes a 60 W), hacen falta 1.800 / 806 = 2,2, es decir, <strong>3 bombillas</strong>. Si cuentas con que llega el 80 % de la luz, serían 2.250 lúmenes.</p>
+""",
+        "faq": [
+            ("¿Cuántos lúmenes necesito por metro cuadrado?", "Tantos como lux quieras: para 150 lux, unos 150 lúmenes por metro cuadrado en teoría, y algo más (unos 190 a 215) contando la luz que se pierde."),
+            ("¿Cuántos lux necesita un escritorio?", "Unos 500 lux en la superficie de trabajo para leer, escribir o usar el ordenador con comodidad."),
+            ("¿Cómo sé los lúmenes de mi bombilla?", "Vienen en la caja y en la etiqueta energética. Si solo sabes los vatios de una incandescente antigua, usa el conversor de lúmenes a vatios."),
+        ],
+        "relacionadas": ["lumenes-a-vatios", "consumo-electrico", "metros-lineales-a-cuadrados"],
+    },
+    {
+        "slug": "mpg-a-l100km",
+        "titulo": "Conversor de millas por galón (mpg) a litros a los 100 km",
+        "titulo_seo": "Millas por galón a L/100 km (mpg de EE. UU. y del Reino Unido) y al revés",
+        "categoria": "conversores",
+        "descripcion": "Convierte el consumo de un coche entre millas por galón (de EE. UU. o del Reino Unido), litros a los 100 km y km por litro, con el coste por 100 km.",
+        "palabras": ["mpg a l/100km", "millas por galon a litros", "mpg", "l/100km a mpg", "consumo mpg", "millas por galon a km por litro"],
+        "intro": "Elige en qué unidad tienes el consumo y escribe el dato. Ojo: el galón de EE. UU. y el del Reino Unido no son iguales.",
+        "campos": [
+            {"id": "u", "etiqueta": "El consumo está en", "tipo": "opciones", "valor": "us", "opciones": [("us", "Millas por galón de EE. UU. (mpg US)"), ("uk", "Millas por galón del Reino Unido (mpg UK)"), ("l", "Litros a los 100 km (L/100 km)"), ("kml", "Kilómetros por litro (km/L)")]},
+            {"id": "x", "etiqueta": "Consumo", "valor": 30, "min": 0, "paso": "any"},
+            {"id": "p", "etiqueta": "Precio del combustible (opcional)", "valor": 1.5, "min": 0, "paso": "any", "unidad": "€/L", "ayuda": "Pon 0 si no quieres el coste."},
+        ],
+        "calculo": r"""
+var x = Number(v.x), p = Number(v.p);
+if (!(x > 0)) return "Escribe un consumo mayor que 0.";
+var US = 235.2145833, UK = 282.4809363;
+var l = v.u === "us" ? US / x : v.u === "uk" ? UK / x : v.u === "l" ? x : 100 / x;
+var r = [
+  ["Litros a los 100 km", l, "num"],
+  ["Kilómetros por litro", 100 / l, "num"],
+  ["Millas por galón de EE. UU.", US / l, "num"],
+  ["Millas por galón del Reino Unido", UK / l, "num"],
+];
+if (p > 0) r.push(["Coste cada 100 km", l * p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se convierte</h2>
+<p>En EE. UU. y el Reino Unido el consumo se da al revés que en Europa: en lugar de litros que gasta en 100 km, millas que recorre con un galón. Por eso un número más alto de mpg significa que el coche gasta <em>menos</em>.</p>
+<p>Con una milla de 1,609344 km, un galón de EE. UU. de 3,785411784 litros y un galón imperial de 4,54609 litros:</p>
+<code class="formula">L/100 km = 235,215 / mpg (EE. UU.) · L/100 km = 282,481 / mpg (Reino Unido) · km/L = 100 / (L/100 km)</code>
+<h2>Ejemplo</h2>
+<p>Un coche estadounidense que hace 30 mpg gasta 235,215 / 30 = <strong>7,84 L/100 km</strong>, es decir, 12,75 km por litro. Con la gasolina a 1,50 €/L, cada 100 km cuestan 11,76 €. El mismo coche en millas por galón británicas daría 36,03 mpg.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros a los 100 son 40 mpg?", "Con galones de EE. UU., 5,88 L/100 km. Con galones del Reino Unido, 7,06 L/100 km."),
+            ("¿Por qué los coches británicos parecen gastar menos en mpg?", "Porque el galón imperial (4,55 L) es un 20 % mayor que el de EE. UU. (3,79 L): con más combustible se recorren más millas."),
+            ("¿Qué mpg equivale a 5 L/100 km?", "47 mpg de EE. UU. o 56,5 mpg del Reino Unido."),
+        ],
+        "relacionadas": ["consumo-l100km-a-kml", "litros-galones", "km-millas", "consumo-combustible"],
+    },
+    {
+        "slug": "frecuencia-longitud-onda",
+        "titulo": "Frecuencia y longitud de onda: calculadora de ondas",
+        "titulo_seo": "Calcular la longitud de onda a partir de la frecuencia (y al revés): luz, sonido y radio",
+        "categoria": "conversores",
+        "descripcion": "Pasa de frecuencia a longitud de onda y periodo, o al revés, para la luz, las ondas de radio o el sonido en el aire o el agua. Con la energía del fotón.",
+        "palabras": ["longitud de onda", "frecuencia a longitud de onda", "longitud de onda a frecuencia", "lambda", "periodo de una onda", "velocidad de la luz", "energia del foton"],
+        "intro": "Escribe la frecuencia, la longitud de onda o el periodo y elige qué tipo de onda es. Te damos los otros dos datos.",
+        "campos": [
+            {"id": "u", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "mhz", "opciones": [("hz", "Frecuencia en Hz"), ("khz", "Frecuencia en kHz"), ("mhz", "Frecuencia en MHz"), ("ghz", "Frecuencia en GHz"), ("thz", "Frecuencia en THz"), ("m", "Longitud de onda en metros"), ("cm", "Longitud de onda en cm"), ("nm", "Longitud de onda en nanómetros"), ("s", "Periodo en segundos"), ("ms", "Periodo en milisegundos")]},
+            {"id": "x", "etiqueta": "Valor", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "medio", "etiqueta": "Tipo de onda", "tipo": "opciones", "valor": "luz", "opciones": [("luz", "Luz, radio y ondas electromagnéticas (en el vacío o el aire)"), ("aire", "Sonido en el aire a 20 °C (343 m/s)"), ("agua", "Sonido en el agua (1.482 m/s)"), ("otra", "Otra velocidad")]},
+            {"id": "vel", "etiqueta": "Velocidad de la onda", "valor": 340, "min": 0, "paso": "any", "unidad": "m/s", "segun": {"medio": {"luz": None, "aire": None, "agua": None, "otra": "Velocidad de la onda"}}},
+        ],
+        "calculo": r"""
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe un valor mayor que 0.";
+var c = v.medio === "luz" ? 299792458 : v.medio === "aire" ? 343 : v.medio === "agua" ? 1482 : Number(v.vel);
+if (!(c > 0)) return "Escribe la velocidad de la onda.";
+var k = { hz: 1, khz: 1e3, mhz: 1e6, ghz: 1e9, thz: 1e12 };
+var f;
+if (k[v.u]) f = x * k[v.u];
+else if (v.u === "m" || v.u === "cm" || v.u === "nm") f = c / (x * (v.u === "m" ? 1 : v.u === "cm" ? 0.01 : 1e-9));
+else f = 1 / (x * (v.u === "s" ? 1 : 0.001));
+var lam = c / f, T = 1 / f;
+var n = function (y) { return y.toLocaleString("es-ES", { maximumSignificantDigits: 5 }); };
+var si = function (y, u, pref) {
+  for (var i = 0; i < pref.length; i++) if (y >= pref[i][0] * 0.9999999) return n(y / pref[i][0]) + " " + pref[i][1] + u;
+  var l = pref[pref.length - 1]; return n(y / l[0]) + " " + l[1] + u;
+};
+var pf = [[1e12, "T"], [1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""]];
+var pl = [[1e3, "k"], [1, ""], [1e-2, "c"], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"]];
+var pt = [[1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"], [1e-15, "f"]];
+var r = [["Longitud de onda", si(lam, "m", pl), "texto"], ["Frecuencia", si(f, "Hz", pf), "texto"], ["Periodo", si(T, "s", pt), "texto"]];
+if (v.medio === "luz") {
+  var eV = 6.62607015e-34 * f / 1.602176634e-19;
+  r.push(["Energía de cada fotón", (eV >= 0.001 && eV < 1e6 ? n(eV) : eV.toExponential(3).replace(".", ",").replace("e", " × 10^").replace("+", "")) + " eV", "texto"]);
+  var nm = lam * 1e9, z;
+  if (lam >= 1e-3) z = lam >= 1 ? "Ondas de radio" : "Microondas";
+  else if (nm > 750) z = "Infrarrojo";
+  else if (nm >= 380) z = "Luz visible (" + (nm >= 620 ? "rojo" : nm >= 590 ? "naranja" : nm >= 570 ? "amarillo" : nm >= 495 ? "verde" : nm >= 450 ? "azul" : "violeta") + ")";
+  else if (nm >= 10) z = "Ultravioleta";
+  else if (nm >= 0.01) z = "Rayos X";
+  else z = "Rayos gamma";
+  r.push(["Zona del espectro (aproximada)", z, "texto"]);
+} else if (v.medio === "aire") {
+  r.push(["¿Lo oye una persona?", f < 20 ? "No: infrasonido (menos de 20 Hz)" : f > 20000 ? "No: ultrasonido (más de 20.000 Hz)" : "Sí, está entre 20 y 20.000 Hz", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>La relación entre frecuencia y longitud de onda</h2>
+<p>Una onda avanza una longitud de onda (λ) en cada oscilación, y hace tantas oscilaciones por segundo como su frecuencia (f). Por eso:</p>
+<code class="formula">λ = v / f · f = v / λ · periodo T = 1 / f · energía del fotón E = h × f</code>
+<p>La velocidad (v) depende de la onda y del medio. La luz y las ondas de radio van en el vacío a 299.792.458 m/s (en el aire, prácticamente igual). El sonido va a unos 343 m/s en el aire a 20 °C y a unos 1.482 m/s en el agua dulce a 20 °C. La constante de Planck es h = 6,62607015 × 10⁻³⁴ J·s.</p>
+<p>Los límites entre las zonas del espectro (infrarrojo, visible, ultravioleta…) y entre colores son aproximados: no hay fronteras exactas.</p>
+<h2>Ejemplo</h2>
+<p>Una emisora de FM en los 100 MHz emite ondas de 299.792.458 / 100.000.000 = <strong>3 metros</strong> de longitud, con un periodo de 10 nanosegundos. Un la musical de 440 Hz en el aire tiene una longitud de onda de 343 / 440 = 0,78 m.</p>
+""",
+        "faq": [
+            ("¿Qué longitud de onda tiene el wifi?", "El wifi de 2,4 GHz tiene ondas de unos 12,5 cm, y el de 5 GHz, de unos 6 cm."),
+            ("¿Qué longitud de onda tiene la luz visible?", "De unos 380 nm (violeta) a unos 750 nm (rojo)."),
+            ("¿Por qué el sonido tiene longitudes de onda tan largas?", "Porque va mucho más despacio que la luz: a 343 m/s, un sonido grave de 50 Hz mide casi 7 metros de onda."),
+        ],
+        "relacionadas": ["velocidad-angular-rpm", "distancia-rayo-trueno", "decibelios-sumar"],
+    },
 ]

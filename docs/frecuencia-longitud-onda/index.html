@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la longitud de onda a partir de la frecuencia (y al revés): luz, sonido y radio | TodoCalcula</title>
+<meta name="description" content="Pasa de frecuencia a longitud de onda y periodo, o al revés, para la luz, las ondas de radio o el sonido en el aire o el agua. Con la energía del fotón.">
+<link rel="canonical" href="https://todocalcula.es/frecuencia-longitud-onda/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la longitud de onda a partir de la frecuencia (y al revés): luz, sonido y radio | TodoCalcula">
+<meta property="og:description" content="Pasa de frecuencia a longitud de onda y periodo, o al revés, para la luz, las ondas de radio o el sonido en el aire o el agua. Con la energía del fotón.">
+<meta property="og:url" content="https://todocalcula.es/frecuencia-longitud-onda/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Frecuencia y longitud de onda: calculadora de ondas", "url": "https://todocalcula.es/frecuencia-longitud-onda/", "description": "Pasa de frecuencia a longitud de onda y periodo, o al revés, para la luz, las ondas de radio o el sonido en el aire o el agua. Con la energía del fotón.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué longitud de onda tiene el wifi?", "acceptedAnswer": {"@type": "Answer", "text": "El wifi de 2,4 GHz tiene ondas de unos 12,5 cm, y el de 5 GHz, de unos 6 cm."}}, {"@type": "Question", "name": "¿Qué longitud de onda tiene la luz visible?", "acceptedAnswer": {"@type": "Answer", "text": "De unos 380 nm (violeta) a unos 750 nm (rojo)."}}, {"@type": "Question", "name": "¿Por qué el sonido tiene longitudes de onda tan largas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque va mucho más despacio que la luz: a 343 m/s, un sonido grave de 50 Hz mide casi 7 metros de onda."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Frecuencia y longitud de onda: calculadora de ondas", "item": "https://todocalcula.es/frecuencia-longitud-onda/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Frecuencia y longitud de onda: calculadora de ondas</span></nav>
+  <h1>Frecuencia y longitud de onda: calculadora de ondas</h1>
+  <p class="intro">Escribe la frecuencia, la longitud de onda o el periodo y elige qué tipo de onda es. Te damos los otros dos datos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="u"><span class="et">Dato que tengo</span><select id="u" name="u"><option value="hz">Frecuencia en Hz</option><option value="khz">Frecuencia en kHz</option><option value="mhz" selected>Frecuencia en MHz</option><option value="ghz">Frecuencia en GHz</option><option value="thz">Frecuencia en THz</option><option value="m">Longitud de onda en metros</option><option value="cm">Longitud de onda en cm</option><option value="nm">Longitud de onda en nanómetros</option><option value="s">Periodo en segundos</option><option value="ms">Periodo en milisegundos</option></select></label><label class="campo" for="x"><span class="et">Valor</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="100"></label><label class="campo" for="medio"><span class="et">Tipo de onda</span><select id="medio" name="medio"><option value="luz" selected>Luz, radio y ondas electromagnéticas (en el vacío o el aire)</option><option value="aire">Sonido en el aire a 20 °C (343 m/s)</option><option value="agua">Sonido en el agua (1.482 m/s)</option><option value="otra">Otra velocidad</option></select></label><label class="campo" for="vel" data-segun="{&quot;medio&quot;: {&quot;luz&quot;: null, &quot;aire&quot;: null, &quot;agua&quot;: null, &quot;otra&quot;: &quot;Velocidad de la onda&quot;}}"><span class="et">Velocidad de la onda</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vel" name="vel" value="340"><span>m/s</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La relación entre frecuencia y longitud de onda</h2>
+<p>Una onda avanza una longitud de onda (λ) en cada oscilación, y hace tantas oscilaciones por segundo como su frecuencia (f). Por eso:</p>
+<code class="formula">λ = v / f · f = v / λ · periodo T = 1 / f · energía del fotón E = h × f</code>
+<p>La velocidad (v) depende de la onda y del medio. La luz y las ondas de radio van en el vacío a 299.792.458 m/s (en el aire, prácticamente igual). El sonido va a unos 343 m/s en el aire a 20 °C y a unos 1.482 m/s en el agua dulce a 20 °C. La constante de Planck es h = 6,62607015 × 10⁻³⁴ J·s.</p>
+<p>Los límites entre las zonas del espectro (infrarrojo, visible, ultravioleta…) y entre colores son aproximados: no hay fronteras exactas.</p>
+<h2>Ejemplo</h2>
+<p>Una emisora de FM en los 100 MHz emite ondas de 299.792.458 / 100.000.000 = <strong>3 metros</strong> de longitud, con un periodo de 10 nanosegundos. Un la musical de 440 Hz en el aire tiene una longitud de onda de 343 / 440 = 0,78 m.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué longitud de onda tiene el wifi?</summary><p>El wifi de 2,4 GHz tiene ondas de unos 12,5 cm, y el de 5 GHz, de unos 6 cm.</p></details><details><summary>¿Qué longitud de onda tiene la luz visible?</summary><p>De unos 380 nm (violeta) a unos 750 nm (rojo).</p></details><details><summary>¿Por qué el sonido tiene longitudes de onda tan largas?</summary><p>Porque va mucho más despacio que la luz: a 343 m/s, un sonido grave de 50 Hz mide casi 7 metros de onda.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../velocidad-angular-rpm/"><strong>Conversor de rpm a rad/s y velocidad lineal de una rueda</strong><span>Convierte revoluciones por minuto (rpm) a rad/s, hercios y grados por segundo, y calcula la velocidad lineal en el borde de una rueda o polea.</span></a><a class="tarjeta" href="../distancia-rayo-trueno/"><strong>¿A qué distancia ha caído el rayo?</strong><span>Calcula a cuántos kilómetros ha caído un rayo contando los segundos entre el relámpago y el trueno, con la velocidad del sonido según la temperatura.</span></a><a class="tarjeta" href="../decibelios-sumar/"><strong>Sumar decibelios: nivel de ruido de varias fuentes</strong><span>Suma niveles de ruido en decibelios (dos máquinas no hacen el doble de dB) o resta el ruido de fondo de una medición. Con la fórmula explicada.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "u", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}, {"id": "medio", "tipo": "opciones"}, {"id": "vel", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe un valor mayor que 0.";
+var c = v.medio === "luz" ? 299792458 : v.medio === "aire" ? 343 : v.medio === "agua" ? 1482 : Number(v.vel);
+if (!(c > 0)) return "Escribe la velocidad de la onda.";
+var k = { hz: 1, khz: 1e3, mhz: 1e6, ghz: 1e9, thz: 1e12 };
+var f;
+if (k[v.u]) f = x * k[v.u];
+else if (v.u === "m" || v.u === "cm" || v.u === "nm") f = c / (x * (v.u === "m" ? 1 : v.u === "cm" ? 0.01 : 1e-9));
+else f = 1 / (x * (v.u === "s" ? 1 : 0.001));
+var lam = c / f, T = 1 / f;
+var n = function (y) { return y.toLocaleString("es-ES", { maximumSignificantDigits: 5 }); };
+var si = function (y, u, pref) {
+  for (var i = 0; i < pref.length; i++) if (y >= pref[i][0] * 0.9999999) return n(y / pref[i][0]) + " " + pref[i][1] + u;
+  var l = pref[pref.length - 1]; return n(y / l[0]) + " " + l[1] + u;
+};
+var pf = [[1e12, "T"], [1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""]];
+var pl = [[1e3, "k"], [1, ""], [1e-2, "c"], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"]];
+var pt = [[1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"], [1e-15, "f"]];
+var r = [["Longitud de onda", si(lam, "m", pl), "texto"], ["Frecuencia", si(f, "Hz", pf), "texto"], ["Periodo", si(T, "s", pt), "texto"]];
+if (v.medio === "luz") {
+  var eV = 6.62607015e-34 * f / 1.602176634e-19;
+  r.push(["Energía de cada fotón", (eV >= 0.001 && eV < 1e6 ? n(eV) : eV.toExponential(3).replace(".", ",").replace("e", " × 10^").replace("+", "")) + " eV", "texto"]);
+  var nm = lam * 1e9, z;
+  if (lam >= 1e-3) z = lam >= 1 ? "Ondas de radio" : "Microondas";
+  else if (nm > 750) z = "Infrarrojo";
+  else if (nm >= 380) z = "Luz visible (" + (nm >= 620 ? "rojo" : nm >= 590 ? "naranja" : nm >= 570 ? "amarillo" : nm >= 495 ? "verde" : nm >= 450 ? "azul" : "violeta") + ")";
+  else if (nm >= 10) z = "Ultravioleta";
+  else if (nm >= 0.01) z = "Rayos X";
+  else z = "Rayos gamma";
+  r.push(["Zona del espectro (aproximada)", z, "texto"]);
+} else if (v.medio === "aire") {
+  r.push(["¿Lo oye una persona?", f < 20 ? "No: infrasonido (menos de 20 Hz)" : f > 20000 ? "No: ultrasonido (más de 20.000 Hz)" : "Sí, está entre 20 y 20.000 Hz", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

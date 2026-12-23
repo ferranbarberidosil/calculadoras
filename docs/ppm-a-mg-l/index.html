@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertir ppm a mg/L, mg/kg, ppb y porcentaje (y ppm de un gas a mg/m³) | TodoCalcula</title>
+<meta name="description" content="Pasa una concentración entre ppm, ppb, mg/L, mg/kg y porcentaje en un líquido, o entre ppm y mg/m³ en un gas como el CO₂.">
+<link rel="canonical" href="https://todocalcula.es/ppm-a-mg-l/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convertir ppm a mg/L, mg/kg, ppb y porcentaje (y ppm de un gas a mg/m³) | TodoCalcula">
+<meta property="og:description" content="Pasa una concentración entre ppm, ppb, mg/L, mg/kg y porcentaje en un líquido, o entre ppm y mg/m³ en un gas como el CO₂.">
+<meta property="og:url" content="https://todocalcula.es/ppm-a-mg-l/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Conversor de ppm a mg/L, porcentaje y mg/m³", "url": "https://todocalcula.es/ppm-a-mg-l/", "description": "Pasa una concentración entre ppm, ppb, mg/L, mg/kg y porcentaje en un líquido, o entre ppm y mg/m³ en un gas como el CO₂.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿1 ppm es lo mismo que 1 mg/L?", "acceptedAnswer": {"@type": "Answer", "text": "En agua y disoluciones diluidas, sí, porque un litro pesa un kilo. En líquidos más densos o en gases, no."}}, {"@type": "Question", "name": "¿Cuántas ppm son un 1 %?", "acceptedAnswer": {"@type": "Answer", "text": "10.000 ppm. Y 1 ppm es un 0,0001 %."}}, {"@type": "Question", "name": "¿Qué son las ppm de CO₂ de un medidor?", "acceptedAnswer": {"@type": "Answer", "text": "Partes por millón en volumen de CO₂ en el aire. Al aire libre hay unas 420 ppm; en interiores, valores por encima de 1.000 ppm indican que hace falta ventilar."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Conversores", "item": "https://todocalcula.es/categoria/conversores/"}, {"@type": "ListItem", "position": 3, "name": "Conversor de ppm a mg/L, porcentaje y mg/m³", "item": "https://todocalcula.es/ppm-a-mg-l/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/conversores/">Conversores</a> › <span>Conversor de ppm a mg/L, porcentaje y mg/m³</span></nav>
+  <h1>Conversor de ppm a mg/L, porcentaje y mg/m³</h1>
+  <p class="intro">Elige si la sustancia está disuelta en un líquido o mezclada en un gas, escribe la concentración y su unidad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="medio"><span class="et">Dónde está la sustancia</span><select id="medio" name="medio"><option value="liq" selected>En agua u otro líquido</option><option value="gas">En el aire u otro gas</option></select></label><label class="campo" for="x"><span class="et">Concentración</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="250"></label><label class="campo" for="u"><span class="et">Unidad</span><select id="u" name="u"><option value="ppm" selected>ppm (partes por millón)</option><option value="ppb">ppb (partes por mil millones)</option><option value="pct">Porcentaje (%)</option><option value="mg">mg/L en un líquido o mg/m³ en un gas</option></select></label><label class="campo" for="d" data-segun="{&quot;medio&quot;: {&quot;liq&quot;: &quot;Densidad del líquido&quot;, &quot;gas&quot;: null}}"><span class="et">Densidad del líquido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="1"><span>g/mL</span></div><small>El agua y las disoluciones diluidas tienen 1 g/mL. El agua de mar, unos 1,025.</small></label><label class="campo" for="M" data-segun="{&quot;medio&quot;: {&quot;liq&quot;: null, &quot;gas&quot;: &quot;Masa molar del gas&quot;}}"><span class="et">Masa molar del gas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="M" name="M" value="44.01"><span>g/mol</span></div><small>CO₂: 44,01 · CO: 28,01 · NO₂: 46,01 · O₃: 48,00 · NH₃: 17,03 · metano: 16,04</small></label><label class="campo" for="T" data-segun="{&quot;medio&quot;: {&quot;liq&quot;: null, &quot;gas&quot;: &quot;Temperatura del gas&quot;}}"><span class="et">Temperatura del gas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="T" name="T" value="25"><span>°C</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué son las ppm</h2>
+<p>Una <strong>parte por millón</strong> (ppm) es una unidad de una sustancia por cada millón de unidades de la mezcla. En líquidos se cuenta en masa: 1 ppm = 1 mg por kilo. Como un litro de agua pesa un kilo, en agua <strong>1 ppm = 1 mg/L</strong>.</p>
+<code class="formula">mg/L = ppm × densidad (g/mL) · % = ppm / 10.000 · ppb = ppm × 1.000</code>
+<p>Si el líquido es más denso que el agua (salmuera, agua de mar, jarabes), un litro pesa más de un kilo y los mg/L son algo más que las ppm.</p>
+<h2>En gases, las ppm son de volumen</h2>
+<p>En el aire, las ppm cuentan moléculas (o volumen). Para pasarlas a masa hace falta la masa molar del gas y el volumen que ocupa un mol, que depende de la temperatura (ley de los gases ideales, a 1 atmósfera):</p>
+<code class="formula">mg/m³ = ppm × masa molar / volumen molar · volumen molar = 0,082057 × (T + 273,15) L/mol</code>
+<h2>Ejemplos</h2>
+<p>Agua con 250 ppm de cloruros: 250 mg/L, 0,25 g/L o 0,025 %. Aire con 400 ppm de CO₂ a 25 °C: el volumen molar es 24,47 L/mol, así que hay 400 × 44,01 / 24,47 = <strong>719,5 mg/m³</strong>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿1 ppm es lo mismo que 1 mg/L?</summary><p>En agua y disoluciones diluidas, sí, porque un litro pesa un kilo. En líquidos más densos o en gases, no.</p></details><details><summary>¿Cuántas ppm son un 1 %?</summary><p>10.000 ppm. Y 1 ppm es un 0,0001 %.</p></details><details><summary>¿Qué son las ppm de CO₂ de un medidor?</summary><p>Partes por millón en volumen de CO₂ en el aire. Al aire libre hay unas 420 ppm; en interiores, valores por encima de 1.000 ppm indican que hace falta ventilar.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../dilucion-concentracion/"><strong>Calculadora de dilución: cuánta agua añadir</strong><span>Calcula cuánto producto concentrado y cuánta agua necesitas para conseguir la concentración que quieres (C1·V1 = C2·V2), con la proporción 1:X.</span></a><a class="tarjeta" href="../densidad-masa-volumen/"><strong>Calculadora de densidad, masa y volumen</strong><span>Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.</span></a><a class="tarjeta" href="../litros-a-kilos/"><strong>Conversor de litros a kilos</strong><span>Convierte litros a kilos y kilos a litros según la densidad: agua, aceite, leche, gasolina, gasóleo, miel, alcohol o cualquier otro líquido.</span></a><a class="tarjeta" href="../celsius-fahrenheit/"><strong>Conversor de grados Celsius a Fahrenheit</strong><span>Convierte temperaturas de grados Celsius a Fahrenheit y de Fahrenheit a Celsius, con Kelvin incluido. Al instante.</span></a><a class="tarjeta" href="../km-millas/"><strong>Conversor de kilómetros a millas</strong><span>Convierte kilómetros a millas y millas a kilómetros. También km/h a mph para velocidades.</span></a><a class="tarjeta" href="../kg-libras/"><strong>Conversor de kilos a libras</strong><span>Convierte kilogramos a libras y libras a kilogramos, con onzas incluidas. Rápido y exacto.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "medio", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}, {"id": "d", "tipo": "numero"}, {"id": "M", "tipo": "numero"}, {"id": "T", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x = Number(v.x);
+if (!(x >= 0)) return "Escribe una concentración de 0 o más.";
+var f = function (n) { return n.toLocaleString("es-ES", { maximumSignificantDigits: 6 }); };
+if (v.medio === "gas") {
+  var M = Number(v.M), T = Number(v.T);
+  if (!(M > 0)) return "Escribe la masa molar del gas.";
+  if (!(T > -273.15)) return "La temperatura no es válida.";
+  var Vm = 0.0820574 * (T + 273.15);
+  var ppm = v.u === "ppm" ? x : v.u === "ppb" ? x / 1000 : v.u === "pct" ? x * 10000 : x * Vm / M;
+  return [
+    ["Partes por millón (en volumen)", f(ppm) + " ppm", "texto"],
+    ["Miligramos por metro cúbico", f(ppm * M / Vm) + " mg/m³", "texto"],
+    ["Microgramos por metro cúbico", f(ppm * M / Vm * 1000) + " µg/m³", "texto"],
+    ["Partes por mil millones", f(ppm * 1000) + " ppb", "texto"],
+    ["Porcentaje en volumen", f(ppm / 10000) + " %", "texto"],
+    ["Volumen molar usado (1 atm)", f(Vm) + " L/mol", "texto"],
+  ];
+}
+var d = Number(v.d);
+if (!(d > 0)) return "Escribe la densidad del líquido.";
+var p = v.u === "ppm" ? x : v.u === "ppb" ? x / 1000 : v.u === "pct" ? x * 10000 : x / d;
+return [
+  ["Miligramos por litro", f(p * d) + " mg/L", "texto"],
+  ["Partes por millón (en masa)", f(p) + " ppm = " + f(p) + " mg/kg", "texto"],
+  ["Gramos por litro", f(p * d / 1000) + " g/L", "texto"],
+  ["Partes por mil millones", f(p * 1000) + " ppb = " + f(p * 1000) + " µg/kg", "texto"],
+  ["Porcentaje en masa", f(p / 10000) + " %", "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

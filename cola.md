@@ -20,16 +20,10 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] decibelios-sumar — sumar y restar niveles de ruido en decibelios (varias fuentes de sonido) (conversores)
-- [ ] ppm-a-mg-l — convertir ppm, mg/L, porcentaje y mg/kg de una concentración (conversores)
-- [ ] lux-a-lumenes — cuántos lúmenes necesita una habitación según los lux y los metros cuadrados (conversores)
-- [ ] mpg-a-l100km — millas por galón a litros a los 100 km y al revés (conversores)
-- [ ] frecuencia-longitud-onda — frecuencia, longitud de onda y periodo de una onda (luz, sonido, radio) (conversores)
 - [ ] grados-brix-densidad — grados Brix, densidad y grados Baumé de un líquido azucarado (conversores)
 - [ ] tamano-archivo-video — cuánto ocupa un vídeo o un audio según el bitrate y la duración (conversores)
 - [ ] dia-del-ano — qué número de día del año es una fecha y cuántos días quedan (conversores)
 - [ ] timestamp-unix-a-fecha — convertir un timestamp Unix a fecha y hora, y al revés (conversores)
-- [ ] unidades-informaticas-kib-kb — diferencia entre KB y KiB, MB y MiB, GB y GiB (conversores)
 - [ ] par-motor-nm-kgm — par motor en newton metro, kilográmetro y libra pie (conversores)
 - [ ] densidad-kg-m3-g-cm3 — convertir unidades de densidad: kg/m³, g/cm³, g/ml y lb/ft³ (conversores)
 - [ ] awg-a-mm2 — calibre AWG de un cable a milímetros cuadrados y diámetro (conversores)
@@ -41,6 +35,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] decibelios-sumar — publicada el 2026-12-23
+- [x] ppm-a-mg-l — publicada el 2026-12-23
+- [x] lux-a-lumenes — publicada el 2026-12-23
+- [x] mpg-a-l100km — publicada el 2026-12-23
+- [x] frecuencia-longitud-onda — publicada el 2026-12-23
+- [x] unidades-informaticas-kib-kb — descartada (repetida con mb-gb, que ya convierte en binario y en decimal)
 - [x] ecuacion-plano-tres-puntos — publicada el 2026-12-23
 - [x] tabla-valores-funcion — publicada el 2026-12-23
 - [x] rango-matriz — publicada el 2026-12-23
