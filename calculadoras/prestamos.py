@@ -5643,7 +5643,7 @@ if (!(R > 0)) return "Escribe el dinero que recibes.";
 var toks = String(v.pagos || "").replace(/;/g, " ").trim().split(/\s+/), F = [];
 for (var k = 0; k < toks.length; k++) {
   if (!toks[k]) continue;
-  var m = toks[k].replace(/\./g, "").replace(",", ".").split(/[x×*]/i);
+  var m = toks[k].split(/[x×*]/i).map(function (s) { return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s.replace(",", "."); });
   var a = Number(m[0]), veces = m.length > 1 ? Math.round(Number(m[1])) : 1;
   if (!(a >= 0) || !(veces >= 1) || veces > 2000) return "Revisa el pago «" + toks[k] + "».";
   for (var j = 0; j < veces; j++) F.push(a);
@@ -5792,5 +5792,63 @@ return [
             ("¿Cuánta entrada conviene dar?", "Cuanta más entrada, menos intereses. Pero no te quedes sin colchón para imprevistos."),
         ],
         "relacionadas": ["cuota-prestamo-coche", "financiar-coche-o-pagar-al-contado", "tae-prestamo-comisiones", "prestamo-personal"],
+    },
+    {
+        "slug": "compra-ahora-paga-despues",
+        "titulo": "Compra ahora, paga después: coste real de pagar a plazos",
+        "titulo_seo": "Compra ahora, paga después (BNPL): coste real, TAE y recargos por retraso",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagas de verdad al dividir una compra en plazos con «compra ahora, paga después»: comisiones, recargos por retraso y TAE.",
+        "palabras": ["compra ahora paga despues", "bnpl coste", "pagar en 3 plazos", "pagar en 4 plazos coste", "fraccionar compra online", "recargo por retraso pago aplazado"],
+        "intro": "Escribe el precio, en cuántos plazos lo pagas, cada cuánto, la comisión y los recargos por retraso. Verás cuánto es cada plazo, cuánto pagas en total y la TAE.",
+        "campos": [
+            {"id": "P", "etiqueta": "Precio de la compra", "valor": 300, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "n", "etiqueta": "Número de plazos", "valor": 4, "min": 2, "max": 60, "paso": 1},
+            {"id": "dias", "etiqueta": "Cada cuánto se paga", "tipo": "opciones", "valor": 30, "opciones": [(30, "Cada mes"), (14, "Cada dos semanas"), (7, "Cada semana")]},
+            {"id": "com", "etiqueta": "Comisión o intereses sobre el precio", "valor": 3, "unidad": "%", "min": 0, "paso": 0.5, "ayuda": "Pon 0 si es sin intereses."},
+            {"id": "pri", "etiqueta": "El primer plazo se paga", "tipo": "opciones", "valor": "ya", "opciones": [("ya", "Al comprar"), ("luego", "Al cabo de un periodo")]},
+            {"id": "rec", "etiqueta": "Recargo por cada pago con retraso", "valor": 5, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "ret", "etiqueta": "Pagos que se retrasan", "valor": 1, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.P), n = Math.round(Number(v.n)), d = Number(v.dias) || 30, com = (Number(v.com) || 0) / 100, rec = Number(v.rec) || 0, ret = Math.round(Number(v.ret) || 0);
+if (!(P > 0)) return "Escribe el precio.";
+if (!(n >= 2)) return "Escribe al menos 2 plazos.";
+if (ret < 0 || ret > n) return "Los pagos con retraso tienen que estar entre 0 y el número de plazos.";
+var c = P * (1 + com) / n, ya = v.pri === "ya";
+var tae = 0;
+if (com > 0) {
+  var R = ya ? P - c : P, m = ya ? n - 1 : n;
+  var lo = 0, hi = 1;
+  for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; var vp = c * (1 - Math.pow(1 + mid, -m)) / mid; if (vp > R) lo = mid; else hi = mid; }
+  tae = (Math.pow(1 + (lo + hi) / 2, 365 / d) - 1) * 100;
+}
+var recs = rec * ret, tot = P * (1 + com) + recs;
+return [
+  ["Importe de cada plazo", c, "eur"],
+  ["Total pagado (con recargos)", tot, "eur"],
+  ["Comisión o intereses", P * com, "eur"],
+  ["Recargos por retraso", recs, "eur"],
+  ["Sobrecoste sobre el precio", (tot - P) / P * 100, "pct"],
+  ["TAE sin retrasos", tae, "pct"],
+  ["Último pago a los", (ya ? n - 1 : n) * d, "dias"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con «compra ahora, paga después» el precio, más la comisión si la hay, se divide en plazos iguales:</p>
+<code class="formula">plazo = precio × (1 + comisión) ÷ número de plazos</code>
+<p>Cada pago que se retrasa suma un recargo fijo. La TAE se calcula como en cualquier préstamo: el interés anual con el que el dinero que te adelantan iguala a los pagos. Si el primer plazo se paga al comprar, solo te financian el resto.</p>
+<h2>Ejemplo</h2>
+<p>Una compra de 300 € en 4 plazos mensuales, con un 3 % de comisión y el primero al comprar: cada plazo es de <strong>77,25 €</strong>. Pagas 9 € de comisión y, si un pago se retrasa, 5 € más: 314 € en total, un 4,7 % más que el precio. La TAE de ese 3 % es del <strong>27,3 %</strong>, porque el plazo es muy corto.</p>
+<h2>Ten en cuenta</h2>
+<p>Muchos servicios son gratis si pagas a tiempo, pero los recargos por retraso pueden ser altos en proporción a una compra pequeña. Acumular varias compras aplazadas a la vez hace fácil perder la cuenta de lo que debes cada mes.</p>
+""",
+        "faq": [
+            ("¿Es gratis pagar en 3 o 4 plazos?", "Muchas veces sí, si pagas cada plazo a tiempo. Mira si hay comisión por fraccionar y cuánto cobran por cada retraso."),
+            ("¿Por qué la TAE sale tan alta?", "Porque la comisión se paga por pocas semanas o meses. Un 3 % por financiar unos meses equivale a mucho más en un año."),
+            ("¿Afecta a mi historial de crédito?", "Puede afectar: los impagos se pueden comunicar a ficheros de morosos y algunos servicios consultan tu solvencia antes de aprobar el pago."),
+        ],
+        "relacionadas": ["financiar-compra-a-plazos", "financiacion-sin-intereses-tae", "tarjeta-credito-pago-aplazado", "retraso-cuota-prestamo"],
     },
 ]

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de Gordon: valor de una acción según sus dividendos y su crecimiento | TodoCalcula</title>
+<meta name="description" content="Calcula el valor teórico de una acción con el modelo de Gordon a partir del dividendo, su crecimiento y la rentabilidad que exiges.">
+<link rel="canonical" href="https://todocalcula.es/valoracion-gordon-dividendos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modelo de Gordon: valor de una acción según sus dividendos y su crecimiento | TodoCalcula">
+<meta property="og:description" content="Calcula el valor teórico de una acción con el modelo de Gordon a partir del dividendo, su crecimiento y la rentabilidad que exiges.">
+<meta property="og:url" content="https://todocalcula.es/valoracion-gordon-dividendos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Valor de una acción por sus dividendos (modelo de Gordon)", "url": "https://todocalcula.es/valoracion-gordon-dividendos/", "description": "Calcula el valor teórico de una acción con el modelo de Gordon a partir del dividendo, su crecimiento y la rentabilidad que exiges.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué rentabilidad exigida pongo?", "acceptedAnswer": {"@type": "Answer", "text": "La que quieras obtener por el riesgo de esa acción. Muchos inversores usan entre un 7 % y un 10 % para acciones grandes y estables."}}, {"@type": "Question", "name": "¿Por qué no funciona si el crecimiento es mayor que la rentabilidad exigida?", "acceptedAnswer": {"@type": "Answer", "text": "Porque los dividendos crecerían más deprisa de lo que se descuentan y el valor sería infinito. El modelo solo vale para crecimientos moderados y sostenibles."}}, {"@type": "Question", "name": "¿Qué crecimiento del dividendo pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Uno que la empresa pueda mantener muchos años. Se suele mirar el crecimiento medio de los últimos 5 o 10 años y no pasar del crecimiento de la economía a largo plazo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Valor de una acción por sus dividendos (modelo de Gordon)", "item": "https://todocalcula.es/valoracion-gordon-dividendos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Valor de una acción por sus dividendos (modelo de Gordon)</span></nav>
+  <h1>Valor de una acción por sus dividendos (modelo de Gordon)</h1>
+  <p class="intro">Escribe el dividendo anual por acción, cuánto crecerá cada año, la rentabilidad que exiges y el precio actual. Verás el valor teórico de la acción y si cotiza por encima o por debajo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="D"><span class="et">Dividendo anual por acción (último pagado)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="D" name="D" value="2"><span>€</span></div></label><label class="campo" for="g"><span class="et">Crecimiento anual del dividendo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" id="g" name="g" value="4"><span>%</span></div></label><label class="campo" for="k"><span class="et">Rentabilidad que exiges</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="k" name="k" value="8"><span>%</span></div></label><label class="campo" for="P"><span class="et">Precio actual de la acción</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="P" name="P" value="45"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El <strong>modelo de Gordon</strong> (o de Gordon-Shapiro) supone que el valor de una acción es lo que valen hoy todos sus dividendos futuros, si crecen siempre al mismo ritmo:</p>
+<code class="formula">valor = D × (1 + g) ÷ (k − g)</code>
+<p>donde D es el último dividendo anual, g su crecimiento anual y k la rentabilidad que exiges a la inversión. Al revés, con el precio actual se obtiene la rentabilidad que esperas: dividendo del próximo año ÷ precio + g.</p>
+<h2>Ejemplo</h2>
+<p>Una acción que paga 2 € al año, con dividendos que crecen un 4 % y una rentabilidad exigida del 8 %: el valor teórico es 2,08 ÷ 0,04 = <strong>52 €</strong>. Si cotiza a 45 €, tiene un margen de seguridad del 13,5 % y una rentabilidad esperada del 8,6 %.</p>
+<h2>Ten en cuenta</h2>
+<p>El resultado es muy sensible a la diferencia entre k y g: un punto más de crecimiento puede disparar el valor. Sirve para empresas maduras con dividendos estables (eléctricas, utilities, grandes consumo), no para empresas que no pagan dividendo o crecen muy rápido.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué rentabilidad exigida pongo?</summary><p>La que quieras obtener por el riesgo de esa acción. Muchos inversores usan entre un 7 % y un 10 % para acciones grandes y estables.</p></details><details><summary>¿Por qué no funciona si el crecimiento es mayor que la rentabilidad exigida?</summary><p>Porque los dividendos crecerían más deprisa de lo que se descuentan y el valor sería infinito. El modelo solo vale para crecimientos moderados y sostenibles.</p></details><details><summary>¿Qué crecimiento del dividendo pongo?</summary><p>Uno que la empresa pueda mantener muchos años. Se suele mirar el crecimiento medio de los últimos 5 o 10 años y no pasar del crecimiento de la economía a largo plazo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../valoracion-dcf/"><strong>Valoración de una empresa por descuento de flujos (DCF)</strong><span>Calcula el valor de una empresa o de una acción descontando sus flujos de caja libres futuros y un valor terminal con crecimiento perpetuo.</span></a><a class="tarjeta" href="../valor-intrinseco-graham/"><strong>Valor intrínseco de una acción con la fórmula de Graham</strong><span>Calcula el valor intrínseco de una acción con la fórmula de Benjamin Graham y el margen de seguridad frente a su precio actual.</span></a><a class="tarjeta" href="../dividendos/"><strong>Calculadora de dividendos</strong><span>Calcula cuánto cobrarás en dividendos al año y al mes, en bruto y en neto tras la retención, según tu capital y la rentabilidad.</span></a><a class="tarjeta" href="../yield-on-cost/"><strong>Calculadora de yield on cost (rentabilidad sobre el precio de compra)</strong><span>Calcula el yield on cost de tus acciones: el dividendo anual dividido entre lo que pagaste, y cómo crecerá si la empresa sube el dividendo.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "D", "tipo": "numero"}, {"id": "g", "tipo": "numero"}, {"id": "k", "tipo": "numero"}, {"id": "P", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var D = Number(v.D), g = (Number(v.g) || 0) / 100, k = (Number(v.k) || 0) / 100, P = Number(v.P) || 0;
+if (!(D > 0)) return "Escribe el dividendo.";
+if (!(k > g)) return "La rentabilidad exigida tiene que ser mayor que el crecimiento del dividendo; si no, el modelo no sirve.";
+var D1 = D * (1 + g), V = D1 / (k - g);
+var r = [
+  ["Valor teórico de la acción", V, "eur"],
+  ["Dividendo del próximo año", D1, "eur"],
+];
+if (P > 0) {
+  r.push(["Diferencia con el precio actual", V - P, "eur"]);
+  r.push(["Margen de seguridad", (V - P) / V * 100, "pct"]);
+  r.push(["Rentabilidad por dividendo al precio actual", D1 / P * 100, "pct"]);
+  r.push(["Rentabilidad esperada al precio actual (dividendo + crecimiento)", (D1 / P + g) * 100, "pct"]);
+  r.push(["Veredicto", V > P ? "Cotiza por debajo de su valor teórico" : (V < P ? "Cotiza por encima de su valor teórico" : "Cotiza en su valor teórico"), "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

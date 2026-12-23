@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APR a APY (y al revés): rentabilidad anual con interés compuesto | TodoCalcula</title>
+<meta name="description" content="Convierte el APR (interés nominal) en APY (rentabilidad anual efectiva) según la capitalización, y al revés. Útil para staking, cuentas y depósitos.">
+<link rel="canonical" href="https://todocalcula.es/apr-a-apy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APR a APY (y al revés): rentabilidad anual con interés compuesto | TodoCalcula">
+<meta property="og:description" content="Convierte el APR (interés nominal) en APY (rentabilidad anual efectiva) según la capitalización, y al revés. Útil para staking, cuentas y depósitos.">
+<meta property="og:url" content="https://todocalcula.es/apr-a-apy/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "APR a APY: interés nominal a rentabilidad anual", "url": "https://todocalcula.es/apr-a-apy/", "description": "Convierte el APR (interés nominal) en APY (rentabilidad anual efectiva) según la capitalización, y al revés. Útil para staking, cuentas y depósitos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre APR y APY?", "acceptedAnswer": {"@type": "Answer", "text": "El APR no tiene en cuenta el interés compuesto; el APY sí. Con capitalización anual son iguales; cuanto más frecuente es la capitalización, más supera el APY al APR."}}, {"@type": "Question", "name": "¿Es lo mismo que TIN y TAE?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, en esencia: el TIN equivale al APR y la TAE al APY. La TAE española además incluye comisiones."}}, {"@type": "Question", "name": "¿Por qué un exchange anuncia el APY?", "acceptedAnswer": {"@type": "Answer", "text": "Porque sale más alto. Para comparar ofertas, pasa todas a la misma medida."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "APR a APY: interés nominal a rentabilidad anual", "item": "https://todocalcula.es/apr-a-apy/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>APR a APY: interés nominal a rentabilidad anual</span></nav>
+  <h1>APR a APY: interés nominal a rentabilidad anual</h1>
+  <p class="intro">Elige qué conviertes, escribe el porcentaje y cada cuánto se capitalizan los intereses. Verás el equivalente y lo que ganarías con un capital.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="dir"><span class="et">Qué quieres convertir</span><select id="dir" name="dir"><option value="apr" selected>APR (nominal) a APY (efectiva)</option><option value="apy">APY (efectiva) a APR (nominal)</option></select></label><label class="campo" for="x" data-segun="{&quot;dir&quot;: {&quot;apr&quot;: &quot;APR (interés nominal anual)&quot;, &quot;apy&quot;: &quot;APY (rentabilidad anual efectiva)&quot;}}"><span class="et">Porcentaje</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.1" min="0" id="x" name="x" value="10"><span>%</span></div></label><label class="campo" for="m"><span class="et">Capitalización</span><select id="m" name="m"><option value="365" selected>Diaria</option><option value="52">Semanal</option><option value="12">Mensual</option><option value="4">Trimestral</option><option value="1">Anual</option><option value="8760">Cada hora</option></select></label><label class="campo" for="C"><span class="et">Capital (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="0" id="C" name="C" value="1000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El <strong>APR</strong> (<em>annual percentage rate</em>) es el interés nominal anual, sin contar que los intereses generan más intereses. El <strong>APY</strong> (<em>annual percentage yield</em>) es la rentabilidad real en un año cuando los intereses se capitalizan m veces:</p>
+<code class="formula">APY = (1 + APR ÷ m)<sup>m</sup> − 1 · APR = m × ((1 + APY)<sup>1/m</sup> − 1)</code>
+<p>En España se usan los equivalentes TIN (nominal) y TAE (efectiva).</p>
+<h2>Ejemplo</h2>
+<p>Un 10 % de APR con capitalización diaria equivale a un <strong>10,52 % de APY</strong>: 1.000 € se convierten en 1.105,16 € en un año, frente a 1.100 € sin capitalizar.</p>
+<h2>Ten en cuenta</h2>
+<p>En el <em>staking</em> de criptomonedas y en las plataformas de inversión el APY supone que reinviertes las recompensas cada periodo y que el porcentaje no cambia. Si no reinviertes, ganas el APR. Además, en criptomonedas la rentabilidad se cobra en la propia moneda, cuyo precio puede variar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre APR y APY?</summary><p>El APR no tiene en cuenta el interés compuesto; el APY sí. Con capitalización anual son iguales; cuanto más frecuente es la capitalización, más supera el APY al APR.</p></details><details><summary>¿Es lo mismo que TIN y TAE?</summary><p>Sí, en esencia: el TIN equivale al APR y la TAE al APY. La TAE española además incluye comisiones.</p></details><details><summary>¿Por qué un exchange anuncia el APY?</summary><p>Porque sale más alto. Para comparar ofertas, pasa todas a la misma medida.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../capitalizacion-diaria-mensual-anual/"><strong>Interés compuesto según la capitalización: diaria, mensual o anual</strong><span>Compara cuánto crece tu dinero con el mismo interés nominal si los intereses se capitalizan cada día, cada mes, cada trimestre o cada año.</span></a><a class="tarjeta" href="../interes-anual-a-mensual/"><strong>Conversor de interés anual a mensual (TIN, TAE y tipo mensual)</strong><span>Convierte un tipo de interés anual (TIN o TAE) en mensual, trimestral, semestral o diario, y al revés, con el interés nominal y el efectivo.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../ganancia-criptomonedas/"><strong>Ganancia o pérdida en criptomonedas</strong><span>Calcula cuánto ganas o pierdes con bitcoin, ethereum u otra criptomoneda según lo invertido, el precio de compra y el de venta, con comisiones.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "dir", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}, {"id": "m", "tipo": "opciones"}, {"id": "C", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x = (Number(v.x) || 0) / 100, m = Number(v.m) || 365, C = Number(v.C) || 0;
+if (!(x >= 0)) return "Escribe el porcentaje.";
+var apr, apy;
+if (v.dir === "apy") { apy = x; apr = m * (Math.pow(1 + apy, 1 / m) - 1); }
+else { apr = x; apy = Math.pow(1 + apr / m, m) - 1; }
+var r = [
+  [v.dir === "apy" ? "APR equivalente" : "APY equivalente", (v.dir === "apy" ? apr : apy) * 100, "pct"],
+  ["Diferencia entre APY y APR", (apy - apr) * 100, "pct"],
+  ["Interés de cada periodo de capitalización", apr / m * 100, "pct"],
+];
+if (C > 0) {
+  r.push(["Ganancia en un año con capitalización", C * apy, "eur"]);
+  r.push(["Ganancia en un año sin capitalizar (APR)", C * apr, "eur"]);
+  r.push(["Capital al cabo de un año", C * (1 + apy), "eur"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

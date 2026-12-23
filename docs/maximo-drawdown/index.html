@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Máximo drawdown: calcula la mayor caída de una cartera o un fondo | TodoCalcula</title>
+<meta name="description" content="Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.">
+<link rel="canonical" href="https://todocalcula.es/maximo-drawdown/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Máximo drawdown: calcula la mayor caída de una cartera o un fondo | TodoCalcula">
+<meta property="og:description" content="Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.">
+<meta property="og:url" content="https://todocalcula.es/maximo-drawdown/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Máximo drawdown: la mayor caída de una inversión", "url": "https://todocalcula.es/maximo-drawdown/", "description": "Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué valores escribo?", "acceptedAnswer": {"@type": "Answer", "text": "El valor de la inversión o el precio de la participación en fechas sucesivas: diarios, semanales o mensuales. Con datos mensuales se ven menos caídas que con diarios."}}, {"@type": "Question", "name": "¿El drawdown incluye las aportaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Si escribes el valor total de tu cartera con aportaciones, estas tapan parte de las caídas. Para medir el riesgo, usa el valor liquidativo o el precio."}}, {"@type": "Question", "name": "¿Qué es un drawdown normal?", "acceptedAnswer": {"@type": "Answer", "text": "En la bolsa mundial se han visto caídas de más del 50 % (2008) y de más del 30 % (2020). En renta fija suelen ser mucho menores."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Máximo drawdown: la mayor caída de una inversión", "item": "https://todocalcula.es/maximo-drawdown/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Máximo drawdown: la mayor caída de una inversión</span></nav>
+  <h1>Máximo drawdown: la mayor caída de una inversión</h1>
+  <p class="intro">Escribe los valores de tu cartera o del fondo en orden (por ejemplo, a final de cada mes). Verás la mayor caída desde un máximo, cuándo pasó y si ya se ha recuperado.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="vals"><span class="et">Valores en orden, separados por espacios</span><input type="text" autocomplete="off" id="vals" name="vals" value="10000 10800 9500 9900 8700 10200 11000" placeholder="Por ejemplo: 10000 10800 9500 9900 8700 10200 11000"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El <strong>drawdown</strong> es lo que ha caído una inversión desde el máximo anterior. El <strong>máximo drawdown</strong> es la mayor de esas caídas en todo el periodo:</p>
+<code class="formula">drawdown = (máximo anterior − valor) ÷ máximo anterior</code>
+<p>Para recuperar una caída hace falta una subida mayor que la propia caída: <code>subida = caída ÷ (1 − caída)</code>.</p>
+<h2>Ejemplo</h2>
+<p>Con los valores 10.000, 10.800, 9.500, 9.900, 8.700, 10.200 y 11.000, el máximo es 10.800 y el mínimo posterior 8.700: un máximo drawdown del <strong>19,44 %</strong>. Para recuperarse hacía falta subir un 24,14 %, y se recuperó 2 periodos después del mínimo.</p>
+<h2>Para qué sirve</h2>
+<p>El máximo drawdown mide el peor momento que habría vivido un inversor. Es una buena forma de saber si podrías aguantar una cartera sin vender en plena caída: si una caída del 20 % te haría vender, esa cartera tiene demasiado riesgo para ti.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué valores escribo?</summary><p>El valor de la inversión o el precio de la participación en fechas sucesivas: diarios, semanales o mensuales. Con datos mensuales se ven menos caídas que con diarios.</p></details><details><summary>¿El drawdown incluye las aportaciones?</summary><p>Si escribes el valor total de tu cartera con aportaciones, estas tapan parte de las caídas. Para medir el riesgo, usa el valor liquidativo o el precio.</p></details><details><summary>¿Qué es un drawdown normal?</summary><p>En la bolsa mundial se han visto caídas de más del 50 % (2008) y de más del 30 % (2020). En renta fija suelen ser mucho menores.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../recuperar-perdidas/"><strong>Cuánto tiene que subir una inversión para recuperar una caída</strong><span>Calcula qué porcentaje tiene que subir una acción, un fondo o una cripto para recuperar una caída, y cuántos años tardaría con una rentabilidad anual.</span></a><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../rentabilidad-cartera/"><strong>Rentabilidad de una cartera con varios fondos</strong><span>Calcula la rentabilidad total de tu cartera a partir del peso y la rentabilidad de cada fondo, acción o activo, y la ganancia en euros.</span></a><a class="tarjeta" href="../riesgo-cartera-dos-activos/"><strong>Rentabilidad y riesgo de una cartera de dos activos</strong><span>Calcula la rentabilidad esperada y la volatilidad de una cartera con dos activos según sus pesos y su correlación, y el reparto de mínimo riesgo.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "vals", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var x = String(v.vals || "").replace(/;/g, " ").trim().split(/\s+/).map(function (s) { return Number(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s.replace(",", ".")); });
+if (x.length < 2 || x.some(function (a) { return !(a > 0); })) return "Escribe al menos dos valores positivos separados por espacios.";
+var pico = x[0], ip = 0, dd = 0, a = 0, b = 0;
+for (var t = 1; t < x.length; t++) {
+  if (x[t] > pico) { pico = x[t]; ip = t; }
+  var d = (pico - x[t]) / pico;
+  if (d > dd) { dd = d; a = ip; b = t; }
+}
+if (dd === 0) return [["Máximo drawdown", 0, "pct"], ["Veredicto", "No ha habido ninguna caída desde un máximo", "texto"], ["Rentabilidad total", (x[x.length - 1] / x[0] - 1) * 100, "pct"]];
+var rec = -1;
+for (var t = b + 1; t < x.length; t++) if (x[t] >= x[a]) { rec = t; break; }
+var maxAct = Math.max.apply(null, x), ddAct = (maxAct - x[x.length - 1]) / maxAct;
+return [
+  ["Máximo drawdown", dd * 100, "pct"],
+  ["Valor en el máximo anterior", x[a], "num"],
+  ["Valor en el mínimo", x[b], "num"],
+  ["Pérdida desde el máximo", x[a] - x[b], "num"],
+  ["Periodos desde el máximo hasta el mínimo", b - a, "int"],
+  ["Subida necesaria desde el mínimo para recuperarse", dd / (1 - dd) * 100, "pct"],
+  ["¿Se ha recuperado?", rec >= 0 ? "Sí, " + (rec - b) + " periodos después del mínimo" : "Todavía no", "texto"],
+  ["Caída actual desde el máximo", ddAct * 100, "pct"],
+  ["Rentabilidad total", (x[x.length - 1] / x[0] - 1) * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

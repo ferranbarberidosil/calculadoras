@@ -5233,4 +5233,208 @@ return [
         ],
         "relacionadas": ["interes-compuesto", "valor-presente", "renta-perpetua", "ahorro-objetivo"],
     },
+    {
+        "slug": "valoracion-gordon-dividendos",
+        "titulo": "Valor de una acción por sus dividendos (modelo de Gordon)",
+        "titulo_seo": "Modelo de Gordon: valor de una acción según sus dividendos y su crecimiento",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor teórico de una acción con el modelo de Gordon a partir del dividendo, su crecimiento y la rentabilidad que exiges.",
+        "palabras": ["modelo de gordon", "gordon shapiro", "valor accion dividendos", "modelo de descuento de dividendos", "ddm calculadora", "precio justo accion dividendo"],
+        "intro": "Escribe el dividendo anual por acción, cuánto crecerá cada año, la rentabilidad que exiges y el precio actual. Verás el valor teórico de la acción y si cotiza por encima o por debajo.",
+        "campos": [
+            {"id": "D", "etiqueta": "Dividendo anual por acción (último pagado)", "valor": 2, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "g", "etiqueta": "Crecimiento anual del dividendo", "valor": 4, "unidad": "%", "paso": 0.1},
+            {"id": "k", "etiqueta": "Rentabilidad que exiges", "valor": 8, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "P", "etiqueta": "Precio actual de la acción", "valor": 45, "unidad": "€", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var D = Number(v.D), g = (Number(v.g) || 0) / 100, k = (Number(v.k) || 0) / 100, P = Number(v.P) || 0;
+if (!(D > 0)) return "Escribe el dividendo.";
+if (!(k > g)) return "La rentabilidad exigida tiene que ser mayor que el crecimiento del dividendo; si no, el modelo no sirve.";
+var D1 = D * (1 + g), V = D1 / (k - g);
+var r = [
+  ["Valor teórico de la acción", V, "eur"],
+  ["Dividendo del próximo año", D1, "eur"],
+];
+if (P > 0) {
+  r.push(["Diferencia con el precio actual", V - P, "eur"]);
+  r.push(["Margen de seguridad", (V - P) / V * 100, "pct"]);
+  r.push(["Rentabilidad por dividendo al precio actual", D1 / P * 100, "pct"]);
+  r.push(["Rentabilidad esperada al precio actual (dividendo + crecimiento)", (D1 / P + g) * 100, "pct"]);
+  r.push(["Veredicto", V > P ? "Cotiza por debajo de su valor teórico" : (V < P ? "Cotiza por encima de su valor teórico" : "Cotiza en su valor teórico"), "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>modelo de Gordon</strong> (o de Gordon-Shapiro) supone que el valor de una acción es lo que valen hoy todos sus dividendos futuros, si crecen siempre al mismo ritmo:</p>
+<code class="formula">valor = D × (1 + g) ÷ (k − g)</code>
+<p>donde D es el último dividendo anual, g su crecimiento anual y k la rentabilidad que exiges a la inversión. Al revés, con el precio actual se obtiene la rentabilidad que esperas: dividendo del próximo año ÷ precio + g.</p>
+<h2>Ejemplo</h2>
+<p>Una acción que paga 2 € al año, con dividendos que crecen un 4 % y una rentabilidad exigida del 8 %: el valor teórico es 2,08 ÷ 0,04 = <strong>52 €</strong>. Si cotiza a 45 €, tiene un margen de seguridad del 13,5 % y una rentabilidad esperada del 8,6 %.</p>
+<h2>Ten en cuenta</h2>
+<p>El resultado es muy sensible a la diferencia entre k y g: un punto más de crecimiento puede disparar el valor. Sirve para empresas maduras con dividendos estables (eléctricas, utilities, grandes consumo), no para empresas que no pagan dividendo o crecen muy rápido.</p>
+""",
+        "faq": [
+            ("¿Qué rentabilidad exigida pongo?", "La que quieras obtener por el riesgo de esa acción. Muchos inversores usan entre un 7 % y un 10 % para acciones grandes y estables."),
+            ("¿Por qué no funciona si el crecimiento es mayor que la rentabilidad exigida?", "Porque los dividendos crecerían más deprisa de lo que se descuentan y el valor sería infinito. El modelo solo vale para crecimientos moderados y sostenibles."),
+            ("¿Qué crecimiento del dividendo pongo?", "Uno que la empresa pueda mantener muchos años. Se suele mirar el crecimiento medio de los últimos 5 o 10 años y no pasar del crecimiento de la economía a largo plazo."),
+        ],
+        "relacionadas": ["valoracion-dcf", "valor-intrinseco-graham", "dividendos", "yield-on-cost"],
+    },
+    {
+        "slug": "apr-a-apy",
+        "titulo": "APR a APY: interés nominal a rentabilidad anual",
+        "titulo_seo": "APR a APY (y al revés): rentabilidad anual con interés compuesto",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Convierte el APR (interés nominal) en APY (rentabilidad anual efectiva) según la capitalización, y al revés. Útil para staking, cuentas y depósitos.",
+        "palabras": ["apr a apy", "apy a apr", "apr vs apy", "apy staking", "tin a tae", "rentabilidad anual efectiva"],
+        "intro": "Elige qué conviertes, escribe el porcentaje y cada cuánto se capitalizan los intereses. Verás el equivalente y lo que ganarías con un capital.",
+        "campos": [
+            {"id": "dir", "etiqueta": "Qué quieres convertir", "tipo": "opciones", "valor": "apr", "opciones": [("apr", "APR (nominal) a APY (efectiva)"), ("apy", "APY (efectiva) a APR (nominal)")]},
+            {"id": "x", "etiqueta": "Porcentaje", "valor": 10, "unidad": "%", "min": 0, "paso": 0.1, "segun": {"dir": {"apr": "APR (interés nominal anual)", "apy": "APY (rentabilidad anual efectiva)"}}},
+            {"id": "m", "etiqueta": "Capitalización", "tipo": "opciones", "valor": 365, "opciones": [(365, "Diaria"), (52, "Semanal"), (12, "Mensual"), (4, "Trimestral"), (1, "Anual"), (8760, "Cada hora")]},
+            {"id": "C", "etiqueta": "Capital (opcional)", "valor": 1000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var x = (Number(v.x) || 0) / 100, m = Number(v.m) || 365, C = Number(v.C) || 0;
+if (!(x >= 0)) return "Escribe el porcentaje.";
+var apr, apy;
+if (v.dir === "apy") { apy = x; apr = m * (Math.pow(1 + apy, 1 / m) - 1); }
+else { apr = x; apy = Math.pow(1 + apr / m, m) - 1; }
+var r = [
+  [v.dir === "apy" ? "APR equivalente" : "APY equivalente", (v.dir === "apy" ? apr : apy) * 100, "pct"],
+  ["Diferencia entre APY y APR", (apy - apr) * 100, "pct"],
+  ["Interés de cada periodo de capitalización", apr / m * 100, "pct"],
+];
+if (C > 0) {
+  r.push(["Ganancia en un año con capitalización", C * apy, "eur"]);
+  r.push(["Ganancia en un año sin capitalizar (APR)", C * apr, "eur"]);
+  r.push(["Capital al cabo de un año", C * (1 + apy), "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>APR</strong> (<em>annual percentage rate</em>) es el interés nominal anual, sin contar que los intereses generan más intereses. El <strong>APY</strong> (<em>annual percentage yield</em>) es la rentabilidad real en un año cuando los intereses se capitalizan m veces:</p>
+<code class="formula">APY = (1 + APR ÷ m)<sup>m</sup> − 1 · APR = m × ((1 + APY)<sup>1/m</sup> − 1)</code>
+<p>En España se usan los equivalentes TIN (nominal) y TAE (efectiva).</p>
+<h2>Ejemplo</h2>
+<p>Un 10 % de APR con capitalización diaria equivale a un <strong>10,52 % de APY</strong>: 1.000 € se convierten en 1.105,16 € en un año, frente a 1.100 € sin capitalizar.</p>
+<h2>Ten en cuenta</h2>
+<p>En el <em>staking</em> de criptomonedas y en las plataformas de inversión el APY supone que reinviertes las recompensas cada periodo y que el porcentaje no cambia. Si no reinviertes, ganas el APR. Además, en criptomonedas la rentabilidad se cobra en la propia moneda, cuyo precio puede variar.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre APR y APY?", "El APR no tiene en cuenta el interés compuesto; el APY sí. Con capitalización anual son iguales; cuanto más frecuente es la capitalización, más supera el APY al APR."),
+            ("¿Es lo mismo que TIN y TAE?", "Sí, en esencia: el TIN equivale al APR y la TAE al APY. La TAE española además incluye comisiones."),
+            ("¿Por qué un exchange anuncia el APY?", "Porque sale más alto. Para comparar ofertas, pasa todas a la misma medida."),
+        ],
+        "relacionadas": ["capitalizacion-diaria-mensual-anual", "interes-anual-a-mensual", "interes-compuesto", "ganancia-criptomonedas"],
+    },
+    {
+        "slug": "payout-ratio-dividendos",
+        "titulo": "Payout: ¿es sostenible el dividendo?",
+        "titulo_seo": "Payout ratio: porcentaje del beneficio que se reparte en dividendos y si es sostenible",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el payout de una acción, la cobertura del dividendo con el beneficio y el flujo de caja libre, y la rentabilidad por dividendo, con veredicto.",
+        "palabras": ["payout ratio", "payout dividendo", "calcular payout", "cobertura del dividendo", "dividendo sostenible", "payout flujo de caja libre"],
+        "intro": "Escribe el dividendo por acción, el beneficio por acción, el flujo de caja libre por acción y el precio. Verás qué parte del beneficio se reparte y si el dividendo parece sostenible.",
+        "campos": [
+            {"id": "D", "etiqueta": "Dividendo anual por acción", "valor": 1.2, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "B", "etiqueta": "Beneficio por acción (BPA)", "valor": 2, "unidad": "€", "paso": 0.05},
+            {"id": "F", "etiqueta": "Flujo de caja libre por acción (0 si no lo sabes)", "valor": 1.6, "unidad": "€", "paso": 0.05},
+            {"id": "P", "etiqueta": "Precio de la acción", "valor": 30, "unidad": "€", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var D = Number(v.D), B = Number(v.B), F = Number(v.F) || 0, P = Number(v.P) || 0;
+if (!(D > 0)) return "Escribe el dividendo por acción.";
+if (!isFinite(B)) return "Escribe el beneficio por acción.";
+var r = [];
+if (B > 0) {
+  var po = D / B * 100;
+  var ver = po <= 60 ? "Holgado: queda beneficio para crecer" : (po <= 80 ? "Exigente: poco margen si bajan los beneficios" : (po <= 100 ? "Arriesgado: reparte casi todo el beneficio" : "No cubierto: reparte más de lo que gana"));
+  r.push(["Payout sobre el beneficio", po, "pct"]);
+  r.push(["Veredicto", ver, "texto"]);
+  r.push(["Cobertura del dividendo (veces)", B / D, "num"]);
+  r.push(["Beneficio que se queda la empresa", (B - D) / B * 100, "pct"]);
+} else {
+  r.push(["Veredicto", "La empresa tiene pérdidas: el dividendo no lo paga el beneficio", "texto"]);
+}
+if (F > 0) r.push(["Payout sobre el flujo de caja libre", D / F * 100, "pct"]);
+if (P > 0) {
+  r.push(["Rentabilidad por dividendo", D / P * 100, "pct"]);
+  if (B > 0) r.push(["PER", P / B, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>payout</strong> es la parte del beneficio que una empresa reparte como dividendo. La <strong>cobertura</strong> es la inversa: cuántas veces cabe el dividendo en el beneficio.</p>
+<code class="formula">payout = dividendo por acción ÷ BPA × 100 · cobertura = BPA ÷ dividendo</code>
+<p>El payout sobre el flujo de caja libre usa el dinero que de verdad genera la empresa después de inversiones, que a veces es más fiable que el beneficio contable.</p>
+<h2>Ejemplo</h2>
+<p>Una acción que reparte 1,20 € con un beneficio de 2 € por acción tiene un payout del <strong>60 %</strong> y una cobertura de 1,67 veces. Sobre un flujo de caja libre de 1,60 €, el payout es del 75 %. A 30 € la acción, la rentabilidad por dividendo es del 4 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación general: hasta un 60 % es holgado, entre el 60 % y el 80 % es exigente y por encima del 80 % el dividendo es vulnerable a una caída de beneficios. Por encima del 100 % la empresa reparte más de lo que gana, con deuda o reservas. Algunos sectores, como las socimis y las eléctricas, tienen payouts altos por su modelo de negocio.</p>
+""",
+        "faq": [
+            ("¿Qué payout es bueno?", "Depende del sector, pero un payout por debajo del 60 % suele dejar margen para mantener el dividendo y seguir creciendo."),
+            ("¿Por qué miro también el flujo de caja libre?", "Porque el dividendo se paga con dinero, no con beneficio contable. Si el flujo de caja libre no cubre el dividendo, la empresa se endeuda para pagarlo."),
+            ("¿Un payout alto es malo?", "No siempre. Empresas maduras y estables pueden repartir mucho. El riesgo está en un payout alto con beneficios que bajan o con mucha deuda."),
+        ],
+        "relacionadas": ["dividendos", "per-acciones", "rentabilidad-total-accion", "dividendos-necesarios-vivir"],
+    },
+    {
+        "slug": "maximo-drawdown",
+        "titulo": "Máximo drawdown: la mayor caída de una inversión",
+        "titulo_seo": "Máximo drawdown: calcula la mayor caída de una cartera o un fondo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.",
+        "palabras": ["maximo drawdown", "max drawdown calculadora", "caida maxima cartera", "drawdown fondo de inversion", "como calcular drawdown", "perdida maxima desde maximos"],
+        "intro": "Escribe los valores de tu cartera o del fondo en orden (por ejemplo, a final de cada mes). Verás la mayor caída desde un máximo, cuándo pasó y si ya se ha recuperado.",
+        "campos": [
+            {"id": "vals", "etiqueta": "Valores en orden, separados por espacios", "tipo": "texto", "valor": "10000 10800 9500 9900 8700 10200 11000", "ejemplo": "Por ejemplo: 10000 10800 9500 9900 8700 10200 11000"},
+        ],
+        "calculo": r"""
+var x = String(v.vals || "").replace(/;/g, " ").trim().split(/\s+/).map(function (s) { return Number(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s.replace(",", ".")); });
+if (x.length < 2 || x.some(function (a) { return !(a > 0); })) return "Escribe al menos dos valores positivos separados por espacios.";
+var pico = x[0], ip = 0, dd = 0, a = 0, b = 0;
+for (var t = 1; t < x.length; t++) {
+  if (x[t] > pico) { pico = x[t]; ip = t; }
+  var d = (pico - x[t]) / pico;
+  if (d > dd) { dd = d; a = ip; b = t; }
+}
+if (dd === 0) return [["Máximo drawdown", 0, "pct"], ["Veredicto", "No ha habido ninguna caída desde un máximo", "texto"], ["Rentabilidad total", (x[x.length - 1] / x[0] - 1) * 100, "pct"]];
+var rec = -1;
+for (var t = b + 1; t < x.length; t++) if (x[t] >= x[a]) { rec = t; break; }
+var maxAct = Math.max.apply(null, x), ddAct = (maxAct - x[x.length - 1]) / maxAct;
+return [
+  ["Máximo drawdown", dd * 100, "pct"],
+  ["Valor en el máximo anterior", x[a], "num"],
+  ["Valor en el mínimo", x[b], "num"],
+  ["Pérdida desde el máximo", x[a] - x[b], "num"],
+  ["Periodos desde el máximo hasta el mínimo", b - a, "int"],
+  ["Subida necesaria desde el mínimo para recuperarse", dd / (1 - dd) * 100, "pct"],
+  ["¿Se ha recuperado?", rec >= 0 ? "Sí, " + (rec - b) + " periodos después del mínimo" : "Todavía no", "texto"],
+  ["Caída actual desde el máximo", ddAct * 100, "pct"],
+  ["Rentabilidad total", (x[x.length - 1] / x[0] - 1) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>drawdown</strong> es lo que ha caído una inversión desde el máximo anterior. El <strong>máximo drawdown</strong> es la mayor de esas caídas en todo el periodo:</p>
+<code class="formula">drawdown = (máximo anterior − valor) ÷ máximo anterior</code>
+<p>Para recuperar una caída hace falta una subida mayor que la propia caída: <code>subida = caída ÷ (1 − caída)</code>.</p>
+<h2>Ejemplo</h2>
+<p>Con los valores 10.000, 10.800, 9.500, 9.900, 8.700, 10.200 y 11.000, el máximo es 10.800 y el mínimo posterior 8.700: un máximo drawdown del <strong>19,44 %</strong>. Para recuperarse hacía falta subir un 24,14 %, y se recuperó 2 periodos después del mínimo.</p>
+<h2>Para qué sirve</h2>
+<p>El máximo drawdown mide el peor momento que habría vivido un inversor. Es una buena forma de saber si podrías aguantar una cartera sin vender en plena caída: si una caída del 20 % te haría vender, esa cartera tiene demasiado riesgo para ti.</p>
+""",
+        "faq": [
+            ("¿Qué valores escribo?", "El valor de la inversión o el precio de la participación en fechas sucesivas: diarios, semanales o mensuales. Con datos mensuales se ven menos caídas que con diarios."),
+            ("¿El drawdown incluye las aportaciones?", "Si escribes el valor total de tu cartera con aportaciones, estas tapan parte de las caídas. Para medir el riesgo, usa el valor liquidativo o el precio."),
+            ("¿Qué es un drawdown normal?", "En la bolsa mundial se han visto caídas de más del 50 % (2008) y de más del 30 % (2020). En renta fija suelen ser mucho menores."),
+        ],
+        "relacionadas": ["recuperar-perdidas", "ratio-sharpe", "rentabilidad-cartera", "riesgo-cartera-dos-activos"],
+    },
 ]

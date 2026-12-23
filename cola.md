@@ -21,14 +21,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] interes-legal-dinero-deuda — intereses de una deuda al interés legal del dinero (necesita fuente: Ley de Presupuestos en el BOE) (prestamos-e-hipotecas)
-- [ ] compra-ahora-paga-despues — coste real de pagar en plazos (BNPL) con recargos por retraso (prestamos-e-hipotecas)
-- [ ] ahorro-bajar-tipo-interes — cuánto ahorro si me bajan el tipo de interés del préstamo unos puntos (prestamos-e-hipotecas)
+- [ ] beta-accion — beta de una acción frente al índice a partir de sus rentabilidades (ahorro-e-inversion)
+- [ ] ratio-sortino — ratio de Sortino de una inversión con la volatilidad a la baja (ahorro-e-inversion)
+- [ ] volatilidad-anualizada — volatilidad anualizada de una inversión a partir de sus rentabilidades (ahorro-e-inversion)
+- [ ] rentabilidad-exigida-capm — rentabilidad exigida a una acción con el modelo CAPM (ahorro-e-inversion)
+- [ ] participaciones-fondo — cuántas participaciones compro de un fondo y cuánto valen según el valor liquidativo (ahorro-e-inversion)
+- [ ] ganancia-venta-fifo — ganancia al vender parte de unas acciones o fondos comprados en varias veces, por el método FIFO (ahorro-e-inversion)
+- [ ] rentabilidad-anualizada-dias — rentabilidad anualizada de una inversión mantenida unos días o meses (ahorro-e-inversion)
+- [ ] ahorro-varios-objetivos — cuánto ahorrar al mes para varios objetivos con fechas distintas (ahorro-e-inversion)
+- [ ] rentabilidad-ponderada-tiempo — rentabilidad ponderada por tiempo (TWR) de una cartera con aportaciones (ahorro-e-inversion)
+- [ ] ratio-calmar — ratio de Calmar: rentabilidad anual frente a la mayor caída (ahorro-e-inversion)
+- [ ] ampliacion-capital-derechos — valor teórico del derecho de suscripción en una ampliación de capital (ahorro-e-inversion)
+- [ ] split-acciones — precio y número de acciones tras un split o contrasplit (ahorro-e-inversion)
+- [ ] rentabilidad-bono-cupon-corrido — precio sucio y cupón corrido de un bono entre dos fechas de cupón (ahorro-e-inversion)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] compra-ahora-paga-despues — publicada el 2026-12-23
+- [x] valoracion-gordon-dividendos — publicada el 2026-12-23
+- [x] apr-a-apy — publicada el 2026-12-23
+- [x] payout-ratio-dividendos — publicada el 2026-12-23
+- [x] maximo-drawdown — publicada el 2026-12-23
+- [x] interes-legal-dinero-deuda — descartada (repetida con interes-de-demora)
+- [x] ahorro-bajar-tipo-interes — descartada (repetida con novacion-hipoteca-ahorro)
 - [x] prestamo-tipo-escalonado — publicada el 2026-12-23
 - [x] hipoteca-cuota-globo — publicada el 2026-12-23
 - [x] coste-efectivo-prestamo-tir — publicada el 2026-12-23

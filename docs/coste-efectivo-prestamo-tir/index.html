@@ -70,7 +70,7 @@ if (!(R > 0)) return "Escribe el dinero que recibes.";
 var toks = String(v.pagos || "").replace(/;/g, " ").trim().split(/\s+/), F = [];
 for (var k = 0; k < toks.length; k++) {
   if (!toks[k]) continue;
-  var m = toks[k].replace(/\./g, "").replace(",", ".").split(/[x×*]/i);
+  var m = toks[k].split(/[x×*]/i).map(function (s) { return /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s.replace(",", "."); });
   var a = Number(m[0]), veces = m.length > 1 ? Math.round(Number(m[1])) : 1;
   if (!(a >= 0) || !(veces >= 1) || veces > 2000) return "Revisa el pago «" + toks[k] + "».";
   for (var j = 0; j < veces; j++) F.push(a);
