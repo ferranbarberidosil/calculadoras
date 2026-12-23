@@ -49,11 +49,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 
 ### Cocina y recetas (cocina-y-recetas)
 
-- [ ] escalar-receta — adaptar las cantidades de una receta a más o menos raciones (cocina-y-recetas)
-- [ ] cambiar-molde-receta — adaptar una receta a un molde de otro tamaño (cocina-y-recetas)
-- [ ] levadura-fresca-seca — convertir levadura fresca, seca y de panadero (cocina-y-recetas)
-- [ ] hidratacion-masa-pan — porcentaje de hidratación y porcentajes de panadero (cocina-y-recetas)
-- [ ] masa-madre-proporciones — proporciones para alimentar la masa madre (cocina-y-recetas)
+- [x] escalar-receta — adaptar las cantidades de una receta a más o menos raciones (cocina-y-recetas)
+- [x] cambiar-molde-receta — adaptar una receta a un molde de otro tamaño (cocina-y-recetas)
+- [x] levadura-fresca-seca — convertir levadura fresca, seca y de panadero (cocina-y-recetas)
+- [x] hidratacion-masa-pan — porcentaje de hidratación y porcentajes de panadero (cocina-y-recetas)
+- [x] masa-madre-proporciones — proporciones para alimentar la masa madre (cocina-y-recetas)
 - [ ] calorias-receta — calorías por ración de una receta (cocina-y-recetas)
 - [ ] coste-receta-por-racion — cuánto cuesta cada ración de una receta (cocina-y-recetas)
 - [ ] tiempo-coccion-carne — tiempo de horno de un asado según el peso y el punto (cocina-y-recetas)

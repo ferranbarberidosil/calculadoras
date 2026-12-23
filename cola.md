@@ -39,6 +39,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] masa-madre-proporciones — publicada el 2026-12-23
+- [x] hidratacion-masa-pan — publicada el 2026-12-23
+- [x] levadura-fresca-seca — publicada el 2026-12-23
+- [x] cambiar-molde-receta — publicada el 2026-12-23
+- [x] escalar-receta — publicada el 2026-12-23
 - [x] compra-ahora-paga-despues — publicada el 2026-12-23
 - [x] valoracion-gordon-dividendos — publicada el 2026-12-23
 - [x] apr-a-apy — publicada el 2026-12-23
