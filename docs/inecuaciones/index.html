@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de inecuaciones de primer y segundo grado con el intervalo solución | TodoCalcula</title>
+<meta name="description" content="Resuelve inecuaciones de primer y segundo grado (ax² + bx + c &gt; 0, ≥, &lt;, ≤) y da la solución en forma de intervalo.">
+<link rel="canonical" href="https://todocalcula.es/inecuaciones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de inecuaciones de primer y segundo grado con el intervalo solución | TodoCalcula">
+<meta property="og:description" content="Resuelve inecuaciones de primer y segundo grado (ax² + bx + c &gt; 0, ≥, &lt;, ≤) y da la solución en forma de intervalo.">
+<meta property="og:url" content="https://todocalcula.es/inecuaciones/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Resolver inecuaciones de primer y segundo grado", "url": "https://todocalcula.es/inecuaciones/", "description": "Resuelve inecuaciones de primer y segundo grado (ax² + bx + c > 0, ≥, <, ≤) y da la solución en forma de intervalo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo paso mi inecuación a la forma ax² + bx + c > 0?", "acceptedAnswer": {"@type": "Answer", "text": "Pasa todos los términos a la izquierda cambiándolos de signo. Por ejemplo, x² > 5x − 6 queda x² − 5x + 6 > 0."}}, {"@type": "Question", "name": "¿Cuándo uso corchete y cuándo paréntesis?", "acceptedAnswer": {"@type": "Answer", "text": "Corchete [ ] si el extremo es parte de la solución (con ≥ o ≤) y paréntesis ( ) si no lo es (con > o <). El infinito siempre va con paréntesis."}}, {"@type": "Question", "name": "¿Qué significa ℝ y ∅?", "acceptedAnswer": {"@type": "Answer", "text": "ℝ es el conjunto de todos los números reales: cualquier x cumple la inecuación. ∅ es el conjunto vacío: ningún x la cumple."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Resolver inecuaciones de primer y segundo grado", "item": "https://todocalcula.es/inecuaciones/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Resolver inecuaciones de primer y segundo grado</span></nav>
+  <h1>Resolver inecuaciones de primer y segundo grado</h1>
+  <p class="intro">Pasa todo a un lado para que quede ax² + bx + c comparado con 0. Para una inecuación de primer grado, pon a = 0.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Coeficiente a (de x²; 0 si es de primer grado)</span><input type="number" inputmode="decimal" step="any" id="a" name="a" value="1"></label><label class="campo" for="b"><span class="et">Coeficiente b (de x)</span><input type="number" inputmode="decimal" step="any" id="b" name="b" value="-5"></label><label class="campo" for="c"><span class="et">Término independiente c</span><input type="number" inputmode="decimal" step="any" id="c" name="c" value="6"></label><label class="campo" for="op"><span class="et">Signo</span><select id="op" name="op"><option value="&gt;" selected>&gt; 0 (mayor que cero)</option><option value="&gt;=">≥ 0 (mayor o igual que cero)</option><option value="&lt;">&lt; 0 (menor que cero)</option><option value="&lt;=">≤ 0 (menor o igual que cero)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Inecuaciones de primer grado</h2>
+<p>Se despeja x como en una ecuación, con una regla extra: <strong>si multiplicas o divides por un número negativo, el signo se da la vuelta</strong>. Por ejemplo, −2x + 6 > 0 → −2x > −6 → x < 3, es decir, (−∞, 3).</p>
+<h2>Inecuaciones de segundo grado</h2>
+<p>Se buscan las raíces de ax² + bx + c = 0 y se mira el signo de la parábola. Si a > 0, la parábola abre hacia arriba: es positiva fuera de las raíces y negativa entre ellas.</p>
+<code class="formula">a > 0 y raíces r₁ < r₂: ax² + bx + c > 0 en (−∞, r₁) ∪ (r₂, +∞) · < 0 en (r₁, r₂)</code>
+<p>Con ≥ o ≤ las raíces entran en la solución (corchete); con > o < se quedan fuera (paréntesis). Si no hay raíces reales, la expresión tiene siempre el mismo signo que a.</p>
+<h2>Ejemplo</h2>
+<p>x² − 5x + 6 > 0. Las raíces son 2 y 3, y a = 1 > 0, así que la expresión es positiva fuera de ellas: la solución es <strong>(−∞, 2) ∪ (3, +∞)</strong>. Comprobación: con x = 0 vale 6 > 0, y con x = 2,5 vale −0,25, que no cumple.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo paso mi inecuación a la forma ax² + bx + c &gt; 0?</summary><p>Pasa todos los términos a la izquierda cambiándolos de signo. Por ejemplo, x² &gt; 5x − 6 queda x² − 5x + 6 &gt; 0.</p></details><details><summary>¿Cuándo uso corchete y cuándo paréntesis?</summary><p>Corchete [ ] si el extremo es parte de la solución (con ≥ o ≤) y paréntesis ( ) si no lo es (con &gt; o &lt;). El infinito siempre va con paréntesis.</p></details><details><summary>¿Qué significa ℝ y ∅?</summary><p>ℝ es el conjunto de todos los números reales: cualquier x cumple la inecuación. ∅ es el conjunto vacío: ningún x la cumple.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a><a class="tarjeta" href="../ecuacion-primer-grado/"><strong>Calculadora de ecuaciones de primer grado paso a paso</strong><span>Resuelve ecuaciones de primer grado del tipo ax + b = cx + d y te muestra los pasos: agrupar términos, despejar la x y comprobar el resultado.</span></a><a class="tarjeta" href="../vertice-parabola/"><strong>Vértice de una parábola y cortes con los ejes</strong><span>Calcula el vértice, el eje de simetría, el máximo o mínimo y los puntos de corte con los ejes de la función cuadrática y = ax² + bx + c.</span></a><a class="tarjeta" href="../sistema-ecuaciones-2x2/"><strong>Calculadora de sistemas de dos ecuaciones con dos incógnitas</strong><span>Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "op", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var a = Number(v.a), b = Number(v.b), c = Number(v.c), op = v.op || ">";
+if (!isFinite(a) || !isFinite(b) || !isFinite(c)) return "Escribe los tres coeficientes.";
+var f = function (z) { var q = Math.round(z * 1e6) / 1e6; return (q === 0 ? 0 : q).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var gira = { ">": "<", ">=": "<=", "<": ">", "<=": ">=" };
+var cumple = function (y) { return op === ">" ? y > 0 : op === ">=" ? y >= 0 : op === "<" ? y < 0 : y <= 0; };
+var sol, raices = "No hay";
+if (a === 0) {
+  if (b === 0) sol = cumple(c) ? "ℝ (todos los números reales)" : "∅ (no tiene solución)";
+  else {
+    var r = -c / b, o = b > 0 ? op : gira[op];
+    raices = "x = " + f(r);
+    sol = o === ">" ? "(" + f(r) + ", +∞)" : o === ">=" ? "[" + f(r) + ", +∞)" : o === "<" ? "(−∞, " + f(r) + ")" : "(−∞, " + f(r) + "]";
+  }
+} else {
+  var o2 = a > 0 ? op : gira[op];
+  var A = Math.abs(a), B = a > 0 ? b : -b, C = a > 0 ? c : -c;
+  var D = B * B - 4 * A * C;
+  if (Math.abs(D) < 1e-12 * Math.max(1, B * B)) D = 0;
+  if (D > 0) {
+    var r1 = (-B - Math.sqrt(D)) / (2 * A), r2 = (-B + Math.sqrt(D)) / (2 * A);
+    raices = "x = " + f(r1) + " y x = " + f(r2);
+    sol = o2 === ">" ? "(−∞, " + f(r1) + ") ∪ (" + f(r2) + ", +∞)" : o2 === ">=" ? "(−∞, " + f(r1) + "] ∪ [" + f(r2) + ", +∞)" : o2 === "<" ? "(" + f(r1) + ", " + f(r2) + ")" : "[" + f(r1) + ", " + f(r2) + "]";
+  } else if (D === 0) {
+    var r0 = -B / (2 * A);
+    raices = "x = " + f(r0) + " (doble)";
+    sol = o2 === ">" ? "ℝ − {" + f(r0) + "} (todos menos " + f(r0) + ")" : o2 === ">=" ? "ℝ (todos los números reales)" : o2 === "<" ? "∅ (no tiene solución)" : "{" + f(r0) + "} (solo x = " + f(r0) + ")";
+  } else {
+    sol = o2 === ">" || o2 === ">=" ? "ℝ (todos los números reales)" : "∅ (no tiene solución)";
+  }
+}
+var signo = { ">": ">", ">=": "≥", "<": "<", "<=": "≤" }[op];
+return [
+  ["Solución", sol, "texto"],
+  ["Inecuación", (function () {
+    var tx = "", ts = [[a, "x²"], [b, "x"], [c, ""]];
+    ts.forEach(function (q) {
+      if (q[0] === 0) return;
+      var m = Math.abs(q[0]), txt = (m === 1 && q[1] ? "" : f(m)) + q[1];
+      tx += tx === "" ? (q[0] < 0 ? "−" : "") + txt : (q[0] < 0 ? " − " : " + ") + txt;
+    });
+    return (tx || "0") + " " + signo + " 0";
+  })(), "texto"],
+  ["Raíces (donde la expresión vale 0)", raices, "texto"],
+  ["Grado", a !== 0 ? 2 : 1, "int"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

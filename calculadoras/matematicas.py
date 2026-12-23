@@ -5035,4 +5035,312 @@ return [
         ],
         "relacionadas": ["area-figuras", "perimetro-figuras", "poligono-regular-area", "pitagoras"],
     },
+    {
+        "slug": "ecuacion-exponencial",
+        "titulo": "Resolver ecuaciones exponenciales",
+        "titulo_seo": "Calculadora de ecuaciones exponenciales a·b^(kx) = c, con los pasos",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve ecuaciones exponenciales del tipo a·b^(kx) = c con logaritmos y comprueba la solución. Ideal para deberes y exámenes.",
+        "palabras": ["ecuacion exponencial", "resolver ecuaciones exponenciales", "despejar exponente", "ecuaciones con logaritmos", "2 elevado a x", "calculadora exponencial"],
+        "intro": "Escribe los números de la ecuación a · b^(k·x) = c. Si tu ecuación es b^x = c, deja a = 1 y k = 1.",
+        "campos": [
+            {"id": "a", "etiqueta": "Coeficiente a (multiplica a la potencia)", "valor": 3, "paso": "any"},
+            {"id": "b", "etiqueta": "Base b", "valor": 2, "min": 0, "paso": "any"},
+            {"id": "k", "etiqueta": "Número k que multiplica a x en el exponente", "valor": 1, "paso": "any"},
+            {"id": "c", "etiqueta": "Resultado c (lo que hay al otro lado del igual)", "valor": 96, "paso": "any"},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b), k = Number(v.k), c = Number(v.c);
+if (!isFinite(a) || !isFinite(b) || !isFinite(k) || !isFinite(c)) return "Escribe los cuatro números.";
+if (a === 0) return "Si a = 0 la ecuación queda 0 = c: no hay x que despejar.";
+if (!(b > 0) || b === 1) return "La base tiene que ser positiva y distinta de 1.";
+if (k === 0) return "Si k = 0 el exponente no depende de x: no hay ecuación exponencial.";
+var q = c / a;
+if (!(q > 0)) return "No tiene solución real: una potencia de base positiva siempre da un número positivo, y c / a = " + q.toLocaleString("es-ES", { maximumFractionDigits: 6 }) + ".";
+var x = Math.log(q) / (k * Math.log(b));
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+return [
+  ["x", Math.abs(x - Math.round(x)) < 1e-10 ? Math.round(x) : x, "num"],
+  ["Paso 1: dividir entre a", "b^(k·x) = c / a = " + f(q), "texto"],
+  ["Paso 2: aplicar logaritmos", "k·x = ln(" + f(q) + ") / ln(" + f(b) + ") = " + f(k * x), "texto"],
+  ["Comprobación a · b^(k·x)", a * Math.pow(b, k * x), "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se resuelve</h2>
+<p>Una ecuación exponencial tiene la incógnita en el exponente. Si se puede escribir como a · b<sup>k·x</sup> = c, se despeja así:</p>
+<code class="formula">b^(k·x) = c / a → k·x = log(c / a) / log(b) → x = log(c / a) / (k · log b)</code>
+<p>Da igual usar logaritmos decimales o neperianos: el cociente es el mismo. Para que haya solución real, la base tiene que ser positiva y distinta de 1, y c / a tiene que ser positivo.</p>
+<h2>Ejemplo</h2>
+<p>3 · 2<sup>x</sup> = 96. Dividimos entre 3: 2<sup>x</sup> = 32 = 2<sup>5</sup>, así que <strong>x = 5</strong>. Con logaritmos: x = ln 32 / ln 2 = 3,4657 / 0,6931 = 5.</p>
+<p>Cuando los dos lados se pueden escribir con la misma base, basta con igualar los exponentes. Si no, como en 5<sup>x</sup> = 7, se usan logaritmos: x = ln 7 / ln 5 ≈ 1,209.</p>
+""",
+        "faq": [
+            ("¿Y si la ecuación es 2^(x+3) = 64?", "Escribe 2^(x+3) como 2³ · 2^x = 8 · 2^x. Así queda a = 8, b = 2, k = 1 y c = 64, y sale x = 3."),
+            ("¿Por qué a veces no tiene solución?", "Porque una potencia de base positiva siempre es positiva. Si c / a es 0 o negativo, ningún valor de x lo consigue, como en 2^x = −4."),
+            ("¿Qué hago con ecuaciones como 4^x − 3·2^x − 4 = 0?", "Se hace el cambio t = 2^x, que convierte 4^x en t². Queda t² − 3t − 4 = 0, con t = 4 (y t = −1, que no vale). Luego 2^x = 4 da x = 2."),
+        ],
+        "relacionadas": ["logaritmos", "potencias", "ecuacion-segundo-grado", "ecuacion-primer-grado"],
+    },
+    {
+        "slug": "media-movil",
+        "titulo": "Calculadora de media móvil",
+        "titulo_seo": "Calcular la media móvil simple, ponderada y exponencial de una serie de datos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media móvil simple, ponderada o exponencial de una serie de datos con el periodo que elijas. Pega los valores y listo.",
+        "palabras": ["media movil", "media movil simple", "media movil ponderada", "media movil exponencial", "promedio movil", "sma", "ema", "suavizar datos"],
+        "intro": "Pega los datos en orden (del más antiguo al más reciente), elige el periodo y el tipo de media móvil.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Serie de datos, en orden", "tipo": "texto", "valor": "10 12 13 12 15 16 18 17 20", "ejemplo": "Por ejemplo: 10 12 13 12 15 16"},
+            {"id": "n", "etiqueta": "Periodo (cuántos datos entran en cada media)", "valor": 3, "min": 1, "paso": 1},
+            {"id": "tipo", "etiqueta": "Tipo de media móvil", "tipo": "opciones", "valor": "simple", "opciones": [("simple", "Simple (todos pesan igual)"), ("ponderada", "Ponderada (los recientes pesan más)"), ("exponencial", "Exponencial")]},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var num = Number(partes[j].replace(",", "."));
+    if (!isFinite(num)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(num);
+  }
+}
+var n = Math.round(Number(v.n));
+if (!(n >= 1)) return "El periodo tiene que ser 1 o más.";
+if (xs.length < n) return "Hacen falta al menos " + n + " datos para un periodo de " + n + ".";
+var m = [], tipo = v.tipo || "simple";
+if (tipo === "exponencial") {
+  var alfa = 2 / (n + 1), e = 0;
+  for (var p = 0; p < n; p++) e += xs[p] / n;
+  m.push(e);
+  for (var q = n; q < xs.length; q++) { e = alfa * xs[q] + (1 - alfa) * e; m.push(e); }
+} else {
+  for (var r = n - 1; r < xs.length; r++) {
+    var s = 0, w = 0;
+    for (var h = 0; h < n; h++) {
+      var peso = tipo === "ponderada" ? n - h : 1;
+      s += xs[r - h] * peso; w += peso;
+    }
+    m.push(s / w);
+  }
+}
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var res = [
+  ["Última media móvil", m[m.length - 1], "num"],
+  ["Medias móviles (desde el dato " + n + ")", m.map(f).join(" · "), "texto"],
+  ["Número de medias", m.length, "int"],
+  ["Último dato frente a su media", xs[xs.length - 1] > m[m.length - 1] ? "Por encima de la media móvil" : (xs[xs.length - 1] < m[m.length - 1] ? "Por debajo de la media móvil" : "Igual a la media móvil"), "texto"],
+];
+if (tipo === "exponencial") res.push(["Factor de suavizado α = 2 / (n + 1)", 2 / (n + 1), "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es una media móvil</h2>
+<p>Una media móvil es la media de los últimos n datos, recalculada cada vez que llega uno nuevo. Sirve para suavizar una serie (ventas, temperaturas, cotizaciones) y ver la tendencia sin el ruido del día a día.</p>
+<code class="formula">Simple: MMₜ = (xₜ + xₜ₋₁ + … + xₜ₋ₙ₊₁) / n</code>
+<code class="formula">Ponderada: MMPₜ = (n·xₜ + (n−1)·xₜ₋₁ + … + 1·xₜ₋ₙ₊₁) / (n + (n−1) + … + 1)</code>
+<code class="formula">Exponencial: EMAₜ = α·xₜ + (1 − α)·EMAₜ₋₁, con α = 2 / (n + 1)</code>
+<p>La exponencial empieza con la media simple de los n primeros datos y luego da cada vez menos peso a los datos antiguos, sin olvidarlos del todo.</p>
+<h2>Ejemplo</h2>
+<p>Con los datos 10, 12, 13, 12, 15, 16, 18, 17, 20 y periodo 3, la última media simple es (18 + 17 + 20) / 3 = <strong>18,33</strong>. La ponderada da (1·18 + 2·17 + 3·20) / 6 = 18,67, porque el 20, el más reciente, pesa el triple.</p>
+""",
+        "faq": [
+            ("¿Qué periodo elijo?", "Un periodo corto sigue de cerca los cambios pero tiene más ruido; uno largo suaviza más pero reacciona tarde. Con datos diarios se usan mucho 7, 20, 50 o 200 días; con datos mensuales, 3 o 12 meses."),
+            ("¿Qué diferencia hay entre la media simple y la exponencial?", "La simple da el mismo peso a los n últimos datos y olvida de golpe los anteriores. La exponencial pesa más lo reciente y reacciona antes a los cambios de tendencia."),
+            ("¿Por qué hay menos medias que datos?", "Porque la primera media necesita n datos. Con 9 datos y periodo 3 salen 7 medias móviles."),
+        ],
+        "relacionadas": ["media-mediana-moda", "media-ponderada", "regresion-lineal", "desviacion-tipica"],
+    },
+    {
+        "slug": "ecuacion-bicuadrada",
+        "titulo": "Resolver ecuaciones bicuadradas",
+        "titulo_seo": "Calculadora de ecuaciones bicuadradas ax⁴ + bx² + c = 0, paso a paso",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve ecuaciones bicuadradas ax⁴ + bx² + c = 0 con el cambio z = x². Da las soluciones reales y los pasos.",
+        "palabras": ["ecuacion bicuadrada", "ecuaciones bicuadradas", "resolver bicuadrada", "ecuacion de cuarto grado", "x4", "cambio de variable z = x2"],
+        "intro": "Escribe los coeficientes de la ecuación ax⁴ + bx² + c = 0. Si falta un término, pon 0.",
+        "campos": [
+            {"id": "a", "etiqueta": "Coeficiente a (de x⁴)", "valor": 1, "paso": "any"},
+            {"id": "b", "etiqueta": "Coeficiente b (de x²)", "valor": -5, "paso": "any"},
+            {"id": "c", "etiqueta": "Término independiente c", "valor": 4, "paso": "any"},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b), c = Number(v.c);
+if (!isFinite(a) || !isFinite(b) || !isFinite(c)) return "Escribe los tres coeficientes.";
+if (a === 0) return "Si a = 0 no es bicuadrada: queda bx² + c = 0, que es de segundo grado.";
+var f = function (z) { var q = Math.round(z * 1e6) / 1e6; return (q === 0 ? 0 : q).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var D = b * b - 4 * a * c;
+if (D < -1e-12 * Math.max(1, b * b, Math.abs(4 * a * c))) {
+  return [["Soluciones reales", "Ninguna", "texto"], ["Ecuación en z = x²", "az² + bz + c = 0 tiene discriminante negativo (" + f(D) + ")", "texto"], ["Número de soluciones reales", 0, "int"]];
+}
+if (D < 0) D = 0;
+var zs = D === 0 ? [-b / (2 * a)] : [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)];
+var xs = [];
+zs.forEach(function (z) {
+  if (Math.abs(z) < 1e-12) { if (xs.indexOf(0) < 0) xs.push(0); }
+  else if (z > 0) { xs.push(-Math.sqrt(z)); xs.push(Math.sqrt(z)); }
+});
+xs.sort(function (p, q) { return p - q; });
+return [
+  ["Soluciones reales", xs.length ? xs.map(function (x) { return "x = " + f(x); }).join(" · ") : "Ninguna (los valores de z son negativos)", "texto"],
+  ["Número de soluciones reales", xs.length, "int"],
+  ["Valores de z = x²", zs.map(f).join(" y "), "texto"],
+  ["Discriminante b² − 4ac", D, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se resuelve una bicuadrada</h2>
+<p>Una ecuación bicuadrada solo tiene potencias pares de x: ax⁴ + bx² + c = 0. Se resuelve con el cambio de variable <strong>z = x²</strong>, que la convierte en una ecuación de segundo grado:</p>
+<code class="formula">az² + bz + c = 0 → z = (−b ± √(b² − 4ac)) / 2a → x = ±√z</code>
+<p>Cada valor de z positivo da dos soluciones (x = √z y x = −√z), z = 0 da x = 0, y un z negativo no da soluciones reales. Por eso una bicuadrada puede tener 4, 3, 2, 1 o ninguna solución real.</p>
+<h2>Ejemplo</h2>
+<p>x⁴ − 5x² + 4 = 0. Con z = x²: z² − 5z + 4 = 0, que da z = 1 y z = 4. Deshaciendo el cambio: x = ±1 y x = ±2. Las cuatro soluciones son <strong>−2, −1, 1 y 2</strong>.</p>
+""",
+        "faq": [
+            ("¿Cuántas soluciones puede tener?", "Como máximo cuatro reales. Puede tener 4, 3 (si un valor de z es 0), 2, 1 (solo x = 0) o ninguna."),
+            ("¿Y si me sale z negativo?", "Ese valor de z no da soluciones reales, porque ningún número real al cuadrado es negativo. Se descarta y se usan solo los z positivos o cero."),
+            ("¿Sirve para ecuaciones como x⁶ − 9x³ + 8 = 0?", "Esa no es bicuadrada, pero se resuelve igual con z = x³: z² − 9z + 8 = 0, con z = 1 y z = 8, que dan x = 1 y x = 2."),
+        ],
+        "relacionadas": ["ecuacion-segundo-grado", "ecuacion-tercer-grado", "regla-de-ruffini", "raiz-cuadrada"],
+    },
+    {
+        "slug": "inecuaciones",
+        "titulo": "Resolver inecuaciones de primer y segundo grado",
+        "titulo_seo": "Calculadora de inecuaciones de primer y segundo grado con el intervalo solución",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve inecuaciones de primer y segundo grado (ax² + bx + c > 0, ≥, <, ≤) y da la solución en forma de intervalo.",
+        "palabras": ["inecuaciones", "resolver inecuaciones", "inecuaciones de segundo grado", "inecuaciones de primer grado", "intervalo solucion", "desigualdades"],
+        "intro": "Pasa todo a un lado para que quede ax² + bx + c comparado con 0. Para una inecuación de primer grado, pon a = 0.",
+        "campos": [
+            {"id": "a", "etiqueta": "Coeficiente a (de x²; 0 si es de primer grado)", "valor": 1, "paso": "any"},
+            {"id": "b", "etiqueta": "Coeficiente b (de x)", "valor": -5, "paso": "any"},
+            {"id": "c", "etiqueta": "Término independiente c", "valor": 6, "paso": "any"},
+            {"id": "op", "etiqueta": "Signo", "tipo": "opciones", "valor": ">", "opciones": [(">", "> 0 (mayor que cero)"), (">=", "≥ 0 (mayor o igual que cero)"), ("<", "< 0 (menor que cero)"), ("<=", "≤ 0 (menor o igual que cero)")]},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b), c = Number(v.c), op = v.op || ">";
+if (!isFinite(a) || !isFinite(b) || !isFinite(c)) return "Escribe los tres coeficientes.";
+var f = function (z) { var q = Math.round(z * 1e6) / 1e6; return (q === 0 ? 0 : q).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var gira = { ">": "<", ">=": "<=", "<": ">", "<=": ">=" };
+var cumple = function (y) { return op === ">" ? y > 0 : op === ">=" ? y >= 0 : op === "<" ? y < 0 : y <= 0; };
+var sol, raices = "No hay";
+if (a === 0) {
+  if (b === 0) sol = cumple(c) ? "ℝ (todos los números reales)" : "∅ (no tiene solución)";
+  else {
+    var r = -c / b, o = b > 0 ? op : gira[op];
+    raices = "x = " + f(r);
+    sol = o === ">" ? "(" + f(r) + ", +∞)" : o === ">=" ? "[" + f(r) + ", +∞)" : o === "<" ? "(−∞, " + f(r) + ")" : "(−∞, " + f(r) + "]";
+  }
+} else {
+  var o2 = a > 0 ? op : gira[op];
+  var A = Math.abs(a), B = a > 0 ? b : -b, C = a > 0 ? c : -c;
+  var D = B * B - 4 * A * C;
+  if (Math.abs(D) < 1e-12 * Math.max(1, B * B)) D = 0;
+  if (D > 0) {
+    var r1 = (-B - Math.sqrt(D)) / (2 * A), r2 = (-B + Math.sqrt(D)) / (2 * A);
+    raices = "x = " + f(r1) + " y x = " + f(r2);
+    sol = o2 === ">" ? "(−∞, " + f(r1) + ") ∪ (" + f(r2) + ", +∞)" : o2 === ">=" ? "(−∞, " + f(r1) + "] ∪ [" + f(r2) + ", +∞)" : o2 === "<" ? "(" + f(r1) + ", " + f(r2) + ")" : "[" + f(r1) + ", " + f(r2) + "]";
+  } else if (D === 0) {
+    var r0 = -B / (2 * A);
+    raices = "x = " + f(r0) + " (doble)";
+    sol = o2 === ">" ? "ℝ − {" + f(r0) + "} (todos menos " + f(r0) + ")" : o2 === ">=" ? "ℝ (todos los números reales)" : o2 === "<" ? "∅ (no tiene solución)" : "{" + f(r0) + "} (solo x = " + f(r0) + ")";
+  } else {
+    sol = o2 === ">" || o2 === ">=" ? "ℝ (todos los números reales)" : "∅ (no tiene solución)";
+  }
+}
+var signo = { ">": ">", ">=": "≥", "<": "<", "<=": "≤" }[op];
+return [
+  ["Solución", sol, "texto"],
+  ["Inecuación", (function () {
+    var tx = "", ts = [[a, "x²"], [b, "x"], [c, ""]];
+    ts.forEach(function (q) {
+      if (q[0] === 0) return;
+      var m = Math.abs(q[0]), txt = (m === 1 && q[1] ? "" : f(m)) + q[1];
+      tx += tx === "" ? (q[0] < 0 ? "−" : "") + txt : (q[0] < 0 ? " − " : " + ") + txt;
+    });
+    return (tx || "0") + " " + signo + " 0";
+  })(), "texto"],
+  ["Raíces (donde la expresión vale 0)", raices, "texto"],
+  ["Grado", a !== 0 ? 2 : 1, "int"],
+];
+""",
+        "explicacion": """
+<h2>Inecuaciones de primer grado</h2>
+<p>Se despeja x como en una ecuación, con una regla extra: <strong>si multiplicas o divides por un número negativo, el signo se da la vuelta</strong>. Por ejemplo, −2x + 6 > 0 → −2x > −6 → x < 3, es decir, (−∞, 3).</p>
+<h2>Inecuaciones de segundo grado</h2>
+<p>Se buscan las raíces de ax² + bx + c = 0 y se mira el signo de la parábola. Si a > 0, la parábola abre hacia arriba: es positiva fuera de las raíces y negativa entre ellas.</p>
+<code class="formula">a > 0 y raíces r₁ < r₂: ax² + bx + c > 0 en (−∞, r₁) ∪ (r₂, +∞) · < 0 en (r₁, r₂)</code>
+<p>Con ≥ o ≤ las raíces entran en la solución (corchete); con > o < se quedan fuera (paréntesis). Si no hay raíces reales, la expresión tiene siempre el mismo signo que a.</p>
+<h2>Ejemplo</h2>
+<p>x² − 5x + 6 > 0. Las raíces son 2 y 3, y a = 1 > 0, así que la expresión es positiva fuera de ellas: la solución es <strong>(−∞, 2) ∪ (3, +∞)</strong>. Comprobación: con x = 0 vale 6 > 0, y con x = 2,5 vale −0,25, que no cumple.</p>
+""",
+        "faq": [
+            ("¿Cómo paso mi inecuación a la forma ax² + bx + c > 0?", "Pasa todos los términos a la izquierda cambiándolos de signo. Por ejemplo, x² > 5x − 6 queda x² − 5x + 6 > 0."),
+            ("¿Cuándo uso corchete y cuándo paréntesis?", "Corchete [ ] si el extremo es parte de la solución (con ≥ o ≤) y paréntesis ( ) si no lo es (con > o <). El infinito siempre va con paréntesis."),
+            ("¿Qué significa ℝ y ∅?", "ℝ es el conjunto de todos los números reales: cualquier x cumple la inecuación. ∅ es el conjunto vacío: ningún x la cumple."),
+        ],
+        "relacionadas": ["ecuacion-segundo-grado", "ecuacion-primer-grado", "vertice-parabola", "sistema-ecuaciones-2x2"],
+    },
+    {
+        "slug": "area-poligono-coordenadas",
+        "titulo": "Área de un polígono a partir de las coordenadas",
+        "titulo_seo": "Calcular el área de un polígono con las coordenadas de sus vértices (fórmula de Gauss)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área, el perímetro y el centroide de un polígono a partir de las coordenadas de sus vértices con la fórmula del área de Gauss.",
+        "palabras": ["area poligono coordenadas", "formula de gauss area", "formula del zapato", "shoelace", "area con coordenadas", "area de un poligono irregular", "vertices"],
+        "intro": "Escribe los vértices en orden (siguiendo el contorno), cada uno como «x y», separados por punto y coma.",
+        "campos": [
+            {"id": "pts", "etiqueta": "Vértices en orden (x y; x y; …)", "tipo": "texto", "valor": "0 0; 6 0; 6 4; 3 7; 0 4", "ejemplo": "Por ejemplo: 0 0; 6 0; 6 4; 3 7; 0 4", "ayuda": "Separa x e y con un espacio y cada vértice con punto y coma. También vale (2, 3); (5, 1)."},
+            {"id": "u", "etiqueta": "Unidad de las coordenadas", "tipo": "opciones", "valor": "m", "opciones": [("m", "Metros"), ("cm", "Centímetros"), ("km", "Kilómetros"), ("u", "Sin unidad")]},
+        ],
+        "calculo": r"""
+var trozos = String(v.pts || "").split(/[;\n]+/), P = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/[()]/g, "").trim();
+  if (t === "") continue;
+  var xy = /,\s/.test(t) ? t.split(/,\s+/) : (/\s/.test(t) ? t.split(/\s+/) : t.split(","));
+  if (xy.length !== 2) return "No entiendo el vértice «" + trozos[i].trim() + "». Escribe x e y separados por un espacio.";
+  var x = Number(xy[0].replace(",", ".")), y = Number(xy[1].replace(",", "."));
+  if (!isFinite(x) || !isFinite(y)) return "No entiendo el vértice «" + trozos[i].trim() + "».";
+  P.push([x, y]);
+}
+if (P.length < 3) return "Hacen falta al menos 3 vértices.";
+var n = P.length, s = 0, per = 0, cx = 0, cy = 0;
+for (var k = 0; k < n; k++) {
+  var p = P[k], q = P[(k + 1) % n], cr = p[0] * q[1] - q[0] * p[1];
+  s += cr; cx += (p[0] + q[0]) * cr; cy += (p[1] + q[1]) * cr;
+  per += Math.hypot(q[0] - p[0], q[1] - p[1]);
+}
+if (Math.abs(s) < 1e-12) return "El área sale 0: los puntos están alineados o el contorno se cruza sobre sí mismo.";
+var u = v.u === "u" ? "" : " (" + v.u + ")", u2 = v.u === "u" ? "" : " (" + v.u + "²)";
+var f = function (z) { var q2 = Math.round(z * 1e6) / 1e6; return (q2 === 0 ? 0 : q2).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var r = [
+  ["Área" + u2, Math.abs(s) / 2, "num"],
+  ["Perímetro" + u, per, "num"],
+  ["Número de vértices", n, "int"],
+  ["Centroide (centro de gravedad)", "(" + f(cx / (3 * s)) + ", " + f(cy / (3 * s)) + ")", "texto"],
+  ["Sentido de los vértices", s > 0 ? "Antihorario" : "Horario", "texto"],
+];
+if (v.u === "m") r.splice(1, 0, ["Área en hectáreas", Math.abs(s) / 2 / 10000, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula del área de Gauss (o del zapato)</h2>
+<p>Si conoces las coordenadas de los vértices (x₁, y₁), (x₂, y₂), …, (xₙ, yₙ) en orden, el área del polígono es:</p>
+<code class="formula">A = ½ · |(x₁y₂ − x₂y₁) + (x₂y₃ − x₃y₂) + … + (xₙy₁ − x₁yₙ)|</code>
+<p>Se llama «del zapato» porque, al escribir las coordenadas en dos columnas, los productos cruzados se dibujan como los cordones. Funciona con cualquier polígono simple, cóncavo o convexo, siempre que los vértices sigan el contorno y los lados no se crucen.</p>
+<p>El signo de la suma indica el sentido: positivo si los vértices van en sentido antihorario y negativo si van en sentido horario. El área es su valor absoluto.</p>
+<h2>Ejemplo</h2>
+<p>Una «casita» con vértices (0, 0), (6, 0), (6, 4), (3, 7) y (0, 4): los productos cruzados son 0, 24, 30, 12 y 0, que suman 66. El área es 66 / 2 = <strong>33 unidades cuadradas</strong>: un rectángulo de 6 × 4 = 24 más un tejado triangular de 6 × 3 / 2 = 9.</p>
+""",
+        "faq": [
+            ("¿Importa por qué vértice empiezo?", "No. Puedes empezar por cualquiera y recorrer el contorno en cualquier sentido; lo que importa es no saltarte el orden."),
+            ("¿Sirve para medir un terreno?", "Sí, si tienes las coordenadas de las esquinas en metros (por ejemplo, UTM del catastro o de un GPS). Para coordenadas en grados de latitud y longitud, primero hay que pasarlas a metros."),
+            ("¿Qué pasa si los lados se cruzan?", "Con un polígono en forma de lazo la fórmula da un resultado sin sentido, porque las zonas se restan. Ordena los vértices siguiendo el contorno."),
+        ],
+        "relacionadas": ["area-terreno-irregular", "area-figuras", "distancia-entre-dos-puntos", "determinante-matriz"],
+    },
 ]
