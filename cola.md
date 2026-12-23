@@ -12,16 +12,16 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] hipoteca-100-financiacion — hipoteca al 100 %: cuota, gastos y ahorro necesario sin entrada (prestamos-e-hipotecas)
-- [ ] seguro-proteccion-pagos-prestamo — cuánto encarece un préstamo el seguro de protección de pagos (prestamos-e-hipotecas)
-- [ ] retraso-cuota-prestamo — cuánto cuesta retrasarse en una cuota: intereses de demora y comisión por impago del contrato (prestamos-e-hipotecas)
-- [ ] tarjeta-o-prestamo-personal — financiar una compra con la tarjeta o con un préstamo personal: qué sale más barato (prestamos-e-hipotecas)
-- [ ] comprar-parte-piso-expareja — cuánto pagar a la expareja para quedarte el piso con hipoteca (prestamos-e-hipotecas)
 - [ ] interes-equivalente-periodos — convertir un interés mensual, trimestral, anual o diario en su equivalente (prestamos-e-hipotecas)
 - [ ] hipoteca-local-comercial — hipoteca para un local o nave: cuota con menos financiación y más interés (prestamos-e-hipotecas)
 - [ ] leasing-o-prestamo-empresa — leasing o préstamo para comprar maquinaria o un vehículo de empresa (prestamos-e-hipotecas)
 - [ ] subrogacion-hipoteca-promotor — subrogarse en la hipoteca del promotor: cuota y comparación con una hipoteca nueva (prestamos-e-hipotecas)
 - [ ] prestamo-empeno-joyas — coste de empeñar joyas u oro: préstamo, intereses y lo que pagas para recuperarlas (prestamos-e-hipotecas)
+- [ ] tasacion-hipoteca-financiacion — cuánto presta el banco si la tasación sale por debajo del precio de compra (prestamos-e-hipotecas)
+- [ ] prestamo-pignoraticio-fondos — pedir un préstamo con tus fondos o depósito como garantía o venderlos: qué sale mejor (prestamos-e-hipotecas)
+- [ ] que-prestamo-amortizar-primero — tengo varios préstamos y un dinero extra: cuál amortizar primero y cuánto ahorro (prestamos-e-hipotecas)
+- [ ] hipoteca-cuota-constante-plazo-variable — hipoteca con cuota fija y plazo que se alarga si sube el euríbor (prestamos-e-hipotecas)
+- [ ] linea-credito-vs-prestamo-empresa — línea de crédito o préstamo para una empresa: qué cuesta menos según el uso (prestamos-e-hipotecas)
 
 ## Hechas
 
@@ -510,3 +510,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] comparar-ofertas-hipoteca — publicada el 2026-12-23
 - [x] deuda-ebitda-empresa — publicada el 2026-12-23
 - [x] prestamo-personal-por-plazos — publicada el 2026-12-23
+- [x] hipoteca-100-financiacion — publicada el 2026-12-23
+- [x] seguro-proteccion-pagos-prestamo — publicada el 2026-12-23
+- [x] retraso-cuota-prestamo — publicada el 2026-12-23
+- [x] tarjeta-o-prestamo-personal — publicada el 2026-12-23
+- [x] comprar-parte-piso-expareja — publicada el 2026-12-23

@@ -95,3 +95,4 @@
 | 2026-12-23 | 5 (publicadas directamente: cuota para liquidar la tarjeta, cuánto poner de entrada, hipoteca al jubilarse, cuota por cada 1.000 € y vender un coche financiado) y cola rellenada con 10 ideas de préstamos | 500 |
 | 2026-12-23 | 5 (publicadas directamente: sueldo necesario para una hipoteca, novación de hipoteca, préstamo con cuotas semanales, ratio de cobertura de la deuda y pagos de una vivienda sobre plano) y cola rellenada con 10 ideas de préstamos | 505 |
 | 2026-12-23 | 5 (publicadas directamente: cuota real de la hipoteca con seguros, coste de un descubierto, comparar tres ofertas de hipoteca, ratio deuda neta/EBITDA y préstamo personal a distintos plazos) | 510 |
+| 2026-12-23 | 5 (publicadas directamente: hipoteca al 100 %, seguro de protección de pagos, coste de retrasarse en una cuota, tarjeta o préstamo personal y quedarte el piso tras la separación) y cola rellenada con 5 ideas de préstamos | 515 |

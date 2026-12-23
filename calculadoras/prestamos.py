@@ -4496,4 +4496,251 @@ return r;
         ],
         "relacionadas": ["prestamo-personal", "comparar-prestamos", "tae-prestamo-comisiones", "plazo-prestamo-segun-cuota"],
     },
+    {
+        "slug": "hipoteca-100-financiacion",
+        "titulo": "Hipoteca al 100 %: cuota y ahorro necesario",
+        "titulo_seo": "Hipoteca al 100 %: cuota, gastos y cuánto cuesta financiar la entrada",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de una hipoteca que financia todo el precio de la vivienda, el ahorro que necesitas para los gastos y lo que te cuesta no poner entrada.",
+        "palabras": ["hipoteca 100", "hipoteca 100 financiacion", "hipoteca sin entrada", "hipoteca sin ahorros", "hipoteca al 100 por cien cuota", "financiar el 100 de la vivienda"],
+        "intro": "Escribe el precio de la vivienda, los gastos de compra y las condiciones de la hipoteca. Verás la cuota financiando el 100 %, el ahorro que necesitas igualmente y cuánto pagas de más frente a financiar el 80 %.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la vivienda", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "gas", "etiqueta": "Gastos e impuestos de la compra", "valor": 10, "unidad": "%", "min": 0, "max": 20, "paso": 0.5, "ayuda": "El impuesto de la compra (ITP o IVA y AJD) depende de la comunidad; con notaría, registro y tasación suelen sumar entre un 8 y un 14 % del precio."},
+            {"id": "fin", "etiqueta": "Porcentaje que financia el banco", "valor": 100, "unidad": "%", "min": 1, "max": 110, "paso": 1},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+        ],
+        "calculo": r"""
+var p = Number(v.precio), g = (Number(v.gas) || 0) / 100, f = Number(v.fin) / 100, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+if (!(p > 0)) return "Escribe el precio de la vivienda.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (!(f > 0)) return "Escribe el porcentaje financiado.";
+function cuota(P) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var P = p * f, q = cuota(P), P8 = p * 0.8, q8 = cuota(P8);
+var aho = Math.max(0, p * (1 + g) - P);
+var r = [
+  ["Cuota mensual", q, "eur"],
+  ["Importe de la hipoteca", P, "eur0"],
+  ["Ahorro que necesitas igualmente (entrada y gastos)", aho, "eur0"],
+  ["Intereses totales", q * n - P, "eur0"],
+];
+if (f > 0.8) {
+  r.push(["Cuota si financiaras el 80 %", q8, "eur"]);
+  r.push(["Cuota de más por no poner entrada", q - q8, "eur"]);
+  r.push(["Intereses de más frente al 80 %", (q * n - P) - (q8 * n - P8), "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El importe de la hipoteca es el precio por el porcentaje que financia el banco, y la cuota se calcula con el sistema francés:</p>
+<code class="formula">Cuota = P × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>Aunque el banco financie el 100 % del precio, los gastos e impuestos de la compra se pagan aparte: ese es el ahorro mínimo que necesitas. Para ver lo que cuesta no poner entrada, se compara con una hipoteca del 80 %, lo habitual en los bancos.</p>
+<h2>Ejemplo</h2>
+<p>Un piso de 200.000 € financiado al 100 % al 3 % a 30 años tiene una cuota de 843,21 € y unos 103.555 € de intereses. Aun así necesitas unos 20.000 € para los gastos (un 10 %). Financiando el 80 %, la cuota sería de 674,57 €: no poner entrada cuesta 168,64 € más al mes y unos 20.711 € más de intereses.</p>
+<h2>Quién puede conseguirla</h2>
+<p>Los bancos solo dan hipotecas del 100 % en casos concretos: pisos de su propiedad, perfiles con sueldos altos y estables, avales con otra vivienda o la línea de avales públicos para jóvenes y familias con hijos. Comprueba que la cuota no supera el 30-35 % de tus ingresos netos.</p>
+""",
+        "faq": [
+            ("¿Se puede pedir una hipoteca sin ahorros?", "Es muy difícil: aunque financien el 100 % del precio, los impuestos y gastos de la compra (un 8-14 %) se pagan con ahorros."),
+            ("¿Cuánto encarece no poner entrada?", "Además de una cuota más alta, pagas intereses por ese 20 % durante todo el plazo, y el banco puede aplicar un interés algo mayor por el riesgo."),
+            ("¿Qué es una hipoteca de más del 100 %?", "La que financia también parte de los gastos. Es poco habitual y suele exigir garantías adicionales."),
+        ],
+        "relacionadas": ["porcentaje-financiacion-hipoteca", "hipoteca-mas-prestamo-entrada", "entrada-hipoteca-cuanto-aportar", "hipoteca"],
+    },
+    {
+        "slug": "seguro-proteccion-pagos-prestamo",
+        "titulo": "Seguro de protección de pagos de un préstamo",
+        "titulo_seo": "Seguro de protección de pagos: cuánto encarece tu préstamo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto encarece un préstamo personal o de coche el seguro de protección de pagos, ya sea con prima única financiada o con pago mensual.",
+        "palabras": ["seguro proteccion de pagos", "seguro prestamo personal coste", "prima unica seguro prestamo", "seguro de amortizacion prestamo", "cuanto cuesta el seguro del prestamo", "seguro vinculado prestamo coche"],
+        "intro": "Escribe el préstamo y lo que cuesta el seguro. Verás la cuota con y sin seguro, lo que pagas de más en total y el interés que equivale a pagarlo todo.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 10000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 8, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 60, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "tipo", "etiqueta": "Cómo se paga el seguro", "tipo": "opciones", "valor": "unica", "opciones": [("unica", "Prima única que se suma al préstamo"), ("mes", "Prima mensual")]},
+            {"id": "prima", "etiqueta": "Prima del seguro", "valor": 900, "unidad": "€", "min": 0, "paso": 10, "segun": {"tipo": {"unica": "Prima única del seguro", "mes": "Prima mensual del seguro"}}},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), t = Number(v.tin) || 0, n = Math.round(Number(v.meses)), s = Number(v.prima) || 0, u = v.tipo === "unica";
+if (!(P > 0)) return "Escribe el importe del préstamo.";
+if (!(n >= 1)) return "Escribe el plazo.";
+function cuota(C, tt) { var i = tt / 1200; return i === 0 ? C / n : C * i / (1 - Math.pow(1 + i, -n)); }
+var q0 = cuota(P, t), q1 = u ? cuota(P + s, t) : q0 + s, extra = (q1 - q0) * n, lo = 0, hi = 200;
+for (var k = 0; k < 100; k++) { var mid = (lo + hi) / 2; if (cuota(P, mid) < q1) lo = mid; else hi = mid; }
+var r = [
+  ["Cuota con seguro", q1, "eur"],
+  ["Cuota sin seguro", q0, "eur"],
+  ["Coste total del seguro", extra, "eur"],
+];
+if (u) r.push(["De ello, intereses por financiar la prima", extra - s, "eur"]);
+r.push(["Interés que equivale a pagarlo todo", (lo + hi) / 2, "pct"]);
+r.push(["El seguro encarece el préstamo un", extra / (q0 * n) * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con <strong>prima única financiada</strong>, el precio del seguro se suma a lo que pides, así que pagas intereses también por él. Con <strong>prima mensual</strong>, se suma a cada cuota:</p>
+<code class="formula">Cuota con prima única = (P + prima) × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>El interés equivalente es el tipo al que tendrías que pedir solo el préstamo para pagar la misma cuota que con el seguro. Permite comparar con otra oferta sin seguro.</p>
+<h2>Ejemplo</h2>
+<p>Un préstamo de 10.000 € al 8 % a 60 meses tiene una cuota de 202,76 €. Si te añaden un seguro con prima única de 900 € financiada, la cuota sube a 221,01 €: pagas 1.094,93 € más en total (194,93 € son intereses de la prima). Es como pedir el préstamo a más del 11,7 % sin seguro.</p>
+<h2>Tus derechos</h2>
+<p>El seguro de protección de pagos cubre las cuotas si pierdes el empleo, enfermas o fallece el titular, pero tiene exclusiones y carencias. Es voluntario salvo que el banco lo exija para concederte unas condiciones, y en ese caso debe incluirse en la TAE. Si cancelas el préstamo antes, puedes pedir la devolución de la parte de la prima no consumida.</p>
+""",
+        "faq": [
+            ("¿Es obligatorio el seguro de un préstamo personal?", "No por ley. El banco puede ofrecerte mejores condiciones si lo contratas, pero entonces su coste debe estar en la TAE."),
+            ("¿Qué es mejor, prima única o mensual?", "La prima mensual suele salir más barata porque no pagas intereses por ella y puedes darla de baja. La prima única financiada encarece más el préstamo."),
+            ("¿Me devuelven la prima si cancelo el préstamo antes?", "Sí, la parte proporcional del tiempo que no ha estado cubierto, salvo que el contrato diga otra cosa. Pídela al cancelar."),
+        ],
+        "relacionadas": ["prestamo-personal", "tae-prestamo-comisiones", "cuota-prestamo-coche", "seguro-vida-hipoteca-coste"],
+    },
+    {
+        "slug": "retraso-cuota-prestamo",
+        "titulo": "Coste de retrasarse en una cuota",
+        "titulo_seo": "Cuánto cuesta retrasarse en una cuota: intereses de demora y comisión",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula lo que te cuesta pagar tarde una cuota del préstamo o la hipoteca: intereses de demora por días y comisión por reclamación de impagados.",
+        "palabras": ["retraso cuota prestamo", "intereses de demora prestamo", "impago cuota hipoteca", "comision reclamacion posiciones deudoras", "que pasa si pago tarde la hipoteca", "recibo prestamo devuelto"],
+        "intro": "Escribe la cuota que no has pagado, los días de retraso y lo que dice tu contrato. Verás los intereses de demora, la comisión y el total.",
+        "campos": [
+            {"id": "q", "etiqueta": "Cuota impagada", "valor": 600, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "dias", "etiqueta": "Días de retraso", "valor": 20, "unidad": "días", "min": 1, "max": 365, "paso": 1},
+            {"id": "dem", "etiqueta": "Interés de demora anual", "valor": 6, "unidad": "%", "min": 0, "paso": 0.1, "ayuda": "En hipotecas de vivienda a particulares es el interés del préstamo más 3 puntos. En otros préstamos, mira tu contrato."},
+            {"id": "com", "etiqueta": "Comisión por reclamación del impago", "valor": 35, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "num", "etiqueta": "Cuotas impagadas", "valor": 1, "min": 1, "max": 24, "paso": 1},
+        ],
+        "calculo": r"""
+var q = Number(v.q), D = Math.round(Number(v.dias)), t = (Number(v.dem) || 0) / 100, c = Number(v.com) || 0, k = Math.round(Number(v.num) || 1);
+if (!(q > 0)) return "Escribe la cuota impagada.";
+if (!(D >= 1)) return "Escribe los días de retraso.";
+var it = q * k * t * D / 365, cm = c * k, T = it + cm;
+return [
+  ["Coste total del retraso", T, "eur"],
+  ["Intereses de demora", it, "eur"],
+  ["Comisiones por reclamación", cm, "eur"],
+  ["Total a pagar para ponerte al día", q * k + T, "eur"],
+  ["El retraso encarece la deuda un", T / (q * k) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los intereses de demora se calculan sobre la cantidad vencida y no pagada, por los días de retraso:</p>
+<code class="formula">Intereses de demora = cuotas impagadas × interés de demora × días ÷ 365</code>
+<p>A eso se suma la comisión por reclamación de posiciones deudoras, si tu contrato la prevé.</p>
+<h2>Ejemplo</h2>
+<p>Pagar una cuota de 600 € con 20 días de retraso y un 6 % de interés de demora supone 1,97 € de intereses. Si el banco cobra 35 € de comisión por reclamación, el retraso te cuesta 36,97 €: más de un 6 % de la cuota en menos de un mes.</p>
+<h2>Qué dice la ley</h2>
+<p>En los préstamos hipotecarios sobre vivienda a personas físicas, el interés de demora es el interés del préstamo más tres puntos (artículo 25 de la Ley 5/2019 de crédito inmobiliario). Según los criterios del Banco de España, la comisión por reclamación solo puede cobrarse si el banco hace gestiones reales para reclamar la deuda, una sola vez por cada impago y no de forma automática. Además, los impagos pueden acabar en ficheros de morosos: si no puedes pagar, habla con el banco cuanto antes.</p>
+""",
+        "faq": [
+            ("¿Me pueden cobrar comisión por cada día de retraso?", "No. La comisión por reclamación solo se justifica por gestiones reales de reclamación y una vez por cada cuota impagada."),
+            ("¿Cuándo me incluyen en un fichero de morosos?", "La deuda tiene que ser cierta, vencida y exigible, y el acreedor debe haberte avisado antes. Con la normativa de protección de datos, el importe mínimo es de 50 €."),
+            ("¿Qué hago si no puedo pagar la hipoteca?", "Habla con el banco antes de dejar de pagar: puede ofrecerte una carencia o ampliar el plazo. Si estás en situación vulnerable, consulta el Código de Buenas Prácticas bancarias."),
+        ],
+        "relacionadas": ["deuda-sin-pagar-crecimiento", "coste-descubierto-cuenta", "ampliar-plazo-hipoteca", "intereses-prestamo-por-dias"],
+    },
+    {
+        "slug": "tarjeta-o-prestamo-personal",
+        "titulo": "¿Tarjeta de crédito o préstamo personal?",
+        "titulo_seo": "Financiar una compra con tarjeta o con préstamo personal: qué sale más barato",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara cuánto pagas por financiar una compra con la tarjeta de crédito a plazos o con un préstamo personal, con sus intereses y comisiones.",
+        "palabras": ["tarjeta o prestamo personal", "financiar con tarjeta o prestamo", "que es mejor tarjeta de credito o prestamo", "pagar a plazos con tarjeta intereses", "comparar tarjeta prestamo"],
+        "intro": "Escribe el importe, en cuántos meses lo quieres pagar y las condiciones de la tarjeta y del préstamo. Verás la cuota y el coste de cada opción.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe a financiar", "valor": 3000, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "meses", "etiqueta": "Meses para pagarlo", "valor": 12, "unidad": "meses", "min": 1, "max": 96, "paso": 1},
+            {"id": "tt", "etiqueta": "Tarjeta: interés (TIN)", "valor": 21, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "tc", "etiqueta": "Tarjeta: comisión por aplazar", "valor": 0, "unidad": "%", "min": 0, "max": 10, "paso": 0.1},
+            {"id": "pt", "etiqueta": "Préstamo: interés (TIN)", "valor": 8, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "pc", "etiqueta": "Préstamo: comisión de apertura", "valor": 1, "unidad": "%", "min": 0, "max": 10, "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), n = Math.round(Number(v.meses));
+if (!(P > 0)) return "Escribe el importe a financiar.";
+if (!(n >= 1)) return "Escribe los meses.";
+function cuota(tt) { var i = tt / 1200; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var qt = cuota(Number(v.tt) || 0), qp = cuota(Number(v.pt) || 0);
+var ct = qt * n - P + P * (Number(v.tc) || 0) / 100, cp = qp * n - P + P * (Number(v.pc) || 0) / 100;
+return [
+  ["Sale más barato", ct < cp ? "La tarjeta" : (cp < ct ? "El préstamo personal" : "Cuestan lo mismo"), "texto"],
+  ["Ahorro con la opción más barata", Math.abs(ct - cp), "eur"],
+  ["Tarjeta: cuota mensual", qt, "eur"],
+  ["Tarjeta: intereses y comisiones", ct, "eur"],
+  ["Préstamo: cuota mensual", qp, "eur"],
+  ["Préstamo: intereses y comisiones", cp, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para las dos opciones se calcula la cuota fija con el sistema francés al mismo plazo, y se suman los intereses y las comisiones:</p>
+<code class="formula">Coste = cuota × meses − importe + comisión</code>
+<p>En la tarjeta se usa el interés del pago aplazado; en el préstamo, su TIN y la comisión de apertura.</p>
+<h2>Ejemplo</h2>
+<p>Financiar 3.000 € en 12 meses con una tarjeta al 21 % supone una cuota de 279,34 € y 352,10 € de intereses. Con un préstamo personal al 8 % y un 1 % de apertura, la cuota es de 260,97 € y el coste, de 161,58 €: el préstamo ahorra unos 190 €.</p>
+<h2>Cuándo conviene cada uno</h2>
+<p>La tarjeta es cómoda para importes pequeños y plazos cortos, sobre todo si se paga a fin de mes sin intereses. Para importes altos o plazos largos, un préstamo personal suele ser más barato. Evita el pago mínimo en tarjetas revolving: el plazo se alarga mucho y los intereses se disparan.</p>
+""",
+        "faq": [
+            ("¿Por qué la tarjeta es más cara?", "Porque los intereses de los aplazamientos con tarjeta suelen estar entre el 15 y el 25 % TAE, mientras que un préstamo personal suele estar entre el 6 y el 12 %."),
+            ("¿Y si pago la tarjeta a final de mes?", "En la modalidad de fin de mes normalmente no pagas intereses: si puedes, es la opción más barata."),
+            ("¿Qué pasa con la tarjeta revolving?", "Se paga una cuota fija pequeña y la deuda tarda años en bajar. Compruébalo con la calculadora de tarjeta revolving."),
+        ],
+        "relacionadas": ["tarjeta-revolving-coste", "tarjeta-credito-pago-aplazado", "prestamo-personal", "financiar-compra-a-plazos"],
+    },
+    {
+        "slug": "comprar-parte-piso-expareja",
+        "titulo": "Quedarte el piso tras la separación: cuánto pagar a tu expareja",
+        "titulo_seo": "Comprar la parte del piso a tu expareja con hipoteca: cuánto pagar",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto tienes que pagar a tu expareja para quedarte el piso común con hipoteca, y la nueva cuota si lo financias todo tú.",
+        "palabras": ["comprar parte piso expareja", "quedarme el piso divorcio hipoteca", "extincion de condominio calculo", "cuanto pagar a mi ex por el piso", "separacion piso hipoteca", "liquidar piso en comun"],
+        "intro": "Escribe lo que vale hoy el piso, lo que queda de hipoteca y vuestro reparto de la propiedad. Verás lo que debes pagar a tu expareja y la cuota si asumes toda la deuda.",
+        "campos": [
+            {"id": "val", "etiqueta": "Valor actual del piso", "valor": 240000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "deu", "etiqueta": "Hipoteca pendiente", "valor": 120000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "pct", "etiqueta": "Tu parte de la propiedad", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "gas", "etiqueta": "Gastos e impuestos de la operación", "valor": 3000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Notaría, registro, gestoría e impuesto (la extinción de condominio suele tributar por actos jurídicos documentados con el tipo de tu comunidad)."},
+            {"id": "tin", "etiqueta": "Interés de la nueva hipoteca (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo de la nueva hipoteca", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+        ],
+        "calculo": r"""
+var V = Number(v.val), D = Number(v.deu) || 0, p = (Number(v.pct) || 0) / 100, G = Number(v.gas) || 0, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+if (!(V > 0)) return "Escribe el valor del piso.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var E = V - D, pago = E * (1 - p), N = D + Math.max(pago, 0) + G;
+function cuota(P) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var r = [
+  ["Pago a tu expareja", pago, "eur"],
+  ["Valor neto del piso (valor menos deuda)", E, "eur0"],
+  ["Lo que necesitas en total (pago + gastos)", Math.max(pago, 0) + G, "eur"],
+  ["Nueva hipoteca si lo financias todo", N, "eur0"],
+  ["Cuota de la nueva hipoteca", cuota(N), "eur"],
+  ["Cuota si solo asumes la deuda actual", cuota(D), "eur"],
+  ["Porcentaje de financiación sobre el valor", N / V * 100, "pct"],
+];
+if (E < 0) r.unshift(["Aviso", "El piso vale menos que la hipoteca: tu expareja tendría que aportar su parte de la diferencia", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que se reparte es el valor neto del piso: lo que vale hoy menos lo que queda de hipoteca. Tu expareja recibe su parte de ese valor neto, y tú te quedas con toda la deuda:</p>
+<code class="formula">Pago a la expareja = (valor − hipoteca pendiente) × parte de tu expareja</code>
+<p>Si pides una hipoteca nueva para pagar la deuda actual, la parte de tu expareja y los gastos, la cuota se calcula con el sistema francés.</p>
+<h2>Ejemplo</h2>
+<p>Un piso que vale 240.000 € con 120.000 € de hipoteca, al 50 %, tiene un valor neto de 120.000 €: debes pagar 60.000 € a tu expareja. Con 3.000 € de gastos, necesitas 63.000 €. Si lo financias todo, la nueva hipoteca sería de 183.000 € (un 76 % del valor), con una cuota de 848,89 € al 2,8 % a 25 años. Asumir solo la deuda actual supondría 556,65 € al mes.</p>
+<h2>Ten en cuenta</h2>
+<p>El banco tiene que aceptar que tu expareja salga de la hipoteca (novación) y estudiará si puedes pagarla solo. La operación suele hacerse como extinción de condominio ante notario, que tributa por actos jurídicos documentados con el tipo de cada comunidad. Pide asesoramiento legal, sobre todo si hay régimen de gananciales o hijos.</p>
+""",
+        "faq": [
+            ("¿Cómo se valora el piso?", "Con una tasación oficial o de mutuo acuerdo. Lo habitual es usar el valor de mercado actual, no lo que costó."),
+            ("¿Mi expareja deja de deber la hipoteca al venderme su parte?", "Solo si el banco acepta liberarla con una novación. Si no, sigue siendo deudora frente al banco aunque ya no sea propietaria."),
+            ("¿Qué pasa si aportamos cantidades distintas?", "Cuenta lo que diga la escritura de propiedad. Si las aportaciones fueron desiguales, podéis pactar otro reparto, con ayuda de un abogado."),
+        ],
+        "relacionadas": ["vender-piso-con-hipoteca", "cuota-hipoteca-segun-sueldo-pareja", "cambiar-hipoteca-de-banco", "sueldo-necesario-hipoteca"],
+    },
 ]
