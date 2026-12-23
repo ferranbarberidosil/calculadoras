@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 
-- [ ] simplificar-radicales — simplificar raíces: sacar factores fuera de la raíz (√72 = 6√2) (matematicas)
-- [ ] divisores-de-un-numero — lista de todos los divisores de un número y cuántos tiene (matematicas)
-- [ ] binomio-newton — desarrollo de (a + b)^n con el binomio de Newton y el triángulo de Pascal (matematicas)
-- [ ] esperanza-matematica — esperanza, varianza y desviación de una variable aleatoria discreta (matematicas)
-- [ ] tabla-frecuencias-agrupados — media, mediana y desviación de datos agrupados en intervalos (matematicas)
 - [ ] prueba-t-student — comparar dos medias con la prueba t de Student (matematicas)
 - [ ] circunferencia-tres-puntos — ecuación de la circunferencia que pasa por tres puntos (matematicas)
 - [ ] distancia-punto-recta — distancia de un punto a una recta en el plano (matematicas)
@@ -39,6 +34,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] simplificar-radicales — publicada el 2026-12-23
+- [x] divisores-de-un-numero — publicada el 2026-12-23
+- [x] binomio-newton — publicada el 2026-12-23
+- [x] esperanza-matematica — publicada el 2026-12-23
+- [x] tabla-frecuencias-agrupados — publicada el 2026-12-23
 - [x] distribucion-poisson — publicada el 2026-12-23
 - [x] teorema-bayes — publicada el 2026-12-23
 - [x] coeficiente-variacion — publicada el 2026-12-23

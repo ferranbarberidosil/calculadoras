@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de datos agrupados: media, mediana, moda, cuartiles y desviación típica por intervalos | TodoCalcula</title>
+<meta name="description" content="Calcula la media, la mediana, la moda, los cuartiles y la desviación típica de datos agrupados en intervalos, con la tabla de frecuencias.">
+<link rel="canonical" href="https://todocalcula.es/tabla-frecuencias-agrupados/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de datos agrupados: media, mediana, moda, cuartiles y desviación típica por intervalos | TodoCalcula">
+<meta property="og:description" content="Calcula la media, la mediana, la moda, los cuartiles y la desviación típica de datos agrupados en intervalos, con la tabla de frecuencias.">
+<meta property="og:url" content="https://todocalcula.es/tabla-frecuencias-agrupados/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Media, mediana y moda de datos agrupados en intervalos", "url": "https://todocalcula.es/tabla-frecuencias-agrupados/", "description": "Calcula la media, la mediana, la moda, los cuartiles y la desviación típica de datos agrupados en intervalos, con la tabla de frecuencias.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la marca de clase?", "acceptedAnswer": {"@type": "Answer", "text": "El punto medio del intervalo: (límite inferior + límite superior) / 2. En [10, 20) es 15."}}, {"@type": "Question", "name": "¿Por qué la media no coincide con la de los datos originales?", "acceptedAnswer": {"@type": "Answer", "text": "Porque al agrupar se pierde información y cada dato se sustituye por la marca de su intervalo. La diferencia suele ser pequeña."}}, {"@type": "Question", "name": "¿Qué hago con intervalos de distinta amplitud?", "acceptedAnswer": {"@type": "Answer", "text": "La media, la mediana y los cuartiles funcionan igual. Para la moda, lo correcto sería usar la densidad de frecuencia (frecuencia / amplitud), así que tómala como orientativa."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Media, mediana y moda de datos agrupados en intervalos", "item": "https://todocalcula.es/tabla-frecuencias-agrupados/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Media, mediana y moda de datos agrupados en intervalos</span></nav>
+  <h1>Media, mediana y moda de datos agrupados en intervalos</h1>
+  <p class="intro">Escribe cada intervalo con su límite inferior, su límite superior y su frecuencia (cuántos datos hay), separados por espacios. Separa los intervalos con punto y coma.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="datos"><span class="et">Intervalos y frecuencias</span><input type="text" autocomplete="off" id="datos" name="datos" value="0 10 5; 10 20 8; 20 30 12; 30 40 4; 40 50 1" placeholder="Por ejemplo: 0 10 5; 10 20 8; 20 30 12"><small>Ordenados de menor a mayor. «0 10 5» significa: 5 datos entre 0 y 10.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmulas</h2>
+<p>Cuando los datos están agrupados se usa la <strong>marca de clase</strong> (el punto medio de cada intervalo, xᵢ) como representante de todos los datos del intervalo.</p>
+<code class="formula">media = Σ xᵢ · fᵢ / N</code>
+<code class="formula">mediana = Lᵢ + (N/2 − Fᵢ₋₁) / fᵢ · a</code>
+<code class="formula">moda = Lᵢ + d₁ / (d₁ + d₂) · a</code>
+<p>Lᵢ es el límite inferior del intervalo que contiene la mediana (el primero cuya frecuencia acumulada llega a N/2), Fᵢ₋₁ la frecuencia acumulada hasta el anterior, fᵢ su frecuencia y a su amplitud. En la moda, d₁ y d₂ son las diferencias entre la frecuencia del intervalo modal y las de los intervalos de antes y de después. Los cuartiles se calculan como la mediana, con N/4 y 3N/4.</p>
+<h2>Ejemplo</h2>
+<p>Con 5, 8, 12, 4 y 1 datos en los intervalos de 0 a 50 de 10 en 10 (N = 30), las marcas son 5, 15, 25, 35 y 45. Media = 630 / 30 = <strong>21</strong>. La mediana cae en [20, 30): 20 + (15 − 13) / 12 · 10 = 21,67. La moda: 20 + 4 / (4 + 8) · 10 = 23,33. La desviación típica de la población es √(3.120 / 30) = 10,2.</p>
+<p>Los resultados son aproximados: suponen que los datos están repartidos de forma uniforme dentro de cada intervalo. La fórmula de la moda da el mejor resultado cuando todos los intervalos tienen la misma amplitud.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la marca de clase?</summary><p>El punto medio del intervalo: (límite inferior + límite superior) / 2. En [10, 20) es 15.</p></details><details><summary>¿Por qué la media no coincide con la de los datos originales?</summary><p>Porque al agrupar se pierde información y cada dato se sustituye por la marca de su intervalo. La diferencia suele ser pequeña.</p></details><details><summary>¿Qué hago con intervalos de distinta amplitud?</summary><p>La media, la mediana y los cuartiles funcionan igual. Para la moda, lo correcto sería usar la densidad de frecuencia (frecuencia / amplitud), así que tómala como orientativa.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-mediana-moda/"><strong>Calculadora de media, mediana y moda</strong><span>Calcula la media, la mediana, la moda, el rango y la desviación típica de una lista de números. Pega los datos y listo.</span></a><a class="tarjeta" href="../percentiles-cuartiles/"><strong>Calculadora de percentiles y cuartiles</strong><span>Calcula los cuartiles (Q1, Q2 y Q3), el rango intercuartílico, los valores atípicos y cualquier percentil de una lista de números.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../coeficiente-variacion/"><strong>Calculadora del coeficiente de variación</strong><span>Calcula el coeficiente de variación (CV) de una lista de datos, con la media y la desviación típica, y compara la dispersión de dos grupos.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "datos", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var filas = String(v.datos || "").split(/[;\n]+/), I = [];
+for (var i = 0; i < filas.length; i++) {
+  var t = filas[i].trim();
+  if (t === "") continue;
+  var tr = t.split(/\s+/).map(function (z) { return Number(z.replace(",", ".")); });
+  if (tr.length !== 3 || !tr.every(isFinite)) return "En «" + t + "» tiene que haber tres números: límite inferior, límite superior y frecuencia.";
+  if (!(tr[1] > tr[0])) return "En «" + t + "» el límite superior tiene que ser mayor que el inferior.";
+  if (tr[2] < 0) return "Las frecuencias no pueden ser negativas.";
+  I.push({ a: tr[0], b: tr[1], f: tr[2], x: (tr[0] + tr[1]) / 2 });
+}
+if (I.length < 2) return "Escribe al menos dos intervalos.";
+for (var j = 1; j < I.length; j++) if (I[j].a < I[j - 1].b - 1e-9) return "Los intervalos tienen que ir ordenados y sin solaparse.";
+var N = I.reduce(function (s, c) { return s + c.f; }, 0);
+if (!(N > 0)) return "La suma de las frecuencias tiene que ser mayor que 0.";
+var media = I.reduce(function (s, c) { return s + c.x * c.f; }, 0) / N;
+var sc = I.reduce(function (s, c) { return s + c.f * (c.x - media) * (c.x - media); }, 0);
+var acum = 0;
+I.forEach(function (c) { c.F0 = acum; acum += c.f; c.F = acum; });
+function cuantil(q) {
+  var pos = q * N;
+  for (var k = 0; k < I.length; k++) if (I[k].F >= pos && I[k].f > 0) return I[k].a + (pos - I[k].F0) / I[k].f * (I[k].b - I[k].a);
+  return I[I.length - 1].b;
+}
+var m = 0;
+for (var k2 = 1; k2 < I.length; k2++) if (I[k2].f > I[m].f) m = k2;
+var d1 = I[m].f - (m > 0 ? I[m - 1].f : 0), d2 = I[m].f - (m < I.length - 1 ? I[m + 1].f : 0);
+var moda = d1 + d2 > 0 ? I[m].a + d1 / (d1 + d2) * (I[m].b - I[m].a) : I[m].x;
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Media", media, "num"],
+  ["Mediana", cuantil(0.5), "num"],
+  ["Moda", moda, "num"],
+  ["Intervalo modal", "[" + f(I[m].a) + ", " + f(I[m].b) + ")", "texto"],
+  ["Primer y tercer cuartil (Q1 y Q3)", f(cuantil(0.25)) + " y " + f(cuantil(0.75)), "texto"],
+  ["Desviación típica (población)", Math.sqrt(sc / N), "num"],
+  ["Desviación típica (muestra)", N > 1 ? Math.sqrt(sc / (N - 1)) : 0, "num"],
+  ["Número total de datos (N)", N, "num"],
+  ["Tabla: marca de clase, frecuencia, acumulada y %", I.map(function (c) { return f(c.x) + ": " + f(c.f) + " · " + f(c.F) + " · " + f(c.f / N * 100) + " %"; }).join("  |  "), "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binomio de Newton: desarrollo de (a + b)^n con el triángulo de Pascal y el término k | TodoCalcula</title>
+<meta name="description" content="Desarrolla (a + b)^n o (p·x + q)^n con el binomio de Newton: todos los términos, coeficientes del triángulo de Pascal y el término que pidas.">
+<link rel="canonical" href="https://todocalcula.es/binomio-newton/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binomio de Newton: desarrollo de (a + b)^n con el triángulo de Pascal y el término k | TodoCalcula">
+<meta property="og:description" content="Desarrolla (a + b)^n o (p·x + q)^n con el binomio de Newton: todos los términos, coeficientes del triángulo de Pascal y el término que pidas.">
+<meta property="og:url" content="https://todocalcula.es/binomio-newton/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del binomio de Newton", "url": "https://todocalcula.es/binomio-newton/", "description": "Desarrolla (a + b)^n o (p·x + q)^n con el binomio de Newton: todos los términos, coeficientes del triángulo de Pascal y el término que pidas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se construye el triángulo de Pascal?", "acceptedAnswer": {"@type": "Answer", "text": "Cada fila empieza y acaba en 1, y cada número del interior es la suma de los dos que tiene encima. Fila 4: 1 4 6 4 1."}}, {"@type": "Question", "name": "¿Cuántos términos tiene el desarrollo?", "acceptedAnswer": {"@type": "Answer", "text": "Siempre n + 1. (a + b)⁵ tiene 6 términos."}}, {"@type": "Question", "name": "¿Cómo calculo un término sin desarrollarlo entero?", "acceptedAnswer": {"@type": "Answer", "text": "Con el término general: el que ocupa la posición k + 1 es C(n, k) · aⁿ⁻ᵏ · bᵏ. Escribe la posición en la calculadora y te lo da directamente."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del binomio de Newton", "item": "https://todocalcula.es/binomio-newton/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del binomio de Newton</span></nav>
+  <h1>Calculadora del binomio de Newton</h1>
+  <p class="intro">Elige si quieres el desarrollo con letras, (a + b)ⁿ, o con números, como (2x + 3)ⁿ, y escribe el exponente.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Tipo de binomio</span><select id="modo" name="modo"><option value="num" selected>Con números: (p·x + q)ⁿ</option><option value="sim">Con letras: (a + b)ⁿ</option></select></label><label class="campo" for="p" data-segun="{&quot;modo&quot;: {&quot;num&quot;: &quot;Coeficiente de x (p)&quot;, &quot;sim&quot;: null}}"><span class="et">Coeficiente de x (p)</span><input type="number" inputmode="decimal" step="any" id="p" name="p" value="2"></label><label class="campo" for="q" data-segun="{&quot;modo&quot;: {&quot;num&quot;: &quot;Término sin x (q)&quot;, &quot;sim&quot;: null}}"><span class="et">Término sin x (q)</span><input type="number" inputmode="decimal" step="any" id="q" name="q" value="3"><small>Para (2x − 3) escribe −3.</small></label><label class="campo" for="n"><span class="et">Exponente (n)</span><input type="number" inputmode="decimal" step="1" min="0" max="40" id="n" name="n" value="3"></label><label class="campo" for="k"><span class="et">Término que quieres ver (posición)</span><input type="number" inputmode="decimal" step="1" min="1" id="k" name="k" value="2"><small>El primer término es la posición 1.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula del binomio de Newton</h2>
+<code class="formula">(a + b)ⁿ = Σ C(n, k) · aⁿ⁻ᵏ · bᵏ, con k de 0 a n</code>
+<p>C(n, k) = n! / (k! (n − k)!) son los coeficientes binomiales, que forman la fila n del triángulo de Pascal. El término que ocupa la posición k + 1 es C(n, k) · aⁿ⁻ᵏ · bᵏ: el exponente de a baja de uno en uno y el de b sube.</p>
+<h2>Ejemplos</h2>
+<p>(a + b)³ = a³ + 3a²b + 3ab² + b³, con los coeficientes 1 3 3 1 de la fila 3 del triángulo.</p>
+<p>(2x + 3)³ = (2x)³ + 3 · (2x)² · 3 + 3 · 2x · 3² + 3³ = <strong>8x³ + 36x² + 54x + 27</strong>. La suma de los coeficientes es 125 = (2 + 3)³.</p>
+<h2>Con una resta</h2>
+<p>Para (a − b)ⁿ, los signos se alternan: (x − 1)⁴ = x⁴ − 4x³ + 6x² − 4x + 1. En la calculadora, escribe el término sin x en negativo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo se construye el triángulo de Pascal?</summary><p>Cada fila empieza y acaba en 1, y cada número del interior es la suma de los dos que tiene encima. Fila 4: 1 4 6 4 1.</p></details><details><summary>¿Cuántos términos tiene el desarrollo?</summary><p>Siempre n + 1. (a + b)⁵ tiene 6 términos.</p></details><details><summary>¿Cómo calculo un término sin desarrollarlo entero?</summary><p>Con el término general: el que ocupa la posición k + 1 es C(n, k) · aⁿ⁻ᵏ · bᵏ. Escribe la posición en la calculadora y te lo da directamente.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../combinaciones-permutaciones/"><strong>Calculadora de combinaciones, variaciones y permutaciones</strong><span>Calcula combinaciones, variaciones y permutaciones, con y sin repetición, a partir de n elementos tomados de k en k. Con las fórmulas de combinatoria.</span></a><a class="tarjeta" href="../factorial/"><strong>Calculadora de factorial</strong><span>Calcula el factorial n! y el doble factorial n!! de un número entero con todas sus cifras, el número de dígitos y los ceros en que termina.</span></a><a class="tarjeta" href="../potencias/"><strong>Calculadora de potencias y notación científica</strong><span>Calcula cualquier potencia (base y exponente, también negativos o decimales) y pasa el resultado a notación científica.</span></a><a class="tarjeta" href="../distribucion-binomial/"><strong>Calculadora de distribución binomial</strong><span>Calcula la probabilidad de obtener exactamente k éxitos en n intentos, como máximo k o al menos k, con la distribución binomial. Incluye media y desviación.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "p", "tipo": "numero"}, {"id": "q", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "k", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = Number(v.n), k = Number(v.k);
+if (!(n >= 0) || Math.floor(n) !== n || n > 40) return "El exponente tiene que ser un entero entre 0 y 40.";
+var C = [BigInt(1)];
+for (var i = 1; i <= n; i++) C.push(C[i - 1] * BigInt(n - i + 1) / BigInt(i));
+var sup = function (m) { return String(m).split("").map(function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]; }).join(""); };
+var pot = function (l, e) { return e === 0 ? "" : e === 1 ? l : l + sup(e); };
+var gr = function (s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+var terms = [], r = [];
+if (v.modo === "sim") {
+  for (var j = 0; j <= n; j++) {
+    var cs = C[j] === BigInt(1) ? "" : gr(C[j].toString());
+    var t = cs + pot("a", n - j) + pot("b", j);
+    terms.push(t === "" ? "1" : t);
+  }
+  r.push(["(a + b)" + sup(n), terms.join(" + "), "texto"]);
+} else {
+  var p = Number(v.p), q = Number(v.q);
+  if (!isFinite(p) || !isFinite(q)) return "Escribe los dos números del binomio.";
+  var ent = Math.floor(p) === p && Math.floor(q) === q && Math.abs(p) < 1e6 && Math.abs(q) < 1e6;
+  var co = [];
+  for (var j2 = 0; j2 <= n; j2++) {
+    if (ent) { var bp = BigInt(p), bq = BigInt(q), x = C[j2]; for (var u = 0; u < n - j2; u++) x *= bp; for (var w = 0; w < j2; w++) x *= bq; co.push(x); }
+    else co.push(Number(C[j2]) * Math.pow(p, n - j2) * Math.pow(q, j2));
+  }
+  var txt = function (z) { return ent ? gr((z < 0 ? -z : z).toString()) : Math.abs(z).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+  var neg = function (z) { return ent ? z < BigInt(0) : z < 0; };
+  var cero = function (z) { return ent ? z === BigInt(0) : Math.abs(z) < 1e-15; };
+  var s = "";
+  for (var j3 = 0; j3 <= n; j3++) {
+    var z = co[j3], e = n - j3;
+    if (cero(z)) continue;
+    var num = txt(z), uno = num === "1" && e > 0;
+    var term = (uno ? "" : num) + pot("x", e);
+    s += s === "" ? (neg(z) ? "−" : "") + term : (neg(z) ? " − " : " + ") + term;
+  }
+  var fp = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+  r.push(["(" + (p === 1 ? "" : p === -1 ? "−" : fp(p)) + "x " + (q < 0 ? "− " : "+ ") + fp(Math.abs(q)) + ")" + sup(n), s || "0", "texto"]);
+  r.push(["Suma de los coeficientes (valor en x = 1)", ent ? gr(co.reduce(function (a, b) { return a + b; }, BigInt(0)).toString()).replace(/^-/, "−") : fp(Math.pow(p + q, n)), "texto"]);
+}
+r.push(["Fila " + n + " del triángulo de Pascal", C.map(function (c) { return gr(c.toString()); }).join(" "), "texto"]);
+r.push(["Número de términos", n + 1, "int"]);
+if (k >= 1 && k <= n + 1 && Math.floor(k) === k) {
+  var j4 = k - 1;
+  var gen = "C(" + n + ", " + j4 + ") = " + gr(C[j4].toString());
+  if (v.modo === "sim") r.push(["Término " + k, terms[j4] + "  (" + gen + ")", "texto"]);
+  else { var z4 = co[j4]; r.push(["Término " + k, (neg(z4) ? "−" : "") + (txt(z4) === "1" && n - j4 > 0 ? "" : txt(z4)) + pot("x", n - j4) + "  (" + gen + ")", "texto"]); }
+} else r.push(["Término " + k, "La posición tiene que estar entre 1 y " + (n + 1), "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

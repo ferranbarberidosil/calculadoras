@@ -4346,4 +4346,329 @@ return r;
         ],
         "relacionadas": ["ecuacion-tercer-grado", "ecuacion-segundo-grado", "derivada-polinomio", "descomposicion-factores-primos"],
     },
+    {
+        "slug": "simplificar-radicales",
+        "titulo": "Calculadora para simplificar raíces (radicales)",
+        "titulo_seo": "Simplificar radicales: sacar factores fuera de la raíz cuadrada, cúbica o de cualquier índice",
+        "categoria": "matematicas",
+        "descripcion": "Simplifica una raíz sacando factores fuera del radical (√72 = 6√2), con raíz cuadrada, cúbica o de cualquier índice, y la descomposición.",
+        "palabras": ["simplificar radicales", "simplificar raices", "sacar factores de una raiz", "raiz cuadrada simplificada", "extraer factores radical", "radicales", "raiz cubica simplificada"],
+        "intro": "Escribe el número de dentro de la raíz y el índice (2 para la cuadrada, 3 para la cúbica). Te damos la raíz simplificada y los pasos.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número dentro de la raíz (radicando)", "valor": 72, "min": 1, "paso": 1},
+            {"id": "k", "etiqueta": "Índice de la raíz", "valor": 2, "min": 2, "max": 20, "paso": 1, "ayuda": "2 = raíz cuadrada, 3 = raíz cúbica."},
+            {"id": "c", "etiqueta": "Número que multiplica a la raíz", "valor": 1, "paso": "any", "ayuda": "Déjalo en 1 si la raíz va sola. Para 3√50 escribe 3."},
+        ],
+        "calculo": r"""
+var n = Number(v.n), k = Number(v.k), c = Number(v.c);
+if (!(n >= 1) || Math.floor(n) !== n) return "El radicando tiene que ser un número entero positivo.";
+if (n > 1e12) return "El radicando máximo es 1.000.000.000.000.";
+if (!(k >= 2) || Math.floor(k) !== k || k > 20) return "El índice tiene que ser un entero entre 2 y 20.";
+if (!isFinite(c) || c === 0) c = 1;
+var x = n, f = [], fuera = 1, dentro = 1;
+for (var p = 2; p * p <= x; p++) {
+  if (x % p) continue;
+  var e = 0;
+  while (x % p === 0) { x /= p; e++; }
+  f.push([p, e]);
+}
+if (x > 1) f.push([x, 1]);
+var sup = function (m) { return String(m).split("").map(function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]; }).join(""); };
+f.forEach(function (q) { fuera *= Math.pow(q[0], Math.floor(q[1] / k)); dentro *= Math.pow(q[0], q[1] % k); });
+var raiz = k === 2 ? "√" : k === 3 ? "∛" : k === 4 ? "∜" : sup(k) + "√";
+var fn = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+var coef = c * fuera;
+var res = dentro === 1 ? fn(coef) : (coef === 1 ? "" : coef === -1 ? "−" : fn(coef)) + raiz + dentro;
+var orig = (c === 1 ? "" : fn(c)) + raiz + n;
+var desc = f.length ? f.map(function (q) { return q[0] + (q[1] > 1 ? sup(q[1]) : ""); }).join(" · ") : "1";
+return [
+  ["Raíz simplificada", orig + " = " + res, "texto"],
+  ["Factor que sale fuera", fuera, "int"],
+  ["Número que queda dentro", dentro, "int"],
+  ["Valor decimal", c * Math.pow(n, 1 / k), "num"],
+  ["Descomposición en factores primos", n + " = " + desc, "texto"],
+  ["¿Es exacta?", dentro === 1 ? "Sí: " + n + " es una potencia " + (k === 2 ? "cuadrada" : k === 3 ? "cúbica" : "de exponente " + k) + " perfecta" : "No: queda " + raiz + dentro + " dentro", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se simplifica una raíz</h2>
+<p>Se descompone el radicando en factores primos y se agrupan de k en k, siendo k el índice. Cada grupo completo sale fuera de la raíz como un solo factor; lo que no completa un grupo se queda dentro.</p>
+<code class="formula">ᵏ√(aᵏ · b) = a · ᵏ√b</code>
+<h2>Ejemplos</h2>
+<p><strong>√72</strong>: 72 = 2³ · 3². Con índice 2, de 2³ sale un 2 y queda un 2 dentro; el 3² sale entero. Resultado: 2 · 3 · √2 = <strong>6√2</strong> ≈ 8,4853.</p>
+<p><strong>∛54</strong>: 54 = 2 · 3³. Sale el 3 y queda el 2: 3∛2. Si la raíz ya iba multiplicada, como 3√50 = 3 · 5√2, el factor que sale se multiplica por el que había: 15√2.</p>
+<h2>Para qué sirve</h2>
+<p>Simplificar radicales es necesario para sumar raíces (solo se pueden sumar si queda el mismo radicando: √8 + √18 = 2√2 + 3√2 = 5√2), para racionalizar y para dar resultados exactos en geometría y trigonometría.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si una raíz se puede simplificar?", "Si el radicando tiene algún factor primo repetido tantas veces como el índice (en la cuadrada, un cuadrado como 4, 9, 25…), se puede simplificar. Si no, como √30, ya está en su forma más simple."),
+            ("¿Por qué no da directamente el decimal?", "Porque la forma simplificada es exacta y el decimal es una aproximación. También te damos el decimal por si lo necesitas."),
+            ("¿Cómo se sacan factores de una raíz cúbica?", "Igual, pero agrupando los factores de 3 en 3: 2⁴ = 2³ · 2, así que ∛16 = 2∛2."),
+        ],
+        "relacionadas": ["raiz-cuadrada", "descomposicion-factores-primos", "potencias", "fracciones"],
+    },
+    {
+        "slug": "divisores-de-un-numero",
+        "titulo": "Calculadora de divisores de un número",
+        "titulo_seo": "Todos los divisores de un número, cuántos tiene, su suma y si es perfecto",
+        "categoria": "matematicas",
+        "descripcion": "Lista todos los divisores de un número, cuántos tiene, cuánto suman y si es primo, perfecto, abundante o deficiente.",
+        "palabras": ["divisores de un numero", "calcular divisores", "cuantos divisores tiene", "lista de divisores", "numero perfecto", "numero abundante", "suma de divisores"],
+        "intro": "Escribe un número entero positivo y te damos la lista completa de sus divisores, ordenada de menor a mayor.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número", "valor": 36, "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Number(v.n);
+if (!(n >= 1) || Math.floor(n) !== n) return "Escribe un número entero positivo.";
+if (n > 1e12) return "El máximo es 1.000.000.000.000.";
+var pe = [], gr = [];
+for (var d = 1; d * d <= n; d++) if (n % d === 0) { pe.push(d); if (d * d !== n) gr.push(n / d); }
+var divs = pe.concat(gr.reverse());
+var suma = divs.reduce(function (a, b) { return a + b; }, 0), propios = suma - n;
+var x = n, f = [];
+for (var p = 2; p * p <= x; p++) { if (x % p) continue; var e = 0; while (x % p === 0) { x /= p; e++; } f.push([p, e]); }
+if (x > 1) f.push([x, 1]);
+var sup = function (m) { return String(m).split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]; }).join(""); };
+var fmt = function (z) { return z.toLocaleString("es-ES"); };
+var tipo = n === 1 ? "El 1 no es primo ni compuesto" : divs.length === 2 ? "Primo: solo es divisible entre 1 y él mismo" : "Compuesto";
+var clase = n === 1 ? "Deficiente" : propios === n ? "Perfecto: la suma de sus divisores propios es igual al número" : propios > n ? "Abundante: sus divisores propios suman más que él (" + fmt(propios) + ")" : "Deficiente: sus divisores propios suman menos que él (" + fmt(propios) + ")";
+return [
+  ["Número de divisores", divs.length, "int"],
+  ["Divisores", divs.length > 2000 ? divs.slice(0, 2000).map(fmt).join(", ") + "…" : divs.map(fmt).join(", "), "texto"],
+  ["Suma de todos los divisores", fmt(suma), "texto"],
+  ["¿Primo o compuesto?", tipo, "texto"],
+  ["Perfecto, abundante o deficiente", clase, "texto"],
+  ["Descomposición en factores primos", n === 1 ? "1" : f.map(function (q) { return fmt(q[0]) + (q[1] > 1 ? sup(q[1]) : ""); }).join(" · "), "texto"],
+  ["Parejas de divisores", pe.slice(0, 60).map(function (a) { return fmt(a) + " × " + fmt(n / a); }).join(" · ") + (pe.length > 60 ? "…" : ""), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se buscan los divisores</h2>
+<p>Un divisor de n es un número que lo divide sin dejar resto. Basta con probar desde 1 hasta √n: cada vez que d divide a n, también lo hace n / d, así que los divisores salen por parejas. Para 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9 y 6 × 6.</p>
+<h2>Cuántos divisores tiene</h2>
+<p>Si la descomposición en factores primos es n = p<sup>a</sup> · q<sup>b</sup> · r<sup>c</sup>…, el número de divisores es:</p>
+<code class="formula">(a + 1) · (b + 1) · (c + 1) · …</code>
+<p>36 = 2² · 3², así que tiene (2 + 1) · (2 + 1) = <strong>9 divisores</strong>: 1, 2, 3, 4, 6, 9, 12, 18 y 36. Suman 91.</p>
+<h2>Perfectos, abundantes y deficientes</h2>
+<p>Se comparan los divisores propios (todos menos el propio número) con el número. Si suman exactamente lo mismo, el número es perfecto, como 6 = 1 + 2 + 3 o 28. Si suman más, es abundante (los de 36 suman 55); si suman menos, deficiente, como todos los primos.</p>
+""",
+        "faq": [
+            ("¿El 1 y el propio número son divisores?", "Sí, todo número es divisible entre 1 y entre sí mismo. Los demás se llaman divisores propios o no triviales, según el libro."),
+            ("¿Qué número de menos de 100 tiene más divisores?", "60, 72, 84, 90 y 96 empatan con 12 divisores cada uno."),
+            ("¿Cuáles son los números perfectos?", "Los primeros son 6, 28, 496 y 8.128. Son muy escasos: solo se conocen unas pocas decenas."),
+        ],
+        "relacionadas": ["descomposicion-factores-primos", "mcd-mcm", "numeros-primos", "division-con-resto"],
+    },
+    {
+        "slug": "binomio-newton",
+        "titulo": "Calculadora del binomio de Newton",
+        "titulo_seo": "Binomio de Newton: desarrollo de (a + b)^n con el triángulo de Pascal y el término k",
+        "categoria": "matematicas",
+        "descripcion": "Desarrolla (a + b)^n o (p·x + q)^n con el binomio de Newton: todos los términos, coeficientes del triángulo de Pascal y el término que pidas.",
+        "palabras": ["binomio de newton", "desarrollo binomio", "triangulo de pascal", "coeficientes binomiales", "termino general binomio", "(a+b)^n", "potencia de un binomio"],
+        "intro": "Elige si quieres el desarrollo con letras, (a + b)ⁿ, o con números, como (2x + 3)ⁿ, y escribe el exponente.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Tipo de binomio", "tipo": "opciones", "valor": "num", "opciones": [("num", "Con números: (p·x + q)ⁿ"), ("sim", "Con letras: (a + b)ⁿ")]},
+            {"id": "p", "etiqueta": "Coeficiente de x (p)", "valor": 2, "paso": "any", "segun": {"modo": {"num": "Coeficiente de x (p)", "sim": None}}},
+            {"id": "q", "etiqueta": "Término sin x (q)", "valor": 3, "paso": "any", "ayuda": "Para (2x − 3) escribe −3.", "segun": {"modo": {"num": "Término sin x (q)", "sim": None}}},
+            {"id": "n", "etiqueta": "Exponente (n)", "valor": 3, "min": 0, "max": 40, "paso": 1},
+            {"id": "k", "etiqueta": "Término que quieres ver (posición)", "valor": 2, "min": 1, "paso": 1, "ayuda": "El primer término es la posición 1."},
+        ],
+        "calculo": r"""
+var n = Number(v.n), k = Number(v.k);
+if (!(n >= 0) || Math.floor(n) !== n || n > 40) return "El exponente tiene que ser un entero entre 0 y 40.";
+var C = [BigInt(1)];
+for (var i = 1; i <= n; i++) C.push(C[i - 1] * BigInt(n - i + 1) / BigInt(i));
+var sup = function (m) { return String(m).split("").map(function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]; }).join(""); };
+var pot = function (l, e) { return e === 0 ? "" : e === 1 ? l : l + sup(e); };
+var gr = function (s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+var terms = [], r = [];
+if (v.modo === "sim") {
+  for (var j = 0; j <= n; j++) {
+    var cs = C[j] === BigInt(1) ? "" : gr(C[j].toString());
+    var t = cs + pot("a", n - j) + pot("b", j);
+    terms.push(t === "" ? "1" : t);
+  }
+  r.push(["(a + b)" + sup(n), terms.join(" + "), "texto"]);
+} else {
+  var p = Number(v.p), q = Number(v.q);
+  if (!isFinite(p) || !isFinite(q)) return "Escribe los dos números del binomio.";
+  var ent = Math.floor(p) === p && Math.floor(q) === q && Math.abs(p) < 1e6 && Math.abs(q) < 1e6;
+  var co = [];
+  for (var j2 = 0; j2 <= n; j2++) {
+    if (ent) { var bp = BigInt(p), bq = BigInt(q), x = C[j2]; for (var u = 0; u < n - j2; u++) x *= bp; for (var w = 0; w < j2; w++) x *= bq; co.push(x); }
+    else co.push(Number(C[j2]) * Math.pow(p, n - j2) * Math.pow(q, j2));
+  }
+  var txt = function (z) { return ent ? gr((z < 0 ? -z : z).toString()) : Math.abs(z).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+  var neg = function (z) { return ent ? z < BigInt(0) : z < 0; };
+  var cero = function (z) { return ent ? z === BigInt(0) : Math.abs(z) < 1e-15; };
+  var s = "";
+  for (var j3 = 0; j3 <= n; j3++) {
+    var z = co[j3], e = n - j3;
+    if (cero(z)) continue;
+    var num = txt(z), uno = num === "1" && e > 0;
+    var term = (uno ? "" : num) + pot("x", e);
+    s += s === "" ? (neg(z) ? "−" : "") + term : (neg(z) ? " − " : " + ") + term;
+  }
+  var fp = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+  r.push(["(" + (p === 1 ? "" : p === -1 ? "−" : fp(p)) + "x " + (q < 0 ? "− " : "+ ") + fp(Math.abs(q)) + ")" + sup(n), s || "0", "texto"]);
+  r.push(["Suma de los coeficientes (valor en x = 1)", ent ? gr(co.reduce(function (a, b) { return a + b; }, BigInt(0)).toString()).replace(/^-/, "−") : fp(Math.pow(p + q, n)), "texto"]);
+}
+r.push(["Fila " + n + " del triángulo de Pascal", C.map(function (c) { return gr(c.toString()); }).join(" "), "texto"]);
+r.push(["Número de términos", n + 1, "int"]);
+if (k >= 1 && k <= n + 1 && Math.floor(k) === k) {
+  var j4 = k - 1;
+  var gen = "C(" + n + ", " + j4 + ") = " + gr(C[j4].toString());
+  if (v.modo === "sim") r.push(["Término " + k, terms[j4] + "  (" + gen + ")", "texto"]);
+  else { var z4 = co[j4]; r.push(["Término " + k, (neg(z4) ? "−" : "") + (txt(z4) === "1" && n - j4 > 0 ? "" : txt(z4)) + pot("x", n - j4) + "  (" + gen + ")", "texto"]); }
+} else r.push(["Término " + k, "La posición tiene que estar entre 1 y " + (n + 1), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula del binomio de Newton</h2>
+<code class="formula">(a + b)ⁿ = Σ C(n, k) · aⁿ⁻ᵏ · bᵏ, con k de 0 a n</code>
+<p>C(n, k) = n! / (k! (n − k)!) son los coeficientes binomiales, que forman la fila n del triángulo de Pascal. El término que ocupa la posición k + 1 es C(n, k) · aⁿ⁻ᵏ · bᵏ: el exponente de a baja de uno en uno y el de b sube.</p>
+<h2>Ejemplos</h2>
+<p>(a + b)³ = a³ + 3a²b + 3ab² + b³, con los coeficientes 1 3 3 1 de la fila 3 del triángulo.</p>
+<p>(2x + 3)³ = (2x)³ + 3 · (2x)² · 3 + 3 · 2x · 3² + 3³ = <strong>8x³ + 36x² + 54x + 27</strong>. La suma de los coeficientes es 125 = (2 + 3)³.</p>
+<h2>Con una resta</h2>
+<p>Para (a − b)ⁿ, los signos se alternan: (x − 1)⁴ = x⁴ − 4x³ + 6x² − 4x + 1. En la calculadora, escribe el término sin x en negativo.</p>
+""",
+        "faq": [
+            ("¿Cómo se construye el triángulo de Pascal?", "Cada fila empieza y acaba en 1, y cada número del interior es la suma de los dos que tiene encima. Fila 4: 1 4 6 4 1."),
+            ("¿Cuántos términos tiene el desarrollo?", "Siempre n + 1. (a + b)⁵ tiene 6 términos."),
+            ("¿Cómo calculo un término sin desarrollarlo entero?", "Con el término general: el que ocupa la posición k + 1 es C(n, k) · aⁿ⁻ᵏ · bᵏ. Escribe la posición en la calculadora y te lo da directamente."),
+        ],
+        "relacionadas": ["combinaciones-permutaciones", "factorial", "potencias", "distribucion-binomial"],
+    },
+    {
+        "slug": "esperanza-matematica",
+        "titulo": "Calculadora de esperanza matemática",
+        "titulo_seo": "Esperanza matemática, varianza y desviación típica de una variable aleatoria discreta",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la esperanza (valor esperado), la varianza y la desviación típica de una variable aleatoria discreta a partir de sus valores y probabilidades.",
+        "palabras": ["esperanza matematica", "valor esperado", "variable aleatoria discreta", "varianza variable aleatoria", "media de una distribucion", "esperanza de un juego", "funcion de probabilidad"],
+        "intro": "Escribe cada valor y su probabilidad separados por un espacio, y cada pareja separada por punto y coma. Las probabilidades pueden ir en tanto por uno o en porcentaje.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Valores y probabilidades", "tipo": "texto", "valor": "0 0,1; 1 0,3; 2 0,4; 3 0,2", "ejemplo": "Por ejemplo: 0 0,1; 1 0,3; 2 0,4; 3 0,2", "ayuda": "Para un juego en el que ganas 10 con probabilidad 0,25 y pierdes 5 con 0,75: 10 0,25; -5 0,75."},
+        ],
+        "calculo": r"""
+var pares = String(v.datos || "").split(/[;\n]+/), xs = [], ps = [];
+for (var i = 0; i < pares.length; i++) {
+  var t = pares[i].trim();
+  if (t === "") continue;
+  var tr = t.split(/\s+/);
+  if (tr.length !== 2) return "En «" + t + "» tiene que haber un valor y una probabilidad separados por un espacio.";
+  var x = Number(tr[0].replace(",", ".")), p = Number(tr[1].replace(",", ".").replace("%", ""));
+  if (!isFinite(x) || !isFinite(p)) return "No entiendo «" + t + "».";
+  if (p < 0) return "Las probabilidades no pueden ser negativas.";
+  xs.push(x); ps.push(p);
+}
+if (xs.length === 0) return "Escribe al menos un valor con su probabilidad.";
+var s = ps.reduce(function (a, b) { return a + b; }, 0);
+var esc = Math.abs(s - 1) < 1e-6 ? 1 : Math.abs(s - 100) < 1e-4 ? 100 : 0;
+if (!esc) return "Las probabilidades suman " + s.toLocaleString("es-ES", { maximumFractionDigits: 6 }) + ": tienen que sumar 1 (o 100 si las escribes en %).";
+ps = ps.map(function (p) { return p / esc; });
+var E = 0, E2 = 0;
+for (var j = 0; j < xs.length; j++) { E += xs[j] * ps[j]; E2 += xs[j] * xs[j] * ps[j]; }
+var V = Math.max(0, E2 - E * E);
+var imax = 0;
+for (var k = 1; k < ps.length; k++) if (ps[k] > ps[imax]) imax = k;
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [
+  ["Esperanza matemática E(X)", E, "num"],
+  ["Varianza", V, "num"],
+  ["Desviación típica", Math.sqrt(V), "num"],
+  ["E(X²)", E2, "num"],
+  ["Valor más probable", f(xs[imax]) + " (" + f(ps[imax] * 100) + " %)", "texto"],
+  ["Si es un juego", Math.abs(E) < 1e-12 ? "Juego justo: a la larga ni ganas ni pierdes" : E > 0 ? "Favorable: a la larga ganas " + f(E) + " de media por partida" : "Desfavorable: a la larga pierdes " + f(-E) + " de media por partida", "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<code class="formula">E(X) = Σ xᵢ · pᵢ · Var(X) = Σ xᵢ² · pᵢ − E(X)²</code>
+<p>La esperanza es la media ponderada de los valores, usando las probabilidades como pesos: lo que obtendrías de media si repitieras el experimento muchísimas veces. La varianza mide cuánto se alejan los resultados de esa media, y la desviación típica es su raíz cuadrada.</p>
+<h2>Ejemplo</h2>
+<p>Una variable toma los valores 0, 1, 2 y 3 con probabilidades 0,1, 0,3, 0,4 y 0,2. E(X) = 0 · 0,1 + 1 · 0,3 + 2 · 0,4 + 3 · 0,2 = <strong>1,7</strong>. E(X²) = 0 + 0,3 + 1,6 + 1,8 = 3,7, así que la varianza es 3,7 − 1,7² = 0,81 y la desviación típica, 0,9.</p>
+<h2>Juegos y apuestas</h2>
+<p>Si los valores son lo que ganas (en positivo) o pierdes (en negativo), la esperanza dice si el juego te conviene a la larga. Una ruleta europea que paga 35 a 1 a un número tiene esperanza 35 · 1/37 − 1 · 36/37 = −0,027: pierdes de media 2,7 céntimos por cada euro apostado.</p>
+""",
+        "faq": [
+            ("¿La esperanza tiene que ser uno de los valores posibles?", "No. Si lanzas un dado, la esperanza es 3,5, aunque nunca saldrá ese número: es la media a largo plazo."),
+            ("¿Qué hago si las probabilidades no suman 1?", "Revisa que no falte ningún valor. Si las tienes en porcentaje, tienen que sumar 100. La calculadora acepta las dos formas."),
+            ("¿Y para una variable continua?", "Se usa una integral en lugar de la suma. Para la normal, la esperanza es su media μ; tienes la calculadora de la distribución normal."),
+        ],
+        "relacionadas": ["probabilidad", "media-ponderada", "distribucion-binomial", "desviacion-tipica"],
+    },
+    {
+        "slug": "tabla-frecuencias-agrupados",
+        "titulo": "Media, mediana y moda de datos agrupados en intervalos",
+        "titulo_seo": "Calculadora de datos agrupados: media, mediana, moda, cuartiles y desviación típica por intervalos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media, la mediana, la moda, los cuartiles y la desviación típica de datos agrupados en intervalos, con la tabla de frecuencias.",
+        "palabras": ["datos agrupados", "media datos agrupados", "mediana datos agrupados", "moda datos agrupados", "tabla de frecuencias intervalos", "marca de clase", "frecuencia acumulada"],
+        "intro": "Escribe cada intervalo con su límite inferior, su límite superior y su frecuencia (cuántos datos hay), separados por espacios. Separa los intervalos con punto y coma.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Intervalos y frecuencias", "tipo": "texto", "valor": "0 10 5; 10 20 8; 20 30 12; 30 40 4; 40 50 1", "ejemplo": "Por ejemplo: 0 10 5; 10 20 8; 20 30 12", "ayuda": "Ordenados de menor a mayor. «0 10 5» significa: 5 datos entre 0 y 10."},
+        ],
+        "calculo": r"""
+var filas = String(v.datos || "").split(/[;\n]+/), I = [];
+for (var i = 0; i < filas.length; i++) {
+  var t = filas[i].trim();
+  if (t === "") continue;
+  var tr = t.split(/\s+/).map(function (z) { return Number(z.replace(",", ".")); });
+  if (tr.length !== 3 || !tr.every(isFinite)) return "En «" + t + "» tiene que haber tres números: límite inferior, límite superior y frecuencia.";
+  if (!(tr[1] > tr[0])) return "En «" + t + "» el límite superior tiene que ser mayor que el inferior.";
+  if (tr[2] < 0) return "Las frecuencias no pueden ser negativas.";
+  I.push({ a: tr[0], b: tr[1], f: tr[2], x: (tr[0] + tr[1]) / 2 });
+}
+if (I.length < 2) return "Escribe al menos dos intervalos.";
+for (var j = 1; j < I.length; j++) if (I[j].a < I[j - 1].b - 1e-9) return "Los intervalos tienen que ir ordenados y sin solaparse.";
+var N = I.reduce(function (s, c) { return s + c.f; }, 0);
+if (!(N > 0)) return "La suma de las frecuencias tiene que ser mayor que 0.";
+var media = I.reduce(function (s, c) { return s + c.x * c.f; }, 0) / N;
+var sc = I.reduce(function (s, c) { return s + c.f * (c.x - media) * (c.x - media); }, 0);
+var acum = 0;
+I.forEach(function (c) { c.F0 = acum; acum += c.f; c.F = acum; });
+function cuantil(q) {
+  var pos = q * N;
+  for (var k = 0; k < I.length; k++) if (I[k].F >= pos && I[k].f > 0) return I[k].a + (pos - I[k].F0) / I[k].f * (I[k].b - I[k].a);
+  return I[I.length - 1].b;
+}
+var m = 0;
+for (var k2 = 1; k2 < I.length; k2++) if (I[k2].f > I[m].f) m = k2;
+var d1 = I[m].f - (m > 0 ? I[m - 1].f : 0), d2 = I[m].f - (m < I.length - 1 ? I[m + 1].f : 0);
+var moda = d1 + d2 > 0 ? I[m].a + d1 / (d1 + d2) * (I[m].b - I[m].a) : I[m].x;
+var f = function (z) { return z.toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+return [
+  ["Media", media, "num"],
+  ["Mediana", cuantil(0.5), "num"],
+  ["Moda", moda, "num"],
+  ["Intervalo modal", "[" + f(I[m].a) + ", " + f(I[m].b) + ")", "texto"],
+  ["Primer y tercer cuartil (Q1 y Q3)", f(cuantil(0.25)) + " y " + f(cuantil(0.75)), "texto"],
+  ["Desviación típica (población)", Math.sqrt(sc / N), "num"],
+  ["Desviación típica (muestra)", N > 1 ? Math.sqrt(sc / (N - 1)) : 0, "num"],
+  ["Número total de datos (N)", N, "num"],
+  ["Tabla: marca de clase, frecuencia, acumulada y %", I.map(function (c) { return f(c.x) + ": " + f(c.f) + " · " + f(c.F) + " · " + f(c.f / N * 100) + " %"; }).join("  |  "), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas</h2>
+<p>Cuando los datos están agrupados se usa la <strong>marca de clase</strong> (el punto medio de cada intervalo, xᵢ) como representante de todos los datos del intervalo.</p>
+<code class="formula">media = Σ xᵢ · fᵢ / N</code>
+<code class="formula">mediana = Lᵢ + (N/2 − Fᵢ₋₁) / fᵢ · a</code>
+<code class="formula">moda = Lᵢ + d₁ / (d₁ + d₂) · a</code>
+<p>Lᵢ es el límite inferior del intervalo que contiene la mediana (el primero cuya frecuencia acumulada llega a N/2), Fᵢ₋₁ la frecuencia acumulada hasta el anterior, fᵢ su frecuencia y a su amplitud. En la moda, d₁ y d₂ son las diferencias entre la frecuencia del intervalo modal y las de los intervalos de antes y de después. Los cuartiles se calculan como la mediana, con N/4 y 3N/4.</p>
+<h2>Ejemplo</h2>
+<p>Con 5, 8, 12, 4 y 1 datos en los intervalos de 0 a 50 de 10 en 10 (N = 30), las marcas son 5, 15, 25, 35 y 45. Media = 630 / 30 = <strong>21</strong>. La mediana cae en [20, 30): 20 + (15 − 13) / 12 · 10 = 21,67. La moda: 20 + 4 / (4 + 8) · 10 = 23,33. La desviación típica de la población es √(3.120 / 30) = 10,2.</p>
+<p>Los resultados son aproximados: suponen que los datos están repartidos de forma uniforme dentro de cada intervalo. La fórmula de la moda da el mejor resultado cuando todos los intervalos tienen la misma amplitud.</p>
+""",
+        "faq": [
+            ("¿Qué es la marca de clase?", "El punto medio del intervalo: (límite inferior + límite superior) / 2. En [10, 20) es 15."),
+            ("¿Por qué la media no coincide con la de los datos originales?", "Porque al agrupar se pierde información y cada dato se sustituye por la marca de su intervalo. La diferencia suele ser pequeña."),
+            ("¿Qué hago con intervalos de distinta amplitud?", "La media, la mediana y los cuartiles funcionan igual. Para la moda, lo correcto sería usar la densidad de frecuencia (frecuencia / amplitud), así que tómala como orientativa."),
+        ],
+        "relacionadas": ["media-mediana-moda", "percentiles-cuartiles", "desviacion-tipica", "coeficiente-variacion"],
+    },
 ]
