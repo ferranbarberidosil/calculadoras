@@ -2313,4 +2313,226 @@ return [
         ],
         "relacionadas": ["enps-satisfaccion-empleados", "churn-mrr-suscripciones", "valor-vida-cliente-ltv", "porcentaje"],
     },
+    {
+        "slug": "descuento-ventas-extra-necesarias",
+        "titulo": "Ventas extra necesarias para compensar un descuento",
+        "titulo_seo": "Calculadora: cuánto más tengo que vender para compensar un descuento o una rebaja",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas unidades más tienes que vender para ganar lo mismo después de hacer un descuento, según tu precio y tu coste.",
+        "palabras": ["cuanto vender para compensar un descuento", "descuento y margen", "rebajas beneficio", "ventas extra descuento", "afecta el descuento al beneficio", "promocion rentable"],
+        "intro": "Escribe el precio, lo que te cuesta cada unidad y el descuento que quieres hacer. Te decimos cuánto tienen que subir las ventas para ganar lo mismo.",
+        "campos": [
+            {"id": "pre", "etiqueta": "Precio de venta normal (sin IVA)", "valor": 40, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "cos", "etiqueta": "Coste variable por unidad", "valor": 24, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "des", "etiqueta": "Descuento", "valor": 20, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "uds", "etiqueta": "Unidades que vendes sin descuento", "valor": 100, "unidad": "unidades", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var m1 = v.pre - v.cos;
+var p2 = v.pre * (1 - v.des / 100);
+var m2 = p2 - v.cos;
+if (m1 <= 0) return "El precio normal tiene que ser mayor que el coste.";
+if (m2 <= 0) return "Con este descuento vendes por debajo del coste: cada unidad extra te hace perder más dinero.";
+var u2 = v.uds * m1 / m2;
+return [
+  ["Aumento de ventas necesario", (m1 / m2 - 1) * 100, "pct"],
+  ["Unidades que necesitas vender", u2, "num"],
+  ["Precio con descuento", p2, "eur"],
+  ["Margen por unidad sin descuento", m1, "eur"],
+  ["Margen por unidad con descuento", m2, "eur"],
+  ["Beneficio a igualar", v.uds * m1, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">margen con descuento = precio × (1 − descuento) − coste</code>
+<code class="formula">unidades necesarias = unidades actuales × margen sin descuento / margen con descuento</code>
+<h2>Ejemplo</h2>
+<p>Vendes a 40 € algo que te cuesta 24 €: ganas 16 € por unidad. Con un 20 % de descuento lo vendes a 32 € y solo ganas 8 €. Para ganar los mismos 1.600 € que con 100 unidades, tienes que vender <strong>200 unidades: el doble</strong>.</p>
+<h2>Por qué sorprende tanto</h2>
+<p>El descuento sale entero de tu margen, no del precio. Cuanto más estrecho es el margen, más ventas extra hacen falta: con un margen del 40 %, un descuento del 20 % se come la mitad del beneficio por unidad.</p>
+""",
+        "faq": [
+            ("¿Entonces nunca compensa hacer descuentos?", "Puede compensar si atrae clientes que luego repiten, si liquidas stock que se iba a quedar sin vender o si los costes fijos ya están cubiertos. Pero conviene hacer esta cuenta antes."),
+            ("¿Qué coste pongo?", "Solo el coste variable de cada unidad: compra o fabricación, envío, comisiones. Los costes fijos no cambian por vender más."),
+            ("¿Y si en vez de bajar el precio regalo algo?", "Un regalo cuesta lo que te cuesta a ti, no su precio de venta, así que suele comerse menos margen que un descuento del mismo valor para el cliente."),
+        ],
+        "relacionadas": ["margen-contribucion", "descuento", "margen-beneficio", "elasticidad-precio-demanda"],
+    },
+    {
+        "slug": "umbral-envio-gratis",
+        "titulo": "Umbral de envío gratis",
+        "titulo_seo": "Calculadora del envío gratis: a partir de qué importe ofrecerlo sin perder dinero",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula a partir de qué importe de pedido puedes ofrecer el envío gratis sin perder dinero, según tu margen y lo que te cuesta cada envío.",
+        "palabras": ["envio gratis a partir de", "umbral envio gratis", "pedido minimo envio gratis", "cuanto cobrar el envio", "envio gratuito tienda online", "coste de envio ecommerce"],
+        "intro": "Escribe tu margen, lo que te cuesta cada envío, tu ticket medio y el beneficio mínimo que quieres por pedido. Te damos el importe mínimo para el envío gratis.",
+        "campos": [
+            {"id": "mar", "etiqueta": "Margen bruto sobre el precio de venta", "valor": 35, "unidad": "%", "min": 1, "max": 100, "paso": 1, "ayuda": "Lo que te queda de cada euro vendido tras pagar el producto."},
+            {"id": "env", "etiqueta": "Coste de cada envío", "valor": 6, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "ben", "etiqueta": "Beneficio mínimo que quieres por pedido", "valor": 5, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "tic", "etiqueta": "Ticket medio actual", "valor": 38, "unidad": "€", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var m = v.mar / 100;
+var umb = (v.env + v.ben) / m;
+var benAct = v.tic * m - v.env;
+return [
+  ["Importe mínimo para el envío gratis", umb, "eur"],
+  ["Importe para no perder dinero con el envío", v.env / m, "eur"],
+  ["Beneficio de un pedido medio pagando tú el envío", benAct, "eur"],
+  umb > v.tic ? ["Lo que le falta a tu ticket medio", umb - v.tic, "eur"] : ["Tu ticket medio ya supera el umbral en", v.tic - umb, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">importe mínimo = (coste del envío + beneficio mínimo) / margen</code>
+<p>Cada euro de pedido deja el margen en porcentaje; hace falta un pedido lo bastante grande para que ese margen pague el envío y además deje el beneficio que quieres.</p>
+<h2>Ejemplo</h2>
+<p>Con un margen del 35 %, un envío de 6 € y un beneficio mínimo de 5 € por pedido, el envío gratis debería empezar en (6 + 5) / 0,35 = <strong>31,43 €</strong>. Solo para no perder dinero bastaría con 17,14 €. Con un ticket medio de 38 €, ya estás por encima.</p>
+<h2>Cómo elegir el umbral</h2>
+<p>Muchas tiendas lo ponen algo por encima del ticket medio actual: así el envío gratis anima a añadir un producto más y sube el ticket. Si lo pones muy por debajo, regalas el envío a pedidos que ya ibas a recibir.</p>
+""",
+        "faq": [
+            ("¿El margen incluye el IVA?", "Usa el margen sobre el precio sin IVA y compara el resultado con importes sin IVA, o súmale el IVA al final para mostrarlo en la web."),
+            ("¿Y las devoluciones?", "Si tienes muchas devoluciones gratuitas, súmale al coste del envío la parte proporcional de los envíos de vuelta."),
+            ("¿Es mejor subir los precios y dar siempre envío gratis?", "Es otra opción habitual. Con esta calculadora puedes ver cuánto tendría que subir el precio medio para cubrir el envío."),
+        ],
+        "relacionadas": ["ticket-medio", "margen-beneficio", "peso-volumetrico", "tasa-conversion-ecommerce"],
+    },
+    {
+        "slug": "plan-anual-o-mensual",
+        "titulo": "Plan anual o mensual: descuento real",
+        "titulo_seo": "Calculadora: pagar una suscripción anual o mensual, descuento real y meses gratis",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Compara el precio de una suscripción mensual con el plan anual: cuánto te ahorras, qué descuento es y a partir de cuántos meses compensa.",
+        "palabras": ["plan anual o mensual", "suscripcion anual vs mensual", "descuento plan anual", "compensa pagar anual", "meses gratis plan anual", "precio anual suscripcion"],
+        "intro": "Escribe el precio al mes del plan mensual y el precio del plan anual. Te decimos cuánto ahorras y cuántos meses tienes que usarlo para que compense.",
+        "campos": [
+            {"id": "men", "etiqueta": "Precio del plan mensual (al mes)", "valor": 12.99, "unidad": "€", "min": 0, "paso": 0.01},
+            {"id": "anu", "etiqueta": "Precio del plan anual (total del año)", "valor": 119.99, "unidad": "€", "min": 0, "paso": 0.01},
+        ],
+        "calculo": r"""
+if (v.men <= 0) return "Escribe el precio del plan mensual.";
+var a12 = v.men * 12;
+var ah = a12 - v.anu;
+var r = [
+  ["Ahorro al año con el plan anual", ah, "eur"],
+  ["Descuento del plan anual", ah / a12 * 100, "pct"],
+  ["Precio al mes del plan anual", v.anu / 12, "eur"],
+  ["Meses gratis equivalentes", ah / v.men, "num"],
+  ["Meses de uso a partir de los que compensa el anual", Math.ceil(v.anu / v.men - 1e-9), "int"],
+];
+if (ah <= 0) r.push(["Aviso", "El plan anual no sale más barato que pagar 12 meses", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ahorro = precio mensual × 12 − precio anual</code>
+<code class="formula">descuento = ahorro / (precio mensual × 12) × 100</code>
+<code class="formula">meses para que compense = precio anual / precio mensual (redondeado hacia arriba)</code>
+<h2>Ejemplo</h2>
+<p>Un servicio cuesta 12,99 € al mes o 119,99 € al año. Doce meses sueltos son 155,88 €, así que el anual ahorra 35,89 €: un <strong>23 % de descuento</strong>, casi 2,8 meses gratis. Pero solo compensa si lo vas a usar al menos 10 meses: si lo usarías 9, pagar mes a mes sale más barato (116,91 €).</p>
+<h2>Cómo decidir</h2>
+<p>El anual compensa si estás seguro de usarlo casi todo el año. Si lo usas por temporadas o lo estás probando, el mensual te deja darte de baja sin perder dinero.</p>
+""",
+        "faq": [
+            ("¿Me devuelven el dinero si cancelo el anual?", "Depende de las condiciones de cada servicio. Muchos no devuelven la parte no usada: léelas antes de pagar."),
+            ("¿Sirve para vender suscripciones?", "Sí: si tienes un negocio, te dice qué descuento estás dando con tu plan anual y cuántos meses regalas."),
+        ],
+        "relacionadas": ["churn-mrr-suscripciones", "descuento", "precio-unitario-oferta", "porcentaje"],
+    },
+    {
+        "slug": "cuota-de-mercado",
+        "titulo": "Cuota de mercado",
+        "titulo_seo": "Calculadora de la cuota de mercado y de las ventas necesarias para una cuota objetivo",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la cuota de mercado de tu empresa, la cuota relativa frente al líder y cuánto tendrías que vender para alcanzar una cuota objetivo.",
+        "palabras": ["cuota de mercado", "como calcular la cuota de mercado", "market share", "cuota de mercado relativa", "participacion de mercado", "porcentaje de mercado"],
+        "intro": "Escribe tus ventas, las ventas totales del mercado y las del líder. Te damos tu cuota, la cuota relativa y las ventas que necesitas para tu objetivo.",
+        "campos": [
+            {"id": "tus", "etiqueta": "Tus ventas", "valor": 1200000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "También puedes usar unidades, siempre que todo esté en la misma medida."},
+            {"id": "mer", "etiqueta": "Ventas totales del mercado", "valor": 15000000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "lid", "etiqueta": "Ventas del líder (o del mayor competidor)", "valor": 4500000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "obj", "etiqueta": "Cuota objetivo", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+        ],
+        "calculo": r"""
+if (v.tus > v.mer) return "Tus ventas no pueden ser mayores que las del mercado entero.";
+var r = [
+  ["Tu cuota de mercado", v.tus / v.mer * 100, "pct"],
+];
+if (v.lid > 0) {
+  r.push(["Cuota del líder", v.lid / v.mer * 100, "pct"]);
+  r.push(["Cuota relativa (tus ventas / líder)", v.tus / v.lid, "num"]);
+}
+var nec = v.mer * v.obj / 100;
+r.push(["Ventas para la cuota objetivo", nec, "eur"]);
+r.push(["Ventas que te faltan", Math.max(0, nec - v.tus), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">cuota de mercado = tus ventas / ventas del mercado × 100</code>
+<code class="formula">cuota relativa = tus ventas / ventas del líder</code>
+<code class="formula">ventas para la cuota objetivo = ventas del mercado × cuota objetivo</code>
+<h2>Ejemplo</h2>
+<p>Si vendes 1,2 millones en un mercado de 15 millones, tu cuota es del <strong>8 %</strong>. El líder vende 4,5 millones (30 %), así que tu cuota relativa es 0,27: vendes algo más de una cuarta parte que él. Para llegar al 10 % necesitarías vender 1,5 millones con el mercado del mismo tamaño: 300.000 € más.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una cuota relativa mayor que 1 significa que eres el líder. Recuerda que el mercado también cambia: si crece, tu cuota puede bajar aunque vendas más.</p>
+""",
+        "faq": [
+            ("¿De dónde saco el tamaño del mercado?", "De estudios de asociaciones del sector, institutos de estadística, informes de consultoras o de las cuentas que publican tus competidores en el registro mercantil."),
+            ("¿En euros o en unidades?", "Las dos son válidas y pueden dar resultados distintos: una marca cara puede tener poca cuota en unidades y mucha en euros."),
+        ],
+        "relacionadas": ["porcentaje", "variacion-porcentual", "ticket-medio", "roas-publicidad"],
+    },
+    {
+        "slug": "elasticidad-precio-demanda",
+        "titulo": "Elasticidad precio de la demanda",
+        "titulo_seo": "Calculadora de la elasticidad precio de la demanda y del efecto en los ingresos",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la elasticidad precio de la demanda con el método del punto medio a partir de dos precios y dos cantidades, y cómo cambian los ingresos.",
+        "palabras": ["elasticidad precio de la demanda", "calcular elasticidad", "elasticidad punto medio", "demanda elastica inelastica", "elasticidad arco", "efecto de subir el precio en las ventas"],
+        "intro": "Escribe el precio y las unidades vendidas antes y después de un cambio de precio. Te damos la elasticidad y qué ha pasado con los ingresos.",
+        "campos": [
+            {"id": "p1", "etiqueta": "Precio inicial", "valor": 10, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "q1", "etiqueta": "Unidades vendidas al precio inicial", "valor": 1000, "unidad": "unidades", "min": 0, "paso": 1},
+            {"id": "p2", "etiqueta": "Precio nuevo", "valor": 12, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "q2", "etiqueta": "Unidades vendidas al precio nuevo", "valor": 850, "unidad": "unidades", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.p1 === v.p2) return "Los dos precios tienen que ser distintos.";
+if (v.p1 + v.p2 <= 0 || v.q1 + v.q2 <= 0) return "Escribe precios y cantidades mayores que 0.";
+var dq = (v.q2 - v.q1) / ((v.q1 + v.q2) / 2);
+var dp = (v.p2 - v.p1) / ((v.p1 + v.p2) / 2);
+var e = dq / dp;
+var a = Math.abs(e);
+var tipo = a > 1 ? "Elástica: la cantidad cambia más que el precio" : (a < 1 ? "Inelástica: la cantidad cambia menos que el precio" : "Unitaria");
+var i1 = v.p1 * v.q1, i2 = v.p2 * v.q2;
+return [
+  ["Elasticidad precio (punto medio)", e, "num"],
+  ["Tipo de demanda", tipo, "texto"],
+  ["Cambio del precio", (v.p2 - v.p1) / v.p1 * 100, "pct"],
+  ["Cambio de las unidades", v.q1 > 0 ? (v.q2 - v.q1) / v.q1 * 100 : 0, "pct"],
+  ["Ingresos antes", i1, "eur"],
+  ["Ingresos después", i2, "eur"],
+  ["Cambio de los ingresos", i2 - i1, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa el método del punto medio (elasticidad arco), que da el mismo resultado tanto si el precio sube como si baja:</p>
+<code class="formula">elasticidad = [(Q2 − Q1) / ((Q1 + Q2) / 2)] / [(P2 − P1) / ((P1 + P2) / 2)]</code>
+<h2>Ejemplo</h2>
+<p>Subes el precio de 10 € a 12 € y las ventas bajan de 1.000 a 850 unidades. La cantidad cambia −16,2 % y el precio +18,2 % (sobre el punto medio): la elasticidad es <strong>−0,89</strong>, una demanda inelástica. Por eso los ingresos suben, de 10.000 € a 10.200 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La elasticidad suele ser negativa: si sube el precio, se vende menos. Si su valor absoluto es menor que 1, subir el precio aumenta los ingresos; si es mayor que 1, los reduce. Ten en cuenta que entre las dos fechas pueden haber cambiado otras cosas (temporada, competencia, publicidad).</p>
+""",
+        "faq": [
+            ("¿Por qué el punto medio y no el cambio simple?", "Porque con el cambio simple sale una elasticidad distinta si el precio sube o si baja entre los mismos dos valores. El punto medio lo evita."),
+            ("¿Qué productos suelen ser inelásticos?", "Los de primera necesidad, los que tienen pocos sustitutos y los que suponen poco gasto, como la sal o los medicamentos."),
+            ("¿Más ingresos significa más beneficio?", "No siempre: si subes el precio y vendes menos, además ahorras el coste de las unidades que dejas de vender, así que el beneficio puede subir aunque los ingresos bajen."),
+        ],
+        "relacionadas": ["variacion-porcentual", "descuento-ventas-extra-necesarias", "margen-contribucion", "porcentaje-de-aumento-precio"],
+    },
 ]

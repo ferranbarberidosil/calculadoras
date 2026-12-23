@@ -20,16 +20,28 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] descuento-ventas-extra-necesarias — cuánto más tengo que vender para compensar un descuento (compras-y-negocio)
-- [ ] umbral-envio-gratis — a partir de qué importe ofrecer el envío gratis sin perder dinero (compras-y-negocio)
-- [ ] plan-anual-o-mensual — descuento real de pagar un plan anual frente al mensual (compras-y-negocio)
-- [ ] cuota-de-mercado — cuota de mercado de una empresa y ventas necesarias para una cuota objetivo (compras-y-negocio)
-- [ ] elasticidad-precio-demanda — elasticidad precio de la demanda e ingresos al cambiar el precio (compras-y-negocio)
+- [ ] precio-venta-con-margen — precio de venta para conseguir un margen concreto sobre el precio (compras-y-negocio)
+- [ ] coste-unitario-produccion — coste por unidad de un lote con materiales, mano de obra y costes fijos (compras-y-negocio)
+- [ ] ventas-por-metro-cuadrado — ventas y beneficio por metro cuadrado de una tienda (compras-y-negocio)
+- [ ] ratio-solvencia-endeudamiento-empresa — ratios de solvencia, endeudamiento y autonomía financiera de una empresa (compras-y-negocio)
+- [ ] tasa-retencion-clientes — tasa de retención y de recompra de clientes (compras-y-negocio)
+- [ ] rentabilidad-por-empleado-hora-tienda — ventas por hora de apertura y por empleado de un comercio (compras-y-negocio)
+- [ ] coste-devoluciones-ecommerce — cuánto cuestan las devoluciones a una tienda online (compras-y-negocio)
+- [ ] precio-hora-maquina — coste por hora de una máquina con amortización, energía y mantenimiento (compras-y-negocio)
+- [ ] mermas-alimentacion — porcentaje de merma y coste real del producto aprovechable (compras-y-negocio)
+- [ ] break-even-restaurante — cuántos cubiertos al día necesita un restaurante para cubrir gastos (compras-y-negocio)
+- [ ] rentabilidad-maquina-vending — rentabilidad de una máquina de vending (compras-y-negocio)
+- [ ] precio-dropshipping — precio de venta y margen en dropshipping con comisiones y anuncios (compras-y-negocio)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] descuento-ventas-extra-necesarias — publicada el 2026-12-23
+- [x] umbral-envio-gratis — publicada el 2026-12-23
+- [x] plan-anual-o-mensual — publicada el 2026-12-23
+- [x] cuota-de-mercado — publicada el 2026-12-23
+- [x] elasticidad-precio-demanda — publicada el 2026-12-23
 - [x] margen-contribucion — publicada el 2026-12-23
 - [x] ebitda-margen — publicada el 2026-12-23
 - [x] periodo-recuperacion-payback — publicada el 2026-12-23
