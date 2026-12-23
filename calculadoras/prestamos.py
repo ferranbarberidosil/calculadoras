@@ -4743,4 +4743,253 @@ return r;
         ],
         "relacionadas": ["vender-piso-con-hipoteca", "cuota-hipoteca-segun-sueldo-pareja", "cambiar-hipoteca-de-banco", "sueldo-necesario-hipoteca"],
     },
+{
+        "slug": "interes-equivalente-periodos",
+        "titulo": "Convertir un interés mensual, trimestral, anual o diario",
+        "titulo_seo": "Interés equivalente: pasar de mensual a anual, trimestral o diario",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Convierte un tipo de interés mensual, diario, trimestral, semestral o anual en su equivalente en los demás periodos, con interés compuesto o simple.",
+        "palabras": ["interes mensual a anual", "tasa equivalente", "interes anual a mensual", "convertir tasa de interes", "interes diario a anual", "tasa efectiva periodica", "interes trimestral a anual"],
+        "intro": "Escribe el tipo de interés, a qué periodo corresponde y si se acumula (compuesto) o no (simple). Verás su equivalente al día, al mes, al trimestre, al semestre y al año.",
+        "campos": [
+            {"id": "tasa", "etiqueta": "Tipo de interés", "valor": 1, "unidad": "%", "min": 0, "paso": 0.01},
+            {"id": "per", "etiqueta": "Ese interés es", "tipo": "opciones", "valor": 12, "opciones": [(365, "Diario"), (12, "Mensual"), (4, "Trimestral"), (2, "Semestral"), (1, "Anual")]},
+            {"id": "modo", "etiqueta": "Cómo se aplica", "tipo": "opciones", "valor": "comp", "opciones": [("comp", "Compuesto: los intereses generan intereses"), ("simp", "Simple: proporcional, sin acumular")]},
+        ],
+        "calculo": r"""
+var r = (Number(v.tasa) || 0) / 100, m = Number(v.per);
+if (!(r >= 0) || !(m > 0)) return "Escribe el tipo de interés.";
+var comp = v.modo === "comp";
+var anual = comp ? Math.pow(1 + r, m) - 1 : r * m;
+function eq(k) { return comp ? Math.pow(1 + anual, 1 / k) - 1 : anual / k; }
+return [
+  ["Equivalente anual", anual * 100, "pct"],
+  ["Equivalente semestral", eq(2) * 100, "pct"],
+  ["Equivalente trimestral", eq(4) * 100, "pct"],
+  ["Equivalente mensual", eq(12) * 100, "pct"],
+  ["Equivalente diario", eq(365) * 100, "pct"],
+  ["Interés nominal anual (mensual × 12)", eq(12) * 12 * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Dos tipos de interés son <strong>equivalentes</strong> si, aplicados al mismo dinero durante el mismo tiempo, dan el mismo resultado. Con interés compuesto, los intereses de cada periodo se suman al capital y generan intereses a su vez:</p>
+<code class="formula">anual = (1 + tipo del periodo)^(periodos por año) − 1 · tipo de otro periodo = (1 + anual)^(1 / k) − 1</code>
+<p>Con interés simple, los tipos son proporcionales: el anual es el mensual por 12, el trimestral es el anual entre 4, etc.</p>
+<h2>Ejemplo</h2>
+<p>Un 1 % mensual compuesto equivale a un <strong>12,68 % anual</strong>, un 6,15 % semestral, un 3,03 % trimestral y un 0,0327 % diario. Con interés simple, el mismo 1 % mensual sería un 12 % anual: esa cifra es el interés nominal (TIN) que aparece en muchos contratos.</p>
+<h2>Para qué sirve</h2>
+<p>Para comparar ofertas que expresan el interés en periodos distintos: un préstamo rápido al 0,8 % diario, una tarjeta al 2 % mensual o un depósito al 3 % anual. La cifra anual compuesta es la que se acerca a la TAE (sin contar comisiones).</p>
+""",
+        "faq": [
+            ("¿Por qué el 1 % mensual no es el 12 % anual?", "Porque cada mes los intereses se suman al capital y al mes siguiente también generan intereses. Sin esa acumulación (interés simple) sí sería el 12 %."),
+            ("¿Qué diferencia hay entre TIN y TAE?", "El TIN es el interés nominal anual, proporcional al del periodo. La TAE tiene en cuenta la acumulación de intereses y, en los préstamos, también las comisiones."),
+            ("¿Qué año uso para el interés diario?", "Esta calculadora usa 365 días. Algunos bancos usan 360 días para calcular intereses, lo que encarece un poco el préstamo."),
+        ],
+        "relacionadas": ["tae", "intereses-prestamo-por-dias", "coste-minicredito", "tae-prestamo-comisiones"],
+    },
+    {
+        "slug": "hipoteca-local-comercial",
+        "titulo": "Hipoteca para un local comercial o una nave",
+        "titulo_seo": "Hipoteca para local comercial o nave: cuota, entrada y rentabilidad",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula la cuota de una hipoteca para un local o nave, el ahorro que necesitas con menos financiación y si el alquiler cubre la cuota.",
+        "palabras": ["hipoteca local comercial", "hipoteca nave industrial", "financiacion local comercial", "cuanto financian un local", "hipoteca local para alquilar", "prestamo compra local"],
+        "intro": "Escribe el precio del local, el porcentaje que financia el banco, el interés y el plazo. Verás la cuota, el dinero que tienes que poner tú y, si lo alquilas, qué parte de la cuota cubre el alquiler.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del local o nave", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "fin", "etiqueta": "Porcentaje que financia el banco", "valor": 60, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "En locales y naves los bancos suelen financiar entre el 50 y el 70 % del valor, menos que en una vivienda habitual."},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 4.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 15, "unidad": "años", "min": 1, "max": 30, "paso": 1},
+            {"id": "gas", "etiqueta": "Impuestos y gastos de la compra", "valor": 10, "unidad": "%", "min": 0, "paso": 0.5, "ayuda": "ITP o IVA y AJD según el caso y tu comunidad, más notaría, registro y gestoría. Consulta el tipo de tu comunidad."},
+            {"id": "alq", "etiqueta": "Alquiler mensual que cobrarías (0 si es para ti)", "valor": 900, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var V = Number(v.precio), f = (Number(v.fin) || 0) / 100, i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12), g = (Number(v.gas) || 0) / 100, A = Number(v.alq) || 0;
+if (!(V > 0)) return "Escribe el precio del local.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var P = V * f, c = P === 0 ? 0 : (i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)));
+var r = [
+  ["Cuota mensual", c, "eur"],
+  ["Importe de la hipoteca", P, "eur0"],
+  ["Dinero que pones tú (entrada + gastos)", V - P + V * g, "eur0"],
+  ["Intereses totales", c * n - P, "eur"],
+  ["Coste total del local (precio + gastos + intereses)", V + V * g + c * n - P, "eur0"],
+];
+if (A > 0 && c > 0) {
+  r.push(["Parte de la cuota que cubre el alquiler", A / c * 100, "pct"]);
+  r.push(["Diferencia mensual (alquiler − cuota)", A - c, "eur"]);
+  r.push(["Rentabilidad bruta del alquiler sobre el precio", A * 12 / V * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El banco presta un porcentaje del precio (o de la tasación, si es menor) y la cuota se calcula con el sistema francés, igual que en una hipoteca de vivienda:</p>
+<code class="formula">cuota = préstamo × i ÷ (1 − (1 + i)^−n) · i = TIN ÷ 12 · n = meses</code>
+<p>El resto del precio y todos los impuestos y gastos los pones tú.</p>
+<h2>Ejemplo</h2>
+<p>Un local de 150.000 € financiado al 60 % (90.000 €) al 4,5 % a 15 años tiene una cuota de <strong>688,49 €</strong> y 33.928,91 € de intereses. Con un 10 % de impuestos y gastos, necesitas 75.000 € de ahorro. Si lo alquilas por 900 € al mes, el alquiler cubre el 130,7 % de la cuota y la rentabilidad bruta es del 7,2 %.</p>
+<h2>Diferencias con una hipoteca de vivienda</h2>
+<p>En locales y naves los bancos financian menos, cobran más interés y dan plazos más cortos, porque son inmuebles más difíciles de vender. Además, en un local nuevo o comprado a una empresa suele pagarse IVA en lugar de ITP. Pide a tu gestor el impuesto exacto antes de firmar.</p>
+""",
+        "faq": [
+            ("¿Cuánto financian los bancos para un local?", "Lo habitual es entre el 50 y el 70 % del precio o de la tasación. Con buenos ingresos o garantías adicionales a veces se consigue algo más."),
+            ("¿El alquiler cuenta para conseguir la hipoteca?", "Muchos bancos tienen en cuenta una parte de la renta del alquiler si ya hay un inquilino con contrato, pero sobre todo miran tus ingresos."),
+            ("¿Puedo pedir una hipoteca de vivienda para un local?", "No. El préstamo depende del uso del inmueble, y un local o nave tiene condiciones propias de financiación comercial."),
+        ],
+        "relacionadas": ["hipoteca", "hipoteca-segunda-vivienda", "rentabilidad-con-hipoteca", "porcentaje-financiacion-hipoteca"],
+    },
+    {
+        "slug": "leasing-o-prestamo-empresa",
+        "titulo": "Leasing o préstamo para una empresa: qué sale mejor",
+        "titulo_seo": "Leasing o préstamo para maquinaria o vehículo de empresa: comparativa",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara el leasing y el préstamo para comprar maquinaria o un vehículo de empresa: cuota, opción de compra y coste total de cada uno.",
+        "palabras": ["leasing o prestamo", "leasing vs prestamo empresa", "comparar leasing prestamo", "leasing maquinaria", "financiar vehiculo empresa", "leasing autonomo o prestamo"],
+        "intro": "Escribe el precio sin IVA del bien, el plazo y las condiciones de cada opción. Verás la cuota del leasing y la del préstamo, y cuál cuesta menos en total.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio del bien sin IVA", "valor": 40000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 60, "unidad": "meses", "min": 1, "max": 180, "paso": 1},
+            {"id": "til", "etiqueta": "Interés del leasing", "valor": 5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "vr", "etiqueta": "Opción de compra (valor residual)", "valor": 800, "unidad": "€", "min": 0, "paso": 50, "ayuda": "Lo que pagas al final para quedarte el bien. Suele ser igual a una cuota."},
+            {"id": "tip", "etiqueta": "Interés del préstamo (TIN)", "valor": 6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "com", "etiqueta": "Comisión de apertura del préstamo", "valor": 1, "unidad": "%", "min": 0, "paso": 0.1},
+        ],
+        "calculo": r"""
+var P = Number(v.precio), n = Math.round(Number(v.meses)), il = (Number(v.til) || 0) / 1200, VR = Number(v.vr) || 0, ip = (Number(v.tip) || 0) / 1200, com = (Number(v.com) || 0) / 100;
+if (!(P > 0)) return "Escribe el precio del bien.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (VR >= P) return "La opción de compra tiene que ser menor que el precio.";
+var ad = il === 0 ? n : (1 - Math.pow(1 + il, -n)) / il * (1 + il);
+var cl = (P - VR / Math.pow(1 + il, n)) / ad;
+var tl = cl * n + VR;
+var cp = ip === 0 ? P / n : P * ip / (1 - Math.pow(1 + ip, -n));
+var tp = cp * n + P * com;
+return [
+  ["Opción más barata", tl < tp ? "Leasing" : (tp < tl ? "Préstamo" : "Iguales"), "texto"],
+  ["Cuota mensual del leasing (sin IVA)", cl, "eur"],
+  ["Total pagado con el leasing (con opción de compra)", tl, "eur"],
+  ["Cuota mensual del préstamo", cp, "eur"],
+  ["Total pagado con el préstamo (con comisión)", tp, "eur"],
+  ["Diferencia de coste", Math.abs(tl - tp), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En el <strong>leasing</strong> las cuotas se pagan al principio de cada mes y al final pagas la opción de compra. La cuota es la que hace que, descontadas al interés del leasing, las cuotas y la opción de compra sumen el precio del bien:</p>
+<code class="formula">cuota leasing = (precio − opción de compra ÷ (1 + i)^n) ÷ [(1 − (1 + i)^−n) ÷ i × (1 + i)]</code>
+<p>El <strong>préstamo</strong> se calcula con el sistema francés, sumando la comisión de apertura.</p>
+<h2>Ejemplo</h2>
+<p>Una máquina de 40.000 € a 60 meses: con un leasing al 5 % y 800 € de opción de compra, la cuota es de 740,00 € y pagas en total 45.200,14 €. Con un préstamo al 6 % y un 1 % de comisión, la cuota es de 773,31 € y pagas 46.798,72 €. Aquí el leasing sale <strong>1.598,58 € más barato</strong>.</p>
+<h2>Lo que no está en el cálculo</h2>
+<p>Las cuotas del leasing llevan IVA, que una empresa o autónomo con derecho a deducirlo recupera. Además, el leasing tiene un tratamiento fiscal propio en el impuesto sobre sociedades y en el IRPF de los autónomos, que puede adelantar el gasto deducible. Consulta con tu asesor cómo te afecta antes de decidir.</p>
+""",
+        "faq": [
+            ("¿Qué es la opción de compra del leasing?", "Es el pago final para quedarte en propiedad el bien. Si no la ejerces, lo devuelves a la entidad."),
+            ("¿El bien es mío con el leasing?", "No hasta que pagas la opción de compra: mientras tanto es de la entidad de leasing. Con el préstamo, el bien es tuyo desde el principio."),
+            ("¿Qué diferencia hay con el renting?", "En el renting no hay opción de compra y la cuota suele incluir mantenimiento y seguro. Es un alquiler, no una financiación."),
+        ],
+        "relacionadas": ["cuota-leasing", "prestamo-personal", "comparar-prestamos", "coste-factoring"],
+    },
+    {
+        "slug": "subrogacion-hipoteca-promotor",
+        "titulo": "Subrogarse en la hipoteca del promotor o pedir una nueva",
+        "titulo_seo": "Subrogación de la hipoteca del promotor: cuota y comparación con una hipoteca nueva",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara la cuota y el coste de subrogarte en la hipoteca del promotor con los de pedir una hipoteca nueva en otro banco.",
+        "palabras": ["subrogacion hipoteca promotor", "subrogarse hipoteca promotora", "subrogacion o hipoteca nueva", "obra nueva hipoteca promotor", "conviene subrogarse", "comparar subrogacion"],
+        "intro": "Escribe lo que vas a financiar y las condiciones de la hipoteca del promotor y de la hipoteca nueva que te ofrecen. Verás cuál te cuesta menos.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Importe a financiar", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "t1", "etiqueta": "Interés de la hipoteca del promotor (TIN)", "valor": 3.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "a1", "etiqueta": "Plazo de la hipoteca del promotor", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "g1", "etiqueta": "Gastos de la subrogación", "valor": 600, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "t2", "etiqueta": "Interés de la hipoteca nueva (TIN)", "valor": 2.6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "a2", "etiqueta": "Plazo de la hipoteca nueva", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "g2", "etiqueta": "Gastos de la hipoteca nueva para ti", "valor": 1200, "unidad": "€", "min": 0, "paso": 50, "ayuda": "Tasación, comisión de apertura y, si los hay, los gastos de cancelar la del promotor que te repercutan."},
+        ],
+        "calculo": r"""
+var P = Number(v.cap);
+if (!(P > 0)) return "Escribe el importe a financiar.";
+function cuota(t, a) { var i = (Number(t) || 0) / 1200, n = Math.round(Number(a) * 12); return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var n1 = Math.round(Number(v.a1) * 12), n2 = Math.round(Number(v.a2) * 12);
+if (!(n1 >= 1) || !(n2 >= 1)) return "Escribe los plazos.";
+var c1 = cuota(v.t1, v.a1), c2 = cuota(v.t2, v.a2);
+var k1 = c1 * n1 - P + (Number(v.g1) || 0), k2 = c2 * n2 - P + (Number(v.g2) || 0);
+return [
+  ["Opción más barata", k1 < k2 ? "Subrogarte en la del promotor" : (k2 < k1 ? "Hipoteca nueva" : "Iguales"), "texto"],
+  ["Cuota con la subrogación", c1, "eur"],
+  ["Cuota con la hipoteca nueva", c2, "eur"],
+  ["Coste total de la subrogación (intereses + gastos)", k1, "eur"],
+  ["Coste total de la hipoteca nueva (intereses + gastos)", k2, "eur"],
+  ["Ahorro de la opción más barata", Math.abs(k1 - k2), "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada opción se calcula la cuota con el sistema francés y el coste total, que es la suma de los intereses de todo el plazo y los gastos que pagas tú:</p>
+<code class="formula">coste total = cuota × meses − importe + gastos</code>
+<p>La opción con menor coste total es la más barata, aunque la cuota mensual también importa si vas justo.</p>
+<h2>Ejemplo</h2>
+<p>Para 150.000 € a 25 años, la hipoteca del promotor al 3,5 % tiene una cuota de 750,94 € y un coste de 75.880,61 € con 600 € de gastos. Una hipoteca nueva al 2,6 % tiene una cuota de 680,50 € y cuesta 55.351,28 € con 1.200 € de gastos: te ahorras <strong>20.529,33 €</strong>.</p>
+<h2>Qué mirar antes de decidir</h2>
+<p>Subrogarte suele ser más rápido y barato de entrada, pero las condiciones las negoció el promotor, no tú. Desde la Ley 5/2019 de crédito inmobiliario y el Real Decreto-ley 17/2018, en una hipoteca nueva el banco paga la notaría, el registro, la gestoría y el impuesto de actos jurídicos documentados; tú pagas la tasación. Pide siempre la oferta vinculante (FEIN) de las dos opciones y compara la TAE.</p>
+""",
+        "faq": [
+            ("¿Estoy obligado a subrogarme en la hipoteca del promotor?", "No. Puedes pagar el piso con una hipoteca de otro banco; el promotor cancela entonces su préstamo sobre esa vivienda."),
+            ("¿Puedo negociar las condiciones de la subrogación?", "Sí. Antes de firmar, el banco del promotor estudia tu solvencia y puedes pedirle que mejore el interés o quite vinculaciones."),
+            ("¿Y si luego quiero cambiar de banco?", "Siempre puedes llevar la hipoteca a otro banco más adelante, pagando la comisión que marque el contrato y la ley."),
+        ],
+        "relacionadas": ["cambiar-hipoteca-de-banco", "comparar-ofertas-hipoteca", "pagos-vivienda-sobre-plano", "gastos-constitucion-hipoteca"],
+    },
+    {
+        "slug": "prestamo-empeno-joyas",
+        "titulo": "Coste de empeñar joyas u oro",
+        "titulo_seo": "Empeñar oro o joyas: cuánto te prestan y cuánto pagas para recuperarlas",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto te prestan por empeñar joyas de oro según el peso y los quilates, los intereses y lo que pagas para recuperarlas.",
+        "palabras": ["empeñar oro", "empeñar joyas cuanto dan", "prestamo empeño oro", "casa de empeño intereses", "monte de piedad calculadora", "recuperar joyas empeñadas"],
+        "intro": "Escribe el peso del oro, los quilates, el precio del gramo de oro puro y las condiciones de la casa de empeño. Verás cuánto te prestan y lo que pagarás para recuperar tus joyas.",
+        "campos": [
+            {"id": "g", "etiqueta": "Peso de las joyas de oro", "valor": 20, "unidad": "g", "min": 0, "paso": 0.5},
+            {"id": "k", "etiqueta": "Quilates", "tipo": "opciones", "valor": 18, "opciones": [(24, "24 quilates (oro puro)"), (22, "22 quilates"), (18, "18 quilates (el más habitual)"), (14, "14 quilates"), (9, "9 quilates")]},
+            {"id": "pg", "etiqueta": "Precio del gramo de oro puro (24 k)", "valor": 110, "unidad": "€", "min": 0, "paso": 1, "ayuda": "Búscalo el mismo día: cambia cada día en los mercados."},
+            {"id": "pct", "etiqueta": "Porcentaje del valor que te prestan", "valor": 70, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "im", "etiqueta": "Interés mensual", "valor": 3, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "m", "etiqueta": "Meses hasta recuperarlas", "valor": 6, "unidad": "meses", "min": 1, "max": 36, "paso": 1},
+            {"id": "fija", "etiqueta": "Gastos fijos (apertura, custodia, tasación)", "valor": 0, "unidad": "€", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var g = Number(v.g), k = Number(v.k), pg = Number(v.pg), p = (Number(v.pct) || 0) / 100, im = (Number(v.im) || 0) / 100, m = Math.round(Number(v.m)), F = Number(v.fija) || 0;
+if (!(g > 0) || !(pg > 0)) return "Escribe el peso y el precio del oro.";
+if (!(p > 0)) return "Escribe el porcentaje que te prestan.";
+if (!(m >= 1)) return "Escribe los meses.";
+var val = g * k / 24 * pg, P = val * p, I = P * im * m, T = P + I + F;
+return [
+  ["Dinero que te prestan", P, "eur"],
+  ["Valor del oro de tus joyas", val, "eur"],
+  ["Intereses", I, "eur"],
+  ["Total para recuperarlas", T, "eur"],
+  ["Coste total (intereses + gastos)", I + F, "eur"],
+  ["TAE aproximada", (Math.pow(T / P, 12 / m) - 1) * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula el oro puro que tienen tus joyas: el oro de 18 quilates tiene 18 partes de oro de cada 24. Después, la casa de empeño te presta un porcentaje de su valor y te cobra un interés por cada mes:</p>
+<code class="formula">valor = gramos × quilates ÷ 24 × precio del gramo · préstamo = valor × % · intereses = préstamo × interés mensual × meses</code>
+<p>La TAE aproximada convierte el coste total en un tipo anual para compararlo con otros préstamos.</p>
+<h2>Ejemplo</h2>
+<p>20 gramos de oro de 18 quilates con el oro puro a 110 € el gramo valen 1.650 €. Si te prestan el 70 %, recibes <strong>1.155 €</strong>. Al 3 % mensual durante 6 meses pagas 207,90 € de intereses: para recuperar las joyas tienes que devolver 1.362,90 €, una TAE aproximada del 39,2 %.</p>
+<h2>Ten en cuenta</h2>
+<p>Si no devuelves el préstamo a tiempo, la casa de empeño puede subastar o quedarse las joyas. Lee bien el contrato: algunos cobran custodia, renovaciones o intereses de demora. Los montes de piedad de algunas fundaciones bancarias suelen tener intereses más bajos que las casas de empeño privadas.</p>
+""",
+        "faq": [
+            ("¿Cuánto me dan por empeñar oro?", "Normalmente entre el 50 y el 80 % del valor del oro puro de las joyas, según la casa de empeño. El diseño o las piedras rara vez se pagan."),
+            ("¿Qué pasa si no puedo devolverlo?", "Suele poder renovarse pagando los intereses. Si no, la joya sale a subasta y, si se vende por más de la deuda, en algunos casos te devuelven la diferencia."),
+            ("¿Empeñar o vender el oro?", "Empeñar solo compensa si vas a recuperar las joyas pronto. Si no, al venderlas obtienes más dinero que el préstamo y no pagas intereses."),
+        ],
+        "relacionadas": ["valor-oro-gramos", "coste-minicredito", "interes-equivalente-periodos", "adelanto-nomina-coste"],
+    },
 ]

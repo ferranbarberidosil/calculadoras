@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interés equivalente: pasar de mensual a anual, trimestral o diario | TodoCalcula</title>
+<meta name="description" content="Convierte un tipo de interés mensual, diario, trimestral, semestral o anual en su equivalente en los demás periodos, con interés compuesto o simple.">
+<link rel="canonical" href="https://todocalcula.es/interes-equivalente-periodos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interés equivalente: pasar de mensual a anual, trimestral o diario | TodoCalcula">
+<meta property="og:description" content="Convierte un tipo de interés mensual, diario, trimestral, semestral o anual en su equivalente en los demás periodos, con interés compuesto o simple.">
+<meta property="og:url" content="https://todocalcula.es/interes-equivalente-periodos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Convertir un interés mensual, trimestral, anual o diario", "url": "https://todocalcula.es/interes-equivalente-periodos/", "description": "Convierte un tipo de interés mensual, diario, trimestral, semestral o anual en su equivalente en los demás periodos, con interés compuesto o simple.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el 1 % mensual no es el 12 % anual?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cada mes los intereses se suman al capital y al mes siguiente también generan intereses. Sin esa acumulación (interés simple) sí sería el 12 %."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre TIN y TAE?", "acceptedAnswer": {"@type": "Answer", "text": "El TIN es el interés nominal anual, proporcional al del periodo. La TAE tiene en cuenta la acumulación de intereses y, en los préstamos, también las comisiones."}}, {"@type": "Question", "name": "¿Qué año uso para el interés diario?", "acceptedAnswer": {"@type": "Answer", "text": "Esta calculadora usa 365 días. Algunos bancos usan 360 días para calcular intereses, lo que encarece un poco el préstamo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Convertir un interés mensual, trimestral, anual o diario", "item": "https://todocalcula.es/interes-equivalente-periodos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Convertir un interés mensual, trimestral, anual o diario</span></nav>
+  <h1>Convertir un interés mensual, trimestral, anual o diario</h1>
+  <p class="intro">Escribe el tipo de interés, a qué periodo corresponde y si se acumula (compuesto) o no (simple). Verás su equivalente al día, al mes, al trimestre, al semestre y al año.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tasa"><span class="et">Tipo de interés</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.01" min="0" id="tasa" name="tasa" value="1"><span>%</span></div></label><label class="campo" for="per"><span class="et">Ese interés es</span><select id="per" name="per"><option value="365">Diario</option><option value="12" selected>Mensual</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1">Anual</option></select></label><label class="campo" for="modo"><span class="et">Cómo se aplica</span><select id="modo" name="modo"><option value="comp" selected>Compuesto: los intereses generan intereses</option><option value="simp">Simple: proporcional, sin acumular</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Dos tipos de interés son <strong>equivalentes</strong> si, aplicados al mismo dinero durante el mismo tiempo, dan el mismo resultado. Con interés compuesto, los intereses de cada periodo se suman al capital y generan intereses a su vez:</p>
+<code class="formula">anual = (1 + tipo del periodo)^(periodos por año) − 1 · tipo de otro periodo = (1 + anual)^(1 / k) − 1</code>
+<p>Con interés simple, los tipos son proporcionales: el anual es el mensual por 12, el trimestral es el anual entre 4, etc.</p>
+<h2>Ejemplo</h2>
+<p>Un 1 % mensual compuesto equivale a un <strong>12,68 % anual</strong>, un 6,15 % semestral, un 3,03 % trimestral y un 0,0327 % diario. Con interés simple, el mismo 1 % mensual sería un 12 % anual: esa cifra es el interés nominal (TIN) que aparece en muchos contratos.</p>
+<h2>Para qué sirve</h2>
+<p>Para comparar ofertas que expresan el interés en periodos distintos: un préstamo rápido al 0,8 % diario, una tarjeta al 2 % mensual o un depósito al 3 % anual. La cifra anual compuesta es la que se acerca a la TAE (sin contar comisiones).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el 1 % mensual no es el 12 % anual?</summary><p>Porque cada mes los intereses se suman al capital y al mes siguiente también generan intereses. Sin esa acumulación (interés simple) sí sería el 12 %.</p></details><details><summary>¿Qué diferencia hay entre TIN y TAE?</summary><p>El TIN es el interés nominal anual, proporcional al del periodo. La TAE tiene en cuenta la acumulación de intereses y, en los préstamos, también las comisiones.</p></details><details><summary>¿Qué año uso para el interés diario?</summary><p>Esta calculadora usa 365 días. Algunos bancos usan 360 días para calcular intereses, lo que encarece un poco el préstamo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../intereses-prestamo-por-dias/"><strong>Intereses de un préstamo por días</strong><span>Calcula los intereses de un préstamo, deuda o pagaré entre dos fechas según los días exactos, con base 360 o 365, y el interés que genera cada día.</span></a><a class="tarjeta" href="../coste-minicredito/"><strong>Calculadora del coste de un minicrédito</strong><span>Calcula cuánto te cuesta de verdad un minicrédito o préstamo rápido: intereses y comisiones, coste por día y la TAE equivalente.</span></a><a class="tarjeta" href="../tae-prestamo-comisiones/"><strong>TAE de un préstamo con comisiones</strong><span>Calcula la TAE real de un préstamo a partir del TIN, la comisión de apertura, los gastos iniciales y los gastos mensuales, como el seguro.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tasa", "tipo": "numero"}, {"id": "per", "tipo": "opciones"}, {"id": "modo", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var r = (Number(v.tasa) || 0) / 100, m = Number(v.per);
+if (!(r >= 0) || !(m > 0)) return "Escribe el tipo de interés.";
+var comp = v.modo === "comp";
+var anual = comp ? Math.pow(1 + r, m) - 1 : r * m;
+function eq(k) { return comp ? Math.pow(1 + anual, 1 / k) - 1 : anual / k; }
+return [
+  ["Equivalente anual", anual * 100, "pct"],
+  ["Equivalente semestral", eq(2) * 100, "pct"],
+  ["Equivalente trimestral", eq(4) * 100, "pct"],
+  ["Equivalente mensual", eq(12) * 100, "pct"],
+  ["Equivalente diario", eq(365) * 100, "pct"],
+  ["Interés nominal anual (mensual × 12)", eq(12) * 12 * 100, "pct"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

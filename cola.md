@@ -12,11 +12,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] interes-equivalente-periodos — convertir un interés mensual, trimestral, anual o diario en su equivalente (prestamos-e-hipotecas)
-- [ ] hipoteca-local-comercial — hipoteca para un local o nave: cuota con menos financiación y más interés (prestamos-e-hipotecas)
-- [ ] leasing-o-prestamo-empresa — leasing o préstamo para comprar maquinaria o un vehículo de empresa (prestamos-e-hipotecas)
-- [ ] subrogacion-hipoteca-promotor — subrogarse en la hipoteca del promotor: cuota y comparación con una hipoteca nueva (prestamos-e-hipotecas)
-- [ ] prestamo-empeno-joyas — coste de empeñar joyas u oro: préstamo, intereses y lo que pagas para recuperarlas (prestamos-e-hipotecas)
 - [ ] tasacion-hipoteca-financiacion — cuánto presta el banco si la tasación sale por debajo del precio de compra (prestamos-e-hipotecas)
 - [ ] prestamo-pignoraticio-fondos — pedir un préstamo con tus fondos o depósito como garantía o venderlos: qué sale mejor (prestamos-e-hipotecas)
 - [ ] que-prestamo-amortizar-primero — tengo varios préstamos y un dinero extra: cuál amortizar primero y cuánto ahorro (prestamos-e-hipotecas)
@@ -515,3 +510,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] retraso-cuota-prestamo — publicada el 2026-12-23
 - [x] tarjeta-o-prestamo-personal — publicada el 2026-12-23
 - [x] comprar-parte-piso-expareja — publicada el 2026-12-23
+- [x] interes-equivalente-periodos — publicada el 2026-12-23
+- [x] hipoteca-local-comercial — publicada el 2026-12-23
+- [x] leasing-o-prestamo-empresa — publicada el 2026-12-23
+- [x] subrogacion-hipoteca-promotor — publicada el 2026-12-23
+- [x] prestamo-empeno-joyas — publicada el 2026-12-23
