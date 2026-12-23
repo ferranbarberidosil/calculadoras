@@ -12,11 +12,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] tasacion-hipoteca-financiacion — cuánto presta el banco si la tasación sale por debajo del precio de compra (prestamos-e-hipotecas)
-- [ ] prestamo-pignoraticio-fondos — pedir un préstamo con tus fondos o depósito como garantía o venderlos: qué sale mejor (prestamos-e-hipotecas)
-- [ ] que-prestamo-amortizar-primero — tengo varios préstamos y un dinero extra: cuál amortizar primero y cuánto ahorro (prestamos-e-hipotecas)
-- [ ] hipoteca-cuota-constante-plazo-variable — hipoteca con cuota fija y plazo que se alarga si sube el euríbor (prestamos-e-hipotecas)
-- [ ] linea-credito-vs-prestamo-empresa — línea de crédito o préstamo para una empresa: qué cuesta menos según el uso (prestamos-e-hipotecas)
 
 ## Hechas
 
@@ -515,3 +510,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] leasing-o-prestamo-empresa — publicada el 2026-12-23
 - [x] subrogacion-hipoteca-promotor — publicada el 2026-12-23
 - [x] prestamo-empeno-joyas — publicada el 2026-12-23
+- [x] tasacion-hipoteca-financiacion — publicada el 2026-12-23
+- [x] prestamo-pignoraticio-fondos — publicada el 2026-12-23
+- [x] que-prestamo-amortizar-primero — publicada el 2026-12-23
+- [x] hipoteca-cuota-constante-plazo-variable — publicada el 2026-12-23
+- [x] linea-credito-vs-prestamo-empresa — publicada el 2026-12-23

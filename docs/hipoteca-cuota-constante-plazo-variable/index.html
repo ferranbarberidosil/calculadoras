@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hipoteca de cuota constante y plazo variable: cuánto se alarga el plazo | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos meses se alarga una hipoteca de cuota constante si sube el interés, y compáralo con subir la cuota manteniendo el plazo.">
+<link rel="canonical" href="https://todocalcula.es/hipoteca-cuota-constante-plazo-variable/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hipoteca de cuota constante y plazo variable: cuánto se alarga el plazo | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos meses se alarga una hipoteca de cuota constante si sube el interés, y compáralo con subir la cuota manteniendo el plazo.">
+<meta property="og:url" content="https://todocalcula.es/hipoteca-cuota-constante-plazo-variable/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Hipoteca con cuota fija y plazo que se alarga si sube el euríbor", "url": "https://todocalcula.es/hipoteca-cuota-constante-plazo-variable/", "description": "Calcula cuántos meses se alarga una hipoteca de cuota constante si sube el interés, y compáralo con subir la cuota manteniendo el plazo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si después baja el interés?", "acceptedAnswer": {"@type": "Answer", "text": "El plazo vuelve a acortarse: con la misma cuota pagas más capital cada mes."}}, {"@type": "Question", "name": "¿Puedo pedir que se mantenga la cuota?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del contrato. Si no lo prevé, puedes negociar con el banco una novación para ampliar el plazo."}}, {"@type": "Question", "name": "¿Por qué se alarga tanto el plazo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque con más interés una parte mayor de la cuota se va en intereses y el capital baja muy despacio. Cerca del límite en que la cuota solo cubre intereses, el plazo se dispara."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Hipoteca con cuota fija y plazo que se alarga si sube el euríbor", "item": "https://todocalcula.es/hipoteca-cuota-constante-plazo-variable/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Hipoteca con cuota fija y plazo que se alarga si sube el euríbor</span></nav>
+  <h1>Hipoteca con cuota fija y plazo que se alarga si sube el euríbor</h1>
+  <p class="intro">Escribe el préstamo inicial, el interés y el plazo, y el nuevo interés tras la revisión. Verás cuánto se alarga el plazo si mantienes la cuota y qué cuota pagarías si mantienes el plazo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cap"><span class="et">Importe inicial de la hipoteca</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="cap" name="cap" value="180000"><span>€</span></div></label><label class="campo" for="t1"><span class="et">Interés inicial (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="t1" name="t1" value="3"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Plazo inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="40" id="anios" name="anios" value="30"><span>años</span></div></label><label class="campo" for="rev"><span class="et">Años hasta la revisión</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="rev" name="rev" value="1"><span>años</span></div></label><label class="campo" for="t2"><span class="et">Nuevo interés tras la revisión (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="t2" name="t2" value="4.5"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En una hipoteca de <strong>cuota constante y plazo variable</strong>, cuando sube el interés no sube la cuota: se alargan los meses que faltan. Primero se calcula lo que queda por pagar en la revisión y después cuántos meses hacen falta para pagarlo con la misma cuota al nuevo interés:</p>
+<code class="formula">meses = −ln(1 − pendiente × i ÷ cuota) ÷ ln(1 + i) · i = nuevo TIN ÷ 12</code>
+<h2>Ejemplo</h2>
+<p>Una hipoteca de 180.000 € al 3 % a 30 años tiene una cuota de 758,89 €. Si al año el interés sube al 4,5 %, quedan 176.241,96 €. Manteniendo la cuota, el plazo se alarga <strong>198,9 meses</strong> (más de 16 años) y pagas 99.189,15 € más de intereses. Manteniendo el plazo, la cuota subiría 148,75 €, hasta 907,63 €.</p>
+<h2>Ten en cuenta</h2>
+<p>Alargar el plazo protege tu economía mensual, pero encarece mucho la hipoteca, sobre todo al principio del préstamo. Muchos contratos ponen un límite al plazo máximo o a la edad al terminar de pagar; si se alcanza, la cuota sube igualmente.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pasa si después baja el interés?</summary><p>El plazo vuelve a acortarse: con la misma cuota pagas más capital cada mes.</p></details><details><summary>¿Puedo pedir que se mantenga la cuota?</summary><p>Depende del contrato. Si no lo prevé, puedes negociar con el banco una novación para ampliar el plazo.</p></details><details><summary>¿Por qué se alarga tanto el plazo?</summary><p>Porque con más interés una parte mayor de la cuota se va en intereses y el capital baja muy despacio. Cerca del límite en que la cuota solo cubre intereses, el plazo se dispara.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../euribor-revision-hipoteca/"><strong>Calculadora de revisión de la hipoteca variable por el euríbor</strong><span>Calcula cuánto sube o baja la cuota de tu hipoteca variable en la revisión según el euríbor anterior, el nuevo y tu diferencial.</span></a><a class="tarjeta" href="../ampliar-plazo-hipoteca/"><strong>¿Cuánto baja la cuota si amplío el plazo de la hipoteca?</strong><span>Calcula cuánto baja la cuota al alargar el plazo de tu hipoteca y cuántos intereses de más pagarás por ello, contando los gastos de la novación.</span></a><a class="tarjeta" href="../hipoteca-variable-escenarios-euribor/"><strong>Cuota de la hipoteca variable con varios euríbor</strong><span>Compara de un vistazo la cuota de tu hipoteca variable con varios valores del euríbor: cuánto subiría o bajaría al mes y al año en cada escenario.</span></a><a class="tarjeta" href="../novacion-hipoteca-ahorro/"><strong>Novación de hipoteca: cuánto ahorro bajando el interés</strong><span>Calcula cuánto bajas la cuota y cuánto ahorras en intereses al negociar con tu banco un interés más bajo, y si compensan los gastos de la novación.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cap", "tipo": "numero"}, {"id": "t1", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}, {"id": "rev", "tipo": "numero"}, {"id": "t2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.cap), i1 = (Number(v.t1) || 0) / 1200, n = Math.round(Number(v.anios) * 12), k = Math.round((Number(v.rev) || 0) * 12), i2 = (Number(v.t2) || 0) / 1200;
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (k >= n) return "La revisión tiene que ser antes del final del plazo.";
+var c = i1 === 0 ? P / n : P * i1 / (1 - Math.pow(1 + i1, -n));
+var S = P;
+for (var m = 0; m < k; m++) S = S * (1 + i1) - c;
+var rest = n - k;
+var c2 = i2 === 0 ? S / rest : S * i2 / (1 - Math.pow(1 + i2, -rest));
+var iB = c2 * rest - S;
+var r = [["Cuota que mantienes", c, "eur"], ["Capital pendiente en la revisión", S, "eur0"]];
+if (i2 > 0 && S * i2 >= c) {
+  r.unshift(["Aviso", "Con ese interés la cuota no cubre ni los intereses: la deuda no bajaría nunca. El banco tendría que subir la cuota.", "texto"]);
+} else {
+  var nr = i2 === 0 ? S / c : -Math.log(1 - S * i2 / c) / Math.log(1 + i2);
+  var iA = c * nr - S;
+  r.push(["Meses que se alarga el plazo", nr - rest, "meses"]);
+  r.push(["Nuevo plazo total", (k + nr) / 12, "anios"]);
+  r.push(["Intereses desde la revisión manteniendo la cuota", iA, "eur"]);
+  r.push(["Intereses extra por alargar el plazo", iA - iB, "eur"]);
+}
+r.push(["Cuota si se mantiene el plazo", c2, "eur"]);
+r.push(["Subida de cuota si se mantiene el plazo", c2 - c, "eur"]);
+r.push(["Intereses desde la revisión manteniendo el plazo", iB, "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

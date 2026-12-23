@@ -4992,4 +4992,282 @@ return [
         ],
         "relacionadas": ["valor-oro-gramos", "coste-minicredito", "interes-equivalente-periodos", "adelanto-nomina-coste"],
     },
+{
+        "slug": "tasacion-hipoteca-financiacion",
+        "titulo": "Si la tasación sale por debajo del precio: cuánto presta el banco",
+        "titulo_seo": "Tasación por debajo del precio de compra: cuánto financia el banco y cuánto pones tú",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto te presta el banco si la tasación del piso sale por debajo del precio de compra y cuánto ahorro extra necesitas.",
+        "palabras": ["tasacion por debajo del precio", "tasacion inferior precio compra hipoteca", "cuanto financia el banco tasacion", "hipoteca valor de tasacion", "tasacion baja hipoteca", "80 por ciento tasacion"],
+        "intro": "Escribe el precio de compra, el valor de tasación y el porcentaje que financia el banco. Verás el préstamo, el dinero que tienes que poner y cuánto más te cuesta la tasación baja.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de compra", "valor": 250000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tas", "etiqueta": "Valor de tasación", "valor": 230000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "pct", "etiqueta": "Porcentaje que financia el banco", "valor": 80, "unidad": "%", "min": 0, "max": 100, "paso": 5},
+            {"id": "gas", "etiqueta": "Impuestos y gastos de la compra", "valor": 10, "unidad": "% del precio", "min": 0, "paso": 0.5, "ayuda": "ITP o IVA, notaría, registro y gestoría de la compraventa. Depende de tu comunidad."},
+        ],
+        "calculo": r"""
+var V = Number(v.precio), T = Number(v.tas), p = (Number(v.pct) || 0) / 100, g = (Number(v.gas) || 0) / 100;
+if (!(V > 0) || !(T > 0)) return "Escribe el precio y la tasación.";
+var base = Math.min(V, T), L = base * p, extra = (V - base) * p;
+return [
+  ["Préstamo máximo", L, "eur0"],
+  ["Entrada que pones tú", V - L, "eur0"],
+  ["Ahorro total necesario (entrada + gastos)", V - L + V * g, "eur0"],
+  ["Ahorro extra por la tasación baja", extra, "eur0"],
+  ["Porcentaje real financiado sobre el precio", L / V * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La mayoría de bancos aplican su porcentaje de financiación sobre el <strong>menor</strong> de dos valores: el precio de compra y el valor de tasación. Si la tasación sale baja, el préstamo baja y la diferencia la pones tú:</p>
+<code class="formula">préstamo = mínimo(precio, tasación) × % de financiación · entrada = precio − préstamo</code>
+<h2>Ejemplo</h2>
+<p>Compras un piso por 250.000 € y la tasación sale en 230.000 €. Con un 80 %, el banco presta 184.000 € en lugar de 200.000 €: tienes que poner 66.000 € de entrada, <strong>16.000 € más</strong> de lo previsto. Con un 10 % de gastos, necesitas 91.000 € de ahorro, y el banco financia en realidad el 73,6 % del precio.</p>
+<h2>Qué puedes hacer</h2>
+<p>Puedes negociar una rebaja del precio con el vendedor usando la tasación, pedir otra tasación a una sociedad homologada (tienes derecho a aportar la tuya y el banco debe aceptarla si es válida), buscar un banco que financie más o aportar una garantía adicional, como un aval.</p>
+""",
+        "faq": [
+            ("¿Por qué el banco usa el valor más bajo?", "Porque la vivienda es la garantía del préstamo: si tuviera que venderla, solo contaría con su valor de mercado según la tasación."),
+            ("¿Puedo elegir la tasadora?", "Sí. El banco puede proponerte una, pero debe aceptar una tasación que aportes tú si la ha hecho una sociedad homologada por el Banco de España y no ha caducado."),
+            ("¿Cuánto cuesta una tasación?", "Suele estar entre 250 y 600 € según el valor y el tipo de vivienda. La paga el comprador."),
+        ],
+        "relacionadas": ["porcentaje-financiacion-hipoteca", "entrada-hipoteca-cuanto-aportar", "hipoteca-100-financiacion", "precio-maximo-vivienda-ahorros"],
+    },
+    {
+        "slug": "prestamo-pignoraticio-fondos",
+        "titulo": "Préstamo con mis fondos como garantía o venderlos",
+        "titulo_seo": "Préstamo pignoraticio con fondos o vender: qué sale mejor",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara pedir un préstamo con tus fondos o inversiones como garantía con venderlos y pagar impuestos: qué patrimonio tendrás al final.",
+        "palabras": ["prestamo pignoraticio", "pignorar fondos de inversion", "prestamo con garantia de fondos", "vender fondos o pedir prestamo", "prestamo sobre inversiones", "pignoracion deposito"],
+        "intro": "Escribe el dinero que necesitas, el valor de tus fondos y lo que te costaron, la rentabilidad que esperas y las condiciones del préstamo. Verás qué opción te deja más patrimonio.",
+        "campos": [
+            {"id": "x", "etiqueta": "Dinero que necesitas", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "val", "etiqueta": "Valor actual de tus fondos", "valor": 100000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "cos", "etiqueta": "Lo que te costaron (precio de compra)", "valor": 70000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "r", "etiqueta": "Rentabilidad anual esperada de los fondos", "valor": 6, "unidad": "%", "paso": 0.5},
+            {"id": "tin", "etiqueta": "Interés del préstamo (TIN)", "valor": 4, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo del préstamo", "valor": 5, "unidad": "años", "min": 1, "max": 15, "paso": 1},
+        ],
+        "calculo": r"""
+var X = Number(v.x), V = Number(v.val), C = Number(v.cos) || 0, r = (Number(v.r) || 0) / 100, ip = (Number(v.tin) || 0) / 1200, a = Number(v.anios), m = Math.round(a * 12);
+if (!(X > 0) || !(V > 0)) return "Escribe el dinero que necesitas y el valor de los fondos.";
+if (!(m >= 1)) return "Escribe el plazo.";
+var tr = [[6000, 0.19], [50000, 0.21], [200000, 0.23], [300000, 0.27], [Infinity, 0.30]];
+function imp(G) { var t = 0, prev = 0; for (var k = 0; k < tr.length; k++) { if (G > prev) t += (Math.min(G, tr[k][0]) - prev) * tr[k][1]; prev = tr[k][0]; } return t; }
+var g = Math.max(0, 1 - C / V);
+if (V - imp(V * g) < X) return "Aunque vendieras todos los fondos no llegarías a esa cantidad después de impuestos.";
+var lo = X, hi = V;
+for (var it = 0; it < 100; it++) { var mid = (lo + hi) / 2; if (mid - imp(mid * g) < X) lo = mid; else hi = mid; }
+var S = hi, T = imp(S * g);
+var c = ip === 0 ? X / m : X * ip / (1 - Math.pow(1 + ip, -m));
+var rm = Math.pow(1 + r, 1 / 12) - 1;
+var fvc = rm === 0 ? c * m : c * (Math.pow(1 + rm, m) - 1) / rm;
+var A = (V - S) * Math.pow(1 + r, a) + fvc;
+var B = V * Math.pow(1 + r, a);
+return [
+  ["Opción que deja más patrimonio", B > A ? "Pedir el préstamo" : (A > B ? "Vender los fondos" : "Iguales"), "texto"],
+  ["Diferencia de patrimonio al final", Math.abs(B - A), "eur"],
+  ["Fondos que tendrías que vender", S, "eur"],
+  ["Impuesto por la venta", T, "eur"],
+  ["Cuota mensual del préstamo", c, "eur"],
+  ["Intereses del préstamo", c * m - X, "eur"],
+  ["Patrimonio final si vendes (invirtiendo lo que no pagas de cuota)", A, "eur0"],
+  ["Patrimonio final con el préstamo", B, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p><strong>Si vendes</strong>, tienes que vender algo más de lo que necesitas, porque la parte que es ganancia paga IRPF del ahorro. Lo que queda invertido sigue rentando, y como no pagas cuotas, se supone que inviertes cada mes lo que habría sido la cuota.</p>
+<p><strong>Si pides el préstamo</strong>, todos los fondos siguen invertidos y pagas la cuota del préstamo con tus ingresos.</p>
+<code class="formula">vendiendo = (fondos − venta) × (1 + r)^años + cuotas invertidas · con préstamo = fondos × (1 + r)^años</code>
+<p>El impuesto usa la escala del ahorro vigente en 2026 (19 % hasta 6.000 €, 21 % hasta 50.000 €, 23 % hasta 200.000 €, 27 % hasta 300.000 € y 30 % a partir de ahí), según la Ley 35/2006 del IRPF y la Agencia Tributaria. Se supone que no tienes otras ganancias en el año.</p>
+<h2>Ejemplo</h2>
+<p>Necesitas 20.000 € y tienes 100.000 € en fondos que te costaron 70.000 €. Para cobrar 20.000 € netos tendrías que vender 21.216,65 € y pagar 1.216,65 € de impuesto. Un préstamo al 4 % a 5 años tiene una cuota de 368,33 € y 2.099,83 € de intereses. Si los fondos rinden un 6 % al año, con el préstamo terminas con <strong>2.798,93 € más</strong>.</p>
+<h2>Ten en cuenta</h2>
+<p>La rentabilidad de los fondos no está garantizada: si caen, el banco puede pedirte más garantías. El préstamo solo compensa si la rentabilidad esperada supera claramente su interés. Con el préstamo los impuestos de la ganancia se aplazan, pero se pagarán cuando vendas.</p>
+""",
+        "faq": [
+            ("¿Qué es un préstamo pignoraticio?", "Un préstamo en el que dejas como garantía un depósito, unos fondos o unas acciones. Al tener esa garantía, el interés suele ser más bajo que el de un préstamo personal."),
+            ("¿Puedo seguir moviendo los fondos pignorados?", "Normalmente no puedes venderlos ni traspasarlos mientras dure el préstamo sin permiso del banco."),
+            ("¿Y si los fondos caen mucho?", "Si su valor baja de un nivel pactado, el banco puede pedirte que aportes más garantías o vender parte de ellos para cubrir la deuda."),
+        ],
+        "relacionadas": ["impuesto-ganancias-ahorro", "prestamo-personal", "pagar-hipoteca-o-invertir", "amortizar-o-ahorrar"],
+    },
+    {
+        "slug": "que-prestamo-amortizar-primero",
+        "titulo": "Qué préstamo amortizar primero con un dinero extra",
+        "titulo_seo": "Tengo varios préstamos: cuál amortizar primero y cuánto ahorro",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara hasta tres préstamos y calcula cuánto ahorras en intereses si usas un dinero extra para amortizar cada uno, y cuál conviene primero.",
+        "palabras": ["que prestamo amortizar primero", "amortizar hipoteca o prestamo personal", "cual deuda pagar primero", "amortizar prestamo coche o hipoteca", "ahorro amortizar varios prestamos", "dinero extra amortizar"],
+        "intro": "Escribe el dinero que quieres adelantar y los datos de cada préstamo (lo que te queda por pagar, el interés y los meses que faltan). Deja en 0 el que no tengas.",
+        "campos": [
+            {"id": "e", "etiqueta": "Dinero extra para amortizar", "valor": 5000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "s1", "etiqueta": "Préstamo 1: pendiente", "valor": 12000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t1", "etiqueta": "Préstamo 1: interés (TIN)", "valor": 7.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "n1", "etiqueta": "Préstamo 1: meses que faltan", "valor": 48, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "c1", "etiqueta": "Préstamo 1: comisión por amortizar", "valor": 0, "unidad": "%", "min": 0, "paso": 0.25},
+            {"id": "s2", "etiqueta": "Préstamo 2: pendiente", "valor": 150000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t2", "etiqueta": "Préstamo 2: interés (TIN)", "valor": 2.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "n2", "etiqueta": "Préstamo 2: meses que faltan", "valor": 300, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "c2", "etiqueta": "Préstamo 2: comisión por amortizar", "valor": 0.5, "unidad": "%", "min": 0, "paso": 0.25},
+            {"id": "s3", "etiqueta": "Préstamo 3: pendiente", "valor": 4000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "t3", "etiqueta": "Préstamo 3: interés (TIN)", "valor": 22, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "n3", "etiqueta": "Préstamo 3: meses que faltan", "valor": 24, "unidad": "meses", "min": 1, "paso": 1},
+            {"id": "c3", "etiqueta": "Préstamo 3: comisión por amortizar", "valor": 0, "unidad": "%", "min": 0, "paso": 0.25},
+        ],
+        "calculo": r"""
+var E = Number(v.e) || 0;
+if (!(E > 0)) return "Escribe el dinero extra.";
+var res = [], mejor = null;
+for (var k = 1; k <= 3; k++) {
+  var S = Number(v["s" + k]) || 0, t = Number(v["t" + k]) || 0, n = Math.round(Number(v["n" + k])), com = (Number(v["c" + k]) || 0) / 100;
+  if (!(S > 0)) continue;
+  if (!(n >= 1)) return "Escribe los meses del préstamo " + k + ".";
+  var i = t / 1200, c = i === 0 ? S / n : S * i / (1 - Math.pow(1 + i, -n));
+  var A = Math.min(E / (1 + com), S), fee = A * com, B = S - A, I = 0, m = 0;
+  while (B > 0.005 && m < 1200) { var it = B * i; I += it; B = B + it - c; m++; }
+  var ahorro = (c * n - S) - I - fee;
+  var neto = t - com * 100 / Math.max(n / 12, 1);
+  if (!mejor || neto > mejor.neto) mejor = {k: k, neto: neto};
+  res.push(["Préstamo " + k + ": intereses que te ahorras", ahorro, "eur"]);
+  res.push(["Préstamo " + k + ": meses que dejas de pagar", n - m, "meses"]);
+  if (E / (1 + com) > S) res.push(["Préstamo " + k + ": dinero que te sobra tras cancelarlo", E - S - fee, "eur"]);
+}
+if (!mejor) return "Escribe al menos un préstamo.";
+res.unshift(["Conviene amortizar primero", "El préstamo " + mejor.k + " (el de mayor interés)", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada préstamo se simula, mes a mes, qué pasaría si usaras todo el dinero extra en amortizarlo manteniendo la cuota: el préstamo se acaba antes y pagas menos intereses. Al ahorro se le resta la comisión por amortización anticipada.</p>
+<code class="formula">ahorro = intereses sin amortizar − intereses tras amortizar − comisión</code>
+<h2>Por qué conviene el de mayor interés</h2>
+<p>Cada euro que adelantas deja de generar el interés de ese préstamo: amortizar equivale a conseguir una rentabilidad igual a su TIN, sin riesgo. Por eso conviene empezar por el préstamo más caro. Un préstamo largo puede mostrar más ahorro total porque los intereses se acumulan durante muchos años, pero cada euro rinde menos al año.</p>
+<h2>Ejemplo</h2>
+<p>Con 5.000 € extra: en un préstamo de coche de 12.000 € al 7,5 % con 48 meses ahorras 1.315,57 € y 21 meses. En una hipoteca de 150.000 € al 2,5 % con 300 meses y un 0,5 % de comisión ahorras 4.167,03 € repartidos en 25 años. En una tarjeta de 4.000 € al 22 % la cancelas entera, ahorras 980,30 € en solo 2 años y te sobran 1.000 €. Lo más rentable es <strong>cancelar la tarjeta</strong> y usar el resto en el préstamo del coche.</p>
+""",
+        "faq": [
+            ("¿Reducir cuota o reducir plazo?", "Reducir plazo ahorra más intereses; reducir cuota da más margen cada mes. Esta calculadora muestra el ahorro reduciendo plazo."),
+            ("¿Y si tengo una hipoteca con deducción?", "Algunas hipotecas anteriores a 2013 tienen deducción en el IRPF por vivienda habitual, lo que reduce su coste real. Tenlo en cuenta al compararla."),
+            ("¿Es mejor amortizar o invertir?", "Si la rentabilidad que esperas invirtiendo, después de impuestos, es menor que el interés del préstamo, amortizar suele ser mejor. Compruébalo con la calculadora de pagar hipoteca o invertir."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "plan-pagar-deudas", "pagar-hipoteca-o-invertir", "comision-amortizacion-anticipada"],
+    },
+    {
+        "slug": "hipoteca-cuota-constante-plazo-variable",
+        "titulo": "Hipoteca con cuota fija y plazo que se alarga si sube el euríbor",
+        "titulo_seo": "Hipoteca de cuota constante y plazo variable: cuánto se alarga el plazo",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuántos meses se alarga una hipoteca de cuota constante si sube el interés, y compáralo con subir la cuota manteniendo el plazo.",
+        "palabras": ["hipoteca cuota constante plazo variable", "hipoteca cuota fija plazo variable", "cuanto se alarga la hipoteca si sube el euribor", "alargar plazo hipoteca euribor", "hipoteca plazo variable", "cuota constante euribor"],
+        "intro": "Escribe el préstamo inicial, el interés y el plazo, y el nuevo interés tras la revisión. Verás cuánto se alarga el plazo si mantienes la cuota y qué cuota pagarías si mantienes el plazo.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Importe inicial de la hipoteca", "valor": 180000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "t1", "etiqueta": "Interés inicial (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo inicial", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "rev", "etiqueta": "Años hasta la revisión", "valor": 1, "unidad": "años", "min": 0, "paso": 1},
+            {"id": "t2", "etiqueta": "Nuevo interés tras la revisión (TIN)", "valor": 4.5, "unidad": "%", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+var P = Number(v.cap), i1 = (Number(v.t1) || 0) / 1200, n = Math.round(Number(v.anios) * 12), k = Math.round((Number(v.rev) || 0) * 12), i2 = (Number(v.t2) || 0) / 1200;
+if (!(P > 0)) return "Escribe el importe de la hipoteca.";
+if (!(n >= 1)) return "Escribe el plazo.";
+if (k >= n) return "La revisión tiene que ser antes del final del plazo.";
+var c = i1 === 0 ? P / n : P * i1 / (1 - Math.pow(1 + i1, -n));
+var S = P;
+for (var m = 0; m < k; m++) S = S * (1 + i1) - c;
+var rest = n - k;
+var c2 = i2 === 0 ? S / rest : S * i2 / (1 - Math.pow(1 + i2, -rest));
+var iB = c2 * rest - S;
+var r = [["Cuota que mantienes", c, "eur"], ["Capital pendiente en la revisión", S, "eur0"]];
+if (i2 > 0 && S * i2 >= c) {
+  r.unshift(["Aviso", "Con ese interés la cuota no cubre ni los intereses: la deuda no bajaría nunca. El banco tendría que subir la cuota.", "texto"]);
+} else {
+  var nr = i2 === 0 ? S / c : -Math.log(1 - S * i2 / c) / Math.log(1 + i2);
+  var iA = c * nr - S;
+  r.push(["Meses que se alarga el plazo", nr - rest, "meses"]);
+  r.push(["Nuevo plazo total", (k + nr) / 12, "anios"]);
+  r.push(["Intereses desde la revisión manteniendo la cuota", iA, "eur"]);
+  r.push(["Intereses extra por alargar el plazo", iA - iB, "eur"]);
+}
+r.push(["Cuota si se mantiene el plazo", c2, "eur"]);
+r.push(["Subida de cuota si se mantiene el plazo", c2 - c, "eur"]);
+r.push(["Intereses desde la revisión manteniendo el plazo", iB, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una hipoteca de <strong>cuota constante y plazo variable</strong>, cuando sube el interés no sube la cuota: se alargan los meses que faltan. Primero se calcula lo que queda por pagar en la revisión y después cuántos meses hacen falta para pagarlo con la misma cuota al nuevo interés:</p>
+<code class="formula">meses = −ln(1 − pendiente × i ÷ cuota) ÷ ln(1 + i) · i = nuevo TIN ÷ 12</code>
+<h2>Ejemplo</h2>
+<p>Una hipoteca de 180.000 € al 3 % a 30 años tiene una cuota de 758,89 €. Si al año el interés sube al 4,5 %, quedan 176.241,96 €. Manteniendo la cuota, el plazo se alarga <strong>198,9 meses</strong> (más de 16 años) y pagas 99.189,15 € más de intereses. Manteniendo el plazo, la cuota subiría 148,75 €, hasta 907,63 €.</p>
+<h2>Ten en cuenta</h2>
+<p>Alargar el plazo protege tu economía mensual, pero encarece mucho la hipoteca, sobre todo al principio del préstamo. Muchos contratos ponen un límite al plazo máximo o a la edad al terminar de pagar; si se alcanza, la cuota sube igualmente.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si después baja el interés?", "El plazo vuelve a acortarse: con la misma cuota pagas más capital cada mes."),
+            ("¿Puedo pedir que se mantenga la cuota?", "Depende del contrato. Si no lo prevé, puedes negociar con el banco una novación para ampliar el plazo."),
+            ("¿Por qué se alarga tanto el plazo?", "Porque con más interés una parte mayor de la cuota se va en intereses y el capital baja muy despacio. Cerca del límite en que la cuota solo cubre intereses, el plazo se dispara."),
+        ],
+        "relacionadas": ["euribor-revision-hipoteca", "ampliar-plazo-hipoteca", "hipoteca-variable-escenarios-euribor", "novacion-hipoteca-ahorro"],
+    },
+    {
+        "slug": "linea-credito-vs-prestamo-empresa",
+        "titulo": "Línea de crédito o préstamo para una empresa",
+        "titulo_seo": "Línea de crédito o préstamo para empresa: qué cuesta menos según el uso",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara el coste de una línea o póliza de crédito y de un préstamo para tu empresa según cuánto uses el dinero de media.",
+        "palabras": ["linea de credito o prestamo", "poliza de credito vs prestamo", "linea de credito empresa coste", "comision de no disponibilidad", "financiacion circulante empresa", "credito o prestamo autonomo"],
+        "intro": "Escribe el importe, cuánto usarás de media, el plazo y las condiciones de cada opción. Verás qué cuesta menos y a partir de qué uso medio conviene el préstamo.",
+        "campos": [
+            {"id": "L", "etiqueta": "Importe (límite de la línea o del préstamo)", "valor": 50000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "u", "etiqueta": "Uso medio de la línea", "valor": 40, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "Qué parte del límite tendrás dispuesta de media durante el plazo."},
+            {"id": "meses", "etiqueta": "Plazo", "valor": 12, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+            {"id": "tl", "etiqueta": "Interés de la línea sobre lo dispuesto", "valor": 6, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "nd", "etiqueta": "Comisión de no disponibilidad (anual)", "valor": 0.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "al", "etiqueta": "Comisión de apertura de la línea", "valor": 0.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "tp", "etiqueta": "Interés del préstamo (TIN)", "valor": 5.5, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "ap", "etiqueta": "Comisión de apertura del préstamo", "valor": 1, "unidad": "%", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+var L = Number(v.L), u = (Number(v.u) || 0) / 100, n = Math.round(Number(v.meses)), tl = (Number(v.tl) || 0) / 100, nd = (Number(v.nd) || 0) / 100, al = (Number(v.al) || 0) / 100, ip = (Number(v.tp) || 0) / 1200, ap = (Number(v.ap) || 0) / 100;
+if (!(L > 0)) return "Escribe el importe.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var anios = n / 12;
+var cl = (L * u * tl + L * (1 - u) * nd) * anios + L * al;
+var cp = ip === 0 ? L / n : L * ip / (1 - Math.pow(1 + ip, -n));
+var kp = cp * n - L + L * ap;
+var r = [
+  ["Opción más barata", cl < kp ? "Línea de crédito" : (kp < cl ? "Préstamo" : "Iguales"), "texto"],
+  ["Coste de la línea de crédito", cl, "eur"],
+  ["Coste del préstamo (intereses + apertura)", kp, "eur"],
+  ["Diferencia", Math.abs(cl - kp), "eur"],
+  ["Cuota mensual del préstamo", cp, "eur"],
+];
+if (tl > nd) {
+  var ue = ((kp - L * al) / anios - L * nd) / (L * (tl - nd)) * 100;
+  r.push(["Uso medio a partir del que conviene el préstamo", Math.min(Math.max(ue, 0), 100), "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una <strong>línea o póliza de crédito</strong> solo pagas intereses por lo que tienes dispuesto, más una comisión de no disponibilidad por el resto del límite y la comisión de apertura:</p>
+<code class="formula">coste línea = (dispuesto × interés + no dispuesto × comisión de no disponibilidad) × años + límite × apertura</code>
+<p>El <strong>préstamo</strong> se recibe entero y se devuelve con cuotas mensuales (sistema francés); su coste son los intereses y la comisión de apertura.</p>
+<h2>Ejemplo</h2>
+<p>Para 50.000 € a 12 meses: una línea al 6 % con un uso medio del 40 %, un 0,5 % de no disponibilidad y un 0,5 % de apertura cuesta <strong>1.600 €</strong>. Un préstamo al 5,5 % con un 1 % de apertura cuesta 2.002,07 €. La línea sale más barata mientras el uso medio no supere el 54,6 %.</p>
+<h2>Cuándo conviene cada uno</h2>
+<p>La línea de crédito es para necesidades de tesorería que suben y bajan (pagar a proveedores antes de cobrar a clientes). El préstamo es mejor para una inversión concreta, como una máquina o una reforma, que vas a usar entera desde el primer día. Ten en cuenta que en el préstamo el capital baja cada mes, mientras que la línea mantiene el límite disponible.</p>
+""",
+        "faq": [
+            ("¿Qué es la comisión de no disponibilidad?", "Lo que cobra el banco por la parte del límite que no usas, porque la tiene reservada para ti."),
+            ("¿Hay que devolver la línea de crédito al final?", "Sí. Al vencimiento tienes que dejarla a cero o renovarla. Muchos bancos la renuevan cada año cobrando de nuevo la apertura."),
+            ("¿Qué pasa si me paso del límite?", "Se cobra un interés de excedido mucho más alto y a veces una comisión. Conviene pedir un límite con margen."),
+        ],
+        "relacionadas": ["intereses-poliza-credito", "leasing-o-prestamo-empresa", "coste-factoring", "descuento-pagare"],
+    },
 ]
