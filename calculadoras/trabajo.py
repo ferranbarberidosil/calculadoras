@@ -2447,4 +2447,246 @@ return [
         ],
         "relacionadas": ["tarifa-freelance", "horas-facturables-ocupacion", "iva", "cuota-autonomo"],
     },
+    {
+        "slug": "jornada-intensiva-verano",
+        "titulo": "Horas de la jornada intensiva de verano",
+        "titulo_seo": "Calculadora de jornada intensiva de verano: horas que se ahorran o se recuperan",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas horas dejas de trabajar con la jornada intensiva de verano y cuánto tendrías que recuperar el resto del año para cumplir la jornada anual.",
+        "palabras": ["jornada intensiva verano", "horas jornada intensiva", "recuperar horas jornada intensiva", "jornada de verano horas", "cuantas horas se recuperan jornada intensiva", "horario de verano trabajo"],
+        "intro": "Escribe tus horas semanales normales, las de la jornada intensiva y cuántas semanas dura. Verás las horas que ganas y, si tu convenio obliga a recuperarlas, cuántos minutos más tendrías que trabajar el resto del año.",
+        "campos": [
+            {"id": "hn", "etiqueta": "Horas semanales con la jornada normal", "valor": 40, "unidad": "horas", "min": 1, "paso": 0.5},
+            {"id": "hi", "etiqueta": "Horas semanales con la jornada intensiva", "valor": 35, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "si", "etiqueta": "Semanas con jornada intensiva", "valor": 10, "unidad": "semanas", "min": 0, "max": 52, "paso": 1},
+            {"id": "sr", "etiqueta": "Semanas trabajadas con jornada normal", "valor": 36, "unidad": "semanas", "min": 1, "max": 52, "paso": 1, "ayuda": "Las semanas del resto del año, sin contar vacaciones."},
+            {"id": "d", "etiqueta": "Días de trabajo a la semana", "valor": 5, "unidad": "días", "min": 1, "max": 7, "paso": 1},
+        ],
+        "calculo": r"""
+var dif = (v.hn - v.hi) * v.si;
+if (!(v.sr > 0) || !(v.d > 0)) return "Escribe las semanas y los días de trabajo.";
+if (v.hi > v.hn) return "La jornada intensiva tiene que tener menos horas que la normal.";
+var porSem = dif / v.sr;
+return [
+  ["Horas que dejas de trabajar en verano", dif, "horas"],
+  ["Equivale a jornadas normales de", dif / (v.hn / v.d), "num"],
+  ["Para recuperarlas: minutos más al día", Math.ceil(porSem / v.d * 60), "int"],
+  ["Para recuperarlas: horas más a la semana", porSem, "horas"],
+  ["Horas al año con jornada intensiva", v.hi * v.si + v.hn * v.sr, "horas"],
+  ["Horas al año sin jornada intensiva", v.hn * (v.si + v.sr), "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las horas que se dejan de trabajar son la diferencia entre las dos jornadas por las semanas de verano. Si el convenio fija una jornada anual que hay que cumplir, esas horas se reparten entre las semanas de jornada normal:</p>
+<code class="formula">horas de menos = (jornada normal − jornada intensiva) × semanas de verano</code>
+<code class="formula">minutos más al día = horas de menos ÷ semanas normales ÷ días por semana × 60</code>
+<h2>Ejemplo</h2>
+<p>Con 40 horas semanales normalmente y 35 en verano durante 10 semanas, trabajas <strong>50 horas menos</strong>: algo más de 6 jornadas de 8 horas. Si hay que recuperarlas en 36 semanas de 5 días, son 1,39 horas más a la semana: unos 17 minutos más al día.</p>
+<h2>¿Hay que recuperar las horas?</h2>
+<p>Depende del convenio y del calendario laboral. En muchos convenios la jornada intensiva ya está incluida en la jornada anual pactada y no se recupera; en otros, la jornada del resto del año es algo más larga para compensarla. Revisa tu convenio y el calendario de tu empresa.</p>
+""",
+        "faq": [
+            ("¿La jornada intensiva es obligatoria?", "No hay una ley general que la obligue: depende del convenio colectivo, del contrato o de lo que acuerde la empresa."),
+            ("¿Me pueden bajar el sueldo por hacer jornada intensiva?", "Si la jornada anual pactada es la misma, el sueldo no cambia. Solo bajaría si trabajas menos horas al año de las pactadas por una reducción de jornada."),
+            ("¿Cómo sé las horas de mi jornada anual?", "Las fija tu convenio colectivo. Puedes compararlas con las tuyas en la calculadora de horas de trabajo al año."),
+        ],
+        "relacionadas": ["jornada-anual-horas", "horas-trabajadas-semana", "hora-salida-trabajo", "reduccion-jornada-sueldo"],
+    },
+    {
+        "slug": "objetivo-ventas-diario",
+        "titulo": "Cuánto tengo que vender al día",
+        "titulo_seo": "Calculadora de objetivo de ventas diario para llegar al objetivo del mes",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto tienes que vender cada día que queda para llegar al objetivo de ventas del mes y si llegarás al ritmo actual.",
+        "palabras": ["objetivo de ventas diario", "cuanto tengo que vender al dia", "calcular objetivo de ventas", "ritmo de ventas mensual", "proyeccion ventas fin de mes", "objetivo comercial diario"],
+        "intro": "Escribe el objetivo del mes, lo que llevas vendido y los días que quedan. Verás cuánto tienes que vender al día y cómo acabarás el mes si sigues al mismo ritmo.",
+        "campos": [
+            {"id": "obj", "etiqueta": "Objetivo de ventas del mes", "valor": 30000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "ven", "etiqueta": "Vendido hasta hoy", "valor": 12000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "dt", "etiqueta": "Días de venta que ya han pasado", "valor": 10, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "dr", "etiqueta": "Días de venta que quedan", "valor": 12, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "tm", "etiqueta": "Importe medio de cada venta (ticket medio)", "valor": 60, "unidad": "€", "min": 0, "paso": 1, "ayuda": "Déjalo en 0 si no quieres ver el número de ventas."},
+        ],
+        "calculo": r"""
+var falta = v.obj - v.ven;
+if (!(v.obj > 0)) return "Escribe el objetivo del mes.";
+var r = [];
+if (falta <= 0) r.push(["Objetivo", "¡Conseguido! Llevas " + Math.round(-falta) + " € por encima", "texto"]);
+else if (!(v.dr > 0)) r.push(["Objetivo", "No quedan días: te faltan " + Math.round(falta) + " €", "texto"]);
+else {
+  r.push(["Tienes que vender cada día", falta / v.dr, "eur"]);
+  if (v.tm > 0) r.push(["Ventas al día (con el ticket medio)", Math.ceil(falta / v.dr / v.tm), "int"]);
+}
+r.push(["Te falta para el objetivo", Math.max(0, falta), "eur"]);
+r.push(["Objetivo conseguido hasta ahora", v.ven / v.obj * 100, "pct"]);
+if (v.dt > 0) {
+  var ritmo = v.ven / v.dt, proy = v.ven + ritmo * v.dr;
+  r.push(["Ritmo actual al día", ritmo, "eur"]);
+  r.push(["Si sigues a este ritmo acabarás el mes con", proy, "eur"]);
+  r.push(["Es decir, un", proy / v.obj * 100, "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que falta para el objetivo se reparte entre los días de venta que quedan. Para la proyección, se toma lo que has vendido de media por día hasta ahora y se supone que sigues igual:</p>
+<code class="formula">venta diaria necesaria = (objetivo − vendido) ÷ días que quedan</code>
+<code class="formula">proyección = vendido + (vendido ÷ días pasados) × días que quedan</code>
+<h2>Ejemplo</h2>
+<p>Con un objetivo de 30.000 €, 12.000 € vendidos en 10 días y 12 días por delante, te faltan 18.000 €: tienes que vender <strong>1.500 € al día</strong>, unas 25 ventas de 60 €. Al ritmo actual (1.200 € al día) acabarías el mes con 26.400 €, el 88 % del objetivo.</p>
+<h2>Ten en cuenta</h2>
+<p>Cuenta solo los días en que vendes (por ejemplo, sin domingos si cierras). Si las ventas suben a final de mes o en fechas concretas, la proyección lineal se queda corta: compárala con lo que pasó en meses anteriores.</p>
+""",
+        "faq": [
+            ("¿Cómo cuento los días que quedan?", "Solo los días en que se puede vender: si la tienda cierra los domingos o trabajas de lunes a viernes, no los cuentes."),
+            ("¿Sirve para unidades en vez de euros?", "Sí: escribe el objetivo y lo vendido en unidades y deja el ticket medio en 0. Los importes saldrán con el símbolo €, pero los números valen igual."),
+            ("¿Qué hago si no llego?", "Mira qué palanca es más fácil de mover: más clientes, un ticket medio más alto (ventas cruzadas, packs) o más conversión de las visitas."),
+        ],
+        "relacionadas": ["comision-ventas", "bonus-objetivos", "margen-beneficio", "productividad-por-hora"],
+    },
+    {
+        "slug": "festivos-trabajados-descanso",
+        "titulo": "Pago o descanso por trabajar en festivo",
+        "titulo_seo": "Calculadora de festivos trabajados: recargo del 75 % o días libres de descanso",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por trabajar un festivo o día de descanso (mínimo +75 %) o cuántos días libres te corresponden como descanso compensatorio.",
+        "palabras": ["festivo trabajado cuanto se cobra", "trabajar en festivo 75", "descanso compensatorio festivo", "dias libres por trabajar festivo", "pago festivo trabajado", "trabajar domingo cuanto cobro"],
+        "intro": "Escribe cuántos festivos has trabajado, las horas de cada uno y el precio de tu hora. Verás lo que te corresponde cobrar con el recargo o los días de descanso que te deben, según tu convenio.",
+        "campos": [
+            {"id": "n", "etiqueta": "Festivos o días de descanso trabajados", "valor": 2, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "h", "etiqueta": "Horas trabajadas cada uno de esos días", "valor": 8, "unidad": "horas", "min": 0, "max": 24, "paso": 0.5},
+            {"id": "ph", "etiqueta": "Precio de tu hora ordinaria", "valor": 12, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Sueldo bruto anual ÷ horas de trabajo al año."},
+            {"id": "rec", "etiqueta": "Recargo por hora en festivo", "valor": 75, "unidad": "%", "min": 0, "paso": 5, "ayuda": "El mínimo legal es del 75 %, salvo que se compense con descanso. Tu convenio puede fijar más."},
+            {"id": "fd", "etiqueta": "Horas de descanso por cada hora trabajada", "valor": 1, "unidad": "horas", "min": 0, "paso": 0.25, "ayuda": "Según el convenio. Muchos dan un día libre por festivo trabajado (1); otros, más."},
+            {"id": "jd", "etiqueta": "Horas de tu jornada normal", "valor": 8, "unidad": "horas", "min": 0.5, "max": 24, "paso": 0.5},
+        ],
+        "calculo": r"""
+var H = v.n * v.h;
+if (!(H > 0)) return "Escribe los días y las horas trabajadas.";
+if (!(v.jd > 0)) return "Escribe las horas de tu jornada normal.";
+var base = H * v.ph, extra = base * v.rec / 100, desc = H * v.fd;
+return [
+  ["Si te lo pagan: importe de esas horas con recargo", base + extra, "eur"],
+  ["De ese importe, el recargo", extra, "eur"],
+  ["Si te lo compensan con descanso: horas libres", desc, "horas"],
+  ["Equivale a días libres de", desc / v.jd, "num"],
+  ["Horas trabajadas en festivo", H, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Qué dice la ley</h2>
+<p>Cuando, por razones técnicas u organizativas, no se puede disfrutar un día de fiesta o el descanso semanal, la empresa tiene que pagar, además del sueldo de la semana, las horas trabajadas ese día <strong>incrementadas como mínimo en un 75 %</strong>, salvo que las compense con descanso (artículo 47 del Real Decreto 2001/1983, que sigue vigente; consultado en diciembre de 2026). Los convenios colectivos pueden mejorarlo y suelen concretar cuánto descanso se da a cambio.</p>
+<h2>Cómo se calcula</h2>
+<code class="formula">pago = horas trabajadas × precio de la hora × (1 + recargo)</code>
+<code class="formula">días libres = horas trabajadas × horas de descanso por hora ÷ jornada normal</code>
+<h2>Ejemplo</h2>
+<p>Si trabajas 2 festivos de 8 horas y tu hora vale 12 €, te corresponden 16 horas × 12 € × 1,75 = <strong>336 €</strong> (144 € son el recargo). Si tu convenio da una hora libre por cada hora trabajada, en su lugar te corresponden 16 horas de descanso: 2 días libres.</p>
+""",
+        "faq": [
+            ("¿Cuánto se cobra por trabajar un festivo?", "Como mínimo, las horas trabajadas con un 75 % de recargo, si no te dan un día de descanso a cambio. Tu convenio puede fijar un importe mayor o un plus fijo."),
+            ("¿Me pueden dar un día libre en vez de pagarlo?", "Sí: la ley permite compensar el festivo trabajado con descanso. El convenio suele decir cuándo y cuánto."),
+            ("¿Y si trabajo un domingo?", "Si el domingo es tu día de descanso semanal y no lo recuperas otro día, se aplica la misma regla. Si en tu turno el descanso cae otro día de la semana, el domingo es un día laborable normal."),
+        ],
+        "relacionadas": ["horas-extra", "horas-extra-compensadas-descanso", "plus-nocturnidad", "sueldo-por-hora"],
+    },
+    {
+        "slug": "tiempo-trayecto-al-ano",
+        "titulo": "Horas al año yendo al trabajo",
+        "titulo_seo": "Calculadora de tiempo de trayecto al trabajo: horas y días al año",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas horas y días al año pasas yendo y volviendo del trabajo, y cuánto vale ese tiempo según tu sueldo por hora.",
+        "palabras": ["tiempo trayecto trabajo al año", "horas al año yendo al trabajo", "cuanto tiempo pierdo en el transporte", "tiempo commute", "horas en el coche al año", "tiempo desplazamiento trabajo"],
+        "intro": "Escribe cuánto tardas en ir al trabajo y cuántos días vas. Verás el tiempo que pasas en el trayecto al año y en toda tu vida laboral.",
+        "campos": [
+            {"id": "m", "etiqueta": "Minutos de trayecto de ida", "valor": 35, "unidad": "min", "min": 0, "paso": 1},
+            {"id": "mv", "etiqueta": "Minutos de vuelta (0 si tardas lo mismo)", "valor": 0, "unidad": "min", "min": 0, "paso": 1},
+            {"id": "d", "etiqueta": "Días que vas al trabajo a la semana", "valor": 5, "unidad": "días", "min": 0, "max": 7, "paso": 1},
+            {"id": "s", "etiqueta": "Semanas trabajadas al año", "valor": 46, "unidad": "semanas", "min": 1, "max": 52, "paso": 1},
+            {"id": "jd", "etiqueta": "Horas de tu jornada", "valor": 8, "unidad": "horas", "min": 0.5, "paso": 0.5},
+            {"id": "ph", "etiqueta": "Lo que ganas por hora (para valorar el tiempo)", "valor": 15, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "an", "etiqueta": "Años que te quedan de vida laboral", "valor": 25, "unidad": "años", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var dia = Number(v.m) + (v.mv > 0 ? Number(v.mv) : Number(v.m));
+var hA = dia * v.d * v.s / 60;
+if (!(hA > 0)) return "Escribe los minutos de trayecto y los días.";
+return [
+  ["Horas al año en el trayecto", hA, "horas"],
+  ["Días completos (24 h) al año", hA / 24, "num"],
+  ["Jornadas de trabajo equivalentes al año", hA / v.jd, "num"],
+  ["Tiempo de trayecto al día", dia + " min", "texto"],
+  ["Valor de ese tiempo al año", hA * v.ph, "eur"],
+  ["Horas en toda tu vida laboral", hA * v.an, "horas"],
+  ["Lo que suma en años completos (24 h)", hA * v.an / 24 / 365, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas al año = (minutos de ida + minutos de vuelta) × días por semana × semanas ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Con 35 minutos de ida y otros tantos de vuelta, 5 días a la semana durante 46 semanas, pasas <strong>268,3 horas al año</strong> en el trayecto: 11,2 días completos, o 33,5 jornadas de 8 horas. Si tu hora vale 15 €, ese tiempo vale 4.025 € al año. En 25 años son 6.708 horas: más de 9 meses seguidos.</p>
+<h2>Para qué sirve</h2>
+<p>Ayuda a comparar ofertas de trabajo, valorar un día más de teletrabajo o decidir si te compensa vivir más cerca aunque el alquiler sea algo más caro. El tiempo de trayecto no es tiempo de trabajo, salvo en casos concretos como los trabajadores sin centro fijo.</p>
+""",
+        "faq": [
+            ("¿Cuánto tiempo pasa de media un trabajador en el trayecto?", "Depende mucho de la ciudad: en las grandes áreas metropolitanas es habitual pasar más de una hora al día entre ida y vuelta."),
+            ("¿El tiempo de ir al trabajo se paga?", "En general no: no cuenta como jornada. Hay excepciones, como los desplazamientos entre clientes de los trabajadores sin centro fijo, según la jurisprudencia europea."),
+            ("¿Qué pongo en lo que gano por hora?", "Tu sueldo neto por hora, o lo que valoras tu tiempo libre. Puedes calcularlo con la calculadora de sueldo por hora."),
+        ],
+        "relacionadas": ["coste-ir-a-trabajar", "comparar-ofertas-trabajo", "sueldo-por-hora", "a-que-hora-salir"],
+    },
+    {
+        "slug": "subida-sueldo-por-antiguedad",
+        "titulo": "Plus de antigüedad: trienios y quinquenios",
+        "titulo_seo": "Calculadora de trienios, quinquenios y plus de antigüedad",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobras de plus de antigüedad por trienios, quinquenios o bienios según tu convenio, y cuándo te toca el siguiente.",
+        "palabras": ["calcular trienios", "plus antiguedad calculadora", "cuanto es un trienio", "quinquenios sueldo", "complemento antiguedad", "trienios convenio"],
+        "intro": "Escribe tu salario base, cada cuántos años sube la antigüedad y cuánto vale cada tramo según tu convenio. Verás el plus que te corresponde y cuándo cobrarás el siguiente.",
+        "campos": [
+            {"id": "sb", "etiqueta": "Salario base mensual", "valor": 1500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "per", "etiqueta": "Tipo de tramo", "tipo": "opciones", "valor": 3, "opciones": [(2, "Bienios (cada 2 años)"), (3, "Trienios (cada 3 años)"), (5, "Quinquenios (cada 5 años)"), (6, "Sexenios (cada 6 años)")]},
+            {"id": "forma", "etiqueta": "Cómo se calcula cada tramo", "tipo": "opciones", "valor": "pct", "opciones": [("pct", "Porcentaje del salario base"), ("fijo", "Cantidad fija al mes")]},
+            {"id": "val", "etiqueta": "Valor de cada tramo", "valor": 5, "unidad": "% o €", "min": 0, "paso": 0.5,
+             "segun": {"forma": {"pct": "Porcentaje de cada tramo (%)", "fijo": "Euros al mes por cada tramo"}}},
+            {"id": "an", "etiqueta": "Años de antigüedad", "valor": 10, "unidad": "años", "min": 0, "paso": 0.5},
+            {"id": "pg", "etiqueta": "Pagas al año en las que se cobra", "valor": 14, "unidad": "pagas", "min": 1, "max": 16, "paso": 1},
+            {"id": "tope", "etiqueta": "Máximo de tramos (0 si no hay límite)", "valor": 0, "unidad": "tramos", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var per = Number(v.per);
+if (!(v.an >= 0)) return "Escribe los años de antigüedad.";
+var n = Math.floor(v.an / per + 1e-9);
+var tope = Number(v.tope) > 0 ? Number(v.tope) : Infinity;
+var nc = Math.min(n, tope);
+var tramo = v.forma === "pct" ? v.sb * v.val / 100 : Number(v.val);
+var plus = nc * tramo;
+var r = [
+  ["Plus de antigüedad al mes", plus, "eur"],
+  ["Tramos cumplidos", nc, "int"],
+  ["Plus de antigüedad al año", plus * v.pg, "eur"],
+  ["Salario base más antigüedad", Number(v.sb) + plus, "eur"],
+  ["Valor de cada tramo al mes", tramo, "eur"],
+];
+if (nc < tope) r.push(["Próximo tramo dentro de", ((n + 1) * per - v.an).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " años", "texto"]);
+else r.push(["Próximo tramo", "Has llegado al máximo de tramos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuentan los tramos completos de antigüedad (los años divididos entre la duración del tramo, sin decimales) y se multiplican por lo que vale cada uno:</p>
+<code class="formula">plus = tramos cumplidos × (salario base × porcentaje, o cantidad fija)</code>
+<h2>Ejemplo</h2>
+<p>Con un salario base de 1.500 €, trienios del 5 % y 10 años en la empresa, tienes 3 trienios: 3 × 75 € = <strong>225 € al mes</strong>. En 14 pagas son 3.150 € al año. El cuarto trienio llega dentro de 2 años.</p>
+<h2>¿Dónde se fija la antigüedad?</h2>
+<p>El Estatuto de los Trabajadores no obliga a pagar antigüedad: el complemento existe si lo pacta el convenio colectivo o el contrato (artículo 26.3). El convenio dice cada cuánto se cobra, cuánto vale, si hay un máximo y si se incluye en las pagas extra. Algunos convenios lo han congelado o sustituido por otros pluses.</p>
+""",
+        "faq": [
+            ("¿Cuánto es un trienio?", "Lo que diga tu convenio: un porcentaje del salario base (por ejemplo, el 5 %) o una cantidad fija al mes por cada tres años en la empresa."),
+            ("¿La antigüedad se cobra en las pagas extra?", "Depende del convenio. Si se incluye, pon 14 pagas (o las que tengas); si no, pon 12."),
+            ("¿Desde cuándo se cuenta la antigüedad?", "Normalmente desde que entraste en la empresa, incluidos los contratos temporales seguidos. Con la calculadora de antigüedad puedes saber tus años exactos."),
+        ],
+        "relacionadas": ["antiguedad-empresa", "subida-salarial", "sueldo-pagas", "paga-extra"],
+    },
 ]
