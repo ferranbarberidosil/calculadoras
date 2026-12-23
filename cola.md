@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] margen-bruto-operativo-neto — margen bruto, operativo y neto a partir de la cuenta de resultados (compras-y-negocio)
-- [ ] coste-envio-por-pedido — coste logístico medio por pedido: embalaje, preparación y transporte (compras-y-negocio)
-- [ ] rentabilidad-franquicia — rentabilidad y recuperación de la inversión de una franquicia con canon y royalties (compras-y-negocio)
-- [ ] precio-menu-del-dia — precio del menú del día según el coste de los platos y el margen (compras-y-negocio)
-- [ ] dias-de-caja-runway — cuántos meses aguanta una empresa con la caja que tiene (runway y burn rate) (compras-y-negocio)
 - [ ] ciclo-conversion-efectivo — ciclo de conversión del efectivo: días de inventario, cobro y pago (compras-y-negocio)
 - [ ] coste-financiar-stock — cuánto cuesta financiar el stock con una póliza de crédito (compras-y-negocio)
 - [ ] ingresos-recurrentes-arr — ARR, crecimiento mensual y regla del 40 de una empresa SaaS (compras-y-negocio)
@@ -658,3 +653,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] conversion-freemium — publicada el 2026-12-23
 - [x] presupuesto-marketing-leads — publicada el 2026-12-23
 - [x] utilizacion-capacidad-produccion — publicada el 2026-12-23
+- [x] margen-bruto-operativo-neto — publicada el 2026-12-23
+- [x] coste-envio-por-pedido — publicada el 2026-12-23
+- [x] rentabilidad-franquicia — publicada el 2026-12-23
+- [x] precio-menu-del-dia — publicada el 2026-12-23
+- [x] dias-de-caja-runway — publicada el 2026-12-23

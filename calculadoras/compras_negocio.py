@@ -3498,4 +3498,245 @@ return r;
         ],
         "relacionadas": ["oee-eficiencia-produccion", "coste-unitario-produccion", "precio-hora-maquina", "punto-equilibrio"],
     },
+    {
+        "slug": "margen-bruto-operativo-neto",
+        "titulo": "Margen bruto, operativo y neto",
+        "titulo_seo": "Calculadora del margen bruto, operativo y neto de una empresa",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el margen bruto, el margen operativo (EBIT) y el margen neto de un negocio a partir de las ventas, los costes, los gastos y los impuestos.",
+        "palabras": ["margen bruto", "margen operativo", "margen neto", "margen ebit", "cuenta de resultados", "como calcular el margen neto", "rentabilidad sobre ventas"],
+        "intro": "Escribe las cifras principales de la cuenta de resultados del año. Te damos los tres márgenes, en euros y en porcentaje sobre las ventas.",
+        "campos": [
+            {"id": "ve", "etiqueta": "Ventas (ingresos)", "valor": 500000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "cv", "etiqueta": "Coste de las ventas", "valor": 300000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Mercancía o materia prima consumida y otros costes directos de lo vendido."},
+            {"id": "go", "etiqueta": "Gastos operativos", "valor": 120000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Personal, alquiler, suministros, marketing, amortizaciones y demás gastos del negocio."},
+            {"id": "gf", "etiqueta": "Gastos financieros netos", "valor": 10000, "unidad": "€", "paso": 100, "ayuda": "Intereses pagados menos intereses cobrados."},
+            {"id": "ti", "etiqueta": "Tipo del impuesto sobre beneficios", "valor": 25, "unidad": "%", "min": 0, "max": 100, "paso": 0.5, "ayuda": "El tipo que pague tu empresa, o tu tipo medio si eres autónomo."},
+        ],
+        "calculo": r"""
+if (v.ve <= 0) return "Escribe las ventas.";
+var mb = v.ve - v.cv, ebit = mb - v.go, bai = ebit - v.gf;
+var imp = bai > 0 ? bai * v.ti / 100 : 0, neto = bai - imp;
+return [
+  ["Margen bruto", mb / v.ve * 100, "pct"],
+  ["Margen operativo (EBIT)", ebit / v.ve * 100, "pct"],
+  ["Margen neto", neto / v.ve * 100, "pct"],
+  ["Beneficio bruto", mb, "eur"],
+  ["Beneficio operativo (EBIT)", ebit, "eur"],
+  ["Beneficio antes de impuestos", bai, "eur"],
+  ["Impuesto sobre beneficios", imp, "eur"],
+  ["Beneficio neto", neto, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">margen bruto = (ventas − coste de las ventas) / ventas</code>
+<code class="formula">margen operativo = (beneficio bruto − gastos operativos) / ventas</code>
+<code class="formula">margen neto = (beneficio operativo − gastos financieros − impuestos) / ventas</code>
+<h2>Ejemplo</h2>
+<p>Con 500.000 € de ventas y 300.000 € de coste de las ventas, el beneficio bruto es 200.000 € (margen bruto del 40 %). Tras 120.000 € de gastos operativos quedan 80.000 € (margen operativo del 16 %). Restando 10.000 € de intereses y un 25 % de impuesto sobre los 70.000 € restantes, el beneficio neto es 52.500 €: un <strong>margen neto del 10,5 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada margen responde a una pregunta. El bruto dice si vendes por encima de lo que te cuesta el producto; el operativo, si el negocio en sí es rentable; y el neto, lo que queda de verdad para los dueños tras pagar la deuda y los impuestos. Si el bruto es bueno y el operativo malo, el problema está en la estructura de gastos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre EBIT y EBITDA?", "El EBITDA no resta las amortizaciones. Si quieres el EBITDA, saca las amortizaciones de los gastos operativos o usa la calculadora de EBITDA."),
+            ("¿Qué margen neto es bueno?", "Depende del sector: un supermercado puede ganar dinero con un 2 % o 3 %, mientras que una empresa de software puede superar el 20 %. Compara con empresas parecidas."),
+            ("¿Por qué el impuesto sale 0?", "Porque si el beneficio antes de impuestos es negativo no se paga impuesto sobre beneficios en ese año."),
+        ],
+        "relacionadas": ["ebitda-margen", "margen-beneficio", "margen-contribucion", "roe-roa-rentabilidad"],
+    },
+    {
+        "slug": "coste-envio-por-pedido",
+        "titulo": "Coste logístico por pedido",
+        "titulo_seo": "Calculadora del coste de envío y logística por pedido de una tienda online",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cuesta de verdad cada pedido: embalaje, preparación, transporte y almacén, y cuánto asumes después de lo que cobras al cliente por el envío.",
+        "palabras": ["coste de envio por pedido", "coste logistico por pedido", "coste preparacion pedidos", "fulfillment coste", "cuanto cuesta enviar un pedido", "logistica ecommerce"],
+        "intro": "Escribe cuántos pedidos envías al mes y lo que te cuesta prepararlos y mandarlos. Te damos el coste real por pedido y lo que pagas tú.",
+        "campos": [
+            {"id": "ped", "etiqueta": "Pedidos al mes", "valor": 1000, "unidad": "pedidos", "min": 1, "paso": 10},
+            {"id": "emb", "etiqueta": "Embalaje por pedido", "valor": 0.8, "unidad": "€", "min": 0, "paso": 0.05, "ayuda": "Caja, relleno, cinta y etiqueta."},
+            {"id": "min", "etiqueta": "Minutos para preparar un pedido", "valor": 6, "unidad": "min", "min": 0, "paso": 0.5},
+            {"id": "ch", "etiqueta": "Coste por hora del personal de almacén", "valor": 15, "unidad": "€/h", "min": 0, "paso": 0.5},
+            {"id": "tr", "etiqueta": "Transporte medio por pedido", "valor": 4.5, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "fijo", "etiqueta": "Costes fijos de almacén al mes", "valor": 1500, "unidad": "€", "min": 0, "paso": 50, "ayuda": "Alquiler del espacio, software de envíos y otros gastos que no dependen de los pedidos."},
+            {"id": "cob", "etiqueta": "Lo que cobras de media al cliente por el envío", "valor": 3, "unidad": "€", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+if (v.ped <= 0) return "Escribe el número de pedidos.";
+var prep = v.min / 60 * v.ch, fpp = v.fijo / v.ped;
+var tot = v.emb + prep + v.tr + fpp;
+return [
+  ["Coste real por pedido", tot, "eur"],
+  ["Coste que asumes tú por pedido", tot - v.cob, "eur"],
+  ["Coste logístico al mes", tot * v.ped, "eur"],
+  ["Coste que asumes tú al mes", (tot - v.cob) * v.ped, "eur"],
+  ["Preparación por pedido", prep, "eur"],
+  ["Parte de costes fijos por pedido", fpp, "eur"],
+  ["Transporte sobre el coste total", v.tr / tot * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">coste por pedido = embalaje + (minutos / 60 × coste por hora) + transporte + costes fijos / pedidos</code>
+<code class="formula">coste que asumes = coste por pedido − lo que cobras por el envío</code>
+<h2>Ejemplo</h2>
+<p>Con 1.000 pedidos al mes, 0,80 € de embalaje, 6 minutos de preparación a 15 €/hora (1,50 €), 4,50 € de transporte y 1.500 € de costes fijos (1,50 € por pedido), cada pedido cuesta <strong>8,30 €</strong>. Si cobras 3 € de envío de media, asumes 5,30 € por pedido: 5.300 € al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Muchas tiendas solo miran la tarifa del transportista y se olvidan del embalaje, del tiempo de preparación y del almacén. Con el coste real puedes fijar mejor el precio del envío, el pedido mínimo para envío gratis o comparar con una empresa de logística externa que cobre por pedido.</p>
+""",
+        "faq": [
+            ("¿Cómo mido los minutos de preparación?", "Cronometra a la persona que prepara los pedidos durante unos días, o divide las horas de almacén del mes entre los pedidos enviados."),
+            ("¿Compensa externalizar la logística?", "Compara el coste real por pedido de esta calculadora con lo que te cobraría el operador logístico por almacenaje, preparación y envío. A partir de cierto volumen suele compensar."),
+        ],
+        "relacionadas": ["umbral-envio-gratis", "peso-volumetrico", "coste-devoluciones-ecommerce", "ticket-medio"],
+    },
+    {
+        "slug": "rentabilidad-franquicia",
+        "titulo": "Rentabilidad de una franquicia",
+        "titulo_seo": "Calculadora de rentabilidad de una franquicia con canon y royalties",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el beneficio mensual, la rentabilidad anual y en cuántos meses recuperas la inversión de una franquicia, con canon de entrada, royalties y canon de publicidad.",
+        "palabras": ["rentabilidad franquicia", "es rentable una franquicia", "canon de entrada", "royalties franquicia", "recuperar inversion franquicia", "beneficio franquicia"],
+        "intro": "Escribe la inversión, las ventas que esperas y lo que te cobra la central. Te damos el beneficio, la rentabilidad y el plazo de recuperación.",
+        "campos": [
+            {"id": "can", "etiqueta": "Canon de entrada", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "inv", "etiqueta": "Resto de la inversión inicial", "valor": 80000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Obras, mobiliario, equipos, stock inicial y fianzas."},
+            {"id": "ve", "etiqueta": "Ventas mensuales esperadas", "valor": 30000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "cm", "etiqueta": "Coste de la mercancía sobre ventas", "valor": 35, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "roy", "etiqueta": "Royalty sobre ventas", "valor": 5, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "pub", "etiqueta": "Canon de publicidad sobre ventas", "valor": 2, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "gf", "etiqueta": "Gastos fijos mensuales", "valor": 12000, "unidad": "€", "min": 0, "paso": 100, "ayuda": "Personal, alquiler, suministros, seguros, gestoría."},
+        ],
+        "calculo": r"""
+var inv = v.can + v.inv;
+var mc = 1 - (v.cm + v.roy + v.pub) / 100;
+var ben = v.ve * mc - v.gf;
+var r = [
+  ["Beneficio mensual antes de impuestos", ben, "eur"],
+  ["Beneficio anual antes de impuestos", ben * 12, "eur"],
+  ["Inversión total", inv, "eur"],
+];
+if (ben > 0 && inv > 0) {
+  r.push(["Meses para recuperar la inversión", inv / ben, "meses"]);
+  r.push(["Rentabilidad anual sobre la inversión", ben * 12 / inv * 100, "pct"]);
+} else if (ben <= 0) r.push(["Aviso", "Con estas cifras la franquicia pierde dinero cada mes", "texto"]);
+r.push(["Pagos anuales a la central (royalty y publicidad)", v.ve * 12 * (v.roy + v.pub) / 100, "eur"]);
+if (mc > 0) r.push(["Ventas mensuales para no perder dinero", v.gf / mc, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">beneficio mensual = ventas × (1 − % mercancía − % royalty − % publicidad) − gastos fijos</code>
+<code class="formula">meses de recuperación = (canon de entrada + inversión) / beneficio mensual</code>
+<h2>Ejemplo</h2>
+<p>Una franquicia con 20.000 € de canon y 80.000 € de inversión que vende 30.000 € al mes, con un 35 % de coste de mercancía, un 5 % de royalty y un 2 % de publicidad, deja 17.400 € de margen. Tras 12.000 € de gastos fijos, gana <strong>5.400 € al mes</strong>: recupera los 100.000 € en unos 18,5 meses y rinde un 64,8 % anual antes de impuestos. A la central le paga 25.200 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El dato clave es la previsión de ventas: pide a la central las ventas reales de franquicias parecidas y calcula también un escenario pesimista. El resultado es antes de impuestos y no incluye tu propio sueldo si trabajas en el local: si es así, inclúyelo en los gastos fijos.</p>
+""",
+        "faq": [
+            ("¿Qué es el royalty?", "Un pago periódico a la central por usar la marca y su saber hacer, normalmente un porcentaje de las ventas o una cuota fija al mes."),
+            ("¿Cuánto tarda en recuperarse una franquicia?", "Depende mucho del sector. Conviene desconfiar de plazos muy cortos y comprobar las cifras con otros franquiciados de la misma marca."),
+        ],
+        "relacionadas": ["periodo-recuperacion-payback", "punto-equilibrio", "break-even-restaurante", "valor-actual-neto-van"],
+    },
+    {
+        "slug": "precio-menu-del-dia",
+        "titulo": "Precio del menú del día",
+        "titulo_seo": "Calculadora del precio del menú del día según el coste y el margen",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula a qué precio vender el menú del día según el coste de los platos, la parte de los gastos del local, el margen que quieres y el IVA del 10 %.",
+        "palabras": ["precio menu del dia", "calcular precio menu", "escandallo menu del dia", "food cost menu", "cuanto cobrar por un menu", "margen restaurante menu"],
+        "intro": "Escribe lo que te cuesta cada parte del menú y el margen que quieres ganar. Te damos el precio con IVA y el porcentaje que supone la comida.",
+        "campos": [
+            {"id": "p1", "etiqueta": "Coste del primer plato", "valor": 1.8, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "p2", "etiqueta": "Coste del segundo plato", "valor": 3.2, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "po", "etiqueta": "Coste del postre o café", "valor": 0.8, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "pb", "etiqueta": "Coste del pan y la bebida", "valor": 0.9, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "ot", "etiqueta": "Otros costes por menú (personal, local, energía)", "valor": 3, "unidad": "€", "min": 0, "paso": 0.1},
+            {"id": "mg", "etiqueta": "Beneficio que quieres sobre el precio sin IVA", "valor": 25, "unidad": "%", "min": 0, "max": 95, "paso": 1},
+            {"id": "iva", "etiqueta": "IVA", "valor": 10, "unidad": "%", "min": 0, "paso": 1, "ayuda": "En España los servicios de restauración tributan al 10 % (Agencia Tributaria, manual de IVA 2026)."},
+        ],
+        "calculo": r"""
+if (v.mg >= 100) return "El beneficio tiene que ser menor que el 100 % del precio.";
+var com = v.p1 + v.p2 + v.po + v.pb, cost = com + v.ot;
+var sin = cost / (1 - v.mg / 100), con = sin * (1 + v.iva / 100);
+var red = Math.ceil(con * 2 - 1e-9) / 2;
+var r = [
+  ["Precio del menú con IVA", con, "eur"],
+  ["Precio redondeado (al medio euro)", red, "eur"],
+  ["Precio sin IVA", sin, "eur"],
+  ["Coste de la comida", com, "eur"],
+  ["Coste total por menú", cost, "eur"],
+];
+if (sin > 0) r.push(["Coste de la comida sobre el precio sin IVA (food cost)", com / sin * 100, "pct"]);
+r.push(["Beneficio por menú", sin - cost, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">precio sin IVA = (coste de la comida + otros costes) / (1 − % de beneficio)</code>
+<code class="formula">precio con IVA = precio sin IVA × (1 + IVA)</code>
+<p>El IVA de los servicios de restauración en España es del 10 %, según el manual práctico de IVA 2026 de la Agencia Tributaria (tipo reducido del artículo 91 de la Ley 37/1992).</p>
+<h2>Ejemplo</h2>
+<p>Un menú con un primero de 1,80 €, un segundo de 3,20 €, postre de 0,80 € y pan y bebida de 0,90 € cuesta 6,70 € en comida. Con 3 € de otros costes son 9,70 €. Para ganar un 25 % del precio sin IVA hay que cobrar 12,93 € sin IVA, <strong>14,23 € con IVA</strong>; redondeado, 14,50 €. La comida supone el 51,8 % del precio.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el menú del día el coste de la comida suele pesar más que en la carta, porque el precio es ajustado y se compensa con volumen y bebidas. Si el precio te sale por encima de lo que cobra la competencia, revisa los platos más caros o el reparto de los costes del local.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo el coste de cada plato?", "Con un escandallo: suma el coste de cada ingrediente según la cantidad que lleva una ración, teniendo en cuenta las mermas."),
+            ("¿Qué pongo en otros costes?", "Divide los gastos del mes que no son comida (personal, alquiler, luz, gas) entre todos los menús y cubiertos que sirves. Si solo quieres cubrir parte con el menú, pon esa parte."),
+        ],
+        "relacionadas": ["escandallo-coste-plato", "break-even-restaurante", "mermas-alimentacion", "margen-vs-markup"],
+    },
+    {
+        "slug": "dias-de-caja-runway",
+        "titulo": "Runway: meses de caja de una empresa",
+        "titulo_seo": "Calculadora de runway y burn rate: cuántos meses aguanta tu empresa con su caja",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el burn rate y el runway de una startup o empresa: cuántos meses aguanta con la caja actual según sus ingresos, sus gastos y el crecimiento.",
+        "palabras": ["runway", "burn rate", "cuantos meses de caja", "meses de supervivencia startup", "quema de caja", "calculadora runway"],
+        "intro": "Escribe la caja que tienes, los ingresos y los gastos de cada mes y, si quieres, cuánto crecen los ingresos. Te damos cuántos meses de caja te quedan.",
+        "campos": [
+            {"id": "caja", "etiqueta": "Caja disponible", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "ing", "etiqueta": "Ingresos mensuales", "valor": 20000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "gas", "etiqueta": "Gastos mensuales", "valor": 45000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "g", "etiqueta": "Crecimiento mensual de los ingresos", "valor": 0, "unidad": "%", "min": -50, "max": 100, "paso": 0.5, "ayuda": "Pon 0 para suponer que los ingresos no cambian."},
+        ],
+        "calculo": r"""
+var neto = v.gas - v.ing;
+if (neto <= 0 && v.g >= 0) return [["Burn rate neto", neto, "eur"], ["Runway", "Ingresas más de lo que gastas: no quemas caja", "texto"]];
+var r = [["Burn rate bruto (gastos al mes)", v.gas, "eur"], ["Burn rate neto (lo que pierdes al mes)", neto, "eur"]];
+if (neto > 0) r.push(["Runway sin crecimiento", v.caja / neto, "meses"]);
+var c = v.caja, ing = v.ing, m = 0, fin = null;
+while (m < 600) {
+  var q = v.gas - ing;
+  if (q > 0 && c < q) { fin = m + c / q; break; }
+  c -= q; m++; ing *= 1 + v.g / 100;
+  if (q <= 0 && v.g >= 0) break;
+}
+if (v.g !== 0) {
+  if (fin !== null) r.push(["Runway con el crecimiento indicado", fin, "meses"]);
+  else r.push(["Runway con el crecimiento indicado", "La empresa deja de perder dinero antes de quedarse sin caja (tras unos " + m + " meses)", "texto"]);
+}
+var meses = fin !== null ? fin : (neto > 0 ? v.caja / neto : 0);
+if (meses > 0 && meses < 6) r.push(["Aviso", "Menos de 6 meses de caja: conviene buscar financiación o recortar gastos ya", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">burn rate neto = gastos mensuales − ingresos mensuales</code>
+<code class="formula">runway = caja disponible / burn rate neto</code>
+<p>Si indicas un crecimiento de los ingresos, la calculadora simula mes a mes: cada mes los ingresos suben ese porcentaje y la pérdida se va reduciendo.</p>
+<h2>Ejemplo</h2>
+<p>Una startup con 150.000 € en el banco, 20.000 € de ingresos y 45.000 € de gastos al mes pierde 25.000 € al mes. Su runway es de <strong>6 meses</strong>. Si los ingresos crecieran un 5 % al mes, aguantaría algo más, porque cada mes perdería un poco menos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Buscar financiación suele llevar entre 3 y 6 meses, así que conviene empezar cuando quedan bastantes más meses de caja. Con poco runway, las dos palancas son reducir gastos o acelerar los ingresos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre burn rate bruto y neto?", "El bruto es todo lo que gastas al mes. El neto es lo que pierdes de verdad: los gastos menos los ingresos."),
+            ("¿Cuenta la financiación pendiente de cobrar?", "Solo si es segura. Lo prudente es calcular el runway con la caja que ya tienes y añadir aparte un escenario con el dinero que esperas recibir."),
+        ],
+        "relacionadas": ["fondo-de-maniobra", "periodo-recuperacion-payback", "churn-mrr-suscripciones", "punto-equilibrio"],
+    },
 ]

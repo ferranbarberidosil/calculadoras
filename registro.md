@@ -121,3 +121,4 @@
 | 2026-12-23 | 5 (publicadas directamente: coste de las devoluciones de una tienda online, coste por hora de una máquina, mermas en alimentación, punto de equilibrio de un restaurante y rentabilidad de una máquina de vending) | 630 |
 | 2026-12-23 | 5 (publicadas directamente: precio en dropshipping, ratios de liquidez y prueba ácida, punto de equilibrio con varios productos, tasa de abandono del carrito y valor de una empresa por múltiplos) y cola rellenada con 8 ideas de compras y negocio | 635 |
 | 2026-12-23 | 5 (publicadas directamente: coste de mantener el inventario, ROI del email marketing, conversión freemium a pago, presupuesto de marketing según los leads y utilización de la capacidad productiva) | 640 |
+| 2026-12-23 | 5 (publicadas directamente: margen bruto, operativo y neto, coste logístico por pedido, rentabilidad de una franquicia, precio del menú del día y runway de una empresa) | 645 |
