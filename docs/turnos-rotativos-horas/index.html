@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de turnos rotativos: horas, noches y libranzas al mes | TodoCalcula</title>
+<meta name="description" content="Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.">
+<link rel="canonical" href="https://todocalcula.es/turnos-rotativos-horas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de turnos rotativos: horas, noches y libranzas al mes | TodoCalcula">
+<meta property="og:description" content="Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.">
+<meta property="og:url" content="https://todocalcula.es/turnos-rotativos-horas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Horas con turnos rotativos", "url": "https://todocalcula.es/turnos-rotativos-horas/", "description": "Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo escribo un turno 4x4?", "acceptedAnswer": {"@type": "Answer", "text": "Si trabajas 4 días y libras 4, escribe por ejemplo «M M M M L L L L». Para turnos de 12 horas pon 12 en las horas de cada turno."}}, {"@type": "Question", "name": "¿Puedo usar D para descanso?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: la D se cuenta igual que la L, como día libre."}}, {"@type": "Question", "name": "¿Qué fecha pongo como inicio del ciclo?", "acceptedAnswer": {"@type": "Answer", "text": "Cualquier día en el que sepas seguro qué turno te tocaba: ese día corresponde a la primera letra del ciclo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Horas con turnos rotativos", "item": "https://todocalcula.es/turnos-rotativos-horas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Horas con turnos rotativos</span></nav>
+  <h1>Horas con turnos rotativos</h1>
+  <p class="intro">Escribe tu ciclo de turnos con letras (M mañana, T tarde, N noche, L libre), el día en que empieza el ciclo y el mes que quieres ver. Verás los turnos y las horas de ese mes.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="pat"><span class="et">Ciclo de turnos (M, T, N, L)</span><input type="text" autocomplete="off" id="pat" name="pat" value="M M T T N N L L L L" placeholder="Por ejemplo: M M T T N N L L L L"></label><label class="campo" for="ini"><span class="et">Día en que empieza el ciclo (primera letra)</span><input type="date" id="ini" name="ini" value="2026-01-01" data-hoy=""></label><label class="campo" for="mes"><span class="et">Cualquier día del mes que quieres calcular</span><input type="date" id="mes" name="mes" value="2026-12-23" data-hoy="1"></label><label class="campo" for="h"><span class="et">Horas de cada turno</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" max="24" id="h" name="h" value="8"><span>horas</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El ciclo se repite sin parar desde el día en que empieza. Para cada día del mes elegido se cuentan los días transcurridos desde el inicio del ciclo y se mira qué letra le toca:</p>
+<code class="formula">turno del día = letra número (días desde el inicio del ciclo mod longitud del ciclo)</code>
+<p>Después se cuentan las mañanas, tardes, noches y libranzas, y las horas son los días de trabajo por las horas de cada turno.</p>
+<h2>Ejemplo</h2>
+<p>Con el ciclo M M T T N N L L L L (10 días) empezando el 1 de enero de 2026, en febrero de 2026 tocan 5 mañanas, 6 tardes, 6 noches y 11 días libres: 17 días de trabajo y <strong>136 horas</strong> con turnos de 8 horas, 48 de ellas de noche.</p>
+<h2>Para qué sirve</h2>
+<p>Te ayuda a planificar el mes, a comprobar la nómina (plus de nocturnidad, de turnicidad o de festivos) y a saber cuántas horas haces de media frente a la jornada anual de tu convenio.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo escribo un turno 4x4?</summary><p>Si trabajas 4 días y libras 4, escribe por ejemplo «M M M M L L L L». Para turnos de 12 horas pon 12 en las horas de cada turno.</p></details><details><summary>¿Puedo usar D para descanso?</summary><p>Sí: la D se cuenta igual que la L, como día libre.</p></details><details><summary>¿Qué fecha pongo como inicio del ciclo?</summary><p>Cualquier día en el que sepas seguro qué turno te tocaba: ese día corresponde a la primera letra del ciclo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../plus-nocturnidad/"><strong>Plus de nocturnidad</strong><span>Calcula cuánto cobras de plus de nocturnidad al mes y al año según tus horas nocturnas, el precio de tu hora y el recargo de tu convenio.</span></a><a class="tarjeta" href="../jornada-anual-horas/"><strong>Horas de trabajo al año</strong><span>Calcula cuántas horas trabajas al año según tu jornada semanal, los días de vacaciones y los festivos que caen en día laborable.</span></a><a class="tarjeta" href="../horas-trabajadas-semana/"><strong>Calculadora de horas trabajadas en la semana</strong><span>Suma las horas trabajadas cada día de la semana con entrada, salida y descanso, y calcula el total, las horas extra y lo que cobras.</span></a><a class="tarjeta" href="../horas-extra/"><strong>Calculadora de horas extra</strong><span>Calcula cuánto debes cobrar por tus horas extra según el precio de tu hora normal y el recargo de tu convenio.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "pat", "tipo": "texto"}, {"id": "ini", "tipo": "fecha"}, {"id": "mes", "tipo": "fecha"}, {"id": "h", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var pat = String(v.pat || "").toUpperCase().replace(/[^MTNLD]/g, "").replace(/D/g, "L").split("");
+if (!pat.length) return "Escribe el ciclo con las letras M, T, N y L.";
+function f(s) { var p = String(s || "").split("-"); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; }
+var a = f(v.ini), m = f(v.mes), H = Number(v.h) || 0;
+if (!a || isNaN(a) || !m || isNaN(m)) return "Escribe las fechas.";
+var y = m.getFullYear(), mo = m.getMonth(), n = new Date(y, mo + 1, 0).getDate(), c = {M: 0, T: 0, N: 0, L: 0};
+var L = pat.length;
+for (var d = 1; d <= n; d++) {
+  var dd = Math.round((Date.UTC(y, mo, d) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+  c[pat[((dd % L) + L) % L]]++;
+}
+var trab = c.M + c.T + c.N;
+var nombres = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+return [
+  ["Horas de trabajo en " + nombres[mo] + " de " + y, trab * H, "horas"],
+  ["Días de trabajo", trab, "dias"],
+  ["Mañanas", c.M, "int"],
+  ["Tardes", c.T, "int"],
+  ["Noches", c.N, "int"],
+  ["Días libres", c.L, "dias"],
+  ["Horas de noche", c.N * H, "horas"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

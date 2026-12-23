@@ -1445,4 +1445,259 @@ return r;
         ],
         "relacionadas": ["propina", "sueldo-por-hora", "horas-trabajadas-semana", "repartir-gastos-viaje"],
     },
+    {
+        "slug": "jornada-anual-horas",
+        "titulo": "Horas de trabajo al año",
+        "titulo_seo": "Calculadora de jornada anual: cuántas horas trabajo al año",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas horas trabajas al año según tu jornada semanal, los días de vacaciones y los festivos que caen en día laborable.",
+        "palabras": ["jornada anual horas", "cuantas horas se trabaja al año", "horas anuales 40 horas semanales", "calcular jornada anual", "dias laborables al año", "computo anual de horas"],
+        "intro": "Elige el año, tu jornada semanal y cuántos días trabajas a la semana, y resta tus vacaciones y festivos. Verás los días laborables y las horas de trabajo del año.",
+        "campos": [
+            {"id": "anio", "etiqueta": "Año", "valor": 2027, "min": 1900, "max": 2200, "paso": 1},
+            {"id": "hs", "etiqueta": "Horas semanales", "valor": 40, "unidad": "horas", "min": 0, "max": 80, "paso": 0.5},
+            {"id": "ds", "etiqueta": "Días de trabajo por semana", "tipo": "opciones", "valor": 5, "opciones": [(5, "5 días (de lunes a viernes)"), (6, "6 días (de lunes a sábado)")]},
+            {"id": "vac", "etiqueta": "Días laborables de vacaciones", "valor": 22, "unidad": "días", "min": 0, "paso": 1, "ayuda": "30 días naturales equivalen a unos 22 días laborables de lunes a viernes."},
+            {"id": "fest", "etiqueta": "Festivos que caen en día laborable", "valor": 14, "unidad": "días", "min": 0, "paso": 1, "ayuda": "En España hay hasta 14 festivos al año (nacionales, autonómicos y locales). Resta los que caen en tu día de descanso."},
+        ],
+        "calculo": r"""
+var Y = Math.round(Number(v.anio)), hs = Number(v.hs), ds = Number(v.ds) || 5;
+var vac = Number(v.vac) || 0, fe = Number(v.fest) || 0;
+if (!(Y >= 1900 && Y <= 2200)) return "Escribe un año válido.";
+if (!(hs > 0)) return "Escribe tus horas semanales.";
+var lab = 0, d = new Date(Y, 0, 1);
+while (d.getFullYear() === Y) {
+  var w = d.getDay();
+  if (w >= 1 && w <= ds) lab++;
+  d.setDate(d.getDate() + 1);
+}
+var ef = lab - vac - fe;
+if (ef <= 0) return "Las vacaciones y los festivos superan los días laborables del año.";
+var hd = hs / ds;
+return [
+  ["Horas de trabajo al año", ef * hd, "horas"],
+  ["Días de trabajo efectivo", ef, "dias"],
+  ["Días laborables del año (sin restar nada)", lab, "dias"],
+  ["Horas por día de trabajo", hd, "horas"],
+  ["Media de horas al mes", ef * hd / 12, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuentan los días laborables del año elegido (de lunes a viernes o de lunes a sábado), se restan las vacaciones y los festivos, y el resultado se multiplica por las horas de cada día:</p>
+<code class="formula">horas al año = (días laborables − vacaciones − festivos) × (horas semanales ÷ días por semana)</code>
+<h2>Ejemplo</h2>
+<p>En 2027 hay 261 días de lunes a viernes. Con 22 días laborables de vacaciones y 14 festivos quedan 225 días de trabajo. Con 40 horas semanales (8 al día) salen <strong>1.800 horas al año</strong>, unas 150 al mes.</p>
+<h2>Para qué sirve</h2>
+<p>Muchos convenios fijan la jornada en horas anuales. Con este cálculo puedes comprobar si tu calendario cuadra con el convenio, calcular el precio real de tu hora (sueldo anual entre horas al año) o saber si estás haciendo horas de más.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas al año son 40 horas semanales?", "Depende del año y de tus vacaciones y festivos, pero suelen salir entre 1.750 y 1.800 horas de trabajo efectivo."),
+            ("¿Cómo paso 30 días naturales de vacaciones a laborables?", "30 días naturales seguidos suelen incluir 22 días de lunes a viernes. Si los coges sueltos, cuenta solo los días que habrías trabajado."),
+            ("¿Qué festivos tengo que restar?", "Solo los que caen en un día que normalmente trabajas. Si un festivo cae en domingo y no se traslada, no cuenta."),
+        ],
+        "relacionadas": ["horas-trabajadas-semana", "sueldo-por-hora", "plus-nocturnidad", "vacaciones-proporcionales"],
+    },
+    {
+        "slug": "sueldo-por-dias-trabajados",
+        "titulo": "Sueldo por días trabajados",
+        "titulo_seo": "Calcular el sueldo proporcional de un mes incompleto",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobras en un mes en el que empiezas o terminas a mitad de mes, por mes de 30 días o por días naturales, y la paga extra generada.",
+        "palabras": ["sueldo por dias trabajados", "sueldo proporcional mes", "cuanto cobro si empiezo a mitad de mes", "nomina mes incompleto", "salario dias trabajados", "parte proporcional sueldo"],
+        "intro": "Escribe tu sueldo bruto mensual y los días que has trabajado ese mes. Elige si tu empresa calcula con meses de 30 días o con los días reales del mes.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto mensual (sin pagas extra)", "valor": 1500, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "d", "etiqueta": "Días trabajados en el mes (naturales, contando fines de semana)", "valor": 18, "unidad": "días", "min": 0, "max": 31, "paso": 1},
+            {"id": "met", "etiqueta": "Cómo se calcula el día", "tipo": "opciones", "valor": "c", "opciones": [("c", "Mes de 30 días (lo más habitual)"), ("n", "Días reales del mes")]},
+            {"id": "dm", "etiqueta": "Días que tiene el mes", "tipo": "opciones", "valor": 31, "opciones": [(31, "31"), (30, "30"), (29, "29"), (28, "28")], "segun": {"met": {"c": None}}},
+            {"id": "pe", "etiqueta": "Pagas extra al año", "valor": 2, "min": 0, "max": 4, "paso": 1, "ayuda": "Pon 0 si las tienes prorrateadas en el sueldo mensual."},
+        ],
+        "calculo": r"""
+var S = Number(v.s), D = Number(v.d), base = v.met === "n" ? Number(v.dm) : 30, pe = Number(v.pe) || 0;
+if (!(S > 0)) return "Escribe tu sueldo mensual.";
+if (!(D >= 0) || D > 31) return "Escribe los días trabajados (de 0 a 31).";
+if (D > base) D = base;
+var dia = S / base, mes = dia * D;
+var r = [
+  ["Sueldo bruto de ese mes", mes, "eur"],
+  ["Precio de cada día", dia, "eur"],
+  ["Lo que no cobras por los días no trabajados", S - mes, "eur"],
+];
+if (pe > 0) r.push(["Paga extra generada por esos días", S * pe * D / 365, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El sueldo mensual se divide entre 30 (mes comercial) o entre los días reales del mes, y se multiplica por los días trabajados:</p>
+<code class="formula">sueldo del mes = sueldo mensual ÷ 30 (o días del mes) × días trabajados</code>
+<p>Con el mes de 30 días, un mes completo siempre vale lo mismo aunque tenga 28 o 31 días. Si trabajas el mes entero, cobras el sueldo completo.</p>
+<h2>Ejemplo</h2>
+<p>Con 1.500 € brutos al mes y 18 días trabajados, por mes de 30 días cobras 1.500 ÷ 30 × 18 = <strong>900 €</strong>. Por días reales en un mes de 31 días serían 870,97 €. Además generas unos 147,95 € de paga extra si tienes dos pagas de 1.500 € (1.500 × 2 × 18 ÷ 365).</p>
+<h2>Ten en cuenta</h2>
+<p>Son cantidades brutas: de ellas se descuentan las cotizaciones y la retención de IRPF. Los días se cuentan naturales, con fines de semana: si empiezas el día 14 de un mes de 31 días, trabajas 18 días.</p>
+""",
+        "faq": [
+            ("¿Se cuentan los fines de semana?", "Sí. El sueldo mensual paga todos los días del mes, también los de descanso, así que se cuentan días naturales desde que empiezas hasta fin de mes (o desde el día 1 hasta tu último día)."),
+            ("¿Por qué mi empresa divide entre 30?", "Es la costumbre más extendida en las nóminas: todos los meses se tratan como de 30 días para que el sueldo diario sea siempre el mismo."),
+            ("¿Y la paga extra?", "Si no la tienes prorrateada, la generas día a día y la cobras en junio, en diciembre o en el finiquito."),
+        ],
+        "relacionadas": ["finiquito", "paga-extra", "sueldo-pagas", "sueldo-neto-espana"],
+    },
+    {
+        "slug": "turnos-rotativos-horas",
+        "titulo": "Horas con turnos rotativos",
+        "titulo_seo": "Calculadora de turnos rotativos: horas, noches y libranzas al mes",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.",
+        "palabras": ["turnos rotativos calculadora", "cuadrante de turnos", "cuantas noches trabajo al mes", "horas turnos rotativos", "calendario turnos mañana tarde noche", "turnos 4x4"],
+        "intro": "Escribe tu ciclo de turnos con letras (M mañana, T tarde, N noche, L libre), el día en que empieza el ciclo y el mes que quieres ver. Verás los turnos y las horas de ese mes.",
+        "campos": [
+            {"id": "pat", "etiqueta": "Ciclo de turnos (M, T, N, L)", "tipo": "texto", "valor": "M M T T N N L L L L", "ejemplo": "Por ejemplo: M M T T N N L L L L"},
+            {"id": "ini", "etiqueta": "Día en que empieza el ciclo (primera letra)", "tipo": "fecha", "valor": "2026-01-01"},
+            {"id": "mes", "etiqueta": "Cualquier día del mes que quieres calcular", "tipo": "fecha", "valor": "hoy"},
+            {"id": "h", "etiqueta": "Horas de cada turno", "valor": 8, "unidad": "horas", "min": 0, "max": 24, "paso": 0.5},
+        ],
+        "calculo": r"""
+var pat = String(v.pat || "").toUpperCase().replace(/[^MTNLD]/g, "").replace(/D/g, "L").split("");
+if (!pat.length) return "Escribe el ciclo con las letras M, T, N y L.";
+function f(s) { var p = String(s || "").split("-"); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]) : null; }
+var a = f(v.ini), m = f(v.mes), H = Number(v.h) || 0;
+if (!a || isNaN(a) || !m || isNaN(m)) return "Escribe las fechas.";
+var y = m.getFullYear(), mo = m.getMonth(), n = new Date(y, mo + 1, 0).getDate(), c = {M: 0, T: 0, N: 0, L: 0};
+var L = pat.length;
+for (var d = 1; d <= n; d++) {
+  var dd = Math.round((Date.UTC(y, mo, d) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+  c[pat[((dd % L) + L) % L]]++;
+}
+var trab = c.M + c.T + c.N;
+var nombres = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+return [
+  ["Horas de trabajo en " + nombres[mo] + " de " + y, trab * H, "horas"],
+  ["Días de trabajo", trab, "dias"],
+  ["Mañanas", c.M, "int"],
+  ["Tardes", c.T, "int"],
+  ["Noches", c.N, "int"],
+  ["Días libres", c.L, "dias"],
+  ["Horas de noche", c.N * H, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ciclo se repite sin parar desde el día en que empieza. Para cada día del mes elegido se cuentan los días transcurridos desde el inicio del ciclo y se mira qué letra le toca:</p>
+<code class="formula">turno del día = letra número (días desde el inicio del ciclo mod longitud del ciclo)</code>
+<p>Después se cuentan las mañanas, tardes, noches y libranzas, y las horas son los días de trabajo por las horas de cada turno.</p>
+<h2>Ejemplo</h2>
+<p>Con el ciclo M M T T N N L L L L (10 días) empezando el 1 de enero de 2026, en febrero de 2026 tocan 5 mañanas, 6 tardes, 6 noches y 11 días libres: 17 días de trabajo y <strong>136 horas</strong> con turnos de 8 horas, 48 de ellas de noche.</p>
+<h2>Para qué sirve</h2>
+<p>Te ayuda a planificar el mes, a comprobar la nómina (plus de nocturnidad, de turnicidad o de festivos) y a saber cuántas horas haces de media frente a la jornada anual de tu convenio.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo un turno 4x4?", "Si trabajas 4 días y libras 4, escribe por ejemplo «M M M M L L L L». Para turnos de 12 horas pon 12 en las horas de cada turno."),
+            ("¿Puedo usar D para descanso?", "Sí: la D se cuenta igual que la L, como día libre."),
+            ("¿Qué fecha pongo como inicio del ciclo?", "Cualquier día en el que sepas seguro qué turno te tocaba: ese día corresponde a la primera letra del ciclo."),
+        ],
+        "relacionadas": ["plus-nocturnidad", "jornada-anual-horas", "horas-trabajadas-semana", "horas-extra"],
+    },
+    {
+        "slug": "coste-ir-a-trabajar",
+        "titulo": "Cuánto me cuesta ir a trabajar",
+        "titulo_seo": "Calculadora del coste de ir a trabajar: coche, transporte público o bici",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto te cuesta al año ir a trabajar en coche, en transporte público o en bici, y cuánto ahorrarías cambiando.",
+        "palabras": ["coste ir a trabajar en coche", "cuanto gasto en ir al trabajo", "coche o transporte publico trabajo", "gasto desplazamiento trabajo", "ir en bici al trabajo ahorro", "coste trayecto trabajo al año"],
+        "intro": "Escribe la distancia hasta el trabajo, los días que vas y los gastos de cada opción. Verás el coste anual en coche, en transporte público y en bici.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia hasta el trabajo (solo ida)", "valor": 15, "unidad": "km", "min": 0, "paso": 0.5},
+            {"id": "ds", "etiqueta": "Días que vas a la semana", "valor": 5, "unidad": "días", "min": 0, "max": 7, "paso": 1},
+            {"id": "sem", "etiqueta": "Semanas de trabajo al año", "valor": 46, "unidad": "semanas", "min": 0, "max": 52, "paso": 1},
+            {"id": "con", "etiqueta": "Coche: consumo", "valor": 6, "unidad": "L/100 km", "min": 0, "paso": 0.1},
+            {"id": "pl", "etiqueta": "Coche: precio del combustible", "valor": 1.55, "unidad": "€/L", "min": 0, "paso": 0.01},
+            {"id": "mant", "etiqueta": "Coche: mantenimiento y desgaste por km", "valor": 0.06, "unidad": "€/km", "min": 0, "paso": 0.01, "ayuda": "Neumáticos, aceite, revisiones y averías repartidos por kilómetro. Entre 0,04 y 0,08 € es habitual."},
+            {"id": "ap", "etiqueta": "Coche: aparcamiento y peajes al día", "valor": 0, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "ab", "etiqueta": "Transporte público: abono mensual", "valor": 40, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "mab", "etiqueta": "Transporte público: meses de abono al año", "valor": 11, "unidad": "meses", "min": 0, "max": 12, "paso": 1},
+            {"id": "bici", "etiqueta": "Bici: gasto anual (mantenimiento, recambios)", "valor": 100, "unidad": "€", "min": 0, "paso": 10},
+        ],
+        "calculo": r"""
+var km = Number(v.km) || 0, dias = (Number(v.ds) || 0) * (Number(v.sem) || 0);
+if (!(km > 0) || !(dias > 0)) return "Escribe la distancia y los días que vas a trabajar.";
+var kmA = km * 2 * dias;
+var coche = kmA * (Number(v.con) || 0) / 100 * (Number(v.pl) || 0) + kmA * (Number(v.mant) || 0) + dias * (Number(v.ap) || 0);
+var tp = (Number(v.ab) || 0) * (Number(v.mab) || 0), bici = Number(v.bici) || 0;
+var op = [["Coche", coche], ["Transporte público", tp], ["Bici", bici]].sort(function (x, y) { return x[1] - y[1]; });
+return [
+  ["Opción más barata", op[0][0], "texto"],
+  ["Coche: coste al año", coche, "eur0"],
+  ["Coche: coste por día de trabajo", coche / dias, "eur"],
+  ["Transporte público: coste al año", tp, "eur0"],
+  ["Bici: coste al año", bici, "eur0"],
+  ["Ahorro al año pasando del coche al transporte público", coche - tp, "eur0"],
+  ["Kilómetros al año", kmA, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calculan los kilómetros del año (ida y vuelta por los días que vas). En coche se suman el combustible, el desgaste por kilómetro y el aparcamiento o los peajes:</p>
+<code class="formula">coche = km al año × consumo ÷ 100 × precio del litro + km al año × desgaste + días × aparcamiento</code>
+<p>El transporte público es el abono por los meses que lo usas, y la bici, su gasto anual.</p>
+<h2>Ejemplo</h2>
+<p>A 15 km del trabajo, 5 días por semana y 46 semanas, haces 6.900 km al año. En un coche que gasta 6 L/100 km con gasolina a 1,55 €/L, el combustible cuesta 641,70 € y el desgaste a 0,06 €/km, 414 €: <strong>1.056 € al año</strong>, unos 4,59 € por día. Con un abono de 40 € durante 11 meses gastas 440 €, y te ahorras 616 € al año.</p>
+<h2>Lo que no está en el cálculo</h2>
+<p>No se incluyen el seguro, los impuestos ni la depreciación del coche, porque los pagas aunque no lo uses para ir a trabajar. Si dejarías de tener coche al no necesitarlo, el ahorro real sería mucho mayor. Tampoco se cuenta el tiempo de cada trayecto.</p>
+""",
+        "faq": [
+            ("¿Debo contar el seguro del coche?", "Solo si te quitarías el coche al dejar de usarlo para ir a trabajar. Para eso usa la calculadora del coste de un coche al año."),
+            ("¿Cuánto es el desgaste por kilómetro?", "Depende del coche, pero entre neumáticos, aceite, revisiones y averías suele estar entre 4 y 8 céntimos por kilómetro."),
+            ("¿Y si combino coche y transporte?", "Pon en los días a la semana solo los días que vas en coche y calcula aparte el abono o los billetes del resto."),
+        ],
+        "relacionadas": ["coste-coche-al-ano", "consumo-combustible", "comparar-ofertas-trabajo", "coste-por-kilometro-coche"],
+    },
+    {
+        "slug": "subida-salarial-revision-ipc",
+        "titulo": "Subida salarial con revisión por IPC",
+        "titulo_seo": "Calculadora de la cláusula de revisión salarial por IPC y atrasos",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la subida de sueldo con cláusula de revisión por IPC de tu convenio: subida pactada, revisión, tope y atrasos que te deben.",
+        "palabras": ["clausula revision salarial ipc", "revision salarial convenio", "atrasos revision ipc", "subida salarial ipc real", "calcular atrasos convenio", "clausula de garantia salarial"],
+        "intro": "Escribe tu sueldo, la subida pactada en el convenio, el IPC real del año y el tope de la revisión. Verás si te toca revisión, tu nuevo sueldo y los atrasos.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sueldo bruto anual antes de la subida", "valor": 25000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "p", "etiqueta": "Subida pactada en el convenio", "valor": 2, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "ipc", "etiqueta": "IPC real del año", "valor": 3, "unidad": "%", "paso": 0.1, "ayuda": "El dato que diga tu convenio, normalmente el IPC general de diciembre sobre diciembre que publica el INE."},
+            {"id": "tope", "etiqueta": "Tope de la revisión (0 = sin tope)", "valor": 0, "unidad": "%", "min": 0, "paso": 0.1, "ayuda": "Muchos convenios solo revisan hasta un máximo, por ejemplo hasta un 1 % adicional."},
+            {"id": "atr", "etiqueta": "¿La revisión se paga con efecto desde enero (atrasos)?", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí, con atrasos"), ("no", "No, solo hacia delante")]},
+        ],
+        "calculo": r"""
+var S = Number(v.s), p = Number(v.p) || 0, ipc = Number(v.ipc) || 0, tope = Number(v.tope) || 0;
+if (!(S > 0)) return "Escribe tu sueldo.";
+var rev = Math.max(0, ipc - p);
+if (tope > 0) rev = Math.min(rev, tope);
+var s1 = S * (1 + p / 100), s2 = S * (1 + (p + rev) / 100);
+return [
+  ["Revisión adicional que te toca", rev, "pct"],
+  ["Sueldo con la subida pactada", s1, "eur"],
+  ["Sueldo revisado", s2, "eur"],
+  ["Subida total", p + rev, "pct"],
+  ["Atrasos que te deben del año", v.atr === "si" ? s2 - s1 : 0, "eur"],
+  ["Pérdida de poder adquisitivo que queda", Math.max(0, ipc - p - rev), "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Si el IPC real del año supera la subida pactada, la cláusula de revisión paga la diferencia, sin pasar del tope si lo hay:</p>
+<code class="formula">revisión = mínimo(IPC real − subida pactada, tope) · sueldo revisado = sueldo × (1 + subida pactada + revisión)</code>
+<p>Si la revisión tiene efecto desde el 1 de enero, la empresa te debe la diferencia de todo el año: son los atrasos, que se suelen pagar en una sola vez.</p>
+<h2>Ejemplo</h2>
+<p>Con 25.000 € brutos, una subida pactada del 2 % y un IPC real del 3 %, sin tope, te toca una revisión del 1 %. Pasas de 25.500 € a <strong>25.750 €</strong> y te deben 250 € de atrasos. Con un tope del 0,5 %, la revisión sería del 0,5 %, cobrarías 25.625 € y seguirías perdiendo un 0,5 % de poder adquisitivo.</p>
+<h2>Ten en cuenta</h2>
+<p>Cada convenio redacta la cláusula a su manera: qué IPC se usa (general, de diciembre o la media anual), si la revisión se consolida para las tablas del año siguiente o si se paga solo una vez. Consulta el texto de tu convenio. El dato oficial del IPC lo publica el INE.</p>
+""",
+        "faq": [
+            ("¿Qué es la cláusula de revisión salarial?", "Una cláusula del convenio que garantiza que, si la inflación supera la subida pactada, se compensa total o parcialmente la diferencia."),
+            ("¿Qué pasa si el IPC es menor que la subida?", "No hay revisión: te quedas con la subida pactada y ganas poder adquisitivo. En casi ningún convenio se devuelve dinero."),
+            ("¿Los atrasos tributan?", "Sí. Son salario y llevan su retención de IRPF y sus cotizaciones. Si se cobran en un año distinto al que corresponden, se declaran como atrasos en la renta de aquel año."),
+        ],
+        "relacionadas": ["subida-salarial", "perdida-poder-adquisitivo", "sueldo-neto-espana", "comparar-ofertas-trabajo"],
+    },
 ]
