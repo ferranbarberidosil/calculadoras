@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del índice de frecuencia, gravedad e incidencia de accidentes de trabajo | TodoCalcula</title>
+<meta name="description" content="Calcula el índice de frecuencia, el índice de gravedad, el índice de incidencia y la duración media de los accidentes de trabajo de tu empresa.">
+<link rel="canonical" href="https://todocalcula.es/indice-frecuencia-accidentes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del índice de frecuencia, gravedad e incidencia de accidentes de trabajo | TodoCalcula">
+<meta property="og:description" content="Calcula el índice de frecuencia, el índice de gravedad, el índice de incidencia y la duración media de los accidentes de trabajo de tu empresa.">
+<meta property="og:url" content="https://todocalcula.es/indice-frecuencia-accidentes/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Índices de siniestralidad laboral", "url": "https://todocalcula.es/indice-frecuencia-accidentes/", "description": "Calcula el índice de frecuencia, el índice de gravedad, el índice de incidencia y la duración media de los accidentes de trabajo de tu empresa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se cuentan los accidentes in itinere?", "acceptedAnswer": {"@type": "Answer", "text": "Legalmente también son accidentes de trabajo, pero las estadísticas oficiales los dan aparte de los ocurridos en jornada. Para comparar, lo habitual es calcular los índices solo con los accidentes en jornada y, si quieres, los in itinere por separado."}}, {"@type": "Question", "name": "¿Qué horas trabajadas pongo?", "acceptedAnswer": {"@type": "Answer", "text": "Las horas realmente trabajadas por toda la plantilla, sin vacaciones, bajas ni permisos. Si no las tienes, una aproximación es multiplicar los trabajadores por su jornada anual efectiva."}}, {"@type": "Question", "name": "¿Qué jornadas perdidas cuento?", "acceptedAnswer": {"@type": "Answer", "text": "Los días de baja de los accidentes ocurridos en el periodo, normalmente días naturales. Usa siempre el mismo criterio para poder comparar años."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Índices de siniestralidad laboral", "item": "https://todocalcula.es/indice-frecuencia-accidentes/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Índices de siniestralidad laboral</span></nav>
+  <h1>Índices de siniestralidad laboral</h1>
+  <p class="intro">Escribe los accidentes con baja, las jornadas perdidas, las horas trabajadas y la plantilla media. Te damos los índices de siniestralidad que usa el INSST.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="acc"><span class="et">Accidentes con baja en el periodo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="acc" name="acc" value="6"><span>accidentes</span></div><small>Los accidentes en jornada de trabajo. Los in itinere (al ir o volver del trabajo) se suelen calcular aparte.</small></label><label class="campo" for="jor"><span class="et">Jornadas perdidas por esos accidentes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="jor" name="jor" value="120"><span>jornadas</span></div></label><label class="campo" for="h"><span class="et">Horas trabajadas por toda la plantilla</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="1" id="h" name="h" value="340000"><span>h</span></div><small>Horas realmente trabajadas en el periodo: sin vacaciones, bajas ni permisos.</small></label><label class="campo" for="t"><span class="et">Número medio de trabajadores</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="t" name="t" value="200"><span>personas</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Son los índices que define el Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) en su nota técnica de prevención NTP 1211, <em>Estadísticas de accidentabilidad en la empresa</em> (2024):</p>
+<code class="formula">índice de frecuencia = accidentes con baja × 1.000.000 / horas trabajadas</code>
+<code class="formula">índice de gravedad = jornadas perdidas × 1.000 / horas trabajadas</code>
+<code class="formula">índice de incidencia = accidentes con baja × 100.000 / número medio de trabajadores</code>
+<code class="formula">duración media = días de baja / accidentes con baja</code>
+<p>La incidencia se expresa por cada 100.000 trabajadores, como en las estadísticas oficiales, para que puedas comparar tu empresa con tu sector. También te la damos por cada mil trabajadores, que es más fácil de leer en una empresa pequeña.</p>
+<h2>Ejemplo</h2>
+<p>Una empresa de 200 trabajadores que en un año ha trabajado 340.000 horas y ha tenido 6 accidentes con baja y 120 jornadas perdidas tiene un <strong>índice de frecuencia de 17,65</strong> accidentes por millón de horas, un índice de gravedad de 0,35 jornadas por mil horas, un índice de incidencia de 3.000 por cien mil trabajadores (30 accidentes por cada mil) y una duración media de 20 días por baja.</p>
+<h2>Cómo interpretarlos</h2>
+<p>La frecuencia mide cuántos accidentes hay, la gravedad cuánto tiempo de trabajo se pierde y la duración media lo graves que son de media. Compáralos con los de años anteriores y con los de tu sector en las estadísticas oficiales.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Se cuentan los accidentes in itinere?</summary><p>Legalmente también son accidentes de trabajo, pero las estadísticas oficiales los dan aparte de los ocurridos en jornada. Para comparar, lo habitual es calcular los índices solo con los accidentes en jornada y, si quieres, los in itinere por separado.</p></details><details><summary>¿Qué horas trabajadas pongo?</summary><p>Las horas realmente trabajadas por toda la plantilla, sin vacaciones, bajas ni permisos. Si no las tienes, una aproximación es multiplicar los trabajadores por su jornada anual efectiva.</p></details><details><summary>¿Qué jornadas perdidas cuento?</summary><p>Los días de baja de los accidentes ocurridos en el periodo, normalmente días naturales. Usa siempre el mismo criterio para poder comparar años.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../baja-accidente-laboral/"><strong>Baja por accidente laboral</strong><span>Calcula cuánto cobras de baja por accidente de trabajo o enfermedad profesional según tu base de cotización, las horas extra y los días de baja.</span></a><a class="tarjeta" href="../tasa-absentismo/"><strong>Tasa de absentismo laboral</strong><span>Calcula la tasa de absentismo de una plantilla o de un trabajador: horas perdidas sobre horas pactadas, y lo que cuestan a la empresa.</span></a><a class="tarjeta" href="../coste-baja-empresa/"><strong>Coste de una baja por enfermedad para la empresa</strong><span>Calcula lo que le cuesta a la empresa una baja médica: prestación de los días 4 a 15, cotizaciones durante la baja y complemento del convenio.</span></a><a class="tarjeta" href="../jornada-anual-horas/"><strong>Horas de trabajo al año</strong><span>Calcula cuántas horas trabajas al año según tu jornada semanal, los días de vacaciones y los festivos que caen en día laborable.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "acc", "tipo": "numero"}, {"id": "jor", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+return [
+  ["Índice de frecuencia (por millón de horas)", v.acc * 1e6 / v.h, "num"],
+  ["Índice de gravedad (jornadas por mil horas)", v.jor * 1e3 / v.h, "num"],
+  ["Índice de incidencia (por cien mil trabajadores)", v.acc * 1e5 / v.t, "num"],
+  ["Accidentes por cada mil trabajadores", v.acc * 1e3 / v.t, "num"],
+  ["Duración media de las bajas", v.acc > 0 ? v.jor / v.acc : 0, "dias"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

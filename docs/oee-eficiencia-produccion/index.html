@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de OEE: disponibilidad, rendimiento y calidad de una máquina o línea | TodoCalcula</title>
+<meta name="description" content="Calcula el OEE de una máquina o línea de producción a partir de las paradas, el tiempo de ciclo y las piezas defectuosas, con su valoración.">
+<link rel="canonical" href="https://todocalcula.es/oee-eficiencia-produccion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de OEE: disponibilidad, rendimiento y calidad de una máquina o línea | TodoCalcula">
+<meta property="og:description" content="Calcula el OEE de una máquina o línea de producción a partir de las paradas, el tiempo de ciclo y las piezas defectuosas, con su valoración.">
+<meta property="og:url" content="https://todocalcula.es/oee-eficiencia-produccion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de OEE (eficiencia global de los equipos)", "url": "https://todocalcula.es/oee-eficiencia-produccion/", "description": "Calcula el OEE de una máquina o línea de producción a partir de las paradas, el tiempo de ciclo y las piezas defectuosas, con su valoración.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un buen OEE?", "acceptedAnswer": {"@type": "Answer", "text": "Por encima del 85 % se considera de clase mundial en la mayoría de los sectores. Muchas fábricas están entre el 60 % y el 75 %."}}, {"@type": "Question", "name": "¿Qué tiempo de ciclo pongo?", "acceptedAnswer": {"@type": "Answer", "text": "El ideal, el más rápido al que puede trabajar la máquina con ese producto según el fabricante o la mejor marca conseguida. Si pones el ciclo real, el rendimiento saldrá siempre cerca del 100 %."}}, {"@type": "Question", "name": "¿Las pausas para comer cuentan como paradas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las pausas programadas se restan antes, del tiempo planificado. Las paradas son lo que no estaba previsto: averías, ajustes, esperas de material."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Trabajo y sueldo", "item": "https://todocalcula.es/categoria/trabajo-y-sueldo/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de OEE (eficiencia global de los equipos)", "item": "https://todocalcula.es/oee-eficiencia-produccion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a> › <span>Calculadora de OEE (eficiencia global de los equipos)</span></nav>
+  <h1>Calculadora de OEE (eficiencia global de los equipos)</h1>
+  <p class="intro">Escribe el tiempo de producción previsto, las paradas, el tiempo de ciclo ideal y las piezas fabricadas. Te damos el OEE y sus tres factores.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="plan"><span class="et">Tiempo de producción planificado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="10" min="1" id="plan" name="plan" value="480"><span>min</span></div><small>El turno menos las pausas programadas (comida, descansos).</small></label><label class="campo" for="par"><span class="et">Tiempo de paradas no previstas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="par" name="par" value="60"><span>min</span></div><small>Averías, cambios de formato, falta de material…</small></label><label class="campo" for="ciclo"><span class="et">Tiempo de ciclo ideal por pieza</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0.01" id="ciclo" name="ciclo" value="30"><span>s</span></div></label><label class="campo" for="tot"><span class="et">Piezas fabricadas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="tot" name="tot" value="750"><span>piezas</span></div></label><label class="campo" for="def"><span class="et">Piezas defectuosas o reprocesadas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="def" name="def" value="15"><span>piezas</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">OEE = disponibilidad × rendimiento × calidad</code>
+<ul>
+<li><strong>Disponibilidad</strong> = (tiempo planificado − paradas) / tiempo planificado.</li>
+<li><strong>Rendimiento</strong> = tiempo de ciclo ideal × piezas fabricadas / tiempo en marcha. Recoge las microparadas y la marcha por debajo de la velocidad ideal.</li>
+<li><strong>Calidad</strong> = piezas buenas / piezas fabricadas.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>En un turno de 480 minutos con 60 de paradas, la máquina funciona 420 minutos: disponibilidad del 87,5 %. Fabrica 750 piezas con un ciclo ideal de 30 segundos, que serían 375 minutos de trabajo: rendimiento del 89,29 %. De ellas, 15 salen defectuosas: calidad del 98 %. El OEE es 0,875 × 0,8929 × 0,98 = <strong>76,56 %</strong>, un valor aceptable.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una escala muy usada es: menos del 65 %, inaceptable; del 65 al 75 %, regular; del 75 al 85 %, aceptable; del 85 al 95 %, bueno; y más del 95 %, excelente. Mira cuál de los tres factores es el más bajo: ahí está la mayor oportunidad de mejora.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un buen OEE?</summary><p>Por encima del 85 % se considera de clase mundial en la mayoría de los sectores. Muchas fábricas están entre el 60 % y el 75 %.</p></details><details><summary>¿Qué tiempo de ciclo pongo?</summary><p>El ideal, el más rápido al que puede trabajar la máquina con ese producto según el fabricante o la mejor marca conseguida. Si pones el ciclo real, el rendimiento saldrá siempre cerca del 100 %.</p></details><details><summary>¿Las pausas para comer cuentan como paradas?</summary><p>No. Las pausas programadas se restan antes, del tiempo planificado. Las paradas son lo que no estaba previsto: averías, ajustes, esperas de material.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../productividad-por-hora/"><strong>Productividad por hora y por empleado</strong><span>Calcula la productividad de un negocio o equipo: ventas o unidades por hora trabajada y por empleado, y lo que genera cada euro de coste de personal.</span></a><a class="tarjeta" href="../capacidad-equipo-horas/"><strong>Capacidad de un equipo en horas</strong><span>Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.</span></a><a class="tarjeta" href="../turnos-rotativos-horas/"><strong>Horas con turnos rotativos</strong><span>Escribe tu cuadrante de turnos rotativos y calcula cuántas mañanas, tardes, noches, días libres y horas te tocan en un mes.</span></a><a class="tarjeta" href="../sueldo-a-destajo/"><strong>Sueldo a destajo (pago por pieza)</strong><span>Calcula cuánto ganas trabajando a destajo según el precio por pieza y lo que produces, cuánto sale por hora y cuántas piezas necesitas para tu objetivo.</span></a><a class="tarjeta" href="../sueldo-por-hora/"><strong>Calculadora de sueldo por hora</strong><span>Calcula cuánto cobras por hora a partir de tu sueldo anual bruto, tus horas semanales y las semanas que trabajas al año.</span></a><a class="tarjeta" href="../sueldo-pagas/"><strong>Calculadora de sueldo en 12 o 14 pagas</strong><span>Calcula tu sueldo mensual a partir del salario anual en 12 pagas, 14 pagas o 14 pagas prorrateadas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "plan", "tipo": "numero"}, {"id": "par", "tipo": "numero"}, {"id": "ciclo", "tipo": "numero"}, {"id": "tot", "tipo": "numero"}, {"id": "def", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var oper = v.plan - v.par;
+if (oper <= 0) return "Las paradas no pueden ser iguales o mayores que el tiempo planificado.";
+if (v.tot <= 0) return "Escribe cuántas piezas se han fabricado.";
+if (v.def > v.tot) return "Las piezas defectuosas no pueden ser más que las fabricadas.";
+var disp = oper / v.plan;
+var rend = v.ciclo * v.tot / 60 / oper;
+if (rend > 1.0001) return "Con ese tiempo de ciclo no da tiempo a fabricar tantas piezas. Revisa el tiempo de ciclo ideal o las paradas.";
+var cal = (v.tot - v.def) / v.tot;
+var oee = disp * rend * cal * 100;
+var val = oee < 65 ? "Inaceptable: se pierde mucho dinero" : oee < 75 ? "Regular: hay que mejorar" : oee < 85 ? "Aceptable" : oee < 95 ? "Buena" : "Excelente (clase mundial)";
+return [
+  ["OEE", oee, "pct"],
+  ["Valoración", val, "texto"],
+  ["Disponibilidad", disp * 100, "pct"],
+  ["Rendimiento", rend * 100, "pct"],
+  ["Calidad", cal * 100, "pct"],
+  ["Piezas buenas", v.tot - v.def, "int"],
+  ["Piezas posibles a velocidad ideal y sin paradas", Math.floor(v.plan * 60 / v.ciclo), "int"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

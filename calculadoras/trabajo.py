@@ -4191,4 +4191,249 @@ return [
         ],
         "relacionadas": ["planificador-de-estudio", "hora-salida-trabajo", "productividad-por-hora", "calculadora-horas"],
     },
+    {
+        "slug": "oee-eficiencia-produccion",
+        "titulo": "Calculadora de OEE (eficiencia global de los equipos)",
+        "titulo_seo": "Calculadora de OEE: disponibilidad, rendimiento y calidad de una máquina o línea",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el OEE de una máquina o línea de producción a partir de las paradas, el tiempo de ciclo y las piezas defectuosas, con su valoración.",
+        "palabras": ["calculo oee", "oee formula", "eficiencia global de los equipos", "disponibilidad rendimiento calidad", "como calcular el oee", "overall equipment effectiveness"],
+        "intro": "Escribe el tiempo de producción previsto, las paradas, el tiempo de ciclo ideal y las piezas fabricadas. Te damos el OEE y sus tres factores.",
+        "campos": [
+            {"id": "plan", "etiqueta": "Tiempo de producción planificado", "valor": 480, "unidad": "min", "min": 1, "paso": 10, "ayuda": "El turno menos las pausas programadas (comida, descansos)."},
+            {"id": "par", "etiqueta": "Tiempo de paradas no previstas", "valor": 60, "unidad": "min", "min": 0, "paso": 5, "ayuda": "Averías, cambios de formato, falta de material…"},
+            {"id": "ciclo", "etiqueta": "Tiempo de ciclo ideal por pieza", "valor": 30, "unidad": "s", "min": 0.01, "paso": 1},
+            {"id": "tot", "etiqueta": "Piezas fabricadas", "valor": 750, "unidad": "piezas", "min": 0, "paso": 1},
+            {"id": "def", "etiqueta": "Piezas defectuosas o reprocesadas", "valor": 15, "unidad": "piezas", "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var oper = v.plan - v.par;
+if (oper <= 0) return "Las paradas no pueden ser iguales o mayores que el tiempo planificado.";
+if (v.tot <= 0) return "Escribe cuántas piezas se han fabricado.";
+if (v.def > v.tot) return "Las piezas defectuosas no pueden ser más que las fabricadas.";
+var disp = oper / v.plan;
+var rend = v.ciclo * v.tot / 60 / oper;
+if (rend > 1.0001) return "Con ese tiempo de ciclo no da tiempo a fabricar tantas piezas. Revisa el tiempo de ciclo ideal o las paradas.";
+var cal = (v.tot - v.def) / v.tot;
+var oee = disp * rend * cal * 100;
+var val = oee < 65 ? "Inaceptable: se pierde mucho dinero" : oee < 75 ? "Regular: hay que mejorar" : oee < 85 ? "Aceptable" : oee < 95 ? "Buena" : "Excelente (clase mundial)";
+return [
+  ["OEE", oee, "pct"],
+  ["Valoración", val, "texto"],
+  ["Disponibilidad", disp * 100, "pct"],
+  ["Rendimiento", rend * 100, "pct"],
+  ["Calidad", cal * 100, "pct"],
+  ["Piezas buenas", v.tot - v.def, "int"],
+  ["Piezas posibles a velocidad ideal y sin paradas", Math.floor(v.plan * 60 / v.ciclo), "int"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">OEE = disponibilidad × rendimiento × calidad</code>
+<ul>
+<li><strong>Disponibilidad</strong> = (tiempo planificado − paradas) / tiempo planificado.</li>
+<li><strong>Rendimiento</strong> = tiempo de ciclo ideal × piezas fabricadas / tiempo en marcha. Recoge las microparadas y la marcha por debajo de la velocidad ideal.</li>
+<li><strong>Calidad</strong> = piezas buenas / piezas fabricadas.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>En un turno de 480 minutos con 60 de paradas, la máquina funciona 420 minutos: disponibilidad del 87,5 %. Fabrica 750 piezas con un ciclo ideal de 30 segundos, que serían 375 minutos de trabajo: rendimiento del 89,29 %. De ellas, 15 salen defectuosas: calidad del 98 %. El OEE es 0,875 × 0,8929 × 0,98 = <strong>76,56 %</strong>, un valor aceptable.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una escala muy usada es: menos del 65 %, inaceptable; del 65 al 75 %, regular; del 75 al 85 %, aceptable; del 85 al 95 %, bueno; y más del 95 %, excelente. Mira cuál de los tres factores es el más bajo: ahí está la mayor oportunidad de mejora.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen OEE?", "Por encima del 85 % se considera de clase mundial en la mayoría de los sectores. Muchas fábricas están entre el 60 % y el 75 %."),
+            ("¿Qué tiempo de ciclo pongo?", "El ideal, el más rápido al que puede trabajar la máquina con ese producto según el fabricante o la mejor marca conseguida. Si pones el ciclo real, el rendimiento saldrá siempre cerca del 100 %."),
+            ("¿Las pausas para comer cuentan como paradas?", "No. Las pausas programadas se restan antes, del tiempo planificado. Las paradas son lo que no estaba previsto: averías, ajustes, esperas de material."),
+        ],
+        "relacionadas": ["productividad-por-hora", "capacidad-equipo-horas", "turnos-rotativos-horas", "sueldo-a-destajo"],
+    },
+    {
+        "slug": "tarifa-efectiva-proyecto",
+        "titulo": "Lo que ganas por hora en un proyecto a precio cerrado",
+        "titulo_seo": "Calculadora de tarifa efectiva: lo que ganas de verdad por hora en un proyecto a precio cerrado",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto has ganado de verdad por hora en un proyecto a precio cerrado comparando las horas previstas con las reales y restando los gastos.",
+        "palabras": ["tarifa efectiva por hora", "precio cerrado horas reales", "cuanto gano por hora en un proyecto", "rentabilidad proyecto freelance", "desviacion horas proyecto", "proyecto precio fijo"],
+        "intro": "Escribe el precio del proyecto, los gastos y las horas que pensabas dedicarle y las que le has dedicado de verdad. Verás cuánto has ganado por hora.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio cerrado del proyecto", "valor": 3000, "unidad": "€", "min": 0, "paso": 50},
+            {"id": "gas", "etiqueta": "Gastos del proyecto (licencias, materiales, subcontratas)", "valor": 200, "unidad": "€", "min": 0, "paso": 10},
+            {"id": "hp", "etiqueta": "Horas presupuestadas", "valor": 40, "unidad": "h", "min": 0.1, "paso": 1},
+            {"id": "hr", "etiqueta": "Horas reales (con reuniones, correos y cambios)", "valor": 56, "unidad": "h", "min": 0.1, "paso": 1},
+        ],
+        "calculo": r"""
+var neto = v.precio - v.gas;
+var tp = neto / v.hp, te = neto / v.hr;
+var res = [
+  ["Lo que has ganado por hora", te, "eur"],
+  ["Lo que pensabas ganar por hora", tp, "eur"],
+  ["Desviación de horas", (v.hr - v.hp) / v.hp * 100, "pct"],
+  ["Diferencia por hora", te - tp, "eur"],
+];
+if (v.hr > v.hp) res.push(["Precio que habrías tenido que cobrar para mantener tu tarifa", tp * v.hr + v.gas, "eur"]);
+res.push(["Veredicto", te >= tp ? "Has ganado lo previsto o más por hora" : (te >= tp * 0.8 ? "Te has desviado un poco: revisa tus estimaciones" : "Te has desviado mucho: en el próximo presupuesto añade margen o limita los cambios"), "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">tarifa efectiva = (precio − gastos) / horas reales</code>
+<code class="formula">tarifa prevista = (precio − gastos) / horas presupuestadas</code>
+<code class="formula">desviación = (horas reales − horas presupuestadas) / horas presupuestadas</code>
+<p>Con un precio cerrado cobras lo mismo tardes lo que tardes. Cada hora de más rebaja lo que ganas por hora.</p>
+<h2>Ejemplo</h2>
+<p>Un proyecto de 3.000 € con 200 € de gastos, presupuestado en 40 horas, te deja 70 € por hora previstos. Si al final le dedicas 56 horas (un 40 % más), has ganado <strong>50 € por hora</strong>. Para mantener los 70 € deberías haber cobrado 4.120 €.</p>
+<h2>Cómo usarlo</h2>
+<p>Apunta las horas reales de cada proyecto y mira tu desviación media. Si sueles pasarte un 30 %, multiplica tus próximas estimaciones por 1,3 o pon un límite de rondas de cambios en el presupuesto.</p>
+""",
+        "faq": [
+            ("¿Qué horas cuento como reales?", "Todas las que dedicas al proyecto: reuniones, correos, llamadas, revisiones y cambios. Son las que más se olvidan y las que más rebajan la tarifa."),
+            ("¿Es antes o después de impuestos?", "Antes. El precio es sin IVA y los gastos, los del propio proyecto. Los impuestos y tus gastos fijos se cubren con la tarifa por hora."),
+            ("¿Cuánto margen añado al presupuestar?", "Mira tu desviación de proyectos anteriores. Sin datos, un 15-25 % de margen es una precaución habitual."),
+        ],
+        "relacionadas": ["presupuesto-proyecto-freelance", "tarifa-freelance", "horas-facturables-ocupacion", "tarifa-redactor-articulo"],
+    },
+    {
+        "slug": "embudo-seleccion-candidatos",
+        "titulo": "Cuántos candidatos necesito para cubrir un puesto",
+        "titulo_seo": "Calculadora del embudo de selección: candidatos necesarios para contratar",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas candidaturas, entrevistas y ofertas necesitas para cubrir uno o varios puestos según las tasas de paso de cada fase.",
+        "palabras": ["embudo de seleccion", "cuantos candidatos necesito", "funnel de reclutamiento", "ratio candidatos contratacion", "candidaturas por contratacion", "pipeline de seleccion"],
+        "intro": "Escribe cuántos puestos quieres cubrir y qué porcentaje pasa cada fase. Te decimos cuántos candidatos necesitas al principio y cuántas entrevistas harás.",
+        "campos": [
+            {"id": "p", "etiqueta": "Puestos a cubrir", "valor": 1, "unidad": "puestos", "min": 1, "paso": 1},
+            {"id": "cv", "etiqueta": "Candidaturas que pasan el filtro de currículum", "valor": 15, "unidad": "%", "min": 0.1, "max": 100, "paso": 1},
+            {"id": "ent", "etiqueta": "Preseleccionados que llegan a la entrevista", "valor": 60, "unidad": "%", "min": 0.1, "max": 100, "paso": 1},
+            {"id": "of", "etiqueta": "Entrevistados que reciben una oferta", "valor": 20, "unidad": "%", "min": 0.1, "max": 100, "paso": 1},
+            {"id": "ac", "etiqueta": "Ofertas que se aceptan", "valor": 80, "unidad": "%", "min": 0.1, "max": 100, "paso": 1},
+            {"id": "he", "etiqueta": "Horas de entrevistas por candidato", "valor": 1.5, "unidad": "h", "min": 0, "paso": 0.5},
+        ],
+        "calculo": r"""
+var ofe = v.p / (v.ac / 100);
+var ent = ofe / (v.of / 100);
+var pre = ent / (v.ent / 100);
+var cand = pre / (v.cv / 100);
+return [
+  ["Candidaturas que necesitas", Math.ceil(cand - 1e-9), "int"],
+  ["Preseleccionados", Math.ceil(pre - 1e-9), "int"],
+  ["Entrevistas", Math.ceil(ent - 1e-9), "int"],
+  ["Ofertas", Math.ceil(ofe - 1e-9), "int"],
+  ["Horas de entrevistas", Math.ceil(ent - 1e-9) * v.he, "horas"],
+  ["Candidaturas por cada contratación", cand / v.p, "num"],
+  ["Tasa de conversión total", v.p / cand * 100, "pct"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se recorre el embudo hacia atrás, desde las contrataciones hasta las candidaturas, dividiendo en cada fase por el porcentaje que la supera:</p>
+<code class="formula">ofertas = puestos / % aceptadas</code>
+<code class="formula">entrevistas = ofertas / % con oferta</code>
+<code class="formula">preseleccionados = entrevistas / % que llegan a la entrevista</code>
+<code class="formula">candidaturas = preseleccionados / % que pasa el filtro de CV</code>
+<p>Al final se redondea hacia arriba, porque no se puede entrevistar a medio candidato.</p>
+<h2>Ejemplo</h2>
+<p>Para cubrir 1 puesto con un 80 % de ofertas aceptadas necesitas 1,25 ofertas (2 en la práctica). Si solo un 20 % de los entrevistados recibe oferta, son 6,25 entrevistas (7). Si un 60 % de los preseleccionados llega a la entrevista, necesitas 11 preseleccionados, y si solo un 15 % de los currículos pasa el filtro, <strong>70 candidaturas</strong>. Con hora y media por entrevista, son 10,5 horas de entrevistas.</p>
+<h2>Cómo usarlo</h2>
+<p>Usa tus propios porcentajes de procesos anteriores. Si un puesto es difícil de cubrir, el filtro de CV suele ser muy estrecho: mejorar la descripción de la oferta o el canal de publicación puede ahorrar muchas candidaturas.</p>
+""",
+        "faq": [
+            ("¿Cuántas candidaturas hacen falta para contratar a una persona?", "Depende mucho del puesto: para perfiles comunes pueden bastar 20 o 30, y para perfiles técnicos escasos pueden hacer falta más de 100."),
+            ("¿Qué porcentaje de ofertas se acepta?", "Muchas empresas consideran bueno un 80-90 %. Si baja mucho, revisa el sueldo o la duración del proceso."),
+            ("¿Cómo reduzco el tiempo de selección?", "Mejorando las fases con menor porcentaje de paso, haciendo una primera llamada corta antes de la entrevista y respondiendo rápido a los candidatos."),
+        ],
+        "relacionadas": ["coste-por-contratacion", "coste-vacante-sin-cubrir", "tasa-rotacion-personal", "coste-rotacion-empleado"],
+    },
+    {
+        "slug": "coste-hora-real-empleado",
+        "titulo": "Coste por hora real de un empleado",
+        "titulo_seo": "Calculadora del coste por hora efectiva de un empleado para la empresa",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto le cuesta a la empresa cada hora trabajada de verdad por un empleado, descontando vacaciones, festivos, ausencias y formación.",
+        "palabras": ["coste hora trabajador empresa", "coste por hora efectiva", "coste hora real empleado", "coste hora trabajada", "calcular coste hora personal", "coste hora productiva"],
+        "intro": "Escribe lo que cuesta el empleado al año y su jornada. Restamos vacaciones, festivos y ausencias para darte el coste de cada hora trabajada.",
+        "campos": [
+            {"id": "coste", "etiqueta": "Coste anual del empleado para la empresa", "valor": 35000, "unidad": "€", "min": 0, "paso": 500, "ayuda": "Sueldo bruto más las cotizaciones de la empresa y otros gastos (seguros, beneficios). La calculadora de coste de un empleado te ayuda a obtenerlo."},
+            {"id": "hs", "etiqueta": "Horas de jornada a la semana", "valor": 40, "unidad": "h", "min": 1, "paso": 0.5},
+            {"id": "vac", "etiqueta": "Días laborables de vacaciones al año", "valor": 22, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "fes", "etiqueta": "Festivos que caen en día laborable", "valor": 14, "unidad": "días", "min": 0, "paso": 1, "ayuda": "Los de tu calendario laboral: nacionales, autonómicos y locales."},
+            {"id": "aus", "etiqueta": "Días de ausencia al año (bajas, permisos)", "valor": 8, "unidad": "días", "min": 0, "paso": 1},
+            {"id": "form", "etiqueta": "Horas de formación al año", "valor": 20, "unidad": "h", "min": 0, "paso": 1},
+            {"id": "prod", "etiqueta": "Tiempo productivo de la jornada", "valor": 85, "unidad": "%", "min": 1, "max": 100, "paso": 1, "ayuda": "El resto se va en reuniones internas, gestiones y tiempos muertos."},
+        ],
+        "calculo": r"""
+var hd = v.hs / 5;
+var teor = v.hs * 52;
+var efe = teor - (v.vac + v.fes + v.aus) * hd - v.form;
+if (efe <= 0) return "Con esos días de vacaciones, festivos y ausencias no quedan horas de trabajo.";
+var prod = efe * v.prod / 100;
+return [
+  ["Coste por hora efectiva", v.coste / efe, "eur"],
+  ["Coste por hora productiva", v.coste / prod, "eur"],
+  ["Coste por hora de contrato (sin descontar nada)", v.coste / teor, "eur"],
+  ["Horas efectivas al año", efe, "horas"],
+  ["Horas productivas al año", prod, "horas"],
+  ["Horas pagadas que no se trabajan", teor - efe, "horas"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">horas teóricas = horas semanales × 52</code>
+<code class="formula">horas efectivas = horas teóricas − (vacaciones + festivos + ausencias) × horas al día − formación</code>
+<code class="formula">coste por hora efectiva = coste anual / horas efectivas</code>
+<p>La hora productiva descuenta además el tiempo que, aun estando en el trabajo, no se dedica a tareas que generan valor directo.</p>
+<h2>Ejemplo</h2>
+<p>Un empleado que cuesta 35.000 € al año con 40 horas semanales tiene 2.080 horas teóricas: 16,83 € por hora. Restando 44 días de vacaciones, festivos y ausencias (352 horas) y 20 de formación, trabaja 1.708 horas: <strong>20,49 € por hora efectiva</strong>. Si un 85 % del tiempo es productivo, la hora productiva cuesta 24,11 €.</p>
+<h2>Para qué sirve</h2>
+<p>Es la cifra que hay que usar para calcular el precio de venta de un servicio, el coste de un proyecto o si compensa externalizar una tarea. Usar el coste por hora de contrato hace que los presupuestos salgan demasiado baratos.</p>
+""",
+        "faq": [
+            ("¿Qué incluye el coste anual de un empleado?", "El sueldo bruto con las pagas extra, las cotizaciones a la Seguridad Social que paga la empresa y otros gastos como seguros, dietas o beneficios sociales."),
+            ("¿Por qué el coste por hora real es mayor?", "Porque las vacaciones, los festivos y las ausencias se pagan pero no se trabajan. Ese coste se reparte entre las horas que sí se trabajan."),
+            ("¿Qué porcentaje de tiempo productivo es normal?", "Depende del puesto. En trabajos de oficina suele estar entre el 70 % y el 85 % por las reuniones y gestiones internas."),
+        ],
+        "relacionadas": ["coste-empleado", "jornada-anual-horas", "horas-facturables-ocupacion", "tasa-absentismo"],
+    },
+    {
+        "slug": "indice-frecuencia-accidentes",
+        "titulo": "Índices de siniestralidad laboral",
+        "titulo_seo": "Calculadora del índice de frecuencia, gravedad e incidencia de accidentes de trabajo",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el índice de frecuencia, el índice de gravedad, el índice de incidencia y la duración media de los accidentes de trabajo de tu empresa.",
+        "palabras": ["indice de frecuencia accidentes", "indice de gravedad", "indice de incidencia accidentes", "indices de siniestralidad", "como calcular el indice de frecuencia", "estadisticas de accidentabilidad"],
+        "intro": "Escribe los accidentes con baja, las jornadas perdidas, las horas trabajadas y la plantilla media. Te damos los índices de siniestralidad que usa el INSST.",
+        "campos": [
+            {"id": "acc", "etiqueta": "Accidentes con baja en el periodo", "valor": 6, "unidad": "accidentes", "min": 0, "paso": 1, "ayuda": "Los accidentes en jornada de trabajo. Los in itinere (al ir o volver del trabajo) se suelen calcular aparte."},
+            {"id": "jor", "etiqueta": "Jornadas perdidas por esos accidentes", "valor": 120, "unidad": "jornadas", "min": 0, "paso": 1},
+            {"id": "h", "etiqueta": "Horas trabajadas por toda la plantilla", "valor": 340000, "unidad": "h", "min": 1, "paso": 1000, "ayuda": "Horas realmente trabajadas en el periodo: sin vacaciones, bajas ni permisos."},
+            {"id": "t", "etiqueta": "Número medio de trabajadores", "valor": 200, "unidad": "personas", "min": 1, "paso": 1},
+        ],
+        "calculo": r"""
+return [
+  ["Índice de frecuencia (por millón de horas)", v.acc * 1e6 / v.h, "num"],
+  ["Índice de gravedad (jornadas por mil horas)", v.jor * 1e3 / v.h, "num"],
+  ["Índice de incidencia (por cien mil trabajadores)", v.acc * 1e5 / v.t, "num"],
+  ["Accidentes por cada mil trabajadores", v.acc * 1e3 / v.t, "num"],
+  ["Duración media de las bajas", v.acc > 0 ? v.jor / v.acc : 0, "dias"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Son los índices que define el Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) en su nota técnica de prevención NTP 1211, <em>Estadísticas de accidentabilidad en la empresa</em> (2024):</p>
+<code class="formula">índice de frecuencia = accidentes con baja × 1.000.000 / horas trabajadas</code>
+<code class="formula">índice de gravedad = jornadas perdidas × 1.000 / horas trabajadas</code>
+<code class="formula">índice de incidencia = accidentes con baja × 100.000 / número medio de trabajadores</code>
+<code class="formula">duración media = días de baja / accidentes con baja</code>
+<p>La incidencia se expresa por cada 100.000 trabajadores, como en las estadísticas oficiales, para que puedas comparar tu empresa con tu sector. También te la damos por cada mil trabajadores, que es más fácil de leer en una empresa pequeña.</p>
+<h2>Ejemplo</h2>
+<p>Una empresa de 200 trabajadores que en un año ha trabajado 340.000 horas y ha tenido 6 accidentes con baja y 120 jornadas perdidas tiene un <strong>índice de frecuencia de 17,65</strong> accidentes por millón de horas, un índice de gravedad de 0,35 jornadas por mil horas, un índice de incidencia de 3.000 por cien mil trabajadores (30 accidentes por cada mil) y una duración media de 20 días por baja.</p>
+<h2>Cómo interpretarlos</h2>
+<p>La frecuencia mide cuántos accidentes hay, la gravedad cuánto tiempo de trabajo se pierde y la duración media lo graves que son de media. Compáralos con los de años anteriores y con los de tu sector en las estadísticas oficiales.</p>
+""",
+        "faq": [
+            ("¿Se cuentan los accidentes in itinere?", "Legalmente también son accidentes de trabajo, pero las estadísticas oficiales los dan aparte de los ocurridos en jornada. Para comparar, lo habitual es calcular los índices solo con los accidentes en jornada y, si quieres, los in itinere por separado."),
+            ("¿Qué horas trabajadas pongo?", "Las horas realmente trabajadas por toda la plantilla, sin vacaciones, bajas ni permisos. Si no las tienes, una aproximación es multiplicar los trabajadores por su jornada anual efectiva."),
+            ("¿Qué jornadas perdidas cuento?", "Los días de baja de los accidentes ocurridos en el periodo, normalmente días naturales. Usa siempre el mismo criterio para poder comparar años."),
+        ],
+        "relacionadas": ["baja-accidente-laboral", "tasa-absentismo", "coste-baja-empresa", "jornada-anual-horas"],
+    },
 ]

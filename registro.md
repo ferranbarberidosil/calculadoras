@@ -110,3 +110,4 @@
 | 2026-12-23 | 5 (publicadas directamente: coste de un puesto sin cubrir, coste por contratación, ingresos por empleado, horas extra o contratar y cuánto gana un repartidor por hora) | 575 |
 | 2026-12-23 | 5 (publicadas directamente: capacidad de un equipo en horas, tarifa de traducción por palabra, horas trabajadas en una quincena, agentes de un call center con Erlang C y sprints para terminar el backlog) y cola rellenada con 15 ideas de trabajo | 580 |
 | 2026-12-23 | 5 (publicadas directamente: horas de trabajo que cuesta una compra, rentabilidad de un máster, cuánto ganaré en toda mi vida laboral, tarifa de redactor por artículo y plan de pomodoros) | 585 |
+| 2026-12-23 | 5 (publicadas directamente: OEE de una máquina o línea, tarifa efectiva de un proyecto a precio cerrado, embudo de selección de candidatos, coste por hora real de un empleado e índices de siniestralidad laboral con la NTP 1211 del INSST; trabajo y sueldo llega a 95) | 590 |

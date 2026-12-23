@@ -20,11 +20,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] oee-eficiencia-produccion — OEE: disponibilidad, rendimiento y calidad de una máquina o línea (trabajo-y-sueldo)
-- [ ] tarifa-efectiva-proyecto — lo que gano por hora de verdad en un proyecto a precio cerrado (trabajo-y-sueldo)
-- [ ] embudo-seleccion-candidatos — cuántos candidatos necesito para cubrir un puesto (trabajo-y-sueldo)
-- [ ] coste-hora-real-empleado — coste por hora efectiva de un empleado descontando vacaciones, festivos y ausencias (trabajo-y-sueldo)
-- [ ] indice-frecuencia-accidentes — índices de frecuencia, gravedad e incidencia de accidentes laborales (trabajo-y-sueldo)
 - [ ] turnos-cobertura-24-7 — cuántas personas hacen falta para cubrir un puesto 24 horas los 7 días (trabajo-y-sueldo)
 - [ ] coste-personal-proyecto — coste de personal de un proyecto con varios perfiles y horas (trabajo-y-sueldo)
 - [ ] agentes-tickets-correo — personas necesarias para atender tickets o correos según el volumen (trabajo-y-sueldo)
@@ -34,6 +29,12 @@ Formato: `- [ ] slug — idea (categoría)`
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
+
+- [x] oee-eficiencia-produccion — publicada el 2026-12-23
+- [x] tarifa-efectiva-proyecto — publicada el 2026-12-23
+- [x] embudo-seleccion-candidatos — publicada el 2026-12-23
+- [x] coste-hora-real-empleado — publicada el 2026-12-23
+- [x] indice-frecuencia-accidentes — publicada el 2026-12-23
 
 - [x] horas-trabajo-para-comprar — publicada el 2026-12-23
 - [x] rentabilidad-master — publicada el 2026-12-23
