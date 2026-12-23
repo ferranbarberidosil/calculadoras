@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] ingresos-adsense-blog — cuánto gana un blog o web con anuncios según las visitas y el RPM (trabajo-y-sueldo)
-- [ ] ganancias-afiliacion — ingresos de marketing de afiliación según clics, conversión y comisión (trabajo-y-sueldo)
-- [ ] ganancias-streamer-twitch — cuánto gana un streamer con suscripciones, bits y anuncios (trabajo-y-sueldo)
-- [ ] ingresos-patreon-suscriptores — ingresos netos de Patreon, Ko-fi o suscripciones de pago según los mecenas (trabajo-y-sueldo)
-- [ ] ganancias-podcast-patrocinios — cuánto se gana con un podcast por patrocinios según las escuchas y el CPM (trabajo-y-sueldo)
 - [ ] tarifa-fotografo-sesion — precio de una sesión de fotos o un reportaje de boda según horas, edición y gastos (trabajo-y-sueldo)
 - [ ] coste-viaje-negocios — presupuesto de un viaje de trabajo: transporte, hotel, comidas y coste por día (trabajo-y-sueldo)
 - [ ] pluriempleo-horas-ingresos — horas e ingresos totales con dos o más trabajos y sueldo medio por hora (trabajo-y-sueldo)
@@ -36,6 +31,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] ingresos-adsense-blog — publicada el 2026-12-23
+- [x] ganancias-afiliacion — publicada el 2026-12-23
+- [x] ganancias-streamer-twitch — publicada el 2026-12-23
+- [x] ingresos-patreon-suscriptores — publicada el 2026-12-23
+- [x] ganancias-podcast-patrocinios — publicada el 2026-12-23
 - [x] ganancias-conductor-vtc — publicada el 2026-12-23
 - [x] compensa-trabajar-guarderia — publicada el 2026-12-23
 - [x] valor-dia-vacaciones — publicada el 2026-12-23

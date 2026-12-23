@@ -4924,4 +4924,251 @@ return [
         ],
         "relacionadas": ["subida-salarial", "comparar-ofertas-trabajo", "brecha-salarial", "sueldo-por-hora"],
     },
+    {
+        "slug": "ingresos-adsense-blog",
+        "titulo": "Cuánto gana un blog con anuncios",
+        "titulo_seo": "Calculadora de ingresos de AdSense: cuánto gana un blog o web según las visitas y el RPM",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto gana una web o un blog con anuncios según las visitas, las páginas por visita y el RPM, y cuántas visitas necesitas para tu objetivo.",
+        "palabras": ["cuanto gana un blog", "calculadora adsense", "cuanto paga adsense por visitas", "ingresos web por visitas", "rpm adsense", "cuantas visitas para ganar dinero"],
+        "intro": "Escribe las visitas al mes, las páginas que ve cada visitante y tu RPM. Te decimos cuánto ganas y cuántas visitas te hacen falta para tu objetivo.",
+        "campos": [
+            {"id": "vis", "etiqueta": "Visitas al mes", "valor": 50000, "min": 0, "paso": 1000},
+            {"id": "pp", "etiqueta": "Páginas vistas por visita", "valor": 1.5, "min": 0.1, "paso": 0.1},
+            {"id": "rpm", "etiqueta": "RPM de página (ingresos por cada 1.000 páginas vistas)", "valor": 4, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Lo ves en el informe de tu red de anuncios. Cambia mucho según el tema y el país de tus lectores."},
+            {"id": "gas", "etiqueta": "Gastos de la web al mes (hosting, herramientas...)", "valor": 20, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "obj", "etiqueta": "Ingresos que quieres al mes", "valor": 1000, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var pv = v.vis * v.pp;
+var ing = pv / 1000 * v.rpm;
+var porVisita = v.pp * v.rpm / 1000;
+var r = [
+  ["Ingresos al mes", ing, "eur"],
+  ["Ingresos al año", ing * 12, "eur0"],
+  ["Beneficio al mes (menos gastos)", ing - v.gas, "eur"],
+  ["Páginas vistas al mes", pv, "int"],
+  ["Ingresos por cada visita", porVisita, "eur"],
+];
+if (porVisita > 0) r.push(["Visitas al mes para tu objetivo", Math.ceil((v.obj + v.gas) / porVisita), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">páginas vistas = visitas × páginas por visita</code>
+<code class="formula">ingresos = páginas vistas / 1.000 × RPM</code>
+<code class="formula">visitas necesarias = (objetivo + gastos) / (páginas por visita × RPM / 1.000)</code>
+<h2>Ejemplo</h2>
+<p>Con 50.000 visitas al mes, 1,5 páginas por visita y un RPM de 4 €, tienes 75.000 páginas vistas y ganas <strong>300 € al mes</strong>, 3.600 € al año. Cada visita deja 0,006 €, así que para ganar 1.000 € con 20 € de gastos necesitas 170.000 visitas al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El RPM depende sobre todo del tema y del país de tus lectores: las webs de finanzas, seguros o tecnología con público de países con anunciantes que pagan más tienen RPM mucho más altos que las de entretenimiento. Subir las páginas por visita con buenos enlaces internos también aumenta los ingresos sin necesitar más tráfico.</p>
+""",
+        "faq": [
+            ("¿Qué es el RPM?", "Los ingresos por cada 1.000 páginas vistas (o impresiones). Resume en una cifra cuánto pagan los anuncios, cuántos hay por página y cuántos se ven."),
+            ("¿Cuánto es un RPM normal?", "Varía muchísimo: desde menos de 1 € en temas de ocio con público de países con poca publicidad hasta más de 20 € en finanzas o seguros. Usa el de tu propia web en cuanto lo tengas."),
+            ("¿Tengo que declarar lo que gano con AdSense?", "Sí. Son ingresos de una actividad y se declaran en la renta; si es habitual, normalmente hay que darse de alta como autónomo. Consulta tu caso con un asesor."),
+        ],
+        "relacionadas": ["ganancias-youtube-tiktok", "cpm-cpc-ctr", "tarifa-freelance", "ganancias-afiliacion"],
+    },
+    {
+        "slug": "ganancias-afiliacion",
+        "titulo": "Ingresos de marketing de afiliación",
+        "titulo_seo": "Calculadora de afiliación: cuánto ganas según los clics, la conversión y la comisión",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas con enlaces de afiliado según los clics, la tasa de conversión, el ticket medio y la comisión, y tu EPC.",
+        "palabras": ["cuanto se gana con afiliacion", "calculadora afiliados", "ganancias amazon afiliados", "epc afiliacion", "comision afiliado calculadora", "ingresos marketing de afiliacion"],
+        "intro": "Escribe los clics en tus enlaces, cuántos compran, el importe medio y tu comisión. Te decimos lo que ganas y cuánto vale cada clic.",
+        "campos": [
+            {"id": "cl", "etiqueta": "Clics en tus enlaces al mes", "valor": 5000, "min": 0, "paso": 100},
+            {"id": "cv", "etiqueta": "Tasa de conversión (clics que acaban en compra)", "valor": 4, "unidad": "%", "min": 0, "max": 100, "paso": 0.1},
+            {"id": "tk", "etiqueta": "Importe medio de cada compra (sin IVA)", "valor": 60, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "com", "etiqueta": "Tu comisión", "valor": 5, "unidad": "%", "min": 0, "max": 100, "paso": 0.5},
+            {"id": "dev", "etiqueta": "Compras anuladas o devueltas", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "gas", "etiqueta": "Gastos al mes (anuncios, web, herramientas)", "valor": 50, "unidad": "€", "min": 0, "paso": 5},
+        ],
+        "calculo": r"""
+var ventas = v.cl * v.cv / 100 * (1 - v.dev / 100);
+var ing = ventas * v.tk * v.com / 100;
+return [
+  ["Comisiones al mes", ing, "eur"],
+  ["Beneficio al mes (menos gastos)", ing - v.gas, "eur"],
+  ["Beneficio al año", (ing - v.gas) * 12, "eur0"],
+  ["Ventas válidas al mes", ventas, "num"],
+  ["Ganancia por clic (EPC)", v.cl > 0 ? ing / v.cl : 0, "eur"],
+  ["Comisión por venta", v.tk * v.com / 100, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ventas válidas = clics × conversión × (1 − devoluciones)</code>
+<code class="formula">comisiones = ventas válidas × importe medio × comisión</code>
+<code class="formula">EPC = comisiones / clics</code>
+<h2>Ejemplo</h2>
+<p>Con 5.000 clics, un 4 % de conversión y un 10 % de devoluciones hay 180 ventas válidas. Con 60 € de importe medio y un 5 % de comisión, cada venta deja 3 €: <strong>540 € al mes</strong>. Restando 50 € de gastos quedan 490 €. Cada clic vale 0,108 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El EPC (ganancia por clic) sirve para comparar programas de afiliados y para saber cuánto puedes pagar por un clic en publicidad sin perder dinero: si un clic te cuesta más que tu EPC, la campaña pierde. Las comisiones altas con poca conversión pueden rendir menos que comisiones bajas en productos que se venden mucho.</p>
+""",
+        "faq": [
+            ("¿Qué conversión es normal?", "En tiendas grandes suele estar entre el 2 % y el 10 % de los clics, y es mayor cuando el lector llega con intención de compra, por ejemplo desde una comparativa o una reseña."),
+            ("¿Por qué descontar las devoluciones?", "Porque los programas de afiliados anulan la comisión de los pedidos cancelados o devueltos. Si no las cuentas, sobrestimas lo que cobrarás."),
+            ("¿Pongo el importe con IVA?", "Normalmente la comisión se calcula sobre el precio sin impuestos ni gastos de envío. Revisa las condiciones de tu programa."),
+        ],
+        "relacionadas": ["ingresos-adsense-blog", "comision-ventas", "tasa-conversion-ecommerce", "cpm-cpc-ctr"],
+    },
+    {
+        "slug": "ganancias-streamer-twitch",
+        "titulo": "Cuánto gana un streamer",
+        "titulo_seo": "Calculadora de ganancias de un streamer de Twitch: suscripciones, bits y anuncios",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto gana un streamer al mes con las suscripciones, los bits y donaciones y los anuncios, después del reparto con la plataforma.",
+        "palabras": ["cuanto gana un streamer", "cuanto gana un streamer de twitch", "calculadora twitch", "ganancias suscripciones twitch", "cuanto pagan los anuncios en twitch", "ingresos streamer"],
+        "intro": "Escribe tus suscriptores, lo que recibes en bits y donaciones y tu audiencia. Te decimos cuánto ganas al mes con cada fuente de ingresos.",
+        "campos": [
+            {"id": "subs", "etiqueta": "Suscripciones de pago al mes", "valor": 200, "min": 0, "paso": 1},
+            {"id": "ps", "etiqueta": "Precio de cada suscripción", "valor": 3.99, "unidad": "€", "min": 0, "paso": 0.01, "ayuda": "El precio que paga el espectador en tu país. Varía según el país y el nivel de suscripción."},
+            {"id": "rs", "etiqueta": "Parte de la suscripción para ti", "valor": 50, "unidad": "%", "min": 0, "max": 100, "paso": 1, "ayuda": "Depende de tu acuerdo con la plataforma. Mira las condiciones de tu cuenta."},
+            {"id": "don", "etiqueta": "Bits y donaciones al mes", "valor": 150, "unidad": "€", "min": 0, "paso": 5},
+            {"id": "esp", "etiqueta": "Espectadores medios en directo", "valor": 150, "min": 0, "paso": 1},
+            {"id": "h", "etiqueta": "Horas de directo al mes", "valor": 80, "min": 0, "paso": 1},
+            {"id": "ma", "etiqueta": "Minutos de anuncios por hora", "valor": 3, "unidad": "min", "min": 0, "paso": 0.5},
+            {"id": "cpm", "etiqueta": "Lo que recibes por cada 1.000 anuncios vistos", "valor": 2.5, "unidad": "€", "min": 0, "paso": 0.1, "ayuda": "Tu parte ya descontada. Cada anuncio dura unos 30 segundos."},
+            {"id": "imp", "etiqueta": "Impuestos estimados", "valor": 20, "unidad": "%", "min": 0, "max": 90, "paso": 1},
+        ],
+        "calculo": r"""
+var sub = v.subs * v.ps * v.rs / 100;
+var imps = v.esp * v.h * v.ma * 2;
+var ads = imps / 1000 * v.cpm;
+var bruto = sub + v.don + ads;
+return [
+  ["Ingresos al mes (antes de impuestos)", bruto, "eur"],
+  ["Te queda al mes tras impuestos", bruto * (1 - v.imp / 100), "eur"],
+  ["Suscripciones", sub, "eur"],
+  ["Bits y donaciones", v.don, "eur"],
+  ["Anuncios", ads, "eur"],
+  ["Ingresos por hora de directo", v.h > 0 ? bruto / v.h : 0, "eur"],
+  ["Ingresos al año", bruto * 12, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">suscripciones = suscriptores × precio × tu parte</code>
+<code class="formula">anuncios vistos = espectadores × horas × minutos de anuncio por hora × 2</code>
+<code class="formula">anuncios = anuncios vistos / 1.000 × lo que recibes por cada 1.000</code>
+<p>Multiplicamos por 2 los minutos de anuncio porque cada anuncio dura unos 30 segundos.</p>
+<h2>Ejemplo</h2>
+<p>Con 200 suscripciones de 3,99 € y la mitad para ti ganas 399 €. Con 150 espectadores durante 80 horas y 3 minutos de anuncios por hora se ven 72.000 anuncios, que a 2,50 € por mil son 180 €. Con 150 € en bits y donaciones, en total ganas <strong>729 € al mes</strong>, unos 583 € tras un 20 % de impuestos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las suscripciones suelen ser la mayor fuente de ingresos y la más estable. Los anuncios dependen mucho de la audiencia y de la época del año. Los patrocinios y colaboraciones con marcas no están incluidos: para muchos streamers medianos son tanto o más que todo lo demás.</p>
+""",
+        "faq": [
+            ("¿Cuánto se queda la plataforma de cada suscripción?", "Depende del acuerdo de cada streamer: el reparto más habitual es a medias, y algunos programas mejoran tu parte. Mira las condiciones en tu panel de creador."),
+            ("¿Las suscripciones regaladas cuentan?", "Sí. Una suscripción regalada se paga igual que una normal, así que súmalas al total de suscripciones."),
+            ("¿Tengo que declarar lo que gano en Twitch?", "Sí. Son ingresos de una actividad económica y se declaran en la renta; si son habituales, normalmente hay que darse de alta como autónomo. Consulta tu caso con un asesor."),
+        ],
+        "relacionadas": ["ganancias-youtube-tiktok", "ingresos-patreon-suscriptores", "ingresos-adsense-blog", "cuota-autonomo"],
+    },
+    {
+        "slug": "ingresos-patreon-suscriptores",
+        "titulo": "Ingresos de Patreon, Ko-fi o suscripciones de pago",
+        "titulo_seo": "Calculadora de ingresos de Patreon o Ko-fi: neto según mecenas, niveles y comisiones",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto te queda al mes con Patreon, Ko-fi o una newsletter de pago según los mecenas de cada nivel, la comisión y los pagos fallidos.",
+        "palabras": ["cuanto se gana en patreon", "calculadora patreon", "comision patreon", "ingresos ko-fi", "newsletter de pago ingresos", "cuantos mecenas necesito"],
+        "intro": "Escribe cuántos mecenas tienes en cada nivel, sus precios y las comisiones. Te decimos lo que te queda y cuántos mecenas te faltan para tu objetivo.",
+        "campos": [
+            {"id": "n1", "etiqueta": "Mecenas del nivel 1", "valor": 100, "min": 0, "paso": 1},
+            {"id": "p1", "etiqueta": "Precio del nivel 1", "valor": 3, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "n2", "etiqueta": "Mecenas del nivel 2", "valor": 40, "min": 0, "paso": 1},
+            {"id": "p2", "etiqueta": "Precio del nivel 2", "valor": 7, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "n3", "etiqueta": "Mecenas del nivel 3", "valor": 10, "min": 0, "paso": 1},
+            {"id": "p3", "etiqueta": "Precio del nivel 3", "valor": 15, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "cp", "etiqueta": "Comisión de la plataforma", "valor": 10, "unidad": "%", "min": 0, "max": 100, "paso": 0.5, "ayuda": "Mira la de tu plan: cambia según la plataforma y la fecha de alta."},
+            {"id": "cpp", "etiqueta": "Comisión de pago (porcentaje)", "valor": 2.9, "unidad": "%", "min": 0, "max": 100, "paso": 0.1},
+            {"id": "cpf", "etiqueta": "Comisión de pago fija por cobro", "valor": 0.3, "unidad": "€", "min": 0, "paso": 0.05},
+            {"id": "fall", "etiqueta": "Pagos fallidos o rechazados", "valor": 5, "unidad": "%", "min": 0, "max": 100, "paso": 1},
+            {"id": "obj", "etiqueta": "Ingreso neto que quieres al mes", "valor": 1000, "unidad": "€", "min": 0, "paso": 50},
+        ],
+        "calculo": r"""
+var ok = 1 - v.fall / 100;
+var n = (v.n1 + v.n2 + v.n3) * ok;
+var bruto = (v.n1 * v.p1 + v.n2 * v.p2 + v.n3 * v.p3) * ok;
+var com = bruto * (v.cp + v.cpp) / 100 + n * v.cpf;
+var neto = bruto - com;
+var r = [
+  ["Te queda al mes", neto, "eur"],
+  ["Te queda al año", neto * 12, "eur0"],
+  ["Cobrado al mes", bruto, "eur"],
+  ["Comisiones al mes", com, "eur"],
+  ["Parte que se llevan las comisiones", bruto > 0 ? com / bruto * 100 : 0, "pct"],
+];
+if (n > 0) {
+  var np = neto / n;
+  r.push(["Neto medio por mecenas", np, "eur"]);
+  if (np > 0) r.push(["Mecenas totales para tu objetivo", Math.ceil(v.obj / np / ok), "int"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">cobrado = (mecenas × precio de cada nivel) × (1 − pagos fallidos)</code>
+<code class="formula">comisiones = cobrado × (comisión de la plataforma + comisión de pago) + cobros × comisión fija</code>
+<code class="formula">mecenas para el objetivo = objetivo / neto medio por mecenas / (1 − pagos fallidos)</code>
+<h2>Ejemplo</h2>
+<p>Con 100 mecenas a 3 €, 40 a 7 € y 10 a 15 € y un 5 % de pagos fallidos, cobras 693,50 € de 142,5 mecenas. Con un 10 % de plataforma, un 2,9 % más 0,30 € por cobro de pago, las comisiones son 132,21 € y te quedan <strong>561,29 €</strong>. Cada mecenas deja 3,94 € netos: para ganar 1.000 € necesitas 268 mecenas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La comisión fija por cobro pesa mucho en los niveles baratos: en uno de 3 €, 0,30 € son un 10 % extra. Por eso suele compensar tener un nivel básico algo más caro o permitir pagos anuales. Recuerda que estos ingresos se declaran en la renta y, si son habituales, suelen requerir el alta como autónomo.</p>
+""",
+        "faq": [
+            ("¿Qué comisiones cobra Patreon?", "Una comisión de plataforma según tu plan y tu fecha de alta, más la de procesamiento del pago, que suele ser un porcentaje más una cantidad fija por cobro. Mira las cifras exactas en tu panel."),
+            ("¿Qué son los pagos fallidos?", "Cobros que no se pueden hacer porque la tarjeta caduca o no tiene saldo. Suelen ser entre un 3 % y un 10 % cada mes."),
+            ("¿Sirve para una newsletter de pago?", "Sí: pon a tus suscriptores en el nivel 1 con el precio mensual y las comisiones de tu plataforma."),
+        ],
+        "relacionadas": ["ganancias-streamer-twitch", "churn-mrr-suscripciones", "ganancias-youtube-tiktok", "comision-tpv-pasarela"],
+    },
+    {
+        "slug": "ganancias-podcast-patrocinios",
+        "titulo": "Cuánto se gana con un podcast",
+        "titulo_seo": "Calculadora de ingresos de un podcast por patrocinios y anuncios según las escuchas y el CPM",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto gana un podcast con anuncios y patrocinios según las descargas por episodio, los huecos de anuncio y el CPM.",
+        "palabras": ["cuanto se gana con un podcast", "ingresos podcast", "cpm podcast", "cuanto cobrar por patrocinio podcast", "monetizar podcast calculadora", "precio anuncio podcast"],
+        "intro": "Escribe las descargas por episodio, los episodios al mes, los anuncios y el CPM. Te decimos cuánto ganas y cuánto cobrar por patrocinio.",
+        "campos": [
+            {"id": "d", "etiqueta": "Descargas o escuchas por episodio", "valor": 5000, "min": 0, "paso": 100, "ayuda": "Las de los primeros 30 días tras publicar: es la cifra que suelen pedir los anunciantes."},
+            {"id": "ep", "etiqueta": "Episodios al mes", "valor": 4, "min": 0, "paso": 1},
+            {"id": "an", "etiqueta": "Anuncios por episodio", "valor": 3, "min": 0, "paso": 1},
+            {"id": "cpm", "etiqueta": "CPM (precio por cada 1.000 escuchas de un anuncio)", "valor": 20, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "ven", "etiqueta": "Anuncios vendidos", "valor": 70, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "Parte de los huecos de anuncio que consigues llenar."},
+            {"id": "com", "etiqueta": "Comisión de la red o agencia", "valor": 30, "unidad": "%", "min": 0, "max": 100, "paso": 5, "ayuda": "Pon 0 si vendes los patrocinios tú."},
+        ],
+        "calculo": r"""
+var imp = v.d * v.ep * v.an * v.ven / 100;
+var bruto = imp / 1000 * v.cpm;
+var neto = bruto * (1 - v.com / 100);
+return [
+  ["Ingresos al mes para ti", neto, "eur"],
+  ["Ingresos al año", neto * 12, "eur0"],
+  ["Facturado por anuncios al mes", bruto, "eur"],
+  ["Comisión de la red o agencia", bruto - neto, "eur"],
+  ["Precio de un anuncio en un episodio", v.d / 1000 * v.cpm, "eur"],
+  ["Ingresos por episodio", v.ep > 0 ? neto / v.ep : 0, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">anuncios escuchados = descargas × episodios × anuncios por episodio × parte vendida</code>
+<code class="formula">facturado = anuncios escuchados / 1.000 × CPM</code>
+<code class="formula">para ti = facturado × (1 − comisión)</code>
+<h2>Ejemplo</h2>
+<p>Con 5.000 descargas por episodio, 4 episodios al mes y 3 anuncios por episodio, hay 60.000 huecos. Si vendes el 70 %, son 42.000 anuncios escuchados, que a 20 € de CPM suman 840 €. Tras un 30 % de comisión te quedan <strong>588 € al mes</strong>. Un anuncio en un episodio vale 100 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los anuncios leídos por el propio presentador suelen cobrarse más caros que los insertados automáticamente, y el CPM también sube si la audiencia es de un nicho que interesa a los anunciantes. Muchos podcasts ganan además con suscripciones de pago, directos o mecenazgo.</p>
+""",
+        "faq": [
+            ("¿Qué CPM se paga en un podcast?", "Varía mucho según el idioma, el nicho y el tipo de anuncio. Los leídos por el presentador suelen ir más caros que los anuncios automáticos. Pregunta a tu red o a anunciantes de tu sector."),
+            ("¿Cuántas descargas necesito para tener patrocinadores?", "No hay un mínimo fijo: un nicho muy concreto con pocas miles de escuchas puede interesar a una marca especializada. Las redes publicitarias sí suelen pedir un mínimo de descargas."),
+            ("¿Cuánto cobrar por un patrocinio de un episodio?", "Una forma sencilla es descargas por episodio / 1.000 × CPM. Con 5.000 descargas y un CPM de 20 €, unos 100 € por anuncio."),
+        ],
+        "relacionadas": ["ganancias-youtube-tiktok", "ingresos-patreon-suscriptores", "cpm-cpc-ctr", "ingresos-adsense-blog"],
+    },
 ]
