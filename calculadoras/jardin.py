@@ -345,7 +345,7 @@ return [["Kilos de leña", kg, "int"],
         "titulo": "Calculadora de rendimiento de una cosecha por hectárea",
         "titulo_seo": "Rendimiento de una cosecha en kilos por hectárea y por metro cuadrado",
         "categoria": "jardin-y-campo",
-        "descripcion": "Calcula el rendimiento de tu cosecha en kilos por hectárea, toneladas por hectárea y kilos por metro cuadrado, y estima la producción y el valor de toda la finca.",
+        "descripcion": "Calcula el rendimiento de tu cosecha en kilos y toneladas por hectárea y por metro cuadrado, y estima la producción y el valor de toda la finca.",
         "palabras": ["rendimiento por hectarea", "kilos por hectarea", "toneladas por hectarea", "rendimiento cosecha", "produccion por hectarea", "calcular rendimiento cultivo"],
         "intro": "Pon los kilos cosechados y la superficie de la que salen. Si has cosechado solo una muestra, pon la superficie total para estimar la producción de toda la finca.",
         "campos": [
