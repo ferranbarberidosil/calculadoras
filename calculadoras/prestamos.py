@@ -3399,4 +3399,103 @@ return [
         ],
         "relacionadas": ["retiro-mensual-capital", "revalorizacion-vivienda", "jubilacion-anticipada-puente", "valor-futuro-renta"],
     },
+    {
+        "slug": "tasa-de-usura-prestamo",
+        "titulo": "¿Es usurario mi préstamo o mi tarjeta revolving?",
+        "titulo_seo": "Calculadora de usura: ¿es usurario el interés de mi tarjeta revolving o préstamo?",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara la TAE de tu tarjeta revolving o préstamo con el tipo medio del Banco de España y mira si supera el criterio de usura del Tribunal Supremo.",
+        "palabras": ["usura", "tarjeta revolving usura", "interes usurario", "calculadora usura", "tipo medio banco de españa", "reclamar revolving", "ley de usura"],
+        "intro": "Elige el tipo de crédito, escribe la TAE de tu contrato y el tipo medio del Banco de España del mes en que lo firmaste. Verás la diferencia y si supera el criterio del Supremo.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de crédito", "tipo": "opciones", "valor": "rev", "opciones": [("rev", "Tarjeta de crédito revolving"), ("con", "Otro crédito al consumo o préstamo personal")]},
+            {"id": "tae", "etiqueta": "TAE de tu contrato", "valor": 27, "unidad": "%", "min": 0, "paso": 0.01},
+            {"id": "media", "etiqueta": "Tipo medio del Banco de España cuando firmaste", "valor": 20, "unidad": "%", "min": 0, "paso": 0.01, "ayuda": "Búscalo en las estadísticas de tipos de interés del Banco de España para tu tipo de crédito y el mes de la firma. El valor por defecto es solo un ejemplo."},
+            {"id": "deuda", "etiqueta": "Deuda media pendiente (opcional)", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var t = Number(v.tae), m = Number(v.media), d = Number(v.deuda) || 0;
+if (!(t >= 0)) return "Escribe la TAE de tu contrato.";
+if (!(m > 0)) return "Escribe el tipo medio del Banco de España.";
+var dif = t - m, ver;
+if (v.tipo === "rev") {
+  ver = dif > 6 ? "Supera en más de 6 puntos el tipo medio: según el criterio del Tribunal Supremo podría ser usurario" : "No supera en más de 6 puntos el tipo medio: con el criterio del Supremo no se consideraría usurario";
+} else {
+  ver = dif <= 0 ? "Tu interés no supera el tipo medio" : "Tu interés es " + (t / m).toLocaleString("es-ES", {maximumFractionDigits: 2}) + " veces el tipo medio. Para estos créditos no hay un margen fijo: el juez valora si es notablemente superior y desproporcionado";
+}
+var r = [
+  ["Veredicto orientativo", ver, "texto"],
+  ["Diferencia con el tipo medio", dif.toLocaleString("es-ES", {maximumFractionDigits: 2}) + " puntos", "texto"],
+];
+if (v.tipo === "rev") r.push(["TAE a partir de la que podría ser usurario", m + 6, "pct"]);
+r.push(["Veces el tipo medio", t / m, "num"]);
+if (d > 0) r.push(["Intereses de más al año sobre esa deuda (aprox.)", Math.max(0, d * dif / 100), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es un interés usurario</h2>
+<p>La <strong>Ley de Represión de la Usura</strong> de 23 de julio de 1908 (Ley Azcárate) declara nulo el préstamo con un interés "notablemente superior al normal del dinero y manifiestamente desproporcionado con las circunstancias del caso". Si un juez lo declara usurario, solo tienes que devolver el capital prestado: lo pagado de más en intereses y comisiones se te devuelve.</p>
+<h2>El criterio para las tarjetas revolving</h2>
+<p>En su sentencia de Pleno 258/2023, de 15 de febrero, el Tribunal Supremo fijó que en las tarjetas revolving el interés es notablemente superior al normal cuando la diferencia con el tipo medio de mercado <strong>supera los 6 puntos porcentuales</strong>. El tipo medio de referencia es el que publica el Banco de España para las tarjetas de crédito y revolving en el momento de firmar el contrato.</p>
+<code class="formula">Podría ser usurario si TAE del contrato − tipo medio > 6 puntos</code>
+<p>Para otros préstamos y créditos al consumo no hay un margen fijo: el juez compara con el tipo medio de esa clase de operación y valora las circunstancias.</p>
+<h2>Ejemplo</h2>
+<p>Una tarjeta revolving con una TAE del 27 % firmada cuando el tipo medio era del 20 % lo supera en 7 puntos: según el criterio del Supremo, podría ser usuraria. Con una TAE del 25 %, no.</p>
+<h2>Importante</h2>
+<p>Es una orientación, no un asesoramiento legal. Antes de reclamar, pide tu contrato y busca el tipo medio exacto del mes de la firma. Una asociación de consumidores o un abogado pueden decirte si tu caso tiene opciones; aunque no sea usurario, el contrato puede anularse por falta de transparencia.</p>
+""",
+        "faq": [
+            ("¿Dónde encuentro el tipo medio del Banco de España?", "En las estadísticas de tipos de interés del Banco de España, que publican cada mes los tipos medios de los créditos al consumo y de las tarjetas de crédito y revolving."),
+            ("¿Qué pasa si mi tarjeta es usuraria?", "El contrato es nulo: solo debes el dinero que realmente dispusiste. Todo lo pagado por encima, en intereses y comisiones, te lo tienen que devolver."),
+            ("¿Y si firmé antes de 2010?", "El Banco de España empezó a publicar el tipo de las revolving en 2010. Para contratos anteriores, el Supremo toma como referencia el dato más próximo en el tiempo."),
+        ],
+        "relacionadas": ["tarjeta-revolving-coste", "deuda-tarjeta", "tae-prestamo-comisiones", "coste-minicredito"],
+    },
+    {
+        "slug": "sistema-frances-vs-aleman",
+        "titulo": "Sistema francés o alemán: comparar amortizaciones",
+        "titulo_seo": "Amortización francesa vs alemana: cuotas e intereses comparados",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara un préstamo con cuota fija (sistema francés) y con amortización constante (sistema alemán): cuotas, intereses totales y diferencia.",
+        "palabras": ["sistema frances vs aleman", "amortizacion francesa o alemana", "cuota fija o cuota decreciente", "diferencia sistema frances y aleman", "metodo aleman prestamo", "cuota decreciente hipoteca"],
+        "intro": "Escribe el importe, el interés y el plazo. Verás la cuota fija del sistema francés, la primera y la última cuota del alemán, y cuánto pagas de intereses con cada uno.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe del préstamo", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Plazo", "valor": 25, "unidad": "años", "min": 1, "max": 50, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+if (!(P > 0)) return "Escribe el importe.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var a = P / n, IF = q * n - P, IA = P * i * (n + 1) / 2;
+return [
+  ["Cuota fija (sistema francés)", q, "eur"],
+  ["Primera cuota (sistema alemán)", a + P * i, "eur"],
+  ["Última cuota (sistema alemán)", a + a * i, "eur"],
+  ["Intereses con el sistema francés", IF, "eur"],
+  ["Intereses con el sistema alemán", IA, "eur"],
+  ["Ahorro de intereses con el alemán", IF - IA, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Las dos formas de devolver un préstamo</h2>
+<p>En el <strong>sistema francés</strong>, el más usado en hipotecas y préstamos en España, pagas siempre la misma cuota. Al principio casi toda es interés y al final casi toda es capital:</p>
+<code class="formula">Cuota = P × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>En el <strong>sistema alemán</strong> (o de amortización constante) devuelves cada mes la misma parte de capital, P ÷ n, más los intereses del capital pendiente. La cuota empieza alta y va bajando:</p>
+<code class="formula">Cuota del mes k = P ÷ n + (P − (k − 1) × P ÷ n) × i</code>
+<p>Con el alemán devuelves el capital antes, así que pagas menos intereses en total: P × i × (n + 1) ÷ 2. A cambio, las primeras cuotas son más altas.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € al 3 % a 25 años: con el sistema francés la cuota es de 711,32 € y pagas unos 63.400 € de intereses. Con el alemán la primera cuota es de 875 €, la última de 501,25 € y los intereses bajan a unos 56.400 €: ahorras unos 7.000 €.</p>
+<h2>¿Cuál me conviene?</h2>
+<p>El francés da cuotas estables y más bajas al principio, cuando suele haber menos ingresos. El alemán es más barato si puedes asumir las primeras cuotas. Con el francés también puedes ahorrar intereses amortizando anticipadamente.</p>
+""",
+        "faq": [
+            ("¿Por qué el sistema francés paga más intereses?", "Porque al principio devuelves poco capital, así que la deuda baja más despacio y generas intereses sobre una cantidad mayor durante más tiempo."),
+            ("¿Los bancos ofrecen el sistema alemán?", "Es poco habitual en hipotecas, pero puedes pedirlo. Se usa más en préstamos a empresas y en algunos préstamos de cuota decreciente."),
+            ("¿Y si amortizo con el sistema francés?", "Cada amortización anticipada reduce capital y te acerca al ahorro del alemán, sin comprometerte a cuotas altas desde el principio."),
+        ],
+        "relacionadas": ["prestamo-cuota-capital-constante", "cuadro-amortizacion-prestamo", "hipoteca", "amortizacion-anticipada"],
+    },
 ]

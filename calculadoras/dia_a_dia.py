@@ -5715,4 +5715,161 @@ return [
         ],
         "relacionadas": ["gasto-calefaccion", "duracion-bombona-butano", "precio-hora-luz", "consumo-electrico"],
     },
+    {
+        "slug": "alcohol-en-sangre",
+        "titulo": "Calculadora de alcohol en sangre (orientativa)",
+        "titulo_seo": "Tasa de alcohol en sangre y aire: cuánto tarda en bajar (fórmula de Widmark)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Estima tu tasa de alcohol en sangre y en aire espirado según lo que has bebido, tu peso y las horas pasadas, y compárala con los límites de la DGT.",
+        "palabras": ["alcohol en sangre", "tasa de alcoholemia", "calculadora alcoholemia", "cuanto tarda en bajar el alcohol", "formula widmark", "limite alcohol dgt", "puedo conducir despues de beber"],
+        "intro": "Indica tu peso, sexo, cuántas bebidas has tomado y cuántas horas han pasado desde la primera. Es solo una estimación: si has bebido, no conduzcas.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "peso", "etiqueta": "Peso", "valor": 75, "unidad": "kg", "min": 30, "max": 250, "paso": 1},
+            {"id": "canas", "etiqueta": "Cañas o botellines de cerveza (200 ml, 5 %)", "valor": 3, "min": 0, "paso": 1},
+            {"id": "vinos", "etiqueta": "Copas de vino o cava (150 ml, 12 %)", "valor": 1, "min": 0, "paso": 1},
+            {"id": "cubatas", "etiqueta": "Copas de destilado o cubatas (50 ml, 40 %)", "valor": 0, "min": 0, "paso": 1},
+            {"id": "chupitos", "etiqueta": "Chupitos (30 ml, 40 %)", "valor": 0, "min": 0, "paso": 1},
+            {"id": "horas", "etiqueta": "Horas desde la primera bebida", "valor": 1, "unidad": "horas", "min": 0, "paso": 0.5},
+            {"id": "tipo", "etiqueta": "Tipo de conductor", "tipo": "opciones", "valor": "gen", "opciones": [("gen", "General"), ("nov", "Novel (menos de 2 años de carné)"), ("pro", "Profesional")]},
+        ],
+        "calculo": r"""
+var p = Number(v.peso), h = Number(v.horas) || 0;
+if (!(p >= 30)) return "Escribe tu peso.";
+if (h < 0) return "Las horas no pueden ser negativas.";
+var g = (Number(v.canas) || 0) * 8 + (Number(v.vinos) || 0) * 14.4 + (Number(v.cubatas) || 0) * 16 + (Number(v.chupitos) || 0) * 9.6;
+if (!(g > 0)) return "Indica al menos una bebida.";
+var r = v.sexo === "m" ? 0.55 : 0.68, b = 0.15;
+var pico = g / (p * r), ahora = Math.max(0, pico - b * h);
+var lim = v.tipo === "gen" ? 0.5 : 0.3;
+var ver;
+if (ahora <= 0) ver = "El alcohol ya se habría eliminado según la estimación, pero cada cuerpo es distinto";
+else if (ahora > 1.2) ver = "Muy por encima del límite: además de la multa, puede ser delito. No conduzcas";
+else if (ahora > lim) ver = "Por encima del límite legal: no conduzcas";
+else ver = "Por debajo del límite legal, pero ya afecta a los reflejos: lo seguro es no conducir";
+return [
+  ["Tasa estimada en sangre ahora", ahora.toLocaleString("es-ES", {maximumFractionDigits: 2}) + " g/l", "texto"],
+  ["Tasa estimada en aire espirado", (ahora / 2).toLocaleString("es-ES", {maximumFractionDigits: 2}) + " mg/l", "texto"],
+  ["Veredicto", ver, "texto"],
+  ["Tu límite legal", lim.toLocaleString("es-ES") + " g/l en sangre (" + (lim / 2).toLocaleString("es-ES") + " mg/l en aire)", "texto"],
+  ["Horas que faltan para bajar del límite", Math.max(0, (ahora - lim) / b), "horas"],
+  ["Horas que faltan para eliminarlo del todo", ahora / b, "horas"],
+  ["Alcohol puro tomado", g, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa la <strong>fórmula de Widmark</strong>, la más conocida para estimar la alcoholemia. Primero se calculan los gramos de alcohol puro de cada bebida (mililitros × graduación × 0,8, la densidad del alcohol): una caña de 200 ml al 5 % tiene 8 g, una copa de vino de 150 ml al 12 % unos 14,4 g y un cubata con 50 ml de destilado al 40 % unos 16 g. Después:</p>
+<code class="formula">Tasa (g/l) = gramos de alcohol ÷ (peso × r) − 0,15 × horas</code>
+<p>El factor <em>r</em> es la parte del cuerpo donde se reparte el alcohol: 0,68 en hombres y 0,55 en mujeres. El cuerpo elimina unos 0,15 g/l por hora, aunque varía entre 0,1 y 0,2 según la persona. La tasa en aire espirado, la que mide el etilómetro, es la mitad de la tasa en sangre expresada en mg/l.</p>
+<h2>Límites de la DGT</h2>
+<p>Según la <a href="https://www.dgt.es/comunicacion/notas-de-prensa/20260713-intensificacion-controles-alcohol-drogas/" rel="nofollow">DGT (2026)</a>, la tasa máxima es de 0,5 g/l en sangre (0,25 mg/l en aire) para los conductores en general y de 0,3 g/l en sangre (0,15 mg/l en aire) para noveles y profesionales. Superar 0,60 mg/l en aire es delito. Los menores de edad no pueden conducir con ninguna cantidad de alcohol.</p>
+<h2>Ejemplo</h2>
+<p>Un hombre de 75 kg que toma 3 cañas y una copa de vino (38,4 g de alcohol) llega a unos 0,75 g/l. Una hora después de empezar estaría en unos 0,6 g/l: por encima del límite general, y tardaría más de 4 horas en eliminarlo del todo.</p>
+<h2>Importante</h2>
+<p>Es una estimación: la tasa real depende de si has comido, de la rapidez con que bebes, de tu metabolismo y de la medicación. No sirve para decidir si puedes conducir. La única tasa segura al volante es 0,0.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en bajar el alcohol?", "El cuerpo elimina de media unos 0,15 g/l por hora. Ni el café, ni la ducha, ni el ejercicio lo aceleran."),
+            ("¿Cuántas cañas puedo tomar para conducir?", "No hay una cifra segura: depende del peso, el sexo, la comida y el tiempo. Cualquier cantidad de alcohol reduce los reflejos, así que lo único seguro es no beber si vas a conducir."),
+            ("¿Qué diferencia hay entre g/l y mg/l?", "Los g/l miden el alcohol en sangre (análisis de sangre) y los mg/l en el aire espirado (etilómetro). En España se considera que 0,5 g/l en sangre equivalen a 0,25 mg/l en aire."),
+        ],
+        "relacionadas": ["distancia-de-frenado", "calorias-diarias", "peso-ideal", "a-que-hora-salir"],
+    },
+    {
+        "slug": "talla-ropa-infantil",
+        "titulo": "Talla de ropa infantil por edad y altura",
+        "titulo_seo": "Talla de ropa de niño y bebé según la edad y la altura (tabla)",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula qué talla de ropa de bebé o niño comprar según su altura o su edad, con la tabla de tallas europea en centímetros.",
+        "palabras": ["talla ropa infantil", "talla ropa bebe", "tabla tallas niños", "que talla usa un niño de 3 años", "talla 98 que edad", "tallas ropa niño por altura"],
+        "intro": "Escribe la altura del niño o la niña. Si no la sabes, pon 0 y elige su edad. Verás la talla europea que le corresponde y la siguiente, por si quieres que le dure más.",
+        "campos": [
+            {"id": "alt", "etiqueta": "Altura del niño", "valor": 95, "unidad": "cm", "min": 0, "max": 180, "paso": 1, "ayuda": "Pon 0 si no la sabes y se usará la edad."},
+            {"id": "edad", "etiqueta": "Edad (si no sabes la altura)", "tipo": "opciones", "valor": "36", "opciones": [("0", "Recién nacido"), ("3", "3 meses"), ("6", "6 meses"), ("9", "9 meses"), ("12", "12 meses"), ("18", "18 meses"), ("24", "2 años"), ("36", "3 años"), ("48", "4 años"), ("60", "5 años"), ("72", "6 años"), ("84", "7 años"), ("96", "8 años"), ("108", "9 años"), ("120", "10 años"), ("132", "11 años"), ("144", "12 años"), ("156", "13 años"), ("168", "14 años")]},
+        ],
+        "calculo": r"""
+var T = [[50, "0-1 meses"], [56, "1-2 meses"], [62, "2-3 meses"], [68, "3-6 meses"], [74, "6-9 meses"], [80, "9-12 meses"], [86, "12-18 meses"], [92, "18-24 meses"], [98, "3 años"], [104, "4 años"], [110, "5 años"], [116, "6 años"], [122, "7 años"], [128, "8 años"], [134, "9 años"], [140, "10 años"], [146, "11 años"], [152, "12 años"], [158, "13 años"], [164, "14 años"], [170, "15 años"], [176, "16 años"]];
+var E = {"0": 50, "3": 62, "6": 68, "9": 74, "12": 80, "18": 86, "24": 92, "36": 98, "48": 104, "60": 110, "72": 116, "84": 122, "96": 128, "108": 134, "120": 140, "132": 146, "144": 152, "156": 158, "168": 164};
+var a = Number(v.alt) || 0, usa = "la altura";
+if (a <= 0) { a = E[String(v.edad)]; usa = "la edad (orientativo)"; }
+if (!(a > 0)) return "Escribe la altura o elige la edad.";
+if (a > 176) return "Con más de 176 cm ya usa tallas de adulto.";
+var k = 0;
+while (k < T.length - 1 && T[k][0] < a) k++;
+var sig = T[Math.min(k + 1, T.length - 1)];
+return [
+  ["Talla recomendada", "Talla " + T[k][0] + " (" + T[k][1] + ")", "texto"],
+  ["Talla siguiente, para que le dure más", "Talla " + sig[0] + " (" + sig[1] + ")", "texto"],
+  ["Calculado según", usa, "texto"],
+  ["Margen de crecimiento con la talla recomendada", T[k][0] - a, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo funcionan las tallas infantiles</h2>
+<p>En España y en casi toda Europa, la talla de la ropa de bebé y de niño es la <strong>altura en centímetros</strong> del niño al que le queda bien: una talla 98 es para un niño de hasta unos 98 cm. La edad que pone la etiqueta es solo una media. La calculadora busca la primera talla igual o mayor que la altura que escribes.</p>
+<h2>Tabla de tallas</h2>
+<p>50 (recién nacido), 56 (1-2 meses), 62 (2-3 meses), 68 (3-6 meses), 74 (6-9 meses), 80 (9-12 meses), 86 (12-18 meses), 92 (18-24 meses), 98 (3 años), 104 (4 años), 110 (5 años), 116 (6 años), 122 (7 años), 128 (8 años), 134 (9 años), 140 (10 años), 146 (11 años), 152 (12 años), 158 (13 años) y 164 (14 años).</p>
+<h2>Ejemplo</h2>
+<p>Un niño que mide 95 cm usa la talla 98, la de 3 años. Si quieres que le dure toda la temporada, la 104 le quedará algo grande al principio.</p>
+<h2>Consejos</h2>
+<p>Mide al niño descalzo y de pie contra la pared. Cada marca tiene su patrón, así que mira su tabla si está entre dos tallas. Para pantalones también cuenta la cintura, y para abrigos, el pecho.</p>
+""",
+        "faq": [
+            ("¿Qué talla es un niño de 2 años?", "Suele usar la talla 92, para niños de hasta 92 cm. Si es alto para su edad, la 98."),
+            ("¿Es mejor comprar una talla más?", "Para ropa de temporada o abrigos, sí: los niños crecen rápido. Para pijamas y ropa interior, mejor su talla."),
+            ("¿Qué significa talla 3-6 meses?", "Es la talla 68: para bebés de unos 62 a 68 cm. La edad es orientativa: manda la altura."),
+        ],
+        "relacionadas": ["cuanto-medira-mi-hijo", "edad-bebe-semanas-meses", "coste-bebe-primer-ano", "talla-zapatos"],
+    },
+    {
+        "slug": "multa-velocidad-dgt",
+        "titulo": "Multa por exceso de velocidad (tabla DGT)",
+        "titulo_seo": "Multa por exceso de velocidad: euros y puntos según la tabla de la DGT",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula la multa y los puntos del carné por exceso de velocidad según el límite de la vía y la velocidad, con el cuadro oficial de la Ley de Tráfico.",
+        "palabras": ["multa exceso velocidad", "multa velocidad dgt", "tabla multas velocidad", "cuantos puntos quitan por velocidad", "multa radar", "multas de trafico velocidad"],
+        "intro": "Elige el límite de velocidad de la vía y escribe la velocidad que figura en la denuncia. Verás la multa, los puntos y el importe con pronto pago.",
+        "campos": [
+            {"id": "lim", "etiqueta": "Límite de velocidad de la vía", "tipo": "opciones", "valor": "120", "opciones": [("20", "20 km/h"), ("30", "30 km/h"), ("40", "40 km/h"), ("50", "50 km/h"), ("60", "60 km/h"), ("70", "70 km/h"), ("80", "80 km/h"), ("90", "90 km/h"), ("100", "100 km/h"), ("110", "110 km/h"), ("120", "120 km/h")]},
+            {"id": "vel", "etiqueta": "Velocidad que figura en la denuncia", "valor": 155, "unidad": "km/h", "min": 0, "max": 400, "paso": 1, "ayuda": "Es la velocidad que queda tras descontar el margen de error del radar."},
+        ],
+        "calculo": r"""
+var T = {20: [21, 41, 51, 61, 71], 30: [31, 51, 61, 71, 81], 40: [41, 61, 71, 81, 91], 50: [51, 71, 81, 91, 101], 60: [61, 91, 111, 121, 131], 70: [71, 101, 121, 131, 141], 80: [81, 111, 131, 141, 151], 90: [91, 121, 141, 151, 161], 100: [101, 131, 151, 161, 171], 110: [111, 141, 161, 171, 181], 120: [121, 151, 171, 181, 191]};
+var L = Number(v.lim), s = Math.floor(Number(v.vel));
+var t = T[L];
+if (!t) return "Elige el límite de la vía.";
+if (!(s > 0)) return "Escribe la velocidad.";
+if (s < t[0]) return [["Resultado", "No superas el límite: no hay multa", "texto"]];
+var M = [[100, 0, "Grave"], [300, 2, "Grave"], [400, 4, "Grave"], [500, 6, "Grave"], [600, 6, "Muy grave"]];
+var k = 0;
+for (var j = 0; j < 5; j++) if (s >= t[j]) k = j;
+var urb = L <= 50, delito = urb ? s > L + 60 : s > L + 80;
+var r = [
+  ["Multa", M[k][0], "eur0"],
+  ["Puntos que se pierden", M[k][1], "int"],
+  ["Tipo de infracción", M[k][2], "texto"],
+  ["Con pronto pago (50 % de descuento)", M[k][0] / 2, "eur0"],
+  ["Exceso sobre el límite", s - L, "num"],
+];
+if (delito) r.unshift(["Atención", "Superas el límite en más de " + (urb ? 60 : 80) + " km/h: puede ser delito (art. 379 del Código Penal), con penas de prisión, multa o trabajos y retirada del carné", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las multas por exceso de velocidad están en el <strong>anexo IV del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722" rel="nofollow">Real Decreto Legislativo 6/2015</a></strong> (Ley de Tráfico), vigente en 2026. Según el límite de la vía y la velocidad, la sanción es de 100 € sin puntos, 300 € y 2 puntos, 400 € y 4 puntos, 500 € y 6 puntos, o 600 € y 6 puntos (infracción muy grave).</p>
+<h2>Tabla para 120 km/h</h2>
+<p>De 121 a 150 km/h: 100 €. De 151 a 170: 300 € y 2 puntos. De 171 a 180: 400 € y 4 puntos. De 181 a 190: 500 € y 6 puntos. Desde 191: 600 € y 6 puntos. En vía urbana a 50 km/h: de 51 a 70, 100 €; de 71 a 80, 300 €; de 81 a 90, 400 €; de 91 a 100, 500 €; desde 101, 600 €.</p>
+<h2>Pronto pago y delito</h2>
+<p>Si pagas en los 20 días naturales siguientes a la notificación, la multa se reduce a la mitad, aunque renuncias a recurrir; los puntos se pierden igualmente. Circular a más de 60 km/h por encima del límite en vía urbana o a más de 80 km/h en interurbana es delito contra la seguridad vial.</p>
+<h2>Ejemplo</h2>
+<p>A 155 km/h en una autovía limitada a 120: 300 € y 2 puntos, que se quedan en 150 € con pronto pago.</p>
+""",
+        "faq": [
+            ("¿Cuánto es la multa por ir a 140 en una vía de 120?", "100 € y ningún punto (50 € con pronto pago). Desde 151 km/h ya son 300 € y 2 puntos."),
+            ("¿Qué velocidad cuenta, la del radar o la de mi velocímetro?", "La de la denuncia, que es la medida por el radar después de descontar su margen de error."),
+            ("¿El pronto pago también evita perder puntos?", "No. El pronto pago solo reduce la multa a la mitad; los puntos se descuentan igual cuando la sanción es firme."),
+        ],
+        "relacionadas": ["distancia-de-frenado", "velocidad-media", "a-que-hora-salir", "coste-viaje-coche"],
+    },
 ]

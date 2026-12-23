@@ -11,11 +11,17 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] sueldo-neto-mexico — (aplazada el 2026-12-22: necesita la tarifa completa del ISR, el subsidio al empleo y las cuotas del IMSS de 2026; mejor en una tanda dedicada) sueldo neto en México con ISR e IMSS, con tablas oficiales del SAT (trabajo-y-sueldo)
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
-- [ ] alcohol-en-sangre — tasa de alcohol orientativa (fórmula de Widmark) y tiempo hasta eliminarlo, con los límites de la DGT (dia-a-dia)
-- [ ] talla-ropa-infantil — talla de ropa de niño o bebé según la edad y la altura (dia-a-dia)
-- [ ] multa-velocidad-dgt — multa y puntos por exceso de velocidad según la tabla de la DGT (dia-a-dia)
-- [ ] coste-cancelar-hipoteca-registro — gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] tasa-de-usura-prestamo — si el interés de un préstamo o una tarjeta podría ser usurario, comparado con el tipo medio del Banco de España (necesita fuente del Banco de España) (prestamos-e-hipotecas)
+- [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
+- [ ] hipoteca-pagos-quincenales — cuánto ahorro pagando la hipoteca cada quince días en vez de cada mes (prestamos-e-hipotecas)
+- [ ] prestamo-puente-vivienda — coste de un préstamo puente mientras vendo mi casa para comprar otra (prestamos-e-hipotecas)
+- [ ] vender-piso-con-hipoteca — cuánto me queda al vender un piso con hipoteca pendiente (prestamos-e-hipotecas)
+- [ ] prestamo-reforma-o-ampliar-hipoteca — préstamo para reformas o ampliar la hipoteca: qué sale más barato (prestamos-e-hipotecas)
+- [ ] plazo-maximo-hipoteca-edad — plazo máximo de la hipoteca según la edad y cuota resultante (prestamos-e-hipotecas)
+- [ ] cuota-pagar-tarjeta-en-meses — cuánto pagar al mes para liquidar la tarjeta de crédito en un plazo (prestamos-e-hipotecas)
+- [ ] entrada-hipoteca-cuanto-aportar — cuánto poner de entrada: cuota e intereses según la aportación (prestamos-e-hipotecas)
+- [ ] hipoteca-al-jubilarse — cuánta hipoteca me quedará al jubilarme y qué parte de la pensión se lleva (prestamos-e-hipotecas)
+- [ ] cuota-por-cada-mil-euros — cuota mensual por cada 1.000 € prestados según interés y plazo (prestamos-e-hipotecas)
+- [ ] vender-coche-financiado — cuánto debo al vender un coche financiado y si me queda dinero (prestamos-e-hipotecas)
 
 ## Hechas
 
@@ -479,3 +485,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] seguro-vida-hipoteca-coste — publicada el 2026-12-23
 - [x] hipoteca-autopromocion — publicada el 2026-12-23
 - [x] hipoteca-inversa — publicada el 2026-12-23
+- [x] alcohol-en-sangre — publicada el 2026-12-23
+- [x] talla-ropa-infantil — publicada el 2026-12-23
+- [x] multa-velocidad-dgt — publicada el 2026-12-23
+- [x] tasa-de-usura-prestamo — publicada el 2026-12-23
+- [x] sistema-frances-vs-aleman — publicada el 2026-12-23

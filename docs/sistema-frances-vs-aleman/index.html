@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amortización francesa vs alemana: cuotas e intereses comparados | TodoCalcula</title>
+<meta name="description" content="Compara un préstamo con cuota fija (sistema francés) y con amortización constante (sistema alemán): cuotas, intereses totales y diferencia.">
+<link rel="canonical" href="https://todocalcula.es/sistema-frances-vs-aleman/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amortización francesa vs alemana: cuotas e intereses comparados | TodoCalcula">
+<meta property="og:description" content="Compara un préstamo con cuota fija (sistema francés) y con amortización constante (sistema alemán): cuotas, intereses totales y diferencia.">
+<meta property="og:url" content="https://todocalcula.es/sistema-frances-vs-aleman/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Sistema francés o alemán: comparar amortizaciones", "url": "https://todocalcula.es/sistema-frances-vs-aleman/", "description": "Compara un préstamo con cuota fija (sistema francés) y con amortización constante (sistema alemán): cuotas, intereses totales y diferencia.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el sistema francés paga más intereses?", "acceptedAnswer": {"@type": "Answer", "text": "Porque al principio devuelves poco capital, así que la deuda baja más despacio y generas intereses sobre una cantidad mayor durante más tiempo."}}, {"@type": "Question", "name": "¿Los bancos ofrecen el sistema alemán?", "acceptedAnswer": {"@type": "Answer", "text": "Es poco habitual en hipotecas, pero puedes pedirlo. Se usa más en préstamos a empresas y en algunos préstamos de cuota decreciente."}}, {"@type": "Question", "name": "¿Y si amortizo con el sistema francés?", "acceptedAnswer": {"@type": "Answer", "text": "Cada amortización anticipada reduce capital y te acerca al ahorro del alemán, sin comprometerte a cuotas altas desde el principio."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Sistema francés o alemán: comparar amortizaciones", "item": "https://todocalcula.es/sistema-frances-vs-aleman/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Sistema francés o alemán: comparar amortizaciones</span></nav>
+  <h1>Sistema francés o alemán: comparar amortizaciones</h1>
+  <p class="intro">Escribe el importe, el interés y el plazo. Verás la cuota fija del sistema francés, la primera y la última cuota del alemán, y cuánto pagas de intereses con cada uno.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="imp"><span class="et">Importe del préstamo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1000" min="0" id="imp" name="imp" value="150000"><span>€</span></div></label><label class="campo" for="tin"><span class="et">Interés (TIN)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.05" min="0" id="tin" name="tin" value="3"><span>%</span></div></label><label class="campo" for="anios"><span class="et">Plazo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="50" id="anios" name="anios" value="25"><span>años</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Las dos formas de devolver un préstamo</h2>
+<p>En el <strong>sistema francés</strong>, el más usado en hipotecas y préstamos en España, pagas siempre la misma cuota. Al principio casi toda es interés y al final casi toda es capital:</p>
+<code class="formula">Cuota = P × i ÷ (1 − (1 + i)<sup>−n</sup>)</code>
+<p>En el <strong>sistema alemán</strong> (o de amortización constante) devuelves cada mes la misma parte de capital, P ÷ n, más los intereses del capital pendiente. La cuota empieza alta y va bajando:</p>
+<code class="formula">Cuota del mes k = P ÷ n + (P − (k − 1) × P ÷ n) × i</code>
+<p>Con el alemán devuelves el capital antes, así que pagas menos intereses en total: P × i × (n + 1) ÷ 2. A cambio, las primeras cuotas son más altas.</p>
+<h2>Ejemplo</h2>
+<p>150.000 € al 3 % a 25 años: con el sistema francés la cuota es de 711,32 € y pagas unos 63.400 € de intereses. Con el alemán la primera cuota es de 875 €, la última de 501,25 € y los intereses bajan a unos 56.400 €: ahorras unos 7.000 €.</p>
+<h2>¿Cuál me conviene?</h2>
+<p>El francés da cuotas estables y más bajas al principio, cuando suele haber menos ingresos. El alemán es más barato si puedes asumir las primeras cuotas. Con el francés también puedes ahorrar intereses amortizando anticipadamente.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el sistema francés paga más intereses?</summary><p>Porque al principio devuelves poco capital, así que la deuda baja más despacio y generas intereses sobre una cantidad mayor durante más tiempo.</p></details><details><summary>¿Los bancos ofrecen el sistema alemán?</summary><p>Es poco habitual en hipotecas, pero puedes pedirlo. Se usa más en préstamos a empresas y en algunos préstamos de cuota decreciente.</p></details><details><summary>¿Y si amortizo con el sistema francés?</summary><p>Cada amortización anticipada reduce capital y te acerca al ahorro del alemán, sin comprometerte a cuotas altas desde el principio.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../prestamo-cuota-capital-constante/"><strong>Calculadora de préstamo con amortización constante (sistema alemán)</strong><span>Calcula las cuotas de un préstamo con amortización de capital constante (sistema alemán) y compáralas con la cuota fija del sistema francés.</span></a><a class="tarjeta" href="../cuadro-amortizacion-prestamo/"><strong>Cuadro de amortización de un préstamo (sistema francés)</strong><span>Genera el cuadro de amortización de un préstamo o hipoteca con cuota fija (sistema francés): intereses, capital y deuda pendiente por años o mes a mes.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../amortizacion-anticipada/"><strong>Calculadora de amortización anticipada</strong><span>Compara si te conviene más reducir cuota o reducir plazo al adelantar dinero de tu hipoteca o préstamo, y cuánto ahorras.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a><a class="tarjeta" href="../prestamo-personal/"><strong>Calculadora de préstamo personal</strong><span>Calcula la cuota mensual de un préstamo personal o para el coche, los intereses y el coste total con comisión de apertura.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "imp", "tipo": "numero"}, {"id": "tin", "tipo": "numero"}, {"id": "anios", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+if (!(P > 0)) return "Escribe el importe.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var a = P / n, IF = q * n - P, IA = P * i * (n + 1) / 2;
+return [
+  ["Cuota fija (sistema francés)", q, "eur"],
+  ["Primera cuota (sistema alemán)", a + P * i, "eur"],
+  ["Última cuota (sistema alemán)", a + a * i, "eur"],
+  ["Intereses con el sistema francés", IF, "eur"],
+  ["Intereses con el sistema alemán", IA, "eur"],
+  ["Ahorro de intereses con el alemán", IF - IA, "eur"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
