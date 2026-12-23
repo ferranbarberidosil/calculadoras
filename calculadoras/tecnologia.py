@@ -453,4 +453,254 @@ return [["Tiempo medio para adivinarla", seg === 0 ? "al instante" : dur(seg), "
         ],
         "relacionadas": ["generador-de-contrasenas", "texto-a-binario", "combinaciones-permutaciones"],
     },
+    {
+        "slug": "codificar-base64",
+        "titulo": "Codificar y descodificar Base64 online",
+        "titulo_seo": "Codificador y descodificador Base64 (texto con tildes y eñes)",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Codifica texto en Base64 o descodifica Base64 a texto al instante, con tildes, eñes y emojis (UTF-8) y opción de Base64 para URL.",
+        "palabras": ["base64", "codificar base64", "descodificar base64", "decode base64", "encode base64", "base64 a texto", "base64url"],
+        "intro": "Elige si quieres codificar o descodificar y pega el texto. El cálculo se hace en tu navegador.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres hacer?", "tipo": "opciones", "valor": "cod",
+             "opciones": [("cod", "Codificar texto a Base64"), ("dec", "Descodificar Base64 a texto")]},
+            {"id": "x", "etiqueta": "Texto", "tipo": "texto", "valor": "Hola, mundo", "ejemplo": "Pega aquí el texto o el Base64",
+             "segun": {"modo": {"cod": "Texto a codificar", "dec": "Base64 a descodificar"}}},
+            {"id": "url", "etiqueta": "Variante", "tipo": "opciones", "valor": "std",
+             "opciones": [("std", "Base64 estándar (+ / =)"), ("url", "Base64 para URL (- _ sin =)")],
+             "segun": {"modo": {"dec": None}}},
+        ],
+        "calculo": r"""
+var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", s = String(v.x);
+if (v.modo === "cod") {
+  var b = new TextEncoder().encode(s), out = "";
+  for (var i = 0; i < b.length; i += 3) {
+    var n = (b[i] << 16) | ((b[i + 1] || 0) << 8) | (b[i + 2] || 0);
+    out += A[n >> 18 & 63] + A[n >> 12 & 63] + (i + 1 < b.length ? A[n >> 6 & 63] : "=") + (i + 2 < b.length ? A[n & 63] : "=");
+  }
+  if (v.url === "url") out = out.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return [["Base64", out || "(vacío)", "texto"], ["Bytes del texto (UTF-8)", b.length, "int"], ["Caracteres en Base64", out.length, "int"]];
+}
+var t = s.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+if (!/^[A-Za-z0-9+\/]*={0,2}$/.test(t)) return "Eso no es Base64 válido: solo puede tener letras, números, + / (o - _) y = al final.";
+t = t.replace(/=+$/, "");
+if (t.length % 4 === 1) return "Al Base64 le falta o le sobra algún carácter: su longitud no es válida.";
+var bytes = [], buf = 0, nb = 0;
+for (var j = 0; j < t.length; j++) { buf = (buf << 6) | A.indexOf(t[j]); nb += 6; if (nb >= 8) { nb -= 8; bytes.push((buf >> nb) & 255); } }
+var txt;
+try { txt = new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes)); }
+catch (e) { return [["Texto", "No es texto UTF-8 (son datos binarios)", "texto"], ["Bytes descodificados", bytes.length, "int"],
+  ["Primeros bytes en hexadecimal", bytes.slice(0, 32).map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join(" "), "texto"]]; }
+return [["Texto", txt || "(vacío)", "texto"], ["Bytes descodificados", bytes.length, "int"], ["Caracteres", Array.from(txt).length, "int"]];
+""",
+        "explicacion": """
+<h2>Qué es Base64</h2>
+<p>Base64 convierte cualquier dato en texto con solo 64 caracteres seguros (A-Z, a-z, 0-9, + y /). Se usa para meter imágenes o archivos en correos, en JSON o en URL, y en cabeceras como la autenticación básica de HTTP.</p>
+<h2>Cómo funciona</h2>
+<p>El texto se pasa a bytes (UTF-8) y se toman de 3 en 3: 24 bits que se parten en 4 grupos de 6 bits. Cada grupo es un número de 0 a 63 que se cambia por su carácter. Si al final sobran bytes, se completa con «=».</p>
+<code class="formula">tamaño en Base64 = 4 · ⌈bytes / 3⌉</code>
+<p>Por eso el Base64 ocupa alrededor de un 33 % más que el original.</p>
+<h2>Ejemplo</h2>
+<p>«Hola, mundo» (11 bytes) se codifica como <strong>SG9sYSwgbXVuZG8=</strong> (16 caracteres).</p>
+""",
+        "faq": [
+            ("¿Base64 es cifrado?", "No. Cualquiera puede descodificarlo: solo cambia la forma de escribir los datos. Nunca lo uses para proteger contraseñas."),
+            ("¿Qué es Base64 para URL?", "Una variante (base64url) que cambia + por - y / por _, y suele quitar los = finales, para que el resultado se pueda poner en una URL o en un nombre de archivo. Se usa en los tokens JWT."),
+            ("¿Por qué termina en = o en ==?", "Es el relleno: indica que el último grupo tenía solo 2 bytes (=) o 1 byte (==) en vez de 3."),
+        ],
+        "relacionadas": ["texto-a-binario", "binario-decimal-hexadecimal", "fortaleza-contrasena"],
+    },
+    {
+        "slug": "uptime-disponibilidad",
+        "titulo": "Calculadora de disponibilidad (uptime): tiempo de caída permitido",
+        "titulo_seo": "Calculadora de uptime y SLA: cuánto es 99,9 % de disponibilidad",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tiempo puede estar caído un servicio al año, al mes y al día según su disponibilidad (99,9 %, 99,99 %…), o el uptime a partir de las caídas.",
+        "palabras": ["uptime", "disponibilidad 99,9", "sla", "tiempo de caida permitido", "nueves de disponibilidad", "downtime"],
+        "intro": "Pon el porcentaje de disponibilidad de tu SLA para ver el tiempo de caída que permite, o calcula el porcentaje a partir del tiempo que estuvo caído.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "caida",
+             "opciones": [("caida", "Tiempo de caída permitido según el %"), ("pct", "Disponibilidad según el tiempo caído")]},
+            {"id": "pct", "etiqueta": "Disponibilidad", "valor": 99.9, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"modo": {"pct": None}}},
+            {"id": "min", "etiqueta": "Tiempo caído", "valor": 90, "paso": "any", "min": 0, "unidad": "min",
+             "segun": {"modo": {"caida": None}}},
+            {"id": "per", "etiqueta": "Periodo medido", "tipo": "opciones", "valor": "mes",
+             "opciones": [("dia", "Un día"), ("semana", "Una semana"), ("mes", "Un mes"), ("anio", "Un año")],
+             "segun": {"modo": {"caida": None}}},
+        ],
+        "calculo": r"""
+var dur = function (s) {
+  if (s < 1) return (s * 1000).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " ms";
+  var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60);
+  if (x === 60) { x = 0; m++; }
+  var p = [];
+  if (d) p.push(d + " d"); if (h) p.push(h + " h"); if (m) p.push(m + " min"); if (x || !p.length) p.push(x + " s");
+  return p.join(" ");
+};
+var Y = 365.25 * 86400, P = { dia: 86400, semana: 7 * 86400, mes: Y / 12, anio: Y };
+if (v.modo === "caida") {
+  if (!(v.pct >= 0 && v.pct <= 100)) return "La disponibilidad tiene que estar entre 0 y 100 %.";
+  var f = 1 - v.pct / 100;
+  return [["Caída permitida al año", dur(f * Y), "texto"], ["Al mes", dur(f * Y / 12), "texto"],
+          ["A la semana", dur(f * 7 * 86400), "texto"], ["Al día", dur(f * 86400), "texto"],
+          ["Minutos de caída al año", f * Y / 60, "num"]];
+}
+var T = P[v.per], caido = v.min * 60;
+if (caido > T) return "El tiempo caído no puede ser mayor que el periodo.";
+var d2 = (1 - caido / T) * 100;
+var nueves = caido > 0 ? Math.floor(-Math.log10(caido / T) + 1e-9) : Infinity;
+return [["Disponibilidad", d2.toLocaleString("es-ES", { maximumFractionDigits: 4 }) + " %", "texto"],
+        ["Tiempo funcionando", dur(T - caido), "texto"],
+        ["Nivel de «nueves» que cumple", caido === 0 ? "100 %: sin caídas" : (nueves < 1 ? "Menos de un nueve (por debajo del 90 %)" : nueves + (nueves === 1 ? " nueve" : " nueves")), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La disponibilidad es el porcentaje del tiempo en que un servicio funciona. El tiempo de caída permitido es el resto:</p>
+<code class="formula">caída permitida = (1 − disponibilidad / 100) · periodo</code>
+<p>Se toma un año de 365,25 días y un mes de un doceavo de año (30,44 días).</p>
+<h2>Tabla de los «nueves»</h2>
+<ul>
+<li><strong>99 %</strong> (dos nueves): 3 d 15 h 39 min al año, unas 7 h 18 min al mes.</li>
+<li><strong>99,9 %</strong> (tres nueves): 8 h 45 min 58 s al año, unos 43 min 50 s al mes.</li>
+<li><strong>99,99 %</strong> (cuatro nueves): 52 min 36 s al año, unos 4 min 23 s al mes.</li>
+<li><strong>99,999 %</strong> (cinco nueves): 5 min 16 s al año.</li>
+</ul>
+<h2>Al revés</h2>
+<p>Si un servicio estuvo caído 90 minutos en un mes de 43 830 minutos, su disponibilidad fue de 1 − 90 / 43 830 = 99,79 %.</p>
+""",
+        "faq": [
+            ("¿Qué es un SLA?", "Un acuerdo de nivel de servicio: el compromiso de disponibilidad que da un proveedor y, a menudo, lo que devuelve si no lo cumple."),
+            ("¿Las paradas programadas cuentan?", "Depende del contrato. Muchos SLA excluyen el mantenimiento anunciado con antelación; léelo en las condiciones de tu proveedor."),
+            ("¿Cómo se consigue más disponibilidad?", "Con redundancia: varios servidores, zonas o proveedores, de forma que el fallo de uno no tire el servicio. Cada nueve más suele costar bastante más que el anterior."),
+        ],
+        "relacionadas": ["porcentaje", "minutos-a-horas", "copia-seguridad-tiempo"],
+    },
+    {
+        "slug": "fps-a-milisegundos",
+        "titulo": "Convertir FPS a milisegundos por fotograma",
+        "titulo_seo": "FPS a ms (frame time) y milisegundos a FPS",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Convierte fotogramas por segundo (FPS) a milisegundos por fotograma (frame time) y al revés, con la diferencia entre dos tasas de refresco.",
+        "palabras": ["fps a ms", "frame time", "milisegundos por fotograma", "60 fps ms", "144 hz ms", "ms a fps"],
+        "intro": "Elige el sentido de la conversión. Para comparar, pon también una segunda tasa (por ejemplo, la de tu monitor).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Convertir", "tipo": "opciones", "valor": "fps",
+             "opciones": [("fps", "De FPS a milisegundos"), ("ms", "De milisegundos a FPS")]},
+            {"id": "x", "etiqueta": "Fotogramas por segundo", "valor": 60, "paso": "any", "min": 0,
+             "segun": {"modo": {"fps": "Fotogramas por segundo (FPS o Hz)", "ms": "Milisegundos por fotograma"}}},
+            {"id": "y", "etiqueta": "FPS para comparar", "valor": 144, "paso": "any", "min": 0, "unidad": "FPS",
+             "ayuda": "Opcional. Pon 0 para no comparar."},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "El valor tiene que ser mayor que 0.";
+var fps = v.modo === "fps" ? v.x : 1000 / v.x, ms = 1000 / fps;
+var r = [["Milisegundos por fotograma", ms, "num"], ["Fotogramas por segundo", fps, "num"], ["Fotogramas en un minuto", fps * 60, "int"]];
+if (v.y > 0) r.push(["Milisegundos a " + v.y.toLocaleString("es-ES") + " FPS", 1000 / v.y, "num"],
+                    ["Diferencia por fotograma (ms)", Math.abs(ms - 1000 / v.y), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<p>Los milisegundos por fotograma (<em>frame time</em>) y los FPS son inversos:</p>
+<code class="formula">ms = 1000 / FPS &nbsp;&nbsp; FPS = 1000 / ms</code>
+<h2>Ejemplos</h2>
+<ul>
+<li>30 FPS: 33,33 ms por fotograma.</li>
+<li>60 FPS: <strong>16,67 ms</strong>.</li>
+<li>120 FPS: 8,33 ms. 144 FPS: 6,94 ms. 240 FPS: 4,17 ms.</li>
+</ul>
+<p>Pasar de 30 a 60 FPS ahorra 16,7 ms por fotograma; de 144 a 240 FPS solo 2,8 ms. Por eso cada salto a tasas altas se nota menos.</p>
+""",
+        "faq": [
+            ("¿Por qué se mira el frame time y no solo los FPS?", "Porque los FPS son una media de un segundo y esconden tirones. Un juego a 60 FPS de media con fotogramas sueltos de 50 ms se nota a saltos aunque el contador marque 60."),
+            ("¿Hz y FPS son lo mismo?", "Los Hz son las veces por segundo que el monitor refresca la imagen; los FPS, las imágenes que genera el ordenador. Se convierten a milisegundos igual."),
+            ("¿Cuántos ms son 144 Hz?", "1000 / 144 = 6,94 ms entre un refresco y el siguiente."),
+        ],
+        "relacionadas": ["ppi-pantalla", "regla-de-tres", "consumo-ordenador"],
+    },
+    {
+        "slug": "precio-por-token-ia",
+        "titulo": "Calculadora de coste de una API de IA por tokens",
+        "titulo_seo": "Coste de una API de inteligencia artificial según los tokens",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto cuesta usar una API de IA (modelos de lenguaje) por petición, al día y al mes según los tokens de entrada y de salida y su precio por millón.",
+        "palabras": ["precio por token", "coste api ia", "tokens precio", "coste chatgpt api", "coste llm", "precio por millon de tokens"],
+        "intro": "Pon los tokens medios de cada petición (lo que envías y lo que responde el modelo), cuántas peticiones haces y los precios por millón de tokens de tu proveedor.",
+        "campos": [
+            {"id": "tin", "etiqueta": "Tokens de entrada por petición", "valor": 1000, "paso": 1, "min": 0,
+             "ayuda": "El texto que envías, incluidas las instrucciones del sistema y el historial."},
+            {"id": "tout", "etiqueta": "Tokens de salida por petición", "valor": 500, "paso": 1, "min": 0},
+            {"id": "n", "etiqueta": "Peticiones al día", "valor": 1000, "paso": 1, "min": 0},
+            {"id": "pin", "etiqueta": "Precio de entrada por millón de tokens", "valor": 3, "paso": "any", "min": 0},
+            {"id": "pout", "etiqueta": "Precio de salida por millón de tokens", "valor": 15, "paso": "any", "min": 0},
+            {"id": "mon", "etiqueta": "Moneda de los precios", "tipo": "opciones", "valor": "usd",
+             "opciones": [("usd", "Dólares ($)"), ("eur", "Euros (€)")]},
+        ],
+        "calculo": r"""
+if (v.tin < 0 || v.tout < 0 || v.n < 0) return "Los tokens y las peticiones no pueden ser negativos.";
+var sim = v.mon === "eur" ? " €" : " $";
+var f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: x < 1 ? 5 : 2 }) + sim; };
+var porPet = (v.tin * v.pin + v.tout * v.pout) / 1e6, dia = porPet * v.n;
+return [["Coste al mes (30 días)", f(dia * 30), "texto"], ["Coste por petición", f(porPet), "texto"],
+        ["Coste al día", f(dia), "texto"], ["Coste al año", f(dia * 365), "texto"],
+        ["Coste por cada 1000 peticiones", f(porPet * 1000), "texto"],
+        ["Tokens al mes", (v.tin + v.tout) * v.n * 30, "int"],
+        ["Parte del coste que es salida", porPet > 0 ? v.tout * v.pout / 1e6 / porPet * 100 : 0, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo cobran las API de IA</h2>
+<p>Los modelos de lenguaje cobran por <strong>tokens</strong>, trozos de palabra. Los tokens de entrada (lo que envías) y los de salida (lo que genera el modelo) tienen precios distintos, y se suelen dar por millón:</p>
+<code class="formula">coste por petición = (tokens de entrada · precio de entrada + tokens de salida · precio de salida) / 1 000 000</code>
+<h2>Ejemplo</h2>
+<p>1000 tokens de entrada a 3 $/millón y 500 de salida a 15 $/millón: 0,003 + 0,0075 = <strong>0,0105 $</strong> por petición. Con 1000 peticiones al día son 10,50 $ al día y 315 $ al mes.</p>
+<h2>Cuántos tokens tiene un texto</h2>
+<p>Depende del modelo y del idioma. Como orientación, en inglés un token son unas tres cuartas partes de una palabra; en español suele hacer falta algún token más por palabra. Los proveedores tienen contadores de tokens para medirlo con exactitud.</p>
+""",
+        "faq": [
+            ("¿Por qué la salida es más cara?", "Porque generar texto exige más cálculo que leerlo: el modelo produce los tokens de salida uno a uno."),
+            ("¿Cómo puedo bajar el coste?", "Acortando las instrucciones y el historial que envías, limitando la longitud de las respuestas, usando un modelo más pequeño para tareas sencillas y aprovechando la caché de prompts o el procesamiento por lotes si tu proveedor los ofrece."),
+            ("¿El historial de una conversación cuenta?", "Sí: en cada mensaje se vuelve a enviar todo el historial como entrada, así que las conversaciones largas cuestan cada vez más."),
+        ],
+        "relacionadas": ["cpm-cpc-ctr", "coste-nube-almacenamiento", "porcentaje"],
+    },
+    {
+        "slug": "latencia-distancia",
+        "titulo": "Calculadora de latencia mínima por distancia (fibra óptica)",
+        "titulo_seo": "Latencia mínima según la distancia: fibra óptica y radio",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la latencia mínima (ping) que impone la distancia entre dos puntos por fibra óptica o por radio, de ida y de ida y vuelta.",
+        "palabras": ["latencia distancia", "ping minimo", "latencia fibra optica", "velocidad de la luz fibra", "rtt", "ms por km"],
+        "intro": "Pon la distancia entre los dos puntos. Ningún ping puede ser menor que este límite físico; el real suele ser bastante mayor.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia", "valor": 5770, "paso": "any", "min": 0, "unidad": "km",
+             "ayuda": "Madrid – Nueva York son unos 5770 km en línea recta."},
+            {"id": "medio", "etiqueta": "Medio", "tipo": "opciones", "valor": "fibra",
+             "opciones": [("fibra", "Fibra óptica (2/3 de la velocidad de la luz)"), ("aire", "Radio o láser por el aire (velocidad de la luz)")]},
+            {"id": "extra", "etiqueta": "Recorrido extra del cable", "valor": 0, "paso": "any", "min": 0, "unidad": "%",
+             "ayuda": "Los cables no van en línea recta: suele sumar un 20-50 %."},
+        ],
+        "calculo": r"""
+if (v.d < 0 || v.extra < 0) return "La distancia no puede ser negativa.";
+var c = 299792.458, vel = v.medio === "fibra" ? c / 1.468 : c;
+var km = v.d * (1 + v.extra / 100), ida = km / vel * 1000;
+return [["Ping mínimo: ida y vuelta (ms)", ida * 2, "num"], ["Latencia solo de ida (ms)", ida, "num"],
+        ["Velocidad de la señal (km/s)", vel, "int"], ["Recorrido de la señal (km)", km, "int"],
+        ["Kilómetros por cada ms de ping", vel / 2000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La luz en el vacío recorre 299 792 km por segundo. Dentro de una fibra óptica va más lenta, porque el vidrio tiene un índice de refracción de alrededor de 1,47:</p>
+<code class="formula">velocidad en fibra = c / 1,468 ≈ 204 000 km/s &nbsp;&nbsp; latencia (ms) = distancia / velocidad · 1000</code>
+<p>El ping mide la ida y la vuelta, así que es el doble. En fibra, cada 1000 km de distancia añaden como mínimo unos 9,8 ms de ping.</p>
+<h2>Ejemplo</h2>
+<p>Madrid – Nueva York (5770 km) por fibra: 5770 / 204 218 = 28,3 ms de ida, <strong>56,5 ms</strong> de ida y vuelta como mínimo. En la práctica, con el trazado de los cables y los equipos de red, ronda los 80-90 ms.</p>
+""",
+        "faq": [
+            ("¿Por qué mi ping real es mayor?", "Porque el cable no va en línea recta y cada router, conmutador y servidor por el camino añade algo de retraso, además de las colas si la red está cargada."),
+            ("¿Cuánta latencia tiene internet por satélite?", "Con satélites geoestacionarios, a 35 786 km de altura, la señal sube y baja dos veces: el ping mínimo ronda los 480 ms. Las constelaciones en órbita baja, a unos 550 km, bajan a 25-50 ms."),
+            ("¿Más megas reducen el ping?", "No. La velocidad de la conexión es cuántos datos pasan por segundo; la latencia depende sobre todo de la distancia y del número de saltos."),
+        ],
+        "relacionadas": ["velocidad-internet-necesaria", "megabits-a-megabytes", "uptime-disponibilidad"],
+    },
 ]

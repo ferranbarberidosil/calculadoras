@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de uptime y SLA: cuánto es 99,9 % de disponibilidad | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tiempo puede estar caído un servicio al año, al mes y al día según su disponibilidad (99,9 %, 99,99 %…), o el uptime a partir de las caídas.">
+<link rel="canonical" href="https://todocalcula.es/uptime-disponibilidad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de uptime y SLA: cuánto es 99,9 % de disponibilidad | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tiempo puede estar caído un servicio al año, al mes y al día según su disponibilidad (99,9 %, 99,99 %…), o el uptime a partir de las caídas.">
+<meta property="og:url" content="https://todocalcula.es/uptime-disponibilidad/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de disponibilidad (uptime): tiempo de caída permitido", "url": "https://todocalcula.es/uptime-disponibilidad/", "description": "Calcula cuánto tiempo puede estar caído un servicio al año, al mes y al día según su disponibilidad (99,9 %, 99,99 %…), o el uptime a partir de las caídas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un SLA?", "acceptedAnswer": {"@type": "Answer", "text": "Un acuerdo de nivel de servicio: el compromiso de disponibilidad que da un proveedor y, a menudo, lo que devuelve si no lo cumple."}}, {"@type": "Question", "name": "¿Las paradas programadas cuentan?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del contrato. Muchos SLA excluyen el mantenimiento anunciado con antelación; léelo en las condiciones de tu proveedor."}}, {"@type": "Question", "name": "¿Cómo se consigue más disponibilidad?", "acceptedAnswer": {"@type": "Answer", "text": "Con redundancia: varios servidores, zonas o proveedores, de forma que el fallo de uno no tire el servicio. Cada nueve más suele costar bastante más que el anterior."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de disponibilidad (uptime): tiempo de caída permitido", "item": "https://todocalcula.es/uptime-disponibilidad/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de disponibilidad (uptime): tiempo de caída permitido</span></nav>
+  <h1>Calculadora de disponibilidad (uptime): tiempo de caída permitido</h1>
+  <p class="intro">Pon el porcentaje de disponibilidad de tu SLA para ver el tiempo de caída que permite, o calcula el porcentaje a partir del tiempo que estuvo caído.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué quieres calcular?</span><select id="modo" name="modo"><option value="caida" selected>Tiempo de caída permitido según el %</option><option value="pct">Disponibilidad según el tiempo caído</option></select></label><label class="campo" for="pct" data-segun="{&quot;modo&quot;: {&quot;pct&quot;: null}}"><span class="et">Disponibilidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="pct" name="pct" value="99.9"><span>%</span></div></label><label class="campo" for="min" data-segun="{&quot;modo&quot;: {&quot;caida&quot;: null}}"><span class="et">Tiempo caído</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="min" name="min" value="90"><span>min</span></div></label><label class="campo" for="per" data-segun="{&quot;modo&quot;: {&quot;caida&quot;: null}}"><span class="et">Periodo medido</span><select id="per" name="per"><option value="dia">Un día</option><option value="semana">Una semana</option><option value="mes" selected>Un mes</option><option value="anio">Un año</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La disponibilidad es el porcentaje del tiempo en que un servicio funciona. El tiempo de caída permitido es el resto:</p>
+<code class="formula">caída permitida = (1 − disponibilidad / 100) · periodo</code>
+<p>Se toma un año de 365,25 días y un mes de un doceavo de año (30,44 días).</p>
+<h2>Tabla de los «nueves»</h2>
+<ul>
+<li><strong>99 %</strong> (dos nueves): 3 d 15 h 39 min al año, unas 7 h 18 min al mes.</li>
+<li><strong>99,9 %</strong> (tres nueves): 8 h 45 min 58 s al año, unos 43 min 50 s al mes.</li>
+<li><strong>99,99 %</strong> (cuatro nueves): 52 min 36 s al año, unos 4 min 23 s al mes.</li>
+<li><strong>99,999 %</strong> (cinco nueves): 5 min 16 s al año.</li>
+</ul>
+<h2>Al revés</h2>
+<p>Si un servicio estuvo caído 90 minutos en un mes de 43 830 minutos, su disponibilidad fue de 1 − 90 / 43 830 = 99,79 %.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un SLA?</summary><p>Un acuerdo de nivel de servicio: el compromiso de disponibilidad que da un proveedor y, a menudo, lo que devuelve si no lo cumple.</p></details><details><summary>¿Las paradas programadas cuentan?</summary><p>Depende del contrato. Muchos SLA excluyen el mantenimiento anunciado con antelación; léelo en las condiciones de tu proveedor.</p></details><details><summary>¿Cómo se consigue más disponibilidad?</summary><p>Con redundancia: varios servidores, zonas o proveedores, de forma que el fallo de uno no tire el servicio. Cada nueve más suele costar bastante más que el anterior.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../minutos-a-horas/"><strong>Conversor de minutos a horas (y horas decimales)</strong><span>Convierte minutos a horas y minutos, a horas decimales (para nóminas y facturas) y a segundos, o pasa horas decimales a horas y minutos.</span></a><a class="tarjeta" href="../copia-seguridad-tiempo/"><strong>¿Cuánto tarda una copia de seguridad?</strong><span>Calcula cuánto tarda en hacerse una copia de seguridad completa o incremental según el tamaño de los datos y la velocidad del disco, la red o la nube.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "pct", "tipo": "numero"}, {"id": "min", "tipo": "numero"}, {"id": "per", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var dur = function (s) {
+  if (s < 1) return (s * 1000).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " ms";
+  var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = Math.round(s % 60);
+  if (x === 60) { x = 0; m++; }
+  var p = [];
+  if (d) p.push(d + " d"); if (h) p.push(h + " h"); if (m) p.push(m + " min"); if (x || !p.length) p.push(x + " s");
+  return p.join(" ");
+};
+var Y = 365.25 * 86400, P = { dia: 86400, semana: 7 * 86400, mes: Y / 12, anio: Y };
+if (v.modo === "caida") {
+  if (!(v.pct >= 0 && v.pct <= 100)) return "La disponibilidad tiene que estar entre 0 y 100 %.";
+  var f = 1 - v.pct / 100;
+  return [["Caída permitida al año", dur(f * Y), "texto"], ["Al mes", dur(f * Y / 12), "texto"],
+          ["A la semana", dur(f * 7 * 86400), "texto"], ["Al día", dur(f * 86400), "texto"],
+          ["Minutos de caída al año", f * Y / 60, "num"]];
+}
+var T = P[v.per], caido = v.min * 60;
+if (caido > T) return "El tiempo caído no puede ser mayor que el periodo.";
+var d2 = (1 - caido / T) * 100;
+var nueves = caido > 0 ? Math.floor(-Math.log10(caido / T) + 1e-9) : Infinity;
+return [["Disponibilidad", d2.toLocaleString("es-ES", { maximumFractionDigits: 4 }) + " %", "texto"],
+        ["Tiempo funcionando", dur(T - caido), "texto"],
+        ["Nivel de «nueves» que cumple", caido === 0 ? "100 %: sin caídas" : (nueves < 1 ? "Menos de un nueve (por debajo del 90 %)" : nueves + (nueves === 1 ? " nueve" : " nueves")), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

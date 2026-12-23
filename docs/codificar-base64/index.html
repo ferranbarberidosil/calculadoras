@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codificador y descodificador Base64 (texto con tildes y eñes) | TodoCalcula</title>
+<meta name="description" content="Codifica texto en Base64 o descodifica Base64 a texto al instante, con tildes, eñes y emojis (UTF-8) y opción de Base64 para URL.">
+<link rel="canonical" href="https://todocalcula.es/codificar-base64/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Codificador y descodificador Base64 (texto con tildes y eñes) | TodoCalcula">
+<meta property="og:description" content="Codifica texto en Base64 o descodifica Base64 a texto al instante, con tildes, eñes y emojis (UTF-8) y opción de Base64 para URL.">
+<meta property="og:url" content="https://todocalcula.es/codificar-base64/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Codificar y descodificar Base64 online", "url": "https://todocalcula.es/codificar-base64/", "description": "Codifica texto en Base64 o descodifica Base64 a texto al instante, con tildes, eñes y emojis (UTF-8) y opción de Base64 para URL.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Base64 es cifrado?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cualquiera puede descodificarlo: solo cambia la forma de escribir los datos. Nunca lo uses para proteger contraseñas."}}, {"@type": "Question", "name": "¿Qué es Base64 para URL?", "acceptedAnswer": {"@type": "Answer", "text": "Una variante (base64url) que cambia + por - y / por _, y suele quitar los = finales, para que el resultado se pueda poner en una URL o en un nombre de archivo. Se usa en los tokens JWT."}}, {"@type": "Question", "name": "¿Por qué termina en = o en ==?", "acceptedAnswer": {"@type": "Answer", "text": "Es el relleno: indica que el último grupo tenía solo 2 bytes (=) o 1 byte (==) en vez de 3."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Codificar y descodificar Base64 online", "item": "https://todocalcula.es/codificar-base64/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Codificar y descodificar Base64 online</span></nav>
+  <h1>Codificar y descodificar Base64 online</h1>
+  <p class="intro">Elige si quieres codificar o descodificar y pega el texto. El cálculo se hace en tu navegador.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué quieres hacer?</span><select id="modo" name="modo"><option value="cod" selected>Codificar texto a Base64</option><option value="dec">Descodificar Base64 a texto</option></select></label><label class="campo" for="x" data-segun="{&quot;modo&quot;: {&quot;cod&quot;: &quot;Texto a codificar&quot;, &quot;dec&quot;: &quot;Base64 a descodificar&quot;}}"><span class="et">Texto</span><input type="text" autocomplete="off" id="x" name="x" value="Hola, mundo" placeholder="Pega aquí el texto o el Base64"></label><label class="campo" for="url" data-segun="{&quot;modo&quot;: {&quot;dec&quot;: null}}"><span class="et">Variante</span><select id="url" name="url"><option value="std" selected>Base64 estándar (+ / =)</option><option value="url">Base64 para URL (- _ sin =)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es Base64</h2>
+<p>Base64 convierte cualquier dato en texto con solo 64 caracteres seguros (A-Z, a-z, 0-9, + y /). Se usa para meter imágenes o archivos en correos, en JSON o en URL, y en cabeceras como la autenticación básica de HTTP.</p>
+<h2>Cómo funciona</h2>
+<p>El texto se pasa a bytes (UTF-8) y se toman de 3 en 3: 24 bits que se parten en 4 grupos de 6 bits. Cada grupo es un número de 0 a 63 que se cambia por su carácter. Si al final sobran bytes, se completa con «=».</p>
+<code class="formula">tamaño en Base64 = 4 · ⌈bytes / 3⌉</code>
+<p>Por eso el Base64 ocupa alrededor de un 33 % más que el original.</p>
+<h2>Ejemplo</h2>
+<p>«Hola, mundo» (11 bytes) se codifica como <strong>SG9sYSwgbXVuZG8=</strong> (16 caracteres).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Base64 es cifrado?</summary><p>No. Cualquiera puede descodificarlo: solo cambia la forma de escribir los datos. Nunca lo uses para proteger contraseñas.</p></details><details><summary>¿Qué es Base64 para URL?</summary><p>Una variante (base64url) que cambia + por - y / por _, y suele quitar los = finales, para que el resultado se pueda poner en una URL o en un nombre de archivo. Se usa en los tokens JWT.</p></details><details><summary>¿Por qué termina en = o en ==?</summary><p>Es el relleno: indica que el último grupo tenía solo 2 bytes (=) o 1 byte (==) en vez de 3.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../texto-a-binario/"><strong>Conversor de texto a binario</strong><span>Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.</span></a><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../fortaleza-contrasena/"><strong>¿Es segura mi contraseña? Tiempo para adivinarla</strong><span>Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta. Se calcula en tu navegador, sin enviarla.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "texto"}, {"id": "url", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", s = String(v.x);
+if (v.modo === "cod") {
+  var b = new TextEncoder().encode(s), out = "";
+  for (var i = 0; i < b.length; i += 3) {
+    var n = (b[i] << 16) | ((b[i + 1] || 0) << 8) | (b[i + 2] || 0);
+    out += A[n >> 18 & 63] + A[n >> 12 & 63] + (i + 1 < b.length ? A[n >> 6 & 63] : "=") + (i + 2 < b.length ? A[n & 63] : "=");
+  }
+  if (v.url === "url") out = out.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return [["Base64", out || "(vacío)", "texto"], ["Bytes del texto (UTF-8)", b.length, "int"], ["Caracteres en Base64", out.length, "int"]];
+}
+var t = s.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+if (!/^[A-Za-z0-9+\/]*={0,2}$/.test(t)) return "Eso no es Base64 válido: solo puede tener letras, números, + / (o - _) y = al final.";
+t = t.replace(/=+$/, "");
+if (t.length % 4 === 1) return "Al Base64 le falta o le sobra algún carácter: su longitud no es válida.";
+var bytes = [], buf = 0, nb = 0;
+for (var j = 0; j < t.length; j++) { buf = (buf << 6) | A.indexOf(t[j]); nb += 6; if (nb >= 8) { nb -= 8; bytes.push((buf >> nb) & 255); } }
+var txt;
+try { txt = new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes)); }
+catch (e) { return [["Texto", "No es texto UTF-8 (son datos binarios)", "texto"], ["Bytes descodificados", bytes.length, "int"],
+  ["Primeros bytes en hexadecimal", bytes.slice(0, 32).map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join(" "), "texto"]]; }
+return [["Texto", txt || "(vacío)", "texto"], ["Bytes descodificados", bytes.length, "int"], ["Caracteres", Array.from(txt).length, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

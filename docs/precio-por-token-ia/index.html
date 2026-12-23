@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coste de una API de inteligencia artificial según los tokens | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto cuesta usar una API de IA (modelos de lenguaje) por petición, al día y al mes según los tokens de entrada y de salida y su precio por millón.">
+<link rel="canonical" href="https://todocalcula.es/precio-por-token-ia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coste de una API de inteligencia artificial según los tokens | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto cuesta usar una API de IA (modelos de lenguaje) por petición, al día y al mes según los tokens de entrada y de salida y su precio por millón.">
+<meta property="og:url" content="https://todocalcula.es/precio-por-token-ia/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de coste de una API de IA por tokens", "url": "https://todocalcula.es/precio-por-token-ia/", "description": "Calcula cuánto cuesta usar una API de IA (modelos de lenguaje) por petición, al día y al mes según los tokens de entrada y de salida y su precio por millón.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué la salida es más cara?", "acceptedAnswer": {"@type": "Answer", "text": "Porque generar texto exige más cálculo que leerlo: el modelo produce los tokens de salida uno a uno."}}, {"@type": "Question", "name": "¿Cómo puedo bajar el coste?", "acceptedAnswer": {"@type": "Answer", "text": "Acortando las instrucciones y el historial que envías, limitando la longitud de las respuestas, usando un modelo más pequeño para tareas sencillas y aprovechando la caché de prompts o el procesamiento por lotes si tu proveedor los ofrece."}}, {"@type": "Question", "name": "¿El historial de una conversación cuenta?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: en cada mensaje se vuelve a enviar todo el historial como entrada, así que las conversaciones largas cuestan cada vez más."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de coste de una API de IA por tokens", "item": "https://todocalcula.es/precio-por-token-ia/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de coste de una API de IA por tokens</span></nav>
+  <h1>Calculadora de coste de una API de IA por tokens</h1>
+  <p class="intro">Pon los tokens medios de cada petición (lo que envías y lo que responde el modelo), cuántas peticiones haces y los precios por millón de tokens de tu proveedor.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tin"><span class="et">Tokens de entrada por petición</span><input type="number" inputmode="decimal" step="1" min="0" id="tin" name="tin" value="1000"><small>El texto que envías, incluidas las instrucciones del sistema y el historial.</small></label><label class="campo" for="tout"><span class="et">Tokens de salida por petición</span><input type="number" inputmode="decimal" step="1" min="0" id="tout" name="tout" value="500"></label><label class="campo" for="n"><span class="et">Peticiones al día</span><input type="number" inputmode="decimal" step="1" min="0" id="n" name="n" value="1000"></label><label class="campo" for="pin"><span class="et">Precio de entrada por millón de tokens</span><input type="number" inputmode="decimal" step="any" min="0" id="pin" name="pin" value="3"></label><label class="campo" for="pout"><span class="et">Precio de salida por millón de tokens</span><input type="number" inputmode="decimal" step="any" min="0" id="pout" name="pout" value="15"></label><label class="campo" for="mon"><span class="et">Moneda de los precios</span><select id="mon" name="mon"><option value="usd" selected>Dólares ($)</option><option value="eur">Euros (€)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo cobran las API de IA</h2>
+<p>Los modelos de lenguaje cobran por <strong>tokens</strong>, trozos de palabra. Los tokens de entrada (lo que envías) y los de salida (lo que genera el modelo) tienen precios distintos, y se suelen dar por millón:</p>
+<code class="formula">coste por petición = (tokens de entrada · precio de entrada + tokens de salida · precio de salida) / 1 000 000</code>
+<h2>Ejemplo</h2>
+<p>1000 tokens de entrada a 3 $/millón y 500 de salida a 15 $/millón: 0,003 + 0,0075 = <strong>0,0105 $</strong> por petición. Con 1000 peticiones al día son 10,50 $ al día y 315 $ al mes.</p>
+<h2>Cuántos tokens tiene un texto</h2>
+<p>Depende del modelo y del idioma. Como orientación, en inglés un token son unas tres cuartas partes de una palabra; en español suele hacer falta algún token más por palabra. Los proveedores tienen contadores de tokens para medirlo con exactitud.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué la salida es más cara?</summary><p>Porque generar texto exige más cálculo que leerlo: el modelo produce los tokens de salida uno a uno.</p></details><details><summary>¿Cómo puedo bajar el coste?</summary><p>Acortando las instrucciones y el historial que envías, limitando la longitud de las respuestas, usando un modelo más pequeño para tareas sencillas y aprovechando la caché de prompts o el procesamiento por lotes si tu proveedor los ofrece.</p></details><details><summary>¿El historial de una conversación cuenta?</summary><p>Sí: en cada mensaje se vuelve a enviar todo el historial como entrada, así que las conversaciones largas cuestan cada vez más.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../cpm-cpc-ctr/"><strong>CPM, CPC y CTR de una campaña</strong><span>Calcula el CPM, el CPC, el CTR y el coste por conversión de una campaña de publicidad a partir de la inversión, las impresiones y los clics.</span></a><a class="tarjeta" href="../coste-nube-almacenamiento/"><strong>Calculadora del coste de almacenamiento en la nube</strong><span>Calcula cuánto cuesta al año guardar tus archivos en la nube según los GB, lo que crecen cada mes y el precio por GB, con descargas incluidas.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tin", "tipo": "numero"}, {"id": "tout", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "pin", "tipo": "numero"}, {"id": "pout", "tipo": "numero"}, {"id": "mon", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (v.tin < 0 || v.tout < 0 || v.n < 0) return "Los tokens y las peticiones no pueden ser negativos.";
+var sim = v.mon === "eur" ? " €" : " $";
+var f = function (x) { return x.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: x < 1 ? 5 : 2 }) + sim; };
+var porPet = (v.tin * v.pin + v.tout * v.pout) / 1e6, dia = porPet * v.n;
+return [["Coste al mes (30 días)", f(dia * 30), "texto"], ["Coste por petición", f(porPet), "texto"],
+        ["Coste al día", f(dia), "texto"], ["Coste al año", f(dia * 365), "texto"],
+        ["Coste por cada 1000 peticiones", f(porPet * 1000), "texto"],
+        ["Tokens al mes", (v.tin + v.tout) * v.n * 30, "int"],
+        ["Parte del coste que es salida", porPet > 0 ? v.tout * v.pout / 1e6 / porPet * 100 : 0, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

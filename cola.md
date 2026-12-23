@@ -827,3 +827,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] copia-seguridad-tiempo — publicada el 2026-12-23
 - [x] coste-nube-almacenamiento — publicada el 2026-12-23
 - [x] fortaleza-contrasena — publicada el 2026-12-23
+- [x] codificar-base64 — publicada el 2026-12-23
+- [x] uptime-disponibilidad — publicada el 2026-12-23
+- [x] fps-a-milisegundos — publicada el 2026-12-23
+- [x] precio-por-token-ia — publicada el 2026-12-23
+- [x] latencia-distancia — publicada el 2026-12-23
