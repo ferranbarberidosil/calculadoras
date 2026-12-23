@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular cuántos puntos Elo ganas o pierdes en una partida de ajedrez | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos puntos de Elo ganas o pierdes en una partida según tu Elo, el de tu rival, el resultado y el coeficiente K, como en la FIDE.">
+<link rel="canonical" href="https://todocalcula.es/puntuacion-elo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular cuántos puntos Elo ganas o pierdes en una partida de ajedrez | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos puntos de Elo ganas o pierdes en una partida según tu Elo, el de tu rival, el resultado y el coeficiente K, como en la FIDE.">
+<meta property="og:url" content="https://todocalcula.es/puntuacion-elo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de puntuación Elo", "url": "https://todocalcula.es/puntuacion-elo/", "description": "Calcula cuántos puntos de Elo ganas o pierdes en una partida según tu Elo, el de tu rival, el resultado y el coeficiente K, como en la FIDE.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos puntos de diferencia hacen favorito a un jugador?", "acceptedAnswer": {"@type": "Answer", "text": "Con 100 puntos de diferencia, el favorito espera un 64 % de la puntuación; con 200, un 76 %; con 400, un 91 %."}}, {"@type": "Question", "name": "¿Por qué gano tan pocos puntos contra rivales más débiles?", "acceptedAnswer": {"@type": "Answer", "text": "Porque ya se esperaba que ganaras: el sistema solo premia lo que superas a lo esperado."}}, {"@type": "Question", "name": "¿El Elo se usa solo en ajedrez?", "acceptedAnswer": {"@type": "Answer", "text": "No. Se usa en otros juegos, en deportes electrónicos y en clasificaciones de fútbol, a menudo con ajustes propios."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de puntuación Elo", "item": "https://todocalcula.es/puntuacion-elo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de puntuación Elo</span></nav>
+  <h1>Calculadora de puntuación Elo</h1>
+  <p class="intro">Pon tu Elo, el de tu rival y el resultado. Elige el coeficiente K: es mayor para jugadores nuevos o jóvenes y menor para los de Elo alto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Tu Elo</span><input type="number" inputmode="decimal" step="1" min="0" id="a" name="a" value="1600"></label><label class="campo" for="b"><span class="et">Elo de tu rival</span><input type="number" inputmode="decimal" step="1" min="0" id="b" name="b" value="1700"></label><label class="campo" for="r"><span class="et">Resultado</span><select id="r" name="r"><option value="1" selected>Gano</option><option value="0.5">Tablas</option><option value="0">Pierdo</option></select></label><label class="campo" for="k"><span class="et">Coeficiente K</span><select id="k" name="k"><option value="40">40: menos de 30 partidas o menor de 18 años con menos de 2300</option><option value="20" selected>20: Elo por debajo de 2400</option><option value="10">10: has llegado alguna vez a 2400</option><option value="otra">Otro K</option></select></label><label class="campo" for="ko" data-segun="{&quot;k&quot;: {&quot;40&quot;: null, &quot;20&quot;: null, &quot;10&quot;: null, &quot;otra&quot;: &quot;Coeficiente K&quot;}}"><span class="et">K</span><input type="number" inputmode="decimal" step="any" min="0" id="ko" name="ko" value="32"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El sistema Elo compara lo que has puntuado con lo que «se esperaba» de ti según la diferencia de Elo con tu rival:</p>
+<code class="formula">puntuación esperada = 1 / (1 + 10<sup>(Elo rival − tu Elo) / 400</sup>)<br>cambio = K · (resultado − puntuación esperada)</code>
+<p>El resultado vale 1 si ganas, 0,5 en tablas y 0 si pierdes. Como en el reglamento de la FIDE, una diferencia de más de 400 puntos se cuenta como 400.</p>
+<h2>El coeficiente K</h2>
+<p>Según el reglamento de Elo de la FIDE, K es 40 para los jugadores con menos de 30 partidas valoradas y para los menores de 18 años con menos de 2300; 20 mientras tu Elo esté por debajo de 2400, y 10 una vez que has llegado a 2400. Plataformas como Lichess o Chess.com usan sus propios sistemas, así que su variación no coincidirá exactamente.</p>
+<h2>Ejemplo</h2>
+<p>Con 1600 contra 1700, tu puntuación esperada es 0,36. Si ganas con K = 20, sumas 20 · (1 − 0,36) = <strong>12,8 puntos</strong>; si pierdes, restas 7,2.</p>
+<p>La FIDE suma los cambios de todas las partidas del periodo y redondea al final; aquí ves el cambio de una partida.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos puntos de diferencia hacen favorito a un jugador?</summary><p>Con 100 puntos de diferencia, el favorito espera un 64 % de la puntuación; con 200, un 76 %; con 400, un 91 %.</p></details><details><summary>¿Por qué gano tan pocos puntos contra rivales más débiles?</summary><p>Porque ya se esperaba que ganaras: el sistema solo premia lo que superas a lo esperado.</p></details><details><summary>¿El Elo se usa solo en ajedrez?</summary><p>No. Se usa en otros juegos, en deportes electrónicos y en clasificaciones de fútbol, a menudo con ajustes propios.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../media-ponderada/"><strong>Calculadora de media ponderada</strong><span>Calcula la media ponderada de notas, precios o cualquier valor con sus pesos en porcentaje, créditos o unidades, paso a paso.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a><a class="tarjeta" href="../prediccion-tiempo-maraton/"><strong>Calculadora de predicción de tiempo en 10 km, media maratón y maratón</strong><span>Predice tu tiempo y tu ritmo en 5 km, 10 km, media maratón y maratón a partir de una carrera reciente, con la fórmula de Riegel.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "r", "tipo": "opciones"}, {"id": "k", "tipo": "opciones"}, {"id": "ko", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var k = v.k === "otra" ? v.ko : Number(v.k), s = Number(v.r);
+if (!(k > 0)) return "Pon el coeficiente K.";
+var d = Math.max(-400, Math.min(400, v.b - v.a));
+var e = 1 / (1 + Math.pow(10, d / 400)), cambio = k * (s - e);
+return [["Puntos que ganas o pierdes", cambio, "num"],
+        ["Tu nuevo Elo", v.a + cambio, "num"],
+        ["Puntuación esperada (de 0 a 1)", e, "num"],
+        ["Probabilidad esperada de puntuar", e * 100, "pct"],
+        ["Si ganas", k * (1 - e), "num"],
+        ["Si haces tablas", k * (0.5 - e), "num"],
+        ["Si pierdes", -k * e, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

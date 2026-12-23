@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hándicap de campo y de juego de golf según el slope y el valor de campo (WHS) | TodoCalcula</title>
+<meta name="description" content="Calcula tu hándicap de campo y tu hándicap de juego en golf a partir de tu hándicap exacto, el slope, el valor de campo y el par, según el sistema WHS.">
+<link rel="canonical" href="https://todocalcula.es/handicap-golf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hándicap de campo y de juego de golf según el slope y el valor de campo (WHS) | TodoCalcula">
+<meta property="og:description" content="Calcula tu hándicap de campo y tu hándicap de juego en golf a partir de tu hándicap exacto, el slope, el valor de campo y el par, según el sistema WHS.">
+<meta property="og:url" content="https://todocalcula.es/handicap-golf/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de hándicap de juego de golf", "url": "https://todocalcula.es/handicap-golf/", "description": "Calcula tu hándicap de campo y tu hándicap de juego en golf a partir de tu hándicap exacto, el slope, el valor de campo y el par, según el sistema WHS.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el slope?", "acceptedAnswer": {"@type": "Answer", "text": "Mide cuánto más difícil es un campo para un jugador de hándicap alto que para uno scratch. Va de 55 a 155; la media es 113."}}, {"@type": "Question", "name": "¿Dónde veo el slope y el valor de campo?", "acceptedAnswer": {"@type": "Answer", "text": "En la tarjeta del campo, en el tablón del club o en la app de la federación. Cambian según las barras de salida y entre hombres y mujeres."}}, {"@type": "Question", "name": "¿Cómo se reparten los golpes en los hoyos?", "acceptedAnswer": {"@type": "Answer", "text": "Por el hándicap de cada hoyo que marca la tarjeta: recibes un golpe en los hoyos de hándicap 1 al tuyo y, si pasas de 18, dos en los primeros."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de hándicap de juego de golf", "item": "https://todocalcula.es/handicap-golf/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de hándicap de juego de golf</span></nav>
+  <h1>Calculadora de hándicap de juego de golf</h1>
+  <p class="intro">Pon tu hándicap exacto y los datos de las barras desde las que juegas (slope, valor de campo y par: vienen en la tarjeta o en el tablón del club). Elige la modalidad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="hi"><span class="et">Hándicap exacto (Handicap Index)</span><input type="number" inputmode="decimal" step="any" max="54" id="hi" name="hi" value="18.4"><small>Si es un hándicap «plus», ponlo en negativo.</small></label><label class="campo" for="sl"><span class="et">Slope de las barras</span><input type="number" inputmode="decimal" step="1" min="55" max="155" id="sl" name="sl" value="128"></label><label class="campo" for="cr"><span class="et">Valor de campo (Course Rating)</span><input type="number" inputmode="decimal" step="any" min="0" id="cr" name="cr" value="71.2"></label><label class="campo" for="par"><span class="et">Par del campo</span><input type="number" inputmode="decimal" step="1" min="0" id="par" name="par" value="72"></label><label class="campo" for="mod"><span class="et">Modalidad</span><select id="mod" name="mod"><option value="95" selected>Individual medal o Stableford (95 %)</option><option value="100">Individual match play (100 %)</option><option value="85">Fourball medal o Stableford (85 %)</option><option value="90">Fourball match play (90 %)</option><option value="otra">Otro porcentaje</option></select></label><label class="campo" for="pc" data-segun="{&quot;mod&quot;: {&quot;95&quot;: null, &quot;100&quot;: null, &quot;85&quot;: null, &quot;90&quot;: null, &quot;otra&quot;: &quot;Porcentaje que fija el comité&quot;}}"><span class="et">Porcentaje de hándicap</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pc" name="pc" value="100"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Con el Sistema Mundial de Hándicap (WHS), que aplican la RFEG y las demás federaciones desde 2020, tu hándicap exacto se adapta a cada campo y a cada juego de barras:</p>
+<code class="formula">hándicap de campo = hándicap exacto · slope / 113 + (valor de campo − par)<br>hándicap de juego = hándicap de campo · porcentaje de la modalidad</code>
+<p>El 113 es el slope de un campo de dificultad media. El hándicap de juego se redondea al número entero más cercano y es el que usas en la tarjeta.</p>
+<h2>Porcentajes de cada modalidad</h2>
+<p>Las Reglas de Hándicap recomiendan un 95 % en individual medal play o Stableford, un 100 % en match play individual, un 85 % en fourball medal o Stableford y un 90 % en fourball match play. El comité de la prueba puede fijar otro, así que mira las condiciones de la competición.</p>
+<h2>Ejemplo</h2>
+<p>Con 18,4 de hándicap exacto, slope 128, valor de campo 71,2 y par 72: 18,4 · 128 / 113 − 0,8 = 20,04, así que el hándicap de campo es 20. En un Stableford individual: 20,04 · 95 % = 19,04, es decir, <strong>19 golpes</strong>.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el slope?</summary><p>Mide cuánto más difícil es un campo para un jugador de hándicap alto que para uno scratch. Va de 55 a 155; la media es 113.</p></details><details><summary>¿Dónde veo el slope y el valor de campo?</summary><p>En la tarjeta del campo, en el tablón del club o en la app de la federación. Cambian según las barras de salida y entre hombres y mujeres.</p></details><details><summary>¿Cómo se reparten los golpes en los hoyos?</summary><p>Por el hándicap de cada hoyo que marca la tarjeta: recibes un golpe en los hoyos de hándicap 1 al tuyo y, si pasas de 18, dos en los primeros.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../media-ponderada/"><strong>Calculadora de media ponderada</strong><span>Calcula la media ponderada de notas, precios o cualquier valor con sus pesos en porcentaje, créditos o unidades, paso a paso.</span></a><a class="tarjeta" href="../redondear-numeros/"><strong>Calculadora para redondear números</strong><span>Redondea un número a los decimales que quieras, a la unidad, decena, centena o millar, o a cifras significativas. También redondeo hacia arriba y hacia abajo.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a><a class="tarjeta" href="../prediccion-tiempo-maraton/"><strong>Calculadora de predicción de tiempo en 10 km, media maratón y maratón</strong><span>Predice tu tiempo y tu ritmo en 5 km, 10 km, media maratón y maratón a partir de una carrera reciente, con la fórmula de Riegel.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "hi", "tipo": "numero"}, {"id": "sl", "tipo": "numero"}, {"id": "cr", "tipo": "numero"}, {"id": "par", "tipo": "numero"}, {"id": "mod", "tipo": "opciones"}, {"id": "pc", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.sl > 0) || !(v.cr > 0) || !(v.par > 0)) return "Pon el slope, el valor de campo y el par.";
+var pc = v.mod === "otra" ? v.pc : Number(v.mod);
+var ch = v.hi * v.sl / 113 + (v.cr - v.par);
+var ph = Math.round(ch * pc / 100), chr = Math.round(ch);
+function txt(n) { return n < 0 ? "+" + (-n) : String(n); }
+return [["Hándicap de juego (golpes)", txt(ph), "texto"],
+        ["Hándicap de campo (golpes)", txt(chr), "texto"],
+        ["Hándicap de campo sin redondear", ch, "num"],
+        ["Golpes brutos con los que harías el par neto", v.par + ph, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

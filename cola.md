@@ -39,6 +39,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] ritmo-series-entrenamiento — publicada el 2026-12-24
+- [x] calorias-ciclismo — publicada el 2026-12-24
+- [x] handicap-golf — publicada el 2026-12-24
+- [x] puntuacion-elo — publicada el 2026-12-24
+- [x] clasificacion-liga-puntos — publicada el 2026-12-24
+- [x] frecuencia-cardiaca-reserva — descartada (repetida con zonas-frecuencia-cardiaca, que ya usa el método de Karvonen)
 - [x] arroz-agua-proporcion — publicada el 2026-12-24
 - [x] gelatina-hojas-polvo — publicada el 2026-12-24
 - [x] cantidad-paella-personas — publicada el 2026-12-24

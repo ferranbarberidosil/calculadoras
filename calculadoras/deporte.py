@@ -461,4 +461,264 @@ return [["FFMI", f, "num"],
         ],
         "relacionadas": ["grasa-corporal", "imc", "peso-ideal"],
     },
+    {
+        "slug": "ritmo-series-entrenamiento",
+        "titulo": "Calculadora de ritmos de entrenamiento según tu marca en 5 km",
+        "titulo_seo": "Ritmos de entrenamiento (rodaje, umbral, series) según tu tiempo en 5 km: método VDOT",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tus ritmos de rodaje suave, maratón, umbral, series y repeticiones a partir de tu marca en 5 km, con el método VDOT de Jack Daniels.",
+        "palabras": ["ritmos de entrenamiento", "ritmo series 5 km", "vdot calculadora", "ritmo umbral running", "ritmo rodaje suave", "ritmo series 1000 metros", "jack daniels ritmos"],
+        "intro": "Pon tu mejor tiempo reciente en una carrera o test de 5 km a tope. Te damos tu VDOT, tus ritmos de entrenamiento y una predicción para otras distancias.",
+        "campos": [
+            {"id": "m", "etiqueta": "Tiempo en 5 km: minutos", "valor": 25, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s", "etiqueta": "Tiempo en 5 km: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+        ],
+        "calculo": r"""
+var t = v.m + v.s / 60;
+if (!(t >= 12) || t > 60) return "Pon un tiempo en 5 km entre 12 y 60 minutos.";
+function vo2(vel) { return -4.6 + 0.182258 * vel + 0.000104 * vel * vel; }
+function pct(min) { return 0.8 + 0.1894393 * Math.exp(-0.012778 * min) + 0.2989558 * Math.exp(-0.1932605 * min); }
+function vdot(d, min) { return vo2(d / min) / pct(min); }
+var V = vdot(5000, t);
+function vel(o) { return (-0.182258 + Math.sqrt(0.182258 * 0.182258 + 4 * 0.000104 * (o + 4.6))) / (2 * 0.000104); }
+function ritmo(o) { var sk = 60000 / vel(o), mm = Math.floor(sk / 60), ss = Math.round(sk - mm * 60); if (ss === 60) { mm++; ss = 0; } return mm + ":" + (ss < 10 ? "0" : "") + ss; }
+function seg400(o) { return Math.round(400 / vel(o) * 60); }
+function hms(min) { var x = Math.round(min * 60), h = Math.floor(x / 3600), mm = Math.floor(x % 3600 / 60), ss = x % 60; return (h ? h + " h " : "") + mm + " min " + ss + " s"; }
+function pred(d) { var a = 1, b = 600; for (var i = 0; i < 60; i++) { var c = (a + b) / 2; if (vdot(d, c) > V) a = c; else b = c; } return (a + b) / 2; }
+var mar = pred(42195), mo = vo2(42195 / mar);
+return [["VDOT", V, "num"],
+        ["Ritmo de rodaje suave (min/km)", ritmo(0.70 * V) + " a " + ritmo(0.62 * V), "texto"],
+        ["Ritmo de maratón (min/km)", ritmo(mo), "texto"],
+        ["Ritmo umbral (min/km)", ritmo(0.88 * V), "texto"],
+        ["Ritmo de series largas, de 800 a 1200 m (min/km)", ritmo(0.975 * V), "texto"],
+        ["Series de 400 m a ritmo de series (s)", seg400(0.975 * V), "int"],
+        ["Repeticiones rápidas de 200-400 m: 400 m en (s)", seg400(1.05 * V), "int"],
+        ["Predicción en 10 km", hms(pred(10000)), "texto"],
+        ["Predicción en media maratón", hms(pred(21097.5)), "texto"],
+        ["Predicción en maratón", hms(mar), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Usamos las fórmulas del entrenador Jack Daniels. Primero se calcula el consumo de oxígeno que exige correr a tu velocidad y qué porcentaje de tu máximo puedes mantener durante ese tiempo. Su cociente es el <strong>VDOT</strong>, una especie de VO2 máx. «de carrera»:</p>
+<code class="formula">VO2 = −4,60 + 0,182258 · v + 0,000104 · v² &nbsp;&nbsp; (v en metros por minuto)<br>% del máximo = 0,8 + 0,1894393 · e<sup>−0,012778 · t</sup> + 0,2989558 · e<sup>−0,1932605 · t</sup> &nbsp;&nbsp; (t en minutos)<br>VDOT = VO2 / % del máximo</code>
+<p>Cada ritmo de entrenamiento corresponde a un porcentaje de tu VDOT: rodaje suave del 62 al 70 %, umbral el 88 %, series largas el 97,5 % y repeticiones rápidas el 105 %. Las predicciones buscan el tiempo en cada distancia que da el mismo VDOT.</p>
+<h2>Para qué sirve cada ritmo</h2>
+<ul>
+<li><strong>Rodaje suave</strong>: la mayor parte de los kilómetros de la semana. Debes poder hablar.</li>
+<li><strong>Umbral</strong>: ritmo «cómodamente duro», en bloques de 20 minutos o en series de 1-2 km con poca recuperación.</li>
+<li><strong>Series</strong>: de 3 a 5 minutos de esfuerzo, con una recuperación parecida trotando.</li>
+<li><strong>Repeticiones</strong>: tramos cortos y rápidos para la técnica y la velocidad, con recuperación completa.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con 25:00 en 5 km sale un VDOT de unos 38. El umbral queda hacia 5:15 min/km y las series largas hacia 4:50 min/km. La predicción de maratón supone que has entrenado específicamente para esa distancia.</p>
+""",
+        "faq": [
+            ("¿Qué marca pongo?", "Una carrera o un test de 5 km hecho a tope en las últimas semanas, en terreno llano. Si tu marca es antigua, los ritmos saldrán demasiado rápidos o lentos."),
+            ("¿Por qué el rodaje es tan lento?", "Porque la mayor parte del entrenamiento debe ser suave para mejorar la base aeróbica sin acumular fatiga. Correr los rodajes demasiado rápido es el error más habitual."),
+            ("¿Cada cuánto actualizo los ritmos?", "Cuando hagas una nueva marca o cada 4-6 semanas de entrenamiento, con un test de 5 km."),
+        ],
+        "relacionadas": ["prediccion-tiempo-maraton", "ritmo-carrera", "vo2max-cooper", "zonas-frecuencia-cardiaca"],
+    },
+    {
+        "slug": "calorias-ciclismo",
+        "titulo": "Calculadora de potencia y calorías en bicicleta",
+        "titulo_seo": "Potencia (vatios) y calorías en bicicleta según velocidad, pendiente y peso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula los vatios que necesitas para ir en bici a una velocidad en llano o en subida, y las calorías que gastas, según tu peso, la bici y la postura.",
+        "palabras": ["calorias bicicleta", "potencia ciclismo calculadora", "vatios bicicleta velocidad", "calorias quemadas en bici", "vatios subida puerto", "potencia necesaria bici"],
+        "intro": "Pon tu peso, el de la bici, la velocidad, la pendiente media y el tiempo. Elige tu postura y el tipo de firme.",
+        "campos": [
+            {"id": "pc", "etiqueta": "Tu peso", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pb", "etiqueta": "Peso de la bici y el equipo", "valor": 10, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "vel", "etiqueta": "Velocidad", "valor": 25, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "pend", "etiqueta": "Pendiente media", "valor": 0, "paso": "any", "unidad": "%", "ayuda": "Negativa si es bajada."},
+            {"id": "min", "etiqueta": "Tiempo", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "cda", "etiqueta": "Postura", "tipo": "opciones", "valor": "0.4",
+             "opciones": [("0.55", "Bici de paseo, erguido"), ("0.45", "Montaña, brazos estirados"), ("0.4", "Carretera, manos arriba"), ("0.32", "Carretera, agarrado abajo"), ("0.25", "Contrarreloj, con acoples")]},
+            {"id": "crr", "etiqueta": "Firme", "tipo": "opciones", "valor": "0.005",
+             "opciones": [("0.004", "Asfalto liso"), ("0.005", "Asfalto normal"), ("0.008", "Asfalto rugoso o adoquín"), ("0.012", "Pista de tierra compacta"), ("0.02", "Camino suelto")]},
+        ],
+        "calculo": r"""
+if (!(v.pc > 0) || !(v.vel > 0) || !(v.min > 0) || v.pb < 0) return "Pon tu peso, la velocidad y el tiempo.";
+var m = v.pc + v.pb, g = 9.81, s = v.vel / 3.6, th = Math.atan(v.pend / 100);
+var fr = Number(v.crr) * m * g * Math.cos(th), fp = m * g * Math.sin(th), fa = 0.5 * 1.225 * Number(v.cda) * s * s;
+var P = (fr + fp + fa) * s / 0.97;
+if (P < 0) P = 0;
+var kj = P * v.min * 60 / 1000, kcal = kj / (0.24 * 4.184);
+return [["Potencia necesaria (W)", P, "int"],
+        ["Vatios por kilo", P / v.pc, "num"],
+        ["Calorías gastadas (kcal)", kcal, "int"],
+        ["Trabajo en los pedales (kJ)", kj, "int"],
+        ["Calorías por hora (kcal/h)", kcal / v.min * 60, "int"],
+        ["Distancia recorrida (km)", v.vel * v.min / 60, "num"],
+        ["Parte de la potencia que se va en el aire", P > 0 ? Math.max(0, fa * s / 0.97 / P * 100) : 0, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para avanzar a velocidad constante hay que vencer tres fuerzas: el rozamiento de las ruedas, la gravedad en las subidas y la resistencia del aire, que crece con el cuadrado de la velocidad.</p>
+<code class="formula">potencia = (Crr · m · g · cos θ + m · g · sen θ + ½ · ρ · CdA · v²) · v / 0,97</code>
+<p>Donde m es la masa total (tú y la bici), Crr el coeficiente de rodadura del firme, θ el ángulo de la pendiente, ρ la densidad del aire (1,225 kg/m³), CdA la superficie aerodinámica de tu postura y 0,97 la eficiencia de la transmisión.</p>
+<h2>Las calorías</h2>
+<p>El cuerpo humano convierte en movimiento solo un 24 % de la energía que gasta. Por eso, cada kilojulio que llega a los pedales cuesta casi una kilocaloría:</p>
+<code class="formula">kcal = kJ en los pedales / (0,24 · 4,184) ≈ kJ</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg con una bici de 10 kg, a 25 km/h en llano y con las manos arriba, necesita unos <strong>115 W</strong>. En una hora gasta unas 410 kcal. Al 6 % de pendiente y a 12 km/h necesita unos 195 W.</p>
+<p>Es una estimación sin viento. Con viento de cara, en grupo (a rueda se ahorra un 30 % o más) o con neumáticos poco hinchados, la potencia real cambia bastante.</p>
+""",
+        "faq": [
+            ("¿Por qué cuesta tanto subir un poco la velocidad?", "Porque la resistencia del aire crece con el cuadrado de la velocidad y la potencia con el cubo: pasar de 25 a 30 km/h en llano exige alrededor de un 60 % más de vatios."),
+            ("¿Cuánto influye el peso?", "En llano, poco. En subida, mucho: casi toda la potencia se usa en vencer la gravedad, así que lo que importa son los vatios por kilo."),
+            ("¿Es igual de fiable que un potenciómetro?", "No. Es un cálculo teórico útil para comparar y planificar; un potenciómetro mide lo que haces de verdad."),
+        ],
+        "relacionadas": ["vatios-por-kilo", "ftp-zonas-potencia", "calorias-quemadas", "velocidad-media"],
+    },
+    {
+        "slug": "handicap-golf",
+        "titulo": "Calculadora de hándicap de juego de golf",
+        "titulo_seo": "Hándicap de campo y de juego de golf según el slope y el valor de campo (WHS)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu hándicap de campo y tu hándicap de juego en golf a partir de tu hándicap exacto, el slope, el valor de campo y el par, según el sistema WHS.",
+        "palabras": ["calcular handicap de juego", "handicap de campo golf", "slope golf calculadora", "handicap golf whs", "golpes de handicap", "valor de campo golf"],
+        "intro": "Pon tu hándicap exacto y los datos de las barras desde las que juegas (slope, valor de campo y par: vienen en la tarjeta o en el tablón del club). Elige la modalidad.",
+        "campos": [
+            {"id": "hi", "etiqueta": "Hándicap exacto (Handicap Index)", "valor": 18.4, "paso": "any", "max": 54, "ayuda": "Si es un hándicap «plus», ponlo en negativo."},
+            {"id": "sl", "etiqueta": "Slope de las barras", "valor": 128, "paso": 1, "min": 55, "max": 155},
+            {"id": "cr", "etiqueta": "Valor de campo (Course Rating)", "valor": 71.2, "paso": "any", "min": 0},
+            {"id": "par", "etiqueta": "Par del campo", "valor": 72, "paso": 1, "min": 0},
+            {"id": "mod", "etiqueta": "Modalidad", "tipo": "opciones", "valor": "95",
+             "opciones": [("95", "Individual medal o Stableford (95 %)"), ("100", "Individual match play (100 %)"), ("85", "Fourball medal o Stableford (85 %)"), ("90", "Fourball match play (90 %)"), ("otra", "Otro porcentaje")]},
+            {"id": "pc", "etiqueta": "Porcentaje de hándicap", "valor": 100, "paso": "any", "min": 0, "unidad": "%",
+             "segun": {"mod": {"95": None, "100": None, "85": None, "90": None, "otra": "Porcentaje que fija el comité"}}},
+        ],
+        "calculo": r"""
+if (!(v.sl > 0) || !(v.cr > 0) || !(v.par > 0)) return "Pon el slope, el valor de campo y el par.";
+var pc = v.mod === "otra" ? v.pc : Number(v.mod);
+var ch = v.hi * v.sl / 113 + (v.cr - v.par);
+var ph = Math.round(ch * pc / 100), chr = Math.round(ch);
+function txt(n) { return n < 0 ? "+" + (-n) : String(n); }
+return [["Hándicap de juego (golpes)", txt(ph), "texto"],
+        ["Hándicap de campo (golpes)", txt(chr), "texto"],
+        ["Hándicap de campo sin redondear", ch, "num"],
+        ["Golpes brutos con los que harías el par neto", v.par + ph, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con el Sistema Mundial de Hándicap (WHS), que aplican la RFEG y las demás federaciones desde 2020, tu hándicap exacto se adapta a cada campo y a cada juego de barras:</p>
+<code class="formula">hándicap de campo = hándicap exacto · slope / 113 + (valor de campo − par)<br>hándicap de juego = hándicap de campo · porcentaje de la modalidad</code>
+<p>El 113 es el slope de un campo de dificultad media. El hándicap de juego se redondea al número entero más cercano y es el que usas en la tarjeta.</p>
+<h2>Porcentajes de cada modalidad</h2>
+<p>Las Reglas de Hándicap recomiendan un 95 % en individual medal play o Stableford, un 100 % en match play individual, un 85 % en fourball medal o Stableford y un 90 % en fourball match play. El comité de la prueba puede fijar otro, así que mira las condiciones de la competición.</p>
+<h2>Ejemplo</h2>
+<p>Con 18,4 de hándicap exacto, slope 128, valor de campo 71,2 y par 72: 18,4 · 128 / 113 − 0,8 = 20,04, así que el hándicap de campo es 20. En un Stableford individual: 20,04 · 95 % = 19,04, es decir, <strong>19 golpes</strong>.</p>
+""",
+        "faq": [
+            ("¿Qué es el slope?", "Mide cuánto más difícil es un campo para un jugador de hándicap alto que para uno scratch. Va de 55 a 155; la media es 113."),
+            ("¿Dónde veo el slope y el valor de campo?", "En la tarjeta del campo, en el tablón del club o en la app de la federación. Cambian según las barras de salida y entre hombres y mujeres."),
+            ("¿Cómo se reparten los golpes en los hoyos?", "Por el hándicap de cada hoyo que marca la tarjeta: recibes un golpe en los hoyos de hándicap 1 al tuyo y, si pasas de 18, dos en los primeros."),
+        ],
+        "relacionadas": ["media-ponderada", "redondear-numeros", "porcentaje"],
+    },
+    {
+        "slug": "puntuacion-elo",
+        "titulo": "Calculadora de puntuación Elo",
+        "titulo_seo": "Calcular cuántos puntos Elo ganas o pierdes en una partida de ajedrez",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuántos puntos de Elo ganas o pierdes en una partida según tu Elo, el de tu rival, el resultado y el coeficiente K, como en la FIDE.",
+        "palabras": ["calculadora elo", "cuantos puntos elo gano", "elo ajedrez calcular", "coeficiente k fide", "variacion elo partida", "probabilidad de ganar elo"],
+        "intro": "Pon tu Elo, el de tu rival y el resultado. Elige el coeficiente K: es mayor para jugadores nuevos o jóvenes y menor para los de Elo alto.",
+        "campos": [
+            {"id": "a", "etiqueta": "Tu Elo", "valor": 1600, "paso": 1, "min": 0},
+            {"id": "b", "etiqueta": "Elo de tu rival", "valor": 1700, "paso": 1, "min": 0},
+            {"id": "r", "etiqueta": "Resultado", "tipo": "opciones", "valor": "1", "opciones": [("1", "Gano"), ("0.5", "Tablas"), ("0", "Pierdo")]},
+            {"id": "k", "etiqueta": "Coeficiente K", "tipo": "opciones", "valor": "20",
+             "opciones": [("40", "40: menos de 30 partidas o menor de 18 años con menos de 2300"), ("20", "20: Elo por debajo de 2400"), ("10", "10: has llegado alguna vez a 2400"), ("otra", "Otro K")]},
+            {"id": "ko", "etiqueta": "K", "valor": 32, "paso": "any", "min": 0,
+             "segun": {"k": {"40": None, "20": None, "10": None, "otra": "Coeficiente K"}}},
+        ],
+        "calculo": r"""
+var k = v.k === "otra" ? v.ko : Number(v.k), s = Number(v.r);
+if (!(k > 0)) return "Pon el coeficiente K.";
+var d = Math.max(-400, Math.min(400, v.b - v.a));
+var e = 1 / (1 + Math.pow(10, d / 400)), cambio = k * (s - e);
+return [["Puntos que ganas o pierdes", cambio, "num"],
+        ["Tu nuevo Elo", v.a + cambio, "num"],
+        ["Puntuación esperada (de 0 a 1)", e, "num"],
+        ["Probabilidad esperada de puntuar", e * 100, "pct"],
+        ["Si ganas", k * (1 - e), "num"],
+        ["Si haces tablas", k * (0.5 - e), "num"],
+        ["Si pierdes", -k * e, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El sistema Elo compara lo que has puntuado con lo que «se esperaba» de ti según la diferencia de Elo con tu rival:</p>
+<code class="formula">puntuación esperada = 1 / (1 + 10<sup>(Elo rival − tu Elo) / 400</sup>)<br>cambio = K · (resultado − puntuación esperada)</code>
+<p>El resultado vale 1 si ganas, 0,5 en tablas y 0 si pierdes. Como en el reglamento de la FIDE, una diferencia de más de 400 puntos se cuenta como 400.</p>
+<h2>El coeficiente K</h2>
+<p>Según el reglamento de Elo de la FIDE, K es 40 para los jugadores con menos de 30 partidas valoradas y para los menores de 18 años con menos de 2300; 20 mientras tu Elo esté por debajo de 2400, y 10 una vez que has llegado a 2400. Plataformas como Lichess o Chess.com usan sus propios sistemas, así que su variación no coincidirá exactamente.</p>
+<h2>Ejemplo</h2>
+<p>Con 1600 contra 1700, tu puntuación esperada es 0,36. Si ganas con K = 20, sumas 20 · (1 − 0,36) = <strong>12,8 puntos</strong>; si pierdes, restas 7,2.</p>
+<p>La FIDE suma los cambios de todas las partidas del periodo y redondea al final; aquí ves el cambio de una partida.</p>
+""",
+        "faq": [
+            ("¿Cuántos puntos de diferencia hacen favorito a un jugador?", "Con 100 puntos de diferencia, el favorito espera un 64 % de la puntuación; con 200, un 76 %; con 400, un 91 %."),
+            ("¿Por qué gano tan pocos puntos contra rivales más débiles?", "Porque ya se esperaba que ganaras: el sistema solo premia lo que superas a lo esperado."),
+            ("¿El Elo se usa solo en ajedrez?", "No. Se usa en otros juegos, en deportes electrónicos y en clasificaciones de fútbol, a menudo con ajustes propios."),
+        ],
+        "relacionadas": ["probabilidad", "porcentaje", "media-ponderada"],
+    },
+    {
+        "slug": "clasificacion-liga-puntos",
+        "titulo": "Calculadora de puntos para ganar la liga o salvarse",
+        "titulo_seo": "Cuántos puntos necesito para ganar la liga o no descender",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuántos puntos y victorias necesita tu equipo para asegurar el título o la salvación frente a un rival, según los partidos que quedan.",
+        "palabras": ["puntos para ganar la liga", "cuantos puntos para salvarse", "numero magico liga", "calculadora clasificacion", "puntos necesarios descenso", "victorias para ser campeon"],
+        "intro": "Pon los puntos y los partidos que les quedan a tu equipo y al rival que te interesa: el que va por delante (si buscas el título o una plaza) o el primero que baja (si buscas la salvación).",
+        "campos": [
+            {"id": "p", "etiqueta": "Puntos de tu equipo", "valor": 60, "paso": 1, "min": 0},
+            {"id": "n", "etiqueta": "Partidos que le quedan a tu equipo", "valor": 6, "paso": 1, "min": 0},
+            {"id": "r", "etiqueta": "Puntos del rival", "valor": 56, "paso": 1, "min": 0},
+            {"id": "m", "etiqueta": "Partidos que le quedan al rival", "valor": 6, "paso": 1, "min": 0},
+            {"id": "pv", "etiqueta": "Puntos por victoria", "valor": 3, "paso": 1, "min": 1},
+            {"id": "emp", "etiqueta": "Si acabáis empatados a puntos", "tipo": "opciones", "valor": "no",
+             "opciones": [("no", "Quedaría por detrás o no lo sé"), ("si", "Quedaría por delante (gano el desempate)")]},
+        ],
+        "calculo": r"""
+var pv = v.pv, maxT = v.p + pv * v.n, maxR = v.r + pv * v.m, gana = v.emp === "si" ? 0 : 1;
+var need = maxR + gana - v.p;
+var r = [["Tus puntos máximos", maxT, "int"], ["Puntos máximos del rival", maxR, "int"]];
+if (need <= 0) r.unshift(["Puntos que te faltan para asegurarlo", "Ninguno: ya lo tienes asegurado", "texto"]);
+else if (need > pv * v.n) {
+  r.unshift(["Puntos que te faltan para asegurarlo", "No depende solo de ti", "texto"]);
+  var alc = maxT - v.r - gana;
+  r.push(["¿Puedes superarle todavía?", alc >= 0 ? "Sí, si el rival falla: le basta con sumar " + (alc + 1) + " puntos para dejarte sin opciones aunque lo ganes todo" : "No: aunque lo ganes todo, no le alcanzas", "texto"]);
+} else {
+  r.unshift(["Puntos que te faltan para asegurarlo", need, "int"]);
+  r.push(["Victorias necesarias (sin contar empates)", Math.ceil(need / pv), "int"]);
+}
+r.push(["Diferencia de puntos ahora", v.p - v.r, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para tener algo asegurado frente a un rival, tienes que superarle incluso si él gana todo lo que le queda. Es lo que en Estados Unidos llaman el «número mágico»:</p>
+<code class="formula">puntos máximos del rival = sus puntos + puntos por victoria · sus partidos restantes<br>puntos que te faltan = puntos máximos del rival + 1 − tus puntos</code>
+<p>Si ganas el desempate (por ejemplo, por el enfrentamiento directo), no hace falta el punto de más: te basta con igualarle.</p>
+<h2>Cómo se interpreta</h2>
+<ul>
+<li>Si los puntos que te faltan caben en tus partidos, depende de ti: suma esos puntos y lo tienes.</li>
+<li>Si no caben, necesitas que el rival pierda puntos.</li>
+<li>Si aunque ganes todo no llegas a sus puntos actuales, ya no hay opciones.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Tienes 60 puntos y el rival 56, con 6 partidos cada uno. El rival puede llegar a 74, así que necesitas 75: te faltan <strong>15 puntos, 5 victorias</strong>. Si ganas el desempate, te bastan 14.</p>
+<p>Cuando los dos equipos se enfrentan entre sí, cada punto que tú ganas en ese partido se lo quitas a él: en la práctica te hace falta algo menos.</p>
+""",
+        "faq": [
+            ("¿Cuántos puntos hacen falta para salvarse?", "Depende de la liga y de la temporada. Pon como rival al primer equipo en puestos de descenso: si superas sus puntos máximos, estás salvado matemáticamente."),
+            ("¿Y si en mi liga se dan 2 puntos por victoria?", "Cambia el campo «Puntos por victoria». Sirve para baloncesto, balonmano u otras ligas con otros sistemas."),
+            ("¿Tiene en cuenta los desempates?", "Solo como opción: elige si ganarías tú el desempate. Las reglas de desempate (goal average, enfrentamientos directos…) dependen de cada competición."),
+        ],
+        "relacionadas": ["regla-de-tres", "porcentaje", "probabilidad"],
+    },
 ]
