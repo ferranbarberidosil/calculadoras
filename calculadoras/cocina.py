@@ -251,4 +251,235 @@ return [["Masa madre que tienes que usar (g)", mm, "num"],
         ],
         "relacionadas": ["hidratacion-masa-pan", "levadura-fresca-seca", "regla-de-tres"],
     },
+    {
+        "slug": "calorias-receta",
+        "titulo": "Calculadora de calorías de una receta por ración",
+        "titulo_seo": "Calorías de una receta casera por ración y por 100 gramos",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Suma las calorías de los ingredientes de una receta y calcula cuántas tiene cada ración y cada 100 gramos del plato terminado.",
+        "palabras": ["calorias receta", "calcular calorias de una receta", "calorias por racion", "kcal receta casera", "calorias plato casero", "calorias por 100 gramos receta"],
+        "intro": "Escribe cada ingrediente como «gramos x kcal por 100 g» (las kcal por 100 g vienen en la etiqueta o en una tabla de alimentos), separados por punto y coma. Pon cuántas raciones salen y, si quieres, lo que pesa el plato ya cocinado.",
+        "campos": [
+            {"id": "ing", "etiqueta": "Ingredientes (gramos x kcal por 100 g)", "tipo": "texto", "valor": "300 x 350; 400 x 20; 30 x 884; 150 x 165",
+             "ejemplo": "Por ejemplo: 300 x 350; 30 x 884 (300 g de arroz a 350 kcal/100 g; 30 g de aceite a 884 kcal/100 g)"},
+            {"id": "rac", "etiqueta": "Raciones que salen", "valor": 4, "paso": 1, "min": 1},
+            {"id": "peso", "etiqueta": "Peso del plato cocinado (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "g",
+             "ayuda": "Pésalo al terminar. El agua que se evapora o se absorbe cambia el peso, pero no las calorías."},
+        ],
+        "calculo": r"""
+var partes = String(v.ing || "").split(/[;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+if (!partes.length) return "Escribe al menos un ingrediente, por ejemplo: 300 x 350.";
+if (!(v.rac > 0)) return "Pon cuántas raciones salen.";
+var num = function (s) { return Number(s.replace(",", ".")); };
+var kcal = 0, g = 0;
+for (var i = 0; i < partes.length; i++) {
+  var m = partes[i].replace(/\s+/g, " ").match(/^([\d.,]+)\s*(?:g\s*)?(?:x|a|\*|por)\s*([\d.,]+)/i);
+  if (!m) return "No entiendo el ingrediente '" + partes[i] + "'. Escríbelo como 'gramos x kcal por 100 g', por ejemplo: 300 x 350.";
+  var gr = num(m[1]), k = num(m[2]);
+  if (!(gr > 0) || !(k >= 0)) return "Revisa el ingrediente '" + partes[i] + "'.";
+  g += gr; kcal += gr * k / 100;
+}
+var pf = v.peso > 0 ? v.peso : g;
+return [["Calorías por ración (kcal)", kcal / v.rac, "num"],
+        ["Calorías de toda la receta (kcal)", kcal, "num"],
+        ["Calorías por 100 g del plato (kcal)", kcal / pf * 100, "num"],
+        ["Peso de cada ración (g)", pf / v.rac, "num"],
+        ["Peso de los ingredientes en crudo (g)", g, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada ingrediente aporta sus gramos multiplicados por sus calorías por 100 g, divididos entre 100. Se suman todos y se reparten entre las raciones:</p>
+<code class="formula">kcal de la receta = Σ (gramos · kcal por 100 g / 100) &nbsp;&nbsp; kcal por ración = kcal de la receta / raciones</code>
+<h2>Ejemplo</h2>
+<p>Un arroz con 300 g de arroz (350 kcal/100 g), 400 g de verduras (20 kcal/100 g), 30 g de aceite de oliva (884 kcal/100 g) y 150 g de pechuga de pollo (165 kcal/100 g): 1050 + 80 + 265,2 + 247,5 = <strong>1642,7 kcal</strong>. En 4 raciones, unas <strong>411 kcal</strong> cada una.</p>
+<h2>Las calorías por 100 g del plato</h2>
+<p>Al cocinar, el arroz o la pasta absorben agua y la carne pierde jugo: el plato pesa distinto que los ingredientes en crudo, pero las calorías son las mismas. Por eso, si pesas el plato terminado, la calculadora te da las calorías por 100 g reales, útiles para servir raciones con la báscula. Usa siempre las calorías del alimento en crudo si lo pesas en crudo.</p>
+<p>Los valores de cada alimento cambian según la marca y la variedad: los de la etiqueta son los más fiables. Es una estimación, no un análisis de laboratorio.</p>
+""",
+        "faq": [
+            ("¿Dónde miro las calorías de cada ingrediente?", "En la etiqueta nutricional del envase (valor energético por 100 g). Para alimentos sin etiqueta, como la fruta o la carne de la carnicería, usa una tabla de composición de alimentos, como la Base de Datos Española de Composición de Alimentos (BEDCA)."),
+            ("¿Cuenta el aceite que queda en la sartén?", "Si fríes, parte del aceite se queda en la sartén. Para afinar, pesa el aceite antes y después y pon solo lo que se ha consumido."),
+            ("¿Las especias y el agua cuentan?", "El agua, el caldo casero desgrasado y las especias en poca cantidad apenas aportan calorías, así que puedes no ponerlos."),
+        ],
+        "relacionadas": ["calorias-diarias", "escalar-receta", "calorias-a-kilojulios"],
+    },
+    {
+        "slug": "salmuera-sal",
+        "titulo": "Calculadora de salmuera: cuánta sal y agua",
+        "titulo_seo": "Cuánta sal por litro de agua para una salmuera al 3, 5 u 8 %",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos gramos de sal necesitas para una salmuera según los litros de agua y la concentración: para carnes, pescado, encurtidos o aceitunas.",
+        "palabras": ["salmuera", "cuanta sal por litro de agua", "salmuera al 5 por ciento", "salmuera aceitunas", "salmuera para pollo", "salmuera encurtidos"],
+        "intro": "Pon los litros de agua y la concentración que pide tu receta. Si tu receta da la concentración sobre el peso total (agua más sal), elígelo en la forma de medirla.",
+        "campos": [
+            {"id": "agua", "etiqueta": "Agua", "valor": 1, "paso": "any", "min": 0, "unidad": "l"},
+            {"id": "c", "etiqueta": "Concentración de sal", "valor": 5, "paso": "any", "min": 0, "max": 26, "unidad": "%",
+             "ayuda": "Orientación: 2-3 % fermentados de verdura, 5-6 % carnes y aves, 8-10 % aceitunas."},
+            {"id": "base", "etiqueta": "Forma de medir la concentración", "tipo": "opciones", "valor": "agua",
+             "opciones": [("agua", "Gramos de sal por cada 100 g de agua"), ("total", "Gramos de sal por cada 100 g de salmuera (agua + sal)")]},
+        ],
+        "calculo": r"""
+if (!(v.agua > 0) || !(v.c > 0)) return "Pon los litros de agua y la concentración.";
+if (v.c >= 100) return "La concentración tiene que ser menor que 100 %.";
+var ga = v.agua * 1000;
+var sal = v.base === "agua" ? ga * v.c / 100 : ga * v.c / (100 - v.c);
+var ct = sal / (ga + sal) * 100;
+var res = [["Sal que tienes que echar (g)", sal, "num"],
+           ["Cucharadas soperas rasas de sal fina (unos 17 g)", sal / 17, "num"],
+           ["Peso total de la salmuera (g)", ga + sal, "num"],
+           ["Concentración sobre el peso total", ct, "pct"],
+           ["Gramos de sal por litro de agua", sal / v.agua, "num"]];
+if (ct > 26.4) return "Con más de un 26 % de sal sobre el total el agua ya no la disuelve: baja la concentración.";
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un litro de agua pesa 1000 g. En cocina, «salmuera al 5 %» suele significar 5 g de sal por cada 100 g de agua, es decir, 50 g por litro. Algunas recetas, sobre todo de fermentados y conservas, la miden sobre el peso total de la salmuera:</p>
+<code class="formula">sobre el agua: sal = agua (g) · % / 100 &nbsp;&nbsp; sobre el total: sal = agua (g) · % / (100 − %)</code>
+<h2>Ejemplo</h2>
+<p>Para un litro al 5 % sobre el agua necesitas <strong>50 g de sal</strong> (unas 3 cucharadas soperas rasas). Si la receta mide el 5 % sobre el total, son 1000 · 5 / 95 = <strong>52,6 g</strong>. La diferencia crece con concentraciones altas: al 10 %, 100 g frente a 111 g.</p>
+<h2>Qué concentración usar</h2>
+<p>Son valores orientativos habituales: para carnes y aves que quieres jugosas, 5-6 % durante unas horas según el tamaño; para verduras fermentadas, 2-3 %; para endulzar y conservar aceitunas, 8-10 %. Sigue siempre la concentración y el tiempo de tu receta, sobre todo en conservas, donde la sal es parte de la seguridad del alimento.</p>
+<p>Las cucharadas son aproximadas: la sal gruesa o en escamas pesa menos por cucharada que la fina. Lo más preciso es pesarla.</p>
+""",
+        "faq": [
+            ("¿Cuánta sal lleva un litro de agua para salmuera?", "Depende del uso: 50 g para una salmuera al 5 % (carnes), 80 a 100 g para aceitunas y 20 a 30 g para fermentar verduras."),
+            ("¿Qué sal uso para la salmuera?", "Sal sin yodo ni antiaglomerantes, como la sal marina o la sal gorda, sobre todo en fermentados: el yodo y los aditivos pueden enturbiar el líquido."),
+            ("¿Cuánta sal admite el agua como máximo?", "A temperatura ambiente, unos 360 g por litro de agua: es una salmuera saturada, con cerca de un 26 % de sal sobre el total. Más sal ya no se disuelve."),
+        ],
+        "relacionadas": ["escalar-receta", "mililitros-a-cucharadas", "porcentaje"],
+    },
+    {
+        "slug": "azucar-almibar",
+        "titulo": "Calculadora de almíbar: azúcar y agua",
+        "titulo_seo": "Proporción de azúcar y agua para un almíbar ligero, medio o espeso",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto azúcar y cuánta agua necesitas para un almíbar ligero, medio o espeso, o con los grados Brix que pide tu receta.",
+        "palabras": ["almibar proporcion", "como hacer almibar", "almibar ligero", "almibar espeso", "jarabe simple cocteles", "azucar y agua almibar"],
+        "intro": "Elige el tipo de almíbar y si partes del agua que tienes o de la cantidad de almíbar que quieres obtener. Las proporciones son en peso: 1 ml de agua pesa 1 g.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de almíbar", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.5", "Ligero (1 de azúcar por 2 de agua)"), ("1", "Medio o jarabe simple (1 : 1)"), ("2", "Espeso (2 de azúcar por 1 de agua)"), ("brix", "Con unos grados Brix concretos")]},
+            {"id": "bx", "etiqueta": "Grados Brix", "valor": 30, "paso": "any", "min": 1, "max": 75, "unidad": "°Bx",
+             "segun": {"tipo": {"0.5": None, "1": None, "2": None, "brix": "Grados Brix (% de azúcar en peso)"}}},
+            {"id": "modo", "etiqueta": "Parto de", "tipo": "opciones", "valor": "agua",
+             "opciones": [("agua", "El agua que tengo"), ("total", "El almíbar que quiero obtener")]},
+            {"id": "cant", "etiqueta": "Cantidad de agua", "valor": 500, "paso": "any", "min": 0, "unidad": "g o ml",
+             "segun": {"modo": {"agua": "Cantidad de agua", "total": "Almíbar que quiero obtener"}}},
+        ],
+        "calculo": r"""
+var r = v.tipo === "brix" ? v.bx / (100 - v.bx) : Number(v.tipo);
+if (!(v.cant > 0)) return "Pon una cantidad mayor que cero.";
+if (!(r > 0) || !isFinite(r)) return "Pon unos grados Brix entre 1 y 75.";
+var agua = v.modo === "agua" ? v.cant : v.cant / (1 + r);
+var az = agua * r;
+return [["Azúcar (g)", az, "num"],
+        ["Agua (g o ml)", agua, "num"],
+        ["Almíbar que obtienes (g, sin contar la evaporación)", az + agua, "num"],
+        ["Grados Brix (% de azúcar en peso)", az / (az + agua) * 100, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El almíbar se prepara en peso: una proporción 1 : 1 son tantos gramos de azúcar como de agua. Los grados Brix son el porcentaje de azúcar sobre el peso total:</p>
+<code class="formula">azúcar = agua · proporción &nbsp;&nbsp; °Bx = azúcar / (azúcar + agua) · 100 &nbsp;&nbsp; proporción = °Bx / (100 − °Bx)</code>
+<h2>Ejemplo</h2>
+<p>Con 500 ml de agua, un almíbar medio lleva <strong>500 g de azúcar</strong> y da 1000 g de almíbar a 50 °Bx. Si lo quieres ligero, 250 g de azúcar (33 °Bx); espeso, 1000 g (67 °Bx).</p>
+<h2>Para qué sirve cada uno</h2>
+<p>El almíbar ligero se usa para emborrachar bizcochos y conservar fruta; el medio, o jarabe simple, para cócteles, limonadas y macedonias; el espeso, para glaseados y frutas confitadas o para endulzar con poco volumen. Calienta el agua con el azúcar removiendo hasta que se disuelva por completo; si lo dejas hervir mucho, se evapora agua y el almíbar queda más concentrado de lo calculado.</p>
+""",
+        "faq": [
+            ("¿Cuánto azúcar lleva un litro de almíbar?", "Un litro de almíbar medio (1 : 1) pesa unos 1230 g, porque es más denso que el agua, y lleva unos 615 g de azúcar. Si mides en peso, la cuenta es más sencilla: 1000 g de almíbar medio llevan 500 g de azúcar."),
+            ("¿Cuánto dura el almíbar en la nevera?", "En un bote limpio y cerrado, el jarabe simple aguanta unas semanas; el espeso, más, porque tiene más azúcar. Tíralo si se enturbia o le salen mohos."),
+            ("¿Puedo usar otro azúcar?", "Sí: con azúcar moreno o panela sale un almíbar más oscuro y con sabor a caramelo, en las mismas proporciones."),
+        ],
+        "relacionadas": ["grados-brix-densidad", "escalar-receta", "gramos-tazas-cocina"],
+    },
+    {
+        "slug": "mantequilla-aceite",
+        "titulo": "Calculadora para sustituir mantequilla por aceite",
+        "titulo_seo": "Cuánto aceite equivale a la mantequilla de una receta (y al revés)",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Convierte la mantequilla de una receta en aceite, o el aceite en mantequilla, en gramos, mililitros y cucharadas, según la grasa que tiene cada uno.",
+        "palabras": ["sustituir mantequilla por aceite", "cuanto aceite equivale a mantequilla", "100 g mantequilla en aceite", "cambiar aceite por mantequilla", "bizcocho con aceite en vez de mantequilla", "equivalencia mantequilla aceite"],
+        "intro": "Elige qué quieres cambiar y pon la cantidad de la receta. Funciona bien en bizcochos, magdalenas y masas en las que la mantequilla va derretida.",
+        "campos": [
+            {"id": "dir", "etiqueta": "Qué quieres cambiar", "tipo": "opciones", "valor": "ma",
+             "opciones": [("ma", "Mantequilla por aceite"), ("am", "Aceite por mantequilla")]},
+            {"id": "q", "etiqueta": "Mantequilla de la receta", "valor": 100, "paso": "any", "min": 0, "unidad": "g",
+             "segun": {"dir": {"ma": "Mantequilla de la receta (g)", "am": "Aceite de la receta (g)"}}},
+            {"id": "gm", "etiqueta": "Grasa de la mantequilla", "valor": 82, "paso": "any", "min": 50, "max": 100, "unidad": "%",
+             "ayuda": "Viene en la etiqueta: la mantequilla tiene como mínimo un 80 % de grasa."},
+        ],
+        "calculo": r"""
+if (!(v.q > 0)) return "Pon una cantidad mayor que cero.";
+if (!(v.gm > 0 && v.gm <= 100)) return "Pon la grasa de la mantequilla en %.";
+var f = v.gm / 100, dens = 0.915;
+if (v.dir === "ma") {
+  var ac = v.q * f;
+  return [["Aceite que tienes que usar (g)", ac, "num"],
+          ["Aceite en mililitros", ac / dens, "num"],
+          ["Cucharadas soperas de aceite (15 ml)", ac / dens / 15, "num"],
+          ["Leche o agua que puedes añadir para compensar (g)", v.q - ac, "num"]];
+}
+var ma = v.q / f;
+return [["Mantequilla que tienes que usar (g)", ma, "num"],
+        ["Aceite de la receta en mililitros", v.q / dens, "num"],
+        ["Agua que aporta de más la mantequilla (g)", ma - v.q, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La mantequilla no es grasa pura: según el Reglamento (UE) 1308/2013, tiene entre un 80 % y un 90 % de grasa láctea, y el resto es sobre todo agua. El aceite es casi un 100 % grasa. Para poner la misma grasa:</p>
+<code class="formula">aceite (g) = mantequilla (g) · % de grasa / 100 &nbsp;&nbsp; mantequilla (g) = aceite (g) / (% de grasa / 100)</code>
+<p>El aceite pesa unos 0,915 g por mililitro, así que un mililitro de aceite son algo menos de un gramo.</p>
+<h2>Ejemplo</h2>
+<p>Una receta lleva 100 g de mantequilla con un 82 % de grasa: usa <strong>82 g de aceite</strong>, unos 90 ml o 6 cucharadas. Si quieres reponer también el agua de la mantequilla, añade 18 g de leche.</p>
+<h2>Cuándo funciona y cuándo no</h2>
+<p>El cambio funciona bien en bizcochos, magdalenas, brownies y masas donde la mantequilla va derretida: quedan más húmedos y algo menos esponjosos. No funciona en recetas que necesitan la mantequilla sólida, como el hojaldre, la masa quebrada, las galletas de mantequilla o las cremas que se montan con azúcar. Usa un aceite suave (girasol u oliva suave) si no quieres que se note el sabor.</p>
+""",
+        "faq": [
+            ("¿Cuánto aceite son 100 g de mantequilla?", "Unos 80-82 g de aceite, que son unos 90 ml. Es la regla habitual de usar el 80 % del peso de la mantequilla."),
+            ("¿Y 250 g de mantequilla?", "Unos 205 g de aceite (unos 225 ml) con una mantequilla del 82 % de grasa."),
+            ("¿Puedo usar aceite de oliva virgen extra?", "Sí, pero tiene un sabor marcado que se nota en la repostería. Para un sabor neutro, mejor aceite de girasol o de oliva suave."),
+        ],
+        "relacionadas": ["gramos-tazas-cocina", "mililitros-a-cucharadas", "escalar-receta"],
+    },
+    {
+        "slug": "microondas-potencia",
+        "titulo": "Calculadora de tiempo de microondas según la potencia",
+        "titulo_seo": "Cuánto tiempo calentar en el microondas si tiene otra potencia",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Ajusta el tiempo de un plato preparado o una receta al microondas de tu casa cuando tiene otra potencia en vatios (700, 800, 900 o 1000 W).",
+        "palabras": ["tiempo microondas potencia", "microondas 800w a 1000w", "convertir tiempo microondas", "potencia microondas", "calentar en microondas 700w", "tiempo microondas plato preparado"],
+        "intro": "Pon el tiempo que indica el envase o la receta, la potencia para la que está pensado y la de tu microondas (viene en una etiqueta, en el manual o en el selector de potencia).",
+        "campos": [
+            {"id": "m", "etiqueta": "Minutos que indica la receta", "valor": 4, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s", "etiqueta": "Segundos que indica la receta", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "p1", "etiqueta": "Potencia de la receta", "valor": 800, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p2", "etiqueta": "Potencia de tu microondas", "valor": 1000, "paso": "any", "min": 0, "unidad": "W"},
+        ],
+        "calculo": r"""
+var t = (v.m || 0) * 60 + (v.s || 0);
+if (!(t > 0)) return "Pon el tiempo de la receta.";
+if (!(v.p1 > 0) || !(v.p2 > 0)) return "Pon las dos potencias en vatios.";
+var t2 = t * v.p1 / v.p2, r = Math.round(t2);
+return [["Tiempo en tu microondas", Math.floor(r / 60) + " min " + (r % 60) + " s", "texto"],
+        ["Tiempo en segundos", t2, "num"],
+        ["Diferencia con la receta (s)", t2 - t, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La energía que recibe la comida es la potencia por el tiempo. Para dar la misma energía con otra potencia, el tiempo cambia en proporción inversa:</p>
+<code class="formula">tiempo nuevo = tiempo de la receta · potencia de la receta / potencia de tu microondas</code>
+<h2>Ejemplo</h2>
+<p>Un plato preparado indica 4 minutos a 800 W. En un microondas de 1000 W: 240 · 800 / 1000 = 192 s, es decir, <strong>3 min 12 s</strong>. En uno de 700 W, 274 s: 4 min 34 s.</p>
+<h2>Ten en cuenta</h2>
+<p>La regla es una buena aproximación, pero no exacta: la forma del recipiente, la cantidad y la temperatura inicial también cuentan. Empieza con el tiempo calculado, remueve o da la vuelta a la mitad y añade tiempo en tramos cortos si hace falta. Si eliges una potencia más baja en el selector de tu microondas, pon esa potencia como la de tu microondas. Asegúrate de que la comida queda bien caliente por dentro, sobre todo las carnes y los restos.</p>
+""",
+        "faq": [
+            ("¿Cómo sé la potencia de mi microondas?", "Suele venir en una etiqueta en la parte de atrás o dentro de la puerta, en el manual o como la potencia más alta del selector. Fíjate en la potencia de microondas, no en la del grill ni en el consumo eléctrico, que es mayor."),
+            ("¿Por qué los platos preparados indican varias potencias?", "Porque hay microondas de 600 a 1200 W y los tiempos cambian bastante. Si la tuya está en la lista, usa ese tiempo; si no, calcúlalo desde la más cercana."),
+            ("¿Se puede calentar a menos potencia más tiempo?", "Sí, y suele calentar más uniforme: es lo que se hace para descongelar o para platos que se resecan."),
+        ],
+        "relacionadas": ["temperatura-horno-gas", "escalar-receta", "consumo-electrodomesticos"],
+    },
 ]

@@ -39,6 +39,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] calorias-receta — publicada el 2026-12-23
+- [x] salmuera-sal — publicada el 2026-12-23
+- [x] azucar-almibar — publicada el 2026-12-23
+- [x] mantequilla-aceite — publicada el 2026-12-23
+- [x] microondas-potencia — publicada el 2026-12-23
+- [x] coste-receta-por-racion — descartada (repetida con escandallo-coste-plato)
 - [x] abono-npk — publicada el 2026-12-23
 - [x] deposito-agua-lluvia — publicada el 2026-12-23
 - [x] tierra-macetas-litros — publicada el 2026-12-23

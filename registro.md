@@ -156,3 +156,4 @@
 | 2026-12-23 | 5 (publicadas directamente, primeras de Cocina y recetas: adaptar una receta a otras raciones, cambiar el molde, levadura fresca y seca, hidratación de la masa de pan y proporciones para alimentar la masa madre) | 805 |
 | 2026-12-23 | 5 (publicadas directamente, primeras de Deporte y entrenamiento: repetición máxima (1RM), tabla de porcentajes del 1RM, predicción de tiempo en maratón (Riegel), VO2 máx. con el test de Cooper y zonas de potencia por FTP) | 810 |
 | 2026-12-23 | 5 (publicadas directamente, primeras de Jardín y campo: tiempo de riego por goteo, semillas de césped, litros de sustrato para macetas, agua de lluvia del tejado y cantidad de abono NPK) | 815 |
+| 2026-12-23 | 5 (publicadas directamente, Cocina y recetas: calorías de una receta por ración, salmuera, almíbar, sustituir mantequilla por aceite y tiempo de microondas según la potencia; descartada coste-receta-por-racion por repetida con escandallo-coste-plato) | 820 |
