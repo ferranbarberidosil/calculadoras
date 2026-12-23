@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumar y restar ángulos en grados, minutos y segundos (sistema sexagesimal) | TodoCalcula</title>
+<meta name="description" content="Suma y resta ángulos en grados, minutos y segundos con el resultado bien ajustado, en grados decimales y reducido entre 0° y 360°.">
+<link rel="canonical" href="https://todocalcula.es/grados-minutos-segundos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sumar y restar ángulos en grados, minutos y segundos (sistema sexagesimal) | TodoCalcula">
+<meta property="og:description" content="Suma y resta ángulos en grados, minutos y segundos con el resultado bien ajustado, en grados decimales y reducido entre 0° y 360°.">
+<meta property="og:url" content="https://todocalcula.es/grados-minutos-segundos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de grados, minutos y segundos", "url": "https://todocalcula.es/grados-minutos-segundos/", "description": "Suma y resta ángulos en grados, minutos y segundos con el resultado bien ajustado, en grados decimales y reducido entre 0° y 360°.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué sirve reducir entre 0° y 360°?", "acceptedAnswer": {"@type": "Answer", "text": "Para orientaciones y rumbos: un ángulo de 370° apunta igual que uno de 10°. Si la resta sale negativa, la reducción te da el ángulo positivo equivalente."}}, {"@type": "Question", "name": "¿Cómo convierto grados decimales a grados, minutos y segundos?", "acceptedAnswer": {"@type": "Answer", "text": "La parte entera son los grados; los decimales por 60 son los minutos, y los decimales de los minutos por 60, los segundos. También puedes usar el conversor de grados a radianes, que incluye este formato."}}, {"@type": "Question", "name": "¿Se suman igual las horas, minutos y segundos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el sistema es el mismo (sexagesimal). Para horas tienes la calculadora de horas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de grados, minutos y segundos", "item": "https://todocalcula.es/grados-minutos-segundos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de grados, minutos y segundos</span></nav>
+  <h1>Calculadora de grados, minutos y segundos</h1>
+  <p class="intro">Escribe los dos ángulos en grados, minutos y segundos y elige si quieres sumarlos o restarlos. Los segundos admiten decimales.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="g1"><span class="et">Primer ángulo: grados</span><input type="number" inputmode="decimal" step="1" min="0" id="g1" name="g1" value="25"></label><label class="campo" for="m1"><span class="et">Primer ángulo: minutos</span><input type="number" inputmode="decimal" step="1" min="0" id="m1" name="m1" value="40"></label><label class="campo" for="s1"><span class="et">Primer ángulo: segundos</span><input type="number" inputmode="decimal" step="any" min="0" id="s1" name="s1" value="50"></label><label class="campo" for="op"><span class="et">Operación</span><select id="op" name="op"><option value="sum" selected>Sumar (+)</option><option value="res">Restar (−)</option></select></label><label class="campo" for="g2"><span class="et">Segundo ángulo: grados</span><input type="number" inputmode="decimal" step="1" min="0" id="g2" name="g2" value="30"></label><label class="campo" for="m2"><span class="et">Segundo ángulo: minutos</span><input type="number" inputmode="decimal" step="1" min="0" id="m2" name="m2" value="35"></label><label class="campo" for="s2"><span class="et">Segundo ángulo: segundos</span><input type="number" inputmode="decimal" step="any" min="0" id="s2" name="s2" value="20"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se suma</h2>
+<p>Se suman por separado los grados, los minutos y los segundos, y luego se ajusta: cada 60 segundos se convierten en 1 minuto y cada 60 minutos en 1 grado.</p>
+<p>25° 40′ 50″ + 30° 35′ 20″ = 55° 75′ 70″. Como 70″ = 1′ 10″, quedan 55° 76′ 10″; y como 76′ = 1° 16′, el resultado es <strong>56° 16′ 10″</strong>.</p>
+<h2>Cómo se resta</h2>
+<p>Si en el primer ángulo no hay bastantes segundos o minutos, se «pide prestado»: 1° se convierte en 60′ y 1′ en 60″. Por ejemplo, 30° 10′ 05″ − 12° 40′ 30″: se pasan a 29° 69′ 65″ − 12° 40′ 30″ = 17° 29′ 35″.</p>
+<p>La calculadora lo hace pasando todo a segundos (1° = 3.600″ y 1′ = 60″), operando y volviendo a separarlo, así que también ajusta entradas como 90 minutos o 75 segundos.</p>
+<h2>Grados decimales</h2>
+<code class="formula">grados decimales = g + m/60 + s/3600</code>
+<p>Es el formato que usan las calculadoras científicas y los mapas digitales. 56° 16′ 10″ son 56,2694°.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Para qué sirve reducir entre 0° y 360°?</summary><p>Para orientaciones y rumbos: un ángulo de 370° apunta igual que uno de 10°. Si la resta sale negativa, la reducción te da el ángulo positivo equivalente.</p></details><details><summary>¿Cómo convierto grados decimales a grados, minutos y segundos?</summary><p>La parte entera son los grados; los decimales por 60 son los minutos, y los decimales de los minutos por 60, los segundos. También puedes usar el conversor de grados a radianes, que incluye este formato.</p></details><details><summary>¿Se suman igual las horas, minutos y segundos?</summary><p>Sí, el sistema es el mismo (sexagesimal). Para horas tienes la calculadora de horas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../grados-a-radianes/"><strong>Conversor de grados a radianes (y radianes a grados)</strong><span>Convierte ángulos entre grados, radianes y grados, minutos y segundos (GMS). Muestra el resultado en múltiplos de π.</span></a><a class="tarjeta" href="../seno-coseno-tangente/"><strong>Calculadora de seno, coseno y tangente</strong><span>Calcula el seno, el coseno y la tangente de un ángulo en grados o radianes, o el ángulo a partir de su valor (arcoseno, arcocoseno y arcotangente).</span></a><a class="tarjeta" href="../calculadora-horas/"><strong>Calculadora de horas y minutos</strong><span>Suma o resta horas y minutos al instante. Te da el resultado en horas y minutos, en horas decimales y en minutos totales.</span></a><a class="tarjeta" href="../resolver-triangulo/"><strong>Calculadora para resolver triángulos: lados, ángulos y área</strong><span>Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "g1", "tipo": "numero"}, {"id": "m1", "tipo": "numero"}, {"id": "s1", "tipo": "numero"}, {"id": "op", "tipo": "opciones"}, {"id": "g2", "tipo": "numero"}, {"id": "m2", "tipo": "numero"}, {"id": "s2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var vals = [v.g1, v.m1, v.s1, v.g2, v.m2, v.s2].map(Number);
+for (var i = 0; i < 6; i++) if (!(vals[i] >= 0)) return "Escribe grados, minutos y segundos positivos (pon 0 si no hay).";
+var seg1 = vals[0] * 3600 + vals[1] * 60 + vals[2], seg2 = vals[3] * 3600 + vals[4] * 60 + vals[5];
+var tot = v.op === "res" ? seg1 - seg2 : seg1 + seg2;
+tot = Math.round(tot * 1000) / 1000;
+function gms(s) {
+  var neg = s < 0; s = Math.abs(s);
+  var g = Math.floor(s / 3600 + 1e-9), m = Math.floor((s - g * 3600) / 60 + 1e-9), x = Math.round((s - g * 3600 - m * 60) * 100) / 100;
+  if (x >= 60) { x = 0; m++; } if (m >= 60) { m = 0; g++; }
+  return (neg ? "−" : "") + g + "° " + m + "′ " + String(x).replace(".", ",") + "″";
+}
+var red = ((tot % 1296000) + 1296000) % 1296000;
+return [
+  ["Resultado", gms(tot), "texto"],
+  ["En grados decimales", tot / 3600, "num"],
+  ["Reducido entre 0° y 360°", gms(red), "texto"],
+  ["Primer ángulo ajustado", gms(seg1), "texto"],
+  ["Segundo ángulo ajustado", gms(seg2), "texto"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -3731,4 +3731,276 @@ return r;
         ],
         "relacionadas": ["derivada-polinomio", "area-figuras", "area-terreno-irregular", "vertice-parabola"],
     },
+    {
+        "slug": "producto-vectorial",
+        "titulo": "Calculadora de producto vectorial",
+        "titulo_seo": "Calcular el producto vectorial de dos vectores en 3D y el área del paralelogramo",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el producto vectorial u × v de dos vectores en el espacio, su módulo, el área del paralelogramo y del triángulo que forman y el ángulo entre ellos.",
+        "palabras": ["producto vectorial", "producto cruz", "calculadora producto vectorial", "area paralelogramo vectores", "area triangulo vectores", "vector perpendicular"],
+        "intro": "Escribe las tres componentes (x, y, z) de cada vector. Si trabajas en el plano, pon 0 en la z.",
+        "campos": [
+            {"id": "u1", "etiqueta": "Primer vector u: componente x", "valor": 1, "paso": "any"},
+            {"id": "u2", "etiqueta": "Primer vector u: componente y", "valor": 2, "paso": "any"},
+            {"id": "u3", "etiqueta": "Primer vector u: componente z", "valor": 3, "paso": "any"},
+            {"id": "v1", "etiqueta": "Segundo vector v: componente x", "valor": 4, "paso": "any"},
+            {"id": "v2", "etiqueta": "Segundo vector v: componente y", "valor": 5, "paso": "any"},
+            {"id": "v3", "etiqueta": "Segundo vector v: componente z", "valor": 6, "paso": "any"},
+        ],
+        "calculo": r"""
+var a = [Number(v.u1), Number(v.u2), Number(v.u3)], b = [Number(v.v1), Number(v.v2), Number(v.v3)];
+var c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+var f = function (z) { if (Math.abs(z) < 1e-12) z = 0; return (Math.round(z * 1e6) / 1e6).toString().replace(".", ",").replace("-", "−"); };
+var mod = Math.hypot(c[0], c[1], c[2]);
+var na = Math.hypot(a[0], a[1], a[2]), nb = Math.hypot(b[0], b[1], b[2]);
+var r = [
+  ["u × v", "(" + f(c[0]) + "; " + f(c[1]) + "; " + f(c[2]) + ")", "texto"],
+  ["Módulo |u × v| = área del paralelogramo", mod, "num"],
+  ["Área del triángulo", mod / 2, "num"],
+];
+if (na > 0 && nb > 0) {
+  var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  r.push(["Ángulo entre u y v", Math.atan2(mod, dot) * 180 / Math.PI, "num"]);
+}
+if (mod === 0) r.push(["Ojo", "El resultado es el vector nulo: los vectores son paralelos o alguno es cero", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">u × v = (u₂v₃ − u₃v₂ ; u₃v₁ − u₁v₃ ; u₁v₂ − u₂v₁)</code>
+<p>Es el desarrollo del determinante con los vectores i, j, k en la primera fila y las componentes de u y v en las otras dos. El resultado es un vector perpendicular a u y a v, con el sentido que marca la regla de la mano derecha.</p>
+<h2>Módulo y áreas</h2>
+<code class="formula">|u × v| = |u| · |v| · sen θ</code>
+<p>El módulo es el área del paralelogramo que forman los dos vectores, y la mitad es el área del triángulo. El ángulo θ se calcula con atan2(|u × v|, u · v), que es preciso incluso con ángulos muy pequeños.</p>
+<h2>Ejemplo</h2>
+<p>Con u = (1, 2, 3) y v = (4, 5, 6): u × v = (2·6 − 3·5 ; 3·4 − 1·6 ; 1·5 − 2·4) = <strong>(−3, 6, −3)</strong>. Su módulo es √54 = 7,35, así que el paralelogramo mide 7,35 y el triángulo 3,67 unidades cuadradas. El ángulo entre ellos es de 12,93°.</p>
+""",
+        "faq": [
+            ("¿Es lo mismo u × v que v × u?", "No: tienen el mismo módulo pero sentido contrario. v × u = −(u × v)."),
+            ("¿Qué diferencia hay con el producto escalar?", "El producto escalar da un número (u · v = |u||v| cos θ) y sirve para ángulos y proyecciones. El vectorial da un vector perpendicular y sirve para áreas, normales a un plano y momentos de fuerza."),
+            ("¿Qué significa que salga (0, 0, 0)?", "Que los vectores son paralelos (o alguno es nulo): no encierran ningún área."),
+        ],
+        "relacionadas": ["producto-escalar-vectores", "determinante-matriz", "distancia-entre-dos-puntos", "resolver-triangulo"],
+    },
+    {
+        "slug": "arco-sector-circular",
+        "titulo": "Calculadora de arco y sector circular",
+        "titulo_seo": "Longitud de arco, área del sector circular, cuerda y segmento circular",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la longitud de un arco, el área del sector circular, la cuerda y el área del segmento circular a partir del radio y el ángulo.",
+        "palabras": ["longitud de arco", "area sector circular", "sector circular", "segmento circular", "cuerda circunferencia", "arco de circunferencia", "porcion de circulo"],
+        "intro": "Escribe el radio de la circunferencia y el ángulo central del arco, en grados o en radianes.",
+        "campos": [
+            {"id": "r", "etiqueta": "Radio", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "ang", "etiqueta": "Ángulo central", "valor": 60, "min": 0, "paso": "any"},
+            {"id": "uni", "etiqueta": "El ángulo está en", "tipo": "opciones", "valor": "g", "opciones": [("g", "Grados (°)"), ("rad", "Radianes")]},
+        ],
+        "calculo": r"""
+var r = Number(v.r), a = Number(v.ang);
+if (!(r > 0)) return "El radio tiene que ser mayor que cero.";
+var t = v.uni === "rad" ? a : a * Math.PI / 180;
+if (!(t > 0) || t > 2 * Math.PI + 1e-12) return "El ángulo tiene que estar entre 0 y 360° (2π radianes).";
+return [
+  ["Longitud del arco", r * t, "num"],
+  ["Área del sector circular", r * r * t / 2, "num"],
+  ["Longitud de la cuerda", 2 * r * Math.sin(t / 2), "num"],
+  ["Área del segmento circular", r * r / 2 * (t - Math.sin(t)), "num"],
+  ["Perímetro del sector (arco + 2 radios)", r * t + 2 * r, "num"],
+  ["Ángulo en " + (v.uni === "rad" ? "grados" : "radianes"), v.uni === "rad" ? t * 180 / Math.PI : t, "num"],
+];
+""",
+        "explicacion": """
+<h2>Fórmulas (con el ángulo θ en radianes)</h2>
+<code class="formula">Arco = r · θ    Sector = r² · θ / 2</code>
+<code class="formula">Cuerda = 2r · sen(θ/2)    Segmento = r²/2 · (θ − sen θ)</code>
+<p>Si el ángulo está en grados, se pasa a radianes multiplicando por π/180. Con grados, las fórmulas equivalentes son arco = 2πr · θ/360 y sector = πr² · θ/360: la parte proporcional de la circunferencia y del círculo.</p>
+<h2>Ejemplo</h2>
+<p>Con radio 10 y un ángulo de 60° (π/3 radianes): el arco mide 10 · π/3 = <strong>10,47</strong>, el sector 100 · π/6 = 52,36, la cuerda 2 · 10 · sen 30° = 10 y el segmento 52,36 − 43,30 = 9,06.</p>
+<h2>Sector y segmento, ¿qué diferencia hay?</h2>
+<p>El sector es la «porción de pizza»: la zona entre los dos radios y el arco. El segmento es solo la parte entre la cuerda y el arco, es decir, el sector menos el triángulo que forman los dos radios con la cuerda.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo el ángulo si sé el arco y el radio?", "Divide el arco entre el radio y tendrás el ángulo en radianes; multiplícalo por 180/π para pasarlo a grados."),
+            ("¿Qué es un radián?", "El ángulo cuyo arco mide lo mismo que el radio. Una vuelta completa son 2π radianes, unos 6,28, y un radián son unos 57,3°."),
+            ("¿Sirve para calcular la superficie de una porción de tarta?", "Sí: el área del sector es la superficie de la porción. Con una tarta de 24 cm de diámetro (radio 12) y una porción de 45°, salen 56,5 cm²."),
+        ],
+        "relacionadas": ["area-figuras", "perimetro-figuras", "seno-coseno-tangente", "poligono-regular-area"],
+    },
+    {
+        "slug": "grados-minutos-segundos",
+        "titulo": "Calculadora de grados, minutos y segundos",
+        "titulo_seo": "Sumar y restar ángulos en grados, minutos y segundos (sistema sexagesimal)",
+        "categoria": "matematicas",
+        "descripcion": "Suma y resta ángulos en grados, minutos y segundos con el resultado bien ajustado, en grados decimales y reducido entre 0° y 360°.",
+        "palabras": ["grados minutos y segundos", "sumar angulos", "restar angulos", "sistema sexagesimal", "operaciones con angulos", "suma de angulos sexagesimales"],
+        "intro": "Escribe los dos ángulos en grados, minutos y segundos y elige si quieres sumarlos o restarlos. Los segundos admiten decimales.",
+        "campos": [
+            {"id": "g1", "etiqueta": "Primer ángulo: grados", "valor": 25, "min": 0, "paso": 1},
+            {"id": "m1", "etiqueta": "Primer ángulo: minutos", "valor": 40, "min": 0, "paso": 1},
+            {"id": "s1", "etiqueta": "Primer ángulo: segundos", "valor": 50, "min": 0, "paso": "any"},
+            {"id": "op", "etiqueta": "Operación", "tipo": "opciones", "valor": "sum", "opciones": [("sum", "Sumar (+)"), ("res", "Restar (−)")]},
+            {"id": "g2", "etiqueta": "Segundo ángulo: grados", "valor": 30, "min": 0, "paso": 1},
+            {"id": "m2", "etiqueta": "Segundo ángulo: minutos", "valor": 35, "min": 0, "paso": 1},
+            {"id": "s2", "etiqueta": "Segundo ángulo: segundos", "valor": 20, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var vals = [v.g1, v.m1, v.s1, v.g2, v.m2, v.s2].map(Number);
+for (var i = 0; i < 6; i++) if (!(vals[i] >= 0)) return "Escribe grados, minutos y segundos positivos (pon 0 si no hay).";
+var seg1 = vals[0] * 3600 + vals[1] * 60 + vals[2], seg2 = vals[3] * 3600 + vals[4] * 60 + vals[5];
+var tot = v.op === "res" ? seg1 - seg2 : seg1 + seg2;
+tot = Math.round(tot * 1000) / 1000;
+function gms(s) {
+  var neg = s < 0; s = Math.abs(s);
+  var g = Math.floor(s / 3600 + 1e-9), m = Math.floor((s - g * 3600) / 60 + 1e-9), x = Math.round((s - g * 3600 - m * 60) * 100) / 100;
+  if (x >= 60) { x = 0; m++; } if (m >= 60) { m = 0; g++; }
+  return (neg ? "−" : "") + g + "° " + m + "′ " + String(x).replace(".", ",") + "″";
+}
+var red = ((tot % 1296000) + 1296000) % 1296000;
+return [
+  ["Resultado", gms(tot), "texto"],
+  ["En grados decimales", tot / 3600, "num"],
+  ["Reducido entre 0° y 360°", gms(red), "texto"],
+  ["Primer ángulo ajustado", gms(seg1), "texto"],
+  ["Segundo ángulo ajustado", gms(seg2), "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se suma</h2>
+<p>Se suman por separado los grados, los minutos y los segundos, y luego se ajusta: cada 60 segundos se convierten en 1 minuto y cada 60 minutos en 1 grado.</p>
+<p>25° 40′ 50″ + 30° 35′ 20″ = 55° 75′ 70″. Como 70″ = 1′ 10″, quedan 55° 76′ 10″; y como 76′ = 1° 16′, el resultado es <strong>56° 16′ 10″</strong>.</p>
+<h2>Cómo se resta</h2>
+<p>Si en el primer ángulo no hay bastantes segundos o minutos, se «pide prestado»: 1° se convierte en 60′ y 1′ en 60″. Por ejemplo, 30° 10′ 05″ − 12° 40′ 30″: se pasan a 29° 69′ 65″ − 12° 40′ 30″ = 17° 29′ 35″.</p>
+<p>La calculadora lo hace pasando todo a segundos (1° = 3.600″ y 1′ = 60″), operando y volviendo a separarlo, así que también ajusta entradas como 90 minutos o 75 segundos.</p>
+<h2>Grados decimales</h2>
+<code class="formula">grados decimales = g + m/60 + s/3600</code>
+<p>Es el formato que usan las calculadoras científicas y los mapas digitales. 56° 16′ 10″ son 56,2694°.</p>
+""",
+        "faq": [
+            ("¿Para qué sirve reducir entre 0° y 360°?", "Para orientaciones y rumbos: un ángulo de 370° apunta igual que uno de 10°. Si la resta sale negativa, la reducción te da el ángulo positivo equivalente."),
+            ("¿Cómo convierto grados decimales a grados, minutos y segundos?", "La parte entera son los grados; los decimales por 60 son los minutos, y los decimales de los minutos por 60, los segundos. También puedes usar el conversor de grados a radianes, que incluye este formato."),
+            ("¿Se suman igual las horas, minutos y segundos?", "Sí, el sistema es el mismo (sexagesimal). Para horas tienes la calculadora de horas."),
+        ],
+        "relacionadas": ["grados-a-radianes", "seno-coseno-tangente", "calculadora-horas", "resolver-triangulo"],
+    },
+    {
+        "slug": "prueba-chi-cuadrado",
+        "titulo": "Calculadora de chi cuadrado para una tabla 2x2",
+        "titulo_seo": "Prueba chi cuadrado de independencia en una tabla 2x2, con valor p y corrección de Yates",
+        "categoria": "matematicas",
+        "descripcion": "Haz la prueba chi cuadrado de independencia en una tabla de contingencia 2x2: estadístico χ², valor p, corrección de Yates y frecuencias esperadas.",
+        "palabras": ["chi cuadrado", "prueba chi cuadrado", "tabla de contingencia 2x2", "test de independencia", "valor p chi cuadrado", "correccion de yates", "ji cuadrado"],
+        "intro": "Escribe los recuentos de cada casilla de la tabla: dos grupos (filas) y dos resultados (columnas). Te decimos si la diferencia entre grupos es significativa.",
+        "campos": [
+            {"id": "a", "etiqueta": "Grupo 1 con el resultado A", "valor": 20, "min": 0, "paso": 1},
+            {"id": "b", "etiqueta": "Grupo 1 con el resultado B", "valor": 30, "min": 0, "paso": 1},
+            {"id": "c", "etiqueta": "Grupo 2 con el resultado A", "valor": 30, "min": 0, "paso": 1},
+            {"id": "d", "etiqueta": "Grupo 2 con el resultado B", "valor": 20, "min": 0, "paso": 1},
+        ],
+        "calculo": r"""
+var o = [Number(v.a), Number(v.b), Number(v.c), Number(v.d)];
+for (var i = 0; i < 4; i++) if (!(o[i] >= 0)) return "Los recuentos no pueden ser negativos.";
+var f1 = o[0] + o[1], f2 = o[2] + o[3], c1 = o[0] + o[2], c2 = o[1] + o[3], n = f1 + f2;
+if (f1 === 0 || f2 === 0 || c1 === 0 || c2 === 0) return "Cada fila y cada columna tiene que tener al menos un caso.";
+var e = [f1 * c1 / n, f1 * c2 / n, f2 * c1 / n, f2 * c2 / n];
+var chi = 0, yat = 0, minE = Infinity;
+for (var j = 0; j < 4; j++) {
+  chi += Math.pow(o[j] - e[j], 2) / e[j];
+  yat += Math.pow(Math.max(0, Math.abs(o[j] - e[j]) - 0.5), 2) / e[j];
+  minE = Math.min(minE, e[j]);
+}
+function erfc(x) {
+  var t = 1 / (1 + 0.5 * x);
+  return t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+}
+var pv = function (x) { return erfc(Math.sqrt(x / 2)); };
+var p = pv(chi), py = pv(yat);
+var fp = function (x) { return x < 0.0001 ? "< 0,0001" : x.toFixed(4).replace(".", ","); };
+var fe = function (x) { return (Math.round(x * 100) / 100).toString().replace(".", ","); };
+var r = [
+  ["Chi cuadrado (χ²)", chi, "num"],
+  ["Valor p", fp(p), "texto"],
+  ["Conclusión (nivel del 5 %)", p < 0.05 ? "Diferencia significativa: las variables no parecen independientes" : "No significativa: no hay pruebas de relación", "texto"],
+  ["χ² con corrección de Yates", yat, "num"],
+  ["Valor p con Yates", fp(py), "texto"],
+  ["Frecuencias esperadas", fe(e[0]) + " · " + fe(e[1]) + " / " + fe(e[2]) + " · " + fe(e[3]), "texto"],
+  ["% de A en el grupo 1 y en el grupo 2", fe(o[0] / f1 * 100) + " % y " + fe(o[2] / f2 * 100) + " %", "texto"],
+];
+if (minE < 5) r.push(["Aviso", "Alguna frecuencia esperada es menor que 5: mejor usar la prueba exacta de Fisher", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula lo que se esperaría en cada casilla si las dos variables fueran independientes:</p>
+<code class="formula">esperada = total de la fila × total de la columna / total general</code>
+<code class="formula">χ² = Σ (observada − esperada)² / esperada</code>
+<p>Con una tabla 2x2 hay 1 grado de libertad, y el valor p es la probabilidad de obtener un χ² igual o mayor por puro azar. La corrección de Yates resta 0,5 a cada diferencia antes de elevarla al cuadrado y es más conservadora con muestras pequeñas.</p>
+<h2>Ejemplo</h2>
+<p>De 50 personas que probaron el producto A, 20 repiten; de 50 que probaron el B, 30 repiten. Todas las esperadas son 25, así que χ² = 4 · (5² / 25) = <strong>4</strong> y el valor p es 0,0455. Como es menor que 0,05, la diferencia es significativa al 5 %. Con Yates, χ² = 3,24 y p = 0,0719, que ya no lo es: es un caso límite.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un valor p menor que 0,05 indica que es poco probable que una diferencia así se deba al azar. No dice que la diferencia sea grande ni que una variable cause la otra. La prueba necesita recuentos (no porcentajes) de casos independientes, y que las frecuencias esperadas sean al menos 5.</p>
+""",
+        "faq": [
+            ("¿Puedo meter porcentajes en vez de recuentos?", "No. La prueba usa el número de casos; con porcentajes el resultado cambia por completo y no es válido."),
+            ("¿Uso el resultado con o sin corrección de Yates?", "Sin corrección es lo más habitual con muestras grandes. Con muestras pequeñas o resultados al límite, la de Yates es más prudente; si las esperadas bajan de 5, lo correcto es la prueba exacta de Fisher."),
+            ("¿Qué valor de χ² es significativo?", "Con 1 grado de libertad, χ² mayor que 3,841 es significativo al 5 % y mayor que 6,635 al 1 %."),
+        ],
+        "relacionadas": ["probabilidad", "intervalo-confianza-media", "tamano-muestra", "distribucion-normal"],
+    },
+    {
+        "slug": "sucesion-fibonacci",
+        "titulo": "Calculadora de la sucesión de Fibonacci",
+        "titulo_seo": "Término n de la sucesión de Fibonacci, lista de términos y número áureo",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el término n de la sucesión de Fibonacci con todas sus cifras, la lista de términos, la suma y lo cerca que está el cociente del número áureo.",
+        "palabras": ["sucesion de fibonacci", "fibonacci", "termino n fibonacci", "numeros de fibonacci", "serie de fibonacci", "numero aureo fibonacci"],
+        "intro": "Escribe qué término quieres (n). Empezamos con F(0) = 0 y F(1) = 1, y cada término es la suma de los dos anteriores.",
+        "campos": [
+            {"id": "n", "etiqueta": "Posición del término (n)", "valor": 10, "min": 0, "max": 5000, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Number(v.n);
+if (!(n >= 0) || Math.floor(n) !== n) return "Escribe un número entero igual o mayor que 0.";
+if (n > 5000) return "El máximo es el término 5000.";
+var a = BigInt(0), b = BigInt(1), lista = [];
+for (var i = 0; i < n; i++) { if (i < 30) lista.push(a.toString()); var t = a + b; a = b; b = t; }
+var fn = a, fn1 = b;
+var suma = fn1 + fn - BigInt(1);
+var corto = function (s) {
+  if (s.length <= 30) return s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return s[0] + "," + s.slice(1, 6) + " × 10^" + (s.length - 1);
+};
+var fs = fn.toString();
+if (n < 30) lista.push(fs);
+var r = [
+  ["F(" + n + ")", corto(fs), "texto"],
+  ["Número de cifras", fs.length, "int"],
+  ["Suma de F(0) a F(" + n + ")", corto(suma.toString()), "texto"],
+  [n <= 29 ? "Términos de F(0) a F(" + n + ")" : "Primeros 30 términos", lista.join(", "), "texto"],
+];
+if (n >= 2) {
+  var prev = fn1 - fn, cociente;
+  if (fs.length < 300) cociente = Number(fn) / Number(prev);
+  else cociente = (1 + Math.sqrt(5)) / 2;
+  r.push(["F(" + n + ") / F(" + (n - 1) + ")", cociente.toFixed(10).replace(".", ","), "texto"]);
+}
+if (fs.length > 30) r.push(["Todas las cifras de F(" + n + ")", fs, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La sucesión</h2>
+<code class="formula">F(0) = 0, F(1) = 1, F(n) = F(n − 1) + F(n − 2)</code>
+<p>Los primeros términos son 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89… Cada uno es la suma de los dos anteriores. Algunos libros empiezan en F(1) = F(2) = 1; el valor de cada posición es el mismo.</p>
+<h2>Ejemplo</h2>
+<p>F(10) = <strong>55</strong>. La suma de F(0) a F(10) es 143, que es F(12) − 1: la suma de los primeros términos siempre es el término dos posiciones más allá menos uno.</p>
+<h2>El número áureo</h2>
+<p>El cociente entre un término y el anterior se acerca cada vez más al número áureo, φ = (1 + √5) / 2 ≈ 1,6180339887. Ya F(10) / F(9) = 55 / 34 = 1,6176. Por eso también existe la fórmula de Binet: F(n) ≈ φⁿ / √5, redondeado al entero más cercano.</p>
+<p>La calculadora trabaja con enteros de precisión ilimitada, así que da todas las cifras exactas incluso para términos con cientos de dígitos.</p>
+""",
+        "faq": [
+            ("¿Dónde aparece la sucesión de Fibonacci?", "En la naturaleza (espirales de girasoles y piñas, ramificación de algunas plantas), en informática (algoritmos y estructuras de datos) y en el análisis técnico de bolsa, con los niveles de retroceso de Fibonacci."),
+            ("¿Por qué F(0) es 0?", "Es el convenio más usado en matemáticas porque hace que muchas propiedades queden más limpias. Si tu libro empieza en F(1) = 1, F(2) = 1, los valores coinciden posición a posición desde F(1)."),
+            ("¿Cuál es el término 100?", "F(100) = 354.224.848.179.261.915.075, un número de 21 cifras."),
+        ],
+        "relacionadas": ["progresion-aritmetica-geometrica", "numeros-primos", "potencias", "factorial"],
+    },
 ]

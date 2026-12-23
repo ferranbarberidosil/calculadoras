@@ -21,16 +21,34 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 
-- [ ] producto-vectorial — producto vectorial de dos vectores en 3D y área del paralelogramo (matematicas)
-- [ ] arco-sector-circular — longitud de arco, área del sector y del segmento circular (matematicas)
-- [ ] grados-minutos-segundos — sumar, restar y convertir ángulos en grados, minutos y segundos (matematicas)
-- [ ] prueba-chi-cuadrado — prueba chi cuadrado de independencia en una tabla 2x2 (matematicas)
-- [ ] sucesion-fibonacci — término n de la sucesión de Fibonacci y lista de términos (matematicas)
+- [ ] distribucion-poisson — probabilidad de k sucesos con la distribución de Poisson (matematicas)
+- [ ] teorema-bayes — probabilidad condicionada con el teorema de Bayes (falsos positivos de una prueba) (matematicas)
+- [ ] coeficiente-variacion — coeficiente de variación de una lista de datos para comparar dispersión (matematicas)
+- [ ] sistema-ecuaciones-3x3 — resolver un sistema de 3 ecuaciones con 3 incógnitas (matematicas)
+- [ ] regla-de-ruffini — dividir un polinomio entre (x − a) con la regla de Ruffini, cociente y resto (matematicas)
+- [ ] simplificar-radicales — simplificar raíces: sacar factores fuera de la raíz (√72 = 6√2) (matematicas)
+- [ ] divisores-de-un-numero — lista de todos los divisores de un número y cuántos tiene (matematicas)
+- [ ] binomio-newton — desarrollo de (a + b)^n con el binomio de Newton y el triángulo de Pascal (matematicas)
+- [ ] esperanza-matematica — esperanza, varianza y desviación de una variable aleatoria discreta (matematicas)
+- [ ] tabla-frecuencias-agrupados — media, mediana y desviación de datos agrupados en intervalos (matematicas)
+- [ ] prueba-t-student — comparar dos medias con la prueba t de Student (matematicas)
+- [ ] circunferencia-tres-puntos — ecuación de la circunferencia que pasa por tres puntos (matematicas)
+- [ ] distancia-punto-recta — distancia de un punto a una recta en el plano (matematicas)
+- [ ] interseccion-dos-rectas — punto de corte de dos rectas y ángulo que forman (matematicas)
+- [ ] area-trapecio-rombo — área y perímetro de un trapecio, un rombo o un romboide (matematicas)
+- [ ] volumen-piramide-tronco — volumen y área de una pirámide y de un tronco de cono o de pirámide (matematicas)
+- [ ] ecuacion-exponencial — resolver ecuaciones exponenciales del tipo a·b^x = c (matematicas)
+- [ ] media-movil — media móvil simple y ponderada de una serie de datos (matematicas)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] producto-vectorial — publicada el 2026-12-23
+- [x] arco-sector-circular — publicada el 2026-12-23
+- [x] grados-minutos-segundos — publicada el 2026-12-23
+- [x] prueba-chi-cuadrado — publicada el 2026-12-23
+- [x] sucesion-fibonacci — publicada el 2026-12-23
 - [x] distribucion-binomial — publicada el 2026-12-23
 - [x] intervalo-confianza-media — publicada el 2026-12-23
 - [x] numeros-complejos — publicada el 2026-12-23

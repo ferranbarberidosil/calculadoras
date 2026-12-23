@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Término n de la sucesión de Fibonacci, lista de términos y número áureo | TodoCalcula</title>
+<meta name="description" content="Calcula el término n de la sucesión de Fibonacci con todas sus cifras, la lista de términos, la suma y lo cerca que está el cociente del número áureo.">
+<link rel="canonical" href="https://todocalcula.es/sucesion-fibonacci/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Término n de la sucesión de Fibonacci, lista de términos y número áureo | TodoCalcula">
+<meta property="og:description" content="Calcula el término n de la sucesión de Fibonacci con todas sus cifras, la lista de términos, la suma y lo cerca que está el cociente del número áureo.">
+<meta property="og:url" content="https://todocalcula.es/sucesion-fibonacci/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la sucesión de Fibonacci", "url": "https://todocalcula.es/sucesion-fibonacci/", "description": "Calcula el término n de la sucesión de Fibonacci con todas sus cifras, la lista de términos, la suma y lo cerca que está el cociente del número áureo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde aparece la sucesión de Fibonacci?", "acceptedAnswer": {"@type": "Answer", "text": "En la naturaleza (espirales de girasoles y piñas, ramificación de algunas plantas), en informática (algoritmos y estructuras de datos) y en el análisis técnico de bolsa, con los niveles de retroceso de Fibonacci."}}, {"@type": "Question", "name": "¿Por qué F(0) es 0?", "acceptedAnswer": {"@type": "Answer", "text": "Es el convenio más usado en matemáticas porque hace que muchas propiedades queden más limpias. Si tu libro empieza en F(1) = 1, F(2) = 1, los valores coinciden posición a posición desde F(1)."}}, {"@type": "Question", "name": "¿Cuál es el término 100?", "acceptedAnswer": {"@type": "Answer", "text": "F(100) = 354.224.848.179.261.915.075, un número de 21 cifras."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la sucesión de Fibonacci", "item": "https://todocalcula.es/sucesion-fibonacci/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de la sucesión de Fibonacci</span></nav>
+  <h1>Calculadora de la sucesión de Fibonacci</h1>
+  <p class="intro">Escribe qué término quieres (n). Empezamos con F(0) = 0 y F(1) = 1, y cada término es la suma de los dos anteriores.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="n"><span class="et">Posición del término (n)</span><input type="number" inputmode="decimal" step="1" min="0" max="5000" id="n" name="n" value="10"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La sucesión</h2>
+<code class="formula">F(0) = 0, F(1) = 1, F(n) = F(n − 1) + F(n − 2)</code>
+<p>Los primeros términos son 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89… Cada uno es la suma de los dos anteriores. Algunos libros empiezan en F(1) = F(2) = 1; el valor de cada posición es el mismo.</p>
+<h2>Ejemplo</h2>
+<p>F(10) = <strong>55</strong>. La suma de F(0) a F(10) es 143, que es F(12) − 1: la suma de los primeros términos siempre es el término dos posiciones más allá menos uno.</p>
+<h2>El número áureo</h2>
+<p>El cociente entre un término y el anterior se acerca cada vez más al número áureo, φ = (1 + √5) / 2 ≈ 1,6180339887. Ya F(10) / F(9) = 55 / 34 = 1,6176. Por eso también existe la fórmula de Binet: F(n) ≈ φⁿ / √5, redondeado al entero más cercano.</p>
+<p>La calculadora trabaja con enteros de precisión ilimitada, así que da todas las cifras exactas incluso para términos con cientos de dígitos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Dónde aparece la sucesión de Fibonacci?</summary><p>En la naturaleza (espirales de girasoles y piñas, ramificación de algunas plantas), en informática (algoritmos y estructuras de datos) y en el análisis técnico de bolsa, con los niveles de retroceso de Fibonacci.</p></details><details><summary>¿Por qué F(0) es 0?</summary><p>Es el convenio más usado en matemáticas porque hace que muchas propiedades queden más limpias. Si tu libro empieza en F(1) = 1, F(2) = 1, los valores coinciden posición a posición desde F(1).</p></details><details><summary>¿Cuál es el término 100?</summary><p>F(100) = 354.224.848.179.261.915.075, un número de 21 cifras.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../progresion-aritmetica-geometrica/"><strong>Calculadora de progresiones aritméticas y geométricas</strong><span>Calcula el término enésimo, el término general y la suma de los n primeros términos de una progresión aritmética o geométrica.</span></a><a class="tarjeta" href="../numeros-primos/"><strong>¿Es primo? Calculadora de números primos</strong><span>Comprueba si un número es primo, encuentra sus divisores y el primo anterior y siguiente, y obtén la lista de números primos hasta el número que quieras.</span></a><a class="tarjeta" href="../potencias/"><strong>Calculadora de potencias y notación científica</strong><span>Calcula cualquier potencia (base y exponente, también negativos o decimales) y pasa el resultado a notación científica.</span></a><a class="tarjeta" href="../factorial/"><strong>Calculadora de factorial</strong><span>Calcula el factorial n! y el doble factorial n!! de un número entero con todas sus cifras, el número de dígitos y los ceros en que termina.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = Number(v.n);
+if (!(n >= 0) || Math.floor(n) !== n) return "Escribe un número entero igual o mayor que 0.";
+if (n > 5000) return "El máximo es el término 5000.";
+var a = BigInt(0), b = BigInt(1), lista = [];
+for (var i = 0; i < n; i++) { if (i < 30) lista.push(a.toString()); var t = a + b; a = b; b = t; }
+var fn = a, fn1 = b;
+var suma = fn1 + fn - BigInt(1);
+var corto = function (s) {
+  if (s.length <= 30) return s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return s[0] + "," + s.slice(1, 6) + " × 10^" + (s.length - 1);
+};
+var fs = fn.toString();
+if (n < 30) lista.push(fs);
+var r = [
+  ["F(" + n + ")", corto(fs), "texto"],
+  ["Número de cifras", fs.length, "int"],
+  ["Suma de F(0) a F(" + n + ")", corto(suma.toString()), "texto"],
+  [n <= 29 ? "Términos de F(0) a F(" + n + ")" : "Primeros 30 términos", lista.join(", "), "texto"],
+];
+if (n >= 2) {
+  var prev = fn1 - fn, cociente;
+  if (fs.length < 300) cociente = Number(fn) / Number(prev);
+  else cociente = (1 + Math.sqrt(5)) / 2;
+  r.push(["F(" + n + ") / F(" + (n - 1) + ")", cociente.toFixed(10).replace(".", ","), "texto"]);
+}
+if (fs.length > 30) r.push(["Todas las cifras de F(" + n + ")", fs, "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el producto vectorial de dos vectores en 3D y el área del paralelogramo | TodoCalcula</title>
+<meta name="description" content="Calcula el producto vectorial u × v de dos vectores en el espacio, su módulo, el área del paralelogramo y del triángulo que forman y el ángulo entre ellos.">
+<link rel="canonical" href="https://todocalcula.es/producto-vectorial/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el producto vectorial de dos vectores en 3D y el área del paralelogramo | TodoCalcula">
+<meta property="og:description" content="Calcula el producto vectorial u × v de dos vectores en el espacio, su módulo, el área del paralelogramo y del triángulo que forman y el ángulo entre ellos.">
+<meta property="og:url" content="https://todocalcula.es/producto-vectorial/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de producto vectorial", "url": "https://todocalcula.es/producto-vectorial/", "description": "Calcula el producto vectorial u × v de dos vectores en el espacio, su módulo, el área del paralelogramo y del triángulo que forman y el ángulo entre ellos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es lo mismo u × v que v × u?", "acceptedAnswer": {"@type": "Answer", "text": "No: tienen el mismo módulo pero sentido contrario. v × u = −(u × v)."}}, {"@type": "Question", "name": "¿Qué diferencia hay con el producto escalar?", "acceptedAnswer": {"@type": "Answer", "text": "El producto escalar da un número (u · v = |u||v| cos θ) y sirve para ángulos y proyecciones. El vectorial da un vector perpendicular y sirve para áreas, normales a un plano y momentos de fuerza."}}, {"@type": "Question", "name": "¿Qué significa que salga (0, 0, 0)?", "acceptedAnswer": {"@type": "Answer", "text": "Que los vectores son paralelos (o alguno es nulo): no encierran ningún área."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de producto vectorial", "item": "https://todocalcula.es/producto-vectorial/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de producto vectorial</span></nav>
+  <h1>Calculadora de producto vectorial</h1>
+  <p class="intro">Escribe las tres componentes (x, y, z) de cada vector. Si trabajas en el plano, pon 0 en la z.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="u1"><span class="et">Primer vector u: componente x</span><input type="number" inputmode="decimal" step="any" id="u1" name="u1" value="1"></label><label class="campo" for="u2"><span class="et">Primer vector u: componente y</span><input type="number" inputmode="decimal" step="any" id="u2" name="u2" value="2"></label><label class="campo" for="u3"><span class="et">Primer vector u: componente z</span><input type="number" inputmode="decimal" step="any" id="u3" name="u3" value="3"></label><label class="campo" for="v1"><span class="et">Segundo vector v: componente x</span><input type="number" inputmode="decimal" step="any" id="v1" name="v1" value="4"></label><label class="campo" for="v2"><span class="et">Segundo vector v: componente y</span><input type="number" inputmode="decimal" step="any" id="v2" name="v2" value="5"></label><label class="campo" for="v3"><span class="et">Segundo vector v: componente z</span><input type="number" inputmode="decimal" step="any" id="v3" name="v3" value="6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula</h2>
+<code class="formula">u × v = (u₂v₃ − u₃v₂ ; u₃v₁ − u₁v₃ ; u₁v₂ − u₂v₁)</code>
+<p>Es el desarrollo del determinante con los vectores i, j, k en la primera fila y las componentes de u y v en las otras dos. El resultado es un vector perpendicular a u y a v, con el sentido que marca la regla de la mano derecha.</p>
+<h2>Módulo y áreas</h2>
+<code class="formula">|u × v| = |u| · |v| · sen θ</code>
+<p>El módulo es el área del paralelogramo que forman los dos vectores, y la mitad es el área del triángulo. El ángulo θ se calcula con atan2(|u × v|, u · v), que es preciso incluso con ángulos muy pequeños.</p>
+<h2>Ejemplo</h2>
+<p>Con u = (1, 2, 3) y v = (4, 5, 6): u × v = (2·6 − 3·5 ; 3·4 − 1·6 ; 1·5 − 2·4) = <strong>(−3, 6, −3)</strong>. Su módulo es √54 = 7,35, así que el paralelogramo mide 7,35 y el triángulo 3,67 unidades cuadradas. El ángulo entre ellos es de 12,93°.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es lo mismo u × v que v × u?</summary><p>No: tienen el mismo módulo pero sentido contrario. v × u = −(u × v).</p></details><details><summary>¿Qué diferencia hay con el producto escalar?</summary><p>El producto escalar da un número (u · v = |u||v| cos θ) y sirve para ángulos y proyecciones. El vectorial da un vector perpendicular y sirve para áreas, normales a un plano y momentos de fuerza.</p></details><details><summary>¿Qué significa que salga (0, 0, 0)?</summary><p>Que los vectores son paralelos (o alguno es nulo): no encierran ningún área.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../producto-escalar-vectores/"><strong>Producto escalar, módulo y ángulo entre dos vectores</strong><span>Calcula el producto escalar de dos vectores en 2D o 3D, sus módulos, el ángulo que forman y el producto vectorial, y si son perpendiculares o paralelos.</span></a><a class="tarjeta" href="../determinante-matriz/"><strong>Calculadora de determinante e inversa de una matriz 2x2 o 3x3</strong><span>Calcula el determinante de una matriz 2x2 o 3x3 (regla de Sarrus) y su matriz inversa, si existe.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../resolver-triangulo/"><strong>Calculadora para resolver triángulos: lados, ángulos y área</strong><span>Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "u1", "tipo": "numero"}, {"id": "u2", "tipo": "numero"}, {"id": "u3", "tipo": "numero"}, {"id": "v1", "tipo": "numero"}, {"id": "v2", "tipo": "numero"}, {"id": "v3", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var a = [Number(v.u1), Number(v.u2), Number(v.u3)], b = [Number(v.v1), Number(v.v2), Number(v.v3)];
+var c = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+var f = function (z) { if (Math.abs(z) < 1e-12) z = 0; return (Math.round(z * 1e6) / 1e6).toString().replace(".", ",").replace("-", "−"); };
+var mod = Math.hypot(c[0], c[1], c[2]);
+var na = Math.hypot(a[0], a[1], a[2]), nb = Math.hypot(b[0], b[1], b[2]);
+var r = [
+  ["u × v", "(" + f(c[0]) + "; " + f(c[1]) + "; " + f(c[2]) + ")", "texto"],
+  ["Módulo |u × v| = área del paralelogramo", mod, "num"],
+  ["Área del triángulo", mod / 2, "num"],
+];
+if (na > 0 && nb > 0) {
+  var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  r.push(["Ángulo entre u y v", Math.atan2(mod, dot) * 180 / Math.PI, "num"]);
+}
+if (mod === 0) r.push(["Ojo", "El resultado es el vector nulo: los vectores son paralelos o alguno es cero", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
