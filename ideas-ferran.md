@@ -10,11 +10,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 
 ### Ciencia: física y química (ciencia)
 
-- [ ] movimiento-rectilineo-uniforme — velocidad, distancia y tiempo en un MRU (ciencia)
-- [ ] mrua-aceleracion — MRUA: velocidad final, distancia y aceleración (ciencia)
-- [ ] tiro-parabolico — alcance, altura máxima y tiempo de vuelo de un tiro parabólico (ciencia)
-- [ ] segunda-ley-newton — fuerza, masa y aceleración (F = m·a) (ciencia)
-- [ ] trabajo-y-potencia-fisica — trabajo, potencia y energía de una fuerza (ciencia)
+- [x] movimiento-rectilineo-uniforme — velocidad, distancia y tiempo en un MRU (ciencia)
+- [x] mrua-aceleracion — MRUA: velocidad final, distancia y aceleración (ciencia)
+- [x] tiro-parabolico — alcance, altura máxima y tiempo de vuelo de un tiro parabólico (ciencia)
+- [x] segunda-ley-newton — fuerza, masa y aceleración (F = m·a) (ciencia)
+- [x] trabajo-y-potencia-fisica — trabajo, potencia y energía de una fuerza (ciencia)
 - [ ] presion-fuerza-area — presión a partir de la fuerza y la superficie (ciencia)
 - [ ] presion-hidrostatica — presión a una profundidad en agua u otro líquido (ciencia)
 - [ ] ley-gases-ideales — ecuación de los gases ideales PV = nRT (ciencia)

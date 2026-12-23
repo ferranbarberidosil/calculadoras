@@ -802,3 +802,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ingresos-recurrentes-arr — publicada el 2026-12-23
 - [x] rentabilidad-food-truck — publicada el 2026-12-23
 - [x] regresion-lineal — publicada el 2026-12-23
+- [x] movimiento-rectilineo-uniforme — publicada el 2026-12-23
+- [x] mrua-aceleracion — publicada el 2026-12-23
+- [x] tiro-parabolico — publicada el 2026-12-23
+- [x] segunda-ley-newton — publicada el 2026-12-23
+- [x] trabajo-y-potencia-fisica — publicada el 2026-12-23

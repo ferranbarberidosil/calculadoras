@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de tiro parabólico: alcance, altura máxima y tiempo | TodoCalcula</title>
+<meta name="description" content="Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.">
+<link rel="canonical" href="https://todocalcula.es/tiro-parabolico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de tiro parabólico: alcance, altura máxima y tiempo | TodoCalcula">
+<meta property="og:description" content="Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.">
+<meta property="og:url" content="https://todocalcula.es/tiro-parabolico/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de tiro parabólico", "url": "https://todocalcula.es/tiro-parabolico/", "description": "Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué 45° da el máximo alcance?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el alcance desde el suelo es v₀² · sen(2θ) / g, y sen(2θ) vale 1 (su máximo) cuando θ = 45°. Si se lanza desde una altura, el mejor ángulo es algo menor."}}, {"@type": "Question", "name": "¿Tiene en cuenta el aire?", "acceptedAnswer": {"@type": "Answer", "text": "No. Es el modelo ideal sin rozamiento. En la realidad el aire reduce el alcance y la altura, sobre todo a velocidades altas."}}, {"@type": "Question", "name": "¿Qué pasa si lanzo en horizontal desde una altura?", "acceptedAnswer": {"@type": "Answer", "text": "Pon un ángulo de 0° y la altura de lanzamiento. El tiempo de vuelo será √(2h/g) y el alcance, la velocidad por ese tiempo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de tiro parabólico", "item": "https://todocalcula.es/tiro-parabolico/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de tiro parabólico</span></nav>
+  <h1>Calculadora de tiro parabólico</h1>
+  <p class="intro">Pon la velocidad con la que sale el proyectil, el ángulo sobre la horizontal y la altura desde la que se lanza. No se tiene en cuenta el rozamiento del aire.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="v0"><span class="et">Velocidad inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="v0" name="v0" value="20"><span>m/s</span></div></label><label class="campo" for="ang"><span class="et">Ángulo de lanzamiento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="90" id="ang" name="ang" value="45"><span>°</span></div></label><label class="campo" for="h0"><span class="et">Altura de lanzamiento</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h0" name="h0" value="0"><span>m</span></div></label><label class="campo" for="g"><span class="et">Gravedad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="g" name="g" value="9.81"><span>m/s²</span></div><small>En la Tierra, 9,81 m/s². En la Luna, 1,62 m/s².</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula un tiro parabólico</h2>
+<p>El movimiento se divide en dos: en horizontal la velocidad es constante (MRU) y en vertical el proyectil frena y cae por la gravedad (MRUA).</p>
+<code class="formula">vx = v₀ · cos θ &nbsp;&nbsp; vy = v₀ · sen θ</code>
+<code class="formula">Altura máxima = h₀ + vy² / (2g)</code>
+<code class="formula">Tiempo de vuelo = (vy + √(vy² + 2·g·h₀)) / g</code>
+<code class="formula">Alcance = vx · tiempo de vuelo</code>
+<h2>Ejemplo</h2>
+<p>Un balón sale desde el suelo a 20 m/s con 45°. vy = vx = 14,14 m/s. Sube hasta 14,14² / 19,62 = <strong>10,19 m</strong>, vuela 2 · 14,14 / 9,81 = <strong>2,88 s</strong> y llega a 14,14 · 2,88 = <strong>40,8 m</strong>.</p>
+<p>Desde el suelo, el alcance máximo se consigue con 45°. Ángulos complementarios (30° y 60°) dan el mismo alcance, pero con distinta altura.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué 45° da el máximo alcance?</summary><p>Porque el alcance desde el suelo es v₀² · sen(2θ) / g, y sen(2θ) vale 1 (su máximo) cuando θ = 45°. Si se lanza desde una altura, el mejor ángulo es algo menor.</p></details><details><summary>¿Tiene en cuenta el aire?</summary><p>No. Es el modelo ideal sin rozamiento. En la realidad el aire reduce el alcance y la altura, sobre todo a velocidades altas.</p></details><details><summary>¿Qué pasa si lanzo en horizontal desde una altura?</summary><p>Pon un ángulo de 0° y la altura de lanzamiento. El tiempo de vuelo será √(2h/g) y el alcance, la velocidad por ese tiempo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../caida-libre/"><strong>Caída libre: tiempo y velocidad de caída</strong><span>Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.</span></a><a class="tarjeta" href="../seno-coseno-tangente/"><strong>Calculadora de seno, coseno y tangente</strong><span>Calcula el seno, el coseno y la tangente de un ángulo en grados o radianes, o el ángulo a partir de su valor (arcoseno, arcocoseno y arcotangente).</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../trabajo-y-potencia-fisica/"><strong>Calculadora de trabajo y potencia (física)</strong><span>Calcula el trabajo que hace una fuerza (W = F · d · cos θ) y la potencia desarrollada en vatios y caballos de vapor.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "v0", "tipo": "numero"}, {"id": "ang", "tipo": "numero"}, {"id": "h0", "tipo": "numero"}, {"id": "g", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.v0 > 0)) return "La velocidad inicial tiene que ser mayor que 0.";
+if (v.ang < 0 || v.ang > 90) return "El ángulo tiene que estar entre 0° y 90°.";
+if (!(v.g > 0)) return "La gravedad tiene que ser mayor que 0.";
+if (v.h0 < 0) return "La altura de lanzamiento no puede ser negativa.";
+var r = v.ang * Math.PI / 180, vx = v.v0 * Math.cos(r), vy = v.v0 * Math.sin(r);
+var t = (vy + Math.sqrt(vy * vy + 2 * v.g * v.h0)) / v.g;
+if (!(t > 0)) return "Con esos datos el proyectil no llega a volar (ángulo 0° desde el suelo).";
+var hmax = v.h0 + vy * vy / (2 * v.g);
+var vfy = vy - v.g * t;
+return [["Alcance horizontal (m)", vx * t, "num"], ["Altura máxima (m)", hmax, "num"],
+        ["Tiempo de vuelo (s)", t, "num"], ["Tiempo hasta la altura máxima (s)", vy / v.g, "num"],
+        ["Velocidad al caer (m/s)", Math.sqrt(vx * vx + vfy * vfy), "num"],
+        ["Velocidad horizontal (m/s)", vx, "num"], ["Velocidad vertical inicial (m/s)", vy, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
