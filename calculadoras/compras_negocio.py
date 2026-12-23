@@ -1840,4 +1840,245 @@ return [
         ],
         "relacionadas": ["margen-beneficio", "porcentaje", "precio-venta-amazon", "comision-ventas"],
     },
+    {
+        "slug": "cpm-cpc-ctr",
+        "titulo": "CPM, CPC y CTR de una campaña",
+        "titulo_seo": "Calculadora de CPM, CPC y CTR: métricas de una campaña de publicidad online",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el CPM, el CPC, el CTR y el coste por conversión de una campaña de publicidad a partir de la inversión, las impresiones y los clics.",
+        "palabras": ["cpm", "cpc", "ctr", "calcular cpm", "coste por clic", "coste por mil impresiones", "porcentaje de clics", "coste por conversion"],
+        "intro": "Escribe lo que has gastado en la campaña, las impresiones, los clics y las conversiones. Te damos las métricas principales para compararla con otras.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Inversión en la campaña", "valor": 500, "unidad": "€", "min": 0, "paso": 1},
+            {"id": "imp", "etiqueta": "Impresiones", "valor": 100000, "unidad": "impresiones", "min": 1, "paso": 1},
+            {"id": "cli", "etiqueta": "Clics", "valor": 1500, "unidad": "clics", "min": 0, "paso": 1},
+            {"id": "con", "etiqueta": "Conversiones (ventas, registros…)", "valor": 45, "unidad": "conversiones", "min": 0, "paso": 1, "ayuda": "Pon 0 si no las mides."},
+        ],
+        "calculo": r"""
+if (v.cli > v.imp) return "Los clics no pueden ser más que las impresiones.";
+if (v.con > v.cli) return "Las conversiones no pueden ser más que los clics.";
+var r = [
+  ["CPM (coste por mil impresiones)", v.inv / v.imp * 1000, "eur"],
+  ["CTR (porcentaje de clics)", v.cli / v.imp * 100, "pct"],
+];
+if (v.cli > 0) r.push(["CPC (coste por clic)", v.inv / v.cli, "eur"]);
+if (v.con > 0) {
+  r.push(["Tasa de conversión de los clics", v.con / v.cli * 100, "pct"]);
+  r.push(["Coste por conversión (CPA)", v.inv / v.con, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">CPM = inversión / impresiones × 1.000</code>
+<code class="formula">CTR = clics / impresiones × 100</code>
+<code class="formula">CPC = inversión / clics</code>
+<code class="formula">CPA = inversión / conversiones</code>
+<h2>Ejemplo</h2>
+<p>Una campaña de 500 € con 100.000 impresiones tiene un CPM de <strong>5 €</strong>. Con 1.500 clics, el CTR es del 1,5 % y cada clic cuesta 0,33 €. Si 45 de esos clics compran, la conversión es del 3 % y cada venta ha costado 11,11 € de publicidad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El CTR mide si el anuncio llama la atención; la conversión, si la página convence. Un CPC bajo no sirve de mucho si los clics no compran: la métrica que manda es el coste por conversión comparado con lo que ganas en cada venta.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen CTR?", "Depende mucho del canal: en anuncios de búsqueda suele ser bastante más alto que en anuncios gráficos o en redes sociales. Compara siempre con campañas parecidas tuyas."),
+            ("¿Relación entre CPM y CPC?", "CPC = CPM / (1.000 × CTR). Con un CPM de 5 € y un CTR del 1,5 %, el clic sale a 5 / 15 = 0,33 €."),
+            ("¿Qué coste por conversión me puedo permitir?", "Como máximo, el beneficio que te deja una venta (o el valor de vida del cliente, si repite). Por encima, la campaña pierde dinero."),
+        ],
+        "relacionadas": ["roas-publicidad", "tasa-conversion-ecommerce", "coste-adquisicion-cliente-cac", "roi-marketing"],
+    },
+    {
+        "slug": "churn-mrr-suscripciones",
+        "titulo": "Churn y MRR de un negocio de suscripción",
+        "titulo_seo": "Calculadora de churn y MRR: tasa de bajas e ingresos recurrentes de una suscripción",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la tasa de bajas (churn), el MRR, el ARR y cómo evolucionarán tus suscriptores e ingresos en los próximos meses.",
+        "palabras": ["churn", "tasa de churn", "mrr", "arr", "ingresos recurrentes", "tasa de cancelacion", "calcular churn suscripciones", "saas metricas"],
+        "intro": "Escribe cuántos clientes tenías a principio de mes, las altas y las bajas y la cuota media. Te damos el churn, el MRR y una proyección.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Clientes a principio de mes", "valor": 800, "unidad": "clientes", "min": 1, "paso": 1},
+            {"id": "alt", "etiqueta": "Altas en el mes", "valor": 60, "unidad": "clientes", "min": 0, "paso": 1},
+            {"id": "baj", "etiqueta": "Bajas en el mes", "valor": 40, "unidad": "clientes", "min": 0, "paso": 1},
+            {"id": "cuo", "etiqueta": "Cuota media mensual por cliente", "valor": 25, "unidad": "€", "min": 0, "paso": 0.5},
+            {"id": "mes", "etiqueta": "Meses a proyectar", "valor": 12, "unidad": "meses", "min": 1, "max": 120, "paso": 1},
+        ],
+        "calculo": r"""
+if (v.baj > v.ini) return "Las bajas no pueden ser más que los clientes de principio de mes.";
+var ch = v.baj / v.ini;
+var fin = v.ini + v.alt - v.baj;
+var n = fin;
+for (var i = 0; i < v.mes; i++) n = n * (1 - ch) + v.alt;
+var r = [
+  ["Churn mensual", ch * 100, "pct"],
+  ["Retención mensual", (1 - ch) * 100, "pct"],
+  ["Churn anual equivalente", (1 - Math.pow(1 - ch, 12)) * 100, "pct"],
+  ["Clientes a final de mes", fin, "int"],
+  ["MRR (ingresos recurrentes al mes)", fin * v.cuo, "eur"],
+  ["ARR (ingresos recurrentes al año)", fin * v.cuo * 12, "eur"],
+];
+if (ch > 0) {
+  r.push(["Vida media de un cliente", 1 / ch, "meses"]);
+  r.push(["Clientes máximos con estas altas y este churn", v.alt / ch, "int"]);
+}
+r.push(["Clientes previstos en " + v.mes + " meses", n, "int"]);
+r.push(["MRR previsto en " + v.mes + " meses", n * v.cuo, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">churn = bajas del mes / clientes a principio de mes</code>
+<code class="formula">MRR = clientes × cuota media mensual</code>
+<code class="formula">churn anual = 1 − (1 − churn mensual)<sup>12</sup></code>
+<code class="formula">clientes máximos = altas al mes / churn</code>
+<p>La proyección supone que cada mes entran las mismas altas y se va el mismo porcentaje de clientes.</p>
+<h2>Ejemplo</h2>
+<p>Con 800 clientes, 60 altas y 40 bajas, el churn es del <strong>5 %</strong> mensual (un 46 % al año) y acabas el mes con 820 clientes. A 25 € de media, el MRR es de 20.500 €. Un cliente dura de media 20 meses y, con 60 altas al mes, el negocio se estancaría en torno a 1.200 clientes.</p>
+<h2>Por qué importa tanto el churn</h2>
+<p>El número de clientes máximos muestra el techo: si no bajas el churn, por muchas altas que consigas el negocio deja de crecer al llegar a ese punto.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen churn?", "Depende del tipo de cliente y del precio. En suscripciones a empresas suele ser bastante más bajo que en suscripciones a particulares. Lo importante es que baje con el tiempo."),
+            ("¿Churn de clientes o de ingresos?", "Esta calculadora mide el churn de clientes. El de ingresos tiene en cuenta además las subidas y bajadas de plan de los que se quedan."),
+            ("¿Cómo se relaciona con el valor de vida del cliente?", "La vida media es 1 / churn. Multiplicada por la cuota y el margen, da el valor de vida del cliente (LTV)."),
+        ],
+        "relacionadas": ["valor-vida-cliente-ltv", "coste-adquisicion-cliente-cac", "ticket-medio", "variacion-porcentual"],
+    },
+    {
+        "slug": "fondo-de-maniobra",
+        "titulo": "Fondo de maniobra y ratios de liquidez",
+        "titulo_seo": "Calculadora del fondo de maniobra y de los ratios de liquidez, tesorería y disponibilidad",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el fondo de maniobra de una empresa y sus ratios de liquidez, prueba ácida y disponibilidad a partir del balance, con su interpretación.",
+        "palabras": ["fondo de maniobra", "capital circulante", "ratio de liquidez", "prueba acida", "ratio de tesoreria", "ratio de disponibilidad", "calcular fondo de maniobra"],
+        "intro": "Copia del balance el activo corriente desglosado y el pasivo corriente. Te damos el fondo de maniobra y los ratios de liquidez.",
+        "campos": [
+            {"id": "exi", "etiqueta": "Existencias", "valor": 40000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "deu", "etiqueta": "Clientes y otras cuentas a cobrar", "valor": 60000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "tes", "etiqueta": "Tesorería (caja y bancos)", "valor": 20000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "pc", "etiqueta": "Pasivo corriente (deudas a menos de un año)", "valor": 80000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var ac = v.exi + v.deu + v.tes;
+if (v.pc <= 0) return "Escribe un pasivo corriente mayor que 0.";
+var liq = ac / v.pc;
+var ver = liq < 1 ? "Riesgo: el activo corriente no cubre las deudas a corto plazo" : (liq < 1.5 ? "Ajustada: cubre las deudas con poco margen" : (liq <= 2.5 ? "Holgada" : "Muy alta: quizá hay recursos ociosos"));
+return [
+  ["Fondo de maniobra", ac - v.pc, "eur"],
+  ["Activo corriente", ac, "eur"],
+  ["Ratio de liquidez", liq, "num"],
+  ["Prueba ácida (sin existencias)", (v.deu + v.tes) / v.pc, "num"],
+  ["Ratio de disponibilidad (solo tesorería)", v.tes / v.pc, "num"],
+  ["Situación según la liquidez", ver, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">fondo de maniobra = activo corriente − pasivo corriente</code>
+<code class="formula">liquidez = activo corriente / pasivo corriente</code>
+<code class="formula">prueba ácida = (activo corriente − existencias) / pasivo corriente</code>
+<code class="formula">disponibilidad = tesorería / pasivo corriente</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 40.000 € en existencias, 60.000 € por cobrar y 20.000 € en el banco tiene 120.000 € de activo corriente. Si debe 80.000 € a corto plazo, su fondo de maniobra es de <strong>40.000 €</strong> y su liquidez de 1,5. Sin contar las existencias, la prueba ácida es 1: podría pagar todo lo que debe a corto con lo que cobra y lo que tiene.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un fondo de maniobra positivo indica que los bienes y derechos que se convierten en dinero en menos de un año cubren las deudas de ese plazo. Las referencias de la tabla son orientativas: un supermercado que cobra al contado y paga a 60 días puede vivir con un fondo de maniobra negativo sin problemas.</p>
+""",
+        "faq": [
+            ("¿Un fondo de maniobra negativo es malo?", "Suele ser una señal de alerta, pero no siempre: en negocios que cobran antes de pagar a los proveedores es normal."),
+            ("¿Por qué la prueba ácida quita las existencias?", "Porque son lo más difícil de convertir en dinero rápido: primero hay que venderlas y luego cobrarlas."),
+            ("¿De dónde saco los datos?", "Del balance de situación: el activo corriente y el pasivo corriente aparecen en apartados separados."),
+        ],
+        "relacionadas": ["periodo-medio-cobro-pago", "roe-roa-rentabilidad", "deuda-ebitda-empresa", "punto-equilibrio"],
+    },
+    {
+        "slug": "periodo-medio-cobro-pago",
+        "titulo": "Periodo medio de cobro, de pago y ciclo de caja",
+        "titulo_seo": "Calculadora del periodo medio de cobro, de pago y del ciclo de caja (periodo de maduración)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántos días tardas de media en cobrar a tus clientes y en pagar a tus proveedores, los días de existencias y el ciclo de caja.",
+        "palabras": ["periodo medio de cobro", "periodo medio de pago", "ciclo de caja", "periodo de maduracion", "dias de cobro", "pmc pmp", "ciclo de conversion de efectivo"],
+        "intro": "Escribe las ventas y compras del año y lo que tienes pendiente de cobrar, de pagar y en almacén. Te damos los días de cada parte y el ciclo de caja.",
+        "campos": [
+            {"id": "ven", "etiqueta": "Ventas del año", "valor": 600000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "cli", "etiqueta": "Saldo de clientes (pendiente de cobro)", "valor": 90000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "com", "etiqueta": "Compras del año", "valor": 400000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "pro", "etiqueta": "Saldo de proveedores (pendiente de pago)", "valor": 50000, "unidad": "€", "min": 0, "paso": 100},
+            {"id": "cv", "etiqueta": "Coste de las ventas del año", "valor": 380000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Pon 0 si no tienes existencias o no lo sabes."},
+            {"id": "exi", "etiqueta": "Existencias medias", "valor": 47500, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var pmc = v.cli / v.ven * 365;
+var pmp = v.pro / v.com * 365;
+var pmx = v.cv > 0 ? v.exi / v.cv * 365 : 0;
+var ciclo = pmx + pmc - pmp;
+return [
+  ["Periodo medio de cobro", pmc, "dias"],
+  ["Periodo medio de pago", pmp, "dias"],
+  ["Días de existencias", pmx, "dias"],
+  ["Ciclo de caja", ciclo, "dias"],
+  ["Dinero que necesitas financiar (aprox.)", Math.max(0, ciclo) * v.cv / 365, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">periodo medio de cobro = saldo de clientes / ventas × 365</code>
+<code class="formula">periodo medio de pago = saldo de proveedores / compras × 365</code>
+<code class="formula">días de existencias = existencias medias / coste de las ventas × 365</code>
+<code class="formula">ciclo de caja = días de existencias + cobro − pago</code>
+<h2>Ejemplo</h2>
+<p>Con 600.000 € de ventas y 90.000 € por cobrar, tardas <strong>54,75 días</strong> en cobrar. Con 400.000 € de compras y 50.000 € por pagar, pagas a 45,6 días. Las existencias duran 45,6 días. El ciclo de caja es de 45,6 + 54,75 − 45,6 = 54,75 días: ese es el tiempo que tu dinero está inmovilizado, unos 57.000 € que hay que financiar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más corto el ciclo de caja, menos dinero necesitas para funcionar. Se acorta cobrando antes, teniendo menos stock o pagando más tarde, dentro de los plazos legales.</p>
+""",
+        "faq": [
+            ("¿Incluyo el IVA en los saldos?", "Los saldos de clientes y proveedores suelen llevar IVA y las ventas y compras de la cuenta de resultados no. Para afinar, quita el IVA de los saldos o súmalo a ventas y compras."),
+            ("¿Qué plazo máximo de pago hay en España?", "La Ley 3/2004 de lucha contra la morosidad fija 30 días por defecto y permite pactar hasta 60 días entre empresas."),
+            ("¿Qué significa un ciclo de caja negativo?", "Que cobras y vendes antes de pagar a tus proveedores: ellos financian tu actividad, como pasa en muchos supermercados."),
+        ],
+        "relacionadas": ["fondo-de-maniobra", "rotacion-inventario", "interes-de-demora", "descuento-pronto-pago"],
+    },
+    {
+        "slug": "roe-roa-rentabilidad",
+        "titulo": "ROE y ROA: rentabilidad financiera y económica",
+        "titulo_seo": "Calculadora de ROE y ROA: rentabilidad financiera y económica de una empresa",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ROE (rentabilidad financiera) y el ROA (rentabilidad económica) de una empresa a partir del beneficio, el activo y el patrimonio neto.",
+        "palabras": ["roe", "roa", "rentabilidad financiera", "rentabilidad economica", "calcular roe", "calcular roa", "return on equity", "apalancamiento financiero"],
+        "intro": "Escribe el beneficio antes de intereses e impuestos, el beneficio neto, el activo total y el patrimonio neto. Te damos el ROE, el ROA y el efecto del endeudamiento.",
+        "campos": [
+            {"id": "bait", "etiqueta": "Beneficio antes de intereses e impuestos (BAII)", "valor": 120000, "unidad": "€", "paso": 1000},
+            {"id": "bn", "etiqueta": "Beneficio neto", "valor": 75000, "unidad": "€", "paso": 1000},
+            {"id": "act", "etiqueta": "Activo total", "valor": 1000000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "pn", "etiqueta": "Patrimonio neto (fondos propios)", "valor": 500000, "unidad": "€", "min": 1, "paso": 1000},
+            {"id": "ven", "etiqueta": "Ventas (opcional)", "valor": 1500000, "unidad": "€", "min": 0, "paso": 1000, "ayuda": "Para separar el margen y la rotación. Pon 0 si no lo necesitas."},
+        ],
+        "calculo": r"""
+if (v.pn > v.act) return "El patrimonio neto no puede ser mayor que el activo total.";
+var r = [
+  ["ROE (rentabilidad financiera)", v.bn / v.pn * 100, "pct"],
+  ["ROA (rentabilidad económica)", v.bait / v.act * 100, "pct"],
+  ["Apalancamiento (activo / patrimonio)", v.act / v.pn, "num"],
+  ["Endeudamiento (deudas / activo)", (v.act - v.pn) / v.act * 100, "pct"],
+];
+if (v.ven > 0) {
+  r.push(["Margen sobre ventas (BAII / ventas)", v.bait / v.ven * 100, "pct"]);
+  r.push(["Rotación del activo (ventas / activo)", v.ven / v.act, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ROE = beneficio neto / patrimonio neto × 100</code>
+<code class="formula">ROA = BAII / activo total × 100</code>
+<code class="formula">ROA = margen sobre ventas × rotación del activo</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con 1.000.000 € de activo, financiada a medias con fondos propios y deuda, gana 120.000 € antes de intereses e impuestos y 75.000 € netos. Su ROA es del <strong>12 %</strong> y su ROE del <strong>15 %</strong>. Con 1.500.000 € de ventas, el margen es del 8 % y el activo rota 1,5 veces al año (8 % × 1,5 = 12 %).</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ROA mide lo bien que la empresa rentabiliza todo lo que tiene, sin importar cómo se financia. El ROE mide lo que ganan los socios por cada euro que han puesto. Si el ROA es mayor que el coste de la deuda, endeudarse sube el ROE (apalancamiento positivo); si es menor, lo baja.</p>
+""",
+        "faq": [
+            ("¿Por qué el ROA usa el BAII y el ROE el beneficio neto?", "El ROA mide la rentabilidad de los activos antes de pagar a quien los financia (bancos y Hacienda); el ROE, lo que queda para los socios. Algunas fuentes usan el beneficio neto en los dos: elige un criterio y úsalo siempre."),
+            ("¿Qué es un buen ROE?", "Depende del sector y del riesgo. Lo útil es compararlo con empresas parecidas y con lo que el socio podría ganar en otra inversión de riesgo similar."),
+            ("¿Uso el activo de final de año o el medio?", "Lo más preciso es la media entre el principio y el final del año, sobre todo si la empresa ha crecido mucho."),
+        ],
+        "relacionadas": ["fondo-de-maniobra", "deuda-ebitda-empresa", "margen-beneficio", "apalancamiento-rentabilidad"],
+    },
 ]

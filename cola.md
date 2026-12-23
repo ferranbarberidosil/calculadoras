@@ -20,16 +20,26 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] horas-formacion-anual — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) horas de formación pagada que me corresponden y cuántas tengo acumuladas (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
-- [ ] cpm-cpc-ctr — CPM, CPC y CTR de una campaña de publicidad (compras-y-negocio)
-- [ ] churn-mrr-suscripciones — churn y evolución de los ingresos recurrentes (MRR) de un negocio de suscripción (compras-y-negocio)
-- [ ] fondo-de-maniobra — fondo de maniobra y ratios de liquidez de una empresa (compras-y-negocio)
-- [ ] periodo-medio-cobro-pago — periodo medio de cobro y de pago y ciclo de caja (compras-y-negocio)
-- [ ] roe-roa-rentabilidad — ROE y ROA: rentabilidad financiera y económica de una empresa (compras-y-negocio)
+- [ ] margen-contribucion — margen de contribución unitario y total, y ratio sobre ventas (compras-y-negocio)
+- [ ] ebitda-margen — EBITDA y margen EBITDA a partir de la cuenta de resultados (compras-y-negocio)
+- [ ] periodo-recuperacion-payback — en cuánto tiempo recupero una inversión (payback simple y descontado) (compras-y-negocio)
+- [ ] apalancamiento-operativo — grado de apalancamiento operativo: cuánto sube el beneficio si suben las ventas (compras-y-negocio)
+- [ ] nps-clientes — Net Promoter Score (NPS) de una encuesta de clientes (compras-y-negocio)
+- [ ] descuento-ventas-extra-necesarias — cuánto más tengo que vender para compensar un descuento (compras-y-negocio)
+- [ ] umbral-envio-gratis — a partir de qué importe ofrecer el envío gratis sin perder dinero (compras-y-negocio)
+- [ ] plan-anual-o-mensual — descuento real de pagar un plan anual frente al mensual (compras-y-negocio)
+- [ ] cuota-de-mercado — cuota de mercado de una empresa y ventas necesarias para una cuota objetivo (compras-y-negocio)
+- [ ] elasticidad-precio-demanda — elasticidad precio de la demanda e ingresos al cambiar el precio (compras-y-negocio)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] cpm-cpc-ctr — publicada el 2026-12-23
+- [x] churn-mrr-suscripciones — publicada el 2026-12-23
+- [x] fondo-de-maniobra — publicada el 2026-12-23
+- [x] periodo-medio-cobro-pago — publicada el 2026-12-23
+- [x] roe-roa-rentabilidad — publicada el 2026-12-23
 - [x] punto-pedido-stock-seguridad — publicada el 2026-12-23
 - [x] cantidad-economica-pedido — publicada el 2026-12-23
 - [x] tasa-conversion-ecommerce — publicada el 2026-12-23

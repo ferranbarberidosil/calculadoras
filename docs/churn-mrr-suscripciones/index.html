@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de churn y MRR: tasa de bajas e ingresos recurrentes de una suscripción | TodoCalcula</title>
+<meta name="description" content="Calcula la tasa de bajas (churn), el MRR, el ARR y cómo evolucionarán tus suscriptores e ingresos en los próximos meses.">
+<link rel="canonical" href="https://todocalcula.es/churn-mrr-suscripciones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de churn y MRR: tasa de bajas e ingresos recurrentes de una suscripción | TodoCalcula">
+<meta property="og:description" content="Calcula la tasa de bajas (churn), el MRR, el ARR y cómo evolucionarán tus suscriptores e ingresos en los próximos meses.">
+<meta property="og:url" content="https://todocalcula.es/churn-mrr-suscripciones/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Churn y MRR de un negocio de suscripción", "url": "https://todocalcula.es/churn-mrr-suscripciones/", "description": "Calcula la tasa de bajas (churn), el MRR, el ARR y cómo evolucionarán tus suscriptores e ingresos en los próximos meses.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un buen churn?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del tipo de cliente y del precio. En suscripciones a empresas suele ser bastante más bajo que en suscripciones a particulares. Lo importante es que baje con el tiempo."}}, {"@type": "Question", "name": "¿Churn de clientes o de ingresos?", "acceptedAnswer": {"@type": "Answer", "text": "Esta calculadora mide el churn de clientes. El de ingresos tiene en cuenta además las subidas y bajadas de plan de los que se quedan."}}, {"@type": "Question", "name": "¿Cómo se relaciona con el valor de vida del cliente?", "acceptedAnswer": {"@type": "Answer", "text": "La vida media es 1 / churn. Multiplicada por la cuota y el margen, da el valor de vida del cliente (LTV)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Churn y MRR de un negocio de suscripción", "item": "https://todocalcula.es/churn-mrr-suscripciones/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Churn y MRR de un negocio de suscripción</span></nav>
+  <h1>Churn y MRR de un negocio de suscripción</h1>
+  <p class="intro">Escribe cuántos clientes tenías a principio de mes, las altas y las bajas y la cuota media. Te damos el churn, el MRR y una proyección.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ini"><span class="et">Clientes a principio de mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="ini" name="ini" value="800"><span>clientes</span></div></label><label class="campo" for="alt"><span class="et">Altas en el mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="alt" name="alt" value="60"><span>clientes</span></div></label><label class="campo" for="baj"><span class="et">Bajas en el mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="baj" name="baj" value="40"><span>clientes</span></div></label><label class="campo" for="cuo"><span class="et">Cuota media mensual por cliente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="0.5" min="0" id="cuo" name="cuo" value="25"><span>€</span></div></label><label class="campo" for="mes"><span class="et">Meses a proyectar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" max="120" id="mes" name="mes" value="12"><span>meses</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<code class="formula">churn = bajas del mes / clientes a principio de mes</code>
+<code class="formula">MRR = clientes × cuota media mensual</code>
+<code class="formula">churn anual = 1 − (1 − churn mensual)<sup>12</sup></code>
+<code class="formula">clientes máximos = altas al mes / churn</code>
+<p>La proyección supone que cada mes entran las mismas altas y se va el mismo porcentaje de clientes.</p>
+<h2>Ejemplo</h2>
+<p>Con 800 clientes, 60 altas y 40 bajas, el churn es del <strong>5 %</strong> mensual (un 46 % al año) y acabas el mes con 820 clientes. A 25 € de media, el MRR es de 20.500 €. Un cliente dura de media 20 meses y, con 60 altas al mes, el negocio se estancaría en torno a 1.200 clientes.</p>
+<h2>Por qué importa tanto el churn</h2>
+<p>El número de clientes máximos muestra el techo: si no bajas el churn, por muchas altas que consigas el negocio deja de crecer al llegar a ese punto.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un buen churn?</summary><p>Depende del tipo de cliente y del precio. En suscripciones a empresas suele ser bastante más bajo que en suscripciones a particulares. Lo importante es que baje con el tiempo.</p></details><details><summary>¿Churn de clientes o de ingresos?</summary><p>Esta calculadora mide el churn de clientes. El de ingresos tiene en cuenta además las subidas y bajadas de plan de los que se quedan.</p></details><details><summary>¿Cómo se relaciona con el valor de vida del cliente?</summary><p>La vida media es 1 / churn. Multiplicada por la cuota y el margen, da el valor de vida del cliente (LTV).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../valor-vida-cliente-ltv/"><strong>Valor de vida del cliente (LTV)</strong><span>Calcula el valor de vida de un cliente (LTV) en ventas y en margen, el ratio LTV/CAC y cuánto puedes gastar como máximo en captar un cliente.</span></a><a class="tarjeta" href="../coste-adquisicion-cliente-cac/"><strong>Coste de adquisición de clientes (CAC)</strong><span>Calcula el coste de adquisición de cliente (CAC) con tus gastos de marketing y ventas, y los meses que tardas en recuperarlo con el margen de cada cliente.</span></a><a class="tarjeta" href="../ticket-medio/"><strong>Ticket medio y ventas necesarias</strong><span>Calcula el ticket medio de tu negocio, los artículos por ticket y cuántas ventas o qué ticket necesitas para llegar a tu objetivo de facturación.</span></a><a class="tarjeta" href="../variacion-porcentual/"><strong>Calculadora de variación porcentual</strong><span>Calcula el porcentaje de aumento o disminución entre dos valores: precios, ventas, visitas o cualquier dato.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ini", "tipo": "numero"}, {"id": "alt", "tipo": "numero"}, {"id": "baj", "tipo": "numero"}, {"id": "cuo", "tipo": "numero"}, {"id": "mes", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (v.baj > v.ini) return "Las bajas no pueden ser más que los clientes de principio de mes.";
+var ch = v.baj / v.ini;
+var fin = v.ini + v.alt - v.baj;
+var n = fin;
+for (var i = 0; i < v.mes; i++) n = n * (1 - ch) + v.alt;
+var r = [
+  ["Churn mensual", ch * 100, "pct"],
+  ["Retención mensual", (1 - ch) * 100, "pct"],
+  ["Churn anual equivalente", (1 - Math.pow(1 - ch, 12)) * 100, "pct"],
+  ["Clientes a final de mes", fin, "int"],
+  ["MRR (ingresos recurrentes al mes)", fin * v.cuo, "eur"],
+  ["ARR (ingresos recurrentes al año)", fin * v.cuo * 12, "eur"],
+];
+if (ch > 0) {
+  r.push(["Vida media de un cliente", 1 / ch, "meses"]);
+  r.push(["Clientes máximos con estas altas y este churn", v.alt / ch, "int"]);
+}
+r.push(["Clientes previstos en " + v.mes + " meses", n, "int"]);
+r.push(["MRR previsto en " + v.mes + " meses", n * v.cuo, "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
