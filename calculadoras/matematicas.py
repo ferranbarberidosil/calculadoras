@@ -4003,4 +4003,347 @@ return r;
         ],
         "relacionadas": ["progresion-aritmetica-geometrica", "numeros-primos", "potencias", "factorial"],
     },
+    {
+        "slug": "distribucion-poisson",
+        "titulo": "Calculadora de la distribución de Poisson",
+        "titulo_seo": "Distribución de Poisson: probabilidad de k sucesos, acumulada y al menos k",
+        "categoria": "matematicas",
+        "descripcion": "Calcula con la distribución de Poisson la probabilidad de que ocurran exactamente k sucesos, como máximo k o al menos k, sabiendo la media λ.",
+        "palabras": ["distribucion de poisson", "poisson", "probabilidad poisson", "poisson acumulada", "lambda poisson", "sucesos raros", "calculadora poisson"],
+        "intro": "Escribe cuántos sucesos ocurren de media en el intervalo (λ) y cuántos quieres comprobar (k). Por ejemplo: llegan 3 clientes por hora de media, ¿qué probabilidad hay de que lleguen 5?",
+        "campos": [
+            {"id": "l", "etiqueta": "Media de sucesos en el intervalo (λ)", "valor": 3, "min": 0, "paso": "any"},
+            {"id": "k", "etiqueta": "Número de sucesos (k)", "valor": 2, "min": 0, "max": 10000, "paso": 1},
+        ],
+        "calculo": r"""
+var l = Number(v.l), k = Number(v.k);
+if (!(l > 0)) return "La media λ tiene que ser mayor que 0.";
+if (l > 100000) return "La media máxima es 100.000.";
+if (!(k >= 0) || Math.floor(k) !== k) return "El número de sucesos tiene que ser un entero igual o mayor que 0.";
+if (k > 10000) return "El máximo es k = 10.000.";
+var lf = 0, menos = 0, exacta = 0;
+for (var i = 0; i <= k; i++) {
+  if (i > 0) lf += Math.log(i);
+  var q = Math.exp(-l + i * Math.log(l) - lf);
+  menos += q;
+  if (i === k) exacta = q;
+}
+menos = Math.min(1, menos);
+var antes = Math.max(0, menos - exacta);
+var f6 = function (x) { return x === 0 ? "0" : x < 0.0001 ? x.toExponential(4).replace(".", ",") : (Math.round(x * 1e6) / 1e6).toString().replace(".", ","); };
+return [
+  ["P(X = " + k + "), exactamente " + k, exacta * 100, "pct"],
+  ["P(X ≤ " + k + "), como máximo " + k, menos * 100, "pct"],
+  ["P(X ≥ " + k + "), al menos " + k, Math.max(0, 1 - antes) * 100, "pct"],
+  ["P(X < " + k + "), menos de " + k, antes * 100, "pct"],
+  ["P(X > " + k + "), más de " + k, Math.max(0, 1 - menos) * 100, "pct"],
+  ["P(X = " + k + ") en tanto por uno", f6(exacta), "texto"],
+  ["Media y varianza (λ)", l, "num"],
+  ["Desviación típica (√λ)", Math.sqrt(l), "num"],
+];
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">P(X = k) = e^(−λ) · λ^k / k!</code>
+<p>λ es el número medio de sucesos en el intervalo (una hora, un día, un kilómetro, una página…) y k el número de sucesos cuya probabilidad quieres saber. Para «como máximo k» se suman las probabilidades de 0, 1, …, k; «al menos k» es 1 menos la probabilidad de que haya menos de k.</p>
+<h2>Ejemplo</h2>
+<p>A una tienda llegan de media 3 clientes por hora. La probabilidad de que en una hora lleguen exactamente 2 es e^(−3) · 3² / 2! = 0,0498 · 4,5 = <strong>22,40 %</strong>. La de que lleguen como máximo 2 es e^(−3) · (1 + 3 + 4,5) = 42,32 %, así que la de que lleguen 3 o más es 57,68 %.</p>
+<h2>Cuándo se puede usar</h2>
+<p>La distribución de Poisson describe sucesos que ocurren de uno en uno, de forma independiente y a un ritmo medio constante: llamadas a una centralita, averías, accidentes, erratas en un libro. En la distribución de Poisson la media y la varianza son iguales a λ. Si el intervalo cambia, λ cambia en proporción: 3 clientes por hora son 1,5 por media hora.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay con la distribución binomial?", "La binomial cuenta éxitos en un número fijo de intentos. La de Poisson cuenta sucesos en un intervalo sin un máximo de intentos. Cuando n es grande y p pequeña, la binomial se parece mucho a una Poisson con λ = n · p."),
+            ("¿Puede λ tener decimales?", "Sí: λ es una media y puede ser 2,7. Lo que tiene que ser entero es k, el número de sucesos."),
+            ("¿Cómo calculo λ para otro intervalo?", "Multiplica o divide en proporción. Si hay 12 llamadas al día de media (8 horas), en una hora hay λ = 1,5."),
+        ],
+        "relacionadas": ["distribucion-binomial", "distribucion-normal", "probabilidad", "factorial"],
+    },
+    {
+        "slug": "teorema-bayes",
+        "titulo": "Calculadora del teorema de Bayes",
+        "titulo_seo": "Teorema de Bayes: probabilidad real de un positivo, falsos positivos y valor predictivo",
+        "categoria": "matematicas",
+        "descripcion": "Aplica el teorema de Bayes a una prueba: probabilidad de tener algo si da positivo, falsos positivos y valores predictivos según la prevalencia.",
+        "palabras": ["teorema de bayes", "probabilidad condicionada", "falsos positivos", "valor predictivo positivo", "sensibilidad especificidad", "bayes calculadora", "probabilidad a posteriori"],
+        "intro": "Escribe cuántas personas tienen de verdad la condición (prevalencia) y lo fiable que es la prueba. Te decimos qué probabilidad hay de tenerla si das positivo y si das negativo.",
+        "campos": [
+            {"id": "prev", "etiqueta": "Prevalencia o probabilidad previa", "valor": 1, "min": 0, "max": 100, "paso": "any", "unidad": "%", "ayuda": "Qué parte de la población tiene la condición antes de hacer la prueba."},
+            {"id": "sens", "etiqueta": "Sensibilidad de la prueba", "valor": 99, "min": 0, "max": 100, "paso": "any", "unidad": "%", "ayuda": "De los que la tienen, cuántos dan positivo."},
+            {"id": "esp", "etiqueta": "Especificidad de la prueba", "valor": 95, "min": 0, "max": 100, "paso": "any", "unidad": "%", "ayuda": "De los que no la tienen, cuántos dan negativo."},
+        ],
+        "calculo": r"""
+var p = Number(v.prev) / 100, s = Number(v.sens) / 100, e = Number(v.esp) / 100;
+if (!(p >= 0 && p <= 1) || !(s >= 0 && s <= 1) || !(e >= 0 && e <= 1)) return "Los tres porcentajes tienen que estar entre 0 y 100 %.";
+var vp = p * s, fp = (1 - p) * (1 - e), fn = p * (1 - s), vn = (1 - p) * e;
+var pos = vp + fp, neg = fn + vn;
+var n = 10000, r0 = function (x) { return Math.round(x * n).toLocaleString("es-ES"); };
+var r = [];
+r.push(["Probabilidad de tenerla si das positivo", pos > 0 ? vp / pos * 100 : 0, "pct"]);
+r.push(["Probabilidad de no tenerla si das negativo", neg > 0 ? vn / neg * 100 : 0, "pct"]);
+r.push(["Probabilidad de tenerla aunque des negativo", neg > 0 ? fn / neg * 100 : 0, "pct"]);
+r.push(["Personas que dan positivo", pos * 100, "pct"]);
+r.push(["De cada 10.000 personas", r0(pos) + " dan positivo: " + r0(vp) + " la tienen y " + r0(fp) + " son falsos positivos", "texto"]);
+r.push(["Falsos negativos por cada 10.000", r0(fn), "texto"]);
+if (pos > 0 && fp > vp) r.push(["Ojo", "Hay más falsos positivos que positivos verdaderos: un positivo no basta para confirmarlo", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">P(A | +) = P(+ | A) · P(A) / [ P(+ | A) · P(A) + P(+ | no A) · P(no A) ]</code>
+<p>P(A) es la prevalencia, P(+ | A) la sensibilidad y P(+ | no A) = 1 − especificidad, la tasa de falsos positivos. El resultado, P(A | +), es el <strong>valor predictivo positivo</strong>: la probabilidad real de tener la condición cuando la prueba sale positiva.</p>
+<h2>Ejemplo</h2>
+<p>Una enfermedad la tiene el 1 % de la población y la prueba tiene una sensibilidad del 99 % y una especificidad del 95 %. De cada 10.000 personas, 100 la tienen y 99 dan positivo; de las 9.900 sanas, el 5 % (495) también dan positivo. Así que de 594 positivos solo 99 están enfermos: <strong>16,67 %</strong>.</p>
+<h2>Por qué sorprende</h2>
+<p>Cuando la condición es rara, incluso una prueba muy buena da más falsos positivos que verdaderos, porque se aplica a muchísimas personas sanas. Por eso en medicina un positivo de cribado se confirma con una segunda prueba. Si la probabilidad previa es alta (por ejemplo, ya hay síntomas), el mismo positivo es mucho más fiable.</p>
+""",
+        "faq": [
+            ("¿Qué es la sensibilidad y la especificidad?", "La sensibilidad es el porcentaje de personas con la condición que la prueba detecta. La especificidad es el porcentaje de personas sin la condición que dan negativo. Una prueba con 95 % de especificidad da un 5 % de falsos positivos."),
+            ("¿Sirve para algo que no sea medicina?", "Sí: filtros de spam, detección de fraude, controles de calidad o cualquier situación en la que una señal imperfecta te hace cambiar la probabilidad de algo."),
+            ("¿Qué pasa si repito la prueba y vuelve a dar positivo?", "Usa como nueva prevalencia el resultado del primer positivo (16,67 % en el ejemplo) y vuelve a calcular: con un segundo positivo independiente sube al 79,8 %."),
+        ],
+        "relacionadas": ["probabilidad", "distribucion-binomial", "porcentaje-de-un-total", "prueba-chi-cuadrado"],
+    },
+    {
+        "slug": "coeficiente-variacion",
+        "titulo": "Calculadora del coeficiente de variación",
+        "titulo_seo": "Coeficiente de variación de una lista de datos y comparación de dos grupos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el coeficiente de variación (CV) de una lista de datos, con la media y la desviación típica, y compara la dispersión de dos grupos.",
+        "palabras": ["coeficiente de variacion", "cv estadistica", "coeficiente de variacion de pearson", "dispersion relativa", "comparar dispersion", "desviacion entre media"],
+        "intro": "Pega los datos separados por espacios o punto y coma. Si quieres comparar con otro grupo, escribe también la segunda lista.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Datos del grupo 1", "tipo": "texto", "valor": "2 4 4 4 5 5 7 9", "ejemplo": "Por ejemplo: 2 4 4 4 5 5 7 9"},
+            {"id": "datos2", "etiqueta": "Datos del grupo 2 (opcional)", "tipo": "texto", "valor": "", "ejemplo": "Por ejemplo: 150 162 158 171 165"},
+            {"id": "t", "etiqueta": "Los datos son", "tipo": "opciones", "valor": "muestra", "opciones": [("muestra", "Una muestra (divide entre n − 1)"), ("poblacion", "Toda la población (divide entre n)")]},
+        ],
+        "calculo": r"""
+function leer(txt) {
+  var trozos = String(txt || "").trim().split(/[\s;]+/), xs = [];
+  for (var i = 0; i < trozos.length; i++) {
+    var t = trozos[i].replace(/,$/, "");
+    if (t === "") continue;
+    var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+    for (var j = 0; j < partes.length; j++) {
+      if (partes[j] === "") continue;
+      var n = Number(partes[j].replace(",", "."));
+      if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+      xs.push(n);
+    }
+  }
+  return xs;
+}
+function cv(xs) {
+  var n = xs.length, m = xs.reduce(function (a, b) { return a + b; }, 0) / n;
+  var sc = xs.reduce(function (a, x) { return a + (x - m) * (x - m); }, 0);
+  var sd = Math.sqrt(sc / (v.t === "poblacion" ? n : n - 1));
+  return { n: n, m: m, sd: sd, cv: m !== 0 ? sd / Math.abs(m) * 100 : NaN };
+}
+var a = leer(v.datos);
+if (typeof a === "string") return a;
+if (a.length < 2) return "Escribe al menos 2 datos en el grupo 1.";
+var A = cv(a);
+if (A.m === 0) return "La media del grupo 1 es 0: el coeficiente de variación no se puede calcular.";
+var nivel = function (c) { return c < 15 ? "Dispersión baja: datos homogéneos" : c < 30 ? "Dispersión moderada" : "Dispersión alta: datos heterogéneos"; };
+var r = [
+  ["Coeficiente de variación del grupo 1", A.cv, "pct"],
+  ["Interpretación", nivel(A.cv), "texto"],
+  ["Media del grupo 1", A.m, "num"],
+  ["Desviación típica del grupo 1", A.sd, "num"],
+  ["Número de datos del grupo 1", A.n, "int"],
+];
+var b = leer(v.datos2);
+if (typeof b === "string") return b;
+if (b.length >= 2) {
+  var B = cv(b);
+  if (B.m === 0) return "La media del grupo 2 es 0: el coeficiente de variación no se puede calcular.";
+  r.push(["Coeficiente de variación del grupo 2", B.cv, "pct"]);
+  r.push(["Media y desviación del grupo 2", B.m.toLocaleString("es-ES", { maximumFractionDigits: 4 }) + " y " + B.sd.toLocaleString("es-ES", { maximumFractionDigits: 4 }), "texto"]);
+  r.push(["¿Cuál es más disperso?", Math.abs(A.cv - B.cv) < 1e-9 ? "Los dos tienen la misma dispersión relativa" : (A.cv > B.cv ? "El grupo 1" : "El grupo 2") + " (en proporción a su media)", "texto"]);
+} else if (b.length === 1) {
+  r.push(["Grupo 2", "Escribe al menos 2 datos para compararlo", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">CV = desviación típica / |media| × 100</code>
+<p>El coeficiente de variación mide la dispersión en relación con la media, así que no tiene unidades. Sirve para comparar la variabilidad de datos con escalas o unidades distintas: pesos y alturas, precios en euros y en dólares, o un producto barato con uno caro.</p>
+<h2>Ejemplo</h2>
+<p>Los datos 2, 4, 4, 4, 5, 5, 7 y 9 tienen media 5. La suma de los cuadrados de las desviaciones es 32. Como población, la desviación típica es √(32 / 8) = 2 y el CV es 2 / 5 = <strong>40 %</strong>. Como muestra, la desviación es √(32 / 7) = 2,14 y el CV, 42,76 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación, un CV por debajo del 15 % indica datos bastante homogéneos, entre el 15 y el 30 % una dispersión moderada, y por encima del 30 % datos muy dispersos, en los que la media representa peor al conjunto. Estos umbrales son orientativos y cambian según el campo. El CV solo tiene sentido con datos de escala de razón (con un cero real, todos positivos): no lo uses con temperaturas en grados o con datos que tienen media cercana a cero.</p>
+""",
+        "faq": [
+            ("¿Uso muestra o población?", "Si tus datos son todos los casos que te interesan, población. Si son una parte con la que quieres sacar conclusiones de un grupo mayor, muestra: es lo más habitual."),
+            ("¿Por qué no comparar directamente las desviaciones típicas?", "Porque dependen de la escala: una desviación de 5 kg es mucha en recién nacidos y poca en adultos. El CV divide entre la media y permite comparar."),
+            ("¿Puede el coeficiente de variación ser mayor que 100 %?", "Sí, cuando la desviación típica es mayor que la media. Pasa con datos muy dispersos, como ingresos o ventas con algunos valores enormes."),
+        ],
+        "relacionadas": ["desviacion-tipica", "media-mediana-moda", "percentiles-cuartiles", "puntuacion-z"],
+    },
+    {
+        "slug": "sistema-ecuaciones-3x3",
+        "titulo": "Resolver un sistema de 3 ecuaciones con 3 incógnitas",
+        "titulo_seo": "Calculadora de sistemas de ecuaciones 3x3 por la regla de Cramer",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve un sistema de tres ecuaciones lineales con tres incógnitas (x, y, z) por Cramer, con los determinantes y el tipo de sistema.",
+        "palabras": ["sistema de ecuaciones 3x3", "sistema 3 ecuaciones 3 incognitas", "regla de cramer 3x3", "resolver sistema lineal", "ecuaciones con x y z", "metodo de gauss"],
+        "intro": "Escribe los coeficientes de cada ecuación de la forma a·x + b·y + c·z = d. Si una incógnita no aparece, su coeficiente es 0.",
+        "campos": [
+            {"id": "a1", "etiqueta": "Ecuación 1: coeficiente de x", "valor": 2, "paso": "any"},
+            {"id": "b1", "etiqueta": "Ecuación 1: coeficiente de y", "valor": 1, "paso": "any"},
+            {"id": "c1", "etiqueta": "Ecuación 1: coeficiente de z", "valor": -1, "paso": "any"},
+            {"id": "d1", "etiqueta": "Ecuación 1: término independiente", "valor": 8, "paso": "any"},
+            {"id": "a2", "etiqueta": "Ecuación 2: coeficiente de x", "valor": -3, "paso": "any"},
+            {"id": "b2", "etiqueta": "Ecuación 2: coeficiente de y", "valor": -1, "paso": "any"},
+            {"id": "c2", "etiqueta": "Ecuación 2: coeficiente de z", "valor": 2, "paso": "any"},
+            {"id": "d2", "etiqueta": "Ecuación 2: término independiente", "valor": -11, "paso": "any"},
+            {"id": "a3", "etiqueta": "Ecuación 3: coeficiente de x", "valor": -2, "paso": "any"},
+            {"id": "b3", "etiqueta": "Ecuación 3: coeficiente de y", "valor": 1, "paso": "any"},
+            {"id": "c3", "etiqueta": "Ecuación 3: coeficiente de z", "valor": 2, "paso": "any"},
+            {"id": "d3", "etiqueta": "Ecuación 3: término independiente", "valor": -3, "paso": "any"},
+        ],
+        "calculo": r"""
+var M = [[+v.a1, +v.b1, +v.c1, +v.d1], [+v.a2, +v.b2, +v.c2, +v.d2], [+v.a3, +v.b3, +v.c3, +v.d3]];
+for (var i = 0; i < 3; i++) for (var j = 0; j < 4; j++) if (!isFinite(M[i][j])) return "Rellena todos los coeficientes (pon 0 si una incógnita no aparece).";
+function det(c0, c1, c2) {
+  var m = M.map(function (f) { return [f[c0], f[c1], f[c2]]; });
+  return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+}
+function rango(cols) {
+  var m = M.map(function (f) { return cols.map(function (c) { return f[c]; }); }), r = 0;
+  var esc = Math.max.apply(null, m.map(function (f) { return Math.max.apply(null, f.map(Math.abs)); })) || 1;
+  for (var c = 0; c < cols.length && r < 3; c++) {
+    var p = r;
+    for (var k = r + 1; k < 3; k++) if (Math.abs(m[k][c]) > Math.abs(m[p][c])) p = k;
+    if (Math.abs(m[p][c]) < 1e-10 * esc) continue;
+    var t = m[p]; m[p] = m[r]; m[r] = t;
+    for (var k2 = 0; k2 < 3; k2++) if (k2 !== r) { var f = m[k2][c] / m[r][c]; for (var q = 0; q < cols.length; q++) m[k2][q] -= f * m[r][q]; }
+    r++;
+  }
+  return r;
+}
+var D = det(0, 1, 2), Dx = det(3, 1, 2), Dy = det(0, 3, 2), Dz = det(0, 1, 3);
+var esc = Math.max.apply(null, M.map(function (f) { return Math.max.apply(null, f.slice(0, 3).map(Math.abs)); })) || 1;
+if (Math.abs(D) > 1e-10 * Math.pow(esc, 3)) {
+  return [
+    ["x", Dx / D, "num"],
+    ["y", Dy / D, "num"],
+    ["z", Dz / D, "num"],
+    ["Tipo de sistema", "Compatible determinado: una única solución", "texto"],
+    ["Determinante del sistema (Δ)", D, "num"],
+    ["Δx, Δy y Δz", [Dx, Dy, Dz].map(function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); }).join(" · "), "texto"],
+  ];
+}
+var rA = rango([0, 1, 2]), rB = rango([0, 1, 2, 3]);
+if (rA === 0 && rB === 0) return [["Tipo de sistema", "Todos los coeficientes son 0: cualquier x, y, z vale", "texto"]];
+return [
+  ["Tipo de sistema", rA === rB ? "Compatible indeterminado: infinitas soluciones" : "Incompatible: no tiene solución", "texto"],
+  ["Determinante del sistema (Δ)", 0, "num"],
+  ["Rango de la matriz de coeficientes", rA, "int"],
+  ["Rango de la matriz ampliada", rB, "int"],
+];
+""",
+        "explicacion": """
+<h2>Regla de Cramer</h2>
+<p>Con el sistema escrito como a·x + b·y + c·z = d, se calcula el determinante Δ de la matriz de coeficientes y los determinantes Δx, Δy y Δz, que se obtienen cambiando la columna de x, de y o de z por la de los términos independientes:</p>
+<code class="formula">x = Δx / Δ · y = Δy / Δ · z = Δz / Δ</code>
+<h2>Ejemplo</h2>
+<p>2x + y − z = 8; −3x − y + 2z = −11; −2x + y + 2z = −3. El determinante es Δ = −1, y Δx = −2, Δy = −3, Δz = 1. Así que <strong>x = 2, y = 3, z = −1</strong>. Puedes comprobarlo: 2·2 + 3 − (−1) = 8.</p>
+<h2>Si el determinante es 0</h2>
+<p>Entonces no hay una solución única. Se comparan los rangos de la matriz de coeficientes y de la matriz ampliada (con la columna de términos independientes), según el teorema de Rouché-Frobenius: si son iguales, el sistema tiene infinitas soluciones; si son distintos, no tiene ninguna.</p>
+""",
+        "faq": [
+            ("¿Y si una ecuación no tiene alguna incógnita?", "Pon 0 en su coeficiente. Por ejemplo, x + 2z = 5 tiene coeficiente de y igual a 0."),
+            ("¿Da lo mismo que el método de Gauss?", "Sí: la solución es la misma por Cramer, Gauss, sustitución o reducción. Cramer es cómodo con 3 incógnitas; con muchas más, Gauss es más rápido."),
+            ("¿Qué significa sistema compatible indeterminado?", "Que las ecuaciones no son independientes (una se obtiene combinando las otras) y hay infinitas soluciones, que dependen de un parámetro."),
+        ],
+        "relacionadas": ["sistema-ecuaciones-2x2", "determinante-matriz", "multiplicar-matrices", "ecuacion-primer-grado"],
+    },
+    {
+        "slug": "regla-de-ruffini",
+        "titulo": "Calculadora de la regla de Ruffini",
+        "titulo_seo": "Regla de Ruffini: dividir un polinomio entre (x − a), cociente, resto y raíces enteras",
+        "categoria": "matematicas",
+        "descripcion": "Divide un polinomio entre (x − a) con la regla de Ruffini: cociente, resto, valor del polinomio en a y raíces enteras del polinomio.",
+        "palabras": ["regla de ruffini", "ruffini", "dividir polinomios", "division de polinomios x-a", "teorema del resto", "raices enteras polinomio", "factorizar polinomio"],
+        "intro": "Escribe los coeficientes del polinomio de mayor a menor grado, con 0 en los términos que falten. Por ejemplo, x³ − 6x² + 11x − 6 se escribe 1 -6 11 -6.",
+        "campos": [
+            {"id": "p", "etiqueta": "Coeficientes del polinomio", "tipo": "texto", "valor": "1 -6 11 -6", "ejemplo": "Por ejemplo: 1 -6 11 -6", "ayuda": "Separados por espacios. Para x³ + 2 escribe 1 0 0 2."},
+            {"id": "a", "etiqueta": "Valor de a en (x − a)", "valor": 1, "paso": "any", "ayuda": "Para dividir entre (x + 2), a = −2."},
+        ],
+        "calculo": r"""
+var tr = String(v.p || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; });
+var c = tr.map(function (t) { return Number(t.replace(",", ".")); });
+for (var i = 0; i < c.length; i++) if (!isFinite(c[i])) return "No entiendo «" + tr[i] + "». Escribe solo los coeficientes separados por espacios.";
+while (c.length && c[0] === 0) c.shift();
+if (c.length < 2) return "El polinomio tiene que ser al menos de grado 1 (dos coeficientes).";
+if (c.length > 21) return "El grado máximo es 20.";
+var a = Number(v.a);
+if (!isFinite(a)) return "Escribe el valor de a.";
+var sup = function (n) { return String(n).split("").map(function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]; }).join(""); };
+var fx = function (x) { return (Math.round(x * 1e6) / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+function poli(k) {
+  var g = k.length - 1, s = "";
+  for (var i = 0; i <= g; i++) {
+    var q = k[i], e = g - i;
+    if (Math.abs(q) < 1e-12) continue;
+    var abs = Math.abs(q), num = (abs === 1 && e > 0) ? "" : fx(abs);
+    var term = num + (e > 0 ? "x" + (e > 1 ? sup(e) : "") : "");
+    s += s === "" ? (q < 0 ? "−" : "") + term : (q < 0 ? " − " : " + ") + term;
+  }
+  return s || "0";
+}
+var fila = [c[0]];
+for (var j = 1; j < c.length; j++) fila.push(c[j] + fila[j - 1] * a);
+var resto = fila.pop();
+var r = [
+  ["Cociente", poli(fila), "texto"],
+  ["Resto", Math.abs(resto) < 1e-9 ? 0 : resto, "num"],
+  ["P(" + fx(a) + ") (teorema del resto)", Math.abs(resto) < 1e-9 ? 0 : resto, "num"],
+  ["¿Es (x − a) un factor?", Math.abs(resto) < 1e-9 ? "Sí: a = " + fx(a) + " es raíz del polinomio" : "No: el resto no es 0", "texto"],
+  ["Polinomio", poli(c), "texto"],
+  ["Fila de Ruffini", fila.concat([resto]).map(fx).join(" | "), "texto"],
+];
+var enteros = c.every(function (x) { return Math.floor(x) === x && Math.abs(x) < 1e12; });
+if (enteros) {
+  var d = c.slice(), raices = [];
+  while (d.length > 1 && d[d.length - 1] === 0) { raices.push(0); d.pop(); }
+  var t = Math.abs(d[d.length - 1]);
+  if (d.length > 1 && t <= 1e7) {
+    var cand = [];
+    for (var q = 1; q * q <= t; q++) if (t % q === 0) { cand.push(q); if (q * q !== t) cand.push(t / q); }
+    cand.sort(function (x, y) { return x - y; });
+    cand.forEach(function (q) {
+      [q, -q].forEach(function (z) {
+        var h = d.slice();
+        while (h.length > 1) {
+          var f = [h[0]];
+          for (var u = 1; u < h.length; u++) f.push(h[u] + f[u - 1] * z);
+          if (f.pop() !== 0) break;
+          raices.push(z); h = f;
+        }
+        d = h;
+      });
+    });
+  }
+  raices.sort(function (x, y) { return x - y; });
+  r.push(["Raíces enteras (con su multiplicidad)", raices.length ? raices.join(", ") : "No tiene raíces enteras", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funciona</h2>
+<p>Se bajan los coeficientes en fila. El primero se copia tal cual; después, cada número de abajo se multiplica por a y se suma al siguiente coeficiente. Los números que quedan abajo son los coeficientes del cociente (un grado menos que el polinomio) y el último es el resto.</p>
+<h2>Ejemplo</h2>
+<p>Dividir x³ − 6x² + 11x − 6 entre (x − 1). Coeficientes 1, −6, 11, −6. Se baja el 1; 1·1 − 6 = −5; −5·1 + 11 = 6; 6·1 − 6 = 0. El cociente es <strong>x² − 5x + 6</strong> y el resto 0, así que x = 1 es raíz y x³ − 6x² + 11x − 6 = (x − 1)(x² − 5x + 6) = (x − 1)(x − 2)(x − 3).</p>
+<h2>Teorema del resto y raíces enteras</h2>
+<p>El resto de dividir P(x) entre (x − a) es siempre P(a). Si sale 0, (x − a) es un factor. Cuando los coeficientes son enteros, las raíces enteras tienen que ser divisores del término independiente: la calculadora los prueba todos con Ruffini y te da las que funcionan, repetidas si la raíz es doble o triple.</p>
+""",
+        "faq": [
+            ("¿Cómo divido entre (x + 3)?", "Escribe a = −3, porque x + 3 = x − (−3)."),
+            ("¿Qué hago si falta algún término?", "Pon un 0 en su lugar. x⁴ − 16 se escribe 1 0 0 0 -16; si no, la división sale mal."),
+            ("¿Sirve para dividir entre (2x − 1)?", "Divide entre (x − 1/2), es decir, a = 0,5, y luego divide el cociente entre 2. El resto es el mismo."),
+        ],
+        "relacionadas": ["ecuacion-tercer-grado", "ecuacion-segundo-grado", "derivada-polinomio", "descomposicion-factores-primos"],
+    },
 ]

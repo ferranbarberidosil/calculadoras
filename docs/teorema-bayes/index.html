@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teorema de Bayes: probabilidad real de un positivo, falsos positivos y valor predictivo | TodoCalcula</title>
+<meta name="description" content="Aplica el teorema de Bayes a una prueba: probabilidad de tener algo si da positivo, falsos positivos y valores predictivos según la prevalencia.">
+<link rel="canonical" href="https://todocalcula.es/teorema-bayes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teorema de Bayes: probabilidad real de un positivo, falsos positivos y valor predictivo | TodoCalcula">
+<meta property="og:description" content="Aplica el teorema de Bayes a una prueba: probabilidad de tener algo si da positivo, falsos positivos y valores predictivos según la prevalencia.">
+<meta property="og:url" content="https://todocalcula.es/teorema-bayes/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del teorema de Bayes", "url": "https://todocalcula.es/teorema-bayes/", "description": "Aplica el teorema de Bayes a una prueba: probabilidad de tener algo si da positivo, falsos positivos y valores predictivos según la prevalencia.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la sensibilidad y la especificidad?", "acceptedAnswer": {"@type": "Answer", "text": "La sensibilidad es el porcentaje de personas con la condición que la prueba detecta. La especificidad es el porcentaje de personas sin la condición que dan negativo. Una prueba con 95 % de especificidad da un 5 % de falsos positivos."}}, {"@type": "Question", "name": "¿Sirve para algo que no sea medicina?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: filtros de spam, detección de fraude, controles de calidad o cualquier situación en la que una señal imperfecta te hace cambiar la probabilidad de algo."}}, {"@type": "Question", "name": "¿Qué pasa si repito la prueba y vuelve a dar positivo?", "acceptedAnswer": {"@type": "Answer", "text": "Usa como nueva prevalencia el resultado del primer positivo (16,67 % en el ejemplo) y vuelve a calcular: con un segundo positivo independiente sube al 79,8 %."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del teorema de Bayes", "item": "https://todocalcula.es/teorema-bayes/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del teorema de Bayes</span></nav>
+  <h1>Calculadora del teorema de Bayes</h1>
+  <p class="intro">Escribe cuántas personas tienen de verdad la condición (prevalencia) y lo fiable que es la prueba. Te decimos qué probabilidad hay de tenerla si das positivo y si das negativo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="prev"><span class="et">Prevalencia o probabilidad previa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="prev" name="prev" value="1"><span>%</span></div><small>Qué parte de la población tiene la condición antes de hacer la prueba.</small></label><label class="campo" for="sens"><span class="et">Sensibilidad de la prueba</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="sens" name="sens" value="99"><span>%</span></div><small>De los que la tienen, cuántos dan positivo.</small></label><label class="campo" for="esp"><span class="et">Especificidad de la prueba</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="esp" name="esp" value="95"><span>%</span></div><small>De los que no la tienen, cuántos dan negativo.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula</h2>
+<code class="formula">P(A | +) = P(+ | A) · P(A) / [ P(+ | A) · P(A) + P(+ | no A) · P(no A) ]</code>
+<p>P(A) es la prevalencia, P(+ | A) la sensibilidad y P(+ | no A) = 1 − especificidad, la tasa de falsos positivos. El resultado, P(A | +), es el <strong>valor predictivo positivo</strong>: la probabilidad real de tener la condición cuando la prueba sale positiva.</p>
+<h2>Ejemplo</h2>
+<p>Una enfermedad la tiene el 1 % de la población y la prueba tiene una sensibilidad del 99 % y una especificidad del 95 %. De cada 10.000 personas, 100 la tienen y 99 dan positivo; de las 9.900 sanas, el 5 % (495) también dan positivo. Así que de 594 positivos solo 99 están enfermos: <strong>16,67 %</strong>.</p>
+<h2>Por qué sorprende</h2>
+<p>Cuando la condición es rara, incluso una prueba muy buena da más falsos positivos que verdaderos, porque se aplica a muchísimas personas sanas. Por eso en medicina un positivo de cribado se confirma con una segunda prueba. Si la probabilidad previa es alta (por ejemplo, ya hay síntomas), el mismo positivo es mucho más fiable.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la sensibilidad y la especificidad?</summary><p>La sensibilidad es el porcentaje de personas con la condición que la prueba detecta. La especificidad es el porcentaje de personas sin la condición que dan negativo. Una prueba con 95 % de especificidad da un 5 % de falsos positivos.</p></details><details><summary>¿Sirve para algo que no sea medicina?</summary><p>Sí: filtros de spam, detección de fraude, controles de calidad o cualquier situación en la que una señal imperfecta te hace cambiar la probabilidad de algo.</p></details><details><summary>¿Qué pasa si repito la prueba y vuelve a dar positivo?</summary><p>Usa como nueva prevalencia el resultado del primer positivo (16,67 % en el ejemplo) y vuelve a calcular: con un segundo positivo independiente sube al 79,8 %.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../distribucion-binomial/"><strong>Calculadora de distribución binomial</strong><span>Calcula la probabilidad de obtener exactamente k éxitos en n intentos, como máximo k o al menos k, con la distribución binomial. Incluye media y desviación.</span></a><a class="tarjeta" href="../porcentaje-de-un-total/"><strong>Calculadora de porcentajes de un total y repartos proporcionales</strong><span>Calcula qué porcentaje del total representa cada cantidad de una lista y reparte un importe de forma proporcional: herencias, beneficios, gastos o votos.</span></a><a class="tarjeta" href="../prueba-chi-cuadrado/"><strong>Calculadora de chi cuadrado para una tabla 2x2</strong><span>Haz la prueba chi cuadrado de independencia en una tabla de contingencia 2x2: estadístico χ², valor p, corrección de Yates y frecuencias esperadas.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "prev", "tipo": "numero"}, {"id": "sens", "tipo": "numero"}, {"id": "esp", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var p = Number(v.prev) / 100, s = Number(v.sens) / 100, e = Number(v.esp) / 100;
+if (!(p >= 0 && p <= 1) || !(s >= 0 && s <= 1) || !(e >= 0 && e <= 1)) return "Los tres porcentajes tienen que estar entre 0 y 100 %.";
+var vp = p * s, fp = (1 - p) * (1 - e), fn = p * (1 - s), vn = (1 - p) * e;
+var pos = vp + fp, neg = fn + vn;
+var n = 10000, r0 = function (x) { return Math.round(x * n).toLocaleString("es-ES"); };
+var r = [];
+r.push(["Probabilidad de tenerla si das positivo", pos > 0 ? vp / pos * 100 : 0, "pct"]);
+r.push(["Probabilidad de no tenerla si das negativo", neg > 0 ? vn / neg * 100 : 0, "pct"]);
+r.push(["Probabilidad de tenerla aunque des negativo", neg > 0 ? fn / neg * 100 : 0, "pct"]);
+r.push(["Personas que dan positivo", pos * 100, "pct"]);
+r.push(["De cada 10.000 personas", r0(pos) + " dan positivo: " + r0(vp) + " la tienen y " + r0(fp) + " son falsos positivos", "texto"]);
+r.push(["Falsos negativos por cada 10.000", r0(fn), "texto"]);
+if (pos > 0 && fp > vp) r.push(["Ojo", "Hay más falsos positivos que positivos verdaderos: un positivo no basta para confirmarlo", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

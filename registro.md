@@ -126,3 +126,4 @@
 | 2026-12-23 | 5 (publicadas directamente: factorial y doble factorial, ecuaciones de tercer grado, media armónica, distribución normal y puntuación z; descartada inversa-matriz por repetida con determinante-matriz) | 655 |
 | 2026-12-23 | 5 (publicadas directamente: distribución binomial, intervalo de confianza de una media o una proporción, números complejos, derivada de un polinomio con recta tangente e integral definida de un polinomio con el área bajo la curva) | 660 |
 | 2026-12-23 | 5 (publicadas directamente: producto vectorial, arco y sector circular, sumar y restar ángulos en grados, minutos y segundos, chi cuadrado de una tabla 2x2 y sucesión de Fibonacci) y cola rellenada con 18 ideas de matemáticas | 665 |
+| 2026-12-23 | 5 (publicadas directamente: distribución de Poisson, teorema de Bayes, coeficiente de variación, sistemas de 3 ecuaciones con 3 incógnitas y regla de Ruffini) | 670 |

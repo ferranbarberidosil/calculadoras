@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 
-- [ ] distribucion-poisson — probabilidad de k sucesos con la distribución de Poisson (matematicas)
-- [ ] teorema-bayes — probabilidad condicionada con el teorema de Bayes (falsos positivos de una prueba) (matematicas)
-- [ ] coeficiente-variacion — coeficiente de variación de una lista de datos para comparar dispersión (matematicas)
-- [ ] sistema-ecuaciones-3x3 — resolver un sistema de 3 ecuaciones con 3 incógnitas (matematicas)
-- [ ] regla-de-ruffini — dividir un polinomio entre (x − a) con la regla de Ruffini, cociente y resto (matematicas)
 - [ ] simplificar-radicales — simplificar raíces: sacar factores fuera de la raíz (√72 = 6√2) (matematicas)
 - [ ] divisores-de-un-numero — lista de todos los divisores de un número y cuántos tiene (matematicas)
 - [ ] binomio-newton — desarrollo de (a + b)^n con el binomio de Newton y el triángulo de Pascal (matematicas)
@@ -44,6 +39,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] distribucion-poisson — publicada el 2026-12-23
+- [x] teorema-bayes — publicada el 2026-12-23
+- [x] coeficiente-variacion — publicada el 2026-12-23
+- [x] sistema-ecuaciones-3x3 — publicada el 2026-12-23
+- [x] regla-de-ruffini — publicada el 2026-12-23
 - [x] producto-vectorial — publicada el 2026-12-23
 - [x] arco-sector-circular — publicada el 2026-12-23
 - [x] grados-minutos-segundos — publicada el 2026-12-23

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de sistemas de ecuaciones 3x3 por la regla de Cramer | TodoCalcula</title>
+<meta name="description" content="Resuelve un sistema de tres ecuaciones lineales con tres incógnitas (x, y, z) por Cramer, con los determinantes y el tipo de sistema.">
+<link rel="canonical" href="https://todocalcula.es/sistema-ecuaciones-3x3/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de sistemas de ecuaciones 3x3 por la regla de Cramer | TodoCalcula">
+<meta property="og:description" content="Resuelve un sistema de tres ecuaciones lineales con tres incógnitas (x, y, z) por Cramer, con los determinantes y el tipo de sistema.">
+<meta property="og:url" content="https://todocalcula.es/sistema-ecuaciones-3x3/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Resolver un sistema de 3 ecuaciones con 3 incógnitas", "url": "https://todocalcula.es/sistema-ecuaciones-3x3/", "description": "Resuelve un sistema de tres ecuaciones lineales con tres incógnitas (x, y, z) por Cramer, con los determinantes y el tipo de sistema.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Y si una ecuación no tiene alguna incógnita?", "acceptedAnswer": {"@type": "Answer", "text": "Pon 0 en su coeficiente. Por ejemplo, x + 2z = 5 tiene coeficiente de y igual a 0."}}, {"@type": "Question", "name": "¿Da lo mismo que el método de Gauss?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: la solución es la misma por Cramer, Gauss, sustitución o reducción. Cramer es cómodo con 3 incógnitas; con muchas más, Gauss es más rápido."}}, {"@type": "Question", "name": "¿Qué significa sistema compatible indeterminado?", "acceptedAnswer": {"@type": "Answer", "text": "Que las ecuaciones no son independientes (una se obtiene combinando las otras) y hay infinitas soluciones, que dependen de un parámetro."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Resolver un sistema de 3 ecuaciones con 3 incógnitas", "item": "https://todocalcula.es/sistema-ecuaciones-3x3/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Resolver un sistema de 3 ecuaciones con 3 incógnitas</span></nav>
+  <h1>Resolver un sistema de 3 ecuaciones con 3 incógnitas</h1>
+  <p class="intro">Escribe los coeficientes de cada ecuación de la forma a·x + b·y + c·z = d. Si una incógnita no aparece, su coeficiente es 0.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a1"><span class="et">Ecuación 1: coeficiente de x</span><input type="number" inputmode="decimal" step="any" id="a1" name="a1" value="2"></label><label class="campo" for="b1"><span class="et">Ecuación 1: coeficiente de y</span><input type="number" inputmode="decimal" step="any" id="b1" name="b1" value="1"></label><label class="campo" for="c1"><span class="et">Ecuación 1: coeficiente de z</span><input type="number" inputmode="decimal" step="any" id="c1" name="c1" value="-1"></label><label class="campo" for="d1"><span class="et">Ecuación 1: término independiente</span><input type="number" inputmode="decimal" step="any" id="d1" name="d1" value="8"></label><label class="campo" for="a2"><span class="et">Ecuación 2: coeficiente de x</span><input type="number" inputmode="decimal" step="any" id="a2" name="a2" value="-3"></label><label class="campo" for="b2"><span class="et">Ecuación 2: coeficiente de y</span><input type="number" inputmode="decimal" step="any" id="b2" name="b2" value="-1"></label><label class="campo" for="c2"><span class="et">Ecuación 2: coeficiente de z</span><input type="number" inputmode="decimal" step="any" id="c2" name="c2" value="2"></label><label class="campo" for="d2"><span class="et">Ecuación 2: término independiente</span><input type="number" inputmode="decimal" step="any" id="d2" name="d2" value="-11"></label><label class="campo" for="a3"><span class="et">Ecuación 3: coeficiente de x</span><input type="number" inputmode="decimal" step="any" id="a3" name="a3" value="-2"></label><label class="campo" for="b3"><span class="et">Ecuación 3: coeficiente de y</span><input type="number" inputmode="decimal" step="any" id="b3" name="b3" value="1"></label><label class="campo" for="c3"><span class="et">Ecuación 3: coeficiente de z</span><input type="number" inputmode="decimal" step="any" id="c3" name="c3" value="2"></label><label class="campo" for="d3"><span class="et">Ecuación 3: término independiente</span><input type="number" inputmode="decimal" step="any" id="d3" name="d3" value="-3"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Regla de Cramer</h2>
+<p>Con el sistema escrito como a·x + b·y + c·z = d, se calcula el determinante Δ de la matriz de coeficientes y los determinantes Δx, Δy y Δz, que se obtienen cambiando la columna de x, de y o de z por la de los términos independientes:</p>
+<code class="formula">x = Δx / Δ · y = Δy / Δ · z = Δz / Δ</code>
+<h2>Ejemplo</h2>
+<p>2x + y − z = 8; −3x − y + 2z = −11; −2x + y + 2z = −3. El determinante es Δ = −1, y Δx = −2, Δy = −3, Δz = 1. Así que <strong>x = 2, y = 3, z = −1</strong>. Puedes comprobarlo: 2·2 + 3 − (−1) = 8.</p>
+<h2>Si el determinante es 0</h2>
+<p>Entonces no hay una solución única. Se comparan los rangos de la matriz de coeficientes y de la matriz ampliada (con la columna de términos independientes), según el teorema de Rouché-Frobenius: si son iguales, el sistema tiene infinitas soluciones; si son distintos, no tiene ninguna.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Y si una ecuación no tiene alguna incógnita?</summary><p>Pon 0 en su coeficiente. Por ejemplo, x + 2z = 5 tiene coeficiente de y igual a 0.</p></details><details><summary>¿Da lo mismo que el método de Gauss?</summary><p>Sí: la solución es la misma por Cramer, Gauss, sustitución o reducción. Cramer es cómodo con 3 incógnitas; con muchas más, Gauss es más rápido.</p></details><details><summary>¿Qué significa sistema compatible indeterminado?</summary><p>Que las ecuaciones no son independientes (una se obtiene combinando las otras) y hay infinitas soluciones, que dependen de un parámetro.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../sistema-ecuaciones-2x2/"><strong>Calculadora de sistemas de dos ecuaciones con dos incógnitas</strong><span>Resuelve un sistema de dos ecuaciones lineales con dos incógnitas (x e y), te dice si es compatible o incompatible y muestra los determinantes.</span></a><a class="tarjeta" href="../determinante-matriz/"><strong>Calculadora de determinante e inversa de una matriz 2x2 o 3x3</strong><span>Calcula el determinante de una matriz 2x2 o 3x3 (regla de Sarrus) y su matriz inversa, si existe.</span></a><a class="tarjeta" href="../multiplicar-matrices/"><strong>Calculadora de matrices: multiplicar, sumar y restar</strong><span>Multiplica, suma o resta dos matrices de cualquier tamaño y ve el resultado fila a fila, con la operación de cada elemento.</span></a><a class="tarjeta" href="../ecuacion-primer-grado/"><strong>Calculadora de ecuaciones de primer grado paso a paso</strong><span>Resuelve ecuaciones de primer grado del tipo ax + b = cx + d y te muestra los pasos: agrupar términos, despejar la x y comprobar el resultado.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a1", "tipo": "numero"}, {"id": "b1", "tipo": "numero"}, {"id": "c1", "tipo": "numero"}, {"id": "d1", "tipo": "numero"}, {"id": "a2", "tipo": "numero"}, {"id": "b2", "tipo": "numero"}, {"id": "c2", "tipo": "numero"}, {"id": "d2", "tipo": "numero"}, {"id": "a3", "tipo": "numero"}, {"id": "b3", "tipo": "numero"}, {"id": "c3", "tipo": "numero"}, {"id": "d3", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var M = [[+v.a1, +v.b1, +v.c1, +v.d1], [+v.a2, +v.b2, +v.c2, +v.d2], [+v.a3, +v.b3, +v.c3, +v.d3]];
+for (var i = 0; i < 3; i++) for (var j = 0; j < 4; j++) if (!isFinite(M[i][j])) return "Rellena todos los coeficientes (pon 0 si una incógnita no aparece).";
+function det(c0, c1, c2) {
+  var m = M.map(function (f) { return [f[c0], f[c1], f[c2]]; });
+  return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+}
+function rango(cols) {
+  var m = M.map(function (f) { return cols.map(function (c) { return f[c]; }); }), r = 0;
+  var esc = Math.max.apply(null, m.map(function (f) { return Math.max.apply(null, f.map(Math.abs)); })) || 1;
+  for (var c = 0; c < cols.length && r < 3; c++) {
+    var p = r;
+    for (var k = r + 1; k < 3; k++) if (Math.abs(m[k][c]) > Math.abs(m[p][c])) p = k;
+    if (Math.abs(m[p][c]) < 1e-10 * esc) continue;
+    var t = m[p]; m[p] = m[r]; m[r] = t;
+    for (var k2 = 0; k2 < 3; k2++) if (k2 !== r) { var f = m[k2][c] / m[r][c]; for (var q = 0; q < cols.length; q++) m[k2][q] -= f * m[r][q]; }
+    r++;
+  }
+  return r;
+}
+var D = det(0, 1, 2), Dx = det(3, 1, 2), Dy = det(0, 3, 2), Dz = det(0, 1, 3);
+var esc = Math.max.apply(null, M.map(function (f) { return Math.max.apply(null, f.slice(0, 3).map(Math.abs)); })) || 1;
+if (Math.abs(D) > 1e-10 * Math.pow(esc, 3)) {
+  return [
+    ["x", Dx / D, "num"],
+    ["y", Dy / D, "num"],
+    ["z", Dz / D, "num"],
+    ["Tipo de sistema", "Compatible determinado: una única solución", "texto"],
+    ["Determinante del sistema (Δ)", D, "num"],
+    ["Δx, Δy y Δz", [Dx, Dy, Dz].map(function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 4 }); }).join(" · "), "texto"],
+  ];
+}
+var rA = rango([0, 1, 2]), rB = rango([0, 1, 2, 3]);
+if (rA === 0 && rB === 0) return [["Tipo de sistema", "Todos los coeficientes son 0: cualquier x, y, z vale", "texto"]];
+return [
+  ["Tipo de sistema", rA === rB ? "Compatible indeterminado: infinitas soluciones" : "Incompatible: no tiene solución", "texto"],
+  ["Determinante del sistema (Δ)", 0, "num"],
+  ["Rango de la matriz de coeficientes", rA, "int"],
+  ["Rango de la matriz ampliada", rB, "int"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coeficiente de variación de una lista de datos y comparación de dos grupos | TodoCalcula</title>
+<meta name="description" content="Calcula el coeficiente de variación (CV) de una lista de datos, con la media y la desviación típica, y compara la dispersión de dos grupos.">
+<link rel="canonical" href="https://todocalcula.es/coeficiente-variacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coeficiente de variación de una lista de datos y comparación de dos grupos | TodoCalcula">
+<meta property="og:description" content="Calcula el coeficiente de variación (CV) de una lista de datos, con la media y la desviación típica, y compara la dispersión de dos grupos.">
+<meta property="og:url" content="https://todocalcula.es/coeficiente-variacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del coeficiente de variación", "url": "https://todocalcula.es/coeficiente-variacion/", "description": "Calcula el coeficiente de variación (CV) de una lista de datos, con la media y la desviación típica, y compara la dispersión de dos grupos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Uso muestra o población?", "acceptedAnswer": {"@type": "Answer", "text": "Si tus datos son todos los casos que te interesan, población. Si son una parte con la que quieres sacar conclusiones de un grupo mayor, muestra: es lo más habitual."}}, {"@type": "Question", "name": "¿Por qué no comparar directamente las desviaciones típicas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque dependen de la escala: una desviación de 5 kg es mucha en recién nacidos y poca en adultos. El CV divide entre la media y permite comparar."}}, {"@type": "Question", "name": "¿Puede el coeficiente de variación ser mayor que 100 %?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, cuando la desviación típica es mayor que la media. Pasa con datos muy dispersos, como ingresos o ventas con algunos valores enormes."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del coeficiente de variación", "item": "https://todocalcula.es/coeficiente-variacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del coeficiente de variación</span></nav>
+  <h1>Calculadora del coeficiente de variación</h1>
+  <p class="intro">Pega los datos separados por espacios o punto y coma. Si quieres comparar con otro grupo, escribe también la segunda lista.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="datos"><span class="et">Datos del grupo 1</span><input type="text" autocomplete="off" id="datos" name="datos" value="2 4 4 4 5 5 7 9" placeholder="Por ejemplo: 2 4 4 4 5 5 7 9"></label><label class="campo" for="datos2"><span class="et">Datos del grupo 2 (opcional)</span><input type="text" autocomplete="off" id="datos2" name="datos2" value="" placeholder="Por ejemplo: 150 162 158 171 165"></label><label class="campo" for="t"><span class="et">Los datos son</span><select id="t" name="t"><option value="muestra" selected>Una muestra (divide entre n − 1)</option><option value="poblacion">Toda la población (divide entre n)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fórmula</h2>
+<code class="formula">CV = desviación típica / |media| × 100</code>
+<p>El coeficiente de variación mide la dispersión en relación con la media, así que no tiene unidades. Sirve para comparar la variabilidad de datos con escalas o unidades distintas: pesos y alturas, precios en euros y en dólares, o un producto barato con uno caro.</p>
+<h2>Ejemplo</h2>
+<p>Los datos 2, 4, 4, 4, 5, 5, 7 y 9 tienen media 5. La suma de los cuadrados de las desviaciones es 32. Como población, la desviación típica es √(32 / 8) = 2 y el CV es 2 / 5 = <strong>40 %</strong>. Como muestra, la desviación es √(32 / 7) = 2,14 y el CV, 42,76 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación, un CV por debajo del 15 % indica datos bastante homogéneos, entre el 15 y el 30 % una dispersión moderada, y por encima del 30 % datos muy dispersos, en los que la media representa peor al conjunto. Estos umbrales son orientativos y cambian según el campo. El CV solo tiene sentido con datos de escala de razón (con un cero real, todos positivos): no lo uses con temperaturas en grados o con datos que tienen media cercana a cero.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Uso muestra o población?</summary><p>Si tus datos son todos los casos que te interesan, población. Si son una parte con la que quieres sacar conclusiones de un grupo mayor, muestra: es lo más habitual.</p></details><details><summary>¿Por qué no comparar directamente las desviaciones típicas?</summary><p>Porque dependen de la escala: una desviación de 5 kg es mucha en recién nacidos y poca en adultos. El CV divide entre la media y permite comparar.</p></details><details><summary>¿Puede el coeficiente de variación ser mayor que 100 %?</summary><p>Sí, cuando la desviación típica es mayor que la media. Pasa con datos muy dispersos, como ingresos o ventas con algunos valores enormes.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../media-mediana-moda/"><strong>Calculadora de media, mediana y moda</strong><span>Calcula la media, la mediana, la moda, el rango y la desviación típica de una lista de números. Pega los datos y listo.</span></a><a class="tarjeta" href="../percentiles-cuartiles/"><strong>Calculadora de percentiles y cuartiles</strong><span>Calcula los cuartiles (Q1, Q2 y Q3), el rango intercuartílico, los valores atípicos y cualquier percentil de una lista de números.</span></a><a class="tarjeta" href="../puntuacion-z/"><strong>Calculadora de puntuación z</strong><span>Calcula la puntuación z de un dato a partir de la media y la desviación típica, y en qué percentil queda dentro de una distribución normal.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "datos", "tipo": "texto"}, {"id": "datos2", "tipo": "texto"}, {"id": "t", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+function leer(txt) {
+  var trozos = String(txt || "").trim().split(/[\s;]+/), xs = [];
+  for (var i = 0; i < trozos.length; i++) {
+    var t = trozos[i].replace(/,$/, "");
+    if (t === "") continue;
+    var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+    for (var j = 0; j < partes.length; j++) {
+      if (partes[j] === "") continue;
+      var n = Number(partes[j].replace(",", "."));
+      if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+      xs.push(n);
+    }
+  }
+  return xs;
+}
+function cv(xs) {
+  var n = xs.length, m = xs.reduce(function (a, b) { return a + b; }, 0) / n;
+  var sc = xs.reduce(function (a, x) { return a + (x - m) * (x - m); }, 0);
+  var sd = Math.sqrt(sc / (v.t === "poblacion" ? n : n - 1));
+  return { n: n, m: m, sd: sd, cv: m !== 0 ? sd / Math.abs(m) * 100 : NaN };
+}
+var a = leer(v.datos);
+if (typeof a === "string") return a;
+if (a.length < 2) return "Escribe al menos 2 datos en el grupo 1.";
+var A = cv(a);
+if (A.m === 0) return "La media del grupo 1 es 0: el coeficiente de variación no se puede calcular.";
+var nivel = function (c) { return c < 15 ? "Dispersión baja: datos homogéneos" : c < 30 ? "Dispersión moderada" : "Dispersión alta: datos heterogéneos"; };
+var r = [
+  ["Coeficiente de variación del grupo 1", A.cv, "pct"],
+  ["Interpretación", nivel(A.cv), "texto"],
+  ["Media del grupo 1", A.m, "num"],
+  ["Desviación típica del grupo 1", A.sd, "num"],
+  ["Número de datos del grupo 1", A.n, "int"],
+];
+var b = leer(v.datos2);
+if (typeof b === "string") return b;
+if (b.length >= 2) {
+  var B = cv(b);
+  if (B.m === 0) return "La media del grupo 2 es 0: el coeficiente de variación no se puede calcular.";
+  r.push(["Coeficiente de variación del grupo 2", B.cv, "pct"]);
+  r.push(["Media y desviación del grupo 2", B.m.toLocaleString("es-ES", { maximumFractionDigits: 4 }) + " y " + B.sd.toLocaleString("es-ES", { maximumFractionDigits: 4 }), "texto"]);
+  r.push(["¿Cuál es más disperso?", Math.abs(A.cv - B.cv) < 1e-9 ? "Los dos tienen la misma dispersión relativa" : (A.cv > B.cv ? "El grupo 1" : "El grupo 2") + " (en proporción a su media)", "texto"]);
+} else if (b.length === 1) {
+  r.push(["Grupo 2", "Escribe al menos 2 datos para compararlo", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

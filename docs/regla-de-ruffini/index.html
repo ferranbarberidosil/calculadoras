@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regla de Ruffini: dividir un polinomio entre (x − a), cociente, resto y raíces enteras | TodoCalcula</title>
+<meta name="description" content="Divide un polinomio entre (x − a) con la regla de Ruffini: cociente, resto, valor del polinomio en a y raíces enteras del polinomio.">
+<link rel="canonical" href="https://todocalcula.es/regla-de-ruffini/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regla de Ruffini: dividir un polinomio entre (x − a), cociente, resto y raíces enteras | TodoCalcula">
+<meta property="og:description" content="Divide un polinomio entre (x − a) con la regla de Ruffini: cociente, resto, valor del polinomio en a y raíces enteras del polinomio.">
+<meta property="og:url" content="https://todocalcula.es/regla-de-ruffini/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la regla de Ruffini", "url": "https://todocalcula.es/regla-de-ruffini/", "description": "Divide un polinomio entre (x − a) con la regla de Ruffini: cociente, resto, valor del polinomio en a y raíces enteras del polinomio.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo divido entre (x + 3)?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe a = −3, porque x + 3 = x − (−3)."}}, {"@type": "Question", "name": "¿Qué hago si falta algún término?", "acceptedAnswer": {"@type": "Answer", "text": "Pon un 0 en su lugar. x⁴ − 16 se escribe 1 0 0 0 -16; si no, la división sale mal."}}, {"@type": "Question", "name": "¿Sirve para dividir entre (2x − 1)?", "acceptedAnswer": {"@type": "Answer", "text": "Divide entre (x − 1/2), es decir, a = 0,5, y luego divide el cociente entre 2. El resto es el mismo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la regla de Ruffini", "item": "https://todocalcula.es/regla-de-ruffini/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de la regla de Ruffini</span></nav>
+  <h1>Calculadora de la regla de Ruffini</h1>
+  <p class="intro">Escribe los coeficientes del polinomio de mayor a menor grado, con 0 en los términos que falten. Por ejemplo, x³ − 6x² + 11x − 6 se escribe 1 -6 11 -6.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="p"><span class="et">Coeficientes del polinomio</span><input type="text" autocomplete="off" id="p" name="p" value="1 -6 11 -6" placeholder="Por ejemplo: 1 -6 11 -6"><small>Separados por espacios. Para x³ + 2 escribe 1 0 0 2.</small></label><label class="campo" for="a"><span class="et">Valor de a en (x − a)</span><input type="number" inputmode="decimal" step="any" id="a" name="a" value="1"><small>Para dividir entre (x + 2), a = −2.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funciona</h2>
+<p>Se bajan los coeficientes en fila. El primero se copia tal cual; después, cada número de abajo se multiplica por a y se suma al siguiente coeficiente. Los números que quedan abajo son los coeficientes del cociente (un grado menos que el polinomio) y el último es el resto.</p>
+<h2>Ejemplo</h2>
+<p>Dividir x³ − 6x² + 11x − 6 entre (x − 1). Coeficientes 1, −6, 11, −6. Se baja el 1; 1·1 − 6 = −5; −5·1 + 11 = 6; 6·1 − 6 = 0. El cociente es <strong>x² − 5x + 6</strong> y el resto 0, así que x = 1 es raíz y x³ − 6x² + 11x − 6 = (x − 1)(x² − 5x + 6) = (x − 1)(x − 2)(x − 3).</p>
+<h2>Teorema del resto y raíces enteras</h2>
+<p>El resto de dividir P(x) entre (x − a) es siempre P(a). Si sale 0, (x − a) es un factor. Cuando los coeficientes son enteros, las raíces enteras tienen que ser divisores del término independiente: la calculadora los prueba todos con Ruffini y te da las que funcionan, repetidas si la raíz es doble o triple.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo divido entre (x + 3)?</summary><p>Escribe a = −3, porque x + 3 = x − (−3).</p></details><details><summary>¿Qué hago si falta algún término?</summary><p>Pon un 0 en su lugar. x⁴ − 16 se escribe 1 0 0 0 -16; si no, la división sale mal.</p></details><details><summary>¿Sirve para dividir entre (2x − 1)?</summary><p>Divide entre (x − 1/2), es decir, a = 0,5, y luego divide el cociente entre 2. El resto es el mismo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-tercer-grado/"><strong>Calculadora de ecuaciones de tercer grado</strong><span>Resuelve ecuaciones cúbicas ax³ + bx² + cx + d = 0 y te da sus tres raíces, reales o complejas, con el discriminante y el método de Cardano.</span></a><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a><a class="tarjeta" href="../derivada-polinomio/"><strong>Calculadora de derivadas de polinomios</strong><span>Calcula la derivada y la segunda derivada de un polinomio, su valor en un punto y la ecuación de la recta tangente en ese punto.</span></a><a class="tarjeta" href="../descomposicion-factores-primos/"><strong>Descomposición en factores primos</strong><span>Descompón un número en factores primos, comprueba si es primo y obtén todos sus divisores. Con el método paso a paso explicado.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "p", "tipo": "texto"}, {"id": "a", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var tr = String(v.p || "").trim().split(/[\s;]+/).filter(function (t) { return t !== ""; });
+var c = tr.map(function (t) { return Number(t.replace(",", ".")); });
+for (var i = 0; i < c.length; i++) if (!isFinite(c[i])) return "No entiendo «" + tr[i] + "». Escribe solo los coeficientes separados por espacios.";
+while (c.length && c[0] === 0) c.shift();
+if (c.length < 2) return "El polinomio tiene que ser al menos de grado 1 (dos coeficientes).";
+if (c.length > 21) return "El grado máximo es 20.";
+var a = Number(v.a);
+if (!isFinite(a)) return "Escribe el valor de a.";
+var sup = function (n) { return String(n).split("").map(function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]; }).join(""); };
+var fx = function (x) { return (Math.round(x * 1e6) / 1e6).toLocaleString("es-ES", { maximumFractionDigits: 6 }); };
+function poli(k) {
+  var g = k.length - 1, s = "";
+  for (var i = 0; i <= g; i++) {
+    var q = k[i], e = g - i;
+    if (Math.abs(q) < 1e-12) continue;
+    var abs = Math.abs(q), num = (abs === 1 && e > 0) ? "" : fx(abs);
+    var term = num + (e > 0 ? "x" + (e > 1 ? sup(e) : "") : "");
+    s += s === "" ? (q < 0 ? "−" : "") + term : (q < 0 ? " − " : " + ") + term;
+  }
+  return s || "0";
+}
+var fila = [c[0]];
+for (var j = 1; j < c.length; j++) fila.push(c[j] + fila[j - 1] * a);
+var resto = fila.pop();
+var r = [
+  ["Cociente", poli(fila), "texto"],
+  ["Resto", Math.abs(resto) < 1e-9 ? 0 : resto, "num"],
+  ["P(" + fx(a) + ") (teorema del resto)", Math.abs(resto) < 1e-9 ? 0 : resto, "num"],
+  ["¿Es (x − a) un factor?", Math.abs(resto) < 1e-9 ? "Sí: a = " + fx(a) + " es raíz del polinomio" : "No: el resto no es 0", "texto"],
+  ["Polinomio", poli(c), "texto"],
+  ["Fila de Ruffini", fila.concat([resto]).map(fx).join(" | "), "texto"],
+];
+var enteros = c.every(function (x) { return Math.floor(x) === x && Math.abs(x) < 1e12; });
+if (enteros) {
+  var d = c.slice(), raices = [];
+  while (d.length > 1 && d[d.length - 1] === 0) { raices.push(0); d.pop(); }
+  var t = Math.abs(d[d.length - 1]);
+  if (d.length > 1 && t <= 1e7) {
+    var cand = [];
+    for (var q = 1; q * q <= t; q++) if (t % q === 0) { cand.push(q); if (q * q !== t) cand.push(t / q); }
+    cand.sort(function (x, y) { return x - y; });
+    cand.forEach(function (q) {
+      [q, -q].forEach(function (z) {
+        var h = d.slice();
+        while (h.length > 1) {
+          var f = [h[0]];
+          for (var u = 1; u < h.length; u++) f.push(h[u] + f[u - 1] * z);
+          if (f.pop() !== 0) break;
+          raices.push(z); h = f;
+        }
+        d = h;
+      });
+    });
+  }
+  raices.sort(function (x, y) { return x - y; });
+  r.push(["Raíces enteras (con su multiplicidad)", raices.length ? raices.join(", ") : "No tiene raíces enteras", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
