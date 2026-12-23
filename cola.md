@@ -12,11 +12,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] finiquito-mexico — (aplazada el 2026-12-22: la indemnización de 20 días por año solo procede en algunos casos del artículo 50 de la LFT y la prima de antigüedad necesita el salario mínimo vigente; mejor en una tanda dedicada) finiquito y liquidación en México: partes proporcionales, indemnización de 3 meses y 20 días por año (trabajo-y-sueldo)
 - [ ] iva-venezuela — (sin fuente: no se pudo consultar la ley vigente en la web del SENIAT y hay una reforma del IVA en trámite en diciembre de 2026) IVA de Venezuela (16 %), con fuente oficial del SENIAT (compras-y-negocio)
 - [ ] coste-cancelar-hipoteca-registro — (aplazada el 2026-12-23: los aranceles de notaría y registro de la cancelación dependen de varias reglas y reducciones; mejor en una tanda dedicada) gastos de cancelar una hipoteca en el registro tras pagarla (prestamos-e-hipotecas)
-- [ ] hipoteca-pagos-quincenales — cuánto ahorro pagando la hipoteca cada quince días en vez de cada mes (prestamos-e-hipotecas)
-- [ ] prestamo-puente-vivienda — coste de un préstamo puente mientras vendo mi casa para comprar otra (prestamos-e-hipotecas)
-- [ ] vender-piso-con-hipoteca — cuánto me queda al vender un piso con hipoteca pendiente (prestamos-e-hipotecas)
-- [ ] prestamo-reforma-o-ampliar-hipoteca — préstamo para reformas o ampliar la hipoteca: qué sale más barato (prestamos-e-hipotecas)
-- [ ] plazo-maximo-hipoteca-edad — plazo máximo de la hipoteca según la edad y cuota resultante (prestamos-e-hipotecas)
 - [ ] cuota-pagar-tarjeta-en-meses — cuánto pagar al mes para liquidar la tarjeta de crédito en un plazo (prestamos-e-hipotecas)
 - [ ] entrada-hipoteca-cuanto-aportar — cuánto poner de entrada: cuota e intereses según la aportación (prestamos-e-hipotecas)
 - [ ] hipoteca-al-jubilarse — cuánta hipoteca me quedará al jubilarme y qué parte de la pensión se lleva (prestamos-e-hipotecas)
@@ -490,3 +485,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] multa-velocidad-dgt — publicada el 2026-12-23
 - [x] tasa-de-usura-prestamo — publicada el 2026-12-23
 - [x] sistema-frances-vs-aleman — publicada el 2026-12-23
+- [x] hipoteca-pagos-quincenales — publicada el 2026-12-23
+- [x] prestamo-puente-vivienda — publicada el 2026-12-23
+- [x] vender-piso-con-hipoteca — publicada el 2026-12-23
+- [x] prestamo-reforma-o-ampliar-hipoteca — publicada el 2026-12-23
+- [x] plazo-maximo-hipoteca-edad — publicada el 2026-12-23

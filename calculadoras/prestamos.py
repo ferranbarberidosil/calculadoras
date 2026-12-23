@@ -3498,4 +3498,256 @@ return [
         ],
         "relacionadas": ["prestamo-cuota-capital-constante", "cuadro-amortizacion-prestamo", "hipoteca", "amortizacion-anticipada"],
     },
+    {
+        "slug": "hipoteca-pagos-quincenales",
+        "titulo": "Pagar la hipoteca cada quince días: cuánto ahorro",
+        "titulo_seo": "Hipoteca con pagos quincenales: años e intereses que ahorras",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto antes acabas la hipoteca y cuántos intereses ahorras si pagas media cuota cada dos semanas en lugar de una cuota al mes.",
+        "palabras": ["hipoteca pagos quincenales", "pagar hipoteca cada dos semanas", "pago quincenal prestamo", "media cuota cada 15 dias", "acortar hipoteca", "ahorrar intereses hipoteca"],
+        "intro": "Escribe lo que te queda de hipoteca, el interés y los años que faltan. Verás qué pasa si pagas la mitad de la cuota cada dos semanas: 26 medias cuotas al año, una cuota más.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Capital pendiente de la hipoteca", "valor": 150000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "anios", "etiqueta": "Años que faltan", "valor": 25, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+        ],
+        "calculo": r"""
+var P = Number(v.imp), i = (Number(v.tin) || 0) / 1200, n = Math.round(Number(v.anios) * 12);
+if (!(P > 0)) return "Escribe el capital pendiente.";
+if (!(n >= 1)) return "Escribe los años que faltan.";
+var q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+var r = Math.pow(1 + i, 12 / 26) - 1, B = P, k = 0, pag = 0;
+while (B > 0.005 && k < 3000) { B = B * (1 + r); var c = Math.min(q / 2, B); B -= c; pag += c; k++; }
+var Io = q * n - P, In = pag - P;
+return [
+  ["Años hasta acabar pagando cada quince días", k / 26, "anios"],
+  ["Años que te ahorras", n / 12 - k / 26, "anios"],
+  ["Intereses que te ahorras", Io - In, "eur"],
+  ["Pago cada dos semanas", q / 2, "eur"],
+  ["Cuota mensual actual", q, "eur"],
+  ["Intereses pagando cada mes", Io, "eur"],
+  ["Intereses pagando cada quince días", In, "eur"],
+];
+""",
+        "explicacion": """
+<h2>Por qué se ahorra</h2>
+<p>Un año tiene 52 semanas: si pagas media cuota cada dos semanas haces 26 pagos, que equivalen a <strong>13 cuotas en lugar de 12</strong>. Esa cuota de más va entera a reducir capital, y además el capital baja un poco antes cada mes. Por eso la hipoteca se acaba años antes.</p>
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota mensual del sistema francés y después se simula el pago de media cuota cada dos semanas, con el interés equivalente para ese periodo:</p>
+<code class="formula">i quincenal = (1 + TIN ÷ 12)<sup>12 ÷ 26</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € al 3 % a 25 años, la cuota es de 711,32 €. Pagando 355,66 € cada dos semanas acabarías en unos 22 años y ahorrarías más de 7.000 € de intereses.</p>
+<h2>Cómo hacerlo en la práctica</h2>
+<p>En España casi ningún banco cobra la hipoteca cada quince días. Puedes conseguir el mismo efecto apartando cada mes una doceava parte de la cuota y haciendo una amortización anticipada al año. Antes, mira si tu hipoteca tiene comisión por amortizar.</p>
+""",
+        "faq": [
+            ("¿Es lo mismo que pagar una cuota extra al año?", "Casi: el ahorro es muy parecido. La diferencia es que con pagos quincenales el capital baja un poco antes."),
+            ("¿Mi banco me deja pagar cada quince días?", "Lo normal es que no. Lo práctico es ahorrar ese dinero aparte y amortizar una vez al año, reduciendo plazo."),
+            ("¿Tiene comisión?", "Si lo haces con amortizaciones anticipadas, puede haberla según tu contrato. Calcula si el ahorro de intereses la compensa."),
+        ],
+        "relacionadas": ["pagar-mas-cada-mes-hipoteca", "amortizacion-anticipada", "comision-amortizacion-anticipada", "cuanto-me-queda-de-hipoteca"],
+    },
+    {
+        "slug": "prestamo-puente-vivienda",
+        "titulo": "Préstamo puente: coste mientras vendes tu casa",
+        "titulo_seo": "Hipoteca puente: cuota, intereses y deuda tras vender tu casa",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto pagas con una hipoteca puente mientras vendes tu casa para comprar otra, y la cuota que te queda cuando la vendes.",
+        "palabras": ["prestamo puente", "hipoteca puente", "comprar casa antes de vender", "hipoteca cambio de vivienda", "prestamo puente vivienda calculadora", "carencia hipoteca puente"],
+        "intro": "Escribe lo que debes de tu casa actual, lo que te hace falta para la nueva, el interés y cuántos meses crees que tardarás en vender. Verás el coste hasta la venta y la cuota después.",
+        "campos": [
+            {"id": "deu", "etiqueta": "Hipoteca pendiente de tu casa actual", "valor": 80000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "nue", "etiqueta": "Dinero que necesitas para la casa nueva", "valor": 250000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés del préstamo puente (TIN)", "valor": 3.2, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "mes", "etiqueta": "Meses hasta vender tu casa (carencia)", "valor": 12, "unidad": "meses", "min": 0, "max": 60, "paso": 1},
+            {"id": "venta", "etiqueta": "Precio de venta de tu casa actual", "valor": 200000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "gv", "etiqueta": "Gastos de la venta (inmobiliaria, impuestos…)", "valor": 5, "unidad": "%", "min": 0, "max": 30, "paso": 0.5},
+            {"id": "anios", "etiqueta": "Plazo de la hipoteca después de vender", "valor": 30, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+        ],
+        "calculo": r"""
+var D = Number(v.deu) || 0, N = Number(v.nue) || 0, i = (Number(v.tin) || 0) / 1200, m = Math.round(Number(v.mes) || 0), V = Number(v.venta) || 0, g = (Number(v.gv) || 0) / 100, n = Math.round(Number(v.anios) * 12);
+var P = D + N;
+if (!(P > 0)) return "Escribe lo que debes y lo que necesitas.";
+if (!(n >= 1)) return "Escribe el plazo.";
+var neto = V * (1 - g), R = P - neto;
+var r = [
+  ["Importe del préstamo puente", P, "eur0"],
+  ["Cuota mientras no vendes (solo intereses)", P * i, "eur"],
+  ["Intereses pagados hasta vender", P * i * m, "eur"],
+  ["Dinero neto de la venta", neto, "eur0"],
+];
+if (R <= 0) { r.push(["Deuda tras la venta", 0, "eur0"]); r.push(["Te sobra tras cancelar el préstamo", -R, "eur0"]); return r; }
+var q = i === 0 ? R / n : R * i / (1 - Math.pow(1 + i, -n));
+r.push(["Deuda tras la venta", R, "eur0"]);
+r.push(["Cuota después de vender", q, "eur"]);
+r.push(["Coste de cada mes de más sin vender", P * i, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es un préstamo puente</h2>
+<p>Es una hipoteca para comprar una casa nueva antes de haber vendido la actual. El banco suma lo que te queda de la hipoteca vieja y lo que necesitas para la nueva, y te da un periodo de <strong>carencia</strong> mientras vendes, en el que normalmente solo pagas intereses:</p>
+<code class="formula">Cuota en carencia = (deuda actual + dinero nuevo) × TIN ÷ 12</code>
+<p>Cuando vendes, el dinero de la venta se usa para amortizar el préstamo y la cuota se recalcula sobre lo que queda, con el sistema francés.</p>
+<h2>Ejemplo</h2>
+<p>Debes 80.000 € de tu casa y necesitas 250.000 € para la nueva: el préstamo puente es de 330.000 €. Al 3,2 %, pagas 880 € al mes de intereses mientras vendes; en 12 meses, 10.560 €. Si vendes por 200.000 € con un 5 % de gastos, amortizas 190.000 € y te quedan 140.000 €, con una cuota de unos 605 € a 30 años.</p>
+<h2>El riesgo</h2>
+<p>Si la venta tarda más o sale por menos, pagas más intereses y te queda más deuda. Pide una carencia suficiente, sé prudente con el precio de venta y comprueba que podrías pagar la cuota completa si no vendieras a tiempo.</p>
+""",
+        "faq": [
+            ("¿Cuánto dura la carencia de un préstamo puente?", "Suele ser de 1 a 3 años, según el banco. Durante ese tiempo pagas solo intereses o una cuota reducida."),
+            ("¿Qué pasa si no vendo la casa a tiempo?", "Al acabar la carencia empiezas a pagar la cuota completa sobre toda la deuda. Algunos bancos permiten ampliar la carencia, a veces con comisión."),
+            ("¿Tiene gastos?", "Sí: es una hipoteca nueva, con tasación, notaría y gestoría; además puede haber comisión por cancelar la hipoteca anterior."),
+        ],
+        "relacionadas": ["hipoteca-carencia", "vender-piso-con-hipoteca", "cambiar-hipoteca-de-banco", "hipoteca"],
+    },
+    {
+        "slug": "vender-piso-con-hipoteca",
+        "titulo": "Vender un piso con hipoteca: cuánto me queda",
+        "titulo_seo": "Vender piso con hipoteca pendiente: cuánto dinero te queda",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto dinero te queda al vender un piso con hipoteca pendiente, restando la deuda, la comisión de cancelación y los gastos de la venta.",
+        "palabras": ["vender piso con hipoteca", "vender casa con hipoteca pendiente", "cuanto me queda al vender mi casa", "cancelar hipoteca al vender", "gastos vender piso", "comision cancelacion hipoteca"],
+        "intro": "Escribe el precio de venta, lo que te queda de hipoteca y los gastos. Verás cuánto dinero te queda limpio después de cancelar la hipoteca.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de venta", "valor": 220000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "deu", "etiqueta": "Hipoteca pendiente", "valor": 120000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "com", "etiqueta": "Comisión por cancelar la hipoteca", "valor": 0.25, "unidad": "%", "min": 0, "max": 5, "paso": 0.05, "ayuda": "Mira tu escritura. Con la Ley 5/2019, como máximo un 0,25 % o 0,15 % en variable y un 2 % o 1,5 % en fija, según los años."},
+            {"id": "inmo", "etiqueta": "Comisión de la inmobiliaria", "valor": 3, "unidad": "%", "min": 0, "max": 10, "paso": 0.5, "ayuda": "Pon 0 si vendes sin agencia. Añade el IVA si no está incluido."},
+            {"id": "otros", "etiqueta": "Otros gastos (cancelación registral, plusvalía municipal, certificado energético…)", "valor": 3000, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+var V = Number(v.precio), D = Number(v.deu) || 0, c = (Number(v.com) || 0) / 100, a = (Number(v.inmo) || 0) / 100, o = Number(v.otros) || 0;
+if (!(V > 0)) return "Escribe el precio de venta.";
+var C = D * c, A = V * a, G = C + A + o, Q = V - D - G;
+var r = [
+  ["Dinero que te queda", Q, "eur0"],
+  ["Para cancelar la hipoteca", D, "eur0"],
+  ["Comisión de cancelación", C, "eur"],
+  ["Comisión de la inmobiliaria", A, "eur"],
+  ["Gastos totales de la venta", G, "eur0"],
+  ["Gastos sobre el precio", V > 0 ? G / V * 100 : 0, "pct"],
+];
+if (Q < 0) r.unshift(["Atención", "La venta no cubre la deuda y los gastos: tendrías que poner " + Math.round(-Q).toLocaleString("es-ES") + " € de tu bolsillo", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al vender un piso con hipoteca, lo normal es cancelarla en la misma notaría el día de la firma: parte del dinero del comprador va directamente al banco. Lo que te queda es:</p>
+<code class="formula">Te queda = precio − hipoteca pendiente − comisión de cancelación − inmobiliaria − otros gastos</code>
+<h2>La comisión de cancelación</h2>
+<p>La <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="nofollow">Ley 5/2019 de crédito inmobiliario</a> (artículo 23) limita esta comisión en las hipotecas firmadas desde junio de 2019: en las variables, como máximo un 0,25 % del capital durante los 3 primeros años o un 0,15 % durante los 5 primeros, según el contrato, y después nada; en las fijas, un 2 % los 10 primeros años y un 1,5 % después. En hipotecas anteriores manda lo que diga tu escritura.</p>
+<h2>Ejemplo</h2>
+<p>Vendes por 220.000 € y debes 120.000 €, con una comisión del 0,25 % (300 €), un 3 % de inmobiliaria (6.600 €) y 3.000 € de otros gastos: te quedan unos 90.100 €.</p>
+<h2>No te olvides de Hacienda</h2>
+<p>Si vendes por más de lo que te costó, la ganancia tributa en el IRPF del año siguiente, salvo que reinviertas en otra vivienda habitual o tengas más de 65 años y sea tu vivienda habitual. También pagas la plusvalía municipal si el suelo se ha revalorizado. Incluye en "otros gastos" lo que calcules por esos conceptos.</p>
+""",
+        "faq": [
+            ("¿Puedo vender un piso que tiene hipoteca?", "Sí. Lo habitual es cancelarla en la firma con el dinero del comprador. También se puede subrogar el comprador, si el banco lo acepta."),
+            ("¿Quién paga la cancelación registral?", "La cancelación de la hipoteca es cosa del vendedor, salvo que se pacte otra cosa. Incluye notaría, registro y, si la usas, gestoría."),
+            ("¿Qué pasa si vendo por menos de lo que debo?", "Tendrás que poner la diferencia para cancelar la hipoteca o negociar con el banco antes de vender."),
+        ],
+        "relacionadas": ["cuanto-me-queda-de-hipoteca", "comision-amortizacion-anticipada", "revalorizacion-vivienda", "prestamo-puente-vivienda"],
+    },
+    {
+        "slug": "prestamo-reforma-o-ampliar-hipoteca",
+        "titulo": "Préstamo para reforma o ampliar la hipoteca",
+        "titulo_seo": "¿Préstamo para la reforma o ampliar la hipoteca? Comparativa de coste",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara pagar una reforma con un préstamo personal o ampliando la hipoteca: cuota, intereses y gastos de cada opción, y cuál sale más barata.",
+        "palabras": ["prestamo reforma", "ampliar hipoteca reforma", "ampliacion de hipoteca", "financiar reforma casa", "prestamo reforma o hipoteca", "novacion ampliar capital"],
+        "intro": "Escribe lo que cuesta la reforma y las condiciones del préstamo personal y de la ampliación de hipoteca. Verás la cuota y el coste total de cada opción.",
+        "campos": [
+            {"id": "imp", "etiqueta": "Importe de la reforma", "valor": 30000, "unidad": "€", "min": 0, "paso": 500},
+            {"id": "tp", "etiqueta": "Interés del préstamo personal (TIN)", "valor": 7, "unidad": "%", "min": 0, "paso": 0.1},
+            {"id": "ap", "etiqueta": "Plazo del préstamo personal", "valor": 8, "unidad": "años", "min": 1, "max": 15, "paso": 1},
+            {"id": "cp", "etiqueta": "Comisión de apertura del préstamo", "valor": 1, "unidad": "%", "min": 0, "max": 5, "paso": 0.1},
+            {"id": "th", "etiqueta": "Interés de la ampliación de hipoteca (TIN)", "valor": 3, "unidad": "%", "min": 0, "paso": 0.05},
+            {"id": "ah", "etiqueta": "Años que quedan de hipoteca", "valor": 22, "unidad": "años", "min": 1, "max": 40, "paso": 1},
+            {"id": "gh", "etiqueta": "Gastos de la ampliación (tasación, notaría, registro…)", "valor": 1500, "unidad": "€", "min": 0, "paso": 100},
+        ],
+        "calculo": r"""
+function cuota(P, t, n) { var i = t / 1200; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+var P = Number(v.imp), np = Math.round(Number(v.ap) * 12), nh = Math.round(Number(v.ah) * 12);
+if (!(P > 0)) return "Escribe el importe de la reforma.";
+if (!(np >= 1 && nh >= 1)) return "Escribe los plazos.";
+var qp = cuota(P, Number(v.tp) || 0, np), qh = cuota(P, Number(v.th) || 0, nh);
+var Ip = qp * np - P, Gp = P * (Number(v.cp) || 0) / 100, Ih = qh * nh - P, Gh = Number(v.gh) || 0;
+var Cp = Ip + Gp, Ch = Ih + Gh, dif = Cp - Ch;
+return [
+  ["Sale más barato", dif > 0 ? "Ampliar la hipoteca, por " + Math.round(dif).toLocaleString("es-ES") + " €" : "El préstamo personal, por " + Math.round(-dif).toLocaleString("es-ES") + " €", "texto"],
+  ["Cuota del préstamo personal", qp, "eur"],
+  ["Coste del préstamo (intereses y comisión)", Cp, "eur0"],
+  ["Cuota extra de la hipoteca", qh, "eur"],
+  ["Coste de la ampliación (intereses y gastos)", Ch, "eur0"],
+];
+""",
+        "explicacion": """
+<h2>Las dos opciones</h2>
+<p>Un <strong>préstamo personal</strong> tiene un interés más alto, pero se devuelve en pocos años y casi no tiene gastos aparte de la comisión de apertura. <strong>Ampliar la hipoteca</strong> (una novación con ampliación de capital) tiene un interés más bajo, pero la reforma se paga durante todos los años que le quedan a la hipoteca y hay que pagar tasación, notaría y registro.</p>
+<h2>Cómo se calcula</h2>
+<p>Para cada opción se calcula la cuota con el sistema francés y su coste total:</p>
+<code class="formula">Coste = cuota × meses − importe + comisiones o gastos</code>
+<h2>Ejemplo</h2>
+<p>Una reforma de 30.000 €: con un préstamo al 7 % a 8 años y un 1 % de apertura, pagas 409 € al mes y unos 9.600 € de intereses y comisión. Ampliando la hipoteca al 3 % por 22 años, la cuota sube solo 155 €, pero pagas unos 11.000 € de intereses y 1.500 € de gastos: el préstamo personal sale más barato aunque su cuota sea más alta.</p>
+<h2>Qué tener en cuenta</h2>
+<p>El plazo pesa tanto como el interés: una deuda pequeña a 20 años puede salir más cara que a un interés alto durante pocos. Si eliges la ampliación, puedes acortar el coste amortizando anticipadamente cuando puedas.</p>
+""",
+        "faq": [
+            ("¿Siempre se puede ampliar la hipoteca?", "Depende del banco y del valor de la casa: suele exigir una nueva tasación y que la deuda total no supere un porcentaje del valor."),
+            ("¿Hay préstamos específicos para reformas?", "Sí, muchos bancos tienen préstamos de reforma con algo menos de interés. También hay ayudas públicas para mejorar la eficiencia energética."),
+            ("¿Qué cuenta más, el interés o el plazo?", "Los dos. A igualdad de interés, más plazo significa más intereses totales; por eso una ampliación barata puede salir cara."),
+        ],
+        "relacionadas": ["prestamo-personal", "comparar-prestamos", "ampliar-plazo-hipoteca", "tae-prestamo-comisiones"],
+    },
+    {
+        "slug": "plazo-maximo-hipoteca-edad",
+        "titulo": "Plazo máximo de la hipoteca según tu edad",
+        "titulo_seo": "Plazo máximo de hipoteca según la edad y cuota resultante",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula el plazo máximo de hipoteca que te pueden dar según tu edad y el límite de edad del banco, y la cuota que pagarías con ese plazo.",
+        "palabras": ["plazo maximo hipoteca edad", "hipoteca a los 50 años", "edad maxima hipoteca", "hipoteca 40 años plazo", "cuantos años de hipoteca me dan", "hipoteca mayores de 45"],
+        "intro": "Escribe tu edad, la edad máxima a la que el banco quiere que termines de pagar y el plazo máximo que ofrece. Verás el plazo que te pueden dar y la cuota.",
+        "campos": [
+            {"id": "edad", "etiqueta": "Tu edad (la del titular mayor)", "valor": 45, "unidad": "años", "min": 18, "max": 85, "paso": 1},
+            {"id": "emax", "etiqueta": "Edad máxima al acabar de pagar", "tipo": "opciones", "valor": "75", "opciones": [("70", "70 años"), ("75", "75 años (lo más habitual)"), ("80", "80 años")]},
+            {"id": "pmax", "etiqueta": "Plazo máximo que ofrece el banco", "valor": 30, "unidad": "años", "min": 5, "max": 40, "paso": 1},
+            {"id": "imp", "etiqueta": "Importe de la hipoteca", "valor": 180000, "unidad": "€", "min": 0, "paso": 1000},
+            {"id": "tin", "etiqueta": "Interés (TIN)", "valor": 2.8, "unidad": "%", "min": 0, "paso": 0.05},
+        ],
+        "calculo": r"""
+var e = Number(v.edad), em = Number(v.emax), pm = Math.round(Number(v.pmax)), P = Number(v.imp), i = (Number(v.tin) || 0) / 1200;
+if (!(e >= 18)) return "Escribe tu edad.";
+if (!(pm >= 1)) return "Escribe el plazo máximo del banco.";
+var a = Math.min(pm, em - e);
+if (a < 1) return "Con esa edad no quedaría plazo antes de la edad máxima del banco.";
+var r = [
+  ["Plazo máximo que te pueden dar", a, "anios"],
+  ["Edad al terminar de pagar", e + a, "anios"],
+  ["Lo que te limita", a < pm ? "Tu edad" : "El plazo máximo del banco", "texto"],
+];
+if (P > 0) {
+  var n = a * 12, q = i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+  r.push(["Cuota con ese plazo", q, "eur"]);
+  r.push(["Intereses totales", q * n - P, "eur0"]);
+  r.push(["Ingresos netos al mes recomendados (cuota ≤ 35 %)", q / 0.35, "eur0"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>No hay una ley que fije una edad máxima, pero los bancos suelen exigir que la hipoteca esté pagada antes de que el titular de más edad cumpla unos <strong>75 años</strong> (algunos 70 y otros hasta 80), y además tienen un plazo máximo, normalmente 30 años para vivienda habitual. El plazo que te pueden dar es el menor de los dos:</p>
+<code class="formula">Plazo = mínimo(plazo máximo del banco, edad máxima − tu edad)</code>
+<p>Con ese plazo se calcula la cuota con el sistema francés.</p>
+<h2>Ejemplo</h2>
+<p>Con 45 años y un límite de 75, te pueden dar hasta 30 años. Con 50 años, solo 25: una hipoteca de 180.000 € al 2,8 % pasa de unos 740 € de cuota a unos 835 €. Para que la cuota no supere el 35 % de tus ingresos, necesitarías unos 2.390 € netos al mes.</p>
+<h2>Si eres mayor de 45</h2>
+<p>Un plazo más corto sube la cuota. Te puede ayudar aportar más entrada, sumar un segundo titular más joven (aunque el banco suele mirar la edad del mayor) o elegir una vivienda más barata.</p>
+""",
+        "faq": [
+            ("¿Hasta qué edad me dan una hipoteca?", "Depende del banco, pero lo habitual es que tengas que terminar de pagar antes de los 75 años. Por eso a los 50 suelen dar un máximo de 25 años."),
+            ("¿Qué edad cuenta si somos dos titulares?", "Normalmente la del mayor de los dos, aunque algunas entidades tienen en cuenta la media o los ingresos de cada uno."),
+            ("¿Puedo pedir más de 30 años?", "Algunos bancos dan hasta 35 o 40 años a jóvenes, sobre todo con avales públicos. Pagarás menos cuota, pero bastantes más intereses."),
+        ],
+        "relacionadas": ["cuanta-hipoteca-puedo-pagar", "cuota-hipoteca-por-plazo", "hipoteca", "ampliar-plazo-hipoteca"],
+    },
 ]
