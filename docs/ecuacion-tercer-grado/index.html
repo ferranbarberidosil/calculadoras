@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolver ecuaciones de tercer grado (cúbicas) online con raíces reales y complejas | TodoCalcula</title>
+<meta name="description" content="Resuelve ecuaciones cúbicas ax³ + bx² + cx + d = 0 y te da sus tres raíces, reales o complejas, con el discriminante y el método de Cardano.">
+<link rel="canonical" href="https://todocalcula.es/ecuacion-tercer-grado/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resolver ecuaciones de tercer grado (cúbicas) online con raíces reales y complejas | TodoCalcula">
+<meta property="og:description" content="Resuelve ecuaciones cúbicas ax³ + bx² + cx + d = 0 y te da sus tres raíces, reales o complejas, con el discriminante y el método de Cardano.">
+<meta property="og:url" content="https://todocalcula.es/ecuacion-tercer-grado/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de ecuaciones de tercer grado", "url": "https://todocalcula.es/ecuacion-tercer-grado/", "description": "Resuelve ecuaciones cúbicas ax³ + bx² + cx + d = 0 y te da sus tres raíces, reales o complejas, con el discriminante y el método de Cardano.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Una ecuación de tercer grado siempre tiene solución real?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Un polinomio de grado impar siempre corta el eje X al menos una vez, así que tiene al menos una raíz real. Las otras dos pueden ser reales o complejas conjugadas."}}, {"@type": "Question", "name": "¿Qué pongo si falta un término?", "acceptedAnswer": {"@type": "Answer", "text": "Un 0 en su coeficiente. Por ejemplo, para x³ − 8 = 0 escribe a = 1, b = 0, c = 0 y d = −8."}}, {"@type": "Question", "name": "¿Qué significa la i de las soluciones complejas?", "acceptedAnswer": {"@type": "Answer", "text": "Es la unidad imaginaria, el número que cumple i² = −1. Esas raíces no cortan el eje X en la gráfica."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de ecuaciones de tercer grado", "item": "https://todocalcula.es/ecuacion-tercer-grado/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de ecuaciones de tercer grado</span></nav>
+  <h1>Calculadora de ecuaciones de tercer grado</h1>
+  <p class="intro">Escribe los coeficientes de la ecuación ax³ + bx² + cx + d = 0. Si falta un término, pon 0. Te damos las tres soluciones.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Coeficiente de x³ (a)</span><input type="number" inputmode="decimal" step="any" id="a" name="a" value="1"></label><label class="campo" for="b"><span class="et">Coeficiente de x² (b)</span><input type="number" inputmode="decimal" step="any" id="b" name="b" value="-6"></label><label class="campo" for="c"><span class="et">Coeficiente de x (c)</span><input type="number" inputmode="decimal" step="any" id="c" name="c" value="11"></label><label class="campo" for="d"><span class="et">Término independiente (d)</span><input type="number" inputmode="decimal" step="any" id="d" name="d" value="-6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se resuelve</h2>
+<p>Primero se elimina el término en x² con el cambio x = t − b/(3a), y queda la ecuación reducida t³ + p·t + q = 0, con:</p>
+<code class="formula">p = (3ac − b²) / (3a²)    q = (2b³ − 9abc + 27a²d) / (27a³)</code>
+<p>El discriminante Δ = q²/4 + p³/27 decide el tipo de soluciones:</p>
+<ul>
+<li><strong>Δ &gt; 0:</strong> una raíz real y dos complejas conjugadas. Se usa la fórmula de Cardano: t = ∛(−q/2 + √Δ) + ∛(−q/2 − √Δ).</li>
+<li><strong>Δ = 0:</strong> todas las raíces son reales y al menos dos coinciden.</li>
+<li><strong>Δ &lt; 0:</strong> tres raíces reales distintas. Se calculan con la fórmula trigonométrica t = 2√(−p/3) · cos(θ − 2πk/3), para k = 0, 1, 2.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>En x³ − 6x² + 11x − 6 = 0 sale p = −1 y q = 0, así que Δ = −1/27 &lt; 0: tres raíces reales, que son <strong>1, 2 y 3</strong>. Puedes comprobarlo: (x − 1)(x − 2)(x − 3) = x³ − 6x² + 11x − 6.</p>
+<p>Los resultados se redondean a 6 decimales. Si una raíz es entera, puedes usarla para factorizar el polinomio con la regla de Ruffini.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Una ecuación de tercer grado siempre tiene solución real?</summary><p>Sí. Un polinomio de grado impar siempre corta el eje X al menos una vez, así que tiene al menos una raíz real. Las otras dos pueden ser reales o complejas conjugadas.</p></details><details><summary>¿Qué pongo si falta un término?</summary><p>Un 0 en su coeficiente. Por ejemplo, para x³ − 8 = 0 escribe a = 1, b = 0, c = 0 y d = −8.</p></details><details><summary>¿Qué significa la i de las soluciones complejas?</summary><p>Es la unidad imaginaria, el número que cumple i² = −1. Esas raíces no cortan el eje X en la gráfica.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-segundo-grado/"><strong>Calculadora de ecuaciones de segundo grado</strong><span>Resuelve ecuaciones de segundo grado ax² + bx + c = 0 con la fórmula general. Te da las soluciones y el discriminante.</span></a><a class="tarjeta" href="../ecuacion-primer-grado/"><strong>Calculadora de ecuaciones de primer grado paso a paso</strong><span>Resuelve ecuaciones de primer grado del tipo ax + b = cx + d y te muestra los pasos: agrupar términos, despejar la x y comprobar el resultado.</span></a><a class="tarjeta" href="../vertice-parabola/"><strong>Vértice de una parábola y cortes con los ejes</strong><span>Calcula el vértice, el eje de simetría, el máximo o mínimo y los puntos de corte con los ejes de la función cuadrática y = ax² + bx + c.</span></a><a class="tarjeta" href="../raiz-cuadrada/"><strong>Calculadora de raíz cuadrada, cúbica y enésima</strong><span>Calcula la raíz cuadrada, cúbica o de cualquier índice de un número, con decimales, y te dice si es una raíz exacta.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "d", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var a = Number(v.a), b = Number(v.b), c = Number(v.c), d = Number(v.d);
+if (a === 0) return "Si a es 0 no es una ecuación de tercer grado: usa la calculadora de ecuaciones de segundo grado.";
+var f = function (z) { if (Math.abs(z) < 1e-10) z = 0; return (Math.round(z * 1e6) / 1e6).toString().replace(".", ","); };
+var s = b / (3 * a);
+var p = (3 * a * c - b * b) / (3 * a * a);
+var q = (2 * b * b * b - 9 * a * b * c + 27 * a * a * d) / (27 * a * a * a);
+var D = q * q / 4 + p * p * p / 27;
+var esc = Math.max(1, Math.abs(p * p * p / 27), q * q / 4);
+var raices = [], tipo;
+if (Math.abs(D) <= 1e-12 * esc) {
+  if (Math.abs(p) < 1e-12 * Math.max(1, Math.abs(s))) { raices = [-s, -s, -s]; tipo = "Una raíz real triple"; }
+  else { var u = Math.cbrt(-q / 2); raices = [2 * u - s, -u - s, -u - s]; tipo = "Tres raíces reales, una de ellas doble"; }
+  raices.sort(function (x, y) { return x - y; });
+  var r0 = [["Tipo de soluciones", tipo, "texto"]];
+  for (var k0 = 0; k0 < 3; k0++) r0.push(["x" + (k0 + 1), f(raices[k0]), "texto"]);
+  r0.push(["Discriminante (q²/4 + p³/27)", 0, "num"]);
+  return r0;
+}
+if (D > 0) {
+  var sq = Math.sqrt(D), u1 = Math.cbrt(-q / 2 + sq), v1 = Math.cbrt(-q / 2 - sq);
+  var re = -(u1 + v1) / 2 - s, im = Math.sqrt(3) / 2 * Math.abs(u1 - v1);
+  return [
+    ["Tipo de soluciones", "Una raíz real y dos complejas conjugadas", "texto"],
+    ["x1 (real)", f(u1 + v1 - s), "texto"],
+    ["x2", f(re) + " + " + f(im) + "i", "texto"],
+    ["x3", f(re) + " − " + f(im) + "i", "texto"],
+    ["Discriminante (q²/4 + p³/27)", D, "num"],
+  ];
+}
+var m = 2 * Math.sqrt(-p / 3);
+var arg = Math.max(-1, Math.min(1, 3 * q / (2 * p) * Math.sqrt(-3 / p)));
+var th = Math.acos(arg) / 3;
+for (var k = 0; k < 3; k++) raices.push(m * Math.cos(th - 2 * Math.PI * k / 3) - s);
+raices.sort(function (x, y) { return x - y; });
+var r = [["Tipo de soluciones", "Tres raíces reales distintas", "texto"]];
+for (var j = 0; j < 3; j++) r.push(["x" + (j + 1), f(raices[j]), "texto"]);
+r.push(["Discriminante (q²/4 + p³/27)", D, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

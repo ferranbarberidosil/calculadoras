@@ -3077,4 +3077,294 @@ return r;
         ],
         "relacionadas": ["ecuacion-de-la-recta", "desviacion-tipica", "interpolacion-lineal", "media-mediana-moda"],
     },
+    {
+        "slug": "factorial",
+        "titulo": "Calculadora de factorial",
+        "titulo_seo": "Calculadora de factorial (n!) y doble factorial (n!!) con todas las cifras",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el factorial n! y el doble factorial n!! de un número entero con todas sus cifras, el número de dígitos y los ceros en que termina.",
+        "palabras": ["factorial", "factorial de un numero", "n factorial", "doble factorial", "calcular factorial", "100 factorial", "cifras del factorial"],
+        "intro": "Escribe un número entero entre 0 y 1000. Te damos su factorial exacto, su doble factorial y cuántas cifras tiene.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número entero (n)", "valor": 10, "min": 0, "max": 1000, "paso": 1},
+        ],
+        "calculo": r"""
+var n = Number(v.n);
+if (!isFinite(n) || n < 0 || Math.floor(n) !== n) return "Escribe un número entero igual o mayor que 0.";
+if (n > 1000) return "Para no colgar el navegador, el máximo es 1000.";
+var f = BigInt(1), d = BigInt(1);
+for (var i = 2; i <= n; i++) f *= BigInt(i);
+for (var j = n; j > 1; j -= 2) d *= BigInt(j);
+var corto = function (s) {
+  if (s.length <= 40) return s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return s[0] + "," + s.slice(1, 6) + " × 10^" + (s.length - 1);
+};
+var fs = f.toString(), ds = d.toString();
+var ceros = 0;
+for (var p = 5; p <= n; p *= 5) ceros += Math.floor(n / p);
+var r = [
+  [n + "!", corto(fs), "texto"],
+  ["Número de cifras de " + n + "!", fs.length, "int"],
+  ["Ceros al final de " + n + "!", ceros, "int"],
+  [n + "!! (doble factorial)", corto(ds), "texto"],
+];
+if (fs.length > 40) r.push(["Todas las cifras de " + n + "!", fs, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es el factorial</h2>
+<code class="formula">n! = n × (n − 1) × (n − 2) × … × 2 × 1</code>
+<p>Por convenio, 0! = 1. El factorial cuenta de cuántas formas distintas se pueden ordenar n objetos: 3 libros se pueden colocar en una estantería de 3! = 6 maneras.</p>
+<h2>Doble factorial</h2>
+<code class="formula">n!! = n × (n − 2) × (n − 4) × …</code>
+<p>Multiplica solo los números de la misma paridad que n: 9!! = 9 × 7 × 5 × 3 × 1 = 945 y 10!! = 10 × 8 × 6 × 4 × 2 = 3.840. No es lo mismo que (n!)!.</p>
+<h2>Ejemplo</h2>
+<p>10! = 10 × 9 × 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = <strong>3.628.800</strong>, que tiene 7 cifras y acaba en 2 ceros.</p>
+<h2>Cuántos ceros tiene al final</h2>
+<p>Cada cero final sale de multiplicar un 2 por un 5, y siempre sobran doses. Por eso basta con contar los cincos: ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + … Por ejemplo, 100! termina en 20 + 4 = 24 ceros.</p>
+<p>Los números grandes se muestran en notación científica, pero debajo tienes todas las cifras exactas: la calculadora trabaja con enteros de precisión ilimitada.</p>
+""",
+        "faq": [
+            ("¿Por qué 0! es igual a 1?", "Porque hay exactamente una forma de ordenar cero objetos (no hacer nada), y porque así siguen funcionando fórmulas como n! = n × (n − 1)! para n = 1 o la de las combinaciones."),
+            ("¿Existe el factorial de un número negativo o decimal?", "El factorial clásico solo está definido para enteros no negativos. Para decimales se usa la función gamma, Γ(n + 1) = n!, que esta calculadora no incluye."),
+            ("¿Para qué sirve el factorial?", "Para contar ordenaciones, combinaciones y permutaciones, en probabilidad (por ejemplo, la distribución binomial) y en series como la del número e."),
+        ],
+        "relacionadas": ["combinaciones-permutaciones", "probabilidad", "potencias", "notacion-cientifica"],
+    },
+    {
+        "slug": "ecuacion-tercer-grado",
+        "titulo": "Calculadora de ecuaciones de tercer grado",
+        "titulo_seo": "Resolver ecuaciones de tercer grado (cúbicas) online con raíces reales y complejas",
+        "categoria": "matematicas",
+        "descripcion": "Resuelve ecuaciones cúbicas ax³ + bx² + cx + d = 0 y te da sus tres raíces, reales o complejas, con el discriminante y el método de Cardano.",
+        "palabras": ["ecuacion de tercer grado", "ecuacion cubica", "resolver ecuacion cubica", "formula de cardano", "raices de un polinomio de grado 3", "ecuaciones de grado 3"],
+        "intro": "Escribe los coeficientes de la ecuación ax³ + bx² + cx + d = 0. Si falta un término, pon 0. Te damos las tres soluciones.",
+        "campos": [
+            {"id": "a", "etiqueta": "Coeficiente de x³ (a)", "valor": 1, "paso": "any"},
+            {"id": "b", "etiqueta": "Coeficiente de x² (b)", "valor": -6, "paso": "any"},
+            {"id": "c", "etiqueta": "Coeficiente de x (c)", "valor": 11, "paso": "any"},
+            {"id": "d", "etiqueta": "Término independiente (d)", "valor": -6, "paso": "any"},
+        ],
+        "calculo": r"""
+var a = Number(v.a), b = Number(v.b), c = Number(v.c), d = Number(v.d);
+if (a === 0) return "Si a es 0 no es una ecuación de tercer grado: usa la calculadora de ecuaciones de segundo grado.";
+var f = function (z) { if (Math.abs(z) < 1e-10) z = 0; return (Math.round(z * 1e6) / 1e6).toString().replace(".", ","); };
+var s = b / (3 * a);
+var p = (3 * a * c - b * b) / (3 * a * a);
+var q = (2 * b * b * b - 9 * a * b * c + 27 * a * a * d) / (27 * a * a * a);
+var D = q * q / 4 + p * p * p / 27;
+var esc = Math.max(1, Math.abs(p * p * p / 27), q * q / 4);
+var raices = [], tipo;
+if (Math.abs(D) <= 1e-12 * esc) {
+  if (Math.abs(p) < 1e-12 * Math.max(1, Math.abs(s))) { raices = [-s, -s, -s]; tipo = "Una raíz real triple"; }
+  else { var u = Math.cbrt(-q / 2); raices = [2 * u - s, -u - s, -u - s]; tipo = "Tres raíces reales, una de ellas doble"; }
+  raices.sort(function (x, y) { return x - y; });
+  var r0 = [["Tipo de soluciones", tipo, "texto"]];
+  for (var k0 = 0; k0 < 3; k0++) r0.push(["x" + (k0 + 1), f(raices[k0]), "texto"]);
+  r0.push(["Discriminante (q²/4 + p³/27)", 0, "num"]);
+  return r0;
+}
+if (D > 0) {
+  var sq = Math.sqrt(D), u1 = Math.cbrt(-q / 2 + sq), v1 = Math.cbrt(-q / 2 - sq);
+  var re = -(u1 + v1) / 2 - s, im = Math.sqrt(3) / 2 * Math.abs(u1 - v1);
+  return [
+    ["Tipo de soluciones", "Una raíz real y dos complejas conjugadas", "texto"],
+    ["x1 (real)", f(u1 + v1 - s), "texto"],
+    ["x2", f(re) + " + " + f(im) + "i", "texto"],
+    ["x3", f(re) + " − " + f(im) + "i", "texto"],
+    ["Discriminante (q²/4 + p³/27)", D, "num"],
+  ];
+}
+var m = 2 * Math.sqrt(-p / 3);
+var arg = Math.max(-1, Math.min(1, 3 * q / (2 * p) * Math.sqrt(-3 / p)));
+var th = Math.acos(arg) / 3;
+for (var k = 0; k < 3; k++) raices.push(m * Math.cos(th - 2 * Math.PI * k / 3) - s);
+raices.sort(function (x, y) { return x - y; });
+var r = [["Tipo de soluciones", "Tres raíces reales distintas", "texto"]];
+for (var j = 0; j < 3; j++) r.push(["x" + (j + 1), f(raices[j]), "texto"]);
+r.push(["Discriminante (q²/4 + p³/27)", D, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se resuelve</h2>
+<p>Primero se elimina el término en x² con el cambio x = t − b/(3a), y queda la ecuación reducida t³ + p·t + q = 0, con:</p>
+<code class="formula">p = (3ac − b²) / (3a²)    q = (2b³ − 9abc + 27a²d) / (27a³)</code>
+<p>El discriminante Δ = q²/4 + p³/27 decide el tipo de soluciones:</p>
+<ul>
+<li><strong>Δ &gt; 0:</strong> una raíz real y dos complejas conjugadas. Se usa la fórmula de Cardano: t = ∛(−q/2 + √Δ) + ∛(−q/2 − √Δ).</li>
+<li><strong>Δ = 0:</strong> todas las raíces son reales y al menos dos coinciden.</li>
+<li><strong>Δ &lt; 0:</strong> tres raíces reales distintas. Se calculan con la fórmula trigonométrica t = 2√(−p/3) · cos(θ − 2πk/3), para k = 0, 1, 2.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>En x³ − 6x² + 11x − 6 = 0 sale p = −1 y q = 0, así que Δ = −1/27 &lt; 0: tres raíces reales, que son <strong>1, 2 y 3</strong>. Puedes comprobarlo: (x − 1)(x − 2)(x − 3) = x³ − 6x² + 11x − 6.</p>
+<p>Los resultados se redondean a 6 decimales. Si una raíz es entera, puedes usarla para factorizar el polinomio con la regla de Ruffini.</p>
+""",
+        "faq": [
+            ("¿Una ecuación de tercer grado siempre tiene solución real?", "Sí. Un polinomio de grado impar siempre corta el eje X al menos una vez, así que tiene al menos una raíz real. Las otras dos pueden ser reales o complejas conjugadas."),
+            ("¿Qué pongo si falta un término?", "Un 0 en su coeficiente. Por ejemplo, para x³ − 8 = 0 escribe a = 1, b = 0, c = 0 y d = −8."),
+            ("¿Qué significa la i de las soluciones complejas?", "Es la unidad imaginaria, el número que cumple i² = −1. Esas raíces no cortan el eje X en la gráfica."),
+        ],
+        "relacionadas": ["ecuacion-segundo-grado", "ecuacion-primer-grado", "vertice-parabola", "raiz-cuadrada"],
+    },
+    {
+        "slug": "media-armonica",
+        "titulo": "Calculadora de media armónica",
+        "titulo_seo": "Calcular la media armónica online, con la media aritmética y la geométrica",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media armónica de una lista de números positivos y compárala con la media aritmética y la geométrica. Ideal para velocidades medias.",
+        "palabras": ["media armonica", "calcular media armonica", "formula media armonica", "media armonica velocidades", "media aritmetica geometrica y armonica"],
+        "intro": "Escribe los números separados por espacios o punto y coma. Todos tienen que ser mayores que cero.",
+        "campos": [
+            {"id": "lista", "etiqueta": "Números", "tipo": "texto", "valor": "60 40", "ejemplo": "Por ejemplo: 60 40"},
+        ],
+        "calculo": r"""
+var tr = String(v.lista || "").trim().split(/[\s;]+/), x = [];
+for (var i = 0; i < tr.length; i++) {
+  if (tr[i] === "") continue;
+  var n = Number(tr[i].replace(",", "."));
+  if (!isFinite(n)) return "No entiendo «" + tr[i] + "». Escribe solo números separados por espacios o punto y coma.";
+  if (n <= 0) return "La media armónica solo tiene sentido con números mayores que cero.";
+  x.push(n);
+}
+if (x.length < 1) return "Escribe al menos un número.";
+var inv = 0, sum = 0, logs = 0;
+for (var j = 0; j < x.length; j++) { inv += 1 / x[j]; sum += x[j]; logs += Math.log(x[j]); }
+return [
+  ["Media armónica", x.length / inv, "num"],
+  ["Media aritmética", sum / x.length, "num"],
+  ["Media geométrica", Math.exp(logs / x.length), "num"],
+  ["Cantidad de números", x.length, "int"],
+];
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">H = n / (1/x₁ + 1/x₂ + … + 1/xₙ)</code>
+<p>Es el número de datos dividido entre la suma de sus inversos. Dicho de otra forma, es la inversa de la media de los inversos.</p>
+<h2>Ejemplo: la velocidad media</h2>
+<p>Vas a un sitio a 60 km/h y vuelves por el mismo camino a 40 km/h. La velocidad media no es 50 km/h, sino la media armónica: 2 / (1/60 + 1/40) = <strong>48 km/h</strong>. Como vas más despacio a la vuelta, pasas más tiempo a 40 km/h y eso pesa más.</p>
+<h2>Cuándo usar cada media</h2>
+<ul>
+<li><strong>Aritmética:</strong> para sumar y repartir cantidades (notas, gastos).</li>
+<li><strong>Geométrica:</strong> para crecimientos y porcentajes encadenados.</li>
+<li><strong>Armónica:</strong> para medias de ritmos o razones con el mismo numerador, como velocidades en tramos de igual distancia o precios medios al invertir la misma cantidad cada mes.</li>
+</ul>
+<p>Con números positivos siempre se cumple armónica ≤ geométrica ≤ aritmética, y las tres coinciden solo si todos los números son iguales.</p>
+""",
+        "faq": [
+            ("¿Por qué no puede haber ceros ni negativos?", "Porque habría que dividir entre cero o la suma de inversos podría anularse, y la media dejaría de tener sentido."),
+            ("¿Y si los tramos tienen distinta distancia?", "Entonces la velocidad media es la distancia total entre el tiempo total, que equivale a una media armónica ponderada por las distancias."),
+            ("¿Dónde más se usa?", "En finanzas (precio medio de compra invirtiendo siempre la misma cantidad), en física (resistencias en paralelo) y en estadística, como en la medida F1 de los modelos de clasificación."),
+        ],
+        "relacionadas": ["media-geometrica", "media-mediana-moda", "media-ponderada", "velocidad-media"],
+    },
+    {
+        "slug": "distribucion-normal",
+        "titulo": "Calculadora de distribución normal",
+        "titulo_seo": "Calculadora de distribución normal: probabilidad entre dos valores, mayor o menor",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la probabilidad de que una variable con distribución normal caiga entre dos valores, por debajo o por encima, a partir de la media y la desviación.",
+        "palabras": ["distribucion normal", "calculadora distribucion normal", "campana de gauss", "probabilidad normal", "tabla normal", "probabilidad entre dos valores"],
+        "intro": "Escribe la media y la desviación típica de la distribución y los dos valores del intervalo. Te damos la probabilidad de cada zona.",
+        "campos": [
+            {"id": "mu", "etiqueta": "Media (μ)", "valor": 100, "paso": "any"},
+            {"id": "sd", "etiqueta": "Desviación típica (σ)", "valor": 15, "min": 0, "paso": "any"},
+            {"id": "a", "etiqueta": "Valor inferior (a)", "valor": 85, "paso": "any"},
+            {"id": "b", "etiqueta": "Valor superior (b)", "valor": 115, "paso": "any"},
+        ],
+        "calculo": r"""
+var mu = Number(v.mu), sd = Number(v.sd), a = Number(v.a), b = Number(v.b);
+if (!(sd > 0)) return "La desviación típica tiene que ser mayor que cero.";
+if (a > b) { var t = a; a = b; b = t; }
+function erf(x) {
+  var s = x < 0 ? -1 : 1; x = Math.abs(x);
+  var t = 1 / (1 + 0.3275911 * x);
+  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return s * y;
+}
+var phi = function (z) { return 0.5 * (1 + erf(z / Math.SQRT2)); };
+var za = (a - mu) / sd, zb = (b - mu) / sd;
+var pa = phi(za), pb = phi(zb);
+var f4 = function (p) { return (Math.round(p * 10000) / 10000).toFixed(4).replace(".", ","); };
+return [
+  ["Probabilidad entre a y b", (pb - pa) * 100, "pct"],
+  ["Probabilidad por debajo de a", pa * 100, "pct"],
+  ["Probabilidad por encima de b", (1 - pb) * 100, "pct"],
+  ["P(a ≤ X ≤ b) en tanto por uno", f4(pb - pa), "texto"],
+  ["Puntuación z de a", za, "num"],
+  ["Puntuación z de b", zb, "num"],
+];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada valor se tipifica, es decir, se convierte en su puntuación z, y luego se mira el área bajo la campana de Gauss estándar:</p>
+<code class="formula">z = (x − μ) / σ</code>
+<code class="formula">P(a ≤ X ≤ b) = Φ(z_b) − Φ(z_a)</code>
+<p>Φ es la función de distribución de la normal estándar, la que viene en las tablas. Aquí se calcula con una aproximación de la función error con un fallo menor que una diezmilésima de punto porcentual.</p>
+<h2>Ejemplo</h2>
+<p>El cociente intelectual sigue una normal de media 100 y desviación 15. La probabilidad de estar entre 85 y 115 es Φ(1) − Φ(−1) = 0,8413 − 0,1587 = <strong>68,27 %</strong>. Un 15,87 % queda por debajo de 85 y otro 15,87 % por encima de 115.</p>
+<h2>La regla 68-95-99,7</h2>
+<p>En cualquier normal, el 68,27 % de los datos queda a menos de una desviación de la media, el 95,45 % a menos de dos y el 99,73 % a menos de tres.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo la probabilidad de ser menor que un valor?", "Mira el resultado «por debajo de a». Si solo te interesa un lado, pon el otro valor muy lejos, por ejemplo b igual a la media más diez desviaciones."),
+            ("¿Da igual usar < o ≤?", "Sí. En una distribución continua la probabilidad de un valor exacto es cero, así que P(X < a) y P(X ≤ a) son iguales."),
+            ("¿Cómo sé si mis datos siguen una normal?", "Muchas medidas naturales (alturas, errores de medida, notas de exámenes grandes) se parecen a una normal. Para comprobarlo se usan histogramas, gráficos Q-Q o pruebas como la de Shapiro-Wilk."),
+        ],
+        "relacionadas": ["puntuacion-z", "desviacion-tipica", "percentiles-cuartiles", "probabilidad"],
+    },
+    {
+        "slug": "puntuacion-z",
+        "titulo": "Calculadora de puntuación z",
+        "titulo_seo": "Calcular la puntuación z (tipificada) y el percentil de un dato",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la puntuación z de un dato a partir de la media y la desviación típica, y en qué percentil queda dentro de una distribución normal.",
+        "palabras": ["puntuacion z", "puntuacion tipica", "valor z", "z score", "tipificar", "calcular percentil con media y desviacion", "estandarizar un dato"],
+        "intro": "Escribe el dato, la media y la desviación típica del grupo. Te decimos cuántas desviaciones se aleja de la media y en qué percentil queda.",
+        "campos": [
+            {"id": "x", "etiqueta": "Dato (x)", "valor": 130, "paso": "any"},
+            {"id": "mu", "etiqueta": "Media del grupo (μ)", "valor": 100, "paso": "any"},
+            {"id": "sd", "etiqueta": "Desviación típica del grupo (σ)", "valor": 15, "min": 0, "paso": "any"},
+        ],
+        "calculo": r"""
+var x = Number(v.x), mu = Number(v.mu), sd = Number(v.sd);
+if (!(sd > 0)) return "La desviación típica tiene que ser mayor que cero.";
+function erf(t0) {
+  var s = t0 < 0 ? -1 : 1, x1 = Math.abs(t0);
+  var t = 1 / (1 + 0.3275911 * x1);
+  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x1 * x1);
+  return s * y;
+}
+var z = (x - mu) / sd;
+var p = 0.5 * (1 + erf(z / Math.SQRT2));
+var az = Math.abs(z);
+var lectura = az < 1 ? "Normal: dentro de una desviación de la media" : az < 2 ? "Algo alejado: entre una y dos desviaciones" : az < 3 ? "Poco habitual: entre dos y tres desviaciones" : "Muy raro: a más de tres desviaciones";
+return [
+  ["Puntuación z", z, "num"],
+  ["Percentil (por debajo del dato)", p * 100, "pct"],
+  ["Por encima del dato", (1 - p) * 100, "pct"],
+  ["Cómo de alejado está", lectura, "texto"],
+];
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<code class="formula">z = (x − μ) / σ</code>
+<p>La puntuación z dice a cuántas desviaciones típicas está un dato de la media. Si es positiva, está por encima; si es negativa, por debajo. Sirve para comparar datos de escalas distintas, como una nota de matemáticas con una de lengua.</p>
+<h2>Ejemplo</h2>
+<p>Un cociente intelectual de 130, con media 100 y desviación 15, tiene z = (130 − 100) / 15 = <strong>2</strong>. Si la distribución es normal, el percentil es Φ(2) = 97,72 %: supera al 97,72 % de la población y solo un 2,28 % queda por encima.</p>
+<h2>Cómo interpretarla</h2>
+<ul>
+<li>|z| &lt; 1: el 68 % de los datos están aquí, es lo normal.</li>
+<li>1 ≤ |z| &lt; 2: algo alejado de la media.</li>
+<li>2 ≤ |z| &lt; 3: poco habitual, solo un 4,3 % de los datos.</li>
+<li>|z| ≥ 3: muy raro (un 0,27 %); a menudo se considera un valor atípico.</li>
+</ul>
+<p>El percentil solo es exacto si los datos siguen una distribución normal. La puntuación z, en cambio, se puede calcular siempre.</p>
+""",
+        "faq": [
+            ("¿Uso la desviación de la población o de la muestra?", "La que tengas del grupo con el que comparas. Con muchos datos la diferencia es mínima; con pocos, la de la muestra (dividiendo entre n − 1) es la habitual."),
+            ("¿Para qué sirve comparar con z?", "Para saber qué resultado es mejor en pruebas con escalas distintas. Un 7 en un examen con media 5 y desviación 1 (z = 2) es mejor que un 8 en otro con media 7 y desviación 2 (z = 0,5)."),
+            ("¿Qué es una puntuación z negativa?", "Que el dato está por debajo de la media. Por ejemplo, z = −1,5 significa una desviación y media por debajo."),
+        ],
+        "relacionadas": ["distribucion-normal", "desviacion-tipica", "percentiles-cuartiles", "media-mediana-moda"],
+    },
 ]

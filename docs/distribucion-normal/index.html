@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de distribución normal: probabilidad entre dos valores, mayor o menor | TodoCalcula</title>
+<meta name="description" content="Calcula la probabilidad de que una variable con distribución normal caiga entre dos valores, por debajo o por encima, a partir de la media y la desviación.">
+<link rel="canonical" href="https://todocalcula.es/distribucion-normal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de distribución normal: probabilidad entre dos valores, mayor o menor | TodoCalcula">
+<meta property="og:description" content="Calcula la probabilidad de que una variable con distribución normal caiga entre dos valores, por debajo o por encima, a partir de la media y la desviación.">
+<meta property="og:url" content="https://todocalcula.es/distribucion-normal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de distribución normal", "url": "https://todocalcula.es/distribucion-normal/", "description": "Calcula la probabilidad de que una variable con distribución normal caiga entre dos valores, por debajo o por encima, a partir de la media y la desviación.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo la probabilidad de ser menor que un valor?", "acceptedAnswer": {"@type": "Answer", "text": "Mira el resultado «por debajo de a». Si solo te interesa un lado, pon el otro valor muy lejos, por ejemplo b igual a la media más diez desviaciones."}}, {"@type": "Question", "name": "¿Da igual usar < o ≤?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En una distribución continua la probabilidad de un valor exacto es cero, así que P(X < a) y P(X ≤ a) son iguales."}}, {"@type": "Question", "name": "¿Cómo sé si mis datos siguen una normal?", "acceptedAnswer": {"@type": "Answer", "text": "Muchas medidas naturales (alturas, errores de medida, notas de exámenes grandes) se parecen a una normal. Para comprobarlo se usan histogramas, gráficos Q-Q o pruebas como la de Shapiro-Wilk."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de distribución normal", "item": "https://todocalcula.es/distribucion-normal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de distribución normal</span></nav>
+  <h1>Calculadora de distribución normal</h1>
+  <p class="intro">Escribe la media y la desviación típica de la distribución y los dos valores del intervalo. Te damos la probabilidad de cada zona.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="mu"><span class="et">Media (μ)</span><input type="number" inputmode="decimal" step="any" id="mu" name="mu" value="100"></label><label class="campo" for="sd"><span class="et">Desviación típica (σ)</span><input type="number" inputmode="decimal" step="any" min="0" id="sd" name="sd" value="15"></label><label class="campo" for="a"><span class="et">Valor inferior (a)</span><input type="number" inputmode="decimal" step="any" id="a" name="a" value="85"></label><label class="campo" for="b"><span class="et">Valor superior (b)</span><input type="number" inputmode="decimal" step="any" id="b" name="b" value="115"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Cada valor se tipifica, es decir, se convierte en su puntuación z, y luego se mira el área bajo la campana de Gauss estándar:</p>
+<code class="formula">z = (x − μ) / σ</code>
+<code class="formula">P(a ≤ X ≤ b) = Φ(z_b) − Φ(z_a)</code>
+<p>Φ es la función de distribución de la normal estándar, la que viene en las tablas. Aquí se calcula con una aproximación de la función error con un fallo menor que una diezmilésima de punto porcentual.</p>
+<h2>Ejemplo</h2>
+<p>El cociente intelectual sigue una normal de media 100 y desviación 15. La probabilidad de estar entre 85 y 115 es Φ(1) − Φ(−1) = 0,8413 − 0,1587 = <strong>68,27 %</strong>. Un 15,87 % queda por debajo de 85 y otro 15,87 % por encima de 115.</p>
+<h2>La regla 68-95-99,7</h2>
+<p>En cualquier normal, el 68,27 % de los datos queda a menos de una desviación de la media, el 95,45 % a menos de dos y el 99,73 % a menos de tres.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo calculo la probabilidad de ser menor que un valor?</summary><p>Mira el resultado «por debajo de a». Si solo te interesa un lado, pon el otro valor muy lejos, por ejemplo b igual a la media más diez desviaciones.</p></details><details><summary>¿Da igual usar &lt; o ≤?</summary><p>Sí. En una distribución continua la probabilidad de un valor exacto es cero, así que P(X &lt; a) y P(X ≤ a) son iguales.</p></details><details><summary>¿Cómo sé si mis datos siguen una normal?</summary><p>Muchas medidas naturales (alturas, errores de medida, notas de exámenes grandes) se parecen a una normal. Para comprobarlo se usan histogramas, gráficos Q-Q o pruebas como la de Shapiro-Wilk.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../puntuacion-z/"><strong>Calculadora de puntuación z</strong><span>Calcula la puntuación z de un dato a partir de la media y la desviación típica, y en qué percentil queda dentro de una distribución normal.</span></a><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../percentiles-cuartiles/"><strong>Calculadora de percentiles y cuartiles</strong><span>Calcula los cuartiles (Q1, Q2 y Q3), el rango intercuartílico, los valores atípicos y cualquier percentil de una lista de números.</span></a><a class="tarjeta" href="../probabilidad/"><strong>Calculadora de probabilidad de dos sucesos</strong><span>Calcula la probabilidad de la unión, la intersección, el contrario y la probabilidad condicionada de dos sucesos A y B, independientes o no.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "mu", "tipo": "numero"}, {"id": "sd", "tipo": "numero"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var mu = Number(v.mu), sd = Number(v.sd), a = Number(v.a), b = Number(v.b);
+if (!(sd > 0)) return "La desviación típica tiene que ser mayor que cero.";
+if (a > b) { var t = a; a = b; b = t; }
+function erf(x) {
+  var s = x < 0 ? -1 : 1; x = Math.abs(x);
+  var t = 1 / (1 + 0.3275911 * x);
+  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return s * y;
+}
+var phi = function (z) { return 0.5 * (1 + erf(z / Math.SQRT2)); };
+var za = (a - mu) / sd, zb = (b - mu) / sd;
+var pa = phi(za), pb = phi(zb);
+var f4 = function (p) { return (Math.round(p * 10000) / 10000).toFixed(4).replace(".", ","); };
+return [
+  ["Probabilidad entre a y b", (pb - pa) * 100, "pct"],
+  ["Probabilidad por debajo de a", pa * 100, "pct"],
+  ["Probabilidad por encima de b", (1 - pb) * 100, "pct"],
+  ["P(a ≤ X ≤ b) en tanto por uno", f4(pb - pa), "texto"],
+  ["Puntuación z de a", za, "num"],
+  ["Puntuación z de b", zb, "num"],
+];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
