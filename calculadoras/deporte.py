@@ -2781,7 +2781,7 @@ return [["Ralentización esperada (%)", pct, "num"], ["Ritmo ajustado (min/km)",
         "titulo": "Calculadora de calorías haciendo pesas o circuito",
         "titulo_seo": "Calorías quemadas en una sesión de pesas, circuito o kettlebell",
         "categoria": "deporte-y-entrenamiento",
-        "descripcion": "Calcula las calorías que gastas en una sesión de pesas, de ejercicios con tu peso, de circuito o de kettlebell, con los METs del Compendio de Actividades Físicas.",
+        "descripcion": "Calcula las calorías que gastas en una sesión de pesas, ejercicios con tu peso, circuito o kettlebell, con los METs del Compendio de Actividades Físicas.",
         "palabras": ["calorias pesas", "cuantas calorias se queman haciendo pesas", "calorias gimnasio una hora", "calorias entrenamiento de fuerza", "calorias circuito", "calorias kettlebell"],
         "intro": "Pon tu peso, los minutos de la sesión (con los descansos normales entre series) y el tipo de entrenamiento.",
         "campos": [
