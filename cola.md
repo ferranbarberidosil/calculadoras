@@ -21,10 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] produccion-pistachero-kilos — kilos de pistacho de una plantación según los árboles, la edad y el rendimiento (jardin-y-campo)
-- [ ] cantidad-marisco-personas — gambas, langostinos, mejillones y otro marisco por persona para una comida o Navidad (cocina-y-recetas)
-- [ ] galletas-caseras-cantidades — harina, mantequilla, azúcar y huevo para un número de galletas de mantequilla (cocina-y-recetas)
-- [ ] cantidad-fideua-personas — fideos, marisco y caldo para una fideuá según las personas y la paellera (cocina-y-recetas)
 - [ ] autonomia-patinete-electrico — kilómetros de autonomía de un patinete eléctrico según la batería, el peso y la velocidad (tecnologia-e-informatica)
 - [ ] carga-patinete-bici-electrica — horas de carga y coste de cargar un patinete o una bici eléctrica (tecnologia-e-informatica)
 - [ ] tamano-imagen-proyector — tamaño de la imagen de un proyector según la distancia y la relación de proyección (tecnologia-e-informatica)
@@ -32,7 +28,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] equivalencia-masa-energia — energía equivalente a una masa con E = mc² (ciencia)
 - [ ] campo-electrico-carga-puntual — campo eléctrico y potencial de una carga puntual (ciencia)
 - [ ] ley-de-dalton-presiones-parciales — presiones parciales de una mezcla de gases con la ley de Dalton (ciencia)
-- [ ] calorias-crossfit-hiit — calorías en una sesión de crossfit, HIIT o circuito (deporte-y-entrenamiento)
 - [ ] calorias-futbol-baloncesto — calorías jugando un partido de fútbol, baloncesto, balonmano o vóley (deporte-y-entrenamiento)
 - [ ] km-esfuerzo-trail — kilómetros esfuerzo y tiempo estimado de una carrera de montaña según el desnivel (deporte-y-entrenamiento)
 
@@ -1192,3 +1187,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tamano-foto-raw-camara — publicada el 2026-12-24
 - [x] ley-de-graham-difusion — publicada el 2026-12-24
 - [x] presion-vapor-agua-temperatura — publicada el 2026-12-24
+- [x] produccion-pistachero-kilos — publicada el 2026-12-24
+- [x] cantidad-marisco-personas — publicada el 2026-12-24
+- [x] galletas-caseras-cantidades — publicada el 2026-12-24
+- [x] cantidad-fideua-personas — publicada el 2026-12-24
+- [x] calorias-crossfit-hiit — publicada el 2026-12-24

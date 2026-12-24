@@ -3605,4 +3605,133 @@ return r;
         ],
         "relacionadas": ["cantidad-cava-uvas-nochevieja", "canapes-por-persona", "escalar-receta", "alcohol-en-sangre"],
     },
+    {
+        "slug": "cantidad-marisco-personas",
+        "titulo": "Calculadora de marisco por persona",
+        "titulo_seo": "Cuánto marisco por persona: gambas, langostinos, mejillones y más para Navidad o una mariscada",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos kilos de gambas, langostinos, mejillones, almejas y cigalas o nécoras comprar según las personas y si el marisco es entrante o plato principal.",
+        "palabras": ["cuanto marisco por persona", "gambas por persona", "langostinos por persona navidad", "mariscada para 6 personas", "cuantos kilos de marisco", "marisco nochebuena cantidades"],
+        "intro": "Pon cuántos adultos y niños comen, y elige si el marisco es un entrante, el plato fuerte o una mariscada completa.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 6, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 0, "paso": 1, "min": 0},
+            {"id": "tipo", "etiqueta": "El marisco es…", "tipo": "opciones", "valor": "350",
+             "opciones": [("200", "Un entrante entre otros platos (200 g por adulto)"), ("350", "El plato principal (350 g por adulto)"), ("600", "Una mariscada: casi lo único (600 g por adulto)")]},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas comen.";
+var g = Number(v.tipo), kg = (v.ad * g + v.ni * g / 2) / 1000;
+return [["Marisco en total, con cáscara (kg)", kg, "num"],
+        ["Gambas y langostinos, 40 % (kg)", kg * 0.40, "num"],
+        ["Mejillones, 25 % (kg)", kg * 0.25, "num"],
+        ["Almejas, berberechos o navajas, 15 % (kg)", kg * 0.15, "num"],
+        ["Cigalas, nécoras o bogavante, 20 % (kg)", kg * 0.20, "num"],
+        ["Parte comestible aproximada (kg)", kg * 0.35, "num"],
+        ["Sal para cocer en agua (g por litro)", 35, "int"]];
+""",
+        "explicacion": """
+<h2>Cuánto marisco por persona</h2>
+<p>El marisco se compra con cáscara, y la parte que se come es poca: en gambas y langostinos alrededor de la mitad, y en mejillones, almejas y crustáceos grandes, bastante menos. Por eso se cuenta en peso bruto por adulto, y la mitad por niño:</p>
+<ul>
+<li><strong>200 g</strong> si es un entrante y después hay más platos.</li>
+<li><strong>350 g</strong> si es el plato principal.</li>
+<li><strong>600 g</strong> en una mariscada en la que el marisco es casi lo único.</li>
+</ul>
+<code class="formula">Marisco (kg) = (adultos × gramos + niños × la mitad) / 1.000</code>
+<p>El reparto (40 % de gambas y langostinos, 25 % de mejillones, 15 % de almejas o similares y 20 % de cigalas, nécoras o bogavante) es una propuesta variada; ajústalo a lo que os guste manteniendo el total. Para cocerlo se usan unos 35 g de sal por litro de agua, como el agua de mar.</p>
+<h2>Ejemplo</h2>
+<p>6 adultos con el marisco como plato principal: 6 × 350 = <strong>2,1 kg de marisco</strong>: 840 g de gambas y langostinos, 525 g de mejillones, 315 g de almejas y 420 g de cigalas o nécoras. Se comen unos 735 g.</p>
+<h2>Consejos</h2>
+<p>Antes de Navidad los precios suben mucho: el marisco congelado o cocido en origen, comprado con antelación, suele salir más barato y da buen resultado. Descongélalo en la nevera, sin agua, la víspera.</p>
+""",
+        "faq": [
+            ("¿Cuántas gambas o langostinos por persona?", "Como entrante, unos 100 g por persona, de 4 a 6 langostinos medianos. Si es el plato fuerte, unos 150 g o más."),
+            ("¿Cuánto marisco por persona en Nochebuena?", "Si hay más platos, unos 200–250 g por adulto con cáscara. Si es la cena principal, unos 350 g."),
+            ("¿Cuántos mejillones por persona?", "Como entrante, unos 250 g por persona, una docena larga. Como plato principal, unos 500 g."),
+        ],
+        "relacionadas": ["coccion-marisco-tiempo", "canapes-por-persona", "cantidad-cava-uvas-nochevieja", "cantidad-carne-barbacoa-personas"],
+    },
+    {
+        "slug": "galletas-caseras-cantidades",
+        "titulo": "Calculadora de galletas de mantequilla caseras: cantidades por número de galletas",
+        "titulo_seo": "Galletas de mantequilla caseras: harina, mantequilla, azúcar y huevo para X galletas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la mantequilla, el azúcar y el huevo para hacer las galletas de mantequilla que quieras, según su tamaño, con el tiempo de horno.",
+        "palabras": ["galletas de mantequilla receta cantidades", "galletas caseras para 50", "masa de galletas proporciones", "receta galletas 3 2 1", "cuantas galletas salen de 500 g de harina", "galletas navidad caseras"],
+        "intro": "Pon cuántas galletas quieres y su tamaño. La receta es la clásica de mantequilla: sirve para cortar con moldes o hacer bolitas aplastadas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de galletas", "valor": 40, "paso": 1, "min": 1},
+            {"id": "tam", "etiqueta": "Tamaño de cada galleta", "tipo": "opciones", "valor": "15",
+             "opciones": [("10", "Pequeña: unos 4 cm (10 g de masa)"), ("15", "Mediana: unos 6 cm (15 g de masa)"), ("25", "Grande: unos 8 cm (25 g de masa)")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas galletas quieres.";
+var masa = v.n * Number(v.tam);
+var huevos = masa * 0.077 / 50;
+return [["Masa total (g)", masa, "int"], ["Harina de trigo normal (g)", masa * 0.46, "int"],
+        ["Mantequilla blanda (g)", masa * 0.307, "int"], ["Azúcar glas o normal (g)", masa * 0.154, "int"],
+        ["Huevo (g)", masa * 0.077, "int"], ["Huevos de 50 g sin cáscara, aproximado", huevos < 0.75 ? "Menos de 1: bate un huevo y usa los gramos de arriba" : Math.round(huevos * 2) / 2 + "", "texto"],
+        ["Sal (g)", Math.max(1, Math.round(masa * 0.002)), "int"],
+        ["Horno", "180 °C, de " + (Number(v.tam) >= 25 ? "13 a 16" : Number(v.tam) <= 10 ? "8 a 10" : "10 a 13") + " minutos, hasta que se doren los bordes", "texto"]];
+""",
+        "explicacion": """
+<h2>Las proporciones</h2>
+<p>La galleta de mantequilla clásica sigue la regla 3-2-1: 3 partes de harina, 2 de mantequilla y 1 de azúcar, más un huevo por cada 300 g de harina para ligar la masa. En peso, la masa queda así:</p>
+<code class="formula">Harina 46 % · Mantequilla 30,7 % · Azúcar 15,4 % · Huevo 7,7 %</code>
+<p>La cantidad de masa es el número de galletas por los gramos de cada una: 10 g para una galleta pequeña, 15 g para una mediana y 25 g para una grande. El huevo se redondea a medios huevos; si sale menos de uno, bate un huevo y usa solo los gramos indicados.</p>
+<h2>Ejemplo</h2>
+<p>40 galletas medianas: 40 × 15 = 600 g de masa, con <strong>276 g de harina</strong>, 184 g de mantequilla, 92 g de azúcar y 46 g de huevo, es decir, un huevo. Se hornean a 180 °C unos 10–13 minutos.</p>
+<h2>Cómo hacerlas</h2>
+<p>Bate la mantequilla blanda con el azúcar, añade el huevo y la sal, y después la harina, sin amasar demasiado. Deja la masa 30 minutos en la nevera, estírala a unos 5 mm y corta las galletas. Recién salidas del horno están blandas: déjalas enfriar en la bandeja unos minutos para que endurezcan.</p>
+""",
+        "faq": [
+            ("¿Cuántas galletas salen con 500 g de harina?", "Con esta receta, unos 1.090 g de masa: unas 72 galletas medianas de 15 g o unas 43 grandes."),
+            ("¿Qué es la receta de galletas 3-2-1?", "Una proporción clásica: 3 partes de harina, 2 de mantequilla y 1 de azúcar, en peso. Es la base de las galletas de mantequilla y de la masa sablé."),
+            ("¿Por qué se me extienden las galletas en el horno?", "Normalmente porque la mantequilla estaba demasiado blanda o la masa no se enfrió. Mete las galletas cortadas 15 minutos en la nevera antes de hornearlas."),
+        ],
+        "relacionadas": ["escalar-receta", "tazas-a-gramos", "sustituir-huevos", "mantequilla-aceite"],
+    },
+    {
+        "slug": "cantidad-fideua-personas",
+        "titulo": "Calculadora de fideuá por personas: fideos, caldo, marisco y paellera",
+        "titulo_seo": "Cuántos fideos para una fideuá: cantidades por persona, caldo y tamaño de paellera",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los fideos, el caldo de pescado, las gambas, la sepia y el tamaño de la paellera para una fideuá según las personas.",
+        "palabras": ["fideua para 4 personas", "cuantos fideos por persona fideua", "cantidades fideua", "caldo para fideua", "fideua paellera tamaño", "fideua para 10 personas"],
+        "intro": "Pon cuántas personas comen y los gramos de fideos por persona. Te damos la lista de la compra y la paellera que necesitas.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "gp", "etiqueta": "Fideos por persona", "valor": 90, "paso": "any", "min": 0, "unidad": "g", "ayuda": "90–100 g si es el plato principal; 60–70 g si hay entrantes."},
+            {"id": "fid", "etiqueta": "Fideo", "tipo": "opciones", "valor": "2.5",
+             "opciones": [("2.5", "Fideo de fideuá (n.º 2, fino)"), ("2.8", "Fideo grueso con agujero (n.º 4)")]},
+        ],
+        "calculo": r"""
+if (!(v.p > 0) || !(v.gp > 0)) return "Pon las personas y los fideos por persona.";
+var p = v.p, f = p * v.gp, caldo = f * Number(v.fid) / 1000;
+var P = [[30, 2], [34, 3], [38, 4], [42, 5], [46, 6], [50, 8], [55, 10], [60, 12], [65, 15], [70, 18], [80, 25], [90, 32], [100, 40]];
+var d = "más de 100 cm (o dos paelleras)";
+for (var i = 0; i < P.length; i++) if (P[i][1] >= p) { d = P[i][0] + " cm"; break; }
+return [["Fideos (g)", Math.round(f), "int"], ["Caldo de pescado o fumet (litros)", caldo, "num"], ["Paellera recomendada (diámetro)", d, "texto"],
+        ["Gambas o langostinos (g)", p * 75, "int"], ["Sepia o calamar (g)", p * 75, "int"], ["Rape o pescado blanco, opcional (g)", p * 50, "int"],
+        ["Tomate rallado (g)", p * 25, "int"], ["Aceite de oliva (ml)", p * 20, "int"], ["Ajos", Math.max(1, Math.ceil(p / 2)), "int"],
+        ["Alioli para acompañar (g)", p * 30, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de los gramos de fideos por persona. El caldo de pescado es unas 2,5 veces el peso de los fideos finos de fideuá y algo más con el fideo grueso de agujero, que absorbe más. Es menos caldo que en una paella, porque el fideo se hace antes y debe quedar seco y tostado.</p>
+<code class="formula">Fideos = personas × gramos por persona<br>Caldo (L) = fideos (g) × 2,5 / 1.000</code>
+<p>Por persona se cuentan 75 g de gambas, 75 g de sepia o calamar, 50 g de rape opcional, 25 g de tomate, 20 ml de aceite y 30 g de alioli. La paellera crece con las personas, igual que en la paella, para que los fideos queden en una capa fina.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas con 90 g de fideo fino: 360 g de fideos, <strong>0,9 litros de caldo</strong> y una paellera de 38 cm, con 300 g de gambas y 300 g de sepia.</p>
+<h2>Consejos</h2>
+<p>Tuesta los fideos en el aceite antes de añadir el caldo: así no se empastan. Cuando se haya consumido el caldo, deja la paellera unos minutos en el horno o bajo el grill para que los fideos se levanten y queden de punta, como en Gandia.</p>
+""",
+        "faq": [
+            ("¿Cuántos fideos por persona para una fideuá?", "Unos 90–100 g por persona si es el plato principal y 60–70 g si hay entrantes."),
+            ("¿Cuánto caldo lleva una fideuá para 4?", "Con 360–400 g de fideo fino, entre 0,9 y 1 litro de caldo de pescado, añadido caliente."),
+            ("¿Qué fideo se usa para la fideuá?", "El tradicional es el fideo n.º 2, fino y corto. El fideo grueso con agujero (n.º 4) también se usa y necesita algo más de caldo."),
+        ],
+        "relacionadas": ["cantidad-paella-personas", "cantidad-marisco-personas", "cantidad-pasta-persona", "arroz-agua-proporcion"],
+    },
 ]

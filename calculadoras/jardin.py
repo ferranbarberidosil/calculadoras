@@ -3438,4 +3438,53 @@ return r;
         ],
         "relacionadas": ["cepas-vina-hectarea", "rendimiento-aceite-aceituna", "cerveza-casera-densidad", "licor-casero-graduacion"],
     },
+    {
+        "slug": "produccion-pistachero-kilos",
+        "titulo": "Calculadora de producción de pistacheros: kilos de pistacho por árbol y por hectárea",
+        "titulo_seo": "Cuántos kilos de pistacho da un pistachero: producción según la edad, en cáscara y en grano",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de pistacho seco en cáscara y en grano de tu plantación según los árboles, su edad, los kilos de un árbol adulto y el rendimiento.",
+        "palabras": ["cuantos kilos de pistacho da un arbol", "produccion pistacho por hectarea", "pistachero cuantos años para producir", "rendimiento pistacho secano regadio", "kilos pistacho por arbol", "rentabilidad pistacho"],
+        "intro": "Pon los pistacheros hembra (los machos solo polinizan), los años desde la plantación y los kilos de pistacho seco en cáscara de un árbol adulto en tu zona.",
+        "campos": [
+            {"id": "n", "etiqueta": "Pistacheros hembra", "valor": 280, "paso": 1, "min": 0},
+            {"id": "edad", "etiqueta": "Años desde la plantación", "valor": 12, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "kg", "etiqueta": "Pistacho seco en cáscara de un árbol adulto", "valor": 8, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "rend", "etiqueta": "Grano sobre el peso en cáscara", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "ha", "etiqueta": "Superficie de la plantación (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio del pistacho en cáscara (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de pistacheros hembra.";
+if (!(v.kg > 0)) return "Pon los kilos de un árbol adulto.";
+if (!(v.rend > 0 && v.rend <= 100)) return "Pon un rendimiento en grano entre 1 y 100 %.";
+if (!(v.edad >= 0)) return "Pon los años de los árboles.";
+var e = Math.floor(v.edad);
+var f = e < 5 ? 0 : e >= 13 ? 1 : [0.05, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9][e - 5];
+if (f === 0) return [["Producción este año", "Un pistachero no suele dar una cosecha apreciable hasta el 5.º o 6.º año desde la plantación.", "texto"],
+                     ["Producción esperada en plena producción (kg en cáscara)", v.n * v.kg, "int"]];
+var c = v.n * v.kg * f, g = c * v.rend / 100;
+var r = [["Pistacho seco en cáscara (kg)", c, "int"], ["Pistacho en grano (kg)", g, "int"], ["Cáscara por árbol (kg)", c / v.n, "num"],
+         ["Porcentaje de la producción adulta", f * 100, "pct"]];
+if (v.ha > 0) { r.push(["Cáscara por hectárea (kg/ha)", c / v.ha, "int"]); r.push(["Árboles hembra por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) { r.push(["Valor de la cosecha", c * v.pr, "eur0"]); if (v.ha > 0) r.push(["Valor por hectárea", c * v.pr / v.ha, "eur0"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El pistacho se cosecha con la piel (el pellejo o epicarpio), se pela y se seca. Lo que se pesa y se vende es el pistacho seco en cáscara. La producción es el número de árboles hembra por los kilos de un árbol adulto, corregidos por un factor de edad orientativo: nada hasta el 4.º año, un 5 % el 5.º, un 20 % el 7.º, un 50 % el 9.º, un 80 % el 11.º y plena producción desde el 13.º.</p>
+<code class="formula">Cáscara (kg) = árboles hembra × kg de un árbol adulto × factor de edad<br>Grano (kg) = cáscara × rendimiento / 100</code>
+<p>El grano suele ser alrededor de la mitad del peso del pistacho seco en cáscara.</p>
+<h2>Ejemplo</h2>
+<p>280 pistacheros de 12 años en una hectárea de secano, con 8 kg por árbol adulto: 280 × 8 × 0,9 = <strong>2.016 kg de pistacho en cáscara</strong> y unos 1.008 kg de grano.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El pistachero es muy vecero: alterna años de mucha cosecha con años flojos, así que conviene pensar en la media de dos años. En secano, un árbol adulto suele dar de 3 a 10 kg, y en regadío, de 10 a 20 kg o más. Necesita un macho cada 8 a 12 hembras para la polinización, y los inviernos con pocas horas de frío reducen la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de pistacho da un árbol?", "En secano, de 3 a 10 kg de pistacho seco en cáscara por árbol adulto; en regadío, de 10 a 20 kg o más, con mucha diferencia entre años."),
+            ("¿Cuántos años tarda un pistachero en producir?", "Da las primeras cosechas hacia el 5.º o 6.º año desde la plantación y llega a plena producción hacia el 12.º o 13.º."),
+            ("¿Cuántos pistacheros se plantan por hectárea?", "Entre 200 y 400, con un macho por cada 8 a 12 hembras. Un marco habitual es de 7 × 5 o 7 × 6 m."),
+        ],
+        "relacionadas": ["produccion-almendro-kilos", "produccion-nogal-nueces", "marco-plantacion", "poda-olivo-produccion-alternancia"],
+    },
 ]

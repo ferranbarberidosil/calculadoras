@@ -3491,4 +3491,43 @@ return [["Calorías de la ruta (kcal)", kcal, "int"], ["Calorías por hora (kcal
         ],
         "relacionadas": ["peso-mochila-senderismo", "calorias-caminar-pendiente", "calorias-quemadas", "tiempo-escalada-via-ferrata"],
     },
+    {
+        "slug": "calorias-crossfit-hiit",
+        "titulo": "Calculadora de calorías en crossfit, HIIT o entrenamiento en circuito",
+        "titulo_seo": "Calorías quemadas en crossfit, HIIT y circuitos según el peso y la intensidad",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en una sesión de crossfit, HIIT, circuito o calistenia según tu peso, los minutos de trabajo y la intensidad.",
+        "palabras": ["calorias crossfit", "calorias hiit", "cuantas calorias se queman en un wod", "calorias entrenamiento en circuito", "calorias burpees", "calorias tabata"],
+        "intro": "Pon tu peso, los minutos de trabajo real (sin contar las explicaciones largas) y elige la intensidad que más se parezca a tu sesión.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de trabajo", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "int", "etiqueta": "Tipo de sesión", "tipo": "opciones", "valor": "vig",
+             "opciones": [("cal", "Calistenia moderada (flexiones, sentadillas, abdominales a ritmo cómodo)"), ("mod", "Circuito moderado, con descansos"),
+                          ("vig", "Crossfit, HIIT o circuito vigoroso con poco descanso (kettlebells, burpees, saltos)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de trabajo.";
+var met = {"cal": 3.8, "mod": 4.3, "vig": 8.0}[v.int];
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a correr a 8 km/h durante (min)", kcal / (8.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): el entrenamiento en circuito con kettlebells y movimientos aeróbicos con poco descanso, a intensidad vigorosa, vale 8,0 METs; el circuito a esfuerzo moderado, 4,3, y la calistenia ligera o moderada, 3,8. Una sesión de crossfit o un HIIT exigente encaja en el primer grupo.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg que hace 45 minutos de trabajo vigoroso: 8 × 75 × 0,75 = <strong>450 kcal</strong>, lo mismo que correr a 8 km/h unos 43 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En una clase de una hora, el calentamiento, la técnica y los estiramientos suelen ocupar 15 o 20 minutos: cuenta solo el tiempo de trabajo, o pon ese rato como calistenia moderada. Después de un entrenamiento muy intenso el cuerpo sigue gastando algo más durante unas horas (el llamado efecto EPOC), pero suele sumar solo un 5–15 % extra.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una clase de crossfit?", "Para una persona de 75 kg, unas 450–600 kcal por hora de trabajo intenso. Una clase completa con técnica y estiramientos suele quedarse en 400–500 kcal."),
+            ("¿Cuántas calorías quema un HIIT de 20 minutos?", "Unas 200 kcal para 75 kg si es intenso de verdad y con poco descanso, más un pequeño extra en las horas siguientes."),
+            ("¿Quema más un HIIT que correr?", "Por minuto de trabajo, un HIIT vigoroso gasta parecido a correr a 8 km/h. Su ventaja es que concentra el esfuerzo en menos tiempo."),
+        ],
+        "relacionadas": ["calorias-entrenamiento-pesas", "calorias-saltar-comba", "calorias-quemadas", "tiempo-recuperacion-entre-series"],
+    },
 ]
