@@ -3697,4 +3697,88 @@ return [["Calorías quemadas (kcal)", k, "int"], ["Calorías por hora (kcal/h)",
         ],
         "relacionadas": ["calorias-spinning-bici-estatica", "calorias-crossfit-hiit", "indice-esfuerzo-escalera", "calorias-caminar-pendiente"],
     },
+    {
+        "slug": "calorias-cinta-correr-inclinacion",
+        "titulo": "Calculadora de calorías en la cinta de correr con inclinación",
+        "titulo_seo": "Calorías en la cinta de correr según la velocidad, la inclinación y el peso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en la cinta de correr o andando en cinta según tu peso, la velocidad, el porcentaje de inclinación y los minutos.",
+        "palabras": ["calorias cinta de correr", "calorias cinta inclinacion", "cuantas calorias quema la cinta", "calorias caminar cinta inclinada", "gasto calorico cinta 30 minutos", "cinta 12 3 30 calorias"],
+        "intro": "Pon tu peso, la velocidad y la inclinación que marca la cinta y el tiempo. Se calcula andando o corriendo según la velocidad, aunque puedes elegirlo.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "vel", "etiqueta": "Velocidad", "valor": 10, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "inc", "etiqueta": "Inclinación", "valor": 1, "paso": "any", "min": 0, "max": 40, "unidad": "%"},
+            {"id": "min", "etiqueta": "Tiempo", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "m", "etiqueta": "Andando o corriendo", "tipo": "opciones", "valor": "auto",
+             "opciones": [("auto", "Según la velocidad (andando hasta 7 km/h)"), ("andar", "Andando"), ("correr", "Corriendo")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.vel > 0)) return "Pon la velocidad de la cinta.";
+if (!(v.min > 0)) return "Pon cuánto tiempo vas a estar.";
+if (!(v.inc >= 0)) return "Pon la inclinación (0 si es plana).";
+var andar = v.m === "andar" || (v.m === "auto" && v.vel <= 7);
+var s = v.vel * 1000 / 60, g = v.inc / 100;
+var vo2 = andar ? 0.1 * s + 1.8 * s * g + 3.5 : 0.2 * s + 0.9 * s * g + 3.5;
+var kmin = vo2 * v.peso / 1000 * 5, kcal = kmin * v.min;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", kmin * 60, "int"], ["Intensidad (METs)", vo2 / 3.5, "num"],
+        ["Consumo de oxígeno (ml/kg/min)", vo2, "num"], ["Distancia (km)", v.vel * v.min / 60, "num"],
+        ["Desnivel subido (m)", v.vel * v.min / 60 * 1000 * g, "int"], ["Fórmula usada", andar ? "Andando (ACSM)" : "Corriendo (ACSM)", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan las ecuaciones metabólicas del American College of Sports Medicine (ACSM), que estiman el oxígeno que consumes según la velocidad (en metros por minuto) y la pendiente (en tanto por uno):</p>
+<code class="formula">Andando: VO₂ = 0,1 × v + 1,8 × v × pendiente + 3,5<br>Corriendo: VO₂ = 0,2 × v + 0,9 × v × pendiente + 3,5<br>kcal/min = VO₂ × peso ÷ 1.000 × 5</code>
+<p>Cada litro de oxígeno consumido equivale a unas 5 kcal. La ecuación de andar está pensada para 3 a 6 km/h y la de correr para más de 8 km/h; entre 7 y 8 km/h usa la que corresponda a cómo vas de verdad.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg corre 30 minutos a 10 km/h (167 m/min) con un 1 % de inclinación: VO₂ = 33,3 + 1,5 + 3,5 = 38,3 ml/kg/min. Gasta 38,3 × 70 ÷ 1.000 × 5 = 13,4 kcal por minuto, unas <strong>400 kcal</strong> en total.</p>
+<p>Andando a 5 km/h con un 10 % de inclinación durante 30 minutos, la misma persona gasta unas 280 kcal: casi tanto como corriendo despacio.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son calorías brutas, incluido lo que gastarías en reposo. Si te agarras a las barras de la cinta, el gasto real es bastante menor. El 1 % de inclinación al correr compensa la falta de resistencia del aire respecto a correr en la calle.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en la cinta en 30 minutos?", "Una persona de 70 kg gasta unas 125 kcal andando a 5 km/h en llano, unas 280 con un 10 % de inclinación y unas 400 corriendo a 10 km/h."),
+            ("¿Se queman más calorías con inclinación?", "Sí, mucho: andando, cada 1 % de pendiente añade más o menos un 13 % del gasto en llano a 5 km/h. Por eso andar inclinado es un buen ejercicio para quien no puede correr."),
+            ("¿Qué es el entrenamiento 12-3-30?", "Andar en la cinta con un 12 % de inclinación a 3 millas por hora (4,8 km/h) durante 30 minutos. Para 70 kg son unas 300 kcal."),
+        ],
+        "relacionadas": ["calorias-caminar-pendiente", "calorias-eliptica-escaladora", "ritmo-5k-objetivo", "calorias-spinning-bici-estatica"],
+    },
+    {
+        "slug": "calorias-tenis-mesa-badminton",
+        "titulo": "Calculadora de calorías jugando al ping-pong o al bádminton",
+        "titulo_seo": "Calorías que se queman jugando al ping-pong o al bádminton según peso y minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas jugando al tenis de mesa (ping-pong) o al bádminton según tu peso, los minutos y si es recreativo o de competición.",
+        "palabras": ["calorias ping pong", "calorias tenis de mesa", "calorias badminton", "cuantas calorias se queman jugando al badminton", "gasto calorico ping pong", "badminton adelgazar"],
+        "intro": "Pon tu peso, cuánto juegas y elige el deporte.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Tiempo de juego", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "dep", "etiqueta": "Deporte", "tipo": "opciones", "valor": "4",
+             "opciones": [("4", "Tenis de mesa o ping-pong"), ("5.5", "Bádminton recreativo, individual o dobles"), ("7", "Bádminton de competición")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon cuánto tiempo juegas.";
+var met = Number(v.dep), kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): el <strong>tenis de mesa</strong> vale 4 METs, el <strong>bádminton recreativo</strong> (individual o dobles) 5,5 y el <strong>bádminton de competición</strong> 7. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que juega al ping-pong una hora: 4 × 70 × 1 = <strong>280 kcal</strong>. Si juega una hora de bádminton recreativo, 5,5 × 70 = 385 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una media que ya incluye las pausas entre puntos. Un peloteo tranquilo de ping-pong gasta menos; un partido de tenis de mesa de nivel, con desplazamientos rápidos, se acerca al gasto del bádminton recreativo.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman jugando al ping-pong?", "Unas 4 kcal por kilo y hora: 280 kcal en una hora para una persona de 70 kg."),
+            ("¿Se queman más calorías con el bádminton o con el pádel?", "Son parecidos: el bádminton recreativo vale 5,5 METs y el pádel recreativo unos 6. En competición, los dos pasan de 7."),
+            ("¿Sirve el bádminton para adelgazar?", "Ayuda a gastar energía y mejora la agilidad, pero el peso depende sobre todo del balance entre lo que comes y lo que gastas a lo largo del día."),
+        ],
+        "relacionadas": ["calorias-padel-tenis", "calorias-saltar-comba", "calorias-futbol-baloncesto", "hidratacion-deporte"],
+    },
 ]

@@ -3916,4 +3916,96 @@ return r;
         ],
         "relacionadas": ["rendimiento-aceite-aceituna", "marco-plantacion", "poda-olivo-produccion-alternancia", "poda-lena-olivo-kilos"],
     },
+    {
+        "slug": "produccion-cerezo-kilos",
+        "titulo": "Calculadora de producción de cerezos: kilos por árbol y por hectárea",
+        "titulo_seo": "Cuántos kilos de cerezas da un cerezo según su edad y la plantación",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de cerezas que dan tus cerezos según la edad, si son de patrón vigoroso o enanizante, por árbol y por hectárea, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un cerezo", "produccion cerezo por arbol", "kilos cerezas por hectarea", "cerezo cuando empieza a producir", "rendimiento cerezo intensivo", "produccion cereza edad"],
+        "intro": "Pon cuántos cerezos tienes, su edad y el tipo de plantación. Si sabes lo que da un árbol adulto en tu finca, ponlo para afinar. La superficie y el precio son opcionales.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de cerezos", "valor": 300, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "valor": 6, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "s", "etiqueta": "Tipo de plantación", "tipo": "opciones", "valor": "trad",
+             "opciones": [("trad", "Tradicional, patrón vigoroso (unos 35 kg por árbol adulto)"), ("int", "Intensiva, patrón enanizante tipo Gisela (unos 12 kg)")]},
+            {"id": "kg", "etiqueta": "Kilos de un árbol adulto en tu finca (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ha", "etiqueta": "Superficie (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de venta (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de cerezos.";
+if (!(v.e >= 0)) return "Pon la edad de los árboles.";
+var e = Math.floor(v.e), f;
+if (v.s === "trad") { f = [0, 0, 0, 0.1, 0.25, 0.45, 0.65, 0.85][e]; if (e >= 8) f = 1; }
+else { f = [0, 0, 0.1, 0.35, 0.7][e]; if (e >= 5) f = 1; }
+var adulto = v.kg > 0 ? v.kg : (v.s === "trad" ? 35 : 12);
+var porArbol = adulto * f, tot = porArbol * v.n;
+var r = [["Kilos por cerezo este año", porArbol, "num"], ["Cerezas en total (kg)", tot, "int"], ["Porcentaje de plena producción", f * 100, "pct"]];
+if (v.ha > 0) { r.push(["Kilos por hectárea", tot / v.ha, "int"]); r.push(["Cerezos por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+if (f === 0) r.push(["Aviso", "A esta edad el cerezo todavía no da una cosecha que merezca la pena", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de lo que da un cerezo en plena producción y se multiplica por un porcentaje según su edad, porque el cerezo tarda unos años en entrar en producción:</p>
+<ul>
+<li><strong>Tradicional, patrón vigoroso</strong> (de 250 a 400 árboles por hectárea): empieza a dar fruta a los 3–4 años y llega a plena producción hacia el octavo. Se cuentan unos 35 kg por árbol adulto.</li>
+<li><strong>Intensiva, patrón enanizante</strong> como Gisela 5 o 6 (de 800 a 1.500 árboles por hectárea): produce antes, desde el segundo o tercer año, y está a pleno rendimiento hacia el quinto. Se cuentan unos 12 kg por árbol.</li>
+</ul>
+<code class="formula">kilos = árboles × kilos de un árbol adulto × % de plena producción según la edad</code>
+<p>Son cifras orientativas de un año normal. Si pones los kilos de un árbol adulto de tu finca, se usan en lugar de la referencia.</p>
+<h2>Ejemplo</h2>
+<p>300 cerezos tradicionales de 6 años están al 65 % de su producción: 35 × 0,65 = 22,75 kg por árbol, unos <strong>6.825 kg de cereza</strong>. A 3 €/kg serían 20.475 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El cerezo es muy sensible a las heladas en la floración, a la lluvia antes de la cosecha (que raja la fruta) y a la polinización: muchas variedades necesitan otra variedad compatible cerca. Un año malo puede dar la mitad de lo calculado.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de cerezas da un cerezo?", "Un cerezo adulto de patrón vigoroso da de 25 a 50 kg en un año normal. Uno de patrón enanizante, de 8 a 15 kg, pero se plantan muchos más por hectárea."),
+            ("¿Cuántos años tarda un cerezo en dar fruto?", "De 3 a 4 años en patrón vigoroso y de 2 a 3 en patrones enanizantes. La plena producción llega a los 7–8 años y a los 4–5, respectivamente."),
+            ("¿Cuántos kilos de cereza da una hectárea?", "Entre 8.000 y 15.000 kg en plantaciones adultas bien llevadas, y algo más en las intensivas con cubierta antilluvia."),
+        ],
+        "relacionadas": ["produccion-almendro-kilos", "produccion-naranjo-kilos", "marco-plantacion", "rendimiento-cosecha-hectarea"],
+    },
+    {
+        "slug": "agua-bebedero-gallinas-dias",
+        "titulo": "Calculadora de cuántos días dura el bebedero y el comedero de las gallinas",
+        "titulo_seo": "Cuántos días dura un bebedero o un comedero de gallinas según su capacidad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos días dura el agua del bebedero y el pienso del comedero de tus gallinas según cuántas tienes, la capacidad y si hace calor.",
+        "palabras": ["cuanta agua bebe una gallina", "bebedero gallinas cuantos dias", "cuanto pienso come una gallina al dia", "comedero gallinas capacidad", "consumo agua gallinas verano", "pienso gallinas ponedoras al mes"],
+        "intro": "Pon cuántas gallinas tienes, la capacidad del bebedero y del comedero y el tiempo que hace.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de gallinas", "valor": 6, "paso": 1, "min": 0},
+            {"id": "beb", "etiqueta": "Capacidad del bebedero", "valor": 10, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "com", "etiqueta": "Capacidad del comedero", "valor": 5, "paso": "any", "min": 0, "unidad": "kg de pienso"},
+            {"id": "t", "etiqueta": "Tiempo", "tipo": "opciones", "valor": "0.25",
+             "opciones": [("0.2", "Fresco (menos de 15 °C)"), ("0.25", "Templado (15 a 25 °C)"), ("0.35", "Calor (25 a 30 °C)"), ("0.5", "Mucho calor (más de 30 °C)")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas gallinas tienes.";
+var agua = v.n * Number(v.t), pienso = v.n * 0.12;
+var r = [["Agua al día (litros)", agua, "num"], ["Pienso al día (kg)", pienso, "num"]];
+if (v.beb > 0) r.push(["Días que dura el bebedero", v.beb / agua, "num"]);
+if (v.com > 0) r.push(["Días que dura el comedero", v.com / pienso, "num"]);
+r.push(["Pienso al mes (kg)", pienso * 30, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una gallina ponedora adulta come unos <strong>120 g de pienso al día</strong> y bebe más o menos el doble en agua: unos <strong>250 ml al día</strong> con temperaturas templadas. Con frío bebe algo menos, y con calor mucho más, porque se refresca jadeando: por encima de 30 °C puede beber el doble.</p>
+<code class="formula">días del bebedero = litros ÷ (gallinas × litros por gallina al día)<br>días del comedero = kg ÷ (gallinas × 0,12 kg)</code>
+<h2>Ejemplo</h2>
+<p>6 gallinas con tiempo templado beben 6 × 0,25 = 1,5 litros al día: un bebedero de 10 litros dura <strong>unos 6,7 días</strong>. Comen 0,72 kg de pienso al día, así que un comedero de 5 kg dura unos 7 días, y en un mes gastan unos 22 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Aunque el bebedero dure una semana, conviene cambiar el agua cada 2 o 3 días (a diario en verano) y limpiarlo, para que no críe algas ni bacterias. Si picotean restos de la huerta o pastan, comerán menos pienso; si el comedero está al alcance de pájaros o ratones, se vaciará antes.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua bebe una gallina al día?", "Unos 250 ml con temperaturas suaves. En verano, con más de 30 °C, puede llegar a medio litro."),
+            ("¿Cuánto pienso come una gallina al día?", "Una ponedora adulta come de 110 a 130 g de pienso al día: unos 3,5 kg al mes."),
+            ("¿Qué tamaño de bebedero necesito?", "Para 6 gallinas, uno de 5 a 10 litros da para 3 a 6 días. Con calor, calcula el doble de agua o pon un segundo bebedero a la sombra."),
+        ],
+        "relacionadas": ["gallinas-huevos", "corral-gallinas-espacio", "consumo-agua-animales-granja", "pienso-ganado-consumo"],
+    },
 ]

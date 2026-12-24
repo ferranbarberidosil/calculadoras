@@ -21,15 +21,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] produccion-cerezo-kilos — kilos de cerezas por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] agua-bebedero-gallinas-dias — cuántos días dura un bebedero o un comedero de gallinas según su capacidad (jardin-y-campo)
-- [ ] calorias-cinta-correr-inclinacion — calorías en la cinta de correr según la velocidad, la inclinación y el peso (deporte-y-entrenamiento)
-- [ ] calorias-tenis-mesa-badminton — calorías jugando al ping-pong o al bádminton según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] poleas-polipasto-fuerza — fuerza necesaria para levantar un peso con poleas o un polipasto según el número de poleas (ciencia)
 - [ ] calor-combustion-combustibles — energía que libera quemar un combustible según su poder calorífico y la masa (ciencia)
+- [ ] cantidad-croquetas-bechamel — leche, harina, mantequilla y relleno para hacer croquetas caseras según cuántas quieras (cocina-y-recetas)
+- [ ] polvorones-mantecados-cantidades — harina, manteca, azúcar y almendra para polvorones o mantecados según las piezas (cocina-y-recetas)
+- [ ] cantidad-tapas-por-persona — cuántas tapas o raciones pedir o preparar según los comensales y si es comida o picoteo (cocina-y-recetas)
+- [ ] cantidad-legumbres-por-persona — gramos de lentejas, garbanzos o alubias en seco por persona y lo que pesan cocidas (cocina-y-recetas)
+- [ ] consumo-consola-videojuegos — consumo y coste de luz de una consola o un PC gaming según las horas de juego (tecnologia-e-informatica)
+- [ ] coste-filamento-impresion-3d — coste del filamento de una pieza impresa en 3D según los gramos o los metros y el precio de la bobina (tecnologia-e-informatica)
+- [ ] tiempo-subida-video-youtube — cuánto tarda en subirse un vídeo o una copia a la nube según su tamaño y la velocidad de subida (tecnologia-e-informatica)
+- [ ] potencia-salto-agua-hidraulica — potencia y energía de un salto de agua o una microturbina según el caudal y la altura (ciencia)
+- [ ] calor-conduccion-pared-fourier — calor que pasa por una pared o un cristal por conducción según el material, el grosor y la diferencia de temperatura (ciencia)
+- [ ] calorias-voleibol-balonmano — calorías jugando al voleibol, vóley playa o balonmano según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] carbohidratos-geles-carrera — gramos de hidratos, geles y bebida para una maratón, un trail o una ruta en bici según la duración (deporte-y-entrenamiento)
+- [ ] tiempo-ruta-btt-desnivel — tiempo de una ruta en bicicleta de montaña según los kilómetros, el desnivel y el nivel (deporte-y-entrenamiento)
+- [ ] calorias-aquagym — calorías en una clase de aquagym o de natación suave según el peso y la intensidad (deporte-y-entrenamiento)
+- [ ] produccion-melocotonero-kilos — kilos de melocotones o nectarinas por árbol y por hectárea según la edad y el marco (jardin-y-campo)
+- [ ] produccion-manzano-kilos — kilos de manzanas por árbol y por hectárea según el patrón y la edad (jardin-y-campo)
+- [ ] alimentacion-colmenas-jarabe — azúcar y agua para el jarabe de alimentar colmenas en otoño o primavera según las colmenas (jardin-y-campo)
 
 ## Hechas
 
+- [x] produccion-cerezo-kilos — publicada el 2026-12-24
+- [x] agua-bebedero-gallinas-dias — publicada el 2026-12-24
+- [x] calorias-cinta-correr-inclinacion — publicada el 2026-12-24
+- [x] calorias-tenis-mesa-badminton — publicada el 2026-12-24
+- [x] poleas-polipasto-fuerza — publicada el 2026-12-24
 - [x] tiempo-descarga-juego-consola — publicada el 2026-12-24
 - [x] consumo-televisor-pulgadas — publicada el 2026-12-24
 - [x] precio-por-gb-tarifa-movil — publicada el 2026-12-24

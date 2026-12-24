@@ -3928,4 +3928,47 @@ return [["Posición x (m)", lim(x), "num"],
         ],
         "relacionadas": ["oscilador-masa-muelle", "periodo-pendulo", "ondas-estacionarias-cuerda", "energia-potencial-elastica-muelle"],
     },
+    {
+        "slug": "poleas-polipasto-fuerza",
+        "titulo": "Calculadora de poleas y polipastos: fuerza para levantar un peso",
+        "titulo_seo": "Fuerza necesaria para levantar un peso con poleas o un polipasto",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza que hay que hacer para levantar un peso con una polea, una polea móvil o un polipasto, con el rozamiento, y cuánta cuerda hay que tirar.",
+        "palabras": ["calculo poleas fuerza", "polipasto ventaja mecanica", "fuerza polea movil", "cuanta fuerza con un polipasto", "sistema de poleas ejercicios", "ventaja mecanica poleas"],
+        "intro": "Pon el peso que quieres levantar y cuántos tramos de cuerda sostienen la polea de la carga (en un polipasto, suelen coincidir con el número de poleas). El rendimiento de cada polea tiene en cuenta el rozamiento.",
+        "campos": [
+            {"id": "m", "etiqueta": "Peso de la carga", "valor": 100, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "n", "etiqueta": "Tramos de cuerda que sostienen la carga", "valor": 4, "paso": 1, "min": 1, "max": 12,
+             "ayuda": "1 con una polea fija, 2 con una polea móvil, 4 con un polipasto de 4 poleas."},
+            {"id": "ef", "etiqueta": "Rendimiento de cada polea", "valor": 95, "paso": "any", "min": 1, "max": 100, "unidad": "%",
+             "ayuda": "95 % con rodamientos, 90 % con casquillos, 100 % para el caso ideal de los ejercicios."},
+            {"id": "h", "etiqueta": "Altura que quieres subir la carga", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "Pon el peso de la carga.";
+if (!(v.n >= 1 && v.n <= 12)) return "Pon entre 1 y 12 tramos de cuerda.";
+if (!(v.ef > 0 && v.ef <= 100)) return "El rendimiento de cada polea tiene que estar entre 1 y 100 %.";
+var n = Math.round(v.n), w = v.m * 9.81, ideal = w / n, eta = Math.pow(v.ef / 100, n), real = ideal / eta;
+var r = [["Fuerza ideal, sin rozamiento (N)", ideal, "num"], ["Fuerza real con rozamiento (N)", real, "num"],
+         ["Fuerza real en kilos (kgf)", real / 9.81, "num"], ["Ventaja mecánica real", w / real, "num"], ["Rendimiento total", eta * 100, "pct"]];
+if (v.h > 0) { r.push(["Cuerda que hay que tirar (m)", v.h * n, "num"]); r.push(["Trabajo que haces (J)", real * v.h * n, "int"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un sistema de poleas, el peso se reparte entre los tramos de cuerda que sostienen la polea de la carga. Con <strong>n tramos</strong>, cada uno aguanta una enésima parte del peso, así que la fuerza ideal es el peso dividido entre n. A cambio, hay que tirar n veces más cuerda de lo que sube la carga: el trabajo es el mismo.</p>
+<code class="formula">F ideal = m × g ÷ n<br>F real = F ideal ÷ rendimiento<sup>n</sup><br>cuerda = altura × n</code>
+<p>Cada polea pierde algo por rozamiento. Se toma una polea por cada tramo, como en un polipasto normal, y el rendimiento total es el de cada polea elevado al número de poleas.</p>
+<h2>Ejemplo</h2>
+<p>Para subir 100 kg (981 N) con un polipasto de 4 tramos, la fuerza ideal es 981 ÷ 4 = 245 N (25 kgf). Con poleas del 95 %, el rendimiento total es 0,95⁴ = 0,81, y la fuerza real sube a <strong>301 N, unos 31 kgf</strong>. Para subirlo 2 m hay que tirar 8 m de cuerda.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una polea fija sola (1 tramo) no reduce la fuerza: solo cambia la dirección del tirón. Con muchas poleas el rozamiento acumulado se come parte de la ventaja, por eso los polipastos de cuerda rara vez pasan de 6 u 8 tramos. Comprueba siempre la carga máxima de la cuerda, las poleas y el punto de anclaje.</p>
+""",
+        "faq": [
+            ("¿Cuánta fuerza se ahorra con una polea móvil?", "La mitad, en el caso ideal: una polea móvil reparte el peso entre 2 tramos de cuerda. Con rozamiento, algo menos."),
+            ("¿Qué es la ventaja mecánica de un polipasto?", "Las veces que multiplica tu fuerza. En el caso ideal es igual al número de tramos de cuerda que sostienen la carga."),
+            ("¿Por qué hay que tirar más cuerda con un polipasto?", "Porque el trabajo (fuerza por distancia) se conserva: si haces 4 veces menos fuerza, tienes que tirar 4 veces más cuerda."),
+        ],
+        "relacionadas": ["plano-inclinado-rozamiento", "momento-de-fuerza", "trabajo-y-potencia-fisica", "relacion-transmision-engranajes"],
+    },
 ]
