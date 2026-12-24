@@ -3463,4 +3463,146 @@ return r;
         ],
         "relacionadas": ["coccion-marisco-tiempo", "escalar-receta", "coste-receta-racion", "cantidad-paella-personas"],
     },
+    {
+        "slug": "desalar-bacalao-tiempo",
+        "titulo": "Calculadora para desalar bacalao: horas de remojo y cambios de agua",
+        "titulo_seo": "Cuánto tiempo desalar el bacalao según el grosor: horas y cambios de agua",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas horas hay que tener el bacalao en remojo para desalarlo según el grosor de la pieza, cuántas veces cambiar el agua y cuánta agua usar.",
+        "palabras": ["cuanto tiempo desalar bacalao", "desalar bacalao", "horas desalar bacalao lomo", "cada cuanto cambiar agua bacalao", "desalar migas de bacalao", "remojo bacalao"],
+        "intro": "Mide el grosor de la parte más gruesa de la pieza, elige el tipo de corte y pon los kilos de bacalao salado que vas a desalar.",
+        "campos": [
+            {"id": "corte", "etiqueta": "Tipo de pieza", "tipo": "opciones", "valor": "lomo",
+             "opciones": [("lomo", "Lomo o morro (pieza gruesa)"), ("trozo", "Trozos o rodajas con espina"), ("migas", "Migas o desmigado")]},
+            {"id": "cm", "etiqueta": "Grosor de la parte más gruesa", "valor": 3, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"corte": {"migas": None}}},
+            {"id": "kg", "etiqueta": "Bacalao salado", "valor": 1, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon los kilos de bacalao.";
+var h;
+if (v.corte === "migas") h = 6;
+else { if (!(v.cm > 0)) return "Pon el grosor de la pieza."; h = Math.max(12, Math.min(72, 16 * v.cm)); }
+var cambios = Math.max(1, Math.ceil(h / 8) - 1);
+return [["Horas de remojo en la nevera", h, "int"], ["Días aproximados", h / 24, "num"],
+        ["Cambios de agua (uno cada 8 horas)", cambios, "int"], ["Agua fría en cada remojo (litros)", Math.max(2, v.kg * 4), "num"],
+        ["Bacalao desalado y escurrido, aproximado (kg)", v.kg * 1.15, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La sal sale del bacalao por difusión, y tarda más cuanto más gruesa es la pieza. Como guía práctica se usan unas 16 horas por cada centímetro de grosor de la parte más gruesa, con un mínimo de 12 horas para piezas finas y un máximo de 72 horas. Las migas, al ser trozos pequeños, se desalan en unas 6 horas.</p>
+<code class="formula">Horas de remojo ≈ 16 × grosor (cm), entre 12 y 72 horas</code>
+<p>El agua se cambia cada 8 horas, porque cuando se carga de sal el bacalao deja de soltarla. Se usan al menos 4 litros de agua fría por kilo, con la pieza con la piel hacia arriba para que la sal caiga al fondo, y siempre dentro de la nevera. Al hidratarse, el bacalao gana algo de peso.</p>
+<h2>Ejemplo</h2>
+<p>1 kg de lomo de 3 cm de grosor: 16 × 3 = <strong>48 horas</strong>, es decir, 2 días, cambiando el agua 5 veces (cada 8 horas) y usando 4 litros cada vez.</p>
+<h2>Cómo saber si está bien desalado</h2>
+<p>Prueba un trocito crudo de la parte más gruesa antes de la última hora: debe tener un punto de sal suave. Si aún está salado, deja otro remojo de 6–8 horas. Si te pasas, queda soso, pero se puede corregir al cocinarlo con sal.</p>
+""",
+        "faq": [
+            ("¿Cuánto tiempo hay que desalar el bacalao?", "Unas 48 horas para lomos gruesos de 3 cm, de 24 a 36 horas para piezas de 1,5 a 2 cm y unas 6 horas para las migas, cambiando el agua cada 8 horas."),
+            ("¿Cada cuánto se cambia el agua del bacalao?", "Cada 8 horas aproximadamente, es decir, tres veces al día, siempre con agua fría y en la nevera."),
+            ("¿Se puede desalar el bacalao más rápido?", "Cortándolo en trozos más pequeños se desala antes. No uses agua caliente: el bacalao se estropea y pierde textura."),
+        ],
+        "relacionadas": ["salmuera-sal", "escalar-receta", "conservacion-nevera", "coste-receta-racion"],
+    },
+    {
+        "slug": "canapes-por-persona",
+        "titulo": "Calculadora de canapés por persona para un cóctel o aperitivo",
+        "titulo_seo": "Cuántos canapés por persona: aperitivo, cóctel o cena de picoteo según las horas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos canapés y aperitivos preparar por persona según si es un aperitivo antes de comer o un cóctel que sustituye a la comida, y su duración.",
+        "palabras": ["cuantos canapes por persona", "canapes por persona coctel", "cuantos aperitivos por persona", "picoteo para 20 personas", "cuantas piezas por persona en un coctel", "canapes boda"],
+        "intro": "Pon cuántos invitados vienen, si después habrá una comida o el cóctel es la comida, y cuántas horas dura.",
+        "campos": [
+            {"id": "pers", "etiqueta": "Invitados", "valor": 20, "paso": 1, "min": 1},
+            {"id": "tipo", "etiqueta": "Tipo de evento", "tipo": "opciones", "valor": "cena",
+             "opciones": [("aper", "Aperitivo antes de una comida o cena"), ("cena", "Cóctel o picoteo que sustituye a la comida")]},
+            {"id": "horas", "etiqueta": "Duración", "valor": 2, "paso": "any", "min": 0, "unidad": "horas"},
+        ],
+        "calculo": r"""
+if (!(v.pers > 0)) return "Pon cuántos invitados vienen.";
+if (!(v.horas > 0)) return "Pon cuántas horas dura.";
+var cena = v.tipo === "cena";
+var h1 = Math.min(v.horas, 1), resto = Math.max(0, v.horas - 1);
+var pp = cena ? 8 * h1 + 5 * resto : 5 * h1 + 2 * resto;
+if (cena) pp = Math.max(pp, 12);
+pp = Math.round(pp);
+var dulces = cena ? 2 : 0, saladas = pp - dulces;
+var r = [["Piezas por persona", pp, "int"], ["Piezas en total", pp * v.pers, "int"],
+         ["  Frías (canapés, brochetas, tostas), 60 %", Math.round(saladas * 0.6 * v.pers), "int"],
+         ["  Calientes (croquetas, empanadillas, minihamburguesas), 40 %", Math.round(saladas * 0.4 * v.pers), "int"]];
+if (dulces) r.push(["  Dulces al final", dulces * v.pers, "int"]);
+r.push(["Tipos distintos de pieza recomendados", cena ? Math.min(12, Math.max(6, Math.round(pp / 2))) : Math.min(6, Math.max(3, Math.round(pp / 2))), "int"]);
+r.push(["Bebidas por persona (copas o vasos)", Math.ceil(2 + Math.max(0, v.horas - 1)), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuántas piezas por persona</h2>
+<p>La regla habitual en catering es contar más piezas en la primera hora, cuando los invitados llegan con hambre, y menos en las siguientes:</p>
+<ul>
+<li><strong>Aperitivo antes de comer:</strong> unas 5 piezas en la primera hora y 2 por cada hora más. No hay que llenar a nadie antes de sentarse.</li>
+<li><strong>Cóctel que sustituye a la comida:</strong> unas 8 piezas en la primera hora y 5 por cada hora más, con un mínimo de 12 piezas, y un par de dulces al final.</li>
+</ul>
+<code class="formula">Piezas por persona = piezas de la 1.ª hora + piezas por hora extra × (horas − 1)</code>
+<p>El reparto propuesto es un 60 % de piezas frías y un 40 % de calientes. Para las bebidas se cuentan dos copas en la primera hora y una por cada hora más.</p>
+<h2>Ejemplo</h2>
+<p>Un cóctel de 2 horas para 20 personas que sustituye a la cena: 8 + 5 = <strong>13 piezas por persona</strong> (más que el mínimo de 12), 260 en total. Son 11 saladas y 2 dulces por persona: unas 132 frías, 88 calientes y 40 dulces, con unos 7 tipos distintos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si los canapés son grandes (minibocadillos, cucharitas con guiso) cuenta menos piezas; si son de un bocado, alguna más. En bodas y eventos con barra libre después, suele quedar corto el salado: compensa con una mesa de quesos o embutidos.</p>
+""",
+        "faq": [
+            ("¿Cuántos canapés por persona en un aperitivo?", "De 4 a 6 piezas por persona si después hay comida o cena, y no más de 8 aunque dure algo más de una hora."),
+            ("¿Cuántos canapés por persona si no hay cena?", "Entre 12 y 18 piezas por persona para un cóctel de 2 a 3 horas que sustituye a la cena."),
+            ("¿Cuántos tipos de canapés hay que preparar?", "De 3 a 6 tipos para un aperitivo y de 6 a 12 para un cóctel completo, mezclando frío, caliente y algún dulce."),
+        ],
+        "relacionadas": ["cantidad-carne-barbacoa-personas", "escalar-receta", "coste-receta-racion", "cantidad-cava-uvas-nochevieja"],
+    },
+    {
+        "slug": "cantidad-sangria-jarra",
+        "titulo": "Calculadora de sangría: vino, fruta, azúcar y refresco según los litros",
+        "titulo_seo": "Cómo hacer sangría para X personas: litros de vino, refresco, fruta y azúcar",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el vino, la gaseosa, el licor, la fruta y el azúcar para una sangría según los invitados o los litros, y cuántos grados de alcohol tendrá.",
+        "palabras": ["como hacer sangria", "sangria para 10 personas", "cantidades sangria", "receta sangria litros", "cuanto vino para sangria", "grados sangria casera"],
+        "intro": "Pon cuántas personas beben y cuántos vasos tomará cada una, o pon directamente los litros. Elige si lleva licor.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Calcular por", "tipo": "opciones", "valor": "pers", "opciones": [("pers", "Personas"), ("litros", "Litros de sangría")]},
+            {"id": "pers", "etiqueta": "Personas", "valor": 10, "paso": 1, "min": 0, "segun": {"modo": {"litros": None}}},
+            {"id": "vasos", "etiqueta": "Vasos de 200 ml por persona", "valor": 2, "paso": "any", "min": 0, "segun": {"modo": {"litros": None}}},
+            {"id": "litros", "etiqueta": "Litros de sangría", "valor": 3, "paso": "any", "min": 0, "segun": {"modo": {"pers": None}}},
+            {"id": "licor", "etiqueta": "Licor", "tipo": "opciones", "valor": "si",
+             "opciones": [("si", "Con un chorrito de brandy, ron o licor de naranja"), ("no", "Sin licor")]},
+            {"id": "gv", "etiqueta": "Graduación del vino", "valor": 13, "paso": "any", "min": 0, "max": 20, "unidad": "% vol"},
+        ],
+        "calculo": r"""
+var L = v.modo === "pers" ? v.pers * v.vasos * 0.2 : v.litros;
+if (!(L > 0)) return v.modo === "pers" ? "Pon las personas y los vasos por persona." : "Pon los litros de sangría.";
+var lic = v.licor === "si" ? 0.05 : 0;
+var vino = L * 0.62, gas = L * (0.25 + (0.05 - lic)), zumo = L * 0.08, licor = L * lic;
+var grados = (vino * v.gv + licor * 38) / L;
+var r = [["Sangría (litros)", L, "num"], ["Vino tinto joven (litros)", vino, "num"], ["Botellas de vino de 75 cl", Math.ceil(vino / 0.75 - 0.05), "int"],
+         ["Gaseosa o refresco de limón (litros)", gas, "num"], ["Zumo de naranja (litros)", zumo, "num"]];
+if (lic) r.push(["Brandy, ron o licor de naranja (ml)", licor * 1000, "int"]);
+r.push(["Azúcar (g)", L * 35, "int"]);
+r.push(["Naranjas", Math.ceil(L * 0.7), "int"], ["Limones", Math.ceil(L * 0.5), "int"],
+       ["Melocotones o manzanas", Math.ceil(L * 0.7), "int"], ["Ramas de canela", Math.ceil(L / 2), "int"],
+       ["Graduación aproximada", grados, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Las proporciones</h2>
+<p>Una sangría equilibrada lleva, por cada litro, unos 620 ml de vino tinto joven, 250 ml de gaseosa o refresco de limón, 80 ml de zumo de naranja y 50 ml de un licor como brandy, ron o licor de naranja (o 50 ml más de gaseosa si no lleva licor). Se endulza con unos 35 g de azúcar por litro y se añade fruta troceada y canela.</p>
+<code class="formula">Litros = personas × vasos × 0,2<br>Graduación ≈ (vino × grados del vino + licor × 38) / litros totales</code>
+<h2>Ejemplo</h2>
+<p>10 personas que toman 2 vasos cada una necesitan 4 litros de sangría: <strong>2,48 litros de vino</strong> (4 botellas, con algo de sobra), 1 litro de gaseosa, 0,32 litros de zumo, 200 ml de licor, 140 g de azúcar, 3 naranjas, 2 limones, 3 melocotones o manzanas y 2 ramas de canela. Con un vino de 13 %, la sangría queda en torno al 10 %.</p>
+<h2>Cómo prepararla</h2>
+<p>Disuelve el azúcar en el vino con el zumo, el licor, la fruta y la canela, y déjala macerar en la nevera al menos 2 horas. Añade la gaseosa y el hielo justo antes de servir, para que no pierda el gas ni se agüe. Aunque sea fresca y dulce, tiene casi tanto alcohol como el vino: no se la sirvas a menores ni a quien vaya a conducir.</p>
+""",
+        "faq": [
+            ("¿Cuánta sangría por persona?", "Unos 400 ml, dos vasos, en una comida. En una fiesta larga en verano, cuenta de 3 a 4 vasos por persona."),
+            ("¿Cuántas botellas de vino para 5 litros de sangría?", "Unos 3,1 litros de vino: 4 botellas de 75 cl y un poco de una quinta. Si usas solo 4 botellas, queda algo más suave."),
+            ("¿Cuántos grados tiene la sangría?", "Una sangría casera con vino de 13 % y un chorrito de licor tiene alrededor de 9–10 % vol; sin licor, unos 8 %."),
+        ],
+        "relacionadas": ["cantidad-cava-uvas-nochevieja", "canapes-por-persona", "escalar-receta", "alcohol-en-sangre"],
+    },
 ]

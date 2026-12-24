@@ -3258,4 +3258,96 @@ return r;
         ],
         "relacionadas": ["marco-plantacion", "riego-arboles-frutales", "poda-olivo-produccion-alternancia", "cepas-vina-hectarea"],
     },
+    {
+        "slug": "produccion-nogal-nueces",
+        "titulo": "Calculadora de producción de nogales: kilos de nueces en cáscara y en grano",
+        "titulo_seo": "Cuántos kilos de nueces da un nogal: producción por árbol, por hectárea y en grano",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de nueces en cáscara y en grano de tus nogales según los árboles, su edad, los kilos de un árbol adulto y el rendimiento de la variedad.",
+        "palabras": ["cuantos kilos de nueces da un nogal", "produccion nogal por hectarea", "rendimiento nuez chandler", "nogal cuantos años para producir", "kilos nueces por arbol", "rentabilidad nogal"],
+        "intro": "Pon los nogales, su edad y los kilos de nuez seca en cáscara que da un árbol adulto en tu zona. El rendimiento en grano depende de la variedad.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de nogales", "valor": 200, "paso": 1, "min": 0},
+            {"id": "edad", "etiqueta": "Edad de los árboles desde la plantación", "valor": 10, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "kg", "etiqueta": "Nuez seca en cáscara de un árbol adulto", "valor": 20, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "rend", "etiqueta": "Rendimiento en grano de la variedad", "valor": 48, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "ha", "etiqueta": "Superficie de la plantación (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de la nuez en cáscara (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de nogales.";
+if (!(v.kg > 0)) return "Pon los kilos de un árbol adulto.";
+if (!(v.rend > 0 && v.rend <= 100)) return "Pon un rendimiento en grano entre 1 y 100 %.";
+if (!(v.edad >= 0)) return "Pon la edad de los árboles.";
+var e = Math.floor(v.edad);
+var f = e < 4 ? 0 : e >= 10 ? 1 : [0.05, 0.15, 0.3, 0.5, 0.7, 0.85][e - 4];
+var c = v.n * v.kg * f, g = c * v.rend / 100;
+if (f === 0) return [["Producción este año", "Un nogal injertado no suele dar una cosecha apreciable hasta el 4.º o 5.º año.", "texto"],
+                     ["Producción esperada en plena producción (kg en cáscara)", v.n * v.kg, "int"]];
+var r = [["Nueces en cáscara (kg)", c, "int"], ["Nueces en grano (kg)", g, "int"], ["Cáscara por árbol (kg)", c / v.n, "num"],
+         ["Porcentaje de la producción adulta", f * 100, "pct"]];
+if (v.ha > 0) { r.push(["Cáscara por hectárea (kg/ha)", c / v.ha, "int"]); r.push(["Árboles por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) { r.push(["Valor de la cosecha", c * v.pr, "eur0"]); if (v.ha > 0) r.push(["Valor por hectárea", c * v.pr / v.ha, "eur0"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La nuez se cosecha cuando se abre la cáscara verde (el ruezno), y se seca hasta que el grano queda crujiente. Lo que se pesa es la nuez seca en cáscara. El <strong>rendimiento en grano</strong> es el porcentaje de ese peso que es pepita: suele estar entre el 40 y el 50 %, cerca del 48–50 % en variedades como Chandler.</p>
+<code class="formula">Cáscara (kg) = árboles × kg de un árbol adulto × factor de edad<br>Grano (kg) = cáscara × rendimiento / 100</code>
+<p>El factor de edad es orientativo para nogales injertados en regadío: nada hasta el 3.er año, un 5 % el 4.º, un 15 % el 5.º, un 30 % el 6.º, un 50 % el 7.º, un 70 % el 8.º, un 85 % el 9.º y la producción plena desde el 10.º.</p>
+<h2>Ejemplo</h2>
+<p>200 nogales Chandler de 10 años en una hectárea, con 20 kg de nuez seca por árbol: 200 × 20 = <strong>4.000 kg en cáscara</strong> por hectárea. Con un rendimiento del 48 % salen 1.920 kg de grano.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una plantación intensiva en regadío y en plena producción suele dar de 3.000 a 5.000 kg de nuez en cáscara por hectárea, con 150 a 280 árboles. Un nogal tradicional de semilla tarda muchos más años en producir, aunque de adulto y aislado puede dar bastante más por árbol. Las heladas tardías en la brotación y la bacteriosis pueden hundir la cosecha de un año.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de nueces da un nogal?", "Un nogal adulto en plantación intensiva da de 15 a 25 kg de nuez seca en cáscara. Un nogal grande aislado puede superar esa cifra."),
+            ("¿Cuántos años tarda un nogal en dar nueces?", "Un nogal injertado da las primeras nueces hacia el 4.º o 5.º año y llega a plena producción hacia el 10.º. Uno de semilla puede tardar de 8 a 12 años en empezar."),
+            ("¿Cuánto grano sale de un kilo de nueces?", "Entre 400 y 500 g de pepita por kilo de nuez seca en cáscara, según la variedad."),
+        ],
+        "relacionadas": ["produccion-almendro-kilos", "marco-plantacion", "riego-arboles-frutales", "cepas-vina-hectarea"],
+    },
+    {
+        "slug": "plantas-fresas-metro-cuadrado",
+        "titulo": "Calculadora de plantas de fresa por metro cuadrado o por bancal",
+        "titulo_seo": "Cuántas plantas de fresa por metro cuadrado: marco de plantación y kilos de fresas",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas plantas de fresa caben en un bancal o una parcela según la distancia entre plantas y entre filas, y cuántos kilos de fresas puedes esperar.",
+        "palabras": ["cuantas plantas de fresa por metro cuadrado", "distancia plantar fresas", "marco plantacion fresas", "kilos de fresa por planta", "fresas en bancal", "plantar fresas huerto"],
+        "intro": "Pon el largo y el ancho del bancal o la parcela y a qué distancia vas a poner las plantas. Las fresas se suelen plantar a 25–35 cm entre sí.",
+        "campos": [
+            {"id": "largo", "etiqueta": "Largo del bancal o parcela", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ancho", "etiqueta": "Ancho del bancal o parcela", "valor": 1.2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "dp", "etiqueta": "Distancia entre plantas de una fila", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "df", "etiqueta": "Distancia entre filas", "valor": 40, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "kgp", "etiqueta": "Producción esperada por planta", "tipo": "opciones", "valor": "0.4",
+             "opciones": [("0.25", "Baja: primer año o poco sol (0,25 kg)"), ("0.4", "Normal en un huerto (0,4 kg)"), ("0.7", "Alta: cultivo profesional (0,7 kg)")]},
+        ],
+        "calculo": r"""
+if (!(v.largo > 0) || !(v.ancho > 0)) return "Pon el largo y el ancho.";
+if (!(v.dp > 0) || !(v.df > 0)) return "Pon las distancias entre plantas y entre filas.";
+var filas = Math.max(1, Math.floor(v.ancho * 100 / v.df + 1e-9));
+var porFila = Math.max(1, Math.floor(v.largo * 100 / v.dp + 1e-9));
+var n = filas * porFila, area = v.largo * v.ancho, kg = n * Number(v.kgp);
+return [["Plantas de fresa", n, "int"], ["Filas", filas, "int"], ["Plantas por fila", porFila, "int"],
+        ["Plantas por metro cuadrado", n / area, "num"], ["Fresas por temporada (kg)", kg, "num"],
+        ["Fresas por metro cuadrado (kg)", kg / area, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada planta ocupa un rectángulo de «distancia entre plantas» por «distancia entre filas». En el ancho caben tantas filas como veces entra la distancia entre filas, y en cada fila tantas plantas como veces entra la distancia entre plantas en el largo:</p>
+<code class="formula">Filas = ancho / distancia entre filas (redondeando hacia abajo)<br>Plantas por fila = largo / distancia entre plantas (redondeando hacia abajo)<br>Plantas = filas × plantas por fila</code>
+<p>La producción es orientativa: en un huerto casero una planta suele dar de 0,25 a 0,5 kg de fresas por temporada, y en cultivo profesional con riego por goteo, acolchado y variedades de día neutro, de 0,6 a 1 kg.</p>
+<h2>Ejemplo</h2>
+<p>Un bancal de 3 × 1,2 m con plantas a 30 cm y filas a 40 cm: 3 filas de 10 plantas, <strong>30 plantas de fresa</strong>, unas 8 por metro cuadrado. A 0,4 kg por planta, unos 12 kg de fresas por temporada.</p>
+<h2>Consejos</h2>
+<p>Las fresas necesitan al menos 6 horas de sol, un suelo suelto y algo ácido, y riego frecuente sin encharcar. Se plantan en otoño o al final del invierno, con la corona a ras de suelo. Las plantas producen bien 2 o 3 años; después conviene renovarlas con los estolones.</p>
+""",
+        "faq": [
+            ("¿Cuántas plantas de fresa caben en un metro cuadrado?", "De 6 a 10 plantas, a 25–35 cm entre plantas y 35–45 cm entre filas. En cultivo profesional se ponen unas 6 o 7 por metro cuadrado."),
+            ("¿Cuántos kilos de fresas da una planta?", "En un huerto, de 250 a 500 g por temporada. En cultivo profesional, de 600 g a 1 kg."),
+            ("¿Cuántas plantas de fresa necesito para una familia?", "Para tener fresas frescas en temporada, unas 20 a 30 plantas bastan para una familia de 4, que dan de 8 a 12 kg."),
+        ],
+        "relacionadas": ["plantas-por-metro-cuadrado", "marco-plantacion", "produccion-huerto", "tierra-bancal-elevado"],
+    },
 ]

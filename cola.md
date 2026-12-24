@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] desalar-bacalao-tiempo — horas de remojo y cambios de agua para desalar bacalao según el grosor (cocina-y-recetas)
-- [ ] canapes-por-persona — cuántos canapés y aperitivos por persona según el tipo de evento y la duración (cocina-y-recetas)
-- [ ] cantidad-sangria-jarra — vino, fruta, azúcar y refresco para una sangría según los litros (cocina-y-recetas)
-- [ ] produccion-nogal-nueces — kilos de nueces de una plantación de nogales y rendimiento en grano (jardin-y-campo)
-- [ ] plantas-fresas-metro-cuadrado — plantas de fresa por metro cuadrado o por bancal y kilos esperados (jardin-y-campo)
 - [ ] produccion-castano-castanas — kilos de castañas de un castañar según los árboles y la edad (jardin-y-campo)
 - [ ] tamano-foto-raw-camara — cuánto ocupa una foto RAW o JPEG según los megapíxeles y cuántas caben en la tarjeta (tecnologia-e-informatica)
 - [ ] ley-de-graham-difusion — velocidad de difusión o efusión de dos gases con la ley de Graham (ciencia)
@@ -1177,3 +1172,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] calorias-senderismo-mochila — publicada el 2026-12-24
 - [x] calcotada-cantidades-personas — publicada el 2026-12-24
 - [x] pulpo-a-la-gallega-cantidades — publicada el 2026-12-24
+- [x] desalar-bacalao-tiempo — publicada el 2026-12-24
+- [x] canapes-por-persona — publicada el 2026-12-24
+- [x] cantidad-sangria-jarra — publicada el 2026-12-24
+- [x] produccion-nogal-nueces — publicada el 2026-12-24
+- [x] plantas-fresas-metro-cuadrado — publicada el 2026-12-24
