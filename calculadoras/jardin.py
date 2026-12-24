@@ -3350,4 +3350,92 @@ return [["Plantas de fresa", n, "int"], ["Filas", filas, "int"], ["Plantas por f
         ],
         "relacionadas": ["plantas-por-metro-cuadrado", "marco-plantacion", "produccion-huerto", "tierra-bancal-elevado"],
     },
+    {
+        "slug": "produccion-castano-castanas",
+        "titulo": "Calculadora de producción de castaños: kilos de castañas por árbol y por hectárea",
+        "titulo_seo": "Cuántos kilos de castañas da un castaño: producción según los árboles y la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos y el número de castañas de un castañar según los árboles, su edad, los kilos de un castaño adulto y el calibre, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos de castañas da un castaño", "produccion castaño por hectarea", "castaño cuantos años para dar castañas", "kilos castañas por arbol", "rentabilidad castaño", "calibre castañas por kilo"],
+        "intro": "Pon los castaños, los años desde que se injertaron o plantaron y los kilos que da un árbol adulto en tu zona. El calibre y el precio son opcionales.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de castaños", "valor": 150, "paso": 1, "min": 0},
+            {"id": "edad", "etiqueta": "Años desde la plantación o el injerto", "valor": 15, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "kg", "etiqueta": "Castañas de un árbol adulto", "valor": 25, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "cal", "etiqueta": "Calibre: castañas por kilo (opcional)", "valor": 80, "paso": 1, "min": 0},
+            {"id": "ha", "etiqueta": "Superficie del castañar (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de la castaña (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de castaños.";
+if (!(v.kg > 0)) return "Pon los kilos de un árbol adulto.";
+if (!(v.edad >= 0)) return "Pon los años de los árboles.";
+var e = Math.floor(v.edad);
+var f = e < 4 ? 0 : e >= 15 ? 1 : [0.05, 0.1, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95][e - 4];
+if (f === 0) return [["Producción este año", "Un castaño injertado no suele dar una cosecha apreciable hasta el 4.º o 5.º año.", "texto"],
+                     ["Producción esperada en plena producción (kg)", v.n * v.kg, "int"]];
+var c = v.n * v.kg * f;
+var r = [["Castañas (kg)", c, "int"], ["Castañas por árbol (kg)", c / v.n, "num"], ["Porcentaje de la producción adulta", f * 100, "pct"]];
+if (v.cal > 0) r.push(["Número de castañas, aproximado", c * v.cal, "int"]);
+if (v.ha > 0) { r.push(["Castañas por hectárea (kg/ha)", c / v.ha, "int"]); r.push(["Árboles por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) { r.push(["Valor de la cosecha", c * v.pr, "eur0"]); if (v.ha > 0) r.push(["Valor por hectárea", c * v.pr / v.ha, "eur0"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La producción es el número de árboles por los kilos que da un castaño adulto, corregidos por un factor de edad orientativo para castaños injertados: nada hasta el 3.er año, un 5 % el 4.º, y de ahí sube poco a poco (un 25 % el 7.º, un 55 % el 10.º, un 85 % el 13.º) hasta la plena producción hacia el 15.º año.</p>
+<code class="formula">Castañas (kg) = árboles × kg de un árbol adulto × factor de edad<br>Número de castañas = kg × castañas por kilo</code>
+<p>El calibre se expresa en castañas por kilo: las de calibre grande, muy valoradas para asar y para marrón glacé, van de 50 a 70 por kilo, y las pequeñas pasan de 100.</p>
+<h2>Ejemplo</h2>
+<p>150 castaños de 15 años en una hectárea, con 25 kg cada uno: 150 × 25 = <strong>3.750 kg de castañas</strong> por hectárea, unas 300.000 castañas con un calibre de 80 por kilo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un castaño adulto en plantación suele dar de 15 a 40 kg, y los grandes castaños centenarios de los soutos tradicionales pueden dar bastante más, aunque con años muy irregulares. La avispilla del castaño, el chancro y la tinta, y los veranos secos pueden reducir mucho la cosecha.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de castañas da un castaño?", "Un castaño adulto en plantación da de 15 a 40 kg por año. Uno joven, de 5 a 8 años, se queda en unos pocos kilos."),
+            ("¿Cuántos años tarda un castaño en dar castañas?", "Un castaño injertado empieza a dar castañas hacia el 4.º o 5.º año y llega a plena producción hacia los 15. Uno de semilla puede tardar más de 10 años."),
+            ("¿Cuántas castañas hay en un kilo?", "Depende del calibre: de 50 a 70 las grandes, de 70 a 90 las medianas y más de 100 las pequeñas."),
+        ],
+        "relacionadas": ["produccion-nogal-nueces", "produccion-almendro-kilos", "marco-plantacion", "riego-arboles-frutales"],
+    },
+    {
+        "slug": "litros-vino-kilos-uva",
+        "titulo": "Calculadora de litros de vino por kilos de uva",
+        "titulo_seo": "Cuántos litros de vino salen de 100 kilos de uva: mosto, vino y grado probable",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros de mosto y de vino salen de tus kilos de uva tinta o blanca, cuántas botellas llenas y qué grado de alcohol tendrá según el azúcar.",
+        "palabras": ["cuantos litros de vino salen de 100 kilos de uva", "kilos de uva por litro de vino", "rendimiento uva vino", "vino casero cantidades", "grado alcoholico probable mosto", "cuanta uva para una botella de vino"],
+        "intro": "Pon los kilos de uva y el tipo de vino. Si sabes el azúcar del mosto (con un refractómetro o un mostímetro), ponlo para calcular el grado probable.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Uva", "valor": 100, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "tipo", "etiqueta": "Tipo de vino", "tipo": "opciones", "valor": "0.70",
+             "opciones": [("0.70", "Tinto (fermentado con la piel y prensado)"), ("0.65", "Rosado"), ("0.62", "Blanco (solo el mosto prensado)")]},
+            {"id": "az", "etiqueta": "Azúcar del mosto (opcional)", "valor": 220, "paso": "any", "min": 0, "unidad": "g/L"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon los kilos de uva.";
+var mosto = v.kg * Number(v.tipo), vino = mosto * 0.95;
+var r = [["Mosto (litros)", mosto, "num"], ["Vino tras trasiegos y lías (litros)", vino, "num"],
+         ["Botellas de 75 cl", Math.floor(vino / 0.75), "int"], ["Uva por botella (kg)", 0.75 / (Number(v.tipo) * 0.95), "num"],
+         ["Orujo y raspón que quedan, aproximado (kg)", v.kg * (1 - Number(v.tipo)), "int"]];
+if (v.az > 0) r.push(["Grado alcohólico probable", v.az / 16.83, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>De cada kilo de uva sale una parte de mosto (el zumo) y el resto queda como orujo (pieles y pepitas) y raspón. En vinificación casera o pequeña bodega se suele contar unos 0,70 litros de mosto por kilo en tinto, que se prensa después de fermentar con la piel, 0,65 en rosado y unos 0,62 en blanco, donde se prensa la uva antes de fermentar. Después se pierde alrededor de un 5 % en los trasiegos y las lías.</p>
+<code class="formula">Mosto (L) = kg de uva × rendimiento<br>Vino (L) ≈ mosto × 0,95<br>Grado probable (% vol) ≈ azúcar (g/L) / 16,83</code>
+<p>El grado alcohólico probable usa el factor habitual en enología: hacen falta unos 16,83 g de azúcar por litro de mosto para obtener 1 % vol de alcohol si fermenta todo.</p>
+<h2>Ejemplo</h2>
+<p>100 kg de uva tinta dan unos 70 litros de mosto y <strong>unos 66,5 litros de vino</strong>, 88 botellas de 75 cl; es decir, alrededor de 1,1 kg de uva por botella. Con 220 g/L de azúcar, el vino tendrá unos 13,1 % vol.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El rendimiento cambia con la variedad, lo madura que esté la uva y lo fuerte que se prense: con prensas pequeñas manuales se saca menos, y las bodegas que buscan calidad no aprovechan el último prensado. Si el vino no termina de fermentar, quedará azúcar residual y menos grados de los calculados.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros de vino salen de 100 kilos de uva?", "Unos 65–70 litros de vino tinto y unos 60 litros de blanco, después de los trasiegos."),
+            ("¿Cuántos kilos de uva hacen falta para una botella de vino?", "Alrededor de 1,1 kg en tinto y 1,3 kg en blanco por botella de 75 cl."),
+            ("¿Cómo se calcula el grado de un vino a partir del mosto?", "Se divide el azúcar del mosto en g/L entre 16,83. Un mosto con 230 g/L dará un vino de unos 13,7 % vol si fermenta todo el azúcar."),
+        ],
+        "relacionadas": ["cepas-vina-hectarea", "rendimiento-aceite-aceituna", "cerveza-casera-densidad", "licor-casero-graduacion"],
+    },
 ]

@@ -221,3 +221,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Ciencia, Jardín y campo y Deporte: descenso crioscópico y ascenso ebulloscópico, ecuación de Bernoulli, cepas por hectárea de una viña, producción de almendros y calorías montando a caballo; añadidas 15 ideas nuevas a cola.md) | 1131 |
 | 2026-12-24 | 5 (publicadas directamente, Deporte y Cocina: calorías jugando al golf, ritmo para una maratón, calorías en senderismo con mochila, calçotada y pulpo a la gallega) | 1136 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Jardín y campo: desalar bacalao, canapés por persona, sangría por litros, producción de nogales y plantas de fresa por metro cuadrado) | 1141 |
+| 2026-12-24 | 5 (publicadas directamente, Jardín y campo, Tecnología y Ciencia: producción de castaños, litros de vino por kilos de uva, tamaño de fotos RAW y JPEG, ley de Graham y presión de vapor del agua; añadidas 15 ideas nuevas a cola.md) | 1146 |

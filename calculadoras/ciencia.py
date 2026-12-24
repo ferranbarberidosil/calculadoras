@@ -3629,4 +3629,86 @@ return out;
         ],
         "relacionadas": ["presion-hidrostatica", "ley-de-poiseuille-caudal", "numero-reynolds-flujo", "litros-por-minuto-caudal"],
     },
+    {
+        "slug": "ley-de-graham-difusion",
+        "titulo": "Calculadora de la ley de Graham: velocidad de difusión y efusión de gases",
+        "titulo_seo": "Ley de Graham: cuánto más rápido se difunde un gas que otro según su masa molar",
+        "categoria": "ciencia",
+        "descripcion": "Compara la velocidad de difusión o efusión de dos gases con la ley de Graham a partir de sus masas molares, y calcula el tiempo que tarda el segundo gas.",
+        "palabras": ["ley de graham", "ley de graham ejercicios", "velocidad de efusion", "difusion de gases", "graham hidrogeno oxigeno", "calculadora ley de graham"],
+        "intro": "Pon la masa molar de los dos gases (H₂ 2,016; He 4,003; CH₄ 16,04; NH₃ 17,03; N₂ 28,01; aire 28,97; O₂ 32,00; CO₂ 44,01; Cl₂ 70,90 g/mol). El tiempo del gas 1 es opcional.",
+        "campos": [
+            {"id": "m1", "etiqueta": "Masa molar del gas 1", "valor": 2.016, "paso": "any", "min": 0, "unidad": "g/mol"},
+            {"id": "m2", "etiqueta": "Masa molar del gas 2", "valor": 32, "paso": "any", "min": 0, "unidad": "g/mol"},
+            {"id": "t1", "etiqueta": "Tiempo de efusión del gas 1 (opcional)", "valor": 10, "paso": "any", "min": 0, "unidad": "s"},
+        ],
+        "calculo": r"""
+if (!(v.m1 > 0) || !(v.m2 > 0)) return "Pon las masas molares de los dos gases.";
+var k = Math.sqrt(v.m2 / v.m1);
+var r = [["Velocidad del gas 1 / velocidad del gas 2", k, "num"], ["Velocidad del gas 2 / velocidad del gas 1", 1 / k, "num"],
+         ["Gas más rápido", k > 1 ? "El gas 1, " + k.toFixed(2).replace(".", ",") + " veces más rápido" : k < 1 ? "El gas 2, " + (1 / k).toFixed(2).replace(".", ",") + " veces más rápido" : "Los dos igual", "texto"]];
+if (v.t1 > 0) r.push(["Tiempo de efusión del gas 2 (s)", v.t1 * k, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>La ley de Graham</h2>
+<p>Thomas Graham observó en el siglo XIX que, a la misma temperatura y presión, la velocidad con la que un gas se difunde o sale por un orificio pequeño (efusión) es inversamente proporcional a la raíz cuadrada de su masa molar. Los gases ligeros se mueven más rápido:</p>
+<code class="formula">v₁ / v₂ = √(M₂ / M₁)<br>t₂ / t₁ = √(M₂ / M₁)</code>
+<p>Como el tiempo es inverso a la velocidad, si el mismo volumen de gas 1 tarda t₁ en salir, el gas 2 tarda t₁ × √(M₂/M₁).</p>
+<h2>Ejemplo</h2>
+<p>Hidrógeno (2,016 g/mol) frente a oxígeno (32,00 g/mol): √(32 / 2,016) = <strong>3,98</strong>. El hidrógeno sale casi 4 veces más rápido: si tarda 10 s, el mismo volumen de oxígeno tarda 39,8 s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La ley es exacta para la efusión por un orificio muy pequeño y aproximada para la difusión en el aire, donde también influyen los choques con otras moléculas. Por eso un globo de helio se desinfla antes que uno de aire, y por eso se usó la efusión para separar los isótopos del uranio en forma de UF₆.</p>
+""",
+        "faq": [
+            ("¿Qué dice la ley de Graham?", "Que la velocidad de difusión o efusión de un gas es inversamente proporcional a la raíz cuadrada de su masa molar: un gas cuatro veces más pesado va la mitad de rápido."),
+            ("¿Cuánto más rápido se difunde el hidrógeno que el oxígeno?", "Unas 3,98 veces, porque √(32 / 2,016) ≈ 3,98."),
+            ("¿Por qué el helio escapa antes de un globo?", "Porque su masa molar (4 g/mol) es mucho menor que la del aire (29 g/mol): sale unas 2,7 veces más rápido por los poros del globo."),
+        ],
+        "relacionadas": ["ley-gases-ideales", "masa-molar", "ley-de-boyle-mariotte", "velocidad-sonido-temperatura"],
+    },
+    {
+        "slug": "presion-vapor-agua-temperatura",
+        "titulo": "Calculadora de presión de vapor del agua y punto de ebullición según la altitud",
+        "titulo_seo": "Presión de vapor del agua a cualquier temperatura y a qué temperatura hierve según la altitud",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la presión de vapor del agua a una temperatura con la ecuación de Antoine, y a qué temperatura hierve el agua a tu altitud con la atmósfera estándar.",
+        "palabras": ["presion de vapor del agua", "presion de vapor agua 25 grados", "ecuacion de antoine agua", "a que temperatura hierve el agua segun la altitud", "presion de saturacion del agua", "tabla presion de vapor"],
+        "intro": "Pon la temperatura del agua para saber su presión de vapor, y la altitud del lugar para saber a qué temperatura hierve allí.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del agua", "valor": 25, "paso": "any", "min": 1, "max": 370, "unidad": "°C"},
+            {"id": "alt", "etiqueta": "Altitud del lugar", "valor": 0, "paso": "any", "min": -400, "max": 9000, "unidad": "m"},
+        ],
+        "calculo": r"""
+if (!(v.t >= 1 && v.t <= 370)) return "Pon una temperatura entre 1 y 370 °C.";
+if (!(v.alt >= -400 && v.alt <= 9000)) return "Pon una altitud entre −400 y 9.000 m.";
+function antoine(T) { var c = T <= 100 ? [8.07131, 1730.63, 233.426] : [8.14019, 1810.94, 244.485];
+  return Math.pow(10, c[0] - c[1] / (c[2] + T)); }
+function inv(P) { var c = P <= 761 ? [8.07131, 1730.63, 233.426] : [8.14019, 1810.94, 244.485];
+  return c[1] / (c[0] - Math.log10(P)) - c[2]; }
+var mm = antoine(v.t), kpa = mm * 0.133322;
+var patm = 101.325 * Math.pow(1 - 2.25577e-5 * v.alt, 5.25588);
+var teb = inv(patm / 0.133322);
+return [["Presión de vapor (kPa)", kpa, "num"], ["Presión de vapor (hPa o mbar)", kpa * 10, "num"],
+        ["Presión de vapor (mmHg)", mm, "num"], ["Presión atmosférica a esa altitud (kPa)", patm, "num"],
+        ["Temperatura de ebullición a esa altitud (°C)", teb, "num"],
+        ["¿Hierve a esa temperatura y altitud?", kpa >= patm ? "Sí: su presión de vapor iguala o supera la atmosférica" : "No", "texto"]];
+""",
+        "explicacion": """
+<h2>La presión de vapor</h2>
+<p>La presión de vapor es la presión que ejerce el vapor de agua en equilibrio con el agua líquida. Crece muy deprisa con la temperatura, y cuando iguala a la presión del aire, el agua hierve. Se calcula con la ecuación de Antoine, con los coeficientes habituales para el agua (presión en mmHg y temperatura en °C):</p>
+<code class="formula">log₁₀ P = A − B / (C + T)<br>De 1 a 100 °C: A = 8,07131, B = 1.730,63, C = 233,426<br>De 100 a 374 °C: A = 8,14019, B = 1.810,94, C = 244,485</code>
+<p>La presión atmosférica según la altitud sale de la atmósfera estándar internacional: P = 101,325 × (1 − 2,25577·10⁻⁵ × h)^5,25588 kPa. La temperatura de ebullición es la que hace que la presión de vapor iguale a esa presión.</p>
+<h2>Ejemplo</h2>
+<p>A 25 °C: log₁₀ P = 8,07131 − 1.730,63 / 258,426 = 1,3746, así que P = 23,7 mmHg = <strong>3,16 kPa</strong>. A 2.000 m de altitud la presión es de unos 79,5 kPa, y el agua hierve a unos 93,4 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La presión de vapor a la temperatura del aire es la cantidad máxima de vapor que admite: con ella se calcula la humedad relativa y el punto de rocío. Los resultados de la ecuación de Antoine se desvían menos de un 1 % de las tablas de vapor en casi todo el rango.</p>
+""",
+        "faq": [
+            ("¿Cuál es la presión de vapor del agua a 20 °C?", "Unos 2,34 kPa (17,5 mmHg). A 25 °C, unos 3,16 kPa, y a 100 °C, 101,3 kPa, la presión atmosférica normal."),
+            ("¿A qué temperatura hierve el agua a 1.000 m de altitud?", "A unos 96,7 °C, porque la presión atmosférica baja a unos 89,9 kPa."),
+            ("¿Qué es la ecuación de Antoine?", "Una fórmula empírica que relaciona la presión de vapor de un líquido con su temperatura mediante tres coeficientes propios de cada sustancia."),
+        ],
+        "relacionadas": ["coccion-altitud", "presion-atmosferica-altitud", "punto-de-rocio", "ley-gases-ideales"],
+    },
 ]

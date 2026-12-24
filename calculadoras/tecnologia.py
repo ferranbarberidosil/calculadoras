@@ -3768,4 +3768,49 @@ return [["Píxeles por metro a esa distancia", ppm, "int"], ["Ancho de escena qu
         ],
         "relacionadas": ["almacenamiento-grabador-camaras", "pixeles-a-centimetros", "almacenamiento-nas-anios", "bitrate-streaming-obs"],
     },
+    {
+        "slug": "tamano-foto-raw-camara",
+        "titulo": "Calculadora de tamaño de fotos RAW y JPEG y fotos por tarjeta",
+        "titulo_seo": "Cuánto ocupa una foto RAW o JPEG según los megapíxeles y cuántas caben en la tarjeta",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos MB ocupa cada foto RAW o JPEG de tu cámara según los megapíxeles y el formato, y cuántas fotos caben en una tarjeta SD o CFexpress.",
+        "palabras": ["cuanto ocupa una foto raw", "fotos raw por tarjeta sd", "cuantas fotos caben en 64 gb", "tamaño foto raw 24 megapixeles", "raw vs jpeg tamaño", "fotos por gb camara"],
+        "intro": "Pon los megapíxeles de tu cámara, el formato en el que disparas y la capacidad de la tarjeta. Si guardas RAW y JPEG a la vez, elige esa opción.",
+        "campos": [
+            {"id": "mp", "etiqueta": "Megapíxeles de la cámara", "valor": 24, "paso": "any", "min": 0, "unidad": "MP"},
+            {"id": "fmt", "etiqueta": "Formato", "tipo": "opciones", "valor": "raws",
+             "opciones": [("rawu", "RAW sin comprimir"), ("raws", "RAW comprimido sin pérdida"), ("rawc", "RAW comprimido con pérdida (cRAW, HE, compacto)"),
+                          ("jpgf", "JPEG máxima calidad"), ("jpgn", "JPEG calidad normal o HEIF"), ("rawjpg", "RAW sin pérdida + JPEG máxima calidad")]},
+            {"id": "gb", "etiqueta": "Capacidad de la tarjeta", "valor": 64, "paso": "any", "min": 0, "unidad": "GB"},
+        ],
+        "calculo": r"""
+if (!(v.mp > 0)) return "Pon los megapíxeles de la cámara.";
+if (!(v.gb > 0)) return "Pon la capacidad de la tarjeta.";
+var f = {"rawu": 2.0, "raws": 1.15, "rawc": 0.65, "jpgf": 0.45, "jpgn": 0.25, "rawjpg": 1.6}[v.fmt];
+var mb = v.mp * f, util = v.gb * 1000 * 0.97;
+var n = Math.floor(util / mb);
+return [["Tamaño de cada foto (MB)", mb, "num"], ["Fotos que caben en la tarjeta", n, "int"],
+        ["Fotos por cada GB", Math.floor(970 / mb), "int"], ["Espacio para 1.000 fotos (GB)", mb * 1000 / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tamaño de una foto es aproximadamente proporcional a sus megapíxeles. Un RAW sin comprimir guarda cada píxel en unos 2 bytes (12 o 14 bits de datos), y la compresión reduce ese tamaño. Se usan estos valores orientativos, en MB por megapíxel:</p>
+<ul>
+<li>RAW sin comprimir: <strong>2,0</strong>; RAW comprimido sin pérdida: <strong>1,15</strong>; RAW comprimido con pérdida (cRAW de Canon, HE de Nikon, compacto): <strong>0,65</strong>.</li>
+<li>JPEG máxima calidad: <strong>0,45</strong>; JPEG normal o HEIF: <strong>0,25</strong>; RAW sin pérdida + JPEG fino: <strong>1,6</strong>.</li>
+</ul>
+<code class="formula">Tamaño (MB) = megapíxeles × MB por megapíxel<br>Fotos = capacidad (GB) × 1.000 × 0,97 / tamaño (MB)</code>
+<p>Se descuenta un 3 % de la tarjeta para el formato y los archivos de la cámara. Las tarjetas se venden en GB decimales (1 GB = 1.000 MB).</p>
+<h2>Ejemplo</h2>
+<p>Una cámara de 24 MP que dispara en RAW comprimido sin pérdida: 24 × 1,15 = <strong>27,6 MB por foto</strong>. En una tarjeta de 64 GB caben unas 64 × 1.000 × 0,97 / 27,6 = 2.249 fotos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El JPEG y el RAW comprimido varían con lo que hay en la foto: las escenas con mucho detalle o con ruido por ISO alto ocupan más que un cielo liso. La cámara suele mostrar una estimación de las fotos que quedan, a menudo conservadora. Para ráfagas, además de la capacidad importa la velocidad de escritura de la tarjeta.</p>
+""",
+        "faq": [
+            ("¿Cuánto ocupa una foto RAW?", "Depende de los megapíxeles y la compresión: en una cámara de 24 MP, unos 25–30 MB comprimido sin pérdida y unos 48 MB sin comprimir. En 45 MP, de 50 a 90 MB."),
+            ("¿Cuántas fotos RAW caben en una tarjeta de 64 GB?", "Con 24 MP en RAW comprimido sin pérdida, unas 2.200. Con 45 MP, unas 1.200."),
+            ("¿Cuánto más ocupa un RAW que un JPEG?", "Un RAW sin pérdida ocupa entre 2 y 3 veces más que un JPEG de máxima calidad de la misma cámara."),
+        ],
+        "relacionadas": ["espacio-fotos-movil", "minutos-grabacion-tarjeta-sd", "tamano-impresion-pixeles", "megabits-a-megabytes"],
+    },
 ]
