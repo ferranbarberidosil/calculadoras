@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choque elástico e inelástico: velocidades después del choque | TodoCalcula</title>
+<meta name="description" content="Calcula las velocidades de dos cuerpos después de un choque elástico, inelástico o con coeficiente de restitución, y la energía que se pierde.">
+<link rel="canonical" href="https://todocalcula.es/choque-conservacion-momento/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Choque elástico e inelástico: velocidades después del choque | TodoCalcula">
+<meta property="og:description" content="Calcula las velocidades de dos cuerpos después de un choque elástico, inelástico o con coeficiente de restitución, y la energía que se pierde.">
+<meta property="og:url" content="https://todocalcula.es/choque-conservacion-momento/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de choques: conservación del momento lineal", "url": "https://todocalcula.es/choque-conservacion-momento/", "description": "Calcula las velocidades de dos cuerpos después de un choque elástico, inelástico o con coeficiente de restitución, y la energía que se pierde.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se conserva siempre la energía en un choque?", "acceptedAnswer": {"@type": "Answer", "text": "La energía total sí, pero la cinética solo en los choques elásticos. En los demás, una parte se convierte en calor, sonido o deformación."}}, {"@type": "Question", "name": "¿Qué pasa si chocan dos bolas iguales y una está parada?", "acceptedAnswer": {"@type": "Answer", "text": "En un choque elástico frontal intercambian sus velocidades: la que venía se para y la otra sale con su velocidad."}}, {"@type": "Question", "name": "¿Cómo indico la dirección?", "acceptedAnswer": {"@type": "Answer", "text": "Con el signo: positivo hacia un lado y negativo hacia el otro. Un resultado negativo significa que ese cuerpo rebota hacia atrás."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de choques: conservación del momento lineal", "item": "https://todocalcula.es/choque-conservacion-momento/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de choques: conservación del momento lineal</span></nav>
+  <h1>Calculadora de choques: conservación del momento lineal</h1>
+  <p class="intro">Pon las masas y las velocidades antes del choque (negativas si van hacia la izquierda) y el tipo de choque.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m1"><span class="et">Masa del cuerpo 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m1" name="m1" value="2"><span>kg</span></div></label><label class="campo" for="v1"><span class="et">Velocidad del cuerpo 1 antes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="v1" name="v1" value="3"><span>m/s</span></div><small>Positiva hacia la derecha, negativa hacia la izquierda.</small></label><label class="campo" for="m2"><span class="et">Masa del cuerpo 2</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m2" name="m2" value="1"><span>kg</span></div></label><label class="campo" for="v2"><span class="et">Velocidad del cuerpo 2 antes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="v2" name="v2" value="0"><span>m/s</span></div></label><label class="campo" for="tipo"><span class="et">Tipo de choque</span><select id="tipo" name="tipo"><option value="elastico" selected>Elástico (rebotan sin perder energía)</option><option value="inelastico">Perfectamente inelástico (quedan unidos)</option><option value="e">Con coeficiente de restitución</option></select></label><label class="campo" for="e" data-segun="{&quot;tipo&quot;: {&quot;elastico&quot;: null, &quot;inelastico&quot;: null}}"><span class="et">Coeficiente de restitución</span><input type="number" inputmode="decimal" step="any" min="0" max="1" id="e" name="e" value="0.5"><small>Entre 0 (quedan unidos) y 1 (elástico).</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Conservación del momento lineal</h2>
+<p>En un choque sin fuerzas externas, la cantidad de movimiento total (masa por velocidad) es la misma antes y después:</p>
+<code class="formula">m₁ · v₁ + m₂ · v₂ = m₁ · v₁' + m₂ · v₂'</code>
+<p>Para saber cómo se reparte hace falta una segunda condición, el <strong>coeficiente de restitución</strong> e, que compara la velocidad con la que se separan con la que se acercaban: e = (v₂' − v₁') / (v₁ − v₂).</p>
+<ul>
+<li><strong>Elástico</strong> (e = 1): se conserva también la energía cinética, como en las bolas de billar.</li>
+<li><strong>Perfectamente inelástico</strong> (e = 0): quedan unidos y se mueven juntos a (m₁v₁ + m₂v₂) / (m₁ + m₂).</li>
+<li>Entre 0 y 1: un choque real, en el que parte de la energía se va en calor, ruido y deformación.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un cuerpo de 2 kg a 3 m/s choca de forma elástica con otro de 1 kg parado. Después, el primero sigue a <strong>1 m/s</strong> y el segundo sale a <strong>4 m/s</strong>. El momento antes y después es 6 kg·m/s y la energía, 9 J en los dos casos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Se conserva siempre la energía en un choque?</summary><p>La energía total sí, pero la cinética solo en los choques elásticos. En los demás, una parte se convierte en calor, sonido o deformación.</p></details><details><summary>¿Qué pasa si chocan dos bolas iguales y una está parada?</summary><p>En un choque elástico frontal intercambian sus velocidades: la que venía se para y la otra sale con su velocidad.</p></details><details><summary>¿Cómo indico la dirección?</summary><p>Con el signo: positivo hacia un lado y negativo hacia el otro. Un resultado negativo significa que ese cuerpo rebota hacia atrás.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../energia-cinetica-potencial/"><strong>Energía cinética y potencial de un objeto</strong><span>Calcula la energía cinética y la energía potencial gravitatoria de un objeto según su masa, velocidad y altura, en julios, kJ y kWh.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a><a class="tarjeta" href="../trabajo-y-potencia-fisica/"><strong>Calculadora de trabajo y potencia (física)</strong><span>Calcula el trabajo que hace una fuerza (W = F · d · cos θ) y la potencia desarrollada en vatios y caballos de vapor.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m1", "tipo": "numero"}, {"id": "v1", "tipo": "numero"}, {"id": "m2", "tipo": "numero"}, {"id": "v2", "tipo": "numero"}, {"id": "tipo", "tipo": "opciones"}, {"id": "e", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var m1 = v.m1, m2 = v.m2;
+if (!(m1 > 0) || !(m2 > 0)) return "Las dos masas tienen que ser mayores que 0.";
+var e = v.tipo === "elastico" ? 1 : v.tipo === "inelastico" ? 0 : v.e;
+if (!(e >= 0 && e <= 1)) return "El coeficiente de restitución tiene que estar entre 0 y 1.";
+if (v.v1 <= v.v2) return "Con esas velocidades no chocan: el cuerpo 1 tiene que ir más rápido hacia la derecha que el cuerpo 2 para alcanzarlo.";
+var M = m1 + m2, p = m1 * v.v1 + m2 * v.v2;
+var u1 = (p + m2 * e * (v.v2 - v.v1)) / M, u2 = (p + m1 * e * (v.v1 - v.v2)) / M;
+var Ki = 0.5 * m1 * v.v1 * v.v1 + 0.5 * m2 * v.v2 * v.v2, Kf = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
+var r = function (x) { return Math.abs(x) < 1e-12 ? 0 : x; };
+var res = [["Velocidad del cuerpo 1 después (m/s)", r(u1), "num"], ["Velocidad del cuerpo 2 después (m/s)", r(u2), "num"],
+           ["Momento lineal total (kg·m/s)", p, "num"],
+           ["Energía cinética antes (J)", Ki, "num"], ["Energía cinética después (J)", Kf, "num"],
+           ["Energía perdida en el choque (J)", r(Ki - Kf), "num"]];
+if (Ki > 0) res.push(["Energía perdida (%)", r((Ki - Kf) / Ki * 100), "pct"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

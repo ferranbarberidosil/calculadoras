@@ -896,3 +896,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] cal-suelo-ph — publicada el 2026-12-24
 - [x] arboles-sombra-tiempo — publicada el 2026-12-24
 - [x] potencia-motosierra-cortacesped — publicada el 2026-12-24
+- [x] empuje-arquimedes — publicada el 2026-12-24
+- [x] efecto-doppler — publicada el 2026-12-24
+- [x] dilatacion-termica — publicada el 2026-12-24
+- [x] choque-conservacion-momento — publicada el 2026-12-24
+- [x] ley-coulomb — publicada el 2026-12-24

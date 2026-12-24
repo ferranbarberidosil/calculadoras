@@ -26,11 +26,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] desintegracion-radiactiva — vida media y cantidad que queda de un isótopo (ciencia)
 - [x] fuerza-gravitatoria — atracción gravitatoria entre dos masas (ciencia)
 - [x] potencia-electrica-energia — energía consumida por un aparato en julios y kWh (ciencia)
-- [ ] empuje-arquimedes — empuje y flotación de un objeto en un líquido (ciencia)
-- [ ] efecto-doppler — frecuencia percibida de una fuente en movimiento (ciencia)
-- [ ] dilatacion-termica — cuánto se dilata una barra o un líquido al calentarse (ciencia)
-- [ ] choque-conservacion-momento — velocidades tras un choque elástico o inelástico (ciencia)
-- [ ] ley-coulomb — fuerza eléctrica entre dos cargas (ciencia)
+- [x] empuje-arquimedes — empuje y flotación de un objeto en un líquido (ciencia)
+- [x] efecto-doppler — frecuencia percibida de una fuente en movimiento (ciencia)
+- [x] dilatacion-termica — cuánto se dilata una barra o un líquido al calentarse (ciencia)
+- [x] choque-conservacion-momento — velocidades tras un choque elástico o inelástico (ciencia)
+- [x] ley-coulomb — fuerza eléctrica entre dos cargas (ciencia)
 
 ### Tecnología e informática (tecnologia-e-informatica)
 

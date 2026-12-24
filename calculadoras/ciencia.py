@@ -811,4 +811,289 @@ return res;
         ],
         "relacionadas": ["consumo-electrico", "julios-a-calorias-kwh", "ley-de-ohm", "vatios-a-amperios"],
     },
+    {
+        "slug": "empuje-arquimedes",
+        "titulo": "Calculadora del principio de Arquímedes: empuje y flotación",
+        "titulo_seo": "Principio de Arquímedes: calcula el empuje y si un objeto flota",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el empuje de un líquido sobre un objeto (E = ρ · V · g), su peso aparente, si flota o se hunde y qué parte queda sumergida.",
+        "palabras": ["principio de arquimedes", "empuje", "flotacion", "peso aparente", "e = d v g", "flota o se hunde", "fuerza de empuje"],
+        "intro": "Elige el líquido y pon el volumen y la masa del objeto. Verás la fuerza de empuje, su peso dentro del líquido y si flota.",
+        "campos": [
+            {"id": "liq", "etiqueta": "Líquido", "tipo": "opciones", "valor": "1000",
+             "opciones": [("1000", "Agua dulce (1000 kg/m³)"), ("1025", "Agua de mar (1025 kg/m³)"), ("920", "Aceite de oliva (920 kg/m³)"),
+                          ("789", "Alcohol etílico (789 kg/m³)"), ("13534", "Mercurio (13 534 kg/m³)"), ("otro", "Otro líquido")]},
+            {"id": "rho", "etiqueta": "Densidad del líquido", "valor": 1000, "paso": "any", "min": 0, "unidad": "kg/m³",
+             "segun": {"liq": {"1000": None, "1025": None, "920": None, "789": None, "13534": None}}},
+            {"id": "vol", "etiqueta": "Volumen del objeto", "valor": 2, "paso": "any", "min": 0, "unidad": "litros",
+             "ayuda": "1 litro = 1 dm³ = 0,001 m³."},
+            {"id": "m", "etiqueta": "Masa del objeto", "valor": 1.5, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var rho = v.liq === "otro" ? v.rho : Number(v.liq);
+if (!(rho > 0)) return "La densidad del líquido tiene que ser mayor que 0.";
+if (!(v.vol > 0)) return "El volumen del objeto tiene que ser mayor que 0.";
+if (v.m < 0) return "La masa no puede ser negativa.";
+var g = 9.80665, V = v.vol / 1000;
+var E = rho * V * g, P = v.m * g, dObj = v.m / V;
+var flota = dObj < rho;
+var res = [["Empuje con el objeto entero sumergido (N)", E, "num"], ["Peso del objeto (N)", P, "num"],
+           ["Densidad del objeto (kg/m³)", dObj, "num"],
+           ["¿Qué hace?", flota ? "Flota" : (dObj === rho ? "Queda en equilibrio entre dos aguas" : "Se hunde"), "texto"]];
+if (flota) {
+  res.push(["Parte sumergida al flotar", dObj / rho * 100, "pct"]);
+  res.push(["Fuerza para hundirlo del todo (N)", E - P, "num"]);
+} else {
+  res.push(["Peso aparente dentro del líquido (N)", P - E, "num"]);
+  res.push(["Peso aparente (kg)", (P - E) / g, "num"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>El principio de Arquímedes</h2>
+<p>Todo cuerpo sumergido en un líquido recibe un empuje hacia arriba igual al peso del líquido que desaloja:</p>
+<code class="formula">E = ρ<sub>líquido</sub> · V<sub>sumergido</sub> · g</code>
+<p>ρ es la densidad del líquido en kg/m³, V el volumen sumergido en m³ y g la gravedad (9,81 m/s²). El empuje sale en newtons.</p>
+<h2>¿Flota o se hunde?</h2>
+<p>Basta con comparar densidades. Si el objeto es menos denso que el líquido, flota, y la parte que queda bajo el agua es el cociente de las dos densidades. Si es más denso, se hunde, y dentro del líquido «pesa» menos: su peso aparente es el peso menos el empuje.</p>
+<h2>Ejemplo</h2>
+<p>Un objeto de 2 litros (0,002 m³) y 1,5 kg en agua dulce recibe, entero sumergido, un empuje de 1000 · 0,002 · 9,81 = <strong>19,6 N</strong>. Su peso es 1,5 · 9,81 = 14,7 N, menor que el empuje, así que flota. Su densidad es 750 kg/m³, de modo que queda sumergido el 750 / 1000 = <strong>75 %</strong>.</p>
+""",
+        "faq": [
+            ("¿Por qué un barco de acero flota?", "Porque es hueco: su densidad media (acero más el aire de dentro) es menor que la del agua. Desaloja mucha agua con poca masa."),
+            ("¿Se flota más en el mar que en una piscina?", "Sí. El agua de mar es algo más densa (unos 1025 kg/m³), así que con el mismo volumen sumergido el empuje es mayor. En el mar Muerto, con más de 1200 kg/m³, se flota sin esfuerzo."),
+            ("¿Qué es el peso aparente?", "Lo que marcaría una balanza si pesaras el objeto dentro del líquido: su peso real menos el empuje. Por eso cuesta menos levantar una piedra bajo el agua."),
+        ],
+        "relacionadas": ["presion-hidrostatica", "densidad-masa-volumen", "segunda-ley-newton"],
+    },
+    {
+        "slug": "efecto-doppler",
+        "titulo": "Calculadora del efecto Doppler (sonido)",
+        "titulo_seo": "Efecto Doppler: frecuencia que oyes de una fuente en movimiento",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la frecuencia que percibe un observador cuando la fuente de sonido o él mismo se mueven, con el efecto Doppler: sirenas, trenes o coches.",
+        "palabras": ["efecto doppler", "frecuencia percibida", "doppler sonido", "sirena ambulancia", "formula doppler", "fuente en movimiento"],
+        "intro": "Pon la frecuencia que emite la fuente, cómo se mueven la fuente y el observador y a qué velocidad. Verás el tono que se oye.",
+        "campos": [
+            {"id": "f", "etiqueta": "Frecuencia que emite la fuente", "valor": 700, "paso": "any", "min": 0, "unidad": "Hz"},
+            {"id": "dirf", "etiqueta": "La fuente (lo que suena)", "tipo": "opciones", "valor": "acerca",
+             "opciones": [("acerca", "Se acerca al observador"), ("aleja", "Se aleja del observador"), ("quieta", "Está quieta")]},
+            {"id": "vf", "etiqueta": "Velocidad de la fuente", "valor": 90, "paso": "any", "min": 0, "unidad": "km/h",
+             "segun": {"dirf": {"quieta": None}}},
+            {"id": "diro", "etiqueta": "El observador (quien oye)", "tipo": "opciones", "valor": "quieto",
+             "opciones": [("quieto", "Está quieto"), ("acerca", "Se acerca a la fuente"), ("aleja", "Se aleja de la fuente")]},
+            {"id": "vo", "etiqueta": "Velocidad del observador", "valor": 0, "paso": "any", "min": 0, "unidad": "km/h",
+             "segun": {"diro": {"quieto": None}}},
+            {"id": "c", "etiqueta": "Velocidad del sonido", "valor": 343, "paso": "any", "min": 1, "unidad": "m/s",
+             "ayuda": "343 m/s en aire a 20 °C; unos 1480 m/s en agua."},
+        ],
+        "calculo": r"""
+if (!(v.f > 0)) return "La frecuencia tiene que ser mayor que 0.";
+var c = v.c;
+var vs = v.dirf === "quieta" ? 0 : v.vf / 3.6, vo = v.diro === "quieto" ? 0 : v.vo / 3.6;
+if (vs < 0 || vo < 0) return "Las velocidades no pueden ser negativas: indica el sentido con las opciones.";
+var ss = v.dirf === "acerca" ? 1 : -1, so = v.diro === "acerca" ? 1 : -1;
+var den = c - ss * vs, num = c + so * vo;
+if (den <= 0) return "La fuente va a la velocidad del sonido o más rápido: se forma una onda de choque (estampido sónico) y la fórmula no sirve.";
+if (num <= 0) return "El observador se aleja más rápido que el sonido: no le llega.";
+var fp = v.f * num / den;
+var semitonos = 12 * Math.log(fp / v.f) / Math.LN2;
+return [["Frecuencia percibida (Hz)", fp, "num"], ["Cambio de frecuencia (Hz)", fp - v.f, "num"],
+        ["Cambio relativo", (fp / v.f - 1) * 100, "pct"],
+        ["Cambio de tono (semitonos)", semitonos, "num"],
+        ["Se oye", fp > v.f ? "Más agudo que el sonido real" : fp < v.f ? "Más grave que el sonido real" : "Igual que el sonido real", "texto"],
+        ["Velocidad de la fuente (m/s)", vs, "num"]];
+""",
+        "explicacion": """
+<h2>Qué es el efecto Doppler</h2>
+<p>Cuando una fuente de sonido se acerca, las ondas llegan más juntas y se oye un tono más agudo; cuando se aleja, llegan más separadas y suena más grave. Es lo que pasa con la sirena de una ambulancia al cruzarse contigo.</p>
+<h2>Fórmula</h2>
+<code class="formula">f' = f · (c ± v<sub>o</sub>) / (c ∓ v<sub>f</sub>)</code>
+<p>c es la velocidad del sonido, v<sub>o</sub> la del observador y v<sub>f</sub> la de la fuente. Se usa el signo de arriba cuando se acercan (el observador suma en el numerador y la fuente resta en el denominador) y el de abajo cuando se alejan. Las velocidades son las del movimiento en la línea que une fuente y observador.</p>
+<h2>Ejemplo</h2>
+<p>Una sirena de 700 Hz se acerca a 90 km/h (25 m/s) a una persona quieta: f' = 700 · 343 / (343 − 25) = <strong>755 Hz</strong>. Cuando ya se aleja a la misma velocidad: 700 · 343 / 368 = <strong>652 Hz</strong>. El salto que se oye al pasar es de unos 100 Hz, algo más de dos semitonos.</p>
+""",
+        "faq": [
+            ("¿Por qué cambia el tono de golpe al pasar la ambulancia?", "Porque pasa de acercarse a alejarse. Mientras se acerca, el tono es más agudo y casi constante; justo al cruzarse cae al tono más grave."),
+            ("¿Vale para la luz?", "La idea es la misma (corrimiento al rojo y al azul), pero la luz necesita la fórmula relativista. Esta calculadora es para el sonido y otras ondas que viajan por un medio."),
+            ("¿Qué velocidad del sonido pongo?", "343 m/s en aire a 20 °C. Cambia con la temperatura: unos 331 m/s a 0 °C y 349 m/s a 30 °C."),
+        ],
+        "relacionadas": ["velocidad-sonido-temperatura", "movimiento-rectilineo-uniforme", "ley-de-snell"],
+    },
+    {
+        "slug": "dilatacion-termica",
+        "titulo": "Calculadora de dilatación térmica (lineal y volumétrica)",
+        "titulo_seo": "Dilatación térmica: cuánto se alarga una barra o crece un líquido",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto se dilata una barra, una tubería o un líquido al calentarse (ΔL = α · L · ΔT), con coeficientes del acero, aluminio, agua y más.",
+        "palabras": ["dilatacion termica", "dilatacion lineal", "dilatacion volumetrica", "coeficiente de dilatacion", "cuanto se dilata el acero", "junta de dilatacion"],
+        "intro": "Elige si es una longitud (barra, carril, tubería) o un volumen (líquido), el material y las temperaturas.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "¿Qué se dilata?", "tipo": "opciones", "valor": "lin",
+             "opciones": [("lin", "Una longitud (dilatación lineal)"), ("vol", "Un volumen (dilatación volumétrica)")]},
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "acero",
+             "opciones": [("acero", "Acero (sólido)"), ("aluminio", "Aluminio (sólido)"), ("cobre", "Cobre (sólido)"),
+                          ("hormigon", "Hormigón (sólido)"), ("vidrio", "Vidrio común (sólido)"), ("pvc", "PVC (sólido)"),
+                          ("agua", "Agua (líquido)"), ("etanol", "Alcohol etílico (líquido)"), ("gasolina", "Gasolina (líquido)"),
+                          ("mercurio", "Mercurio (líquido)"), ("otro", "Otro: pongo el coeficiente")]},
+            {"id": "coef", "etiqueta": "Coeficiente de dilatación", "valor": 12, "paso": "any", "unidad": "× 10⁻⁶ /°C",
+             "ayuda": "Lineal (α) si es una longitud; volumétrico (β) si es un volumen.",
+             "segun": {"mat": {"acero": None, "aluminio": None, "cobre": None, "hormigon": None, "vidrio": None, "pvc": None,
+                               "agua": None, "etanol": None, "gasolina": None, "mercurio": None}}},
+            {"id": "x0", "etiqueta": "Longitud inicial", "valor": 10, "paso": "any", "min": 0, "unidad": "m o L",
+             "segun": {"tipo": {"lin": "Longitud inicial (m)", "vol": "Volumen inicial (litros)"}}},
+            {"id": "ti", "etiqueta": "Temperatura inicial", "valor": 0, "paso": "any", "unidad": "°C"},
+            {"id": "tf", "etiqueta": "Temperatura final", "valor": 40, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+var S = { acero: 12, aluminio: 23, cobre: 17, hormigon: 12, vidrio: 9, pvc: 70 };
+var L = { agua: 210, etanol: 1090, gasolina: 950, mercurio: 182 };
+if (!(v.x0 > 0)) return "La medida inicial tiene que ser mayor que 0.";
+var c;
+if (v.mat === "otro") c = v.coef * 1e-6;
+else if (S[v.mat] !== undefined) c = (v.tipo === "vol" ? 3 : 1) * S[v.mat] * 1e-6;
+else {
+  if (v.tipo === "lin") return "Un líquido no tiene forma propia: para el agua, el alcohol, la gasolina o el mercurio elige «Un volumen».";
+  c = L[v.mat] * 1e-6;
+}
+var dT = v.tf - v.ti, d = c * v.x0 * dT;
+var res = [];
+if (v.tipo === "lin") {
+  res.push(["Cambio de longitud (mm)", d * 1000, "num"]);
+  res.push(["Longitud final (m)", (v.x0 + d).toLocaleString("es-ES", { maximumFractionDigits: 6 }), "texto"]);
+} else {
+  res.push(["Cambio de volumen (ml)", d * 1000, "num"]);
+  res.push(["Volumen final (litros)", (v.x0 + d).toLocaleString("es-ES", { maximumFractionDigits: 6 }), "texto"]);
+}
+res.push(["Cambio relativo", c * dT * 100, "pct"]);
+res.push(["Diferencia de temperatura (°C)", dT, "num"]);
+res.push(["Coeficiente usado (× 10⁻⁶ /°C)", c * 1e6, "num"]);
+if (dT < 0) res.push(["Nota", "Es negativo: al enfriarse, el material se contrae.", "texto"]);
+if (v.mat === "agua" && Math.min(v.ti, v.tf) < 10) res.push(["Aviso", "El agua se comporta de forma anómala entre 0 y 4 °C (se contrae al calentarse): el resultado es solo orientativo.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Dilatación lineal</h2>
+<p>Casi todos los materiales se alargan al calentarse. Para una barra, un carril o una tubería, el alargamiento es proporcional a su longitud y a la subida de temperatura:</p>
+<code class="formula">ΔL = α · L₀ · ΔT</code>
+<p>α es el coeficiente de dilatación lineal del material. Valores aproximados a temperatura ambiente, en millonésimas por grado: acero y hormigón 12, cobre 17, aluminio 23, vidrio común 9 y PVC unos 70.</p>
+<h2>Dilatación volumétrica</h2>
+<code class="formula">ΔV = β · V₀ · ΔT</code>
+<p>Para un sólido, β es aproximadamente 3α. Los líquidos se dilatan mucho más: agua unos 210 × 10⁻⁶ /°C (a 20 °C; varía mucho con la temperatura), gasolina unos 950, alcohol etílico unos 1090 y mercurio 182.</p>
+<h2>Ejemplo</h2>
+<p>Un carril de acero de 10 m que pasa de 0 °C a 40 °C se alarga 12 × 10⁻⁶ · 10 · 40 = 0,0048 m, es decir, <strong>4,8 mm</strong>. Por eso se dejan juntas de dilatación en vías, puentes y suelos.</p>
+""",
+        "faq": [
+            ("¿Por qué se dejan juntas de dilatación?", "Para que el material pueda alargarse en verano sin levantarse ni romperse. Un puente de acero de 100 m puede variar unos 5 cm entre invierno y verano."),
+            ("¿Por qué no hay que llenar del todo un depósito de gasolina al sol?", "La gasolina se dilata casi un 0,1 % por grado: 50 litros que se calientan 20 °C ocupan casi un litro más."),
+            ("¿Son exactos los coeficientes?", "Son valores típicos. Cada aleación, tipo de vidrio o plástico tiene el suyo, y en los líquidos cambia con la temperatura. Si conoces el de tu material, elige «Otro»."),
+        ],
+        "relacionadas": ["calor-especifico", "celsius-fahrenheit", "ley-gases-ideales"],
+    },
+    {
+        "slug": "choque-conservacion-momento",
+        "titulo": "Calculadora de choques: conservación del momento lineal",
+        "titulo_seo": "Choque elástico e inelástico: velocidades después del choque",
+        "categoria": "ciencia",
+        "descripcion": "Calcula las velocidades de dos cuerpos después de un choque elástico, inelástico o con coeficiente de restitución, y la energía que se pierde.",
+        "palabras": ["choque elastico", "choque inelastico", "conservacion del momento lineal", "cantidad de movimiento", "coeficiente de restitucion", "colision fisica"],
+        "intro": "Pon las masas y las velocidades antes del choque (negativas si van hacia la izquierda) y el tipo de choque.",
+        "campos": [
+            {"id": "m1", "etiqueta": "Masa del cuerpo 1", "valor": 2, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "v1", "etiqueta": "Velocidad del cuerpo 1 antes", "valor": 3, "paso": "any", "unidad": "m/s",
+             "ayuda": "Positiva hacia la derecha, negativa hacia la izquierda."},
+            {"id": "m2", "etiqueta": "Masa del cuerpo 2", "valor": 1, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "v2", "etiqueta": "Velocidad del cuerpo 2 antes", "valor": 0, "paso": "any", "unidad": "m/s"},
+            {"id": "tipo", "etiqueta": "Tipo de choque", "tipo": "opciones", "valor": "elastico",
+             "opciones": [("elastico", "Elástico (rebotan sin perder energía)"), ("inelastico", "Perfectamente inelástico (quedan unidos)"),
+                          ("e", "Con coeficiente de restitución")]},
+            {"id": "e", "etiqueta": "Coeficiente de restitución", "valor": 0.5, "paso": "any", "min": 0, "max": 1,
+             "ayuda": "Entre 0 (quedan unidos) y 1 (elástico).", "segun": {"tipo": {"elastico": None, "inelastico": None}}},
+        ],
+        "calculo": r"""
+var m1 = v.m1, m2 = v.m2;
+if (!(m1 > 0) || !(m2 > 0)) return "Las dos masas tienen que ser mayores que 0.";
+var e = v.tipo === "elastico" ? 1 : v.tipo === "inelastico" ? 0 : v.e;
+if (!(e >= 0 && e <= 1)) return "El coeficiente de restitución tiene que estar entre 0 y 1.";
+if (v.v1 <= v.v2) return "Con esas velocidades no chocan: el cuerpo 1 tiene que ir más rápido hacia la derecha que el cuerpo 2 para alcanzarlo.";
+var M = m1 + m2, p = m1 * v.v1 + m2 * v.v2;
+var u1 = (p + m2 * e * (v.v2 - v.v1)) / M, u2 = (p + m1 * e * (v.v1 - v.v2)) / M;
+var Ki = 0.5 * m1 * v.v1 * v.v1 + 0.5 * m2 * v.v2 * v.v2, Kf = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
+var r = function (x) { return Math.abs(x) < 1e-12 ? 0 : x; };
+var res = [["Velocidad del cuerpo 1 después (m/s)", r(u1), "num"], ["Velocidad del cuerpo 2 después (m/s)", r(u2), "num"],
+           ["Momento lineal total (kg·m/s)", p, "num"],
+           ["Energía cinética antes (J)", Ki, "num"], ["Energía cinética después (J)", Kf, "num"],
+           ["Energía perdida en el choque (J)", r(Ki - Kf), "num"]];
+if (Ki > 0) res.push(["Energía perdida (%)", r((Ki - Kf) / Ki * 100), "pct"]);
+return res;
+""",
+        "explicacion": """
+<h2>Conservación del momento lineal</h2>
+<p>En un choque sin fuerzas externas, la cantidad de movimiento total (masa por velocidad) es la misma antes y después:</p>
+<code class="formula">m₁ · v₁ + m₂ · v₂ = m₁ · v₁' + m₂ · v₂'</code>
+<p>Para saber cómo se reparte hace falta una segunda condición, el <strong>coeficiente de restitución</strong> e, que compara la velocidad con la que se separan con la que se acercaban: e = (v₂' − v₁') / (v₁ − v₂).</p>
+<ul>
+<li><strong>Elástico</strong> (e = 1): se conserva también la energía cinética, como en las bolas de billar.</li>
+<li><strong>Perfectamente inelástico</strong> (e = 0): quedan unidos y se mueven juntos a (m₁v₁ + m₂v₂) / (m₁ + m₂).</li>
+<li>Entre 0 y 1: un choque real, en el que parte de la energía se va en calor, ruido y deformación.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un cuerpo de 2 kg a 3 m/s choca de forma elástica con otro de 1 kg parado. Después, el primero sigue a <strong>1 m/s</strong> y el segundo sale a <strong>4 m/s</strong>. El momento antes y después es 6 kg·m/s y la energía, 9 J en los dos casos.</p>
+""",
+        "faq": [
+            ("¿Se conserva siempre la energía en un choque?", "La energía total sí, pero la cinética solo en los choques elásticos. En los demás, una parte se convierte en calor, sonido o deformación."),
+            ("¿Qué pasa si chocan dos bolas iguales y una está parada?", "En un choque elástico frontal intercambian sus velocidades: la que venía se para y la otra sale con su velocidad."),
+            ("¿Cómo indico la dirección?", "Con el signo: positivo hacia un lado y negativo hacia el otro. Un resultado negativo significa que ese cuerpo rebota hacia atrás."),
+        ],
+        "relacionadas": ["segunda-ley-newton", "energia-cinetica-potencial", "movimiento-rectilineo-uniforme"],
+    },
+    {
+        "slug": "ley-coulomb",
+        "titulo": "Calculadora de la ley de Coulomb: fuerza entre cargas",
+        "titulo_seo": "Ley de Coulomb: fuerza eléctrica entre dos cargas",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza eléctrica entre dos cargas puntuales con la ley de Coulomb (F = k · q₁ · q₂ / r²), si se atraen o se repelen y el campo eléctrico.",
+        "palabras": ["ley de coulomb", "fuerza electrica", "fuerza entre cargas", "constante de coulomb", "campo electrico", "electrostatica"],
+        "intro": "Pon las dos cargas con su signo, la distancia entre ellas y el medio. Verás la fuerza en newtons y si se atraen o se repelen.",
+        "campos": [
+            {"id": "q1", "etiqueta": "Carga 1", "valor": 2, "paso": "any"},
+            {"id": "q2", "etiqueta": "Carga 2", "valor": -3, "paso": "any"},
+            {"id": "uq", "etiqueta": "Unidad de las cargas", "tipo": "opciones", "valor": "uc",
+             "opciones": [("c", "Culombios (C)"), ("mc", "Miliculombios (mC)"), ("uc", "Microculombios (µC)"), ("nc", "Nanoculombios (nC)")]},
+            {"id": "r", "etiqueta": "Distancia entre las cargas", "valor": 10, "paso": "any", "min": 0},
+            {"id": "ur", "etiqueta": "Unidad de la distancia", "tipo": "opciones", "valor": "cm",
+             "opciones": [("m", "Metros"), ("cm", "Centímetros"), ("mm", "Milímetros")]},
+            {"id": "medio", "etiqueta": "Medio", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Vacío o aire (εr ≈ 1)"), ("80", "Agua (εr ≈ 80)"), ("4", "Vidrio (εr ≈ 4)")]},
+        ],
+        "calculo": r"""
+var fq = { c: 1, mc: 1e-3, uc: 1e-6, nc: 1e-9 }[v.uq], fr = { m: 1, cm: 0.01, mm: 0.001 }[v.ur];
+var q1 = v.q1 * fq, q2 = v.q2 * fq, r = v.r * fr, er = Number(v.medio);
+if (!(r > 0)) return "La distancia tiene que ser mayor que 0.";
+if (q1 === 0 || q2 === 0) return "Si una de las cargas es 0 no hay fuerza eléctrica.";
+var k = 8.9875517862e9 / er;
+var F = k * q1 * q2 / (r * r);
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+return [["Fuerza eléctrica (N)", g(Math.abs(F)), "texto"],
+        ["Tipo de fuerza", F < 0 ? "Atractiva (cargas de signo contrario)" : "Repulsiva (cargas del mismo signo)", "texto"],
+        ["Equivale al peso de (kg)", g(Math.abs(F) / 9.80665), "texto"],
+        ["Campo eléctrico de la carga 1 en la carga 2 (N/C)", g(k * Math.abs(q1) / (r * r)), "texto"],
+        ["Energía potencial eléctrica (J)", g(k * q1 * q2 / r), "texto"]];
+""",
+        "explicacion": """
+<h2>La ley de Coulomb</h2>
+<p>Dos cargas eléctricas puntuales se atraen si tienen signo contrario y se repelen si tienen el mismo signo. La fuerza es proporcional al producto de las cargas e inversamente proporcional al cuadrado de la distancia:</p>
+<code class="formula">F = k · q₁ · q₂ / r²</code>
+<p>En el vacío, k = 1 / (4πε₀) ≈ <strong>8,99 × 10⁹ N·m²/C²</strong>. En otro medio se divide entre su permitividad relativa εr: en el agua (εr ≈ 80) la fuerza es unas 80 veces menor.</p>
+<p>La calculadora también da el campo eléctrico que crea la carga 1 donde está la 2 (E = k · |q₁| / r²) y la energía potencial del par (U = k · q₁ · q₂ / r).</p>
+<h2>Ejemplo</h2>
+<p>Una carga de 2 µC y otra de −3 µC a 10 cm (0,1 m) en el aire: F = 8,99 × 10⁹ · 2 × 10⁻⁶ · 3 × 10⁻⁶ / 0,01 = <strong>5,39 N</strong>, atractiva. Es como el peso de unos 550 gramos.</p>
+""",
+        "faq": [
+            ("¿Qué es un culombio?", "La unidad de carga eléctrica. Es una carga enorme: en electrostática se trabaja con microculombios (µC) o nanoculombios (nC). Un electrón tiene −1,602 × 10⁻¹⁹ C."),
+            ("¿Qué pasa si duplico la distancia?", "La fuerza se divide entre cuatro, porque depende del cuadrado de la distancia."),
+            ("¿Se parece a la ley de la gravitación?", "Sí, tienen la misma forma. La diferencia es que la gravedad solo atrae y es muchísimo más débil: entre dos protones, la fuerza eléctrica es unas 10³⁶ veces mayor."),
+        ],
+        "relacionadas": ["fuerza-gravitatoria", "ley-de-ohm", "notacion-cientifica"],
+    },
 ]

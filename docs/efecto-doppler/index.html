@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efecto Doppler: frecuencia que oyes de una fuente en movimiento | TodoCalcula</title>
+<meta name="description" content="Calcula la frecuencia que percibe un observador cuando la fuente de sonido o él mismo se mueven, con el efecto Doppler: sirenas, trenes o coches.">
+<link rel="canonical" href="https://todocalcula.es/efecto-doppler/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Efecto Doppler: frecuencia que oyes de una fuente en movimiento | TodoCalcula">
+<meta property="og:description" content="Calcula la frecuencia que percibe un observador cuando la fuente de sonido o él mismo se mueven, con el efecto Doppler: sirenas, trenes o coches.">
+<meta property="og:url" content="https://todocalcula.es/efecto-doppler/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del efecto Doppler (sonido)", "url": "https://todocalcula.es/efecto-doppler/", "description": "Calcula la frecuencia que percibe un observador cuando la fuente de sonido o él mismo se mueven, con el efecto Doppler: sirenas, trenes o coches.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué cambia el tono de golpe al pasar la ambulancia?", "acceptedAnswer": {"@type": "Answer", "text": "Porque pasa de acercarse a alejarse. Mientras se acerca, el tono es más agudo y casi constante; justo al cruzarse cae al tono más grave."}}, {"@type": "Question", "name": "¿Vale para la luz?", "acceptedAnswer": {"@type": "Answer", "text": "La idea es la misma (corrimiento al rojo y al azul), pero la luz necesita la fórmula relativista. Esta calculadora es para el sonido y otras ondas que viajan por un medio."}}, {"@type": "Question", "name": "¿Qué velocidad del sonido pongo?", "acceptedAnswer": {"@type": "Answer", "text": "343 m/s en aire a 20 °C. Cambia con la temperatura: unos 331 m/s a 0 °C y 349 m/s a 30 °C."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del efecto Doppler (sonido)", "item": "https://todocalcula.es/efecto-doppler/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora del efecto Doppler (sonido)</span></nav>
+  <h1>Calculadora del efecto Doppler (sonido)</h1>
+  <p class="intro">Pon la frecuencia que emite la fuente, cómo se mueven la fuente y el observador y a qué velocidad. Verás el tono que se oye.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="f"><span class="et">Frecuencia que emite la fuente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="f" name="f" value="700"><span>Hz</span></div></label><label class="campo" for="dirf"><span class="et">La fuente (lo que suena)</span><select id="dirf" name="dirf"><option value="acerca" selected>Se acerca al observador</option><option value="aleja">Se aleja del observador</option><option value="quieta">Está quieta</option></select></label><label class="campo" for="vf" data-segun="{&quot;dirf&quot;: {&quot;quieta&quot;: null}}"><span class="et">Velocidad de la fuente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vf" name="vf" value="90"><span>km/h</span></div></label><label class="campo" for="diro"><span class="et">El observador (quien oye)</span><select id="diro" name="diro"><option value="quieto" selected>Está quieto</option><option value="acerca">Se acerca a la fuente</option><option value="aleja">Se aleja de la fuente</option></select></label><label class="campo" for="vo" data-segun="{&quot;diro&quot;: {&quot;quieto&quot;: null}}"><span class="et">Velocidad del observador</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vo" name="vo" value="0"><span>km/h</span></div></label><label class="campo" for="c"><span class="et">Velocidad del sonido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" id="c" name="c" value="343"><span>m/s</span></div><small>343 m/s en aire a 20 °C; unos 1480 m/s en agua.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el efecto Doppler</h2>
+<p>Cuando una fuente de sonido se acerca, las ondas llegan más juntas y se oye un tono más agudo; cuando se aleja, llegan más separadas y suena más grave. Es lo que pasa con la sirena de una ambulancia al cruzarse contigo.</p>
+<h2>Fórmula</h2>
+<code class="formula">f' = f · (c ± v<sub>o</sub>) / (c ∓ v<sub>f</sub>)</code>
+<p>c es la velocidad del sonido, v<sub>o</sub> la del observador y v<sub>f</sub> la de la fuente. Se usa el signo de arriba cuando se acercan (el observador suma en el numerador y la fuente resta en el denominador) y el de abajo cuando se alejan. Las velocidades son las del movimiento en la línea que une fuente y observador.</p>
+<h2>Ejemplo</h2>
+<p>Una sirena de 700 Hz se acerca a 90 km/h (25 m/s) a una persona quieta: f' = 700 · 343 / (343 − 25) = <strong>755 Hz</strong>. Cuando ya se aleja a la misma velocidad: 700 · 343 / 368 = <strong>652 Hz</strong>. El salto que se oye al pasar es de unos 100 Hz, algo más de dos semitonos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué cambia el tono de golpe al pasar la ambulancia?</summary><p>Porque pasa de acercarse a alejarse. Mientras se acerca, el tono es más agudo y casi constante; justo al cruzarse cae al tono más grave.</p></details><details><summary>¿Vale para la luz?</summary><p>La idea es la misma (corrimiento al rojo y al azul), pero la luz necesita la fórmula relativista. Esta calculadora es para el sonido y otras ondas que viajan por un medio.</p></details><details><summary>¿Qué velocidad del sonido pongo?</summary><p>343 m/s en aire a 20 °C. Cambia con la temperatura: unos 331 m/s a 0 °C y 349 m/s a 30 °C.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../velocidad-sonido-temperatura/"><strong>Calculadora de la velocidad del sonido según la temperatura</strong><span>Calcula la velocidad del sonido en el aire a una temperatura dada, en m/s y km/h, y la distancia que recorre en un tiempo, por ejemplo con un eco.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../ley-de-snell/"><strong>Calculadora de la ley de Snell (refracción de la luz)</strong><span>Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "f", "tipo": "numero"}, {"id": "dirf", "tipo": "opciones"}, {"id": "vf", "tipo": "numero"}, {"id": "diro", "tipo": "opciones"}, {"id": "vo", "tipo": "numero"}, {"id": "c", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.f > 0)) return "La frecuencia tiene que ser mayor que 0.";
+var c = v.c;
+var vs = v.dirf === "quieta" ? 0 : v.vf / 3.6, vo = v.diro === "quieto" ? 0 : v.vo / 3.6;
+if (vs < 0 || vo < 0) return "Las velocidades no pueden ser negativas: indica el sentido con las opciones.";
+var ss = v.dirf === "acerca" ? 1 : -1, so = v.diro === "acerca" ? 1 : -1;
+var den = c - ss * vs, num = c + so * vo;
+if (den <= 0) return "La fuente va a la velocidad del sonido o más rápido: se forma una onda de choque (estampido sónico) y la fórmula no sirve.";
+if (num <= 0) return "El observador se aleja más rápido que el sonido: no le llega.";
+var fp = v.f * num / den;
+var semitonos = 12 * Math.log(fp / v.f) / Math.LN2;
+return [["Frecuencia percibida (Hz)", fp, "num"], ["Cambio de frecuencia (Hz)", fp - v.f, "num"],
+        ["Cambio relativo", (fp / v.f - 1) * 100, "pct"],
+        ["Cambio de tono (semitonos)", semitonos, "num"],
+        ["Se oye", fp > v.f ? "Más agudo que el sonido real" : fp < v.f ? "Más grave que el sonido real" : "Igual que el sonido real", "texto"],
+        ["Velocidad de la fuente (m/s)", vs, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -165,3 +165,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Tecnología y Cocina: ancho de banda de subida, vida útil de un SSD, autonomía de un SAI, tiempo de horno de un asado y temperatura interior de la carne; descartada dpi-impresion por repetida con pixeles-a-centimetros) | 850 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Deporte: cuánto dura cada alimento en la nevera, proteína para deportistas, hidratación y tasa de sudoración, marcha nórdica y pala de pádel o raqueta de tenis) | 855 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo: producción de un huerto, miel por colmena, cal para subir el pH del suelo, años que tarda un árbol en dar sombra y consumo de gasolina de cortacésped y motosierra; añadidas 25 ideas nuevas a los apartados nuevos en ideas-ferran.md) | 860 |
+| 2026-12-24 | 5 (publicadas directamente, Ciencia: principio de Arquímedes, efecto Doppler, dilatación térmica, choques y conservación del momento y ley de Coulomb) | 865 |
