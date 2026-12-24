@@ -67,6 +67,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] tiempo-transferencia-usb — cuánto tarda en copiarse un archivo por USB 2.0, 3.0, Thunderbolt o red (tecnologia-e-informatica)
 - [x] expresion-cron — explicar una expresión cron y las próximas ejecuciones (tecnologia-e-informatica)
 - [x] generador-uuid — generar UUID v4 aleatorios (tecnologia-e-informatica)
+- [ ] codificar-url — codificar y descodificar texto para una URL (porcentaje %20) (tecnologia-e-informatica)
+- [ ] formatear-json — validar y formatear un JSON con sangría o minificado (tecnologia-e-informatica)
+- [ ] consumo-datos-moviles — cuántos GB de datos móviles gastas al mes según el uso (tecnologia-e-informatica)
+- [ ] bitrate-streaming-obs — bitrate recomendado para emitir en directo según la resolución y los FPS (tecnologia-e-informatica)
+- [ ] calculadora-ipv6 — prefijo, rango y número de direcciones de una subred IPv6 (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 
