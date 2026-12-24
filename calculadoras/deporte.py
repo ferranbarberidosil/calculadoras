@@ -1806,4 +1806,181 @@ return [["Tiempo estimado", hms(t), "texto"], ["Ritmo medio real por 100 m", m10
         ],
         "relacionadas": ["ritmo-natacion", "swolf-natacion", "tiempo-triatlon", "tiempo-paso-ironman"],
     },
+    {
+        "slug": "tss-ciclismo",
+        "titulo": "Calculadora de TSS y factor de intensidad en ciclismo",
+        "titulo_seo": "Calculadora de TSS (Training Stress Score) e IF con potencia normalizada y FTP",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el TSS (Training Stress Score) y el factor de intensidad (IF) de una salida en bici a partir de la duración, la potencia normalizada y tu FTP.",
+        "palabras": ["calcular tss", "training stress score", "factor de intensidad ciclismo", "tss bici", "potencia normalizada ftp", "carga entrenamiento ciclismo"],
+        "intro": "Pon la duración de la salida, su potencia normalizada (NP), que te da el ciclocomputador o la app, y tu FTP actual. Si no tienes la potencia normalizada, usa la potencia media: saldrá algo menos de TSS del real.",
+        "campos": [
+            {"id": "h", "etiqueta": "Duración: horas", "valor": 2, "paso": 1, "min": 0, "unidad": "h"},
+            {"id": "m", "etiqueta": "Duración: minutos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "min"},
+            {"id": "np", "etiqueta": "Potencia normalizada (NP)", "valor": 200, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "ftp", "etiqueta": "Tu FTP", "valor": 250, "paso": "any", "min": 0, "unidad": "W"},
+        ],
+        "calculo": r"""
+var h = (v.h || 0) + (v.m || 0) / 60;
+if (!(h > 0)) return "Pon la duración de la salida.";
+if (!(v.np > 0) || !(v.ftp > 0)) return "Pon la potencia normalizada y tu FTP en vatios.";
+var IF = v.np / v.ftp, tss = h * IF * IF * 100;
+var tipo = tss < 150 ? "Baja: recuperada al día siguiente" : tss <= 300 ? "Media: algo de cansancio al día siguiente, recuperada en 2 días" : tss <= 450 ? "Alta: cansancio que dura 2 días o más" : "Muy alta: cansancio de varios días";
+return [["TSS", tss, "int"], ["Factor de intensidad (IF)", IF, "num"], ["Trabajo (kJ)", v.np * h * 3.6, "int"], ["Carga de la sesión", tipo, "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es el TSS</h2>
+<p>El Training Stress Score, creado por Andrew Coggan, resume en un número cuánto carga una sesión según su duración y su intensidad. Una hora a tope en tu FTP vale exactamente 100 TSS.</p>
+<h2>Fórmula</h2>
+<code class="formula">IF = NP / FTP<br>TSS = horas · IF² · 100</code>
+<p>La potencia normalizada (NP) pondera más los esfuerzos fuertes que la potencia media, porque cansan más de lo que su media indica.</p>
+<h2>Ejemplo</h2>
+<p>2 horas con NP de 200 W y FTP de 250 W: IF = 200 / 250 = 0,80 y TSS = 2 · 0,8² · 100 = <strong>128</strong>. El trabajo con la NP sale de unos 1.440 kJ (el real, con la potencia media, será algo menor).</p>
+<h2>Cómo interpretarlo</h2>
+<p>La guía habitual de Coggan y Allen: menos de 150 TSS se recupera al día siguiente; de 150 a 300, queda algo de cansancio; de 300 a 450, el cansancio dura un par de días; más de 450, varios días. Lo útil es sumar el TSS de la semana y no subirlo de golpe.</p>
+""",
+        "faq": [
+            ("¿Qué IF es normal en cada tipo de salida?", "Una salida suave de rodaje suele quedar por debajo de 0,75; una salida de ritmo o tempo, entre 0,75 y 0,85; un entrenamiento de umbral o una contrarreloj larga, entre 0,85 y 1,05. Por encima de 1 solo se sostiene en esfuerzos de menos de una hora."),
+            ("¿Puedo usar la potencia media?", "Sí, pero el TSS saldrá más bajo que el real en salidas con cambios de ritmo, porque la potencia media es menor que la normalizada. En rodajes muy constantes casi coinciden."),
+            ("¿Y si no tengo potenciómetro?", "Puedes estimar la carga con la frecuencia cardiaca y el TRIMP, que también tiene su calculadora."),
+        ],
+        "relacionadas": ["ftp-zonas-potencia", "carga-entrenamiento-trimp", "carga-aguda-cronica", "vatios-por-kilo"],
+    },
+    {
+        "slug": "css-natacion",
+        "titulo": "Calculadora de la velocidad crítica de nado (CSS)",
+        "titulo_seo": "Calculadora CSS natación: test de 400 y 200 metros y ritmo de umbral",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu velocidad crítica de nado (CSS) con los tiempos de un test de 400 y 200 metros: ritmo por 100 m de umbral y ritmos para tus series.",
+        "palabras": ["css natacion", "velocidad critica de nado", "test 400 200 natacion", "ritmo umbral natacion", "critical swim speed", "ritmo por 100 metros"],
+        "intro": "Tras calentar, nada 400 metros a tope, descansa nadando suave unos minutos y luego 200 metros a tope. Pon los dos tiempos. Si nadas en piscina de yardas, la fórmula es la misma y el ritmo sale por 100 yardas.",
+        "campos": [
+            {"id": "m4", "etiqueta": "Tiempo en 400 m: minutos", "valor": 6, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s4", "etiqueta": "Tiempo en 400 m: segundos", "valor": 0, "paso": "any", "min": 0, "max": 59.99, "unidad": "s"},
+            {"id": "m2", "etiqueta": "Tiempo en 200 m: minutos", "valor": 2, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s2", "etiqueta": "Tiempo en 200 m: segundos", "valor": 50, "paso": "any", "min": 0, "max": 59.99, "unidad": "s"},
+        ],
+        "calculo": r"""
+var t4 = (v.m4 || 0) * 60 + (v.s4 || 0), t2 = (v.m2 || 0) * 60 + (v.s2 || 0);
+if (!(t4 > 0) || !(t2 > 0)) return "Pon los tiempos de los dos tests.";
+if (t4 <= t2 * 1.8) return "Revisa los tiempos: el 400 suele durar algo más del doble que el 200 (por ejemplo, 6:00 y 2:50).";
+var p = (t4 - t2) / 2;
+var mmss = function (s) { var m = Math.floor(s / 60), r = Math.round(s - m * 60); if (r === 60) { m++; r = 0; } return m + ":" + (r < 10 ? "0" : "") + r; };
+return [["Ritmo CSS por 100 m", mmss(p), "texto"], ["Velocidad crítica (m/s)", 200 / (t4 - t2), "num"],
+        ["Series de umbral (por 100 m)", mmss(p - 1) + " a " + mmss(p + 2), "texto"],
+        ["Resistencia aeróbica (por 100 m)", mmss(p + 5) + " a " + mmss(p + 10), "texto"],
+        ["1.500 m a ritmo CSS", mmss(p * 15), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es la CSS</h2>
+<p>La velocidad crítica de nado (Critical Swim Speed) es la velocidad más rápida que puedes mantener durante mucho tiempo sin que el cansancio se dispare. Equivale aproximadamente al umbral anaeróbico y es la referencia para marcar los ritmos de las series en natación.</p>
+<h2>Fórmula</h2>
+<code class="formula">CSS (m/s) = 200 / (T400 − T200)<br>ritmo por 100 m = (T400 − T200) / 2</code>
+<h2>Ejemplo</h2>
+<p>400 m en 6:00 (360 s) y 200 m en 2:50 (170 s): 360 − 170 = 190 s. La CSS es 200 / 190 = 1,05 m/s, es decir, <strong>1:35 por 100 m</strong>. Las series de umbral irían de 1:34 a 1:37 y los nados largos de resistencia, de 1:40 a 1:45.</p>
+<h2>Cómo usarla</h2>
+<p>Los ritmos de series y de resistencia son las pautas habituales de los entrenadores: series de 100 a 400 m al ritmo CSS con descansos cortos (10 a 20 segundos) y nados continuos de 5 a 10 segundos más lentos por 100 m. Repite el test cada 6 u 8 semanas.</p>
+""",
+        "faq": [
+            ("¿Cuánto descanso entre el 400 y el 200?", "Lo suficiente para recuperarte bien, unos 5 a 10 minutos nadando muy suave. Si el 200 sale cansado, la CSS saldrá más rápida de la real."),
+            ("¿Qué orden es mejor, primero el 400 o el 200?", "Lo habitual es hacer primero el 400, porque así el 200 no lo empeora tanto. Hazlo siempre en el mismo orden para poder comparar."),
+            ("¿Sirve para aguas abiertas?", "Sí como referencia, aunque en el mar o en un lago no hay virajes: el ritmo suele ser unos segundos más lento por 100 m sin neopreno y algo más rápido con él."),
+        ],
+        "relacionadas": ["ritmo-natacion", "swolf-natacion", "tiempo-natacion-aguas-abiertas", "tiempo-triatlon"],
+    },
+    {
+        "slug": "rast-test-anaerobico",
+        "titulo": "Calculadora del test RAST: potencia anaeróbica e índice de fatiga",
+        "titulo_seo": "Test RAST: calcula tu potencia anaeróbica máxima, media e índice de fatiga",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la potencia máxima, media y mínima y el índice de fatiga del test RAST (6 sprints de 35 m) a partir de tu peso y los seis tiempos.",
+        "palabras": ["test rast", "running anaerobic sprint test", "indice de fatiga", "potencia anaerobica", "6 sprints 35 metros", "rast calculadora"],
+        "intro": "El test RAST son 6 sprints de 35 metros a tope con 10 segundos de recuperación entre uno y otro. Pon tu peso y los seis tiempos en segundos, separados por comas.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "t", "etiqueta": "Tiempos de los 6 sprints (s)", "tipo": "texto", "valor": "4.50, 4.60, 4.80, 5.00, 5.20, 5.40", "ejemplo": "4.50, 4.60, 4.80, 5.00, 5.20, 5.40"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon tu peso en kilos.";
+var t = String(v.t).replace(/(\d),(\d)/g, "$1.$2").split(/[;\s,]+/).filter(function (x) { return x !== ""; }).map(Number);
+if (t.length !== 6 || t.some(function (x) { return !(x > 2) || x > 15; })) return "Escribe los 6 tiempos en segundos (entre 2 y 15), separados por comas o espacios. Usa punto o coma para los decimales: 4.5 o 4,5.";
+var p = t.map(function (x) { return v.kg * 35 * 35 / (x * x * x); });
+var max = Math.max.apply(null, p), min = Math.min.apply(null, p), med = p.reduce(function (a, b) { return a + b; }, 0) / 6;
+var tot = t.reduce(function (a, b) { return a + b; }, 0);
+return [["Potencia máxima (W)", max, "int"], ["Potencia media (W)", med, "int"], ["Potencia mínima (W)", min, "int"],
+        ["Índice de fatiga (W/s)", (max - min) / tot, "num"], ["Potencia máxima por kilo (W/kg)", max / v.kg, "num"],
+        ["Caída de potencia (%)", (max - min) / max * 100, "pct"], ["Tiempo total (s)", tot, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se hace el test</h2>
+<p>El RAST (Running-based Anaerobic Sprint Test) se desarrolló en la Universidad de Wolverhampton como versión en carrera del test de Wingate en bicicleta. Tras calentar, se corren 6 sprints de 35 metros a máxima velocidad, con 10 segundos de pausa entre ellos para darse la vuelta. Se cronometra cada sprint.</p>
+<h2>Fórmulas</h2>
+<code class="formula">potencia (W) = peso · 35² / tiempo³<br>índice de fatiga (W/s) = (potencia máxima − potencia mínima) / suma de los 6 tiempos</code>
+<h2>Ejemplo</h2>
+<p>70 kg y tiempos de 4,5 a 5,4 s: el primer sprint da 70 · 1.225 / 4,5³ = <strong>941 W</strong> y el último, 70 · 1.225 / 5,4³ = 545 W. La suma de los tiempos es 29,5 s, así que el índice de fatiga es (941 − 545) / 29,5 = 13,4 W/s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La potencia máxima refleja la velocidad pura; la media, la capacidad de repetir esfuerzos. Un índice de fatiga bajo indica que aguantas bien los sprints repetidos; muchas referencias consideran alto un valor por encima de 10 W/s, pero lo más útil es comparar tus propios tests.</p>
+""",
+        "faq": [
+            ("¿Cómo cronometro los sprints?", "Lo ideal son células fotoeléctricas. Con cronómetro a mano, que lo tome siempre la misma persona: el error de reacción influye mucho en sprints de 5 segundos."),
+            ("¿Por qué la potencia depende tanto del tiempo?", "Porque el tiempo va al cubo en la fórmula: una décima de segundo de diferencia cambia la potencia en torno a un 6 %."),
+            ("¿Para qué deportes sirve?", "Para deportes de esfuerzos cortos repetidos: fútbol, baloncesto, balonmano, rugby, tenis o pádel."),
+        ],
+        "relacionadas": ["salto-vertical-potencia", "vatios-por-kilo", "carga-entrenamiento-trimp"],
+    },
+    {
+        "slug": "vdot-daniels",
+        "titulo": "Calculadora de VDOT de Jack Daniels y ritmos de entrenamiento",
+        "titulo_seo": "Calculadora VDOT de Jack Daniels: ritmos fácil, umbral e intervalos y tiempos previstos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu VDOT con la fórmula de Jack Daniels a partir de una carrera, tus ritmos de entrenamiento y los tiempos previstos en 5 km, 10 km, media y maratón.",
+        "palabras": ["vdot", "calculadora vdot", "jack daniels ritmos", "ritmo umbral running", "ritmos de entrenamiento correr", "vdot daniels"],
+        "intro": "Elige la distancia de una carrera reciente que hayas corrido a tope y pon tu tiempo. Verás tu VDOT, los ritmos para entrenar y los tiempos que podrías hacer en otras distancias.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia de la carrera", "tipo": "opciones", "valor": "10000",
+             "opciones": [("1500", "1.500 m"), ("3000", "3.000 m"), ("5000", "5 km"), ("10000", "10 km"), ("21097.5", "Media maratón"), ("42195", "Maratón")]},
+            {"id": "h", "etiqueta": "Tiempo: horas", "valor": 0, "paso": 1, "min": 0, "unidad": "h"},
+            {"id": "m", "etiqueta": "Tiempo: minutos", "valor": 50, "paso": 1, "min": 0, "max": 59, "unidad": "min"},
+            {"id": "s", "etiqueta": "Tiempo: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+        ],
+        "calculo": r"""
+var d = Number(v.d), t = (v.h || 0) * 60 + (v.m || 0) + (v.s || 0) / 60;
+if (!(d > 0)) return "Elige la distancia.";
+if (!(t > 0)) return "Pon tu tiempo en la carrera.";
+function vo2(d, t) { var vel = d / t; return -4.6 + 0.182258 * vel + 0.000104 * vel * vel; }
+function pct(t) { return 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t); }
+var vdot = vo2(d, t) / pct(t);
+if (!(vdot > 15) || vdot > 90) return "Con ese tiempo el VDOT queda fuera del rango de la fórmula (de 15 a 90). Revisa la distancia y el tiempo.";
+function vel(o) { return (-0.182258 + Math.sqrt(0.182258 * 0.182258 + 4 * 0.000104 * (o + 4.6))) / (2 * 0.000104); }
+function ritmo(o) { var s = 1000 / vel(o) * 60, m = Math.floor(s / 60), r = Math.round(s - m * 60); if (r === 60) { m++; r = 0; } return m + ":" + (r < 10 ? "0" : "") + r + " /km"; }
+function prev(dist) {
+  var a = 1, b = 600;
+  for (var i = 0; i < 80; i++) { var mid = (a + b) / 2; if (vo2(dist, mid) / pct(mid) > vdot) a = mid; else b = mid; }
+  var s = Math.round((a + b) / 2 * 60), hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+  return (hh ? hh + ":" + (mm < 10 ? "0" : "") : "") + mm + ":" + (ss < 10 ? "0" : "") + ss;
+}
+return [["VDOT", vdot, "num"],
+        ["Ritmo fácil (E)", ritmo(vdot * 0.70) + " a " + ritmo(vdot * 0.62), "texto"],
+        ["Ritmo de umbral (T)", ritmo(vdot * 0.88), "texto"],
+        ["Ritmo de intervalos (I)", ritmo(vdot * 0.98), "texto"],
+        ["5 km previstos", prev(5000), "texto"], ["10 km previstos", prev(10000), "texto"],
+        ["Media maratón prevista", prev(21097.5), "texto"], ["Maratón prevista", prev(42195), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es el VDOT</h2>
+<p>El VDOT es un índice de rendimiento que el entrenador Jack Daniels y el fisiólogo Jimmy Gilbert obtuvieron a partir de miles de resultados de carreras. Funciona como un «VO2máx efectivo»: no mide tu consumo de oxígeno real, sino el que corresponde a tu marca, y sirve para fijar ritmos y comparar distancias.</p>
+<h2>Fórmulas</h2>
+<p>Con la velocidad v en metros por minuto y el tiempo t en minutos:</p>
+<code class="formula">VO2 = −4,60 + 0,182258 · v + 0,000104 · v²<br>% sostenible = 0,8 + 0,1894393 · e<sup>−0,012778·t</sup> + 0,2989558 · e<sup>−0,1932605·t</sup><br>VDOT = VO2 / % sostenible</code>
+<p>Los ritmos se calculan con la velocidad que corresponde a un porcentaje del VDOT: fácil del 62 % al 70 %, umbral el 88 % e intervalos el 98 %. Los tiempos previstos son los de otras distancias con el mismo VDOT.</p>
+<h2>Ejemplo</h2>
+<p>10 km en 50:00 son 200 m/min: VO2 = −4,6 + 36,45 + 4,16 = 36,01, y el porcentaje sostenible en 50 minutos es 0,900. VDOT = 36,01 / 0,900 = <strong>40,0</strong>. Le corresponde un ritmo de umbral de unos 5:05 /km y una media maratón de alrededor de 1:50:52.</p>
+""",
+        "faq": [
+            ("¿Qué carrera uso para calcularlo?", "Una reciente, de 5 km a media maratón, corrida a tope y en un recorrido llano. Las de maratón dan VDOT algo más bajos porque influyen la resistencia y la alimentación."),
+            ("¿Los tiempos previstos de maratón son fiables?", "Suponen que has entrenado específicamente esa distancia. Con poco volumen semanal, la maratón real suele salir más lenta que la prevista."),
+            ("¿Cada cuánto actualizo el VDOT?", "Cuando corras una carrera o un test mejor que la anterior. Daniels recomienda no subirlo más de un punto cada 4 a 6 semanas si lo haces solo por sensaciones."),
+        ],
+        "relacionadas": ["prediccion-tiempo-maraton", "ritmo-series-entrenamiento", "vo2max-cooper", "ritmo-carrera"],
+    },
 ]

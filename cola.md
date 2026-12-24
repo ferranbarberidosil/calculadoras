@@ -1003,3 +1003,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] convertir-formato-texto — publicada el 2026-12-24
 - [x] tamano-archivo-audio — publicada el 2026-12-24
 - [x] tamano-impresion-pixeles — publicada el 2026-12-24
+- [x] tss-ciclismo — publicada el 2026-12-24
+- [x] css-natacion — publicada el 2026-12-24
+- [x] rast-test-anaerobico — publicada el 2026-12-24
+- [x] vdot-daniels — publicada el 2026-12-24
+- [x] alcohol-residual-coccion — publicada el 2026-12-24

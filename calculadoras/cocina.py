@@ -1933,4 +1933,63 @@ return out.concat(res);
         ],
         "relacionadas": ["escalar-receta", "calorias-receta", "cantidad-paella-personas"],
     },
+    {
+        "slug": "alcohol-residual-coccion",
+        "titulo": "Cuánto alcohol queda al cocinar con vino o licor",
+        "titulo_seo": "¿Se evapora el alcohol al cocinar? Calcula cuánto queda en un guiso o postre",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto alcohol queda en un guiso, salsa o postre según el vino o licor, cómo se cocina y cuánto tiempo, con los factores de retención del USDA.",
+        "palabras": ["se evapora el alcohol al cocinar", "cuanto alcohol queda en un guiso", "alcohol al flambear", "vino en la comida niños", "alcohol residual coccion", "cocinar con vino embarazada"],
+        "intro": "Pon cuánto vino, cerveza o licor lleva la receta, su graduación, cómo se cocina y durante cuánto tiempo. Si añades las raciones, verás cuánto alcohol le toca a cada plato.",
+        "campos": [
+            {"id": "ml", "etiqueta": "Cantidad de bebida en la receta", "valor": 250, "paso": "any", "min": 0, "unidad": "ml"},
+            {"id": "gr", "etiqueta": "Graduación de la bebida", "valor": 13, "paso": "any", "min": 0, "max": 100, "unidad": "% vol"},
+            {"id": "met", "etiqueta": "Cómo se cocina", "tipo": "opciones", "valor": "guiso",
+             "opciones": [("guiso", "Guisado, cocido u horneado mezclado con la comida"), ("hervir", "Se añade a un líquido hirviendo y se aparta del fuego"), ("flambe", "Flambeado"), ("frio", "Sin calor (macerado o reposado una noche)"), ("horno", "Horneado 25 minutos sin mezclar (por ejemplo, un bizcocho borracho)")]},
+            {"id": "min", "etiqueta": "Tiempo de cocción", "valor": 60, "paso": "any", "min": 0, "unidad": "min",
+             "segun": {"met": {"guiso": "Tiempo de cocción", "hervir": None, "flambe": None, "frio": None, "horno": None}}},
+            {"id": "rac", "etiqueta": "Raciones", "valor": 4, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.ml > 0)) return "Pon cuántos mililitros de bebida lleva la receta.";
+if (!(v.gr > 0) || v.gr > 100) return "Pon la graduación de la bebida (en % vol).";
+if (!(v.rac >= 1)) return "Pon cuántas raciones salen.";
+var ret;
+if (v.met === "guiso") {
+  if (!(v.min > 0)) return "Pon cuántos minutos se cocina.";
+  var pts = [[0, 85], [15, 40], [30, 35], [60, 25], [90, 20], [120, 10], [150, 5]];
+  ret = 5;
+  for (var i = 1; i < pts.length; i++) {
+    if (v.min <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; ret = a[1] + (b[1] - a[1]) * (v.min - a[0]) / (b[0] - a[0]); break; }
+  }
+} else ret = {hervir: 85, flambe: 75, frio: 70, horno: 45}[v.met];
+if (!ret) return "Elige cómo se cocina.";
+var mlAlc = v.ml * v.gr / 100, queda = mlAlc * ret / 100, g = queda * 0.789;
+return [["Alcohol que queda (g)", g, "num"], ["Por ración (g)", g / v.rac, "num"],
+        ["Porcentaje que queda", ret, "pct"], ["Alcohol al empezar (g)", mlAlc * 0.789, "num"],
+        ["Por ración, en cañas de cerveza (200 ml al 5 %)", (g / v.rac) / (200 * 0.05 * 0.789), "num"]];
+""",
+        "explicacion": """
+<h2>¿El alcohol se evapora del todo al cocinar?</h2>
+<p>No. El alcohol hierve antes que el agua, pero al estar mezclado con ella y con la comida se va poco a poco. Según la tabla de factores de retención de nutrientes del Departamento de Agricultura de Estados Unidos (USDA, versión 6 de 2007), esto es lo que queda del alcohol inicial:</p>
+<ul>
+<li>Añadido a un líquido hirviendo y apartado del fuego: 85 %.</li>
+<li>Flambeado: 75 %.</li>
+<li>Sin calor, reposado una noche: 70 %.</li>
+<li>Horneado 25 minutos sin mezclar con la masa: 45 %.</li>
+<li>Horneado o cocido a fuego lento mezclado con la comida: 40 % a los 15 minutos, 35 % a los 30, 25 % a la hora, 20 % a la hora y media, 10 % a las 2 horas y 5 % a las 2 horas y media.</li>
+</ul>
+<p>Para tiempos intermedios, la calculadora interpola entre esos puntos. Por debajo de 15 minutos parte del 85 % (sin cocción), una estimación prudente.</p>
+<h2>Fórmula</h2>
+<code class="formula">alcohol inicial (g) = ml · graduación / 100 · 0,789<br>alcohol que queda = alcohol inicial · % de retención</code>
+<h2>Ejemplo</h2>
+<p>Un guiso con 250 ml de vino de 13 % cocido una hora: 250 · 0,13 = 32,5 ml de alcohol, 25,6 g. Queda el 25 %: <strong>6,4 g</strong>, 1,6 g por ración si salen 4. Una caña de 200 ml de cerveza al 5 % tiene unos 7,9 g.</p>
+""",
+        "faq": [
+            ("¿Pueden comerlo los niños o una embarazada?", "Las autoridades sanitarias recomiendan cero alcohol en el embarazo y en los niños. Aunque la cantidad por ración sea pequeña, si quieres evitarlo del todo, sustituye el vino por caldo con un chorrito de vinagre o zumo de uva."),
+            ("¿Por qué influye tanto el tamaño de la olla?", "Una cazuela ancha y destapada evapora más que una olla estrecha y tapada. Los porcentajes del USDA son medias: con tapa quedará algo más."),
+            ("¿Flambear quita el alcohol?", "Solo una parte: la llama se apaga mucho antes de que se queme todo. Según el USDA queda en torno al 75 %."),
+        ],
+        "relacionadas": ["alcohol-en-sangre", "licor-casero-graduacion", "escalar-receta"],
+    },
 ]

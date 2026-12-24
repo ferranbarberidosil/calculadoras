@@ -143,7 +143,7 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] coccion-altitud — temperatura de ebullición del agua y ajuste de tiempos de cocción según la altitud (cocina-y-recetas)
 - [x] rendimiento-fritura-aceite — cuántas veces reutilizar el aceite de freír y cuánto aceite necesita la freidora (cocina-y-recetas)
 - [x] coste-receta-racion — coste de una receta y precio por ración según lo que pagaste por cada ingrediente (cocina-y-recetas)
-- [ ] alcohol-residual-coccion — cuánto alcohol queda en un guiso o postre según cómo y cuánto se cocina (cocina-y-recetas)
+- [x] alcohol-residual-coccion — cuánto alcohol queda en un guiso o postre según cómo y cuánto se cocina (cocina-y-recetas)
 - [ ] ganache-proporciones — chocolate y nata para una ganache de cobertura, relleno o trufas (cocina-y-recetas)
 - [ ] porcentaje-panadero — pasar una receta de pan a porcentajes de panadero y al revés (cocina-y-recetas)
 
@@ -187,10 +187,10 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] velocidad-saque-radar — velocidad de un saque o lanzamiento a partir de la distancia y el tiempo en vídeo (deporte-y-entrenamiento)
 - [x] carga-aguda-cronica — ratio de carga aguda:crónica (ACWR) para controlar el riesgo de lesión (deporte-y-entrenamiento)
 - [x] tiempo-natacion-aguas-abiertas — tiempo en una travesía a nado según el ritmo en piscina y la corriente (deporte-y-entrenamiento)
-- [ ] tss-ciclismo — Training Stress Score (TSS) y factor de intensidad de una salida en bici con potenciómetro (deporte-y-entrenamiento)
-- [ ] css-natacion — velocidad crítica de nado (CSS) con un test de 400 y 200 m y ritmos de entrenamiento (deporte-y-entrenamiento)
-- [ ] rast-test-anaerobico — potencia anaeróbica e índice de fatiga con el test RAST de 6 sprints (deporte-y-entrenamiento)
-- [ ] vdot-daniels — VDOT de Jack Daniels a partir de una marca y ritmos de entrenamiento (deporte-y-entrenamiento)
+- [x] tss-ciclismo — Training Stress Score (TSS) y factor de intensidad de una salida en bici con potenciómetro (deporte-y-entrenamiento)
+- [x] css-natacion — velocidad crítica de nado (CSS) con un test de 400 y 200 m y ritmos de entrenamiento (deporte-y-entrenamiento)
+- [x] rast-test-anaerobico — potencia anaeróbica e índice de fatiga con el test RAST de 6 sprints (deporte-y-entrenamiento)
+- [x] vdot-daniels — VDOT de Jack Daniels a partir de una marca y ritmos de entrenamiento (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 

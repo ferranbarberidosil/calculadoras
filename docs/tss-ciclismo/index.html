@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de TSS (Training Stress Score) e IF con potencia normalizada y FTP | TodoCalcula</title>
+<meta name="description" content="Calcula el TSS (Training Stress Score) y el factor de intensidad (IF) de una salida en bici a partir de la duración, la potencia normalizada y tu FTP.">
+<link rel="canonical" href="https://todocalcula.es/tss-ciclismo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de TSS (Training Stress Score) e IF con potencia normalizada y FTP | TodoCalcula">
+<meta property="og:description" content="Calcula el TSS (Training Stress Score) y el factor de intensidad (IF) de una salida en bici a partir de la duración, la potencia normalizada y tu FTP.">
+<meta property="og:url" content="https://todocalcula.es/tss-ciclismo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de TSS y factor de intensidad en ciclismo", "url": "https://todocalcula.es/tss-ciclismo/", "description": "Calcula el TSS (Training Stress Score) y el factor de intensidad (IF) de una salida en bici a partir de la duración, la potencia normalizada y tu FTP.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué IF es normal en cada tipo de salida?", "acceptedAnswer": {"@type": "Answer", "text": "Una salida suave de rodaje suele quedar por debajo de 0,75; una salida de ritmo o tempo, entre 0,75 y 0,85; un entrenamiento de umbral o una contrarreloj larga, entre 0,85 y 1,05. Por encima de 1 solo se sostiene en esfuerzos de menos de una hora."}}, {"@type": "Question", "name": "¿Puedo usar la potencia media?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, pero el TSS saldrá más bajo que el real en salidas con cambios de ritmo, porque la potencia media es menor que la normalizada. En rodajes muy constantes casi coinciden."}}, {"@type": "Question", "name": "¿Y si no tengo potenciómetro?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes estimar la carga con la frecuencia cardiaca y el TRIMP, que también tiene su calculadora."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de TSS y factor de intensidad en ciclismo", "item": "https://todocalcula.es/tss-ciclismo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de TSS y factor de intensidad en ciclismo</span></nav>
+  <h1>Calculadora de TSS y factor de intensidad en ciclismo</h1>
+  <p class="intro">Pon la duración de la salida, su potencia normalizada (NP), que te da el ciclocomputador o la app, y tu FTP actual. Si no tienes la potencia normalizada, usa la potencia media: saldrá algo menos de TSS del real.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="h"><span class="et">Duración: horas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="h" name="h" value="2"><span>h</span></div></label><label class="campo" for="m"><span class="et">Duración: minutos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="59" id="m" name="m" value="0"><span>min</span></div></label><label class="campo" for="np"><span class="et">Potencia normalizada (NP)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="np" name="np" value="200"><span>W</span></div></label><label class="campo" for="ftp"><span class="et">Tu FTP</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ftp" name="ftp" value="250"><span>W</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el TSS</h2>
+<p>El Training Stress Score, creado por Andrew Coggan, resume en un número cuánto carga una sesión según su duración y su intensidad. Una hora a tope en tu FTP vale exactamente 100 TSS.</p>
+<h2>Fórmula</h2>
+<code class="formula">IF = NP / FTP<br>TSS = horas · IF² · 100</code>
+<p>La potencia normalizada (NP) pondera más los esfuerzos fuertes que la potencia media, porque cansan más de lo que su media indica.</p>
+<h2>Ejemplo</h2>
+<p>2 horas con NP de 200 W y FTP de 250 W: IF = 200 / 250 = 0,80 y TSS = 2 · 0,8² · 100 = <strong>128</strong>. El trabajo con la NP sale de unos 1.440 kJ (el real, con la potencia media, será algo menor).</p>
+<h2>Cómo interpretarlo</h2>
+<p>La guía habitual de Coggan y Allen: menos de 150 TSS se recupera al día siguiente; de 150 a 300, queda algo de cansancio; de 300 a 450, el cansancio dura un par de días; más de 450, varios días. Lo útil es sumar el TSS de la semana y no subirlo de golpe.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué IF es normal en cada tipo de salida?</summary><p>Una salida suave de rodaje suele quedar por debajo de 0,75; una salida de ritmo o tempo, entre 0,75 y 0,85; un entrenamiento de umbral o una contrarreloj larga, entre 0,85 y 1,05. Por encima de 1 solo se sostiene en esfuerzos de menos de una hora.</p></details><details><summary>¿Puedo usar la potencia media?</summary><p>Sí, pero el TSS saldrá más bajo que el real en salidas con cambios de ritmo, porque la potencia media es menor que la normalizada. En rodajes muy constantes casi coinciden.</p></details><details><summary>¿Y si no tengo potenciómetro?</summary><p>Puedes estimar la carga con la frecuencia cardiaca y el TRIMP, que también tiene su calculadora.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ftp-zonas-potencia/"><strong>Calculadora de zonas de potencia en ciclismo según el FTP</strong><span>Calcula tus 7 zonas de entrenamiento en vatios según tu FTP (modelo de Coggan) y tus vatios por kilo. También desde un test de 20 minutos.</span></a><a class="tarjeta" href="../carga-entrenamiento-trimp/"><strong>Calculadora de carga de entrenamiento (TRIMP)</strong><span>Calcula el TRIMP de Banister de una sesión con su duración y tu frecuencia cardiaca media, en reposo y máxima, y la carga semanal si repites sesiones.</span></a><a class="tarjeta" href="../carga-aguda-cronica/"><strong>Calculadora del ratio de carga aguda:crónica (ACWR)</strong><span>Calcula el ratio de carga aguda:crónica (ACWR) con la carga de las últimas cuatro semanas y cuánto puedes entrenar esta semana sin pasarte.</span></a><a class="tarjeta" href="../vatios-por-kilo/"><strong>Calculadora de vatios por kilo en ciclismo</strong><span>Calcula tus vatios por kilo a partir de tu potencia (FTP) y tu peso, qué nivel orientativo supone y cuánta potencia o peso necesitas para un objetivo.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "h", "tipo": "numero"}, {"id": "m", "tipo": "numero"}, {"id": "np", "tipo": "numero"}, {"id": "ftp", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var h = (v.h || 0) + (v.m || 0) / 60;
+if (!(h > 0)) return "Pon la duración de la salida.";
+if (!(v.np > 0) || !(v.ftp > 0)) return "Pon la potencia normalizada y tu FTP en vatios.";
+var IF = v.np / v.ftp, tss = h * IF * IF * 100;
+var tipo = tss < 150 ? "Baja: recuperada al día siguiente" : tss <= 300 ? "Media: algo de cansancio al día siguiente, recuperada en 2 días" : tss <= 450 ? "Alta: cansancio que dura 2 días o más" : "Muy alta: cansancio de varios días";
+return [["TSS", tss, "int"], ["Factor de intensidad (IF)", IF, "num"], ["Trabajo (kJ)", v.np * h * 3.6, "int"], ["Carga de la sesión", tipo, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
