@@ -1755,4 +1755,250 @@ return r;
         ],
         "relacionadas": ["binario-decimal-hexadecimal", "fortaleza-contrasena", "expresion-cron", "calculadora-subredes-ip"],
     },
+    {
+        "slug": "contraste-color-wcag",
+        "titulo": "Contraste de colores WCAG (AA y AAA)",
+        "titulo_seo": "Comprobar el contraste de colores WCAG: ratio y niveles AA y AAA",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la relación de contraste entre el color del texto y el del fondo y te dice si cumple las pautas de accesibilidad WCAG AA y AAA.",
+        "palabras": ["contraste de color", "contraste wcag", "comprobar contraste", "contrast ratio", "accesibilidad colores", "wcag aa", "wcag aaa", "contraste texto fondo"],
+        "intro": "Escribe los dos colores en hexadecimal (#333333, #fff) o en RGB (51, 51, 51). El orden da igual para el ratio, pero así ves cuál es el texto y cuál el fondo.",
+        "campos": [
+            {"id": "c1", "etiqueta": "Color del texto", "tipo": "texto", "valor": "#777777", "ejemplo": "#1a1a1a"},
+            {"id": "c2", "etiqueta": "Color del fondo", "tipo": "texto", "valor": "#ffffff", "ejemplo": "#ffffff"},
+        ],
+        "calculo": r"""
+var leer = function (s) {
+  s = String(s || "").trim().toLowerCase();
+  var m = s.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/);
+  if (m) { var h = m[1]; if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  var n = s.replace(/^rgba?\(|\)$/g, "").split(/[\s,;]+/).filter(Boolean).map(Number);
+  if (n.length >= 3 && n.slice(0, 3).every(function (x) { return x >= 0 && x <= 255 && Math.round(x) === x; })) return n.slice(0, 3);
+  return null;
+};
+var a = leer(v.c1), b = leer(v.c2);
+if (!a || !b) return "Escribe los dos colores en hexadecimal (#777777 o #777) o como tres números de 0 a 255 (119, 119, 119).";
+var lum = function (c) {
+  var l = c.map(function (x) { x = x / 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+  return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+};
+var la = lum(a), lb = lum(b), ratio = (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+var ok = function (min) { return ratio >= min ? "Cumple" : "No cumple"; };
+var hex = function (c) { return "#" + c.map(function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); };
+return [["Relación de contraste", ratio.toFixed(2).replace(".", ",") + " : 1", "texto"],
+  ["AA texto normal (4,5 : 1)", ok(4.5), "texto"], ["AA texto grande (3 : 1)", ok(3), "texto"],
+  ["AAA texto normal (7 : 1)", ok(7), "texto"], ["AAA texto grande (4,5 : 1)", ok(4.5), "texto"],
+  ["Iconos, bordes y controles (3 : 1)", ok(3), "texto"],
+  ["Colores leídos", hex(a) + " sobre " + hex(b), "texto"],
+  ["Luminancia relativa (texto / fondo)", la.toFixed(4).replace(".", ",") + " / " + lb.toFixed(4).replace(".", ","), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué mide el contraste</h2>
+<p>Las pautas de accesibilidad WCAG (del W3C) piden que el texto se distinga bien del fondo para que lo puedan leer personas con baja visión o con la pantalla al sol. La medida es la <strong>relación de contraste</strong>, que va de 1 : 1 (el mismo color) a 21 : 1 (negro sobre blanco).</p>
+<h2>La fórmula</h2>
+<p>Primero se calcula la luminancia relativa de cada color. Cada componente R, G y B se pasa a un valor de 0 a 1 y se linealiza (si es ≤ 0,04045 se divide entre 12,92; si no, se aplica ((c + 0,055) ÷ 1,055)<sup>2,4</sup>). Después:</p>
+<code class="formula">L = 0,2126 · R + 0,7152 · G + 0,0722 · B</code>
+<code class="formula">contraste = (L más clara + 0,05) ÷ (L más oscura + 0,05)</code>
+<p>El verde pesa mucho más que el azul porque el ojo es más sensible a él.</p>
+<h2>Los niveles</h2>
+<ul>
+<li><strong>AA</strong> (el que exigen la mayoría de normas, como la de accesibilidad de las webs públicas): 4,5 : 1 para texto normal y 3 : 1 para texto grande.</li>
+<li><strong>AAA</strong>: 7 : 1 para texto normal y 4,5 : 1 para texto grande.</li>
+<li>Texto grande es el de al menos 18 puntos (24 px) o 14 puntos en negrita (unos 18,7 px).</li>
+<li>Los iconos, bordes de campos y otros elementos gráficos necesarios necesitan 3 : 1.</li>
+</ul>
+<p>Ejemplo: el gris #777777 sobre blanco da 4,48 : 1, así que se queda justo por debajo del AA para texto normal. Con #767676 ya llega a 4,54 : 1.</p>
+""",
+        "faq": [
+            ("¿El orden de los colores cambia el resultado?", "No. El ratio es el mismo si inviertes texto y fondo: siempre se divide la luminancia del más claro entre la del más oscuro."),
+            ("¿Qué pasa con los colores con transparencia?", "La fórmula necesita el color final que se ve en pantalla. Si el texto es semitransparente, calcula antes el color resultante sobre el fondo y compáralo."),
+            ("¿El logotipo tiene que cumplir el contraste?", "No. Las WCAG excluyen los logotipos y el texto decorativo o de elementos desactivados."),
+        ],
+        "relacionadas": ["ppi-pantalla", "binario-decimal-hexadecimal", "codificar-url", "validar-json"],
+    },
+    {
+        "slug": "decodificar-jwt",
+        "titulo": "Decodificar un token JWT",
+        "titulo_seo": "Decodificar JWT online: cabecera, datos y fecha de caducidad",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Pega un token JWT y ve su cabecera, sus datos (claims) y si está caducado, con las fechas iat, nbf y exp en hora local. Todo se hace en tu navegador.",
+        "palabras": ["decodificar jwt", "jwt decoder", "leer token jwt", "jwt online", "caducidad jwt", "exp jwt", "json web token", "ver datos jwt"],
+        "intro": "Pega el token completo (las tres partes separadas por puntos). Se descodifica en tu navegador: el token no se envía a ningún sitio.",
+        "campos": [
+            {"id": "t", "etiqueta": "Token JWT", "tipo": "texto", "valor": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFuYSBHYXJjw61hIiwiYWRtaW4iOnRydWUsImlhdCI6MTc2NzIyNTYwMCwiZXhwIjoxNzk4NzYxNjAwfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c", "ejemplo": "eyJhbGciOi..."},
+        ],
+        "calculo": r"""
+var tok = String(v.t || "").trim().replace(/^Bearer\s+/i, "");
+var p = tok.split(".");
+if (p.length < 2 || !p[0] || !p[1]) return "Un JWT tiene tres partes separadas por puntos: cabecera.datos.firma.";
+var ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+var dec = function (s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+  if (/[^A-Za-z0-9+\/]/.test(s) || s.length % 4 === 1) return null;
+  var bytes = [], buf = 0, bits = 0;
+  for (var i = 0; i < s.length; i++) { buf = (buf << 6) | ABC.indexOf(s[i]); bits += 6; if (bits >= 8) { bits -= 8; bytes.push((buf >> bits) & 255); } }
+  var txt = "";
+  for (var j = 0; j < bytes.length; j++) txt += "%" + ("0" + bytes[j].toString(16)).slice(-2);
+  try { return JSON.parse(decodeURIComponent(txt)); } catch (e) { return null; }
+};
+var h = dec(p[0]), d = dec(p[1]);
+if (!h || !d || typeof h !== "object" || typeof d !== "object") return "No se ha podido leer: la cabecera o los datos no son JSON en Base64URL. Revisa que el token esté completo.";
+var fecha = function (x) { return typeof x === "number" ? new Date(x * 1000).toLocaleString("es-ES") : String(x); };
+var r = [["Algoritmo (alg)", String(h.alg || "—") + (h.typ ? " · tipo " + h.typ : ""), "texto"]];
+if (String(h.alg).toLowerCase() === "none") r.push(["Cuidado", "El token no lleva firma (alg: none). No debe aceptarse nunca en un servidor.", "texto"]);
+var ahora = Date.now() / 1000;
+if (typeof d.exp === "number") {
+  var rest = d.exp - ahora, abs = Math.abs(rest);
+  var dur = abs >= 86400 ? (abs / 86400).toFixed(1).replace(".", ",") + " días" : abs >= 3600 ? (abs / 3600).toFixed(1).replace(".", ",") + " horas" : Math.round(abs / 60) + " minutos";
+  r.push(["Estado", rest > 0 ? "Vigente: caduca dentro de " + dur : "Caducado hace " + dur, "texto"], ["Caduca (exp)", fecha(d.exp), "texto"]);
+} else r.push(["Estado", "No tiene fecha de caducidad (exp)", "texto"]);
+if (d.iat !== undefined) r.push(["Emitido (iat)", fecha(d.iat), "texto"]);
+if (d.nbf !== undefined) r.push(["Válido desde (nbf)", fecha(d.nbf) + (typeof d.nbf === "number" && d.nbf > ahora ? " (todavía no es válido)" : ""), "texto"]);
+var nom = { iss: "Emisor (iss)", sub: "Sujeto (sub)", aud: "Destinatario (aud)", jti: "Identificador (jti)" };
+for (var k in nom) if (d[k] !== undefined) r.push([nom[k], typeof d[k] === "object" ? JSON.stringify(d[k]) : String(d[k]), "texto"]);
+r.push(["Cabecera completa", JSON.stringify(h), "texto"], ["Datos completos (payload)", JSON.stringify(d), "texto"],
+  ["Firma", p[2] ? "Presente (" + p[2].length + " caracteres). Aquí no se verifica: hace falta la clave." : "Sin firma", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es un JWT</h2>
+<p>Un JSON Web Token (JWT, norma RFC 7519) es una forma de enviar datos firmados entre un servidor y una aplicación, muy usada para iniciar sesión en APIs. Tiene tres partes separadas por puntos:</p>
+<code class="formula">cabecera . datos (payload) . firma</code>
+<p>La cabecera y los datos son JSON codificado en <strong>Base64URL</strong> (Base64 con - y _ en lugar de + y /, y sin el relleno =). Por eso cualquiera puede leerlos: un JWT firmado <strong>no está cifrado</strong>.</p>
+<h2>Los datos más habituales</h2>
+<ul>
+<li><strong>exp</strong>: fecha de caducidad, en segundos desde el 1 de enero de 1970 (hora Unix).</li>
+<li><strong>iat</strong>: cuándo se emitió. <strong>nbf</strong>: desde cuándo es válido.</li>
+<li><strong>iss</strong>, <strong>sub</strong> y <strong>aud</strong>: quién lo emite, para quién es y a qué servicio va dirigido.</li>
+</ul>
+<p>La calculadora pasa esas fechas a tu hora local y compara exp con la hora de tu dispositivo para decirte si sigue vigente.</p>
+<h2>La firma</h2>
+<p>La tercera parte es la firma (HMAC con una clave secreta en HS256, o una clave privada en RS256 y ES256). Sirve para que el servidor compruebe que nadie ha cambiado los datos. Esta herramienta no la verifica, porque para eso hace falta la clave.</p>
+""",
+        "faq": [
+            ("¿Es seguro pegar mi token aquí?", "El token se descodifica en tu navegador y no se envía a ningún servidor. Aun así, un token vigente da acceso a tu cuenta mientras no caduque: no lo compartas con nadie."),
+            ("¿Puedo cambiar los datos de un JWT?", "Puedes cambiarlos, pero la firma dejará de coincidir y un servidor bien configurado lo rechazará."),
+            ("¿Por qué no veo la contraseña dentro?", "Porque no debe ir: los datos de un JWT los puede leer cualquiera. Solo deben llevar identificadores y permisos, nunca contraseñas ni datos sensibles."),
+        ],
+        "relacionadas": ["codificar-base64", "validar-json", "hash-sha256", "generador-uuid"],
+    },
+    {
+        "slug": "probar-expresion-regular",
+        "titulo": "Probar una expresión regular",
+        "titulo_seo": "Probar expresiones regulares online (regex): coincidencias y grupos",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Prueba una expresión regular (regex) sobre un texto: cuántas coincidencias hay, dónde están, qué capturan los grupos y cómo queda al reemplazar.",
+        "palabras": ["probar expresion regular", "regex tester", "probar regex", "expresiones regulares online", "regex javascript", "validar regex", "grupos de captura", "reemplazar regex"],
+        "intro": "Escribe el patrón sin las barras, las banderas (g, i, m, s, u) y el texto. Si pones un reemplazo, verás el texto resultante (usa $1, $2… para los grupos).",
+        "campos": [
+            {"id": "re", "etiqueta": "Expresión regular", "tipo": "texto", "valor": "(\\d{2})/(\\d{2})/(\\d{4})", "ejemplo": "[a-z]+@[a-z]+\\.es"},
+            {"id": "fl", "etiqueta": "Banderas", "tipo": "texto", "valor": "g", "ejemplo": "gi"},
+            {"id": "tx", "etiqueta": "Texto de prueba", "tipo": "texto", "valor": "Llegó el 05/01/2027 y se fue el 12/02/2027.", "ejemplo": "Escribe aquí el texto"},
+            {"id": "rp", "etiqueta": "Reemplazar por (opcional)", "tipo": "texto", "valor": "$3-$2-$1", "ejemplo": "$3-$2-$1"},
+        ],
+        "calculo": r"""
+var pat = String(v.re || ""), fl = String(v.fl || "").replace(/\s/g, ""), tx = String(v.tx || "");
+if (!pat) return "Escribe una expresión regular.";
+if (/[^gimsuy]/.test(fl) || /(.).*\1/.test(fl)) return "Las banderas válidas son g, i, m, s, u e y, sin repetir.";
+var re;
+try { re = new RegExp(pat, fl.indexOf("g") < 0 ? fl + "g" : fl); } catch (e) { return "La expresión no es válida: " + e.message; }
+var lista = [], m, n = 0, grupos = null;
+while ((m = re.exec(tx)) !== null) {
+  n++;
+  if (n === 1) grupos = m;
+  if (lista.length < 20) lista.push("«" + m[0] + "» (posición " + m.index + ")");
+  if (m[0] === "") re.lastIndex++;
+  if (n >= 1000) break;
+  if (fl.indexOf("g") < 0) break;
+}
+var r = [["Coincidencias", n, "int"]];
+if (n === 0) { r.push(["Resultado", "El patrón no encuentra nada en el texto", "texto"]); return r; }
+r.push([fl.indexOf("g") < 0 ? "Primera coincidencia (sin g solo se busca una)" : "Coincidencias encontradas", lista.join(" · ") + (n > 20 ? " · …" : ""), "texto"]);
+for (var i = 1; i < grupos.length && i <= 9; i++) r.push(["Grupo " + i + " (primera coincidencia)", grupos[i] === undefined ? "(no participa)" : "«" + grupos[i] + "»", "texto"]);
+if (grupos.groups) for (var g in grupos.groups) r.push(["Grupo con nombre «" + g + "»", String(grupos.groups[g]), "texto"]);
+if (String(v.rp || "") !== "") r.push(["Texto tras reemplazar", tx.replace(new RegExp(pat, fl), String(v.rp)), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se usa</h2>
+<p>Una expresión regular es un patrón para buscar texto. Esta herramienta usa el motor de JavaScript de tu navegador, el mismo que usan las webs y Node.js. Escribe el patrón <strong>sin las barras</strong> del principio y del final: para <code>/\\d+/g</code> pon <code>\\d+</code> en el patrón y <code>g</code> en las banderas.</p>
+<h2>Las banderas</h2>
+<ul>
+<li><strong>g</strong>: busca todas las coincidencias, no solo la primera.</li>
+<li><strong>i</strong>: no distingue mayúsculas de minúsculas.</li>
+<li><strong>m</strong>: ^ y $ marcan el principio y el final de cada línea.</li>
+<li><strong>s</strong>: el punto también coincide con los saltos de línea.</li>
+<li><strong>u</strong>: modo Unicode (para emojis y \\p{L}, que coincide con cualquier letra, con tildes incluidas).</li>
+</ul>
+<h2>Lo más usado</h2>
+<ul>
+<li><code>\\d</code> un dígito, <code>\\w</code> letra, número o guion bajo, <code>\\s</code> un espacio, <code>.</code> cualquier carácter.</li>
+<li><code>+</code> una o más veces, <code>*</code> cero o más, <code>?</code> opcional, <code>{2,4}</code> de 2 a 4 veces.</li>
+<li><code>[aeiou]</code> uno de esos caracteres, <code>[^0-9]</code> cualquiera menos un dígito.</li>
+<li><code>( )</code> grupo de captura, que en el reemplazo se usa como $1, $2…; <code>(?&lt;año&gt;\\d{4})</code> grupo con nombre.</li>
+</ul>
+<p>Ejemplo: <code>(\\d{2})/(\\d{2})/(\\d{4})</code> encuentra fechas como 05/01/2027 y, con el reemplazo <code>$3-$2-$1</code>, las pasa a 2027-01-05.</p>
+""",
+        "faq": [
+            ("¿Por qué \\w no encuentra las palabras con tilde?", "Porque en JavaScript \\w solo incluye letras sin tilde del alfabeto inglés. Para cualquier letra usa \\p{L} con la bandera u, o una clase como [a-záéíóúüñ]."),
+            ("¿Sirve para Python, PHP o Java?", "La sintaxis básica es casi la misma, pero hay diferencias en detalles como los grupos con nombre o las búsquedas hacia atrás. Lo que funciona aquí funciona igual en JavaScript."),
+            ("¿Cómo busco un punto o un paréntesis literal?", "Escápalo con una barra invertida: \\. busca un punto y \\( un paréntesis."),
+        ],
+        "relacionadas": ["validar-json", "codificar-url", "expresion-cron", "codificar-base64"],
+    },
+    {
+        "slug": "peso-imagen-web",
+        "titulo": "Cuánto pesa una imagen según el formato (JPG, PNG, WebP, AVIF)",
+        "titulo_seo": "Peso de una imagen: KB en JPG, PNG, WebP y AVIF según la resolución",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Estima cuántos KB o MB ocupa una imagen según sus píxeles y el formato (JPG, PNG, WebP o AVIF), y cuánto ahorras al pasarla a un formato moderno.",
+        "palabras": ["peso imagen", "cuanto pesa una imagen", "tamaño imagen kb", "jpg vs webp", "avif vs webp", "optimizar imagenes web", "peso foto mb", "tamaño archivo imagen"],
+        "intro": "Pon el ancho y el alto en píxeles, el tipo de imagen y la calidad. El peso real depende del contenido de cada imagen: esto es una estimación con valores típicos.",
+        "campos": [
+            {"id": "w", "etiqueta": "Ancho", "valor": 1920, "min": 1, "paso": 1, "unidad": "px"},
+            {"id": "h", "etiqueta": "Alto", "valor": 1080, "min": 1, "paso": 1, "unidad": "px"},
+            {"id": "tipo", "etiqueta": "Tipo de imagen", "tipo": "opciones", "valor": "foto",
+             "opciones": [("foto", "Fotografía"), ("grafico", "Captura, logotipo o ilustración plana")]},
+            {"id": "q", "etiqueta": "Calidad de compresión", "tipo": "opciones", "valor": "media",
+             "opciones": [("alta", "Alta (calidad 90)"), ("media", "Media (calidad 75-80, la normal en webs)"), ("baja", "Baja (calidad 60)")]},
+        ],
+        "calculo": r"""
+var w = Number(v.w), h = Number(v.h);
+if (!(w > 0 && h > 0)) return "Escribe el ancho y el alto en píxeles.";
+var px = w * h, foto = v.tipo === "foto";
+var bppJ = (foto ? { alta: 2.4, media: 1.2, baja: 0.7 } : { alta: 1.5, media: 0.9, baja: 0.6 })[v.q] || 1.2;
+var bppP = foto ? 12 : 1.5;
+var kb = function (bpp) { return px * bpp / 8 / 1024; };
+var f = function (k) { return k >= 1024 ? (k / 1024).toFixed(2).replace(".", ",") + " MB" : Math.round(k).toLocaleString("es-ES") + " KB"; };
+var j = kb(bppJ), wb = j * 0.7, av = j * 0.5, pn = kb(bppP);
+var r = [["Megapíxeles", px / 1e6, "num"],
+  ["JPG", f(j), "texto"], ["WebP", f(wb) + " (unos " + Math.round(100 - wb / j * 100) + " % menos que JPG)", "texto"],
+  ["AVIF", f(av) + " (unos " + Math.round(100 - av / j * 100) + " % menos que JPG)", "texto"],
+  ["PNG (sin pérdida)", f(pn), "texto"], ["Sin comprimir (24 bits)", f(px * 3 / 1024), "texto"]];
+r.push(["Consejo", foto ? (w > 2560 ? "Para una web rara vez hace falta más de 2560 px de ancho: reducirla ahorra más que cambiar de formato." : "Para fotos usa WebP o AVIF; PNG multiplica el peso sin mejorar lo que se ve.")
+  : "Para capturas y logotipos usa PNG o WebP sin pérdida (o SVG si es un dibujo vectorial): JPG emborrona los bordes del texto.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se estima</h2>
+<p>El peso de una imagen depende del número de píxeles y de cuántos bits necesita cada píxel después de comprimir (bits por píxel, bpp):</p>
+<code class="formula">peso (bytes) = ancho × alto × bpp ÷ 8</code>
+<p>Sin comprimir, cada píxel en color ocupa 24 bits (3 bytes): una imagen Full HD (1920 × 1080) pesaría unos 6 MB. Los formatos la comprimen mucho más. La calculadora usa valores típicos:</p>
+<ul>
+<li><strong>Fotos en JPG</strong>: unos 2,4 bpp a calidad alta, 1,2 a calidad media y 0,7 a calidad baja.</li>
+<li><strong>WebP</strong>: alrededor de un 30 % menos que JPG con la misma calidad visible.</li>
+<li><strong>AVIF</strong>: alrededor de un 50 % menos que JPG.</li>
+<li><strong>PNG</strong>: no pierde calidad, pero con fotos ronda los 12 bpp; con capturas y logotipos, de colores planos, se queda en torno a 1,5 bpp.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una foto de 1920 × 1080 (2,07 megapíxeles) a calidad media: 2 073 600 × 1,2 ÷ 8 = 311 040 bytes, unos 304 KB en JPG, 213 KB en WebP y 152 KB en AVIF.</p>
+<p>Una foto con mucho detalle (hojas, arena, ruido de ISO alto) puede pesar el doble; un cielo liso o un fondo desenfocado, la mitad.</p>
+""",
+        "faq": [
+            ("¿Qué formato uso en mi web?", "Para fotos, WebP o AVIF, que hoy funcionan en todos los navegadores actuales. Para logotipos e iconos, SVG si es posible, o PNG/WebP sin pérdida."),
+            ("¿Cuánto debería pesar una imagen en una web?", "Como referencia, la imagen principal de una página por debajo de 200 KB y las de contenido por debajo de 100 KB. Ajusta el ancho al tamaño en que se muestra."),
+            ("¿Por qué mi PNG pesa tanto?", "Porque PNG guarda cada píxel sin pérdida, y en una foto casi todos son distintos. Para fotos es mucho mejor un formato con pérdida."),
+        ],
+        "relacionadas": ["pixeles-a-centimetros", "espacio-fotos-movil", "trafico-web-hosting", "ppi-pantalla"],
+    },
 ]

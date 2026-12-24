@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprobar el contraste de colores WCAG: ratio y niveles AA y AAA | TodoCalcula</title>
+<meta name="description" content="Calcula la relación de contraste entre el color del texto y el del fondo y te dice si cumple las pautas de accesibilidad WCAG AA y AAA.">
+<link rel="canonical" href="https://todocalcula.es/contraste-color-wcag/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comprobar el contraste de colores WCAG: ratio y niveles AA y AAA | TodoCalcula">
+<meta property="og:description" content="Calcula la relación de contraste entre el color del texto y el del fondo y te dice si cumple las pautas de accesibilidad WCAG AA y AAA.">
+<meta property="og:url" content="https://todocalcula.es/contraste-color-wcag/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contraste de colores WCAG (AA y AAA)", "url": "https://todocalcula.es/contraste-color-wcag/", "description": "Calcula la relación de contraste entre el color del texto y el del fondo y te dice si cumple las pautas de accesibilidad WCAG AA y AAA.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El orden de los colores cambia el resultado?", "acceptedAnswer": {"@type": "Answer", "text": "No. El ratio es el mismo si inviertes texto y fondo: siempre se divide la luminancia del más claro entre la del más oscuro."}}, {"@type": "Question", "name": "¿Qué pasa con los colores con transparencia?", "acceptedAnswer": {"@type": "Answer", "text": "La fórmula necesita el color final que se ve en pantalla. Si el texto es semitransparente, calcula antes el color resultante sobre el fondo y compáralo."}}, {"@type": "Question", "name": "¿El logotipo tiene que cumplir el contraste?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las WCAG excluyen los logotipos y el texto decorativo o de elementos desactivados."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Contraste de colores WCAG (AA y AAA)", "item": "https://todocalcula.es/contraste-color-wcag/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Contraste de colores WCAG (AA y AAA)</span></nav>
+  <h1>Contraste de colores WCAG (AA y AAA)</h1>
+  <p class="intro">Escribe los dos colores en hexadecimal (#333333, #fff) o en RGB (51, 51, 51). El orden da igual para el ratio, pero así ves cuál es el texto y cuál el fondo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c1"><span class="et">Color del texto</span><input type="text" autocomplete="off" id="c1" name="c1" value="#777777" placeholder="#1a1a1a"></label><label class="campo" for="c2"><span class="et">Color del fondo</span><input type="text" autocomplete="off" id="c2" name="c2" value="#ffffff" placeholder="#ffffff"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué mide el contraste</h2>
+<p>Las pautas de accesibilidad WCAG (del W3C) piden que el texto se distinga bien del fondo para que lo puedan leer personas con baja visión o con la pantalla al sol. La medida es la <strong>relación de contraste</strong>, que va de 1 : 1 (el mismo color) a 21 : 1 (negro sobre blanco).</p>
+<h2>La fórmula</h2>
+<p>Primero se calcula la luminancia relativa de cada color. Cada componente R, G y B se pasa a un valor de 0 a 1 y se linealiza (si es ≤ 0,04045 se divide entre 12,92; si no, se aplica ((c + 0,055) ÷ 1,055)<sup>2,4</sup>). Después:</p>
+<code class="formula">L = 0,2126 · R + 0,7152 · G + 0,0722 · B</code>
+<code class="formula">contraste = (L más clara + 0,05) ÷ (L más oscura + 0,05)</code>
+<p>El verde pesa mucho más que el azul porque el ojo es más sensible a él.</p>
+<h2>Los niveles</h2>
+<ul>
+<li><strong>AA</strong> (el que exigen la mayoría de normas, como la de accesibilidad de las webs públicas): 4,5 : 1 para texto normal y 3 : 1 para texto grande.</li>
+<li><strong>AAA</strong>: 7 : 1 para texto normal y 4,5 : 1 para texto grande.</li>
+<li>Texto grande es el de al menos 18 puntos (24 px) o 14 puntos en negrita (unos 18,7 px).</li>
+<li>Los iconos, bordes de campos y otros elementos gráficos necesarios necesitan 3 : 1.</li>
+</ul>
+<p>Ejemplo: el gris #777777 sobre blanco da 4,48 : 1, así que se queda justo por debajo del AA para texto normal. Con #767676 ya llega a 4,54 : 1.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿El orden de los colores cambia el resultado?</summary><p>No. El ratio es el mismo si inviertes texto y fondo: siempre se divide la luminancia del más claro entre la del más oscuro.</p></details><details><summary>¿Qué pasa con los colores con transparencia?</summary><p>La fórmula necesita el color final que se ve en pantalla. Si el texto es semitransparente, calcula antes el color resultante sobre el fondo y compáralo.</p></details><details><summary>¿El logotipo tiene que cumplir el contraste?</summary><p>No. Las WCAG excluyen los logotipos y el texto decorativo o de elementos desactivados.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../codificar-url/"><strong>Codificar y descodificar URL (urlencode y urldecode)</strong><span>Codifica texto para usarlo en una URL (espacios como %20, tildes, eñes y símbolos) o descodifica una URL con códigos %XX a texto normal.</span></a><a class="tarjeta" href="../validar-json/"><strong>Validador de JSON online (comprobar y minificar)</strong><span>Comprueba si un JSON es válido, dice dónde está el error y qué suele causarlo, y te da el JSON minificado con su tamaño, número de claves y profundidad.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c1", "tipo": "texto"}, {"id": "c2", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var leer = function (s) {
+  s = String(s || "").trim().toLowerCase();
+  var m = s.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/);
+  if (m) { var h = m[1]; if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  var n = s.replace(/^rgba?\(|\)$/g, "").split(/[\s,;]+/).filter(Boolean).map(Number);
+  if (n.length >= 3 && n.slice(0, 3).every(function (x) { return x >= 0 && x <= 255 && Math.round(x) === x; })) return n.slice(0, 3);
+  return null;
+};
+var a = leer(v.c1), b = leer(v.c2);
+if (!a || !b) return "Escribe los dos colores en hexadecimal (#777777 o #777) o como tres números de 0 a 255 (119, 119, 119).";
+var lum = function (c) {
+  var l = c.map(function (x) { x = x / 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+  return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+};
+var la = lum(a), lb = lum(b), ratio = (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+var ok = function (min) { return ratio >= min ? "Cumple" : "No cumple"; };
+var hex = function (c) { return "#" + c.map(function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); };
+return [["Relación de contraste", ratio.toFixed(2).replace(".", ",") + " : 1", "texto"],
+  ["AA texto normal (4,5 : 1)", ok(4.5), "texto"], ["AA texto grande (3 : 1)", ok(3), "texto"],
+  ["AAA texto normal (7 : 1)", ok(7), "texto"], ["AAA texto grande (4,5 : 1)", ok(4.5), "texto"],
+  ["Iconos, bordes y controles (3 : 1)", ok(3), "texto"],
+  ["Colores leídos", hex(a) + " sobre " + hex(b), "texto"],
+  ["Luminancia relativa (texto / fondo)", la.toFixed(4).replace(".", ",") + " / " + lb.toFixed(4).replace(".", ","), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

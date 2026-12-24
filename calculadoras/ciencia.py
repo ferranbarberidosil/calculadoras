@@ -1626,4 +1626,57 @@ return r;
         ],
         "relacionadas": ["calor-especifico", "calor-latente", "desintegracion-radiactiva", "dilatacion-termica"],
     },
+    {
+        "slug": "divisor-de-tension",
+        "titulo": "Divisor de tensión con dos resistencias",
+        "titulo_seo": "Calculadora de divisor de tensión: tensión de salida y resistencias",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la tensión de salida de un divisor de tensión con dos resistencias, con o sin carga, la corriente y qué R2 necesitas para una tensión dada.",
+        "palabras": ["divisor de tension", "divisor de voltaje", "calculadora divisor tension", "vout = vin r2 r1+r2", "resistencias divisor", "bajar tension resistencias", "divisor resistivo"],
+        "intro": "Pon la tensión de entrada y las dos resistencias. R1 va entre la entrada y la salida, y R2 entre la salida y masa. Si conectas algo a la salida, pon su resistencia como carga.",
+        "campos": [
+            {"id": "vin", "etiqueta": "Tensión de entrada", "valor": 12, "min": 0, "paso": "any", "unidad": "V"},
+            {"id": "u", "etiqueta": "Unidad de las resistencias", "tipo": "opciones", "valor": "k",
+             "opciones": [("o", "Ohmios (Ω)"), ("k", "Kiloohmios (kΩ)"), ("m", "Megaohmios (MΩ)")]},
+            {"id": "r1", "etiqueta": "Resistencia R1 (arriba)", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "r2", "etiqueta": "Resistencia R2 (abajo, a masa)", "valor": 4.7, "min": 0, "paso": "any"},
+            {"id": "rl", "etiqueta": "Resistencia de la carga (0 si no hay)", "valor": 0, "min": 0, "paso": "any"},
+            {"id": "vo", "etiqueta": "Tensión de salida que quieres (para calcular R2)", "valor": 5, "min": 0, "paso": "any", "unidad": "V"},
+        ],
+        "calculo": r"""
+var f = { o: 1, k: 1e3, m: 1e6 }[v.u] || 1, vin = Number(v.vin), r1 = Number(v.r1) * f, r2 = Number(v.r2) * f, rl = Number(v.rl) * f, vo = Number(v.vo);
+if (!(vin > 0)) return "Escribe la tensión de entrada, mayor que 0.";
+if (!(r1 >= 0 && r2 > 0) || r1 + r2 <= 0) return "Escribe R1 y R2; R2 tiene que ser mayor que 0.";
+var r2e = rl > 0 ? r2 * rl / (r2 + rl) : r2;
+var out = vin * r2e / (r1 + r2e), i = vin / (r1 + r2e);
+var om = function (x) { return x >= 1e6 ? (x / 1e6).toFixed(3).replace(".", ",") + " MΩ" : x >= 1e3 ? (x / 1e3).toFixed(3).replace(".", ",") + " kΩ" : x.toFixed(2).replace(".", ",") + " Ω"; };
+var r = [["Tensión de salida (V)", out, "num"]];
+if (rl > 0) r.push(["Sin carga sería (V)", vin * r2 / (r1 + r2), "num"]);
+r.push(["Relación de división", (out / vin * 100).toFixed(2).replace(".", ",") + " % de la entrada", "texto"],
+  ["Corriente por R1 (mA)", i * 1000, "num"], ["Potencia en R1 (mW)", i * i * r1 * 1000, "num"],
+  ["Potencia en R2 (mW)", out * out / r2 * 1000, "num"]);
+if (rl > 0) r.push(["Corriente por la carga (mA)", out / rl * 1000, "num"]);
+if (vo > 0 && vo < vin && r1 > 0) r.push(["R2 necesaria para " + String(vo).replace(".", ",") + " V sin carga, con esta R1", om(r1 * vo / (vin - vo)), "texto"]);
+else if (vo >= vin) r.push(["R2 necesaria", "Un divisor solo puede dar menos tensión que la de entrada", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>Un divisor de tensión son dos resistencias en serie. La tensión de entrada se reparte entre ellas en proporción a su valor, y la salida se toma en el punto medio:</p>
+<code class="formula">V<sub>salida</sub> = V<sub>entrada</sub> × R2 ÷ (R1 + R2)</code>
+<p>Ejemplo: 12 V con R1 = 10 kΩ y R2 = 4,7 kΩ dan 12 × 4,7 ÷ 14,7 = 3,84 V. Por el divisor pasan 12 ÷ 14 700 = 0,82 mA.</p>
+<h2>Con una carga</h2>
+<p>Lo que conectes a la salida queda en paralelo con R2 y baja la tensión. Se calcula con la resistencia equivalente R2 ∥ R<sub>L</sub> = R2 × R<sub>L</sub> ÷ (R2 + R<sub>L</sub>). Para que la carga apenas influya, su resistencia debe ser al menos 10 veces mayor que R2.</p>
+<h2>Calcular R2</h2>
+<p>Si sabes la tensión que quieres y ya tienes R1, despeja: R2 = R1 × V<sub>salida</sub> ÷ (V<sub>entrada</sub> − V<sub>salida</sub>). Luego elige el valor comercial más cercano (serie E12 o E24).</p>
+<h2>Cuándo usarlo</h2>
+<p>Sirve para adaptar señales, por ejemplo leer con un Arduino (5 V o 3,3 V) una tensión mayor, o para dar una tensión de referencia. No sirve como fuente de alimentación: con consumos variables la tensión cambia y se pierde energía en calor. Para eso se usa un regulador.</p>
+""",
+        "faq": [
+            ("¿Qué valores de resistencia elijo?", "Para señales, entre 1 kΩ y 100 kΩ: valores bajos gastan más corriente y valores muy altos hacen que la salida sea sensible a la carga y al ruido."),
+            ("¿Puedo alimentar un aparato con un divisor de tensión?", "No es buena idea: en cuanto el aparato consume corriente, la tensión baja. Usa un regulador de tensión o un convertidor reductor."),
+            ("¿Cómo bajo 5 V a 3,3 V para un sensor?", "Una opción típica es R1 = 1 kΩ y R2 = 2 kΩ: 5 × 2 ÷ 3 = 3,33 V. Sirve para señales lentas; para buses rápidos mejor un adaptador de nivel."),
+        ],
+        "relacionadas": ["ley-de-ohm", "resistencias-serie-paralelo", "codigo-colores-resistencias", "carga-condensador-rc"],
+    },
 ]

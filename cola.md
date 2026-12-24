@@ -961,3 +961,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] olla-express-tiempos — publicada el 2026-12-24
 - [x] coccion-marisco-tiempo — publicada el 2026-12-24
 - [x] curar-salmon-gravlax — publicada el 2026-12-24
+- [x] contraste-color-wcag — publicada el 2026-12-24
+- [x] decodificar-jwt — publicada el 2026-12-24
+- [x] probar-expresion-regular — publicada el 2026-12-24
+- [x] peso-imagen-web — publicada el 2026-12-24
+- [x] divisor-de-tension — publicada el 2026-12-24
