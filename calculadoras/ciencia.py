@@ -3313,7 +3313,7 @@ return r;
         "titulo": "Calculadora de la gravedad según la latitud y la altitud",
         "titulo_seo": "Gravedad en un lugar de la Tierra según la latitud y la altura sobre el mar",
         "categoria": "ciencia",
-        "descripcion": "Calcula la aceleración de la gravedad en cualquier punto de la Tierra según la latitud y la altitud, con la fórmula internacional WGS 84 y la corrección de aire libre.",
+        "descripcion": "Calcula la gravedad en cualquier punto de la Tierra según la latitud y la altitud, con la fórmula internacional WGS 84 y la corrección de aire libre.",
         "palabras": ["gravedad segun latitud", "valor de g en mi ciudad", "gravedad altitud", "formula internacional de la gravedad", "gravedad en el ecuador y en los polos", "g madrid 9,8"],
         "intro": "Pon la latitud del lugar (positiva o negativa, da igual el hemisferio) y su altitud sobre el nivel del mar. Para Madrid, por ejemplo, unos 40,4° y 650 m.",
         "campos": [
@@ -3356,7 +3356,7 @@ return r;
         "titulo": "Calculadora de radiación térmica con la ley de Stefan-Boltzmann",
         "titulo_seo": "Ley de Stefan-Boltzmann: potencia que radia un cuerpo según su temperatura",
         "categoria": "ciencia",
-        "descripcion": "Calcula la potencia que radia un cuerpo según su temperatura, su superficie y su emisividad con la ley de Stefan-Boltzmann, y el calor neto que intercambia con el entorno.",
+        "descripcion": "Calcula la potencia que radia un cuerpo según su temperatura, superficie y emisividad con la ley de Stefan-Boltzmann, y el calor neto que pierde.",
         "palabras": ["ley de stefan boltzmann", "potencia radiada cuerpo negro", "radiacion termica calculadora", "emisividad", "calor por radiacion", "p = e sigma a t4"],
         "intro": "Pon la temperatura de la superficie del cuerpo, su área, su emisividad (1 para un cuerpo negro) y la temperatura del entorno.",
         "campos": [
@@ -3401,7 +3401,7 @@ return [["Potencia radiada (W)", P, "num"], ["Calor neto que pierde por radiaci�
         "titulo": "Calculadora de la ley de Wien: temperatura y color de máxima emisión",
         "titulo_seo": "Ley de desplazamiento de Wien: temperatura de una estrella según su longitud de onda",
         "categoria": "ciencia",
-        "descripcion": "Calcula la temperatura de una estrella o un cuerpo caliente a partir de la longitud de onda de máxima emisión con la ley de Wien, o esa longitud de onda a partir de la temperatura.",
+        "descripcion": "Calcula con la ley de Wien la temperatura de una estrella o un cuerpo caliente según su longitud de onda de máxima emisión, o al revés.",
         "palabras": ["ley de wien", "ley de desplazamiento de wien", "temperatura estrella longitud de onda", "lambda max temperatura", "constante de wien", "color de una estrella temperatura"],
         "intro": "Elige qué conoces: la longitud de onda en la que el cuerpo emite más (el pico de su espectro) o su temperatura.",
         "campos": [
@@ -3444,7 +3444,7 @@ return [["Temperatura (K)", T, "num"], ["Temperatura (°C)", T - 273.15, "num"],
         "titulo": "Calculadora de la ley de Lambert-Beer: absorbancia y concentración",
         "titulo_seo": "Ley de Lambert-Beer: concentración a partir de la absorbancia (A = ε·l·c)",
         "categoria": "ciencia",
-        "descripcion": "Calcula la concentración de una disolución a partir de la absorbancia o la transmitancia con la ley de Lambert-Beer, o la absorbancia que tendrá una concentración.",
+        "descripcion": "Calcula la concentración de una disolución a partir de la absorbancia o la transmitancia con la ley de Lambert-Beer, o la absorbancia de una concentración.",
         "palabras": ["ley de lambert beer", "absorbancia concentracion", "a = e l c", "coeficiente de extincion molar", "transmitancia absorbancia", "espectrofotometria calculadora"],
         "intro": "Elige qué has medido o qué quieres saber, y pon el coeficiente de absortividad molar de la sustancia a esa longitud de onda y el paso óptico de la cubeta (normalmente 1 cm).",
         "campos": [

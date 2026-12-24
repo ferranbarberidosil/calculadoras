@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravedad en un lugar de la Tierra según la latitud y la altura sobre el mar | TodoCalcula</title>
+<meta name="description" content="Calcula la gravedad en cualquier punto de la Tierra según la latitud y la altitud, con la fórmula internacional WGS 84 y la corrección de aire libre.">
+<link rel="canonical" href="https://todocalcula.es/gravedad-latitud-altitud/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gravedad en un lugar de la Tierra según la latitud y la altura sobre el mar | TodoCalcula">
+<meta property="og:description" content="Calcula la gravedad en cualquier punto de la Tierra según la latitud y la altitud, con la fórmula internacional WGS 84 y la corrección de aire libre.">
+<meta property="og:url" content="https://todocalcula.es/gravedad-latitud-altitud/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la gravedad según la latitud y la altitud", "url": "https://todocalcula.es/gravedad-latitud-altitud/", "description": "Calcula la gravedad en cualquier punto de la Tierra según la latitud y la altitud, con la fórmula internacional WGS 84 y la corrección de aire libre.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto vale la gravedad en España?", "acceptedAnswer": {"@type": "Answer", "text": "Entre unos 9,795 y 9,804 m/s² según la latitud y la altitud. En la costa de Cádiz es algo menor que en la del Cantábrico, y en la montaña, menor que en la costa."}}, {"@type": "Question", "name": "¿Por qué la gravedad es menor en el ecuador?", "acceptedAnswer": {"@type": "Answer", "text": "Por dos razones: la Tierra está achatada, así que en el ecuador estás más lejos del centro, y el giro del planeta produce allí la mayor fuerza centrífuga, que resta a la atracción."}}, {"@type": "Question", "name": "¿Qué es la gravedad estándar?", "acceptedAnswer": {"@type": "Answer", "text": "Es el valor convencional de 9,80665 m/s² que se usa para definir unidades como el kilogramo-fuerza. Corresponde aproximadamente a la gravedad a 45° de latitud al nivel del mar."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la gravedad según la latitud y la altitud", "item": "https://todocalcula.es/gravedad-latitud-altitud/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la gravedad según la latitud y la altitud</span></nav>
+  <h1>Calculadora de la gravedad según la latitud y la altitud</h1>
+  <p class="intro">Pon la latitud del lugar (positiva o negativa, da igual el hemisferio) y su altitud sobre el nivel del mar. Para Madrid, por ejemplo, unos 40,4° y 650 m.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="lat"><span class="et">Latitud</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-90" max="90" id="lat" name="lat" value="40.4"><span>°</span></div></label><label class="campo" for="h"><span class="et">Altitud sobre el nivel del mar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="h" name="h" value="650"><span>m</span></div></label><label class="campo" for="m"><span class="et">Masa de un objeto o persona (opcional, para ver su peso)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="70"><span>kg</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La gravedad no es igual en toda la Tierra: es menor en el ecuador, porque allí el planeta gira más rápido y estamos más lejos del centro, y mayor en los polos. Se usa la <strong>fórmula de Somigliana</strong> con los parámetros del elipsoide WGS 84, la que usan el GPS y la geodesia:</p>
+<code class="formula">g₀ = 9,7803253359 × (1 + 0,00193185265241 × sen²φ) / √(1 − 0,00669437999013 × sen²φ)<br>g = g₀ − 0,000003086 × altitud (m)</code>
+<p>La segunda línea es la <strong>corrección de aire libre</strong>: la gravedad baja unos 0,3086 mGal por cada metro que se sube (3,086 × 10⁻⁶ m/s²). No tiene en cuenta la masa de las montañas ni las variaciones del subsuelo, que cambian el resultado en la cuarta o quinta cifra decimal.</p>
+<h2>Ejemplo</h2>
+<p>En Madrid (40,4° de latitud y 650 m de altitud), la gravedad al nivel del mar sería 9,80205 m/s², y con la altura queda en <strong>unos 9,8000 m/s²</strong>, un 0,07 % menos que la estándar de 9,80665. En el ecuador al nivel del mar es 9,78033 m/s² y en los polos, 9,83218 m/s².</p>
+<h2>Cómo interpretarlo</h2>
+<p>La diferencia entre el ecuador y los polos es de un 0,5 %: una persona de 70 kg pesa unos 3,6 newtons más en el polo, como si tuviera 370 gramos más. Una báscula de muelle o electrónica mide la fuerza, así que marcaría algo distinto según el lugar si no se calibra allí; una balanza de platillos, que compara masas, marca lo mismo en todas partes.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto vale la gravedad en España?</summary><p>Entre unos 9,795 y 9,804 m/s² según la latitud y la altitud. En la costa de Cádiz es algo menor que en la del Cantábrico, y en la montaña, menor que en la costa.</p></details><details><summary>¿Por qué la gravedad es menor en el ecuador?</summary><p>Por dos razones: la Tierra está achatada, así que en el ecuador estás más lejos del centro, y el giro del planeta produce allí la mayor fuerza centrífuga, que resta a la atracción.</p></details><details><summary>¿Qué es la gravedad estándar?</summary><p>Es el valor convencional de 9,80665 m/s² que se usa para definir unidades como el kilogramo-fuerza. Corresponde aproximadamente a la gravedad a 45° de latitud al nivel del mar.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../fuerza-gravitatoria/"><strong>Calculadora de fuerza gravitatoria (ley de gravitación universal)</strong><span>Calcula la fuerza de atracción gravitatoria entre dos masas con la ley de Newton, F = G · m₁ · m₂ / r², y la gravedad en la superficie.</span></a><a class="tarjeta" href="../peso-en-otros-planetas/"><strong>Calculadora de tu peso en la Luna, Marte y los demás planetas</strong><span>Pon tu peso en la Tierra y descubre cuánto pesarías en la Luna, Marte, Júpiter, Saturno y los demás planetas, con la gravedad de cada uno según la NASA.</span></a><a class="tarjeta" href="../caida-libre/"><strong>Caída libre: tiempo y velocidad de caída</strong><span>Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.</span></a><a class="tarjeta" href="../presion-atmosferica-altitud/"><strong>Calculadora de presión atmosférica según la altitud</strong><span>Calcula la presión atmosférica, la temperatura y la densidad del aire a una altitud con el modelo de la atmósfera estándar internacional (ISA).</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "lat", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "m", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.lat >= -90 && v.lat <= 90)) return "La latitud tiene que estar entre −90° y 90°.";
+if (!(v.h > -11000 && v.h < 100000)) return "Pon una altitud razonable, en metros.";
+var s2 = Math.pow(Math.sin(v.lat * Math.PI / 180), 2);
+var g0 = 9.7803253359 * (1 + 0.00193185265241 * s2) / Math.sqrt(1 - 0.00669437999013 * s2);
+var g = g0 - 3.086e-6 * v.h;
+function f5(x) { return x.toFixed(5).replace(".", ","); }
+var r = [["Gravedad en ese lugar (m/s²)", f5(g), "texto"], ["Gravedad al nivel del mar en esa latitud (m/s²)", f5(g0), "texto"],
+         ["Diferencia con la gravedad estándar de 9,80665 m/s²", (g / 9.80665 - 1) * 100, "pct"]];
+if (v.m > 0) { r.push(["Peso del objeto (newtons)", v.m * g, "num"]);
+  r.push(["Lo que marcaría una báscula de muelle calibrada con la gravedad estándar (kg)", (v.m * g / 9.80665).toFixed(3).replace(".", ","), "texto"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
