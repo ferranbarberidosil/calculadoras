@@ -4032,7 +4032,7 @@ return r;
         "titulo": "Calculadora de masa choux para profiteroles, lionesas o éclairs",
         "titulo_seo": "Cantidades de pasta choux: huevos, harina y mantequilla para profiteroles",
         "categoria": "cocina-y-recetas",
-        "descripcion": "Calcula el agua, la mantequilla, la harina y los huevos de la pasta choux para hacer profiteroles, lionesas o éclairs según las piezas, y cuánto relleno necesitas.",
+        "descripcion": "Calcula el agua, la mantequilla, la harina y los huevos de la pasta choux para profiteroles, lionesas o éclairs, y el relleno que necesitas.",
         "palabras": ["pasta choux cantidades", "receta profiteroles cantidades", "masa lionesas", "cuantos huevos pasta choux", "masa eclairs", "masa bocaditos de nata"],
         "intro": "Elige qué vas a hacer y cuántas piezas. El peso en crudo de cada una ya viene puesto según el tipo.",
         "campos": [
