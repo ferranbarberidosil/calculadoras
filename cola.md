@@ -977,3 +977,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] presion-neumaticos-bicicleta — publicada el 2026-12-24
 - [x] salto-vertical-potencia — publicada el 2026-12-24
 - [x] ritmo-carrera-desnivel — publicada el 2026-12-24
+- [x] grados-dia-cultivo — publicada el 2026-12-24
+- [x] invernadero-calefaccion — publicada el 2026-12-24
+- [x] lena-poder-calorifico — publicada el 2026-12-24
+- [x] pienso-ganado-consumo — publicada el 2026-12-24
+- [x] densidad-siembra-cultivos — publicada el 2026-12-24

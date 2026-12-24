@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grados-día de cultivo: integral térmica para prever floración y cosecha | TodoCalcula</title>
+<meta name="description" content="Calcula los grados-día acumulados con la temperatura máxima y mínima, y cuántos días faltan para la floración, la cosecha o una plaga.">
+<link rel="canonical" href="https://todocalcula.es/grados-dia-cultivo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grados-día de cultivo: integral térmica para prever floración y cosecha | TodoCalcula">
+<meta property="og:description" content="Calcula los grados-día acumulados con la temperatura máxima y mínima, y cuántos días faltan para la floración, la cosecha o una plaga.">
+<meta property="og:url" content="https://todocalcula.es/grados-dia-cultivo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de grados-día de un cultivo (integral térmica)", "url": "https://todocalcula.es/grados-dia-cultivo/", "description": "Calcula los grados-día acumulados con la temperatura máxima y mínima, y cuántos días faltan para la floración, la cosecha o una plaga.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es mejor hacerlo día a día?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: con los datos diarios de una estación meteorológica el cálculo es más exacto. Con medias de todo el periodo la estimación es buena si las temperaturas no cruzan mucho la base."}}, {"@type": "Question", "name": "¿Qué pasa si la mínima está por debajo de la base?", "acceptedAnswer": {"@type": "Answer", "text": "El método simple de la media ya lo tiene en cuenta en parte; si la media diaria no supera la base, ese día suma 0."}}, {"@type": "Question", "name": "¿Dónde encuentro los grados-día que necesita mi cultivo?", "acceptedAnswer": {"@type": "Answer", "text": "En la ficha técnica de la variedad (por ejemplo, el ciclo FAO del maíz) o en los boletines de avisos de sanidad vegetal de tu comunidad autónoma."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Jardín y campo", "item": "https://todocalcula.es/categoria/jardin-y-campo/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de grados-día de un cultivo (integral térmica)", "item": "https://todocalcula.es/grados-dia-cultivo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/jardin-y-campo/">Jardín y campo</a> › <span>Calculadora de grados-día de un cultivo (integral térmica)</span></nav>
+  <h1>Calculadora de grados-día de un cultivo (integral térmica)</h1>
+  <p class="intro">Pon la temperatura máxima y mínima media del periodo, los días y la temperatura base de tu cultivo o plaga. Si sabes cuántos grados-día necesita, verás los días que faltan.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tx"><span class="et">Temperatura máxima media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tx" name="tx" value="28"><span>°C</span></div></label><label class="campo" for="tn"><span class="et">Temperatura mínima media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tn" name="tn" value="14"><span>°C</span></div></label><label class="campo" for="dias"><span class="et">Días del periodo</span><input type="number" inputmode="decimal" step="1" min="1" id="dias" name="dias" value="30"></label><label class="campo" for="tb"><span class="et">Temperatura base del cultivo o plaga</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tb" name="tb" value="10"><span>°C</span></div></label><label class="campo" for="ts"><span class="et">Temperatura de tope (0 si no tiene)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="ts" name="ts" value="30"><span>°C</span></div></label><label class="campo" for="obj"><span class="et">Grados-día que necesita (0 si no lo sabes)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="obj" name="obj" value="800"><span>°C·día</span></div></label><label class="campo" for="ac"><span class="et">Grados-día ya acumulados antes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ac" name="ac" value="0"><span>°C·día</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué son los grados-día</h2>
+<p>Las plantas y los insectos se desarrollan más deprisa con calor. Por debajo de una temperatura base no avanzan, y por encima de ella avanzan en proporción a los grados de más. Sumando ese exceso día a día se obtiene la integral térmica, que predice mejor que el calendario cuándo florecerá un cultivo, cuándo se podrá cosechar o cuándo aparecerá una plaga.</p>
+<code class="formula">grados-día de un día = (T máx + T mín) / 2 − T base &nbsp;(si sale negativo, 0)</code>
+<p>Muchos cultivos, como el maíz, se calculan además con un tope: las temperaturas por encima de unos 30 °C no aceleran más el desarrollo, así que se cuentan como 30 °C.</p>
+<h2>Ejemplo</h2>
+<p>Con máximas de 28 °C, mínimas de 14 °C y base 10 °C: (28 + 14) / 2 − 10 = 11 grados-día al día. En 30 días se acumulan <strong>330 °C·día</strong>. Si el cultivo necesita 800, faltan 470, unos 43 días más con temperaturas parecidas.</p>
+<h2>Temperaturas base orientativas</h2>
+<p>El maíz y el sorgo usan habitualmente 10 °C (con tope de 30 °C); el trigo, la cebada y el guisante, entre 0 y 5 °C; el tomate y el pimiento, alrededor de 10 °C. Para plagas, la base y los grados-día de cada fase los publican las estaciones de avisos fitosanitarios de cada comunidad, y el ciclo de cada variedad de maíz, su ficha técnica.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es mejor hacerlo día a día?</summary><p>Sí: con los datos diarios de una estación meteorológica el cálculo es más exacto. Con medias de todo el periodo la estimación es buena si las temperaturas no cruzan mucho la base.</p></details><details><summary>¿Qué pasa si la mínima está por debajo de la base?</summary><p>El método simple de la media ya lo tiene en cuenta en parte; si la media diaria no supera la base, ese día suma 0.</p></details><details><summary>¿Dónde encuentro los grados-día que necesita mi cultivo?</summary><p>En la ficha técnica de la variedad (por ejemplo, el ciclo FAO del maíz) o en los boletines de avisos de sanidad vegetal de tu comunidad autónoma.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../calendario-siembra-cosecha/"><strong>Calculadora de fecha de cosecha según la siembra</strong><span>Calcula cuándo podrás cosechar tomates, lechugas, calabacines, patatas y otras hortalizas según la fecha de siembra o de trasplante.</span></a><a class="tarjeta" href="../rendimiento-cosecha-hectarea/"><strong>Calculadora de rendimiento de una cosecha por hectárea</strong><span>Calcula el rendimiento de tu cosecha en kilos y toneladas por hectárea y por metro cuadrado, y estima la producción y el valor de toda la finca.</span></a><a class="tarjeta" href="../dosis-fitosanitario/"><strong>Calculadora de dosis de fitosanitario para el pulverizador</strong><span>Calcula cuántos mililitros o gramos de producto echar en la mochila o el depósito del pulverizador según la dosis de la etiqueta (%, ml/l, cc/hl o l/ha).</span></a><a class="tarjeta" href="../goteo-tiempo-riego/"><strong>Calculadora de tiempo de riego por goteo</strong><span>Calcula cuántos minutos regar con goteo para dar a cada planta los litros que necesita, según los goteros y su caudal, y el caudal total del sector.</span></a><a class="tarjeta" href="../semillas-cesped/"><strong>Calculadora de semillas de césped por metro cuadrado</strong><span>Calcula cuántos kilos de semilla de césped necesitas para sembrar o resembrar un jardín según los metros cuadrados, y cuántos sacos comprar.</span></a><a class="tarjeta" href="../tierra-macetas-litros/"><strong>Calculadora de litros de sustrato para macetas y jardineras</strong><span>Calcula cuántos litros de tierra o sustrato caben en tus macetas redondas o jardineras rectangulares y cuántos sacos necesitas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tx", "tipo": "numero"}, {"id": "tn", "tipo": "numero"}, {"id": "dias", "tipo": "numero"}, {"id": "tb", "tipo": "numero"}, {"id": "ts", "tipo": "numero"}, {"id": "obj", "tipo": "numero"}, {"id": "ac", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (isNaN(v.tx) || isNaN(v.tn) || isNaN(v.tb)) return "Pon las temperaturas y la temperatura base.";
+if (v.tx < v.tn) return "La temperatura máxima no puede ser menor que la mínima.";
+if (!(v.dias >= 1)) return "Pon cuántos días dura el periodo.";
+var mx = v.tx, mn = v.tn;
+if (v.ts > 0) { if (v.ts <= v.tb) return "La temperatura de tope tiene que ser mayor que la base."; mx = Math.min(mx, v.ts); mn = Math.min(mn, v.ts); }
+var gd = Math.max(0, (mx + mn) / 2 - v.tb), per = gd * Math.round(v.dias), tot = per + (v.ac > 0 ? v.ac : 0);
+var res = [["Grados-día acumulados en el periodo", per, "num"], ["Grados-día por día", gd, "num"], ["Total acumulado", tot, "num"]];
+if (v.obj > 0) {
+  if (tot >= v.obj) res.push(["Situación", "Ya se ha alcanzado la integral térmica necesaria.", "texto"]);
+  else { res.push(["Grados-día que faltan", v.obj - tot, "num"]);
+    res.push(["Días que faltan con esas temperaturas", gd > 0 ? (v.obj - tot) / gd : "Con estas temperaturas no avanza (no se supera la base)", gd > 0 ? "dias" : "texto"]); }
+}
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

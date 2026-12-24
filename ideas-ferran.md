@@ -200,11 +200,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] estanque-bomba-caudal — litros de un estanque y caudal de la bomba y el filtro (jardin-y-campo)
 - [x] germinacion-semillas-siembra — semillas a sembrar según la germinación y las pérdidas (jardin-y-campo)
 - [x] tepe-cesped-rollos — rollos de tepe o césped en rollo para un jardín y su coste (jardin-y-campo)
-- [ ] grados-dia-cultivo — grados-día acumulados para prever la floración, la cosecha o las plagas (jardin-y-campo)
-- [ ] invernadero-calefaccion — potencia de calefacción necesaria para un invernadero (jardin-y-campo)
-- [ ] lena-poder-calorifico — calor que da la leña según la especie y la humedad (jardin-y-campo)
-- [ ] pienso-ganado-consumo — pienso o forraje al mes para ovejas, cabras, cerdos o caballos (jardin-y-campo)
-- [ ] densidad-siembra-cultivos — plantas por metro cuadrado y semillas para cada cultivo del huerto (jardin-y-campo)
+- [x] grados-dia-cultivo — grados-día acumulados para prever la floración, la cosecha o las plagas (jardin-y-campo)
+- [x] invernadero-calefaccion — potencia de calefacción necesaria para un invernadero (jardin-y-campo)
+- [x] lena-poder-calorifico — calor que da la leña según la especie y la humedad (jardin-y-campo)
+- [x] pienso-ganado-consumo — pienso o forraje al mes para ovejas, cabras, cerdos o caballos (jardin-y-campo)
+- [x] densidad-siembra-cultivos — plantas por metro cuadrado y semillas para cada cultivo del huerto (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 

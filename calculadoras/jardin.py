@@ -1503,4 +1503,240 @@ return res;
         ],
         "relacionadas": ["semillas-cesped", "riego-jardin-litros", "abono-npk"],
     },
+    {
+        "slug": "grados-dia-cultivo",
+        "titulo": "Calculadora de grados-día de un cultivo (integral térmica)",
+        "titulo_seo": "Grados-día de cultivo: integral térmica para prever floración y cosecha",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los grados-día acumulados con la temperatura máxima y mínima, y cuántos días faltan para la floración, la cosecha o una plaga.",
+        "palabras": ["grados dia cultivo", "integral termica", "calcular grados dia", "grados dia maiz", "grados dia plagas", "temperatura base cultivo", "gdd agricultura"],
+        "intro": "Pon la temperatura máxima y mínima media del periodo, los días y la temperatura base de tu cultivo o plaga. Si sabes cuántos grados-día necesita, verás los días que faltan.",
+        "campos": [
+            {"id": "tx", "etiqueta": "Temperatura máxima media", "valor": 28, "paso": "any", "unidad": "°C"},
+            {"id": "tn", "etiqueta": "Temperatura mínima media", "valor": 14, "paso": "any", "unidad": "°C"},
+            {"id": "dias", "etiqueta": "Días del periodo", "valor": 30, "paso": 1, "min": 1},
+            {"id": "tb", "etiqueta": "Temperatura base del cultivo o plaga", "valor": 10, "paso": "any", "unidad": "°C"},
+            {"id": "ts", "etiqueta": "Temperatura de tope (0 si no tiene)", "valor": 30, "paso": "any", "unidad": "°C"},
+            {"id": "obj", "etiqueta": "Grados-día que necesita (0 si no lo sabes)", "valor": 800, "paso": "any", "min": 0, "unidad": "°C·día"},
+            {"id": "ac", "etiqueta": "Grados-día ya acumulados antes", "valor": 0, "paso": "any", "min": 0, "unidad": "°C·día"},
+        ],
+        "calculo": r"""
+if (isNaN(v.tx) || isNaN(v.tn) || isNaN(v.tb)) return "Pon las temperaturas y la temperatura base.";
+if (v.tx < v.tn) return "La temperatura máxima no puede ser menor que la mínima.";
+if (!(v.dias >= 1)) return "Pon cuántos días dura el periodo.";
+var mx = v.tx, mn = v.tn;
+if (v.ts > 0) { if (v.ts <= v.tb) return "La temperatura de tope tiene que ser mayor que la base."; mx = Math.min(mx, v.ts); mn = Math.min(mn, v.ts); }
+var gd = Math.max(0, (mx + mn) / 2 - v.tb), per = gd * Math.round(v.dias), tot = per + (v.ac > 0 ? v.ac : 0);
+var res = [["Grados-día acumulados en el periodo", per, "num"], ["Grados-día por día", gd, "num"], ["Total acumulado", tot, "num"]];
+if (v.obj > 0) {
+  if (tot >= v.obj) res.push(["Situación", "Ya se ha alcanzado la integral térmica necesaria.", "texto"]);
+  else { res.push(["Grados-día que faltan", v.obj - tot, "num"]);
+    res.push(["Días que faltan con esas temperaturas", gd > 0 ? (v.obj - tot) / gd : "Con estas temperaturas no avanza (no se supera la base)", gd > 0 ? "dias" : "texto"]); }
+}
+return res;
+""",
+        "explicacion": """
+<h2>Qué son los grados-día</h2>
+<p>Las plantas y los insectos se desarrollan más deprisa con calor. Por debajo de una temperatura base no avanzan, y por encima de ella avanzan en proporción a los grados de más. Sumando ese exceso día a día se obtiene la integral térmica, que predice mejor que el calendario cuándo florecerá un cultivo, cuándo se podrá cosechar o cuándo aparecerá una plaga.</p>
+<code class="formula">grados-día de un día = (T máx + T mín) / 2 − T base &nbsp;(si sale negativo, 0)</code>
+<p>Muchos cultivos, como el maíz, se calculan además con un tope: las temperaturas por encima de unos 30 °C no aceleran más el desarrollo, así que se cuentan como 30 °C.</p>
+<h2>Ejemplo</h2>
+<p>Con máximas de 28 °C, mínimas de 14 °C y base 10 °C: (28 + 14) / 2 − 10 = 11 grados-día al día. En 30 días se acumulan <strong>330 °C·día</strong>. Si el cultivo necesita 800, faltan 470, unos 43 días más con temperaturas parecidas.</p>
+<h2>Temperaturas base orientativas</h2>
+<p>El maíz y el sorgo usan habitualmente 10 °C (con tope de 30 °C); el trigo, la cebada y el guisante, entre 0 y 5 °C; el tomate y el pimiento, alrededor de 10 °C. Para plagas, la base y los grados-día de cada fase los publican las estaciones de avisos fitosanitarios de cada comunidad, y el ciclo de cada variedad de maíz, su ficha técnica.</p>
+""",
+        "faq": [
+            ("¿Es mejor hacerlo día a día?", "Sí: con los datos diarios de una estación meteorológica el cálculo es más exacto. Con medias de todo el periodo la estimación es buena si las temperaturas no cruzan mucho la base."),
+            ("¿Qué pasa si la mínima está por debajo de la base?", "El método simple de la media ya lo tiene en cuenta en parte; si la media diaria no supera la base, ese día suma 0."),
+            ("¿Dónde encuentro los grados-día que necesita mi cultivo?", "En la ficha técnica de la variedad (por ejemplo, el ciclo FAO del maíz) o en los boletines de avisos de sanidad vegetal de tu comunidad autónoma."),
+        ],
+        "relacionadas": ["calendario-siembra-cosecha", "rendimiento-cosecha-hectarea", "dosis-fitosanitario"],
+    },
+    {
+        "slug": "invernadero-calefaccion",
+        "titulo": "Calculadora de calefacción para un invernadero: potencia necesaria",
+        "titulo_seo": "Potencia de calefacción de un invernadero según cubierta y tamaño",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los vatios de calefacción que necesita tu invernadero según sus medidas, el material de la cubierta y la temperatura exterior mínima.",
+        "palabras": ["calefaccion invernadero", "potencia estufa invernadero", "calentar invernadero", "perdidas calor invernadero", "cuantos vatios invernadero", "invernadero helada"],
+        "intro": "Pon las medidas de tu invernadero de tejado a dos aguas, el material de la cubierta, la temperatura que quieres dentro y la mínima que hace fuera.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "hl", "etiqueta": "Altura de las paredes laterales", "valor": 1.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "hc", "etiqueta": "Altura en la cumbrera", "valor": 2.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "u", "etiqueta": "Cubierta", "tipo": "opciones", "valor": "6.8",
+             "opciones": [("6.8", "Plástico de una capa"), ("4", "Plástico doble con cámara de aire"), ("6.2", "Vidrio simple"), ("3.5", "Policarbonato celular")]},
+            {"id": "n", "etiqueta": "Estanqueidad", "tipo": "opciones", "valor": "1.5",
+             "opciones": [("1", "Nuevo y bien cerrado"), ("1.5", "Normal"), ("3", "Viejo o con rendijas")]},
+            {"id": "ti", "etiqueta": "Temperatura que quieres dentro", "valor": 10, "paso": "any", "unidad": "°C"},
+            {"id": "te", "etiqueta": "Temperatura mínima exterior", "valor": -3, "paso": "any", "unidad": "°C"},
+            {"id": "hrs", "etiqueta": "Horas de calefacción por noche", "valor": 10, "paso": "any", "min": 0, "unidad": "h"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.a > 0) || !(v.hl > 0)) return "Pon el largo, el ancho y la altura de las paredes.";
+var hc = v.hc > v.hl ? v.hc : v.hl, dt = v.ti - v.te;
+if (!(dt > 0)) return "La temperatura de dentro tiene que ser mayor que la de fuera para que haga falta calefacción.";
+var f = hc - v.hl, sup = 2 * v.l * v.hl + 2 * (v.a * v.hl + v.a * f / 2) + 2 * v.l * Math.sqrt(v.a * v.a / 4 + f * f);
+var vol = v.l * (v.a * v.hl + v.a * f / 2);
+var qc = sup * Number(v.u) * dt, qi = 0.33 * Number(v.n) * vol * dt, q = qc + qi;
+return [["Potencia de calefacción necesaria (W)", q, "int"], ["En kilovatios (kW)", q / 1000, "num"],
+        ["Pérdidas por la cubierta (W)", qc, "int"], ["Pérdidas por las rendijas (W)", qi, "int"],
+        ["Superficie de cubierta (m²)", sup, "num"], ["Volumen de aire (m³)", vol, "num"],
+        ["Energía en una noche tan fría (kWh, máximo)", q / 1000 * (v.hrs > 0 ? v.hrs : 0), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El calor se escapa sobre todo a través de la cubierta, y un poco con el aire que entra por las rendijas:</p>
+<code class="formula">potencia (W) = superficie · U · ΔT + 0,33 · renovaciones/hora · volumen · ΔT</code>
+<p>ΔT es la diferencia entre la temperatura de dentro y la de fuera. U es la transmitancia de la cubierta (W/m²·K); se usan valores de referencia habituales: 6,8 para plástico de una capa, 6,2 para vidrio simple, 4 para plástico doble inflado y 3,5 para policarbonato celular. 0,33 Wh/m³·K es el calor necesario para calentar el aire.</p>
+<h2>Ejemplo</h2>
+<p>Un invernadero de 6 × 3 m, con paredes de 1,5 m y cumbrera a 2,5 m, tiene 51,6 m² de cubierta y 36 m³ de aire. Con plástico de una capa, 10 °C dentro y −3 °C fuera (ΔT = 13): 51,6 · 6,8 · 13 = 4.564 W por la cubierta y 0,33 · 1,5 · 36 · 13 = 232 W por las rendijas. En total, unos <strong>4.800 W</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es la potencia para la noche más fría que indiques: elige una estufa algo mayor. La energía de la noche es un máximo, porque normalmente no hace esa mínima todas las horas. Con viento fuerte las pérdidas suben; una lámina de plástico de burbujas por dentro o una pantalla térmica pueden reducirlas casi a la mitad.</p>
+""",
+        "faq": [
+            ("¿Qué temperatura mínima tengo que mantener?", "Para proteger plantas de las heladas basta con 3 a 5 °C. Para que crezcan hortalizas de verano en invierno, de 10 a 15 °C, lo que multiplica el gasto."),
+            ("¿Sirve para invernaderos de túnel?", "Como aproximación sí: pon como altura de las paredes la mitad de la altura total y como cumbrera la altura máxima."),
+            ("¿Cuánto cuesta calentarlo?", "Multiplica los kWh por el precio de tu energía. Con electricidad a 0,15 €/kWh, 48 kWh en una noche serían unos 7 €."),
+        ],
+        "relacionadas": ["lena-poder-calorifico", "deposito-agua-lluvia", "germinacion-semillas-siembra"],
+    },
+    {
+        "slug": "lena-poder-calorifico",
+        "titulo": "Calculadora del poder calorífico de la leña según la especie y la humedad",
+        "titulo_seo": "Poder calorífico de la leña: kWh por kilo según humedad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuánto calor da la leña en kWh por kilo según si es de frondosa o de conífera y su humedad, y a cuántos litros de gasóleo equivale.",
+        "palabras": ["poder calorifico leña", "kwh por kilo leña", "humedad leña calor", "leña encina kwh", "leña pino poder calorifico", "leña seca o humeda", "leña equivalente gasoil"],
+        "intro": "Elige el tipo de madera, pon su humedad y los kilos que vas a quemar. Si mides la humedad con un higrómetro de púas, indica que es sobre madera seca.",
+        "campos": [
+            {"id": "esp", "etiqueta": "Tipo de madera", "tipo": "opciones", "valor": "18.5",
+             "opciones": [("18.5", "Frondosa: encina, roble, haya, olivo, fresno, almendro"), ("19.2", "Conífera: pino, abeto, ciprés")]},
+            {"id": "h", "etiqueta": "Humedad", "valor": 20, "paso": "any", "min": 0, "max": 150, "unidad": "%"},
+            {"id": "base", "etiqueta": "La humedad está medida", "tipo": "opciones", "valor": "humeda",
+             "opciones": [("humeda", "Sobre el peso total (en húmedo)"), ("seca", "Sobre la madera seca (higrómetro de púas)")]},
+            {"id": "kg", "etiqueta": "Leña", "valor": 100, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ef", "etiqueta": "Rendimiento de la estufa o chimenea", "valor": 70, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.h >= 0)) return "Pon la humedad de la leña.";
+var w = v.base === "seca" ? v.h / (100 + v.h) : v.h / 100;
+if (w >= 0.9) return "Esa humedad es demasiado alta. Revisa el dato.";
+var pci = Number(v.esp) * (1 - w) - 2.443 * w;
+if (!(pci > 0)) return "Con esa humedad la leña casi no da calor.";
+var kwh = pci / 3.6, kg = v.kg > 0 ? v.kg : 0, ef = (v.ef > 0 ? v.ef : 100) / 100;
+return [["Poder calorífico (kWh por kg)", kwh, "num"], ["Poder calorífico (MJ por kg)", pci, "num"],
+        ["Calor total de la leña (kWh)", kwh * kg, "num"], ["Calor útil en la casa (kWh)", kwh * kg * ef, "num"],
+        ["Equivale a litros de gasóleo (calor total)", kwh * kg / 10, "num"],
+        ["Humedad sobre peso total", w * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La madera seca da casi lo mismo por kilo sea cual sea la especie: unos 18,5 MJ/kg las frondosas y algo más las coníferas por su resina. Lo que cambia mucho es el agua: pesa sin dar calor y además hay que evaporarla. El poder calorífico inferior se calcula así:</p>
+<code class="formula">PCI (MJ/kg) = PCI seco · (1 − w) − 2,443 · w &nbsp;&nbsp; kWh = MJ / 3,6</code>
+<p>w es la humedad sobre el peso total, en tanto por uno, y 2,443 MJ/kg el calor que se gasta en evaporar el agua. Si la humedad se mide sobre madera seca (u), se pasa con w = u / (1 + u).</p>
+<h2>Ejemplo</h2>
+<p>Encina con un 20 % de humedad: 18,5 · 0,8 − 2,443 · 0,2 = 14,31 MJ/kg, es decir, <strong>3,98 kWh por kilo</strong>. 100 kg dan 398 kWh, y en una estufa con un 70 % de rendimiento llegan a la casa 278 kWh, como unos 40 litros de gasóleo (un litro da unos 10 kWh).</p>
+<h2>Por qué importa la humedad</h2>
+<p>La leña recién cortada tiene un 40-50 % de agua y da menos de la mitad de calor útil que la seca, ensucia el cristal y la chimenea y produce más humo. Lo recomendable es quemarla por debajo del 20 %, tras uno o dos años apilada a cubierto y ventilada.</p>
+""",
+        "faq": [
+            ("¿Por qué la encina calienta más que el pino si da lo mismo por kilo?", "Porque es mucho más densa: en el mismo volumen hay casi el doble de kilos, así que una carga de la estufa dura más y da más calor."),
+            ("¿Qué humedad mide un higrómetro de leña?", "La mayoría mide sobre madera seca: un 25 % en el aparato equivale a un 20 % sobre el peso total. Elige esa opción en el campo de cómo está medida."),
+            ("¿Qué rendimiento tiene mi estufa?", "Una chimenea abierta, entre el 10 y el 30 %; una de cassette o insert, del 60 al 75 %; una estufa moderna de leña, del 70 al 85 %."),
+        ],
+        "relacionadas": ["lena-estereo-kilos", "potencia-motosierra-cortacesped", "invernadero-calefaccion"],
+    },
+    {
+        "slug": "pienso-ganado-consumo",
+        "titulo": "Calculadora de pienso y forraje al mes para ovejas, cabras, vacas o caballos",
+        "titulo_seo": "Cuánto come una oveja, cabra, vaca o caballo al mes: forraje y pienso",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de heno, hierba, ensilado o pienso que comen al día y al mes tus ovejas, cabras, vacas o caballos según su peso y número.",
+        "palabras": ["cuanto come una oveja", "consumo pienso cabras", "cuanto heno come un caballo", "forraje vacas al mes", "kilos alimento ganado", "materia seca ganado"],
+        "intro": "Elige el animal, su peso medio y cuántos tienes, y el alimento que les das. El cálculo parte de la materia seca que come cada especie al día.",
+        "campos": [
+            {"id": "esp", "etiqueta": "Animal", "tipo": "opciones", "valor": "oveja",
+             "opciones": [("oveja", "Ovejas"), ("cabra", "Cabras"), ("vaca", "Vacas de carne o terneros"), ("caballo", "Caballos, burros o ponis")]},
+            {"id": "p", "etiqueta": "Peso medio de cada animal", "valor": 60, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "n", "etiqueta": "Número de animales", "valor": 20, "paso": 1, "min": 1},
+            {"id": "al", "etiqueta": "Alimento", "tipo": "opciones", "valor": "88",
+             "opciones": [("88", "Heno o paja (88 % materia seca)"), ("35", "Ensilado (35 % materia seca)"), ("20", "Hierba fresca (20 % materia seca)"), ("88p", "Pienso compuesto (88 % materia seca)")]},
+            {"id": "frac", "etiqueta": "Parte de la ración con este alimento", "valor": 100, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "dias", "etiqueta": "Días", "valor": 30, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.p > 0) || !(v.n >= 1)) return "Pon el peso de los animales y cuántos son.";
+var pct = {oveja: 2.5, cabra: 3, vaca: 2.5, caballo: 2}[v.esp]; if (!pct) return "Elige el animal.";
+var ms = pct / 100 * v.p, frac = (v.frac > 0 ? Math.min(v.frac, 100) : 100) / 100, pms = parseFloat(v.al) / 100;
+var dia = ms * frac / pms, n = Math.round(v.n), d = Math.round(v.dias > 0 ? v.dias : 30);
+return [["Alimento para todo el rebaño en el periodo (kg)", dia * n * d, "num"],
+        ["Por animal y día (kg)", dia, "num"], ["Para todo el rebaño al día (kg)", dia * n, "num"],
+        ["Materia seca por animal y día (kg)", ms, "num"],
+        ["En toneladas para el periodo", dia * n * d / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que come un rumiante o un caballo se mide en materia seca, el alimento sin su agua. Cada especie ingiere al día un porcentaje bastante estable de su peso vivo, y los kilos reales de alimento dependen de cuánta agua lleva:</p>
+<code class="formula">kg de alimento al día = peso · % de ingesta / % de materia seca del alimento</code>
+<p>Se usan valores de mantenimiento habituales: ovejas y vacas de carne, un 2,5 % del peso en materia seca; cabras, un 3 %; caballos, un 2 %.</p>
+<h2>Ejemplo</h2>
+<p>20 ovejas de 60 kg comen 60 · 2,5 % = 1,5 kg de materia seca al día cada una. Con heno al 88 % son 1,5 / 0,88 = 1,70 kg de heno por oveja y día. Para el rebaño, en 30 días: 1,70 · 20 · 30 = <strong>1.023 kg</strong>, algo más de una tonelada.</p>
+<h2>Cómo ajustarlo</h2>
+<p>Es una ración de mantenimiento. Las hembras al final de la gestación o dando leche, los animales en crecimiento y los caballos que trabajan comen más (hasta un 3-4 % del peso); y siempre se desperdicia algo en el comedero. Si combinas alimentos, calcula cada uno con su parte de la ración. Para cerdos y aves se usan las tablas del fabricante del pienso, porque su ración es casi todo pienso compuesto.</p>
+""",
+        "faq": [
+            ("¿Cuánto heno come un caballo al día?", "Un caballo de 500 kg come unos 10 kg de materia seca, unos 11-12 kg de heno al día si no tiene pasto."),
+            ("¿Y si el ganado pasta parte del día?", "Pon en «Parte de la ración» el porcentaje que les das en el establo; el resto lo comen en el campo."),
+            ("¿Cuánta agua beben?", "Mucho más que lo que comen: una oveja, de 4 a 8 litros al día; una vaca, de 40 a 60; un caballo, de 25 a 45, más con calor."),
+        ],
+        "relacionadas": ["heno-pacas-animales", "gallinas-huevos", "gestacion-animales-granja"],
+    },
+    {
+        "slug": "densidad-siembra-cultivos",
+        "titulo": "Calculadora de plantas por metro cuadrado y semillas para el huerto",
+        "titulo_seo": "Plantas por m² y semillas necesarias para cada cultivo del huerto",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Elige el cultivo y la superficie: te dice el marco de plantación, cuántas plantas caben, cuántas semillas necesitas y su peso aproximado.",
+        "palabras": ["plantas por metro cuadrado", "cuantas semillas necesito", "densidad siembra huerto", "marco plantacion tomate", "cuantas plantas de lechuga por metro", "gramos semilla zanahoria"],
+        "intro": "Elige el cultivo, pon los metros cuadrados que le vas a dedicar y el porcentaje de germinación que indica el sobre de semillas.",
+        "campos": [
+            {"id": "c", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "tomate",
+             "opciones": [("tomate", "Tomate"), ("pimiento", "Pimiento"), ("berenjena", "Berenjena"), ("calabacin", "Calabacín"), ("pepino", "Pepino"),
+                          ("lechuga", "Lechuga"), ("cebolla", "Cebolla"), ("zanahoria", "Zanahoria"), ("rabano", "Rábano"), ("espinaca", "Espinaca"),
+                          ("judia", "Judía verde de mata baja"), ("guisante", "Guisante"), ("haba", "Haba"), ("maiz", "Maíz dulce")]},
+            {"id": "m2", "etiqueta": "Superficie", "valor": 10, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "g", "etiqueta": "Germinación de las semillas", "valor": 80, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var T = {tomate: [100, 50, 300, "semillero"], pimiento: [70, 40, 150, "semillero"], berenjena: [80, 50, 200, "semillero"],
+ calabacin: [100, 100, 7, "directa"], pepino: [100, 50, 35, "directa"], lechuga: [30, 30, 800, "semillero"],
+ cebolla: [30, 10, 250, "semillero"], zanahoria: [25, 5, 800, "directa"], rabano: [20, 5, 100, "directa"],
+ espinaca: [30, 8, 90, "directa"], judia: [50, 10, 4, "directa"], guisante: [50, 5, 4, "directa"],
+ haba: [60, 20, 1, "directa"], maiz: [75, 25, 6, "directa"]};
+var t = T[v.c]; if (!t) return "Elige un cultivo.";
+if (!(v.m2 > 0)) return "Pon la superficie en metros cuadrados.";
+var g = (v.g > 0 ? Math.min(v.g, 100) : 100) / 100, pm2 = 10000 / (t[0] * t[1]), pl = Math.floor(pm2 * v.m2), sem = Math.ceil(pl / g);
+return [["Plantas que caben", pl, "int"], ["Plantas por metro cuadrado", pm2, "num"],
+        ["Marco de plantación", t[0] + " cm entre filas × " + t[1] + " cm entre plantas", "texto"],
+        ["Semillas necesarias (con la germinación)", sem, "int"], ["Peso aproximado de semilla (g)", sem / t[2], "num"],
+        ["Forma de siembra habitual", t[3] === "semillero" ? "En semillero y trasplante" : "Directa en el suelo", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada cultivo necesita un espacio entre filas y entre plantas (el marco de plantación). Las plantas por metro cuadrado salen de dividir un metro cuadrado (10.000 cm²) por el espacio de cada planta. Para las semillas se tiene en cuenta que no todas nacen:</p>
+<code class="formula">plantas/m² = 10.000 / (cm entre filas · cm entre plantas)<br>semillas = plantas / germinación</code>
+<h2>Ejemplo</h2>
+<p>Los tomates a 100 × 50 cm son 10.000 / 5.000 = 2 plantas por m². En 10 m² caben <strong>20 plantas</strong>; con un 80 % de germinación necesitas 25 semillas, menos de una décima de gramo (hay unas 300 semillas por gramo).</p>
+<h2>Valores orientativos</h2>
+<p>Los marcos y las semillas por gramo son valores medios de huerto familiar; cambian con la variedad (un tomate de mata baja necesita menos espacio que uno de enrame) y con el sistema de riego. Siembra siempre algo más de lo calculado para poder elegir las mejores plantas, y en los cultivos de siembra directa aclara después las sobrantes.</p>
+""",
+        "faq": [
+            ("¿Por qué el tomate y el pimiento van en semillero?", "Porque necesitan calor para germinar y tardan en crecer: se siembran a cubierto a finales de invierno y se trasplantan cuando pasan las heladas."),
+            ("¿Puedo poner las plantas más juntas?", "En bancales elevados con buen abono se puede reducir un 20-30 % la distancia, pero las plantas compiten más por la luz y aparecen más hongos."),
+            ("¿Cuántas semillas pongo por golpe?", "En siembra directa de semillas grandes (judías, habas, maíz) se suelen poner 2 o 3 por golpe y dejar la mejor; esta calculadora cuenta una semilla por planta."),
+        ],
+        "relacionadas": ["marco-plantacion", "produccion-huerto", "calendario-siembra-cosecha", "germinacion-semillas-siembra"],
+    },
 ]
