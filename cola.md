@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] masa-pan-hamburguesa — harina, leche, mantequilla y levadura para panes de hamburguesa según las unidades (cocina-y-recetas)
-- [ ] calorias-yoga-pilates — calorías en una clase de yoga o pilates según el peso, el tipo y los minutos (deporte-y-entrenamiento)
-- [ ] calorias-baile-zumba — calorías bailando o en una clase de zumba según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] ritmo-medio-maraton-objetivo — ritmo por kilómetro y tiempos de paso para un objetivo de media maratón (deporte-y-entrenamiento)
-- [ ] consumo-aparatos-en-espera — consumo y coste anual del router, la tele y los aparatos en modo espera (tecnologia-e-informatica)
 - [ ] almacenamiento-nas-anios — cuántos TB necesito en un NAS según lo que guardo cada mes, los años y el RAID (tecnologia-e-informatica)
 - [ ] profundidad-color-bits — colores posibles y tamaño de una imagen según los bits de color (tecnologia-e-informatica)
 - [ ] momento-inercia-figuras — momento de inercia de un disco, un cilindro, una esfera o una barra (ciencia)
@@ -1131,3 +1126,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] invernadero-ventilacion-renovaciones — publicada el 2026-12-24
 - [x] bizcocho-molde-cantidades — publicada el 2026-12-24
 - [x] caldo-huesos-proporciones — publicada el 2026-12-24
+- [x] masa-pan-hamburguesa — publicada el 2026-12-24
+- [x] calorias-yoga-pilates — publicada el 2026-12-24
+- [x] calorias-baile-zumba — publicada el 2026-12-24
+- [x] ritmo-medio-maraton-objetivo — publicada el 2026-12-24
+- [x] consumo-aparatos-en-espera — publicada el 2026-12-24

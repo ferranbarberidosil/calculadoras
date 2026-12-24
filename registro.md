@@ -211,3 +211,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Cocina, Deporte y Tecnología: cordero o cochinillo asado por personas, ritmo de carrera con calor, calorías haciendo pesas, calorías subiendo escaleras y compresión de un ZIP) | 1081 |
 | 2026-12-24 | 5 (publicadas directamente, Tecnología y Ciencia: cargas de una batería externa, coste de la luz de una tarjeta gráfica 24 h, energía elástica de un muelle, velocidad terminal y número de Reynolds; añadidas 15 ideas nuevas a cola.md) | 1086 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Cocina: tamaño de la compostera, dosis de fertirrigación, ventilación de un invernadero, cantidades de bizcocho según el molde y proporciones de caldo casero) | 1091 |
+| 2026-12-24 | 5 (publicadas directamente, Cocina, Deporte y Tecnología: panes de hamburguesa caseros, calorías en yoga o pilates, calorías bailando o en zumba, ritmo para una media maratón y consumo de los aparatos en espera) | 1096 |

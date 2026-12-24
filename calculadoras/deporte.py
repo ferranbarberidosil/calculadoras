@@ -2868,4 +2868,146 @@ return [["Calorías quemadas (kcal)", k, "int"], ["Tiempo subiendo (min)", min, 
         ],
         "relacionadas": ["calorias-caminar-pendiente", "marcha-nordica-pasos", "desnivel-tiempo-ruta", "calorias-saltar-comba"],
     },
+    {
+        "slug": "calorias-yoga-pilates",
+        "titulo": "Calculadora de calorías en una clase de yoga o pilates",
+        "titulo_seo": "Calorías quemadas haciendo yoga o pilates según el tipo, el peso y los minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en una clase de yoga (hatha, vinyasa, power, caliente) o de pilates según tu peso y los minutos, con el Compendio de 2024.",
+        "palabras": ["calorias yoga", "calorias pilates", "cuantas calorias se queman haciendo yoga", "calorias clase pilates", "calorias power yoga", "calorias yoga 1 hora"],
+        "intro": "Elige el tipo de clase y pon tu peso y cuánto dura.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 65, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Duración de la clase", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "tipo", "etiqueta": "Tipo de clase", "tipo": "opciones", "valor": "2.3",
+             "opciones": [("2.3", "Yoga hatha o yoga en general"), ("2.7", "Yoga vinyasa"), ("3.0", "Yoga caliente (bikram o hot yoga)"),
+                          ("3.5", "Saludos al sol seguidos"), ("4.0", "Power yoga"), ("2.0", "Yoga de respiración y relajación"),
+                          ("2.8", "Pilates en general"), ("1.8", "Pilates suelo tradicional, suave")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de la clase.";
+var met = Number(v.tipo), kh = met * v.peso, k = kh * v.min / 60;
+return [["Calorías quemadas (kcal)", k, "int"], ["Calorías por hora (kcal/h)", kh, "int"],
+        ["Calorías por minuto (kcal/min)", kh / 60, "num"], ["Calorías por encima del reposo (kcal)", (met - 1) * v.peso * v.min / 60, "int"],
+        ["Intensidad (METs)", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos (versión de 2024, códigos 02103 a 02185). Un MET es el gasto en reposo, alrededor de 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × horas</code>
+<ul>
+<li>Yoga de respiración y relajación: 2,0 METs. Yoga hatha o general: 2,3. Vinyasa: 2,7. Yoga caliente: 3,0. Saludos al sol: 3,5. Power yoga: 4,0.</li>
+<li>Pilates suelo tradicional: 1,8 METs. Pilates en general: 2,8.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una persona de 65 kg en una clase de yoga hatha de 60 minutos: 2,3 × 65 × 1 = <strong>unas 150 kcal</strong>. En una clase de power yoga de la misma duración gastaría 4 × 65 = 260 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El total incluye lo que gastarías igualmente sentado; la línea «por encima del reposo» es lo que de verdad añade la clase. El yoga y el pilates no gastan tantas calorías como correr o nadar, pero mejoran la fuerza del tronco, la movilidad y el equilibrio. Las clases con muchas posturas encadenadas y sin pausas se acercan al power yoga; las de estiramientos y relajación, a los valores más bajos.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una hora de yoga?", "Una persona de 65 kg quema unas 150 kcal en una hora de yoga hatha y unas 260 kcal en power yoga."),
+            ("¿Se quema más con yoga o con pilates?", "Son parecidos: una clase de pilates general (2,8 METs) gasta algo más que una de yoga hatha (2,3) y menos que el power yoga (4,0)."),
+            ("¿El yoga caliente quema muchas más calorías?", "Algo más, pero menos de lo que parece: se suda mucho por el calor, pero el gasto medido es de unos 3 METs, como una clase de pilates algo intensa."),
+        ],
+        "relacionadas": ["calorias-entrenamiento-pesas", "calorias-baile-zumba", "calorias-saltar-comba", "calorias-caminar-pendiente"],
+    },
+    {
+        "slug": "calorias-baile-zumba",
+        "titulo": "Calculadora de calorías bailando o en una clase de zumba",
+        "titulo_seo": "Calorías quemadas bailando: zumba, salsa, flamenco, baile de salón y aeróbic",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas bailando zumba, salsa, flamenco, ballet, bailes de salón o en una discoteca, según tu peso y los minutos.",
+        "palabras": ["calorias zumba", "calorias bailando", "cuantas calorias se queman bailando", "calorias clase zumba 1 hora", "calorias bailar salsa", "calorias flamenco"],
+        "intro": "Elige el tipo de baile y pon tu peso y los minutos que bailas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 65, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos bailando", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "tipo", "etiqueta": "Tipo de baile", "tipo": "opciones", "valor": "zc",
+             "opciones": [("zc", "Zumba en clase"), ("zv", "Zumba en casa con un vídeo"), ("ab", "Aeróbic de bajo impacto"),
+                          ("aa", "Aeróbic de alto impacto"), ("sp", "Salsa en pareja"), ("sv", "Salsa siguiendo un vídeo"),
+                          ("fl", "Flamenco"), ("ba", "Ballet, danza moderna o jazz (clase)"), ("sl", "Baile de salón lento"),
+                          ("sr", "Baile de salón rápido"), ("di", "Bailar en una discoteca o fiesta"), ("cl", "Claqué")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos que bailas.";
+var M = {zc: 6.5, zv: 5.5, ab: 4.8, aa: 8.0, sp: 4.8, sv: 6.3, fl: 8.5, ba: 5.0, sl: 3.0, sr: 5.5, di: 4.3, cl: 4.8};
+var met = M[v.tipo], kh = met * v.peso, k = kh * v.min / 60;
+return [["Calorías quemadas (kcal)", k, "int"], ["Calorías por hora (kcal/h)", kh, "int"],
+        ["Calorías por minuto (kcal/min)", kh / 60, "num"], ["Minutos para quemar 100 kcal", 100 / (kh / 60), "num"],
+        ["Intensidad (METs)", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos (versión de 2024: zumba y aeróbic, códigos 02005, 02006, 02310 y 02315; bailes, códigos 03010 a 03091). Un MET es el gasto en reposo, alrededor de 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × horas</code>
+<ul>
+<li>Zumba en clase: 6,5 METs; en casa con vídeo: 5,5.</li>
+<li>Aeróbic de bajo impacto: 4,8; de alto impacto: 8,0.</li>
+<li>Salsa en pareja: 4,8; siguiendo un vídeo: 6,3. Flamenco: 8,5. Ballet, moderno o jazz: 5,0. Claqué: 4,8.</li>
+<li>Baile de salón lento: 3,0; rápido: 5,5. Bailar en una discoteca: 4,3.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una persona de 65 kg en una clase de zumba de una hora: 6,5 × 65 × 1 = <strong>unas 423 kcal</strong>, unas 7 kcal por minuto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuenta solo el tiempo que bailas: en una clase de una hora con calentamiento, estiramientos y pausas, el baile efectivo puede quedarse en 45 minutos. Los METs son medias de adultos; si bailas con mucha energía y saltos gastarás más, y si vas más suave, menos.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una clase de zumba?", "Una persona de 65 kg quema unas 420 kcal en una hora de zumba en clase, y unas 360 kcal si la hace en casa con un vídeo."),
+            ("¿Bailar quema muchas calorías?", "Sí: un baile movido como el flamenco o el aeróbic de alto impacto gasta tanto como correr suave. Un baile de salón lento, en cambio, es una actividad ligera."),
+            ("¿Cuánto hay que bailar para quemar 300 kcal?", "Con zumba en clase, una persona de 65 kg necesita unos 43 minutos; bailando en una fiesta, algo más de una hora."),
+        ],
+        "relacionadas": ["calorias-yoga-pilates", "calorias-saltar-comba", "calorias-entrenamiento-pesas", "calorias-padel-tenis"],
+    },
+    {
+        "slug": "ritmo-medio-maraton-objetivo",
+        "titulo": "Calculadora de ritmo para media maratón: ritmo por km y tiempos de paso",
+        "titulo_seo": "Ritmo para tu objetivo de media maratón: min/km y tiempos de paso cada 5 km",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Pon tu tiempo objetivo en la media maratón y te da el ritmo por kilómetro, la velocidad y los tiempos de paso en los 5, 10, 15 y 20 km.",
+        "palabras": ["ritmo media maraton", "media maraton en 1h45 ritmo", "tiempos de paso media maraton", "ritmo por km media maraton", "media maraton sub 2 horas ritmo", "calculadora media maraton"],
+        "intro": "Pon el tiempo en el que quieres acabar la media maratón (21,0975 km). Si quieres ir de menos a más, elige un parcial negativo.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas", "valor": 1, "paso": 1, "min": 0},
+            {"id": "m", "etiqueta": "Minutos", "valor": 45, "paso": 1, "min": 0, "max": 59},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+            {"id": "neg", "etiqueta": "Reparto del esfuerzo", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Ritmo constante"), ("1", "Parcial negativo suave: la segunda mitad un 1 % más rápida"),
+                          ("2", "Parcial negativo: la segunda mitad un 2 % más rápida")]},
+        ],
+        "calculo": r"""
+var t = v.h * 3600 + v.m * 60 + v.s;
+if (!(t > 0)) return "Pon el tiempo objetivo.";
+var D = 21.0975;
+function mmss(s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+var f = Number(v.neg) / 100;
+var p1 = t / (D / 2 * (2 - f));
+var p2 = p1 * (1 - f);
+function paso(km) { return km <= D / 2 ? km * p1 : D / 2 * p1 + (km - D / 2) * p2; }
+var r = [["Ritmo medio (min/km)", mmss(t / D), "texto"], ["Velocidad media (km/h)", D / (t / 3600), "num"]];
+if (f > 0) { r.push(["Ritmo primera mitad (min/km)", mmss(p1), "texto"]); r.push(["Ritmo segunda mitad (min/km)", mmss(p2), "texto"]); }
+[5, 10, 15, 20].forEach(function (k) { r.push(["Paso por el km " + k, mmss(paso(k)), "texto"]); });
+r.push(["Paso por la media (10,55 km)", mmss(paso(D / 2)), "texto"]);
+r.push(["Llegada (21,0975 km)", mmss(t), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La media maratón mide 21,0975 km. El ritmo medio es el tiempo objetivo dividido entre la distancia, y el tiempo de paso por cada punto es el ritmo multiplicado por los kilómetros recorridos:</p>
+<code class="formula">Ritmo (s/km) = tiempo objetivo (s) / 21,0975<br>Paso por el km X = ritmo × X</code>
+<p>Con parcial negativo, la segunda mitad se corre un 1 % o un 2 % más rápida que la primera, y los ritmos se ajustan para que el tiempo final sea el mismo.</p>
+<h2>Ejemplo</h2>
+<p>Para acabar en 1:45:00 (6300 segundos) hay que correr a 6300 / 21,0975 = 298,6 s/km, es decir, a <strong>4:59 por kilómetro</strong> (12,06 km/h). Se pasa por el km 5 en 24:53, por el 10 en 49:46, por el 15 en 1:14:39 y por el 20 en 1:39:32.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los GPS suelen medir algo más de distancia que la oficial porque no siempre se corre por la línea más corta: muchos corredores apuntan a un ritmo 2 o 3 segundos por kilómetro más rápido que el teórico. Usa los tiempos de paso de las marcas kilométricas del recorrido, que son más fiables que el reloj. Salir demasiado rápido en los primeros kilómetros es el error más habitual: un parcial negativo suave suele dar mejores resultados.</p>
+""",
+        "faq": [
+            ("¿A qué ritmo hay que correr una media maratón en menos de 2 horas?", "A 5:41 por kilómetro o más rápido. Para ir con margen, muchos corredores apuntan a 5:35–5:38."),
+            ("¿Qué ritmo es una media maratón en 1:30?", "4:16 por kilómetro, unos 14 km/h. Se pasa por el km 10 en unos 42:40."),
+            ("¿Es mejor correr a ritmo constante o hacer parcial negativo?", "Lo más eficiente es un ritmo casi constante o una segunda mitad ligeramente más rápida. Salir fuerte y aguantar suele acabar en una segunda mitad mucho más lenta."),
+        ],
+        "relacionadas": ["prediccion-tiempo-maraton", "tiempo-carrera-por-ritmo-temperatura", "vdot-daniels", "ritmo-series-entrenamiento"],
+    },
 ]

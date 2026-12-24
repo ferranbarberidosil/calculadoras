@@ -3363,4 +3363,57 @@ return out;
         ],
         "relacionadas": ["consumo-ordenador", "coste-electrico-servidor", "fuente-alimentacion-pc", "precio-por-token-ia"],
     },
+    {
+        "slug": "consumo-aparatos-en-espera",
+        "titulo": "Calculadora del consumo de los aparatos en espera (stand-by)",
+        "titulo_seo": "Cuánto gastan el router, la tele y los aparatos en modo espera al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros al año que gastan el router, la tele, el decodificador, la consola y los cargadores enchufados en modo espera.",
+        "palabras": ["consumo stand by", "cuanto gasta un aparato en espera", "consumo router al año", "consumo fantasma electricidad", "gasto tele en standby", "consumo modo espera"],
+        "intro": "Pon los vatios que consumen tus aparatos cuando no los usas (vienen en la etiqueta o en el manual, o puedes medirlos con un enchufe medidor) y el precio de tu luz.",
+        "campos": [
+            {"id": "rou", "etiqueta": "Router y ONT de fibra (encendidos todo el día)", "valor": 12, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "tv", "etiqueta": "Televisores en espera", "valor": 1, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "dec", "etiqueta": "Decodificador o reproductor en espera", "valor": 6, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "con", "etiqueta": "Consola en reposo", "valor": 3, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "pc", "etiqueta": "Ordenador, monitor e impresora apagados", "valor": 3, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "coc", "etiqueta": "Microondas, horno y otros aparatos con reloj", "valor": 3, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "car", "etiqueta": "Cargadores y altavoces enchufados", "valor": 2, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "hor", "etiqueta": "Horas al día que los aparatos están en espera", "valor": 20, "paso": "any", "min": 0, "max": 24, "unidad": "h",
+             "ayuda": "Las horas que no los usas. El router se cuenta siempre 24 horas."},
+            {"id": "pre", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh",
+             "ayuda": "Mira el precio del kWh en tu factura, con impuestos."},
+        ],
+        "calculo": r"""
+if (!(v.hor >= 0) || v.hor > 24) return "Las horas en espera tienen que estar entre 0 y 24.";
+var otros = v.tv + v.dec + v.con + v.pc + v.coc + v.car;
+if (!(otros >= 0) || !(v.rou >= 0)) return "Los vatios no pueden ser negativos.";
+var kRou = v.rou * 24 * 365 / 1000;
+var kOtr = otros * v.hor * 365 / 1000;
+var k = kRou + kOtr;
+return [["Consumo al año en espera (kWh)", k, "num"],
+        ["Coste al año (€)", k * v.pre, "eur"],
+        ["Coste al mes (€)", k * v.pre / 12, "eur"],
+        ["Del router (kWh/año)", kRou, "num"],
+        ["Del resto de aparatos en espera (kWh/año)", kOtr, "num"],
+        ["Ahorro al año apagando con regleta los aparatos en espera (€)", kOtr * v.pre, "eur"],
+        ["Potencia total en espera (W)", v.rou + otros, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un aparato que consume 1 vatio durante una hora gasta 1 vatio-hora. Se multiplican los vatios de cada aparato por las horas al día que pasa en espera y por los 365 días del año, y se pasa a kilovatios-hora dividiendo entre 1000:</p>
+<code class="formula">kWh al año = vatios × horas al día × 365 / 1000<br>Coste = kWh × precio del kWh</code>
+<p>El router y la ONT de fibra se cuentan las 24 horas, porque casi nunca se apagan.</p>
+<h2>Ejemplo</h2>
+<p>Con los valores de ejemplo, el router gasta 12 × 24 × 365 / 1000 = 105 kWh al año. El resto suma 18 W que, durante 20 horas al día, son 131 kWh. En total, <strong>236 kWh al año</strong>, unos 35 € con la luz a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los aparatos modernos gastan muy poco en espera, normalmente menos de 1 W; los que más gastan son los decodificadores, los equipos antiguos y los que tienen pantalla o luces encendidas. Para saber el consumo real, un enchufe medidor cuesta poco y te da el dato exacto. Conectar la tele, el decodificador y la consola a una regleta con interruptor y apagarla por la noche elimina casi todo ese gasto.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un router al año?", "Un router con ONT de fibra de unos 10–15 W gasta entre 90 y 130 kWh al año encendido todo el día: unos 13–20 € con la luz a 0,15 €/kWh."),
+            ("¿Cuánto gasta una tele en modo espera?", "Una tele moderna, menos de 1 W: unos 7 kWh al año, alrededor de 1 €. Las antiguas o con funciones de encendido rápido pueden gastar bastante más."),
+            ("¿Merece la pena desenchufar los aparatos?", "Para los aparatos modernos, el ahorro es pequeño, pero entre todos los de una casa puede suponer de 20 a 50 € al año. Una regleta con interruptor lo hace cómodo."),
+        ],
+        "relacionadas": ["consumo-ordenador", "consumo-impresora-3d", "coste-electrico-servidor", "autonomia-sai"],
+    },
 ]

@@ -3112,4 +3112,47 @@ return r;
         ],
         "relacionadas": ["olla-express-tiempos", "coccion-legumbres", "salmuera-sal", "escalar-receta"],
     },
+    {
+        "slug": "masa-pan-hamburguesa",
+        "titulo": "Calculadora de masa para panes de hamburguesa caseros",
+        "titulo_seo": "Panes de hamburguesa caseros: harina, leche, mantequilla y levadura según las unidades",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, la mantequilla, el huevo, el azúcar, la sal y la levadura para hacer los panes de hamburguesa caseros que quieres.",
+        "palabras": ["pan de hamburguesa casero", "masa pan hamburguesa cantidades", "pan brioche hamburguesa receta", "cuanta harina pan hamburguesa", "bollos hamburguesa caseros", "receta pan hamburguesa"],
+        "intro": "Pon cuántos panes quieres y de qué tamaño. La receta es un pan tierno tipo brioche ligero.",
+        "campos": [
+            {"id": "n", "etiqueta": "Panes que quieres hacer", "valor": 8, "paso": 1, "min": 1},
+            {"id": "g", "etiqueta": "Peso de cada bola de masa", "valor": 80, "paso": "any", "min": 20, "unidad": "g",
+             "ayuda": "80 g da un pan normal de unos 10 cm; 60 g, uno pequeño; 100 g, uno grande."},
+            {"id": "lev", "etiqueta": "Levadura", "tipo": "opciones", "valor": "fre",
+             "opciones": [("fre", "Fresca de panadería"), ("sec", "Seca de panadería")]},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1) || !(v.g > 0)) return "Pon cuántos panes quieres y el peso de cada uno.";
+var total = v.n * v.g;
+var h = total / 1.82;
+var r = [["Harina de fuerza (g)", h, "int"], ["Leche (ml)", h * 0.5, "int"], ["Mantequilla blanda (g)", h * 0.1, "int"],
+         ["Huevo batido (g)", h * 0.1, "int"], ["Azúcar (g)", h * 0.06, "int"], ["Sal (g)", h * 0.02, "num"]];
+r.push(v.lev === "fre" ? ["Levadura fresca (g)", h * 0.04, "num"] : ["Levadura seca (g)", h * 0.04 / 3, "num"]);
+r.push(["Huevos (unos 50 g cada uno)", Math.max(1, Math.round(h * 0.1 / 50)), "int"]);
+r.push(["Masa total (g)", total, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta se expresa en porcentaje sobre la harina, como hacen los panaderos: por cada 100 g de harina van 50 ml de leche, 10 g de mantequilla, 10 g de huevo, 6 g de azúcar, 2 g de sal y 4 g de levadura fresca. En total, 182 g de masa por cada 100 g de harina.</p>
+<code class="formula">Masa total = panes × peso de cada bola<br>Harina = masa total / 1,82</code>
+<p>La levadura seca es unas tres veces más concentrada que la fresca, así que se pone un tercio.</p>
+<h2>Ejemplo</h2>
+<p>Para 8 panes de 80 g hacen falta 640 g de masa: 640 / 1,82 = <strong>352 g de harina</strong>, 176 ml de leche, 35 g de mantequilla, 35 g de huevo (un huevo pequeño), 21 g de azúcar, 7 g de sal y 14 g de levadura fresca.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Amasa la harina con la leche templada, el huevo, el azúcar y la levadura, y añade la sal y la mantequilla al final, hasta tener una masa fina y elástica. Deja que doble su volumen, divide en bolas del peso indicado, aplánalas un poco y déjalas fermentar de nuevo. Píntalas con huevo, pon sésamo si quieres y hornéalas a 190 °C unos 15 minutos. Si sobra parte del huevo, úsalo para pintar.</p>
+""",
+        "faq": [
+            ("¿Cuánta harina hace falta para 6 panes de hamburguesa?", "Para 6 panes de 80 g, unos 264 g de harina de fuerza."),
+            ("¿Cuánto pesa la masa de un pan de hamburguesa?", "Lo normal es entre 70 y 90 g por pan antes de hornear. Con 80 g sale un pan de unos 10 cm, que encaja con una hamburguesa de 150 g."),
+            ("¿Puedo congelar los panes de hamburguesa?", "Sí: una vez fríos, congélalos en bolsa. Se descongelan en una hora a temperatura ambiente o unos minutos en el horno."),
+        ],
+        "relacionadas": ["porcentaje-panadero", "levadura-fresca-seca", "hidratacion-masa-pan", "cantidad-carne-barbacoa-personas"],
+    },
 ]
