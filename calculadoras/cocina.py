@@ -3690,7 +3690,7 @@ return [["Masa total (g)", masa, "int"], ["Harina de trigo normal (g)", masa * 0
             ("¿Qué es la receta de galletas 3-2-1?", "Una proporción clásica: 3 partes de harina, 2 de mantequilla y 1 de azúcar, en peso. Es la base de las galletas de mantequilla y de la masa sablé."),
             ("¿Por qué se me extienden las galletas en el horno?", "Normalmente porque la mantequilla estaba demasiado blanda o la masa no se enfrió. Mete las galletas cortadas 15 minutos en la nevera antes de hornearlas."),
         ],
-        "relacionadas": ["escalar-receta", "tazas-a-gramos", "sustituir-huevos", "mantequilla-aceite"],
+        "relacionadas": ["escalar-receta", "gramos-tazas-cocina", "sustituir-huevos", "mantequilla-aceite"],
     },
     {
         "slug": "cantidad-fideua-personas",
@@ -3732,6 +3732,6 @@ return [["Fideos (g)", Math.round(f), "int"], ["Caldo de pescado o fumet (litros
             ("¿Cuánto caldo lleva una fideuá para 4?", "Con 360–400 g de fideo fino, entre 0,9 y 1 litro de caldo de pescado, añadido caliente."),
             ("¿Qué fideo se usa para la fideuá?", "El tradicional es el fideo n.º 2, fino y corto. El fideo grueso con agujero (n.º 4) también se usa y necesita algo más de caldo."),
         ],
-        "relacionadas": ["cantidad-paella-personas", "cantidad-marisco-personas", "cantidad-pasta-persona", "arroz-agua-proporcion"],
+        "relacionadas": ["cantidad-paella-personas", "cantidad-marisco-personas", "cantidad-pasta-arroz-por-persona", "arroz-agua-proporcion"],
     },
 ]
