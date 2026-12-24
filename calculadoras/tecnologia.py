@@ -1072,4 +1072,354 @@ return res;
         ],
         "relacionadas": ["ancho-banda-necesario", "latencia-distancia", "tiempo-descarga"],
     },
+{
+        "slug": "poe-presupuesto-switch",
+        "titulo": "Calculadora de presupuesto PoE de un switch",
+        "titulo_seo": "Potencia PoE necesaria: cuántos vatios necesita tu switch",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos vatios PoE necesita un switch para tus cámaras IP, puntos de acceso wifi y teléfonos, qué estándar (PoE, PoE+ o PoE++) y si te basta el tuyo.",
+        "palabras": ["presupuesto poe", "potencia poe switch", "cuantos vatios poe necesito", "poe budget", "poe+ 802.3at", "switch poe camaras ip"],
+        "intro": "Pon cuántos equipos de cada tipo vas a alimentar y lo que consume cada uno (viene en su ficha como «consumo máximo» o «power consumption»).",
+        "campos": [
+            {"id": "cam", "etiqueta": "Cámaras IP", "valor": 8, "paso": 1, "min": 0},
+            {"id": "wcam", "etiqueta": "Consumo de cada cámara", "valor": 6, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Una cámara fija suele gastar 4-7 W; con infrarrojos o motorizada (PTZ), 10-25 W."},
+            {"id": "ap", "etiqueta": "Puntos de acceso wifi", "valor": 2, "paso": 1, "min": 0},
+            {"id": "wap", "etiqueta": "Consumo de cada punto de acceso", "valor": 15, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Wifi 5: 8-13 W. Wifi 6 y 6E: 13-25 W. Wifi 7: hasta 30-50 W."},
+            {"id": "tel", "etiqueta": "Teléfonos IP", "valor": 4, "paso": 1, "min": 0},
+            {"id": "wtel", "etiqueta": "Consumo de cada teléfono", "valor": 4, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "otro", "etiqueta": "Otros equipos PoE", "valor": 0, "paso": 1, "min": 0},
+            {"id": "wotro", "etiqueta": "Consumo de cada uno de los otros equipos", "valor": 10, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "margen", "etiqueta": "Margen de reserva", "valor": 20, "paso": 5, "min": 0, "unidad": "%"},
+            {"id": "sw", "etiqueta": "Presupuesto PoE de tu switch (si ya lo tienes)", "valor": 0, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Déjalo en 0 si todavía no lo has comprado."},
+        ],
+        "calculo": r"""
+var e = [[v.cam, v.wcam], [v.ap, v.wap], [v.tel, v.wtel], [v.otro, v.wotro]], pd = 0, n = 0, mx = 0;
+for (var i = 0; i < e.length; i++) {
+  if (!(e[i][0] >= 0) || !(e[i][1] >= 0)) return "Los equipos y los consumos no pueden ser negativos.";
+  var k = Math.floor(e[i][0]); pd += k * e[i][1]; n += k; if (k > 0 && e[i][1] > mx) mx = e[i][1];
+}
+if (n === 0) return "Pon al menos un equipo que alimentar por PoE.";
+if (!(v.margen >= 0)) return "El margen no puede ser negativo.";
+var pse = pd / 0.85, rec = pse * (1 + v.margen / 100);
+var est = mx <= 12.95 ? "802.3af (PoE, hasta 15,4 W por puerto)" : mx <= 25.5 ? "802.3at (PoE+, hasta 30 W por puerto)" : mx <= 51 ? "802.3bt tipo 3 (PoE++, hasta 60 W por puerto)" : mx <= 71.3 ? "802.3bt tipo 4 (PoE++, hasta 90 W por puerto)" : "Más de lo que da el PoE estándar: ese equipo necesita su propia fuente";
+var r = [["Presupuesto PoE recomendado (W)", rec, "num"], ["Consumo de los equipos (W)", pd, "num"],
+         ["Potencia que entrega el switch, con pérdidas en el cable (W)", pse, "num"],
+         ["Puertos PoE necesarios", n, "int"], ["Estándar PoE mínimo de los puertos", est, "texto"]];
+if (v.sw > 0) r.push(["Tu switch", v.sw >= rec ? "Suficiente: te sobran " + (v.sw - rec).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " W" : v.sw >= pse ? "Justo: cubre el consumo, pero sin el margen de reserva" : "Insuficiente: faltan " + (pse - v.sw).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " W sin contar el margen", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es el presupuesto PoE</h2>
+<p>Un switch PoE (Power over Ethernet) alimenta a los equipos por el mismo cable de red. Además de la potencia máxima por puerto, tiene un <strong>presupuesto PoE total</strong>: los vatios que puede repartir entre todos los puertos a la vez. Si los equipos piden más, el switch apaga algunos puertos.</p>
+<h2>Cómo se calcula</h2>
+<p>Se suma lo que consume cada equipo y se tiene en cuenta que en el cable se pierde algo de potencia: en el peor caso (100 m de cable), el equipo recibe un 85 % de lo que sale del switch. Por eso un puerto PoE de 15,4 W garantiza 12,95 W en el otro extremo.</p>
+<code class="formula">presupuesto = Σ (equipos · consumo) / 0,85 · (1 + margen)</code>
+<p>El margen (un 20 % es lo habitual) cubre los picos, como el arranque de los infrarrojos de las cámaras por la noche, y deja sitio para ampliar.</p>
+<h2>Estándares PoE</h2>
+<ul>
+<li><strong>802.3af (PoE)</strong>: 15,4 W por puerto, 12,95 W en el equipo.</li>
+<li><strong>802.3at (PoE+)</strong>: 30 W por puerto, 25,5 W en el equipo.</li>
+<li><strong>802.3bt (PoE++)</strong>: 60 W (tipo 3) o 90 W (tipo 4) por puerto.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>8 cámaras de 6 W, 2 puntos de acceso de 15 W y 4 teléfonos de 4 W suman 94 W. Con pérdidas son 110,6 W y con un 20 % de margen, <strong>132,7 W</strong>. Necesitas 14 puertos, de tipo PoE+ porque los puntos de acceso pasan de 12,95 W.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si me paso del presupuesto PoE?", "El switch deja sin corriente los puertos de menor prioridad (normalmente los de número más alto) hasta volver a su límite. Las cámaras o los puntos de acceso se apagan o se reinician."),
+            ("¿Algunos switches reservan más potencia de la que se usa?", "Sí. Los que reparten por clase reservan el máximo de la clase de cada equipo (por ejemplo, 15,4 W para uno de clase 3 aunque gaste 6 W). Si tu switch funciona así, calcula con el máximo de la clase."),
+            ("¿Un equipo PoE+ funciona en un puerto PoE normal?", "Solo si consume menos de 12,95 W. Si necesita más, no arranca o se reinicia. Al revés no hay problema: un equipo PoE normal funciona en un puerto PoE+."),
+        ],
+        "relacionadas": ["almacenamiento-grabador-camaras", "autonomia-sai", "consumo-ordenador", "alcance-wifi-paredes"],
+    },
+    {
+        "slug": "trafico-web-hosting",
+        "titulo": "Calculadora de tráfico mensual de una web (transferencia del hosting)",
+        "titulo_seo": "Cuánta transferencia mensual necesita mi web: GB según las visitas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos GB de transferencia al mes gasta una web según las visitas, las páginas por visita y lo que pesa cada página, para elegir el plan de hosting.",
+        "palabras": ["transferencia mensual hosting", "cuanto trafico necesita mi web", "ancho de banda hosting gb", "gb al mes web visitas", "calcular trafico web", "transferencia hosting calcular"],
+        "intro": "Las visitas y las páginas por visita están en tu analítica (Google Analytics o similar). El peso de una página lo ves en las herramientas para desarrolladores del navegador, pestaña «Red».",
+        "campos": [
+            {"id": "vis", "etiqueta": "Visitas al mes", "valor": 20000, "paso": 1, "min": 0},
+            {"id": "pag", "etiqueta": "Páginas vistas por visita", "valor": 3, "paso": "any", "min": 0},
+            {"id": "peso", "etiqueta": "Peso medio de una página", "valor": 2, "paso": "any", "min": 0, "unidad": "MB"},
+            {"id": "cache", "etiqueta": "Ahorro por la caché del navegador", "valor": 30, "paso": 5, "min": 0, "max": 90, "unidad": "%",
+             "ayuda": "Las imágenes, estilos y scripts que el visitante ya tiene no se descargan de nuevo. Un 20-40 % es normal."},
+            {"id": "bots", "etiqueta": "Tráfico extra de bots y buscadores", "valor": 20, "paso": 5, "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.vis >= 0) || !(v.pag >= 0) || !(v.peso >= 0)) return "Los datos no pueden ser negativos.";
+if (!(v.cache >= 0 && v.cache < 100) || !(v.bots >= 0)) return "Revisa los porcentajes: la caché tiene que estar entre 0 y 99 %.";
+var mb = v.vis * v.pag * v.peso * (1 - v.cache / 100) * (1 + v.bots / 100);
+if (!(mb > 0)) return "Pon las visitas, las páginas por visita y el peso de la página.";
+var gb = mb / 1000, dia = gb / 30;
+return [["Transferencia al mes (GB)", gb, "num"], ["Transferencia al día (GB)", dia, "num"],
+        ["GB por cada 1000 visitas", gb / v.vis * 1000, "num"],
+        ["Ancho de banda medio (Mbps)", gb * 8000 / (30 * 86400), "num"],
+        ["Ancho de banda en la hora punta (Mbps)", dia * 0.1 * 8000 / 3600, "num"],
+        ["Plan recomendado (con el doble de margen, GB/mes)", Math.ceil(gb * 2 / 10) * 10, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada vez que alguien abre una página, el servidor le envía el HTML, las imágenes, los estilos y los scripts. La transferencia mensual es lo que suman todas esas descargas:</p>
+<code class="formula">GB al mes = visitas · páginas por visita · peso de la página (MB) · (1 − caché) · (1 + bots) / 1000</code>
+<p>La caché del navegador reduce el tráfico porque quien navega por varias páginas no vuelve a descargar el logo ni los estilos. Los bots (Google, otros buscadores, herramientas de SEO) añaden tráfico que no sale en la analítica. Se usan gigabytes decimales (1 GB = 1000 MB), como en la mayoría de los planes de hosting.</p>
+<p>El ancho de banda medio reparte esos GB entre todos los segundos del mes. La hora punta supone que en la hora con más visitas llega el 10 % del tráfico del día.</p>
+<h2>Ejemplo</h2>
+<p>20 000 visitas de 3 páginas de 2 MB son 120 000 MB. Con un 30 % de caché quedan 84 000 MB y con un 20 % de bots, 100 800 MB: unos <strong>101 GB al mes</strong>. Un plan de 200 GB va sobrado.</p>
+<h2>Cómo bajar el tráfico</h2>
+<p>Comprime las imágenes (WebP o AVIF), sirve los archivos estáticos con una CDN y activa la caché con cabeceras de larga duración. Bajar el peso de la página de 2 MB a 1 MB reduce la transferencia a la mitad y además hace la web más rápida.</p>
+""",
+        "faq": [
+            ("¿Qué es la transferencia mensual de un hosting?", "Es el máximo de datos que tu web puede enviar a los visitantes en un mes. Si te pasas, según el proveedor, te cobran el exceso, te limitan la velocidad o suspenden la web hasta el mes siguiente."),
+            ("¿Cuánto pesa una página web normal?", "La mediana de las webs ronda los 2 MB en móvil y algo más en ordenador. Una página optimizada puede quedarse en 0,5-1 MB."),
+            ("¿Qué significa «tráfico ilimitado»?", "Que no te cobran por GB, pero casi siempre hay un límite de uso razonable en las condiciones. Para una web pequeña o mediana no suele ser un problema."),
+        ],
+        "relacionadas": ["ancho-banda-necesario", "coste-nube-almacenamiento", "uptime-disponibilidad", "megabits-a-megabytes"],
+    },
+    {
+        "slug": "tiempo-transferencia-usb",
+        "titulo": "Calculadora de tiempo de copia por USB, Thunderbolt o red",
+        "titulo_seo": "Cuánto tarda en copiarse un archivo por USB 2.0, 3.0 o Thunderbolt",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tarda en copiarse un archivo por USB 2.0, USB 3.x, USB4, Thunderbolt, cable de red o wifi, según la velocidad del disco.",
+        "palabras": ["cuanto tarda en copiar por usb", "velocidad usb 3.0 real", "tiempo copia usb 2.0", "velocidad thunderbolt", "tiempo transferencia archivos", "copiar 100 gb usb"],
+        "intro": "Pon lo que ocupa lo que vas a copiar, la conexión y el disco más lento de los dos (el de origen o el de destino). La copia nunca va más rápida que él.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tamaño de lo que copias", "valor": 50, "paso": "any", "min": 0},
+            {"id": "ut", "etiqueta": "Unidad", "tipo": "opciones", "valor": "gb",
+             "opciones": [("mb", "MB"), ("gb", "GB"), ("tb", "TB")]},
+            {"id": "con", "etiqueta": "Conexión", "tipo": "opciones", "valor": "u3",
+             "opciones": [("u2", "USB 2.0 (480 Mbps)"), ("u3", "USB 3.0 / 3.2 Gen 1 (5 Gbps)"), ("u10", "USB 3.2 Gen 2 (10 Gbps)"), ("u20", "USB 3.2 Gen 2x2 (20 Gbps)"),
+                          ("tb", "Thunderbolt 3/4 o USB4 (40 Gbps)"), ("tb5", "Thunderbolt 5 (80 Gbps)"), ("e100", "Red de 100 Mbps"), ("e1", "Red gigabit (1 Gbps)"),
+                          ("e25", "Red de 2,5 Gbps"), ("e10", "Red de 10 Gbps"), ("w5", "Wifi 5 (buena señal)"), ("w6", "Wifi 6 (buena señal)")]},
+            {"id": "disco", "etiqueta": "Disco o memoria más lenta", "tipo": "opciones", "valor": "hdd",
+             "opciones": [("no", "No limita (o no lo sé)"), ("pen2", "Pendrive barato o USB 2.0"), ("sd", "Tarjeta SD o microSD"), ("pen3", "Pendrive USB 3 rápido"),
+                          ("hdd", "Disco duro (HDD)"), ("sata", "SSD SATA"), ("nvme", "SSD NVMe")]},
+            {"id": "arch", "etiqueta": "Tipo de archivos", "tipo": "opciones", "valor": "grande",
+             "opciones": [("grande", "Pocos archivos grandes (vídeos, copias, imágenes de disco)"), ("peq", "Muchos archivos pequeños (fotos, documentos)")]},
+        ],
+        "calculo": r"""
+var mb = v.t * { mb: 1, gb: 1000, tb: 1e6 }[v.ut];
+if (!(mb > 0)) return "Pon el tamaño de lo que vas a copiar.";
+var c = { u2: [35, 480], u3: [400, 5000], u10: [900, 10000], u20: [1800, 20000], tb: [2800, 40000], tb5: [6000, 80000],
+          e100: [11, 100], e1: [112, 1000], e25: [280, 2500], e10: [1100, 10000], w5: [50, 867], w6: [90, 1200] }[v.con];
+var d = { no: Infinity, pen2: 20, sd: 60, pen3: 120, hdd: 140, sata: 500, nvme: 2500 }[v.disco];
+var vel = Math.min(c[0], d), lim = d < c[0] ? "El disco o la memoria" : "La conexión";
+if (v.arch === "peq") vel = vel * 0.5;
+var s = mb / vel;
+var f = function (x) { x = Math.round(x); if (x < 60) return x + " s"; var h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), ss = x % 60; return (h ? h + " h " : "") + m + " min" + (h ? "" : " " + ss + " s"); };
+return [["Tiempo estimado", f(s), "texto"], ["Velocidad real de la copia (MB/s)", vel, "num"],
+        ["Qué limita la velocidad", lim, "texto"], ["Minutos", s / 60, "num"],
+        ["Tiempo con la velocidad teórica de la conexión", f(mb / (c[1] / 8)), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tiempo es el tamaño dividido por la velocidad real de la copia, que es la menor entre la de la conexión y la del disco más lento:</p>
+<code class="formula">tiempo (s) = tamaño (MB) / mín(velocidad real de la conexión, velocidad del disco) (MB/s)</code>
+<p>La velocidad que anuncian las conexiones está en megabits por segundo y es teórica. Para pasarla a megabytes se divide entre 8, y en la práctica se pierde una parte en el protocolo. La calculadora usa velocidades reales típicas:</p>
+<ul>
+<li>USB 2.0: unos 35 MB/s. USB 3.0 (5 Gbps): unos 400 MB/s. USB 3.2 Gen 2: unos 900 MB/s.</li>
+<li>Thunderbolt 3/4 y USB4: unos 2800 MB/s con un SSD rápido.</li>
+<li>Red gigabit: unos 112 MB/s. Wifi: muy variable; con buena señal, 50-90 MB/s.</li>
+<li>Disco duro: unos 140 MB/s. SSD SATA: unos 500 MB/s. Pendrive barato: 10-30 MB/s al escribir.</li>
+</ul>
+<p>Con muchos archivos pequeños la copia va más o menos a la mitad, porque el sistema tiene que crear cada archivo por separado.</p>
+<h2>Ejemplo</h2>
+<p>50 GB por USB 3.0 a un disco duro externo: la conexión aguanta 400 MB/s, pero el disco solo escribe a 140 MB/s. 50 000 / 140 = 357 s, unos <strong>6 minutos</strong>. Con la velocidad teórica de 5 Gbps (625 MB/s) serían 80 segundos, pero el disco no da para tanto.</p>
+""",
+        "faq": [
+            ("¿Por qué mi USB 3.0 copia tan lento?", "Lo más habitual es que el límite sea el pendrive o el disco, no el puerto. También pasa si lo conectas a un puerto USB 2.0 (suelen ser negros; los 3.0 suelen ser azules) o con un cable antiguo."),
+            ("¿Por qué la copia empieza rápida y luego se frena?", "Muchos pendrives y SSD baratos tienen una caché rápida de pocos GB. Cuando se llena, escriben a su velocidad real, que puede ser muy inferior."),
+            ("¿Es más rápido comprimir antes de copiar?", "Con miles de archivos pequeños, sí: copiar un único archivo .zip suele ser más rápido que copiar todos por separado, sobre todo en pendrives y por red."),
+        ],
+        "relacionadas": ["copia-seguridad-tiempo", "tiempo-descarga", "megabits-a-megabytes", "mb-gb"],
+    },
+    {
+        "slug": "expresion-cron",
+        "titulo": "Explicador de expresiones cron con próximas ejecuciones",
+        "titulo_seo": "Expresión cron explicada: qué significa y cuándo se ejecuta",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Escribe una expresión cron (como */15 9-17 * * 1-5) y verás en español qué significa y las próximas cinco fechas y horas en que se ejecutará.",
+        "palabras": ["expresion cron", "crontab explicacion", "cron cada 5 minutos", "generador cron", "crontab sintaxis", "cron proxima ejecucion"],
+        "intro": "Escribe los cinco campos separados por espacios: minuto, hora, día del mes, mes y día de la semana. También valen atajos como @daily o @hourly.",
+        "campos": [
+            {"id": "expr", "etiqueta": "Expresión cron", "tipo": "texto", "valor": "*/15 9-17 * * 1-5", "ejemplo": "0 3 * * 0"},
+        ],
+        "calculo": r"""
+var s = String(v.expr || "").trim().toLowerCase().replace(/\s+/g, " ");
+var alias = { "@yearly": "0 0 1 1 *", "@annually": "0 0 1 1 *", "@monthly": "0 0 1 * *", "@weekly": "0 0 * * 0", "@daily": "0 0 * * *", "@midnight": "0 0 * * *", "@hourly": "0 * * * *" };
+if (s === "@reboot") return "@reboot no tiene horario: se ejecuta una sola vez cada vez que arranca el equipo.";
+if (alias[s]) s = alias[s];
+var p = s.split(" ");
+if (p.length !== 5) return "Una expresión cron tiene 5 campos separados por espacios: minuto, hora, día del mes, mes y día de la semana. Por ejemplo: */15 9-17 * * 1-5";
+var MES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], DIA = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+var NMES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+var NDIA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], CDIA = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+var LIM = [[0, 59], [0, 23], [1, 31], [1, 12], [0, 7]], NOM = ["minuto", "hora", "día del mes", "mes", "día de la semana"];
+var num = function (x, i) {
+  if (i === 3 && MES.indexOf(x) >= 0) return MES.indexOf(x) + 1;
+  if (i === 4 && DIA.indexOf(x) >= 0) return DIA.indexOf(x);
+  return /^\d+$/.test(x) ? Number(x) : NaN;
+};
+var leer = function (txt, i) {
+  var lo = LIM[i][0], hi = LIM[i][1], set = {}, partes = txt.split(",");
+  for (var j = 0; j < partes.length; j++) {
+    var a = partes[j], paso = 1, m = a.split("/");
+    if (m.length > 2) return null;
+    if (m.length === 2) { if (!/^\d+$/.test(m[1]) || Number(m[1]) < 1) return null; paso = Number(m[1]); a = m[0]; }
+    var ini, fin;
+    if (a === "*") { ini = lo; fin = i === 4 ? 6 : hi; }
+    else if (a.indexOf("-") >= 0) { var r = a.split("-"); if (r.length !== 2) return null; ini = num(r[0], i); fin = num(r[1], i); }
+    else { ini = num(a, i); fin = m.length === 2 ? (i === 4 ? 6 : hi) : ini; }
+    if (isNaN(ini) || isNaN(fin) || ini < lo || fin > hi || ini > fin) return null;
+    for (var x = ini; x <= fin; x += paso) set[i === 4 && x === 7 ? 0 : x] = true;
+  }
+  return set;
+};
+var S = [];
+for (var i = 0; i < 5; i++) { S[i] = leer(p[i], i); if (!S[i]) return "El campo del " + NOM[i] + " («" + p[i] + "») no es válido. Admite *, números del " + LIM[i][0] + " al " + LIM[i][1] + ", rangos (1-5), listas (1,3,5) y pasos (*/10)."; }
+var ks = function (o) { return Object.keys(o).map(Number).sort(function (a, b) { return a - b; }); };
+var yl = function (a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a[a.length - 1]; };
+var grupos = function (a) { var g = [], k = 0; while (k < a.length) { var q = k; while (q + 1 < a.length && a[q + 1] === a[q] + 1) q++; g.push([a[k], a[q]]); k = q + 1; } return g; };
+var frase = function (a, fmt, uno, varios, fmtL) {
+  fmtL = fmtL || fmt;
+  var g = grupos(a);
+  if (g.length === 1 && g[0][1] - g[0][0] >= 2) return "de " + fmt(g[0][0]) + " a " + fmt(g[0][1]);
+  var t = []; g.forEach(function (x) { if (x[1] - x[0] >= 2) t.push(fmt(x[0]) + " a " + fmt(x[1])); else for (var y = x[0]; y <= x[1]; y++) t.push(fmtL(y)); });
+  return (a.length === 1 ? uno : varios) + yl(t);
+};
+var star = function (i) { return p[i].charAt(0) === "*"; }, cada = function (i) { var m = /^\*\/(\d+)$/.exec(p[i]); return m ? Number(m[1]) : 0; };
+var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+var mins = ks(S[0]), hrs = ks(S[1]), partes = [];
+if (mins.length === 1 && !star(1) && hrs.length <= 6) partes.push("a las " + yl(hrs.map(function (h) { return pad(h) + ":" + pad(mins[0]); })));
+else {
+  partes.push(p[0] === "*" ? "cada minuto" : cada(0) ? "cada " + cada(0) + " minutos" : frase(mins, String, "en el minuto ", "en los minutos ") + (p[1] === "*" ? " de cada hora" : ""));
+  if (p[1] !== "*") partes.push(cada(1) ? "cada " + cada(1) + " horas" : frase(hrs, String, "a las ", "a las ") + " h");
+}
+var dom = ks(S[2]), mes = ks(S[3]), dow = ks(S[4]);
+var tdom = star(2) ? "" : frase(dom, String, "el día ", "los días ") + (star(3) ? " de cada mes" : " del mes");
+var tdow = star(4) ? "" : frase(dow, function (d) { return NDIA[d]; }, "los ", "los ", function (d) { return NDIA[d].replace(/o$/, "os"); });
+if (tdom && tdow) partes.push(tdom + " o " + tdow); else if (tdom) partes.push(tdom); else if (tdow) partes.push(tdow); else if (p[1] !== "*") partes.push("todos los días");
+if (!star(3)) partes.push(frase(mes, function (m) { return NMES[m - 1]; }, "en ", "en "));
+var desc = "Se ejecuta " + partes.join(", ") + ".";
+var diaOk = function (d) { var a = S[2][d.getDate()], b = S[4][d.getDay()]; if (star(2) && star(4)) return true; if (star(2)) return !!b; if (star(4)) return !!a; return !!(a || b); };
+var d = new Date(); d.setSeconds(0, 0); d.setMinutes(d.getMinutes() + 1);
+var prox = [], guarda = 0;
+while (prox.length < 5 && guarda < 100000) {
+  guarda++;
+  if (!S[3][d.getMonth() + 1]) { d.setMonth(d.getMonth() + 1, 1); d.setHours(0, 0, 0, 0); continue; }
+  if (!diaOk(d)) { d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0); continue; }
+  if (!S[1][d.getHours()]) { d.setHours(d.getHours() + 1, 0, 0, 0); continue; }
+  if (!S[0][d.getMinutes()]) { d.setMinutes(d.getMinutes() + 1, 0, 0); continue; }
+  prox.push(CDIA[d.getDay()] + " " + pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + "/" + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()));
+  d.setMinutes(d.getMinutes() + 1);
+}
+var r = [["Qué significa", desc, "texto"]];
+if (!prox.length) r.push(["Próximas ejecuciones", "Ninguna: esa combinación de fechas no existe (por ejemplo, el 31 de febrero)", "texto"]);
+for (var k = 0; k < prox.length; k++) r.push([(k + 1) + "ª ejecución (hora de tu equipo)", prox[k], "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Los cinco campos de cron</h2>
+<p>Cron es el programador de tareas de Linux, macOS y muchos servicios en la nube (GitHub Actions, Kubernetes, AWS). Cada línea del crontab empieza con cinco campos:</p>
+<code class="formula">minuto (0-59) · hora (0-23) · día del mes (1-31) · mes (1-12) · día de la semana (0-7; 0 y 7 son domingo)</code>
+<ul>
+<li><strong>*</strong> significa «todos»: * en la hora es cada hora.</li>
+<li><strong>Rangos</strong>: 9-17 son las horas de 9 a 17, ambas incluidas.</li>
+<li><strong>Listas</strong>: 1,15 son los días 1 y 15.</li>
+<li><strong>Pasos</strong>: */15 en los minutos es cada 15 minutos (0, 15, 30 y 45); 0-30/10 es 0, 10, 20 y 30.</li>
+<li>Los meses y los días se pueden escribir en inglés abreviado: jan-dec y sun-sat.</li>
+</ul>
+<p>Hay una regla que confunde a mucha gente: si se fijan a la vez el día del mes y el día de la semana, la tarea se ejecuta cuando se cumple <strong>cualquiera de los dos</strong>, no los dos a la vez. «0 9 1 * 1» se ejecuta el día 1 de cada mes y, además, todos los lunes.</p>
+<h2>Ejemplos</h2>
+<ul>
+<li><strong>*/15 9-17 * * 1-5</strong>: cada 15 minutos, de 9 a 17 h, de lunes a viernes (la última vez, a las 17:45).</li>
+<li><strong>0 3 * * 0</strong>: los domingos a las 03:00.</li>
+<li><strong>30 8 1 * *</strong>: el día 1 de cada mes a las 08:30.</li>
+<li><strong>@daily</strong>: todos los días a medianoche (igual que 0 0 * * *).</li>
+</ul>
+<p>Las próximas ejecuciones se calculan con la hora de tu dispositivo. El servidor donde corre cron puede tener otra zona horaria (muchos usan UTC).</p>
+""",
+        "faq": [
+            ("¿Cómo pongo una tarea cada 5 minutos?", "Con */5 * * * *. Se ejecuta en los minutos 0, 5, 10… de cada hora."),
+            ("¿Cron admite segundos?", "El cron clásico no: la precisión mínima es un minuto. Algunos programas, como Quartz o Spring, usan un sexto campo para los segundos al principio; esta calculadora usa el formato estándar de cinco campos."),
+            ("¿Por qué mi tarea no se ejecuta a la hora que espero?", "Lo más habitual es la zona horaria: el servidor puede estar en UTC. También pasa con el cambio de hora: una tarea entre las 2:00 y las 3:00 puede saltarse o repetirse esa noche."),
+        ],
+        "relacionadas": ["timestamp-unix-a-fecha", "uptime-disponibilidad", "copia-seguridad-tiempo", "diferencia-horaria"],
+    },
+    {
+        "slug": "generador-uuid",
+        "titulo": "Generador de UUID v4 aleatorios",
+        "titulo_seo": "Generador de UUID v4 online y comprobador de UUID",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Genera UUID v4 aleatorios (GUID) en tu navegador, en minúsculas, mayúsculas o sin guiones, o comprueba la versión de un UUID que ya tienes.",
+        "palabras": ["generador uuid", "uuid v4", "generar guid", "uuid aleatorio", "comprobar uuid version", "uuid online"],
+        "intro": "Elige cuántos UUID quieres y el formato. Se generan en tu navegador con su generador criptográfico: no se envían a ningún sitio. Cambia cualquier dato para generar otros.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres hacer?", "tipo": "opciones", "valor": "gen",
+             "opciones": [("gen", "Generar UUID nuevos"), ("ver", "Comprobar un UUID")]},
+            {"id": "n", "etiqueta": "Cuántos", "valor": 5, "paso": 1, "min": 1, "max": 50,
+             "segun": {"modo": {"ver": None}}},
+            {"id": "fmt", "etiqueta": "Formato", "tipo": "opciones", "valor": "min",
+             "opciones": [("min", "Minúsculas con guiones"), ("may", "Mayúsculas con guiones"), ("sin", "Sin guiones"), ("llaves", "Con llaves {…} (estilo GUID de Windows)")],
+             "segun": {"modo": {"ver": None}}},
+            {"id": "uuid", "etiqueta": "UUID a comprobar", "tipo": "texto", "valor": "0190b4a2-6c1e-7a3b-9f42-1c2d3e4f5a6b", "ejemplo": "550e8400-e29b-41d4-a716-446655440000",
+             "segun": {"modo": {"gen": None}}},
+        ],
+        "calculo": r"""
+var hex = function (b) { var s = ""; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; };
+var conG = function (h) { return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20); };
+if (v.modo === "ver") {
+  var t = String(v.uuid || "").trim().toLowerCase().replace(/^urn:uuid:/, "");
+  var m = /^[{(]?([0-9a-f]{8})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{12})[)}]?$/.exec(t);
+  if (!m) return "Eso no es un UUID: tiene que tener 32 cifras hexadecimales (0-9 y a-f), normalmente en grupos de 8-4-4-4-12.";
+  var h = m.slice(1).join("");
+  if (/^0+$/.test(h)) return [["Tipo", "UUID nulo (todo ceros): se usa como valor vacío", "texto"], ["Forma normal", conG(h), "texto"]];
+  if (/^f+$/.test(h)) return [["Tipo", "UUID máximo (todo f): valor especial", "texto"], ["Forma normal", conG(h), "texto"]];
+  var ver = parseInt(h.charAt(12), 16), va = parseInt(h.charAt(16), 16);
+  var vari = va < 8 ? "NCS (antigua, reservada)" : va < 12 ? "RFC 9562 (la estándar)" : va < 14 ? "Microsoft (antigua)" : "Reservada para el futuro";
+  var nv = { 1: "1: fecha y hora + dirección MAC", 2: "2: seguridad DCE", 3: "3: generado con MD5 a partir de un nombre", 4: "4: aleatorio", 5: "5: generado con SHA-1 a partir de un nombre", 6: "6: fecha y hora reordenadas", 7: "7: fecha y hora Unix + parte aleatoria", 8: "8: formato personalizado" }[ver];
+  var r = [["Versión", va >= 8 && va < 12 && nv ? nv : "Desconocida (" + ver + ")", "texto"], ["Variante", vari, "texto"], ["Forma normal", conG(h), "texto"]];
+  if (ver === 7 && va >= 8 && va < 12) { var ms = parseInt(h.slice(0, 12), 16); r.push(["Creado el (UTC)", new Date(ms).toISOString().replace("T", " ").slice(0, 19), "texto"]); }
+  return r;
+}
+var n = Math.floor(v.n);
+if (!(n >= 1 && n <= 50)) return "Pon entre 1 y 50 UUID.";
+var out = [];
+for (var k = 0; k < n; k++) {
+  var b = new Uint8Array(16);
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(b); else for (var j = 0; j < 16; j++) b[j] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  var x = hex(b), u = v.fmt === "sin" ? x : conG(x);
+  if (v.fmt === "may") u = u.toUpperCase(); else if (v.fmt === "llaves") u = "{" + u.toUpperCase() + "}";
+  out.push(["UUID " + (k + 1), u, "texto"]);
+}
+return out;
+""",
+        "explicacion": """
+<h2>Qué es un UUID</h2>
+<p>Un UUID (identificador único universal; Microsoft lo llama GUID) es un número de 128 bits que se escribe como 32 cifras hexadecimales en grupos de 8-4-4-4-12, por ejemplo <code>550e8400-e29b-41d4-a716-446655440000</code>. Sirve para identificar registros, archivos o mensajes sin tener que coordinarse con nadie para no repetir números.</p>
+<h2>Cómo se genera un UUID v4</h2>
+<p>La versión 4 es casi entera aleatoria. De los 128 bits, 6 son fijos y el resto (122) se sortean:</p>
+<ul>
+<li>El primer carácter del tercer grupo es siempre <strong>4</strong> (la versión).</li>
+<li>El primer carácter del cuarto grupo es <strong>8, 9, a o b</strong> (la variante estándar, definida en la RFC 9562).</li>
+</ul>
+<p>Esta página usa <code>crypto.getRandomValues</code>, el generador criptográfico del navegador, así que los UUID no son predecibles.</p>
+<h2>Probabilidad de repetir uno</h2>
+<p>Con 122 bits aleatorios hay unos 5,3 × 10³⁶ UUID posibles. Para tener un 50 % de probabilidad de que dos coincidan habría que generar unos 2,7 × 10¹⁸, es decir, mil millones por segundo durante 85 años.</p>
+<h2>Comprobar un UUID</h2>
+<p>En el modo «Comprobar» la calculadora lee la versión y la variante. Si es un UUID v7, también da la fecha en que se creó, porque sus primeros 48 bits son los milisegundos desde 1970.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre UUID y GUID?", "Ninguna en la práctica: GUID es el nombre que usa Microsoft. En Windows se suelen escribir en mayúsculas y entre llaves."),
+            ("¿Es mejor usar UUID v4 o v7?", "El v7 empieza por la fecha y hora, así que los nuevos quedan ordenados, lo que va mejor como clave primaria en bases de datos. El v4 no revela cuándo se creó, y es mejor para identificadores públicos."),
+            ("¿Puedo usar un UUID como contraseña o token secreto?", "Un UUID v4 bien generado es difícil de adivinar, pero no está pensado para eso. Para tokens de seguridad es mejor usar 128 bits o más de un generador criptográfico codificados en base64 o hexadecimal."),
+        ],
+        "relacionadas": ["hash-sha256", "codificar-base64", "fortaleza-contrasena", "timestamp-unix-a-fecha"],
+    },
 ]

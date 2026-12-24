@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potencia PoE necesaria: cuántos vatios necesita tu switch | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos vatios PoE necesita un switch para tus cámaras IP, puntos de acceso wifi y teléfonos, qué estándar (PoE, PoE+ o PoE++) y si te basta el tuyo.">
+<link rel="canonical" href="https://todocalcula.es/poe-presupuesto-switch/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Potencia PoE necesaria: cuántos vatios necesita tu switch | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos vatios PoE necesita un switch para tus cámaras IP, puntos de acceso wifi y teléfonos, qué estándar (PoE, PoE+ o PoE++) y si te basta el tuyo.">
+<meta property="og:url" content="https://todocalcula.es/poe-presupuesto-switch/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de presupuesto PoE de un switch", "url": "https://todocalcula.es/poe-presupuesto-switch/", "description": "Calcula cuántos vatios PoE necesita un switch para tus cámaras IP, puntos de acceso wifi y teléfonos, qué estándar (PoE, PoE+ o PoE++) y si te basta el tuyo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si me paso del presupuesto PoE?", "acceptedAnswer": {"@type": "Answer", "text": "El switch deja sin corriente los puertos de menor prioridad (normalmente los de número más alto) hasta volver a su límite. Las cámaras o los puntos de acceso se apagan o se reinician."}}, {"@type": "Question", "name": "¿Algunos switches reservan más potencia de la que se usa?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los que reparten por clase reservan el máximo de la clase de cada equipo (por ejemplo, 15,4 W para uno de clase 3 aunque gaste 6 W). Si tu switch funciona así, calcula con el máximo de la clase."}}, {"@type": "Question", "name": "¿Un equipo PoE+ funciona en un puerto PoE normal?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si consume menos de 12,95 W. Si necesita más, no arranca o se reinicia. Al revés no hay problema: un equipo PoE normal funciona en un puerto PoE+."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de presupuesto PoE de un switch", "item": "https://todocalcula.es/poe-presupuesto-switch/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de presupuesto PoE de un switch</span></nav>
+  <h1>Calculadora de presupuesto PoE de un switch</h1>
+  <p class="intro">Pon cuántos equipos de cada tipo vas a alimentar y lo que consume cada uno (viene en su ficha como «consumo máximo» o «power consumption»).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="cam"><span class="et">Cámaras IP</span><input type="number" inputmode="decimal" step="1" min="0" id="cam" name="cam" value="8"></label><label class="campo" for="wcam"><span class="et">Consumo de cada cámara</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="wcam" name="wcam" value="6"><span>W</span></div><small>Una cámara fija suele gastar 4-7 W; con infrarrojos o motorizada (PTZ), 10-25 W.</small></label><label class="campo" for="ap"><span class="et">Puntos de acceso wifi</span><input type="number" inputmode="decimal" step="1" min="0" id="ap" name="ap" value="2"></label><label class="campo" for="wap"><span class="et">Consumo de cada punto de acceso</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="wap" name="wap" value="15"><span>W</span></div><small>Wifi 5: 8-13 W. Wifi 6 y 6E: 13-25 W. Wifi 7: hasta 30-50 W.</small></label><label class="campo" for="tel"><span class="et">Teléfonos IP</span><input type="number" inputmode="decimal" step="1" min="0" id="tel" name="tel" value="4"></label><label class="campo" for="wtel"><span class="et">Consumo de cada teléfono</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="wtel" name="wtel" value="4"><span>W</span></div></label><label class="campo" for="otro"><span class="et">Otros equipos PoE</span><input type="number" inputmode="decimal" step="1" min="0" id="otro" name="otro" value="0"></label><label class="campo" for="wotro"><span class="et">Consumo de cada uno de los otros equipos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="wotro" name="wotro" value="10"><span>W</span></div></label><label class="campo" for="margen"><span class="et">Margen de reserva</span><div class="con-unidad"><input type="number" inputmode="decimal" step="5" min="0" id="margen" name="margen" value="20"><span>%</span></div></label><label class="campo" for="sw"><span class="et">Presupuesto PoE de tu switch (si ya lo tienes)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="sw" name="sw" value="0"><span>W</span></div><small>Déjalo en 0 si todavía no lo has comprado.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el presupuesto PoE</h2>
+<p>Un switch PoE (Power over Ethernet) alimenta a los equipos por el mismo cable de red. Además de la potencia máxima por puerto, tiene un <strong>presupuesto PoE total</strong>: los vatios que puede repartir entre todos los puertos a la vez. Si los equipos piden más, el switch apaga algunos puertos.</p>
+<h2>Cómo se calcula</h2>
+<p>Se suma lo que consume cada equipo y se tiene en cuenta que en el cable se pierde algo de potencia: en el peor caso (100 m de cable), el equipo recibe un 85 % de lo que sale del switch. Por eso un puerto PoE de 15,4 W garantiza 12,95 W en el otro extremo.</p>
+<code class="formula">presupuesto = Σ (equipos · consumo) / 0,85 · (1 + margen)</code>
+<p>El margen (un 20 % es lo habitual) cubre los picos, como el arranque de los infrarrojos de las cámaras por la noche, y deja sitio para ampliar.</p>
+<h2>Estándares PoE</h2>
+<ul>
+<li><strong>802.3af (PoE)</strong>: 15,4 W por puerto, 12,95 W en el equipo.</li>
+<li><strong>802.3at (PoE+)</strong>: 30 W por puerto, 25,5 W en el equipo.</li>
+<li><strong>802.3bt (PoE++)</strong>: 60 W (tipo 3) o 90 W (tipo 4) por puerto.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>8 cámaras de 6 W, 2 puntos de acceso de 15 W y 4 teléfonos de 4 W suman 94 W. Con pérdidas son 110,6 W y con un 20 % de margen, <strong>132,7 W</strong>. Necesitas 14 puertos, de tipo PoE+ porque los puntos de acceso pasan de 12,95 W.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pasa si me paso del presupuesto PoE?</summary><p>El switch deja sin corriente los puertos de menor prioridad (normalmente los de número más alto) hasta volver a su límite. Las cámaras o los puntos de acceso se apagan o se reinician.</p></details><details><summary>¿Algunos switches reservan más potencia de la que se usa?</summary><p>Sí. Los que reparten por clase reservan el máximo de la clase de cada equipo (por ejemplo, 15,4 W para uno de clase 3 aunque gaste 6 W). Si tu switch funciona así, calcula con el máximo de la clase.</p></details><details><summary>¿Un equipo PoE+ funciona en un puerto PoE normal?</summary><p>Solo si consume menos de 12,95 W. Si necesita más, no arranca o se reinicia. Al revés no hay problema: un equipo PoE normal funciona en un puerto PoE+.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../almacenamiento-grabador-camaras/"><strong>Calculadora de disco duro para cámaras de vigilancia</strong><span>Calcula cuántos terabytes de disco necesita un grabador (NVR o DVR) según las cámaras, la resolución, el códec, las horas de grabación y los días.</span></a><a class="tarjeta" href="../autonomia-sai/"><strong>Calculadora de autonomía de un SAI (UPS)</strong><span>Calcula cuántos minutos aguanta un SAI o UPS según sus baterías y lo que consumen los equipos conectados, y si su potencia es suficiente.</span></a><a class="tarjeta" href="../consumo-ordenador/"><strong>¿Cuánto gasta de luz un ordenador o una consola?</strong><span>Calcula cuánto gasta de luz al mes y al año tu PC, portátil, PlayStation, Xbox o Switch según su potencia, las horas de uso y el precio del kWh.</span></a><a class="tarjeta" href="../alcance-wifi-paredes/"><strong>Calculadora de señal wifi según la distancia y las paredes</strong><span>Estima la señal wifi (dBm) que llega a una habitación según la distancia al router, la banda (2,4, 5 o 6 GHz) y las paredes y techos que atraviesa.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "cam", "tipo": "numero"}, {"id": "wcam", "tipo": "numero"}, {"id": "ap", "tipo": "numero"}, {"id": "wap", "tipo": "numero"}, {"id": "tel", "tipo": "numero"}, {"id": "wtel", "tipo": "numero"}, {"id": "otro", "tipo": "numero"}, {"id": "wotro", "tipo": "numero"}, {"id": "margen", "tipo": "numero"}, {"id": "sw", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var e = [[v.cam, v.wcam], [v.ap, v.wap], [v.tel, v.wtel], [v.otro, v.wotro]], pd = 0, n = 0, mx = 0;
+for (var i = 0; i < e.length; i++) {
+  if (!(e[i][0] >= 0) || !(e[i][1] >= 0)) return "Los equipos y los consumos no pueden ser negativos.";
+  var k = Math.floor(e[i][0]); pd += k * e[i][1]; n += k; if (k > 0 && e[i][1] > mx) mx = e[i][1];
+}
+if (n === 0) return "Pon al menos un equipo que alimentar por PoE.";
+if (!(v.margen >= 0)) return "El margen no puede ser negativo.";
+var pse = pd / 0.85, rec = pse * (1 + v.margen / 100);
+var est = mx <= 12.95 ? "802.3af (PoE, hasta 15,4 W por puerto)" : mx <= 25.5 ? "802.3at (PoE+, hasta 30 W por puerto)" : mx <= 51 ? "802.3bt tipo 3 (PoE++, hasta 60 W por puerto)" : mx <= 71.3 ? "802.3bt tipo 4 (PoE++, hasta 90 W por puerto)" : "Más de lo que da el PoE estándar: ese equipo necesita su propia fuente";
+var r = [["Presupuesto PoE recomendado (W)", rec, "num"], ["Consumo de los equipos (W)", pd, "num"],
+         ["Potencia que entrega el switch, con pérdidas en el cable (W)", pse, "num"],
+         ["Puertos PoE necesarios", n, "int"], ["Estándar PoE mínimo de los puertos", est, "texto"]];
+if (v.sw > 0) r.push(["Tu switch", v.sw >= rec ? "Suficiente: te sobran " + (v.sw - rec).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " W" : v.sw >= pse ? "Justo: cubre el consumo, pero sin el margen de reserva" : "Insuficiente: faltan " + (pse - v.sw).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " W sin contar el margen", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

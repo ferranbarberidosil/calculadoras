@@ -920,3 +920,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] plantas-seto-metro — publicada el 2026-12-24
 - [x] acolchado-mulching-volumen — publicada el 2026-12-24
 - [x] heno-pacas-animales — publicada el 2026-12-24
+- [x] poe-presupuesto-switch — publicada el 2026-12-24
+- [x] trafico-web-hosting — publicada el 2026-12-24
+- [x] tiempo-transferencia-usb — publicada el 2026-12-24
+- [x] expresion-cron — publicada el 2026-12-24
+- [x] generador-uuid — publicada el 2026-12-24

@@ -62,11 +62,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] almacenamiento-grabador-camaras — disco duro necesario para grabar cámaras de vigilancia X días (tecnologia-e-informatica)
 - [x] hash-sha256 — calcular el hash SHA-256 o MD5 de un texto (tecnologia-e-informatica)
 - [x] alcance-wifi-paredes — pérdida de señal wifi según la distancia y las paredes (tecnologia-e-informatica)
-- [ ] poe-presupuesto-switch — potencia PoE necesaria en un switch según las cámaras, puntos de acceso y teléfonos (tecnologia-e-informatica)
-- [ ] trafico-web-hosting — transferencia mensual (GB) de una web según las visitas y el peso de las páginas (tecnologia-e-informatica)
-- [ ] tiempo-transferencia-usb — cuánto tarda en copiarse un archivo por USB 2.0, 3.0, Thunderbolt o red (tecnologia-e-informatica)
-- [ ] expresion-cron — explicar una expresión cron y las próximas ejecuciones (tecnologia-e-informatica)
-- [ ] generador-uuid — generar UUID v4 aleatorios (tecnologia-e-informatica)
+- [x] poe-presupuesto-switch — potencia PoE necesaria en un switch según las cámaras, puntos de acceso y teléfonos (tecnologia-e-informatica)
+- [x] trafico-web-hosting — transferencia mensual (GB) de una web según las visitas y el peso de las páginas (tecnologia-e-informatica)
+- [x] tiempo-transferencia-usb — cuánto tarda en copiarse un archivo por USB 2.0, 3.0, Thunderbolt o red (tecnologia-e-informatica)
+- [x] expresion-cron — explicar una expresión cron y las próximas ejecuciones (tecnologia-e-informatica)
+- [x] generador-uuid — generar UUID v4 aleatorios (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 

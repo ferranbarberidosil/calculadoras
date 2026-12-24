@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de UUID v4 online y comprobador de UUID | TodoCalcula</title>
+<meta name="description" content="Genera UUID v4 aleatorios (GUID) en tu navegador, en minúsculas, mayúsculas o sin guiones, o comprueba la versión de un UUID que ya tienes.">
+<link rel="canonical" href="https://todocalcula.es/generador-uuid/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Generador de UUID v4 online y comprobador de UUID | TodoCalcula">
+<meta property="og:description" content="Genera UUID v4 aleatorios (GUID) en tu navegador, en minúsculas, mayúsculas o sin guiones, o comprueba la versión de un UUID que ya tienes.">
+<meta property="og:url" content="https://todocalcula.es/generador-uuid/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Generador de UUID v4 aleatorios", "url": "https://todocalcula.es/generador-uuid/", "description": "Genera UUID v4 aleatorios (GUID) en tu navegador, en minúsculas, mayúsculas o sin guiones, o comprueba la versión de un UUID que ya tienes.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre UUID y GUID?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguna en la práctica: GUID es el nombre que usa Microsoft. En Windows se suelen escribir en mayúsculas y entre llaves."}}, {"@type": "Question", "name": "¿Es mejor usar UUID v4 o v7?", "acceptedAnswer": {"@type": "Answer", "text": "El v7 empieza por la fecha y hora, así que los nuevos quedan ordenados, lo que va mejor como clave primaria en bases de datos. El v4 no revela cuándo se creó, y es mejor para identificadores públicos."}}, {"@type": "Question", "name": "¿Puedo usar un UUID como contraseña o token secreto?", "acceptedAnswer": {"@type": "Answer", "text": "Un UUID v4 bien generado es difícil de adivinar, pero no está pensado para eso. Para tokens de seguridad es mejor usar 128 bits o más de un generador criptográfico codificados en base64 o hexadecimal."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Generador de UUID v4 aleatorios", "item": "https://todocalcula.es/generador-uuid/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Generador de UUID v4 aleatorios</span></nav>
+  <h1>Generador de UUID v4 aleatorios</h1>
+  <p class="intro">Elige cuántos UUID quieres y el formato. Se generan en tu navegador con su generador criptográfico: no se envían a ningún sitio. Cambia cualquier dato para generar otros.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué quieres hacer?</span><select id="modo" name="modo"><option value="gen" selected>Generar UUID nuevos</option><option value="ver">Comprobar un UUID</option></select></label><label class="campo" for="n" data-segun="{&quot;modo&quot;: {&quot;ver&quot;: null}}"><span class="et">Cuántos</span><input type="number" inputmode="decimal" step="1" min="1" max="50" id="n" name="n" value="5"></label><label class="campo" for="fmt" data-segun="{&quot;modo&quot;: {&quot;ver&quot;: null}}"><span class="et">Formato</span><select id="fmt" name="fmt"><option value="min" selected>Minúsculas con guiones</option><option value="may">Mayúsculas con guiones</option><option value="sin">Sin guiones</option><option value="llaves">Con llaves {…} (estilo GUID de Windows)</option></select></label><label class="campo" for="uuid" data-segun="{&quot;modo&quot;: {&quot;gen&quot;: null}}"><span class="et">UUID a comprobar</span><input type="text" autocomplete="off" id="uuid" name="uuid" value="0190b4a2-6c1e-7a3b-9f42-1c2d3e4f5a6b" placeholder="550e8400-e29b-41d4-a716-446655440000"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es un UUID</h2>
+<p>Un UUID (identificador único universal; Microsoft lo llama GUID) es un número de 128 bits que se escribe como 32 cifras hexadecimales en grupos de 8-4-4-4-12, por ejemplo <code>550e8400-e29b-41d4-a716-446655440000</code>. Sirve para identificar registros, archivos o mensajes sin tener que coordinarse con nadie para no repetir números.</p>
+<h2>Cómo se genera un UUID v4</h2>
+<p>La versión 4 es casi entera aleatoria. De los 128 bits, 6 son fijos y el resto (122) se sortean:</p>
+<ul>
+<li>El primer carácter del tercer grupo es siempre <strong>4</strong> (la versión).</li>
+<li>El primer carácter del cuarto grupo es <strong>8, 9, a o b</strong> (la variante estándar, definida en la RFC 9562).</li>
+</ul>
+<p>Esta página usa <code>crypto.getRandomValues</code>, el generador criptográfico del navegador, así que los UUID no son predecibles.</p>
+<h2>Probabilidad de repetir uno</h2>
+<p>Con 122 bits aleatorios hay unos 5,3 × 10³⁶ UUID posibles. Para tener un 50 % de probabilidad de que dos coincidan habría que generar unos 2,7 × 10¹⁸, es decir, mil millones por segundo durante 85 años.</p>
+<h2>Comprobar un UUID</h2>
+<p>En el modo «Comprobar» la calculadora lee la versión y la variante. Si es un UUID v7, también da la fecha en que se creó, porque sus primeros 48 bits son los milisegundos desde 1970.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre UUID y GUID?</summary><p>Ninguna en la práctica: GUID es el nombre que usa Microsoft. En Windows se suelen escribir en mayúsculas y entre llaves.</p></details><details><summary>¿Es mejor usar UUID v4 o v7?</summary><p>El v7 empieza por la fecha y hora, así que los nuevos quedan ordenados, lo que va mejor como clave primaria en bases de datos. El v4 no revela cuándo se creó, y es mejor para identificadores públicos.</p></details><details><summary>¿Puedo usar un UUID como contraseña o token secreto?</summary><p>Un UUID v4 bien generado es difícil de adivinar, pero no está pensado para eso. Para tokens de seguridad es mejor usar 128 bits o más de un generador criptográfico codificados en base64 o hexadecimal.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../hash-sha256/"><strong>Generador de hash SHA-256, SHA-1 y MD5 online</strong><span>Calcula el hash SHA-256, SHA-1 o MD5 de un texto al instante en tu navegador, con tildes y eñes (UTF-8). También compara con un hash esperado.</span></a><a class="tarjeta" href="../codificar-base64/"><strong>Codificar y descodificar Base64 online</strong><span>Codifica texto en Base64 o descodifica Base64 a texto al instante, con tildes, eñes y emojis (UTF-8) y opción de Base64 para URL.</span></a><a class="tarjeta" href="../fortaleza-contrasena/"><strong>¿Es segura mi contraseña? Tiempo para adivinarla</strong><span>Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta. Se calcula en tu navegador, sin enviarla.</span></a><a class="tarjeta" href="../timestamp-unix-a-fecha/"><strong>Conversor de timestamp Unix a fecha y hora</strong><span>Convierte un timestamp Unix (en segundos o milisegundos) a fecha y hora en UTC y en hora de España, o una fecha y hora a timestamp.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "n", "tipo": "numero"}, {"id": "fmt", "tipo": "opciones"}, {"id": "uuid", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var hex = function (b) { var s = ""; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; };
+var conG = function (h) { return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20); };
+if (v.modo === "ver") {
+  var t = String(v.uuid || "").trim().toLowerCase().replace(/^urn:uuid:/, "");
+  var m = /^[{(]?([0-9a-f]{8})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{12})[)}]?$/.exec(t);
+  if (!m) return "Eso no es un UUID: tiene que tener 32 cifras hexadecimales (0-9 y a-f), normalmente en grupos de 8-4-4-4-12.";
+  var h = m.slice(1).join("");
+  if (/^0+$/.test(h)) return [["Tipo", "UUID nulo (todo ceros): se usa como valor vacío", "texto"], ["Forma normal", conG(h), "texto"]];
+  if (/^f+$/.test(h)) return [["Tipo", "UUID máximo (todo f): valor especial", "texto"], ["Forma normal", conG(h), "texto"]];
+  var ver = parseInt(h.charAt(12), 16), va = parseInt(h.charAt(16), 16);
+  var vari = va < 8 ? "NCS (antigua, reservada)" : va < 12 ? "RFC 9562 (la estándar)" : va < 14 ? "Microsoft (antigua)" : "Reservada para el futuro";
+  var nv = { 1: "1: fecha y hora + dirección MAC", 2: "2: seguridad DCE", 3: "3: generado con MD5 a partir de un nombre", 4: "4: aleatorio", 5: "5: generado con SHA-1 a partir de un nombre", 6: "6: fecha y hora reordenadas", 7: "7: fecha y hora Unix + parte aleatoria", 8: "8: formato personalizado" }[ver];
+  var r = [["Versión", va >= 8 && va < 12 && nv ? nv : "Desconocida (" + ver + ")", "texto"], ["Variante", vari, "texto"], ["Forma normal", conG(h), "texto"]];
+  if (ver === 7 && va >= 8 && va < 12) { var ms = parseInt(h.slice(0, 12), 16); r.push(["Creado el (UTC)", new Date(ms).toISOString().replace("T", " ").slice(0, 19), "texto"]); }
+  return r;
+}
+var n = Math.floor(v.n);
+if (!(n >= 1 && n <= 50)) return "Pon entre 1 y 50 UUID.";
+var out = [];
+for (var k = 0; k < n; k++) {
+  var b = new Uint8Array(16);
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(b); else for (var j = 0; j < 16; j++) b[j] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  var x = hex(b), u = v.fmt === "sin" ? x : conG(x);
+  if (v.fmt === "may") u = u.toUpperCase(); else if (v.fmt === "llaves") u = "{" + u.toUpperCase() + "}";
+  out.push(["UUID " + (k + 1), u, "texto"]);
+}
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
