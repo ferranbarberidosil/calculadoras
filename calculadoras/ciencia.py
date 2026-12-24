@@ -3150,4 +3150,162 @@ return [["Número de Reynolds", re, "int"], ["Tipo de flujo", reg, "texto"], ["V
         ],
         "relacionadas": ["ley-de-poiseuille-caudal", "caudal-arroyo-flotador", "presion-hidrostatica", "densidad-mezcla-liquidos"],
     },
+    {
+        "slug": "momento-inercia-figuras",
+        "titulo": "Calculadora del momento de inercia de un disco, cilindro, esfera o barra",
+        "titulo_seo": "Momento de inercia de figuras: disco, cilindro, esfera, barra y placa, con Steiner",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el momento de inercia de un disco, un cilindro macizo o hueco, una esfera, una barra o una placa, con el teorema de Steiner y la energía al girar.",
+        "palabras": ["momento de inercia", "momento de inercia cilindro", "momento de inercia esfera", "momento de inercia barra", "teorema de steiner", "momento de inercia disco"],
+        "intro": "Elige la figura y el eje, pon la masa y las medidas en metros. Si el eje está desplazado, pon la distancia para aplicar el teorema de Steiner.",
+        "campos": [
+            {"id": "fig", "etiqueta": "Figura y eje", "tipo": "opciones", "valor": "dis",
+             "opciones": [("dis", "Disco o cilindro macizo (eje central)"), ("anf", "Aro o cilindro hueco de pared fina (eje central)"),
+                          ("ang", "Cilindro hueco de pared gruesa (eje central)"), ("esf", "Esfera maciza (eje por el centro)"),
+                          ("esh", "Esfera hueca de pared fina (eje por el centro)"), ("bac", "Barra delgada (eje perpendicular por el centro)"),
+                          ("bae", "Barra delgada (eje perpendicular por un extremo)"), ("pla", "Placa rectangular (eje perpendicular por el centro)")]},
+            {"id": "m", "etiqueta": "Masa", "valor": 2, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "r", "etiqueta": "Radio", "valor": 0.1, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"fig": {"dis": "Radio", "anf": "Radio", "ang": "Radio exterior", "esf": "Radio", "esh": "Radio",
+                               "bac": "Longitud de la barra", "bae": "Longitud de la barra", "pla": "Largo de la placa"}}},
+            {"id": "r2", "etiqueta": "Radio interior", "valor": 0.05, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"fig": {"dis": None, "anf": None, "ang": "Radio interior", "esf": None, "esh": None,
+                               "bac": None, "bae": None, "pla": "Ancho de la placa"}}},
+            {"id": "d", "etiqueta": "Distancia del eje al centro de masas (Steiner)", "valor": 0, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "Déjalo en 0 si el eje pasa por el centro, como indica la figura.",
+             "segun": {"fig": {"dis": "Distancia del eje al centro de masas (Steiner)", "anf": "Distancia del eje al centro de masas (Steiner)",
+                               "ang": "Distancia del eje al centro de masas (Steiner)", "esf": "Distancia del eje al centro de masas (Steiner)",
+                               "esh": "Distancia del eje al centro de masas (Steiner)", "bac": "Distancia del eje al centro de masas (Steiner)",
+                               "bae": None, "pla": "Distancia del eje al centro de masas (Steiner)"}}},
+            {"id": "rpm", "etiqueta": "Velocidad de giro (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "rpm"},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "Pon la masa.";
+if (!(v.r > 0)) return "Pon la medida principal de la figura.";
+var M = v.m, R = v.r, I, f;
+if (v.fig === "dis") { I = M * R * R / 2; f = "½·M·R²"; }
+else if (v.fig === "anf") { I = M * R * R; f = "M·R²"; }
+else if (v.fig === "ang") { if (!(v.r2 >= 0) || v.r2 >= R) return "El radio interior tiene que ser menor que el exterior."; I = M * (R * R + v.r2 * v.r2) / 2; f = "½·M·(R₁² + R₂²)"; }
+else if (v.fig === "esf") { I = 2 / 5 * M * R * R; f = "⅖·M·R²"; }
+else if (v.fig === "esh") { I = 2 / 3 * M * R * R; f = "⅔·M·R²"; }
+else if (v.fig === "bac") { I = M * R * R / 12; f = "M·L²/12"; }
+else if (v.fig === "bae") { I = M * R * R / 3; f = "M·L²/3"; }
+else { if (!(v.r2 > 0)) return "Pon el ancho de la placa."; I = M * (R * R + v.r2 * v.r2) / 12; f = "M·(a² + b²)/12"; }
+var d = v.fig === "bae" ? 0 : v.d;
+if (!(d >= 0)) return "La distancia no puede ser negativa.";
+var It = I + M * d * d;
+function sg(x) { var s = Number(x.toPrecision(4)); return (Math.abs(s) >= 1e-3 && Math.abs(s) < 1e6 ? String(s) : s.toExponential(3)).replace(".", ","); }
+var r = [["Momento de inercia (kg·m²)", sg(It), "texto"], ["Fórmula usada", f + (d > 0 ? " + M·d²" : ""), "texto"]];
+if (d > 0) r.push(["Momento de inercia respecto al centro (kg·m²)", sg(I), "texto"]);
+r.push(["Radio de giro (m)", sg(Math.sqrt(It / M)), "texto"]);
+if (v.rpm > 0) { var w = v.rpm * 2 * Math.PI / 60; r.push(["Velocidad angular (rad/s)", w, "num"]); r.push(["Energía cinética de rotación (J)", It * w * w / 2, "num"]); r.push(["Momento angular (kg·m²/s)", sg(It * w), "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El momento de inercia mide cuánto cuesta hacer girar un objeto: depende de su masa y, sobre todo, de lo lejos que está esa masa del eje. Para las figuras habituales hay fórmulas conocidas:</p>
+<ul>
+<li>Disco o cilindro macizo: I = ½·M·R². Aro o cilindro hueco fino: I = M·R². Cilindro hueco grueso: I = ½·M·(R₁² + R₂²).</li>
+<li>Esfera maciza: I = ⅖·M·R². Esfera hueca fina: I = ⅔·M·R².</li>
+<li>Barra delgada por el centro: I = M·L²/12; por un extremo: I = M·L²/3. Placa rectangular por el centro: I = M·(a² + b²)/12.</li>
+</ul>
+<p>Si el eje es paralelo al que pasa por el centro de masas pero está a una distancia d, se usa el <strong>teorema de Steiner</strong>: I = I<sub>centro</sub> + M·d². Con la velocidad de giro se obtiene la energía de rotación, E = ½·I·ω².</p>
+<h2>Ejemplo</h2>
+<p>Un disco macizo de 2 kg y 10 cm de radio tiene I = ½ × 2 × 0,1² = <strong>0,01 kg·m²</strong>. Si gira a 3000 rpm (314,2 rad/s), guarda ½ × 0,01 × 314,2² ≈ 493 J de energía.</p>
+<h2>Cómo interpretarlo</h2>
+<p>A igual masa y radio, un aro tiene el doble de momento de inercia que un disco, porque toda su masa está en el borde: por eso, en una rampa, un cilindro macizo baja antes que uno hueco. El radio de giro es la distancia a la que tendría que estar toda la masa concentrada para dar el mismo momento de inercia.</p>
+""",
+        "faq": [
+            ("¿Cuál es el momento de inercia de un cilindro?", "Si es macizo y gira sobre su eje, I = ½·M·R². Si es hueco de pared fina, I = M·R²."),
+            ("¿Para qué sirve el teorema de Steiner?", "Para calcular el momento de inercia respecto a un eje paralelo al que pasa por el centro de masas: se suma la masa por la distancia entre los ejes al cuadrado."),
+            ("¿En qué unidades se mide el momento de inercia?", "En el Sistema Internacional, en kilogramos por metro cuadrado (kg·m²)."),
+        ],
+        "relacionadas": ["energia-cinetica-rotacion", "momento-de-fuerza", "fuerza-centripeta", "segunda-ley-newton"],
+    },
+    {
+        "slug": "poder-resolucion-telescopio",
+        "titulo": "Calculadora de telescopio: resolución, aumentos y magnitud límite",
+        "titulo_seo": "Poder de resolución de un telescopio, aumento máximo útil y magnitud límite",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la resolución (Dawes y Rayleigh), los aumentos con tu ocular, el aumento máximo útil, la luz que recoge y la magnitud límite de tu telescopio.",
+        "palabras": ["poder de resolucion telescopio", "aumento maximo telescopio", "magnitud limite telescopio", "aumentos telescopio ocular", "limite de dawes", "calculadora telescopio"],
+        "intro": "Pon la apertura (el diámetro del espejo o la lente), la distancia focal del telescopio y la del ocular que vas a usar.",
+        "campos": [
+            {"id": "D", "etiqueta": "Apertura (diámetro del objetivo)", "valor": 114, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "F", "etiqueta": "Distancia focal del telescopio", "valor": 900, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "f", "etiqueta": "Distancia focal del ocular", "valor": 10, "paso": "any", "min": 0, "unidad": "mm",
+             "ayuda": "Viene grabada en el ocular: 25 mm, 10 mm, 6 mm…"},
+            {"id": "bar", "etiqueta": "Lente de Barlow", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Sin Barlow"), ("2", "Barlow ×2"), ("3", "Barlow ×3"), ("5", "Barlow ×5")]},
+        ],
+        "calculo": r"""
+if (!(v.D > 0) || !(v.F > 0) || !(v.f > 0)) return "Pon la apertura, la focal del telescopio y la del ocular.";
+var au = v.F * Number(v.bar) / v.f;
+var max = 2 * v.D;
+var r = [["Aumentos con este ocular", au, "num"],
+         ["Resolución, límite de Dawes (segundos de arco)", 116 / v.D, "num"],
+         ["Resolución, criterio de Rayleigh a 550 nm (segundos de arco)", 1.22 * 550e-9 / (v.D / 1000) * 206265, "num"],
+         ["Aumento máximo útil (2 × apertura en mm)", max, "num"],
+         ["Aumento mínimo útil (pupila de 7 mm)", v.D / 7, "num"],
+         ["Magnitud límite aproximada", 2.7 + 5 * Math.log10(v.D), "num"],
+         ["Luz que recoge frente al ojo (veces)", Math.pow(v.D / 7, 2), "num"],
+         ["Relación focal (f/…)", v.F / v.D, "num"],
+         ["Pupila de salida (mm)", v.D / au, "num"]];
+if (au > max) r.push(["Aviso", "Pasas del aumento máximo útil: la imagen será más grande, pero borrosa y oscura.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los aumentos dependen de la focal del telescopio y la del ocular; todo lo demás depende sobre todo de la <strong>apertura</strong>, el diámetro del espejo o la lente principal:</p>
+<code class="formula">Aumentos = focal del telescopio × Barlow / focal del ocular<br>Límite de Dawes (″) = 116 / D (mm)<br>Rayleigh (″) = 1,22 × λ / D × 206 265<br>Magnitud límite ≈ 2,7 + 5 × log₁₀ D (mm)</code>
+<p>El límite de Dawes es una regla práctica para separar estrellas dobles parecidas; el criterio de Rayleigh sale de la difracción de la luz, aquí con luz verde-amarilla de 550 nm. El aumento máximo útil se suele estimar en el doble de la apertura en milímetros, y la luz que recoge, comparando su superficie con la de una pupila de 7 mm.</p>
+<h2>Ejemplo</h2>
+<p>Un reflector de 114 mm y 900 mm de focal con un ocular de 10 mm da 900 / 10 = <strong>90 aumentos</strong>. Su resolución es de unos 116 / 114 = 1,02 segundos de arco, su aumento máximo útil ronda los 228× y puede mostrar estrellas de magnitud 13 aproximadamente. Recoge unas 265 veces más luz que el ojo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Estos valores son el máximo teórico: la turbulencia del aire suele limitar la resolución a 1–2 segundos de arco, y la contaminación lumínica reduce mucho la magnitud límite. Para la Luna y los planetas sirven los aumentos altos; para galaxias y nebulosas, mejor aumentos bajos, con una pupila de salida de 4 a 7 mm. La magnitud límite es orientativa y cambia con la vista y la experiencia del observador.</p>
+""",
+        "faq": [
+            ("¿Cuántos aumentos puede dar mi telescopio?", "Como mucho, unas dos veces su apertura en milímetros: un telescopio de 114 mm, unos 228 aumentos. En la práctica, la atmósfera rara vez deja pasar de 200–250."),
+            ("¿Cómo se calculan los aumentos de un telescopio?", "Dividiendo la focal del telescopio entre la del ocular: con 900 mm y un ocular de 25 mm, 36 aumentos."),
+            ("¿Qué es el límite de Dawes?", "La separación mínima, en segundos de arco, a la que se distinguen dos estrellas parecidas: 116 dividido entre la apertura en milímetros."),
+        ],
+        "relacionadas": ["lentes-distancia-focal", "tercera-ley-kepler", "energia-foton", "ley-de-snell"],
+    },
+    {
+        "slug": "peso-en-otros-planetas",
+        "titulo": "Calculadora de tu peso en la Luna, Marte y los demás planetas",
+        "titulo_seo": "Cuánto pesarías en la Luna, Marte, Júpiter y los demás planetas",
+        "categoria": "ciencia",
+        "descripcion": "Pon tu peso en la Tierra y descubre cuánto pesarías en la Luna, Marte, Júpiter, Saturno y los demás planetas, con la gravedad de cada uno según la NASA.",
+        "palabras": ["peso en otros planetas", "cuanto pesaria en la luna", "peso en marte", "peso en jupiter", "gravedad de los planetas", "calculadora peso planetas"],
+        "intro": "Pon lo que marca tu báscula en la Tierra.",
+        "campos": [
+            {"id": "p", "etiqueta": "Tu peso en la Tierra", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Pon tu peso en la Tierra.";
+var P = [["Mercurio", 0.378], ["Venus", 0.907], ["la Luna", 0.166], ["Marte", 0.377], ["Júpiter", 2.36],
+         ["Saturno", 0.916], ["Urano", 0.889], ["Neptuno", 1.12], ["Plutón", 0.071]];
+var r = P.map(function (x) { return ["En " + x[0] + " (kg en la báscula)", v.p * x[1], "num"]; });
+r.push(["Tu masa (igual en todas partes, kg)", v.p, "num"]);
+r.push(["Tu peso en la Tierra en newtons (N)", v.p * 9.80665, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Tu masa es la misma en cualquier lugar; lo que cambia es la fuerza con la que te atrae cada astro, es decir, su gravedad en la superficie. Una báscula mide esa fuerza, así que marcaría otra cifra:</p>
+<code class="formula">Peso en el planeta = peso en la Tierra × gravedad del planeta / gravedad de la Tierra</code>
+<p>Las gravedades relativas son las de la hoja de datos planetarios de la NASA (NSSDCA): Mercurio 0,378; Venus 0,907; Luna 0,166; Marte 0,377; Júpiter 2,36; Saturno 0,916; Urano 0,889; Neptuno 1,12 y Plutón 0,071 veces la de la Tierra. En los planetas gigantes, que no tienen superficie sólida, es la gravedad en el nivel de presión de 1 bar de su atmósfera.</p>
+<h2>Ejemplo</h2>
+<p>Una persona que pesa 70 kg en la Tierra marcaría 70 × 0,166 = <strong>11,6 kg en la Luna</strong>, 26,4 kg en Marte y 165,2 kg en Júpiter.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En la vida diaria decimos «peso» a lo que en física es la masa, y la báscula está calibrada para la Tierra; por eso los resultados se dan en «kilos de báscula». En física, el peso es una fuerza y se mide en newtons: en la Tierra, la masa por 9,81. En la Luna podrías saltar unas seis veces más alto, y en Júpiter te costaría mucho levantarte de la silla.</p>
+""",
+        "faq": [
+            ("¿Cuánto pesaría en la Luna?", "Más o menos la sexta parte: alguien de 70 kg marcaría unos 11,6 kg."),
+            ("¿Cuánto pesaría en Marte?", "Algo más de un tercio de lo que pesas en la Tierra: con 70 kg, unos 26,4 kg."),
+            ("¿Por qué pesaría casi lo mismo en Saturno, que es enorme?", "Porque Saturno tiene mucha masa pero también un radio muy grande y una densidad baja, y la gravedad en su superficie depende de las dos cosas: queda en 0,916 veces la terrestre."),
+        ],
+        "relacionadas": ["fuerza-gravitatoria", "velocidad-orbital-escape", "tercera-ley-kepler", "segunda-ley-newton"],
+    },
 ]

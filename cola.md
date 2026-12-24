@@ -21,11 +21,21 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] almacenamiento-nas-anios — cuántos TB necesito en un NAS según lo que guardo cada mes, los años y el RAID (tecnologia-e-informatica)
-- [ ] profundidad-color-bits — colores posibles y tamaño de una imagen según los bits de color (tecnologia-e-informatica)
-- [ ] momento-inercia-figuras — momento de inercia de un disco, un cilindro, una esfera o una barra (ciencia)
-- [ ] poder-resolucion-telescopio — resolución, aumento máximo útil y magnitud límite de un telescopio (ciencia)
-- [ ] peso-en-otros-planetas — cuánto pesarías en la Luna, Marte y los demás planetas (ciencia)
+- [ ] riego-cesped-minutos-aspersor — minutos de riego del césped con aspersor según el caudal, la superficie y la época (jardin-y-campo)
+- [ ] patatas-siembra-kilos — kilos de patata de siembra y plantas para un huerto según los metros y el marco (jardin-y-campo)
+- [ ] poda-olivo-produccion-alternancia — reparto de la cosecha de aceituna entre años de carga y descarga (jardin-y-campo)
+- [ ] cantidad-arroz-con-leche — leche, arroz, azúcar y canela para un arroz con leche según las raciones (cocina-y-recetas)
+- [ ] croquetas-cantidades-masa — bechamel, harina, leche y relleno para hacer un número de croquetas (cocina-y-recetas)
+- [ ] cantidad-gazpacho-salmorejo — tomate, pan, aceite, ajo y vinagre para un gazpacho o un salmorejo según los litros (cocina-y-recetas)
+- [ ] calorias-remo-kayak — calorías remando en kayak, piragua o paddle surf según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] ritmo-10k-objetivo — ritmo por kilómetro y tiempos de paso para un objetivo de 10 km (deporte-y-entrenamiento)
+- [ ] calorias-patinaje — calorías patinando en línea o sobre hielo según el peso y el ritmo (deporte-y-entrenamiento)
+- [ ] coste-carga-dispositivos-anual — coste al año de cargar el móvil, la tablet y el portátil según la batería y las cargas (tecnologia-e-informatica)
+- [ ] minutos-grabacion-tarjeta-sd — minutos de vídeo que caben en una tarjeta SD de una cámara deportiva o de coche según la resolución (tecnologia-e-informatica)
+- [ ] coste-por-pagina-impresora — coste por página impresa según el precio y el rendimiento de la tinta o el tóner (tecnologia-e-informatica)
+- [ ] gravedad-latitud-altitud — gravedad en un lugar según la latitud y la altura sobre el mar (ciencia)
+- [ ] radiacion-stefan-boltzmann — potencia que radia un cuerpo según su temperatura y su emisividad (ciencia)
+- [ ] ley-de-wien-temperatura — temperatura de una estrella o un cuerpo caliente según el color de máxima emisión (ciencia)
 
 ## Hechas
 
@@ -1131,3 +1141,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] calorias-baile-zumba — publicada el 2026-12-24
 - [x] ritmo-medio-maraton-objetivo — publicada el 2026-12-24
 - [x] consumo-aparatos-en-espera — publicada el 2026-12-24
+- [x] almacenamiento-nas-anios — publicada el 2026-12-24
+- [x] profundidad-color-bits — publicada el 2026-12-24
+- [x] momento-inercia-figuras — publicada el 2026-12-24
+- [x] poder-resolucion-telescopio — publicada el 2026-12-24
+- [x] peso-en-otros-planetas — publicada el 2026-12-24

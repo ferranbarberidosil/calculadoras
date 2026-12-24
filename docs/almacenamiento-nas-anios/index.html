@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuántos TB necesita mi NAS según lo que guardo cada mes, los años y el RAID | TodoCalcula</title>
+<meta name="description" content="Calcula la capacidad útil que necesitas en tu NAS y el tamaño de cada disco según lo que ya tienes, lo que guardas cada mes, los años y el tipo de RAID.">
+<link rel="canonical" href="https://todocalcula.es/almacenamiento-nas-anios/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuántos TB necesita mi NAS según lo que guardo cada mes, los años y el RAID | TodoCalcula">
+<meta property="og:description" content="Calcula la capacidad útil que necesitas en tu NAS y el tamaño de cada disco según lo que ya tienes, lo que guardas cada mes, los años y el tipo de RAID.">
+<meta property="og:url" content="https://todocalcula.es/almacenamiento-nas-anios/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de capacidad de un NAS: cuántos TB necesito", "url": "https://todocalcula.es/almacenamiento-nas-anios/", "description": "Calcula la capacidad útil que necesitas en tu NAS y el tamaño de cada disco según lo que ya tienes, lo que guardas cada mes, los años y el tipo de RAID.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué RAID elegir para un NAS de casa?", "acceptedAnswer": {"@type": "Answer", "text": "Con 2 discos, RAID 1. Con 3 o 4, RAID 5 o SHR es el equilibrio habitual entre espacio y protección. Con 6 o más discos grandes, RAID 6, que aguanta dos discos rotos."}}, {"@type": "Question", "name": "¿Por qué mi disco de 4 TB aparece como 3,64 TB?", "acceptedAnswer": {"@type": "Answer", "text": "El fabricante cuenta 1 TB como un billón de bytes, y el sistema lo muestra en TiB, que son 1 099 511 627 776 bytes. Es la misma capacidad medida con otra unidad."}}, {"@type": "Question", "name": "¿Cuántos TB necesito para fotos?", "acceptedAnswer": {"@type": "Answer", "text": "Una foto de móvil ocupa de 3 a 5 MB y una RAW de cámara, de 25 a 60 MB. 100 000 fotos de móvil caben en unos 400 GB."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de capacidad de un NAS: cuántos TB necesito", "item": "https://todocalcula.es/almacenamiento-nas-anios/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de capacidad de un NAS: cuántos TB necesito</span></nav>
+  <h1>Calculadora de capacidad de un NAS: cuántos TB necesito</h1>
+  <p class="intro">Pon lo que ya ocupan tus datos, lo que añades cada mes y para cuántos años quieres que te dure el NAS. Elige el RAID y cuántos discos tendrá.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="act"><span class="et">Datos que ya tienes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="act" name="act" value="2"><span>TB</span></div></label><label class="campo" for="mes"><span class="et">Datos nuevos cada mes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mes" name="mes" value="100"><span>GB</span></div><small>Un móvil que hace muchas fotos y vídeos genera de 20 a 50 GB al mes; una cámara de fotos o de vídeo, bastante más.</small></label><label class="campo" for="an"><span class="et">Años que quieres que te dure</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="an" name="an" value="5"><span>años</span></div></label><label class="campo" for="lib"><span class="et">Espacio libre que quieres dejar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="90" id="lib" name="lib" value="20"><span>%</span></div><small>Conviene no llenar el NAS más del 80 %: va más lento y no queda sitio para instantáneas.</small></label><label class="campo" for="raid"><span class="et">Tipo de RAID</span><select id="raid" name="raid"><option value="r0">Sin RAID o JBOD (sin protección)</option><option value="r1">RAID 1: espejo de 2 discos</option><option value="r5" selected>RAID 5 o SHR: aguanta 1 disco roto</option><option value="r6">RAID 6 o SHR-2: aguanta 2 discos rotos</option><option value="r10">RAID 10: espejos por parejas</option></select></label><label class="campo" for="n" data-segun="{&quot;raid&quot;: {&quot;r0&quot;: &quot;Número de discos&quot;, &quot;r1&quot;: null, &quot;r5&quot;: &quot;Número de discos&quot;, &quot;r6&quot;: &quot;Número de discos&quot;, &quot;r10&quot;: &quot;Número de discos&quot;}}"><span class="et">Número de discos</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="4"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Primero se calculan los datos que tendrás al final del periodo, y se añade el margen de espacio libre:</p>
+<code class="formula">Datos futuros (TB) = datos actuales + GB al mes × 12 × años / 1000<br>Capacidad útil = datos futuros / (1 − espacio libre)</code>
+<p>Después se reparte entre los discos que guardan datos. Con <strong>RAID 1</strong>, solo cuenta un disco (el otro es una copia); con <strong>RAID 5</strong>, todos menos uno; con <strong>RAID 6</strong>, todos menos dos; con <strong>RAID 10</strong>, la mitad. El resultado se redondea al tamaño de disco comercial más cercano por arriba.</p>
+<h2>Ejemplo</h2>
+<p>Con 2 TB actuales y 100 GB nuevos al mes durante 5 años tendrás 2 + 6 = 8 TB. Dejando un 20 % libre necesitas 10 TB útiles. En un RAID 5 de 4 discos guardan datos 3, así que cada disco necesita 3,33 TB: <strong>4 discos de 4 TB</strong>, que dan 12 TB útiles.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los fabricantes miden en TB decimales (1 TB = 10¹² bytes), pero muchos sistemas muestran TiB (2⁴⁰ bytes), un 9 % menos: por eso un disco de 4 TB aparece como 3,64. El RAID protege frente a un disco roto, pero no es una copia de seguridad: un borrado, un virus o un incendio afectan a todos los discos. Guarda una copia de lo importante fuera del NAS.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué RAID elegir para un NAS de casa?</summary><p>Con 2 discos, RAID 1. Con 3 o 4, RAID 5 o SHR es el equilibrio habitual entre espacio y protección. Con 6 o más discos grandes, RAID 6, que aguanta dos discos rotos.</p></details><details><summary>¿Por qué mi disco de 4 TB aparece como 3,64 TB?</summary><p>El fabricante cuenta 1 TB como un billón de bytes, y el sistema lo muestra en TiB, que son 1 099 511 627 776 bytes. Es la misma capacidad medida con otra unidad.</p></details><details><summary>¿Cuántos TB necesito para fotos?</summary><p>Una foto de móvil ocupa de 3 a 5 MB y una RAW de cámara, de 25 a 60 MB. 100 000 fotos de móvil caben en unos 400 GB.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../raid-capacidad/"><strong>Calculadora de RAID: capacidad útil de RAID 0, 1, 5, 6 y 10</strong><span>Calcula la capacidad útil de un RAID 0, 1, 5, 6 o 10 según el número y el tamaño de los discos, cuántos pueden fallar y cuánto espacio se pierde.</span></a><a class="tarjeta" href="../calculadora-raid-reconstruccion/"><strong>Calculadora de reconstrucción de un RAID</strong><span>Calcula cuánto tarda en reconstruirse un RAID 1, 5, 6 o 10 tras cambiar un disco y la probabilidad de un error de lectura irrecuperable (URE) en el proceso.</span></a><a class="tarjeta" href="../copia-seguridad-tiempo/"><strong>¿Cuánto tarda una copia de seguridad?</strong><span>Calcula cuánto tarda en hacerse una copia de seguridad completa o incremental según el tamaño de los datos y la velocidad del disco, la red o la nube.</span></a><a class="tarjeta" href="../coste-nube-almacenamiento/"><strong>Calculadora del coste de almacenamiento en la nube</strong><span>Calcula cuánto cuesta al año guardar tus archivos en la nube según los GB, lo que crecen cada mes y el precio por GB, con descargas incluidas.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "act", "tipo": "numero"}, {"id": "mes", "tipo": "numero"}, {"id": "an", "tipo": "numero"}, {"id": "lib", "tipo": "numero"}, {"id": "raid", "tipo": "opciones"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.act >= 0) || !(v.mes >= 0) || !(v.an >= 0)) return "Los datos no pueden ser negativos.";
+if (!(v.lib >= 0) || v.lib >= 100) return "El espacio libre tiene que estar entre 0 y 99 %.";
+var n = v.raid === "r1" ? 2 : Math.round(v.n);
+var dd;
+if (v.raid === "r0") { if (n < 1) return "Pon al menos 1 disco."; dd = n; }
+else if (v.raid === "r1") dd = 1;
+else if (v.raid === "r5") { if (n < 3) return "El RAID 5 necesita al menos 3 discos."; dd = n - 1; }
+else if (v.raid === "r6") { if (n < 4) return "El RAID 6 necesita al menos 4 discos."; dd = n - 2; }
+else { if (n < 4 || n % 2) return "El RAID 10 necesita un número par de discos, al menos 4."; dd = n / 2; }
+var datos = v.act + v.mes * 12 * v.an / 1000;
+if (!(datos > 0)) return "Pon los datos que tienes o los que añades cada mes.";
+var util = datos / (1 - v.lib / 100);
+var porDisco = util / dd;
+var T = [1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
+var t = T.filter(function (x) { return x >= porDisco - 1e-9; })[0];
+var r = [["Capacidad útil que necesitas (TB)", util, "num"],
+         ["Datos dentro de " + String(v.an).replace(".", ",") + " años (TB)", datos, "num"],
+         ["Capacidad mínima de cada disco (TB)", porDisco, "num"]];
+if (t) {
+  r.push(["Discos recomendados", n + " discos de " + t + " TB", "texto"]);
+  r.push(["Capacidad útil con esos discos (TB)", dd * t, "num"]);
+  r.push(["Lo que mostrará el sistema (TiB, aprox.)", dd * t * 1e12 / Math.pow(2, 40), "num"]);
+} else {
+  r.push(["Discos recomendados", "Ni con discos de 30 TB te llega: pon más discos", "texto"]);
+}
+r.push(["Discos que puedes perder sin perder datos", v.raid === "r0" ? 0 : (v.raid === "r6" ? 2 : 1), "int"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

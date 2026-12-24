@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momento de inercia de figuras: disco, cilindro, esfera, barra y placa, con Steiner | TodoCalcula</title>
+<meta name="description" content="Calcula el momento de inercia de un disco, un cilindro macizo o hueco, una esfera, una barra o una placa, con el teorema de Steiner y la energía al girar.">
+<link rel="canonical" href="https://todocalcula.es/momento-inercia-figuras/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Momento de inercia de figuras: disco, cilindro, esfera, barra y placa, con Steiner | TodoCalcula">
+<meta property="og:description" content="Calcula el momento de inercia de un disco, un cilindro macizo o hueco, una esfera, una barra o una placa, con el teorema de Steiner y la energía al girar.">
+<meta property="og:url" content="https://todocalcula.es/momento-inercia-figuras/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del momento de inercia de un disco, cilindro, esfera o barra", "url": "https://todocalcula.es/momento-inercia-figuras/", "description": "Calcula el momento de inercia de un disco, un cilindro macizo o hueco, una esfera, una barra o una placa, con el teorema de Steiner y la energía al girar.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el momento de inercia de un cilindro?", "acceptedAnswer": {"@type": "Answer", "text": "Si es macizo y gira sobre su eje, I = ½·M·R². Si es hueco de pared fina, I = M·R²."}}, {"@type": "Question", "name": "¿Para qué sirve el teorema de Steiner?", "acceptedAnswer": {"@type": "Answer", "text": "Para calcular el momento de inercia respecto a un eje paralelo al que pasa por el centro de masas: se suma la masa por la distancia entre los ejes al cuadrado."}}, {"@type": "Question", "name": "¿En qué unidades se mide el momento de inercia?", "acceptedAnswer": {"@type": "Answer", "text": "En el Sistema Internacional, en kilogramos por metro cuadrado (kg·m²)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del momento de inercia de un disco, cilindro, esfera o barra", "item": "https://todocalcula.es/momento-inercia-figuras/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora del momento de inercia de un disco, cilindro, esfera o barra</span></nav>
+  <h1>Calculadora del momento de inercia de un disco, cilindro, esfera o barra</h1>
+  <p class="intro">Elige la figura y el eje, pon la masa y las medidas en metros. Si el eje está desplazado, pon la distancia para aplicar el teorema de Steiner.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="fig"><span class="et">Figura y eje</span><select id="fig" name="fig"><option value="dis" selected>Disco o cilindro macizo (eje central)</option><option value="anf">Aro o cilindro hueco de pared fina (eje central)</option><option value="ang">Cilindro hueco de pared gruesa (eje central)</option><option value="esf">Esfera maciza (eje por el centro)</option><option value="esh">Esfera hueca de pared fina (eje por el centro)</option><option value="bac">Barra delgada (eje perpendicular por el centro)</option><option value="bae">Barra delgada (eje perpendicular por un extremo)</option><option value="pla">Placa rectangular (eje perpendicular por el centro)</option></select></label><label class="campo" for="m"><span class="et">Masa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="2"><span>kg</span></div></label><label class="campo" for="r" data-segun="{&quot;fig&quot;: {&quot;dis&quot;: &quot;Radio&quot;, &quot;anf&quot;: &quot;Radio&quot;, &quot;ang&quot;: &quot;Radio exterior&quot;, &quot;esf&quot;: &quot;Radio&quot;, &quot;esh&quot;: &quot;Radio&quot;, &quot;bac&quot;: &quot;Longitud de la barra&quot;, &quot;bae&quot;: &quot;Longitud de la barra&quot;, &quot;pla&quot;: &quot;Largo de la placa&quot;}}"><span class="et">Radio</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="0.1"><span>m</span></div></label><label class="campo" for="r2" data-segun="{&quot;fig&quot;: {&quot;dis&quot;: null, &quot;anf&quot;: null, &quot;ang&quot;: &quot;Radio interior&quot;, &quot;esf&quot;: null, &quot;esh&quot;: null, &quot;bac&quot;: null, &quot;bae&quot;: null, &quot;pla&quot;: &quot;Ancho de la placa&quot;}}"><span class="et">Radio interior</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="r2" name="r2" value="0.05"><span>m</span></div></label><label class="campo" for="d" data-segun="{&quot;fig&quot;: {&quot;dis&quot;: &quot;Distancia del eje al centro de masas (Steiner)&quot;, &quot;anf&quot;: &quot;Distancia del eje al centro de masas (Steiner)&quot;, &quot;ang&quot;: &quot;Distancia del eje al centro de masas (Steiner)&quot;, &quot;esf&quot;: &quot;Distancia del eje al centro de masas (Steiner)&quot;, &quot;esh&quot;: &quot;Distancia del eje al centro de masas (Steiner)&quot;, &quot;bac&quot;: &quot;Distancia del eje al centro de masas (Steiner)&quot;, &quot;bae&quot;: null, &quot;pla&quot;: &quot;Distancia del eje al centro de masas (Steiner)&quot;}}"><span class="et">Distancia del eje al centro de masas (Steiner)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="0"><span>m</span></div><small>Déjalo en 0 si el eje pasa por el centro, como indica la figura.</small></label><label class="campo" for="rpm"><span class="et">Velocidad de giro (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rpm" name="rpm" value="0"><span>rpm</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El momento de inercia mide cuánto cuesta hacer girar un objeto: depende de su masa y, sobre todo, de lo lejos que está esa masa del eje. Para las figuras habituales hay fórmulas conocidas:</p>
+<ul>
+<li>Disco o cilindro macizo: I = ½·M·R². Aro o cilindro hueco fino: I = M·R². Cilindro hueco grueso: I = ½·M·(R₁² + R₂²).</li>
+<li>Esfera maciza: I = ⅖·M·R². Esfera hueca fina: I = ⅔·M·R².</li>
+<li>Barra delgada por el centro: I = M·L²/12; por un extremo: I = M·L²/3. Placa rectangular por el centro: I = M·(a² + b²)/12.</li>
+</ul>
+<p>Si el eje es paralelo al que pasa por el centro de masas pero está a una distancia d, se usa el <strong>teorema de Steiner</strong>: I = I<sub>centro</sub> + M·d². Con la velocidad de giro se obtiene la energía de rotación, E = ½·I·ω².</p>
+<h2>Ejemplo</h2>
+<p>Un disco macizo de 2 kg y 10 cm de radio tiene I = ½ × 2 × 0,1² = <strong>0,01 kg·m²</strong>. Si gira a 3000 rpm (314,2 rad/s), guarda ½ × 0,01 × 314,2² ≈ 493 J de energía.</p>
+<h2>Cómo interpretarlo</h2>
+<p>A igual masa y radio, un aro tiene el doble de momento de inercia que un disco, porque toda su masa está en el borde: por eso, en una rampa, un cilindro macizo baja antes que uno hueco. El radio de giro es la distancia a la que tendría que estar toda la masa concentrada para dar el mismo momento de inercia.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuál es el momento de inercia de un cilindro?</summary><p>Si es macizo y gira sobre su eje, I = ½·M·R². Si es hueco de pared fina, I = M·R².</p></details><details><summary>¿Para qué sirve el teorema de Steiner?</summary><p>Para calcular el momento de inercia respecto a un eje paralelo al que pasa por el centro de masas: se suma la masa por la distancia entre los ejes al cuadrado.</p></details><details><summary>¿En qué unidades se mide el momento de inercia?</summary><p>En el Sistema Internacional, en kilogramos por metro cuadrado (kg·m²).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../energia-cinetica-rotacion/"><strong>Energía de rotación y momento de inercia</strong><span>Calcula el momento de inercia de un disco, aro, esfera o varilla, su energía cinética de rotación y su momento angular según la velocidad de giro.</span></a><a class="tarjeta" href="../momento-de-fuerza/"><strong>Calculadora del momento de una fuerza (par de apriete)</strong><span>Calcula el momento o par de una fuerza (en N·m y kgf·m) según la fuerza, la longitud de la palanca y el ángulo, o la fuerza que hace falta para un par dado.</span></a><a class="tarjeta" href="../fuerza-centripeta/"><strong>Calculadora de fuerza y aceleración centrípeta</strong><span>Calcula la fuerza y la aceleración centrípeta de un objeto que gira, a partir de la masa, el radio y la velocidad, el periodo o las revoluciones por minuto.</span></a><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "fig", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "r2", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "rpm", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.m > 0)) return "Pon la masa.";
+if (!(v.r > 0)) return "Pon la medida principal de la figura.";
+var M = v.m, R = v.r, I, f;
+if (v.fig === "dis") { I = M * R * R / 2; f = "½·M·R²"; }
+else if (v.fig === "anf") { I = M * R * R; f = "M·R²"; }
+else if (v.fig === "ang") { if (!(v.r2 >= 0) || v.r2 >= R) return "El radio interior tiene que ser menor que el exterior."; I = M * (R * R + v.r2 * v.r2) / 2; f = "½·M·(R₁² + R₂²)"; }
+else if (v.fig === "esf") { I = 2 / 5 * M * R * R; f = "⅖·M·R²"; }
+else if (v.fig === "esh") { I = 2 / 3 * M * R * R; f = "⅔·M·R²"; }
+else if (v.fig === "bac") { I = M * R * R / 12; f = "M·L²/12"; }
+else if (v.fig === "bae") { I = M * R * R / 3; f = "M·L²/3"; }
+else { if (!(v.r2 > 0)) return "Pon el ancho de la placa."; I = M * (R * R + v.r2 * v.r2) / 12; f = "M·(a² + b²)/12"; }
+var d = v.fig === "bae" ? 0 : v.d;
+if (!(d >= 0)) return "La distancia no puede ser negativa.";
+var It = I + M * d * d;
+function sg(x) { var s = Number(x.toPrecision(4)); return (Math.abs(s) >= 1e-3 && Math.abs(s) < 1e6 ? String(s) : s.toExponential(3)).replace(".", ","); }
+var r = [["Momento de inercia (kg·m²)", sg(It), "texto"], ["Fórmula usada", f + (d > 0 ? " + M·d²" : ""), "texto"]];
+if (d > 0) r.push(["Momento de inercia respecto al centro (kg·m²)", sg(I), "texto"]);
+r.push(["Radio de giro (m)", sg(Math.sqrt(It / M)), "texto"]);
+if (v.rpm > 0) { var w = v.rpm * 2 * Math.PI / 60; r.push(["Velocidad angular (rad/s)", w, "num"]); r.push(["Energía cinética de rotación (J)", It * w * w / 2, "num"]); r.push(["Momento angular (kg·m²/s)", sg(It * w), "texto"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

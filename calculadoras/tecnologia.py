@@ -3416,4 +3416,125 @@ return [["Consumo al año en espera (kWh)", k, "num"],
         ],
         "relacionadas": ["consumo-ordenador", "consumo-impresora-3d", "coste-electrico-servidor", "autonomia-sai"],
     },
+    {
+        "slug": "almacenamiento-nas-anios",
+        "titulo": "Calculadora de capacidad de un NAS: cuántos TB necesito",
+        "titulo_seo": "Cuántos TB necesita mi NAS según lo que guardo cada mes, los años y el RAID",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la capacidad útil que necesitas en tu NAS y el tamaño de cada disco según lo que ya tienes, lo que guardas cada mes, los años y el tipo de RAID.",
+        "palabras": ["cuantos tb necesito nas", "capacidad nas calculadora", "tamaño discos nas raid 5", "nas para fotos cuantos tb", "dimensionar nas", "discos nas raid 1"],
+        "intro": "Pon lo que ya ocupan tus datos, lo que añades cada mes y para cuántos años quieres que te dure el NAS. Elige el RAID y cuántos discos tendrá.",
+        "campos": [
+            {"id": "act", "etiqueta": "Datos que ya tienes", "valor": 2, "paso": "any", "min": 0, "unidad": "TB"},
+            {"id": "mes", "etiqueta": "Datos nuevos cada mes", "valor": 100, "paso": "any", "min": 0, "unidad": "GB",
+             "ayuda": "Un móvil que hace muchas fotos y vídeos genera de 20 a 50 GB al mes; una cámara de fotos o de vídeo, bastante más."},
+            {"id": "an", "etiqueta": "Años que quieres que te dure", "valor": 5, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "lib", "etiqueta": "Espacio libre que quieres dejar", "valor": 20, "paso": "any", "min": 0, "max": 90, "unidad": "%",
+             "ayuda": "Conviene no llenar el NAS más del 80 %: va más lento y no queda sitio para instantáneas."},
+            {"id": "raid", "etiqueta": "Tipo de RAID", "tipo": "opciones", "valor": "r5",
+             "opciones": [("r0", "Sin RAID o JBOD (sin protección)"), ("r1", "RAID 1: espejo de 2 discos"), ("r5", "RAID 5 o SHR: aguanta 1 disco roto"),
+                          ("r6", "RAID 6 o SHR-2: aguanta 2 discos rotos"), ("r10", "RAID 10: espejos por parejas")]},
+            {"id": "n", "etiqueta": "Número de discos", "valor": 4, "paso": 1, "min": 1,
+             "segun": {"raid": {"r0": "Número de discos", "r1": None, "r5": "Número de discos", "r6": "Número de discos", "r10": "Número de discos"}}},
+        ],
+        "calculo": r"""
+if (!(v.act >= 0) || !(v.mes >= 0) || !(v.an >= 0)) return "Los datos no pueden ser negativos.";
+if (!(v.lib >= 0) || v.lib >= 100) return "El espacio libre tiene que estar entre 0 y 99 %.";
+var n = v.raid === "r1" ? 2 : Math.round(v.n);
+var dd;
+if (v.raid === "r0") { if (n < 1) return "Pon al menos 1 disco."; dd = n; }
+else if (v.raid === "r1") dd = 1;
+else if (v.raid === "r5") { if (n < 3) return "El RAID 5 necesita al menos 3 discos."; dd = n - 1; }
+else if (v.raid === "r6") { if (n < 4) return "El RAID 6 necesita al menos 4 discos."; dd = n - 2; }
+else { if (n < 4 || n % 2) return "El RAID 10 necesita un número par de discos, al menos 4."; dd = n / 2; }
+var datos = v.act + v.mes * 12 * v.an / 1000;
+if (!(datos > 0)) return "Pon los datos que tienes o los que añades cada mes.";
+var util = datos / (1 - v.lib / 100);
+var porDisco = util / dd;
+var T = [1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
+var t = T.filter(function (x) { return x >= porDisco - 1e-9; })[0];
+var r = [["Capacidad útil que necesitas (TB)", util, "num"],
+         ["Datos dentro de " + String(v.an).replace(".", ",") + " años (TB)", datos, "num"],
+         ["Capacidad mínima de cada disco (TB)", porDisco, "num"]];
+if (t) {
+  r.push(["Discos recomendados", n + " discos de " + t + " TB", "texto"]);
+  r.push(["Capacidad útil con esos discos (TB)", dd * t, "num"]);
+  r.push(["Lo que mostrará el sistema (TiB, aprox.)", dd * t * 1e12 / Math.pow(2, 40), "num"]);
+} else {
+  r.push(["Discos recomendados", "Ni con discos de 30 TB te llega: pon más discos", "texto"]);
+}
+r.push(["Discos que puedes perder sin perder datos", v.raid === "r0" ? 0 : (v.raid === "r6" ? 2 : 1), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calculan los datos que tendrás al final del periodo, y se añade el margen de espacio libre:</p>
+<code class="formula">Datos futuros (TB) = datos actuales + GB al mes × 12 × años / 1000<br>Capacidad útil = datos futuros / (1 − espacio libre)</code>
+<p>Después se reparte entre los discos que guardan datos. Con <strong>RAID 1</strong>, solo cuenta un disco (el otro es una copia); con <strong>RAID 5</strong>, todos menos uno; con <strong>RAID 6</strong>, todos menos dos; con <strong>RAID 10</strong>, la mitad. El resultado se redondea al tamaño de disco comercial más cercano por arriba.</p>
+<h2>Ejemplo</h2>
+<p>Con 2 TB actuales y 100 GB nuevos al mes durante 5 años tendrás 2 + 6 = 8 TB. Dejando un 20 % libre necesitas 10 TB útiles. En un RAID 5 de 4 discos guardan datos 3, así que cada disco necesita 3,33 TB: <strong>4 discos de 4 TB</strong>, que dan 12 TB útiles.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los fabricantes miden en TB decimales (1 TB = 10¹² bytes), pero muchos sistemas muestran TiB (2⁴⁰ bytes), un 9 % menos: por eso un disco de 4 TB aparece como 3,64. El RAID protege frente a un disco roto, pero no es una copia de seguridad: un borrado, un virus o un incendio afectan a todos los discos. Guarda una copia de lo importante fuera del NAS.</p>
+""",
+        "faq": [
+            ("¿Qué RAID elegir para un NAS de casa?", "Con 2 discos, RAID 1. Con 3 o 4, RAID 5 o SHR es el equilibrio habitual entre espacio y protección. Con 6 o más discos grandes, RAID 6, que aguanta dos discos rotos."),
+            ("¿Por qué mi disco de 4 TB aparece como 3,64 TB?", "El fabricante cuenta 1 TB como un billón de bytes, y el sistema lo muestra en TiB, que son 1 099 511 627 776 bytes. Es la misma capacidad medida con otra unidad."),
+            ("¿Cuántos TB necesito para fotos?", "Una foto de móvil ocupa de 3 a 5 MB y una RAW de cámara, de 25 a 60 MB. 100 000 fotos de móvil caben en unos 400 GB."),
+        ],
+        "relacionadas": ["raid-capacidad", "calculadora-raid-reconstruccion", "copia-seguridad-tiempo", "coste-nube-almacenamiento"],
+    },
+    {
+        "slug": "profundidad-color-bits",
+        "titulo": "Calculadora de profundidad de color: colores posibles y tamaño de la imagen",
+        "titulo_seo": "Profundidad de color en bits: cuántos colores y cuánto ocupa una imagen sin comprimir",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos colores puede mostrar una imagen según los bits de color (8, 10, 12 o 16 por canal) y cuánto ocupa sin comprimir según su resolución.",
+        "palabras": ["profundidad de color bits", "cuantos colores 8 bits", "10 bits colores", "color de 24 bits", "tamaño imagen sin comprimir", "bits por pixel"],
+        "intro": "Elige los canales y los bits por canal, y pon la resolución de la imagen para saber cuánto ocupa sin comprimir.",
+        "campos": [
+            {"id": "can", "etiqueta": "Canales", "tipo": "opciones", "valor": "3",
+             "opciones": [("3", "RGB (color)"), ("4", "RGBA (color con transparencia)"), ("1", "Escala de grises")]},
+            {"id": "b", "etiqueta": "Bits por canal", "tipo": "opciones", "valor": "8",
+             "opciones": [("1", "1 bit"), ("2", "2 bits"), ("4", "4 bits"), ("5", "5 bits"), ("6", "6 bits"), ("8", "8 bits"),
+                          ("10", "10 bits"), ("12", "12 bits"), ("14", "14 bits (RAW)"), ("16", "16 bits")]},
+            {"id": "w", "etiqueta": "Ancho de la imagen", "valor": 1920, "paso": 1, "min": 1, "unidad": "px"},
+            {"id": "h", "etiqueta": "Alto de la imagen", "valor": 1080, "paso": 1, "min": 1, "unidad": "px"},
+            {"id": "fps", "etiqueta": "Fotogramas por segundo (si es vídeo)", "valor": 0, "paso": "any", "min": 0,
+             "ayuda": "Déjalo en 0 si es una imagen fija."},
+        ],
+        "calculo": r"""
+var c = Number(v.can), b = Number(v.b);
+if (!(v.w >= 1) || !(v.h >= 1)) return "Pon el ancho y el alto de la imagen en píxeles.";
+var cc = c === 4 ? 3 : c;
+var bpp = b * c;
+var col = Math.pow(2, b * cc);
+var bytes = v.w * v.h * bpp / 8;
+var r = [["Colores posibles", col, "int"],
+         ["Tonos por canal", Math.pow(2, b), "int"],
+         ["Bits por píxel", bpp, "int"],
+         ["Tamaño sin comprimir (MB)", bytes / 1e6, "num"],
+         ["Tamaño sin comprimir (MiB)", bytes / Math.pow(2, 20), "num"]];
+if (c === 4) r.push(["Niveles de transparencia", Math.pow(2, b), "int"]);
+if (v.fps > 0) {
+  r.push(["Vídeo sin comprimir (Mbit/s)", bytes * 8 * v.fps / 1e6, "num"]);
+  r.push(["Vídeo sin comprimir (GB por minuto)", bytes * v.fps * 60 / 1e9, "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada canal (rojo, verde y azul) puede tener 2<sup>bits</sup> tonos. El número de colores es la combinación de los tres canales de color; el canal alfa (transparencia) no añade colores, pero sí ocupa espacio:</p>
+<code class="formula">Tonos por canal = 2<sup>bits</sup><br>Colores = 2<sup>bits × canales de color</sup><br>Bytes = ancho × alto × bits por canal × canales / 8</code>
+<h2>Ejemplo</h2>
+<p>Una imagen RGB de 8 bits por canal (el «color de 24 bits») tiene 256 tonos por canal y 2²⁴ = <strong>16 777 216 colores</strong>. Si mide 1920 × 1080 píxeles, ocupa sin comprimir 1920 × 1080 × 24 / 8 = 6 220 800 bytes, unos 6,2 MB (5,93 MiB). Con 10 bits por canal se pasa a más de 1070 millones de colores.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Más bits no hacen la imagen más grande en píxeles, sino que dan más tonos intermedios: los degradados del cielo salen sin escalones (el efecto «banding»). Las pantallas HDR usan 10 bits; las fotos RAW, 12 o 14 bits; la edición profesional, 16. Los archivos reales ocupan mucho menos que el tamaño sin comprimir gracias a formatos como JPEG, PNG, HEIC o los códecs de vídeo.</p>
+""",
+        "faq": [
+            ("¿Cuántos colores tiene una imagen de 8 bits?", "Si son 8 bits por canal en RGB, 16,7 millones de colores. Si son 8 bits en total, como un GIF con paleta, solo 256 colores."),
+            ("¿Qué diferencia hay entre 8 y 10 bits?", "Con 8 bits por canal hay 256 tonos por color y 16,7 millones de colores; con 10 bits, 1024 tonos y unos 1073 millones de colores. Se nota sobre todo en degradados suaves y en HDR."),
+            ("¿Cuánto ocupa una foto RAW?", "Sin comprimir, una foto de 24 megapíxeles a 14 bits ocupa unos 42 MB solo con los datos del sensor (un canal por píxel). Con compresión sin pérdida, suele quedarse en 25–30 MB."),
+        ],
+        "relacionadas": ["peso-imagen-web", "tamano-impresion-pixeles", "rgb-a-hsl-cmyk", "dpi-escaneo-tamano-archivo"],
+    },
 ]
