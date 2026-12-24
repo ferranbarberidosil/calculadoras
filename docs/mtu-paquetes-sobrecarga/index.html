@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTU y MSS: cuántos paquetes y cuánta cabecera tiene un envío por red | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos paquetes hacen falta para enviar unos datos según la MTU, el tamaño útil de cada paquete (MSS), los bytes de cabecera y la eficiencia real.">
+<link rel="canonical" href="https://todocalcula.es/mtu-paquetes-sobrecarga/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MTU y MSS: cuántos paquetes y cuánta cabecera tiene un envío por red | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos paquetes hacen falta para enviar unos datos según la MTU, el tamaño útil de cada paquete (MSS), los bytes de cabecera y la eficiencia real.">
+<meta property="og:url" content="https://todocalcula.es/mtu-paquetes-sobrecarga/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de MTU: paquetes y sobrecarga de cabeceras", "url": "https://todocalcula.es/mtu-paquetes-sobrecarga/", "description": "Calcula cuántos paquetes hacen falta para enviar unos datos según la MTU, el tamaño útil de cada paquete (MSS), los bytes de cabecera y la eficiencia real.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué MTU debo poner en mi router?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 1500. Si tu operador usa PPPoE, 1492. Solo conviene bajarla si hay problemas con una VPN o webs que no cargan del todo."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre MTU y MSS?", "acceptedAnswer": {"@type": "Answer", "text": "La MTU es el tamaño total del paquete IP; el MSS es solo la parte de datos que cabe en un segmento TCP, sin las cabeceras IP y TCP."}}, {"@type": "Question", "name": "¿Por qué no llego a la velocidad contratada en un test?", "acceptedAnswer": {"@type": "Answer", "text": "En parte por las cabeceras: con MTU 1500, alrededor del 5 % del tráfico son cabeceras de IP, TCP y Ethernet, así que 1000 Mbit/s se quedan en unos 940–950 Mbit/s útiles."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de MTU: paquetes y sobrecarga de cabeceras", "item": "https://todocalcula.es/mtu-paquetes-sobrecarga/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de MTU: paquetes y sobrecarga de cabeceras</span></nav>
+  <h1>Calculadora de MTU: paquetes y sobrecarga de cabeceras</h1>
+  <p class="intro">Pon cuántos datos vas a enviar, la MTU de la red (1500 bytes en Ethernet normal) y el protocolo. Verás cuántos paquetes salen y qué parte del tráfico son cabeceras.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="datos"><span class="et">Datos que se envían</span><input type="number" inputmode="decimal" step="any" min="0" id="datos" name="datos" value="100"></label><label class="campo" for="u"><span class="et">Unidad de los datos</span><select id="u" name="u"><option value="1000">kB (miles de bytes)</option><option value="1000000" selected>MB (millones de bytes)</option><option value="1000000000">GB (miles de millones de bytes)</option></select></label><label class="campo" for="mtu"><span class="et">MTU</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="68" id="mtu" name="mtu" value="1500"><span>bytes</span></div><small>1500 en Ethernet y wifi; 1492 con PPPoE (fibra de muchos operadores); 9000 con tramas jumbo.</small></label><label class="campo" for="cab"><span class="et">Protocolo</span><select id="cab" name="cab"><option value="40" selected>TCP sobre IPv4 (40 bytes)</option><option value="52">TCP sobre IPv4 con marcas de tiempo (52 bytes)</option><option value="60">TCP sobre IPv6 (60 bytes)</option><option value="72">TCP sobre IPv6 con marcas de tiempo (72 bytes)</option><option value="28">UDP sobre IPv4 (28 bytes)</option><option value="48">UDP sobre IPv6 (48 bytes)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>MTU y MSS</h2>
+<p>La <strong>MTU</strong> (unidad máxima de transmisión) es el tamaño máximo de un paquete IP en una red: 1500 bytes en Ethernet. Dentro de esos bytes van las cabeceras (20 de IPv4 o 40 de IPv6, más 20 de TCP u 8 de UDP) y el resto son datos. Esa parte útil se llama <strong>MSS</strong> en TCP.</p>
+<code class="formula">MSS = MTU − cabeceras IP y TCP/UDP<br>Paquetes = datos / MSS (redondeando hacia arriba)</code>
+<p>Además, cada paquete viaja dentro de una trama Ethernet que añade 38 bytes en el cable: 14 de cabecera, 4 de comprobación (FCS), 8 de preámbulo y 12 de pausa entre tramas.</p>
+<h2>Ejemplo</h2>
+<p>Enviar 100 MB por TCP sobre IPv4 con MTU 1500: el MSS es 1500 − 40 = 1460 bytes, así que hacen falta 100.000.000 / 1460 = <strong>68.494 paquetes</strong>. Cada uno ocupa 1500 + 38 = 1538 bytes en el cable, y la eficiencia es 1460 / 1538 = <strong>94,9 %</strong>. Por eso un enlace de 1 Gbit/s da como mucho unos 949 Mbit/s de datos útiles por TCP.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las marcas de tiempo de TCP (activadas por defecto en Linux y macOS) añaden 12 bytes por paquete. Con PPPoE la MTU baja a 1492 y con una VPN puede bajar más; si un paquete supera la MTU de algún tramo, se fragmenta o se pierde, y eso da cortes raros. Las tramas jumbo (MTU 9000) reducen la sobrecarga en redes locales, pero todos los equipos del camino tienen que admitirlas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué MTU debo poner en mi router?</summary><p>Normalmente 1500. Si tu operador usa PPPoE, 1492. Solo conviene bajarla si hay problemas con una VPN o webs que no cargan del todo.</p></details><details><summary>¿Qué diferencia hay entre MTU y MSS?</summary><p>La MTU es el tamaño total del paquete IP; el MSS es solo la parte de datos que cabe en un segmento TCP, sin las cabeceras IP y TCP.</p></details><details><summary>¿Por qué no llego a la velocidad contratada en un test?</summary><p>En parte por las cabeceras: con MTU 1500, alrededor del 5 % del tráfico son cabeceras de IP, TCP y Ethernet, así que 1000 Mbit/s se quedan en unos 940–950 Mbit/s útiles.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../latencia-distancia/"><strong>Calculadora de latencia mínima por distancia (fibra óptica)</strong><span>Calcula la latencia mínima (ping) que impone la distancia entre dos puntos por fibra óptica o por radio, de ida y de ida y vuelta.</span></a><a class="tarjeta" href="../tiempo-descarga/"><strong>Calculadora de tiempo de descarga</strong><span>Calcula cuánto tarda en descargarse un archivo, juego o película según su tamaño y la velocidad de tu fibra o de tus datos móviles.</span></a><a class="tarjeta" href="../tiempo-transferencia-usb/"><strong>Calculadora de tiempo de copia por USB, Thunderbolt o red</strong><span>Calcula cuánto tarda en copiarse un archivo por USB 2.0, USB 3.x, USB4, Thunderbolt, cable de red o wifi, según la velocidad del disco.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "datos", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}, {"id": "mtu", "tipo": "numero"}, {"id": "cab", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (!(v.datos > 0)) return "Pon cuántos datos se envían.";
+var cab = Number(v.cab);
+if (!(v.mtu > cab)) return "La MTU tiene que ser mayor que las cabeceras (" + cab + " bytes).";
+var bytes = v.datos * Number(v.u), mss = Math.floor(v.mtu) - cab;
+var paq = Math.ceil(bytes / mss);
+var cabTot = paq * cab, eth = paq * 38, cable = bytes + cabTot + eth;
+return [["Carga útil por paquete (MSS)", mss, "int"], ["Paquetes necesarios", paq, "int"],
+        ["Bytes de cabeceras IP y TCP/UDP", cabTot, "int"], ["Bytes de Ethernet (trama, preámbulo y pausa)", eth, "int"],
+        ["Bytes totales en el cable", cable, "int"], ["Eficiencia (datos útiles / total)", bytes / cable * 100, "pct"],
+        ["Sobrecarga sobre los datos", (cable - bytes) / bytes * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

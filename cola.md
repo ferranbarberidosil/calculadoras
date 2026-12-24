@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] mtu-paquetes-sobrecarga — cuántos paquetes y cuánta cabecera hay en un envío según la MTU (tecnologia-e-informatica)
-- [ ] complemento-a-dos — representación en complemento a dos de un número con signo en 8, 16 o 32 bits (tecnologia-e-informatica)
-- [ ] tiempo-carga-pagina-web — cuánto tarda en cargar una web según su peso y la velocidad de conexión (tecnologia-e-informatica)
-- [ ] consumo-impresora-3d — coste de una impresión 3D: filamento, luz y horas (tecnologia-e-informatica)
-- [ ] resistencia-led — resistencia que necesita un LED según la tensión de alimentación y la corriente (tecnologia-e-informatica)
 - [ ] cantidad-turron-navidad-personas — cuánto turrón, polvorones y mazapán comprar para Navidad según los invitados (cocina-y-recetas)
 - [ ] vinagreta-proporciones — aceite, vinagre, sal y mostaza para una vinagreta según los comensales (cocina-y-recetas)
 - [ ] cantidad-cava-uvas-nochevieja — botellas de cava y uvas para Nochevieja según los invitados (cocina-y-recetas)
@@ -41,6 +36,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] mtu-paquetes-sobrecarga — publicada el 2026-12-24
+- [x] complemento-a-dos — publicada el 2026-12-24
+- [x] tiempo-carga-pagina-web — publicada el 2026-12-24
+- [x] consumo-impresora-3d — publicada el 2026-12-24
+- [x] resistencia-led — publicada el 2026-12-24
 - [x] distancia-golpe-golf — publicada el 2026-12-24
 - [x] calorias-padel-tenis — publicada el 2026-12-24
 - [x] rendimiento-aceite-aceituna — publicada el 2026-12-24

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué resistencia poner a un LED: valor en ohmios y potencia | TodoCalcula</title>
+<meta name="description" content="Calcula la resistencia que necesita un LED o varios en serie según la tensión de la fuente, la del LED y la corriente, con el valor comercial y los vatios.">
+<link rel="canonical" href="https://todocalcula.es/resistencia-led/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qué resistencia poner a un LED: valor en ohmios y potencia | TodoCalcula">
+<meta property="og:description" content="Calcula la resistencia que necesita un LED o varios en serie según la tensión de la fuente, la del LED y la corriente, con el valor comercial y los vatios.">
+<meta property="og:url" content="https://todocalcula.es/resistencia-led/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de resistencia para un LED", "url": "https://todocalcula.es/resistencia-led/", "description": "Calcula la resistencia que necesita un LED o varios en serie según la tensión de la fuente, la del LED y la corriente, con el valor comercial y los vatios.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué resistencia pongo a un LED con 5 V?", "acceptedAnswer": {"@type": "Answer", "text": "Para un LED rojo o amarillo a 20 mA, 150 Ω; para uno blanco o azul de unos 3,2 V, 90 Ω exactos, es decir, 100 Ω comercial. Con 220 Ω lucen algo menos pero duran más."}}, {"@type": "Question", "name": "¿Y con 12 V?", "acceptedAnswer": {"@type": "Answer", "text": "Un LED blanco de 3,2 V a 20 mA necesita (12 − 3,2) / 0,02 = 440 Ω, es decir, 470 Ω comercial. Disipa unos 0,16 W, así que mejor una de 1/2 W para ir con margen."}}, {"@type": "Question", "name": "¿Puedo poner varios LED en paralelo con una sola resistencia?", "acceptedAnswer": {"@type": "Answer", "text": "No es recomendable: como sus tensiones no son idénticas, uno se lleva más corriente que los demás y se estropea antes. Pon una resistencia para cada LED o conéctalos en serie."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de resistencia para un LED", "item": "https://todocalcula.es/resistencia-led/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de resistencia para un LED</span></nav>
+  <h1>Calculadora de resistencia para un LED</h1>
+  <p class="intro">Pon la tensión de la fuente o la pila, la tensión del LED (depende del color) y la corriente que quieres que pase. Si conectas varios LED en serie, indícalo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="vs"><span class="et">Tensión de alimentación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vs" name="vs" value="5"><span>V</span></div></label><label class="campo" for="vf"><span class="et">Tensión del LED (caída directa)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vf" name="vf" value="2"><span>V</span></div><small>Valores típicos: rojo 1,8–2,2 V; amarillo y naranja 2,0–2,2 V; verde 2,0–3,3 V; azul y blanco 2,8–3,6 V. Mira la hoja de datos de tu LED.</small></label><label class="campo" for="ma"><span class="et">Corriente del LED</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ma" name="ma" value="20"><span>mA</span></div><small>La mayoría de LED de 3 y 5 mm aguantan 20 mA; con 5–10 mA ya lucen bastante.</small></label><label class="campo" for="n"><span class="et">LED en serie</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Por qué hace falta una resistencia</h2>
+<p>Un LED no limita su propia corriente: si lo conectas directamente a una fuente con más tensión que la suya, la corriente se dispara y se quema en segundos. La resistencia en serie absorbe la tensión que sobra y fija la corriente.</p>
+<code class="formula">R = (V alimentación − n × V LED) / I<br>Potencia en la resistencia = I² × R</code>
+<p>Se usa la ley de Ohm con la tensión que queda después de los LED. El resultado se redondea al valor comercial inmediatamente <strong>superior</strong> de la serie E12 (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 y sus múltiplos), para que la corriente quede igual o un poco por debajo de la elegida. Para la potencia, se recomienda una resistencia que aguante al menos el doble de lo que disipa.</p>
+<h2>Ejemplo</h2>
+<p>Un LED rojo de 2 V a 20 mA con una fuente de 5 V (un Arduino, por ejemplo): R = (5 − 2) / 0,020 = <strong>150 Ω</strong>, que es un valor comercial. Disipa 0,02² × 150 = 0,06 W, así que basta una resistencia de 1/8 W o la típica de 1/4 W.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La tensión del LED varía entre unidades y con la temperatura, así que la corriente real puede variar algo. Con 12 V o más, la resistencia disipa bastante: conectar varios LED en serie aprovecha mejor la energía. Para LED de potencia (1 W o más) se usa un driver de corriente constante, no una resistencia.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué resistencia pongo a un LED con 5 V?</summary><p>Para un LED rojo o amarillo a 20 mA, 150 Ω; para uno blanco o azul de unos 3,2 V, 90 Ω exactos, es decir, 100 Ω comercial. Con 220 Ω lucen algo menos pero duran más.</p></details><details><summary>¿Y con 12 V?</summary><p>Un LED blanco de 3,2 V a 20 mA necesita (12 − 3,2) / 0,02 = 440 Ω, es decir, 470 Ω comercial. Disipa unos 0,16 W, así que mejor una de 1/2 W para ir con margen.</p></details><details><summary>¿Puedo poner varios LED en paralelo con una sola resistencia?</summary><p>No es recomendable: como sus tensiones no son idénticas, uno se lleva más corriente que los demás y se estropea antes. Pon una resistencia para cada LED o conéctalos en serie.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-ohm/"><strong>Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia</strong><span>Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.</span></a><a class="tarjeta" href="../codigo-colores-resistencias/"><strong>Código de colores de resistencias: calculadora</strong><span>Calcula el valor en ohmios de una resistencia de 4 o 5 bandas a partir de sus colores, con la tolerancia y el margen mínimo y máximo.</span></a><a class="tarjeta" href="../resistencias-serie-paralelo/"><strong>Calculadora de resistencias en serie y en paralelo</strong><span>Calcula la resistencia equivalente de varias resistencias en serie y en paralelo y, si quieres, la corriente con una tensión dada.</span></a><a class="tarjeta" href="../divisor-de-tension/"><strong>Divisor de tensión con dos resistencias</strong><span>Calcula la tensión de salida de un divisor de tensión con dos resistencias, con o sin carga, la corriente y qué R2 necesitas para una tensión dada.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "vs", "tipo": "numero"}, {"id": "vf", "tipo": "numero"}, {"id": "ma", "tipo": "numero"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.vs > 0) || !(v.vf > 0)) return "Pon la tensión de alimentación y la del LED.";
+if (!(v.ma > 0)) return "Pon la corriente del LED.";
+var n = Math.floor(v.n);
+if (!(n >= 1)) return "Pon al menos un LED.";
+var caida = v.vs - n * v.vf;
+if (!(caida > 0)) return "La alimentación (" + v.vs + " V) no llega para " + n + " LED de " + v.vf + " V en serie: necesitas más de " + (n * v.vf) + " V.";
+var i = v.ma / 1000, r = caida / i;
+var e12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10];
+var dec = Math.pow(10, Math.floor(Math.log(r) / Math.LN10 + 1e-9)), m = r / dec, rc = 10 * dec;
+for (var k = 0; k < e12.length; k++) { if (e12[k] >= m - 1e-9) { rc = e12[k] * dec; break; } }
+rc = Math.round(rc * 1000) / 1000;
+var ireal = caida / rc, p = ireal * ireal * rc;
+var pots = [[0.125, "1/8 W"], [0.25, "1/4 W"], [0.5, "1/2 W"], [1, "1 W"], [2, "2 W"], [5, "5 W"]], pr = "más de 5 W: reduce la corriente o usa otra fuente";
+for (var j = 0; j < pots.length; j++) { if (pots[j][0] >= 2 * p) { pr = pots[j][1]; break; } }
+return [["Resistencia exacta (Ω)", r, "num"], ["Resistencia comercial (serie E12) (Ω)", rc, "num"],
+        ["Corriente real con esa resistencia (mA)", ireal * 1000, "num"], ["Potencia que disipa la resistencia (W)", p, "num"],
+        ["Potencia mínima recomendada de la resistencia", pr, "texto"], ["Potencia de cada LED (W)", v.vf * ireal, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

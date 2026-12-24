@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complemento a dos: convertir números con signo a binario en 8, 16 o 32 bits | TodoCalcula</title>
+<meta name="description" content="Convierte un número decimal con signo a binario en complemento a dos (8, 16 o 32 bits) y al revés, con el valor hexadecimal y los pasos.">
+<link rel="canonical" href="https://todocalcula.es/complemento-a-dos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Complemento a dos: convertir números con signo a binario en 8, 16 o 32 bits | TodoCalcula">
+<meta property="og:description" content="Convierte un número decimal con signo a binario en complemento a dos (8, 16 o 32 bits) y al revés, con el valor hexadecimal y los pasos.">
+<meta property="og:url" content="https://todocalcula.es/complemento-a-dos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de complemento a dos", "url": "https://todocalcula.es/complemento-a-dos/", "description": "Convierte un número decimal con signo a binario en complemento a dos (8, 16 o 32 bits) y al revés, con el valor hexadecimal y los pasos.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué se usa complemento a dos y no un bit de signo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque con complemento a dos solo hay un cero y la suma y la resta usan el mismo circuito que para números sin signo. Con un simple bit de signo habría +0 y −0 y sumar sería más complicado."}}, {"@type": "Question", "name": "¿Qué pasa si me salgo del rango?", "acceptedAnswer": {"@type": "Answer", "text": "Se produce un desbordamiento: en 8 bits, 127 + 1 da −128. Muchos lenguajes no avisan, así que hay que vigilar los tipos de las variables."}}, {"@type": "Question", "name": "¿Cómo se pasa de 8 a 16 bits?", "acceptedAnswer": {"@type": "Answer", "text": "Se copia el bit de signo hacia la izquierda (extensión de signo): −5 en 8 bits es 1111 1011 y en 16 bits es 1111 1111 1111 1011."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de complemento a dos", "item": "https://todocalcula.es/complemento-a-dos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de complemento a dos</span></nav>
+  <h1>Calculadora de complemento a dos</h1>
+  <p class="intro">Elige si quieres pasar de decimal a binario o de binario a decimal, escribe el número y el número de bits.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Qué quieres hacer</span><select id="modo" name="modo"><option value="dec" selected>Decimal a complemento a dos</option><option value="bin">Complemento a dos a decimal</option></select></label><label class="campo" for="num" data-segun="{&quot;modo&quot;: {&quot;dec&quot;: &quot;Número decimal (puede ser negativo)&quot;, &quot;bin&quot;: &quot;Número binario (ceros y unos)&quot;}}"><span class="et">Número</span><input type="text" autocomplete="off" id="num" name="num" value="-5" placeholder="-5 o 11111011"></label><label class="campo" for="bits"><span class="et">Número de bits</span><select id="bits" name="bits"><option value="4">4 bits</option><option value="8" selected>8 bits</option><option value="16">16 bits</option><option value="32">32 bits</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el complemento a dos</h2>
+<p>Es la forma en que casi todos los ordenadores guardan los números enteros con signo. El bit de la izquierda indica el signo (0 positivo, 1 negativo) y la suma funciona igual para positivos y negativos, sin circuitos especiales.</p>
+<h2>Cómo se calcula un número negativo</h2>
+<ol>
+<li>Escribe el valor absoluto en binario con todos los bits.</li>
+<li>Invierte cada bit (los 0 pasan a 1 y al revés): es el complemento a uno.</li>
+<li>Suma 1.</li>
+</ol>
+<code class="formula">Con n bits: patrón de −x = 2ⁿ − x</code>
+<p>Para leer un binario en complemento a dos: si el primer bit es 0, es positivo y se lee normal; si es 1, se resta 2ⁿ al valor sin signo.</p>
+<h2>Ejemplo</h2>
+<p>−5 en 8 bits: 5 es 0000 0101; invertido, 1111 1010; sumando 1, <strong>1111 1011</strong> (0xFB). Comprobación: 2⁸ − 5 = 251, que en binario es 1111 1011. Al revés, 1111 1011 leído sin signo es 251, y 251 − 256 = −5.</p>
+<h2>Rangos</h2>
+<p>Con n bits caben los números de −2ⁿ⁻¹ a 2ⁿ⁻¹ − 1: de −128 a 127 con 8 bits, de −32.768 a 32.767 con 16 y de −2.147.483.648 a 2.147.483.647 con 32. Hay un negativo más que positivos porque el cero ocupa un hueco de los «positivos».</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué se usa complemento a dos y no un bit de signo?</summary><p>Porque con complemento a dos solo hay un cero y la suma y la resta usan el mismo circuito que para números sin signo. Con un simple bit de signo habría +0 y −0 y sumar sería más complicado.</p></details><details><summary>¿Qué pasa si me salgo del rango?</summary><p>Se produce un desbordamiento: en 8 bits, 127 + 1 da −128. Muchos lenguajes no avisan, así que hay que vigilar los tipos de las variables.</p></details><details><summary>¿Cómo se pasa de 8 a 16 bits?</summary><p>Se copia el bit de signo hacia la izquierda (extensión de signo): −5 en 8 bits es 1111 1011 y en 16 bits es 1111 1111 1111 1011.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../texto-a-binario/"><strong>Conversor de texto a binario</strong><span>Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.</span></a><a class="tarjeta" href="../permisos-chmod/"><strong>Calculadora de permisos chmod (Linux)</strong><span>Convierte permisos de Linux entre número (755, 644) y letras (rwxr-xr-x), explica qué puede hacer el dueño, el grupo y los demás y te da el comando chmod.</span></a><a class="tarjeta" href="../crc32-checksum/"><strong>Calculadora de CRC32 de un texto (checksum)</strong><span>Calcula el CRC32 de un texto (codificado en UTF-8) en hexadecimal y en decimal, y su Adler-32, para comprobar que no ha cambiado.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "num", "tipo": "texto"}, {"id": "bits", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var b = Number(v.bits), M = Math.pow(2, b), lim = M / 2;
+var s = String(v.num).replace(/\s+/g, "");
+var agrupa = function (t) { return t.replace(/(\d{4})(?=\d)/g, "$1 "); };
+var n, u;
+if (v.modo === "dec") {
+  if (!/^[-+]?\d+$/.test(s)) return "Escribe un número entero, como -5 o 100.";
+  n = Number(s);
+  if (n < -lim || n > lim - 1) return "Con " + b + " bits solo caben números de " + (-lim) + " a " + (lim - 1) + ".";
+  u = n < 0 ? n + M : n;
+} else {
+  if (!/^[01]+$/.test(s)) return "Escribe un número binario solo con ceros y unos.";
+  if (s.length > b) return "El número tiene " + s.length + " bits; elige un tamaño de " + s.length + " bits o más.";
+  u = parseInt(s, 2);
+  n = u >= lim ? u - M : u;
+}
+var bin = u.toString(2); while (bin.length < b) bin = "0" + bin;
+var hex = u.toString(16).toUpperCase(); while (hex.length < b / 4) hex = "0" + hex;
+var out = [["Valor decimal con signo", n, "int"], ["Binario en complemento a dos", agrupa(bin), "texto"],
+           ["Hexadecimal", "0x" + hex, "texto"], ["Mismo patrón leído sin signo", u, "int"]];
+if (n < 0) {
+  var pos = (-n).toString(2); while (pos.length < b) pos = "0" + pos;
+  var inv = pos.replace(/[01]/g, function (c) { return c === "0" ? "1" : "0"; });
+  out.push(["Paso 1: valor absoluto en binario", agrupa(pos), "texto"]);
+  out.push(["Paso 2: invertir los bits (complemento a uno)", agrupa(inv), "texto"]);
+  out.push(["Paso 3: sumar 1", agrupa(bin), "texto"]);
+}
+out.push(["Rango con " + b + " bits", (-lim) + " a " + (lim - 1), "texto"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

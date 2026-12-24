@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto tarda en cargar una web según su peso, la conexión y la latencia | TodoCalcula</title>
+<meta name="description" content="Estima cuánto tarda en cargar una página web según lo que pesa, el número de archivos, la velocidad de la conexión, la latencia y el protocolo HTTP.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-carga-pagina-web/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuánto tarda en cargar una web según su peso, la conexión y la latencia | TodoCalcula">
+<meta property="og:description" content="Estima cuánto tarda en cargar una página web según lo que pesa, el número de archivos, la velocidad de la conexión, la latencia y el protocolo HTTP.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-carga-pagina-web/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de tiempo de carga de una página web", "url": "https://todocalcula.es/tiempo-carga-pagina-web/", "description": "Estima cuánto tarda en cargar una página web según lo que pesa, el número de archivos, la velocidad de la conexión, la latencia y el protocolo HTTP.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto debería tardar en cargar una web?", "acceptedAnswer": {"@type": "Answer", "text": "Google recomienda que el elemento principal se vea en menos de 2,5 segundos (el indicador LCP). Por encima de 3 segundos en móvil, muchos visitantes se van."}}, {"@type": "Question", "name": "¿Qué pesa más, la velocidad o la latencia?", "acceptedAnswer": {"@type": "Answer", "text": "En fibra rápida, casi siempre la latencia y el número de rondas; en móviles lentos, el peso de la página. Una CDN reduce la latencia; comprimir imágenes reduce el peso."}}, {"@type": "Question", "name": "¿Dónde veo el peso de mi página?", "acceptedAnswer": {"@type": "Answer", "text": "En el navegador: pulsa F12, abre la pestaña Red (Network) y recarga. Abajo aparecen el número de peticiones y los MB transferidos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de tiempo de carga de una página web", "item": "https://todocalcula.es/tiempo-carga-pagina-web/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de tiempo de carga de una página web</span></nav>
+  <h1>Calculadora de tiempo de carga de una página web</h1>
+  <p class="intro">Pon lo que pesa la página (lo ves en las herramientas de desarrollo del navegador, pestaña Red), cuántos archivos carga y la conexión del visitante.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="peso"><span class="et">Peso total de la página</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="peso" name="peso" value="2.5"><span>MB</span></div></label><label class="campo" for="pet"><span class="et">Número de archivos (peticiones)</span><input type="number" inputmode="decimal" step="1" min="1" id="pet" name="pet" value="70"></label><label class="campo" for="vel"><span class="et">Velocidad de descarga del visitante</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vel" name="vel" value="50"><span>Mbit/s</span></div><small>Un móvil con 4G normal da unos 20–50 Mbit/s; una fibra, 100 o más.</small></label><label class="campo" for="rtt"><span class="et">Latencia (ida y vuelta)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rtt" name="rtt" value="40"><span>ms</span></div><small>Fibra en la misma región: 10–30 ms; 4G: 40–70 ms; servidor en otro continente: 100–200 ms.</small></label><label class="campo" for="http"><span class="et">Protocolo</span><select id="http" name="http"><option value="2" selected>HTTP/2 o HTTP/3 (lo habitual hoy)</option><option value="1">HTTP/1.1 (servidores antiguos)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se estima</h2>
+<p>El tiempo de carga tiene dos partes: <strong>descargar los bytes</strong>, que depende de la velocidad, y <strong>esperar respuestas</strong>, que depende de la latencia (el tiempo de ida y vuelta, RTT).</p>
+<code class="formula">Descarga (s) = peso (MB) × 8 / velocidad (Mbit/s)<br>Conexión ≈ 3 × RTT (DNS, TCP y TLS 1.3)<br>Esperas = rondas × RTT</code>
+<p>Con <strong>HTTP/2 o HTTP/3</strong> todos los archivos van por una sola conexión a la vez, así que se cuentan unas 3 rondas: el HTML, luego el CSS y el JavaScript, y luego las imágenes y fuentes que estos piden. Con <strong>HTTP/1.1</strong> el navegador abre como mucho 6 conexiones por dominio, así que los archivos se piden de 6 en 6.</p>
+<h2>Ejemplo</h2>
+<p>Una página de 2,5 MB con 70 archivos, en un 4G de 50 Mbit/s y 40 ms de latencia: la descarga son 2,5 × 8 / 50 = 0,4 s; la conexión, 3 × 40 = 120 ms, y las 3 rondas, otros 120 ms. En total, unos <strong>0,64 segundos</strong>. Con HTTP/1.1 serían 13 rondas (520 ms) y la carga subiría a algo más de 1 segundo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un mínimo teórico de red: no cuenta lo que tarda el servidor en generar la página ni lo que tarda el navegador en ejecutar el JavaScript y pintar, que en móviles modestos puede ser más que la descarga. Tampoco cuenta el arranque lento de TCP, que penaliza los archivos grandes en conexiones con mucha latencia. Lo que muestra bien es qué pesa más en tu caso: si la descarga domina, reduce el peso (imágenes en WebP o AVIF); si dominan las esperas, reduce archivos y usa una CDN cercana.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto debería tardar en cargar una web?</summary><p>Google recomienda que el elemento principal se vea en menos de 2,5 segundos (el indicador LCP). Por encima de 3 segundos en móvil, muchos visitantes se van.</p></details><details><summary>¿Qué pesa más, la velocidad o la latencia?</summary><p>En fibra rápida, casi siempre la latencia y el número de rondas; en móviles lentos, el peso de la página. Una CDN reduce la latencia; comprimir imágenes reduce el peso.</p></details><details><summary>¿Dónde veo el peso de mi página?</summary><p>En el navegador: pulsa F12, abre la pestaña Red (Network) y recarga. Abajo aparecen el número de peticiones y los MB transferidos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../peso-imagen-web/"><strong>Cuánto pesa una imagen según el formato (JPG, PNG, WebP, AVIF)</strong><span>Estima cuántos KB o MB ocupa una imagen según sus píxeles y el formato (JPG, PNG, WebP o AVIF), y cuánto ahorras al pasarla a un formato moderno.</span></a><a class="tarjeta" href="../trafico-web-hosting/"><strong>Calculadora de tráfico mensual de una web (transferencia del hosting)</strong><span>Calcula cuántos GB de transferencia al mes gasta una web según las visitas, las páginas por visita y lo que pesa cada página, para elegir el plan de hosting.</span></a><a class="tarjeta" href="../latencia-distancia/"><strong>Calculadora de latencia mínima por distancia (fibra óptica)</strong><span>Calcula la latencia mínima (ping) que impone la distancia entre dos puntos por fibra óptica o por radio, de ida y de ida y vuelta.</span></a><a class="tarjeta" href="../velocidad-internet-necesaria/"><strong>Qué velocidad de fibra necesito en casa</strong><span>Calcula cuántos megas de fibra necesitas según cuántas personas ven series en 4K o HD, juegan online, teletrabajan o hacen videollamadas a la vez.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "peso", "tipo": "numero"}, {"id": "pet", "tipo": "numero"}, {"id": "vel", "tipo": "numero"}, {"id": "rtt", "tipo": "numero"}, {"id": "http", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (!(v.peso > 0)) return "Pon lo que pesa la página.";
+if (!(v.vel > 0)) return "Pon la velocidad de la conexión.";
+if (!(v.pet >= 1)) return "La página carga al menos un archivo.";
+if (!(v.rtt >= 0)) return "La latencia no puede ser negativa.";
+var desc = v.peso * 8 / v.vel;
+var conex = 3 * v.rtt / 1000;
+var rondas = v.http === "2" ? Math.min(3, Math.ceil(v.pet)) : 1 + Math.ceil((Math.ceil(v.pet) - 1) / 6);
+var esp = rondas * v.rtt / 1000;
+var tot = desc + conex + esp;
+var maxPeso = Math.max(0, (3 - conex - esp) * v.vel / 8);
+return [["Tiempo estimado de carga (s)", tot, "num"], ["Descarga de los datos (s)", desc, "num"],
+        ["Conexión: DNS, TCP y cifrado (s)", conex, "num"], ["Esperas de las peticiones (s)", esp, "num"],
+        ["Rondas de peticiones", rondas, "int"], ["Peso máximo para cargar en 3 s (MB)", maxPeso, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

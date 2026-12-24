@@ -2950,4 +2950,269 @@ return out;
         ],
         "relacionadas": ["coste-nube-almacenamiento", "raid-capacidad", "copia-seguridad-tiempo", "trafico-web-hosting"],
     },
+    {
+        "slug": "mtu-paquetes-sobrecarga",
+        "titulo": "Calculadora de MTU: paquetes y sobrecarga de cabeceras",
+        "titulo_seo": "MTU y MSS: cuántos paquetes y cuánta cabecera tiene un envío por red",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos paquetes hacen falta para enviar unos datos según la MTU, el tamaño útil de cada paquete (MSS), los bytes de cabecera y la eficiencia real.",
+        "palabras": ["mtu", "mss", "calcular mtu", "sobrecarga cabeceras tcp", "cuantos paquetes", "eficiencia ethernet", "mtu 1500", "overhead tcp ip"],
+        "intro": "Pon cuántos datos vas a enviar, la MTU de la red (1500 bytes en Ethernet normal) y el protocolo. Verás cuántos paquetes salen y qué parte del tráfico son cabeceras.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Datos que se envían", "valor": 100, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de los datos", "tipo": "opciones", "valor": "1000000",
+             "opciones": [("1000", "kB (miles de bytes)"), ("1000000", "MB (millones de bytes)"), ("1000000000", "GB (miles de millones de bytes)")]},
+            {"id": "mtu", "etiqueta": "MTU", "valor": 1500, "paso": 1, "min": 68, "unidad": "bytes",
+             "ayuda": "1500 en Ethernet y wifi; 1492 con PPPoE (fibra de muchos operadores); 9000 con tramas jumbo."},
+            {"id": "cab", "etiqueta": "Protocolo", "tipo": "opciones", "valor": "40",
+             "opciones": [("40", "TCP sobre IPv4 (40 bytes)"), ("52", "TCP sobre IPv4 con marcas de tiempo (52 bytes)"),
+                          ("60", "TCP sobre IPv6 (60 bytes)"), ("72", "TCP sobre IPv6 con marcas de tiempo (72 bytes)"),
+                          ("28", "UDP sobre IPv4 (28 bytes)"), ("48", "UDP sobre IPv6 (48 bytes)")]},
+        ],
+        "calculo": r"""
+if (!(v.datos > 0)) return "Pon cuántos datos se envían.";
+var cab = Number(v.cab);
+if (!(v.mtu > cab)) return "La MTU tiene que ser mayor que las cabeceras (" + cab + " bytes).";
+var bytes = v.datos * Number(v.u), mss = Math.floor(v.mtu) - cab;
+var paq = Math.ceil(bytes / mss);
+var cabTot = paq * cab, eth = paq * 38, cable = bytes + cabTot + eth;
+return [["Carga útil por paquete (MSS)", mss, "int"], ["Paquetes necesarios", paq, "int"],
+        ["Bytes de cabeceras IP y TCP/UDP", cabTot, "int"], ["Bytes de Ethernet (trama, preámbulo y pausa)", eth, "int"],
+        ["Bytes totales en el cable", cable, "int"], ["Eficiencia (datos útiles / total)", bytes / cable * 100, "pct"],
+        ["Sobrecarga sobre los datos", (cable - bytes) / bytes * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>MTU y MSS</h2>
+<p>La <strong>MTU</strong> (unidad máxima de transmisión) es el tamaño máximo de un paquete IP en una red: 1500 bytes en Ethernet. Dentro de esos bytes van las cabeceras (20 de IPv4 o 40 de IPv6, más 20 de TCP u 8 de UDP) y el resto son datos. Esa parte útil se llama <strong>MSS</strong> en TCP.</p>
+<code class="formula">MSS = MTU − cabeceras IP y TCP/UDP<br>Paquetes = datos / MSS (redondeando hacia arriba)</code>
+<p>Además, cada paquete viaja dentro de una trama Ethernet que añade 38 bytes en el cable: 14 de cabecera, 4 de comprobación (FCS), 8 de preámbulo y 12 de pausa entre tramas.</p>
+<h2>Ejemplo</h2>
+<p>Enviar 100 MB por TCP sobre IPv4 con MTU 1500: el MSS es 1500 − 40 = 1460 bytes, así que hacen falta 100.000.000 / 1460 = <strong>68.494 paquetes</strong>. Cada uno ocupa 1500 + 38 = 1538 bytes en el cable, y la eficiencia es 1460 / 1538 = <strong>94,9 %</strong>. Por eso un enlace de 1 Gbit/s da como mucho unos 949 Mbit/s de datos útiles por TCP.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las marcas de tiempo de TCP (activadas por defecto en Linux y macOS) añaden 12 bytes por paquete. Con PPPoE la MTU baja a 1492 y con una VPN puede bajar más; si un paquete supera la MTU de algún tramo, se fragmenta o se pierde, y eso da cortes raros. Las tramas jumbo (MTU 9000) reducen la sobrecarga en redes locales, pero todos los equipos del camino tienen que admitirlas.</p>
+""",
+        "faq": [
+            ("¿Qué MTU debo poner en mi router?", "Normalmente 1500. Si tu operador usa PPPoE, 1492. Solo conviene bajarla si hay problemas con una VPN o webs que no cargan del todo."),
+            ("¿Qué diferencia hay entre MTU y MSS?", "La MTU es el tamaño total del paquete IP; el MSS es solo la parte de datos que cabe en un segmento TCP, sin las cabeceras IP y TCP."),
+            ("¿Por qué no llego a la velocidad contratada en un test?", "En parte por las cabeceras: con MTU 1500, alrededor del 5 % del tráfico son cabeceras de IP, TCP y Ethernet, así que 1000 Mbit/s se quedan en unos 940–950 Mbit/s útiles."),
+        ],
+        "relacionadas": ["calculadora-subredes-ip", "latencia-distancia", "tiempo-descarga", "tiempo-transferencia-usb"],
+    },
+    {
+        "slug": "complemento-a-dos",
+        "titulo": "Calculadora de complemento a dos",
+        "titulo_seo": "Complemento a dos: convertir números con signo a binario en 8, 16 o 32 bits",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Convierte un número decimal con signo a binario en complemento a dos (8, 16 o 32 bits) y al revés, con el valor hexadecimal y los pasos.",
+        "palabras": ["complemento a dos", "complemento a 2", "binario con signo", "numero negativo en binario", "complemento a uno", "convertir complemento a dos a decimal"],
+        "intro": "Elige si quieres pasar de decimal a binario o de binario a decimal, escribe el número y el número de bits.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres hacer", "tipo": "opciones", "valor": "dec",
+             "opciones": [("dec", "Decimal a complemento a dos"), ("bin", "Complemento a dos a decimal")]},
+            {"id": "num", "etiqueta": "Número", "tipo": "texto", "valor": "-5", "ejemplo": "-5 o 11111011",
+             "segun": {"modo": {"dec": "Número decimal (puede ser negativo)", "bin": "Número binario (ceros y unos)"}}},
+            {"id": "bits", "etiqueta": "Número de bits", "tipo": "opciones", "valor": "8",
+             "opciones": [("4", "4 bits"), ("8", "8 bits"), ("16", "16 bits"), ("32", "32 bits")]},
+        ],
+        "calculo": r"""
+var b = Number(v.bits), M = Math.pow(2, b), lim = M / 2;
+var s = String(v.num).replace(/\s+/g, "");
+var agrupa = function (t) { return t.replace(/(\d{4})(?=\d)/g, "$1 "); };
+var n, u;
+if (v.modo === "dec") {
+  if (!/^[-+]?\d+$/.test(s)) return "Escribe un número entero, como -5 o 100.";
+  n = Number(s);
+  if (n < -lim || n > lim - 1) return "Con " + b + " bits solo caben números de " + (-lim) + " a " + (lim - 1) + ".";
+  u = n < 0 ? n + M : n;
+} else {
+  if (!/^[01]+$/.test(s)) return "Escribe un número binario solo con ceros y unos.";
+  if (s.length > b) return "El número tiene " + s.length + " bits; elige un tamaño de " + s.length + " bits o más.";
+  u = parseInt(s, 2);
+  n = u >= lim ? u - M : u;
+}
+var bin = u.toString(2); while (bin.length < b) bin = "0" + bin;
+var hex = u.toString(16).toUpperCase(); while (hex.length < b / 4) hex = "0" + hex;
+var out = [["Valor decimal con signo", n, "int"], ["Binario en complemento a dos", agrupa(bin), "texto"],
+           ["Hexadecimal", "0x" + hex, "texto"], ["Mismo patrón leído sin signo", u, "int"]];
+if (n < 0) {
+  var pos = (-n).toString(2); while (pos.length < b) pos = "0" + pos;
+  var inv = pos.replace(/[01]/g, function (c) { return c === "0" ? "1" : "0"; });
+  out.push(["Paso 1: valor absoluto en binario", agrupa(pos), "texto"]);
+  out.push(["Paso 2: invertir los bits (complemento a uno)", agrupa(inv), "texto"]);
+  out.push(["Paso 3: sumar 1", agrupa(bin), "texto"]);
+}
+out.push(["Rango con " + b + " bits", (-lim) + " a " + (lim - 1), "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Qué es el complemento a dos</h2>
+<p>Es la forma en que casi todos los ordenadores guardan los números enteros con signo. El bit de la izquierda indica el signo (0 positivo, 1 negativo) y la suma funciona igual para positivos y negativos, sin circuitos especiales.</p>
+<h2>Cómo se calcula un número negativo</h2>
+<ol>
+<li>Escribe el valor absoluto en binario con todos los bits.</li>
+<li>Invierte cada bit (los 0 pasan a 1 y al revés): es el complemento a uno.</li>
+<li>Suma 1.</li>
+</ol>
+<code class="formula">Con n bits: patrón de −x = 2ⁿ − x</code>
+<p>Para leer un binario en complemento a dos: si el primer bit es 0, es positivo y se lee normal; si es 1, se resta 2ⁿ al valor sin signo.</p>
+<h2>Ejemplo</h2>
+<p>−5 en 8 bits: 5 es 0000 0101; invertido, 1111 1010; sumando 1, <strong>1111 1011</strong> (0xFB). Comprobación: 2⁸ − 5 = 251, que en binario es 1111 1011. Al revés, 1111 1011 leído sin signo es 251, y 251 − 256 = −5.</p>
+<h2>Rangos</h2>
+<p>Con n bits caben los números de −2ⁿ⁻¹ a 2ⁿ⁻¹ − 1: de −128 a 127 con 8 bits, de −32.768 a 32.767 con 16 y de −2.147.483.648 a 2.147.483.647 con 32. Hay un negativo más que positivos porque el cero ocupa un hueco de los «positivos».</p>
+""",
+        "faq": [
+            ("¿Por qué se usa complemento a dos y no un bit de signo?", "Porque con complemento a dos solo hay un cero y la suma y la resta usan el mismo circuito que para números sin signo. Con un simple bit de signo habría +0 y −0 y sumar sería más complicado."),
+            ("¿Qué pasa si me salgo del rango?", "Se produce un desbordamiento: en 8 bits, 127 + 1 da −128. Muchos lenguajes no avisan, así que hay que vigilar los tipos de las variables."),
+            ("¿Cómo se pasa de 8 a 16 bits?", "Se copia el bit de signo hacia la izquierda (extensión de signo): −5 en 8 bits es 1111 1011 y en 16 bits es 1111 1111 1111 1011."),
+        ],
+        "relacionadas": ["binario-decimal-hexadecimal", "texto-a-binario", "permisos-chmod", "crc32-checksum"],
+    },
+    {
+        "slug": "tiempo-carga-pagina-web",
+        "titulo": "Calculadora de tiempo de carga de una página web",
+        "titulo_seo": "Cuánto tarda en cargar una web según su peso, la conexión y la latencia",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Estima cuánto tarda en cargar una página web según lo que pesa, el número de archivos, la velocidad de la conexión, la latencia y el protocolo HTTP.",
+        "palabras": ["tiempo de carga web", "cuanto tarda en cargar una web", "velocidad de carga pagina", "peso pagina web", "latencia carga web", "optimizar velocidad web"],
+        "intro": "Pon lo que pesa la página (lo ves en las herramientas de desarrollo del navegador, pestaña Red), cuántos archivos carga y la conexión del visitante.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Peso total de la página", "valor": 2.5, "paso": "any", "min": 0, "unidad": "MB"},
+            {"id": "pet", "etiqueta": "Número de archivos (peticiones)", "valor": 70, "paso": 1, "min": 1},
+            {"id": "vel", "etiqueta": "Velocidad de descarga del visitante", "valor": 50, "paso": "any", "min": 0, "unidad": "Mbit/s",
+             "ayuda": "Un móvil con 4G normal da unos 20–50 Mbit/s; una fibra, 100 o más."},
+            {"id": "rtt", "etiqueta": "Latencia (ida y vuelta)", "valor": 40, "paso": "any", "min": 0, "unidad": "ms",
+             "ayuda": "Fibra en la misma región: 10–30 ms; 4G: 40–70 ms; servidor en otro continente: 100–200 ms."},
+            {"id": "http", "etiqueta": "Protocolo", "tipo": "opciones", "valor": "2",
+             "opciones": [("2", "HTTP/2 o HTTP/3 (lo habitual hoy)"), ("1", "HTTP/1.1 (servidores antiguos)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon lo que pesa la página.";
+if (!(v.vel > 0)) return "Pon la velocidad de la conexión.";
+if (!(v.pet >= 1)) return "La página carga al menos un archivo.";
+if (!(v.rtt >= 0)) return "La latencia no puede ser negativa.";
+var desc = v.peso * 8 / v.vel;
+var conex = 3 * v.rtt / 1000;
+var rondas = v.http === "2" ? Math.min(3, Math.ceil(v.pet)) : 1 + Math.ceil((Math.ceil(v.pet) - 1) / 6);
+var esp = rondas * v.rtt / 1000;
+var tot = desc + conex + esp;
+var maxPeso = Math.max(0, (3 - conex - esp) * v.vel / 8);
+return [["Tiempo estimado de carga (s)", tot, "num"], ["Descarga de los datos (s)", desc, "num"],
+        ["Conexión: DNS, TCP y cifrado (s)", conex, "num"], ["Esperas de las peticiones (s)", esp, "num"],
+        ["Rondas de peticiones", rondas, "int"], ["Peso máximo para cargar en 3 s (MB)", maxPeso, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se estima</h2>
+<p>El tiempo de carga tiene dos partes: <strong>descargar los bytes</strong>, que depende de la velocidad, y <strong>esperar respuestas</strong>, que depende de la latencia (el tiempo de ida y vuelta, RTT).</p>
+<code class="formula">Descarga (s) = peso (MB) × 8 / velocidad (Mbit/s)<br>Conexión ≈ 3 × RTT (DNS, TCP y TLS 1.3)<br>Esperas = rondas × RTT</code>
+<p>Con <strong>HTTP/2 o HTTP/3</strong> todos los archivos van por una sola conexión a la vez, así que se cuentan unas 3 rondas: el HTML, luego el CSS y el JavaScript, y luego las imágenes y fuentes que estos piden. Con <strong>HTTP/1.1</strong> el navegador abre como mucho 6 conexiones por dominio, así que los archivos se piden de 6 en 6.</p>
+<h2>Ejemplo</h2>
+<p>Una página de 2,5 MB con 70 archivos, en un 4G de 50 Mbit/s y 40 ms de latencia: la descarga son 2,5 × 8 / 50 = 0,4 s; la conexión, 3 × 40 = 120 ms, y las 3 rondas, otros 120 ms. En total, unos <strong>0,64 segundos</strong>. Con HTTP/1.1 serían 13 rondas (520 ms) y la carga subiría a algo más de 1 segundo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un mínimo teórico de red: no cuenta lo que tarda el servidor en generar la página ni lo que tarda el navegador en ejecutar el JavaScript y pintar, que en móviles modestos puede ser más que la descarga. Tampoco cuenta el arranque lento de TCP, que penaliza los archivos grandes en conexiones con mucha latencia. Lo que muestra bien es qué pesa más en tu caso: si la descarga domina, reduce el peso (imágenes en WebP o AVIF); si dominan las esperas, reduce archivos y usa una CDN cercana.</p>
+""",
+        "faq": [
+            ("¿Cuánto debería tardar en cargar una web?", "Google recomienda que el elemento principal se vea en menos de 2,5 segundos (el indicador LCP). Por encima de 3 segundos en móvil, muchos visitantes se van."),
+            ("¿Qué pesa más, la velocidad o la latencia?", "En fibra rápida, casi siempre la latencia y el número de rondas; en móviles lentos, el peso de la página. Una CDN reduce la latencia; comprimir imágenes reduce el peso."),
+            ("¿Dónde veo el peso de mi página?", "En el navegador: pulsa F12, abre la pestaña Red (Network) y recarga. Abajo aparecen el número de peticiones y los MB transferidos."),
+        ],
+        "relacionadas": ["peso-imagen-web", "trafico-web-hosting", "latencia-distancia", "velocidad-internet-necesaria"],
+    },
+    {
+        "slug": "consumo-impresora-3d",
+        "titulo": "Calculadora de coste de una impresión 3D",
+        "titulo_seo": "Cuánto cuesta imprimir en 3D: filamento, luz y desgaste de la impresora",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula lo que cuesta una pieza impresa en 3D: el filamento según los gramos, la electricidad de las horas de impresión, el desgaste y un margen por fallos.",
+        "palabras": ["coste impresion 3d", "cuanto cuesta imprimir en 3d", "precio impresion 3d", "consumo impresora 3d", "calculadora filamento", "coste filamento pla", "cuanta luz gasta una impresora 3d"],
+        "intro": "Pon los gramos y las horas que te da el programa laminador (Cura, PrusaSlicer, Bambu Studio…), el precio de tu bobina y el de tu luz.",
+        "campos": [
+            {"id": "g", "etiqueta": "Filamento de la pieza", "valor": 50, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "pb", "etiqueta": "Precio de la bobina", "valor": 20, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "gb", "etiqueta": "Peso de la bobina", "valor": 1000, "paso": "any", "min": 1, "unidad": "g"},
+            {"id": "h", "etiqueta": "Horas de impresión", "valor": 4, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "w", "etiqueta": "Consumo medio de la impresora", "valor": 120, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Una impresora de filamento doméstica gasta de media unos 80–150 W con PLA; con la cama a más temperatura (ABS, PETG), más."},
+            {"id": "kwh", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh",
+             "ayuda": "Mira el precio del kWh en tu factura."},
+            {"id": "des", "etiqueta": "Desgaste y mantenimiento por hora", "valor": 0.05, "paso": "any", "min": 0, "unidad": "€/h",
+             "ayuda": "Boquillas, correas, cama… Si no lo sabes, deja 0,05 € o pon 0."},
+            {"id": "fallo", "etiqueta": "Margen por impresiones fallidas", "valor": 10, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.g >= 0) || !(v.pb >= 0) || !(v.gb > 0)) return "Revisa los gramos y el precio y peso de la bobina.";
+if (!(v.h >= 0) || !(v.w >= 0) || !(v.kwh >= 0) || !(v.des >= 0) || !(v.fallo >= 0)) return "Los valores no pueden ser negativos.";
+var fil = v.g * v.pb / v.gb, kwh = v.w * v.h / 1000, luz = kwh * v.kwh, des = v.des * v.h;
+var sub = fil + luz + des, tot = sub * (1 + v.fallo / 100);
+return [["Coste total de la pieza (€)", tot, "eur"], ["Filamento (€)", fil, "eur"], ["Electricidad (€)", luz, "eur"],
+        ["Desgaste (€)", des, "eur"], ["Margen por fallos (€)", tot - sub, "eur"],
+        ["Energía consumida (kWh)", kwh, "num"], ["Coste por hora de impresión (€/h)", v.h > 0 ? tot / v.h : 0, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">Filamento = gramos × precio de la bobina / gramos de la bobina<br>Luz = vatios × horas / 1000 × precio del kWh<br>Total = (filamento + luz + desgaste) × (1 + % de fallos)</code>
+<p>El laminador te dice los gramos y el tiempo de cada pieza. El consumo de la impresora no es el de la etiqueta de la fuente (que suele ser 250–350 W), sino la media real: la cama y el fusor consumen mucho al calentar y luego solo a ratos para mantener la temperatura.</p>
+<h2>Ejemplo</h2>
+<p>Una pieza de 50 g de PLA de una bobina de 1 kg que cuesta 20 €, impresa en 4 horas a 120 W con la luz a 0,15 €/kWh: filamento 50 × 20 / 1000 = 1,00 €; luz 0,48 kWh × 0,15 = 0,07 €; desgaste 4 × 0,05 = 0,20 €. Suma 1,27 € y, con un 10 % por fallos, <strong>1,40 €</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En la mayoría de piezas, el filamento es lo que más pesa y la luz casi no cuenta. En impresiones muy largas y ligeras (piezas grandes con poco relleno) la luz y el desgaste ganan importancia. Si vendes piezas, añade además tu tiempo de preparación y acabado, que no está en este cálculo.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta una impresora 3D?", "Una impresora de filamento doméstica gasta de media unos 0,1 kWh por hora con PLA. Una impresión de 10 horas consume alrededor de 1 kWh, unos céntimos de euro."),
+            ("¿Cuánto cuesta un gramo de filamento?", "Con una bobina de 1 kg a 20 €, 2 céntimos por gramo. Los filamentos técnicos (nailon, fibra de carbono) pueden costar el doble o el triple."),
+            ("¿Qué margen de fallos pongo?", "Con una impresora bien ajustada, un 5–10 %. Para piezas grandes, con soportes complicados o materiales difíciles como el ABS, mejor un 15–20 %."),
+        ],
+        "relacionadas": ["consumo-ordenador", "coste-electrico-servidor", "tiempo-render-video", "autonomia-sai"],
+    },
+    {
+        "slug": "resistencia-led",
+        "titulo": "Calculadora de resistencia para un LED",
+        "titulo_seo": "Qué resistencia poner a un LED: valor en ohmios y potencia",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la resistencia que necesita un LED o varios en serie según la tensión de la fuente, la del LED y la corriente, con el valor comercial y los vatios.",
+        "palabras": ["resistencia led", "que resistencia poner a un led", "calculadora resistencia led", "resistencia led 5v", "resistencia led 12v", "led arduino resistencia", "resistencia limitadora led"],
+        "intro": "Pon la tensión de la fuente o la pila, la tensión del LED (depende del color) y la corriente que quieres que pase. Si conectas varios LED en serie, indícalo.",
+        "campos": [
+            {"id": "vs", "etiqueta": "Tensión de alimentación", "valor": 5, "paso": "any", "min": 0, "unidad": "V"},
+            {"id": "vf", "etiqueta": "Tensión del LED (caída directa)", "valor": 2, "paso": "any", "min": 0, "unidad": "V",
+             "ayuda": "Valores típicos: rojo 1,8–2,2 V; amarillo y naranja 2,0–2,2 V; verde 2,0–3,3 V; azul y blanco 2,8–3,6 V. Mira la hoja de datos de tu LED."},
+            {"id": "ma", "etiqueta": "Corriente del LED", "valor": 20, "paso": "any", "min": 0, "unidad": "mA",
+             "ayuda": "La mayoría de LED de 3 y 5 mm aguantan 20 mA; con 5–10 mA ya lucen bastante."},
+            {"id": "n", "etiqueta": "LED en serie", "valor": 1, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.vs > 0) || !(v.vf > 0)) return "Pon la tensión de alimentación y la del LED.";
+if (!(v.ma > 0)) return "Pon la corriente del LED.";
+var n = Math.floor(v.n);
+if (!(n >= 1)) return "Pon al menos un LED.";
+var caida = v.vs - n * v.vf;
+if (!(caida > 0)) return "La alimentación (" + v.vs + " V) no llega para " + n + " LED de " + v.vf + " V en serie: necesitas más de " + (n * v.vf) + " V.";
+var i = v.ma / 1000, r = caida / i;
+var e12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, 10];
+var dec = Math.pow(10, Math.floor(Math.log(r) / Math.LN10 + 1e-9)), m = r / dec, rc = 10 * dec;
+for (var k = 0; k < e12.length; k++) { if (e12[k] >= m - 1e-9) { rc = e12[k] * dec; break; } }
+rc = Math.round(rc * 1000) / 1000;
+var ireal = caida / rc, p = ireal * ireal * rc;
+var pots = [[0.125, "1/8 W"], [0.25, "1/4 W"], [0.5, "1/2 W"], [1, "1 W"], [2, "2 W"], [5, "5 W"]], pr = "más de 5 W: reduce la corriente o usa otra fuente";
+for (var j = 0; j < pots.length; j++) { if (pots[j][0] >= 2 * p) { pr = pots[j][1]; break; } }
+return [["Resistencia exacta (Ω)", r, "num"], ["Resistencia comercial (serie E12) (Ω)", rc, "num"],
+        ["Corriente real con esa resistencia (mA)", ireal * 1000, "num"], ["Potencia que disipa la resistencia (W)", p, "num"],
+        ["Potencia mínima recomendada de la resistencia", pr, "texto"], ["Potencia de cada LED (W)", v.vf * ireal, "num"]];
+""",
+        "explicacion": """
+<h2>Por qué hace falta una resistencia</h2>
+<p>Un LED no limita su propia corriente: si lo conectas directamente a una fuente con más tensión que la suya, la corriente se dispara y se quema en segundos. La resistencia en serie absorbe la tensión que sobra y fija la corriente.</p>
+<code class="formula">R = (V alimentación − n × V LED) / I<br>Potencia en la resistencia = I² × R</code>
+<p>Se usa la ley de Ohm con la tensión que queda después de los LED. El resultado se redondea al valor comercial inmediatamente <strong>superior</strong> de la serie E12 (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 y sus múltiplos), para que la corriente quede igual o un poco por debajo de la elegida. Para la potencia, se recomienda una resistencia que aguante al menos el doble de lo que disipa.</p>
+<h2>Ejemplo</h2>
+<p>Un LED rojo de 2 V a 20 mA con una fuente de 5 V (un Arduino, por ejemplo): R = (5 − 2) / 0,020 = <strong>150 Ω</strong>, que es un valor comercial. Disipa 0,02² × 150 = 0,06 W, así que basta una resistencia de 1/8 W o la típica de 1/4 W.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La tensión del LED varía entre unidades y con la temperatura, así que la corriente real puede variar algo. Con 12 V o más, la resistencia disipa bastante: conectar varios LED en serie aprovecha mejor la energía. Para LED de potencia (1 W o más) se usa un driver de corriente constante, no una resistencia.</p>
+""",
+        "faq": [
+            ("¿Qué resistencia pongo a un LED con 5 V?", "Para un LED rojo o amarillo a 20 mA, 150 Ω; para uno blanco o azul de unos 3,2 V, 90 Ω exactos, es decir, 100 Ω comercial. Con 220 Ω lucen algo menos pero duran más."),
+            ("¿Y con 12 V?", "Un LED blanco de 3,2 V a 20 mA necesita (12 − 3,2) / 0,02 = 440 Ω, es decir, 470 Ω comercial. Disipa unos 0,16 W, así que mejor una de 1/2 W para ir con margen."),
+            ("¿Puedo poner varios LED en paralelo con una sola resistencia?", "No es recomendable: como sus tensiones no son idénticas, uno se lleva más corriente que los demás y se estropea antes. Pon una resistencia para cada LED o conéctalos en serie."),
+        ],
+        "relacionadas": ["ley-de-ohm", "codigo-colores-resistencias", "resistencias-serie-paralelo", "divisor-de-tension"],
+    },
 ]
