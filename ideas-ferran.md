@@ -36,6 +36,8 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] lentes-distancia-focal — imagen de una lente delgada: distancia y aumento (ciencia)
 - [x] energia-foton — energía de un fotón según la longitud de onda o la frecuencia (ciencia)
 - [x] velocidad-orbital-escape — velocidad orbital y de escape de un planeta (ciencia)
+- [ ] transformador-espiras — tensión y corriente de un transformador según las espiras (ciencia)
+- [ ] nivel-sonoro-distancia — cuánto baja el ruido en decibelios al alejarse de la fuente (ciencia)
 
 ### Tecnología e informática (tecnologia-e-informatica)
 
@@ -93,7 +95,8 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] ondas-estacionarias-cuerda — frecuencias de una cuerda vibrante según la tensión y la longitud (ciencia)
 - [x] turron-casero-proporciones — almendra, miel y azúcar para un turrón casero duro o blando (cocina-y-recetas)
 - [x] roscon-de-reyes-masa — cantidades de la masa del roscón de Reyes según el tamaño (cocina-y-recetas)
-- [ ] cerveza-casera-densidad — grados de una cerveza casera a partir de la densidad inicial y final (cocina-y-recetas)
+- [x] cerveza-casera-densidad — grados de una cerveza casera a partir de la densidad inicial y final (cocina-y-recetas)
+- [ ] coste-impresion-3d — coste de una pieza impresa en 3D: filamento, luz y desgaste (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 
@@ -159,6 +162,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] puntuacion-decatlon — puntos de cada prueba del decatlón con las fórmulas de World Athletics (deporte-y-entrenamiento)
 - [x] swolf-natacion — SWOLF y distancia por brazada en natación (deporte-y-entrenamiento)
 - [x] puntos-dots-powerlifting — puntos DOTS de powerlifting según el peso corporal y el total (deporte-y-entrenamiento)
+- [ ] escalada-grados-conversion — equivalencia de grados de escalada: francés, UIAA, YDS y británico (deporte-y-entrenamiento)
+- [ ] subida-puerto-ciclismo — tiempo para subir un puerto según los vatios, el peso y la pendiente (deporte-y-entrenamiento)
+- [ ] presion-neumaticos-bicicleta — presión de las ruedas de la bici según el peso y el ancho de la cubierta (deporte-y-entrenamiento)
+- [ ] salto-vertical-potencia — potencia de piernas a partir del salto vertical (fórmula de Sayers) (deporte-y-entrenamiento)
+- [ ] ritmo-carrera-desnivel — ritmo equivalente en llano de una carrera con cuestas (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 
@@ -192,6 +200,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] estanque-bomba-caudal — litros de un estanque y caudal de la bomba y el filtro (jardin-y-campo)
 - [x] germinacion-semillas-siembra — semillas a sembrar según la germinación y las pérdidas (jardin-y-campo)
 - [x] tepe-cesped-rollos — rollos de tepe o césped en rollo para un jardín y su coste (jardin-y-campo)
+- [ ] grados-dia-cultivo — grados-día acumulados para prever la floración, la cosecha o las plagas (jardin-y-campo)
+- [ ] invernadero-calefaccion — potencia de calefacción necesaria para un invernadero (jardin-y-campo)
+- [ ] lena-poder-calorifico — calor que da la leña según la especie y la humedad (jardin-y-campo)
+- [ ] pienso-ganado-consumo — pienso o forraje al mes para ovejas, cabras, cerdos o caballos (jardin-y-campo)
+- [ ] densidad-siembra-cultivos — plantas por metro cuadrado y semillas para cada cultivo del huerto (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 

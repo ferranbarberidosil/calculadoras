@@ -21,10 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] beta-accion — beta de una acción frente al índice a partir de sus rentabilidades (ahorro-e-inversion)
-- [ ] ratio-sortino — ratio de Sortino de una inversión con la volatilidad a la baja (ahorro-e-inversion)
-- [ ] volatilidad-anualizada — volatilidad anualizada de una inversión a partir de sus rentabilidades (ahorro-e-inversion)
-- [ ] rentabilidad-exigida-capm — rentabilidad exigida a una acción con el modelo CAPM (ahorro-e-inversion)
 - [ ] participaciones-fondo — cuántas participaciones compro de un fondo y cuánto valen según el valor liquidativo (ahorro-e-inversion)
 - [ ] ganancia-venta-fifo — ganancia al vender parte de unas acciones o fondos comprados en varias veces, por el método FIFO (ahorro-e-inversion)
 - [ ] rentabilidad-anualizada-dias — rentabilidad anualizada de una inversión mantenida unos días o meses (ahorro-e-inversion)
@@ -971,3 +967,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ondas-estacionarias-cuerda — publicada el 2026-12-24
 - [x] turron-casero-proporciones — publicada el 2026-12-24
 - [x] roscon-de-reyes-masa — publicada el 2026-12-24
+- [x] cerveza-casera-densidad — publicada el 2026-12-24
+- [x] beta-accion — publicada el 2026-12-24
+- [x] ratio-sortino — publicada el 2026-12-24
+- [x] volatilidad-anualizada — publicada el 2026-12-24
+- [x] rentabilidad-exigida-capm — publicada el 2026-12-24

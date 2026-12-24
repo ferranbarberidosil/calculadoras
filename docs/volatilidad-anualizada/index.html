@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la volatilidad anualizada a partir de precios o rentabilidades | TodoCalcula</title>
+<meta name="description" content="Calcula la volatilidad anualizada de una acción, un fondo o una cartera a partir de sus precios o rentabilidades diarias, semanales o mensuales.">
+<link rel="canonical" href="https://todocalcula.es/volatilidad-anualizada/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la volatilidad anualizada a partir de precios o rentabilidades | TodoCalcula">
+<meta property="og:description" content="Calcula la volatilidad anualizada de una acción, un fondo o una cartera a partir de sus precios o rentabilidades diarias, semanales o mensuales.">
+<meta property="og:url" content="https://todocalcula.es/volatilidad-anualizada/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Volatilidad anualizada de una inversión", "url": "https://todocalcula.es/volatilidad-anualizada/", "description": "Calcula la volatilidad anualizada de una acción, un fondo o una cartera a partir de sus precios o rentabilidades diarias, semanales o mensuales.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué √252 y no √365?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la bolsa solo cotiza unos 252 días al año. Si tus datos incluyen fines de semana (como las criptomonedas), usa 365: multiplica la volatilidad diaria por 19,1."}}, {"@type": "Question", "name": "¿Es lo mismo que el indicador de riesgo de 1 a 7 de los fondos?", "acceptedAnswer": {"@type": "Answer", "text": "Está relacionado: el indicador de los fondos combina el riesgo de mercado, calculado a partir de la volatilidad, con el riesgo de crédito. Esta calculadora te da el número de volatilidad, no el indicador."}}, {"@type": "Question", "name": "¿Cuántos datos debo usar?", "acceptedAnswer": {"@type": "Answer", "text": "Para que sea representativa, al menos un año de datos diarios o semanales, o tres años de datos mensuales."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Volatilidad anualizada de una inversión", "item": "https://todocalcula.es/volatilidad-anualizada/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Volatilidad anualizada de una inversión</span></nav>
+  <h1>Volatilidad anualizada de una inversión</h1>
+  <p class="intro">Pega los precios de cierre en orden (del más antiguo al más reciente) o las rentabilidades en %, separados por punto y coma o espacios, y di cada cuánto son.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Qué datos tienes</span><select id="tipo" name="tipo"><option value="precios" selected>Precios de cierre</option><option value="rent">Rentabilidades en %</option></select></label><label class="campo" for="d"><span class="et">Datos</span><input type="text" autocomplete="off" id="d" name="d" value="100; 102,5; 101,2; 104,8; 103,1; 106,0; 107,4; 105,2; 108,9; 110,3; 109,1; 112,6; 114,0" placeholder="100; 102,5; 101,2"></label><label class="campo" for="per"><span class="et">Periodicidad</span><select id="per" name="per"><option value="252">Diaria (días de bolsa)</option><option value="52">Semanal</option><option value="12" selected>Mensual</option><option value="4">Trimestral</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la volatilidad</h2>
+<p>La volatilidad mide cuánto se alejan las rentabilidades de una inversión de su media. Es la <strong>desviación típica</strong> de las rentabilidades, y se usa como medida del riesgo: cuanto mayor, más sube y baja el valor.</p>
+<h2>Cómo se calcula</h2>
+<ol>
+<li>Si tienes precios, se calcula la rentabilidad de cada periodo: (precio − precio anterior) ÷ precio anterior.</li>
+<li>Se calcula la desviación típica muestral de esas rentabilidades (dividiendo entre n − 1).</li>
+<li>Se anualiza multiplicando por la raíz del número de periodos que hay en un año:</li>
+</ol>
+<code class="formula">volatilidad anual = desviación típica × √(periodos al año)</code>
+<p>√252 ≈ 15,9 para datos diarios, √52 ≈ 7,2 para semanales y √12 ≈ 3,46 para mensuales. Así, una volatilidad diaria del 1 % equivale a casi un 16 % anual.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Si las rentabilidades siguieran una distribución normal, en unos dos de cada tres años la rentabilidad quedaría dentro de la media ± 1 volatilidad, y en el 95 % de los años, dentro de ± 2. En la práctica las caídas fuertes son más frecuentes de lo que dice la normal, así que tómalo como una referencia.</p>
+<p>Como orientación, los índices de bolsa amplios suelen tener entre un 15 % y un 20 % de volatilidad anual, la renta fija a medio plazo entre un 3 % y un 7 %, y una acción concreta, del 20 % al 40 %.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué √252 y no √365?</summary><p>Porque la bolsa solo cotiza unos 252 días al año. Si tus datos incluyen fines de semana (como las criptomonedas), usa 365: multiplica la volatilidad diaria por 19,1.</p></details><details><summary>¿Es lo mismo que el indicador de riesgo de 1 a 7 de los fondos?</summary><p>Está relacionado: el indicador de los fondos combina el riesgo de mercado, calculado a partir de la volatilidad, con el riesgo de crédito. Esta calculadora te da el número de volatilidad, no el indicador.</p></details><details><summary>¿Cuántos datos debo usar?</summary><p>Para que sea representativa, al menos un año de datos diarios o semanales, o tres años de datos mensuales.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../ratio-sortino/"><strong>Ratio de Sortino de una inversión</strong><span>Calcula el ratio de Sortino de un fondo o una cartera a partir de sus rentabilidades, con la desviación a la baja, y compáralo con el ratio de Sharpe.</span></a><a class="tarjeta" href="../beta-accion/"><strong>Beta de una acción frente al índice</strong><span>Calcula la beta de una acción o un fondo frente a un índice a partir de sus rentabilidades, con la correlación, el R² y el alfa por periodo.</span></a><a class="tarjeta" href="../maximo-drawdown/"><strong>Máximo drawdown: la mayor caída de una inversión</strong><span>Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "d", "tipo": "texto"}, {"id": "per", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var x = String(v.d || "").replace(/[%€$]/g, " ").trim().split(/[;\s]+/).filter(Boolean).map(function (s) { return Number(s.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); });
+if (x.some(isNaN)) return "Escribe solo números separados por punto y coma o espacios (usa la coma para los decimales).";
+var rs = [];
+if (v.tipo === "precios") {
+  if (x.some(function (p) { return p <= 0; })) return "Los precios tienen que ser mayores que 0.";
+  for (var i = 1; i < x.length; i++) rs.push((x[i] / x[i - 1] - 1) * 100);
+} else rs = x;
+if (rs.length < 3) return "Hacen falta al menos 3 rentabilidades (4 precios). Para que sea fiable, mejor 20 o más.";
+var k = Number(v.per) || 12, n = rs.length;
+var media = rs.reduce(function (s, y) { return s + y; }, 0) / n;
+var sd = Math.sqrt(rs.reduce(function (s, y) { return s + Math.pow(y - media, 2); }, 0) / (n - 1));
+var vol = sd * Math.sqrt(k), nom = { 252: "diaria", 52: "semanal", 12: "mensual", 4: "trimestral" }[k];
+var lect = vol < 5 ? "muy baja (como un fondo monetario o de renta fija a corto)" : vol < 10 ? "baja (renta fija o fondo mixto conservador)" : vol < 15 ? "media (fondo mixto o índice de bolsa en calma)" : vol < 25 ? "alta (bolsa)" : "muy alta (acciones sueltas, sectores o criptomonedas)";
+var r = [["Volatilidad anualizada (%)", vol, "num"], ["Nivel", lect, "texto"], ["Volatilidad " + nom + " (%)", sd, "num"],
+  ["Rentabilidad media " + nom + " (%)", media, "num"], ["Rentabilidad media anualizada (%)", media * k, "num"],
+  ["Mayor subida y mayor bajada en un periodo", Math.max.apply(null, rs).toFixed(2).replace(".", ",") + " % y " + Math.min.apply(null, rs).toFixed(2).replace(".", ",") + " %", "texto"],
+  ["Rango habitual en un año (±1 desviación)", (media * k - vol).toFixed(1).replace(".", ",") + " % a " + (media * k + vol).toFixed(1).replace(".", ",") + " %", "texto"],
+  ["Rentabilidades usadas", n, "int"]];
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

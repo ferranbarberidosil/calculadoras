@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPM: calcular la rentabilidad exigida (coste del capital) de una acción | TodoCalcula</title>
+<meta name="description" content="Calcula con el modelo CAPM la rentabilidad que se debería exigir a una acción según su beta, el tipo sin riesgo y la prima de mercado, y su valor teórico.">
+<link rel="canonical" href="https://todocalcula.es/rentabilidad-exigida-capm/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAPM: calcular la rentabilidad exigida (coste del capital) de una acción | TodoCalcula">
+<meta property="og:description" content="Calcula con el modelo CAPM la rentabilidad que se debería exigir a una acción según su beta, el tipo sin riesgo y la prima de mercado, y su valor teórico.">
+<meta property="og:url" content="https://todocalcula.es/rentabilidad-exigida-capm/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Rentabilidad exigida a una acción con el modelo CAPM", "url": "https://todocalcula.es/rentabilidad-exigida-capm/", "description": "Calcula con el modelo CAPM la rentabilidad que se debería exigir a una acción según su beta, el tipo sin riesgo y la prima de mercado, y su valor teórico.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué sirve la rentabilidad del CAPM?", "acceptedAnswer": {"@type": "Answer", "text": "Como tasa de descuento para valorar la empresa (coste de los recursos propios, Ke) y como referencia para saber si una acción ofrece suficiente rentabilidad por su riesgo."}}, {"@type": "Question", "name": "¿Qué prima de riesgo de mercado uso?", "acceptedAnswer": {"@type": "Answer", "text": "No hay un valor oficial. Los estudios con datos históricos y las encuestas a analistas suelen dar entre un 4 % y un 6 % para mercados desarrollados. Prueba varios valores para ver cuánto cambia el resultado."}}, {"@type": "Question", "name": "¿Dónde encuentro la beta de una acción?", "acceptedAnswer": {"@type": "Answer", "text": "En muchas webs de bolsa y fichas de análisis, o calculándola tú con sus rentabilidades y las del índice."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Rentabilidad exigida a una acción con el modelo CAPM", "item": "https://todocalcula.es/rentabilidad-exigida-capm/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Rentabilidad exigida a una acción con el modelo CAPM</span></nav>
+  <h1>Rentabilidad exigida a una acción con el modelo CAPM</h1>
+  <p class="intro">Pon el tipo sin riesgo (por ejemplo, la rentabilidad del bono a 10 años), la beta de la acción y la rentabilidad que esperas del mercado. Si añades el dividendo y su crecimiento, verás un valor teórico.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="rf"><span class="et">Tipo sin riesgo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="rf" name="rf" value="3"><span>%</span></div></label><label class="campo" for="b"><span class="et">Beta de la acción</span><input type="number" inputmode="decimal" step="any" id="b" name="b" value="1.2"></label><label class="campo" for="rm"><span class="et">Rentabilidad esperada del mercado</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="rm" name="rm" value="8"><span>%</span></div></label><label class="campo" for="d"><span class="et">Dividendo por acción del próximo año (0 si no)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="2"><span>€</span></div></label><label class="campo" for="g"><span class="et">Crecimiento anual del dividendo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="g" name="g" value="3"><span>%</span></div></label><label class="campo" for="p"><span class="et">Precio actual de la acción (0 si no)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="30"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>El modelo CAPM</h2>
+<p>El CAPM (Capital Asset Pricing Model) dice qué rentabilidad debería dar una acción para compensar su riesgo de mercado. Parte del tipo sin riesgo y le suma una prima proporcional a la beta:</p>
+<code class="formula">rentabilidad exigida = R<sub>f</sub> + β × (R<sub>m</sub> − R<sub>f</sub>)</code>
+<ul>
+<li><strong>R<sub>f</sub></strong>: el tipo sin riesgo. Se suele usar la rentabilidad del bono del Estado a 10 años de la moneda en la que inviertes.</li>
+<li><strong>β</strong>: la beta de la acción frente al mercado (una beta de 1 se mueve igual que el índice).</li>
+<li><strong>R<sub>m</sub> − R<sub>f</sub></strong>: la prima de riesgo del mercado, lo que se espera que la bolsa rinda por encima del activo sin riesgo. Muchos analistas usan entre un 4 % y un 6 %.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con un tipo sin riesgo del 3 %, una beta de 1,2 y una rentabilidad esperada del mercado del 8 %: 3 + 1,2 × (8 − 3) = 9 %. Esa es la rentabilidad mínima que debería ofrecer la acción.</p>
+<h2>Valor teórico por dividendos</h2>
+<p>Si la empresa reparte dividendos que crecen a un ritmo estable, se puede estimar su valor con el modelo de Gordon usando la rentabilidad del CAPM como tasa de descuento:</p>
+<code class="formula">valor = dividendo del próximo año ÷ (rentabilidad exigida − crecimiento)</code>
+<p>Con un dividendo de 2 € que crece un 3 % al año: 2 ÷ (0,09 − 0,03) = 33,33 €. Si cotiza a 30 €, el precio da una rentabilidad esperada de 2 ÷ 30 + 3 % = 9,67 %, por encima de la exigida.</p>
+<p>Son modelos teóricos: el resultado cambia mucho con pequeñas variaciones de la beta, la prima o el crecimiento. Úsalos para comparar, no como precio exacto.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Para qué sirve la rentabilidad del CAPM?</summary><p>Como tasa de descuento para valorar la empresa (coste de los recursos propios, Ke) y como referencia para saber si una acción ofrece suficiente rentabilidad por su riesgo.</p></details><details><summary>¿Qué prima de riesgo de mercado uso?</summary><p>No hay un valor oficial. Los estudios con datos históricos y las encuestas a analistas suelen dar entre un 4 % y un 6 % para mercados desarrollados. Prueba varios valores para ver cuánto cambia el resultado.</p></details><details><summary>¿Dónde encuentro la beta de una acción?</summary><p>En muchas webs de bolsa y fichas de análisis, o calculándola tú con sus rentabilidades y las del índice.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../beta-accion/"><strong>Beta de una acción frente al índice</strong><span>Calcula la beta de una acción o un fondo frente a un índice a partir de sus rentabilidades, con la correlación, el R² y el alfa por periodo.</span></a><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../per-acciones/"><strong>PER de una acción y precio objetivo</strong><span>Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.</span></a><a class="tarjeta" href="../valoracion-gordon-dividendos/"><strong>Valor de una acción por sus dividendos (modelo de Gordon)</strong><span>Calcula el valor teórico de una acción con el modelo de Gordon a partir del dividendo, su crecimiento y la rentabilidad que exiges.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "rf", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "rm", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "g", "tipo": "numero"}, {"id": "p", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var rf = Number(v.rf), b = Number(v.b), rm = Number(v.rm), d = Number(v.d), g = Number(v.g), p = Number(v.p);
+if (isNaN(rf) || isNaN(b) || isNaN(rm)) return "Escribe el tipo sin riesgo, la beta y la rentabilidad del mercado.";
+var ke = rf + b * (rm - rf);
+var r = [["Rentabilidad exigida (%)", ke, "num"], ["Prima de riesgo del mercado (%)", rm - rf, "num"],
+  ["Prima de riesgo de esta acción (%)", b * (rm - rf), "num"]];
+if (d > 0) {
+  if (ke > g) {
+    var val = d / ((ke - g) / 100);
+    r.push(["Valor teórico por dividendos (€)", val, "eur"]);
+    if (p > 0) r.push(["Frente al precio actual", p < val ? "Cotiza un " + ((1 - p / val) * 100).toFixed(1).replace(".", ",") + " % por debajo del valor teórico" : "Cotiza un " + ((p / val - 1) * 100).toFixed(1).replace(".", ",") + " % por encima del valor teórico", "texto"],
+      ["Rentabilidad que se espera al precio actual (%)", d / p * 100 + g, "num"]);
+  } else r.push(["Valor teórico", "No se puede calcular: el crecimiento del dividendo tiene que ser menor que la rentabilidad exigida", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

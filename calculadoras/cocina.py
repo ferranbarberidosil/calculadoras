@@ -1737,4 +1737,62 @@ return r;
         ],
         "relacionadas": ["levadura-fresca-seca", "fermentacion-masa-tiempo", "escalar-receta", "cambiar-molde-receta"],
     },
+    {
+        "slug": "cerveza-casera-densidad",
+        "titulo": "Grados de una cerveza casera según la densidad",
+        "titulo_seo": "Calcular el alcohol de la cerveza casera con la densidad inicial y final",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los grados de alcohol de una cerveza casera con la densidad inicial y final (o grados Plato), la atenuación y el azúcar para carbonatar.",
+        "palabras": ["grados cerveza casera", "calcular alcohol cerveza", "densidad inicial y final", "abv cerveza", "og fg", "grados plato a densidad", "azucar carbonatacion cerveza", "priming cerveza"],
+        "intro": "Mide la densidad del mosto antes de añadir la levadura (inicial) y al terminar la fermentación (final) con el densímetro o el refractómetro corregido.",
+        "campos": [
+            {"id": "u", "etiqueta": "Unidad de medida", "tipo": "opciones", "valor": "sg",
+             "opciones": [("sg", "Densidad (1,050)"), ("p", "Grados Plato (°P)")]},
+            {"id": "og", "etiqueta": "Densidad inicial", "valor": 1.05, "min": 0, "paso": "any",
+             "segun": {"u": {"p": "Grados Plato iniciales"}}},
+            {"id": "fg", "etiqueta": "Densidad final", "valor": 1.01, "min": 0, "paso": "any",
+             "segun": {"u": {"p": "Grados Plato finales"}}},
+            {"id": "l", "etiqueta": "Litros a embotellar", "valor": 20, "min": 0, "paso": "any", "unidad": "l"},
+            {"id": "t", "etiqueta": "Temperatura más alta de la fermentación", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "co2", "etiqueta": "Carbonatación que quieres", "tipo": "opciones", "valor": "2.4",
+             "opciones": [("1.8", "Baja, estilo inglés (1,8 vol)"), ("2.4", "Normal, lager o pale ale (2,4 vol)"), ("3", "Alta, trigo o belga (3 vol)")]},
+        ],
+        "calculo": r"""
+var a = Number(v.og), b = Number(v.fg);
+var pSg = function (p) { return 1 + p / (258.6 - (p / 258.2) * 227.1); };
+var og = v.u === "p" ? pSg(a) : a, fg = v.u === "p" ? pSg(b) : b;
+if (v.u !== "p" && (a > 1.2 || b > 1.2)) return "Escribe la densidad como 1,050 (no 1050). Si tienes grados Plato, cambia la unidad.";
+if (!(og > 1 && fg > 0.98)) return "La densidad inicial tiene que ser mayor que 1,000 y la final, mayor que 0,980.";
+if (fg >= og) return "La densidad final tiene que ser menor que la inicial.";
+var abv = 76.08 * (og - fg) / (1.775 - og) * (fg / 0.794), simple = (og - fg) * 131.25;
+var r = [["Grados de alcohol (% vol)", abv, "num"], ["Con la fórmula simple (OG − FG) × 131,25", simple, "num"],
+  ["Atenuación aparente", Math.round((og - fg) / (og - 1) * 100) + " %", "texto"]];
+if (v.u === "p") r.push(["Densidades equivalentes", og.toFixed(3).replace(".", ",") + " → " + fg.toFixed(3).replace(".", ","), "texto"]);
+var l = Number(v.l), tf = Number(v.t) * 9 / 5 + 32, res = 3.0378 - 0.050062 * tf + 0.00026555 * tf * tf;
+var falta = Number(v.co2) - res;
+if (l > 0) {
+  if (falta > 0) r.push(["Azúcar blanco para carbonatar (g)", falta * 4 * l, "int"], ["Por litro (g)", falta * 4, "num"], ["Dextrosa en su lugar (g)", falta * 4 * l * 1.1, "int"]);
+  else r.push(["Azúcar para carbonatar", "No hace falta: la cerveza ya tiene ese CO₂ disuelto", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula el alcohol</h2>
+<p>Durante la fermentación la levadura convierte los azúcares del mosto en alcohol y CO₂, y el líquido pierde densidad. Cuanto más baja la densidad, más alcohol. La fórmula más usada en casa es la simple:</p>
+<code class="formula">% alcohol ≈ (densidad inicial − densidad final) × 131,25</code>
+<p>Es buena para cervezas normales, pero se queda corta en las fuertes. La calculadora da como resultado principal una fórmula más precisa:</p>
+<code class="formula">% alcohol = 76,08 × (DI − DF) ÷ (1,775 − DI) × (DF ÷ 0,794)</code>
+<p>Ejemplo: de 1,050 a 1,010 la simple da 5,25 % y la precisa, 5,34 %. La <strong>atenuación aparente</strong> es la parte del azúcar que se ha fermentado: (1,050 − 1,010) ÷ 0,050 = 80 %.</p>
+<h2>Grados Plato</h2>
+<p>Los refractómetros y muchas recetas usan grados Plato (°P), el porcentaje de azúcar en peso. Se pasan a densidad con DE = 1 + P ÷ (258,6 − (P ÷ 258,2) × 227,1); 12 °P son unos 1,048. Ojo: con el refractómetro, la lectura final está falseada por el alcohol y hay que corregirla antes.</p>
+<h2>Azúcar para carbonatar</h2>
+<p>Al terminar, la cerveza ya tiene algo de CO₂ disuelto, más cuanto más fría ha fermentado. Se calcula lo que falta hasta la carbonatación que quieres y se añaden unos 4 g de azúcar por litro y por volumen de CO₂ que falta (un 10 % más si es dextrosa). Con 20 litros que fermentaron a 20 °C y 2,4 volúmenes, salen unos 123 g de azúcar.</p>
+""",
+        "faq": [
+            ("¿Qué densidad final es normal?", "Depende del estilo y de la levadura, pero suele quedar entre 1,008 y 1,014. Si no baja durante varios días seguidos, la fermentación ha terminado."),
+            ("¿Puedo embotellar antes de que termine de fermentar?", "No. Si queda azúcar sin fermentar y además añades el de carbonatar, se genera demasiado CO₂ y las botellas pueden reventar. Comprueba que la densidad no cambia en 2 o 3 días."),
+            ("¿Hace falta corregir la densidad por la temperatura?", "Sí, si mides lejos de la temperatura de calibración del densímetro (normalmente 20 °C). Enfría la muestra o aplica la corrección del fabricante."),
+        ],
+        "relacionadas": ["licor-casero-graduacion", "grados-brix-densidad", "alcohol-en-sangre", "fermentacion-masa-tiempo"],
+    },
 ]

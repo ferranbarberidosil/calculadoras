@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular el ratio de Sortino: rentabilidad frente a la volatilidad a la baja | TodoCalcula</title>
+<meta name="description" content="Calcula el ratio de Sortino de un fondo o una cartera a partir de sus rentabilidades, con la desviación a la baja, y compáralo con el ratio de Sharpe.">
+<link rel="canonical" href="https://todocalcula.es/ratio-sortino/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular el ratio de Sortino: rentabilidad frente a la volatilidad a la baja | TodoCalcula">
+<meta property="og:description" content="Calcula el ratio de Sortino de un fondo o una cartera a partir de sus rentabilidades, con la desviación a la baja, y compáralo con el ratio de Sharpe.">
+<meta property="og:url" content="https://todocalcula.es/ratio-sortino/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ratio de Sortino de una inversión", "url": "https://todocalcula.es/ratio-sortino/", "description": "Calcula el ratio de Sortino de un fondo o una cartera a partir de sus rentabilidades, con la desviación a la baja, y compáralo con el ratio de Sharpe.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pongo como rentabilidad mínima aceptable?", "acceptedAnswer": {"@type": "Answer", "text": "Lo más habitual es 0 % (no perder dinero) o la rentabilidad sin riesgo, como la de las Letras del Tesoro. También puedes poner la inflación o el objetivo de tu plan."}}, {"@type": "Question", "name": "¿Por qué se divide entre todos los periodos y no solo entre los negativos?", "acceptedAnswer": {"@type": "Answer", "text": "Así se tiene en cuenta lo frecuentes que son las caídas: un fondo que cae poco y pocas veces debe tener menos riesgo que uno que cae lo mismo pero todos los meses."}}, {"@type": "Question", "name": "¿Cuántos datos hacen falta?", "acceptedAnswer": {"@type": "Answer", "text": "Cuantos más, mejor. Con menos de 24 rentabilidades mensuales el resultado depende mucho de un par de meses concretos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Ratio de Sortino de una inversión", "item": "https://todocalcula.es/ratio-sortino/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Ratio de Sortino de una inversión</span></nav>
+  <h1>Ratio de Sortino de una inversión</h1>
+  <p class="intro">Escribe las rentabilidades de cada periodo en % (separadas por punto y coma o espacios), cada cuánto son y la rentabilidad mínima que quieres superar.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="r"><span class="et">Rentabilidades de cada periodo (%)</span><input type="text" autocomplete="off" id="r" name="r" value="1,2; -0,8; 2,5; 0,9; -2,4; 1,7; 0,6; -1,1; 2,0; 0,4; -0,3; 1,5" placeholder="1,2; -0,8; 2,5"></label><label class="campo" for="per"><span class="et">Periodicidad</span><select id="per" name="per"><option value="12" selected>Mensual</option><option value="4">Trimestral</option><option value="52">Semanal</option><option value="252">Diaria (días de bolsa)</option><option value="1">Anual</option></select></label><label class="campo" for="mar"><span class="et">Rentabilidad mínima aceptable (anual)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="mar" name="mar" value="0"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué mide</h2>
+<p>El ratio de Sortino es como el de Sharpe, pero solo penaliza la volatilidad <strong>a la baja</strong>. A un inversor no le preocupa que su fondo suba mucho algunos meses, sino que baje. Por eso Sortino solo cuenta los periodos en los que la rentabilidad queda por debajo de un mínimo aceptable (MAR).</p>
+<h2>La fórmula</h2>
+<code class="formula">Sortino = (rentabilidad media − mínimo aceptable) ÷ desviación a la baja</code>
+<code class="formula">desviación a la baja = √( Σ min(0, r<sub>i</sub> − MAR)² ÷ N )</code>
+<p>Se suman los cuadrados solo de los periodos por debajo del mínimo, pero se divide entre todos los periodos (N). La calculadora anualiza multiplicando la media por el número de periodos al año y la desviación por su raíz cuadrada (√12 si son mensuales).</p>
+<h2>Ejemplo</h2>
+<p>Con las 12 rentabilidades mensuales de ejemplo, la media es 0,52 % al mes (6,2 % al año). Hay 4 meses negativos; la suma de sus cuadrados es 0,64 + 5,76 + 1,21 + 0,09 = 7,70, y la desviación a la baja es √(7,70 ÷ 12) = 0,80 % al mes, 2,77 % al año. Sortino = 6,2 ÷ 2,77 = 2,23.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto, mejor: más rentabilidad por cada unidad de riesgo de pérdidas. Por encima de 2 se considera muy bueno. Si el Sortino es mucho mayor que el Sharpe, la volatilidad del fondo viene sobre todo de las subidas. Compara siempre fondos con datos del mismo periodo y la misma periodicidad.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pongo como rentabilidad mínima aceptable?</summary><p>Lo más habitual es 0 % (no perder dinero) o la rentabilidad sin riesgo, como la de las Letras del Tesoro. También puedes poner la inflación o el objetivo de tu plan.</p></details><details><summary>¿Por qué se divide entre todos los periodos y no solo entre los negativos?</summary><p>Así se tiene en cuenta lo frecuentes que son las caídas: un fondo que cae poco y pocas veces debe tener menos riesgo que uno que cae lo mismo pero todos los meses.</p></details><details><summary>¿Cuántos datos hacen falta?</summary><p>Cuantos más, mejor. Con menos de 24 rentabilidades mensuales el resultado depende mucho de un par de meses concretos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../volatilidad-anualizada/"><strong>Volatilidad anualizada de una inversión</strong><span>Calcula la volatilidad anualizada de una acción, un fondo o una cartera a partir de sus precios o rentabilidades diarias, semanales o mensuales.</span></a><a class="tarjeta" href="../beta-accion/"><strong>Beta de una acción frente al índice</strong><span>Calcula la beta de una acción o un fondo frente a un índice a partir de sus rentabilidades, con la correlación, el R² y el alfa por periodo.</span></a><a class="tarjeta" href="../maximo-drawdown/"><strong>Máximo drawdown: la mayor caída de una inversión</strong><span>Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "r", "tipo": "texto"}, {"id": "per", "tipo": "opciones"}, {"id": "mar", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x = String(v.r || "").replace(/%/g, " ").trim().split(/[;\s]+/).filter(Boolean).map(function (s) { return Number(s.replace(",", ".")); });
+if (x.some(isNaN)) return "Escribe solo números separados por punto y coma o espacios (usa la coma para los decimales).";
+if (x.length < 3) return "Escribe al menos 3 rentabilidades.";
+var k = Number(v.per) || 12, n = x.length, marP = (Number(v.mar) || 0) / k;
+var media = x.reduce(function (s, y) { return s + y; }, 0) / n;
+var dd = Math.sqrt(x.reduce(function (s, y) { return s + Math.pow(Math.min(0, y - marP), 2); }, 0) / n);
+var sd = Math.sqrt(x.reduce(function (s, y) { return s + Math.pow(y - media, 2); }, 0) / (n - 1));
+var mA = media * k, ddA = dd * Math.sqrt(k), sdA = sd * Math.sqrt(k), mar = Number(v.mar) || 0;
+var r = [];
+if (ddA > 0) {
+  var so = (mA - mar) / ddA;
+  r.push(["Ratio de Sortino (anualizado)", so, "num"], ["Lectura", so < 0 ? "negativo: no supera la rentabilidad mínima" : so < 1 ? "bajo" : so < 2 ? "bueno" : "muy bueno", "texto"]);
+} else r.push(["Ratio de Sortino", "Sin caídas por debajo del mínimo: el ratio no se puede calcular (sería infinito)", "texto"]);
+r.push(["Rentabilidad media anualizada (%)", mA, "num"], ["Desviación a la baja anualizada (%)", ddA, "num"],
+  ["Volatilidad total anualizada (%)", sdA, "num"]);
+if (sdA > 0) r.push(["Ratio de Sharpe con el mismo mínimo", (mA - mar) / sdA, "num"]);
+r.push(["Periodos por debajo del mínimo", x.filter(function (y) { return y < marP; }).length + " de " + n, "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

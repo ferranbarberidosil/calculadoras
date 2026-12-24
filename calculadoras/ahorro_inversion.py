@@ -5437,4 +5437,227 @@ return [
         ],
         "relacionadas": ["recuperar-perdidas", "ratio-sharpe", "rentabilidad-cartera", "riesgo-cartera-dos-activos"],
     },
+    {
+        "slug": "beta-accion",
+        "titulo": "Beta de una acción frente al índice",
+        "titulo_seo": "Calcular la beta de una acción con sus rentabilidades y las del índice",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la beta de una acción o un fondo frente a un índice a partir de sus rentabilidades, con la correlación, el R² y el alfa por periodo.",
+        "palabras": ["beta de una accion", "calcular beta", "beta bolsa", "beta frente al indice", "coeficiente beta", "beta y correlacion", "riesgo sistematico", "alfa y beta"],
+        "intro": "Escribe las rentabilidades de la acción y las del índice en los mismos periodos (por ejemplo, mensuales), en %, separadas por punto y coma o espacios. Tienen que ir en el mismo orden.",
+        "campos": [
+            {"id": "a", "etiqueta": "Rentabilidades de la acción (%)", "tipo": "texto", "valor": "2,5; -0,6; 3,1; 1,9; -3,0; 0,8; 2,4; -1,7; 3,3; 0,2; -0,9; 2,8", "ejemplo": "2,5; -1,8; 4,1"},
+            {"id": "m", "etiqueta": "Rentabilidades del índice (%)", "tipo": "texto", "valor": "1,8; -1,0; 2,9; 0,5; -2,1; 1,5; 1,0; -0,4; 2,2; -0,8; 0,2; 1,9", "ejemplo": "1,8; -1,0; 2,9"},
+        ],
+        "calculo": r"""
+var leer = function (t) { return String(t || "").replace(/%/g, " ").trim().split(/[;\s]+/).filter(Boolean).map(function (x) { return Number(x.replace(",", ".")); }); };
+var a = leer(v.a), m = leer(v.m);
+if (a.some(isNaN) || m.some(isNaN)) return "Escribe solo números separados por punto y coma o espacios (usa la coma para los decimales).";
+if (a.length !== m.length) return "Hay " + a.length + " rentabilidades de la acción y " + m.length + " del índice: tienen que ser las mismas.";
+if (a.length < 3) return "Escribe al menos 3 periodos (mejor 24 o más).";
+var n = a.length, ma = 0, mm = 0;
+for (var i = 0; i < n; i++) { ma += a[i] / n; mm += m[i] / n; }
+var cov = 0, va = 0, vm = 0;
+for (i = 0; i < n; i++) { cov += (a[i] - ma) * (m[i] - mm); va += Math.pow(a[i] - ma, 2); vm += Math.pow(m[i] - mm, 2); }
+if (vm === 0) return "Las rentabilidades del índice no pueden ser todas iguales.";
+var beta = cov / vm, corr = va > 0 ? cov / Math.sqrt(va * vm) : 0;
+var lect = beta < 0 ? "se mueve al contrario que el índice" : beta < 0.8 ? "más defensiva que el índice" : beta <= 1.2 ? "se mueve de forma parecida al índice" : "más agresiva que el índice: amplifica sus subidas y bajadas";
+return [["Beta", beta, "num"], ["Lectura", lect, "texto"], ["Correlación con el índice", corr, "num"],
+  ["R² (parte del movimiento explicada por el índice)", Math.round(corr * corr * 100) + " %", "texto"],
+  ["Alfa por periodo (%)", ma - beta * mm, "num"], ["Rentabilidad media de la acción por periodo (%)", ma, "num"],
+  ["Rentabilidad media del índice por periodo (%)", mm, "num"], ["Periodos", n, "int"]];
+""",
+        "explicacion": """
+<h2>Qué es la beta</h2>
+<p>La beta mide cuánto se mueve una acción cuando se mueve el mercado. Una beta de 1,3 significa que, de media, si el índice sube un 1 % la acción sube un 1,3 %, y si baja un 1 %, baja un 1,3 %. Mide el riesgo de mercado (sistemático), el que no se elimina diversificando.</p>
+<h2>La fórmula</h2>
+<code class="formula">β = covarianza(acción, índice) ÷ varianza(índice)</code>
+<p>Es la pendiente de la recta de regresión de las rentabilidades de la acción frente a las del índice. La calculadora también da:</p>
+<ul>
+<li><strong>Correlación</strong>: de −1 a 1, lo parecido que es el movimiento de las dos.</li>
+<li><strong>R²</strong>: el cuadrado de la correlación. Si es bajo, la beta es poco fiable, porque la acción se mueve sobre todo por motivos propios.</li>
+<li><strong>Alfa</strong>: la rentabilidad media por periodo que no explica el índice (media de la acción − β × media del índice).</li>
+</ul>
+<h2>Cómo leerla</h2>
+<ul>
+<li>β &gt; 1: más volátil que el mercado (tecnológicas, bancos, constructoras).</li>
+<li>β entre 0 y 1: más estable (eléctricas, alimentación, farmacéuticas).</li>
+<li>β &lt; 0: tiende a subir cuando el mercado baja (algunos activos refugio).</li>
+</ul>
+<p>Lo habitual es usar de 2 a 5 años de rentabilidades mensuales o semanales y como índice el de referencia de la acción (por ejemplo, el Ibex 35 o el MSCI World). La beta cambia con el tiempo y depende del periodo elegido.</p>
+""",
+        "faq": [
+            ("¿Dónde saco las rentabilidades?", "Descarga los precios de cierre mensuales de la acción y del índice (muchas webs de bolsa permiten exportarlos) y calcula la variación de cada mes: (precio final − precio inicial) ÷ precio inicial × 100."),
+            ("¿Para qué sirve la beta?", "Para saber cuánto riesgo de mercado añade una acción a la cartera y para calcular la rentabilidad que se le debería exigir con el modelo CAPM."),
+            ("¿Una beta baja significa que la acción es segura?", "No. Solo dice que se mueve poco con el mercado. Puede tener mucho riesgo propio (una mala noticia de la empresa), y eso lo refleja un R² bajo, no la beta."),
+        ],
+        "relacionadas": ["rentabilidad-exigida-capm", "ratio-sharpe", "volatilidad-anualizada", "ratio-sortino"],
+    },
+    {
+        "slug": "ratio-sortino",
+        "titulo": "Ratio de Sortino de una inversión",
+        "titulo_seo": "Calcular el ratio de Sortino: rentabilidad frente a la volatilidad a la baja",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ratio de Sortino de un fondo o una cartera a partir de sus rentabilidades, con la desviación a la baja, y compáralo con el ratio de Sharpe.",
+        "palabras": ["ratio de sortino", "calcular sortino", "sortino ratio", "desviacion a la baja", "downside deviation", "sortino vs sharpe", "riesgo a la baja fondo"],
+        "intro": "Escribe las rentabilidades de cada periodo en % (separadas por punto y coma o espacios), cada cuánto son y la rentabilidad mínima que quieres superar.",
+        "campos": [
+            {"id": "r", "etiqueta": "Rentabilidades de cada periodo (%)", "tipo": "texto", "valor": "1,2; -0,8; 2,5; 0,9; -2,4; 1,7; 0,6; -1,1; 2,0; 0,4; -0,3; 1,5", "ejemplo": "1,2; -0,8; 2,5"},
+            {"id": "per", "etiqueta": "Periodicidad", "tipo": "opciones", "valor": "12",
+             "opciones": [("12", "Mensual"), ("4", "Trimestral"), ("52", "Semanal"), ("252", "Diaria (días de bolsa)"), ("1", "Anual")]},
+            {"id": "mar", "etiqueta": "Rentabilidad mínima aceptable (anual)", "valor": 0, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var x = String(v.r || "").replace(/%/g, " ").trim().split(/[;\s]+/).filter(Boolean).map(function (s) { return Number(s.replace(",", ".")); });
+if (x.some(isNaN)) return "Escribe solo números separados por punto y coma o espacios (usa la coma para los decimales).";
+if (x.length < 3) return "Escribe al menos 3 rentabilidades.";
+var k = Number(v.per) || 12, n = x.length, marP = (Number(v.mar) || 0) / k;
+var media = x.reduce(function (s, y) { return s + y; }, 0) / n;
+var dd = Math.sqrt(x.reduce(function (s, y) { return s + Math.pow(Math.min(0, y - marP), 2); }, 0) / n);
+var sd = Math.sqrt(x.reduce(function (s, y) { return s + Math.pow(y - media, 2); }, 0) / (n - 1));
+var mA = media * k, ddA = dd * Math.sqrt(k), sdA = sd * Math.sqrt(k), mar = Number(v.mar) || 0;
+var r = [];
+if (ddA > 0) {
+  var so = (mA - mar) / ddA;
+  r.push(["Ratio de Sortino (anualizado)", so, "num"], ["Lectura", so < 0 ? "negativo: no supera la rentabilidad mínima" : so < 1 ? "bajo" : so < 2 ? "bueno" : "muy bueno", "texto"]);
+} else r.push(["Ratio de Sortino", "Sin caídas por debajo del mínimo: el ratio no se puede calcular (sería infinito)", "texto"]);
+r.push(["Rentabilidad media anualizada (%)", mA, "num"], ["Desviación a la baja anualizada (%)", ddA, "num"],
+  ["Volatilidad total anualizada (%)", sdA, "num"]);
+if (sdA > 0) r.push(["Ratio de Sharpe con el mismo mínimo", (mA - mar) / sdA, "num"]);
+r.push(["Periodos por debajo del mínimo", x.filter(function (y) { return y < marP; }).length + " de " + n, "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué mide</h2>
+<p>El ratio de Sortino es como el de Sharpe, pero solo penaliza la volatilidad <strong>a la baja</strong>. A un inversor no le preocupa que su fondo suba mucho algunos meses, sino que baje. Por eso Sortino solo cuenta los periodos en los que la rentabilidad queda por debajo de un mínimo aceptable (MAR).</p>
+<h2>La fórmula</h2>
+<code class="formula">Sortino = (rentabilidad media − mínimo aceptable) ÷ desviación a la baja</code>
+<code class="formula">desviación a la baja = √( Σ min(0, r<sub>i</sub> − MAR)² ÷ N )</code>
+<p>Se suman los cuadrados solo de los periodos por debajo del mínimo, pero se divide entre todos los periodos (N). La calculadora anualiza multiplicando la media por el número de periodos al año y la desviación por su raíz cuadrada (√12 si son mensuales).</p>
+<h2>Ejemplo</h2>
+<p>Con las 12 rentabilidades mensuales de ejemplo, la media es 0,52 % al mes (6,2 % al año). Hay 4 meses negativos; la suma de sus cuadrados es 0,64 + 5,76 + 1,21 + 0,09 = 7,70, y la desviación a la baja es √(7,70 ÷ 12) = 0,80 % al mes, 2,77 % al año. Sortino = 6,2 ÷ 2,77 = 2,23.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto, mejor: más rentabilidad por cada unidad de riesgo de pérdidas. Por encima de 2 se considera muy bueno. Si el Sortino es mucho mayor que el Sharpe, la volatilidad del fondo viene sobre todo de las subidas. Compara siempre fondos con datos del mismo periodo y la misma periodicidad.</p>
+""",
+        "faq": [
+            ("¿Qué pongo como rentabilidad mínima aceptable?", "Lo más habitual es 0 % (no perder dinero) o la rentabilidad sin riesgo, como la de las Letras del Tesoro. También puedes poner la inflación o el objetivo de tu plan."),
+            ("¿Por qué se divide entre todos los periodos y no solo entre los negativos?", "Así se tiene en cuenta lo frecuentes que son las caídas: un fondo que cae poco y pocas veces debe tener menos riesgo que uno que cae lo mismo pero todos los meses."),
+            ("¿Cuántos datos hacen falta?", "Cuantos más, mejor. Con menos de 24 rentabilidades mensuales el resultado depende mucho de un par de meses concretos."),
+        ],
+        "relacionadas": ["ratio-sharpe", "volatilidad-anualizada", "beta-accion", "maximo-drawdown"],
+    },
+    {
+        "slug": "volatilidad-anualizada",
+        "titulo": "Volatilidad anualizada de una inversión",
+        "titulo_seo": "Calcular la volatilidad anualizada a partir de precios o rentabilidades",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la volatilidad anualizada de una acción, un fondo o una cartera a partir de sus precios o rentabilidades diarias, semanales o mensuales.",
+        "palabras": ["volatilidad anualizada", "calcular volatilidad", "volatilidad de una accion", "desviacion tipica rentabilidades", "volatilidad fondo", "volatilidad diaria a anual", "riesgo inversion"],
+        "intro": "Pega los precios de cierre en orden (del más antiguo al más reciente) o las rentabilidades en %, separados por punto y coma o espacios, y di cada cuánto son.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Qué datos tienes", "tipo": "opciones", "valor": "precios",
+             "opciones": [("precios", "Precios de cierre"), ("rent", "Rentabilidades en %")]},
+            {"id": "d", "etiqueta": "Datos", "tipo": "texto", "valor": "100; 102,5; 101,2; 104,8; 103,1; 106,0; 107,4; 105,2; 108,9; 110,3; 109,1; 112,6; 114,0", "ejemplo": "100; 102,5; 101,2"},
+            {"id": "per", "etiqueta": "Periodicidad", "tipo": "opciones", "valor": "12",
+             "opciones": [("252", "Diaria (días de bolsa)"), ("52", "Semanal"), ("12", "Mensual"), ("4", "Trimestral")]},
+        ],
+        "calculo": r"""
+var x = String(v.d || "").replace(/[%€$]/g, " ").trim().split(/[;\s]+/).filter(Boolean).map(function (s) { return Number(s.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); });
+if (x.some(isNaN)) return "Escribe solo números separados por punto y coma o espacios (usa la coma para los decimales).";
+var rs = [];
+if (v.tipo === "precios") {
+  if (x.some(function (p) { return p <= 0; })) return "Los precios tienen que ser mayores que 0.";
+  for (var i = 1; i < x.length; i++) rs.push((x[i] / x[i - 1] - 1) * 100);
+} else rs = x;
+if (rs.length < 3) return "Hacen falta al menos 3 rentabilidades (4 precios). Para que sea fiable, mejor 20 o más.";
+var k = Number(v.per) || 12, n = rs.length;
+var media = rs.reduce(function (s, y) { return s + y; }, 0) / n;
+var sd = Math.sqrt(rs.reduce(function (s, y) { return s + Math.pow(y - media, 2); }, 0) / (n - 1));
+var vol = sd * Math.sqrt(k), nom = { 252: "diaria", 52: "semanal", 12: "mensual", 4: "trimestral" }[k];
+var lect = vol < 5 ? "muy baja (como un fondo monetario o de renta fija a corto)" : vol < 10 ? "baja (renta fija o fondo mixto conservador)" : vol < 15 ? "media (fondo mixto o índice de bolsa en calma)" : vol < 25 ? "alta (bolsa)" : "muy alta (acciones sueltas, sectores o criptomonedas)";
+var r = [["Volatilidad anualizada (%)", vol, "num"], ["Nivel", lect, "texto"], ["Volatilidad " + nom + " (%)", sd, "num"],
+  ["Rentabilidad media " + nom + " (%)", media, "num"], ["Rentabilidad media anualizada (%)", media * k, "num"],
+  ["Mayor subida y mayor bajada en un periodo", Math.max.apply(null, rs).toFixed(2).replace(".", ",") + " % y " + Math.min.apply(null, rs).toFixed(2).replace(".", ",") + " %", "texto"],
+  ["Rango habitual en un año (±1 desviación)", (media * k - vol).toFixed(1).replace(".", ",") + " % a " + (media * k + vol).toFixed(1).replace(".", ",") + " %", "texto"],
+  ["Rentabilidades usadas", n, "int"]];
+return r;
+""",
+        "explicacion": """
+<h2>Qué es la volatilidad</h2>
+<p>La volatilidad mide cuánto se alejan las rentabilidades de una inversión de su media. Es la <strong>desviación típica</strong> de las rentabilidades, y se usa como medida del riesgo: cuanto mayor, más sube y baja el valor.</p>
+<h2>Cómo se calcula</h2>
+<ol>
+<li>Si tienes precios, se calcula la rentabilidad de cada periodo: (precio − precio anterior) ÷ precio anterior.</li>
+<li>Se calcula la desviación típica muestral de esas rentabilidades (dividiendo entre n − 1).</li>
+<li>Se anualiza multiplicando por la raíz del número de periodos que hay en un año:</li>
+</ol>
+<code class="formula">volatilidad anual = desviación típica × √(periodos al año)</code>
+<p>√252 ≈ 15,9 para datos diarios, √52 ≈ 7,2 para semanales y √12 ≈ 3,46 para mensuales. Así, una volatilidad diaria del 1 % equivale a casi un 16 % anual.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Si las rentabilidades siguieran una distribución normal, en unos dos de cada tres años la rentabilidad quedaría dentro de la media ± 1 volatilidad, y en el 95 % de los años, dentro de ± 2. En la práctica las caídas fuertes son más frecuentes de lo que dice la normal, así que tómalo como una referencia.</p>
+<p>Como orientación, los índices de bolsa amplios suelen tener entre un 15 % y un 20 % de volatilidad anual, la renta fija a medio plazo entre un 3 % y un 7 %, y una acción concreta, del 20 % al 40 %.</p>
+""",
+        "faq": [
+            ("¿Por qué √252 y no √365?", "Porque la bolsa solo cotiza unos 252 días al año. Si tus datos incluyen fines de semana (como las criptomonedas), usa 365: multiplica la volatilidad diaria por 19,1."),
+            ("¿Es lo mismo que el indicador de riesgo de 1 a 7 de los fondos?", "Está relacionado: el indicador de los fondos combina el riesgo de mercado, calculado a partir de la volatilidad, con el riesgo de crédito. Esta calculadora te da el número de volatilidad, no el indicador."),
+            ("¿Cuántos datos debo usar?", "Para que sea representativa, al menos un año de datos diarios o semanales, o tres años de datos mensuales."),
+        ],
+        "relacionadas": ["ratio-sharpe", "ratio-sortino", "beta-accion", "maximo-drawdown"],
+    },
+    {
+        "slug": "rentabilidad-exigida-capm",
+        "titulo": "Rentabilidad exigida a una acción con el modelo CAPM",
+        "titulo_seo": "CAPM: calcular la rentabilidad exigida (coste del capital) de una acción",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula con el modelo CAPM la rentabilidad que se debería exigir a una acción según su beta, el tipo sin riesgo y la prima de mercado, y su valor teórico.",
+        "palabras": ["capm", "modelo capm", "rentabilidad exigida", "coste del capital", "coste de los recursos propios", "ke capm", "prima de riesgo de mercado", "rentabilidad esperada accion"],
+        "intro": "Pon el tipo sin riesgo (por ejemplo, la rentabilidad del bono a 10 años), la beta de la acción y la rentabilidad que esperas del mercado. Si añades el dividendo y su crecimiento, verás un valor teórico.",
+        "campos": [
+            {"id": "rf", "etiqueta": "Tipo sin riesgo", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "b", "etiqueta": "Beta de la acción", "valor": 1.2, "paso": "any"},
+            {"id": "rm", "etiqueta": "Rentabilidad esperada del mercado", "valor": 8, "paso": "any", "unidad": "%"},
+            {"id": "d", "etiqueta": "Dividendo por acción del próximo año (0 si no)", "valor": 2, "min": 0, "paso": "any", "unidad": "€"},
+            {"id": "g", "etiqueta": "Crecimiento anual del dividendo", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "p", "etiqueta": "Precio actual de la acción (0 si no)", "valor": 30, "min": 0, "paso": "any", "unidad": "€"},
+        ],
+        "calculo": r"""
+var rf = Number(v.rf), b = Number(v.b), rm = Number(v.rm), d = Number(v.d), g = Number(v.g), p = Number(v.p);
+if (isNaN(rf) || isNaN(b) || isNaN(rm)) return "Escribe el tipo sin riesgo, la beta y la rentabilidad del mercado.";
+var ke = rf + b * (rm - rf);
+var r = [["Rentabilidad exigida (%)", ke, "num"], ["Prima de riesgo del mercado (%)", rm - rf, "num"],
+  ["Prima de riesgo de esta acción (%)", b * (rm - rf), "num"]];
+if (d > 0) {
+  if (ke > g) {
+    var val = d / ((ke - g) / 100);
+    r.push(["Valor teórico por dividendos (€)", val, "eur"]);
+    if (p > 0) r.push(["Frente al precio actual", p < val ? "Cotiza un " + ((1 - p / val) * 100).toFixed(1).replace(".", ",") + " % por debajo del valor teórico" : "Cotiza un " + ((p / val - 1) * 100).toFixed(1).replace(".", ",") + " % por encima del valor teórico", "texto"],
+      ["Rentabilidad que se espera al precio actual (%)", d / p * 100 + g, "num"]);
+  } else r.push(["Valor teórico", "No se puede calcular: el crecimiento del dividendo tiene que ser menor que la rentabilidad exigida", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>El modelo CAPM</h2>
+<p>El CAPM (Capital Asset Pricing Model) dice qué rentabilidad debería dar una acción para compensar su riesgo de mercado. Parte del tipo sin riesgo y le suma una prima proporcional a la beta:</p>
+<code class="formula">rentabilidad exigida = R<sub>f</sub> + β × (R<sub>m</sub> − R<sub>f</sub>)</code>
+<ul>
+<li><strong>R<sub>f</sub></strong>: el tipo sin riesgo. Se suele usar la rentabilidad del bono del Estado a 10 años de la moneda en la que inviertes.</li>
+<li><strong>β</strong>: la beta de la acción frente al mercado (una beta de 1 se mueve igual que el índice).</li>
+<li><strong>R<sub>m</sub> − R<sub>f</sub></strong>: la prima de riesgo del mercado, lo que se espera que la bolsa rinda por encima del activo sin riesgo. Muchos analistas usan entre un 4 % y un 6 %.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Con un tipo sin riesgo del 3 %, una beta de 1,2 y una rentabilidad esperada del mercado del 8 %: 3 + 1,2 × (8 − 3) = 9 %. Esa es la rentabilidad mínima que debería ofrecer la acción.</p>
+<h2>Valor teórico por dividendos</h2>
+<p>Si la empresa reparte dividendos que crecen a un ritmo estable, se puede estimar su valor con el modelo de Gordon usando la rentabilidad del CAPM como tasa de descuento:</p>
+<code class="formula">valor = dividendo del próximo año ÷ (rentabilidad exigida − crecimiento)</code>
+<p>Con un dividendo de 2 € que crece un 3 % al año: 2 ÷ (0,09 − 0,03) = 33,33 €. Si cotiza a 30 €, el precio da una rentabilidad esperada de 2 ÷ 30 + 3 % = 9,67 %, por encima de la exigida.</p>
+<p>Son modelos teóricos: el resultado cambia mucho con pequeñas variaciones de la beta, la prima o el crecimiento. Úsalos para comparar, no como precio exacto.</p>
+""",
+        "faq": [
+            ("¿Para qué sirve la rentabilidad del CAPM?", "Como tasa de descuento para valorar la empresa (coste de los recursos propios, Ke) y como referencia para saber si una acción ofrece suficiente rentabilidad por su riesgo."),
+            ("¿Qué prima de riesgo de mercado uso?", "No hay un valor oficial. Los estudios con datos históricos y las encuestas a analistas suelen dar entre un 4 % y un 6 % para mercados desarrollados. Prueba varios valores para ver cuánto cambia el resultado."),
+            ("¿Dónde encuentro la beta de una acción?", "En muchas webs de bolsa y fichas de análisis, o calculándola tú con sus rentabilidades y las del índice."),
+        ],
+        "relacionadas": ["beta-accion", "ratio-sharpe", "per-acciones", "valoracion-gordon-dividendos"],
+    },
 ]
