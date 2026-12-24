@@ -21,14 +21,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] tiempo-carga-bateria-powerbank — cuántas cargas da una batería externa al móvil según los mAh y la tensión (tecnologia-e-informatica)
-- [ ] coste-energia-mineria-gpu — consumo y coste eléctrico de una tarjeta gráfica funcionando 24 horas (tecnologia-e-informatica)
-- [ ] energia-potencial-elastica-muelle — energía guardada en un muelle o una goma estirada (ciencia)
-- [ ] velocidad-terminal-caida — velocidad terminal de un objeto que cae en el aire según su masa y su forma (ciencia)
-- [ ] numero-reynolds-flujo — número de Reynolds de un fluido en una tubería: flujo laminar o turbulento (ciencia)
+- [ ] compostera-volumen-familia — tamaño de compostera según los residuos de cocina y jardín de la familia (jardin-y-campo)
+- [ ] fertirrigacion-dosis-abono — gramos de abono soluble por litro de agua de riego según la dosis o la conductividad (jardin-y-campo)
+- [ ] invernadero-ventilacion-renovaciones — caudal de ventilación y ventanas o ventiladores para un invernadero (jardin-y-campo)
+- [ ] bizcocho-molde-cantidades — huevos, harina, azúcar y levadura de un bizcocho según el tamaño del molde (cocina-y-recetas)
+- [ ] caldo-huesos-proporciones — agua, huesos, carne y verduras para un caldo según los litros (cocina-y-recetas)
+- [ ] masa-pan-hamburguesa — harina, leche, mantequilla y levadura para panes de hamburguesa según las unidades (cocina-y-recetas)
+- [ ] calorias-yoga-pilates — calorías en una clase de yoga o pilates según el peso, el tipo y los minutos (deporte-y-entrenamiento)
+- [ ] calorias-baile-zumba — calorías bailando o en una clase de zumba según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] ritmo-medio-maraton-objetivo — ritmo por kilómetro y tiempos de paso para un objetivo de media maratón (deporte-y-entrenamiento)
+- [ ] consumo-aparatos-en-espera — consumo y coste anual del router, la tele y los aparatos en modo espera (tecnologia-e-informatica)
+- [ ] almacenamiento-nas-anios — cuántos TB necesito en un NAS según lo que guardo cada mes, los años y el RAID (tecnologia-e-informatica)
+- [ ] profundidad-color-bits — colores posibles y tamaño de una imagen según los bits de color (tecnologia-e-informatica)
+- [ ] momento-inercia-figuras — momento de inercia de un disco, un cilindro, una esfera o una barra (ciencia)
+- [ ] poder-resolucion-telescopio — resolución, aumento máximo útil y magnitud límite de un telescopio (ciencia)
+- [ ] peso-en-otros-planetas — cuánto pesarías en la Luna, Marte y los demás planetas (ciencia)
 
 ## Hechas
 
+- [x] tiempo-carga-bateria-powerbank — publicada el 2026-12-24
+- [x] coste-energia-mineria-gpu — publicada el 2026-12-24
+- [x] energia-potencial-elastica-muelle — publicada el 2026-12-24
+- [x] velocidad-terminal-caida — publicada el 2026-12-24
+- [x] numero-reynolds-flujo — publicada el 2026-12-24
 - [x] cantidad-cordero-asado-personas — publicada el 2026-12-24
 - [x] tiempo-carrera-por-ritmo-temperatura — publicada el 2026-12-24
 - [x] calorias-entrenamiento-pesas — publicada el 2026-12-24

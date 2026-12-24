@@ -3004,4 +3004,150 @@ return [["Relación de transmisión (i)", i, "num"], ["Revoluciones de salida (r
         ],
         "relacionadas": ["momento-de-fuerza", "trabajo-y-potencia-fisica", "energia-cinetica-rotacion", "desarrollo-bicicleta"],
     },
+    {
+        "slug": "energia-potencial-elastica-muelle",
+        "titulo": "Calculadora de energía potencial elástica de un muelle",
+        "titulo_seo": "Energía potencial elástica: E = ½ k x² de un muelle o una goma",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía potencial elástica de un muelle o una goma estirada con E = ½ k x², la fuerza y la velocidad con la que lanzaría un objeto.",
+        "palabras": ["energia potencial elastica", "formula energia elastica", "1/2 k x2", "energia de un muelle", "energia resorte calculadora", "energia goma estirada"],
+        "intro": "Pon la constante del muelle (o la fuerza que hace falta para estirarlo) y cuánto lo estiras o comprimes. Si añades una masa, verás a qué velocidad la lanzaría.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué sabes del muelle?", "tipo": "opciones", "valor": "k",
+             "opciones": [("k", "Su constante elástica (k)"), ("f", "La fuerza que hace estirado")]},
+            {"id": "k", "etiqueta": "Constante elástica", "valor": 200, "paso": "any", "min": 0, "unidad": "N/m",
+             "segun": {"modo": {"f": None}}},
+            {"id": "f", "etiqueta": "Fuerza que hace al estirarlo esa distancia", "valor": 20, "paso": "any", "min": 0, "unidad": "N",
+             "ayuda": "Un peso de 1 kg colgado hace unos 9,8 N.", "segun": {"modo": {"k": None}}},
+            {"id": "x", "etiqueta": "Estiramiento o compresión", "valor": 10, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "m", "etiqueta": "Masa que lanzaría (opcional)", "valor": 50, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+var x = v.x / 100;
+if (!(x > 0)) return "Pon cuánto se estira o se comprime el muelle.";
+var k;
+if (v.modo === "k") { if (!(v.k > 0)) return "Pon la constante elástica."; k = v.k; }
+else { if (!(v.f > 0)) return "Pon la fuerza."; k = v.f / x; }
+var E = 0.5 * k * x * x;
+var out = [["Energía potencial elástica (J)", E, "num"], ["Fuerza del muelle a esa distancia (N)", k * x, "num"], ["Constante elástica (N/m)", k, "num"]];
+if (v.m > 0) { var m = v.m / 1000; out.push(["Velocidad de lanzamiento, sin pérdidas (m/s)", Math.sqrt(2 * E / m), "num"],
+  ["Altura a la que subiría la masa (m)", E / (m * 9.81), "num"]); }
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un muelle cumple la ley de Hooke: la fuerza crece en proporción a lo que lo estiras, F = k · x. La energía que guarda es el área bajo esa recta, que crece con el cuadrado del estiramiento:</p>
+<code class="formula">E = ½ · k · x² &nbsp;&nbsp; (con k en N/m y x en metros, E en julios)<br>Si conoces la fuerza: k = F / x, y E = ½ · F · x</code>
+<p>Si el muelle lanza una masa sin pérdidas, toda esa energía se convierte en energía cinética: v = √(2E / m). Lanzada hacia arriba, subiría hasta h = E / (m · g).</p>
+<h2>Ejemplo</h2>
+<p>Un muelle de 200 N/m comprimido 10 cm guarda ½ × 200 × 0,1² = <strong>1 J</strong> y empuja con 20 N. Si lanza una bola de 50 g, la sacaría a √(2 × 1 / 0,05) = 6,3 m/s, y hacia arriba subiría unos 2 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Duplicar el estiramiento multiplica la energía por cuatro. La fórmula solo vale mientras el muelle se comporte de forma elástica: si lo estiras demasiado, se deforma y ya no vuelve a su forma. Las gomas elásticas no siguen bien la ley de Hooke, así que con ellas el resultado es aproximado, y en la práctica siempre se pierde algo de energía en rozamiento y vibraciones.</p>
+""",
+        "faq": [
+            ("¿Cuál es la fórmula de la energía potencial elástica?", "E = ½ · k · x², donde k es la constante del muelle en N/m y x lo que se estira o comprime en metros."),
+            ("¿Cómo saco la constante de un muelle?", "Cuelga un peso conocido y mide cuánto se estira: k = fuerza / estiramiento. Con 1 kg (9,8 N) y 5 cm, k = 9,8 / 0,05 = 196 N/m."),
+            ("¿Es lo mismo estirar que comprimir?", "Sí: en un muelle ideal, estirar o comprimir la misma distancia guarda la misma energía."),
+        ],
+        "relacionadas": ["ley-de-hooke", "oscilador-masa-muelle", "trabajo-y-potencia-fisica", "tiro-parabolico"],
+    },
+    {
+        "slug": "velocidad-terminal-caida",
+        "titulo": "Calculadora de velocidad terminal en caída libre",
+        "titulo_seo": "Velocidad terminal de un objeto o un paracaidista según su masa y su forma",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad terminal de un objeto que cae en el aire según su masa, su forma y su área, con la altitud, y cuánto tarda en alcanzarla.",
+        "palabras": ["velocidad terminal", "velocidad limite caida", "velocidad terminal paracaidista", "formula velocidad terminal", "caida libre con rozamiento", "coeficiente de arrastre"],
+        "intro": "Pon la masa del objeto, su área de frente a la caída y su forma. La calculadora da la velocidad máxima que alcanza cayendo en el aire.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa", "valor": 80, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "cd", "etiqueta": "Forma (coeficiente de arrastre)", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Persona boca abajo con brazos abiertos (Cd ≈ 1,0)"), ("0.7", "Persona en picado, de cabeza (Cd ≈ 0,7)"),
+                          ("0.47", "Esfera o pelota (Cd ≈ 0,47)"), ("1.05", "Cubo o caja (Cd ≈ 1,05)"), ("0.82", "Cilindro cayendo de punta (Cd ≈ 0,82)"),
+                          ("1.3", "Paracaídas redondo abierto (Cd ≈ 1,3)")]},
+            {"id": "a", "etiqueta": "Área de frente a la caída", "valor": 0.45, "paso": "any", "min": 0, "unidad": "m²",
+             "ayuda": "Paracaidista boca abajo: ~0,45 m²; de cabeza: ~0,15 m²; pelota de 22 cm: 0,038 m²; paracaídas redondo de 7 m: ~38 m²."},
+            {"id": "alt", "etiqueta": "Altitud", "valor": 0, "paso": "any", "min": 0, "max": 40000, "unidad": "m",
+             "ayuda": "Más arriba el aire es menos denso y se cae más rápido."},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "Pon la masa.";
+if (!(v.a > 0)) return "Pon el área de frente a la caída.";
+if (!(v.alt >= 0)) return "La altitud no puede ser negativa.";
+var g = 9.81, rho = 1.225 * Math.exp(-v.alt / 8500), cd = Number(v.cd);
+var vt = Math.sqrt(2 * v.m * g / (rho * cd * v.a)), t95 = 1.832 * vt / g, d95 = vt * vt / g * Math.log(Math.cosh(1.832));
+return [["Velocidad terminal (m/s)", vt, "num"], ["Velocidad terminal (km/h)", vt * 3.6, "num"],
+        ["Tiempo hasta el 95 % de esa velocidad (s)", t95, "num"], ["Metros de caída hasta el 95 %", d95, "int"],
+        ["Densidad del aire usada (kg/m³)", rho, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al caer, el aire frena el objeto con una fuerza que crece con el cuadrado de la velocidad. Cuando esa fuerza iguala al peso, deja de acelerar: ha llegado a la <strong>velocidad terminal</strong>.</p>
+<code class="formula">vt = √( 2 · m · g / (ρ · Cd · A) )</code>
+<p>m es la masa, g = 9,81 m/s², ρ la densidad del aire (1,225 kg/m³ a nivel del mar, y menos con la altura: se usa ρ = 1,225 · e^(−altitud/8500)), Cd el coeficiente de arrastre de la forma y A el área de frente. Con esa resistencia, la velocidad llega al 95 % de la terminal en un tiempo de 1,83 · vt / g.</p>
+<h2>Ejemplo</h2>
+<p>Un paracaidista de 80 kg boca abajo (Cd ≈ 1, área 0,45 m²) a nivel del mar: vt = √(2 × 80 × 9,81 / (1,225 × 1 × 0,45)) = 53,4 m/s, es decir, <strong>unos 192 km/h</strong>. Llega al 95 % de esa velocidad en unos 10 segundos, tras caer unos 340 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los coeficientes de arrastre son valores típicos: dependen de los detalles de la forma y de la postura, así que el resultado es una buena aproximación, no un valor exacto. Los objetos pesados y compactos tienen velocidades terminales altas; los ligeros y con mucha superficie, como una hoja o un paracaídas, muy bajas. Por eso, en el aire, una bola de acero cae más rápido que una pluma, aunque en el vacío caerían igual.</p>
+""",
+        "faq": [
+            ("¿A qué velocidad cae un paracaidista?", "Boca abajo con los brazos abiertos, a unos 190–200 km/h. De cabeza, en picado, puede superar los 250–300 km/h."),
+            ("¿Por qué caen más rápido los objetos pesados en el aire?", "Porque su peso es mayor en relación con la resistencia del aire que reciben. Hace falta más velocidad para que el aire los frene lo suficiente."),
+            ("¿Qué es el coeficiente de arrastre?", "Un número que mide lo aerodinámica que es una forma: una esfera tiene unos 0,47 y un cubo, algo más de 1. Cuanto más bajo, menos frena el aire."),
+        ],
+        "relacionadas": ["ley-de-stokes-sedimentacion", "mrua-aceleracion", "segunda-ley-newton", "presion-atmosferica-altitud"],
+    },
+    {
+        "slug": "numero-reynolds-flujo",
+        "titulo": "Calculadora del número de Reynolds en una tubería",
+        "titulo_seo": "Número de Reynolds: flujo laminar o turbulento en una tubería",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el número de Reynolds de un fluido en una tubería según el diámetro, el caudal o la velocidad y la viscosidad, y si el flujo es laminar o turbulento.",
+        "palabras": ["numero de reynolds", "calcular reynolds tuberia", "flujo laminar o turbulento", "reynolds agua tuberia", "formula numero de reynolds", "viscosidad cinematica reynolds"],
+        "intro": "Elige el fluido, pon el diámetro interior de la tubería y el caudal o la velocidad. La calculadora te dice el número de Reynolds y el tipo de flujo.",
+        "campos": [
+            {"id": "flu", "etiqueta": "Fluido", "tipo": "opciones", "valor": "1.004e-6",
+             "opciones": [("1.306e-6", "Agua a 10 °C"), ("1.004e-6", "Agua a 20 °C"), ("0.474e-6", "Agua a 60 °C"),
+                          ("1.516e-5", "Aire a 20 °C"), ("5e-6", "Gasóleo a 20 °C (aprox.)"), ("9.2e-5", "Aceite de oliva a 20 °C (aprox.)"),
+                          ("per", "Otro: pongo la viscosidad")]},
+            {"id": "nu", "etiqueta": "Viscosidad cinemática", "valor": 1, "paso": "any", "min": 0, "unidad": "cSt (mm²/s)",
+             "ayuda": "El agua a 20 °C tiene 1 cSt.", "segun": {"flu": {"1.306e-6": None, "1.004e-6": None, "0.474e-6": None, "1.516e-5": None, "5e-6": None, "9.2e-5": None, "per": "Viscosidad cinemática"}}},
+            {"id": "d", "etiqueta": "Diámetro interior de la tubería", "valor": 20, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "modo", "etiqueta": "Conozco", "tipo": "opciones", "valor": "q",
+             "opciones": [("q", "El caudal"), ("vel", "La velocidad del fluido")]},
+            {"id": "q", "etiqueta": "Caudal", "valor": 10, "paso": "any", "min": 0, "unidad": "L/min",
+             "segun": {"modo": {"vel": None}}},
+            {"id": "vel", "etiqueta": "Velocidad media del fluido", "valor": 0.5, "paso": "any", "min": 0, "unidad": "m/s",
+             "segun": {"modo": {"q": None}}},
+        ],
+        "calculo": r"""
+var D = v.d / 1000;
+if (!(D > 0)) return "Pon el diámetro interior de la tubería.";
+var nu = v.flu === "per" ? v.nu * 1e-6 : Number(v.flu);
+if (!(nu > 0)) return "Pon la viscosidad cinemática.";
+var A = Math.PI * D * D / 4, vel, q;
+if (v.modo === "q") { if (!(v.q > 0)) return "Pon el caudal."; q = v.q / 60000; vel = q / A; }
+else { if (!(v.vel > 0)) return "Pon la velocidad."; vel = v.vel; q = vel * A; }
+var re = vel * D / nu;
+var reg = re < 2300 ? "Laminar (Re < 2300)" : (re <= 4000 ? "De transición (2300–4000)" : "Turbulento (Re > 4000)");
+return [["Número de Reynolds", re, "int"], ["Tipo de flujo", reg, "texto"], ["Velocidad media (m/s)", vel, "num"],
+        ["Caudal (L/min)", q * 60000, "num"], ["Viscosidad cinemática (cSt)", nu * 1e6, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El número de Reynolds compara las fuerzas que empujan el fluido (su inercia) con las que lo frenan (su viscosidad). No tiene unidades:</p>
+<code class="formula">Re = velocidad × diámetro / viscosidad cinemática &nbsp;&nbsp; (todo en m/s, m y m²/s)<br>Velocidad = caudal / (π · D² / 4)</code>
+<p>En tuberías se usan estos límites habituales: por debajo de 2300 el flujo es <strong>laminar</strong> (el fluido avanza en capas ordenadas); entre 2300 y 4000 es de transición; y por encima de 4000 es <strong>turbulento</strong> (con remolinos que mezclan el fluido). Las viscosidades del agua y del aire son valores de tablas a esa temperatura; las del gasóleo y del aceite son aproximadas, porque varían con el producto.</p>
+<h2>Ejemplo</h2>
+<p>Agua a 20 °C (1,004 mm²/s) que pasa a 10 L/min por una tubería de 20 mm: la sección es 3,14 cm² y la velocidad, 0,53 m/s. Re = 0,53 × 0,02 / 0,000001004 = <strong>unos 10 570</strong>: flujo turbulento.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El agua en las tuberías de una casa casi siempre va en régimen turbulento. Los flujos laminares aparecen con fluidos muy viscosos (aceites, miel), con tuberías muy finas o con velocidades muy bajas. El régimen importa porque cambia las pérdidas de carga: en flujo laminar se calculan con la ley de Poiseuille, y en turbulento hay que usar el factor de fricción de la tubería.</p>
+""",
+        "faq": [
+            ("¿Qué número de Reynolds es laminar?", "En tuberías, por debajo de unos 2300. Por encima de 4000 el flujo se considera turbulento, y entre los dos es de transición."),
+            ("¿El número de Reynolds tiene unidades?", "No: es adimensional. Por eso hay que poner todas las magnitudes en unidades coherentes, por ejemplo metros, segundos y m²/s."),
+            ("¿Qué diferencia hay entre viscosidad dinámica y cinemática?", "La cinemática es la dinámica dividida entre la densidad. Si tienes la dinámica en Pa·s, divídela entre la densidad en kg/m³ para obtener m²/s (y multiplica por un millón para pasar a cSt)."),
+        ],
+        "relacionadas": ["ley-de-poiseuille-caudal", "caudal-arroyo-flotador", "presion-hidrostatica", "densidad-mezcla-liquidos"],
+    },
 ]

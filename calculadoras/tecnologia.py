@@ -3267,4 +3267,100 @@ return out;
         ],
         "relacionadas": ["tiempo-transferencia-usb", "coste-nube-almacenamiento", "peso-imagen-web", "copia-seguridad-tiempo"],
     },
+    {
+        "slug": "tiempo-carga-bateria-powerbank",
+        "titulo": "Calculadora de batería externa: cuántas cargas da al móvil",
+        "titulo_seo": "Cuántas cargas da una batería externa (powerbank) según los mAh",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántas veces carga una batería externa tu móvil según los mAh y la tensión de las dos baterías, las pérdidas y el tiempo de cada carga.",
+        "palabras": ["cuantas cargas da un powerbank", "bateria externa 10000 mah cuantas cargas", "powerbank mah calculadora", "wh de un powerbank", "bateria externa cargas movil", "20000 mah cuantas cargas"],
+        "intro": "Pon los mAh de la batería externa y los de tu móvil. Los mAh no se pueden dividir sin más: la calculadora pasa todo a Wh y descuenta las pérdidas.",
+        "campos": [
+            {"id": "pb", "etiqueta": "Capacidad de la batería externa", "valor": 10000, "paso": "any", "min": 0, "unidad": "mAh"},
+            {"id": "vpb", "etiqueta": "Tensión de las celdas de la batería externa", "valor": 3.7, "paso": "any", "min": 0, "unidad": "V",
+             "ayuda": "Casi todas usan celdas de litio de 3,6–3,7 V; viene en la etiqueta junto a los mAh o los Wh."},
+            {"id": "mo", "etiqueta": "Batería del móvil", "valor": 5000, "paso": "any", "min": 0, "unidad": "mAh"},
+            {"id": "vmo", "etiqueta": "Tensión de la batería del móvil", "valor": 3.85, "paso": "any", "min": 0, "unidad": "V",
+             "ayuda": "La mayoría de los móviles actuales tienen 3,85–3,89 V."},
+            {"id": "ren", "etiqueta": "Rendimiento total de la carga", "valor": 70, "paso": "any", "min": 1, "max": 100, "unidad": "%",
+             "ayuda": "Se pierde energía al subir la tensión a 5–9 V, en el cable y al cargar el móvil. Lo normal es un 60–80 %."},
+            {"id": "w", "etiqueta": "Potencia de carga", "valor": 20, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "La menor entre la salida de la batería externa y lo que admite tu móvil."},
+        ],
+        "calculo": r"""
+if (!(v.pb > 0) || !(v.vpb > 0)) return "Pon la capacidad y la tensión de la batería externa.";
+if (!(v.mo > 0) || !(v.vmo > 0)) return "Pon la capacidad y la tensión de la batería del móvil.";
+if (!(v.ren > 0) || v.ren > 100) return "El rendimiento tiene que estar entre 1 % y 100 %.";
+if (!(v.w > 0)) return "Pon la potencia de carga.";
+var whp = v.pb * v.vpb / 1000, whm = v.mo * v.vmo / 1000, util = whp * v.ren / 100;
+return [["Cargas completas del móvil", util / whm, "num"], ["Energía de la batería externa (Wh)", whp, "num"],
+        ["Energía útil que llega al móvil (Wh)", util, "num"], ["Energía de la batería del móvil (Wh)", whm, "num"],
+        ["mAh que llegan a la batería del móvil", util / v.vmo * 1000, "int"],
+        ["Tiempo orientativo de una carga de 0 a 100 % (min)", whm / 0.9 / v.w * 1.25 * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los mAh solo se pueden comparar si las dos baterías tienen la misma tensión. Por eso se pasa todo a energía (Wh), que es lo que de verdad se traspasa, y se descuentan las pérdidas: la batería externa sube la tensión de sus celdas a 5 V o más para el cable USB y el móvil la vuelve a bajar para cargar su batería.</p>
+<code class="formula">Wh = mAh × V / 1000<br>Cargas = Wh de la batería externa × rendimiento / Wh del móvil</code>
+<p>El tiempo de carga es orientativo: se calcula con la potencia indicada, un 90 % de rendimiento en el cargador del móvil y un 25 % más de tiempo porque el último tramo, del 80 al 100 %, se carga más despacio.</p>
+<h2>Ejemplo</h2>
+<p>Una batería externa de 10 000 mAh a 3,7 V guarda 37 Wh. Con un 70 % de rendimiento llegan al móvil unos 25,9 Wh. Un móvil de 5000 mAh a 3,85 V tiene 19,25 Wh, así que la batería externa da <strong>unas 1,35 cargas completas</strong>, no las 2 que saldrían dividiendo los mAh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si vas a viajar en avión, fíjate en los Wh de la batería externa: las aerolíneas ponen sus límites en Wh y en dónde llevarla, y las normas están cambiando; consúltalo con tu aerolínea antes de volar. Las baterías pierden capacidad con los años y con el frío, así que una batería vieja dará menos cargas.</p>
+""",
+        "faq": [
+            ("¿Cuántas cargas da un powerbank de 10 000 mAh?", "Unas 1,3 o 1,5 cargas de un móvil de 5000 mAh, y unas 2 de un móvil de 3500 mAh. Nunca las que salen dividiendo los mAh, por las pérdidas y la diferencia de tensión."),
+            ("¿Y uno de 20 000 mAh?", "Con las mismas condiciones, unas 2,7 cargas de un móvil de 5000 mAh."),
+            ("¿Cómo paso de mAh a Wh?", "Multiplica los mAh por la tensión de las celdas y divide entre 1000: 10 000 mAh a 3,7 V son 37 Wh."),
+        ],
+        "relacionadas": ["ciclos-carga-bateria-vida", "duracion-bateria-portatil", "dimensionar-bateria-portatil", "autonomia-sai"],
+    },
+    {
+        "slug": "coste-energia-mineria-gpu",
+        "titulo": "Calculadora de consumo y coste eléctrico de una tarjeta gráfica 24 horas",
+        "titulo_seo": "Consumo y coste de la luz de una tarjeta gráfica (GPU) encendida 24 horas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y lo que cuesta en la factura de la luz tener una o varias tarjetas gráficas trabajando 24 horas, minando o con IA, y el beneficio.",
+        "palabras": ["consumo tarjeta grafica 24 horas", "coste electrico mineria", "cuanto gasta minar", "consumo gpu kwh", "rentabilidad mineria luz", "coste luz gpu ia"],
+        "intro": "Pon cuántas tarjetas gráficas tienes, cuánto consume cada una a plena carga y el precio de la luz. Si sabes lo que ganas al día, la calculadora te dice el beneficio.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de tarjetas gráficas", "valor": 1, "paso": 1, "min": 1},
+            {"id": "w", "etiqueta": "Consumo de cada tarjeta a plena carga", "valor": 250, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Mírala con el programa de la tarjeta o un medidor de enchufe. Una gráfica de gama media consume 150–250 W; una de gama alta, 300–450 W."},
+            {"id": "resto", "etiqueta": "Consumo del resto del equipo", "valor": 80, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Placa, procesador, discos y ventiladores: 50–120 W en un equipo normal."},
+            {"id": "ef", "etiqueta": "Eficiencia de la fuente de alimentación", "valor": 90, "paso": "any", "min": 50, "max": 100, "unidad": "%",
+             "ayuda": "80 Plus Bronze: ~85 %; Gold: ~90 %; Platinum: ~92 %."},
+            {"id": "h", "etiqueta": "Horas al día", "valor": 24, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "ing", "etiqueta": "Ingresos al día (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1) || !(v.w >= 0) || !(v.resto >= 0) || v.n * v.w + v.resto <= 0) return "Pon el consumo de las tarjetas y del resto del equipo.";
+if (!(v.ef >= 50) || v.ef > 100) return "La eficiencia de la fuente tiene que estar entre 50 % y 100 %.";
+if (!(v.h > 0) || v.h > 24) return "Las horas al día tienen que estar entre 0 y 24.";
+if (!(v.p >= 0)) return "Pon el precio de la luz.";
+var pared = (v.n * v.w + v.resto) / (v.ef / 100), kd = pared * v.h / 1000, cd = kd * v.p;
+var out = [["Consumo en el enchufe (W)", pared, "int"], ["Energía al día (kWh)", kd, "num"], ["Energía al mes, 30 días (kWh)", kd * 30, "num"],
+           ["Energía al año (kWh)", kd * 365, "int"], ["Coste al día", cd, "eur"], ["Coste al mes", cd * 30, "eur"], ["Coste al año", cd * 365, "eur"]];
+if (v.ing > 0) out.push(["Beneficio al día", v.ing - cd, "eur"], ["Beneficio al mes", (v.ing - cd) * 30, "eur"],
+                        ["La luz se come de los ingresos (%)", cd / v.ing * 100, "pct"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suma lo que consumen las tarjetas gráficas y el resto del ordenador, y se divide entre la eficiencia de la fuente, porque la fuente pierde una parte en calor: lo que marca el enchufe es más que lo que consumen las piezas.</p>
+<code class="formula">Consumo en el enchufe (W) = (tarjetas × W por tarjeta + resto) / eficiencia<br>kWh al día = W × horas / 1000 · Coste = kWh × precio</code>
+<h2>Ejemplo</h2>
+<p>Una tarjeta de 250 W y un equipo de 80 W con una fuente del 90 %: (250 + 80) / 0,9 = 367 W en el enchufe. En 24 horas son 8,8 kWh, es decir, <strong>1,32 € al día</strong> a 0,15 €/kWh: unos 40 € al mes y 482 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si tus ingresos por minar o alquilar la tarjeta no superan con margen el coste de la luz, no compensa: además del consumo, la tarjeta se desgasta y el calor puede subir el gasto en aire acondicionado en verano. Bajar el límite de potencia de la tarjeta (undervolt) suele reducir mucho el consumo perdiendo poco rendimiento. Usa el precio del kWh de tu factura, con impuestos; si tienes tarifa por horas, pon el precio medio de las horas en que funciona.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta una tarjeta gráfica encendida todo el día?", "Una gráfica de 250 W con el resto del equipo, unos 8–9 kWh al día: a 0,15 €/kWh, de 1,2 a 1,4 € diarios y unos 40 € al mes."),
+            ("¿Cómo sé lo que consume mi tarjeta?", "Los programas de la tarjeta (o herramientas como HWiNFO) muestran el consumo en vatios. Lo más fiable es un medidor de enchufe, que mide todo el equipo."),
+            ("¿Compensa minar en casa?", "Depende de lo que ganes al día frente al precio de tu luz. Pon tus ingresos en la calculadora: si la luz se come casi todo, no compensa el desgaste de la tarjeta."),
+        ],
+        "relacionadas": ["consumo-ordenador", "coste-electrico-servidor", "fuente-alimentacion-pc", "precio-por-token-ia"],
+    },
 ]

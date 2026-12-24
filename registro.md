@@ -209,3 +209,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Ciencia: leña de poda de un olivar, riesgo de helada esta noche, caudal de un arroyo con flotador, mezcla de hielo y agua y relación de transmisión de engranajes y poleas; añadidas 15 ideas nuevas a cola.md) | 1071 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Cocina: leña para un invierno, carga ganadera de un prado, sustrato casero para semilleros, masa de churros y empanadillas) | 1076 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina, Deporte y Tecnología: cordero o cochinillo asado por personas, ritmo de carrera con calor, calorías haciendo pesas, calorías subiendo escaleras y compresión de un ZIP) | 1081 |
+| 2026-12-24 | 5 (publicadas directamente, Tecnología y Ciencia: cargas de una batería externa, coste de la luz de una tarjeta gráfica 24 h, energía elástica de un muelle, velocidad terminal y número de Reynolds; añadidas 15 ideas nuevas a cola.md) | 1086 |
