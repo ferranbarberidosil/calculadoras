@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocidad orbital y velocidad de escape de la Tierra y otros planetas | TodoCalcula</title>
+<meta name="description" content="Calcula la velocidad orbital, la velocidad de escape, el periodo de una órbita y la gravedad a una altura sobre la Tierra, la Luna, Marte u otros planetas.">
+<link rel="canonical" href="https://todocalcula.es/velocidad-orbital-escape/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velocidad orbital y velocidad de escape de la Tierra y otros planetas | TodoCalcula">
+<meta property="og:description" content="Calcula la velocidad orbital, la velocidad de escape, el periodo de una órbita y la gravedad a una altura sobre la Tierra, la Luna, Marte u otros planetas.">
+<meta property="og:url" content="https://todocalcula.es/velocidad-orbital-escape/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de velocidad orbital y de escape", "url": "https://todocalcula.es/velocidad-orbital-escape/", "description": "Calcula la velocidad orbital, la velocidad de escape, el periodo de una órbita y la gravedad a una altura sobre la Tierra, la Luna, Marte u otros planetas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la velocidad de escape de la Tierra?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 11,2 km/s (40 300 km/h) desde la superficie. La de la Luna es de 2,4 km/s y la de Marte, de 5,0 km/s."}}, {"@type": "Question", "name": "¿Por qué los cohetes no salen a la velocidad de escape?", "acceptedAnswer": {"@type": "Answer", "text": "Porque no tienen que hacerlo de golpe: un cohete va acelerando durante el ascenso. Además, para quedarse en órbita basta con la velocidad orbital, unos 7,8 km/s en órbita baja."}}, {"@type": "Question", "name": "¿La velocidad de escape depende de la masa del objeto?", "acceptedAnswer": {"@type": "Answer", "text": "No. Una pelota y una nave necesitan la misma velocidad de escape; lo que cambia es la energía necesaria para alcanzarla, que sí es proporcional a la masa."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de velocidad orbital y de escape", "item": "https://todocalcula.es/velocidad-orbital-escape/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de velocidad orbital y de escape</span></nav>
+  <h1>Calculadora de velocidad orbital y de escape</h1>
+  <p class="intro">Elige el planeta y la altura de la órbita sobre su superficie. Con altura 0 verás la velocidad de escape desde el suelo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="astro"><span class="et">Planeta o astro</span><select id="astro" name="astro"><option value="tierra" selected>Tierra</option><option value="luna">Luna</option><option value="marte">Marte</option><option value="venus">Venus</option><option value="mercurio">Mercurio</option><option value="jupiter">Júpiter</option><option value="saturno">Saturno</option><option value="sol">Sol</option><option value="otro">Otro</option></select></label><label class="campo" for="mt" data-segun="{&quot;astro&quot;: {&quot;tierra&quot;: null, &quot;luna&quot;: null, &quot;marte&quot;: null, &quot;venus&quot;: null, &quot;mercurio&quot;: null, &quot;jupiter&quot;: null, &quot;saturno&quot;: null, &quot;sol&quot;: null}}"><span class="et">Masa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mt" name="mt" value="1"><span>masas terrestres</span></div></label><label class="campo" for="rad" data-segun="{&quot;astro&quot;: {&quot;tierra&quot;: null, &quot;luna&quot;: null, &quot;marte&quot;: null, &quot;venus&quot;: null, &quot;mercurio&quot;: null, &quot;jupiter&quot;: null, &quot;saturno&quot;: null, &quot;sol&quot;: null}}"><span class="et">Radio</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rad" name="rad" value="6371"><span>km</span></div></label><label class="campo" for="alt"><span class="et">Altura de la órbita sobre la superficie</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="alt" name="alt" value="400"><span>km</span></div><small>Estación Espacial Internacional: unos 400 km. Órbita geoestacionaria: 35 786 km.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Velocidad orbital</h2>
+<p>Un satélite en órbita circular está cayendo continuamente, pero va tan rápido de lado que nunca llega al suelo. La gravedad hace de fuerza centrípeta, y de ahí sale la velocidad que necesita a una distancia r del centro del planeta:</p>
+<code class="formula">v orbital = √(G · M / r)      periodo = 2π · r / v</code>
+<h2>Velocidad de escape</h2>
+<p>Es la velocidad mínima para alejarse para siempre sin más impulso (sin contar el rozamiento del aire). Es √2 veces la orbital a la misma distancia:</p>
+<code class="formula">v escape = √(2 · G · M / r)</code>
+<p>La calculadora usa el parámetro gravitacional G · M de cada astro (para la Tierra, 3,986 × 10¹⁴ m³/s²) y su radio medio. La distancia r es el radio más la altura.</p>
+<h2>Ejemplo</h2>
+<p>La Estación Espacial Internacional orbita a unos 400 km, a 6771 km del centro de la Tierra: v = √(3,986 × 10¹⁴ / 6,771 × 10⁶) = <strong>7,67 km/s</strong> (unos 27 600 km/h) y da una vuelta cada <strong>92 minutos</strong>. Desde la superficie, la velocidad de escape de la Tierra es de <strong>11,2 km/s</strong>.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Cuanto más alta la órbita, más lenta y más larga. A 35 786 km el periodo coincide con un día: es la órbita geoestacionaria, donde el satélite parece quieto en el cielo. Los cálculos son para órbitas circulares e ignoran el aire y la rotación del planeta.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuál es la velocidad de escape de la Tierra?</summary><p>Unos 11,2 km/s (40 300 km/h) desde la superficie. La de la Luna es de 2,4 km/s y la de Marte, de 5,0 km/s.</p></details><details><summary>¿Por qué los cohetes no salen a la velocidad de escape?</summary><p>Porque no tienen que hacerlo de golpe: un cohete va acelerando durante el ascenso. Además, para quedarse en órbita basta con la velocidad orbital, unos 7,8 km/s en órbita baja.</p></details><details><summary>¿La velocidad de escape depende de la masa del objeto?</summary><p>No. Una pelota y una nave necesitan la misma velocidad de escape; lo que cambia es la energía necesaria para alcanzarla, que sí es proporcional a la masa.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../fuerza-gravitatoria/"><strong>Calculadora de fuerza gravitatoria (ley de gravitación universal)</strong><span>Calcula la fuerza de atracción gravitatoria entre dos masas con la ley de Newton, F = G · m₁ · m₂ / r², y la gravedad en la superficie.</span></a><a class="tarjeta" href="../fuerza-centripeta/"><strong>Calculadora de fuerza y aceleración centrípeta</strong><span>Calcula la fuerza y la aceleración centrípeta de un objeto que gira, a partir de la masa, el radio y la velocidad, el periodo o las revoluciones por minuto.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a><a class="tarjeta" href="../notacion-cientifica/"><strong>Calculadora de notación científica</strong><span>Pasa un número a notación científica (3,45 × 10⁻⁴) o de notación científica a número decimal normal, con la mantisa y el exponente.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "astro", "tipo": "opciones"}, {"id": "mt", "tipo": "numero"}, {"id": "rad", "tipo": "numero"}, {"id": "alt", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var d = { tierra: [3.986004418e14, 6371], luna: [4.9048695e12, 1737.4], marte: [4.282837e13, 3389.5], venus: [3.24859e14, 6051.8],
+          mercurio: [2.2032e13, 2439.7], jupiter: [1.26686534e17, 69911], saturno: [3.7931187e16, 58232], sol: [1.32712440018e20, 695700] }[v.astro];
+var GM, R;
+if (v.astro === "otro") { if (!(v.mt > 0) || !(v.rad > 0)) return "Pon la masa y el radio del astro."; GM = v.mt * 3.986004418e14; R = v.rad; }
+else { GM = d[0]; R = d[1]; }
+if (!(v.alt >= 0)) return "La altura no puede ser negativa.";
+var r = (R + v.alt) * 1000, vo = Math.sqrt(GM / r), ve = Math.sqrt(2 * GM / r), T = 2 * Math.PI * r / vo;
+var f = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h >= 48 ? (s / 86400).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " días" : h + " h " + m + " min"; };
+return [["Velocidad orbital (km/s)", vo / 1000, "num"], ["Velocidad orbital (km/h)", vo * 3.6, "int"],
+        ["Velocidad de escape (km/s)", ve / 1000, "num"], ["Periodo de la órbita", f(T), "texto"],
+        ["Vueltas al día", 86400 / T, "num"], ["Gravedad a esa altura (m/s²)", GM / (r * r), "num"],
+        ["Distancia al centro del astro (km)", r / 1000, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

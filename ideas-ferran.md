@@ -31,11 +31,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] dilatacion-termica — cuánto se dilata una barra o un líquido al calentarse (ciencia)
 - [x] choque-conservacion-momento — velocidades tras un choque elástico o inelástico (ciencia)
 - [x] ley-coulomb — fuerza eléctrica entre dos cargas (ciencia)
-- [ ] fuerza-centripeta — fuerza y aceleración centrípeta de un giro (ciencia)
-- [ ] plano-inclinado-rozamiento — aceleración y fuerzas en un plano inclinado con rozamiento (ciencia)
-- [ ] lentes-distancia-focal — imagen de una lente delgada: distancia y aumento (ciencia)
-- [ ] energia-foton — energía de un fotón según la longitud de onda o la frecuencia (ciencia)
-- [ ] velocidad-orbital-escape — velocidad orbital y de escape de un planeta (ciencia)
+- [x] fuerza-centripeta — fuerza y aceleración centrípeta de un giro (ciencia)
+- [x] plano-inclinado-rozamiento — aceleración y fuerzas en un plano inclinado con rozamiento (ciencia)
+- [x] lentes-distancia-focal — imagen de una lente delgada: distancia y aumento (ciencia)
+- [x] energia-foton — energía de un fotón según la longitud de onda o la frecuencia (ciencia)
+- [x] velocidad-orbital-escape — velocidad orbital y de escape de un planeta (ciencia)
 
 ### Tecnología e informática (tecnologia-e-informatica)
 

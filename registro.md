@@ -170,3 +170,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Deporte: tiempo de levado de una masa, tiempo de triatlón, cadencia y zancada, test de Rockport y carga de entrenamiento TRIMP; añadidas 15 ideas nuevas de Ciencia, Tecnología y Cocina en ideas-ferran.md) | 875 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo: estiércol y compost por m², pluviometría de un riego por aspersión, plantas para un seto, acolchado de corteza o grava y pacas de heno para el invierno) | 880 |
 | 2026-12-24 | 5 (publicadas directamente, Tecnología e informática: presupuesto PoE de un switch, tráfico mensual de una web, tiempo de copia por USB o red, explicador de expresiones cron y generador de UUID) | 885 |
+| 2026-12-24 | 5 (publicadas directamente, Ciencia: fuerza centrípeta, plano inclinado con rozamiento, lentes delgadas, energía de un fotón y velocidad orbital y de escape) | 890 |

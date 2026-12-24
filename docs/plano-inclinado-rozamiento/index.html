@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano inclinado con rozamiento: fuerzas, aceleración y velocidad | TodoCalcula</title>
+<meta name="description" content="Calcula la fuerza normal, el rozamiento, la aceleración y la velocidad final de un cuerpo en un plano inclinado, con o sin una fuerza que tire hacia arriba.">
+<link rel="canonical" href="https://todocalcula.es/plano-inclinado-rozamiento/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plano inclinado con rozamiento: fuerzas, aceleración y velocidad | TodoCalcula">
+<meta property="og:description" content="Calcula la fuerza normal, el rozamiento, la aceleración y la velocidad final de un cuerpo en un plano inclinado, con o sin una fuerza que tire hacia arriba.">
+<meta property="og:url" content="https://todocalcula.es/plano-inclinado-rozamiento/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de plano inclinado con rozamiento", "url": "https://todocalcula.es/plano-inclinado-rozamiento/", "description": "Calcula la fuerza normal, el rozamiento, la aceleración y la velocidad final de un cuerpo en un plano inclinado, con o sin una fuerza que tire hacia arriba.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué valores tiene el coeficiente de rozamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Orientativos: caucho sobre asfalto seco 0,7-0,9; madera sobre madera 0,25-0,5; acero sobre acero 0,6 en seco y 0,1 lubricado; hielo 0,02-0,1. El dinámico suele ser algo menor que el estático."}}, {"@type": "Question", "name": "¿Por qué no depende la aceleración de la masa?", "acceptedAnswer": {"@type": "Answer", "text": "Sin fuerza externa, tanto la componente del peso como el rozamiento son proporcionales a la masa, así que se simplifica: a = g · (sen θ − μd · cos θ). Una caja ligera y una pesada del mismo material bajan igual."}}, {"@type": "Question", "name": "¿Cómo mido el coeficiente de rozamiento estático?", "acceptedAnswer": {"@type": "Answer", "text": "Pon el objeto sobre una tabla y ve inclinándola despacio. En el momento en que empieza a deslizar, el coeficiente es la tangente de ese ángulo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de plano inclinado con rozamiento", "item": "https://todocalcula.es/plano-inclinado-rozamiento/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de plano inclinado con rozamiento</span></nav>
+  <h1>Calculadora de plano inclinado con rozamiento</h1>
+  <p class="intro">Pon la masa, el ángulo de la rampa y los coeficientes de rozamiento. Si alguien tira del cuerpo hacia arriba, paralelo a la rampa, pon esa fuerza.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Masa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="10"><span>kg</span></div></label><label class="campo" for="ang"><span class="et">Ángulo de la rampa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="90" id="ang" name="ang" value="30"><span>°</span></div></label><label class="campo" for="us"><span class="et">Coeficiente de rozamiento estático</span><input type="number" inputmode="decimal" step="any" min="0" id="us" name="us" value="0.5"><small>El que hay que vencer para que empiece a moverse. Madera sobre madera: 0,3-0,5.</small></label><label class="campo" for="uk"><span class="et">Coeficiente de rozamiento dinámico</span><input type="number" inputmode="decimal" step="any" min="0" id="uk" name="uk" value="0.4"><small>El que frena cuando ya se mueve. Suele ser algo menor que el estático.</small></label><label class="campo" for="F"><span class="et">Fuerza que tira hacia arriba de la rampa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="F" name="F" value="0"><span>N</span></div></label><label class="campo" for="L"><span class="et">Longitud de la rampa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="L" name="L" value="5"><span>m</span></div><small>Para calcular el tiempo y la velocidad al final, partiendo del reposo.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Fuerzas en un plano inclinado</h2>
+<p>El peso de un cuerpo sobre una rampa de ángulo θ se descompone en dos partes:</p>
+<code class="formula">a lo largo de la rampa: m · g · sen θ      contra la rampa: N = m · g · cos θ</code>
+<p>La rampa empuja con la fuerza normal N, y el rozamiento se opone al movimiento con una fuerza de hasta μ · N. Mientras la fuerza que tiende a moverlo no supere el rozamiento estático máximo (μₑ · N), el cuerpo se queda quieto. Cuando se mueve, el rozamiento pasa a ser el dinámico (μd · N):</p>
+<code class="formula">a = (m · g · sen θ − F − μd · m · g · cos θ) / m</code>
+<p>(si baja; si una fuerza F lo sube, se cambia el sentido y el rozamiento sigue oponiéndose al movimiento). Sin fuerza externa, el cuerpo empieza a deslizar solo cuando tan θ supera μₑ. Partiendo del reposo, el tiempo en recorrer la rampa es t = √(2L / a) y la velocidad al final, v = a · t. Se usa g = 9,81 m/s².</p>
+<h2>Ejemplo</h2>
+<p>Una caja de 10 kg en una rampa de 30° con μₑ = 0,5 y μd = 0,4. La componente del peso es 49,05 N y la normal, 84,96 N. El rozamiento estático puede sujetar hasta 42,48 N, menos de 49,05, así que <strong>desliza</strong>. Con el dinámico (33,98 N) queda una fuerza neta de 15,07 N: a = <strong>1,51 m/s²</strong>. En 5 m tarda 2,58 s y llega a 3,88 m/s.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué valores tiene el coeficiente de rozamiento?</summary><p>Orientativos: caucho sobre asfalto seco 0,7-0,9; madera sobre madera 0,25-0,5; acero sobre acero 0,6 en seco y 0,1 lubricado; hielo 0,02-0,1. El dinámico suele ser algo menor que el estático.</p></details><details><summary>¿Por qué no depende la aceleración de la masa?</summary><p>Sin fuerza externa, tanto la componente del peso como el rozamiento son proporcionales a la masa, así que se simplifica: a = g · (sen θ − μd · cos θ). Una caja ligera y una pesada del mismo material bajan igual.</p></details><details><summary>¿Cómo mido el coeficiente de rozamiento estático?</summary><p>Pon el objeto sobre una tabla y ve inclinándola despacio. En el momento en que empieza a deslizar, el coeficiente es la tangente de ese ángulo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../trabajo-y-potencia-fisica/"><strong>Calculadora de trabajo y potencia (física)</strong><span>Calcula el trabajo que hace una fuerza (W = F · d · cos θ) y la potencia desarrollada en vatios y caballos de vapor.</span></a><a class="tarjeta" href="../energia-cinetica-potencial/"><strong>Energía cinética y potencial de un objeto</strong><span>Calcula la energía cinética y la energía potencial gravitatoria de un objeto según su masa, velocidad y altura, en julios, kJ y kWh.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "numero"}, {"id": "ang", "tipo": "numero"}, {"id": "us", "tipo": "numero"}, {"id": "uk", "tipo": "numero"}, {"id": "F", "tipo": "numero"}, {"id": "L", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.m > 0)) return "La masa tiene que ser mayor que 0.";
+if (!(v.ang >= 0 && v.ang < 90)) return "El ángulo tiene que estar entre 0 y 89,9°.";
+if (!(v.us >= 0) || !(v.uk >= 0) || !(v.F >= 0)) return "Los coeficientes y la fuerza no pueden ser negativos.";
+var g = 9.81, t = v.ang * Math.PI / 180, P = v.m * g;
+var Px = P * Math.sin(t), N = P * Math.cos(t), neta = Px - v.F;
+var r = [["Peso (N)", P, "num"], ["Componente del peso a lo largo de la rampa (N)", Px, "num"], ["Fuerza normal (N)", N, "num"]];
+if (Math.abs(neta) <= v.us * N) {
+  r.unshift(["Resultado", "No se mueve: el rozamiento estático lo sujeta", "texto"]);
+  r.push(["Rozamiento que hace falta para sujetarlo (N)", Math.abs(neta), "num"], ["Rozamiento estático máximo (N)", v.us * N, "num"],
+         ["Fuerza mínima para subirlo (N)", Px + v.us * N, "num"], ["Ángulo a partir del cual desliza solo (°)", Math.atan(v.us) * 180 / Math.PI, "num"]);
+  return r;
+}
+var fr = v.uk * N, a = (Math.abs(neta) - fr) / v.m;
+if (a < 0) a = 0;
+r.unshift(["Resultado", neta > 0 ? "Baja por la rampa" : "Sube por la rampa", "texto"]);
+r.push(["Fuerza de rozamiento dinámico (N)", fr, "num"], ["Aceleración (m/s²)", a, "num"]);
+if (v.L > 0 && a > 0) { var tt = Math.sqrt(2 * v.L / a); r.push(["Tiempo en recorrer la rampa (s)", tt, "num"], ["Velocidad al final (m/s)", a * tt, "num"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

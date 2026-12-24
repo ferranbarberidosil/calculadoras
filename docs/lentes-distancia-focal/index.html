@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuación de las lentes delgadas: distancia imagen y aumento | TodoCalcula</title>
+<meta name="description" content="Calcula dónde se forma la imagen de una lente convergente o divergente, su aumento, su tamaño y si es real o virtual, con la ecuación de las lentes delgadas.">
+<link rel="canonical" href="https://todocalcula.es/lentes-distancia-focal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecuación de las lentes delgadas: distancia imagen y aumento | TodoCalcula">
+<meta property="og:description" content="Calcula dónde se forma la imagen de una lente convergente o divergente, su aumento, su tamaño y si es real o virtual, con la ecuación de las lentes delgadas.">
+<meta property="og:url" content="https://todocalcula.es/lentes-distancia-focal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de lentes delgadas: imagen y aumento", "url": "https://todocalcula.es/lentes-distancia-focal/", "description": "Calcula dónde se forma la imagen de una lente convergente o divergente, su aumento, su tamaño y si es real o virtual, con la ecuación de las lentes delgadas.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significan las dioptrías de unas gafas?", "acceptedAnswer": {"@type": "Answer", "text": "Son la potencia de la lente: 1 / f en metros. Unas gafas de −2 dioptrías tienen lentes divergentes de 50 cm de distancia focal, para corregir la miopía. Las positivas son convergentes y corrigen la hipermetropía y la vista cansada."}}, {"@type": "Question", "name": "¿Por qué una lupa aumenta?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el objeto está más cerca que la distancia focal: la lente forma una imagen virtual, derecha y mayor, que el ojo ve como si estuviera detrás del objeto."}}, {"@type": "Question", "name": "¿Sirve para espejos?", "acceptedAnswer": {"@type": "Answer", "text": "La ecuación de los espejos esféricos tiene la misma forma (1/f = 1/dₒ + 1/dᵢ, con f = R/2), aunque en un espejo la imagen real se forma delante, del mismo lado que el objeto."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de lentes delgadas: imagen y aumento", "item": "https://todocalcula.es/lentes-distancia-focal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de lentes delgadas: imagen y aumento</span></nav>
+  <h1>Calculadora de lentes delgadas: imagen y aumento</h1>
+  <p class="intro">Pon la distancia focal de la lente (negativa si es divergente), la distancia a la que está el objeto y su altura.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Tipo de lente</span><select id="tipo" name="tipo"><option value="conv" selected>Convergente (lupa, lente de una cámara)</option><option value="div">Divergente (gafas para miopía)</option></select></label><label class="campo" for="f"><span class="et">Distancia focal (sin signo)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="f" name="f" value="10"><span>cm</span></div></label><label class="campo" for="do"><span class="et">Distancia del objeto a la lente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="do" name="do" value="30"><span>cm</span></div></label><label class="campo" for="h"><span class="et">Altura del objeto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="4"><span>cm</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ecuación de las lentes delgadas</h2>
+<p>Relaciona la distancia focal f con la distancia del objeto a la lente (dₒ) y la de la imagen (dᵢ):</p>
+<code class="formula">1/f = 1/dₒ + 1/dᵢ      aumento = −dᵢ / dₒ</code>
+<p>Se usa el convenio «real es positivo»: f es positiva en las lentes convergentes y negativa en las divergentes; dᵢ positiva significa imagen real (al otro lado de la lente) y negativa, imagen virtual. Un aumento negativo indica imagen invertida. Si en clase usas el convenio de normas DIN (1/s' − 1/s = 1/f', con la distancia del objeto negativa), los valores absolutos salen iguales; solo cambian los signos.</p>
+<p>La potencia de una lente, en dioptrías, es la inversa de la distancia focal en metros: P = 1 / f.</p>
+<h2>Casos de una lente convergente</h2>
+<ul>
+<li>Objeto más lejos que 2f: imagen real, invertida y menor (cámara de fotos).</li>
+<li>Entre f y 2f: real, invertida y mayor (proyector).</li>
+<li>Más cerca que f: virtual, derecha y mayor (lupa).</li>
+</ul>
+<p>Una lente divergente siempre da una imagen virtual, derecha y menor.</p>
+<h2>Ejemplo</h2>
+<p>Lente convergente de f = 10 cm y objeto a 30 cm: 1/dᵢ = 1/10 − 1/30 = 2/30, así que dᵢ = <strong>15 cm</strong>. El aumento es −15/30 = <strong>−0,5</strong>: imagen real, invertida y de la mitad de tamaño (2 cm para un objeto de 4 cm). La lente tiene 10 dioptrías.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significan las dioptrías de unas gafas?</summary><p>Son la potencia de la lente: 1 / f en metros. Unas gafas de −2 dioptrías tienen lentes divergentes de 50 cm de distancia focal, para corregir la miopía. Las positivas son convergentes y corrigen la hipermetropía y la vista cansada.</p></details><details><summary>¿Por qué una lupa aumenta?</summary><p>Porque el objeto está más cerca que la distancia focal: la lente forma una imagen virtual, derecha y mayor, que el ojo ve como si estuviera detrás del objeto.</p></details><details><summary>¿Sirve para espejos?</summary><p>La ecuación de los espejos esféricos tiene la misma forma (1/f = 1/dₒ + 1/dᵢ, con f = R/2), aunque en un espejo la imagen real se forma delante, del mismo lado que el objeto.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-snell/"><strong>Calculadora de la ley de Snell (refracción de la luz)</strong><span>Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.</span></a><a class="tarjeta" href="../energia-foton/"><strong>Calculadora de la energía de un fotón</strong><span>Calcula la energía de un fotón en julios y electronvoltios a partir de su longitud de onda o su frecuencia, y su zona del espectro (visible, UV, rayos X…).</span></a><a class="tarjeta" href="../notacion-cientifica/"><strong>Calculadora de notación científica</strong><span>Pasa un número a notación científica (3,45 × 10⁻⁴) o de notación científica a número decimal normal, con la mantisa y el exponente.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "f", "tipo": "numero"}, {"id": "do", "tipo": "numero"}, {"id": "h", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.f > 0)) return "La distancia focal tiene que ser mayor que 0.";
+if (!(v.do > 0)) return "La distancia del objeto tiene que ser mayor que 0.";
+var f = v.tipo === "div" ? -v.f : v.f;
+var pot = 100 / f;
+if (Math.abs(v.do - f) < 1e-12) return [["Imagen", "No se forma: con el objeto en el foco, los rayos salen paralelos (imagen en el infinito)", "texto"], ["Potencia de la lente (dioptrías)", pot, "num"]];
+var di = 1 / (1 / f - 1 / v.do), m = -di / v.do;
+return [["Distancia de la imagen a la lente (cm)", di, "num"], ["Aumento", m, "num"], ["Altura de la imagen (cm)", Math.abs(m * v.h), "num"],
+        ["Tipo de imagen", (di > 0 ? "Real (al otro lado de la lente, se puede proyectar)" : "Virtual (del mismo lado que el objeto)") + ", " + (m < 0 ? "invertida" : "derecha") + ", " + (Math.abs(m) > 1 ? "mayor" : Math.abs(m) < 1 ? "menor" : "del mismo tamaño"), "texto"],
+        ["Potencia de la lente (dioptrías)", pot, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

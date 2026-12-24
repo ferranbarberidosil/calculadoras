@@ -1096,4 +1096,253 @@ return [["Fuerza eléctrica (N)", g(Math.abs(F)), "texto"],
         ],
         "relacionadas": ["fuerza-gravitatoria", "ley-de-ohm", "notacion-cientifica"],
     },
+{
+        "slug": "fuerza-centripeta",
+        "titulo": "Calculadora de fuerza y aceleración centrípeta",
+        "titulo_seo": "Fuerza centrípeta: F = m · v² / r, aceleración y velocidad angular",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza y la aceleración centrípeta de un objeto que gira, a partir de la masa, el radio y la velocidad, el periodo o las revoluciones por minuto.",
+        "palabras": ["fuerza centripeta", "aceleracion centripeta", "f = m v2 / r", "movimiento circular uniforme", "fuerza en una curva", "velocidad angular"],
+        "intro": "Pon la masa, el radio del giro y cómo de rápido gira: con la velocidad, con el tiempo de una vuelta o con las revoluciones por minuto.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa", "valor": 1000, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "r", "etiqueta": "Radio del giro", "valor": 50, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "dato", "etiqueta": "¿Qué dato de la rapidez tienes?", "tipo": "opciones", "valor": "kmh",
+             "opciones": [("ms", "Velocidad en m/s"), ("kmh", "Velocidad en km/h"), ("T", "Tiempo de una vuelta (s)"), ("rpm", "Revoluciones por minuto")]},
+            {"id": "x", "etiqueta": "Velocidad", "valor": 72, "paso": "any", "min": 0,
+             "segun": {"dato": {"T": "Tiempo de una vuelta", "rpm": "Revoluciones por minuto"}}},
+        ],
+        "calculo": r"""
+if (!(v.m > 0) || !(v.r > 0)) return "La masa y el radio tienen que ser mayores que 0.";
+if (!(v.x > 0)) return "Pon un valor mayor que 0.";
+var w;
+if (v.dato === "ms") w = v.x / v.r; else if (v.dato === "kmh") w = v.x / 3.6 / v.r;
+else if (v.dato === "T") w = 2 * Math.PI / v.x; else w = v.x * 2 * Math.PI / 60;
+var vel = w * v.r, ac = w * w * v.r, F = v.m * ac;
+return [["Fuerza centrípeta (N)", F, "num"], ["Aceleración centrípeta (m/s²)", ac, "num"],
+        ["Aceleración en g", ac / 9.80665, "num"], ["Velocidad lineal (m/s)", vel, "num"], ["Velocidad lineal (km/h)", vel * 3.6, "num"],
+        ["Velocidad angular (rad/s)", w, "num"], ["Tiempo de una vuelta (s)", 2 * Math.PI / w, "num"], ["Revoluciones por minuto", w * 60 / (2 * Math.PI), "num"]];
+""",
+        "explicacion": """
+<h2>Qué es la fuerza centrípeta</h2>
+<p>Un objeto que gira en círculo cambia de dirección sin parar, aunque vaya siempre a la misma velocidad. Para eso necesita una fuerza que tire de él hacia el centro: la <strong>fuerza centrípeta</strong>. En un coche que toma una curva la ponen los neumáticos; en un satélite, la gravedad; en una honda, la cuerda.</p>
+<code class="formula">a = v² / r = ω² · r      F = m · v² / r</code>
+<p>Si solo sabes cuánto tarda en dar una vuelta (T) o las revoluciones por minuto, primero se calcula la velocidad angular: ω = 2π / T o ω = rpm · 2π / 60. La velocidad lineal es v = ω · r.</p>
+<h2>Ejemplo</h2>
+<p>Un coche de 1000 kg toma una curva de 50 m de radio a 72 km/h (20 m/s). La aceleración centrípeta es 20² / 50 = <strong>8 m/s²</strong>, unos 0,82 g, y los neumáticos tienen que hacer una fuerza de <strong>8000 N</strong> hacia el centro de la curva. En asfalto mojado puede que no lo consigan.</p>
+<h2>Cómo leer el resultado</h2>
+<p>La fuerza crece con el cuadrado de la velocidad: a doble velocidad, cuatro veces más fuerza. Por eso reducir un poco la velocidad en una curva da mucho margen de agarre.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre fuerza centrípeta y centrífuga?", "La centrípeta es la fuerza real que tira hacia el centro. La centrífuga es la sensación de ser empujado hacia fuera que notas dentro del objeto que gira: es tu propia inercia, que tiende a seguir en línea recta."),
+            ("¿Qué pasa si falta fuerza centrípeta?", "El objeto deja de girar y sale por la tangente, en línea recta. Es lo que le pasa a un coche que se sale en una curva cuando las ruedas pierden agarre."),
+            ("¿Cuántas g aguanta una persona?", "Sentada, unos 4-5 g de forma continua sin traje especial; los pilotos de caza aguantan hasta 9 g con traje anti-g y entrenamiento. Una curva normal en coche no pasa de 0,5-0,8 g."),
+        ],
+        "relacionadas": ["segunda-ley-newton", "velocidad-angular-rpm", "tiro-parabolico", "periodo-pendulo"],
+    },
+    {
+        "slug": "plano-inclinado-rozamiento",
+        "titulo": "Calculadora de plano inclinado con rozamiento",
+        "titulo_seo": "Plano inclinado con rozamiento: fuerzas, aceleración y velocidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza normal, el rozamiento, la aceleración y la velocidad final de un cuerpo en un plano inclinado, con o sin una fuerza que tire hacia arriba.",
+        "palabras": ["plano inclinado", "plano inclinado con rozamiento", "fuerza de rozamiento", "coeficiente de rozamiento", "aceleracion plano inclinado", "fuerza normal"],
+        "intro": "Pon la masa, el ángulo de la rampa y los coeficientes de rozamiento. Si alguien tira del cuerpo hacia arriba, paralelo a la rampa, pon esa fuerza.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa", "valor": 10, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ang", "etiqueta": "Ángulo de la rampa", "valor": 30, "paso": "any", "min": 0, "max": 90, "unidad": "°"},
+            {"id": "us", "etiqueta": "Coeficiente de rozamiento estático", "valor": 0.5, "paso": "any", "min": 0,
+             "ayuda": "El que hay que vencer para que empiece a moverse. Madera sobre madera: 0,3-0,5."},
+            {"id": "uk", "etiqueta": "Coeficiente de rozamiento dinámico", "valor": 0.4, "paso": "any", "min": 0,
+             "ayuda": "El que frena cuando ya se mueve. Suele ser algo menor que el estático."},
+            {"id": "F", "etiqueta": "Fuerza que tira hacia arriba de la rampa", "valor": 0, "paso": "any", "min": 0, "unidad": "N"},
+            {"id": "L", "etiqueta": "Longitud de la rampa", "valor": 5, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "Para calcular el tiempo y la velocidad al final, partiendo del reposo."},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "La masa tiene que ser mayor que 0.";
+if (!(v.ang >= 0 && v.ang < 90)) return "El ángulo tiene que estar entre 0 y 89,9°.";
+if (!(v.us >= 0) || !(v.uk >= 0) || !(v.F >= 0)) return "Los coeficientes y la fuerza no pueden ser negativos.";
+var g = 9.81, t = v.ang * Math.PI / 180, P = v.m * g;
+var Px = P * Math.sin(t), N = P * Math.cos(t), neta = Px - v.F;
+var r = [["Peso (N)", P, "num"], ["Componente del peso a lo largo de la rampa (N)", Px, "num"], ["Fuerza normal (N)", N, "num"]];
+if (Math.abs(neta) <= v.us * N) {
+  r.unshift(["Resultado", "No se mueve: el rozamiento estático lo sujeta", "texto"]);
+  r.push(["Rozamiento que hace falta para sujetarlo (N)", Math.abs(neta), "num"], ["Rozamiento estático máximo (N)", v.us * N, "num"],
+         ["Fuerza mínima para subirlo (N)", Px + v.us * N, "num"], ["Ángulo a partir del cual desliza solo (°)", Math.atan(v.us) * 180 / Math.PI, "num"]);
+  return r;
+}
+var fr = v.uk * N, a = (Math.abs(neta) - fr) / v.m;
+if (a < 0) a = 0;
+r.unshift(["Resultado", neta > 0 ? "Baja por la rampa" : "Sube por la rampa", "texto"]);
+r.push(["Fuerza de rozamiento dinámico (N)", fr, "num"], ["Aceleración (m/s²)", a, "num"]);
+if (v.L > 0 && a > 0) { var tt = Math.sqrt(2 * v.L / a); r.push(["Tiempo en recorrer la rampa (s)", tt, "num"], ["Velocidad al final (m/s)", a * tt, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Fuerzas en un plano inclinado</h2>
+<p>El peso de un cuerpo sobre una rampa de ángulo θ se descompone en dos partes:</p>
+<code class="formula">a lo largo de la rampa: m · g · sen θ      contra la rampa: N = m · g · cos θ</code>
+<p>La rampa empuja con la fuerza normal N, y el rozamiento se opone al movimiento con una fuerza de hasta μ · N. Mientras la fuerza que tiende a moverlo no supere el rozamiento estático máximo (μₑ · N), el cuerpo se queda quieto. Cuando se mueve, el rozamiento pasa a ser el dinámico (μd · N):</p>
+<code class="formula">a = (m · g · sen θ − F − μd · m · g · cos θ) / m</code>
+<p>(si baja; si una fuerza F lo sube, se cambia el sentido y el rozamiento sigue oponiéndose al movimiento). Sin fuerza externa, el cuerpo empieza a deslizar solo cuando tan θ supera μₑ. Partiendo del reposo, el tiempo en recorrer la rampa es t = √(2L / a) y la velocidad al final, v = a · t. Se usa g = 9,81 m/s².</p>
+<h2>Ejemplo</h2>
+<p>Una caja de 10 kg en una rampa de 30° con μₑ = 0,5 y μd = 0,4. La componente del peso es 49,05 N y la normal, 84,96 N. El rozamiento estático puede sujetar hasta 42,48 N, menos de 49,05, así que <strong>desliza</strong>. Con el dinámico (33,98 N) queda una fuerza neta de 15,07 N: a = <strong>1,51 m/s²</strong>. En 5 m tarda 2,58 s y llega a 3,88 m/s.</p>
+""",
+        "faq": [
+            ("¿Qué valores tiene el coeficiente de rozamiento?", "Orientativos: caucho sobre asfalto seco 0,7-0,9; madera sobre madera 0,25-0,5; acero sobre acero 0,6 en seco y 0,1 lubricado; hielo 0,02-0,1. El dinámico suele ser algo menor que el estático."),
+            ("¿Por qué no depende la aceleración de la masa?", "Sin fuerza externa, tanto la componente del peso como el rozamiento son proporcionales a la masa, así que se simplifica: a = g · (sen θ − μd · cos θ). Una caja ligera y una pesada del mismo material bajan igual."),
+            ("¿Cómo mido el coeficiente de rozamiento estático?", "Pon el objeto sobre una tabla y ve inclinándola despacio. En el momento en que empieza a deslizar, el coeficiente es la tangente de ese ángulo."),
+        ],
+        "relacionadas": ["segunda-ley-newton", "mrua-aceleracion", "trabajo-y-potencia-fisica", "energia-cinetica-potencial"],
+    },
+    {
+        "slug": "lentes-distancia-focal",
+        "titulo": "Calculadora de lentes delgadas: imagen y aumento",
+        "titulo_seo": "Ecuación de las lentes delgadas: distancia imagen y aumento",
+        "categoria": "ciencia",
+        "descripcion": "Calcula dónde se forma la imagen de una lente convergente o divergente, su aumento, su tamaño y si es real o virtual, con la ecuación de las lentes delgadas.",
+        "palabras": ["lentes delgadas", "ecuacion de las lentes", "distancia focal", "aumento lateral", "lente convergente", "lente divergente", "dioptrias"],
+        "intro": "Pon la distancia focal de la lente (negativa si es divergente), la distancia a la que está el objeto y su altura.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de lente", "tipo": "opciones", "valor": "conv",
+             "opciones": [("conv", "Convergente (lupa, lente de una cámara)"), ("div", "Divergente (gafas para miopía)")]},
+            {"id": "f", "etiqueta": "Distancia focal (sin signo)", "valor": 10, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "do", "etiqueta": "Distancia del objeto a la lente", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Altura del objeto", "valor": 4, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+if (!(v.f > 0)) return "La distancia focal tiene que ser mayor que 0.";
+if (!(v.do > 0)) return "La distancia del objeto tiene que ser mayor que 0.";
+var f = v.tipo === "div" ? -v.f : v.f;
+var pot = 100 / f;
+if (Math.abs(v.do - f) < 1e-12) return [["Imagen", "No se forma: con el objeto en el foco, los rayos salen paralelos (imagen en el infinito)", "texto"], ["Potencia de la lente (dioptrías)", pot, "num"]];
+var di = 1 / (1 / f - 1 / v.do), m = -di / v.do;
+return [["Distancia de la imagen a la lente (cm)", di, "num"], ["Aumento", m, "num"], ["Altura de la imagen (cm)", Math.abs(m * v.h), "num"],
+        ["Tipo de imagen", (di > 0 ? "Real (al otro lado de la lente, se puede proyectar)" : "Virtual (del mismo lado que el objeto)") + ", " + (m < 0 ? "invertida" : "derecha") + ", " + (Math.abs(m) > 1 ? "mayor" : Math.abs(m) < 1 ? "menor" : "del mismo tamaño"), "texto"],
+        ["Potencia de la lente (dioptrías)", pot, "num"]];
+""",
+        "explicacion": """
+<h2>La ecuación de las lentes delgadas</h2>
+<p>Relaciona la distancia focal f con la distancia del objeto a la lente (dₒ) y la de la imagen (dᵢ):</p>
+<code class="formula">1/f = 1/dₒ + 1/dᵢ      aumento = −dᵢ / dₒ</code>
+<p>Se usa el convenio «real es positivo»: f es positiva en las lentes convergentes y negativa en las divergentes; dᵢ positiva significa imagen real (al otro lado de la lente) y negativa, imagen virtual. Un aumento negativo indica imagen invertida. Si en clase usas el convenio de normas DIN (1/s' − 1/s = 1/f', con la distancia del objeto negativa), los valores absolutos salen iguales; solo cambian los signos.</p>
+<p>La potencia de una lente, en dioptrías, es la inversa de la distancia focal en metros: P = 1 / f.</p>
+<h2>Casos de una lente convergente</h2>
+<ul>
+<li>Objeto más lejos que 2f: imagen real, invertida y menor (cámara de fotos).</li>
+<li>Entre f y 2f: real, invertida y mayor (proyector).</li>
+<li>Más cerca que f: virtual, derecha y mayor (lupa).</li>
+</ul>
+<p>Una lente divergente siempre da una imagen virtual, derecha y menor.</p>
+<h2>Ejemplo</h2>
+<p>Lente convergente de f = 10 cm y objeto a 30 cm: 1/dᵢ = 1/10 − 1/30 = 2/30, así que dᵢ = <strong>15 cm</strong>. El aumento es −15/30 = <strong>−0,5</strong>: imagen real, invertida y de la mitad de tamaño (2 cm para un objeto de 4 cm). La lente tiene 10 dioptrías.</p>
+""",
+        "faq": [
+            ("¿Qué significan las dioptrías de unas gafas?", "Son la potencia de la lente: 1 / f en metros. Unas gafas de −2 dioptrías tienen lentes divergentes de 50 cm de distancia focal, para corregir la miopía. Las positivas son convergentes y corrigen la hipermetropía y la vista cansada."),
+            ("¿Por qué una lupa aumenta?", "Porque el objeto está más cerca que la distancia focal: la lente forma una imagen virtual, derecha y mayor, que el ojo ve como si estuviera detrás del objeto."),
+            ("¿Sirve para espejos?", "La ecuación de los espejos esféricos tiene la misma forma (1/f = 1/dₒ + 1/dᵢ, con f = R/2), aunque en un espejo la imagen real se forma delante, del mismo lado que el objeto."),
+        ],
+        "relacionadas": ["ley-de-snell", "energia-foton", "notacion-cientifica"],
+    },
+    {
+        "slug": "energia-foton",
+        "titulo": "Calculadora de la energía de un fotón",
+        "titulo_seo": "Energía de un fotón: E = h · f = h · c / λ, en julios y eV",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía de un fotón en julios y electronvoltios a partir de su longitud de onda o su frecuencia, y su zona del espectro (visible, UV, rayos X…).",
+        "palabras": ["energia de un foton", "e = h f", "constante de planck", "longitud de onda a energia", "electronvoltios foton", "espectro electromagnetico"],
+        "intro": "Elige qué dato tienes: la longitud de onda, la frecuencia o la energía en electronvoltios. Verás los otros dos y la zona del espectro.",
+        "campos": [
+            {"id": "dato", "etiqueta": "Dato que tienes", "tipo": "opciones", "valor": "nm",
+             "opciones": [("nm", "Longitud de onda en nanómetros (nm)"), ("m", "Longitud de onda en metros"), ("thz", "Frecuencia en terahercios (THz)"),
+                          ("hz", "Frecuencia en hercios (Hz)"), ("ev", "Energía en electronvoltios (eV)")]},
+            {"id": "x", "etiqueta": "Longitud de onda", "valor": 500, "paso": "any", "min": 0,
+             "segun": {"dato": {"thz": "Frecuencia", "hz": "Frecuencia", "ev": "Energía"}}},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Pon un valor mayor que 0.";
+var h = 6.62607015e-34, c = 299792458, e = 1.602176634e-19, NA = 6.02214076e23;
+var f;
+if (v.dato === "nm") f = c / (v.x * 1e-9); else if (v.dato === "m") f = c / v.x;
+else if (v.dato === "thz") f = v.x * 1e12; else if (v.dato === "hz") f = v.x; else f = v.x * e / h;
+var E = h * f, l = c / f;
+var g = function (y) { var a = Math.abs(y); if (a >= 1e-3 && a < 1e6) return y.toLocaleString("es-ES", { maximumSignificantDigits: 5 }); var s = y.toExponential(4).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var zona = l < 1e-11 ? "Rayos gamma" : l < 1e-8 ? "Rayos X" : l < 380e-9 ? "Ultravioleta" : l <= 750e-9 ? "Luz visible" : l < 1e-3 ? "Infrarrojo" : l < 1 ? "Microondas" : "Ondas de radio";
+if (zona === "Luz visible") { var n = l * 1e9; zona += " (" + (n < 450 ? "violeta" : n < 485 ? "azul" : n < 500 ? "cian" : n < 565 ? "verde" : n < 590 ? "amarillo" : n < 625 ? "naranja" : "rojo") + ")"; }
+return [["Energía del fotón (J)", g(E), "texto"], ["Energía del fotón (eV)", g(E / e), "texto"],
+        ["Longitud de onda", l >= 1e-3 ? g(l) + " m" : g(l * 1e9) + " nm", "texto"], ["Frecuencia (Hz)", g(f), "texto"],
+        ["Zona del espectro", zona, "texto"], ["Energía de un mol de fotones (kJ/mol)", g(E * NA / 1000), "texto"]];
+""",
+        "explicacion": """
+<h2>La energía de un fotón</h2>
+<p>La luz y el resto de la radiación electromagnética viajan en paquetes de energía llamados fotones. La energía de cada uno depende solo de su frecuencia (relación de Planck-Einstein):</p>
+<code class="formula">E = h · f = h · c / λ</code>
+<p>donde h = 6,62607015 × 10⁻³⁴ J·s es la constante de Planck, c = 299 792 458 m/s la velocidad de la luz y λ la longitud de onda. Para pasar de julios a electronvoltios se divide entre 1,602176634 × 10⁻¹⁹. Son los valores exactos del Sistema Internacional desde 2019.</p>
+<p>Un atajo útil: E (eV) ≈ 1240 / λ (nm).</p>
+<h2>Ejemplo</h2>
+<p>Luz verde de 500 nm: E = 6,626 × 10⁻³⁴ · 2,998 × 10⁸ / 5 × 10⁻⁷ = <strong>3,97 × 10⁻¹⁹ J</strong>, que son <strong>2,48 eV</strong>. Su frecuencia es 6,0 × 10¹⁴ Hz y un mol de esos fotones lleva 239 kJ.</p>
+<h2>Cómo leer el resultado</h2>
+<p>A menor longitud de onda, más energía por fotón. Los fotones ultravioleta (más de unos 3,3 eV) ya pueden romper enlaces químicos y dañar la piel; los de rayos X y gamma, de miles o millones de eV, son radiación ionizante. Los de radio y microondas tienen muy poca energía cada uno.</p>
+""",
+        "faq": [
+            ("¿Qué es un electronvoltio?", "La energía que gana un electrón al atravesar una diferencia de potencial de 1 voltio: 1,602 × 10⁻¹⁹ julios. Es una unidad cómoda para la energía de los fotones y las partículas."),
+            ("¿Por qué la luz azul tiene más energía que la roja?", "Porque su longitud de onda es más corta (unos 470 nm frente a unos 680 nm) y la energía es inversamente proporcional a la longitud de onda: un fotón azul lleva casi 1,5 veces la energía de uno rojo."),
+            ("¿Qué zona del espectro es dañina?", "La radiación a partir del ultravioleta, porque cada fotón tiene energía suficiente para alterar moléculas como el ADN. La luz visible, el infrarrojo y las ondas de radio no son ionizantes."),
+        ],
+        "relacionadas": ["efecto-doppler", "ley-de-snell", "notacion-cientifica", "lentes-distancia-focal"],
+    },
+    {
+        "slug": "velocidad-orbital-escape",
+        "titulo": "Calculadora de velocidad orbital y de escape",
+        "titulo_seo": "Velocidad orbital y velocidad de escape de la Tierra y otros planetas",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad orbital, la velocidad de escape, el periodo de una órbita y la gravedad a una altura sobre la Tierra, la Luna, Marte u otros planetas.",
+        "palabras": ["velocidad de escape", "velocidad orbital", "velocidad de escape de la tierra", "periodo orbital", "orbita circular", "gravedad a una altura"],
+        "intro": "Elige el planeta y la altura de la órbita sobre su superficie. Con altura 0 verás la velocidad de escape desde el suelo.",
+        "campos": [
+            {"id": "astro", "etiqueta": "Planeta o astro", "tipo": "opciones", "valor": "tierra",
+             "opciones": [("tierra", "Tierra"), ("luna", "Luna"), ("marte", "Marte"), ("venus", "Venus"), ("mercurio", "Mercurio"),
+                          ("jupiter", "Júpiter"), ("saturno", "Saturno"), ("sol", "Sol"), ("otro", "Otro")]},
+            {"id": "mt", "etiqueta": "Masa", "valor": 1, "paso": "any", "min": 0, "unidad": "masas terrestres",
+             "segun": {"astro": {"tierra": None, "luna": None, "marte": None, "venus": None, "mercurio": None, "jupiter": None, "saturno": None, "sol": None}}},
+            {"id": "rad", "etiqueta": "Radio", "valor": 6371, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"astro": {"tierra": None, "luna": None, "marte": None, "venus": None, "mercurio": None, "jupiter": None, "saturno": None, "sol": None}}},
+            {"id": "alt", "etiqueta": "Altura de la órbita sobre la superficie", "valor": 400, "paso": "any", "min": 0, "unidad": "km",
+             "ayuda": "Estación Espacial Internacional: unos 400 km. Órbita geoestacionaria: 35 786 km."},
+        ],
+        "calculo": r"""
+var d = { tierra: [3.986004418e14, 6371], luna: [4.9048695e12, 1737.4], marte: [4.282837e13, 3389.5], venus: [3.24859e14, 6051.8],
+          mercurio: [2.2032e13, 2439.7], jupiter: [1.26686534e17, 69911], saturno: [3.7931187e16, 58232], sol: [1.32712440018e20, 695700] }[v.astro];
+var GM, R;
+if (v.astro === "otro") { if (!(v.mt > 0) || !(v.rad > 0)) return "Pon la masa y el radio del astro."; GM = v.mt * 3.986004418e14; R = v.rad; }
+else { GM = d[0]; R = d[1]; }
+if (!(v.alt >= 0)) return "La altura no puede ser negativa.";
+var r = (R + v.alt) * 1000, vo = Math.sqrt(GM / r), ve = Math.sqrt(2 * GM / r), T = 2 * Math.PI * r / vo;
+var f = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h >= 48 ? (s / 86400).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " días" : h + " h " + m + " min"; };
+return [["Velocidad orbital (km/s)", vo / 1000, "num"], ["Velocidad orbital (km/h)", vo * 3.6, "int"],
+        ["Velocidad de escape (km/s)", ve / 1000, "num"], ["Periodo de la órbita", f(T), "texto"],
+        ["Vueltas al día", 86400 / T, "num"], ["Gravedad a esa altura (m/s²)", GM / (r * r), "num"],
+        ["Distancia al centro del astro (km)", r / 1000, "int"]];
+""",
+        "explicacion": """
+<h2>Velocidad orbital</h2>
+<p>Un satélite en órbita circular está cayendo continuamente, pero va tan rápido de lado que nunca llega al suelo. La gravedad hace de fuerza centrípeta, y de ahí sale la velocidad que necesita a una distancia r del centro del planeta:</p>
+<code class="formula">v orbital = √(G · M / r)      periodo = 2π · r / v</code>
+<h2>Velocidad de escape</h2>
+<p>Es la velocidad mínima para alejarse para siempre sin más impulso (sin contar el rozamiento del aire). Es √2 veces la orbital a la misma distancia:</p>
+<code class="formula">v escape = √(2 · G · M / r)</code>
+<p>La calculadora usa el parámetro gravitacional G · M de cada astro (para la Tierra, 3,986 × 10¹⁴ m³/s²) y su radio medio. La distancia r es el radio más la altura.</p>
+<h2>Ejemplo</h2>
+<p>La Estación Espacial Internacional orbita a unos 400 km, a 6771 km del centro de la Tierra: v = √(3,986 × 10¹⁴ / 6,771 × 10⁶) = <strong>7,67 km/s</strong> (unos 27 600 km/h) y da una vuelta cada <strong>92 minutos</strong>. Desde la superficie, la velocidad de escape de la Tierra es de <strong>11,2 km/s</strong>.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Cuanto más alta la órbita, más lenta y más larga. A 35 786 km el periodo coincide con un día: es la órbita geoestacionaria, donde el satélite parece quieto en el cielo. Los cálculos son para órbitas circulares e ignoran el aire y la rotación del planeta.</p>
+""",
+        "faq": [
+            ("¿Cuál es la velocidad de escape de la Tierra?", "Unos 11,2 km/s (40 300 km/h) desde la superficie. La de la Luna es de 2,4 km/s y la de Marte, de 5,0 km/s."),
+            ("¿Por qué los cohetes no salen a la velocidad de escape?", "Porque no tienen que hacerlo de golpe: un cohete va acelerando durante el ascenso. Además, para quedarse en órbita basta con la velocidad orbital, unos 7,8 km/s en órbita baja."),
+            ("¿La velocidad de escape depende de la masa del objeto?", "No. Una pelota y una nave necesitan la misma velocidad de escape; lo que cambia es la energía necesaria para alcanzarla, que sí es proporcional a la masa."),
+        ],
+        "relacionadas": ["fuerza-gravitatoria", "fuerza-centripeta", "tiro-parabolico", "notacion-cientifica"],
+    },
 ]

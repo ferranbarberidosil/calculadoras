@@ -925,3 +925,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tiempo-transferencia-usb — publicada el 2026-12-24
 - [x] expresion-cron — publicada el 2026-12-24
 - [x] generador-uuid — publicada el 2026-12-24
+- [x] fuerza-centripeta — publicada el 2026-12-24
+- [x] plano-inclinado-rozamiento — publicada el 2026-12-24
+- [x] lentes-distancia-focal — publicada el 2026-12-24
+- [x] energia-foton — publicada el 2026-12-24
+- [x] velocidad-orbital-escape — publicada el 2026-12-24
