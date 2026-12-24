@@ -703,4 +703,142 @@ return [["Ping mínimo: ida y vuelta (ms)", ida * 2, "num"], ["Latencia solo de 
         ],
         "relacionadas": ["velocidad-internet-necesaria", "megabits-a-megabytes", "uptime-disponibilidad"],
     },
+    {
+        "slug": "ancho-banda-necesario",
+        "titulo": "Calculadora de ancho de banda de subida (cámaras, directos y videollamadas)",
+        "titulo_seo": "Ancho de banda de subida necesario para cámaras IP, streaming y videollamadas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos megas de subida necesitas para cámaras de vigilancia, emitir en directo y hacer videollamadas a la vez, y los datos que gastan al mes.",
+        "palabras": ["ancho de banda necesario", "megas de subida", "ancho de banda camaras ip", "velocidad subida streaming", "subida para videollamadas", "mbps camaras vigilancia", "ancho de banda twitch"],
+        "intro": "La subida es el cuello de botella cuando envías vídeo desde casa o la oficina. Cuenta lo que se envía a la vez en el peor momento.",
+        "campos": [
+            {"id": "cam", "etiqueta": "Cámaras IP que se ven desde fuera a la vez", "valor": 2, "paso": 1, "min": 0},
+            {"id": "camres", "etiqueta": "Calidad de las cámaras", "tipo": "opciones", "valor": "1080h264",
+             "opciones": [("720", "720p (1,5 Mbps)"), ("1080h264", "1080p en H.264 (4 Mbps)"), ("1080h265", "1080p en H.265 (2 Mbps)"), ("4k", "4K en H.265 (8 Mbps)")]},
+            {"id": "dir", "etiqueta": "Emisiones en directo a la vez", "valor": 1, "paso": 1, "min": 0,
+             "ayuda": "Twitch, YouTube, misas o eventos en streaming."},
+            {"id": "dirres", "etiqueta": "Calidad del directo", "tipo": "opciones", "valor": "1080",
+             "opciones": [("720", "720p a 30 fps (4 Mbps)"), ("1080", "1080p a 30 fps (6 Mbps)"), ("108060", "1080p a 60 fps (9 Mbps)"), ("4k", "4K (25 Mbps)")]},
+            {"id": "vid", "etiqueta": "Videollamadas con vídeo a la vez", "valor": 2, "paso": 1, "min": 0,
+             "ayuda": "Unos 3 Mbps de subida cada una en HD."},
+            {"id": "margen", "etiqueta": "Margen de seguridad", "valor": 30, "paso": 5, "min": 0, "unidad": "%",
+             "ayuda": "La subida real varía; se recomienda dejar un 25-50 % libre."},
+        ],
+        "calculo": r"""
+if (v.cam < 0 || v.dir < 0 || v.vid < 0 || v.margen < 0) return "Los valores no pueden ser negativos.";
+var bc = {"720": 1.5, "1080h264": 4, "1080h265": 2, "4k": 8}[v.camres];
+var bd = {"720": 4, "1080": 6, "108060": 9, "4k": 25}[v.dirres];
+var c = v.cam * bc, d = v.dir * bd, l = v.vid * 3, tot = c + d + l;
+var gbCam = c / 8 * 3600 * 24 * 30 / 1000;
+return [["Subida recomendada (Mbps)", tot * (1 + v.margen / 100), "num"],
+        ["Subida que se usa sin margen (Mbps)", tot, "num"],
+        ["De las cámaras (Mbps)", c, "num"], ["De los directos (Mbps)", d, "num"], ["De las videollamadas (Mbps)", l, "num"],
+        ["Datos al mes si las cámaras emiten sin parar (GB)", gbCam, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suma la tasa de bits de cada cosa que envía vídeo a la vez y se añade un margen:</p>
+<code class="formula">subida = cámaras · tasa de cámara + directos · tasa de directo + videollamadas · 3 Mbps &nbsp;&nbsp; recomendada = subida · (1 + margen)</code>
+<p>Las tasas son valores típicos: una cámara 1080p en H.264 envía unos 4 Mbps y en H.265, que comprime el doble, unos 2 Mbps. Un directo en 1080p a 30 fotogramas por segundo suele ir a unos 6 Mbps, y una videollamada en HD gasta unos 3 Mbps de subida.</p>
+<h2>Ejemplo</h2>
+<p>Dos cámaras 1080p en H.264 (8 Mbps), un directo en 1080p (6 Mbps) y dos videollamadas (6 Mbps) suman 20 Mbps. Con un 30 % de margen necesitas <strong>26 Mbps de subida</strong>.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Compara la cifra con la velocidad de <strong>subida</strong> de tu conexión, no con la de bajada: en fibra suelen ser iguales, pero en ADSL, cable, 4G o satélite la subida es mucho menor. Las cámaras que solo graban en un grabador local no gastan subida hasta que las miras desde fuera.</p>
+""",
+        "faq": [
+            ("¿Qué subida necesito para hacer directos en Twitch o YouTube?", "Para 1080p a 30 fps bastan unos 6 Mbps de tasa de vídeo, así que conviene tener al menos 8-10 Mbps de subida estables. Para 1080p a 60 fps o 4K hace falta bastante más."),
+            ("¿Cuánta subida gasta una cámara de vigilancia?", "Depende de la resolución, el códec y el movimiento: entre 1 y 2 Mbps en 720p, de 2 a 4 Mbps en 1080p y de 6 a 10 Mbps en 4K. Muchas cámaras permiten bajar la tasa de bits en la configuración."),
+            ("¿Por qué se recomienda un margen?", "Porque la velocidad de subida real cambia a lo largo del día y otros dispositivos también suben datos (copias en la nube, fotos del móvil). Sin margen, el vídeo se corta o baja de calidad."),
+        ],
+        "relacionadas": ["velocidad-internet-necesaria", "megabits-a-megabytes", "tamano-archivo-video", "latencia-distancia"],
+    },
+    {
+        "slug": "vida-util-ssd",
+        "titulo": "Calculadora de vida útil de un SSD (TBW y DWPD)",
+        "titulo_seo": "Vida útil de un SSD: cuántos años dura según los TBW",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos años durará un SSD según su resistencia en TBW y los gigas que escribes al día, y su equivalencia en DWPD.",
+        "palabras": ["vida util ssd", "tbw ssd", "cuanto dura un ssd", "dwpd", "terabytes escritos", "desgaste ssd", "resistencia ssd"],
+        "intro": "Los fabricantes indican la resistencia de un SSD en TBW: los terabytes que se pueden escribir antes de que se gaste. Lo encontrarás en la ficha técnica o en la garantía.",
+        "campos": [
+            {"id": "tbw", "etiqueta": "Resistencia del SSD (TBW)", "valor": 600, "paso": "any", "min": 0, "unidad": "TB"},
+            {"id": "cap", "etiqueta": "Capacidad del SSD", "valor": 1000, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "gb", "etiqueta": "Datos que escribes al día", "valor": 30, "paso": "any", "min": 0, "unidad": "GB",
+             "ayuda": "Un uso normal de oficina escribe 10-30 GB al día; editar vídeo o descargar mucho, 100 GB o más."},
+            {"id": "gar", "etiqueta": "Años de garantía", "valor": 5, "paso": 1, "min": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+if (!(v.tbw > 0) || !(v.cap > 0) || !(v.gar > 0)) return "Pon los TBW, la capacidad y los años de garantía.";
+if (!(v.gb > 0)) return "Pon cuántos gigas escribes al día.";
+var anios = v.tbw * 1000 / v.gb / 365;
+var dwpd = v.tbw * 1000 / (v.cap * 365 * v.gar);
+return [["Vida estimada por escritura (años)", anios, "anios"],
+        ["Resistencia en DWPD (escrituras completas al día)", dwpd, "num"],
+        ["Parte de los TBW que gastas al año", v.gb * 365 / (v.tbw * 1000) * 100, "pct"],
+        ["Gigas al día que agotarían los TBW en la garantía", v.tbw * 1000 / (365 * v.gar), "int"],
+        ["Terabytes escritos al año", v.gb * 365 / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los TBW (terabytes escritos) son la cantidad total de datos que el fabricante garantiza que se pueden escribir en el SSD. Dividiendo por lo que escribes al día se obtiene la vida que da la memoria:</p>
+<code class="formula">años = TBW · 1000 / (GB al día · 365) &nbsp;&nbsp; DWPD = TBW · 1000 / (capacidad en GB · 365 · años de garantía)</code>
+<p>El DWPD indica cuántas veces se puede llenar el disco entero cada día durante la garantía. Los SSD de consumo suelen tener entre 0,3 y 1 DWPD; los de servidor, de 1 a 10.</p>
+<h2>Ejemplo</h2>
+<p>Un SSD de 1 TB con 600 TBW, escribiendo 30 GB al día: 600 000 / (30 · 365) = <strong>54,8 años</strong>. Su DWPD es 600 000 / (1000 · 365 · 5) = 0,33.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Con un uso normal, casi nunca se agotan los TBW antes de que el SSD se quede pequeño o anticuado. La cifra no tiene en cuenta otros fallos (controladora, electrónica), así que haz siempre copias de seguridad. El dato real de lo que llevas escrito lo da el propio disco en sus datos SMART.</p>
+""",
+        "faq": [
+            ("¿Qué pasa cuando un SSD llega a sus TBW?", "No se rompe de golpe: los TBW son el límite que cubre la garantía. Muchos discos siguen funcionando bastante más, pero a partir de ahí aumentan los errores y el riesgo de fallo."),
+            ("¿Cómo sé cuántos datos he escrito ya?", "Con programas que leen los datos SMART del disco, como CrystalDiskInfo en Windows o smartctl en Linux y macOS. Aparece como «Total Host Writes» o «Data Units Written»."),
+            ("¿Un SSD más grande dura más?", "Normalmente sí: los TBW suelen crecer con la capacidad, porque hay más celdas para repartir las escrituras."),
+        ],
+        "relacionadas": ["raid-capacidad", "copia-seguridad-tiempo", "coste-nube-almacenamiento"],
+    },
+    {
+        "slug": "autonomia-sai",
+        "titulo": "Calculadora de autonomía de un SAI (UPS)",
+        "titulo_seo": "Autonomía de un SAI: cuántos minutos aguanta según la batería y el consumo",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos minutos aguanta un SAI o UPS según sus baterías y lo que consumen los equipos conectados, y si su potencia es suficiente.",
+        "palabras": ["autonomia sai", "cuanto dura un sai", "ups autonomia", "calcular sai", "minutos sai", "sai va watts", "bateria sai"],
+        "intro": "Mira en la ficha del SAI la tensión y los amperios hora de su batería (muchos llevan una de 12 V y 7 o 9 Ah) y su potencia en VA.",
+        "campos": [
+            {"id": "w", "etiqueta": "Consumo de los equipos conectados", "valor": 100, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Un PC de oficina con monitor gasta 60-150 W; un router, 10-15 W."},
+            {"id": "volt", "etiqueta": "Tensión de cada batería", "valor": 12, "paso": "any", "min": 0, "unidad": "V"},
+            {"id": "ah", "etiqueta": "Capacidad de cada batería", "valor": 9, "paso": "any", "min": 0, "unidad": "Ah"},
+            {"id": "n", "etiqueta": "Número de baterías", "valor": 1, "paso": 1, "min": 1},
+            {"id": "va", "etiqueta": "Potencia del SAI", "valor": 600, "paso": "any", "min": 0, "unidad": "VA"},
+            {"id": "tipo", "etiqueta": "Tipo de batería", "tipo": "opciones", "valor": "plomo",
+             "opciones": [("plomo", "Plomo-ácido (la habitual)"), ("litio", "Litio (LiFePO4)")]},
+        ],
+        "calculo": r"""
+if (!(v.w > 0)) return "Pon el consumo de los equipos en vatios.";
+if (!(v.volt > 0) || !(v.ah > 0) || !(v.n >= 1) || !(v.va > 0)) return "Pon los datos de la batería y la potencia del SAI.";
+var wh = v.volt * v.ah * v.n, apr = v.tipo === "litio" ? 0.9 : 0.6, ef = 0.85;
+var util = wh * apr * ef, min = util / v.w * 60, maxW = v.va * 0.6;
+var r = [["Autonomía aproximada (minutos)", min, "int"], ["Energía de las baterías (Wh)", wh, "int"],
+         ["Energía aprovechable (Wh)", util, "int"], ["Potencia máxima del SAI (W, aprox.)", maxW, "int"],
+         ["Carga sobre el SAI", v.w / maxW * 100, "pct"]];
+if (v.w > maxW) r.unshift(["Aviso", "El consumo supera la potencia del SAI: se apagará o no arrancará. Necesitas uno más potente.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La energía de las baterías es la tensión por los amperios hora. No se aprovecha entera: el inversor pierde alrededor de un 15 % y las baterías de plomo, cuando se descargan deprisa, entregan bastante menos de su capacidad nominal (aquí se toma un 60 %; las de litio, un 90 %):</p>
+<code class="formula">minutos = V · Ah · baterías · aprovechamiento · 0,85 / consumo en W · 60</code>
+<p>La potencia en vatios que soporta un SAI suele ser alrededor del 60 % de sus VA; la cifra exacta viene en la ficha.</p>
+<h2>Ejemplo</h2>
+<p>Un SAI de 600 VA con una batería de 12 V y 9 Ah tiene 108 Wh. Aprovechables: 108 · 0,6 · 0,85 = 55 Wh. Con 100 W conectados aguanta unos <strong>33 minutos</strong>.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Es una estimación: la autonomía real baja con baterías viejas (duran de 3 a 5 años) y con el frío, y sube un poco si el consumo es muy bajo. Para una cifra fiable, consulta la tabla de autonomías del fabricante. Un SAI doméstico sirve sobre todo para guardar el trabajo y apagar con calma.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre VA y W?", "Los VA son la potencia aparente y los W la que realmente consumen los equipos. Un SAI de 600 VA suele dar unos 360 W. Elige siempre por vatios, con margen."),
+            ("¿Cuánto aguanta un SAI con un router?", "Un router y una ONT gastan unos 15-20 W en total, así que un SAI pequeño de 12 V y 7 Ah puede mantenerlos más de una hora."),
+            ("¿Cada cuánto hay que cambiar la batería?", "Las de plomo-ácido duran de 3 a 5 años según la temperatura y el uso. Si la autonomía baja mucho o el SAI avisa, toca cambiarla."),
+        ],
+        "relacionadas": ["consumo-ordenador", "fuente-alimentacion-pc", "autonomia-bateria-mah", "wh-a-mah"],
+    },
 ]

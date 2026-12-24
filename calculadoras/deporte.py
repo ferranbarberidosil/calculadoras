@@ -721,4 +721,213 @@ return r;
         ],
         "relacionadas": ["regla-de-tres", "porcentaje", "probabilidad"],
     },
+    {
+        "slug": "proteina-deportistas",
+        "titulo": "Calculadora de proteína diaria para deportistas",
+        "titulo_seo": "Cuánta proteína necesito al día si entreno: gramos según peso y objetivo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuántos gramos de proteína tomar al día y en cada comida según tu peso y tu entrenamiento, con las referencias de la ISSN y la EFSA.",
+        "palabras": ["proteina diaria deportistas", "cuanta proteina necesito", "gramos de proteina por kilo", "proteina para ganar musculo", "proteina por comida", "proteina definicion", "proteina gimnasio"],
+        "intro": "Elige el tipo de entrenamiento y tu objetivo. Si estás perdiendo grasa, pon también tu porcentaje de grasa corporal aproximado.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Peso corporal", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "obj", "etiqueta": "Actividad y objetivo", "tipo": "opciones", "valor": "fuerza",
+             "opciones": [("sed", "Sin entrenamiento (referencia para adultos)"), ("ejer", "Entreno con regularidad (resistencia, deportes de equipo)"),
+                          ("fuerza", "Entreno de fuerza para ganar músculo"), ("def", "Entreno de fuerza perdiendo grasa (dieta hipocalórica)")]},
+            {"id": "grasa", "etiqueta": "Porcentaje de grasa corporal", "valor": 20, "paso": "any", "min": 3, "max": 60, "unidad": "%",
+             "segun": {"obj": {"sed": None, "ejer": None, "fuerza": None}}},
+            {"id": "com", "etiqueta": "Comidas al día", "valor": 4, "paso": 1, "min": 1, "max": 8},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso en kilos.";
+if (!(v.com >= 1)) return "Pon al menos una comida al día.";
+var R = {sed: [0.83, 0.83], ejer: [1.4, 2.0], fuerza: [1.6, 2.2], def: [2.3, 3.1]}[v.obj];
+var base = v.peso;
+if (v.obj === "def") { if (!(v.grasa > 0 && v.grasa < 70)) return "Pon tu porcentaje de grasa corporal."; base = v.peso * (1 - v.grasa / 100); }
+var lo = R[0] * base, hi = R[1] * base, med = (lo + hi) / 2;
+var com = Math.max(med / v.com, 0.25 * v.peso);
+return [["Proteína al día", Math.round(lo) === Math.round(hi) ? Math.round(lo) + " g" : Math.round(lo) + " a " + Math.round(hi) + " g", "texto"],
+        ["Cantidad intermedia (g al día)", med, "int"],
+        ["Proteína por comida (g)", Math.min(com, med), "int"],
+        ["Gramos por kilo de peso corporal", med / v.peso, "num"],
+        ["Calorías que aporta (kcal)", med * 4, "int"]];
+""",
+        "explicacion": """
+<h2>De dónde salen las cifras</h2>
+<ul>
+<li><strong>Sin entrenamiento:</strong> la EFSA (Autoridad Europea de Seguridad Alimentaria, 2012) fija la ingesta de referencia de proteína para adultos en <strong>0,83 g por kilo</strong> al día.</li>
+<li><strong>Entreno regular:</strong> la postura oficial de la Sociedad Internacional de Nutrición Deportiva (ISSN, 2017) considera suficiente <strong>1,4 a 2,0 g/kg</strong> al día para la mayoría de las personas que hacen ejercicio.</li>
+<li><strong>Ganar músculo:</strong> se toma el tramo de 1,6 a 2,2 g/kg que recogen los estudios con entrenamiento de fuerza.</li>
+<li><strong>Perder grasa sin perder músculo:</strong> la ISSN cita <strong>2,3 a 3,1 g por kilo de masa magra</strong> en dietas hipocalóricas, por eso se usa tu peso sin la grasa.</li>
+</ul>
+<code class="formula">proteína al día = gramos por kilo · peso (o masa magra) &nbsp;&nbsp; por comida = total / comidas, con un mínimo de 0,25 g/kg</code>
+<p>La ISSN recomienda repartirla en tomas de unos 0,25 g por kilo (20-40 g) cada 3-4 horas.</p>
+<h2>Ejemplo</h2>
+<p>75 kg entrenando fuerza para ganar músculo: de 1,6 · 75 = 120 g a 2,2 · 75 = 165 g al día. La cantidad intermedia es <strong>143 g</strong>, unos 36 g en cada una de 4 comidas.</p>
+<h2>Ten en cuenta</h2>
+<p>Son referencias para adultos sanos. Si tienes una enfermedad renal o cualquier problema de salud, consulta a tu médico o a un dietista-nutricionista antes de subir la proteína.</p>
+""",
+        "faq": [
+            ("¿Hace falta tomar batidos de proteína?", "No. Son una forma cómoda de llegar a la cantidad, pero la misma proteína se puede tomar con carne, pescado, huevos, lácteos y legumbres."),
+            ("¿Cuánta proteína se aprovecha en una comida?", "No hay un límite fijo: el cuerpo absorbe toda la proteína, aunque para estimular el músculo se suelen recomendar tomas de 20-40 g repartidas a lo largo del día."),
+            ("¿Es malo tomar mucha proteína?", "En personas sanas, cantidades de hasta unos 3 g/kg no han mostrado efectos perjudiciales en los estudios recogidos por la ISSN. Con enfermedad renal hay que consultar al médico."),
+        ],
+        "relacionadas": ["macronutrientes", "calorias-diarias", "indice-masa-libre-grasa", "una-repeticion-maxima"],
+    },
+    {
+        "slug": "hidratacion-deporte",
+        "titulo": "Calculadora de hidratación en el deporte (tasa de sudoración)",
+        "titulo_seo": "Cuánto beber al hacer deporte: tasa de sudoración y litros por hora",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto sudas por hora pesándote antes y después de entrenar, y cuánto beber durante y después del ejercicio según el ACSM.",
+        "palabras": ["cuanto beber haciendo deporte", "tasa de sudoracion", "hidratacion deporte", "litros de agua por hora corriendo", "deshidratacion deporte", "cuanta agua beber en una maraton", "rehidratacion despues de entrenar"],
+        "intro": "Pésate sin ropa justo antes y justo después de un entrenamiento típico, secándote el sudor. Apunta lo que bebiste y si orinaste durante la sesión.",
+        "campos": [
+            {"id": "antes", "etiqueta": "Peso antes de entrenar", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "desp", "etiqueta": "Peso después de entrenar", "valor": 69, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "beb", "etiqueta": "Líquido que bebiste durante la sesión", "valor": 0.5, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "ori", "etiqueta": "Orina durante la sesión", "valor": 0, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "dur", "etiqueta": "Duración de la sesión", "valor": 60, "paso": 1, "min": 1, "unidad": "min"},
+            {"id": "prox", "etiqueta": "Duración de la próxima sesión o carrera", "valor": 90, "paso": 1, "min": 1, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.antes > 0) || !(v.desp > 0)) return "Pon tu peso antes y después de entrenar.";
+if (!(v.dur > 0) || !(v.prox > 0)) return "Pon la duración de las sesiones en minutos.";
+var sudor = v.antes - v.desp + v.beb - v.ori;
+if (sudor <= 0) return "Con estos datos no sale sudor: revisa los pesos y lo que bebiste.";
+var tasa = sudor / (v.dur / 60), perd = (v.antes - v.desp) / v.antes * 100;
+var total = tasa * v.prox / 60, permitido = 0.02 * v.antes;
+var beber = Math.max(0, total - permitido) / (v.prox / 60);
+var est = perd >= 2 ? "Perdiste un 2 % o más de tu peso: bebe más durante el ejercicio." : perd < 0 ? "Ganaste peso: bebiste más de lo que sudaste. No hace falta beber tanto." : "Pérdida por debajo del 2 %: buena hidratación.";
+return [["Tasa de sudoración (litros por hora)", tasa, "num"], ["Peso perdido en la sesión", perd, "pct"], ["Valoración", est, "texto"],
+        ["Bebe al menos en la próxima sesión (litros por hora)", beber, "num"],
+        ["Sin pasar de (litros por hora)", tasa, "num"],
+        ["Para recuperar después (litros)", Math.max(0, v.antes - v.desp) * 1.5, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que pierdes de peso en una sesión es casi todo agua de sudor. Sumando lo que bebiste y restando lo que orinaste, sale lo que sudaste:</p>
+<code class="formula">sudor (L) = peso antes − peso después + líquido bebido − orina &nbsp;&nbsp; tasa = sudor / horas</code>
+<p>La postura del Colegio Americano de Medicina del Deporte (ACSM, «Exercise and Fluid Replacement», 2007) recomienda beber durante el ejercicio lo necesario para no perder más del <strong>2 % del peso corporal</strong>, sin beber más de lo que se suda. Después, aconseja tomar alrededor de <strong>1,5 litros por cada kilo perdido</strong>, con algo de sal o comida.</p>
+<code class="formula">beber por hora = (tasa · horas − 2 % del peso) / horas</code>
+<h2>Ejemplo</h2>
+<p>Pasas de 70 a 69 kg en una hora y bebiste medio litro: sudaste 1,5 L, una tasa de 1,5 L/h, y perdiste un 1,4 % del peso. En una carrera de 90 minutos sudarás unos 2,25 L; para no pasar del 2 % (1,4 kg) tendrías que beber al menos 0,85 L, es decir, <strong>0,57 L por hora</strong>. Al acabar, 1,5 L.</p>
+<h2>Ten en cuenta</h2>
+<p>La tasa cambia mucho con el calor, la humedad y la intensidad: mídela en condiciones parecidas a las de la carrera. Beber mucho más de lo que se suda puede causar hiponatremia (falta de sodio), que es peligrosa. En sesiones de más de una hora, las bebidas con sales y algo de hidratos ayudan.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua se bebe en una maratón?", "Depende de tu tasa de sudoración: muchos corredores toman entre 0,4 y 0,8 litros por hora. Lo importante es no perder más del 2 % del peso y no ganar peso durante la carrera."),
+            ("¿Por qué no hay que beber de más?", "Porque diluye el sodio de la sangre y puede provocar hiponatremia, con náuseas, confusión y, en casos graves, convulsiones. Si terminas pesando más que al empezar, has bebido demasiado."),
+            ("¿Agua o bebida isotónica?", "En sesiones de menos de una hora suele bastar agua. En ejercicios más largos o con mucho calor, una bebida con sodio y algo de hidratos ayuda a reponer sales y energía."),
+        ],
+        "relacionadas": ["agua-diaria", "prediccion-tiempo-maraton", "calorias-quemadas"],
+    },
+    {
+        "slug": "marcha-nordica-pasos",
+        "titulo": "Calculadora de marcha nórdica: distancia, pasos y calorías",
+        "titulo_seo": "Calorías en marcha nórdica: distancia y pasos según velocidad y tiempo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la distancia, los pasos y las calorías de una sesión de marcha nórdica según el tiempo, la velocidad, tu peso y el terreno.",
+        "palabras": ["marcha nordica calorias", "nordic walking calorias", "calorias caminar con bastones", "marcha nordica pasos", "marcha nordica distancia", "cuantas calorias se queman con marcha nordica"],
+        "intro": "Pon cuánto tiempo andas, a qué velocidad media y tu peso. Si no sabes la velocidad, un ritmo cómodo ronda los 5 km/h y uno rápido, los 6,5 km/h.",
+        "campos": [
+            {"id": "min", "etiqueta": "Tiempo andando", "valor": 60, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "vel", "etiqueta": "Velocidad media", "valor": 5.5, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "peso", "etiqueta": "Peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ter", "etiqueta": "Terreno", "tipo": "opciones", "valor": "llano",
+             "opciones": [("llano", "Llano"), ("subida", "Con subidas")]},
+            {"id": "alt", "etiqueta": "Altura", "valor": 170, "paso": 1, "min": 0, "unidad": "cm",
+             "ayuda": "Para estimar la longitud del paso."},
+        ],
+        "calculo": r"""
+if (!(v.min > 0) || !(v.vel > 0)) return "Pon el tiempo y la velocidad.";
+if (!(v.peso > 0) || !(v.alt > 0)) return "Pon tu peso y tu altura.";
+if (v.vel > 9) return "A más de 9 km/h ya no es marcha: usa la calculadora de calorías al correr.";
+var met = v.ter === "subida" ? 8.8 : v.vel < 5.7 ? 4.3 : v.vel < 7.2 ? 5.3 : 8.5;
+var h = v.min / 60, km = v.vel * h, paso = v.alt * 0.45 / 100;
+var kcal = met * v.peso * h;
+return [["Calorías gastadas (kcal)", kcal, "int"], ["Distancia (km)", km, "num"], ["Pasos aproximados", km * 1000 / paso, "int"],
+        ["Intensidad (MET)", met, "num"], ["Calorías por kilómetro", kcal / km, "int"], ["Ritmo (min por km)", 60 / v.vel, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las calorías se estiman con los MET (equivalentes metabólicos) del <strong>Compendio de Actividades Físicas</strong> (Ainsworth y colaboradores, edición vigente de 2024). Un MET equivale a gastar 1 kcal por kilo de peso y hora:</p>
+<code class="formula">kcal = MET · peso (kg) · horas &nbsp;&nbsp; distancia = velocidad · horas &nbsp;&nbsp; pasos = distancia / (altura · 0,45)</code>
+<p>Valores del compendio para marcha nórdica: 4,3 MET en llano a 4-5,6 km/h, 5,3 MET a 5,8-7,1 km/h, 8,5 MET a paso rápido (más de 7,2 km/h) y 8,8 MET con subidas a ritmo moderado.</p>
+<h2>Ejemplo</h2>
+<p>Una hora a 5,5 km/h en llano con 70 kg: 4,3 · 70 · 1 = <strong>301 kcal</strong> y 5,5 km. Con 1,70 m de altura, el paso mide unos 77 cm, así que salen unos 7200 pasos.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Es una media: el gasto real depende de la técnica (cuanto más empujas con los bastones, más brazos trabajan), del terreno y de tu forma física. Los relojes con pulsómetro dan una estimación más personal.</p>
+""",
+        "faq": [
+            ("¿Se queman más calorías con bastones que andando normal?", "Sí, si se usan bien: al empujar con los brazos trabaja también el tren superior. A la misma velocidad, el compendio da algo más de MET a la marcha nórdica que a caminar sin bastones."),
+            ("¿Cuántos pasos son un kilómetro de marcha nórdica?", "Con un paso de 70-80 cm, entre 1250 y 1400 pasos. El paso suele ser algo más largo que al caminar sin bastones."),
+            ("¿Qué largo de bastón necesito?", "Una regla habitual es multiplicar tu altura por 0,68: con 1,70 m, unos 115 cm."),
+        ],
+        "relacionadas": ["pasos-a-kilometros", "pasos-a-calorias", "calorias-quemadas", "desnivel-tiempo-ruta"],
+    },
+    {
+        "slug": "tamano-raqueta-padel",
+        "titulo": "Qué pala de pádel o raqueta de tenis elegir según el jugador",
+        "titulo_seo": "Peso de la pala de pádel y tamaño de raqueta de tenis según tu nivel",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el peso, la forma y el tamaño de pala de pádel o de raqueta de tenis que te conviene según tu nivel, tu fuerza y el tamaño de tu mano.",
+        "palabras": ["que pala de padel elegir", "peso pala padel", "pala redonda lagrima diamante", "talla empuñadura tenis", "peso raqueta tenis", "tamaño cabeza raqueta", "grip raqueta tenis"],
+        "intro": "Elige tu deporte, tu nivel y tu estilo. Para la empuñadura de tenis, mide en centímetros desde el pliegue central de la palma hasta la punta del dedo anular.",
+        "campos": [
+            {"id": "dep", "etiqueta": "Deporte", "tipo": "opciones", "valor": "padel",
+             "opciones": [("padel", "Pádel"), ("tenis", "Tenis")]},
+            {"id": "niv", "etiqueta": "Nivel", "tipo": "opciones", "valor": "inicio",
+             "opciones": [("inicio", "Empiezo o juego de vez en cuando"), ("medio", "Intermedio: juego cada semana"), ("alto", "Avanzado o de competición")]},
+            {"id": "fis", "etiqueta": "Complexión y fuerza", "tipo": "opciones", "valor": "media",
+             "opciones": [("ligera", "Ligera (o juvenil)"), ("media", "Media"), ("fuerte", "Fuerte")]},
+            {"id": "est", "etiqueta": "Estilo de juego", "tipo": "opciones", "valor": "control",
+             "opciones": [("control", "Control y defensa"), ("mixto", "Polivalente"), ("potencia", "Ataque y potencia")]},
+            {"id": "codo", "etiqueta": "¿Tienes molestias de codo u hombro?", "tipo": "opciones", "valor": "no",
+             "opciones": [("no", "No"), ("si", "Sí")]},
+            {"id": "mano", "etiqueta": "Medida de la mano (palma a punta del anular)", "valor": 11, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"dep": {"padel": None}}},
+        ],
+        "calculo": r"""
+var n = {inicio: 0, medio: 1, alto: 2}[v.niv], aj = {ligera: -10, media: 0, fuerte: 5}[v.fis];
+if (v.codo === "si") aj -= 5;
+if (v.dep === "padel") {
+  var lo = [355, 360, 365][n] + aj, hi = lo + 10;
+  var forma = v.est === "control" || n === 0 ? "Redonda (punto dulce grande, más control)" : v.est === "mixto" ? "Lágrima (equilibrio entre control y potencia)" : "Diamante (balance alto, más potencia)";
+  var goma = v.codo === "si" || n === 0 ? "Blanda (EVA soft o foam): más salida de bola y menos vibración" : v.est === "potencia" ? "Dura (EVA dura): más potencia en golpes fuertes y más control" : "Media";
+  return [["Peso recomendado", lo + " a " + hi + " g", "texto"], ["Forma", forma, "texto"], ["Goma del núcleo", goma, "texto"],
+          ["Balance", forma.indexOf("Diamante") === 0 ? "Alto (hacia la cabeza)" : forma.indexOf("Lágrima") === 0 ? "Medio" : "Bajo (hacia el mango)", "texto"]];
+}
+if (!(v.mano > 0)) return "Pon la medida de tu mano en centímetros.";
+var tlo = [255, 280, 300][n] + (aj > 0 ? 10 : aj < 0 ? -15 : 0), thi = tlo + 20;
+var cab = [[105, 110], [100, 105], [95, 100]][n];
+if (v.est === "control" && n > 0) cab = [cab[0] - 3, cab[1] - 3];
+if (v.codo === "si") cab = [Math.max(cab[0], 100), Math.max(cab[1], 105)];
+var tallas = [[10.2, "L0 (4 pulgadas)"], [10.5, "L1 (4 1/8)"], [10.8, "L2 (4 1/4)"], [11.1, "L3 (4 3/8)"], [11.4, "L4 (4 1/2)"], [11.7, "L5 (4 5/8)"]];
+var t = tallas[0][1];
+for (var i = 0; i < tallas.length; i++) if (v.mano >= tallas[i][0] - 0.15) t = tallas[i][1];
+return [["Peso recomendado (sin cordaje)", tlo + " a " + thi + " g", "texto"], ["Tamaño de la cabeza", cab[0] + " a " + cab[1] + " pulgadas cuadradas", "texto"],
+        ["Talla de empuñadura", t, "texto"],
+        ["Cordaje", v.codo === "si" ? "Multifilamento o tripa, con tensión baja (22-24 kg)" : n === 2 ? "Monofilamento (poliéster) para más control y efecto" : "Multifilamento o sintético, tensión media (23-25 kg)", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se elige</h2>
+<p>No hay una norma oficial: la calculadora aplica los criterios habituales de entrenadores y tiendas especializadas.</p>
+<ul>
+<li><strong>Pádel:</strong> las palas pesan entre 340 y 385 g. Se parte de 355-365 g para quien empieza, 360-370 g para el nivel medio y 365-375 g para el avanzado, y se restan 10 g a las personas de complexión ligera y 5 g más si hay molestias de codo. La forma redonda da más control, la de lágrima es polivalente y la de diamante da más potencia pero perdona menos.</li>
+<li><strong>Tenis:</strong> el peso sin cordaje va de 255-275 g para empezar a 300-320 g en competición, y la cabeza, de 105-110 pulgadas cuadradas (más potencia y tolerancia) a 95-100 (más control).</li>
+<li><strong>Empuñadura de tenis:</strong> la medida desde el pliegue central de la palma hasta la punta del anular indica la talla: 10,5 cm es la L1, 10,8 cm la L2, 11,1 cm la L3, 11,4 cm la L4. Entre dos tallas, elige la pequeña y añade un overgrip.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un jugador de pádel que empieza, de complexión media y estilo de control: pala redonda de <strong>355 a 365 g</strong> y goma blanda.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Una pala o raqueta demasiado pesada o con el balance muy alto cansa el brazo y favorece la epicondilitis (codo de tenista). Antes de comprar, prueba varias si puedes: la sensación en la mano manda.</p>
+""",
+        "faq": [
+            ("¿Qué pala de pádel es mejor para empezar?", "Una redonda, de unos 355-365 g, con goma blanda y balance bajo: tiene el punto dulce más grande y perdona los golpes descentrados."),
+            ("¿Una pala más pesada da más potencia?", "Sí, pero también cansa más y llega más tarde a la bola. Solo compensa si tienes buena técnica y fuerza para moverla rápido."),
+            ("¿Cómo sé mi talla de empuñadura de tenis?", "Mide con una regla desde el pliegue central de la palma hasta la punta del dedo anular. Otra prueba: al coger la raqueta, debe caber el dedo índice de la otra mano entre los dedos y la palma."),
+        ],
+        "relacionadas": ["puntuacion-elo", "calorias-quemadas", "clasificacion-liga-puntos"],
+    },
 ]

@@ -738,4 +738,160 @@ return [["Horas de remojo", x[0] ? x[0] + " horas" : "No necesita", "texto"],
         ],
         "relacionadas": ["escalar-receta", "cantidad-pasta-arroz-por-persona", "calorias-receta"],
     },
+    {
+        "slug": "tiempo-coccion-carne",
+        "titulo": "Calculadora de tiempo de horno para asados según el peso",
+        "titulo_seo": "Tiempo de horno de un asado según el peso y el punto de la carne",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto tiempo hornear un asado de ternera, cordero, cerdo, pollo o pavo según su peso, el punto que quieres y la temperatura del horno.",
+        "palabras": ["tiempo de horno carne", "tiempo asado por kilo", "cuanto tiempo pollo al horno", "minutos por kilo asado", "tiempo pierna de cordero horno", "tiempo pavo horno", "roast beef tiempo"],
+        "intro": "Pesa la pieza ya preparada (con hueso si lo tiene) y elige el punto. El tiempo es orientativo: la forma de saber si está hecha es medir la temperatura del centro con un termómetro.",
+        "campos": [
+            {"id": "carne", "etiqueta": "Pieza", "tipo": "opciones", "valor": "vacuno",
+             "opciones": [("vacuno", "Ternera o vaca (asado, roast beef)"), ("cordero", "Cordero (pierna o paletilla)"), ("cerdo", "Cerdo (lomo, paletilla o costillar)"), ("pollo", "Pollo entero"), ("pavo", "Pavo entero")]},
+            {"id": "kg", "etiqueta": "Peso de la pieza", "valor": 1.5, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "punto", "etiqueta": "Punto", "tipo": "opciones", "valor": "punto",
+             "opciones": [("poco", "Poco hecha"), ("punto", "Al punto"), ("hecho", "Hecha")],
+             "ayuda": "En pollo y pavo no cambia nada: siempre se hacen del todo."},
+            {"id": "temp", "etiqueta": "Temperatura del horno", "tipo": "opciones", "valor": "180",
+             "opciones": [("160", "160 °C"), ("180", "180 °C"), ("200", "200 °C"), ("220", "220 °C")]},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon el peso de la pieza en kilos.";
+if (v.kg > 15) return "Para piezas de más de 15 kg este cálculo no sirve: consulta una receta específica.";
+var t = {vacuno: {poco: 40, punto: 50, hecho: 60}, cordero: {poco: 45, punto: 55, hecho: 70},
+         cerdo: {poco: 55, punto: 65, hecho: 75}, pollo: 45, pavo: 40};
+var ti = {vacuno: {poco: 52, punto: 58, hecho: 68}, cordero: {poco: 55, punto: 60, hecho: 68},
+          cerdo: {poco: 63, punto: 66, hecho: 71}, pollo: 74, pavo: 74};
+var aves = v.carne === "pollo" || v.carne === "pavo";
+var mkg = aves ? t[v.carne] : t[v.carne][v.punto];
+var tint = aves ? ti[v.carne] : ti[v.carne][v.punto];
+var f = {"160": 1.2, "180": 1, "200": 0.85, "220": 0.75}[v.temp];
+var base = aves ? 20 : 10;
+var min = Math.round((mkg * v.kg + base) * f);
+var rep = Math.min(30, Math.round(10 + 5 * v.kg));
+return [["Tiempo de horno", Math.floor(min / 60) + " h " + (min % 60) + " min", "texto"],
+        ["Tiempo de horno (min)", min, "int"],
+        ["Temperatura del centro al sacarla (°C)", tint, "int"],
+        ["Reposo antes de cortar (min)", rep, "int"],
+        ["Minutos por kilo usados (a 180 °C)", mkg, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa una referencia de minutos por kilo a 180 °C para cada pieza y punto, más unos minutos fijos para que el horno y la pieza cojan temperatura (10 en carnes y 20 en aves). Luego se ajusta a la temperatura del horno:</p>
+<code class="formula">tiempo = (minutos por kilo · kg + minutos fijos) · factor del horno</code>
+<p>Los factores son 1,2 a 160 °C, 1 a 180 °C, 0,85 a 200 °C y 0,75 a 220 °C. Las referencias a 180 °C son: ternera 40, 50 o 60 min/kg (poco hecha, al punto, hecha); cordero 45, 55 o 70; cerdo 55, 65 o 75; pollo 45 y pavo 40.</p>
+<h2>Ejemplo</h2>
+<p>Un roast beef de 1,5 kg al punto a 180 °C: 50 · 1,5 + 10 = <strong>85 minutos</strong> (1 h 25 min), y unos 18 minutos de reposo.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Una pieza alargada se hace antes que una gruesa del mismo peso, y cada horno es distinto. Empieza a medir con un termómetro de sonda un cuarto de hora antes del tiempo calculado. Para la seguridad alimentaria, el Departamento de Agricultura de EE. UU. (USDA-FSIS) recomienda al menos 63 °C en el centro de las piezas enteras de vacuno, cordero y cerdo con 3 minutos de reposo, y 74 °C en las aves.</p>
+""",
+        "faq": [
+            ("¿Cuánto tiempo necesita un pollo de 2 kilos?", "A 180 °C, unos 45 minutos por kilo más 20: alrededor de 1 h 50 min. Está hecho cuando el muslo marca 74 °C o más y el jugo sale transparente."),
+            ("¿Por qué hay que dejar reposar la carne?", "Porque el calor sigue entrando hacia el centro unos minutos y los jugos se reparten. Si la cortas nada más sacarla, pierde más líquido y queda más seca."),
+            ("¿Se tapa el asado con papel de aluminio?", "Si se dora demasiado antes de estar hecho, sí: tápalo la última parte. Así se hace por dentro sin quemarse por fuera."),
+        ],
+        "relacionadas": ["temperatura-interna-carne", "tiempo-coccion-pavo", "temperatura-horno-gas", "freidora-de-aire"],
+    },
+    {
+        "slug": "temperatura-interna-carne",
+        "titulo": "Temperatura interior de la carne según el punto",
+        "titulo_seo": "Temperatura interna de la carne: poco hecha, al punto y hecha",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula a qué temperatura debe llegar el centro de la carne o el pescado según el punto que quieres, cuándo sacarla del fuego y la mínima segura.",
+        "palabras": ["temperatura interna carne", "temperatura carne al punto", "temperatura solomillo poco hecho", "termometro cocina carne", "temperatura pollo hecho", "temperatura cerdo seguro", "temperatura hamburguesa"],
+        "intro": "Mide en la parte más gruesa de la pieza, sin tocar el hueso. Elige el tamaño para saber cuántos grados subirá todavía mientras reposa.",
+        "campos": [
+            {"id": "carne", "etiqueta": "Alimento", "tipo": "opciones", "valor": "vacuno",
+             "opciones": [("vacuno", "Ternera o vaca (filete, solomillo, asado)"), ("cordero", "Cordero"), ("cerdo", "Cerdo (lomo, solomillo, chuleta)"),
+                          ("picada", "Carne picada (hamburguesa, albóndigas)"), ("ave", "Pollo, pavo u otra ave"), ("pescado", "Pescado")]},
+            {"id": "punto", "etiqueta": "Punto", "tipo": "opciones", "valor": "punto",
+             "opciones": [("azul", "Vuelta y vuelta (azul)"), ("poco", "Poco hecha"), ("menos", "Al punto menos"), ("punto", "Al punto"), ("hecho", "Hecha"), ("muy", "Muy hecha")],
+             "ayuda": "En carne picada y aves no se elige: siempre se hacen del todo."},
+            {"id": "tam", "etiqueta": "Tamaño de la pieza", "tipo": "opciones", "valor": "mediana",
+             "opciones": [("filete", "Filete o chuleta"), ("mediana", "Pieza de 1 a 2 kg"), ("grande", "Pieza grande (más de 2 kg)")]},
+        ],
+        "calculo": r"""
+var T = {vacuno: [48, 52, 56, 60, 65, 71], cordero: [48, 52, 56, 60, 65, 71], cerdo: [63, 63, 63, 66, 70, 74],
+         picada: [71, 71, 71, 71, 71, 74], ave: [74, 74, 74, 74, 74, 80], pescado: [50, 50, 52, 55, 60, 63]};
+var i = ["azul", "poco", "menos", "punto", "hecho", "muy"].indexOf(v.punto);
+var obj = T[v.carne][i], seg = {vacuno: 63, cordero: 63, cerdo: 63, picada: 71, ave: 74, pescado: 63}[v.carne];
+var sube = {filete: 1, mediana: 3, grande: 5}[v.tam];
+if (v.carne === "picada" || v.carne === "ave") sube = Math.min(sube, 2);
+var r = [["Temperatura final del centro (°C)", obj, "int"], ["Sácala del fuego a (°C)", obj - sube, "int"],
+         ["Grados que sube en el reposo (aprox.)", sube, "int"], ["Mínima recomendada por seguridad (°C)", seg, "int"]];
+if (obj < seg && v.carne === "pescado") r.push(["Aviso", "Para eliminar el anisakis, la AESAN pide llegar a 60 °C durante al menos un minuto en toda la pieza; si lo quieres menos hecho, congélalo antes en casa al menos 5 días a −15 °C o menos, o cómpralo ya congelado. Evítalo poco hecho en embarazadas, niños, mayores y personas con las defensas bajas.", "texto"]);
+else if (obj < seg) r.push(["Aviso", "Este punto queda por debajo de la temperatura segura del USDA. Evítalo en embarazadas, niños, mayores y personas con las defensas bajas, y usa piezas enteras y frescas, nunca picadas.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Temperaturas del centro según el punto</h2>
+<p>Valores orientativos para ternera y cordero: vuelta y vuelta 48 °C, poco hecha 52 °C, al punto menos 56 °C, al punto 60 °C, hecha 65 °C y muy hecha 71 °C. En el cerdo se toma como mínimo 63 °C (jugoso), al punto 66 °C y hecho 70 °C. En el pescado, 50-55 °C lo deja jugoso y 60-63 °C, hecho del todo. Contra el anisakis, la AESAN recomienda llegar a 60 °C durante al menos un minuto en todo el pescado o, si se va a comer crudo o poco hecho, congelarlo antes en casa al menos 5 días a −15 °C o menos.</p>
+<h2>Temperaturas seguras</h2>
+<p>Según la tabla de temperaturas mínimas del Servicio de Inocuidad de los Alimentos del USDA (FSIS), las piezas enteras de vacuno, cordero y cerdo y el pescado deben llegar a <strong>63 °C</strong> en el centro, con 3 minutos de reposo en las carnes; la carne picada, a <strong>71 °C</strong>; y las aves, a <strong>74 °C</strong>. En las piezas enteras las bacterias están sobre todo en la superficie, que sí se cocina, por eso se toleran puntos más bajos; en la carne picada están repartidas por dentro.</p>
+<h2>Cuándo sacarla</h2>
+<p>La carne sigue subiendo de temperatura después de sacarla: 1 °C en un filete, unos 3 °C en una pieza mediana y 5 °C o más en un asado grande. Por eso se saca unos grados antes:</p>
+<code class="formula">sacar a = temperatura final − grados que sube en el reposo</code>
+<h2>Ejemplo</h2>
+<p>Un solomillo de ternera de 1,2 kg al punto: temperatura final de 60 °C, así que se saca del horno a <strong>57 °C</strong> y se deja reposar.</p>
+""",
+        "faq": [
+            ("¿A qué temperatura está hecho el pollo?", "A 74 °C en la parte más gruesa de la pechuga y del muslo. Los muslos quedan más tiernos si llegan a 80 °C."),
+            ("¿Se puede comer el cerdo rosado?", "Las piezas enteras de cerdo, como el lomo o el solomillo, se pueden dejar a 63 °C con un reposo de 3 minutos, lo que deja el centro ligeramente rosado. La carne picada de cerdo debe llegar a 71 °C."),
+            ("¿Dónde se pincha el termómetro?", "En el centro de la parte más gruesa, sin tocar el hueso ni la grasa, porque el hueso conduce el calor y da una lectura falsa."),
+        ],
+        "relacionadas": ["tiempo-coccion-carne", "tiempo-descongelar", "temperatura-horno-gas"],
+    },
+    {
+        "slug": "conservacion-nevera",
+        "titulo": "Cuánto dura cada alimento en la nevera y el congelador",
+        "titulo_seo": "Cuántos días aguanta un alimento en la nevera y cuántos meses congelado",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula hasta qué día puedes comer carne, pescado, huevos, embutido o sobras guardados en la nevera, y cuánto tiempo aguantan en el congelador.",
+        "palabras": ["cuanto dura en la nevera", "cuantos dias aguanta la carne en la nevera", "cuanto dura la comida cocinada en la nevera", "tiempo congelador alimentos", "cuanto dura el pollo crudo en la nevera", "sobras nevera dias", "conservacion alimentos"],
+        "intro": "Elige el alimento y el día en que lo guardaste. Los plazos son para una nevera a 4 °C o menos y un congelador a −18 °C, con el alimento bien cerrado.",
+        "campos": [
+            {"id": "ali", "etiqueta": "Alimento", "tipo": "opciones", "valor": "sobras",
+             "opciones": [("picada", "Carne picada cruda"), ("filetes", "Filetes o chuletas crudas (ternera, cerdo, cordero)"), ("asado", "Pieza para asar cruda"),
+                          ("polloent", "Pollo o pavo entero crudo"), ("pollopie", "Pollo en piezas crudo"),
+                          ("pmagro", "Pescado blanco fresco (merluza, bacalao…)"), ("pgraso", "Pescado azul fresco (salmón, sardina…)"),
+                          ("sobras", "Sobras de carne cocinada"), ("sobraspollo", "Sobras de pollo cocinado"), ("sopa", "Sopas, cremas y guisos"),
+                          ("huevos", "Huevos frescos con cáscara"), ("duros", "Huevos duros"),
+                          ("jamon", "Jamón cocido en lonchas (abierto)"), ("fiambre", "Fiambre o embutido loncheado (abierto)"),
+                          ("bacon", "Bacon o panceta"), ("salchichas", "Salchichas (paquete abierto)")]},
+            {"id": "f", "etiqueta": "Día en que lo guardaste", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var D = {picada: [1, 2, "3-4 meses"], filetes: [3, 5, "6-12 meses"], asado: [3, 5, "4-12 meses"], polloent: [1, 2, "12 meses"],
+         pollopie: [1, 2, "9 meses"], pmagro: [1, 2, "6-8 meses"], pgraso: [1, 2, "2-3 meses"], sobras: [3, 4, "2-3 meses"],
+         sobraspollo: [3, 4, "4-6 meses"], sopa: [3, 4, "2-3 meses"], huevos: [21, 35, "No se congelan con cáscara"],
+         duros: [7, 7, "No se congelan bien"], jamon: [3, 4, "1-2 meses"], fiambre: [3, 5, "1-2 meses"], bacon: [7, 7, "1 mes"],
+         salchichas: [7, 7, "1-2 meses"]};
+var x = D[v.ali], a = new Date(v.f + "T00:00:00");
+if (isNaN(a)) return "Elige el día en que guardaste el alimento.";
+var lim = new Date(a); lim.setDate(lim.getDate() + x[0]);
+var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+var quedan = Math.round((lim - hoy) / 86400000);
+var plazo = x[0] === x[1] ? (x[0] % 7 === 0 && x[0] > 7 ? x[0] / 7 + " semanas" : x[0] + " días") : (x[0] >= 21 ? "3-5 semanas" : x[0] + "-" + x[1] + " días");
+var est = quedan < 0 ? "Ha pasado el plazo prudente: mejor no comerlo." : quedan === 0 ? "Hoy es el último día prudente para comerlo o congelarlo." : "Te quedan " + quedan + " días dentro del plazo prudente.";
+return [["Cómelo o congélalo antes del", lim.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }), "texto"],
+        ["Plazo en la nevera", plazo, "texto"], ["Estado", est, "texto"], ["Calidad óptima en el congelador", x[2], "texto"]];
+""",
+        "explicacion": """
+<h2>De dónde salen los plazos</h2>
+<p>Los plazos son los de la tabla de conservación en nevera y congelador de la FDA y el USDA de Estados Unidos (FoodSafety.gov), para una nevera a 4 °C (40 °F) o menos y un congelador a −18 °C (0 °F). La calculadora toma el plazo más corto de cada intervalo y lo suma al día en que guardaste el alimento:</p>
+<code class="formula">consumir antes de = día guardado + días mínimos del plazo</code>
+<p>Algunos plazos: carne picada y pollo crudos, 1-2 días; filetes crudos, 3-5 días; pescado fresco, 1-2 días; sobras cocinadas, 3-4 días; huevos con cáscara, 3-5 semanas.</p>
+<h2>El congelador</h2>
+<p>A −18 °C los alimentos no se estropean, porque las bacterias no crecen, pero pierden calidad: se secan, cambian de textura y cogen sabores. Los meses indicados son el tiempo en que mantienen bien la calidad. Congela el alimento antes de que acabe su plazo en la nevera.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Si el envase tiene fecha de caducidad, manda la fecha del envase mientras esté cerrado. Una vez abierto, aplica estos plazos. Ante cualquier olor, color o textura rara, tíralo aunque esté dentro del plazo: no todas las bacterias peligrosas se notan, pero las que estropean el alimento sí.</p>
+""",
+        "faq": [
+            ("¿Cuánto dura la comida cocinada en la nevera?", "De 3 a 4 días si la metes en la nevera en las dos horas siguientes a cocinarla y en un recipiente cerrado."),
+            ("¿Cuánto aguanta el pollo crudo en la nevera?", "Solo 1 o 2 días. Si no lo vas a cocinar en ese tiempo, congélalo."),
+            ("¿Se puede volver a congelar algo descongelado?", "Si se descongeló en la nevera, se puede volver a congelar sin cocinar, aunque pierde calidad. Si se descongeló fuera de la nevera, cocínalo antes de volver a congelarlo."),
+        ],
+        "relacionadas": ["tiempo-descongelar", "temperatura-interna-carne", "escalar-receta"],
+    },
 ]

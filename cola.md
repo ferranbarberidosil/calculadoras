@@ -880,3 +880,14 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] fps-a-milisegundos — publicada el 2026-12-23
 - [x] precio-por-token-ia — publicada el 2026-12-23
 - [x] latencia-distancia — publicada el 2026-12-23
+- [x] ancho-banda-necesario — publicada el 2026-12-24
+- [x] vida-util-ssd — publicada el 2026-12-24
+- [x] autonomia-sai — publicada el 2026-12-24
+- [x] tiempo-coccion-carne — publicada el 2026-12-24
+- [x] temperatura-interna-carne — publicada el 2026-12-24
+- [x] dpi-impresion — descartada (repetida con pixeles-a-centimetros)
+- [x] conservacion-nevera — publicada el 2026-12-24
+- [x] proteina-deportistas — publicada el 2026-12-24
+- [x] hidratacion-deporte — publicada el 2026-12-24
+- [x] marcha-nordica-pasos — publicada el 2026-12-24
+- [x] tamano-raqueta-padel — publicada el 2026-12-24
