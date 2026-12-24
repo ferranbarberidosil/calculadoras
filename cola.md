@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] cantidad-alioli-mayonesa — huevo, aceite, ajo y sal para una mayonesa o un alioli casero según la cantidad (cocina-y-recetas)
-- [ ] masa-bunuelos-cantidades — harina, leche, huevos y levadura para buñuelos de viento según las unidades (cocina-y-recetas)
-- [ ] coste-suscripciones-streaming-anual — cuánto pagas al año por tus suscripciones de series, música y nube, y por persona si las compartes (tecnologia-e-informatica)
-- [ ] resolucion-camara-vigilancia-dori — píxeles por metro de una cámara de vigilancia según la resolución, el ángulo y la distancia (detectar, reconocer, identificar) (tecnologia-e-informatica)
-- [ ] molalidad-fraccion-molar — molalidad, fracción molar y porcentaje en masa de una disolución (ciencia)
 - [ ] descenso-crioscopico-ebulloscopico — cuánto baja el punto de congelación o sube el de ebullición al disolver algo (ciencia)
 - [ ] ecuacion-bernoulli — presión y velocidad de un fluido en una tubería con la ecuación de Bernoulli (ciencia)
 - [ ] cepas-vina-hectarea — cepas por hectárea de un viñedo según el marco y kilos de uva esperados (jardin-y-campo)
@@ -33,6 +28,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] cantidad-alioli-mayonesa — publicada el 2026-12-24
+- [x] masa-bunuelos-cantidades — publicada el 2026-12-24
+- [x] coste-suscripciones-streaming-anual — publicada el 2026-12-24
+- [x] resolucion-camara-vigilancia-dori — publicada el 2026-12-24
+- [x] molalidad-fraccion-molar — publicada el 2026-12-24
 - [x] calorias-escalada-rocodromo — publicada el 2026-12-24
 - [x] calorias-surf — publicada el 2026-12-24
 - [x] ritmo-5k-objetivo — publicada el 2026-12-24

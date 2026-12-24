@@ -3682,4 +3682,90 @@ return [["Coste medio por página (céntimos)", med * 100, "num"], ["Página en 
         ],
         "relacionadas": ["consumo-impresora-3d", "tamano-impresion-pixeles", "consumo-ordenador", "consumo-aparatos-en-espera"],
     },
+    {
+        "slug": "coste-suscripciones-streaming-anual",
+        "titulo": "Calculadora de cuánto pagas al año en suscripciones",
+        "titulo_seo": "Cuánto gastas al año en suscripciones de series, música y nube, y por persona",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Suma lo que pagas por tus suscripciones de series, música, nube y otras: cuánto es al año, en 5 años y por persona si las compartes.",
+        "palabras": ["cuanto gasto en suscripciones", "gasto anual streaming", "calculadora suscripciones", "cuanto pago al año por netflix spotify", "compartir suscripciones cuanto ahorro", "gasto en plataformas al año"],
+        "intro": "Pon lo que pagas al mes en cada tipo de suscripción (si alguna la pagas al año, divide el precio entre 12) y entre cuántas personas las pagáis.",
+        "campos": [
+            {"id": "ser", "etiqueta": "Plataformas de series, películas y deporte, en total", "valor": 25, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "mus", "etiqueta": "Música y audiolibros", "valor": 11, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "nub", "etiqueta": "Almacenamiento en la nube", "valor": 3, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "otr", "etiqueta": "Otras (videojuegos, prensa, aplicaciones, IA…)", "valor": 10, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "per", "etiqueta": "Personas que las pagáis a medias", "valor": 1, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var m = (v.ser || 0) + (v.mus || 0) + (v.nub || 0) + (v.otr || 0);
+if (!(m > 0)) return "Pon cuánto pagas al mes en alguna suscripción.";
+var p = Math.max(1, Math.round(v.per || 1));
+var r = [["Total al mes", m, "eur"], ["Total al año", m * 12, "eur"], ["Total en 5 años", m * 60, "eur0"]];
+if (p > 1) { r.push(["Cada persona al mes", m / p, "eur"]); r.push(["Cada persona al año", m * 12 / p, "eur"]); }
+var mx = [["Series y películas", v.ser || 0], ["Música", v.mus || 0], ["Nube", v.nub || 0], ["Otras", v.otr || 0]].sort(function (a, b) { return b[1] - a[1]; })[0];
+r.push(["Lo que más pesa", mx[0] + " (" + Math.round(mx[1] / m * 100) + " %)", "texto"]);
+r.push(["Al día", m * 12 / 365, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman las cuotas mensuales de todas tus suscripciones y se multiplican por 12 para saber el gasto anual y por 60 para cinco años. Si compartís las cuentas, el total se divide entre las personas que pagáis:</p>
+<code class="formula">Gasto anual = (series + música + nube + otras) × 12<br>Por persona = gasto anual / personas</code>
+<h2>Ejemplo</h2>
+<p>Con 25 € al mes en plataformas de series, 11 € de música, 3 € de nube y 10 € de otras suscripciones se pagan <strong>49 € al mes</strong>: 588 € al año y 2.940 € en cinco años, 1,61 € al día. Si lo compartís dos personas, son 294 € al año cada una.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las suscripciones parecen baratas una a una, pero sumadas suelen ser uno de los gastos fijos más altos que no se revisan. Repasa los cargos del banco: es fácil seguir pagando una prueba gratuita que se convirtió en cuota. Rotar plataformas (darse de alta un mes, ver lo que interesa y darse de baja) y pagar los planes anuales de las que usas todo el año suele ahorrar bastante. Compartir cuentas solo es legal dentro de lo que permitan las condiciones de cada servicio.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta de media una persona en suscripciones?", "Varía mucho, pero es habitual tener entre tres y seis suscripciones, lo que fácilmente supera los 30 o 40 € al mes, entre 360 y 480 € al año."),
+            ("¿Compensa pagar las suscripciones al año?", "Si la usas todo el año, sí: los planes anuales suelen salir entre un 15 % y un 20 % más baratos. Si solo la usas unos meses, es mejor pagar mes a mes y darte de baja."),
+            ("¿Cómo puedo saber todas las suscripciones que pago?", "Revisa los cargos recurrentes de tu cuenta y tu tarjeta de los últimos meses, y las suscripciones de las tiendas de aplicaciones del móvil."),
+        ],
+        "relacionadas": ["presupuesto-mensual", "coste-nube-almacenamiento", "coste-por-uso", "dividir-cuenta"],
+    },
+    {
+        "slug": "resolucion-camara-vigilancia-dori",
+        "titulo": "Calculadora DORI de cámaras de vigilancia: píxeles por metro",
+        "titulo_seo": "Píxeles por metro de una cámara de vigilancia y distancias DORI (detectar, observar, reconocer, identificar)",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los píxeles por metro de una cámara de vigilancia según la resolución, el ángulo y la distancia, y hasta dónde detecta, reconoce o identifica.",
+        "palabras": ["calculadora dori", "pixeles por metro camara", "distancia reconocimiento camara vigilancia", "identificar cara camara distancia", "angulo camara vigilancia", "resolucion camara cctv distancia"],
+        "intro": "Elige la resolución de la cámara, pon su ángulo de visión horizontal (viene en la ficha técnica) y la distancia a la que quieres ver a las personas.",
+        "campos": [
+            {"id": "res", "etiqueta": "Resolución de la cámara", "tipo": "opciones", "valor": "1920",
+             "opciones": [("1280", "720p, 1 Mpx (1280 × 720)"), ("1920", "1080p, 2 Mpx (1920 × 1080)"), ("2560", "4 Mpx (2560 × 1440)"),
+                          ("2880", "5 Mpx (2880 × 1620)"), ("3200", "6 Mpx (3200 × 1800)"), ("3840", "4K, 8 Mpx (3840 × 2160)")]},
+            {"id": "ang", "etiqueta": "Ángulo de visión horizontal", "valor": 90, "paso": "any", "min": 0, "max": 179, "unidad": "°"},
+            {"id": "d", "etiqueta": "Distancia a la persona", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var H = Number(v.res);
+if (!(v.ang > 0 && v.ang < 180)) return "Pon un ángulo entre 1 y 179 grados.";
+if (!(v.d > 0)) return "Pon la distancia.";
+var t = 2 * Math.tan(v.ang / 2 * Math.PI / 180);
+var ancho = v.d * t, ppm = H / ancho;
+var nivel = ppm >= 250 ? "Identificar (250 px/m o más)" : ppm >= 125 ? "Reconocer (125 px/m o más)" : ppm >= 62.5 ? "Observar (62,5 px/m o más)" : ppm >= 25 ? "Detectar (25 px/m o más)" : "Por debajo de detectar (menos de 25 px/m)";
+return [["Píxeles por metro a esa distancia", ppm, "int"], ["Ancho de escena que cubre (m)", ancho, "num"],
+        ["Nivel que alcanza", nivel, "texto"],
+        ["Distancia máxima para detectar (m)", H / (25 * t), "num"], ["Distancia máxima para observar (m)", H / (62.5 * t), "num"],
+        ["Distancia máxima para reconocer (m)", H / (125 * t), "num"], ["Distancia máxima para identificar (m)", H / (250 * t), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cámara reparte su resolución horizontal en el ancho de la escena que ve. Ese ancho crece con la distancia y con el ángulo de visión:</p>
+<code class="formula">Ancho (m) = 2 × distancia × tan(ángulo / 2)<br>Píxeles por metro = resolución horizontal / ancho</code>
+<p>Los niveles DORI de la norma IEC 62676-4 indican qué se puede hacer con la imagen: <strong>detectar</strong> que hay alguien, 25 px/m; <strong>observar</strong> lo que hace, 62,5 px/m; <strong>reconocer</strong> a una persona conocida, 125 px/m, e <strong>identificar</strong> a alguien sin dudas, 250 px/m. La distancia máxima de cada nivel se obtiene despejando la distancia.</p>
+<h2>Ejemplo</h2>
+<p>Una cámara de 1080p (1.920 píxeles de ancho) con un ángulo de 90° a 10 metros cubre una escena de 20 m de ancho: 1.920 / 20 = <strong>96 px/m</strong>, suficiente para observar pero no para reconocer. Identifica hasta 3,8 m y reconoce hasta 7,7 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son valores teóricos con buena luz y enfoque: de noche, con compresión fuerte o con lluvia, la imagen útil baja bastante. Para ver caras a más distancia sirve más un ángulo estrecho (una lente de más milímetros o un varifocal) que subir la resolución. Recuerda que una cámara que graba la vía pública o zonas comunes tiene limitaciones legales de protección de datos.</p>
+""",
+        "faq": [
+            ("¿A qué distancia reconoce una cara una cámara de 1080p?", "Con un ángulo de 90°, hasta unos 7,7 m para reconocer y 3,8 m para identificar. Con un ángulo de 40°, hasta 21 m y 10,5 m."),
+            ("¿Qué significa DORI?", "Son las siglas en inglés de detectar, observar, reconocer e identificar: los cuatro niveles de detalle de la norma IEC 62676-4 para videovigilancia."),
+            ("¿Es mejor más resolución o menos ángulo?", "Para ver detalles lejos, reducir el ángulo rinde más: pasar de 90° a 45° multiplica los píxeles por metro por 2,4, más que pasar de 1080p a 4K, que los duplica."),
+        ],
+        "relacionadas": ["almacenamiento-grabador-camaras", "pixeles-a-centimetros", "almacenamiento-nas-anios", "bitrate-streaming-obs"],
+    },
 ]

@@ -3281,4 +3281,90 @@ return [["Garbanzos secos (g)", k * 80, "int"], ["Morcillo de ternera (g)", k * 
         ],
         "relacionadas": ["escalar-receta", "olla-express-tiempos", "cantidad-comida-fiesta", "coste-receta-racion"],
     },
+    {
+        "slug": "cantidad-alioli-mayonesa",
+        "titulo": "Calculadora de mayonesa y alioli casero: huevo, aceite y ajo",
+        "titulo_seo": "Cuánto aceite y cuántos huevos para una mayonesa o un alioli casero",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los huevos, el aceite, el ajo, el limón y la sal para una mayonesa, un alioli con huevo o un allioli tradicional según la cantidad que quieres.",
+        "palabras": ["mayonesa casera cantidades", "cuanto aceite por huevo mayonesa", "alioli casero proporciones", "allioli tradicional ajo y aceite", "mayonesa para 10 personas", "cuantos huevos para mayonesa"],
+        "intro": "Elige la salsa y pon cuánta quieres. Como referencia, una cucharada sopera colmada son unos 20 ml y para acompañar un plato se calculan unos 30 ml por persona.",
+        "campos": [
+            {"id": "t", "etiqueta": "Salsa", "tipo": "opciones", "valor": "may",
+             "opciones": [("may", "Mayonesa"), ("ali", "Alioli con huevo"), ("tra", "Allioli tradicional, solo ajo y aceite")]},
+            {"id": "ml", "etiqueta": "Cantidad de salsa", "valor": 250, "paso": "any", "min": 0, "unidad": "ml"},
+        ],
+        "calculo": r"""
+if (!(v.ml > 0)) return "Pon cuánta salsa quieres.";
+if (v.t === "tra") {
+  var a = v.ml / 210 * 200;
+  return [["Aceite de oliva (ml)", a, "int"], ["Dientes de ajo", Math.max(2, Math.round(a / 50)), "int"],
+          ["Sal (g)", Math.max(1, a / 100), "num"], ["Raciones de 30 ml", v.ml / 30, "num"]];
+}
+var h = v.ml / 260, hu = Math.max(1, Math.ceil(h - 0.15));
+var r = [["Huevos enteros (a temperatura ambiente)", hu, "int"], ["Aceite (ml)", v.ml / 260 * 200, "int"],
+         ["Zumo de limón o vinagre (ml)", v.ml / 260 * 10, "int"], ["Sal (g)", Math.max(1, v.ml / 260 * 2), "num"]];
+if (v.t === "ali") r.push(["Dientes de ajo", Math.max(1, Math.round(v.ml / 260 * 2)), "int"]);
+r.push(["Raciones de 30 ml", v.ml / 30, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para la <strong>mayonesa</strong> se usa la proporción casera de un huevo entero (unos 50 g), 200 ml de aceite, 10 ml de zumo de limón o vinagre y 2 g de sal, que dan unos 260 ml de salsa. El <strong>alioli con huevo</strong> es lo mismo con dos dientes de ajo por huevo. El <strong>allioli tradicional</strong> se monta solo con ajo machacado y aceite: unos 4 dientes y 2 g de sal por cada 200 ml de aceite, para unos 210 ml de salsa.</p>
+<code class="formula">Mayonesa: aceite (ml) = salsa (ml) × 200 / 260<br>Allioli: aceite (ml) = salsa (ml) × 200 / 210</code>
+<h2>Ejemplo</h2>
+<p>Para unos <strong>250 ml de mayonesa</strong>: un huevo, 192 ml de aceite, 10 ml de limón y 2 g de sal. Salen unas 8 raciones de 30 ml.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un solo huevo puede emulsionar mucho más aceite, pero la proporción de 200 ml queda estable y con buen sabor. Usa los ingredientes a la misma temperatura y añade el aceite poco a poco si la haces a mano; con batidora de vaso, deja la batidora en el fondo sin moverla hasta que espese. Con aceite de oliva suave o de girasol queda más fina; con virgen extra, más intensa y a veces amarga. La mayonesa casera lleva huevo crudo: guárdala en la nevera y tómala en el día.</p>
+""",
+        "faq": [
+            ("¿Cuánto aceite se pone por huevo en una mayonesa?", "Unos 200 ml por huevo entero es una proporción segura. Con solo la yema, unos 150 ml."),
+            ("¿Por qué se corta la mayonesa?", "Normalmente por echar el aceite demasiado rápido o por usar el huevo muy frío. Se arregla empezando con otro huevo y añadiendo la salsa cortada poco a poco."),
+            ("¿Cuánto dura la mayonesa casera?", "Como lleva huevo crudo, lo recomendable es consumirla en el día y guardarla siempre en la nevera, sobre todo en verano."),
+        ],
+        "relacionadas": ["vinagreta-proporciones", "escalar-receta", "salsa-tomate-reduccion", "cantidad-comida-fiesta"],
+    },
+    {
+        "slug": "masa-bunuelos-cantidades",
+        "titulo": "Calculadora de buñuelos de viento: masa según las unidades",
+        "titulo_seo": "Cuánta harina, leche, mantequilla y huevos para buñuelos de viento",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la leche, la harina, la mantequilla, los huevos, el azúcar y el relleno para hacer buñuelos de viento según cuántos quieres.",
+        "palabras": ["buñuelos de viento receta cantidades", "masa de buñuelos proporciones", "cuantos buñuelos salen", "buñuelos de todos los santos", "buñuelos rellenos de crema cantidades", "masa choux cantidades"],
+        "intro": "Pon cuántos buñuelos quieres. Las cantidades son para buñuelos pequeños, del tamaño de una nuez, hechos con dos cucharillas.",
+        "campos": [
+            {"id": "u", "etiqueta": "Buñuelos", "valor": 50, "paso": 1, "min": 1},
+            {"id": "rel", "etiqueta": "Relleno", "tipo": "opciones", "valor": "cre",
+             "opciones": [("no", "Sin relleno"), ("cre", "Crema pastelera"), ("nat", "Nata montada")]},
+        ],
+        "calculo": r"""
+var u = Math.round(v.u);
+if (!(u >= 1)) return "Pon cuántos buñuelos quieres.";
+var k = u / 25;
+var r = [["Leche o mitad leche y agua (ml)", k * 250, "int"], ["Harina de trigo (g)", k * 125, "int"],
+         ["Mantequilla (g)", k * 50, "int"], ["Huevos L", Math.max(1, Math.round(k * 4)), "int"],
+         ["Azúcar (g)", k * 12, "int"], ["Sal (g)", Math.max(1, k * 1), "num"],
+         ["Aceite de girasol para freír (litros, mínimo)", Math.max(0.75, Math.min(1.5, 0.5 + k * 0.1)), "num"],
+         ["Azúcar para rebozar (g)", k * 50, "int"]];
+if (v.rel === "cre") { r.push(["Crema pastelera (g)", u * 12, "int"]); r.push(["Leche para la crema (ml)", u * 12 * 0.7, "int"]); }
+if (v.rel === "nat") r.push(["Nata para montar (ml)", u * 12 / 2, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los buñuelos de viento se hacen con pasta choux. La receta base, para unos 25 buñuelos pequeños, lleva 250 ml de leche, 125 g de harina, 50 g de mantequilla, 4 huevos, 12 g de azúcar y una pizca de sal. Todo se multiplica por el número de buñuelos que quieres:</p>
+<code class="formula">Factor = buñuelos / 25 → leche = 250 × factor; harina = 125 × factor; huevos = 4 × factor</code>
+<p>Para el relleno se calculan unos 12 g de crema por buñuelo (la crema pastelera lleva unos 700 ml de leche por kilo). La nata montada dobla su volumen, así que basta la mitad de nata líquida.</p>
+<h2>Ejemplo</h2>
+<p>Para <strong>50 buñuelos</strong> rellenos de crema: 500 ml de leche, 250 g de harina, 100 g de mantequilla, 8 huevos, 24 g de azúcar y unos 600 g de crema pastelera, para la que hacen falta unos 420 ml de leche.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Calienta la leche con la mantequilla, la sal y el azúcar; cuando hierva, echa la harina de golpe y remueve hasta que la masa se despegue del cazo. Deja templar y añade los huevos de uno en uno: la masa está lista cuando cae de la cuchara formando un pico. Puede que no necesites todos los huevos o que haga falta uno más, según su tamaño. Fríe en aceite no demasiado caliente (unos 160 °C) para que se inflen y se giren solos.</p>
+""",
+        "faq": [
+            ("¿Cuántos buñuelos salen con un cuarto de litro de leche?", "Unos 25 buñuelos pequeños, del tamaño de una nuez."),
+            ("¿Los buñuelos de viento llevan levadura?", "No hace falta: suben con el vapor del agua de la masa y los huevos. Algunas recetas añaden un poco de levadura química, pero la pasta choux bien hecha se infla sola."),
+            ("¿Por qué mis buñuelos no se inflan?", "Suele ser por el aceite demasiado caliente, que dora la capa de fuera antes de que suba, o por una masa demasiado líquida por exceso de huevo."),
+        ],
+        "relacionadas": ["masa-churros-cantidades", "escalar-receta", "masa-crepes-cantidades", "coste-receta-racion"],
+    },
 ]

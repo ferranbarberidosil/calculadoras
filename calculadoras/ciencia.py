@@ -3497,4 +3497,43 @@ return r;
         ],
         "relacionadas": ["dilucion-concentracion", "molaridad-disolucion", "ph-concentracion", "masa-molar"],
     },
+    {
+        "slug": "molalidad-fraccion-molar",
+        "titulo": "Calculadora de molalidad, fracción molar y porcentaje en masa",
+        "titulo_seo": "Calcular la molalidad, la fracción molar y el % en masa de una disolución",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la molalidad, la fracción molar del soluto y del disolvente y el porcentaje en masa de una disolución a partir de las masas y las masas molares.",
+        "palabras": ["calcular molalidad", "fraccion molar", "porcentaje en masa disolucion", "molalidad formula", "molalidad y fraccion molar ejercicios", "concentracion molal"],
+        "intro": "Pon la masa del soluto y su masa molar, y la masa del disolvente. Si el disolvente es agua, deja la masa molar en 18,015 g/mol.",
+        "campos": [
+            {"id": "ms", "etiqueta": "Masa del soluto", "valor": 58.44, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "Ms", "etiqueta": "Masa molar del soluto", "valor": 58.44, "paso": "any", "min": 0, "unidad": "g/mol"},
+            {"id": "md", "etiqueta": "Masa del disolvente", "valor": 1000, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "Md", "etiqueta": "Masa molar del disolvente", "valor": 18.015, "paso": "any", "min": 0, "unidad": "g/mol"},
+        ],
+        "calculo": r"""
+if (!(v.ms > 0)) return "Pon la masa del soluto.";
+if (!(v.Ms > 0) || !(v.Md > 0)) return "Pon las masas molares.";
+if (!(v.md > 0)) return "Pon la masa del disolvente.";
+var ns = v.ms / v.Ms, nd = v.md / v.Md;
+return [["Molalidad (mol/kg)", ns / (v.md / 1000), "num"], ["Moles de soluto", ns, "num"], ["Moles de disolvente", nd, "num"],
+        ["Fracción molar del soluto", ns / (ns + nd), "num"], ["Fracción molar del disolvente", nd / (ns + nd), "num"],
+        ["Porcentaje en masa del soluto (%)", v.ms / (v.ms + v.md) * 100, "num"], ["Masa total de la disolución (g)", v.ms + v.md, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se pasan las masas a moles dividiendo entre la masa molar. La <strong>molalidad</strong> son los moles de soluto por cada kilo de disolvente (no de disolución); la <strong>fracción molar</strong> de cada componente son sus moles entre los moles totales, y el <strong>porcentaje en masa</strong> es la masa del soluto entre la masa total:</p>
+<code class="formula">n = masa / masa molar<br>m (mol/kg) = n soluto / kg de disolvente<br>x soluto = n soluto / (n soluto + n disolvente)<br>% en masa = m soluto / (m soluto + m disolvente) × 100</code>
+<h2>Ejemplo</h2>
+<p>Disolvemos 58,44 g de sal común (NaCl, 58,44 g/mol, es decir, 1 mol) en 1.000 g de agua (55,51 mol). La molalidad es <strong>1 mol/kg</strong>; la fracción molar de la sal, 1 / 56,51 = 0,0177, y la del agua, 0,9823. El porcentaje en masa es 58,44 / 1.058,44 = 5,52 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La molalidad no cambia con la temperatura, porque solo depende de masas, a diferencia de la molaridad, que usa el volumen de la disolución. Por eso es la que se usa en las propiedades coligativas, como el descenso del punto de congelación. Las dos fracciones molares siempre suman 1.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre molalidad y molaridad?", "La molalidad son moles de soluto por kilo de disolvente; la molaridad, moles por litro de disolución. En disoluciones acuosas diluidas casi coinciden."),
+            ("¿Cuál es la masa molar del agua?", "18,015 g/mol: dos hidrógenos de 1,008 g/mol y un oxígeno de 15,999 g/mol."),
+            ("¿La fracción molar tiene unidades?", "No. Es un cociente de moles entre moles, así que es un número entre 0 y 1. Multiplicada por 100 da el porcentaje en moles."),
+        ],
+        "relacionadas": ["molaridad-disolucion", "masa-molar", "dilucion-concentracion", "ppm-a-mg-l"],
+    },
 ]
