@@ -1354,4 +1354,275 @@ return res;
         ],
         "relacionadas": ["calorias-receta", "escalar-receta", "azucar-almibar"],
     },
+    {
+        "slug": "bechamel-proporciones",
+        "titulo": "Proporciones de la bechamel y la masa de croquetas",
+        "titulo_seo": "Cuánta harina y mantequilla por litro de leche: bechamel y croquetas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la mantequilla, la sal y la nuez moscada para una bechamel ligera, media o espesa para croquetas, y cuántas croquetas salen.",
+        "palabras": ["proporcion bechamel", "bechamel para croquetas", "cuanta harina por litro de leche", "bechamel lasaña cantidades", "masa de croquetas", "bechamel espesa"],
+        "intro": "Pon la leche que vas a usar y para qué es la bechamel. Para croquetas, añade los gramos de relleno (jamón, pollo, bacalao…).",
+        "campos": [
+            {"id": "l", "etiqueta": "Leche", "valor": 1000, "min": 0, "paso": "any", "unidad": "ml"},
+            {"id": "tipo", "etiqueta": "Para qué es", "tipo": "opciones", "valor": "croq",
+             "opciones": [("lig", "Salsa ligera (verduras, gratinar, napar)"), ("med", "Media (lasaña, canelones, musaka)"), ("esp", "Espesa (rellenos, pimientos rellenos)"), ("croq", "Masa de croquetas")]},
+            {"id": "grasa", "etiqueta": "Grasa", "tipo": "opciones", "valor": "mant",
+             "opciones": [("mant", "Mantequilla"), ("mix", "Mitad mantequilla y mitad aceite de oliva"), ("ac", "Aceite de oliva")]},
+            {"id": "rel", "etiqueta": "Relleno picado", "valor": 200, "min": 0, "paso": "any", "unidad": "g",
+             "segun": {"tipo": {"lig": None, "med": None, "esp": None}}},
+            {"id": "pc", "etiqueta": "Peso de cada croqueta", "valor": 30, "min": 5, "paso": "any", "unidad": "g",
+             "segun": {"tipo": {"lig": None, "med": None, "esp": None}}},
+        ],
+        "calculo": r"""
+var P = {lig: [40, 40], med: [60, 55], esp: [80, 75], croq: [100, 90]}[v.tipo];
+var l = v.l / 1000;
+if (!(l > 0)) return "Pon cuánta leche vas a usar, en mililitros.";
+var harina = P[0] * l, grasa = P[1] * l, sal = 5 * l;
+var r = [["Harina de trigo (g)", Math.round(harina), "int"]];
+if (v.grasa === "mant") r.push(["Mantequilla (g)", Math.round(grasa), "int"]);
+else if (v.grasa === "mix") r.push(["Mantequilla (g)", Math.round(grasa / 2), "int"], ["Aceite de oliva (ml)", Math.round(grasa / 2 * 0.82 / 0.92), "int"]);
+else r.push(["Aceite de oliva (ml)", Math.round(grasa * 0.82 / 0.92), "int"]);
+r.push(["Sal (g, al gusto)", Math.round(sal), "int"], ["Nuez moscada", "Una pizca (unos " + (0.5 * l).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " g)", "texto"]);
+var masa = v.l * 0.88 + harina + grasa;
+if (v.tipo === "croq") {
+  if (!(v.pc > 0)) return "Pon el peso de cada croqueta.";
+  masa += v.rel;
+  r.push(["Masa aproximada (g)", Math.round(masa), "int"], ["Croquetas que salen", Math.floor(masa / v.pc), "int"],
+         ["Pan rallado para rebozar (g)", Math.round(masa / v.pc * 4), "int"], ["Huevos para rebozar", Math.max(1, Math.ceil(masa / v.pc / 15)), "int"]);
+} else r.push(["Bechamel que sale (g, aprox.)", Math.round(masa), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>La proporción según el uso</h2>
+<p>Una bechamel es un roux (harina tostada en grasa) al que se añade leche. Lo que cambia de una a otra es cuánta harina lleva por cada litro de leche. Estas son las proporciones que usa la calculadora, por litro:</p>
+<ul>
+<li><strong>Ligera</strong>: 40 g de harina y 40 g de mantequilla. Para cubrir verduras o gratinar.</li>
+<li><strong>Media</strong>: 60 g de harina y 55 g de mantequilla. Para lasaña y canelones.</li>
+<li><strong>Espesa</strong>: 80 g de harina y 75 g de mantequilla. Para rellenos.</li>
+<li><strong>Croquetas</strong>: 100 g de harina y 90 g de mantequilla. Una masa que, fría, se puede formar con las manos pero queda cremosa por dentro.</li>
+</ul>
+<p>Si usas aceite en vez de mantequilla, se pone algo menos de volumen: la mantequilla tiene un 18 % de agua, así que se calcula el 82 % de su peso en grasa y se pasa a mililitros de aceite (0,92 g/ml).</p>
+<h2>Cuántas croquetas salen</h2>
+<p>Al cocer la bechamel se evapora parte del agua de la leche; la calculadora cuenta que queda en torno al 88 % de su peso. A eso se suman la harina, la grasa y el relleno. Dividido entre el peso de cada croqueta (unos 30 g una mediana), da el número aproximado. Para rebozarlas se calculan unos 4 g de pan rallado por croqueta y un huevo por cada 15.</p>
+<h2>Cómo hacerla sin grumos</h2>
+<p>Tuesta la harina en la grasa 2 o 3 minutos a fuego medio, añade la leche caliente poco a poco sin dejar de remover y deja cocer al menos 10 minutos (las croquetas, 15 o 20) para que no sepa a harina cruda.</p>
+""",
+        "faq": [
+            ("¿Por qué mis croquetas se abren al freírlas?", "Normalmente porque la masa ha quedado blanda o no se ha enfriado del todo. Deja la masa en la nevera varias horas, mejor de un día para otro, y fríe en aceite bien caliente (unos 180 °C) pocas cada vez."),
+            ("¿Puedo hacer bechamel sin gluten?", "Sí, con harina de arroz o maicena. La maicena espesa más: usa más o menos la mitad del peso de harina de trigo y disuélvela antes en leche fría."),
+            ("¿Leche entera o semidesnatada?", "Con leche entera queda más cremosa. Con semidesnatada funciona igual, pero algo menos untuosa; puedes compensarlo con un poco más de mantequilla."),
+        ],
+        "relacionadas": ["escalar-receta", "mantequilla-aceite", "calorias-receta", "cantidad-comida-fiesta"],
+    },
+    {
+        "slug": "licor-casero-graduacion",
+        "titulo": "Licor casero: alcohol, agua y azúcar según los grados",
+        "titulo_seo": "Cómo calcular los grados de un licor casero (limoncello, pacharán, licor de hierbas)",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta agua y azúcar añadir al alcohol para que tu limoncello, licor de café o de hierbas tenga los grados que quieres, y cuántas botellas salen.",
+        "palabras": ["licor casero grados", "limoncello proporciones", "rebajar alcohol 96", "calcular graduacion licor", "almibar para licor", "pacharan casero grados", "licor de cafe casero"],
+        "intro": "Pon el alcohol de partida (por ejemplo, 500 ml de alcohol de 96 % para uso alimentario u orujo de 40 %), los grados que quieres y lo dulce que lo quieres.",
+        "campos": [
+            {"id": "vol", "etiqueta": "Alcohol de partida", "valor": 500, "min": 0, "paso": "any", "unidad": "ml"},
+            {"id": "g0", "etiqueta": "Graduación del alcohol de partida", "valor": 96, "min": 1, "max": 100, "paso": "any", "unidad": "% vol"},
+            {"id": "g1", "etiqueta": "Graduación que quieres", "valor": 30, "min": 1, "max": 100, "paso": "any", "unidad": "% vol"},
+            {"id": "dulce", "etiqueta": "Dulzor", "tipo": "opciones", "valor": 250,
+             "opciones": [(0, "Seco, sin azúcar"), (100, "Poco dulce (100 g por litro)"), (250, "Dulce, tipo limoncello (250 g/l)"), (400, "Muy dulce, crema o licor de café (400 g/l)")]},
+        ],
+        "calculo": r"""
+if (!(v.vol > 0)) return "Pon cuánto alcohol vas a usar, en mililitros.";
+if (!(v.g0 > 0 && v.g0 <= 100 && v.g1 > 0)) return "Las graduaciones tienen que estar entre 1 y 100.";
+if (v.g1 >= v.g0) return "La graduación que quieres tiene que ser menor que la del alcohol de partida: añadiendo agua solo se puede rebajar.";
+var puro = v.vol * v.g0 / 100, vf = puro / (v.g1 / 100), anadir = vf - v.vol;
+var azucar = Number(v.dulce) * vf / 1000, agua = anadir - azucar * 0.63;
+if (agua < 0) return "Con tanto azúcar no cabe en el líquido que hay que añadir. Elige menos dulzor o una graduación más baja.";
+var r = [["Líquido a añadir (ml)", Math.round(anadir), "int"], ["Agua (ml)", Math.round(agua), "int"]];
+if (azucar > 0) r.push(["Azúcar (g)", Math.round(azucar), "int"]);
+r.push(["Volumen final (ml)", Math.round(vf), "int"], ["Botellas de 70 cl", vf / 700, "num"], ["Alcohol puro (ml)", Math.round(puro), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>La cuenta de los grados</h2>
+<p>Los grados de una bebida son el porcentaje de alcohol puro en volumen. Al añadir agua o almíbar, el alcohol puro no cambia: solo se reparte en más líquido.</p>
+<code class="formula">alcohol puro = volumen × grados ÷ 100 · volumen final = alcohol puro ÷ (grados que quieres ÷ 100)</code>
+<p>Ejemplo: 500 ml de alcohol de 96 % llevan 480 ml de alcohol puro. Para dejarlo a 30 % el volumen final tiene que ser 480 ÷ 0,30 = 1600 ml, así que hay que añadir 1100 ml de líquido.</p>
+<h2>El azúcar también ocupa sitio</h2>
+<p>Si el licor lleva almíbar, el azúcar disuelto ocupa volumen: cada gramo, unos 0,63 ml. Por eso, para 250 g de azúcar por litro final (400 g en el ejemplo), se ponen unos 848 ml de agua en lugar de 1100. Prepara el almíbar calentando el agua con el azúcar hasta que se disuelva y déjalo enfriar antes de mezclarlo con el alcohol.</p>
+<h2>Un resultado aproximado</h2>
+<p>Al mezclar alcohol y agua el volumen total se contrae un poco (hasta un 3 o 4 %), así que el licor sale con unas décimas más de graduación. Para un licor casero no importa. Para medirlo con exactitud hace falta un alcoholímetro, y con azúcar no funciona bien.</p>
+<p>Usa siempre alcohol de uso alimentario o un aguardiente (orujo, anís seco, vodka). <strong>Nunca uses alcohol sanitario o de farmacia</strong>: está desnaturalizado y no se puede beber.</p>
+""",
+        "faq": [
+            ("¿Cuántos grados suele tener un limoncello?", "Entre 25 y 32 % vol. El pacharán comercial suele estar entre 25 y 30 %, y las cremas de licor, entre 15 y 20 %."),
+            ("¿Puedo usar orujo o vodka en vez de alcohol de 96?", "Sí. Pon su graduación (37,5 o 40 % el vodka, unos 40-50 % el orujo). Como ya están rebajados, admiten mucha menos agua: para un licor dulce a menudo basta con el almíbar."),
+            ("¿Tengo que añadir el agua antes o después de macerar?", "En el limoncello se macera la piel del limón en el alcohol fuerte, que extrae mejor el aroma, y el almíbar se añade al final. En otros licores, como el pacharán, se macera ya en el aguardiente rebajado."),
+        ],
+        "relacionadas": ["azucar-almibar", "alcohol-en-sangre", "escalar-receta", "mermelada-fruta-azucar"],
+    },
+    {
+        "slug": "olla-express-tiempos",
+        "titulo": "Tiempos de cocción en olla exprés frente a olla normal",
+        "titulo_seo": "Tiempo en olla exprés: garbanzos, pollo, ternera, pulpo, patatas y más",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto tiempo cocinar cada alimento en olla exprés o rápida, cuánto tardaría en una olla normal y el tiempo que ahorras, también con tu propia receta.",
+        "palabras": ["tiempo olla expres", "olla rapida tiempos", "pulpo olla expres", "cocido olla expres tiempo", "pollo olla expres", "tabla tiempos olla a presion", "convertir receta olla expres"],
+        "intro": "Elige el alimento o pon el tiempo de tu receta en olla normal. Los tiempos de la olla exprés se cuentan desde que sube la válvula (o sale el vapor), a fuego medio.",
+        "campos": [
+            {"id": "ali", "etiqueta": "Alimento", "tipo": "opciones", "valor": "pulpo",
+             "opciones": [("garbanzo", "Garbanzos remojados"), ("alubia", "Alubias remojadas"), ("lenteja", "Lentejas pardinas"), ("cocido", "Cocido completo"),
+                          ("ternera", "Ternera en trozos para guisar"), ("rabo", "Rabo de toro o carrilleras"), ("pollo", "Pollo en trozos"), ("costilla", "Costillas de cerdo"),
+                          ("pulpo", "Pulpo (1,5 a 2 kg)"), ("patata", "Patatas en trozos"), ("arroz", "Arroz blanco"), ("verdura", "Verduras para puré o crema"),
+                          ("caldo", "Caldo de huesos"), ("propia", "Mi receta (pongo el tiempo en olla normal)")]},
+            {"id": "min", "etiqueta": "Tiempo en olla normal de tu receta", "valor": 90, "min": 0, "paso": "any", "unidad": "min",
+             "segun": {"ali": {"garbanzo": None, "alubia": None, "lenteja": None, "cocido": None, "ternera": None, "rabo": None, "pollo": None, "costilla": None, "pulpo": None, "patata": None, "arroz": None, "verdura": None, "caldo": None}}},
+        ],
+        "calculo": r"""
+var T = {garbanzo: [150, 20], alubia: [90, 25], lenteja: [35, 10], cocido: [180, 40], ternera: [120, 30], rabo: [210, 50], pollo: [45, 15],
+  costilla: [90, 25], pulpo: [50, 15], patata: [25, 8], arroz: [18, 6], verdura: [25, 7], caldo: [180, 45]};
+var n, e;
+if (v.ali === "propia") {
+  if (!(v.min > 0)) return "Pon el tiempo de tu receta en olla normal, en minutos.";
+  n = v.min; e = Math.max(3, Math.round(v.min / 3));
+} else { n = T[v.ali][0]; e = T[v.ali][1]; }
+var hm = function (m) { m = Math.round(m); return m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min"; };
+var r = [["En olla exprés", hm(e), "texto"], ["En olla normal", hm(n), "texto"], ["Ahorras", hm(n - e), "texto"], ["Ahorro de tiempo", (n - e) / n * 100, "pct"]];
+if (v.ali === "propia") r.push(["Ojo", "Es una aproximación (un tercio del tiempo). Pon un poco menos, abre y, si hace falta, cierra y cocina unos minutos más.", "texto"]);
+if (v.ali === "pulpo") r.push(["Consejo", "Asústalo tres veces en el agua hirviendo antes de cerrar la olla y déjalo reposar 10 minutos al terminar.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Por qué la olla exprés es más rápida</h2>
+<p>En una olla normal el agua hierve a 100 °C (a nivel del mar). En una olla exprés cerrada la presión sube y el agua hierve a unos 115-120 °C. Con esa temperatura más alta los alimentos se ablandan mucho antes: en general, el tiempo se queda en <strong>un tercio o un cuarto</strong> del de una olla normal.</p>
+<h2>Los tiempos que usa la calculadora</h2>
+<p>Son tiempos orientativos a la presión alta habitual, contados desde que sube la válvula o empieza a salir el vapor. En olla normal, desde que rompe a hervir. Por ejemplo: garbanzos remojados 20 min (frente a 2 h 30 min), ternera para guisar 30 min (frente a 2 h), pulpo de 1,5-2 kg 15 min (frente a 50 min), patatas 8 min y arroz blanco 6 min.</p>
+<p>Para tu propia receta, la calculadora divide el tiempo en olla normal entre 3. Siempre es mejor quedarse corto: se puede volver a cerrar la olla, pero no se puede deshacer una carne pasada.</p>
+<h2>Cosas que cambian el tiempo</h2>
+<ul>
+<li>El tamaño de los trozos: piezas grandes necesitan más.</li>
+<li>El modelo de olla: las de dos posiciones tienen una presión baja para verduras y pescado, que necesita algo más de tiempo.</li>
+<li>La altitud: por encima de 1000 m conviene añadir un 5 % por cada 300 m.</li>
+<li>Lo que manda es el manual de tu olla: nunca la llenes más de dos tercios (la mitad con legumbres) y no la abras hasta que haya bajado toda la presión.</li>
+</ul>
+""",
+        "faq": [
+            ("¿El tiempo empieza al cerrar la olla?", "No. Empieza cuando la válvula sube o empieza a salir el vapor de forma continua. Entonces se baja el fuego a medio y se cuenta."),
+            ("¿Cuánta agua hay que poner?", "Al menos el mínimo que indique el fabricante (normalmente un cuarto de litro o un vaso grande). Para legumbres, que la cubran bien sin pasar de la mitad de la olla, porque hacen espuma."),
+            ("¿Vale para una olla eléctrica programable?", "Sí, con tiempos parecidos en modo de presión alta. Ten en cuenta que tardan más en coger presión y en soltarla."),
+        ],
+        "relacionadas": ["coccion-legumbres", "tiempo-coccion-carne", "arroz-agua-proporcion", "escalar-receta"],
+    },
+    {
+        "slug": "coccion-marisco-tiempo",
+        "titulo": "Tiempo y sal para cocer marisco",
+        "titulo_seo": "Cuánto tiempo cocer gambas, langostinos, cigalas, nécoras y bogavante",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el tiempo de cocción del marisco según el tipo y el tamaño, y cuánta agua y sal poner para cocer gambas, langostinos, cigalas, nécoras o bogavante.",
+        "palabras": ["tiempo cocer marisco", "cuanto tiempo cocer gambas", "cocer langostinos tiempo", "cocer bogavante", "cocer necoras", "sal para cocer marisco", "cocer cigalas"],
+        "intro": "Elige el marisco, cuánto vas a cocer y el tamaño. El tiempo se cuenta desde que el agua vuelve a hervir después de echarlo.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Marisco", "tipo": "opciones", "valor": "langostino",
+             "opciones": [("gamba", "Gambas"), ("langostino", "Langostinos"), ("cigala", "Cigalas"), ("necora", "Nécoras"),
+                          ("buey", "Buey de mar o centollo"), ("bogavante", "Bogavante o langosta"), ("percebe", "Percebes"), ("mejillon", "Mejillones (al vapor)")]},
+            {"id": "kg", "etiqueta": "Cantidad total", "valor": 1, "min": 0, "paso": "any", "unidad": "kg"},
+            {"id": "tam", "etiqueta": "Tamaño de las piezas", "tipo": "opciones", "valor": "med",
+             "opciones": [("peq", "Pequeñas"), ("med", "Medianas"), ("gra", "Grandes")],
+             "segun": {"tipo": {"necora": None, "buey": None, "bogavante": None}}},
+            {"id": "pieza", "etiqueta": "Peso de cada pieza", "valor": 600, "min": 0, "paso": "any", "unidad": "g",
+             "segun": {"tipo": {"gamba": None, "langostino": None, "cigala": None, "percebe": None, "mejillon": None}}},
+            {"id": "sal", "etiqueta": "Sal por litro de agua", "valor": 60, "min": 0, "paso": "any", "unidad": "g",
+             "ayuda": "El agua de mar tiene unos 35 g por litro; para marisco se suele poner más, entre 50 y 70."},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon cuántos kilos de marisco vas a cocer.";
+var pequenos = {gamba: [1, 1.5, 2], langostino: [1.5, 2, 3], cigala: [1.5, 2, 3], percebe: [1, 1, 1.5]};
+var grandes = {necora: [6, 20], buey: [8, 12], bogavante: [6, 12]};
+var t, nota;
+if (v.tipo === "mejillon") {
+  return [["Tiempo al vapor", "3 a 5 minutos, hasta que se abran", "texto"], ["Agua", "Un dedo en el fondo de la olla tapada (unos 100 ml)", "texto"],
+          ["Sal", "No hace falta: sueltan su propia agua salada", "texto"], ["Ojo", "Tira los que sigan cerrados después de cocerlos.", "texto"]];
+}
+if (pequenos[v.tipo]) t = pequenos[v.tipo][{peq: 0, med: 1, gra: 2}[v.tam]];
+else {
+  if (!(v.pieza > 0)) return "Pon el peso de cada pieza en gramos.";
+  var gr = grandes[v.tipo]; t = Math.round(gr[0] + gr[1] * v.pieza / 1000);
+}
+var litros = Math.max(2, Math.ceil(v.kg * 4)), sal = litros * v.sal;
+var tt = t < 3 ? String(t).replace(".", ",") + " min (" + Math.round(t * 60) + " s)" : t + " min";
+var r = [["Tiempo de cocción", tt, "texto"], ["Agua (litros)", litros, "int"], ["Sal (g)", Math.round(sal), "int"]];
+if (pequenos[v.tipo]) r.push(["Después", "Sácalos a agua con hielo y sal para cortar la cocción.", "texto"]);
+else r.push(["Después", "Déjalo enfriar boca abajo para que no pierda el jugo.", "texto"]);
+r.push(["Hielo para enfriar (kg, aprox.)", v.kg, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se cuece el marisco</h2>
+<ol>
+<li>Pon mucha agua a hervir con sal, unos <strong>4 litros por kilo de marisco</strong>: así, al echarlo, el agua vuelve a hervir enseguida.</li>
+<li>Echa el marisco y cuenta el tiempo <strong>desde que el agua vuelve a hervir</strong>.</li>
+<li>Los pequeños (gambas, langostinos, cigalas) se pasan a agua con hielo y sal para cortar la cocción y que la carne quede firme.</li>
+</ol>
+<h2>Los tiempos que usa la calculadora</h2>
+<ul>
+<li><strong>Gambas</strong>: 1 minuto las pequeñas, 1,5 las medianas y 2 las grandes.</li>
+<li><strong>Langostinos y cigalas</strong>: 1,5, 2 y 3 minutos según el tamaño.</li>
+<li><strong>Percebes</strong>: un minuto desde que vuelve a hervir (un minuto y medio si son gruesos).</li>
+<li><strong>Nécoras</strong>: 6 minutos más 2 por cada 100 g de cada pieza (unos 10 minutos una de 200 g).</li>
+<li><strong>Buey de mar o centollo</strong>: 8 minutos más 12 por kilo de la pieza.</li>
+<li><strong>Bogavante o langosta</strong>: 6 minutos más 12 por kilo (unos 13 minutos uno de 600 g).</li>
+</ul>
+<p>Son tiempos orientativos: el marisco grande se puede pasar poco a poco, pero el pequeño se pasa enseguida y queda harinoso.</p>
+<h2>La sal</h2>
+<p>El agua de mar tiene unos 35 g de sal por litro. Para cocer marisco se suele poner algo más, entre 50 y 70 g por litro, porque el marisco toma poca sal en una cocción tan corta. Si es marisco congelado y ya viene salado, baja la cantidad.</p>
+""",
+        "faq": [
+            ("¿El marisco se echa con el agua fría o hirviendo?", "Casi siempre con el agua hirviendo. Algunos cocineros echan los crustáceos grandes vivos en agua fría para que no pierdan las patas, pero entonces el tiempo se cuenta igual, desde que rompe a hervir."),
+            ("¿Cómo sé si las gambas están hechas?", "Cambian de color y la cabeza empieza a separarse un poco del cuerpo. Si se rizan mucho y la carne se despega sola, ya se han pasado."),
+            ("¿Se puede cocer el marisco congelado?", "Sí, aunque queda mejor descongelado poco a poco en la nevera. Si lo cueces congelado, deja que el agua vuelva a hervir y añade unos segundos al tiempo."),
+        ],
+        "relacionadas": ["salmuera-sal", "cantidad-comida-fiesta", "tiempo-descongelar", "conservacion-nevera"],
+    },
+    {
+        "slug": "curar-salmon-gravlax",
+        "titulo": "Sal, azúcar y tiempo para curar salmón en casa",
+        "titulo_seo": "Salmón marinado (gravlax): cuánta sal y azúcar y cuántas horas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la sal, el azúcar y las horas para curar salmón en casa (gravlax) según el peso y el grosor del lomo, con el congelado previo contra el anisakis.",
+        "palabras": ["salmon marinado casero", "gravlax", "curar salmon sal y azucar", "cuantas horas marinar salmon", "salmon curado", "marinar salmon anisakis"],
+        "intro": "Pon el peso del salmón limpio (con piel y sin espinas) y su grosor en la parte más gruesa. Elige si lo quieres suave o más curado.",
+        "campos": [
+            {"id": "g", "etiqueta": "Peso del salmón", "valor": 1000, "min": 0, "paso": "any", "unidad": "g"},
+            {"id": "cm", "etiqueta": "Grosor en la parte más gruesa", "valor": 3, "min": 0, "paso": "any", "unidad": "cm"},
+            {"id": "pto", "etiqueta": "Punto", "tipo": "opciones", "valor": "med",
+             "opciones": [("sua", "Suave, jugoso"), ("med", "Normal"), ("fir", "Firme, más curado")]},
+            {"id": "dulce", "etiqueta": "Mezcla", "tipo": "opciones", "valor": "igual",
+             "opciones": [("igual", "Sal y azúcar a partes iguales"), ("dulce", "Más dulce (1 de sal por 2 de azúcar)"), ("salado", "Más salado (2 de sal por 1 de azúcar)")]},
+        ],
+        "calculo": r"""
+if (!(v.g > 0)) return "Pon el peso del salmón en gramos.";
+if (!(v.cm > 0 && v.cm <= 10)) return "Pon el grosor del lomo en centímetros (normalmente entre 1,5 y 5).";
+var mezcla = v.g * 0.2, prop = {igual: [1, 1], dulce: [1, 2], salado: [2, 1]}[v.dulce];
+var sal = mezcla * prop[0] / (prop[0] + prop[1]), az = mezcla * prop[1] / (prop[0] + prop[1]);
+var f = {sua: 0.75, med: 1, fir: 1.4}[v.pto], h = Math.min(72, Math.max(8, Math.round(v.cm * 12 * f)));
+return [["Horas en la nevera", h, "int"], ["Sal gruesa (g)", Math.round(sal), "int"], ["Azúcar (g)", Math.round(az), "int"],
+        ["Eneldo fresco (g, opcional)", Math.round(v.g * 0.03), "int"],
+        ["Antes, congelado", "Al menos 5 días en el congelador (a −15 °C o menos) si el pescado no se ha comprado ya congelado", "texto"],
+        ["Después", "Lava, seca y guárdalo en la nevera; se conserva unos 3 días", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se cura el salmón</h2>
+<p>La sal saca agua del pescado y le da firmeza; el azúcar suaviza el sabor salado. El gravlax tradicional sueco se hace con una mezcla de sal gruesa y azúcar, a menudo con eneldo y pimienta, en la que se entierra el lomo en la nevera.</p>
+<p>La calculadora usa una mezcla del 20 % del peso del pescado (200 g por kilo), suficiente para cubrirlo bien, y la reparte según el sabor que prefieras. Lo que sobre se tira al lavar el salmón.</p>
+<h2>Las horas dependen del grosor</h2>
+<p>La sal entra desde fuera hacia dentro, así que manda el grosor, no el peso. Se calculan unas 12 horas por centímetro de grosor para un curado normal (9 para suave y 17 para firme), entre 8 y 72 horas. Un lomo de 3 cm necesita unas 36 horas. A mitad del tiempo dale la vuelta y tira el líquido que haya soltado.</p>
+<h2>Seguridad: el anisakis</h2>
+<p>El curado con sal y azúcar <strong>no mata el anisakis</strong>. La Agencia Española de Seguridad Alimentaria y Nutrición (AESAN) indica que el pescado marino que se vaya a comer crudo, marinado o poco tratado se congele antes. En casa, recomienda congelarlo a −15 °C o menos y contar al menos 5 días desde que se mete en el congelador, o comprarlo ya congelado. Después se descongela en la nevera y se cura.</p>
+<p>Fuente: AESAN, campaña «Anisakis», consultada en diciembre de 2026.</p>
+""",
+        "faq": [
+            ("¿Hay que congelar el salmón aunque sea de piscifactoría?", "La AESAN solo exime a los productos de acuicultura que vienen con la documentación sanitaria que lo justifica, algo pensado para las empresas. Si no lo sabes seguro, congélalo antes: es lo más prudente."),
+            ("¿Cuánto dura el salmón curado?", "Unos 3 días en la nevera, bien tapado. También se puede congelar en porciones ya curado y lavado."),
+            ("¿Puedo usar otro pescado?", "Sí, con el mismo método: trucha, bacalao fresco o atún. En pescados más finos reduce las horas, porque lo que cuenta es el grosor."),
+        ],
+        "relacionadas": ["salmuera-sal", "conservacion-nevera", "tiempo-descongelar", "escalar-receta"],
+    },
 ]

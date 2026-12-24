@@ -956,3 +956,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] reactivo-limitante — publicada el 2026-12-24
 - [x] carga-condensador-rc — publicada el 2026-12-24
 - [x] ley-enfriamiento-newton — publicada el 2026-12-24
+- [x] bechamel-proporciones — publicada el 2026-12-24
+- [x] licor-casero-graduacion — publicada el 2026-12-24
+- [x] olla-express-tiempos — publicada el 2026-12-24
+- [x] coccion-marisco-tiempo — publicada el 2026-12-24
+- [x] curar-salmon-gravlax — publicada el 2026-12-24

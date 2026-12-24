@@ -78,11 +78,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] reactivo-limitante — reactivo limitante y cantidad de producto en una reacción (estequiometría) (ciencia)
 - [x] carga-condensador-rc — carga y descarga de un condensador en un circuito RC (constante de tiempo) (ciencia)
 - [x] ley-enfriamiento-newton — cuánto tarda algo en enfriarse con la ley de enfriamiento de Newton (ciencia)
-- [ ] bechamel-proporciones — harina, mantequilla y leche para una bechamel o masa de croquetas (cocina-y-recetas)
-- [ ] licor-casero-graduacion — alcohol, agua y almíbar para un licor casero (limoncello, pacharán) según los grados (cocina-y-recetas)
-- [ ] olla-express-tiempos — tiempo de cocción en olla exprés frente a la olla normal (cocina-y-recetas)
-- [ ] coccion-marisco-tiempo — tiempo y sal para cocer gambas, langostinos, cigalas, nécoras o bogavante (cocina-y-recetas)
-- [ ] curar-salmon-gravlax — sal, azúcar y tiempo para curar salmón en casa (cocina-y-recetas)
+- [x] bechamel-proporciones — harina, mantequilla y leche para una bechamel o masa de croquetas (cocina-y-recetas)
+- [x] licor-casero-graduacion — alcohol, agua y almíbar para un licor casero (limoncello, pacharán) según los grados (cocina-y-recetas)
+- [x] olla-express-tiempos — tiempo de cocción en olla exprés frente a la olla normal (cocina-y-recetas)
+- [x] coccion-marisco-tiempo — tiempo y sal para cocer gambas, langostinos, cigalas, nécoras o bogavante (cocina-y-recetas)
+- [x] curar-salmon-gravlax — sal, azúcar y tiempo para curar salmón en casa (cocina-y-recetas)
 
 ### Cocina y recetas (cocina-y-recetas)
 
