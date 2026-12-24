@@ -178,3 +178,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Ciencia: momento de una fuerza, calor latente del agua, reactivo limitante, carga y descarga de un condensador RC y ley de enfriamiento de Newton) | 915 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina y recetas: proporciones de la bechamel y las croquetas, grados de un licor casero, tiempos en olla exprés, tiempo y sal para cocer marisco y salmón curado (gravlax) con el congelado que recomienda la AESAN; añadidas 11 ideas nuevas de Tecnología, Ciencia y Cocina en ideas-ferran.md) | 920 |
 | 2026-12-24 | 5 (publicadas directamente, Tecnología y Ciencia: contraste de colores WCAG, decodificar un JWT, probar expresiones regulares, peso de una imagen según el formato y divisor de tensión) | 925 |
+| 2026-12-24 | 5 (publicadas directamente, Ciencia y Cocina: efecto fotoeléctrico, energía de rotación y momento de inercia, ondas estacionarias en una cuerda, turrón casero duro o blando y masa del roscón de Reyes) | 930 |

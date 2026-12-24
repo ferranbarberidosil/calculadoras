@@ -1679,4 +1679,173 @@ return r;
         ],
         "relacionadas": ["ley-de-ohm", "resistencias-serie-paralelo", "codigo-colores-resistencias", "carga-condensador-rc"],
     },
+    {
+        "slug": "efecto-fotoelectrico",
+        "titulo": "Efecto fotoeléctrico: energía de los electrones y frecuencia umbral",
+        "titulo_seo": "Calculadora del efecto fotoeléctrico: energía cinética, umbral y potencial de frenado",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía cinética de los electrones arrancados, la frecuencia y longitud de onda umbral y el potencial de frenado según la luz y el metal.",
+        "palabras": ["efecto fotoelectrico", "frecuencia umbral", "trabajo de extraccion", "energia cinetica electrones", "potencial de frenado", "ecuacion de einstein fotoelectrico", "longitud de onda umbral"],
+        "intro": "Elige si conoces la longitud de onda o la frecuencia de la luz, y el metal. Si tu ejercicio da otro trabajo de extracción, elige «Otro» y escríbelo.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato de la luz", "tipo": "opciones", "valor": "l",
+             "opciones": [("l", "Longitud de onda (nm)"), ("f", "Frecuencia (Hz)")]},
+            {"id": "x", "etiqueta": "Longitud de onda (nm)", "valor": 400, "min": 0, "paso": "any",
+             "segun": {"modo": {"f": "Frecuencia en Hz (por ejemplo 7.5e14)"}}},
+            {"id": "met", "etiqueta": "Metal", "tipo": "opciones", "valor": "2.36",
+             "opciones": [("2.14", "Cesio (2,14 eV)"), ("2.29", "Potasio (2,29 eV)"), ("2.36", "Sodio (2,36 eV)"), ("2.87", "Calcio (2,87 eV)"),
+                          ("4.28", "Aluminio (4,28 eV)"), ("4.26", "Plata (4,26 eV)"), ("4.33", "Cinc (4,33 eV)"), ("4.5", "Hierro (4,5 eV)"),
+                          ("4.65", "Cobre (4,65 eV)"), ("5.1", "Oro (5,1 eV)"), ("5.65", "Platino (5,65 eV)"), ("otro", "Otro (escribe el trabajo de extracción)")]},
+            {"id": "w", "etiqueta": "Trabajo de extracción", "valor": 2.0, "min": 0, "paso": "any", "unidad": "eV",
+             "segun": {"met": {"2.14": None, "2.29": None, "2.36": None, "2.87": None, "4.28": None, "4.26": None, "4.33": None, "4.5": None, "4.65": None, "5.1": None, "5.65": None}}},
+        ],
+        "calculo": r"""
+var h = 6.62607015e-34, e = 1.602176634e-19, c = 299792458, me = 9.1093837e-31;
+var x = Number(v.x);
+if (!(x > 0)) return "Escribe un valor de la luz mayor que 0.";
+var W = v.met === "otro" ? Number(v.w) : Number(v.met);
+if (!(W > 0)) return "Escribe el trabajo de extracción en eV, mayor que 0.";
+var f = v.modo === "f" ? x : c / (x * 1e-9), lam = c / f * 1e9;
+var Ef = h * f / e, Ek = Ef - W, f0 = W * e / h, l0 = h * c / (W * e) * 1e9;
+var cien = function (n) { var s = n.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var r = [["Energía de cada fotón (eV)", Ef, "num"]];
+if (Ek > 0) r.push(["Energía cinética máxima de los electrones (eV)", Ek, "num"], ["En julios", cien(Ek * e) + " J", "texto"],
+  ["Potencial de frenado (V)", Ek, "num"], ["Velocidad máxima de los electrones", cien(Math.sqrt(2 * Ek * e / me)) + " m/s", "texto"]);
+else r.push(["Resultado", "No se arrancan electrones: la luz no llega a la frecuencia umbral, por mucha intensidad que tenga", "texto"]);
+r.push(["Frecuencia umbral", cien(f0) + " Hz", "texto"], ["Longitud de onda umbral (nm)", l0, "num"],
+  [v.modo === "f" ? "Longitud de onda de la luz (nm)" : "Frecuencia de la luz", v.modo === "f" ? lam.toFixed(1).replace(".", ",") : cien(f) + " Hz", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La ecuación de Einstein</h2>
+<p>Cuando la luz incide sobre un metal, cada fotón puede arrancar un electrón. El fotón lleva una energía E = h · f; una parte se gasta en sacar al electrón del metal (el <strong>trabajo de extracción</strong> W) y el resto se lo lleva el electrón como energía cinética:</p>
+<code class="formula">E<sub>c, máx</sub> = h · f − W</code>
+<p>Con h = 6,626 × 10<sup>−34</sup> J·s y 1 eV = 1,602 × 10<sup>−19</sup> J. Si la longitud de onda está en nanómetros, la energía del fotón en eV es aproximadamente 1239,84 ÷ λ.</p>
+<h2>Umbral y potencial de frenado</h2>
+<ul>
+<li><strong>Frecuencia umbral</strong>: f<sub>0</sub> = W ÷ h. Por debajo no sale ningún electrón, aunque la luz sea muy intensa.</li>
+<li><strong>Longitud de onda umbral</strong>: λ<sub>0</sub> = h · c ÷ W. Luz de longitud de onda mayor no arranca electrones.</li>
+<li><strong>Potencial de frenado</strong>: la tensión que detiene a los electrones más rápidos, V<sub>0</sub> = E<sub>c</sub> ÷ e. En voltios coincide con la energía cinética en eV.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Luz violeta de 400 nm sobre sodio (W ≈ 2,36 eV): cada fotón tiene 1239,84 ÷ 400 = 3,10 eV, así que los electrones salen con hasta 3,10 − 2,36 = 0,74 eV y se frenan con 0,74 V. La longitud de onda umbral del sodio es 1239,84 ÷ 2,36 ≈ 525 nm (luz verde).</p>
+<p>Los trabajos de extracción son valores de referencia: cambian algo según la cara del cristal y el estado de la superficie. Si tu libro da otro valor, usa «Otro».</p>
+""",
+        "faq": [
+            ("¿Por qué no sirve más intensidad de luz?", "Porque cada electrón absorbe un solo fotón. Más intensidad significa más fotones, y por tanto más electrones si ya se supera el umbral, pero no más energía por electrón."),
+            ("¿Cómo paso de julios a electronvoltios?", "Divide entre 1,602 × 10⁻¹⁹. Un electronvoltio es la energía que gana un electrón al atravesar una diferencia de potencial de 1 voltio."),
+            ("¿Dónde se usa el efecto fotoeléctrico?", "En las células fotoeléctricas de puertas automáticas, en los fotomultiplicadores y, con un fenómeno parecido dentro de un semiconductor, en las placas solares y los sensores de las cámaras."),
+        ],
+        "relacionadas": ["energia-foton", "ley-de-snell", "potencia-electrica-energia", "efecto-doppler"],
+    },
+    {
+        "slug": "energia-cinetica-rotacion",
+        "titulo": "Energía de rotación y momento de inercia",
+        "titulo_seo": "Energía cinética de rotación y momento de inercia: calculadora",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el momento de inercia de un disco, aro, esfera o varilla, su energía cinética de rotación y su momento angular según la velocidad de giro.",
+        "palabras": ["energia cinetica de rotacion", "momento de inercia", "momento de inercia disco", "momento de inercia esfera", "momento de inercia varilla", "momento angular", "energia rotacional"],
+        "intro": "Elige la forma del cuerpo, su masa, su tamaño y la velocidad a la que gira. Si rueda sin deslizar, también verás la energía total con la de avance.",
+        "campos": [
+            {"id": "fig", "etiqueta": "Forma", "tipo": "opciones", "valor": "disco",
+             "opciones": [("disco", "Disco o cilindro macizo (eje central)"), ("aro", "Aro o tubo de pared fina"), ("esfera", "Esfera maciza"),
+                          ("hueca", "Esfera hueca de pared fina"), ("varc", "Varilla por el centro"), ("vare", "Varilla por un extremo")]},
+            {"id": "m", "etiqueta": "Masa", "valor": 2, "min": 0, "paso": "any", "unidad": "kg"},
+            {"id": "r", "etiqueta": "Radio", "valor": 0.3, "min": 0, "paso": "any", "unidad": "m",
+             "segun": {"fig": {"varc": "Longitud de la varilla", "vare": "Longitud de la varilla"}}},
+            {"id": "w", "etiqueta": "Velocidad de giro", "valor": 300, "min": 0, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad de la velocidad de giro", "tipo": "opciones", "valor": "rpm",
+             "opciones": [("rpm", "Revoluciones por minuto (rpm)"), ("rad", "Radianes por segundo (rad/s)")]},
+        ],
+        "calculo": r"""
+var m = Number(v.m), R = Number(v.r), w = Number(v.w);
+if (!(m > 0 && R > 0)) return "Escribe la masa y el tamaño, mayores que 0.";
+if (!(w >= 0)) return "Escribe la velocidad de giro.";
+var k = { disco: 1 / 2, aro: 1, esfera: 2 / 5, hueca: 2 / 3, varc: 1 / 12, vare: 1 / 3 }[v.fig];
+var I = k * m * R * R, om = v.u === "rpm" ? w * 2 * Math.PI / 60 : w, Er = 0.5 * I * om * om;
+var r = [["Momento de inercia (kg·m²)", I, "num"], ["Energía cinética de rotación (J)", Er, "num"],
+  ["Velocidad angular (rad/s)", om, "num"], ["Momento angular (kg·m²/s)", I * om, "num"]];
+if (v.fig !== "varc" && v.fig !== "vare") {
+  var vl = om * R, Et = 0.5 * m * vl * vl;
+  r.push(["Si rueda sin deslizar: velocidad de avance (m/s)", vl, "num"], ["Energía de avance (J)", Et, "num"],
+    ["Energía total rodando (J)", Er + Et, "num"], ["Parte de la energía que es de giro", (Er / (Er + Et) * 100).toFixed(1).replace(".", ",") + " %", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Las fórmulas</h2>
+<p>Un cuerpo que gira tiene energía aunque no se desplace. Es el equivalente a ½ m v², cambiando la masa por el <strong>momento de inercia</strong> I y la velocidad por la velocidad angular ω (en rad/s):</p>
+<code class="formula">E<sub>rot</sub> = ½ · I · ω² · L = I · ω</code>
+<p>Para pasar de rpm a rad/s se multiplica por 2π ÷ 60.</p>
+<h2>Momentos de inercia</h2>
+<ul>
+<li>Disco o cilindro macizo: I = ½ m R²</li>
+<li>Aro o tubo fino: I = m R²</li>
+<li>Esfera maciza: I = ⅖ m R²; esfera hueca: I = ⅔ m R²</li>
+<li>Varilla de longitud L por el centro: I = 1/12 m L²; por un extremo: I = ⅓ m L²</li>
+</ul>
+<p>Cuanto más lejos del eje está la masa, mayor es I: por eso un aro cuesta más de hacer girar que un disco de la misma masa.</p>
+<h2>Ejemplo</h2>
+<p>Un disco de 2 kg y 30 cm de radio a 300 rpm: I = ½ × 2 × 0,3² = 0,09 kg·m², ω = 300 × 2π ÷ 60 = 31,4 rad/s y E = ½ × 0,09 × 31,4² = 44,4 J.</p>
+<p>Si un cuerpo redondo rueda sin deslizar, avanza a v = ω · R y su energía total es la de giro más la de avance (½ m v²). En un disco rodando, un tercio de la energía es de giro.</p>
+""",
+        "faq": [
+            ("¿Por qué una esfera maciza baja una rampa antes que un aro?", "Porque tiene menos momento de inercia: gasta menos energía en girar y le queda más para avanzar."),
+            ("¿Qué es el teorema de Steiner?", "Sirve para calcular el momento de inercia respecto a un eje paralelo al que pasa por el centro: I = I(centro) + m · d². Así sale el de la varilla por un extremo: 1/12 m L² + m (L/2)² = ⅓ m L²."),
+            ("¿Para qué sirve un volante de inercia?", "Para guardar energía en forma de giro y soltarla poco a poco: se usa en motores, en bicicletas estáticas y en algunos sistemas de almacenamiento de energía."),
+        ],
+        "relacionadas": ["momento-de-fuerza", "fuerza-centripeta", "trabajo-y-potencia-fisica", "choque-conservacion-momento"],
+    },
+    {
+        "slug": "ondas-estacionarias-cuerda",
+        "titulo": "Frecuencias de una cuerda vibrante (ondas estacionarias)",
+        "titulo_seo": "Ondas estacionarias en una cuerda: frecuencia, armónicos y tensión",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad de la onda, la frecuencia fundamental y los armónicos de una cuerda según su longitud, tensión y densidad, y la tensión para una nota.",
+        "palabras": ["ondas estacionarias cuerda", "frecuencia fundamental cuerda", "armonicos cuerda", "velocidad onda cuerda tension", "cuerda vibrante", "tension cuerda guitarra", "formula de mersenne"],
+        "intro": "Pon la longitud de la cuerda entre los dos puntos fijos, la tensión y su masa por metro. Si quieres afinarla a una nota, escribe su frecuencia.",
+        "campos": [
+            {"id": "L", "etiqueta": "Longitud que vibra", "valor": 0.65, "min": 0, "paso": "any", "unidad": "m"},
+            {"id": "T", "etiqueta": "Tensión", "valor": 70, "min": 0, "paso": "any", "unidad": "N"},
+            {"id": "mu", "etiqueta": "Masa por metro de cuerda (densidad lineal)", "valor": 1, "min": 0, "paso": "any", "unidad": "g/m"},
+            {"id": "fo", "etiqueta": "Frecuencia que quieres (0 si no)", "valor": 196, "min": 0, "paso": "any", "unidad": "Hz"},
+        ],
+        "calculo": r"""
+var L = Number(v.L), T = Number(v.T), mu = Number(v.mu) / 1000, fo = Number(v.fo);
+if (!(L > 0 && T > 0 && mu > 0)) return "Escribe la longitud, la tensión y la masa por metro, mayores que 0.";
+var vel = Math.sqrt(T / mu), f1 = vel / (2 * L);
+var arm = [];
+for (var n = 2; n <= 5; n++) arm.push(n + "º: " + (n * f1).toFixed(1).replace(".", ",") + " Hz");
+var r = [["Frecuencia fundamental (Hz)", f1, "num"], ["Velocidad de la onda (m/s)", vel, "num"],
+  ["Longitud de onda del fundamental (m)", 2 * L, "num"], ["Armónicos siguientes", arm.join(" · "), "texto"]];
+if (fo > 0) {
+  var Tn = mu * Math.pow(2 * L * fo, 2);
+  r.push(["Tensión para " + String(fo).replace(".", ",") + " Hz (N)", Tn, "num"], ["Equivale a (kg)", Tn / 9.80665, "num"],
+    ["Longitud para " + String(fo).replace(".", ",") + " Hz con esta tensión (m)", vel / (2 * fo), "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Las fórmulas</h2>
+<p>En una cuerda tensa, la onda viaja a una velocidad que depende de la tensión T y de la masa por unidad de longitud μ:</p>
+<code class="formula">v = √(T ÷ μ)</code>
+<p>Si la cuerda está fija por los dos extremos, solo vibran las ondas que caben un número entero de medias longitudes de onda (ondas estacionarias). Sus frecuencias son:</p>
+<code class="formula">f<sub>n</sub> = n · v ÷ (2 · L)</code>
+<p>El primer modo (n = 1) es la frecuencia fundamental, la nota que oímos; los demás son los armónicos, múltiplos exactos de ella, que dan el timbre.</p>
+<h2>Ejemplo</h2>
+<p>Una cuerda de 65 cm con 70 N de tensión y 1 g/m: v = √(70 ÷ 0,001) = 264,6 m/s y f<sub>1</sub> = 264,6 ÷ 1,3 = 203,5 Hz. Para afinarla en un sol (196 Hz) hace falta T = μ · (2 L f)² = 0,001 × (2 × 0,65 × 196)² = 64,9 N.</p>
+<h2>Cómo leer el resultado</h2>
+<ul>
+<li>Doblar la tensión sube la frecuencia √2 veces (unos 6 semitonos).</li>
+<li>Pisar la cuerda en la mitad (acortar L a la mitad) dobla la frecuencia: una octava.</li>
+<li>Las cuerdas graves son más gruesas (más μ) para sonar bajo sin quedar flojas.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Dónde encuentro la masa por metro de una cuerda?", "Algunos fabricantes de cuerdas la publican en sus tablas de tensión, a veces en libras por pulgada. También puedes pesar un trozo de longitud conocida con una báscula de precisión."),
+            ("¿Qué son los nodos y los vientres?", "Los nodos son los puntos que no se mueven (los extremos y, en los armónicos, puntos intermedios) y los vientres, los que más vibran. El armónico n tiene n vientres."),
+            ("¿Sirve para tubos de órgano o flautas?", "No exactamente: en los tubos vibra el aire y las fórmulas cambian según estén abiertos o cerrados por un extremo."),
+        ],
+        "relacionadas": ["efecto-doppler", "periodo-pendulo", "ley-de-hooke", "energia-foton"],
+    },
 ]

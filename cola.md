@@ -966,3 +966,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] probar-expresion-regular — publicada el 2026-12-24
 - [x] peso-imagen-web — publicada el 2026-12-24
 - [x] divisor-de-tension — publicada el 2026-12-24
+- [x] efecto-fotoelectrico — publicada el 2026-12-24
+- [x] energia-cinetica-rotacion — publicada el 2026-12-24
+- [x] ondas-estacionarias-cuerda — publicada el 2026-12-24
+- [x] turron-casero-proporciones — publicada el 2026-12-24
+- [x] roscon-de-reyes-masa — publicada el 2026-12-24

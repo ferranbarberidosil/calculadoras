@@ -1625,4 +1625,116 @@ return [["Horas en la nevera", h, "int"], ["Sal gruesa (g)", Math.round(sal), "i
         ],
         "relacionadas": ["salmuera-sal", "conservacion-nevera", "tiempo-descongelar", "escalar-receta"],
     },
+    {
+        "slug": "turron-casero-proporciones",
+        "titulo": "Turrón casero duro o blando: cantidades de almendra, miel y azúcar",
+        "titulo_seo": "Cantidades para turrón casero duro (Alicante) o blando (Jijona)",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la almendra, la miel, el azúcar y las claras para hacer turrón casero duro o blando según los gramos o las tabletas que quieras.",
+        "palabras": ["turron casero", "receta turron duro", "turron blando casero", "turron de jijona casero", "turron de alicante casero", "cantidades turron", "almendra miel azucar turron"],
+        "intro": "Elige el tipo de turrón y cuánto quieres hacer. Las cantidades salen de una receta casera clásica con un 64 % de almendra aproximadamente.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de turrón", "tipo": "opciones", "valor": "duro",
+             "opciones": [("duro", "Duro (tipo Alicante, con almendra entera)"), ("blando", "Blando (tipo Jijona, con almendra molida)")]},
+            {"id": "g", "etiqueta": "Turrón que quieres hacer", "valor": 750, "min": 0, "paso": "any", "unidad": "g"},
+            {"id": "tab", "etiqueta": "Peso de cada tableta", "valor": 250, "min": 0, "paso": "any", "unidad": "g"},
+        ],
+        "calculo": r"""
+var g = Number(v.g), tab = Number(v.tab);
+if (!(g > 0)) return "Escribe cuántos gramos de turrón quieres hacer.";
+var duro = v.tipo === "duro";
+var base = duro ? { alm: 500, miel: 125, az: 125, clara: 33 } : { alm: 500, miel: 150, az: 100, clara: 33 };
+var bruto = base.alm + base.miel + base.az + base.clara, final = bruto * 0.95, k = g / final;
+var claras = base.clara * k / 33;
+var r = [[duro ? "Almendra marcona tostada, entera y pelada (g)" : "Almendra marcona tostada y pelada, para moler (g)", base.alm * k, "int"],
+  ["Miel (g)", base.miel * k, "int"], ["Azúcar (g)", base.az * k, "int"],
+  ["Claras de huevo", (Math.round(claras * 2) / 2).toString().replace(".", ",") + " (unos " + Math.round(base.clara * k) + " g)", "texto"]];
+if (duro) r.push(["Obleas", "Para la base y la tapa de cada tableta: " + Math.max(2, 2 * Math.ceil(g / (tab > 0 ? tab : 250))) + " rectángulos", "texto"]);
+else r.push(["Para aromatizar", "Ralladura de " + Math.max(1, Math.round(k)) + " limón y una pizca de canela (opcional)", "texto"]);
+r.push(["Peso de los ingredientes (g)", bruto * k, "int"], ["Almendra sobre el total", Math.round(base.alm / bruto * 100) + " %", "texto"]);
+if (tab > 0) r.push(["Tabletas", g / tab, "num"]);
+r.push(["Punto del almíbar", duro ? "Miel y azúcar hasta unos 140-145 °C (caramelo duro), luego la clara montada a punto de nieve y la almendra" : "Miel y azúcar unos minutos hasta que espese; se mezcla con la almendra molida y la clara y se cuece a fuego suave 10-15 minutos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La receta base</h2>
+<p>La calculadora parte de estas proporciones caseras, que se escalan a la cantidad que pongas:</p>
+<ul>
+<li><strong>Turrón duro</strong>: 500 g de almendra tostada entera, 125 g de miel, 125 g de azúcar y 1 clara de huevo, entre dos obleas.</li>
+<li><strong>Turrón blando</strong>: 500 g de almendra tostada y molida hasta hacer pasta, 150 g de miel, 100 g de azúcar y 1 clara, con un toque de limón y canela.</li>
+</ul>
+<p>Al cocer se evapora parte del agua de la miel y de la clara, así que el turrón final pesa algo menos que los ingredientes. Se cuenta un 5 % de pérdida:</p>
+<code class="formula">factor = turrón que quieres ÷ (peso de los ingredientes de la receta base × 0,95)</code>
+<h2>Ejemplo</h2>
+<p>Para 750 g de turrón duro: los ingredientes base suman 783 g, que dan unos 744 g. El factor es 750 ÷ 744 = 1,01, así que hacen falta 504 g de almendra, 126 g de miel, 126 g de azúcar y una clara.</p>
+<h2>Consejos</h2>
+<ul>
+<li>Usa almendra marcona, que es más dulce y grasa, y tuéstala antes al horno a 180 °C unos 10 minutos.</li>
+<li>Para el duro necesitas un termómetro de cocina: si el almíbar no llega a unos 140 °C, el turrón queda chicloso; si se pasa, amarga.</li>
+<li>El blando se prensa en un molde con papel y se deja reposar al menos un día antes de cortarlo.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Puedo hacer el turrón sin clara de huevo?", "El blando sí: sale algo más denso. En el duro la clara es la que le da la textura más ligera y blanca."),
+            ("¿Cuánto dura el turrón casero?", "Bien envuelto en film o papel de aluminio y en un lugar fresco y seco, el duro aguanta varias semanas y el blando, unas dos o tres semanas."),
+            ("¿Qué hago si el turrón duro me ha quedado blando?", "Normalmente el almíbar no llegó a la temperatura suficiente. Se puede volver a fundir a fuego suave y cocer unos minutos más."),
+        ],
+        "relacionadas": ["temperatura-caramelo-azucar", "escalar-receta", "calorias-receta", "cambiar-molde-receta"],
+    },
+    {
+        "slug": "roscon-de-reyes-masa",
+        "titulo": "Cantidades para el roscón de Reyes según los comensales",
+        "titulo_seo": "Roscón de Reyes casero: cantidades de harina, huevos y levadura por personas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, los huevos, la mantequilla, el azúcar y la levadura del roscón de Reyes casero según las personas o los roscones.",
+        "palabras": ["roscon de reyes casero", "cantidades roscon de reyes", "receta roscon de reyes", "masa roscon de reyes", "roscon para 10 personas", "levadura roscon"],
+        "intro": "Pon para cuántas personas es y qué levadura usas. Cuenta unos 60 g de harina por persona: un roscón mediano de 500 g de harina da para 8 o 10.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 10, "min": 1, "paso": 1},
+            {"id": "n", "etiqueta": "Número de roscones", "valor": 1, "min": 1, "paso": 1},
+            {"id": "lev", "etiqueta": "Levadura", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Fresca de panadería"), ("seca", "Seca de panadería (en sobres)")]},
+        ],
+        "calculo": r"""
+var p = Number(v.p), n = Math.max(1, Math.round(Number(v.n)) || 1);
+if (!(p >= 1)) return "Escribe para cuántas personas es.";
+var h = Math.round(p * 60 / 10) * 10, k = h / 500;
+var hue = 2 * k, pm = h + 140 * k + 100 * k + 100 * k + 55 * hue + (v.lev === "seca" ? 8 : 25) * k + 30 * k + 5 * k;
+var r = [["Harina de fuerza (g)", h, "int"], ["Leche entera (ml)", 140 * k, "int"], ["Azúcar (g)", 100 * k, "int"],
+  ["Mantequilla blanda (g)", 100 * k, "int"],
+  ["Huevos (M)", (Math.round(hue * 2) / 2).toString().replace(".", ",") + " para la masa + 1 para pintar", "texto"],
+  [v.lev === "seca" ? "Levadura seca de panadería (g)" : "Levadura fresca de panadería (g)", (v.lev === "seca" ? 8 : 25) * k, "num"],
+  ["Agua de azahar (ml)", 30 * k, "int"], ["Sal (g)", 5 * k, "num"],
+  ["Ralladura", "De " + Math.max(1, Math.round(k)) + " naranja y " + Math.max(1, Math.round(k)) + " limón (solo la parte de color)", "texto"],
+  ["Para decorar", "Unos " + Math.round(80 * k / 10) * 10 + " g de fruta escarchada, almendra laminada y azúcar humedecido con unas gotas de agua", "texto"],
+  ["Peso de la masa (g)", pm, "int"]];
+if (n > 1) r.push(["Masa de cada roscón (g)", pm / n, "int"]);
+r.push(["Diámetro aproximado al hornear", Math.round(28 * Math.sqrt(k / n)) + " cm por roscón", "texto"],
+  ["Tiempos", "Primer levado hasta que doble (1,5-3 h), formar el roscón, segundo levado (1-2 h) y horno a 180 °C unos " + (k / n > 1.3 ? "25-30" : "18-22") + " minutos", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>La receta base</h2>
+<p>Para un roscón mediano, de 8 a 10 raciones, la calculadora parte de:</p>
+<ul>
+<li>500 g de harina de fuerza</li>
+<li>140 ml de leche, 100 g de azúcar, 100 g de mantequilla y 2 huevos</li>
+<li>25 g de levadura fresca (u 8 g de seca de panadería)</li>
+<li>30 ml de agua de azahar, 5 g de sal y la ralladura de una naranja y un limón</li>
+</ul>
+<p>Se cuentan unos 60 g de harina por persona, redondeados a la decena, y el resto de ingredientes se escala en la misma proporción:</p>
+<code class="formula">factor = harina ÷ 500 · ingrediente = cantidad base × factor</code>
+<h2>Ejemplo</h2>
+<p>Para 14 personas: 14 × 60 = 840 g de harina. El factor es 840 ÷ 500 = 1,68, así que hacen falta 235 ml de leche, 168 g de azúcar, 168 g de mantequilla, unos 3,5 huevos y 42 g de levadura fresca.</p>
+<h2>Cómo se hace</h2>
+<p>Se amasan todos los ingredientes (la mantequilla al final) hasta tener una masa fina y elástica, que se deja levar tapada hasta que doble su volumen. Después se forma una bola, se hace un agujero en el centro y se estira hasta formar el aro. Se deja levar otra vez, se pinta con huevo batido, se decora y se hornea a 180 °C hasta que esté dorado.</p>
+<p>Las masas dulces con mucha mantequilla y azúcar levan despacio: si la cocina está fría, los tiempos pueden alargarse bastante.</p>
+""",
+        "faq": [
+            ("¿Puedo hacer la masa la noche anterior?", "Sí. Haz el primer levado en la nevera toda la noche, tapada: al día siguiente déjala atemperar, forma el roscón y sigue con el segundo levado."),
+            ("¿Cómo lo relleno de nata?", "Espera a que esté totalmente frío, córtalo por la mitad en horizontal y rellénalo con nata montada justo antes de servirlo. Cuenta unos 50 ml de nata para montar por persona."),
+            ("¿Por qué mi roscón queda seco?", "Suele ser por pasarse de horno o de harina. Sácalo en cuanto esté dorado y, si la masa está pegajosa, amasa más en vez de añadir harina."),
+        ],
+        "relacionadas": ["levadura-fresca-seca", "fermentacion-masa-tiempo", "escalar-receta", "cambiar-molde-receta"],
+    },
 ]

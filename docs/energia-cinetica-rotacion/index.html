@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energía cinética de rotación y momento de inercia: calculadora | TodoCalcula</title>
+<meta name="description" content="Calcula el momento de inercia de un disco, aro, esfera o varilla, su energía cinética de rotación y su momento angular según la velocidad de giro.">
+<link rel="canonical" href="https://todocalcula.es/energia-cinetica-rotacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Energía cinética de rotación y momento de inercia: calculadora | TodoCalcula">
+<meta property="og:description" content="Calcula el momento de inercia de un disco, aro, esfera o varilla, su energía cinética de rotación y su momento angular según la velocidad de giro.">
+<meta property="og:url" content="https://todocalcula.es/energia-cinetica-rotacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Energía de rotación y momento de inercia", "url": "https://todocalcula.es/energia-cinetica-rotacion/", "description": "Calcula el momento de inercia de un disco, aro, esfera o varilla, su energía cinética de rotación y su momento angular según la velocidad de giro.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué una esfera maciza baja una rampa antes que un aro?", "acceptedAnswer": {"@type": "Answer", "text": "Porque tiene menos momento de inercia: gasta menos energía en girar y le queda más para avanzar."}}, {"@type": "Question", "name": "¿Qué es el teorema de Steiner?", "acceptedAnswer": {"@type": "Answer", "text": "Sirve para calcular el momento de inercia respecto a un eje paralelo al que pasa por el centro: I = I(centro) + m · d². Así sale el de la varilla por un extremo: 1/12 m L² + m (L/2)² = ⅓ m L²."}}, {"@type": "Question", "name": "¿Para qué sirve un volante de inercia?", "acceptedAnswer": {"@type": "Answer", "text": "Para guardar energía en forma de giro y soltarla poco a poco: se usa en motores, en bicicletas estáticas y en algunos sistemas de almacenamiento de energía."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Energía de rotación y momento de inercia", "item": "https://todocalcula.es/energia-cinetica-rotacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Energía de rotación y momento de inercia</span></nav>
+  <h1>Energía de rotación y momento de inercia</h1>
+  <p class="intro">Elige la forma del cuerpo, su masa, su tamaño y la velocidad a la que gira. Si rueda sin deslizar, también verás la energía total con la de avance.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="fig"><span class="et">Forma</span><select id="fig" name="fig"><option value="disco" selected>Disco o cilindro macizo (eje central)</option><option value="aro">Aro o tubo de pared fina</option><option value="esfera">Esfera maciza</option><option value="hueca">Esfera hueca de pared fina</option><option value="varc">Varilla por el centro</option><option value="vare">Varilla por un extremo</option></select></label><label class="campo" for="m"><span class="et">Masa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="2"><span>kg</span></div></label><label class="campo" for="r" data-segun="{&quot;fig&quot;: {&quot;varc&quot;: &quot;Longitud de la varilla&quot;, &quot;vare&quot;: &quot;Longitud de la varilla&quot;}}"><span class="et">Radio</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="0.3"><span>m</span></div></label><label class="campo" for="w"><span class="et">Velocidad de giro</span><input type="number" inputmode="decimal" step="any" min="0" id="w" name="w" value="300"></label><label class="campo" for="u"><span class="et">Unidad de la velocidad de giro</span><select id="u" name="u"><option value="rpm" selected>Revoluciones por minuto (rpm)</option><option value="rad">Radianes por segundo (rad/s)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Las fórmulas</h2>
+<p>Un cuerpo que gira tiene energía aunque no se desplace. Es el equivalente a ½ m v², cambiando la masa por el <strong>momento de inercia</strong> I y la velocidad por la velocidad angular ω (en rad/s):</p>
+<code class="formula">E<sub>rot</sub> = ½ · I · ω² · L = I · ω</code>
+<p>Para pasar de rpm a rad/s se multiplica por 2π ÷ 60.</p>
+<h2>Momentos de inercia</h2>
+<ul>
+<li>Disco o cilindro macizo: I = ½ m R²</li>
+<li>Aro o tubo fino: I = m R²</li>
+<li>Esfera maciza: I = ⅖ m R²; esfera hueca: I = ⅔ m R²</li>
+<li>Varilla de longitud L por el centro: I = 1/12 m L²; por un extremo: I = ⅓ m L²</li>
+</ul>
+<p>Cuanto más lejos del eje está la masa, mayor es I: por eso un aro cuesta más de hacer girar que un disco de la misma masa.</p>
+<h2>Ejemplo</h2>
+<p>Un disco de 2 kg y 30 cm de radio a 300 rpm: I = ½ × 2 × 0,3² = 0,09 kg·m², ω = 300 × 2π ÷ 60 = 31,4 rad/s y E = ½ × 0,09 × 31,4² = 44,4 J.</p>
+<p>Si un cuerpo redondo rueda sin deslizar, avanza a v = ω · R y su energía total es la de giro más la de avance (½ m v²). En un disco rodando, un tercio de la energía es de giro.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué una esfera maciza baja una rampa antes que un aro?</summary><p>Porque tiene menos momento de inercia: gasta menos energía en girar y le queda más para avanzar.</p></details><details><summary>¿Qué es el teorema de Steiner?</summary><p>Sirve para calcular el momento de inercia respecto a un eje paralelo al que pasa por el centro: I = I(centro) + m · d². Así sale el de la varilla por un extremo: 1/12 m L² + m (L/2)² = ⅓ m L².</p></details><details><summary>¿Para qué sirve un volante de inercia?</summary><p>Para guardar energía en forma de giro y soltarla poco a poco: se usa en motores, en bicicletas estáticas y en algunos sistemas de almacenamiento de energía.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../momento-de-fuerza/"><strong>Calculadora del momento de una fuerza (par de apriete)</strong><span>Calcula el momento o par de una fuerza (en N·m y kgf·m) según la fuerza, la longitud de la palanca y el ángulo, o la fuerza que hace falta para un par dado.</span></a><a class="tarjeta" href="../fuerza-centripeta/"><strong>Calculadora de fuerza y aceleración centrípeta</strong><span>Calcula la fuerza y la aceleración centrípeta de un objeto que gira, a partir de la masa, el radio y la velocidad, el periodo o las revoluciones por minuto.</span></a><a class="tarjeta" href="../trabajo-y-potencia-fisica/"><strong>Calculadora de trabajo y potencia (física)</strong><span>Calcula el trabajo que hace una fuerza (W = F · d · cos θ) y la potencia desarrollada en vatios y caballos de vapor.</span></a><a class="tarjeta" href="../choque-conservacion-momento/"><strong>Calculadora de choques: conservación del momento lineal</strong><span>Calcula las velocidades de dos cuerpos después de un choque elástico, inelástico o con coeficiente de restitución, y la energía que se pierde.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "fig", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "w", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var m = Number(v.m), R = Number(v.r), w = Number(v.w);
+if (!(m > 0 && R > 0)) return "Escribe la masa y el tamaño, mayores que 0.";
+if (!(w >= 0)) return "Escribe la velocidad de giro.";
+var k = { disco: 1 / 2, aro: 1, esfera: 2 / 5, hueca: 2 / 3, varc: 1 / 12, vare: 1 / 3 }[v.fig];
+var I = k * m * R * R, om = v.u === "rpm" ? w * 2 * Math.PI / 60 : w, Er = 0.5 * I * om * om;
+var r = [["Momento de inercia (kg·m²)", I, "num"], ["Energía cinética de rotación (J)", Er, "num"],
+  ["Velocidad angular (rad/s)", om, "num"], ["Momento angular (kg·m²/s)", I * om, "num"]];
+if (v.fig !== "varc" && v.fig !== "vare") {
+  var vl = om * R, Et = 0.5 * m * vl * vl;
+  r.push(["Si rueda sin deslizar: velocidad de avance (m/s)", vl, "num"], ["Energía de avance (J)", Et, "num"],
+    ["Energía total rodando (J)", Er + Et, "num"], ["Parte de la energía que es de giro", (Er / (Er + Et) * 100).toFixed(1).replace(".", ",") + " %", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
