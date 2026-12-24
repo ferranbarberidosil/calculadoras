@@ -3711,4 +3711,87 @@ return [["Presión de vapor (kPa)", kpa, "num"], ["Presión de vapor (hPa o mbar
         ],
         "relacionadas": ["coccion-altitud", "presion-atmosferica-altitud", "punto-de-rocio", "ley-gases-ideales"],
     },
+{
+        "slug": "ley-de-henry-solubilidad",
+        "titulo": "Calculadora de la ley de Henry: solubilidad de un gas en agua",
+        "titulo_seo": "Ley de Henry: cuánto gas se disuelve en agua según la presión",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la concentración de oxígeno, CO₂, nitrógeno u otro gas disuelto en agua según su presión parcial con la ley de Henry, en mol/L y mg/L.",
+        "palabras": ["ley de henry", "ley de henry ejercicios", "solubilidad de gases presion", "constante de henry", "oxigeno disuelto en agua", "co2 disuelto refresco"],
+        "intro": "Elige el gas y pon su presión parcial: la presión total por la fracción de ese gas. El oxígeno del aire a nivel del mar está a 0,21 atm.",
+        "campos": [
+            {"id": "gas", "etiqueta": "Gas", "tipo": "opciones", "valor": "o2", "opciones": [("o2", "Oxígeno (O₂)"), ("n2", "Nitrógeno (N₂)"), ("co2", "Dióxido de carbono (CO₂)"), ("h2", "Hidrógeno (H₂)"), ("he", "Helio (He)"), ("ar", "Argón (Ar)"), ("ch4", "Metano (CH₄)"), ("otro", "Otro (pongo la constante)")]},
+            {"id": "p", "etiqueta": "Presión parcial del gas", "valor": 0.21, "paso": "any", "min": 0, "unidad": "atm"},
+            {"id": "vol", "etiqueta": "Volumen de agua", "valor": 1, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "kh", "etiqueta": "Constante de Henry", "valor": 0.0013, "paso": "any", "min": 0, "unidad": "mol/(L·atm)", "segun": {"gas": {"o2": None, "n2": None, "co2": None, "h2": None, "he": None, "ar": None, "ch4": None, "otro": "Constante de Henry"}}},
+            {"id": "mm", "etiqueta": "Masa molar del gas", "valor": 32, "paso": "any", "min": 0, "unidad": "g/mol", "segun": {"gas": {"o2": None, "n2": None, "co2": None, "h2": None, "he": None, "ar": None, "ch4": None, "otro": "Masa molar del gas"}}},
+        ],
+        "calculo": r"""
+var t = {o2: [1.3e-3, 32.00], n2: [6.1e-4, 28.01], co2: [3.4e-2, 44.01], h2: [7.8e-4, 2.016], he: [3.7e-4, 4.003], ar: [1.4e-3, 39.95], ch4: [1.4e-3, 16.04]};
+var kh, mm;
+if (v.gas === "otro") { kh = v.kh; mm = v.mm; } else { kh = t[v.gas][0]; mm = t[v.gas][1]; }
+if (!(kh > 0) || !(mm > 0)) return "Pon la constante de Henry y la masa molar.";
+if (!(v.p >= 0)) return "Pon la presión parcial del gas.";
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var c = kh * v.p, mgL = c * mm * 1000;
+return [["Concentración (mol/L)", g(c), "texto"], ["Concentración (mg/L)", mgL, "num"],
+        ["Gas disuelto en ese volumen (g)", mgL * v.vol / 1000, "num"], ["Constante de Henry usada (mol/(L·atm))", g(kh), "texto"]];
+""",
+        "explicacion": """
+<h2>La ley de Henry</h2>
+<p>A temperatura constante, la cantidad de un gas que se disuelve en un líquido es proporcional a la presión parcial de ese gas sobre el líquido:</p>
+<code class="formula">C = k<sub>H</sub> × P</code>
+<p>C es la concentración en mol/L, P la presión parcial en atmósferas y k<sub>H</sub> la constante de Henry del gas en agua. Se usan los valores habituales a 25 °C (mol/(L·atm)): O₂ 1,3·10⁻³; N₂ 6,1·10⁻⁴; CO₂ 3,4·10⁻²; H₂ 7,8·10⁻⁴; He 3,7·10⁻⁴; Ar 1,4·10⁻³ y CH₄ 1,4·10⁻³. Para pasar a mg/L se multiplica por la masa molar.</p>
+<h2>Ejemplo</h2>
+<p>Agua en contacto con el aire a nivel del mar: el oxígeno está a 0,21 atm, así que C = 1,3·10⁻³ × 0,21 = 2,73·10⁻⁴ mol/L, unos <strong>8,7 mg/L</strong>. Un refresco embotellado con CO₂ a 4 atm tiene 0,136 mol/L, casi 6 g de CO₂ por litro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Al abrir una botella, la presión de CO₂ baja de golpe y el gas sobrante sale en burbujas. La constante depende mucho de la temperatura: los gases se disuelven peor en agua caliente, por eso un refresco caliente pierde antes el gas y los ríos cálidos tienen menos oxígeno. Para otras temperaturas o líquidos, elige «Otro» y pon la constante. Ojo con las unidades: hay tablas que dan la constante al revés (atm·L/mol o atm por fracción molar).</p>
+""",
+        "faq": [
+            ("¿Qué dice la ley de Henry?", "Que la cantidad de gas disuelto en un líquido es proporcional a la presión parcial de ese gas encima del líquido, a temperatura constante."),
+            ("¿Cuánto oxígeno disuelto tiene el agua?", "Unos 8–9 mg/L a 25 °C y nivel del mar, en equilibrio con el aire. En agua fría hay más: unos 14 mg/L a 0 °C."),
+            ("¿Por qué el buceo tiene que ver con la ley de Henry?", "Al bajar, la presión aumenta y se disuelve más nitrógeno en la sangre. Si se sube rápido, ese gas forma burbujas: es la enfermedad descompresiva."),
+        ],
+        "relacionadas": ["ley-gases-ideales", "presion-hidrostatica", "presion-atmosferica-altitud", "masa-molar"],
+    },
+    {
+        "slug": "equivalencia-masa-energia",
+        "titulo": "Calculadora de E = mc²: energía equivalente a una masa",
+        "titulo_seo": "E = mc²: cuánta energía equivale a una masa, en julios, kWh y toneladas de TNT",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía equivalente a una masa con la fórmula de Einstein E = mc², en julios, kilovatios hora y toneladas de TNT, o la masa que equivale a una energía.",
+        "palabras": ["e=mc2", "e mc2 calculadora", "equivalencia masa energia", "energia de un gramo de materia", "formula de einstein", "masa a energia"],
+        "intro": "Pon una masa y su unidad. Si quieres el cálculo al revés, elige «Energía» y pon los julios o los kWh.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "m", "opciones": [("m", "Masa"), ("e", "Energía")]},
+            {"id": "x", "etiqueta": "Masa", "valor": 1, "paso": "any", "min": 0, "segun": {"modo": {"m": "Masa", "e": "Energía"}}},
+            {"id": "um", "etiqueta": "Unidad de masa", "tipo": "opciones", "valor": "1e-3", "opciones": [("1", "kg"), ("1e-3", "g"), ("1e-6", "mg"), ("1e-9", "µg"), ("1.66053906660e-27", "u (unidad de masa atómica)")], "segun": {"modo": {"m": "Unidad de masa", "e": None}}},
+            {"id": "ue", "etiqueta": "Unidad de energía", "tipo": "opciones", "valor": "3600000", "opciones": [("1", "J"), ("3600000", "kWh"), ("4184000000", "toneladas de TNT"), ("1.602176634e-13", "MeV")], "segun": {"modo": {"m": None, "e": "Unidad de energía"}}},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Pon una cantidad mayor que 0.";
+var c = 299792458, m, E;
+if (v.modo === "m") { m = v.x * Number(v.um); E = m * c * c; } else { E = v.x * Number(v.ue); m = E / (c * c); }
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+return [["Energía (J)", g(E), "texto"], ["Energía (kWh)", g(E / 3.6e6), "texto"], ["Equivale a toneladas de TNT", g(E / 4.184e9), "texto"],
+        ["Energía (MeV)", g(E / 1.602176634e-13), "texto"], ["Masa (kg)", g(m), "texto"],
+        ["Años de electricidad de un hogar (3.500 kWh/año)", g(E / 3.6e6 / 3500), "texto"]];
+""",
+        "explicacion": """
+<h2>La fórmula de Einstein</h2>
+<p>La relatividad especial dice que la masa y la energía son equivalentes: una masa en reposo tiene una energía igual a la masa por la velocidad de la luz al cuadrado.</p>
+<code class="formula">E = m × c²&nbsp;&nbsp;&nbsp;c = 299.792.458 m/s</code>
+<p>Con la masa en kilogramos, la energía sale en julios. Para pasarla a otras unidades: 1 kWh = 3,6·10⁶ J; 1 tonelada de TNT = 4,184·10⁹ J; 1 MeV = 1,602·10⁻¹³ J.</p>
+<h2>Ejemplo</h2>
+<p>Un gramo de materia: E = 0,001 × 299.792.458² = <strong>8,99·10¹³ J</strong>, unos 25 millones de kWh o 21,5 kilotones de TNT, la energía de una bomba atómica como la de Nagasaki. Al revés, la masa de un protón (1,007 u) equivale a unos 938 MeV.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es la energía si toda la masa se convirtiera en energía, cosa que solo ocurre al aniquilarse materia con antimateria. En una central nuclear, la fisión del uranio convierte en energía solo un 0,1 % de la masa del combustible, y en el Sol la fusión del hidrógeno convierte un 0,7 %. En una reacción química la pérdida de masa es tan pequeña que no se puede pesar.</p>
+""",
+        "faq": [
+            ("¿Cuánta energía tiene un gramo de materia?", "8,99·10¹³ julios, unos 25 millones de kWh: lo que gastan unos 7.000 hogares en un año."),
+            ("¿Qué significa E = mc²?", "Que la masa es una forma de energía: una masa m equivale a una energía m por la velocidad de la luz al cuadrado, un número enorme."),
+            ("¿Se convierte toda la masa en energía en una bomba nuclear?", "No: en la fisión solo se transforma alrededor del 0,1 % de la masa del material que reacciona."),
+        ],
+        "relacionadas": ["energia-foton", "desintegracion-radiactiva", "potencia-electrica-energia", "efecto-fotoelectrico"],
+    },
 ]

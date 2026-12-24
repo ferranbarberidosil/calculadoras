@@ -223,3 +223,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Jardín y campo: desalar bacalao, canapés por persona, sangría por litros, producción de nogales y plantas de fresa por metro cuadrado) | 1141 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo, Tecnología y Ciencia: producción de castaños, litros de vino por kilos de uva, tamaño de fotos RAW y JPEG, ley de Graham y presión de vapor del agua; añadidas 15 ideas nuevas a cola.md) | 1146 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo, Cocina y Deporte: producción de pistacheros, marisco por persona, galletas de mantequilla caseras, fideuá por personas y calorías en crossfit o HIIT) | 1151 |
+| 2026-12-24 | 5 (publicadas directamente, Tecnología y Ciencia: autonomía de un patinete eléctrico, carga de un patinete o bici eléctrica, tamaño de imagen de un proyector, ley de Henry y E = mc²; añadidas 16 ideas nuevas a cola.md) | 1156 |

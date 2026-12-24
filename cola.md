@@ -21,15 +21,26 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] autonomia-patinete-electrico — kilómetros de autonomía de un patinete eléctrico según la batería, el peso y la velocidad (tecnologia-e-informatica)
-- [ ] carga-patinete-bici-electrica — horas de carga y coste de cargar un patinete o una bici eléctrica (tecnologia-e-informatica)
-- [ ] tamano-imagen-proyector — tamaño de la imagen de un proyector según la distancia y la relación de proyección (tecnologia-e-informatica)
-- [ ] ley-de-henry-solubilidad — gas disuelto en un líquido según la presión con la ley de Henry (ciencia)
-- [ ] equivalencia-masa-energia — energía equivalente a una masa con E = mc² (ciencia)
 - [ ] campo-electrico-carga-puntual — campo eléctrico y potencial de una carga puntual (ciencia)
 - [ ] ley-de-dalton-presiones-parciales — presiones parciales de una mezcla de gases con la ley de Dalton (ciencia)
 - [ ] calorias-futbol-baloncesto — calorías jugando un partido de fútbol, baloncesto, balonmano o vóley (deporte-y-entrenamiento)
 - [ ] km-esfuerzo-trail — kilómetros esfuerzo y tiempo estimado de una carrera de montaña según el desnivel (deporte-y-entrenamiento)
+- [ ] volumen-silo-ensilado — toneladas de ensilado que caben en un silo de trinchera o de torre y para cuántos días de ganado da (jardin-y-campo)
+- [ ] diametro-tuberia-riego — diámetro de tubería de riego necesario según el caudal y pérdida de carga (jardin-y-campo)
+- [ ] hanegadas-tahullas-a-hectareas — pasar hanegadas, tahúllas, mojadas y cuarteradas a hectáreas y metros cuadrados (jardin-y-campo)
+- [ ] contador-caracteres-sms — cuántos SMS ocupa un mensaje según los caracteres y las tildes o emojis (tecnologia-e-informatica)
+- [ ] coste-por-tb-disco — comparar discos duros y SSD por precio por terabyte (tecnologia-e-informatica)
+- [ ] balance-perdidas-fibra-optica — pérdidas en dB de un enlace de fibra óptica y margen de potencia (tecnologia-e-informatica)
+- [ ] horas-musica-por-gb — cuántas horas de música caben en un móvil o un pendrive según la calidad (tecnologia-e-informatica)
+- [ ] potencia-cargador-usb-c — cuánto tarda en cargarse el móvil o el portátil según los vatios del cargador USB-C (tecnologia-e-informatica)
+- [ ] refrigeracion-rack-btu — BTU y frigorías de aire acondicionado para un rack o un cuarto de servidores según los vatios (tecnologia-e-informatica)
+- [ ] produccion-naranjo-kilos — kilos de naranjas o mandarinas por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-avellano-kilos — kilos de avellanas por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] plastico-invernadero-tunel — metros de plástico para cubrir un invernadero de túnel según el ancho, el alto y el largo (jardin-y-campo)
+- [ ] pacas-heno-hectarea — cuántas pacas de paja o heno salen por hectárea según el rendimiento y el tamaño de la paca (jardin-y-campo)
+- [ ] movimiento-armonico-simple — posición, velocidad y aceleración en un movimiento armónico simple (ciencia)
+- [ ] resonancia-circuito-lc — frecuencia de resonancia de un circuito LC (ciencia)
+- [ ] calorias-spinning-bici-estatica — calorías en una clase de spinning o en bici estática según el peso y la intensidad (deporte-y-entrenamiento)
 
 ## Hechas
 
@@ -1192,3 +1203,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] galletas-caseras-cantidades — publicada el 2026-12-24
 - [x] cantidad-fideua-personas — publicada el 2026-12-24
 - [x] calorias-crossfit-hiit — publicada el 2026-12-24
+- [x] autonomia-patinete-electrico — publicada el 2026-12-24
+- [x] carga-patinete-bici-electrica — publicada el 2026-12-24
+- [x] tamano-imagen-proyector — publicada el 2026-12-24
+- [x] ley-de-henry-solubilidad — publicada el 2026-12-24
+- [x] equivalencia-masa-energia — publicada el 2026-12-24

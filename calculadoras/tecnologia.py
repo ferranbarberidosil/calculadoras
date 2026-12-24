@@ -3813,4 +3813,138 @@ return [["Tamaño de cada foto (MB)", mb, "num"], ["Fotos que caben en la tarjet
         ],
         "relacionadas": ["espacio-fotos-movil", "minutos-grabacion-tarjeta-sd", "tamano-impresion-pixeles", "megabits-a-megabytes"],
     },
+{
+        "slug": "autonomia-patinete-electrico",
+        "titulo": "Calculadora de autonomía de un patinete eléctrico",
+        "titulo_seo": "Cuántos kilómetros hace un patinete eléctrico según la batería, el peso y la velocidad",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos kilómetros reales hace tu patinete eléctrico según los voltios y amperios hora de la batería, tu peso, la velocidad, las cuestas y el frío.",
+        "palabras": ["autonomia patinete electrico", "cuantos km hace un patinete electrico", "autonomia real patinete", "calcular autonomia bateria patinete", "wh por km patinete", "patinete 36v 10ah cuantos km"],
+        "intro": "Pon los voltios (V) y los amperios hora (Ah) de la batería, que vienen en la ficha o en la propia batería, tu peso, el del patinete y la velocidad a la que sueles ir.",
+        "campos": [
+            {"id": "volt", "etiqueta": "Voltaje de la batería", "valor": 36, "paso": "any", "min": 0, "unidad": "V"},
+            {"id": "ah", "etiqueta": "Capacidad de la batería", "valor": 7.8, "paso": "any", "min": 0, "unidad": "Ah"},
+            {"id": "peso", "etiqueta": "Tu peso (con mochila)", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pesop", "etiqueta": "Peso del patinete", "valor": 14, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "vel", "etiqueta": "Velocidad media", "valor": 20, "paso": "any", "min": 1, "max": 60, "unidad": "km/h"},
+            {"id": "terr", "etiqueta": "Recorrido", "tipo": "opciones", "valor": "1", "opciones": [("1", "Llano"), ("1.2", "Con algunas cuestas"), ("1.4", "Con muchas cuestas")]},
+            {"id": "temp", "etiqueta": "Temperatura", "tipo": "opciones", "valor": "1", "opciones": [("1", "Más de 15 °C"), ("0.9", "Entre 5 y 15 °C"), ("0.8", "Menos de 5 °C")]},
+        ],
+        "calculo": r"""
+if (!(v.volt > 0) || !(v.ah > 0)) return "Pon el voltaje y los amperios hora de la batería.";
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.vel >= 1 && v.vel <= 60)) return "Pon una velocidad media entre 1 y 60 km/h.";
+var wh = v.volt * v.ah, util = wh * 0.9 * v.temp, m = v.peso + v.pesop;
+function whkm(kmh) { var s = kmh / 3.6; var F = 0.02 * m * 9.81 + 0.5 * 1.2 * 0.55 * s * s; return F * s / 0.75 / kmh * v.terr; }
+var c = whkm(v.vel), c25 = whkm(25);
+return [["Autonomía estimada (km)", util / c, "num"], ["Consumo (Wh/km)", c, "num"],
+        ["Energía de la batería (Wh)", wh, "int"], ["Energía que puedes usar (Wh)", util, "int"],
+        ["Potencia media del motor (W)", c * v.vel, "int"], ["Autonomía yendo a 25 km/h (km)", util / c25, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La energía de la batería en vatios hora es el voltaje por los amperios hora. No se puede gastar entera: el sistema de gestión corta antes de vaciarla del todo, así que se toma el 90 %, y menos con frío, porque las baterías de litio rinden peor por debajo de 15 °C.</p>
+<p>El consumo sale de las dos fuerzas que tiene que vencer el motor: la rodadura de las ruedas (crece con el peso) y la resistencia del aire (crece con el cuadrado de la velocidad):</p>
+<code class="formula">F = 0,02 × masa × 9,81 + ½ × 1,2 × 0,55 × v²<br>Wh/km = F × v / 0,75 / velocidad (km/h) × factor de cuestas<br>autonomía = Wh útiles / (Wh/km)</code>
+<p>Se usa un coeficiente de rodadura de 0,02 (ruedas pequeñas), un área frontal aerodinámica de 0,55 m² de una persona de pie y un rendimiento del 75 % entre la batería y la rueda.</p>
+<h2>Ejemplo</h2>
+<p>Una batería de 36 V y 7,8 Ah tiene 281 Wh, de los que se pueden usar unos 253. Con 75 kg de persona y 14 de patinete a 20 km/h en llano, la fuerza es de 27,6 N y el consumo de 10,2 Wh/km: unos <strong>25 km</strong> de autonomía real.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los fabricantes anuncian la autonomía con una persona ligera, a poca velocidad y en llano, por eso la real suele ser un 20–40 % menor. Ir a 25 km/h en vez de 20 gasta bastante más por el aire, y las ruedas poco infladas, el viento en contra y las paradas y arranques también la reducen. Con el tiempo la batería pierde capacidad: tras unos cientos de ciclos puede tener un 80 % de la original.</p>
+""",
+        "faq": [
+            ("¿Cuántos km hace un patinete de 36 V y 10 Ah?", "Tiene 360 Wh. Con una persona de 75 kg a 20 km/h en llano, unos 30–32 km; en ciudad con cuestas o con frío, entre 20 y 25 km."),
+            ("¿Por qué mi patinete hace menos km de los anunciados?", "Porque la cifra oficial se mide con poco peso, a unos 15 km/h y en llano. Más peso, más velocidad, cuestas y frío bajan mucho la autonomía."),
+            ("¿Cómo calculo los Wh de la batería?", "Multiplica los voltios por los amperios hora: 36 V × 10 Ah = 360 Wh; 48 V × 15 Ah = 720 Wh."),
+        ],
+        "relacionadas": ["carga-patinete-bici-electrica", "ciclos-carga-bateria-vida", "autonomia-sai", "tiempo-carga-bateria-powerbank"],
+    },
+    {
+        "slug": "carga-patinete-bici-electrica",
+        "titulo": "Calculadora de tiempo y coste de carga de un patinete o una bici eléctrica",
+        "titulo_seo": "Cuánto tarda en cargarse un patinete o una bici eléctrica y cuánto cuesta la carga",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántas horas tarda en cargarse la batería de tu patinete o bici eléctrica según el cargador, y cuánto cuesta cada carga y al año en la factura de la luz.",
+        "palabras": ["cuanto tarda en cargar un patinete electrico", "tiempo de carga bici electrica", "cuanto cuesta cargar un patinete electrico", "coste carga bicicleta electrica", "cargador 2a cuantas horas", "consumo luz patinete electrico"],
+        "intro": "Pon los voltios y amperios hora de la batería, los amperios del cargador (vienen en su etiqueta, en «Output»), desde qué porcentaje cargas y el precio de tu luz.",
+        "campos": [
+            {"id": "volt", "etiqueta": "Voltaje de la batería", "valor": 36, "paso": "any", "min": 0, "unidad": "V"},
+            {"id": "ah", "etiqueta": "Capacidad de la batería", "valor": 7.8, "paso": "any", "min": 0, "unidad": "Ah"},
+            {"id": "amp", "etiqueta": "Corriente de salida del cargador", "valor": 2, "paso": "any", "min": 0, "unidad": "A"},
+            {"id": "desde", "etiqueta": "Carga inicial", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "hasta", "etiqueta": "Cargar hasta", "valor": 100, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "precio", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "sem", "etiqueta": "Cargas por semana", "valor": 3, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.volt > 0) || !(v.ah > 0)) return "Pon el voltaje y los amperios hora de la batería.";
+if (!(v.amp > 0)) return "Pon los amperios del cargador.";
+if (!(v.desde >= 0 && v.hasta <= 100 && v.hasta > v.desde)) return "La carga final tiene que ser mayor que la inicial y como mucho 100 %.";
+var a = v.desde / 100, b = v.hasta / 100;
+var cc = Math.max(0, Math.min(b, 0.8) - a), cv = Math.max(0, b - Math.max(a, 0.8));
+var h = (cc * v.ah) / v.amp + (cv * v.ah) / v.amp * 2;
+var whBat = v.volt * v.ah * (b - a), kwh = whBat / 0.85 / 1000;
+var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; }
+return [["Tiempo de carga", hh + " h " + mm + " min", "texto"], ["Tiempo de carga (horas)", h, "horas"],
+        ["Energía que entra en la batería (Wh)", whBat, "int"], ["Electricidad gastada del enchufe (kWh)", kwh, "num"],
+        ["Coste de una carga", kwh * v.precio, "eur"], ["Coste al año", kwh * v.precio * v.sem * 52, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las baterías de litio se cargan en dos fases. Hasta un 80 % aproximadamente, el cargador da su corriente máxima (fase de corriente constante), así que el tiempo es la parte de capacidad que falta dividida por los amperios del cargador. Del 80 al 100 % la corriente va bajando poco a poco (fase de tensión constante); se toma que en ese tramo la corriente media es la mitad, así que tarda el doble por cada amperio hora.</p>
+<code class="formula">horas hasta el 80 % = Ah × fracción que falta / A del cargador<br>horas del 80 al 100 % = Ah × fracción / A × 2<br>kWh del enchufe = V × Ah × fracción / 0,85 / 1.000</code>
+<p>El 0,85 es el rendimiento del cargador y la batería: parte de la electricidad se pierde en calor.</p>
+<h2>Ejemplo</h2>
+<p>Batería de 36 V y 7,8 Ah con un cargador de 2 A, del 10 al 100 %: del 10 al 80 % tarda 0,7 × 7,8 / 2 = 2,73 h, y del 80 al 100 %, 0,2 × 7,8 / 2 × 2 = 1,56 h. En total, unas <strong>4 h 17 min</strong>. Entran 253 Wh, se gastan 0,30 kWh del enchufe y, a 0,15 €/kWh, la carga cuesta unos 4,5 céntimos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cargar un patinete o una bici eléctrica es muy barato: aunque cargues varias veces por semana, son pocos euros al año. Si solo cargas hasta el 80 %, tardas mucho menos y la batería dura más ciclos. Con frío, la batería puede cargar más despacio; no la cargues por debajo de 0 °C.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en cargar un patinete eléctrico?", "Con el cargador típico de 2 A, una batería de 7,8 Ah tarda unas 4–5 horas de vacía a llena, y una de 15 Ah, unas 8–9 horas."),
+            ("¿Cuánto cuesta cargar una bici eléctrica?", "Una batería de 500 Wh gasta unos 0,6 kWh del enchufe: a 0,15 €/kWh, unos 9 céntimos por carga completa."),
+            ("¿Es malo cargar el patinete al 100 %?", "No es peligroso, pero las baterías de litio duran más si se mantienen entre el 20 y el 80 % y no se dejan mucho tiempo llenas o vacías."),
+        ],
+        "relacionadas": ["autonomia-patinete-electrico", "coste-carga-dispositivos-anual", "ciclos-carga-bateria-vida", "tiempo-carga-bateria-powerbank"],
+    },
+    {
+        "slug": "tamano-imagen-proyector",
+        "titulo": "Calculadora de distancia y tamaño de imagen de un proyector",
+        "titulo_seo": "Tamaño de la imagen de un proyector según la distancia y la relación de proyección",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula las pulgadas, el ancho y el alto de la imagen de un proyector según la distancia y la relación de proyección, o a qué distancia ponerlo para una pantalla.",
+        "palabras": ["distancia proyector pantalla", "calculadora proyector", "tamaño imagen proyector distancia", "relacion de proyeccion", "throw ratio calculadora", "a que distancia poner el proyector 100 pulgadas"],
+        "intro": "La relación de proyección (throw ratio) viene en la ficha del proyector, por ejemplo 1,50:1. Si tiene zoom, pon el valor mínimo o el máximo para ver los dos extremos.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres saber", "tipo": "opciones", "valor": "tam", "opciones": [("tam", "Tamaño de la imagen a una distancia"), ("dist", "Distancia para un tamaño de pantalla")]},
+            {"id": "tr", "etiqueta": "Relación de proyección", "valor": 1.5, "paso": "any", "min": 0, "unidad": ":1"},
+            {"id": "fmt", "etiqueta": "Formato de la imagen", "tipo": "opciones", "valor": "1.7778", "opciones": [("1.7778", "16:9 (cine en casa, TV)"), ("1.6", "16:10"), ("1.3333", "4:3"), ("2.35", "2,35:1 (cinemascope)")]},
+            {"id": "d", "etiqueta": "Distancia del objetivo a la pared", "valor": 3, "paso": "any", "min": 0, "unidad": "m", "segun": {"modo": {"tam": "Distancia del objetivo a la pared", "dist": None}}},
+            {"id": "pul", "etiqueta": "Diagonal de la pantalla", "valor": 100, "paso": "any", "min": 0, "unidad": "pulgadas", "segun": {"modo": {"tam": None, "dist": "Diagonal de la pantalla"}}},
+        ],
+        "calculo": r"""
+if (!(v.tr > 0)) return "Pon la relación de proyección del proyector.";
+var k = Math.sqrt(1 + 1 / (v.fmt * v.fmt)), ancho, dist;
+if (v.modo === "tam") { if (!(v.d > 0)) return "Pon la distancia."; dist = v.d; ancho = v.d / v.tr; }
+else { if (!(v.pul > 0)) return "Pon la diagonal de la pantalla."; ancho = v.pul * 0.0254 / k; dist = ancho * v.tr; }
+var alto = ancho / v.fmt, diag = ancho * k / 0.0254;
+return [[v.modo === "tam" ? "Diagonal de la imagen (pulgadas)" : "Distancia del objetivo a la pared (m)", v.modo === "tam" ? diag : dist, "num"],
+        ["Ancho de la imagen (m)", ancho, "num"], ["Alto de la imagen (m)", alto, "num"],
+        ["Diagonal (cm)", diag * 2.54, "int"], ["Distancia (m)", dist, "num"]];
+""",
+        "explicacion": """
+<h2>Qué es la relación de proyección</h2>
+<p>La relación de proyección (en inglés, <em>throw ratio</em>) es la distancia entre el objetivo y la pantalla dividida entre el ancho de la imagen. Un proyector de 1,5:1 da una imagen de 1 m de ancho por cada 1,5 m de distancia. Los de tiro corto tienen relaciones por debajo de 1 y los de tiro ultracorto, por debajo de 0,4.</p>
+<code class="formula">ancho = distancia / relación<br>alto = ancho / formato (16:9 → 1,778)<br>diagonal = ancho × √(1 + 1/formato²)</code>
+<h2>Ejemplo</h2>
+<p>Un proyector de 1,5:1 a 3 m de la pared da una imagen de 2 m de ancho. En 16:9 mide 1,125 m de alto y su diagonal es de 2,29 m: unas <strong>90 pulgadas</strong>. Para una pantalla de 100 pulgadas (2,21 m de ancho) habría que ponerlo a 3,32 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La distancia se mide desde el objetivo, no desde la parte de atrás del proyector. Si tiene zoom, la ficha da dos relaciones (por ejemplo 1,36–1,64): calcula con las dos para saber entre qué distancias puedes ponerlo. La corrección trapezoidal y el zoom digital reducen la nitidez, así que es mejor colocarlo bien desde el principio.</p>
+""",
+        "faq": [
+            ("¿A qué distancia pongo el proyector para 100 pulgadas?", "Una pantalla de 100 pulgadas en 16:9 mide 2,21 m de ancho: multiplica por la relación de proyección. Con 1,5:1, a unos 3,3 m; con 1,2:1, a 2,65 m."),
+            ("¿Qué es un proyector de tiro corto?", "Uno con una relación de proyección menor que 1: da una imagen grande a poca distancia, por ejemplo 100 pulgadas a menos de 2 m."),
+            ("¿Cómo sé la relación de proyección de mi proyector?", "Viene en la ficha técnica como «throw ratio» o «relación de proyección». Si no, mide la distancia y el ancho de la imagen y divide."),
+        ],
+        "relacionadas": ["pulgadas-pantalla", "distancia-ver-tv", "relacion-de-aspecto", "ppi-pantalla"],
+    },
 ]
