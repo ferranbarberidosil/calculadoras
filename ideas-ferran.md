@@ -177,8 +177,8 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] ritmo-carrera-desnivel — ritmo equivalente en llano de una carrera con cuestas (deporte-y-entrenamiento)
 - [x] tiempo-paso-ironman — tiempos de paso y hora de llegada de un ironman o medio según los ritmos de cada tramo (deporte-y-entrenamiento)
 - [x] velocidad-saque-radar — velocidad de un saque o lanzamiento a partir de la distancia y el tiempo en vídeo (deporte-y-entrenamiento)
-- [ ] carga-aguda-cronica — ratio de carga aguda:crónica (ACWR) para controlar el riesgo de lesión (deporte-y-entrenamiento)
-- [ ] tiempo-natacion-aguas-abiertas — tiempo en una travesía a nado según el ritmo en piscina y la corriente (deporte-y-entrenamiento)
+- [x] carga-aguda-cronica — ratio de carga aguda:crónica (ACWR) para controlar el riesgo de lesión (deporte-y-entrenamiento)
+- [x] tiempo-natacion-aguas-abiertas — tiempo en una travesía a nado según el ritmo en piscina y la corriente (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 
@@ -217,9 +217,9 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] lena-poder-calorifico — calor que da la leña según la especie y la humedad (jardin-y-campo)
 - [x] pienso-ganado-consumo — pienso o forraje al mes para ovejas, cabras, cerdos o caballos (jardin-y-campo)
 - [x] densidad-siembra-cultivos — plantas por metro cuadrado y semillas para cada cultivo del huerto (jardin-y-campo)
-- [ ] necesidades-riego-eto — litros de riego de un cultivo según la evapotranspiración (ETo) y el coeficiente del cultivo (jardin-y-campo)
-- [ ] fosa-septica-volumen — tamaño de la fosa séptica o del depósito de depuración según las personas de la casa (jardin-y-campo)
-- [ ] corral-gallinas-espacio — metros cuadrados de gallinero, corral y aseladeros según el número de gallinas (jardin-y-campo)
+- [x] necesidades-riego-eto — litros de riego de un cultivo según la evapotranspiración (ETo) y el coeficiente del cultivo (jardin-y-campo)
+- [ ] fosa-septica-volumen — (sin fuente: el 2026-12-24 solo se encontró el criterio de la CH del Segura para fosas prefabricadas UNE-EN 12566-1, 3 m³ mínimo y 1 m³ más por cada 5 habitantes, sin aclarar para cuántos habitantes es el mínimo; cada confederación tiene sus requisitos) tamaño de la fosa séptica o del depósito de depuración según las personas de la casa (jardin-y-campo)
+- [x] corral-gallinas-espacio — metros cuadrados de gallinero, corral y aseladeros según el número de gallinas (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 

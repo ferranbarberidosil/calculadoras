@@ -1710,4 +1710,100 @@ return [["Velocidad media (km/h)", ms * 3.6, "num"], ["Velocidad (m/s)", ms, "nu
         ],
         "relacionadas": ["fps-a-milisegundos", "tamano-raqueta-padel", "salto-vertical-potencia"],
     },
+    {
+        "slug": "carga-aguda-cronica",
+        "titulo": "Calculadora del ratio de carga aguda:crónica (ACWR)",
+        "titulo_seo": "Ratio carga aguda:crónica (ACWR): calcula tu riesgo de lesión por carga",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el ratio de carga aguda:crónica (ACWR) con la carga de las últimas cuatro semanas y cuánto puedes entrenar esta semana sin pasarte.",
+        "palabras": ["ratio carga aguda cronica", "acwr calculadora", "acute chronic workload ratio", "riesgo de lesion carga entrenamiento", "carga aguda cronica gabbett", "cuanto aumentar kilometraje semanal"],
+        "intro": "Pon la carga de esta semana y la de las tres anteriores en la misma unidad: kilómetros, horas, unidades de carga (minutos × esfuerzo percibido de 1 a 10) o TRIMP.",
+        "campos": [
+            {"id": "s0", "etiqueta": "Carga de esta semana", "valor": 300, "paso": "any", "min": 0},
+            {"id": "s1", "etiqueta": "Carga hace 1 semana", "valor": 250, "paso": "any", "min": 0},
+            {"id": "s2", "etiqueta": "Carga hace 2 semanas", "valor": 240, "paso": "any", "min": 0},
+            {"id": "s3", "etiqueta": "Carga hace 3 semanas", "valor": 230, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Forma de calcular la carga crónica", "tipo": "opciones", "valor": "a",
+             "opciones": [("a", "Media de las 4 semanas, incluida esta (acoplado)"), ("d", "Media de las 3 semanas anteriores (desacoplado)")]},
+        ],
+        "calculo": r"""
+var s = [v.s0, v.s1, v.s2, v.s3];
+if (s.some(function (x) { return isNaN(x) || x < 0; })) return "Pon la carga de las cuatro semanas (0 o más).";
+var prev = v.s1 + v.s2 + v.s3, cr = v.m === "d" ? prev / 3 : (v.s0 + prev) / 4;
+if (!(cr > 0)) return "Hace falta algo de carga en las semanas anteriores para calcular el ratio.";
+var r = v.s0 / cr, zona;
+if (r < 0.8) zona = "Por debajo de 0,8: carga baja, posible pérdida de forma";
+else if (r <= 1.3) zona = "Entre 0,8 y 1,3: zona óptima";
+else if (r <= 1.5) zona = "Entre 1,3 y 1,5: precaución";
+else zona = "Por encima de 1,5: zona de riesgo";
+var max13 = v.m === "d" ? 1.3 * cr : 1.3 * prev / 2.7, min08 = v.m === "d" ? 0.8 * cr : 0.8 * prev / 3.2;
+return [["Ratio agudo:crónico (ACWR)", r, "num"], ["Zona", zona, "texto"], ["Carga aguda (esta semana)", v.s0, "num"],
+        ["Carga crónica", cr, "num"], ["Carga de esta semana para un ACWR de 0,8 a 1,3", min08.toFixed(0) + " – " + max13.toFixed(0), "texto"]];
+""",
+        "explicacion": """
+<h2>Qué es el ACWR</h2>
+<p>El ratio agudo:crónico compara lo que has entrenado esta semana (carga aguda) con lo que llevas entrenando de media el último mes (carga crónica, tu «forma»). Se popularizó con los trabajos de Tim Gabbett (2016) en deportes de equipo, que relacionaban los picos bruscos de carga con más lesiones:</p>
+<code class="formula">ACWR = carga de esta semana / media semanal de las últimas 4 semanas</code>
+<p>En la versión desacoplada, la media crónica no incluye la semana actual (solo las tres anteriores), y el ratio sale algo más alto.</p>
+<h2>Ejemplo</h2>
+<p>Con 300, 250, 240 y 230 unidades: la carga crónica es (300 + 250 + 240 + 230) / 4 = 255 y el ACWR, 300 / 255 = <strong>1,18</strong>, dentro de la zona de 0,8 a 1,3. Para no pasar de 1,3, esta semana no deberías superar unas 347 unidades.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un ratio entre 0,8 y 1,3 se considera una progresión prudente, y por encima de 1,5 un salto brusco. Es una herramienta orientativa y discutida en la investigación: las lesiones dependen de muchos más factores (descanso, técnica, lesiones previas). Úsalo para evitar subidas bruscas, no como una predicción exacta.</p>
+""",
+        "faq": [
+            ("¿Qué carga uso?", "La que registres siempre igual: kilómetros si corres, horas si mezclas deportes, o la carga interna (minutos × esfuerzo percibido de 1 a 10), que tiene en cuenta la intensidad."),
+            ("¿Es lo mismo que la regla del 10 %?", "Se parecen: las dos evitan saltos bruscos. La regla del 10 % compara con la semana anterior; el ACWR, con la media del último mes, y es menos sensible a una semana suelta."),
+            ("¿Qué hago si vuelvo de una lesión?", "Tu carga crónica será baja y cualquier semana normal dará un ACWR alto. Sube poco a poco, con el ratio por debajo de 1,3, hasta recuperar tu volumen habitual."),
+        ],
+        "relacionadas": ["carga-entrenamiento-trimp", "volumen-entrenamiento", "ritmo-series-entrenamiento"],
+    },
+    {
+        "slug": "tiempo-natacion-aguas-abiertas",
+        "titulo": "Calculadora de tiempo de natación en aguas abiertas",
+        "titulo_seo": "Tiempo de una travesía a nado según tu ritmo en piscina y la corriente",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto tardarás en una travesía a nado en el mar, un lago o un río a partir de tu ritmo en piscina, el neopreno, el oleaje y la corriente.",
+        "palabras": ["tiempo natacion aguas abiertas", "travesia a nado tiempo", "ritmo piscina mar", "nadar con corriente", "tiempo travesia 3 km", "neopreno mas rapido"],
+        "intro": "Pon la distancia de la travesía y tu ritmo por 100 m en piscina. Indica si nadas con neopreno, cómo está el agua y la corriente, si la hay.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia de la travesía", "valor": 3000, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pm", "etiqueta": "Ritmo en piscina: minutos por 100 m", "valor": 1, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "ps", "etiqueta": "Ritmo en piscina: segundos", "valor": 50, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "neo", "etiqueta": "Neopreno", "tipo": "opciones", "valor": "1.05",
+             "opciones": [("1", "Sin neopreno"), ("1.05", "Con neopreno")]},
+            {"id": "ag", "etiqueta": "Estado del agua", "tipo": "opciones", "valor": "1.05",
+             "opciones": [("1.05", "Tranquila (sin olas)"), ("1.1", "Algo de oleaje o mar de fondo"), ("1.2", "Mucho oleaje o picado")]},
+            {"id": "c", "etiqueta": "Velocidad de la corriente", "valor": 0.5, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "dir", "etiqueta": "Dirección de la corriente", "tipo": "opciones", "valor": "f",
+             "opciones": [("f", "A favor todo el recorrido"), ("c", "En contra todo el recorrido"), ("iv", "Ida y vuelta (mitad a favor, mitad en contra)")]},
+        ],
+        "calculo": r"""
+if (!(v.d > 0)) return "Pon la distancia de la travesía en metros.";
+var rp = v.pm * 60 + v.ps;
+if (!(rp > 0)) return "Pon tu ritmo por 100 m en piscina.";
+var vn = 100 / rp * Number(v.neo) / Number(v.ag), c = v.c > 0 ? v.c / 3.6 : 0, t;
+if (v.dir === "f") t = v.d / (vn + c);
+else { if (c >= vn) return "Con esa corriente en contra no avanzarías: la corriente es más rápida que tú."; t = v.dir === "c" ? v.d / (vn - c) : v.d / 2 / (vn + c) + v.d / 2 / (vn - c); }
+function hms(s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + " h " : "") + m + " min " + (x < 10 ? "0" : "") + x + " s"; }
+var r100 = t / v.d * 100, m100 = Math.floor(r100 / 60), s100 = Math.round(r100 % 60);
+if (s100 == 60) { m100++; s100 = 0; }
+return [["Tiempo estimado", hms(t), "texto"], ["Ritmo medio real por 100 m", m100 + ":" + (s100 < 10 ? "0" : "") + s100, "texto"],
+        ["Tiempo nadando a ese ritmo en piscina", hms(v.d / 100 * rp), "texto"], ["Velocidad nadando (sin corriente) (km/h)", vn * 3.6, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de tu velocidad en piscina (100 m / ritmo). En aguas abiertas no hay paredes para impulsarte, hay que levantar la cabeza para orientarte y las olas frenan, así que la velocidad se divide entre un factor según el estado del agua (de 1,05 con agua tranquila a 1,2 con mucho oleaje). El neopreno hace flotar más y suele hacerte en torno a un 5 % más rápido. La corriente se suma o se resta a tu velocidad:</p>
+<code class="formula">v = (100 / ritmo) · neopreno / estado del agua &nbsp;&nbsp; tiempo = distancia / (v ± corriente)</code>
+<h2>Ejemplo</h2>
+<p>3.000 m nadando a 1:50 por 100 m en piscina, con neopreno y agua tranquila: tu velocidad es 0,909 m/s (con neopreno y sin olas se compensan). Con 0,5 km/h (0,139 m/s) a favor, tardas 3.000 / 1,048 ≈ <strong>47 min 43 s</strong>; en contra, 1 h 4 min 55 s; y en ida y vuelta, 56 min 19 s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Fíjate en el ida y vuelta: aunque la corriente ayude a la vuelta, se tarda más que sin corriente, porque pasas más tiempo nadando en contra. Los factores son orientativos: mide tu ritmo en una travesía corta para afinarlos.</p>
+""",
+        "faq": [
+            ("¿Cuánto más lento se nada en el mar?", "Sin neopreno, la mayoría va de un 5 a un 10 % más lento que en piscina con agua tranquila, por no poder impulsarse en las paredes y tener que orientarse. Con olas, bastante más."),
+            ("¿Cómo sé la velocidad de la corriente?", "Algunas webs de previsión marítima la dan. También puedes dejar flotar algo y medir cuánto avanza en un minuto: 8 metros por minuto son unos 0,5 km/h."),
+            ("¿Qué hago si me pilla una corriente fuerte?", "No nades contra ella: nada en paralelo a la orilla hasta salir de la corriente y luego vuelve. Y nada siempre acompañado o con boya de seguridad."),
+        ],
+        "relacionadas": ["ritmo-natacion", "swolf-natacion", "tiempo-triatlon", "tiempo-paso-ironman"],
+    },
 ]

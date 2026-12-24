@@ -1739,4 +1739,95 @@ return [["Plantas que caben", pl, "int"], ["Plantas por metro cuadrado", pm2, "n
         ],
         "relacionadas": ["marco-plantacion", "produccion-huerto", "calendario-siembra-cosecha", "germinacion-semillas-siembra"],
     },
+    {
+        "slug": "necesidades-riego-eto",
+        "titulo": "Calculadora de necesidades de riego con la ETo y el Kc del cultivo",
+        "titulo_seo": "Litros de riego según la evapotranspiración (ETo × Kc) de cada cultivo",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros de riego necesita un cultivo o un jardín a partir de la evapotranspiración de referencia (ETo), el coeficiente de cultivo (Kc) y la lluvia.",
+        "palabras": ["necesidades de riego", "eto kc", "evapotranspiracion cultivo", "calcular riego eto", "litros de riego por metro cuadrado", "coeficiente de cultivo kc", "riego deficitario"],
+        "intro": "Busca la ETo de tu zona en la red agroclimática de tu comunidad (en verano suele estar entre 5 y 7 mm al día en gran parte de España). Elige el cultivo, la superficie, los días que quieres calcular, la lluvia útil de esos días y tu sistema de riego.",
+        "campos": [
+            {"id": "eto", "etiqueta": "Evapotranspiración de referencia (ETo)", "valor": 5, "paso": "any", "min": 0, "unidad": "mm/día"},
+            {"id": "cu", "etiqueta": "Cultivo (Kc en pleno desarrollo)", "tipo": "opciones", "valor": "tom",
+             "opciones": [("tom", "Tomate, pimiento, berenjena (1,15)"), ("hoja", "Lechuga, espinaca, hortalizas de hoja (1,00)"), ("maiz", "Maíz (1,20)"),
+                          ("cucu", "Calabacín, pepino, melón, sandía (1,00-1,05)"), ("cesp1", "Césped de clima templado (0,95)"), ("cesp2", "Césped de clima cálido, gramas (0,85)"),
+                          ("olivo", "Olivo (0,70)"), ("citri", "Cítricos (0,65)"), ("frut", "Frutales de hueso y pepita (0,95)"), ("vina", "Viña de vino (0,70)"), ("otro", "Otro: pongo el Kc")]},
+            {"id": "kc", "etiqueta": "Coeficiente de cultivo (Kc)", "valor": 1, "paso": "any", "min": 0,
+             "segun": {"cu": {"tom": None, "hoja": None, "maiz": None, "cucu": None, "cesp1": None, "cesp2": None, "olivo": None, "citri": None, "frut": None, "vina": None}}},
+            {"id": "s", "etiqueta": "Superficie", "valor": 20, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "dias", "etiqueta": "Días a calcular", "valor": 7, "paso": 1, "min": 1},
+            {"id": "ll", "etiqueta": "Lluvia útil en esos días", "valor": 0, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "ef", "etiqueta": "Sistema de riego", "tipo": "opciones", "valor": "0.9",
+             "opciones": [("0.9", "Goteo (90 % de eficiencia)"), ("0.75", "Aspersión o difusores (75 %)"), ("0.6", "A manta o por surcos (60 %)")]},
+        ],
+        "calculo": r"""
+if (isNaN(v.eto) || v.eto < 0) return "Pon la ETo en mm al día.";
+var K = { tom: 1.15, hoja: 1.0, maiz: 1.2, cucu: 1.05, cesp1: 0.95, cesp2: 0.85, olivo: 0.7, citri: 0.65, frut: 0.95, vina: 0.7 };
+var kc = v.cu === "otro" ? v.kc : K[v.cu];
+if (!(kc > 0)) return "Pon el coeficiente de cultivo (Kc).";
+if (!(v.s > 0) || !(v.dias >= 1)) return "Pon la superficie y los días a calcular.";
+var etc = v.eto * kc, nec = etc * v.dias, ll = v.ll > 0 ? v.ll : 0, neta = Math.max(0, nec - ll), bruta = neta / Number(v.ef);
+return [["Riego necesario en el periodo (litros)", bruta * v.s, "num"], ["Riego al día (litros)", bruta * v.s / v.dias, "num"],
+        ["Evapotranspiración del cultivo ETc (mm/día)", etc, "num"], ["Riego por m² en el periodo (litros/m²)", bruta, "num"],
+        ["Necesidad neta, sin pérdidas (litros)", neta * v.s, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Es el método de la FAO (manual n.º 56 de riego y drenaje). La ETo es el agua que pierde un césped de referencia por evaporación y transpiración; cada cultivo pierde más o menos según su coeficiente Kc. A eso se le resta la lluvia útil y se divide por la eficiencia del riego, porque parte del agua se pierde:</p>
+<code class="formula">ETc = ETo · Kc &nbsp;&nbsp; riego = (ETc · días − lluvia útil) / eficiencia</code>
+<p>Un milímetro equivale a un litro por metro cuadrado, así que basta multiplicar por la superficie.</p>
+<h2>Ejemplo</h2>
+<p>Unas tomateras en 20 m² con una ETo de 5 mm/día: ETc = 5 · 1,15 = 5,75 mm/día. En 7 días sin lluvia son 40,25 l/m²; con goteo (90 %), 44,7 l/m², es decir, <strong>894 litros a la semana</strong>, unos 128 litros al día.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los Kc son los de pleno desarrollo de la FAO: al principio del cultivo son menores (0,4-0,7) y al final, en muchos cultivos, bajan. La lluvia útil es la que queda en el suelo: los chubascos fuertes se escurren y una lluvia de menos de 5 mm apenas cuenta. Para árboles con poca cobertura o con riego deficitario, se suele regar menos.</p>
+""",
+        "faq": [
+            ("¿Dónde encuentro la ETo de mi zona?", "En las redes agroclimáticas de las comunidades autónomas y en el SIAR del Ministerio de Agricultura, que publican la ETo diaria de cada estación."),
+            ("¿Cuántos días riego?", "Depende del suelo: en arenosos, poco y a menudo; en arcillosos, más cantidad y más espaciado. Reparte los litros del periodo según lo que tu suelo pueda retener."),
+            ("¿Qué Kc tiene un huerto mezclado?", "Para un huerto de verano variado, un Kc de 1,0 a 1,1 es una buena media."),
+        ],
+        "relacionadas": ["riego-jardin-litros", "goteo-tiempo-riego", "pluviometria-aspersion", "deposito-agua-lluvia"],
+    },
+    {
+        "slug": "corral-gallinas-espacio",
+        "titulo": "Calculadora de espacio para gallinas: gallinero, corral, perchas y nidales",
+        "titulo_seo": "¿Cuántos m² necesitan las gallinas? Gallinero, corral, perchas y nidales",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los metros cuadrados de gallinero y de corral, los metros de percha, los nidales y los comederos que necesitan tus gallinas según cuántas tengas.",
+        "palabras": ["espacio gallinas m2", "cuantos metros necesita una gallina", "tamaño gallinero", "cuantas gallinas por metro cuadrado", "nidales por gallina", "perchas gallinero", "corral gallinas camperas"],
+        "intro": "Pon cuántas gallinas tienes o quieres tener. Si ya tienes el corral, pon sus metros cuadrados y verás cuántas caben como en una granja campera.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de gallinas", "valor": 6, "paso": 1, "min": 0},
+            {"id": "sc", "etiqueta": "Superficie de corral que tienes (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "m²"},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas gallinas tienes.";
+var n = Math.ceil(v.n);
+var res = [["Gallinero cubierto, mínimo (9 gallinas/m²)", n / 9, "num"], ["Gallinero cubierto, recomendado en casa (m²)", n / 3, "num"],
+           ["Corral al aire libre, como en las granjas camperas (m²)", n * 4, "num"], ["Perchas (metros)", n * 0.15, "num"],
+           ["Nidales", Math.ceil(n / 7), "int"], ["Comedero lineal (cm)", n * 10, "num"], ["Bebederos de tetina o cazoleta", Math.ceil(n / 10), "int"]];
+if (v.sc > 0) res.push(["Gallinas que caben en tu corral (4 m² cada una)", Math.floor(v.sc / 4), "int"]);
+return res;
+""",
+        "explicacion": """
+<h2>De dónde salen las cifras</h2>
+<p>Como referencia se usan las normas europeas de bienestar de las gallinas ponedoras, pensadas para granjas, que son un mínimo razonable también en casa:</p>
+<ul>
+<li><strong>Directiva 1999/74/CE</strong> (artículo 4, sistemas alternativos a la jaula): como máximo 9 gallinas por m² de superficie utilizable, 15 cm de percha por gallina, un nidal por cada 7 gallinas, 10 cm de comedero lineal por gallina y un bebedero de tetina o cazoleta por cada 10.</li>
+<li><strong>Reglamento Delegado (UE) 2023/2465</strong> (anexo II): para vender huevos de gallinas camperas, cada gallina debe tener al menos 4 m² de espacio al aire libre.</li>
+</ul>
+<p>Para unas pocas gallinas en casa, conviene ser más generoso dentro: unos 0,3 m² por gallina (3 por m²), porque pasan allí las noches y los días de lluvia.</p>
+<h2>Ejemplo</h2>
+<p>Con 6 gallinas: un gallinero de al menos 0,67 m², mejor 2 m²; 24 m² de corral; 90 cm de percha; un nidal (mejor dos, para que no se peleen); 60 cm de comedero y un bebedero.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las razas pesadas (Brahma, Orpington) necesitan algo más de espacio y perchas más bajas y anchas. Si el corral es pequeño, se convierte en un barrizal: mejor rotar zonas o dar más metros.</p>
+""",
+        "faq": [
+            ("¿Estas normas obligan a las gallinas de casa?", "La Directiva 1999/74/CE no se aplica a explotaciones de menos de 350 gallinas ponedoras, y los 4 m² son para poder vender huevos como camperos. Aun así, son una buena guía de bienestar. Consulta a tu ayuntamiento y a tu comunidad si tener gallinas en casa requiere registro."),
+            ("¿Cuántos nidales pongo?", "Uno por cada 7 gallinas es el mínimo; en casa, uno por cada 4 o 5 evita colas y huevos fuera del nidal."),
+            ("¿A qué altura van las perchas?", "Entre 50 y 80 cm del suelo, más altas que los nidales, para que duerman en la percha y no en el nidal."),
+        ],
+        "relacionadas": ["gallinas-huevos", "incubacion-huevos-fecha", "pienso-ganado-consumo"],
+    },
 ]

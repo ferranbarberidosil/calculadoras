@@ -5795,4 +5795,65 @@ return res;
         ],
         "relacionadas": ["ahorro-objetivo", "tiempo-ahorrar-compra", "presupuesto-mensual", "fondo-de-emergencia"],
     },
+    {
+        "slug": "ganancia-venta-fifo",
+        "titulo": "Calculadora FIFO: ganancia al vender parte de tus acciones o fondos",
+        "titulo_seo": "Ganancia patrimonial con el método FIFO al vender parte de unas acciones",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la ganancia o pérdida al vender parte de unas acciones o fondos comprados en varias veces con el método FIFO, el que aplica Hacienda, y lo que te queda.",
+        "palabras": ["calculadora fifo acciones", "fifo hacienda acciones", "ganancia patrimonial fifo", "vender parte de acciones compradas en varias veces", "fifo fondos de inversion", "metodo fifo renta"],
+        "intro": "En cada compra escribe tres números: las acciones o participaciones, el precio por unidad y, si quieres, los gastos de esa compra (comisión, cánones). Por ejemplo, «100 10 5». Ponlas en orden, de la más antigua a la más reciente, y después los datos de la venta.",
+        "campos": [
+            {"id": "c1", "etiqueta": "Compra 1, la más antigua (unidades, precio, gastos)", "tipo": "texto", "valor": "100 10 5", "ejemplo": "100 10 5"},
+            {"id": "c2", "etiqueta": "Compra 2 (unidades, precio, gastos)", "tipo": "texto", "valor": "50 14 5", "ejemplo": "50 14 5"},
+            {"id": "c3", "etiqueta": "Compra 3 (unidades, precio, gastos)", "tipo": "texto", "valor": "100 8 5", "ejemplo": "100 8 5"},
+            {"id": "c4", "etiqueta": "Compra 4 (unidades, precio, gastos)", "tipo": "texto", "valor": "", "ejemplo": "20 12,5 3"},
+            {"id": "c5", "etiqueta": "Compra 5 (unidades, precio, gastos)", "tipo": "texto", "valor": "", "ejemplo": "20 12,5 3"},
+            {"id": "vu", "etiqueta": "Unidades que vendes", "valor": 120, "paso": "any", "min": 0},
+            {"id": "vp", "etiqueta": "Precio de venta por unidad", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vg", "etiqueta": "Gastos de la venta", "valor": 8, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var L = [], tu = 0, tc = 0;
+var ids = ["c1", "c2", "c3", "c4", "c5"];
+for (var k = 0; k < ids.length; k++) {
+  var s = String(v[ids[k]] || "").trim(); if (!s) continue;
+  var x = (s.match(/\d+(?:[.,]\d+)?/g) || []).map(function (y) { return Number(y.replace(",", ".")); });
+  if (x.length < 2 || !(x[0] > 0)) return "En la compra " + (k + 1) + " escribe al menos las unidades y el precio.";
+  var c = x[0] * x[1] + (x[2] || 0); L.push([k + 1, x[0], c]); tu += x[0]; tc += c;
+}
+if (!L.length) return "Escribe al menos una compra.";
+if (!(v.vu > 0)) return "Pon cuántas unidades vendes.";
+if (v.vu > tu + 1e-9) return "Vendes más unidades (" + v.vu + ") de las que compraste (" + tu + ").";
+if (isNaN(v.vp) || v.vp < 0) return "Pon el precio de venta.";
+var queda = v.vu, coste = 0, det = [];
+for (var i = 0; i < L.length && queda > 1e-9; i++) {
+  var u = Math.min(queda, L[i][1]), cu = L[i][2] * u / L[i][1];
+  coste += cu; queda -= u; det.push(["Sale de la compra " + L[i][0], u + " unidades, coste " + cu.toFixed(2).replace(".", ",") + " €", "texto"]);
+}
+var vt = v.vu * v.vp - (v.vg > 0 ? v.vg : 0), g = vt - coste, gm = vt - tc / tu * v.vu, ru = tu - v.vu, rc = tc - coste;
+var out = [[g >= 0 ? "Ganancia (FIFO)" : "Pérdida (FIFO)", Math.abs(g), "eur"], ["Valor de transmisión (venta − gastos)", vt, "eur"],
+           ["Valor de adquisición de lo vendido (FIFO)", coste, "eur"],
+           ["Resultado con el precio medio (solo comparación)", gm, "eur"],
+           ["Unidades que te quedan", ru, "num"]];
+if (ru > 1e-9) out.push(["Coste medio de lo que te queda (por unidad)", rc / ru, "eur"]);
+return out.concat(det);
+""",
+        "explicacion": """
+<h2>El criterio FIFO</h2>
+<p>Cuando tienes valores homogéneos (las mismas acciones, o participaciones del mismo fondo) comprados en distintas fechas y vendes una parte, la Ley del IRPF (Ley 35/2006, artículo 37.2) considera que vendes primero los que compraste antes: <em>first in, first out</em>. La Agencia Tributaria lo explica en su manual práctico de Renta, en el capítulo de ganancias y pérdidas patrimoniales.</p>
+<code class="formula">ganancia = (unidades vendidas · precio − gastos de venta) − coste de las compras más antiguas</code>
+<p>El coste de cada compra incluye sus gastos, y si una compra se vende solo en parte, se toma la parte proporcional de su coste y de sus gastos.</p>
+<h2>Ejemplo</h2>
+<p>Compras 100 acciones a 10 € (5 € de gastos), luego 50 a 14 € (5 €) y luego 100 a 8 € (5 €). Vendes 120 a 15 € con 8 € de gastos: valor de transmisión 1.800 − 8 = 1.792 €. Por FIFO salen las 100 primeras (1.005 €) y 20 de la segunda compra (280 € + 2 € de gastos): 1.287 €. <strong>Ganancia: 505 €</strong>. Con el precio medio te habría salido 584,80 €, pero Hacienda no lo acepta para esto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La ganancia o la pérdida se declara en la base del ahorro. Si vendes con pérdidas y vuelves a comprar los mismos valores en los dos meses anteriores o posteriores (un año si no cotizan), la pérdida no se puede compensar hasta que vendas esos valores.</p>
+""",
+        "faq": [
+            ("¿El FIFO va por bróker o por todas mis cuentas?", "Por todas: Hacienda mira todas las acciones iguales que tengas, aunque estén en bancos o brókeres distintos. La compra más antigua puede estar en otra cuenta."),
+            ("¿Se aplica también a los fondos de inversión?", "Sí, a las participaciones del mismo fondo. Si traspasas de un fondo a otro sin tributar, las participaciones nuevas conservan las fechas y los valores de compra originales."),
+            ("¿Qué pasa con las acciones liberadas o los splits?", "Las acciones recibidas en un split o una ampliación liberada reparten el coste de las antiguas y conservan su antigüedad. Ajusta las unidades y el precio de las compras antes de usar la calculadora."),
+        ],
+        "relacionadas": ["ganancia-perdida-acciones", "precio-medio-acciones", "impuesto-ganancias-ahorro"],
+    },
 ]

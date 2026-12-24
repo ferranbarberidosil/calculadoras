@@ -21,7 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] ganancia-venta-fifo — ganancia al vender parte de unas acciones o fondos comprados en varias veces, por el método FIFO (ahorro-e-inversion)
 - [ ] rentabilidad-ponderada-tiempo — rentabilidad ponderada por tiempo (TWR) de una cartera con aportaciones (ahorro-e-inversion)
 - [ ] ratio-calmar — ratio de Calmar: rentabilidad anual frente a la mayor caída (ahorro-e-inversion)
 - [ ] ampliacion-capital-derechos — valor teórico del derecho de suscripción en una ampliación de capital (ahorro-e-inversion)
@@ -994,3 +993,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] coste-receta-racion — publicada el 2026-12-24
 - [x] tiempo-paso-ironman — publicada el 2026-12-24
 - [x] velocidad-saque-radar — publicada el 2026-12-24
+- [x] carga-aguda-cronica — publicada el 2026-12-24
+- [x] tiempo-natacion-aguas-abiertas — publicada el 2026-12-24
+- [x] necesidades-riego-eto — publicada el 2026-12-24
+- [x] corral-gallinas-espacio — publicada el 2026-12-24
+- [x] ganancia-venta-fifo — publicada el 2026-12-24
