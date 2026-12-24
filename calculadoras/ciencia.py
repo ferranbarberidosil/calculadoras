@@ -2629,4 +2629,94 @@ return [[nom + " final", x2, "num"], ["Cambio", (x2 / v.x1 - 1) * 100, "pct"], [
         ],
         "relacionadas": ["ley-de-boyle-mariotte", "ley-gases-ideales", "dilatacion-termica"],
     },
+    {
+        "slug": "humedad-relativa-absoluta",
+        "titulo": "Calculadora de humedad absoluta, punto de rocío y agua del aire",
+        "titulo_seo": "Humedad relativa a absoluta: gramos de agua por m³ y punto de rocío",
+        "categoria": "ciencia",
+        "descripcion": "Convierte la humedad relativa en humedad absoluta (g/m³) según la temperatura, y calcula el punto de rocío y los litros de agua del aire de una habitación.",
+        "palabras": ["humedad absoluta", "humedad relativa a absoluta", "gramos de agua por metro cubico", "punto de rocio calculadora", "agua en el aire habitacion", "presion de vapor", "formula magnus"],
+        "intro": "Pon la temperatura y la humedad relativa del aire. Si quieres saber cuánta agua hay en una habitación, pon también su volumen.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "hr", "etiqueta": "Humedad relativa", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "vol", "etiqueta": "Volumen de la habitación (opcional)", "valor": 30, "paso": "any", "min": 0, "unidad": "m³"},
+        ],
+        "calculo": r"""
+if (!(v.hr > 0) || v.hr > 100) return "La humedad relativa tiene que estar entre 0 % y 100 %.";
+if (!(v.t > -45) || v.t > 60) return "Pon una temperatura entre −45 y 60 °C, el rango en el que la fórmula es fiable.";
+var es = 6.112 * Math.exp(17.62 * v.t / (243.12 + v.t)), e = es * v.hr / 100;
+var ah = 216.7 * e / (273.15 + v.t), ahs = 216.7 * es / (273.15 + v.t);
+var g = Math.log(v.hr / 100) + 17.62 * v.t / (243.12 + v.t), td = 243.12 * g / (17.62 - g);
+var w = 622 * e / (1013.25 - e);
+var out = [["Humedad absoluta (g/m³)", ah, "num"], ["Punto de rocío (°C)", td, "num"],
+           ["Máximo de agua a esa temperatura, saturación (g/m³)", ahs, "num"], ["Presión de vapor (hPa)", e, "num"],
+           ["Razón de mezcla (g de agua por kg de aire seco)", w, "num"]];
+if (v.vol > 0) out.push(["Agua en el aire de la habitación (g)", ah * v.vol, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Humedad relativa y absoluta</h2>
+<p>La <strong>humedad relativa</strong> dice qué porcentaje del vapor máximo posible lleva el aire a esa temperatura. La <strong>humedad absoluta</strong> son los gramos de agua que hay de verdad en cada metro cúbico. Como el aire caliente admite mucho más vapor, la misma humedad relativa significa mucha más agua en verano que en invierno.</p>
+<p>La presión de vapor de saturación se calcula con la fórmula de Magnus (coeficientes de Sonntag, recomendados por la Organización Meteorológica Mundial):</p>
+<code class="formula">e<sub>s</sub> (hPa) = 6,112 × e<sup>17,62·T / (243,12 + T)</sup><br>Humedad absoluta (g/m³) = 216,7 × (HR/100 × e<sub>s</sub>) / (273,15 + T)</code>
+<p>El punto de rocío es la temperatura a la que ese aire se saturaría y empezaría a condensar.</p>
+<h2>Ejemplo</h2>
+<p>A 20 °C, e<sub>s</sub> = 23,3 hPa. Con un 50 % de humedad relativa, e = 11,7 hPa y la humedad absoluta es 216,7 × 11,7 / 293,15 = <strong>8,6 g/m³</strong>. El punto de rocío es de unos 9,3 °C: una ventana más fría que eso se empaña. Una habitación de 30 m³ tiene unos 259 g de agua en el aire.</p>
+<h2>Para qué sirve</h2>
+<p>Ayuda a entender las condensaciones y el moho: si alguna pared o ventana está por debajo del punto de rocío, se moja. También explica por qué ventilar en invierno seca la casa: el aire frío de fuera, al calentarse, tiene una humedad relativa muy baja.</p>
+""",
+        "faq": [
+            ("¿Qué humedad relativa es buena en casa?", "Entre el 40 % y el 60 % es lo más cómodo y reduce ácaros y moho. Por debajo del 30 % se resecan ojos y garganta."),
+            ("¿Por qué se empañan los cristales?", "Porque su superficie está por debajo del punto de rocío del aire de la habitación, y el vapor condensa en ella."),
+            ("¿Qué precisión tiene la fórmula de Magnus?", "Con estos coeficientes el error es menor del 0,1 % entre −45 y 60 °C sobre agua líquida, suficiente para cualquier uso práctico."),
+        ],
+        "relacionadas": ["presion-atmosferica-altitud", "ley-gases-ideales", "calor-latente", "ley-de-charles-gay-lussac"],
+    },
+    {
+        "slug": "fem-inducida-faraday",
+        "titulo": "Calculadora de fuerza electromotriz inducida (ley de Faraday)",
+        "titulo_seo": "Ley de Faraday: fem inducida en una bobina, flujo magnético y corriente",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza electromotriz inducida en una bobina con la ley de Faraday según las espiras, el cambio del campo magnético, el área y el tiempo.",
+        "palabras": ["ley de faraday", "fem inducida", "fuerza electromotriz inducida calculadora", "flujo magnetico", "induccion electromagnetica", "ley de lenz", "corriente inducida bobina"],
+        "intro": "Pon el número de espiras, el área de cada una, el campo magnético al principio y al final, el ángulo con la normal y el tiempo del cambio. Con la resistencia, verás también la corriente.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de espiras", "valor": 100, "paso": 1, "min": 1},
+            {"id": "a", "etiqueta": "Área de cada espira", "valor": 20, "paso": "any", "min": 0, "unidad": "cm²"},
+            {"id": "b1", "etiqueta": "Campo magnético inicial", "valor": 0, "paso": "any", "unidad": "T"},
+            {"id": "b2", "etiqueta": "Campo magnético final", "valor": 0.5, "paso": "any", "unidad": "T"},
+            {"id": "ang", "etiqueta": "Ángulo entre el campo y la normal a la espira", "valor": 0, "paso": "any", "min": 0, "max": 90, "unidad": "°"},
+            {"id": "dt", "etiqueta": "Tiempo del cambio", "valor": 0.1, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "r", "etiqueta": "Resistencia del circuito (0 si no la sabes)", "valor": 10, "paso": "any", "min": 0, "unidad": "Ω"},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1) || !(v.a > 0)) return "Pon el número de espiras y el área de cada una.";
+if (!(v.dt > 0)) return "Pon el tiempo que tarda en cambiar el campo.";
+if (!(v.ang >= 0) || v.ang > 90) return "El ángulo tiene que estar entre 0 y 90 grados.";
+var A = v.a / 10000, c = Math.cos(v.ang * Math.PI / 180);
+var f1 = v.b1 * A * c, f2 = v.b2 * A * c, df = f2 - f1, fem = -v.n * df / v.dt;
+var out = [["Fem inducida media (V)", fem, "num"], ["Valor absoluto de la fem (V)", Math.abs(fem), "num"],
+           ["Variación del flujo por espira (Wb)", df, "num"], ["Flujo inicial (Wb)", f1, "num"], ["Flujo final (Wb)", f2, "num"]];
+if (v.r > 0) { out.push(["Corriente inducida media (A)", Math.abs(fem) / v.r, "num"]); out.push(["Carga que circula (C)", v.n * Math.abs(df) / v.r, "num"]); }
+out.push(["Sentido (ley de Lenz)", df === 0 ? "No hay cambio de flujo: no se induce corriente." : "La corriente inducida crea un campo que se opone a " + (Math.abs(f2) > Math.abs(f1) ? "que aumente" : "que disminuya") + " el flujo.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>La ley de Faraday</h2>
+<p>Cuando cambia el flujo magnético que atraviesa una bobina, aparece en ella una fuerza electromotriz (fem). El flujo es el campo por el área y por el coseno del ángulo entre el campo y la normal a la espira:</p>
+<code class="formula">Φ = B · A · cos θ<br>ε = −N · ΔΦ / Δt</code>
+<p>El signo menos es la <strong>ley de Lenz</strong>: la corriente inducida va en el sentido que se opone al cambio que la produce. Si el circuito tiene una resistencia R, la corriente media es I = |ε| / R y la carga total que circula es Q = N · |ΔΦ| / R, que no depende de lo rápido que cambie el flujo.</p>
+<h2>Ejemplo</h2>
+<p>Una bobina de 100 espiras de 20 cm² (0,002 m²), perpendicular al campo, que pasa de 0 a 0,5 T en 0,1 s: ΔΦ = 0,5 × 0,002 = 0,001 Wb por espira. La fem es 100 × 0,001 / 0,1 = <strong>1 V</strong> (con signo negativo). Con 10 Ω circulan 0,1 A de media y una carga de 0,01 C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado es la fem media durante el cambio. Si el campo varía de forma lineal, coincide con la instantánea; si no, la fem instantánea será mayor en unos momentos y menor en otros.</p>
+""",
+        "faq": [
+            ("¿Qué es un weber?", "Es la unidad de flujo magnético en el Sistema Internacional: 1 Wb = 1 T · m²."),
+            ("¿Por qué el ángulo se mide con la normal?", "Porque el flujo es máximo cuando el campo atraviesa la espira de frente, es decir, cuando va en la dirección perpendicular a su superficie (la normal): θ = 0°."),
+            ("¿Cómo funciona un generador con esto?", "Al girar la bobina dentro de un imán, el ángulo cambia sin parar y con él el flujo, por lo que se induce una fem alterna. Así funcionan los alternadores y las dinamos."),
+        ],
+        "relacionadas": ["campo-magnetico-solenoide", "transformador-espiras", "ley-coulomb", "carga-condensador-rc"],
+    },
 ]

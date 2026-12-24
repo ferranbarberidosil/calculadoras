@@ -2446,4 +2446,148 @@ return out;
         ],
         "relacionadas": ["cantidad-pasta-arroz-por-persona", "escalar-receta", "porcentaje-panadero"],
     },
+    {
+        "slug": "merengue-proporciones",
+        "titulo": "Calculadora de merengue: azúcar por clara para merengue francés, suizo o italiano",
+        "titulo_seo": "Cuánto azúcar por clara para el merengue: francés, suizo e italiano",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los gramos de azúcar para tus claras según el tipo de merengue (francés, suizo o italiano) y el agua y la temperatura del almíbar.",
+        "palabras": ["cuanto azucar por clara merengue", "proporcion merengue", "merengue italiano almibar", "merengue suizo temperatura", "merengue frances receta", "azucar claras merengue gramos"],
+        "intro": "Pon cuántas claras tienes y su tamaño (o pésalas), el tipo de merengue y la proporción de azúcar. Verás el azúcar, el agua del almíbar y las temperaturas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de claras", "valor": 4, "paso": 1, "min": 0},
+            {"id": "tam", "etiqueta": "Tamaño del huevo", "tipo": "opciones", "valor": "35", "opciones": [("30", "M (unos 30 g de clara)"), ("35", "L (unos 35 g de clara)"), ("40", "XL (unos 40 g de clara)")]},
+            {"id": "g", "etiqueta": "Peso de las claras, si las has pesado (0 = calcular)", "valor": 0, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "tipo", "etiqueta": "Tipo de merengue", "tipo": "opciones", "valor": "frances",
+             "opciones": [("frances", "Francés (en crudo)"), ("suizo", "Suizo (al baño maría)"), ("italiano", "Italiano (con almíbar)")]},
+            {"id": "r", "etiqueta": "Gramos de azúcar por gramo de clara", "valor": 2, "paso": "any", "min": 0.5, "max": 3},
+        ],
+        "calculo": r"""
+var clara = v.g > 0 ? v.g : v.n * parseFloat(v.tam);
+if (!(clara > 0)) return "Pon el número de claras o su peso.";
+if (!(v.r >= 0.5) || v.r > 3) return "La proporción de azúcar tiene que estar entre 0,5 y 3 gramos por gramo de clara.";
+var az = clara * v.r;
+var out = [["Claras (g)", clara, "int"], ["Azúcar (g)", az, "int"]];
+if (v.tipo === "italiano") {
+  out.push(["Agua para el almíbar (g)", az * 0.3, "int"]);
+  out.push(["Cómo se hace", "Cuece el azúcar con el agua hasta 118-121 °C y viértelo en hilo sobre las claras mientras bates, cuando ya estén espumosas. Bate hasta que el merengue esté tibio.", "texto"]);
+} else if (v.tipo === "suizo") {
+  out.push(["Cómo se hace", "Calienta claras y azúcar al baño maría, removiendo, hasta 60-70 °C y que no notes granos de azúcar. Después bate fuera del fuego hasta que se enfríe y quede firme.", "texto"]);
+} else {
+  out.push(["Cómo se hace", "Monta las claras a punto de espuma y añade el azúcar poco a poco, cucharada a cucharada, sin dejar de batir hasta que brille y forme picos firmes.", "texto"]);
+}
+out.push(["Si lo horneas (merengue seco)", "De 90 a 100 °C durante 1,5 a 2 horas, según el tamaño, y déjalo enfriar dentro del horno.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>La proporción clásica</h2>
+<p>La regla más usada para un merengue firme y estable es el doble de azúcar que de clara, en peso:</p>
+<code class="formula">Azúcar (g) = gramos de clara × 2</code>
+<p>Con menos azúcar (1 a 1,5 veces) el merengue queda más ligero y menos dulce, pero es menos estable y se seca peor. Con el merengue italiano también se suele usar la proporción 2:1, con un agua equivalente a un 30 % del peso del azúcar para hacer el almíbar.</p>
+<h2>Ejemplo</h2>
+<p>4 claras de huevo L pesan unos 140 g. Para un merengue italiano: 140 × 2 = <strong>280 g de azúcar</strong> y unos 84 g de agua, cocidos hasta 118-121 °C.</p>
+<h2>Las tres técnicas</h2>
+<p><strong>Francés</strong>: claras crudas montadas con azúcar; ideal para merengues secos al horno y para aligerar masas. <strong>Suizo</strong>: claras y azúcar calentadas a 60-70 °C; es más denso y estable, bueno para decorar. <strong>Italiano</strong>: claras montadas con almíbar caliente; es el más estable y el que se usa en cremas de mantequilla, mousses y tartas de limón.</p>
+<p>Si el merengue se va a comer sin cocinar, el suizo y el italiano son más seguros porque las claras se calientan; también puedes usar claras pasteurizadas.</p>
+""",
+        "faq": [
+            ("¿Por qué no me monta el merengue?", "Suele ser por restos de yema o de grasa en el bol o las varillas. Usa un bol limpio y seco, y claras a temperatura ambiente."),
+            ("¿Puedo usar azúcar glas?", "Sí, en el merengue francés se disuelve mejor; la mitad glas y la mitad normal es una combinación habitual. Para el almíbar del italiano usa azúcar normal."),
+            ("¿Para qué sirve el cremor tártaro o el limón?", "Una pizca de cremor tártaro o unas gotas de limón estabilizan las claras y ayudan a que el merengue no se baje."),
+        ],
+        "relacionadas": ["azucar-almibar", "temperatura-caramelo-azucar", "sustituir-huevos", "escalar-receta"],
+    },
+    {
+        "slug": "salado-jamon-dias",
+        "titulo": "Calculadora de días de sal para curar un jamón o una paleta",
+        "titulo_seo": "Cuántos días de sal necesita un jamón: salado según el peso y fecha para sacarlo",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos días tiene que estar en sal un jamón o una paleta según su peso, la fecha para sacarlo y las fases de asentamiento y secado.",
+        "palabras": ["dias de sal jamon", "cuantos dias en sal un jamon", "salar jamon casero", "curar jamon en casa", "dias sal paleta", "un dia por kilo jamon", "matanza jamon sal"],
+        "intro": "Pon el peso de la pieza fresca, el día que la metes en sal y si te gusta más o menos salada. Verás los días de sal, cuándo sacarla y las siguientes fases.",
+        "campos": [
+            {"id": "pieza", "etiqueta": "Pieza", "tipo": "opciones", "valor": "jamon", "opciones": [("jamon", "Jamón (pata trasera)"), ("paleta", "Paleta (pata delantera)")]},
+            {"id": "kg", "etiqueta": "Peso de la pieza fresca", "valor": 12, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "f", "etiqueta": "Día que la metes en sal", "tipo": "fecha", "valor": "hoy"},
+            {"id": "s", "etiqueta": "Punto de sal", "tipo": "opciones", "valor": "1", "opciones": [("0.8", "Suave (0,8 días por kilo)"), ("1", "Normal (1 día por kilo)"), ("1.2", "Más salado (1,2 días por kilo)")]},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon el peso de la pieza fresca.";
+if (v.kg > 25) return "El peso parece demasiado alto para un jamón o una paleta. Revisa los kilos.";
+if (!v.f) return "Pon el día en que metes la pieza en sal.";
+var dias = Math.max(Math.round(v.kg * parseFloat(v.s)), 1);
+var ini = new Date(v.f + "T12:00:00");
+if (isNaN(ini.getTime())) return "Revisa la fecha.";
+function fecha(d) { var x = new Date(ini.getTime() + d * 86400000); return x.getDate() + "/" + (x.getMonth() + 1) + "/" + x.getFullYear(); }
+var jam = v.pieza === "jamon";
+var asentar = jam ? 50 : 40, secMin = jam ? 9 : 6, secMax = jam ? 18 : 12;
+return [["Días en sal", dias, "int"], ["Día para sacarla de la sal", fecha(dias), "texto"],
+        ["Asentamiento en frío (días aprox.)", asentar, "int"], ["Fin del asentamiento", fecha(dias + asentar), "texto"],
+        ["Secado y maduración", "De " + secMin + " a " + secMax + " meses más, según el tamaño, la grasa y el clima", "texto"],
+        ["Peso final aproximado (kg)", v.kg * 0.67, "num"]];
+""",
+        "explicacion": """
+<h2>La regla de un día por kilo</h2>
+<p>En el curado casero tradicional, la pieza se entierra en sal gruesa aproximadamente <strong>un día por cada kilo</strong> de peso fresco. Las piezas con poca grasa o si te gusta poco salado pueden quedarse en 0,8 días por kilo; las muy grandes o grasas, algo más.</p>
+<code class="formula">Días en sal = kilos de la pieza × días por kilo</code>
+<h2>Ejemplo</h2>
+<p>Un jamón de 12 kg con punto normal está 12 días en sal. Si lo metes el 1 de enero, lo sacas el 13. Después se lava, se deja asentar unos 50 días en un lugar frío para que la sal se reparta por dentro, y luego se seca y madura de 9 a 18 meses. Perderá alrededor de un tercio del peso: quedará en unos 8 kg.</p>
+<h2>Consejos para el salado</h2>
+<p>Trabaja en frío (entre 1 y 5 °C) y con humedad alta. Masajea la pieza y apriétala para sacar la sangre de la vena antes de salar. Cúbrela por completo de sal gruesa, con la piel hacia abajo, y si salas varias piezas, rótalas a mitad del salado. Son cifras orientativas de la elaboración casera: la temperatura, la grasa y la sal que absorba la pieza cambian el resultado.</p>
+""",
+        "faq": [
+            ("¿Qué sal se usa para curar un jamón?", "Sal gruesa marina, sin yodo. Algunos añaden un poco de nitrificante, en las dosis que indique el fabricante, para el color y la seguridad."),
+            ("¿Qué pasa si me paso de días en sal?", "El jamón queda más salado y seco, sobre todo en las partes delgadas como la punta. Si te quedas corto, puede estropearse por dentro."),
+            ("¿Cómo sé si el jamón está curado?", "Por la pérdida de peso (un 30-35 %), la firmeza y la cata con una cala de hueso pinchada junto a la cadera: debe oler a curado, nunca a podrido o agrio."),
+        ],
+        "relacionadas": ["salmuera-sal", "curar-salmon-gravlax", "conservacion-nevera", "escalar-receta"],
+    },
+    {
+        "slug": "tortilla-patatas-cantidades",
+        "titulo": "Calculadora de tortilla de patatas: huevos, patatas y aceite según personas o sartén",
+        "titulo_seo": "Cuántos huevos y patatas para una tortilla de patatas: cantidades por personas o sartén",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los huevos, las patatas, la cebolla, el aceite y la sal de una tortilla de patatas según las personas o el tamaño de la sartén.",
+        "palabras": ["cuantos huevos tortilla de patatas", "tortilla de patatas para 4", "cantidades tortilla patatas", "tortilla sarten 24 cm", "proporcion huevos patatas tortilla", "tortilla con cebolla cantidades"],
+        "intro": "Elige si calculas por personas o por el tamaño de la sartén, y si la quieres con o sin cebolla. Verás las cantidades de cada ingrediente.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Calcular por", "tipo": "opciones", "valor": "pers", "opciones": [("pers", "Número de personas"), ("sarten", "Tamaño de la sartén")]},
+            {"id": "x", "etiqueta": "Personas", "valor": 4, "paso": "any", "min": 0,
+             "segun": {"modo": {"sarten": "Diámetro de la sartén (cm)"}}},
+            {"id": "ceb", "etiqueta": "Cebolla", "tipo": "opciones", "valor": "si", "opciones": [("si", "Con cebolla"), ("no", "Sin cebolla")]},
+            {"id": "jug", "etiqueta": "Punto", "tipo": "opciones", "valor": "jugosa", "opciones": [("jugosa", "Jugosa (más huevo)"), ("cuajada", "Bien cuajada")]},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return v.modo === "sarten" ? "Pon el diámetro de la sartén en centímetros." : "Pon el número de personas.";
+var huevos, d;
+if (v.modo === "sarten") { if (v.x < 12 || v.x > 40) return "Pon un diámetro de sartén entre 12 y 40 cm."; d = v.x; huevos = 6 * Math.pow(d / 24, 2); }
+else { huevos = v.x * 1.5; d = 24 * Math.sqrt(huevos / 6); }
+var hu = Math.max(Math.round(huevos), 1);
+var pat = hu * (v.jug === "jugosa" ? 125 : 150), ceb = v.ceb === "si" ? pat * 0.2 : 0;
+var sal = (pat + ceb + hu * 60) * 0.01;
+var aceite = 500 * Math.pow(d / 24, 2);
+var out = [["Huevos", hu, "int"], ["Patatas peladas (g)", pat, "int"]];
+if (ceb > 0) out.push(["Cebolla (g)", ceb, "int"]);
+out.push(["Aceite de oliva para pochar (ml, se reaprovecha)", aceite, "int"]);
+out.push(["Sal (g)", sal, "num"]);
+out.push([v.modo === "sarten" ? "Raciones aproximadas" : "Sartén recomendada (cm)", v.modo === "sarten" ? hu / 1.5 : d, v.modo === "sarten" ? "num" : "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Las proporciones</h2>
+<p>Se calcula 1,5 huevos por persona como plato principal y unos 125 g de patata pelada por huevo para una tortilla jugosa (150 g si la quieres más cuajada y con más patata). La cebolla, si la pones, es alrededor de un 20 % del peso de la patata, y la sal un 1 % del peso de todos los ingredientes.</p>
+<code class="formula">Huevos = personas × 1,5 · Patata = huevos × 125 g</code>
+<p>Por sartén, la cantidad crece con la superficie: si una de 24 cm lleva 6 huevos, una de 28 cm lleva 6 × (28 / 24)² ≈ 8.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas: 6 huevos, <strong>750 g de patata</strong>, 150 g de cebolla, unos 12 g de sal y medio litro de aceite para pochar en una sartén de 24 cm.</p>
+<h2>El aceite</h2>
+<p>El aceite tiene que cubrir casi las patatas para pocharlas a fuego medio, pero la tortilla solo absorbe una pequeña parte: escurre bien las patatas y guarda el resto del aceite, colado, para otra vez.</p>
+""",
+        "faq": [
+            ("¿Cuántos huevos lleva una tortilla de patatas para 2?", "Unos 3 huevos y 375 g de patata pelada, en una sartén de 18-20 cm."),
+            ("¿Qué patata es mejor para tortilla?", "Las de carne amarilla y textura media, como la agria, la monalisa o la kennebec: se pochan sin deshacerse del todo."),
+            ("¿Cuánto tiempo se deja reposar la mezcla?", "Deja las patatas pochadas con el huevo batido unos 5-10 minutos antes de cuajar: la patata absorbe huevo y la tortilla queda más jugosa."),
+        ],
+        "relacionadas": ["escalar-receta", "cantidad-paella-personas", "rendimiento-fritura-aceite", "coste-receta-racion"],
+    },
 ]

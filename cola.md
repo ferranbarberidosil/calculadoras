@@ -21,11 +21,21 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] merengue-proporciones — azúcar por clara para merengue francés, suizo o italiano (cocina-y-recetas)
-- [ ] salado-jamon-dias — días de sal para curar un jamón o una paleta según el peso (cocina-y-recetas)
-- [ ] tortilla-patatas-cantidades — huevos, patatas y aceite para una tortilla de patatas según las personas o la sartén (cocina-y-recetas)
-- [ ] humedad-relativa-absoluta — humedad absoluta y gramos de agua del aire según la temperatura y la humedad relativa (ciencia)
-- [ ] fem-inducida-faraday — fuerza electromotriz inducida en una bobina con la ley de Faraday (ciencia)
+- [ ] oscilador-masa-muelle — periodo, frecuencia y velocidad máxima de una masa colgada de un muelle (ciencia)
+- [ ] circuito-lc-resonancia — frecuencia de resonancia de un circuito LC o RLC (ciencia)
+- [ ] densidad-mezcla-liquidos — densidad final de una mezcla de dos líquidos (ciencia)
+- [ ] dpi-escaneo-tamano-archivo — tamaño en píxeles y en MB de un documento escaneado según los ppp y el color (tecnologia-e-informatica)
+- [ ] crc32-checksum — calcular el CRC32 de un texto para comprobar que no ha cambiado (tecnologia-e-informatica)
+- [ ] tamano-base-datos-filas — cuánto ocupa una tabla de base de datos según las filas y las columnas (tecnologia-e-informatica)
+- [ ] masa-crepes-cantidades — harina, leche y huevos para crepes según cuántas quieres (cocina-y-recetas)
+- [ ] horno-convencional-ventilador — temperatura y tiempo al pasar de horno convencional a horno con ventilador (cocina-y-recetas)
+- [ ] cantidad-carne-barbacoa-personas — kilos de carne, chorizo y pan para una barbacoa según las personas (cocina-y-recetas)
+- [ ] calorias-esqui — calorías esquiando o haciendo snowboard según el tiempo y la intensidad (deporte-y-entrenamiento)
+- [ ] distancia-golpe-golf — distancia de un golpe de golf según la velocidad del palo (deporte-y-entrenamiento)
+- [ ] calorias-padel-tenis — calorías jugando al pádel o al tenis según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] rendimiento-aceite-aceituna — litros de aceite que salen de los kilos de aceituna según el rendimiento graso (jardin-y-campo)
+- [ ] tierra-nivelar-terreno — metros cúbicos de tierra para nivelar o rellenar un terreno (jardin-y-campo)
+- [ ] conejos-cria-produccion — gazapos al año y pienso de una cría de conejos según las conejas (jardin-y-campo)
 
 ## Hechas
 
@@ -1070,3 +1080,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tiempo-transmision-puerto-serie — publicada el 2026-12-24
 - [x] pulsaciones-por-minuto-mecanografia — publicada el 2026-12-24
 - [x] ciclos-carga-bateria-vida — publicada el 2026-12-24
+- [x] merengue-proporciones — publicada el 2026-12-24
+- [x] salado-jamon-dias — publicada el 2026-12-24
+- [x] tortilla-patatas-cantidades — publicada el 2026-12-24
+- [x] humedad-relativa-absoluta — publicada el 2026-12-24
+- [x] fem-inducida-faraday — publicada el 2026-12-24
