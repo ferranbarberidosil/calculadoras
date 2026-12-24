@@ -21,15 +21,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] poda-lena-olivo-kilos — kilos de leña de poda que da un olivar según los árboles (jardin-y-campo)
-- [ ] helada-proteccion-cultivos — riesgo de helada según la temperatura y el punto de rocío al anochecer (jardin-y-campo)
-- [ ] caudal-arroyo-flotador — caudal de un arroyo o una acequia midiendo con un flotador (ciencia)
-- [ ] fusion-hielo-agua-mezcla — temperatura final al mezclar hielo y agua, y cuánto hielo se derrite (ciencia)
+- [ ] lena-chimenea-consumo-invierno — cuánta leña se gasta en un invierno con una chimenea o una estufa según las horas y la potencia (jardin-y-campo)
+- [ ] carga-ganadera-pasto — cuántos animales puede mantener un prado según los kilos de hierba y lo que come cada uno (jardin-y-campo)
+- [ ] mezcla-sustrato-semilleros — proporciones de turba, fibra de coco, perlita y compost para un sustrato casero (jardin-y-campo)
+- [ ] masa-churros-cantidades — harina, agua y aceite para hacer churros según las personas (cocina-y-recetas)
+- [ ] masa-empanadillas-obleas — cantidad de relleno y obleas para empanadillas según las unidades (cocina-y-recetas)
+- [ ] cantidad-cordero-asado-personas — cuánto cordero o cochinillo asado comprar según los comensales (cocina-y-recetas)
+- [ ] tiempo-carrera-por-ritmo-temperatura — cuánto se ralentiza el ritmo de carrera con el calor y la humedad (deporte-y-entrenamiento)
+- [ ] calorias-entrenamiento-pesas — calorías en una sesión de pesas o de circuito según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] indice-esfuerzo-escalera — calorías y tiempo subiendo escaleras según los pisos y el peso (deporte-y-entrenamiento)
+- [ ] tasa-compresion-zip — cuánto ocupa un archivo comprimido y porcentaje de ahorro (tecnologia-e-informatica)
+- [ ] tiempo-carga-bateria-powerbank — cuántas cargas da una batería externa al móvil según los mAh y la tensión (tecnologia-e-informatica)
+- [ ] coste-energia-mineria-gpu — consumo y coste eléctrico de una tarjeta gráfica funcionando 24 horas (tecnologia-e-informatica)
+- [ ] energia-potencial-elastica-muelle — energía guardada en un muelle o una goma estirada (ciencia)
+- [ ] velocidad-terminal-caida — velocidad terminal de un objeto que cae en el aire según su masa y su forma (ciencia)
+- [ ] numero-reynolds-flujo — número de Reynolds de un fluido en una tubería: flujo laminar o turbulento (ciencia)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] relacion-transmision-engranajes — publicada el 2026-12-24
+- [x] poda-lena-olivo-kilos — publicada el 2026-12-24
+- [x] helada-proteccion-cultivos — publicada el 2026-12-24
+- [x] caudal-arroyo-flotador — publicada el 2026-12-24
+- [x] fusion-hielo-agua-mezcla — publicada el 2026-12-24
 - [x] cantidad-turron-navidad-personas — publicada el 2026-12-24
 - [x] vinagreta-proporciones — publicada el 2026-12-24
 - [x] cantidad-cava-uvas-nochevieja — publicada el 2026-12-24

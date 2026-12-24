@@ -2623,4 +2623,94 @@ return [["Gazapos destetados al año", dest, "int"], ["Conejos para vender o con
         ],
         "relacionadas": ["gallinas-huevos", "pienso-ganado-consumo", "gestacion-animales-granja", "consumo-agua-animales-granja"],
     },
+    {
+        "slug": "poda-lena-olivo-kilos",
+        "titulo": "Calculadora de leña de poda de un olivar",
+        "titulo_seo": "Cuántos kilos de leña da la poda de un olivar según los olivos y la cosecha",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de restos de poda de un olivar, cuánta leña gruesa y cuánto ramón salen, según el número de olivos y la cosecha media de aceituna.",
+        "palabras": ["leña de olivo poda", "kilos de leña por olivo", "restos de poda olivar", "cuanta leña da un olivo", "ramon de olivo kilos", "leña de olivo por hectarea"],
+        "intro": "Pon cuántos olivos vas a podar y cuántos kilos de aceituna da cada uno de media al año. Un olivo más productivo es más grande y da más poda.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de olivos", "valor": 100, "paso": 1, "min": 1},
+            {"id": "kg", "etiqueta": "Cosecha media por olivo", "valor": 30, "paso": "any", "min": 0, "unidad": "kg de aceituna al año"},
+            {"id": "pl", "etiqueta": "Parte de leña gruesa", "valor": 33, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "Ramas de más de 5 cm de diámetro. Una poda fuerte o de renovación da más leña gruesa; una poda ligera, casi todo ramón."},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántos olivos vas a podar.";
+if (!(v.kg > 0)) return "Pon la cosecha media de aceituna por olivo.";
+if (!(v.pl >= 0) || v.pl > 100) return "La parte de leña gruesa tiene que estar entre 0 % y 100 %.";
+var porOlivo = v.kg * 48 / 30, tot = porOlivo * v.n, le = tot * v.pl / 100;
+return [["Restos de poda en total (kg)", tot, "int"], ["Leña gruesa (kg)", le, "int"],
+        ["Ramón: ramas finas y hojas (kg)", tot - le, "int"], ["Restos de poda por olivo (kg)", porOlivo, "num"],
+        ["Leña gruesa por olivo (kg)", porOlivo * v.pl / 100, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se estima</h2>
+<p>Se parte de los datos de L. Civantos (Delegación de Agricultura de Jaén), recogidos en la revista <em>Agricultura</em> del Ministerio de Agricultura: un olivo con una cosecha media de 30 kg de aceituna al año da en la poda unos <strong>16 kg de leña gruesa y 32 kg de ramón</strong> (ramas de 5 cm de diámetro o menos, con las hojas). Es decir, unos 48 kg de restos, de los que un tercio es leña.</p>
+<code class="formula">Restos por olivo ≈ cosecha (kg) × 48 / 30<br>Leña gruesa = restos × % de leña</code>
+<p>El cálculo es proporcional a la cosecha, porque un olivo que produce más suele tener más copa y más madera que podar.</p>
+<h2>Ejemplo</h2>
+<p>100 olivos de 30 kg de cosecha media: 48 × 100 = <strong>4.800 kg de restos</strong>, de los que casi <strong>1.600 kg son leña gruesa</strong> y 3.200 kg ramón.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una cifra orientativa: depende mucho de la variedad, del marco de plantación y de cada cuánto se poda. Un estudio de olivares mediterráneos publicado en la base AGRIS de la FAO encontró de media unos 1,3 t/ha de biomasa seca en poda anual y unos 3 t/ha en poda cada dos años. La leña recién cortada pesa bastante más que seca: pierde buena parte de su agua en los meses de secado. Para pasarla a estéreos o saber cuándo estará seca, usa las calculadoras relacionadas.</p>
+""",
+        "faq": [
+            ("¿Cuánta leña da un olivo?", "Un olivo tradicional que da unos 30 kg de aceituna al año da en la poda unos 16 kg de leña gruesa y el doble de ramón. Un olivo grande y viejo con poda fuerte puede dar mucho más."),
+            ("¿Qué es el ramón?", "Las ramas finas (de 5 cm de diámetro o menos) con sus hojas. Se suele triturar y dejar en el suelo como cubierta, o se da al ganado; la leña gruesa se aprovecha para quemar."),
+            ("¿Es buena la leña de olivo?", "Sí: es densa, da mucho calor y hace buena brasa, pero necesita secarse bien (alrededor de un año) para arder sin humo."),
+        ],
+        "relacionadas": ["lena-estereo-kilos", "secado-lena-tiempo", "lena-poder-calorifico", "rendimiento-aceite-aceituna"],
+    },
+    {
+        "slug": "helada-proteccion-cultivos",
+        "titulo": "Calculadora de riesgo de helada esta noche",
+        "titulo_seo": "¿Va a helar esta noche? Riesgo de helada según la temperatura y el punto de rocío",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima el riesgo de helada esta noche para tus cultivos según la temperatura y la humedad al anochecer, el cielo, el viento y la temperatura crítica.",
+        "palabras": ["riesgo de helada", "va a helar esta noche", "prediccion helada cultivos", "punto de rocio helada", "helada huerto", "proteger cultivos helada", "temperatura minima punto de rocio"],
+        "intro": "Mira la temperatura y la humedad relativa al anochecer (en tu estación o en la app del tiempo), cómo está el cielo y si hay viento. Pon la temperatura a la que se daña tu cultivo.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura al anochecer", "valor": 6, "paso": "any", "unidad": "°C"},
+            {"id": "hr", "etiqueta": "Humedad relativa al anochecer", "valor": 60, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "cielo", "etiqueta": "Cielo esta noche", "tipo": "opciones", "valor": "desp",
+             "opciones": [("desp", "Despejado"), ("nub", "Con nubes")]},
+            {"id": "vto", "etiqueta": "Viento esta noche", "tipo": "opciones", "valor": "calma",
+             "opciones": [("calma", "En calma o casi"), ("vto", "Con viento")]},
+            {"id": "tc", "etiqueta": "Temperatura crítica del cultivo", "valor": 0, "paso": "any", "unidad": "°C",
+             "ayuda": "A partir de qué temperatura se daña: muchas flores de frutales, entre −1 y −2 °C; tomates y pimientos, 0 °C; lechugas y coles adultas aguantan algo más."},
+        ],
+        "calculo": r"""
+if (!(v.hr > 0) || v.hr > 100) return "La humedad relativa tiene que estar entre 1 % y 100 %.";
+if (!(v.t > -40 && v.t < 50)) return "Pon una temperatura razonable.";
+var a = 17.62, b = 243.12, g = Math.log(v.hr / 100) + a * v.t / (b + v.t), td = b * g / (a - g);
+var nivel = td <= v.tc ? 2 : (td <= v.tc + 2 ? 1 : 0);
+var malo = v.cielo === "desp" && v.vto === "calma";
+if (!malo) nivel = Math.max(0, nivel - 1);
+var txt = ["Bajo", "Moderado: vigila y ten preparada la protección", "Alto: protege el cultivo esta noche"][nivel];
+var out = [["Riesgo de daño por helada", txt, "texto"], ["Punto de rocío al anochecer (°C)", td, "num"]];
+out.push(["Mínima orientativa (°C)", malo ? "alrededor de " + td.toFixed(1).replace(".", ",") + " °C" : "probablemente por encima de " + td.toFixed(1).replace(".", ",") + " °C", "texto"]);
+out.push(["Margen sobre la temperatura crítica (°C)", td - v.tc, "num"]);
+if (td <= 0 && malo) out.push(["Tipo de helada probable", "Blanca, con escarcha", "texto"]);
+else if (td < v.tc + 2 && td > 0 && malo) out.push(["Aviso", "Con aire muy seco puede helar sin escarcha (helada negra)", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se estima</h2>
+<p>En las noches despejadas y sin viento, el suelo y las plantas pierden calor por radiación y el aire se enfría hasta acercarse al <strong>punto de rocío</strong>. Al llegar ahí, el vapor se condensa (rocío o escarcha) y suelta calor, lo que frena la bajada. Por eso una regla clásica de la agrometeorología es que <strong>la mínima de una noche despejada y en calma ronda el punto de rocío del anochecer</strong>. Los métodos de previsión que recoge la FAO en su manual de protección contra heladas parten de esta misma idea, ajustada con datos de cada sitio.</p>
+<code class="formula">Punto de rocío (fórmula de Magnus): γ = ln(HR/100) + 17,62·T / (243,12 + T); Td = 243,12·γ / (17,62 − γ)</code>
+<p>El riesgo es <strong>alto</strong> si el punto de rocío está por debajo de la temperatura crítica del cultivo, <strong>moderado</strong> si está a menos de 2 °C por encima y <strong>bajo</strong> en otro caso. Con nubes o viento la noche enfría menos y se baja un nivel.</p>
+<h2>Ejemplo</h2>
+<p>Al anochecer hay 6 °C y un 60 % de humedad, el cielo está despejado y no hay viento: el punto de rocío es de −1,2 °C. Para un cultivo que se daña a 0 °C, el riesgo es <strong>alto</strong> y lo probable es una helada blanca con escarcha.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una orientación, no una previsión: los fondos de valle y las hondonadas, donde se acumula el aire frío, pueden quedar 2–4 °C por debajo, y las plantas expuestas al cielo se enfrían más que el aire medido a 1,5 m. Si el riesgo es moderado o alto, cubre los cultivos con manta térmica o riega el día antes (el suelo húmedo guarda más calor). Consulta siempre también los avisos de AEMET.</p>
+""",
+        "faq": [
+            ("¿Por qué la humedad importa tanto para las heladas?", "Porque con aire húmedo el punto de rocío es alto y la condensación frena el enfriamiento. Con aire seco, la temperatura puede bajar mucho más durante la noche."),
+            ("¿Qué es una helada negra?", "Una helada con el aire tan seco que no se forma escarcha. No se ve, pero daña igual o más, porque las plantas se congelan por dentro sin aviso."),
+            ("¿Cómo protejo el huerto de una helada?", "Cubre las plantas con manta térmica o tela antes del anochecer, riega el día anterior y acolcha el suelo. Retira las cubiertas por la mañana cuando suba la temperatura."),
+        ],
+        "relacionadas": ["calendario-siembra-cosecha", "grados-dia-cultivo", "invernadero-calefaccion", "punto-de-rocio"],
+    },
 ]

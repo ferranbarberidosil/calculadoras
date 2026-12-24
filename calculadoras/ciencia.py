@@ -2860,4 +2860,148 @@ return out;
         ],
         "relacionadas": ["empuje-arquimedes", "presion-hidrostatica", "masa-molar", "presion-osmotica"],
     },
+    {
+        "slug": "caudal-arroyo-flotador",
+        "titulo": "Calculadora de caudal de un arroyo con el método del flotador",
+        "titulo_seo": "Medir el caudal de un arroyo o una acequia con un flotador: litros por segundo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el caudal de un arroyo, un canal o una acequia midiendo el ancho, la profundidad y lo que tarda un flotador en recorrer un tramo.",
+        "palabras": ["caudal arroyo", "medir caudal flotador", "metodo del flotador", "caudal acequia litros por segundo", "como medir el caudal de un rio", "caudal canal velocidad seccion"],
+        "intro": "Elige un tramo recto, mide su ancho y su profundidad media, suelta un flotador (una naranja, un palo) y cronometra lo que tarda en recorrer una distancia conocida.",
+        "campos": [
+            {"id": "an", "etiqueta": "Ancho del cauce", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Profundidad media", "valor": 0.3, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "Mide la profundidad en varios puntos del ancho (por ejemplo, cada medio metro) y haz la media."},
+            {"id": "d", "etiqueta": "Distancia que recorre el flotador", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "t", "etiqueta": "Tiempo que tarda", "valor": 20, "paso": "any", "min": 0, "unidad": "s",
+             "ayuda": "Repite tres veces y pon la media."},
+            {"id": "k", "etiqueta": "Tipo de cauce", "tipo": "opciones", "valor": "0.85",
+             "opciones": [("0.9", "Canal liso de hormigón (0,9)"), ("0.85", "Arroyo o acequia de tierra normal (0,85)"),
+                          ("0.7", "Cauce poco profundo con piedras o hierba (0,7)")]},
+        ],
+        "calculo": r"""
+if (!(v.an > 0) || !(v.pr > 0)) return "Pon el ancho y la profundidad media.";
+if (!(v.d > 0) || !(v.t > 0)) return "Pon la distancia y el tiempo del flotador.";
+var vs = v.d / v.t, k = Number(v.k), vm = vs * k, A = v.an * v.pr, q = A * vm;
+return [["Caudal (litros por segundo)", q * 1000, "num"], ["Caudal (m³/s)", q, "num"],
+        ["Caudal (m³ por hora)", q * 3600, "num"], ["Velocidad en la superficie (m/s)", vs, "num"],
+        ["Velocidad media corregida (m/s)", vm, "num"], ["Sección mojada (m²)", A, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El caudal es la sección del agua por su velocidad media. El flotador mide la velocidad de la superficie, que es la más rápida: el agua del fondo y de las orillas va más despacio por el rozamiento. Por eso se multiplica por un <strong>coeficiente de corrección</strong>, que en los manuales de hidrometría de campo suele estar entre 0,8 y 0,9 (más bajo cuanto más rugoso y menos profundo es el cauce).</p>
+<code class="formula">Velocidad en superficie = distancia / tiempo<br>Caudal (m³/s) = ancho × profundidad media × velocidad × coeficiente</code>
+<h2>Ejemplo</h2>
+<p>Un arroyo de 2 m de ancho y 30 cm de profundidad media, en el que el flotador recorre 10 m en 20 s: la velocidad en superficie es 0,5 m/s y la sección, 0,6 m². Con un coeficiente de 0,85, el caudal es 0,6 × 0,5 × 0,85 = 0,255 m³/s, es decir, <strong>unos 255 litros por segundo</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un método aproximado: con cuidado da un error de un 10–20 %. Mejora la medida si eliges un tramo recto y uniforme de al menos 10 m, sueltas el flotador un poco antes del inicio para que coja velocidad, lo lanzas por el centro de la corriente y repites varias veces. En días de viento el flotador se desvía: usa uno que vaya casi sumergido, como una naranja o una botella con algo de agua.</p>
+""",
+        "faq": [
+            ("¿Qué flotador uso?", "Uno que vaya medio hundido para que el viento no lo empuje: una naranja, una botella pequeña con agua o un trozo de madera. Las hojas y los corchos flotan demasiado."),
+            ("¿Por qué se multiplica por 0,85?", "Porque el flotador mide la velocidad de la superficie, que es mayor que la velocidad media de toda la sección. El coeficiente corrige esa diferencia."),
+            ("¿Cuántos litros por segundo lleva una acequia?", "Una acequia pequeña de riego lleva de unos pocos litros a unas decenas de litros por segundo; un arroyo, de decenas a cientos. Con esta calculadora puedes medir el tuyo."),
+        ],
+        "relacionadas": ["litros-por-minuto-caudal", "ley-de-poiseuille-caudal", "caudal-bomba-riego-altura", "deposito-agua-lluvia"],
+    },
+    {
+        "slug": "fusion-hielo-agua-mezcla",
+        "titulo": "Calculadora de mezcla de hielo y agua: temperatura final",
+        "titulo_seo": "Temperatura final al mezclar hielo y agua y cuánto hielo se derrite",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la temperatura final al echar hielo en agua y cuánto hielo se derrite o cuánta agua se congela, con el calor específico y el calor latente de fusión.",
+        "palabras": ["mezcla hielo agua temperatura final", "cuanto hielo se derrite", "calor latente de fusion ejercicio", "equilibrio termico hielo agua", "cuanto hielo para enfriar agua", "calorimetria hielo"],
+        "intro": "Pon la masa y la temperatura del hielo y del agua. La calculadora resuelve el equilibrio térmico suponiendo que no se pierde calor hacia fuera.",
+        "campos": [
+            {"id": "mi", "etiqueta": "Masa de hielo", "valor": 200, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "ti", "etiqueta": "Temperatura del hielo", "valor": -10, "paso": "any", "max": 0, "unidad": "°C",
+             "ayuda": "El hielo de un congelador doméstico está a unos −18 °C."},
+            {"id": "mw", "etiqueta": "Masa de agua", "valor": 1000, "paso": "any", "min": 0, "unidad": "g",
+             "ayuda": "Un litro de agua son unos 1000 g."},
+            {"id": "tw", "etiqueta": "Temperatura del agua", "valor": 25, "paso": "any", "min": 0, "unidad": "°C"},
+        ],
+        "calculo": r"""
+if (!(v.mi >= 0) || !(v.mw >= 0) || v.mi + v.mw <= 0) return "Pon la masa del hielo y la del agua.";
+if (!(v.ti <= 0)) return "El hielo tiene que estar a 0 °C o menos.";
+if (!(v.tw >= 0)) return "El agua líquida tiene que estar a 0 °C o más.";
+var ci = 2.09, cw = 4.186, L = 334, mi = v.mi / 1000, mw = v.mw / 1000;
+var qw = mw * cw * v.tw, qi = mi * ci * (-v.ti), qf = mi * L;
+var tf, fund = 0, cong = 0, est;
+if (qw >= qi + qf) { tf = (qw - qi - qf) / ((mi + mw) * cw); fund = mi; est = "Todo agua líquida"; }
+else if (qw >= qi) { tf = 0; fund = (qw - qi) / L; est = "Agua y hielo a 0 °C"; }
+else if (qi <= qw + mw * L) { tf = 0; cong = (qi - qw) / L; est = "Agua y hielo a 0 °C"; }
+else { tf = (mi * ci * v.ti + mw * cw * v.tw + mw * L) / (ci * (mi + mw)); cong = mw; est = "Todo hielo"; }
+return [["Temperatura final (°C)", tf, "num"], ["Estado final", est, "texto"],
+        ["Hielo que se derrite (g)", fund * 1000, "num"], ["Agua que se congela (g)", cong * 1000, "num"],
+        ["Hielo que queda al final (g)", (mi - fund + cong) * 1000, "num"], ["Calor que cede el agua al llegar a 0 °C (kJ)", qw, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El calor que pierde el agua caliente lo gana el hielo. El hielo primero se calienta hasta 0 °C, luego se funde a 0 °C sin cambiar de temperatura y, si sobra calor, el agua que sale se sigue calentando. Se usan estos valores:</p>
+<ul>
+<li>Calor específico del agua: 4,186 kJ/(kg·°C). Del hielo: 2,09 kJ/(kg·°C).</li>
+<li>Calor latente de fusión del hielo: 334 kJ/kg.</li>
+</ul>
+<code class="formula">Calor para fundir todo = m_hielo × 2,09 × (0 − T_hielo) + m_hielo × 334<br>Calor que da el agua hasta 0 °C = m_agua × 4,186 × T_agua</code>
+<p>Si el agua da más calor del que hace falta para fundir todo, el sobrante calienta la mezcla. Si da menos, queda una mezcla de agua y hielo a 0 °C. Y si el hielo está muy frío y hay poca agua, el agua se congela.</p>
+<h2>Ejemplo</h2>
+<p>200 g de hielo a −10 °C en 1 litro de agua a 25 °C: el agua puede dar 1 × 4,186 × 25 = 104,7 kJ. Calentar el hielo hasta 0 °C cuesta 0,2 × 2,09 × 10 = 4,2 kJ y fundirlo, 0,2 × 334 = 66,8 kJ. Sobran 33,7 kJ para calentar 1,2 kg de agua: 33,7 / (1,2 × 4,186) = <strong>6,7 °C</strong>, con todo el hielo derretido.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado supone un recipiente aislado: en la realidad el vaso y el aire también aportan calor, así que la temperatura final real será algo más alta y el hielo durará menos. Fíjate en lo mucho que enfría fundir el hielo: los 334 kJ/kg equivalen a calentar ese mismo hielo, ya derretido, de 0 a 80 °C.</p>
+""",
+        "faq": [
+            ("¿Cuánto hielo hace falta para enfriar un litro de agua?", "Para bajar un litro de 25 °C a 5 °C con hielo de −18 °C hacen falta unos 200 g, contando que el agua del hielo derretido también hay que llevarla a 5 °C. Pruébalo cambiando la masa de hielo."),
+            ("¿Por qué el agua con hielo se queda a 0 °C?", "Porque mientras quede hielo, todo el calor que entra se gasta en fundirlo y no en subir la temperatura. Solo cuando se derrite todo empieza a calentarse."),
+            ("¿Qué es el calor latente de fusión?", "La energía que hace falta para pasar de sólido a líquido sin cambiar de temperatura. En el agua son 334 kJ por kilo, mucho más que lo que cuesta calentarla un grado."),
+        ],
+        "relacionadas": ["calor-latente", "calor-especifico", "ley-enfriamiento-newton", "dilatacion-termica"],
+    },
+    {
+        "slug": "relacion-transmision-engranajes",
+        "titulo": "Calculadora de relación de transmisión de engranajes y poleas",
+        "titulo_seo": "Relación de transmisión: velocidad y par de salida de engranajes y poleas",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la relación de transmisión de dos engranajes o dos poleas, las revoluciones de salida, el par de salida y la potencia, con el rendimiento.",
+        "palabras": ["relacion de transmision", "calculadora engranajes", "relacion de poleas", "rpm de salida engranaje", "par de salida reductora", "reduccion engranajes", "transmision por correa"],
+        "intro": "Elige si son engranajes o poleas con correa, pon los dientes (o diámetros) de la rueda motriz y de la conducida, las revoluciones y el par de entrada.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de transmisión", "tipo": "opciones", "valor": "eng",
+             "opciones": [("eng", "Engranajes (ruedas dentadas)"), ("pol", "Poleas con correa")]},
+            {"id": "z1", "etiqueta": "Rueda motriz", "valor": 12, "paso": "any", "min": 0,
+             "segun": {"tipo": {"eng": "Dientes del piñón motor (rueda motriz)", "pol": "Diámetro de la polea motriz"}}},
+            {"id": "z2", "etiqueta": "Rueda conducida", "valor": 36, "paso": "any", "min": 0,
+             "segun": {"tipo": {"eng": "Dientes de la rueda conducida", "pol": "Diámetro de la polea conducida"}},
+             "ayuda": "En poleas, los dos diámetros en la misma unidad (mm o cm)."},
+            {"id": "rpm", "etiqueta": "Revoluciones de entrada", "valor": 1500, "paso": "any", "min": 0, "unidad": "rpm"},
+            {"id": "par", "etiqueta": "Par de entrada", "valor": 10, "paso": "any", "min": 0, "unidad": "N·m"},
+            {"id": "ren", "etiqueta": "Rendimiento de la transmisión", "valor": 95, "paso": "any", "min": 1, "max": 100, "unidad": "%",
+             "ayuda": "Engranajes rectos bien lubricados: 95–98 %; correa trapezoidal: 93–96 %."},
+        ],
+        "calculo": r"""
+if (!(v.z1 > 0) || !(v.z2 > 0)) return "Pon los dientes o diámetros de las dos ruedas.";
+if (!(v.rpm >= 0) || !(v.par >= 0)) return "Las revoluciones y el par no pueden ser negativos.";
+if (!(v.ren > 0) || v.ren > 100) return "El rendimiento tiene que estar entre 1 % y 100 %.";
+var i = v.z2 / v.z1, n2 = v.rpm / i, eta = v.ren / 100, m2 = v.par * i * eta;
+var p1 = v.par * v.rpm * 2 * Math.PI / 60, p2 = p1 * eta;
+var tipo = i > 1 ? "Reductora (baja las revoluciones y sube el par)" : (i < 1 ? "Multiplicadora (sube las revoluciones y baja el par)" : "Directa (1 : 1)");
+return [["Relación de transmisión (i)", i, "num"], ["Revoluciones de salida (rpm)", n2, "num"],
+        ["Par de salida (N·m)", m2, "num"], ["Potencia de entrada (W)", p1, "num"], ["Potencia de salida (W)", p2, "num"],
+        ["Tipo", tipo, "texto"], ["Sentido de giro de la salida", v.tipo === "eng" ? "Contrario al de la entrada" : "El mismo que la entrada (correa abierta)", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En dos engranajes que encajan, los dientes pasan al mismo ritmo, así que la rueda con más dientes gira más despacio. En dos poleas unidas por una correa ocurre lo mismo con los diámetros.</p>
+<code class="formula">i = dientes conducida / dientes motriz (o diámetro conducida / diámetro motriz)<br>rpm salida = rpm entrada / i · Par salida = par entrada × i × rendimiento<br>Potencia (W) = par (N·m) × rpm × 2π / 60</code>
+<p>La potencia no se crea: lo que se gana en par se pierde en velocidad, y el rendimiento descuenta lo que se pierde en rozamiento.</p>
+<h2>Ejemplo</h2>
+<p>Un piñón de 12 dientes en un motor de 1500 rpm y 10 N·m mueve una rueda de 36 dientes: i = 36 / 12 = 3. La salida gira a 1500 / 3 = <strong>500 rpm</strong> con un par de 10 × 3 × 0,95 = <strong>28,5 N·m</strong>. La potencia de entrada es 10 × 1500 × 2π / 60 = 1571 W, y salen 1492 W.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una relación mayor que 1 es una reductora: es lo que se usa para mover cargas pesadas con motores rápidos. Si hay varias etapas, multiplica las relaciones de cada una y los rendimientos. En engranajes, cada par de ruedas invierte el sentido de giro; con una rueda intermedia (loca) entre las dos, el sentido se mantiene y la relación no cambia.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la relación de transmisión?", "Dividiendo los dientes de la rueda conducida entre los de la motriz. Con 12 y 36 dientes, la relación es 3 : 1: la salida gira 3 veces más despacio con unas 3 veces más par."),
+            ("¿Una rueda intermedia cambia la relación?", "No: la rueda loca solo cambia el sentido de giro. La relación final depende solo de la primera y la última rueda."),
+            ("¿Y en una bicicleta?", "Es al revés: el plato es la rueda motriz y el piñón la conducida, así que con un plato de 44 y un piñón de 11 la rueda gira 4 veces por cada pedalada. Para eso tienes la calculadora de desarrollo de bicicleta."),
+        ],
+        "relacionadas": ["momento-de-fuerza", "trabajo-y-potencia-fisica", "energia-cinetica-rotacion", "desarrollo-bicicleta"],
+    },
 ]
