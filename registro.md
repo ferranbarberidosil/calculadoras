@@ -205,3 +205,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Tecnología, Cocina y Deporte: tamaño de una tabla de base de datos, masa de crepes, horno convencional a ventilador, carne para una barbacoa y calorías esquiando) | 1050 |
 | 2026-12-24 | 5 (publicadas directamente, Deporte y Jardín y campo: distancia de un golpe de golf, calorías en pádel y tenis, aceite que sale de la aceituna, tierra para nivelar un terreno y producción de una cría de conejos; añadidas 15 ideas nuevas a cola.md) | 1055 |
 | 2026-12-24 | 5 (publicadas directamente, Tecnología: paquetes y sobrecarga según la MTU, complemento a dos, tiempo de carga de una web, coste de una impresión 3D y resistencia para un LED) | 1060 |
+| 2026-12-24 | 6 (publicadas directamente, Cocina y Deporte: turrón y polvorones para Navidad, vinagreta, cava y uvas para Nochevieja, calorías saltando a la comba, tiempo de una vía ferrata y calorías con raquetas o esquí de montaña) | 1066 |

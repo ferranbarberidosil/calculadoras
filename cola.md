@@ -21,12 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] cantidad-turron-navidad-personas — cuánto turrón, polvorones y mazapán comprar para Navidad según los invitados (cocina-y-recetas)
-- [ ] vinagreta-proporciones — aceite, vinagre, sal y mostaza para una vinagreta según los comensales (cocina-y-recetas)
-- [ ] cantidad-cava-uvas-nochevieja — botellas de cava y uvas para Nochevieja según los invitados (cocina-y-recetas)
-- [ ] calorias-saltar-comba — calorías saltando a la comba según el peso, el ritmo y los minutos (deporte-y-entrenamiento)
-- [ ] tiempo-escalada-via-ferrata — tiempo de una vía ferrata o una ascensión según el desnivel y la dificultad (deporte-y-entrenamiento)
-- [ ] calorias-esqui-travesia — calorías en una travesía con raquetas de nieve o esquí de montaña según el desnivel (deporte-y-entrenamiento)
 - [ ] poda-lena-olivo-kilos — kilos de leña de poda que da un olivar según los árboles (jardin-y-campo)
 - [ ] helada-proteccion-cultivos — riesgo de helada según la temperatura y el punto de rocío al anochecer (jardin-y-campo)
 - [ ] caudal-arroyo-flotador — caudal de un arroyo o una acequia midiendo con un flotador (ciencia)
@@ -36,6 +30,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] cantidad-turron-navidad-personas — publicada el 2026-12-24
+- [x] vinagreta-proporciones — publicada el 2026-12-24
+- [x] cantidad-cava-uvas-nochevieja — publicada el 2026-12-24
+- [x] calorias-saltar-comba — publicada el 2026-12-24
+- [x] tiempo-escalada-via-ferrata — publicada el 2026-12-24
+- [x] calorias-esqui-travesia — publicada el 2026-12-24
 - [x] mtu-paquetes-sobrecarga — publicada el 2026-12-24
 - [x] complemento-a-dos — publicada el 2026-12-24
 - [x] tiempo-carga-pagina-web — publicada el 2026-12-24

@@ -2726,4 +2726,141 @@ return [["Carne en total, en crudo (kg)", carne, "num"],
         ],
         "relacionadas": ["cantidad-paella-personas", "tiempo-coccion-carne", "temperatura-interna-carne", "coste-receta-racion"],
     },
+    {
+        "slug": "cantidad-turron-navidad-personas",
+        "titulo": "Calculadora de turrón, polvorones y mazapán para Navidad",
+        "titulo_seo": "Cuánto turrón, polvorones y mazapán comprar para Navidad según los invitados",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas tabletas de turrón, polvorones y mazapán comprar para Navidad según los adultos, los niños y las comidas en que se sirven.",
+        "palabras": ["cuanto turron comprar", "turron por persona", "cuantos polvorones por persona", "dulces navidad cantidad", "mazapan por persona", "turron para cuantas personas"],
+        "intro": "Pon cuántos adultos y niños sois, en cuántas comidas o cenas vais a sacar los dulces y lo golosos que sois.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 8, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 2, "paso": 1, "min": 0, "ayuda": "Se cuentan como media ración."},
+            {"id": "oc", "etiqueta": "Comidas o cenas con dulces", "valor": 2, "paso": 1, "min": 1,
+             "ayuda": "Por ejemplo, Nochebuena y Navidad son 2; si sumas Nochevieja y Reyes, 4."},
+            {"id": "ap", "etiqueta": "Lo golosos que sois", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.7", "Poco: un trocito y ya"), ("1", "Normal"), ("1.4", "Mucho: la bandeja vuelve vacía")]},
+            {"id": "tab", "etiqueta": "Peso de cada tableta de turrón", "valor": 250, "paso": "any", "min": 1, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas sois.";
+if (!(v.oc >= 1)) return "Pon al menos una comida o cena.";
+if (!(v.tab > 0)) return "Pon el peso de las tabletas.";
+var eq = (v.ad + v.ni / 2) * Number(v.ap) * Math.floor(v.oc);
+var tg = eq * 50, pol = Math.ceil(eq * 2), maz = eq * 25;
+return [["Tabletas de turrón", Math.ceil(tg / v.tab), "int"], ["Turrón en total (g)", tg, "int"],
+        ["Polvorones o mantecados (unidades)", pol, "int"], ["Mazapán o figuritas (g)", maz, "int"],
+        ["Raciones de adulto por comida", eq / Math.floor(v.oc), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de una ración de sobremesa por adulto y por comida: <strong>50 g de turrón</strong> (dos o tres trocitos de varios tipos), <strong>2 polvorones o mantecados</strong> y <strong>25 g de mazapán</strong> o figuritas. Los niños cuentan como media ración. Luego se multiplica por las comidas en que se sacan los dulces y por lo golosos que sois (0,7 si poco, 1,4 si mucho).</p>
+<code class="formula">Raciones = (adultos + niños / 2) × comidas × factor<br>Turrón (g) = raciones × 50 · Tabletas = turrón / peso de la tableta</code>
+<p>Estas raciones son una referencia práctica de cocina, no una norma: ajústalas con el factor si en tu casa se come más o menos.</p>
+<h2>Ejemplo</h2>
+<p>8 adultos y 2 niños en Nochebuena y Navidad, apetito normal: (8 + 1) × 2 = 18 raciones. Turrón: 18 × 50 = 900 g, es decir, <strong>4 tabletas</strong> de 250 g; <strong>36 polvorones</strong> y unos <strong>450 g de mazapán</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que sobre aguanta bien: el turrón duro y los polvorones se conservan semanas cerrados en un sitio fresco y seco. Mejor comprar variedad (duro, blando, chocolate) en tabletas pequeñas que pocas tabletas grandes: se come más de lo que más gusta y se abre menos de golpe.</p>
+""",
+        "faq": [
+            ("¿Cuánto turrón se calcula por persona?", "Unos 50 g por adulto en cada comida o cena en la que se saca: una tableta de 250 g da para unas 5 personas en una sobremesa."),
+            ("¿Cuántos polvorones por persona?", "Dos por adulto y comida suele bastar si hay también turrón y mazapán; si los polvorones son el único dulce, cuenta 3 o 4."),
+            ("¿Cuánto dura el turrón abierto?", "El duro, unas semanas bien envuelto en film o en un táper; el blando y el de chocolate, algo menos, porque se resecan o cogen humedad. Mira siempre la fecha de consumo preferente."),
+        ],
+        "relacionadas": ["turron-casero-proporciones", "roscon-de-reyes-masa", "cantidad-comida-fiesta", "cantidad-cava-uvas-nochevieja"],
+    },
+    {
+        "slug": "vinagreta-proporciones",
+        "titulo": "Calculadora de vinagreta: aceite, vinagre, sal y mostaza",
+        "titulo_seo": "Proporciones de una vinagreta: cuánto aceite y vinagre por comensal",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el aceite, el vinagre, la sal y la mostaza de una vinagreta según los comensales, en mililitros y en cucharadas, con la proporción que prefieras.",
+        "palabras": ["vinagreta proporciones", "cuanto aceite y vinagre para una ensalada", "proporcion aceite vinagre", "vinagreta casera cantidades", "aliño ensalada cantidades", "vinagreta 3 a 1"],
+        "intro": "Pon los comensales, cuánta vinagreta quieres por persona y la proporción de aceite y vinagre. La clásica es 3 partes de aceite por 1 de vinagre.",
+        "campos": [
+            {"id": "n", "etiqueta": "Comensales", "valor": 4, "paso": 1, "min": 1},
+            {"id": "ml", "etiqueta": "Vinagreta por persona", "valor": 30, "paso": "any", "min": 0, "unidad": "ml",
+             "ayuda": "30 ml son 2 cucharadas: lo normal para una ensalada de acompañamiento. Para una ensalada de plato único, 45 ml."},
+            {"id": "pr", "etiqueta": "Proporción aceite : vinagre", "tipo": "opciones", "valor": "3",
+             "opciones": [("4", "4 : 1, suave"), ("3", "3 : 1, clásica"), ("2", "2 : 1, más ácida")]},
+            {"id": "mo", "etiqueta": "Mostaza", "tipo": "opciones", "valor": "1",
+             "opciones": [("0", "Sin mostaza"), ("1", "Con mostaza (ayuda a que no se separe)")]},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon al menos un comensal.";
+if (!(v.ml > 0)) return "Pon cuánta vinagreta quieres por persona.";
+var tot = v.n * v.ml, p = Number(v.pr);
+var ac = tot * p / (p + 1), vi = tot / (p + 1);
+var sal = tot * 1.5 / 100, mo = v.mo === "1" ? tot * 5 / 100 : 0;
+var cu = function (x) { return x / 15; };
+var out = [["Aceite de oliva (ml)", ac, "int"], ["Aceite (cucharadas soperas)", cu(ac), "num"],
+           ["Vinagre (ml)", vi, "int"], ["Vinagre (cucharadas soperas)", cu(vi), "num"],
+           ["Sal (g)", sal, "num"]];
+if (mo > 0) out.push(["Mostaza (g)", mo, "num"], ["Mostaza (cucharaditas)", mo / 5, "num"]);
+out.push(["Vinagreta en total (ml)", tot, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula la vinagreta total (comensales × mililitros por persona) y se reparte entre aceite y vinagre según la proporción. La clásica francesa es <strong>3 partes de aceite por 1 de vinagre</strong>.</p>
+<code class="formula">Aceite = total × 3 / 4 · Vinagre = total × 1 / 4 (con la proporción 3 : 1)<br>Sal ≈ 1,5 g por cada 100 ml · Mostaza ≈ 1 cucharadita (5 g) por cada 100 ml</code>
+<p>Una cucharada sopera rasa son unos 15 ml y una cucharadita, unos 5 ml.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas a 30 ml cada una salen 120 ml: <strong>90 ml de aceite</strong> (6 cucharadas) y <strong>30 ml de vinagre</strong> (2 cucharadas), con unos 2 g de sal (una pizca generosa) y algo más de una cucharadita de mostaza.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Disuelve primero la sal en el vinagre (en el aceite no se disuelve), añade la mostaza y después el aceite poco a poco mientras bates o agitas en un bote cerrado. Con vinagres suaves (de manzana, de Módena, de arroz) puedes bajar a 2 : 1; con vinagre de Jerez o de vino fuerte, mejor 4 : 1. Prueba siempre con una hoja de lechuga antes de aliñar toda la ensalada.</p>
+""",
+        "faq": [
+            ("¿Cuál es la proporción de aceite y vinagre de una vinagreta?", "La clásica es 3 de aceite por 1 de vinagre. Si te gusta más ácida, 2 : 1; si el vinagre es fuerte, 4 : 1."),
+            ("¿Cuánta vinagreta por persona?", "Unas 2 cucharadas (30 ml) para una ensalada de acompañamiento y unas 3 (45 ml) para una ensalada de plato único."),
+            ("¿Por qué se separa la vinagreta?", "Porque el aceite y el vinagre no se mezclan. La mostaza y un poco de miel ayudan a que la emulsión aguante; si se separa, agítala otra vez justo antes de servir."),
+        ],
+        "relacionadas": ["escalar-receta", "calorias-receta", "coste-receta-racion", "bechamel-proporciones"],
+    },
+    {
+        "slug": "cantidad-cava-uvas-nochevieja",
+        "titulo": "Calculadora de cava y uvas para Nochevieja",
+        "titulo_seo": "Cuántas botellas de cava y cuántos kilos de uvas comprar para Nochevieja",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas botellas de cava o espumoso y cuántos kilos de uvas hacen falta para Nochevieja según los invitados y las copas que se toman.",
+        "palabras": ["cuantas botellas de cava", "cava por persona", "uvas nochevieja kilos", "cuantas uvas por kilo", "copas por botella de cava", "cava para nochevieja"],
+        "intro": "Pon cuántos adultos brindan, cuántos niños toman uvas, las copas de cava por persona y el peso medio de una uva.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos que toman cava", "valor": 10, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Personas que solo toman uvas (niños y quien no bebe)", "valor": 2, "paso": 1, "min": 0},
+            {"id": "co", "etiqueta": "Copas de cava por adulto", "valor": 2, "paso": "any", "min": 0,
+             "ayuda": "1 si es solo para el brindis; 3 o 4 si se toma también en la cena o en la fiesta."},
+            {"id": "cl", "etiqueta": "Cantidad por copa", "tipo": "opciones", "valor": "12.5",
+             "opciones": [("10", "Copa de brindis corta (10 cl)"), ("12.5", "Copa normal (12,5 cl)"), ("15", "Copa llena (15 cl)")]},
+            {"id": "gu", "etiqueta": "Peso medio de una uva", "valor": 6, "paso": "any", "min": 1, "unidad": "g",
+             "ayuda": "Las uvas de mesa suelen pesar de 4 a 8 g; pesa unas cuantas si quieres afinar."},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas sois.";
+if (!(v.co >= 0)) return "Las copas no pueden ser negativas.";
+if (!(v.gu > 0)) return "Pon el peso de una uva.";
+var cl = Number(v.cl), litros = v.ad * v.co * cl / 100, bot = Math.ceil(litros / 0.75 - 1e-9);
+var uvas = (v.ad + v.ni) * 12, kg = uvas * v.gu / 1000 * 1.1;
+return [["Botellas de cava (75 cl)", bot, "int"], ["Cava necesario (litros)", litros, "num"],
+        ["Copas por botella", 75 / cl, "num"], ["Uvas necesarias (12 por persona)", uvas, "int"],
+        ["Uvas a comprar, con un 10 % de margen (kg)", kg, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una botella normal de cava tiene <strong>75 cl</strong>. Con copas de 12,5 cl salen 6 copas por botella; con copas de brindis cortas, 7 u 8, y con copas llenas, 5.</p>
+<code class="formula">Botellas = adultos × copas × cl por copa / 75 (redondeando hacia arriba)<br>Uvas (kg) = personas × 12 × peso de una uva × 1,1</code>
+<p>Para las uvas se cuentan 12 por persona y se añade un 10 % de margen por las que salen pochas, se caen o alguien repite.</p>
+<h2>Ejemplo</h2>
+<p>10 adultos que toman 2 copas normales: 10 × 2 × 12,5 = 250 cl, que son 3,3 botellas, así que hacen falta <strong>4 botellas</strong>. Para 12 personas, 144 uvas de 6 g pesan 864 g; con el margen, compra <strong>casi 1 kg</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Enfría el cava en la nevera unas horas antes (se sirve a unos 6–8 °C) y abre las botellas a medida que se necesiten: una botella abierta pierde la burbuja en pocas horas aunque le pongas tapón. Si las uvas son grandes o con pepitas, pélalas y quítalas antes, o compra las latas o vasitos de 12 uvas ya preparados.</p>
+""",
+        "faq": [
+            ("¿Cuántas copas salen de una botella de cava?", "Seis copas de 12,5 cl. Si solo es para el brindis y se sirve poco, salen 7 u 8."),
+            ("¿Cuántas uvas hay en un kilo?", "Depende del tamaño: con uvas de 6 g, unas 165; con uvas grandes de 8 g, unas 125. Un kilo da para unas 10–13 personas."),
+            ("¿Cuánto cava por persona para toda la noche?", "Si el cava acompaña también la cena o la fiesta, calcula media botella por adulto. Para el brindis de las campanadas basta una copa."),
+        ],
+        "relacionadas": ["cantidad-turron-navidad-personas", "cantidad-comida-fiesta", "alcohol-en-sangre", "escalar-receta"],
+    },
 ]

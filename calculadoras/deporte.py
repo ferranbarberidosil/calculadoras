@@ -2571,4 +2571,155 @@ return [["Calorías del partido (kcal)", kcal, "int"], ["Calorías por hora (kca
         ],
         "relacionadas": ["tamano-raqueta-padel", "calorias-esqui", "calorias-natacion", "hidratacion-deporte"],
     },
+    {
+        "slug": "calorias-saltar-comba",
+        "titulo": "Calculadora de calorías saltando a la comba",
+        "titulo_seo": "Calorías quemadas saltando a la comba según el peso, el ritmo y los minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas saltando a la comba según tu peso, los minutos y el ritmo de saltos, con los METs del Compendio de Actividades Físicas.",
+        "palabras": ["calorias saltar comba", "calorias saltar a la cuerda", "cuantas calorias se queman saltando la comba", "comba 10 minutos calorias", "saltar cuerda adelgazar", "calorias comba por minuto"],
+        "intro": "Pon tu peso, cuántos minutos saltas de verdad (sin contar los descansos) y a qué ritmo.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos saltando", "valor": 15, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "rit", "etiqueta": "Ritmo", "tipo": "opciones", "valor": "11.8",
+             "opciones": [("8.3", "Lento: menos de 100 saltos por minuto"), ("11.8", "Moderado: 100 a 120 saltos por minuto"),
+                          ("12.3", "Rápido: 120 a 160 saltos por minuto"), ("10", "Dobles (la cuerda pasa dos veces por salto)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos que saltas.";
+var met = Number(v.rit), kh = met * v.peso, k = kh * v.min / 60;
+var sal = {"8.3": 90, "11.8": 110, "12.3": 140}[v.rit];
+var out = [["Calorías quemadas (kcal)", k, "int"], ["Calorías por minuto (kcal/min)", kh / 60, "num"],
+           ["Calorías por hora (kcal/h)", kh, "int"], ["Minutos para quemar 100 kcal", 100 / (kh / 60), "num"],
+           ["Intensidad (METs)", met, "num"]];
+if (sal) out.push(["Saltos aproximados", sal * v.min, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos (versión de 2024, códigos 15550 a 15554). Un MET es el gasto en reposo, alrededor de 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × horas</code>
+<ul>
+<li>Ritmo lento (menos de 100 saltos por minuto, con rebote): 8,3 METs.</li>
+<li>Ritmo moderado (100–120 saltos por minuto): 11,8 METs.</li>
+<li>Ritmo rápido (120–160 saltos por minuto): 12,3 METs.</li>
+<li>Dobles: 10 METs.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que salta 15 minutos a ritmo moderado: 11,8 × 70 × 0,25 = <strong>unas 206 kcal</strong>, casi 14 kcal por minuto. Es de los ejercicios con más gasto por minuto que se pueden hacer en casa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuenta solo el tiempo saltando: si haces series de 1 minuto con 30 segundos de descanso, 15 minutos de sesión son 10 de salto. Los METs son medias de adultos; tu gasto real puede variar según tu forma física y tu técnica. Si empiezas, alterna series cortas con descansos y usa calzado con amortiguación sobre suelo que no sea duro.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman saltando 10 minutos a la comba?", "Una persona de 70 kg a ritmo moderado quema unas 140 kcal en 10 minutos de salto continuo; una de 60 kg, unas 120."),
+            ("¿Es mejor saltar a la comba o correr?", "Por minuto, saltar a ritmo moderado gasta parecido a correr a unos 11–12 km/h. La comba es más corta e intensa y carga más los gemelos; correr es más fácil de mantener mucho rato."),
+            ("¿Saltar más rápido quema mucho más?", "No tanto: entre ritmo moderado y rápido el compendio solo sube de 11,8 a 12,3 METs. Lo que más suma es aguantar más minutos saltando."),
+        ],
+        "relacionadas": ["calorias-quemadas", "calorias-diarias", "carga-sesion-rpe", "calorias-padel-tenis"],
+    },
+    {
+        "slug": "tiempo-escalada-via-ferrata",
+        "titulo": "Calculadora de tiempo de una vía ferrata",
+        "titulo_seo": "Cuánto se tarda en hacer una vía ferrata: aproximación, ferrata y retorno",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Estima el tiempo total de una vía ferrata sumando la aproximación, el tramo equipado según su desnivel y dificultad (K1 a K6) y el retorno, con un margen.",
+        "palabras": ["tiempo via ferrata", "cuanto se tarda en una via ferrata", "horario via ferrata", "via ferrata k3 tiempo", "desnivel via ferrata", "planificar via ferrata"],
+        "intro": "Pon los datos de la reseña: la aproximación, el desnivel del tramo equipado, su dificultad y el camino de vuelta. Sirve para saber a qué hora salir.",
+        "campos": [
+            {"id": "akm", "etiqueta": "Aproximación: distancia", "valor": 1.5, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "ad", "etiqueta": "Aproximación: desnivel de subida", "valor": 200, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "fd", "etiqueta": "Desnivel del tramo equipado (ferrata)", "valor": 300, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "dif", "etiqueta": "Dificultad de la ferrata", "tipo": "opciones", "valor": "175",
+             "opciones": [("250", "K1–K2, fácil (unos 250 m/h)"), ("175", "K3, media (unos 175 m/h)"),
+                          ("125", "K4, difícil (unos 125 m/h)"), ("100", "K5–K6, muy difícil (unos 100 m/h)")]},
+            {"id": "rkm", "etiqueta": "Retorno: distancia", "valor": 3, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "rd", "etiqueta": "Retorno: desnivel de bajada", "valor": 500, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "mar", "etiqueta": "Margen para paradas, colas y fotos", "valor": 15, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var nums = [v.akm, v.ad, v.fd, v.rkm, v.rd, v.mar];
+for (var i = 0; i < nums.length; i++) if (!(nums[i] >= 0)) return "Los valores no pueden ser negativos.";
+if (!(v.fd > 0)) return "Pon el desnivel del tramo equipado.";
+var tramo = function (km, sube, baja) { var th = km / 4, tv = sube / 400 + baja / 600; return Math.max(th, tv) + Math.min(th, tv) / 2; };
+var ta = tramo(v.akm, v.ad, 0), tf = v.fd / Number(v.dif), tr = tramo(v.rkm, 0, v.rd);
+var tot = (ta + tf + tr) * (1 + v.mar / 100);
+var hm = function (h) { var m = Math.round(h * 60); return Math.floor(m / 60) + " h " + (m % 60) + " min"; };
+return [["Tiempo total con margen", hm(tot), "texto"], ["Aproximación", hm(ta), "texto"],
+        ["Tramo equipado", hm(tf), "texto"], ["Retorno", hm(tr), "texto"],
+        ["Tiempo total (horas)", tot, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se estima</h2>
+<p>El tiempo se divide en tres partes:</p>
+<ul>
+<li><strong>Aproximación y retorno</strong>: con el método del MIDE (el de los senderos señalizados), a 4 km/h en llano, 400 m/h de subida y 600 m/h de bajada. Se toma el mayor de los tiempos por distancia y por desnivel y se suma la mitad del menor.</li>
+<li><strong>Tramo equipado</strong>: el desnivel dividido entre una velocidad vertical que baja con la dificultad: unos 250 m/h en K1–K2, 175 m/h en K3, 125 m/h en K4 y 100 m/h en K5–K6. Son valores orientativos para un grupo pequeño con experiencia, deducidos de los horarios habituales de las reseñas.</li>
+<li><strong>Margen</strong>: un porcentaje para paradas, colas en los pasos estrechos, puentes y fotos.</li>
+</ul>
+<code class="formula">Total = (aproximación + desnivel de la ferrata / velocidad vertical + retorno) × (1 + margen)</code>
+<h2>Ejemplo</h2>
+<p>Aproximación de 1,5 km con 200 m de subida (41 min), ferrata K3 de 300 m de desnivel (300 / 175 = 1 h 43 min) y retorno de 3 km bajando 500 m (1 h 13 min). Suman unas 3 h 37 min y, con un 15 % de margen, <strong>unas 4 h 10 min</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la reseña da un horario, úsalo como referencia principal: esta calculadora sirve para comparar ferratas o para cuando la reseña no lo trae. Los grupos grandes, los principiantes y los días con mucha gente pueden tardar el doble en el tramo equipado. Sal con margen para terminar con luz y revisa la previsión: en una ferrata, la tormenta es el mayor peligro por el cable metálico.</p>
+""",
+        "faq": [
+            ("¿Qué significan K1, K2… K6?", "Es la escala de dificultad de vías ferratas más usada: K1 es muy fácil, casi un sendero con cable, y K6 es extremadamente difícil, con desplomes y pasos de mucha fuerza de brazos."),
+            ("¿Cuánto se tarda en una ferrata de 300 metros?", "En una K3 un grupo con experiencia tarda unas 1,5–2 horas solo en el tramo equipado; en una K1–K2, algo más de 1 hora. Hay que sumar la aproximación y el retorno."),
+            ("¿Cuántas calorías se gastan en una vía ferrata?", "El Compendio de Actividades Físicas da unos 8 METs para la escalada en roca o montaña: una persona de 70 kg gasta unas 560 kcal por hora de tramo equipado."),
+        ],
+        "relacionadas": ["desnivel-tiempo-ruta", "peso-mochila-senderismo", "escalada-grados-conversion", "calorias-caminar-pendiente"],
+    },
+    {
+        "slug": "calorias-esqui-travesia",
+        "titulo": "Calculadora de calorías con raquetas de nieve o esquí de montaña",
+        "titulo_seo": "Calorías en una travesía con raquetas de nieve o esquí de montaña según el desnivel",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías de una salida con raquetas de nieve o esquí de montaña según tu peso, el desnivel que subes, tu ritmo de subida y el tiempo de bajada.",
+        "palabras": ["calorias raquetas de nieve", "calorias esqui de montaña", "calorias esqui de travesia", "gasto calorico raquetas", "calorias skimo", "cuantas calorias se queman con raquetas"],
+        "intro": "Pon tu peso, la modalidad, el desnivel positivo de la salida, a qué ritmo subes (metros por hora) y cuánto tardas en bajar.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso (con la mochila)", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "mod", "etiqueta": "Modalidad", "tipo": "opciones", "valor": "raq",
+             "opciones": [("raq", "Raquetas de nieve"), ("esq", "Esquí de montaña (travesía)")]},
+            {"id": "des", "etiqueta": "Desnivel positivo", "valor": 800, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "vel", "etiqueta": "Ritmo de subida", "valor": 400, "paso": "any", "min": 1, "unidad": "m/h",
+             "ayuda": "Con raquetas, 300–400 m/h es un ritmo normal; con esquís y focas, 400–600 m/h."},
+            {"id": "int", "etiqueta": "Esfuerzo en la subida", "tipo": "opciones", "valor": "mod",
+             "opciones": [("mod", "Moderado: puedes hablar"), ("int", "Intenso: vas a tope")]},
+            {"id": "baj", "etiqueta": "Tiempo de bajada", "valor": 1.5, "paso": "any", "min": 0, "unidad": "h"},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.des >= 0) || !(v.vel > 0) || !(v.baj >= 0)) return "Revisa el desnivel, el ritmo y el tiempo de bajada.";
+var raq = v.mod === "raq";
+var ms = raq ? (v.int === "int" ? 10 : 5.3) : (v.int === "int" ? 15.5 : 11.3), mb = 5.3;
+var ts = v.des / v.vel, ks = ms * v.peso * ts, kb = mb * v.peso * v.baj;
+var hm = function (h) { var m = Math.round(h * 60); return Math.floor(m / 60) + " h " + (m % 60) + " min"; };
+return [["Calorías en total (kcal)", ks + kb, "int"], ["Calorías en la subida (kcal)", ks, "int"],
+        ["Calorías en la bajada (kcal)", kb, "int"], ["Tiempo de subida", hm(ts), "texto"],
+        ["Calorías por cada 100 m de desnivel (kcal)", v.des > 0 ? ks / v.des * 100 : 0, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tiempo de subida sale del desnivel y tu ritmo (desnivel / metros por hora). A cada fase se le aplican los METs del Compendio de Actividades Físicas para adultos (2024):</p>
+<ul>
+<li><strong>Raquetas de nieve</strong>: 5,3 METs con esfuerzo moderado y 10 con esfuerzo intenso (códigos 19190 y 19192).</li>
+<li><strong>Esquí de montaña, subida</strong>: 11,3 METs a ritmo moderado (el valor del esquí de fondo enérgico, 19100) y 15,5 a tope (esquí de fondo cuesta arriba con esfuerzo máximo, 19130).</li>
+<li><strong>Bajada</strong>: 5,3 METs, el valor del esquí alpino moderado y de las raquetas con esfuerzo moderado.</li>
+</ul>
+<code class="formula">kcal = METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg sube 800 m con raquetas a 400 m/h y esfuerzo moderado: 2 horas de subida × 5,3 × 70 = 742 kcal. La bajada de 1,5 horas suma 5,3 × 70 × 1,5 = 557 kcal. En total, <strong>unas 1.300 kcal</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El compendio no tiene un valor propio para el esquí de montaña, así que se usan los del esquí de fondo más parecidos: tómalo como una estimación. La nieve profunda, abrir huella, el frío y una mochila pesada suben el gasto; por eso conviene poner tu peso con la mochila. Lleva comida y agua de sobra: en invierno se suda y se gasta más de lo que parece.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman con raquetas de nieve?", "Con esfuerzo moderado, unas 370 kcal por hora para una persona de 70 kg; subiendo fuerte o abriendo huella en nieve blanda, hasta unas 700."),
+            ("¿Se gasta más con raquetas o con esquís de montaña?", "Subiendo, el esquí de montaña suele ser más intenso porque se avanza más rápido. Para el mismo desnivel el gasto es parecido, pero con esquís se sube y se baja en menos tiempo."),
+            ("¿Cuenta el peso de la mochila?", "Sí: el gasto es proporcional al peso que mueves. Pon tu peso más el de la mochila y el equipo."),
+        ],
+        "relacionadas": ["calorias-esqui", "desnivel-tiempo-ruta", "calorias-caminar-pendiente", "peso-mochila-senderismo"],
+    },
 ]
