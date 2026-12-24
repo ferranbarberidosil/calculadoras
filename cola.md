@@ -935,3 +935,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] mermelada-fruta-azucar — publicada el 2026-12-24
 - [x] sous-vide-tiempo — publicada el 2026-12-24
 - [x] helado-casero-mezcla — publicada el 2026-12-24
+- [x] peso-mochila-senderismo — publicada el 2026-12-24
+- [x] desarrollo-bicicleta — publicada el 2026-12-24
+- [x] puntuacion-decatlon — publicada el 2026-12-24
+- [x] swolf-natacion — publicada el 2026-12-24
+- [x] puntos-dots-powerlifting — publicada el 2026-12-24

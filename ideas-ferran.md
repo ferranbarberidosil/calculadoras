@@ -127,7 +127,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] cadencia-zancada — cadencia y longitud de zancada al correr (deporte-y-entrenamiento)
 - [x] carga-entrenamiento-trimp — carga de entrenamiento (TRIMP) según la frecuencia cardiaca (deporte-y-entrenamiento)
 - [x] test-rockport — VO2 máx. con el test de caminata de Rockport (deporte-y-entrenamiento)
-- [ ] peso-mochila-senderismo — peso máximo recomendado de la mochila según tu peso (deporte-y-entrenamiento)
+- [x] peso-mochila-senderismo — peso máximo recomendado de la mochila según tu peso (deporte-y-entrenamiento)
+- [x] desarrollo-bicicleta — desarrollo, relación de marcha y velocidad según plato, piñón y cadencia (deporte-y-entrenamiento)
+- [x] puntuacion-decatlon — puntos de cada prueba del decatlón con las fórmulas de World Athletics (deporte-y-entrenamiento)
+- [x] swolf-natacion — SWOLF y distancia por brazada en natación (deporte-y-entrenamiento)
+- [x] puntos-dots-powerlifting — puntos DOTS de powerlifting según el peso corporal y el total (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 

@@ -1151,4 +1151,231 @@ return res;
         ],
         "relacionadas": ["zonas-frecuencia-cardiaca", "volumen-entrenamiento", "ritmo-series-entrenamiento"],
     },
+    {
+        "slug": "peso-mochila-senderismo",
+        "titulo": "Calculadora del peso máximo de la mochila de senderismo",
+        "titulo_seo": "Cuánto debe pesar la mochila de montaña según tu peso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el peso máximo recomendado de tu mochila de senderismo o de travesía según tu peso corporal y comprueba si la tuya va demasiado cargada.",
+        "palabras": ["peso mochila senderismo", "cuanto debe pesar la mochila", "peso maximo mochila montaña", "mochila trekking peso corporal", "peso mochila travesia", "mochila camino de santiago peso"],
+        "intro": "Pon tu peso, el tipo de salida y, si quieres, lo que pesa tu mochila cargada (con el agua y la comida).",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso corporal", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "tipo", "etiqueta": "Tipo de salida", "tipo": "opciones", "valor": "dia",
+             "opciones": [("dia", "Excursión de un día"), ("refugio", "Varios días durmiendo en refugios o albergues (Camino de Santiago)"), ("acampada", "Travesía con tienda y comida")]},
+            {"id": "mochila", "etiqueta": "Peso de tu mochila cargada (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "kg",
+             "ayuda": "Déjalo a 0 si no la has pesado. Recuerda: cada litro de agua pesa 1 kg."},
+        ],
+        "calculo": r"""
+if (!(v.peso > 20)) return "Pon tu peso corporal en kilos.";
+var lim = { dia: [0.05, 0.10], refugio: [0.08, 0.10], acampada: [0.15, 0.20] }[v.tipo];
+var res = [["Peso máximo recomendado", v.peso * lim[1], "num"],
+           ["Peso ideal (ligero)", v.peso * lim[0], "num"],
+           ["Máximo sobre tu peso", lim[1] * 100, "pct"]];
+if (v.mochila > 0) {
+  var p = v.mochila / v.peso * 100;
+  res.push(["Tu mochila sobre tu peso", p, "pct"]);
+  var ver;
+  if (p <= lim[1] * 100) ver = "Bien: está dentro de lo recomendado.";
+  else if (p <= 25) ver = "Pesada: te sobran unos " + (v.mochila - v.peso * lim[1]).toFixed(1).replace(".", ",") + " kg. Revisa lo que llevas «por si acaso».";
+  else ver = "Demasiado pesada: más de un 25 % de tu peso cansa mucho, cuesta mantener el equilibrio y castiga rodillas y espalda.";
+  res.push(["Valoración", ver, "texto"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa la regla práctica más extendida en montañismo: el peso de la mochila se mide como <strong>porcentaje de tu peso corporal</strong>.</p>
+<ul>
+<li><strong>Excursión de un día</strong>: lo ideal es un 5 % y el máximo, un 10 %.</li>
+<li><strong>Varios días en refugios o albergues</strong> (como el Camino de Santiago): no pasar del 10 %.</li>
+<li><strong>Travesía con tienda, saco y comida</strong>: lo ideal es un 15 % y el máximo recomendable, un 20 %.</li>
+</ul>
+<code class="formula">peso máximo = peso corporal · porcentaje máximo</code>
+<h2>Ejemplo</h2>
+<p>Si pesas 70 kg, para una excursión de un día tu mochila no debería pasar de <strong>7 kg</strong> con el agua incluida; para una travesía con tienda, de unos 14 kg.</p>
+<p>Es una orientación para adultos sanos. Si tienes problemas de espalda o de rodillas, o no estás acostumbrado, quédate por debajo. Para los niños, la mochila no debería pasar del 10 % de su peso.</p>
+""",
+        "faq": [
+            ("¿Cuánto debe pesar la mochila para el Camino de Santiago?", "Como mucho un 10 % de tu peso: unos 7 kg si pesas 70 kg. Se duerme en albergues y se puede comprar comida por el camino, así que no hace falta cargar mucho."),
+            ("¿Cómo bajo el peso de la mochila?", "Empieza por las tres cosas más pesadas: mochila, saco y tienda. Después, lleva solo la ropa de una muda, rellena el agua en fuentes seguras en vez de cargar mucha y deja los «por si acaso»."),
+            ("¿Cómo se coloca una mochila pesada?", "Lo más pesado, pegado a la espalda y a la altura de los omóplatos. El cinturón de cadera debe llevar la mayor parte del peso, no los hombros."),
+        ],
+        "relacionadas": ["desnivel-tiempo-ruta", "hidratacion-deporte", "marcha-nordica-pasos"],
+    },
+    {
+        "slug": "desarrollo-bicicleta",
+        "titulo": "Calculadora de desarrollo y velocidad de la bicicleta",
+        "titulo_seo": "Desarrollo de la bici: metros por pedalada y velocidad según plato y piñón",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula los metros que avanzas por pedalada, la relación de marcha y la velocidad según el plato, el piñón, la rueda y la cadencia de tu bicicleta.",
+        "palabras": ["desarrollo bicicleta", "calculadora desarrollo bici", "plato piñon velocidad", "metros por pedalada", "relacion de transmision bici", "velocidad cadencia bicicleta"],
+        "intro": "Pon los dientes del plato y del piñón, elige la rueda y la cadencia (pedaladas por minuto).",
+        "campos": [
+            {"id": "plato", "etiqueta": "Dientes del plato", "valor": 50, "paso": 1, "min": 1},
+            {"id": "pinon", "etiqueta": "Dientes del piñón", "valor": 17, "paso": 1, "min": 1},
+            {"id": "rueda", "etiqueta": "Rueda", "tipo": "opciones", "valor": "2105",
+             "opciones": [("2096", "Carretera 700×23C"), ("2105", "Carretera 700×25C"), ("2136", "Carretera o gravel 700×28C"), ("2155", "Gravel 700×35C"), ("2035", "Montaña 26×2,1"), ("2180", "Montaña 27,5×2,25"), ("2325", "Montaña 29×2,25"), ("1590", "Plegable 20×1,5")]},
+            {"id": "cad", "etiqueta": "Cadencia", "valor": 90, "paso": "any", "min": 0, "unidad": "rpm"},
+        ],
+        "calculo": r"""
+if (!(v.plato >= 1) || !(v.pinon >= 1)) return "Pon los dientes del plato y del piñón.";
+var c = Number(v.rueda) / 1000;
+var rel = v.plato / v.pinon;
+var des = rel * c;
+var kmh = des * v.cad * 60 / 1000;
+var pulg = rel * c / Math.PI / 0.0254;
+return [["Desarrollo (metros por pedalada)", des, "num"],
+        ["Relación de marcha", rel, "num"],
+        ["Velocidad a " + v.cad + " rpm (km/h)", kmh, "num"],
+        ["Desarrollo en pulgadas (gear inches)", pulg, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada vuelta de los pedales hace girar la rueda tantas veces como dientes tiene el plato dividido entre los del piñón (la <strong>relación de marcha</strong>). Multiplicada por la circunferencia de la rueda da el <strong>desarrollo</strong>, los metros que avanzas por pedalada:</p>
+<code class="formula">desarrollo = (plato / piñón) · circunferencia de la rueda</code>
+<code class="formula">velocidad (km/h) = desarrollo · cadencia · 60 / 1000</code>
+<p>Las circunferencias son medidas típicas de cada medida de cubierta (por ejemplo, 2105 mm para una 700×25C). Las «gear inches» son la forma anglosajona: el diámetro de una rueda equivalente de una bicicleta antigua de piñón fijo.</p>
+<h2>Ejemplo</h2>
+<p>Con un plato de 50, un piñón de 17 y una rueda 700×25C: relación 2,94 y desarrollo de 2,94 · 2,105 ≈ <strong>6,19 m</strong> por pedalada. A 90 rpm vas a unos <strong>33,4 km/h</strong>.</p>
+""",
+        "faq": [
+            ("¿Qué cadencia es la más eficiente?", "La mayoría de ciclistas aficionados rinden bien entre 80 y 95 rpm en llano. En subida es normal bajar a 70–80 rpm. Pedalear muy despacio con un desarrollo duro carga más las rodillas."),
+            ("¿Qué desarrollo uso para subir puertos?", "Para pendientes del 8–10 % un aficionado suele ir cómodo con un desarrollo de unos 2,5 m o menos (por ejemplo, 34×28 con rueda de carretera ≈ 2,6 m). Cuanto más pesado seas o menos entrenado estés, más corto."),
+            ("¿Cómo mido mi rueda exacta?", "Marca el suelo en el punto en que la válvula está abajo, empuja la bici una vuelta completa con tu peso encima y mide la distancia hasta la siguiente vez que la válvula está abajo."),
+        ],
+        "relacionadas": ["calorias-ciclismo", "talla-bicicleta", "ftp-zonas-potencia"],
+    },
+    {
+        "slug": "puntuacion-decatlon",
+        "titulo": "Calculadora de puntos de decatlón",
+        "titulo_seo": "Calcular los puntos de cada prueba del decatlón con las tablas oficiales",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Convierte tu marca en cada prueba del decatlón masculino en puntos con las fórmulas de World Athletics y suma tu total.",
+        "palabras": ["puntos decatlon", "calculadora decatlon", "tabla puntuacion decatlon", "puntuacion pruebas combinadas", "puntos 100 metros decatlon", "world athletics puntos"],
+        "intro": "Elige la prueba y escribe tu marca: segundos para las carreras (los 1500 m también en segundos, por ejemplo 4:30 = 270), metros para los lanzamientos y saltos.",
+        "campos": [
+            {"id": "p", "etiqueta": "Prueba", "tipo": "opciones", "valor": "100",
+             "opciones": [("100", "100 m"), ("lon", "Salto de longitud"), ("pes", "Lanzamiento de peso"), ("alt", "Salto de altura"), ("400", "400 m"), ("110", "110 m vallas"), ("dis", "Lanzamiento de disco"), ("pert", "Salto con pértiga"), ("jab", "Lanzamiento de jabalina"), ("1500", "1500 m")]},
+            {"id": "m", "etiqueta": "Marca (segundos)", "valor": 11, "paso": "any", "min": 0,
+             "segun": {"p": {"100": "Marca (segundos)", "400": "Marca (segundos)", "110": "Marca (segundos)", "1500": "Marca (segundos)", "lon": "Marca (metros)", "pes": "Marca (metros)", "alt": "Marca (metros)", "dis": "Marca (metros)", "pert": "Marca (metros)", "jab": "Marca (metros)"}}},
+        ],
+        "calculo": r"""
+var t = { "100": [25.4347, 18, 1.81, "c"], "400": [1.53775, 82, 1.81, "c"], "110": [5.74352, 28.5, 1.92, "c"], "1500": [0.03768, 480, 1.85, "c"],
+  lon: [0.14354, 220, 1.4, "s"], alt: [0.8465, 75, 1.42, "s"], pert: [0.2797, 100, 1.35, "s"],
+  pes: [12.91, 1.5, 1.05, "l"], dis: [12.91, 4, 1.1, "l"], jab: [10.14, 7, 1.08, "l"] }[v.p];
+if (!(v.m > 0)) return "Escribe tu marca.";
+var x;
+if (t[3] === "c") x = t[1] - v.m;
+else if (t[3] === "s") x = v.m * 100 - t[1];
+else x = v.m - t[1];
+var pts = x > 0 ? Math.floor(t[0] * Math.pow(x, t[2])) : 0;
+var res = [["Puntos", pts, "int"]];
+res.push(["Referencia", "Unos 1000 puntos por prueba es nivel internacional; un decatleta de élite suma más de 8500 en total.", "texto"]);
+if (pts === 0) res.push(["Aviso", "Con esa marca la tabla da 0 puntos. Revisa la unidad: carreras en segundos, saltos y lanzamientos en metros.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>World Athletics (antes IAAF) puntúa cada prueba de las combinadas con una fórmula de tres constantes A, B y C, distintas para cada prueba. Los puntos se redondean siempre hacia abajo:</p>
+<ul>
+<li><strong>Carreras</strong>: puntos = A · (B − T)<sup>C</sup>, con T en segundos.</li>
+<li><strong>Saltos</strong>: puntos = A · (M − B)<sup>C</sup>, con M en centímetros.</li>
+<li><strong>Lanzamientos</strong>: puntos = A · (D − B)<sup>C</sup>, con D en metros.</li>
+</ul>
+<p>Las constantes son las de las tablas de puntuación de pruebas combinadas que World Athletics usa desde 1985 para el decatlón masculino.</p>
+<h2>Ejemplo</h2>
+<p>Unos 100 m en 11,00 s: 25,4347 · (18 − 11)<sup>1,81</sup> = 25,4347 · 33,82 ≈ <strong>861 puntos</strong>. Unos 100 m en 10,00 s dan 1096 puntos.</p>
+<p>Las tablas oficiales usan cronometraje eléctrico. Si tu marca es manual, en competición se le suman 0,24 s en los 100 m y 110 m vallas y 0,14 s en los 400 m.</p>
+""",
+        "faq": [
+            ("¿Cuántos puntos tiene el récord del mundo de decatlón?", "Lo tiene Kevin Mayer con 9126 puntos, logrados en 2018. Superar los 8000 puntos ya es nivel internacional."),
+            ("¿Vale para el heptatlón femenino?", "No: el heptatlón tiene sus propias constantes y pruebas (100 m vallas, 200 m, 800 m…), aunque la fórmula es la misma."),
+            ("¿En qué orden se hacen las pruebas?", "Primer día: 100 m, longitud, peso, altura y 400 m. Segundo día: 110 m vallas, disco, pértiga, jabalina y 1500 m."),
+        ],
+        "relacionadas": ["ritmo-series-entrenamiento", "prediccion-tiempo-maraton", "puntuacion-elo"],
+    },
+    {
+        "slug": "swolf-natacion",
+        "titulo": "Calculadora de SWOLF en natación",
+        "titulo_seo": "Calcular el SWOLF: eficiencia de tu brazada en la piscina",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu SWOLF, el índice de eficiencia de la natación que suma los segundos y las brazadas de cada largo, y la distancia que avanzas por brazada.",
+        "palabras": ["swolf", "swolf natacion", "calcular swolf", "eficiencia brazada", "brazadas por largo", "distancia por brazada natacion"],
+        "intro": "Pon lo que tardas en un largo y las brazadas que das (cuenta cada mano que entra en el agua), y el tamaño de la piscina.",
+        "campos": [
+            {"id": "seg", "etiqueta": "Tiempo de un largo", "valor": 25, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "braz", "etiqueta": "Brazadas en ese largo", "valor": 18, "paso": 1, "min": 0},
+            {"id": "pisc", "etiqueta": "Piscina", "tipo": "opciones", "valor": "25",
+             "opciones": [("25", "25 metros"), ("50", "50 metros")]},
+        ],
+        "calculo": r"""
+if (!(v.seg > 0) || !(v.braz > 0)) return "Pon el tiempo y las brazadas de un largo.";
+var L = Number(v.pisc);
+var sw = v.seg + v.braz;
+var res = [["SWOLF", sw, "num"],
+           ["Distancia por brazada (m)", L / v.braz, "num"],
+           ["Ritmo por 100 m", (function (s) { var m = Math.floor(s / 60), r = Math.round(s - m * 60); if (r === 60) { m++; r = 0; } return m + ":" + (r < 10 ? "0" : "") + r; })(v.seg * 100 / L), "texto"],
+           ["Brazadas por minuto", v.braz / v.seg * 60, "num"]];
+if (L === 50) res.push(["SWOLF equivalente en 25 m (aprox.)", sw / 2, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es el SWOLF</h2>
+<p>El SWOLF (de <em>swim</em> y <em>golf</em>) mide la eficiencia: como en el golf, <strong>cuanto más bajo, mejor</strong>. Es la suma de los segundos que tardas en un largo y las brazadas que das en él:</p>
+<code class="formula">SWOLF = segundos del largo + brazadas del largo</code>
+<p>Si nadas más rápido con las mismas brazadas, o igual de rápido con menos brazadas, el SWOLF baja. También se calcula la <strong>distancia por brazada</strong> (metros del largo / brazadas) y el ritmo por 100 m.</p>
+<h2>Ejemplo</h2>
+<p>Un largo de 25 m en 25 segundos con 18 brazadas: SWOLF = 25 + 18 = <strong>43</strong>. Avanzas 1,39 m por brazada y nadas a 1:40 por 100 m.</p>
+<p>Solo tiene sentido comparar tu SWOLF contigo mismo, en el mismo estilo y la misma piscina: una persona alta da menos brazadas y saca mejor SWOLF sin ser más eficiente.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen SWOLF?", "En crol y piscina de 25 m, un nadador aficionado suele estar entre 40 y 50; uno entrenado, entre 30 y 40, y los de élite por debajo de 30. Lo importante es que el tuyo baje con el tiempo."),
+            ("¿Cuento las brazadas de un brazo o de los dos?", "De los dos: cada vez que una mano entra en el agua es una brazada. Algunos relojes cuentan solo un brazo; si comparas con tu reloj, usa el mismo criterio."),
+            ("¿Cuenta el impulso de la pared?", "Sí, el tiempo es el del largo completo. Un buen deslizamiento después del viraje baja el SWOLF, por eso en piscina de 50 m sale más alto."),
+        ],
+        "relacionadas": ["ritmo-natacion", "cadencia-zancada", "tiempo-triatlon"],
+    },
+    {
+        "slug": "puntos-dots-powerlifting",
+        "titulo": "Calculadora de puntos DOTS de powerlifting",
+        "titulo_seo": "Puntos DOTS: compara tu total de powerlifting con el de otros pesos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tus puntos DOTS de powerlifting a partir de tu peso corporal y tu total en sentadilla, press de banca y peso muerto, para hombres y mujeres.",
+        "palabras": ["dots powerlifting", "calculadora dots", "puntos dots", "coeficiente powerlifting", "wilks calculadora", "comparar fuerza peso corporal"],
+        "intro": "Pon tu peso corporal y tu total: la suma de tu mejor sentadilla, press de banca y peso muerto.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "peso", "etiqueta": "Peso corporal", "valor": 80, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "total", "etiqueta": "Total (sentadilla + banca + peso muerto)", "valor": 500, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0) || !(v.total > 0)) return "Pon tu peso corporal y tu total.";
+var k = v.sexo === "h" ? [-307.75076, 24.0900756, -0.1918759221, 0.0007391293, -0.000001093] : [-57.96288, 13.6175032, -0.1126655495, 0.0005158568, -0.0000010706];
+var x = v.sexo === "h" ? Math.min(Math.max(v.peso, 40), 210) : Math.min(Math.max(v.peso, 40), 150);
+var den = k[0] + k[1] * x + k[2] * x * x + k[3] * Math.pow(x, 3) + k[4] * Math.pow(x, 4);
+var coef = 500 / den;
+var d = v.total * coef;
+var niv = d < 200 ? "Principiante" : d < 300 ? "Intermedio" : d < 400 ? "Avanzado" : d < 500 ? "Muy avanzado, nivel de competición nacional" : "Élite internacional";
+return [["Puntos DOTS", d, "num"],
+        ["Coeficiente DOTS", coef, "num"],
+        ["Total sobre tu peso", v.total / v.peso, "num"],
+        ["Nivel orientativo", niv, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un levantador pesado mueve más kilos que uno ligero, así que el total no sirve para compararlos. El coeficiente <strong>DOTS</strong> corrige el total según el peso corporal con un polinomio de cuarto grado, distinto para hombres y mujeres:</p>
+<code class="formula">DOTS = total · 500 / (a + b·p + c·p² + d·p³ + e·p⁴)</code>
+<p>Para hombres: a = −307,75076, b = 24,0900756, c = −0,1918759221, d = 0,0007391293 y e = −0,000001093. Para mujeres: a = −57,96288, b = 13,6175032, c = −0,1126655495, d = 0,0005158568 y e = −0,0000010706. El peso se limita a 40–210 kg en hombres y 40–150 kg en mujeres, como en la fórmula original.</p>
+<h2>Ejemplo</h2>
+<p>Un hombre de 80 kg con un total de 500 kg: el denominador vale unos 725, el coeficiente 0,690 y sus puntos DOTS, unos <strong>345</strong>.</p>
+<p>Los niveles son orientativos para levantamientos en competición sin equipo (raw).</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre DOTS y Wilks?", "Los dos corrigen el total por el peso corporal. El DOTS es más reciente y se considera más justo entre categorías; muchas federaciones lo usan ahora para elegir al mejor levantador absoluto."),
+            ("¿Cuántos puntos DOTS es un buen nivel?", "Como orientación, por encima de 300 ya es un nivel avanzado de gimnasio y por encima de 400 se compite bien a nivel nacional. Los campeones del mundo superan los 550–600."),
+            ("¿Puedo usarlo para un solo ejercicio?", "Se puede calcular, pero está pensado para el total de los tres. Con un solo ejercicio solo sirve para compararte con otros en ese mismo ejercicio."),
+        ],
+        "relacionadas": ["una-repeticion-maxima", "porcentajes-1rm", "vatios-por-kilo"],
+    },
 ]
