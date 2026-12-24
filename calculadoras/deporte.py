@@ -2125,4 +2125,133 @@ return [["Ritmo por 500 m", t(p * 500), "texto"], ["Potencia (W)", W, "int"], ["
         ],
         "relacionadas": ["vatios-por-kilo", "calorias-quemadas", "ftp-zonas-potencia"],
     },
+    {
+        "slug": "calorias-natacion",
+        "titulo": "Calculadora de calorías nadando según el estilo y el ritmo",
+        "titulo_seo": "Calorías que se gastan nadando: crol, braza, espalda y mariposa",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuántas calorías gastas nadando según el estilo (crol, braza, espalda, mariposa), el ritmo, tu peso y los minutos de piscina.",
+        "palabras": ["calorias natacion", "calorias nadando", "cuantas calorias se queman nadando", "calorias crol", "calorias braza", "calorias piscina", "gasto calorico natacion"],
+        "intro": "Elige el estilo y la intensidad que más se parezcan a tu sesión, tu peso y el tiempo que nadas. En crol puedes guiarte por tu ritmo cada 100 metros.",
+        "campos": [
+            {"id": "est", "etiqueta": "Estilo e intensidad", "tipo": "opciones", "valor": "8.0",
+             "opciones": [("5.8", "Crol lento (unos 2:30 o más por 100 m)"), ("8.0", "Crol medio (unos 2:10 por 100 m)"), ("10.5", "Crol rápido (unos 1:30 por 100 m)"), ("14.5", "Crol de competición (menos de 1:15 por 100 m)"),
+                          ("5.3", "Braza tranquila"), ("10.3", "Braza de entrenamiento"), ("4.8", "Espalda tranquila"), ("9.5", "Espalda de entrenamiento"), ("13.8", "Mariposa"),
+                          ("7.0", "Nado de costado"), ("6.0", "Nadar sin hacer largos, de paseo"), ("3.5", "Mantenerse a flote, esfuerzo moderado")]},
+            {"id": "kg", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Tiempo nadando", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var met = parseFloat(v.est);
+if (!(v.kg > 0) || !(v.min > 0)) return "Pon tu peso y los minutos que nadas.";
+var h = v.min / 60, kcal = met * v.kg * h;
+return [["Calorías gastadas (kcal)", kcal, "int"], ["Calorías por hora (kcal)", met * v.kg, "int"], ["Intensidad (MET)", met, "num"],
+        ["Calorías por encima del reposo (kcal)", (met - 1) * v.kg * h, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los MET del Compendio de Actividades Físicas para adultos (pacompendium.com), que miden cuántas veces más energía que en reposo gasta cada actividad. Un MET equivale aproximadamente a 1 kcal por kilo de peso y hora:</p>
+<code class="formula">kcal = MET × peso (kg) × horas</code>
+<p>Algunos valores del compendio: crol lento 5,8; crol a unos 46 m/min 8,0; crol a unos 69 m/min 10,5; crol de competición 14,5; braza de entrenamiento 10,3; espalda de entrenamiento 9,5; mariposa 13,8; nadar de paseo 6,0.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que nada 45 minutos de crol a ritmo medio (8,0 MET): 8,0 × 70 × 0,75 = <strong>420 kcal</strong>. De ellas, unas 368 son por el ejercicio; el resto lo habría gastado igualmente en reposo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación media. Los nadadores con buena técnica gastan menos a la misma velocidad, y las pausas en la pared bajan mucho el gasto real: cuenta solo los minutos nadando o elige una intensidad menor. La temperatura del agua también influye, porque en agua fría el cuerpo gasta más para mantener el calor.</p>
+""",
+        "faq": [
+            ("¿Qué estilo gasta más calorías?", "La mariposa, seguida del crol rápido y la braza de entrenamiento. A ritmo tranquilo, la braza y la espalda gastan algo menos que el crol."),
+            ("¿Se gastan más calorías nadando que corriendo?", "A intensidades parecidas son similares: correr a 10 km/h son unos 9,8 MET y el crol medio-rápido entre 8 y 10,5. Lo que cambia es que nadando es más fácil hacer pausas."),
+            ("¿Cuánto tiempo tengo que nadar para gastar 500 kcal?", "Con 70 kg y crol medio (8 MET) gastas unas 560 kcal por hora, así que unos 54 minutos nadando de forma continua."),
+        ],
+        "relacionadas": ["ritmo-natacion", "swolf-natacion", "calorias-ciclismo", "tiempo-natacion-aguas-abiertas"],
+    },
+    {
+        "slug": "indice-fatiga-sprint",
+        "titulo": "Calculadora del índice de fatiga en sprints repetidos",
+        "titulo_seo": "Índice de fatiga y porcentaje de decremento en sprints repetidos (RSA)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el índice de fatiga y el porcentaje de decremento (Sdec) de una serie de sprints repetidos a partir de los tiempos de cada sprint.",
+        "palabras": ["indice de fatiga", "indice de fatiga sprint", "porcentaje de decremento", "test rsa", "repeated sprint ability", "sprints repetidos", "fatigue index"],
+        "intro": "Escribe los tiempos de cada sprint en segundos, en orden y separados por punto y coma (por ejemplo, un test de 6 × 30 m). Sirve para tests de capacidad de repetir sprints (RSA) en fútbol, baloncesto, rugby o atletismo.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tiempo de cada sprint (segundos)", "tipo": "texto", "valor": "4,10; 4,15; 4,22; 4,30; 4,38; 4,45", "ejemplo": "Por ejemplo: 4,10; 4,15; 4,22; 4,30"},
+        ],
+        "calculo": r"""
+var partes = String(v.t).split(/[;\n]+|\s{2,}/), t = [];
+for (var i = 0; i < partes.length; i++) { var s = partes[i].trim().replace(",", "."); if (s === "") continue; var x = parseFloat(s); if (!(x > 0)) return "Revisa los tiempos: cada uno tiene que ser un número de segundos mayor que cero, separado por punto y coma."; t.push(x); }
+if (t.length < 2) return "Pon al menos dos tiempos separados por punto y coma.";
+var mejor = Math.min.apply(null, t), peor = Math.max.apply(null, t), total = 0;
+for (var j = 0; j < t.length; j++) total += t[j];
+var sdec = (total / (mejor * t.length) - 1) * 100;
+var fi = (peor - mejor) / mejor * 100;
+var nivel = sdec < 3 ? "Muy buena resistencia a la fatiga" : sdec < 5 ? "Buena" : sdec < 8 ? "Normal" : "Alta fatiga: mejora la capacidad aeróbica y la recuperación";
+return [["Porcentaje de decremento (Sdec)", sdec, "pct"], ["Índice de fatiga (peor frente a mejor)", fi, "pct"], ["Valoración orientativa", nivel, "texto"],
+        ["Mejor sprint (s)", mejor, "num"], ["Peor sprint (s)", peor, "num"], ["Tiempo medio (s)", total / t.length, "num"], ["Tiempo total (s)", total, "num"], ["Sprints", t.length, "int"]];
+""",
+        "explicacion": """
+<h2>Dos formas de medir la fatiga</h2>
+<p>El <strong>porcentaje de decremento</strong> (Sdec), propuesto por Glaister y colaboradores, compara el tiempo total con el que habrías hecho si todos los sprints fueran tan buenos como el mejor. Usa todos los sprints, por eso es el más fiable:</p>
+<code class="formula">Sdec (%) = (tiempo total / (mejor tiempo × nº de sprints) − 1) × 100</code>
+<p>El <strong>índice de fatiga</strong> clásico solo compara el peor sprint con el mejor: (peor − mejor) / mejor × 100. Es más sencillo, pero un solo sprint malo lo dispara.</p>
+<h2>Ejemplo</h2>
+<p>Seis sprints de 4,10; 4,15; 4,22; 4,30; 4,38 y 4,45 s suman 25,60 s. El ideal sería 4,10 × 6 = 24,60 s. Sdec = (25,60 / 24,60 − 1) × 100 = <strong>4,07 %</strong>. El índice de fatiga clásico es (4,45 − 4,10) / 4,10 = 8,5 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más bajo, mejor aguantas sprints seguidos. En deportes de equipo es habitual un Sdec de entre el 3 % y el 8 %; la valoración que ves es orientativa. Compara tus resultados siempre con el mismo protocolo (distancia, número de sprints y descanso), porque cambiar cualquiera de ellos cambia el resultado.</p>
+""",
+        "faq": [
+            ("¿Qué protocolo de sprints uso?", "Algunos habituales son 6 × 40 m con 20 s de descanso, 6 × 30 m cada 30 s o 10 × 20 m. Lo importante es repetir siempre el mismo para comparar."),
+            ("¿Qué diferencia hay con el test RAST?", "El RAST usa 6 sprints de 35 m y calcula potencias en vatios con tu peso. Este cálculo solo necesita los tiempos y sirve para cualquier protocolo."),
+            ("¿Cómo mejoro el índice de fatiga?", "Con trabajo aeróbico (mejora la recuperación entre esfuerzos) y entrenamiento interválico de alta intensidad con descansos cortos."),
+        ],
+        "relacionadas": ["rast-test-anaerobico", "tiempo-recuperacion-entre-series", "salto-vertical-potencia"],
+    },
+    {
+        "slug": "potencia-ciclismo-viento",
+        "titulo": "Calculadora de vatios en bici con viento de cara o de espalda",
+        "titulo_seo": "Potencia en bicicleta con viento: vatios necesarios con viento de cara o a favor",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuántos vatios necesitas en bici para ir a una velocidad con viento de cara o de espalda, según tu peso, la pendiente y tu posición.",
+        "palabras": ["potencia bicicleta viento", "vatios viento de cara", "ciclismo viento en contra", "resistencia aerodinamica bici", "cuantos vatios necesito", "viento a favor bici", "calculadora vatios ciclismo"],
+        "intro": "Pon la velocidad a la que quieres ir, el viento y si sopla de cara o de espalda, el peso tuyo con la bici y la pendiente. Verás los vatios con ese viento y sin él.",
+        "campos": [
+            {"id": "vel", "etiqueta": "Velocidad de la bici", "valor": 30, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "dir", "etiqueta": "Dirección del viento", "tipo": "opciones", "valor": "cara",
+             "opciones": [("cara", "De cara (en contra)"), ("espalda", "De espalda (a favor)")]},
+            {"id": "vv", "etiqueta": "Velocidad del viento", "valor": 15, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "kg", "etiqueta": "Peso del ciclista más la bici", "valor": 80, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pend", "etiqueta": "Pendiente", "valor": 0, "paso": "any", "unidad": "%"},
+            {"id": "pos", "etiqueta": "Posición y bici", "tipo": "opciones", "valor": "0.32",
+             "opciones": [("0.40", "Erguido (paseo o montaña)"), ("0.32", "Carretera, manos en las manetas"), ("0.28", "Carretera, manos abajo"), ("0.24", "Cabra o triatlón, acoplado")]},
+        ],
+        "calculo": r"""
+if (!(v.vel > 0) || !(v.kg > 0)) return "Pon la velocidad y el peso.";
+if (!(v.vv >= 0)) return "Pon la velocidad del viento (0 si no hay).";
+var g = 9.81, rho = 1.204, crr = 0.005, ef = 0.97, cda = parseFloat(v.pos);
+var s = v.vel / 3.6, w = v.vv / 3.6 * (v.dir === "cara" ? 1 : -1);
+var th = Math.atan(v.pend / 100);
+function pot(viento) { var rel = s + viento; var F = crr * v.kg * g * Math.cos(th) + v.kg * g * Math.sin(th) + 0.5 * rho * cda * rel * Math.abs(rel); return F * s / ef; }
+var P = pot(w), P0 = pot(0);
+var out = [["Potencia necesaria con viento (W)", Math.max(P, 0), "int"], ["Potencia sin viento (W)", Math.max(P0, 0), "int"],
+           ["Diferencia por el viento (W)", P - P0, "int"], ["Viento aparente (km/h)", (s + w) * 3.6, "num"],
+           ["Gasto aproximado (kcal/h)", Math.max(P, 0) * 3.6 / 4.184 / 0.24, "int"]];
+if (P <= 0) out.push(["Nota", "Con este viento y esta pendiente avanzas sin pedalear (o tendrías que frenar).", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La potencia que pones en los pedales vence tres fuerzas: la rodadura, la pendiente y el aire. El aire depende de la velocidad <em>relativa</em> al viento, por eso el viento de cara cuesta tanto:</p>
+<code class="formula">P = [Crr·m·g·cos θ + m·g·sen θ + ½·ρ·CdA·(v + v<sub>viento</sub>)²] · v / η</code>
+<p>Se usa Crr = 0,005 (buen asfalto y cubiertas de carretera), densidad del aire ρ = 1,204 kg/m³ (20 °C a nivel del mar), una eficiencia de la transmisión η = 0,97 y un área frontal efectiva CdA según la posición: de 0,40 m² erguido a 0,24 m² acoplado. El viento de espalda se resta.</p>
+<h2>Ejemplo</h2>
+<p>A 30 km/h en llano, 80 kg y manos en las manetas (CdA 0,32): sin viento hacen falta unos 149 W. Con 15 km/h de viento de cara la velocidad relativa del aire es de 45 km/h y la potencia sube a unos <strong>292 W</strong>, casi el doble.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado supone viento totalmente de cara o de espalda; el viento lateral queda en medio. Ir a rueda de otro ciclista ahorra entre un 25 % y un 40 % de la parte aerodinámica. El gasto en kcal supone una eficiencia muscular del 24 %, típica del pedaleo.</p>
+""",
+        "faq": [
+            ("¿Por qué el viento de cara cuesta tanto?", "Porque la resistencia del aire crece con el cuadrado de la velocidad relativa. 15 km/h de viento a 30 km/h equivalen a pedalear a 45 km/h contra el aire: más del doble de fuerza aerodinámica."),
+            ("¿Compensa el viento a favor lo que se pierde con el de cara?", "No del todo. En una ruta de ida y vuelta con viento, lo que ganas a favor es menos de lo que pierdes en contra, porque pasas más tiempo en el tramo lento."),
+            ("¿Cómo bajo mi CdA?", "Bajando el tronco y metiendo los codos, con ropa ceñida y, en contrarreloj, con acoples. Pasar de las manetas a abajo ya ahorra un 10 % de resistencia aerodinámica."),
+        ],
+        "relacionadas": ["calorias-ciclismo", "vatios-por-kilo", "subida-puerto-ciclismo", "ftp-zonas-potencia"],
+    },
 ]

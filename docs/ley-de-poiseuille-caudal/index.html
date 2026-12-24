@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ley de Poiseuille: caudal de un fluido viscoso por un tubo | TodoCalcula</title>
+<meta name="description" content="Calcula el caudal de agua, sangre, aceite o aire por un tubo según su radio, su longitud, la diferencia de presión y la viscosidad (ley de Poiseuille).">
+<link rel="canonical" href="https://todocalcula.es/ley-de-poiseuille-caudal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ley de Poiseuille: caudal de un fluido viscoso por un tubo | TodoCalcula">
+<meta property="og:description" content="Calcula el caudal de agua, sangre, aceite o aire por un tubo según su radio, su longitud, la diferencia de presión y la viscosidad (ley de Poiseuille).">
+<meta property="og:url" content="https://todocalcula.es/ley-de-poiseuille-caudal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ley de Poiseuille: caudal por un tubo", "url": "https://todocalcula.es/ley-de-poiseuille-caudal/", "description": "Calcula el caudal de agua, sangre, aceite o aire por un tubo según su radio, su longitud, la diferencia de presión y la viscosidad (ley de Poiseuille).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el caudal depende del radio a la cuarta?", "acceptedAnswer": {"@type": "Answer", "text": "Porque al ensanchar el tubo hay más sección por donde pasar y, además, el fluido del centro queda más lejos de las paredes que lo frenan, así que va más deprisa. Las dos cosas se multiplican."}}, {"@type": "Question", "name": "¿Sirve para calcular el caudal de una tubería de casa?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si el flujo es laminar, y en las tuberías domésticas casi nunca lo es: el agua va rápida y el Reynolds pasa de 4.000. En ese caso hay que usar Darcy-Weisbach con un factor de fricción."}}, {"@type": "Question", "name": "¿Qué es la viscosidad dinámica?", "acceptedAnswer": {"@type": "Answer", "text": "La resistencia del fluido a deslizarse. Se mide en pascales por segundo (Pa·s); 1 mPa·s es la del agua a unos 20 °C. La miel ronda los 2.000-10.000 mPa·s."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ley de Poiseuille: caudal por un tubo", "item": "https://todocalcula.es/ley-de-poiseuille-caudal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ley de Poiseuille: caudal por un tubo</span></nav>
+  <h1>Calculadora de la ley de Poiseuille: caudal por un tubo</h1>
+  <p class="intro">Elige el fluido, pon el radio interior y la longitud del tubo y la diferencia de presión entre sus extremos. La fórmula vale para flujo laminar: la calculadora te avisa si el número de Reynolds dice que el flujo será turbulento.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="fl"><span class="et">Fluido</span><select id="fl" name="fl"><option value="agua20" selected>Agua a 20 °C</option><option value="agua37">Agua a 37 °C</option><option value="sangre">Sangre (aprox.)</option><option value="oliva">Aceite de oliva a 20 °C</option><option value="glicerina">Glicerina a 20 °C</option><option value="aire">Aire a 20 °C</option><option value="otro">Otro fluido</option></select></label><label class="campo" for="mu" data-segun="{&quot;fl&quot;: {&quot;agua20&quot;: null, &quot;agua37&quot;: null, &quot;sangre&quot;: null, &quot;oliva&quot;: null, &quot;glicerina&quot;: null, &quot;aire&quot;: null, &quot;otro&quot;: &quot;Viscosidad dinámica&quot;}}"><span class="et">Viscosidad dinámica</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mu" name="mu" value="1"><span>mPa·s</span></div></label><label class="campo" for="rho" data-segun="{&quot;fl&quot;: {&quot;agua20&quot;: null, &quot;agua37&quot;: null, &quot;sangre&quot;: null, &quot;oliva&quot;: null, &quot;glicerina&quot;: null, &quot;aire&quot;: null, &quot;otro&quot;: &quot;Densidad&quot;}}"><span class="et">Densidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rho" name="rho" value="1000"><span>kg/m³</span></div></label><label class="campo" for="r"><span class="et">Radio interior del tubo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="1"><span>mm</span></div></label><label class="campo" for="L"><span class="et">Longitud del tubo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="L" name="L" value="1"><span>m</span></div></label><label class="campo" for="dp"><span class="et">Diferencia de presión entre los extremos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="dp" name="dp" value="5"><span>kPa</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ley de Hagen-Poiseuille</h2>
+<p>Cuando un fluido viscoso avanza despacio por un tubo recto y circular, las capas se deslizan unas sobre otras (flujo laminar) y el caudal es:</p>
+<code class="formula">Q = π · r⁴ · ΔP / (8 · μ · L)</code>
+<p>r es el radio interior, ΔP la diferencia de presión entre los extremos, μ la viscosidad dinámica y L la longitud. La velocidad media es Q / (π r²) y el número de Reynolds Re = ρ · v · D / μ, con D el diámetro. Por debajo de unos 2.000 el flujo es laminar y la fórmula es buena; por encima aparece la turbulencia.</p>
+<h2>Ejemplo</h2>
+<p>Agua a 20 °C (μ = 1,002 mPa·s) por un tubo de 1 mm de radio y 1 m de largo con 5 kPa de diferencia: Q = π · (0,001)⁴ · 5.000 / (8 · 0,001002 · 1) ≈ 1,96·10⁻⁶ m³/s, es decir, <strong>1,96 mL/s</strong> (0,118 L/min). La velocidad media es 0,62 m/s y Re ≈ 1.240: flujo laminar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo más llamativo es la cuarta potencia del radio: un tubo con el doble de radio deja pasar 16 veces más caudal con la misma presión. Por eso un pequeño estrechamiento de una arteria reduce tanto el flujo de sangre. Las viscosidades de la lista son valores típicos; la de la sangre varía con el hematocrito y, al no ser un fluido newtoniano, el resultado es solo orientativo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el caudal depende del radio a la cuarta?</summary><p>Porque al ensanchar el tubo hay más sección por donde pasar y, además, el fluido del centro queda más lejos de las paredes que lo frenan, así que va más deprisa. Las dos cosas se multiplican.</p></details><details><summary>¿Sirve para calcular el caudal de una tubería de casa?</summary><p>Solo si el flujo es laminar, y en las tuberías domésticas casi nunca lo es: el agua va rápida y el Reynolds pasa de 4.000. En ese caso hay que usar Darcy-Weisbach con un factor de fricción.</p></details><details><summary>¿Qué es la viscosidad dinámica?</summary><p>La resistencia del fluido a deslizarse. Se mide en pascales por segundo (Pa·s); 1 mPa·s es la del agua a unos 20 °C. La miel ronda los 2.000-10.000 mPa·s.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-stokes-sedimentacion/"><strong>Calculadora de la ley de Stokes: velocidad de sedimentación</strong><span>Calcula la velocidad terminal de una partícula que cae en agua, aire u otro fluido con la ley de Stokes, el tiempo que tarda en bajar y su número de Reynolds.</span></a><a class="tarjeta" href="../presion-hidrostatica/"><strong>Calculadora de presión hidrostática</strong><span>Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.</span></a><a class="tarjeta" href="../presion-fuerza-area/"><strong>Calculadora de presión (fuerza entre superficie)</strong><span>Calcula la presión que ejerce una fuerza sobre una superficie (P = F / A) en pascales, kPa, bar, atmósferas, psi y kg/cm².</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "fl", "tipo": "opciones"}, {"id": "mu", "tipo": "numero"}, {"id": "rho", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "L", "tipo": "numero"}, {"id": "dp", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var tabla = {agua20: [1.002, 998], agua37: [0.692, 993], sangre: [3.5, 1060], oliva: [84, 915], glicerina: [1412, 1261], aire: [0.0181, 1.204]};
+var mu, rho;
+if (v.fl === "otro") { mu = v.mu; rho = v.rho; } else { mu = tabla[v.fl][0]; rho = tabla[v.fl][1]; }
+if (!(mu > 0) || !(rho > 0)) return "Pon la viscosidad y la densidad del fluido.";
+if (!(v.r > 0) || !(v.L > 0) || !(v.dp > 0)) return "Pon el radio, la longitud y la diferencia de presión mayores que cero.";
+var m = mu / 1000, r = v.r / 1000, dp = v.dp * 1000;
+var Q = Math.PI * Math.pow(r, 4) * dp / (8 * m * v.L);
+var vel = Q / (Math.PI * r * r);
+var Re = rho * vel * 2 * r / m;
+var Rh = 8 * m * v.L / (Math.PI * Math.pow(r, 4));
+return [["Caudal (mL/s)", Q * 1e6, "num"], ["Caudal (L/min)", Q * 60000, "num"], ["Velocidad media (m/s)", vel, "num"],
+        ["Número de Reynolds", Re, "num"],
+        ["Tipo de flujo", Re < 2000 ? "Laminar: la ley de Poiseuille es válida" : Re < 4000 ? "Transición: el caudal real será algo menor" : "Turbulento: la ley de Poiseuille no sirve, el caudal real será bastante menor", "texto"],
+        ["Resistencia hidráulica (Pa·s/m³)", Rh, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

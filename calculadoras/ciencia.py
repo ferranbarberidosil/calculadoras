@@ -2493,4 +2493,99 @@ return out;
         ],
         "relacionadas": ["reactivo-limitante", "masa-molar", "calor-especifico"],
     },
+    {
+        "slug": "ley-de-poiseuille-caudal",
+        "titulo": "Calculadora de la ley de Poiseuille: caudal por un tubo",
+        "titulo_seo": "Ley de Poiseuille: caudal de un fluido viscoso por un tubo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el caudal de agua, sangre, aceite o aire por un tubo según su radio, su longitud, la diferencia de presión y la viscosidad (ley de Poiseuille).",
+        "palabras": ["ley de poiseuille", "ecuacion de hagen poiseuille", "caudal tubo viscosidad", "flujo laminar", "caudal segun radio", "resistencia hidraulica", "viscosidad caudal"],
+        "intro": "Elige el fluido, pon el radio interior y la longitud del tubo y la diferencia de presión entre sus extremos. La fórmula vale para flujo laminar: la calculadora te avisa si el número de Reynolds dice que el flujo será turbulento.",
+        "campos": [
+            {"id": "fl", "etiqueta": "Fluido", "tipo": "opciones", "valor": "agua20",
+             "opciones": [("agua20", "Agua a 20 °C"), ("agua37", "Agua a 37 °C"), ("sangre", "Sangre (aprox.)"), ("oliva", "Aceite de oliva a 20 °C"), ("glicerina", "Glicerina a 20 °C"), ("aire", "Aire a 20 °C"), ("otro", "Otro fluido")]},
+            {"id": "mu", "etiqueta": "Viscosidad dinámica", "valor": 1, "paso": "any", "min": 0, "unidad": "mPa·s",
+             "segun": {"fl": {"agua20": None, "agua37": None, "sangre": None, "oliva": None, "glicerina": None, "aire": None, "otro": "Viscosidad dinámica"}}},
+            {"id": "rho", "etiqueta": "Densidad", "valor": 1000, "paso": "any", "min": 0, "unidad": "kg/m³",
+             "segun": {"fl": {"agua20": None, "agua37": None, "sangre": None, "oliva": None, "glicerina": None, "aire": None, "otro": "Densidad"}}},
+            {"id": "r", "etiqueta": "Radio interior del tubo", "valor": 1, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "L", "etiqueta": "Longitud del tubo", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "dp", "etiqueta": "Diferencia de presión entre los extremos", "valor": 5, "paso": "any", "min": 0, "unidad": "kPa"},
+        ],
+        "calculo": r"""
+var tabla = {agua20: [1.002, 998], agua37: [0.692, 993], sangre: [3.5, 1060], oliva: [84, 915], glicerina: [1412, 1261], aire: [0.0181, 1.204]};
+var mu, rho;
+if (v.fl === "otro") { mu = v.mu; rho = v.rho; } else { mu = tabla[v.fl][0]; rho = tabla[v.fl][1]; }
+if (!(mu > 0) || !(rho > 0)) return "Pon la viscosidad y la densidad del fluido.";
+if (!(v.r > 0) || !(v.L > 0) || !(v.dp > 0)) return "Pon el radio, la longitud y la diferencia de presión mayores que cero.";
+var m = mu / 1000, r = v.r / 1000, dp = v.dp * 1000;
+var Q = Math.PI * Math.pow(r, 4) * dp / (8 * m * v.L);
+var vel = Q / (Math.PI * r * r);
+var Re = rho * vel * 2 * r / m;
+var Rh = 8 * m * v.L / (Math.PI * Math.pow(r, 4));
+return [["Caudal (mL/s)", Q * 1e6, "num"], ["Caudal (L/min)", Q * 60000, "num"], ["Velocidad media (m/s)", vel, "num"],
+        ["Número de Reynolds", Re, "num"],
+        ["Tipo de flujo", Re < 2000 ? "Laminar: la ley de Poiseuille es válida" : Re < 4000 ? "Transición: el caudal real será algo menor" : "Turbulento: la ley de Poiseuille no sirve, el caudal real será bastante menor", "texto"],
+        ["Resistencia hidráulica (Pa·s/m³)", Rh, "num"]];
+""",
+        "explicacion": """
+<h2>La ley de Hagen-Poiseuille</h2>
+<p>Cuando un fluido viscoso avanza despacio por un tubo recto y circular, las capas se deslizan unas sobre otras (flujo laminar) y el caudal es:</p>
+<code class="formula">Q = π · r⁴ · ΔP / (8 · μ · L)</code>
+<p>r es el radio interior, ΔP la diferencia de presión entre los extremos, μ la viscosidad dinámica y L la longitud. La velocidad media es Q / (π r²) y el número de Reynolds Re = ρ · v · D / μ, con D el diámetro. Por debajo de unos 2.000 el flujo es laminar y la fórmula es buena; por encima aparece la turbulencia.</p>
+<h2>Ejemplo</h2>
+<p>Agua a 20 °C (μ = 1,002 mPa·s) por un tubo de 1 mm de radio y 1 m de largo con 5 kPa de diferencia: Q = π · (0,001)⁴ · 5.000 / (8 · 0,001002 · 1) ≈ 1,96·10⁻⁶ m³/s, es decir, <strong>1,96 mL/s</strong> (0,118 L/min). La velocidad media es 0,62 m/s y Re ≈ 1.240: flujo laminar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo más llamativo es la cuarta potencia del radio: un tubo con el doble de radio deja pasar 16 veces más caudal con la misma presión. Por eso un pequeño estrechamiento de una arteria reduce tanto el flujo de sangre. Las viscosidades de la lista son valores típicos; la de la sangre varía con el hematocrito y, al no ser un fluido newtoniano, el resultado es solo orientativo.</p>
+""",
+        "faq": [
+            ("¿Por qué el caudal depende del radio a la cuarta?", "Porque al ensanchar el tubo hay más sección por donde pasar y, además, el fluido del centro queda más lejos de las paredes que lo frenan, así que va más deprisa. Las dos cosas se multiplican."),
+            ("¿Sirve para calcular el caudal de una tubería de casa?", "Solo si el flujo es laminar, y en las tuberías domésticas casi nunca lo es: el agua va rápida y el Reynolds pasa de 4.000. En ese caso hay que usar Darcy-Weisbach con un factor de fricción."),
+            ("¿Qué es la viscosidad dinámica?", "La resistencia del fluido a deslizarse. Se mide en pascales por segundo (Pa·s); 1 mPa·s es la del agua a unos 20 °C. La miel ronda los 2.000-10.000 mPa·s."),
+        ],
+        "relacionadas": ["ley-de-stokes-sedimentacion", "presion-hidrostatica", "presion-fuerza-area"],
+    },
+    {
+        "slug": "ley-de-boyle-mariotte",
+        "titulo": "Calculadora de la ley de Boyle-Mariotte",
+        "titulo_seo": "Ley de Boyle-Mariotte: presión y volumen de un gas a temperatura constante",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la presión o el volumen final de un gas al comprimirlo o expandirlo a temperatura constante con la ley de Boyle-Mariotte (P₁·V₁ = P₂·V₂).",
+        "palabras": ["ley de boyle", "ley de boyle mariotte", "p1 v1 p2 v2", "proceso isotermico", "presion y volumen gas", "calcular presion final", "calcular volumen final"],
+        "intro": "Pon la presión y el volumen iniciales del gas y elige qué quieres calcular. Puedes usar cualquier unidad (atm, bar, kPa, litros, mL…): el resultado sale en la misma unidad que hayas puesto. La temperatura y la cantidad de gas no cambian.",
+        "campos": [
+            {"id": "busca", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "p2",
+             "opciones": [("p2", "La presión final"), ("v2", "El volumen final")]},
+            {"id": "p1", "etiqueta": "Presión inicial", "valor": 1, "paso": "any", "min": 0},
+            {"id": "v1", "etiqueta": "Volumen inicial", "valor": 10, "paso": "any", "min": 0},
+            {"id": "x2", "etiqueta": "Volumen final", "valor": 4, "paso": "any", "min": 0,
+             "segun": {"busca": {"p2": "Volumen final", "v2": "Presión final"}}},
+        ],
+        "calculo": r"""
+if (!(v.p1 > 0) || !(v.v1 > 0) || !(v.x2 > 0)) return "Pon valores mayores que cero.";
+var k = v.p1 * v.v1;
+if (v.busca === "p2") {
+  var p2 = k / v.x2;
+  return [["Presión final", p2, "num"], ["La presión se multiplica por", p2 / v.p1, "num"], ["Cambio de volumen", (v.x2 / v.v1 - 1) * 100, "pct"], ["Producto P·V (constante)", k, "num"]];
+}
+var v2 = k / v.x2;
+return [["Volumen final", v2, "num"], ["El volumen se multiplica por", v2 / v.v1, "num"], ["Cambio de presión", (v.x2 / v.p1 - 1) * 100, "pct"], ["Producto P·V (constante)", k, "num"]];
+""",
+        "explicacion": """
+<h2>La ley de Boyle-Mariotte</h2>
+<p>Si un gas se comprime o se expande sin cambiar su temperatura ni su cantidad, la presión y el volumen son inversamente proporcionales: lo que crece uno, lo encoge el otro.</p>
+<code class="formula">P₁ · V₁ = P₂ · V₂ &nbsp;→&nbsp; P₂ = P₁ · V₁ / V₂ &nbsp;·&nbsp; V₂ = P₁ · V₁ / P₂</code>
+<p>Las presiones tienen que ser absolutas (no la que marca un manómetro, que es relativa a la atmósfera) y deben ir las dos en la misma unidad, igual que los volúmenes.</p>
+<h2>Ejemplo</h2>
+<p>Una jeringa con 10 L de aire a 1 atm se comprime hasta 4 L: P₂ = 1 · 10 / 4 = <strong>2,5 atm</strong>. El volumen ha bajado un 60 % y la presión se ha multiplicado por 2,5.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La ley es exacta para un gas ideal y muy buena para el aire y otros gases a presiones moderadas. Si la compresión es rápida, el gas se calienta y la presión sube más de lo calculado; la ley de Boyle supone que da tiempo a que el gas recupere la temperatura del entorno.</p>
+""",
+        "faq": [
+            ("¿Qué unidades tengo que usar?", "Las que quieras, siempre que las dos presiones vayan en la misma unidad y los dos volúmenes también. La fórmula es una proporción, así que las unidades se conservan."),
+            ("¿Puedo usar la presión de un manómetro de neumáticos?", "No directamente: el manómetro marca la presión por encima de la atmosférica. Súmale 1,013 bar (o 1 atm) para tener la presión absoluta y réstalo al final."),
+            ("¿Qué pasa si también cambia la temperatura?", "Entonces hay que usar la ley combinada de los gases, P₁V₁/T₁ = P₂V₂/T₂, con las temperaturas en kelvin, o la ley de los gases ideales."),
+        ],
+        "relacionadas": ["ley-gases-ideales", "presion-atmosferica-altitud", "presion-fuerza-area"],
+    },
 ]
