@@ -2637,7 +2637,7 @@ return out;
         "titulo": "Conversor de horno convencional a horno con ventilador",
         "titulo_seo": "Horno con ventilador o convencional: cuántos grados bajar y cuánto tiempo",
         "categoria": "cocina-y-recetas",
-        "descripcion": "Pasa la temperatura y el tiempo de una receta de horno convencional (arriba y abajo) a horno con ventilador, o al revés, con su equivalencia en °F y en gas mark.",
+        "descripcion": "Pasa la temperatura y el tiempo de una receta de horno convencional a horno con ventilador, o al revés, con su equivalencia en °F y en gas mark.",
         "palabras": ["horno con ventilador temperatura", "horno convencional a ventilador", "cuantos grados bajar horno ventilador", "aire caliente horno grados", "gas mark a grados", "horno conveccion conversion"],
         "intro": "Pon la temperatura y el tiempo que dice la receta y elige de qué tipo de horno a qué tipo quieres pasarla.",
         "campos": [
