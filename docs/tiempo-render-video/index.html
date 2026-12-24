@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto tarda en exportarse un vídeo? Tiempo de render según resolución y fps | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tardará en exportarse un vídeo según su duración, los fotogramas por segundo, la resolución y la velocidad de render de tu ordenador.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-render-video/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuánto tarda en exportarse un vídeo? Tiempo de render según resolución y fps | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tardará en exportarse un vídeo según su duración, los fotogramas por segundo, la resolución y la velocidad de render de tu ordenador.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-render-video/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de tiempo de render de un vídeo", "url": "https://todocalcula.es/tiempo-render-video/", "description": "Calcula cuánto tardará en exportarse un vídeo según su duración, los fotogramas por segundo, la resolución y la velocidad de render de tu ordenador.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo mido la velocidad de render?", "acceptedAnswer": {"@type": "Answer", "text": "Exporta 30 segundos del proyecto en 1080p y cronométralo. Divide los fotogramas (30 s × fps) entre los segundos que ha tardado."}}, {"@type": "Question", "name": "¿Por qué tarda más que la duración del vídeo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cada fotograma se decodifica, se le aplican los efectos y se vuelve a comprimir. Si tu equipo va a menos fps que el vídeo, la exportación dura más que el propio vídeo."}}, {"@type": "Question", "name": "¿Merece la pena exportar en dos pasadas?", "acceptedAnswer": {"@type": "Answer", "text": "Da algo más de calidad con el mismo tamaño de archivo, pero tarda casi el doble. Para subir a YouTube o redes basta una pasada con buen bitrate."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de tiempo de render de un vídeo", "item": "https://todocalcula.es/tiempo-render-video/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de tiempo de render de un vídeo</span></nav>
+  <h1>Calculadora de tiempo de render de un vídeo</h1>
+  <p class="intro">Pon la duración del vídeo y sus fotogramas por segundo. La velocidad de render es los fotogramas por segundo que procesa tu ordenador al exportar en 1080p: la mayoría de editores la muestran en la barra de progreso, o puedes medirla con un trozo corto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="dur"><span class="et">Duración del vídeo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="dur" name="dur" value="10"><span>min</span></div></label><label class="campo" for="fps"><span class="et">Fotogramas por segundo del vídeo</span><select id="fps" name="fps"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30" selected>30 fps</option><option value="50">50 fps</option><option value="60">60 fps</option><option value="120">120 fps</option></select></label><label class="campo" for="vel"><span class="et">Velocidad de render en 1080p</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vel" name="vel" value="60"><span>fps</span></div></label><label class="campo" for="res"><span class="et">Resolución de exportación</span><select id="res" name="res"><option value="0.4444">720p (1280×720)</option><option value="1">1080p (1920×1080)</option><option value="1.7778">1440p (2560×1440)</option><option value="4" selected>4K (3840×2160)</option><option value="16">8K (7680×4320)</option></select></label><label class="campo" for="pas"><span class="et">Pasadas de codificación</span><select id="pas" name="pas"><option value="1" selected>Una pasada (VBR 1 pasada, CBR)</option><option value="2">Dos pasadas (VBR 2 pasadas)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Un vídeo es una serie de fotogramas: 10 minutos a 30 fps son 18.000. El tiempo de exportación es el número de fotogramas dividido por los que tu ordenador procesa cada segundo. Como el trabajo crece con los píxeles de cada fotograma, la velocidad medida en 1080p se divide por el factor de la resolución (4K tiene 4 veces los píxeles de 1080p):</p>
+<code class="formula">tiempo = duración · fps / (velocidad en 1080p / factor de resolución) · pasadas</code>
+<h2>Ejemplo</h2>
+<p>Un vídeo de 10 minutos a 30 fps son 18.000 fotogramas. Si tu equipo renderiza 60 fps en 1080p, en 4K irá a unos 15 fps: 18.000 / 15 = 1.200 s, <strong>20 minutos</strong>. Con codificación de dos pasadas, unos 40.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: los efectos, la corrección de color, la estabilización o los subtítulos animados ralentizan los tramos donde están, y la aceleración por GPU (NVENC, Quick Sync, Apple Silicon) puede hacer que el codificador escale mejor que los píxeles. Mide la velocidad con un fragmento representativo de tu proyecto.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo mido la velocidad de render?</summary><p>Exporta 30 segundos del proyecto en 1080p y cronométralo. Divide los fotogramas (30 s × fps) entre los segundos que ha tardado.</p></details><details><summary>¿Por qué tarda más que la duración del vídeo?</summary><p>Porque cada fotograma se decodifica, se le aplican los efectos y se vuelve a comprimir. Si tu equipo va a menos fps que el vídeo, la exportación dura más que el propio vídeo.</p></details><details><summary>¿Merece la pena exportar en dos pasadas?</summary><p>Da algo más de calidad con el mismo tamaño de archivo, pero tarda casi el doble. Para subir a YouTube o redes basta una pasada con buen bitrate.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../bitrate-streaming-obs/"><strong>Bitrate para hacer directos en OBS según la resolución</strong><span>Calcula el bitrate de vídeo para emitir en directo según la resolución y los FPS, la velocidad de subida que necesitas y cuánto ocupa una hora grabada.</span></a><a class="tarjeta" href="../fps-a-milisegundos/"><strong>Convertir FPS a milisegundos por fotograma</strong><span>Convierte fotogramas por segundo (FPS) a milisegundos por fotograma (frame time) y al revés, con la diferencia entre dos tasas de refresco.</span></a><a class="tarjeta" href="../tiempo-transferencia-usb/"><strong>Calculadora de tiempo de copia por USB, Thunderbolt o red</strong><span>Calcula cuánto tarda en copiarse un archivo por USB 2.0, USB 3.x, USB4, Thunderbolt, cable de red o wifi, según la velocidad del disco.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "dur", "tipo": "numero"}, {"id": "fps", "tipo": "opciones"}, {"id": "vel", "tipo": "numero"}, {"id": "res", "tipo": "opciones"}, {"id": "pas", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (!(v.dur > 0)) return "Pon la duración del vídeo en minutos.";
+if (!(v.vel > 0)) return "Pon la velocidad de render en fotogramas por segundo.";
+var fr = v.dur * 60 * Number(v.fps), ve = v.vel / Number(v.res), s = fr / ve * Number(v.pas);
+var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = Math.round(s % 60);
+if (ss == 60) { ss = 0; m++; } if (m == 60) { m = 0; h++; }
+return [["Tiempo de exportación", (h ? h + " h " : "") + m + " min " + ss + " s", "texto"],
+        ["Tiempo en minutos", s / 60, "num"], ["Fotogramas a renderizar", fr, "int"],
+        ["Velocidad efectiva a esa resolución (fps)", ve, "num"],
+        ["Veces la duración del vídeo", s / (v.dur * 60), "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

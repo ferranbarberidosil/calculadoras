@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora VLSM: subredes CIDR según los hosts de cada una | TodoCalcula</title>
+<meta name="description" content="Divide un rango de IP en subredes CIDR de distintos tamaños (VLSM) según los equipos que necesita cada una: prefijo, rango útil y broadcast.">
+<link rel="canonical" href="https://todocalcula.es/calculadora-cidr-rangos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora VLSM: subredes CIDR según los hosts de cada una | TodoCalcula">
+<meta property="og:description" content="Divide un rango de IP en subredes CIDR de distintos tamaños (VLSM) según los equipos que necesita cada una: prefijo, rango útil y broadcast.">
+<meta property="og:url" content="https://todocalcula.es/calculadora-cidr-rangos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora VLSM: dividir una red en subredes CIDR de distinto tamaño", "url": "https://todocalcula.es/calculadora-cidr-rangos/", "description": "Divide un rango de IP en subredes CIDR de distintos tamaños (VLSM) según los equipos que necesita cada una: prefijo, rango útil y broadcast.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué se suman 2 a los equipos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la primera dirección de cada subred identifica la red y la última es el broadcast: ninguna de las dos se puede dar a un equipo."}}, {"@type": "Question", "name": "¿Cuento el router como un equipo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La puerta de enlace ocupa una dirección útil de la subred, igual que impresoras, puntos de acceso o cámaras."}}, {"@type": "Question", "name": "¿Por qué se ordenan de mayor a menor?", "acceptedAnswer": {"@type": "Answer", "text": "Para que cada subred empiece en un múltiplo de su tamaño. Si se pusiera antes una pequeña, la grande tendría que saltar hasta el siguiente límite y se perderían direcciones."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora VLSM: dividir una red en subredes CIDR de distinto tamaño", "item": "https://todocalcula.es/calculadora-cidr-rangos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora VLSM: dividir una red en subredes CIDR de distinto tamaño</span></nav>
+  <h1>Calculadora VLSM: dividir una red en subredes CIDR de distinto tamaño</h1>
+  <p class="intro">Escribe la red que quieres repartir (por ejemplo 192.168.1.0/24) y, separados por comas, cuántos equipos necesita cada subred. Las subredes se asignan de mayor a menor, como se hace en VLSM.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="red"><span class="et">Red a dividir</span><input type="text" autocomplete="off" id="red" name="red" value="192.168.1.0/24" placeholder="10.0.0.0/16"></label><label class="campo" for="hs"><span class="et">Equipos de cada subred</span><input type="text" autocomplete="off" id="hs" name="hs" value="100, 50, 20, 10" placeholder="100, 50, 20, 10"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es VLSM</h2>
+<p>VLSM (máscaras de subred de longitud variable) consiste en dar a cada subred solo el tamaño que necesita, en vez de partir la red en trozos iguales. Así no se desperdician direcciones.</p>
+<h2>Cómo se calcula</h2>
+<p>Cada subred necesita los equipos más 2 direcciones (la de red y la de broadcast), redondeado a la potencia de 2 siguiente. El prefijo es 32 menos el exponente:</p>
+<code class="formula">tamaño = 2<sup>b</sup> ≥ equipos + 2 &nbsp;&nbsp; prefijo = 32 − b</code>
+<p>Las subredes se colocan de la mayor a la menor, una detrás de otra, para que todas queden alineadas en su límite.</p>
+<h2>Ejemplo</h2>
+<p>En 192.168.1.0/24 con 100, 50, 20 y 10 equipos: 100 + 2 → 128 direcciones (/25, de .0 a .127); 50 + 2 → 64 (/26, de .128 a .191); 20 + 2 → 32 (/27, de .192 a .223); 10 + 2 → 16 (/28, de .224 a .239). Quedan libres 16 direcciones, de .240 a .255.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué se suman 2 a los equipos?</summary><p>Porque la primera dirección de cada subred identifica la red y la última es el broadcast: ninguna de las dos se puede dar a un equipo.</p></details><details><summary>¿Cuento el router como un equipo?</summary><p>Sí. La puerta de enlace ocupa una dirección útil de la subred, igual que impresoras, puntos de acceso o cámaras.</p></details><details><summary>¿Por qué se ordenan de mayor a menor?</summary><p>Para que cada subred empiece en un múltiplo de su tamaño. Si se pusiera antes una pequeña, la grande tendría que saltar hasta el siguiente límite y se perderían direcciones.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../calculadora-ipv6/"><strong>Calculadora de subredes IPv6</strong><span>Escribe una dirección IPv6 con su prefijo y obtén la forma expandida y abreviada, la red, el rango de direcciones, cuántas hay y cuántas subredes /64 caben.</span></a><a class="tarjeta" href="../ancho-banda-necesario/"><strong>Calculadora de ancho de banda de subida (cámaras, directos y videollamadas)</strong><span>Calcula cuántos megas de subida necesitas para cámaras de vigilancia, emitir en directo y hacer videollamadas a la vez, y los datos que gastan al mes.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a><a class="tarjeta" href="../consumo-ordenador/"><strong>¿Cuánto gasta de luz un ordenador o una consola?</strong><span>Calcula cuánto gasta de luz al mes y al año tu PC, portátil, PlayStation, Xbox o Switch según su potencia, las horas de uso y el precio del kWh.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "red", "tipo": "texto"}, {"id": "hs", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var m = String(v.red).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\s*\/\s*(\d{1,2})$/);
+if (!m) return "Escribe la red con su prefijo, por ejemplo 192.168.1.0/24.";
+var o = [1, 2, 3, 4].map(function (k) { return Number(m[k]); }), pre = Number(m[5]);
+if (o.some(function (x) { return x > 255; }) || pre > 30) return "La IP o el prefijo no son válidos (prefijo de 0 a 30).";
+var hs = String(v.hs).split(/[,;\s]+/).filter(function (x) { return x !== ""; }).map(Number);
+if (!hs.length || hs.some(function (x) { return !(x >= 1) || Math.floor(x) != x; })) return "Escribe cuántos equipos necesita cada subred, con números enteros separados por comas.";
+var tam = Math.pow(2, 32 - pre), base = (o[0] * 16777216 + o[1] * 65536 + o[2] * 256 + o[3]);
+base = base - (base % tam);
+function ip(n) { return [Math.floor(n / 16777216) % 256, Math.floor(n / 65536) % 256, Math.floor(n / 256) % 256, n % 256].join("."); }
+var orden = hs.map(function (h, i) { return [h, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+var pos = base, res = [], usado = 0;
+for (var k = 0; k < orden.length; k++) {
+  var h = orden[k][0], bits = Math.max(2, Math.ceil(Math.log2(h + 2))), t = Math.pow(2, bits);
+  if (pos + t > base + tam) return "No caben: la subred para " + h + " equipos necesita " + t + " direcciones y ya no quedan suficientes en " + ip(base) + "/" + pre + ".";
+  res.push(["Subred para " + h + " equipos", ip(pos) + "/" + (32 - bits) + " · útiles " + ip(pos + 1) + " – " + ip(pos + t - 2) + " (" + (t - 2) + ") · broadcast " + ip(pos + t - 1), "texto"]);
+  pos += t; usado += t;
+}
+res.push(["Direcciones usadas", usado + " de " + tam + " (" + (usado / tam * 100).toFixed(1).replace(".", ",") + " %)", "texto"]);
+res.push(["Espacio libre", tam - usado > 0 ? ip(pos) + " – " + ip(base + tam - 1) + " (" + (tam - usado) + " direcciones)" : "Ninguno", "texto"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

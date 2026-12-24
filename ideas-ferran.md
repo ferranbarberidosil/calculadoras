@@ -38,8 +38,8 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] velocidad-orbital-escape — velocidad orbital y de escape de un planeta (ciencia)
 - [x] transformador-espiras — tensión y corriente de un transformador según las espiras (ciencia)
 - [x] nivel-sonoro-distancia — cuánto baja el ruido en decibelios al alejarse de la fuente (ciencia)
-- [ ] presion-atmosferica-altitud — presión atmosférica y densidad del aire según la altitud (atmósfera estándar) (ciencia)
-- [ ] campo-magnetico-solenoide — campo magnético dentro de un solenoide o una bobina según espiras y corriente (ciencia)
+- [x] presion-atmosferica-altitud — presión atmosférica y densidad del aire según la altitud (atmósfera estándar) (ciencia)
+- [x] campo-magnetico-solenoide — campo magnético dentro de un solenoide o una bobina según espiras y corriente (ciencia)
 
 ### Tecnología e informática (tecnologia-e-informatica)
 
@@ -99,9 +99,9 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] roscon-de-reyes-masa — cantidades de la masa del roscón de Reyes según el tamaño (cocina-y-recetas)
 - [x] cerveza-casera-densidad — grados de una cerveza casera a partir de la densidad inicial y final (cocina-y-recetas)
 - [x] coste-impresion-3d — (ya existía en Compras y negocio; no se duplica) coste de una pieza impresa en 3D: filamento, luz y desgaste (tecnologia-e-informatica)
-- [ ] tiempo-render-video — cuánto tarda en exportarse un vídeo según la duración, la resolución y los fps de render (tecnologia-e-informatica)
-- [ ] calculadora-cidr-rangos — dividir un rango de IP en subredes CIDR de distintos tamaños (VLSM) (tecnologia-e-informatica)
-- [ ] coste-electrico-servidor — consumo y coste de luz al año de un servidor casero o un NAS (tecnologia-e-informatica)
+- [x] tiempo-render-video — cuánto tarda en exportarse un vídeo según la duración, la resolución y los fps de render (tecnologia-e-informatica)
+- [x] calculadora-cidr-rangos — dividir un rango de IP en subredes CIDR de distintos tamaños (VLSM) (tecnologia-e-informatica)
+- [x] coste-electrico-servidor — consumo y coste de luz al año de un servidor casero o un NAS (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presión atmosférica y densidad del aire según la altitud (atmósfera estándar) | TodoCalcula</title>
+<meta name="description" content="Calcula la presión atmosférica, la temperatura y la densidad del aire a una altitud con el modelo de la atmósfera estándar internacional (ISA).">
+<link rel="canonical" href="https://todocalcula.es/presion-atmosferica-altitud/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Presión atmosférica y densidad del aire según la altitud (atmósfera estándar) | TodoCalcula">
+<meta property="og:description" content="Calcula la presión atmosférica, la temperatura y la densidad del aire a una altitud con el modelo de la atmósfera estándar internacional (ISA).">
+<meta property="og:url" content="https://todocalcula.es/presion-atmosferica-altitud/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de presión atmosférica según la altitud", "url": "https://todocalcula.es/presion-atmosferica-altitud/", "description": "Calcula la presión atmosférica, la temperatura y la densidad del aire a una altitud con el modelo de la atmósfera estándar internacional (ISA).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto baja la presión por cada 100 metros?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca del nivel del mar, unos 12 hPa por cada 100 m. Más arriba baja algo menos, porque el aire es menos denso."}}, {"@type": "Question", "name": "¿Por qué el barómetro de mi casa marca otra cosa?", "acceptedAnswer": {"@type": "Answer", "text": "Los partes del tiempo dan la presión reducida al nivel del mar. Si vives en altura, la presión real (la que mide un barómetro sin ajustar) es más baja, y es la que da esta calculadora."}}, {"@type": "Question", "name": "¿Sirve para saber mi altitud con la presión?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, a la inversa: los altímetros barométricos usan este mismo modelo. Prueba altitudes hasta que la presión coincida con la que mides, sabiendo que el tiempo puede desviar la altitud unas decenas de metros."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de presión atmosférica según la altitud", "item": "https://todocalcula.es/presion-atmosferica-altitud/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de presión atmosférica según la altitud</span></nav>
+  <h1>Calculadora de presión atmosférica según la altitud</h1>
+  <p class="intro">Pon la altitud en metros sobre el nivel del mar. Si conoces la presión de hoy a nivel del mar (la que dan los partes del tiempo), cámbiala; si no, deja 1013,25 hPa, la de la atmósfera estándar.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="h"><span class="et">Altitud</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="20000" id="h" name="h" value="1000"><span>m</span></div></label><label class="campo" for="p0"><span class="et">Presión a nivel del mar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="p0" name="p0" value="1013.25"><span>hPa</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La atmósfera estándar</h2>
+<p>La atmósfera estándar internacional (ISA) es un modelo de referencia que usan la aviación y la meteorología: a nivel del mar hay 1013,25 hPa y 15 °C, y la temperatura baja 6,5 °C por cada 1.000 m hasta los 11.000 m. Con eso, la presión sale de la fórmula barométrica:</p>
+<code class="formula">T = 288,15 − 0,0065 · h &nbsp;&nbsp; P = 1013,25 · (T / 288,15)<sup>5,256</sup> hPa<br>densidad = P / (287,05 · T)</code>
+<p>Entre 11.000 y 20.000 m la temperatura se queda en −56,5 °C y la presión baja de forma exponencial.</p>
+<h2>Ejemplo</h2>
+<p>A 1.000 m: T = 288,15 − 6,5 = 281,65 K (8,5 °C) y P = 1013,25 · (281,65 / 288,15)<sup>5,256</sup> ≈ <strong>898,8 hPa</strong>. La densidad del aire es de unos 1,112 kg/m³, un 9 % menos que a nivel del mar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El porcentaje de oxígeno del aire es siempre el mismo (un 21 %), pero al bajar la presión cada respiración lleva menos moléculas: a 3.000 m entra alrededor de un 30 % menos de oxígeno. El tiempo real cambia la presión unos pocos hPa de un día a otro; por eso puedes poner la presión a nivel del mar del día.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto baja la presión por cada 100 metros?</summary><p>Cerca del nivel del mar, unos 12 hPa por cada 100 m. Más arriba baja algo menos, porque el aire es menos denso.</p></details><details><summary>¿Por qué el barómetro de mi casa marca otra cosa?</summary><p>Los partes del tiempo dan la presión reducida al nivel del mar. Si vives en altura, la presión real (la que mide un barómetro sin ajustar) es más baja, y es la que da esta calculadora.</p></details><details><summary>¿Sirve para saber mi altitud con la presión?</summary><p>Sí, a la inversa: los altímetros barométricos usan este mismo modelo. Prueba altitudes hasta que la presión coincida con la que mides, sabiendo que el tiempo puede desviar la altitud unas decenas de metros.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../presion-hidrostatica/"><strong>Calculadora de presión hidrostática</strong><span>Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.</span></a><a class="tarjeta" href="../ley-gases-ideales/"><strong>Calculadora de la ley de los gases ideales (PV = nRT)</strong><span>Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.</span></a><a class="tarjeta" href="../presion-fuerza-area/"><strong>Calculadora de presión (fuerza entre superficie)</strong><span>Calcula la presión que ejerce una fuerza sobre una superficie (P = F / A) en pascales, kPa, bar, atmósferas, psi y kg/cm².</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "h", "tipo": "numero"}, {"id": "p0", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (isNaN(v.h) || v.h < 0) return "Pon la altitud en metros (0 o más).";
+if (v.h > 20000) return "El modelo solo llega a 20.000 metros.";
+if (!(v.p0 > 0)) return "Pon la presión a nivel del mar en hPa.";
+var T, P;
+if (v.h <= 11000) { T = 288.15 - 0.0065 * v.h; P = 101325 * Math.pow(T / 288.15, 5.25588); }
+else { T = 216.65; P = 22632.06 * Math.exp(-0.000157688 * (v.h - 11000)); }
+P = P * v.p0 / 1013.25;
+var rho = P / (287.053 * T), r = P / (v.p0 * 100);
+return [["Presión atmosférica (hPa)", P / 100, "num"], ["Presión (atm)", P / 101325, "num"],
+        ["Temperatura estándar (°C)", T - 273.15, "num"], ["Densidad del aire (kg/m³)", rho, "num"],
+        ["Oxígeno por respiración respecto al nivel del mar", r * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

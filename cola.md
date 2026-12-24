@@ -984,3 +984,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] participaciones-fondo — publicada el 2026-12-24
 - [x] rentabilidad-anualizada-dias — publicada el 2026-12-24
 - [x] ahorro-varios-objetivos — publicada el 2026-12-24
+- [x] presion-atmosferica-altitud — publicada el 2026-12-24
+- [x] campo-magnetico-solenoide — publicada el 2026-12-24
+- [x] tiempo-render-video — publicada el 2026-12-24
+- [x] calculadora-cidr-rangos — publicada el 2026-12-24
+- [x] coste-electrico-servidor — publicada el 2026-12-24

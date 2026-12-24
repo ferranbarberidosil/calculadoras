@@ -2001,4 +2001,145 @@ return r;
         ],
         "relacionadas": ["pixeles-a-centimetros", "espacio-fotos-movil", "trafico-web-hosting", "ppi-pantalla"],
     },
+    {
+        "slug": "tiempo-render-video",
+        "titulo": "Calculadora de tiempo de render de un vídeo",
+        "titulo_seo": "¿Cuánto tarda en exportarse un vídeo? Tiempo de render según resolución y fps",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tardará en exportarse un vídeo según su duración, los fotogramas por segundo, la resolución y la velocidad de render de tu ordenador.",
+        "palabras": ["tiempo de render video", "cuanto tarda en exportar un video", "tiempo exportacion premiere", "render 4k tiempo", "fps de render", "tiempo renderizado davinci"],
+        "intro": "Pon la duración del vídeo y sus fotogramas por segundo. La velocidad de render es los fotogramas por segundo que procesa tu ordenador al exportar en 1080p: la mayoría de editores la muestran en la barra de progreso, o puedes medirla con un trozo corto.",
+        "campos": [
+            {"id": "dur", "etiqueta": "Duración del vídeo", "valor": 10, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "fps", "etiqueta": "Fotogramas por segundo del vídeo", "tipo": "opciones", "valor": "30",
+             "opciones": [("24", "24 fps"), ("25", "25 fps"), ("30", "30 fps"), ("50", "50 fps"), ("60", "60 fps"), ("120", "120 fps")]},
+            {"id": "vel", "etiqueta": "Velocidad de render en 1080p", "valor": 60, "paso": "any", "min": 0, "unidad": "fps"},
+            {"id": "res", "etiqueta": "Resolución de exportación", "tipo": "opciones", "valor": "4",
+             "opciones": [("0.4444", "720p (1280×720)"), ("1", "1080p (1920×1080)"), ("1.7778", "1440p (2560×1440)"), ("4", "4K (3840×2160)"), ("16", "8K (7680×4320)")]},
+            {"id": "pas", "etiqueta": "Pasadas de codificación", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Una pasada (VBR 1 pasada, CBR)"), ("2", "Dos pasadas (VBR 2 pasadas)")]},
+        ],
+        "calculo": r"""
+if (!(v.dur > 0)) return "Pon la duración del vídeo en minutos.";
+if (!(v.vel > 0)) return "Pon la velocidad de render en fotogramas por segundo.";
+var fr = v.dur * 60 * Number(v.fps), ve = v.vel / Number(v.res), s = fr / ve * Number(v.pas);
+var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = Math.round(s % 60);
+if (ss == 60) { ss = 0; m++; } if (m == 60) { m = 0; h++; }
+return [["Tiempo de exportación", (h ? h + " h " : "") + m + " min " + ss + " s", "texto"],
+        ["Tiempo en minutos", s / 60, "num"], ["Fotogramas a renderizar", fr, "int"],
+        ["Velocidad efectiva a esa resolución (fps)", ve, "num"],
+        ["Veces la duración del vídeo", s / (v.dur * 60), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un vídeo es una serie de fotogramas: 10 minutos a 30 fps son 18.000. El tiempo de exportación es el número de fotogramas dividido por los que tu ordenador procesa cada segundo. Como el trabajo crece con los píxeles de cada fotograma, la velocidad medida en 1080p se divide por el factor de la resolución (4K tiene 4 veces los píxeles de 1080p):</p>
+<code class="formula">tiempo = duración · fps / (velocidad en 1080p / factor de resolución) · pasadas</code>
+<h2>Ejemplo</h2>
+<p>Un vídeo de 10 minutos a 30 fps son 18.000 fotogramas. Si tu equipo renderiza 60 fps en 1080p, en 4K irá a unos 15 fps: 18.000 / 15 = 1.200 s, <strong>20 minutos</strong>. Con codificación de dos pasadas, unos 40.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: los efectos, la corrección de color, la estabilización o los subtítulos animados ralentizan los tramos donde están, y la aceleración por GPU (NVENC, Quick Sync, Apple Silicon) puede hacer que el codificador escale mejor que los píxeles. Mide la velocidad con un fragmento representativo de tu proyecto.</p>
+""",
+        "faq": [
+            ("¿Cómo mido la velocidad de render?", "Exporta 30 segundos del proyecto en 1080p y cronométralo. Divide los fotogramas (30 s × fps) entre los segundos que ha tardado."),
+            ("¿Por qué tarda más que la duración del vídeo?", "Porque cada fotograma se decodifica, se le aplican los efectos y se vuelve a comprimir. Si tu equipo va a menos fps que el vídeo, la exportación dura más que el propio vídeo."),
+            ("¿Merece la pena exportar en dos pasadas?", "Da algo más de calidad con el mismo tamaño de archivo, pero tarda casi el doble. Para subir a YouTube o redes basta una pasada con buen bitrate."),
+        ],
+        "relacionadas": ["bitrate-streaming-obs", "fps-a-milisegundos", "tiempo-transferencia-usb"],
+    },
+    {
+        "slug": "calculadora-cidr-rangos",
+        "titulo": "Calculadora VLSM: dividir una red en subredes CIDR de distinto tamaño",
+        "titulo_seo": "Calculadora VLSM: subredes CIDR según los hosts de cada una",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Divide un rango de IP en subredes CIDR de distintos tamaños (VLSM) según los equipos que necesita cada una: prefijo, rango útil y broadcast.",
+        "palabras": ["calculadora vlsm", "dividir red en subredes", "subnetting vlsm", "subredes cidr distintos tamaños", "calcular subredes por hosts", "vlsm ejercicios"],
+        "intro": "Escribe la red que quieres repartir (por ejemplo 192.168.1.0/24) y, separados por comas, cuántos equipos necesita cada subred. Las subredes se asignan de mayor a menor, como se hace en VLSM.",
+        "campos": [
+            {"id": "red", "etiqueta": "Red a dividir", "tipo": "texto", "valor": "192.168.1.0/24", "ejemplo": "10.0.0.0/16"},
+            {"id": "hs", "etiqueta": "Equipos de cada subred", "tipo": "texto", "valor": "100, 50, 20, 10", "ejemplo": "100, 50, 20, 10"},
+        ],
+        "calculo": r"""
+var m = String(v.red).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\s*\/\s*(\d{1,2})$/);
+if (!m) return "Escribe la red con su prefijo, por ejemplo 192.168.1.0/24.";
+var o = [1, 2, 3, 4].map(function (k) { return Number(m[k]); }), pre = Number(m[5]);
+if (o.some(function (x) { return x > 255; }) || pre > 30) return "La IP o el prefijo no son válidos (prefijo de 0 a 30).";
+var hs = String(v.hs).split(/[,;\s]+/).filter(function (x) { return x !== ""; }).map(Number);
+if (!hs.length || hs.some(function (x) { return !(x >= 1) || Math.floor(x) != x; })) return "Escribe cuántos equipos necesita cada subred, con números enteros separados por comas.";
+var tam = Math.pow(2, 32 - pre), base = (o[0] * 16777216 + o[1] * 65536 + o[2] * 256 + o[3]);
+base = base - (base % tam);
+function ip(n) { return [Math.floor(n / 16777216) % 256, Math.floor(n / 65536) % 256, Math.floor(n / 256) % 256, n % 256].join("."); }
+var orden = hs.map(function (h, i) { return [h, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+var pos = base, res = [], usado = 0;
+for (var k = 0; k < orden.length; k++) {
+  var h = orden[k][0], bits = Math.max(2, Math.ceil(Math.log2(h + 2))), t = Math.pow(2, bits);
+  if (pos + t > base + tam) return "No caben: la subred para " + h + " equipos necesita " + t + " direcciones y ya no quedan suficientes en " + ip(base) + "/" + pre + ".";
+  res.push(["Subred para " + h + " equipos", ip(pos) + "/" + (32 - bits) + " · útiles " + ip(pos + 1) + " – " + ip(pos + t - 2) + " (" + (t - 2) + ") · broadcast " + ip(pos + t - 1), "texto"]);
+  pos += t; usado += t;
+}
+res.push(["Direcciones usadas", usado + " de " + tam + " (" + (usado / tam * 100).toFixed(1).replace(".", ",") + " %)", "texto"]);
+res.push(["Espacio libre", tam - usado > 0 ? ip(pos) + " – " + ip(base + tam - 1) + " (" + (tam - usado) + " direcciones)" : "Ninguno", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es VLSM</h2>
+<p>VLSM (máscaras de subred de longitud variable) consiste en dar a cada subred solo el tamaño que necesita, en vez de partir la red en trozos iguales. Así no se desperdician direcciones.</p>
+<h2>Cómo se calcula</h2>
+<p>Cada subred necesita los equipos más 2 direcciones (la de red y la de broadcast), redondeado a la potencia de 2 siguiente. El prefijo es 32 menos el exponente:</p>
+<code class="formula">tamaño = 2<sup>b</sup> ≥ equipos + 2 &nbsp;&nbsp; prefijo = 32 − b</code>
+<p>Las subredes se colocan de la mayor a la menor, una detrás de otra, para que todas queden alineadas en su límite.</p>
+<h2>Ejemplo</h2>
+<p>En 192.168.1.0/24 con 100, 50, 20 y 10 equipos: 100 + 2 → 128 direcciones (/25, de .0 a .127); 50 + 2 → 64 (/26, de .128 a .191); 20 + 2 → 32 (/27, de .192 a .223); 10 + 2 → 16 (/28, de .224 a .239). Quedan libres 16 direcciones, de .240 a .255.</p>
+""",
+        "faq": [
+            ("¿Por qué se suman 2 a los equipos?", "Porque la primera dirección de cada subred identifica la red y la última es el broadcast: ninguna de las dos se puede dar a un equipo."),
+            ("¿Cuento el router como un equipo?", "Sí. La puerta de enlace ocupa una dirección útil de la subred, igual que impresoras, puntos de acceso o cámaras."),
+            ("¿Por qué se ordenan de mayor a menor?", "Para que cada subred empiece en un múltiplo de su tamaño. Si se pusiera antes una pequeña, la grande tendría que saltar hasta el siguiente límite y se perderían direcciones."),
+        ],
+        "relacionadas": ["calculadora-subredes-ip", "calculadora-ipv6", "ancho-banda-necesario"],
+    },
+    {
+        "slug": "coste-electrico-servidor",
+        "titulo": "Calculadora del consumo y coste de luz de un servidor casero o NAS",
+        "titulo_seo": "¿Cuánto gasta de luz un NAS o servidor casero al año?",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y el coste de luz al mes y al año de un servidor casero, un NAS o un miniPC encendido todo el día, con su consumo en reposo y en carga.",
+        "palabras": ["consumo nas al año", "cuanto gasta un servidor casero", "coste luz servidor 24 horas", "consumo homelab", "nas consumo electrico", "gasto electrico raspberry pi"],
+        "intro": "Pon lo que consume el equipo en reposo y trabajando (lo ves con un enchufe medidor o en la ficha técnica), cuántas horas al día está encendido y cuántas de ellas trabaja de verdad. El precio del kWh lo encuentras en tu factura.",
+        "campos": [
+            {"id": "wr", "etiqueta": "Consumo en reposo", "valor": 30, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "wc", "etiqueta": "Consumo con carga", "valor": 60, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "he", "etiqueta": "Horas encendido al día", "valor": 24, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "hc", "etiqueta": "Horas con carga al día", "valor": 2, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (isNaN(v.wr) || v.wr < 0 || isNaN(v.wc) || v.wc < 0) return "Pon el consumo en vatios en reposo y con carga.";
+if (!(v.he > 0) || v.he > 24) return "Pon las horas que está encendido al día (de 0 a 24).";
+if (isNaN(v.hc) || v.hc < 0 || v.hc > v.he) return "Las horas con carga no pueden ser más que las horas encendido.";
+if (isNaN(v.p) || v.p < 0) return "Pon el precio del kWh de tu factura.";
+var wh = v.wr * (v.he - v.hc) + v.wc * v.hc, kwh = wh * 365 / 1000;
+return [["Coste al año", kwh * v.p, "eur"], ["Coste al mes", kwh * v.p / 12, "eur"],
+        ["Consumo al año (kWh)", kwh, "num"], ["Consumo al día (kWh)", wh / 1000, "num"],
+        ["Consumo medio (W)", wh / 24, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman los vatios-hora de cada día (las horas en reposo por su consumo más las horas con carga por el suyo), se pasan a kWh y se multiplican por 365 días y por el precio de la luz:</p>
+<code class="formula">kWh/año = [W reposo · (h encendido − h carga) + W carga · h carga] · 365 / 1000<br>coste = kWh/año · precio del kWh</code>
+<h2>Ejemplo</h2>
+<p>Un NAS que gasta 30 W en reposo y 60 W durante 2 horas al día: 30 · 22 + 60 · 2 = 780 Wh al día, 284,7 kWh al año. A 0,15 €/kWh son <strong>42,71 € al año</strong>, unos 3,56 € al mes.</p>
+<h2>Cómo reducirlo</h2>
+<ul>
+<li>Deja que los discos duros entren en reposo cuando no se usan: cada disco de 3,5" gasta de 5 a 8 W girando.</li>
+<li>Un miniPC o una Raspberry Pi gasta de 3 a 15 W, frente a los 50-100 W de un ordenador de sobremesa reciclado.</li>
+<li>Si no lo necesitas de noche, programa el apagado y el encendido automático.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cuánto consume un NAS de dos bahías?", "Entre 10 y 25 W con los discos girando y menos de 10 W con los discos en reposo, según el modelo y los discos."),
+            ("¿Qué precio de la luz pongo?", "El término de energía de tu factura, con impuestos, dividido entre los kWh. Si tienes discriminación horaria y el servidor está siempre encendido, usa una media de los tres periodos."),
+            ("¿La fuente de alimentación influye?", "Sí. Una fuente sobredimensionada trabaja con poca carga y rinde peor. Mide el consumo en el enchufe, que ya incluye esas pérdidas."),
+        ],
+        "relacionadas": ["consumo-ordenador", "autonomia-sai", "raid-capacidad", "consumo-electrico"],
+    },
 ]

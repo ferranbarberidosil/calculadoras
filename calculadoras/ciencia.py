@@ -1925,4 +1925,89 @@ return [["Nivel de ruido a esa distancia (dB)", l2, "num"], ["Atenuación (dB)",
         ],
         "relacionadas": ["decibelios-sumar", "efecto-doppler", "ondas-estacionarias-cuerda"],
     },
+    {
+        "slug": "presion-atmosferica-altitud",
+        "titulo": "Calculadora de presión atmosférica según la altitud",
+        "titulo_seo": "Presión atmosférica y densidad del aire según la altitud (atmósfera estándar)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la presión atmosférica, la temperatura y la densidad del aire a una altitud con el modelo de la atmósfera estándar internacional (ISA).",
+        "palabras": ["presion atmosferica altitud", "presion segun altura", "densidad del aire altitud", "atmosfera estandar", "presion a 2000 metros", "hpa altitud", "oxigeno en altura"],
+        "intro": "Pon la altitud en metros sobre el nivel del mar. Si conoces la presión de hoy a nivel del mar (la que dan los partes del tiempo), cámbiala; si no, deja 1013,25 hPa, la de la atmósfera estándar.",
+        "campos": [
+            {"id": "h", "etiqueta": "Altitud", "valor": 1000, "paso": "any", "min": 0, "max": 20000, "unidad": "m"},
+            {"id": "p0", "etiqueta": "Presión a nivel del mar", "valor": 1013.25, "paso": "any", "min": 0, "unidad": "hPa"},
+        ],
+        "calculo": r"""
+if (isNaN(v.h) || v.h < 0) return "Pon la altitud en metros (0 o más).";
+if (v.h > 20000) return "El modelo solo llega a 20.000 metros.";
+if (!(v.p0 > 0)) return "Pon la presión a nivel del mar en hPa.";
+var T, P;
+if (v.h <= 11000) { T = 288.15 - 0.0065 * v.h; P = 101325 * Math.pow(T / 288.15, 5.25588); }
+else { T = 216.65; P = 22632.06 * Math.exp(-0.000157688 * (v.h - 11000)); }
+P = P * v.p0 / 1013.25;
+var rho = P / (287.053 * T), r = P / (v.p0 * 100);
+return [["Presión atmosférica (hPa)", P / 100, "num"], ["Presión (atm)", P / 101325, "num"],
+        ["Temperatura estándar (°C)", T - 273.15, "num"], ["Densidad del aire (kg/m³)", rho, "num"],
+        ["Oxígeno por respiración respecto al nivel del mar", r * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>La atmósfera estándar</h2>
+<p>La atmósfera estándar internacional (ISA) es un modelo de referencia que usan la aviación y la meteorología: a nivel del mar hay 1013,25 hPa y 15 °C, y la temperatura baja 6,5 °C por cada 1.000 m hasta los 11.000 m. Con eso, la presión sale de la fórmula barométrica:</p>
+<code class="formula">T = 288,15 − 0,0065 · h &nbsp;&nbsp; P = 1013,25 · (T / 288,15)<sup>5,256</sup> hPa<br>densidad = P / (287,05 · T)</code>
+<p>Entre 11.000 y 20.000 m la temperatura se queda en −56,5 °C y la presión baja de forma exponencial.</p>
+<h2>Ejemplo</h2>
+<p>A 1.000 m: T = 288,15 − 6,5 = 281,65 K (8,5 °C) y P = 1013,25 · (281,65 / 288,15)<sup>5,256</sup> ≈ <strong>898,8 hPa</strong>. La densidad del aire es de unos 1,112 kg/m³, un 9 % menos que a nivel del mar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El porcentaje de oxígeno del aire es siempre el mismo (un 21 %), pero al bajar la presión cada respiración lleva menos moléculas: a 3.000 m entra alrededor de un 30 % menos de oxígeno. El tiempo real cambia la presión unos pocos hPa de un día a otro; por eso puedes poner la presión a nivel del mar del día.</p>
+""",
+        "faq": [
+            ("¿Cuánto baja la presión por cada 100 metros?", "Cerca del nivel del mar, unos 12 hPa por cada 100 m. Más arriba baja algo menos, porque el aire es menos denso."),
+            ("¿Por qué el barómetro de mi casa marca otra cosa?", "Los partes del tiempo dan la presión reducida al nivel del mar. Si vives en altura, la presión real (la que mide un barómetro sin ajustar) es más baja, y es la que da esta calculadora."),
+            ("¿Sirve para saber mi altitud con la presión?", "Sí, a la inversa: los altímetros barométricos usan este mismo modelo. Prueba altitudes hasta que la presión coincida con la que mides, sabiendo que el tiempo puede desviar la altitud unas decenas de metros."),
+        ],
+        "relacionadas": ["presion-hidrostatica", "ley-gases-ideales", "presion-fuerza-area"],
+    },
+    {
+        "slug": "campo-magnetico-solenoide",
+        "titulo": "Calculadora del campo magnético de un solenoide o bobina",
+        "titulo_seo": "Campo magnético de un solenoide: B = μ·N·I/L e inductancia",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el campo magnético dentro de un solenoide o bobina según las espiras, la corriente, la longitud y el núcleo, y su inductancia aproximada.",
+        "palabras": ["campo magnetico solenoide", "campo magnetico bobina", "formula solenoide", "b = mu n i / l", "inductancia bobina", "electroiman calcular", "teslas bobina"],
+        "intro": "Pon el número de espiras, la corriente que pasa por el hilo y la longitud de la bobina. Si tiene núcleo de hierro o ferrita, pon su permeabilidad relativa; con aire es 1. El diámetro solo hace falta para la inductancia.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de espiras", "valor": 500, "paso": "any", "min": 0},
+            {"id": "i", "etiqueta": "Corriente", "valor": 2, "paso": "any", "min": 0, "unidad": "A"},
+            {"id": "l", "etiqueta": "Longitud de la bobina", "valor": 25, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "d", "etiqueta": "Diámetro de la bobina", "valor": 2, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "mr", "etiqueta": "Permeabilidad relativa del núcleo", "valor": 1, "paso": "any", "min": 1,
+             "ayuda": "Aire o plástico: 1. Ferrita: de 100 a 2.000. Hierro dulce: hasta unos 5.000 (baja mucho cerca de la saturación)."},
+        ],
+        "calculo": r"""
+if (!(v.n > 0) || !(v.l > 0)) return "Pon el número de espiras y la longitud de la bobina.";
+if (isNaN(v.i)) return "Pon la corriente en amperios.";
+var mu0 = 1.25663706212e-6, mr = v.mr >= 1 ? v.mr : 1, L = v.l / 100;
+var nm = v.n / L, H = nm * v.i, B = mu0 * mr * H;
+var res = [["Campo magnético (mT)", B * 1000, "num"], ["Campo magnético (T)", B, "num"], ["Campo magnético (gauss)", B * 10000, "num"],
+           ["Intensidad de campo H (A/m)", H, "num"], ["Espiras por metro", nm, "num"]];
+if (v.d > 0) { var A = Math.PI * Math.pow(v.d / 200, 2); res.push(["Inductancia aproximada (mH)", mu0 * mr * v.n * v.n * A / L * 1000, "num"]); }
+return res;
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>Dentro de un solenoide largo, el campo magnético es casi uniforme y vale:</p>
+<code class="formula">B = μ<sub>0</sub> · μ<sub>r</sub> · N · I / L</code>
+<p>donde μ<sub>0</sub> = 4π·10<sup>−7</sup> T·m/A es la permeabilidad del vacío, μ<sub>r</sub> la del núcleo, N las espiras, I la corriente y L la longitud. La inductancia de la bobina se aproxima con L<sub>ind</sub> = μ<sub>0</sub> · μ<sub>r</sub> · N² · A / L, siendo A el área de la sección.</p>
+<h2>Ejemplo</h2>
+<p>500 espiras en 25 cm con 2 A: n = 2.000 espiras/m y B = 4π·10<sup>−7</sup> · 2.000 · 2 ≈ <strong>5,03 mT</strong> (50 gauss), unas 100 veces el campo magnético de la Tierra. Con 2 cm de diámetro, la inductancia es de unos 0,39 mH.</p>
+<h2>Limitaciones</h2>
+<p>La fórmula es exacta para un solenoide mucho más largo que ancho; en bobinas cortas el campo en el centro es menor y en los extremos baja a la mitad. Con núcleo de hierro, el material se satura (por encima de 1,5-2 T) y el campo deja de crecer con la corriente.</p>
+""",
+        "faq": [
+            ("¿Cómo hago un electroimán más fuerte?", "Más espiras, más corriente o un núcleo de hierro. El núcleo multiplica el campo cientos o miles de veces hasta que se satura."),
+            ("¿Qué es un tesla?", "La unidad del campo magnético. Un imán de nevera tiene unos 5 mT y una resonancia magnética, de 1,5 a 3 T. 1 T son 10.000 gauss."),
+            ("¿Importa el grosor del hilo?", "No para el campo, que depende de los amperios-vuelta. Pero un hilo fino tiene más resistencia y se calienta: limita la corriente que puedes pasar."),
+        ],
+        "relacionadas": ["ley-coulomb", "transformador-espiras", "potencia-electrica-energia", "carga-condensador-rc"],
+    },
 ]
