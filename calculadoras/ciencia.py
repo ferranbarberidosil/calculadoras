@@ -3308,4 +3308,193 @@ return r;
         ],
         "relacionadas": ["fuerza-gravitatoria", "velocidad-orbital-escape", "tercera-ley-kepler", "segunda-ley-newton"],
     },
+    {
+        "slug": "gravedad-latitud-altitud",
+        "titulo": "Calculadora de la gravedad según la latitud y la altitud",
+        "titulo_seo": "Gravedad en un lugar de la Tierra según la latitud y la altura sobre el mar",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la aceleración de la gravedad en cualquier punto de la Tierra según la latitud y la altitud, con la fórmula internacional WGS 84 y la corrección de aire libre.",
+        "palabras": ["gravedad segun latitud", "valor de g en mi ciudad", "gravedad altitud", "formula internacional de la gravedad", "gravedad en el ecuador y en los polos", "g madrid 9,8"],
+        "intro": "Pon la latitud del lugar (positiva o negativa, da igual el hemisferio) y su altitud sobre el nivel del mar. Para Madrid, por ejemplo, unos 40,4° y 650 m.",
+        "campos": [
+            {"id": "lat", "etiqueta": "Latitud", "valor": 40.4, "paso": "any", "min": -90, "max": 90, "unidad": "°"},
+            {"id": "h", "etiqueta": "Altitud sobre el nivel del mar", "valor": 650, "paso": "any", "unidad": "m"},
+            {"id": "m", "etiqueta": "Masa de un objeto o persona (opcional, para ver su peso)", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.lat >= -90 && v.lat <= 90)) return "La latitud tiene que estar entre −90° y 90°.";
+if (!(v.h > -11000 && v.h < 100000)) return "Pon una altitud razonable, en metros.";
+var s2 = Math.pow(Math.sin(v.lat * Math.PI / 180), 2);
+var g0 = 9.7803253359 * (1 + 0.00193185265241 * s2) / Math.sqrt(1 - 0.00669437999013 * s2);
+var g = g0 - 3.086e-6 * v.h;
+function f5(x) { return x.toFixed(5).replace(".", ","); }
+var r = [["Gravedad en ese lugar (m/s²)", f5(g), "texto"], ["Gravedad al nivel del mar en esa latitud (m/s²)", f5(g0), "texto"],
+         ["Diferencia con la gravedad estándar de 9,80665 m/s²", (g / 9.80665 - 1) * 100, "pct"]];
+if (v.m > 0) { r.push(["Peso del objeto (newtons)", v.m * g, "num"]);
+  r.push(["Lo que marcaría una báscula de muelle calibrada con la gravedad estándar (kg)", (v.m * g / 9.80665).toFixed(3).replace(".", ","), "texto"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La gravedad no es igual en toda la Tierra: es menor en el ecuador, porque allí el planeta gira más rápido y estamos más lejos del centro, y mayor en los polos. Se usa la <strong>fórmula de Somigliana</strong> con los parámetros del elipsoide WGS 84, la que usan el GPS y la geodesia:</p>
+<code class="formula">g₀ = 9,7803253359 × (1 + 0,00193185265241 × sen²φ) / √(1 − 0,00669437999013 × sen²φ)<br>g = g₀ − 0,000003086 × altitud (m)</code>
+<p>La segunda línea es la <strong>corrección de aire libre</strong>: la gravedad baja unos 0,3086 mGal por cada metro que se sube (3,086 × 10⁻⁶ m/s²). No tiene en cuenta la masa de las montañas ni las variaciones del subsuelo, que cambian el resultado en la cuarta o quinta cifra decimal.</p>
+<h2>Ejemplo</h2>
+<p>En Madrid (40,4° de latitud y 650 m de altitud), la gravedad al nivel del mar sería 9,80205 m/s², y con la altura queda en <strong>unos 9,8000 m/s²</strong>, un 0,07 % menos que la estándar de 9,80665. En el ecuador al nivel del mar es 9,78033 m/s² y en los polos, 9,83218 m/s².</p>
+<h2>Cómo interpretarlo</h2>
+<p>La diferencia entre el ecuador y los polos es de un 0,5 %: una persona de 70 kg pesa unos 3,6 newtons más en el polo, como si tuviera 370 gramos más. Una báscula de muelle o electrónica mide la fuerza, así que marcaría algo distinto según el lugar si no se calibra allí; una balanza de platillos, que compara masas, marca lo mismo en todas partes.</p>
+""",
+        "faq": [
+            ("¿Cuánto vale la gravedad en España?", "Entre unos 9,795 y 9,804 m/s² según la latitud y la altitud. En la costa de Cádiz es algo menor que en la del Cantábrico, y en la montaña, menor que en la costa."),
+            ("¿Por qué la gravedad es menor en el ecuador?", "Por dos razones: la Tierra está achatada, así que en el ecuador estás más lejos del centro, y el giro del planeta produce allí la mayor fuerza centrífuga, que resta a la atracción."),
+            ("¿Qué es la gravedad estándar?", "Es el valor convencional de 9,80665 m/s² que se usa para definir unidades como el kilogramo-fuerza. Corresponde aproximadamente a la gravedad a 45° de latitud al nivel del mar."),
+        ],
+        "relacionadas": ["fuerza-gravitatoria", "peso-en-otros-planetas", "caida-libre", "presion-atmosferica-altitud"],
+    },
+    {
+        "slug": "radiacion-stefan-boltzmann",
+        "titulo": "Calculadora de radiación térmica con la ley de Stefan-Boltzmann",
+        "titulo_seo": "Ley de Stefan-Boltzmann: potencia que radia un cuerpo según su temperatura",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la potencia que radia un cuerpo según su temperatura, su superficie y su emisividad con la ley de Stefan-Boltzmann, y el calor neto que intercambia con el entorno.",
+        "palabras": ["ley de stefan boltzmann", "potencia radiada cuerpo negro", "radiacion termica calculadora", "emisividad", "calor por radiacion", "p = e sigma a t4"],
+        "intro": "Pon la temperatura de la superficie del cuerpo, su área, su emisividad (1 para un cuerpo negro) y la temperatura del entorno.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura de la superficie", "valor": 34, "paso": "any"},
+            {"id": "u", "etiqueta": "Unidad de las temperaturas", "tipo": "opciones", "valor": "C",
+             "opciones": [("C", "Grados Celsius (°C)"), ("K", "Kelvin (K)")]},
+            {"id": "a", "etiqueta": "Superficie que radia", "valor": 1.8, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "e", "etiqueta": "Emisividad (0 a 1)", "valor": 0.98, "paso": "any", "min": 0, "max": 1,
+             "ayuda": "Cuerpo negro: 1. Piel humana: 0,98. Pintura mate o ladrillo: 0,9. Acero oxidado: 0,8. Aluminio pulido: 0,05."},
+            {"id": "ta", "etiqueta": "Temperatura del entorno (paredes, cielo…)", "valor": 20, "paso": "any"},
+        ],
+        "calculo": r"""
+var k = v.u === "K" ? 0 : 273.15, T = v.t + k, Ta = v.ta + k;
+if (!(T > 0) || !(Ta >= 0)) return "Las temperaturas tienen que estar por encima del cero absoluto.";
+if (!(v.a > 0)) return "Pon la superficie.";
+if (!(v.e > 0 && v.e <= 1)) return "La emisividad tiene que estar entre 0 y 1.";
+var s = 5.670374419e-8;
+var M = v.e * s * Math.pow(T, 4), P = M * v.a, Pn = v.e * s * v.a * (Math.pow(T, 4) - Math.pow(Ta, 4));
+return [["Potencia radiada (W)", P, "num"], ["Calor neto que pierde por radiación (W)", Pn, "num"],
+        ["Potencia radiada por m² (W/m²)", M, "num"], ["Energía neta en una hora (kJ)", Pn * 3.6, "num"],
+        ["Longitud de onda de máxima emisión (µm)", 2897.771955 / T, "num"], ["Temperatura de la superficie (K)", T, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Todo cuerpo por encima del cero absoluto emite radiación térmica. La <strong>ley de Stefan-Boltzmann</strong> dice que la potencia crece con la cuarta potencia de la temperatura absoluta:</p>
+<code class="formula">P = ε · σ · A · T⁴<br>P neta = ε · σ · A · (T⁴ − T entorno⁴)</code>
+<p>σ = 5,670374419 × 10⁻⁸ W/(m²·K⁴) es la constante de Stefan-Boltzmann (valor del CODATA), ε la emisividad, A la superficie y T la temperatura en kelvin. La potencia neta es lo que el cuerpo pierde de verdad, porque a la vez absorbe la radiación de lo que le rodea. También se da la longitud de onda en la que más emite, con la ley de Wien.</p>
+<h2>Ejemplo</h2>
+<p>Una persona desnuda con la piel a 34 °C (307,15 K), 1,8 m² de piel y emisividad 0,98 en una habitación a 20 °C radia 890 W, pero recibe casi lo mismo de las paredes: la pérdida neta es de <strong>unos 150 W</strong>, más que todo su metabolismo en reposo. Por eso una habitación con paredes frías da sensación de frío aunque el aire esté templado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como depende de T⁴, doblar la temperatura absoluta multiplica la radiación por 16. A temperatura ambiente la radiación es infrarroja e invisible (unos 10 µm); a partir de unos 800 K (525 °C) un objeto empieza a verse rojo. La fórmula de la potencia neta supone que el entorno rodea al cuerpo y es mucho mayor que él.</p>
+""",
+        "faq": [
+            ("¿Qué es un cuerpo negro?", "Un cuerpo ideal que absorbe toda la radiación que le llega y emite la máxima posible a su temperatura. Tiene emisividad 1; los cuerpos reales emiten una fracción, su emisividad."),
+            ("¿Por qué hay que usar kelvin?", "Porque la ley depende de la temperatura absoluta, contada desde el cero absoluto. Con grados Celsius la cuarta potencia daría resultados sin sentido."),
+            ("¿Cuánta energía radia el Sol?", "Su superficie, a unos 5.772 K, radia unos 63 millones de vatios por metro cuadrado; en total, unos 3,8 × 10²⁶ W."),
+        ],
+        "relacionadas": ["ley-de-wien-temperatura", "ley-enfriamiento-newton", "calor-especifico", "energia-foton"],
+    },
+    {
+        "slug": "ley-de-wien-temperatura",
+        "titulo": "Calculadora de la ley de Wien: temperatura y color de máxima emisión",
+        "titulo_seo": "Ley de desplazamiento de Wien: temperatura de una estrella según su longitud de onda",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la temperatura de una estrella o un cuerpo caliente a partir de la longitud de onda de máxima emisión con la ley de Wien, o esa longitud de onda a partir de la temperatura.",
+        "palabras": ["ley de wien", "ley de desplazamiento de wien", "temperatura estrella longitud de onda", "lambda max temperatura", "constante de wien", "color de una estrella temperatura"],
+        "intro": "Elige qué conoces: la longitud de onda en la que el cuerpo emite más (el pico de su espectro) o su temperatura.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué conoces", "tipo": "opciones", "valor": "l",
+             "opciones": [("l", "La longitud de onda de máxima emisión"), ("t", "La temperatura")]},
+            {"id": "lam", "etiqueta": "Longitud de onda de máxima emisión", "valor": 502, "paso": "any", "min": 0, "unidad": "nm",
+             "segun": {"modo": {"t": None}}},
+            {"id": "t", "etiqueta": "Temperatura", "valor": 5772, "paso": "any", "min": 0, "unidad": "K",
+             "segun": {"modo": {"l": None}}},
+        ],
+        "calculo": r"""
+var b = 2897771.955, T, L;
+if (v.modo === "t") { if (!(v.t > 0)) return "Pon una temperatura en kelvin mayor que cero."; T = v.t; L = b / T; }
+else { if (!(v.lam > 0)) return "Pon la longitud de onda en nanómetros."; L = v.lam; T = b / L; }
+var zona = L < 10 ? "Rayos X" : L < 380 ? "Ultravioleta" : L < 450 ? "Visible: violeta" : L < 495 ? "Visible: azul" :
+  L < 570 ? "Visible: verde" : L < 590 ? "Visible: amarillo" : L < 620 ? "Visible: naranja" : L < 750 ? "Visible: rojo" :
+  L < 3000 ? "Infrarrojo cercano" : L < 1e6 ? "Infrarrojo medio o lejano" : "Microondas";
+return [["Temperatura (K)", T, "num"], ["Temperatura (°C)", T - 273.15, "num"], ["Longitud de onda de máxima emisión (nm)", L, "num"],
+        ["Longitud de onda de máxima emisión (µm)", L / 1000, "num"], ["Zona del espectro del pico", zona, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La <strong>ley de desplazamiento de Wien</strong> dice que cuanto más caliente está un cuerpo negro, más corta es la longitud de onda en la que emite con más intensidad:</p>
+<code class="formula">λ máx = b / T<br>T = b / λ máx</code>
+<p>b = 2,897771955 × 10⁻³ m·K es la constante de Wien (valor del CODATA), que con la longitud de onda en nanómetros es 2.897.771,955 nm·K, y T es la temperatura en kelvin.</p>
+<h2>Ejemplo</h2>
+<p>El espectro del Sol tiene su máximo hacia los 502 nm, en el verde azulado: 2.897.772 / 502 = <strong>unos 5.772 K</strong>, la temperatura efectiva de su superficie. El cuerpo humano, a unos 310 K, emite sobre todo hacia los 9.350 nm (9,35 µm), en el infrarrojo: por eso las cámaras térmicas trabajan en esa zona.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las estrellas más frías, de unos 3.000 K, tienen el pico en el infrarrojo cercano y se ven rojizas; las más calientes, de más de 10.000 K, lo tienen en el ultravioleta y se ven azuladas. Aunque el pico del Sol caiga en el verde, emite en todos los colores a la vez y lo vemos blanco. Los cuerpos reales no son negros perfectos, así que el resultado es una aproximación de su temperatura.</p>
+""",
+        "faq": [
+            ("¿Por qué el Sol no se ve verde si su pico está en el verde?", "Porque emite con mucha intensidad en todo el espectro visible, y la mezcla de todos los colores la vemos blanca. Su máximo en el verde es poco marcado."),
+            ("¿Qué temperatura tiene una estrella azul?", "Más de 10.000 K. Rigel, por ejemplo, ronda los 12.000 K, con el pico de emisión en el ultravioleta, hacia los 240 nm."),
+            ("¿Sirve para saber la temperatura de un metal al rojo?", "Da una idea: un metal al rojo oscuro está a unos 800 K, pero su pico está en el infrarrojo (unos 3.600 nm); lo que vemos es solo la cola de su espectro en el rojo."),
+        ],
+        "relacionadas": ["radiacion-stefan-boltzmann", "energia-foton", "frecuencia-longitud-onda", "efecto-fotoelectrico"],
+    },
+    {
+        "slug": "ley-lambert-beer-absorbancia",
+        "titulo": "Calculadora de la ley de Lambert-Beer: absorbancia y concentración",
+        "titulo_seo": "Ley de Lambert-Beer: concentración a partir de la absorbancia (A = ε·l·c)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la concentración de una disolución a partir de la absorbancia o la transmitancia con la ley de Lambert-Beer, o la absorbancia que tendrá una concentración.",
+        "palabras": ["ley de lambert beer", "absorbancia concentracion", "a = e l c", "coeficiente de extincion molar", "transmitancia absorbancia", "espectrofotometria calculadora"],
+        "intro": "Elige qué has medido o qué quieres saber, y pon el coeficiente de absortividad molar de la sustancia a esa longitud de onda y el paso óptico de la cubeta (normalmente 1 cm).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "c",
+             "opciones": [("c", "La concentración a partir de la absorbancia"), ("tr", "La concentración a partir de la transmitancia (%)"),
+                          ("a", "La absorbancia a partir de la concentración")]},
+            {"id": "ab", "etiqueta": "Absorbancia medida", "valor": 0.5, "paso": "any", "min": 0,
+             "segun": {"modo": {"tr": None, "a": None}}},
+            {"id": "tp", "etiqueta": "Transmitancia medida", "valor": 31.6, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"modo": {"c": None, "a": None}}},
+            {"id": "cc", "etiqueta": "Concentración", "valor": 80, "paso": "any", "min": 0, "unidad": "µmol/l",
+             "segun": {"modo": {"c": None, "tr": None}}},
+            {"id": "eps", "etiqueta": "Absortividad molar (ε)", "valor": 6220, "paso": "any", "min": 0, "unidad": "l/(mol·cm)",
+             "ayuda": "Depende de la sustancia y de la longitud de onda. Por ejemplo, el NADH a 340 nm tiene 6.220 l/(mol·cm)."},
+            {"id": "l", "etiqueta": "Paso óptico de la cubeta", "valor": 1, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+if (!(v.eps > 0)) return "Pon la absortividad molar.";
+if (!(v.l > 0)) return "Pon el paso óptico de la cubeta.";
+var A, c;
+if (v.modo === "a") { if (!(v.cc >= 0)) return "Pon la concentración."; c = v.cc / 1e6; A = v.eps * v.l * c; }
+else {
+  if (v.modo === "tr") { if (!(v.tp > 0 && v.tp <= 100)) return "La transmitancia tiene que estar entre 0 y 100 %."; A = -Math.log10(v.tp / 100); }
+  else { if (!(v.ab >= 0)) return "Pon la absorbancia."; A = v.ab; }
+  c = A / (v.eps * v.l);
+}
+var r = [];
+if (v.modo === "a") r.push(["Absorbancia", A, "num"]);
+r.push(["Concentración (µmol/l)", c * 1e6, "num"], ["Concentración (mmol/l)", c * 1e3, "num"],
+       ["Concentración (mol/l)", c.toExponential(3).replace(".", ","), "texto"]);
+if (v.modo !== "a") r.push(["Absorbancia", A, "num"]);
+r.push(["Transmitancia (%)", Math.pow(10, -A) * 100, "num"], ["Luz absorbida (%)", (1 - Math.pow(10, -A)) * 100, "num"]);
+if (A > 2) r.push(["Aviso", "Absorbancia muy alta: diluye la muestra para que quede entre 0,1 y 1", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La <strong>ley de Lambert-Beer</strong> relaciona la luz que absorbe una disolución con su concentración. La absorbancia es proporcional a la concentración, al camino que recorre la luz y a lo bien que absorbe la sustancia a esa longitud de onda:</p>
+<code class="formula">A = ε · l · c<br>c = A / (ε · l)<br>A = −log₁₀ (T), con la transmitancia T entre 0 y 1</code>
+<p>ε es la absortividad molar (coeficiente de extinción molar) en l/(mol·cm), l el paso óptico en cm y c la concentración en mol/l.</p>
+<h2>Ejemplo</h2>
+<p>Una muestra de NADH medida a 340 nm en una cubeta de 1 cm da una absorbancia de 0,5. Con ε = 6.220 l/(mol·cm): c = 0,5 / 6.220 = 8,04 × 10⁻⁵ mol/l, es decir, <strong>80,4 µmol/l</strong>. Esa absorbancia significa que pasa el 31,6 % de la luz.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La ley se cumple bien con disoluciones diluidas y absorbancias entre 0,1 y 1. Por encima de 1,5 o 2 llega tan poca luz al detector que la medida pierde precisión: diluye la muestra y multiplica luego el resultado por la dilución. Si no conoces ε, prepara una recta de calibrado con patrones de concentración conocida.</p>
+""",
+        "faq": [
+            ("¿Qué es la absorbancia?", "Una medida, sin unidades, de cuánta luz absorbe una muestra. Una absorbancia de 1 deja pasar el 10 % de la luz, y una de 2, el 1 %."),
+            ("¿Cómo paso de transmitancia a absorbancia?", "A = −log₁₀ (T), con T en tanto por uno. Una transmitancia del 50 % equivale a una absorbancia de 0,301."),
+            ("¿Cuándo deja de cumplirse la ley de Lambert-Beer?", "Con concentraciones altas, en las que las moléculas interactúan entre sí, con muestras turbias que dispersan la luz y con luz poco monocromática."),
+        ],
+        "relacionadas": ["dilucion-concentracion", "molaridad-disolucion", "ph-concentracion", "masa-molar"],
+    },
 ]

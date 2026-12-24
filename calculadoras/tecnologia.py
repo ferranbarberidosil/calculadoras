@@ -3633,4 +3633,53 @@ return [["Minutos de grabación", min, "int"], ["Tiempo en horas y minutos", h +
         ],
         "relacionadas": ["tamano-archivo-video", "espacio-fotos-movil", "bitrate-streaming-obs", "almacenamiento-grabador-camaras"],
     },
+    {
+        "slug": "coste-por-pagina-impresora",
+        "titulo": "Calculadora de coste por página de una impresora",
+        "titulo_seo": "Coste por página impresa según el precio y el rendimiento de la tinta o el tóner",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto cuesta cada página en blanco y negro y en color según el precio y el rendimiento de los cartuchos o el tóner, el papel y lo que imprimes.",
+        "palabras": ["coste por pagina impresora", "cuanto cuesta imprimir una hoja", "rendimiento cartucho paginas", "coste por copia toner", "impresora tinta o laser que sale mas barata", "precio por pagina color"],
+        "intro": "Pon el precio y las páginas que rinde el cartucho o tóner negro (viene en la caja: es el rendimiento ISO), y lo mismo del color si imprimes en color. Si tu impresora tiene un cartucho por color, suma el precio de los tres y pon el rendimiento de uno.",
+        "campos": [
+            {"id": "pn", "etiqueta": "Precio del cartucho o tóner negro", "valor": 20, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rn", "etiqueta": "Páginas que rinde el negro (rendimiento ISO)", "valor": 400, "paso": 1, "min": 1},
+            {"id": "pc", "etiqueta": "Precio del color (todos los colores juntos)", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rc", "etiqueta": "Páginas que rinde el color (rendimiento ISO)", "valor": 300, "paso": 1, "min": 1},
+            {"id": "fc", "etiqueta": "Páginas que imprimes en color", "valor": 20, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "cob", "etiqueta": "Qué sueles imprimir", "tipo": "opciones", "valor": "5",
+             "opciones": [("5", "Texto normal, como la norma ISO (5 % de la hoja con tinta)"), ("10", "Documentos densos, tablas o algún gráfico (10 %)"),
+                          ("20", "Mucha imagen o gráficos (20 %)"), ("50", "Fotos o páginas casi llenas (50 %)")]},
+            {"id": "pp", "etiqueta": "Precio de un paquete de 500 hojas", "valor": 5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pm", "etiqueta": "Páginas que imprimes al mes", "valor": 100, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.pn >= 0) || !(v.pc >= 0) || !(v.pp >= 0)) return "Los precios no pueden ser negativos.";
+if (!(v.rn > 0) || !(v.rc > 0)) return "Pon las páginas que rinde cada cartucho.";
+if (!(v.fc >= 0 && v.fc <= 100)) return "El porcentaje de páginas en color tiene que estar entre 0 y 100.";
+var k = Number(v.cob) / 5, papel = v.pp / 500;
+var tn = v.pn / v.rn * k, tc = v.pc / v.rc * k;
+var bn = tn + papel, col = tn + tc + papel, f = v.fc / 100, med = (1 - f) * bn + f * col;
+return [["Coste medio por página (céntimos)", med * 100, "num"], ["Página en blanco y negro (céntimos)", bn * 100, "num"],
+        ["Página en color (céntimos)", col * 100, "num"], ["Papel por hoja (céntimos)", papel * 100, "num"],
+        ["Coste al mes", med * v.pm, "eur"], ["Coste al año", med * v.pm * 12, "eur"],
+        ["Cartuchos negros al año", v.pm * 12 * k / v.rn, "num"], ["Cartuchos de color al año", v.pm * 12 * f * k / v.rc, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El rendimiento que anuncian los fabricantes se mide con las normas ISO/IEC 24711 (tinta) e ISO/IEC 19752 (tóner monocromo), con páginas de prueba que tienen alrededor de un <strong>5 % de la hoja cubierta</strong>. Si tus páginas llevan más tinta, el cartucho dura proporcionalmente menos:</p>
+<code class="formula">Tinta por página = precio del cartucho / páginas que rinde × (cobertura / 5 %)<br>Página en color = tinta negra + tinta de color + papel<br>Coste medio = (1 − % color) × página negra + % color × página en color</code>
+<p>En las páginas en color se cuenta también la tinta negra, porque casi siempre llevan texto. El papel se reparte entre las 500 hojas del paquete.</p>
+<h2>Ejemplo</h2>
+<p>Un cartucho negro de 20 € que rinde 400 páginas cuesta 5 céntimos por página; con papel a 1 céntimo la hoja, cada página en blanco y negro sale a <strong>6 céntimos</strong>. Con el color a 30 € para 300 páginas, cada página en color cuesta 16 céntimos. Si el 20 % de tus 100 páginas al mes son en color, la media es de 8 céntimos: <strong>8 € al mes, 96 € al año</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Compara impresoras por el coste por página, no por el precio de la impresora: una barata con cartuchos pequeños puede salir mucho más cara en un año que una láser o una de depósito de tinta. Los cartuchos XL suelen bajar el coste por página entre un 30 y un 50 %. Imprimir poco y de tarde en tarde también gasta tinta en las limpiezas de cabezales, algo que esta cuenta no incluye.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta imprimir una hoja?", "En una impresora de tinta normal, entre 4 y 10 céntimos en blanco y negro y entre 10 y 30 en color. En una láser monocromo o una de depósito de tinta puede bajar de 1 o 2 céntimos."),
+            ("¿Qué significa el rendimiento ISO de un cartucho?", "Las páginas que imprime con un documento de prueba estándar que cubre alrededor del 5 % de la hoja. Con fotos o páginas llenas imprimirá bastantes menos."),
+            ("¿Sale más barata una impresora láser o de tinta?", "Si imprimes mucho texto, la láser suele salir más barata por página y el tóner no se seca. Para pocas páginas o fotos, una de tinta, mejor si es de depósito recargable."),
+        ],
+        "relacionadas": ["consumo-impresora-3d", "tamano-impresion-pixeles", "consumo-ordenador", "consumo-aparatos-en-espera"],
+    },
 ]
