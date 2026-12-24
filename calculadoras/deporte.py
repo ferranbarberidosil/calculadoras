@@ -3306,4 +3306,44 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-quemadas", "calorias-entrenamiento-pesas", "calorias-saltar-comba", "calorias-diarias"],
     },
+    {
+        "slug": "calorias-equitacion",
+        "titulo": "Calculadora de calorías montando a caballo",
+        "titulo_seo": "Calorías quemadas montando a caballo: al paso, al trote, al galope y saltando",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas montando a caballo al paso, al trote, al galope o saltando, y cuidando al caballo, según tu peso y los minutos.",
+        "palabras": ["calorias montar a caballo", "calorias equitacion", "cuantas calorias se queman montando a caballo", "equitacion adelgaza", "calorias trote caballo", "gasto calorico hipica"],
+        "intro": "Pon tu peso, los minutos que montas y elige a qué aire va el caballo la mayor parte del tiempo.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 65, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Qué haces", "tipo": "opciones", "valor": "gen",
+             "opciones": [("paso", "Montar al paso"), ("gen", "Montar en general, combinando aires"), ("trot", "Montar al trote"),
+                          ("gal", "Montar al medio galope o al galope"), ("salt", "Saltos de obstáculos"),
+                          ("cuid", "Ensillar, limpiar y cepillar al caballo")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos.";
+var met = {"paso": 3.8, "gen": 5.5, "trot": 5.8, "gal": 7.3, "salt": 9, "cuid": 3.5}[v.act];
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a caminar a 5 km/h durante (min)", kcal / (3.5 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): montar al paso vale 3,8 METs; montar en general, 5,5; al trote, 5,8; al medio galope o al galope, 7,3; los saltos, 9, y ensillar, limpiar y cepillar al caballo, 3,5.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 65 kg que monta una hora combinando aires: 5,5 × 65 × 1 = <strong>358 kcal</strong>, lo mismo que caminar a 5 km/h unos 94 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Montar exige trabajar sin parar las piernas, el abdomen y la espalda para acompañar al caballo, sobre todo al trote levantado. Una clase suele combinar ratos al paso con trote y galope: si no sabes cuánto tiempo pasas en cada aire, usa la opción «en general». Antes y después de montar, preparar y cuidar al caballo también suma calorías.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman montando a caballo una hora?", "Para una persona de 65 kg, unas 250 kcal al paso, unas 360 kcal combinando aires y unas 475 kcal al galope."),
+            ("¿Montar a caballo es ejercicio?", "Sí: al trote y al galope es un ejercicio moderado o intenso que trabaja la postura, el equilibrio y las piernas."),
+            ("¿Se queman calorías cuidando al caballo?", "Sí, ensillarlo, limpiarlo y cepillarlo gasta como caminar a paso tranquilo: unas 230 kcal por hora para 65 kg."),
+        ],
+        "relacionadas": ["calorias-quemadas", "calorias-diarias", "calorias-caminar-pendiente", "calorias-yoga-pilates"],
+    },
 ]

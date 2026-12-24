@@ -3177,4 +3177,85 @@ return r;
         ],
         "relacionadas": ["rendimiento-aceite-aceituna", "poda-lena-olivo-kilos", "marco-plantacion", "riego-arboles-frutales"],
     },
+    {
+        "slug": "cepas-vina-hectarea",
+        "titulo": "Calculadora de cepas por hectárea de un viñedo y kilos de uva",
+        "titulo_seo": "Cuántas cepas caben en una hectárea de viña según el marco y cuántos kilos de uva da",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas cepas caben en tu viñedo según la distancia entre filas y entre cepas, los kilos de uva esperados y los litros de vino aproximados.",
+        "palabras": ["cepas por hectarea", "marco de plantacion viña", "cuantas cepas en una hectarea", "kilos de uva por cepa", "produccion viñedo hectarea", "litros de vino por kilo de uva"],
+        "intro": "Pon la distancia entre filas y entre cepas, la superficie y los kilos que esperas por cepa. Si no lo sabes, una viña en espaldera suele dar de 2 a 4 kg por cepa.",
+        "campos": [
+            {"id": "a", "etiqueta": "Distancia entre filas", "valor": 2.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "b", "etiqueta": "Distancia entre cepas de la misma fila", "valor": 1.2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "s", "etiqueta": "Superficie del viñedo", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "kg", "etiqueta": "Kilos de uva por cepa", "valor": 3, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "rend", "etiqueta": "Litros de vino por cada 100 kg de uva", "valor": 70, "paso": "any", "min": 0, "max": 90, "unidad": "l"},
+        ],
+        "calculo": r"""
+if (!(v.a > 0) || !(v.b > 0)) return "Pon las distancias entre filas y entre cepas.";
+if (!(v.s > 0)) return "Pon la superficie.";
+var cha = 10000 / (v.a * v.b), c = cha * v.s, kg = c * v.kg;
+return [["Cepas por hectárea", cha, "int"], ["Cepas en tu viñedo", c, "int"], ["Superficie por cepa (m²)", v.a * v.b, "num"],
+        ["Uva esperada (kg)", kg, "int"], ["Uva por hectárea (kg/ha)", cha * v.kg, "int"],
+        ["Vino aproximado (litros)", kg * v.rend / 100, "int"], ["Botellas de 75 cl aproximadas", kg * v.rend / 100 / 0.75, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada cepa ocupa un rectángulo de la distancia entre filas por la distancia entre cepas. Una hectárea son 10.000 m², así que:</p>
+<code class="formula">Cepas por hectárea = 10.000 / (distancia entre filas × distancia entre cepas)<br>Uva (kg) = cepas × kg por cepa<br>Vino (l) = uva (kg) × rendimiento / 100</code>
+<p>El rendimiento en vino depende de cuánto se prense la uva: en vinos de calidad se suele sacar de 60 a 75 litros por cada 100 kg.</p>
+<h2>Ejemplo</h2>
+<p>Una viña en espaldera a 2,5 × 1,2 m tiene <strong>3.333 cepas por hectárea</strong>. Con 3 kg por cepa son 10.000 kg de uva por hectárea, unos 7.000 litros de vino (unas 9.300 botellas) con un rendimiento del 70 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los viñedos tradicionales en vaso de secano suelen tener de 1.100 a 2.500 cepas por hectárea y producir poco por cepa; las espalderas, de 2.500 a 4.500, con más producción. Si tu viña está en una denominación de origen, su reglamento fija una producción máxima por hectárea y a veces una densidad mínima de plantación: compruébalo antes de plantar o de calcular lo que podrás vender.</p>
+""",
+        "faq": [
+            ("¿Cuántas cepas caben en una hectárea?", "Depende del marco: a 3 × 1,5 m caben unas 2.222; a 2,5 × 1,2 m, unas 3.333, y a 2,2 × 1 m, unas 4.545."),
+            ("¿Cuántos kilos de uva da una cepa?", "Lo normal es entre 1 y 2 kg en vaso de secano y entre 2 y 5 kg en espaldera con riego, según la variedad, el año y la poda."),
+            ("¿Cuántos litros de vino salen de 100 kg de uva?", "Entre 60 y 75 litros en vinos de calidad. Prensando más se puede sacar algo más, pero el vino de prensa tiene menos calidad."),
+        ],
+        "relacionadas": ["marco-plantacion", "densidad-siembra-cultivos", "riego-arboles-frutales", "poda-lena-olivo-kilos"],
+    },
+    {
+        "slug": "produccion-almendro-kilos",
+        "titulo": "Calculadora de producción de almendros: kilos en cáscara y en grano",
+        "titulo_seo": "Cuántos kilos de almendra da una plantación: en cáscara, en grano y por hectárea",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de almendra en cáscara y en grano de tu plantación según los árboles, los kilos por árbol y el rendimiento de la variedad, y lo que valen.",
+        "palabras": ["produccion almendro por arbol", "kilos de almendra por hectarea", "rendimiento almendra cascara grano", "cuantos kilos da un almendro", "almendra en grano rendimiento", "rentabilidad almendro"],
+        "intro": "Pon los árboles, los kilos de almendra en cáscara (ya sin la piel verde) que esperas por árbol y el rendimiento en grano de tu variedad. El precio es opcional.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de almendros", "valor": 300, "paso": 1, "min": 0},
+            {"id": "kg", "etiqueta": "Almendra en cáscara por árbol", "valor": 10, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "rend", "etiqueta": "Rendimiento en grano de la variedad", "valor": 28, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "ha", "etiqueta": "Superficie de la plantación (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de la almendra en grano (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de almendros.";
+if (!(v.kg > 0)) return "Pon los kilos por árbol.";
+if (!(v.rend > 0 && v.rend <= 100)) return "Pon un rendimiento en grano entre 1 y 100 %.";
+var c = v.n * v.kg, g = c * v.rend / 100;
+var r = [["Almendra en cáscara (kg)", c, "int"], ["Almendra en grano (kg)", g, "int"], ["Grano por árbol (kg)", g / v.n, "num"]];
+if (v.ha > 0) { r.push(["Grano por hectárea (kg/ha)", g / v.ha, "int"]); r.push(["Árboles por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) { r.push(["Valor de la cosecha", g * v.pr, "eur0"]); if (v.ha > 0) r.push(["Valor por hectárea", g * v.pr / v.ha, "eur0"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La almendra se cosecha con la piel verde (el ruezno o pellejo), que se quita enseguida. Lo que queda es la almendra en cáscara, y al partirla sale el grano o pepita. El <strong>rendimiento en grano</strong> es el porcentaje de la cáscara que es grano: alrededor del 25 % en variedades de cáscara dura como la Marcona, y del 30 al 35 % en variedades como Guara o Lauranne.</p>
+<code class="formula">Cáscara (kg) = árboles × kg por árbol<br>Grano (kg) = cáscara × rendimiento / 100</code>
+<h2>Ejemplo</h2>
+<p>300 almendros en una hectárea con 10 kg de almendra en cáscara cada uno dan 3.000 kg en cáscara. Con un rendimiento del 28 % son <strong>840 kg de grano</strong>, 2,8 kg por árbol. A 5 €/kg el grano valdría 4.200 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La producción cambia muchísimo entre secano y regadío: un almendral tradicional de secano suele quedarse en unos cientos de kilos de grano por hectárea, mientras que uno intensivo con riego puede pasar de 1.500 kg. Las heladas en la floración, la falta de polinización y la vecería hacen que un año malo dé mucho menos. Las almendras se venden casi siempre por kilo de grano, aunque se entreguen en cáscara.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de almendra da un almendro?", "En secano, de 2 a 8 kg en cáscara por árbol, según el año. En regadío intensivo, de 10 a 20 kg o más."),
+            ("¿Qué es el rendimiento de la almendra?", "El porcentaje de grano que sale de la almendra en cáscara. Un rendimiento del 30 % significa que de 100 kg en cáscara salen 30 kg de pepita."),
+            ("¿Cuántos almendros se plantan por hectárea?", "En secano tradicional, de 150 a 300; en regadío intensivo, de 300 a 600, y en seto superintensivo, más de 1.000."),
+        ],
+        "relacionadas": ["marco-plantacion", "riego-arboles-frutales", "poda-olivo-produccion-alternancia", "cepas-vina-hectarea"],
+    },
 ]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuación de Bernoulli: presión y velocidad de un fluido al cambiar el diámetro o la altura | TodoCalcula</title>
+<meta name="description" content="Calcula la velocidad y la presión de un fluido en otro punto de una tubería cuando cambia el diámetro o la altura, con la ecuación de Bernoulli.">
+<link rel="canonical" href="https://todocalcula.es/ecuacion-bernoulli/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecuación de Bernoulli: presión y velocidad de un fluido al cambiar el diámetro o la altura | TodoCalcula">
+<meta property="og:description" content="Calcula la velocidad y la presión de un fluido en otro punto de una tubería cuando cambia el diámetro o la altura, con la ecuación de Bernoulli.">
+<meta property="og:url" content="https://todocalcula.es/ecuacion-bernoulli/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ecuación de Bernoulli en una tubería", "url": "https://todocalcula.es/ecuacion-bernoulli/", "description": "Calcula la velocidad y la presión de un fluido en otro punto de una tubería cuando cambia el diámetro o la altura, con la ecuación de Bernoulli.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué dice el principio de Bernoulli?", "acceptedAnswer": {"@type": "Answer", "text": "Que en un fluido en movimiento sin rozamiento, donde la velocidad aumenta la presión disminuye, y al revés, porque la energía total se conserva."}}, {"@type": "Question", "name": "¿Por qué baja la presión cuando la tubería se estrecha?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el fluido tiene que ir más rápido para que pase el mismo caudal, y esa energía de movimiento sale de la presión."}}, {"@type": "Question", "name": "¿Sirve para calcular la presión del agua en un piso alto?", "acceptedAnswer": {"@type": "Answer", "text": "Sirve para estimar lo que se pierde por altura: unos 9,8 kPa (0,1 bar) por cada metro que sube el agua, sin contar el rozamiento en las tuberías."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ecuación de Bernoulli en una tubería", "item": "https://todocalcula.es/ecuacion-bernoulli/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ecuación de Bernoulli en una tubería</span></nav>
+  <h1>Calculadora de la ecuación de Bernoulli en una tubería</h1>
+  <p class="intro">Pon la presión, la velocidad, el diámetro y la altura en el punto 1, y el diámetro y la altura en el punto 2. Se supone un fluido sin rozamiento y que no se comprime.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="P1"><span class="et">Presión en el punto 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="P1" name="P1" value="200"><span>kPa</span></div></label><label class="campo" for="v1"><span class="et">Velocidad en el punto 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="v1" name="v1" value="2"><span>m/s</span></div></label><label class="campo" for="D1"><span class="et">Diámetro interior en el punto 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="D1" name="D1" value="100"><span>mm</span></div></label><label class="campo" for="h1"><span class="et">Altura del punto 1</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="h1" name="h1" value="0"><span>m</span></div></label><label class="campo" for="D2"><span class="et">Diámetro interior en el punto 2</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="D2" name="D2" value="50"><span>mm</span></div></label><label class="campo" for="h2"><span class="et">Altura del punto 2</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="h2" name="h2" value="0"><span>m</span></div></label><label class="campo" for="rho"><span class="et">Fluido</span><select id="rho" name="rho"><option value="1000" selected>Agua (1.000 kg/m³)</option><option value="1025">Agua de mar (1.025 kg/m³)</option><option value="870">Aceite (870 kg/m³)</option><option value="1.2">Aire a 20 °C (1,2 kg/m³)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Primero, la <strong>ecuación de continuidad</strong>: el mismo caudal pasa por los dos puntos, así que si el tubo se estrecha el fluido va más rápido. Después, la <strong>ecuación de Bernoulli</strong>: la suma de presión, energía cinética y energía de altura por unidad de volumen es la misma en los dos puntos:</p>
+<code class="formula">v₂ = v₁ × (D₁ / D₂)²<br>P₁ + ½ ρ v₁² + ρ g h₁ = P₂ + ½ ρ v₂² + ρ g h₂</code>
+<p>Las presiones son manométricas o absolutas, como las pongas: el cambio es el mismo. Se usa g = 9,81 m/s².</p>
+<h2>Ejemplo</h2>
+<p>Agua a 200 kPa y 2 m/s en un tubo de 100 mm que se estrecha a 50 mm a la misma altura. La velocidad se multiplica por (100/50)² = 4 y pasa a 8 m/s. La presión baja ½ × 1.000 × (8² − 2²) = 30.000 Pa: queda en <strong>170 kPa</strong>. El caudal es de 15,7 litros por segundo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Donde el fluido acelera, la presión baja: es el efecto Venturi, que se usa en carburadores, aspiradores de agua y medidores de caudal. La ecuación ideal no tiene en cuenta el rozamiento con las paredes; en tuberías largas reales hay además una pérdida de carga que baja algo más la presión del punto 2.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué dice el principio de Bernoulli?</summary><p>Que en un fluido en movimiento sin rozamiento, donde la velocidad aumenta la presión disminuye, y al revés, porque la energía total se conserva.</p></details><details><summary>¿Por qué baja la presión cuando la tubería se estrecha?</summary><p>Porque el fluido tiene que ir más rápido para que pase el mismo caudal, y esa energía de movimiento sale de la presión.</p></details><details><summary>¿Sirve para calcular la presión del agua en un piso alto?</summary><p>Sirve para estimar lo que se pierde por altura: unos 9,8 kPa (0,1 bar) por cada metro que sube el agua, sin contar el rozamiento en las tuberías.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../presion-hidrostatica/"><strong>Calculadora de presión hidrostática</strong><span>Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.</span></a><a class="tarjeta" href="../ley-de-poiseuille-caudal/"><strong>Calculadora de la ley de Poiseuille: caudal por un tubo</strong><span>Calcula el caudal de agua, sangre, aceite o aire por un tubo según su radio, su longitud, la diferencia de presión y la viscosidad (ley de Poiseuille).</span></a><a class="tarjeta" href="../numero-reynolds-flujo/"><strong>Calculadora del número de Reynolds en una tubería</strong><span>Calcula el número de Reynolds de un fluido en una tubería según el diámetro, el caudal o la velocidad y la viscosidad, y si el flujo es laminar o turbulento.</span></a><a class="tarjeta" href="../litros-por-minuto-caudal/"><strong>Calculadora de caudal: litros por minuto, m³/h y tiempo de llenado</strong><span>Convierte un caudal entre l/min, l/s, m³/h y galones por minuto, y calcula cuánto tarda en llenarse un depósito, una piscina o un cubo.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "P1", "tipo": "numero"}, {"id": "v1", "tipo": "numero"}, {"id": "D1", "tipo": "numero"}, {"id": "h1", "tipo": "numero"}, {"id": "D2", "tipo": "numero"}, {"id": "h2", "tipo": "numero"}, {"id": "rho", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (!(v.D1 > 0) || !(v.D2 > 0)) return "Pon los dos diámetros.";
+var r = Number(v.rho), g = 9.81;
+var v2 = v.v1 * Math.pow(v.D1 / v.D2, 2);
+var P2 = v.P1 * 1000 + 0.5 * r * (v.v1 * v.v1 - v2 * v2) + r * g * (v.h1 - v.h2);
+var Q = v.v1 * Math.PI * Math.pow(v.D1 / 1000, 2) / 4;
+var out = [["Velocidad en el punto 2 (m/s)", v2, "num"], ["Presión en el punto 2 (kPa)", P2 / 1000, "num"],
+           ["Cambio de presión (kPa)", P2 / 1000 - v.P1, "num"], ["Caudal (litros por segundo)", Q * 1000, "num"],
+           ["Caudal (m³/h)", Q * 3600, "num"]];
+if (P2 / 1000 < -101.325) out.push(["Aviso", "La presión saldría por debajo del vacío absoluto: en la realidad el flujo no puede ser así (habría cavitación).", "texto"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

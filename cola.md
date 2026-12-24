@@ -21,13 +21,28 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] descenso-crioscopico-ebulloscopico — cuánto baja el punto de congelación o sube el de ebullición al disolver algo (ciencia)
-- [ ] ecuacion-bernoulli — presión y velocidad de un fluido en una tubería con la ecuación de Bernoulli (ciencia)
-- [ ] cepas-vina-hectarea — cepas por hectárea de un viñedo según el marco y kilos de uva esperados (jardin-y-campo)
-- [ ] produccion-almendro-kilos — kilos de almendra en cáscara y en grano de una plantación según los árboles y el rendimiento (jardin-y-campo)
+- [ ] calorias-golf-campo — calorías jugando al golf andando o en carrito según los hoyos (deporte-y-entrenamiento)
+- [ ] ritmo-maraton-objetivo — ritmo por kilómetro y tiempos de paso para un objetivo de maratón (deporte-y-entrenamiento)
+- [ ] calorias-senderismo-mochila — calorías haciendo senderismo según el peso de la mochila y el desnivel (deporte-y-entrenamiento)
+- [ ] calcotada-cantidades-personas — calçots, salsa romesco, carne y pan para una calçotada según las personas (cocina-y-recetas)
+- [ ] pulpo-a-la-gallega-cantidades — pulpo por persona, tiempo de cocción según el peso y pimentón y aceite (cocina-y-recetas)
+- [ ] desalar-bacalao-tiempo — horas de remojo y cambios de agua para desalar bacalao según el grosor (cocina-y-recetas)
+- [ ] canapes-por-persona — cuántos canapés y aperitivos por persona según el tipo de evento y la duración (cocina-y-recetas)
+- [ ] cantidad-sangria-jarra — vino, fruta, azúcar y refresco para una sangría según los litros (cocina-y-recetas)
+- [ ] produccion-nogal-nueces — kilos de nueces de una plantación de nogales y rendimiento en grano (jardin-y-campo)
+- [ ] plantas-fresas-metro-cuadrado — plantas de fresa por metro cuadrado o por bancal y kilos esperados (jardin-y-campo)
+- [ ] produccion-castano-castanas — kilos de castañas de un castañar según los árboles y la edad (jardin-y-campo)
+- [ ] tamano-foto-raw-camara — cuánto ocupa una foto RAW o JPEG según los megapíxeles y cuántas caben en la tarjeta (tecnologia-e-informatica)
+- [ ] ley-de-graham-difusion — velocidad de difusión o efusión de dos gases con la ley de Graham (ciencia)
+- [ ] presion-vapor-agua-temperatura — presión de vapor del agua a una temperatura y punto de ebullición según la altitud (ciencia)
 
 ## Hechas
 
+- [x] descenso-crioscopico-ebulloscopico — publicada el 2026-12-24
+- [x] ecuacion-bernoulli — publicada el 2026-12-24
+- [x] cepas-vina-hectarea — publicada el 2026-12-24
+- [x] produccion-almendro-kilos — publicada el 2026-12-24
+- [x] calorias-equitacion — publicada el 2026-12-24
 - [x] cantidad-alioli-mayonesa — publicada el 2026-12-24
 - [x] masa-bunuelos-cantidades — publicada el 2026-12-24
 - [x] coste-suscripciones-streaming-anual — publicada el 2026-12-24

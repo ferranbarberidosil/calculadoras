@@ -3536,4 +3536,97 @@ return [["Molalidad (mol/kg)", ns / (v.md / 1000), "num"], ["Moles de soluto", n
         ],
         "relacionadas": ["molaridad-disolucion", "masa-molar", "dilucion-concentracion", "ppm-a-mg-l"],
     },
+    {
+        "slug": "descenso-crioscopico-ebulloscopico",
+        "titulo": "Calculadora de descenso crioscópico y ascenso ebulloscópico",
+        "titulo_seo": "Cuánto baja el punto de congelación y sube el de ebullición al disolver algo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto baja el punto de congelación y cuánto sube el de ebullición de un disolvente al disolver un soluto, con el factor de van 't Hoff.",
+        "palabras": ["descenso crioscopico", "ascenso ebulloscopico", "punto de congelacion agua con sal", "propiedades coligativas calculadora", "constante crioscopica agua", "factor van t hoff"],
+        "intro": "Elige el disolvente y cómo se disocia el soluto, y pon la masa del soluto, su masa molar y la masa de disolvente.",
+        "campos": [
+            {"id": "dis", "etiqueta": "Disolvente", "tipo": "opciones", "valor": "agua",
+             "opciones": [("agua", "Agua"), ("benc", "Benceno"), ("acet", "Ácido acético"), ("cicl", "Ciclohexano")]},
+            {"id": "i", "etiqueta": "Cómo se disocia el soluto (factor de van 't Hoff)", "tipo": "opciones", "valor": "2",
+             "opciones": [("1", "No se disocia: azúcar, urea, glicerina, etilenglicol (i = 1)"), ("2", "En 2 iones: NaCl, KCl (i = 2)"),
+                          ("3", "En 3 iones: CaCl₂, MgCl₂ (i = 3)"), ("4", "En 4 iones: FeCl₃ (i = 4)")]},
+            {"id": "ms", "etiqueta": "Masa del soluto", "valor": 58.44, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "M", "etiqueta": "Masa molar del soluto", "valor": 58.44, "paso": "any", "min": 0, "unidad": "g/mol"},
+            {"id": "md", "etiqueta": "Masa del disolvente", "valor": 1000, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.ms > 0)) return "Pon la masa del soluto.";
+if (!(v.M > 0)) return "Pon la masa molar del soluto.";
+if (!(v.md > 0)) return "Pon la masa del disolvente.";
+var d = {"agua": [1.86, 0.512, 0, 100], "benc": [5.12, 2.53, 5.5, 80.1], "acet": [3.90, 3.07, 16.6, 117.9], "cicl": [20.0, 2.79, 6.5, 80.7]}[v.dis];
+var i = Number(v.i), m = v.ms / v.M / (v.md / 1000);
+var dc = i * d[0] * m, de = i * d[1] * m;
+return [["Descenso del punto de congelación (°C)", dc, "num"], ["Nuevo punto de congelación (°C)", d[2] - dc, "num"],
+        ["Ascenso del punto de ebullición (°C)", de, "num"], ["Nuevo punto de ebullición a 1 atm (°C)", d[3] + de, "num"],
+        ["Molalidad (mol/kg)", m, "num"], ["Molalidad de partículas (osmol/kg)", i * m, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al disolver algo en un líquido, el punto de congelación baja y el de ebullición sube. El cambio solo depende de cuántas partículas hay disueltas, no de qué son (son propiedades coligativas):</p>
+<code class="formula">ΔTc = i × Kc × m<br>ΔTe = i × Ke × m<br>m = (masa soluto / masa molar) / kg de disolvente</code>
+<p>Kc y Ke son las constantes crioscópica y ebulloscópica del disolvente: para el agua, 1,86 y 0,512 °C·kg/mol; para el benceno, 5,12 y 2,53; para el ácido acético, 3,90 y 3,07, y para el ciclohexano, 20,0 y 2,79. El factor <em>i</em> de van 't Hoff es el número de partículas en que se rompe cada unidad del soluto.</p>
+<h2>Ejemplo</h2>
+<p>58,44 g de sal (1 mol de NaCl, i = 2) en 1 kg de agua: ΔTc = 2 × 1,86 × 1 = <strong>3,72 °C</strong>, así que el agua congela a −3,72 °C; ΔTe = 2 × 0,512 × 1 = 1,02 °C, y hierve a 101,02 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las fórmulas son exactas para disoluciones diluidas; en disoluciones concentradas los iones se atraen entre sí y el efecto real es algo menor que el calculado con el <em>i</em> ideal. Por eso la sal en las carreteras funciona bien a unos −5 o −10 °C, pero no por debajo de unos −20 °C. La sal que se echa al agua de la pasta apenas sube unas centésimas de grado el punto de ebullición.</p>
+""",
+        "faq": [
+            ("¿Por qué se echa sal en las carreteras cuando hiela?", "Porque la sal disuelta en el agua baja su punto de congelación: con suficiente sal, el agua sigue líquida a varios grados bajo cero."),
+            ("¿Echar sal al agua hace que hierva antes?", "No: la hace hervir a una temperatura algo más alta. Con la sal habitual de cocinar el cambio es de centésimas de grado, imperceptible."),
+            ("¿Qué es el factor de van 't Hoff?", "El número de partículas en que se separa cada unidad del soluto al disolverse. El azúcar no se separa (i = 1); la sal común se separa en un ion sodio y un ion cloruro (i = 2)."),
+        ],
+        "relacionadas": ["molalidad-fraccion-molar", "presion-osmotica", "molaridad-disolucion", "masa-molar"],
+    },
+    {
+        "slug": "ecuacion-bernoulli",
+        "titulo": "Calculadora de la ecuación de Bernoulli en una tubería",
+        "titulo_seo": "Ecuación de Bernoulli: presión y velocidad de un fluido al cambiar el diámetro o la altura",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad y la presión de un fluido en otro punto de una tubería cuando cambia el diámetro o la altura, con la ecuación de Bernoulli.",
+        "palabras": ["ecuacion de bernoulli", "calculadora bernoulli", "presion y velocidad en una tuberia", "principio de bernoulli ejercicios", "efecto venturi calculo", "ecuacion de continuidad"],
+        "intro": "Pon la presión, la velocidad, el diámetro y la altura en el punto 1, y el diámetro y la altura en el punto 2. Se supone un fluido sin rozamiento y que no se comprime.",
+        "campos": [
+            {"id": "P1", "etiqueta": "Presión en el punto 1", "valor": 200, "paso": "any", "unidad": "kPa"},
+            {"id": "v1", "etiqueta": "Velocidad en el punto 1", "valor": 2, "paso": "any", "min": 0, "unidad": "m/s"},
+            {"id": "D1", "etiqueta": "Diámetro interior en el punto 1", "valor": 100, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "h1", "etiqueta": "Altura del punto 1", "valor": 0, "paso": "any", "unidad": "m"},
+            {"id": "D2", "etiqueta": "Diámetro interior en el punto 2", "valor": 50, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "h2", "etiqueta": "Altura del punto 2", "valor": 0, "paso": "any", "unidad": "m"},
+            {"id": "rho", "etiqueta": "Fluido", "tipo": "opciones", "valor": "1000",
+             "opciones": [("1000", "Agua (1.000 kg/m³)"), ("1025", "Agua de mar (1.025 kg/m³)"), ("870", "Aceite (870 kg/m³)"), ("1.2", "Aire a 20 °C (1,2 kg/m³)")]},
+        ],
+        "calculo": r"""
+if (!(v.D1 > 0) || !(v.D2 > 0)) return "Pon los dos diámetros.";
+var r = Number(v.rho), g = 9.81;
+var v2 = v.v1 * Math.pow(v.D1 / v.D2, 2);
+var P2 = v.P1 * 1000 + 0.5 * r * (v.v1 * v.v1 - v2 * v2) + r * g * (v.h1 - v.h2);
+var Q = v.v1 * Math.PI * Math.pow(v.D1 / 1000, 2) / 4;
+var out = [["Velocidad en el punto 2 (m/s)", v2, "num"], ["Presión en el punto 2 (kPa)", P2 / 1000, "num"],
+           ["Cambio de presión (kPa)", P2 / 1000 - v.P1, "num"], ["Caudal (litros por segundo)", Q * 1000, "num"],
+           ["Caudal (m³/h)", Q * 3600, "num"]];
+if (P2 / 1000 < -101.325) out.push(["Aviso", "La presión saldría por debajo del vacío absoluto: en la realidad el flujo no puede ser así (habría cavitación).", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero, la <strong>ecuación de continuidad</strong>: el mismo caudal pasa por los dos puntos, así que si el tubo se estrecha el fluido va más rápido. Después, la <strong>ecuación de Bernoulli</strong>: la suma de presión, energía cinética y energía de altura por unidad de volumen es la misma en los dos puntos:</p>
+<code class="formula">v₂ = v₁ × (D₁ / D₂)²<br>P₁ + ½ ρ v₁² + ρ g h₁ = P₂ + ½ ρ v₂² + ρ g h₂</code>
+<p>Las presiones son manométricas o absolutas, como las pongas: el cambio es el mismo. Se usa g = 9,81 m/s².</p>
+<h2>Ejemplo</h2>
+<p>Agua a 200 kPa y 2 m/s en un tubo de 100 mm que se estrecha a 50 mm a la misma altura. La velocidad se multiplica por (100/50)² = 4 y pasa a 8 m/s. La presión baja ½ × 1.000 × (8² − 2²) = 30.000 Pa: queda en <strong>170 kPa</strong>. El caudal es de 15,7 litros por segundo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Donde el fluido acelera, la presión baja: es el efecto Venturi, que se usa en carburadores, aspiradores de agua y medidores de caudal. La ecuación ideal no tiene en cuenta el rozamiento con las paredes; en tuberías largas reales hay además una pérdida de carga que baja algo más la presión del punto 2.</p>
+""",
+        "faq": [
+            ("¿Qué dice el principio de Bernoulli?", "Que en un fluido en movimiento sin rozamiento, donde la velocidad aumenta la presión disminuye, y al revés, porque la energía total se conserva."),
+            ("¿Por qué baja la presión cuando la tubería se estrecha?", "Porque el fluido tiene que ir más rápido para que pase el mismo caudal, y esa energía de movimiento sale de la presión."),
+            ("¿Sirve para calcular la presión del agua en un piso alto?", "Sirve para estimar lo que se pierde por altura: unos 9,8 kPa (0,1 bar) por cada metro que sube el agua, sin contar el rozamiento en las tuberías."),
+        ],
+        "relacionadas": ["presion-hidrostatica", "ley-de-poiseuille-caudal", "numero-reynolds-flujo", "litros-por-minuto-caudal"],
+    },
 ]
