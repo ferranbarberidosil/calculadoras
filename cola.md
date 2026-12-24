@@ -26,6 +26,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] rendimiento-carnot — publicada el 2026-12-24
+- [x] dilatacion-tiempo-relatividad — publicada el 2026-12-24
+- [x] tercera-ley-kepler — publicada el 2026-12-24
+- [x] resistencia-cable-resistividad — publicada el 2026-12-24
+- [x] electrolisis-faraday — publicada el 2026-12-24
 - [x] rentabilidad-ponderada-tiempo — publicada el 2026-12-24
 - [x] ratio-calmar — publicada el 2026-12-24
 - [x] ampliacion-capital-derechos — publicada el 2026-12-24

@@ -2010,4 +2010,241 @@ return res;
         ],
         "relacionadas": ["ley-coulomb", "transformador-espiras", "potencia-electrica-energia", "carga-condensador-rc"],
     },
+    {
+        "slug": "rendimiento-carnot",
+        "titulo": "Calculadora del rendimiento de Carnot",
+        "titulo_seo": "Rendimiento de Carnot: eficiencia máxima de una máquina térmica, frigorífico y bomba de calor",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el rendimiento máximo de una máquina térmica entre dos temperaturas (ciclo de Carnot) y el COP ideal de un frigorífico o una bomba de calor.",
+        "palabras": ["rendimiento de carnot", "eficiencia carnot calculadora", "ciclo de carnot", "rendimiento maquina termica", "cop carnot bomba de calor", "eficiencia maxima motor termico"],
+        "intro": "Pon la temperatura del foco caliente y la del foco frío en grados Celsius. Si quieres saber el trabajo máximo, pon también el calor que absorbe la máquina del foco caliente.",
+        "campos": [
+            {"id": "tc", "etiqueta": "Temperatura del foco caliente", "valor": 500, "paso": "any", "unidad": "°C"},
+            {"id": "tf", "etiqueta": "Temperatura del foco frío", "valor": 25, "paso": "any", "unidad": "°C"},
+            {"id": "q", "etiqueta": "Calor absorbido del foco caliente (opcional)", "valor": 1000, "paso": "any", "min": 0, "unidad": "kJ"},
+        ],
+        "calculo": r"""
+var th = v.tc + 273.15, tc = v.tf + 273.15;
+if (isNaN(th) || isNaN(tc)) return "Pon las dos temperaturas.";
+if (tc <= 0 || th <= 0) return "Las temperaturas no pueden estar por debajo del cero absoluto (−273,15 °C).";
+if (th <= tc) return "El foco caliente tiene que estar a más temperatura que el frío.";
+var e = 1 - tc / th;
+var out = [["Rendimiento máximo (Carnot)", e * 100, "pct"], ["Foco caliente", th, "num"], ["Foco frío", tc, "num"]];
+out[1][0] = "Foco caliente (K)"; out[2][0] = "Foco frío (K)";
+if (v.q > 0) out.push(["Trabajo máximo (kJ)", e * v.q, "num"], ["Calor cedido al foco frío como mínimo (kJ)", v.q - e * v.q, "num"]);
+out.push(["COP ideal de un frigorífico entre esos focos", tc / (th - tc), "num"], ["COP ideal de una bomba de calor entre esos focos", th / (th - tc), "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>Ninguna máquina que trabaje entre dos temperaturas puede convertir en trabajo más calor que una máquina ideal de Carnot. Su rendimiento solo depende de las temperaturas absolutas (en kelvin) de los dos focos:</p>
+<code class="formula">η = 1 − T<sub>frío</sub> / T<sub>caliente</sub> &nbsp;·&nbsp; W<sub>máx</sub> = η · Q<sub>caliente</sub><br>COP frigorífico = T<sub>frío</sub> / (T<sub>caliente</sub> − T<sub>frío</sub>) &nbsp;·&nbsp; COP bomba de calor = T<sub>caliente</sub> / (T<sub>caliente</sub> − T<sub>frío</sub>)</code>
+<p>Para pasar de grados Celsius a kelvin se suma 273,15.</p>
+<h2>Ejemplo</h2>
+<p>Entre 500 °C (773,15 K) y 25 °C (298,15 K): η = 1 − 298,15 / 773,15 = <strong>61,44 %</strong>. De 1.000 kJ de calor, como mucho se sacan 614,4 kJ de trabajo y al menos 385,6 kJ van al foco frío.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un límite teórico: los motores reales se quedan bastante por debajo (un motor de coche ronda el 25-35 %, una central de ciclo combinado el 55-60 %). Para subir el rendimiento hay que aumentar la diferencia de temperatura. En frigoríficos y bombas de calor pasa lo contrario: cuanto más cerca están las dos temperaturas, más alto es el COP.</p>
+""",
+        "faq": [
+            ("¿Por qué hay que usar kelvin?", "Porque la fórmula usa cocientes de temperaturas, y solo tienen sentido en una escala que empieza en el cero absoluto. Con grados Celsius saldría un resultado sin sentido."),
+            ("¿Puede una máquina tener un rendimiento del 100 %?", "No. Haría falta un foco frío en el cero absoluto, que es inalcanzable. Es una consecuencia del segundo principio de la termodinámica."),
+            ("¿Por qué una bomba de calor rinde menos cuando hace más frío fuera?", "Porque aumenta la diferencia entre la temperatura de fuera y la de la casa, y el COP ideal T<sub>caliente</sub> / (T<sub>caliente</sub> − T<sub>frío</sub>) baja."),
+        ],
+        "relacionadas": ["calor-especifico", "ley-gases-ideales", "trabajo-y-potencia-fisica", "ley-enfriamiento-newton"],
+    },
+    {
+        "slug": "dilatacion-tiempo-relatividad",
+        "titulo": "Calculadora de dilatación del tiempo (relatividad especial)",
+        "titulo_seo": "Dilatación del tiempo y factor de Lorentz: cuánto pasa el tiempo a gran velocidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el factor de Lorentz, la dilatación del tiempo y la contracción de la longitud de un objeto que se mueve a una fracción de la velocidad de la luz.",
+        "palabras": ["dilatacion del tiempo calculadora", "factor de lorentz", "relatividad especial calculadora", "paradoja de los gemelos", "contraccion de la longitud", "tiempo a la velocidad de la luz"],
+        "intro": "Pon la velocidad de la nave o la partícula, en porcentaje de la velocidad de la luz o en km/s, y el tiempo que mide un reloj que va con ella (su tiempo propio).",
+        "campos": [
+            {"id": "ud", "etiqueta": "¿Cómo das la velocidad?", "tipo": "opciones", "valor": "pc",
+             "opciones": [("pc", "En % de la velocidad de la luz"), ("kms", "En km/s")]},
+            {"id": "vel", "etiqueta": "Velocidad", "valor": 80, "paso": "any", "min": 0,
+             "segun": {"ud": {"pc": "Velocidad (% de c)", "kms": "Velocidad (km/s)"}}},
+            {"id": "t", "etiqueta": "Tiempo que pasa para el viajero", "valor": 10, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "l", "etiqueta": "Longitud del objeto en reposo (opcional)", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var c = 299792.458, b = v.ud === "kms" ? v.vel / c : v.vel / 100;
+if (!(b >= 0)) return "Pon la velocidad.";
+if (b >= 1) return "La velocidad tiene que ser menor que la de la luz (299.792,458 km/s).";
+var g = 1 / Math.sqrt(1 - b * b);
+var out = [["Factor de Lorentz (γ)", g, "num"]];
+if (v.t > 0) out.push(["Tiempo que pasa para quien se queda (años)", v.t * g, "num"], ["Diferencia entre los dos relojes (años)", v.t * (g - 1), "num"]);
+out.push(["Velocidad", b * c, "num"]); out[out.length - 1][0] = "Velocidad (km/s)";
+if (v.l > 0) out.push(["Longitud medida desde fuera (m)", v.l / g, "num"]);
+out.push(["Energía cinética en múltiplos de la energía en reposo (mc²)", g - 1, "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>Según la relatividad especial de Einstein, un reloj que se mueve respecto a ti va más despacio. La relación la da el factor de Lorentz, que depende de la velocidad <em>v</em> comparada con la de la luz <em>c</em> = 299.792,458 km/s:</p>
+<code class="formula">γ = 1 / √(1 − v²/c²)<br>tiempo para el observador = γ · tiempo propio &nbsp;·&nbsp; longitud medida = longitud en reposo / γ</code>
+<h2>Ejemplo</h2>
+<p>Una nave viaja al 80 % de la velocidad de la luz: γ = 1 / √(1 − 0,64) = <strong>1,667</strong>. Si para sus tripulantes pasan 10 años, en la Tierra pasan 16,67 años: al volver son 6,67 años más jóvenes que sus gemelos (la «paradoja de los gemelos»). Una nave de 100 m se ve desde fuera de 60 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>A velocidades cotidianas el efecto es minúsculo: a 1.000 km/h, γ − 1 es del orden de 10<sup>−13</sup>. Aun así es real y se mide: los satélites GPS corrigen sus relojes por la relatividad especial y la general, y los muones de los rayos cósmicos llegan al suelo porque su tiempo pasa más despacio.</p>
+""",
+        "faq": [
+            ("¿Qué es el tiempo propio?", "El que mide un reloj que viaja con el objeto. Es siempre el más corto: cualquier otro observador que vea moverse ese reloj medirá más tiempo entre los mismos dos sucesos."),
+            ("¿Se puede llegar a la velocidad de la luz?", "No para un objeto con masa: γ crece sin límite al acercarse a c, y con él la energía necesaria para seguir acelerando."),
+            ("¿Esto incluye la gravedad?", "No. La gravedad también dilata el tiempo (relatividad general), pero esta calculadora solo tiene en cuenta el efecto de la velocidad."),
+        ],
+        "relacionadas": ["energia-foton", "velocidad-orbital-escape", "movimiento-rectilineo-uniforme", "frecuencia-longitud-onda"],
+    },
+    {
+        "slug": "tercera-ley-kepler",
+        "titulo": "Calculadora de la tercera ley de Kepler",
+        "titulo_seo": "Tercera ley de Kepler: periodo orbital según el semieje mayor, y al revés",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el periodo de una órbita a partir de su semieje mayor, o el semieje a partir del periodo, alrededor del Sol, la Tierra, la Luna, Júpiter o cualquier masa.",
+        "palabras": ["tercera ley de kepler", "periodo orbital calculadora", "kepler calculadora", "semieje mayor orbita", "orbita geoestacionaria altura", "t2 a3"],
+        "intro": "Elige el cuerpo central y qué quieres calcular. La distancia es el semieje mayor de la órbita, medido desde el centro del cuerpo central (para una órbita circular, el radio de la órbita).",
+        "campos": [
+            {"id": "cuerpo", "etiqueta": "Cuerpo central", "tipo": "opciones", "valor": "sol",
+             "opciones": [("sol", "Sol"), ("tierra", "Tierra"), ("luna", "Luna"), ("marte", "Marte"), ("jupiter", "Júpiter"), ("otro", "Otra masa")]},
+            {"id": "masa", "etiqueta": "Masa del cuerpo central", "valor": 1e24, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"cuerpo": {"sol": None, "tierra": None, "luna": None, "marte": None, "jupiter": None, "otro": "Masa del cuerpo central"}}},
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "t",
+             "opciones": [("t", "El periodo, sabiendo la distancia"), ("a", "La distancia, sabiendo el periodo")]},
+            {"id": "ud", "etiqueta": "Unidad de distancia", "tipo": "opciones", "valor": "ua",
+             "opciones": [("ua", "Unidades astronómicas (UA)"), ("km", "Kilómetros")]},
+            {"id": "a", "etiqueta": "Semieje mayor", "valor": 1, "paso": "any", "min": 0,
+             "segun": {"modo": {"t": "Semieje mayor (en la unidad elegida)", "a": None}}},
+            {"id": "t", "etiqueta": "Periodo", "valor": 365.25, "paso": "any", "min": 0, "unidad": "días",
+             "segun": {"modo": {"t": None, "a": "Periodo (días)"}}},
+        ],
+        "calculo": r"""
+var GM = {sol: 1.32712440018e20, tierra: 3.986004418e14, luna: 4.9028e12, marte: 4.282837e13, jupiter: 1.26686534e17};
+var mu = v.cuerpo === "otro" ? 6.6743e-11 * v.masa : GM[v.cuerpo];
+if (!(mu > 0)) return "Pon la masa del cuerpo central.";
+var UA = 1.495978707e11, f = v.ud === "ua" ? UA : 1000, a, T;
+if (v.modo === "a") {
+  if (!(v.t > 0)) return "Pon el periodo en días.";
+  T = v.t * 86400; a = Math.cbrt(mu * T * T / (4 * Math.PI * Math.PI));
+} else {
+  if (!(v.a > 0)) return "Pon el semieje mayor.";
+  a = v.a * f; T = 2 * Math.PI * Math.sqrt(a * a * a / mu);
+}
+var out = [];
+if (v.modo === "a") { out.push(["Semieje mayor (km)", a / 1000, "num"]); if (a / UA >= 0.01) out.push(["Semieje mayor (UA)", a / UA, "num"]); }
+else out.push(["Periodo (días)", T / 86400, "num"], ["Periodo (años)", T / 31557600, "num"], ["Periodo (horas)", T / 3600, "num"]);
+out.push(["Velocidad orbital media, si es circular (km/s)", Math.sqrt(mu / a) / 1000, "num"]);
+var R = {tierra: 6378.137, luna: 1737.4, marte: 3396.2, jupiter: 71492}[v.cuerpo];
+if (R) out.push(["Altura sobre la superficie (ecuador), si es circular (km)", a / 1000 - R, "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>La ley</h2>
+<p>Kepler descubrió que el cuadrado del periodo de un planeta es proporcional al cubo del semieje mayor de su órbita. Newton le dio la forma exacta con la ley de la gravitación:</p>
+<code class="formula">T² = 4π² · a³ / (G · M) &nbsp;→&nbsp; T = 2π · √(a³ / GM) &nbsp;·&nbsp; a = ∛(GM · T² / 4π²)</code>
+<p>Se usan los parámetros gravitatorios GM de la IAU y la NASA: Sol 1,32712·10<sup>20</sup>, Tierra 3,98600·10<sup>14</sup>, Luna 4,9028·10<sup>12</sup>, Marte 4,2828·10<sup>13</sup> y Júpiter 1,26687·10<sup>17</sup> m³/s². Para otra masa se usa G = 6,6743·10<sup>−11</sup> N·m²/kg². Se supone que lo que orbita tiene una masa despreciable frente al cuerpo central.</p>
+<h2>Ejemplos</h2>
+<p>A 1 UA del Sol, el periodo es de <strong>365,25 días</strong>: el año terrestre. Marte, a 1,524 UA, tarda 1,88 años. Alrededor de la Tierra, un periodo de 0,99727 días (un día sidéreo) da un semieje de unos 42.164 km: la órbita geoestacionaria, a 35.786 km sobre el ecuador.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El periodo no depende de la forma de la órbita, solo de su semieje mayor: una órbita muy elíptica y una circular con el mismo semieje tardan lo mismo. La velocidad y la altura que se muestran solo valen para órbitas circulares.</p>
+""",
+        "faq": [
+            ("¿Qué es el semieje mayor?", "La mitad del eje más largo de la elipse de la órbita, que es la media entre la distancia más cercana y la más lejana al cuerpo central. En una órbita circular es el radio."),
+            ("¿Por qué la altura no coincide con la distancia?", "Porque la ley usa la distancia al centro del planeta. Para tener la altura sobre la superficie hay que restar su radio."),
+            ("¿Sirve para satélites de otros planetas?", "Sí: elige el planeta o pon su masa en «Otra masa». Por ejemplo, la Luna de la Tierra a 384.400 km tarda unos 27,4 días (la masa de la Luna, no despreciable, lo acorta un poco: el valor real es 27,3)."),
+        ],
+        "relacionadas": ["velocidad-orbital-escape", "fuerza-gravitatoria", "fuerza-centripeta", "periodo-pendulo"],
+    },
+    {
+        "slug": "resistencia-cable-resistividad",
+        "titulo": "Calculadora de la resistencia de un cable según su resistividad",
+        "titulo_seo": "Resistencia de un hilo o cable: R = ρ·L/S según el material, la sección y la temperatura",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la resistencia eléctrica de un hilo o cable de cobre, aluminio u otro metal según su longitud, su sección y la temperatura, y la caída de tensión.",
+        "palabras": ["resistencia de un cable", "resistividad calculadora", "r = rho l / s", "resistencia hilo cobre", "resistencia electrica conductor", "resistividad del cobre", "resistencia y temperatura"],
+        "intro": "Elige el material, pon la longitud del hilo y su sección en milímetros cuadrados (o su diámetro), y la temperatura. Si pones la corriente, también verás la caída de tensión y la potencia que se pierde en calor.",
+        "campos": [
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "cu",
+             "opciones": [("cu", "Cobre"), ("al", "Aluminio"), ("ag", "Plata"), ("au", "Oro"), ("fe", "Hierro"), ("w", "Wolframio"), ("ni", "Nicrom (resistencias de calefacción)"), ("cn", "Constantán")]},
+            {"id": "l", "etiqueta": "Longitud del hilo", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "sm", "etiqueta": "¿Cómo das el grosor?", "tipo": "opciones", "valor": "s",
+             "opciones": [("s", "Sección en mm²"), ("d", "Diámetro en mm")]},
+            {"id": "s", "etiqueta": "Sección", "valor": 1.5, "paso": "any", "min": 0,
+             "segun": {"sm": {"s": "Sección (mm²)", "d": "Diámetro (mm)"}}},
+            {"id": "temp", "etiqueta": "Temperatura del hilo", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "i", "etiqueta": "Corriente (opcional)", "valor": 10, "paso": "any", "min": 0, "unidad": "A"},
+        ],
+        "calculo": r"""
+var M = {cu: [1.68e-8, 0.00393], al: [2.65e-8, 0.00403], ag: [1.59e-8, 0.0038], au: [2.44e-8, 0.0034], fe: [9.71e-8, 0.00651], w: [5.6e-8, 0.0045], ni: [1.10e-6, 0.0004], cn: [4.9e-7, 0.00001]}[v.mat];
+if (!(v.l > 0)) return "Pon la longitud del hilo.";
+if (!(v.s > 0)) return "Pon la sección o el diámetro.";
+var S = v.sm === "d" ? Math.PI * v.s * v.s / 4 : v.s;
+var t = isNaN(v.temp) ? 20 : v.temp, rho = M[0] * (1 + M[1] * (t - 20));
+if (!(rho > 0)) return "La temperatura es demasiado baja para esta aproximación.";
+var R = rho * v.l / (S * 1e-6);
+var out = [["Resistencia", R, "num"], ["Resistividad a esa temperatura (nΩ·m)", rho * 1e9, "num"], ["Sección (mm²)", S, "num"], ["Resistencia por kilómetro (Ω/km)", R / v.l * 1000, "num"]];
+out[0][0] = "Resistencia (Ω)";
+if (v.i > 0) out.push(["Caída de tensión en el hilo (V)", R * v.i, "num"], ["Potencia perdida en calor (W)", R * v.i * v.i, "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>La resistencia de un conductor crece con su longitud y baja con su sección. La constante que depende del material es la resistividad ρ:</p>
+<code class="formula">R = ρ · L / S &nbsp;·&nbsp; ρ(T) = ρ<sub>20</sub> · (1 + α · (T − 20 °C))</code>
+<p>Se usan valores de referencia a 20 °C (ρ en Ω·m y coeficiente α en 1/°C): cobre 1,68·10<sup>−8</sup> y 0,00393; aluminio 2,65·10<sup>−8</sup> y 0,00403; plata 1,59·10<sup>−8</sup>; oro 2,44·10<sup>−8</sup>; hierro 9,71·10<sup>−8</sup>; wolframio 5,6·10<sup>−8</sup>; nicrom 1,10·10<sup>−6</sup> y constantán 4,9·10<sup>−7</sup>. Con corriente, la caída de tensión es V = R · I y el calor P = R · I².</p>
+<h2>Ejemplo</h2>
+<p>Un hilo de cobre de 100 m y 1,5 mm² a 20 °C: R = 1,68·10<sup>−8</sup> · 100 / 1,5·10<sup>−6</sup> = <strong>1,12 Ω</strong>. Con 10 A caen 11,2 V y se pierden 112 W en calor. En una instalación, la corriente va y vuelve: un circuito a 50 m tiene 100 m de hilo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los metales conducen peor cuando se calientan: un cable de cobre a 70 °C tiene un 20 % más de resistencia que a 20 °C. Esta calculadora sirve para entender y estimar; para dimensionar una instalación eléctrica en una vivienda hay que seguir el Reglamento Electrotécnico de Baja Tensión y sus tablas.</p>
+""",
+        "faq": [
+            ("¿Por qué los cables de aluminio son más gruesos?", "Porque el aluminio tiene un 60 % más de resistividad que el cobre: para la misma resistencia necesita más sección. A cambio pesa y cuesta mucho menos."),
+            ("¿Cómo paso del diámetro a la sección?", "S = π · d² / 4. Un hilo de 1,38 mm de diámetro tiene 1,5 mm² de sección. Elige «Diámetro en mm» y la calculadora lo hace por ti."),
+            ("¿Para qué sirve el constantán?", "Su resistividad casi no cambia con la temperatura, por eso se usa en resistencias de precisión y galgas extensométricas. El nicrom, en cambio, se usa para calentar: aguanta temperaturas muy altas."),
+        ],
+        "relacionadas": ["ley-de-ohm", "resistencias-serie-paralelo", "potencia-electrica-energia", "divisor-de-tension"],
+    },
+    {
+        "slug": "electrolisis-faraday",
+        "titulo": "Calculadora de electrólisis: leyes de Faraday",
+        "titulo_seo": "Leyes de Faraday: masa depositada en una electrólisis o un baño galvánico",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la masa de metal depositada en una electrólisis o un baño galvánico según la corriente y el tiempo (leyes de Faraday), y el espesor de la capa.",
+        "palabras": ["leyes de faraday electrolisis", "masa depositada electrolisis", "calculadora electrolisis", "galvanoplastia calculo", "cobreado espesor", "constante de faraday", "electrodeposicion"],
+        "intro": "Elige el metal que se deposita, pon la corriente y el tiempo. Si pones la superficie de la pieza, verás también el espesor de la capa. La eficiencia es la parte de la corriente que realmente deposita metal.",
+        "campos": [
+            {"id": "met", "etiqueta": "Metal que se deposita", "tipo": "opciones", "valor": "cu",
+             "opciones": [("cu", "Cobre (Cu²⁺)"), ("ag", "Plata (Ag⁺)"), ("ni", "Níquel (Ni²⁺)"), ("zn", "Cinc (Zn²⁺)"), ("au", "Oro (Au³⁺)"), ("cr", "Cromo (Cr³⁺)"), ("sn", "Estaño (Sn²⁺)")]},
+            {"id": "i", "etiqueta": "Corriente", "valor": 2, "paso": "any", "min": 0, "unidad": "A"},
+            {"id": "t", "etiqueta": "Tiempo", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "ef", "etiqueta": "Eficiencia de la corriente", "valor": 100, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "area", "etiqueta": "Superficie de la pieza (opcional)", "valor": 100, "paso": "any", "min": 0, "unidad": "cm²"},
+        ],
+        "calculo": r"""
+var D = {cu: [63.546, 2, 8.96], ag: [107.868, 1, 10.49], ni: [58.693, 2, 8.908], zn: [65.38, 2, 7.14], au: [196.967, 3, 19.3], cr: [51.996, 3, 7.19], sn: [118.71, 2, 7.27]}[v.met];
+if (!(v.i > 0) || !(v.t > 0)) return "Pon la corriente y el tiempo.";
+var ef = v.ef > 0 ? v.ef / 100 : 1, F = 96485.33212;
+var Q = v.i * v.t * 60, ne = Q * ef / F, mol = ne / D[1], m = mol * D[0];
+var out = [["Masa depositada (g)", m, "num"], ["Carga que circula (C)", Q, "num"], ["Electrones útiles (mmol)", ne * 1000, "num"], ["Metal depositado (mmol)", mol * 1000, "num"],
+           ["Equivalente electroquímico (g por amperio-hora)", D[0] / D[1] / F * 3600, "num"]];
+if (v.area > 0) out.push(["Espesor de la capa (µm)", m / (D[2] * v.area) * 1e4, "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>Las leyes de Faraday</h2>
+<p>La cantidad de sustancia que se deposita en un electrodo es proporcional a la carga eléctrica que pasa. Cada ion necesita tantos electrones como su carga (z):</p>
+<code class="formula">Q = I · t &nbsp;·&nbsp; m = (Q · eficiencia / F) · (M / z)<br>espesor = m / (densidad · superficie)</code>
+<p>F = 96.485,33 C/mol es la constante de Faraday (la carga de un mol de electrones), M la masa molar del metal y z la carga del ion. Densidades usadas (g/cm³): cobre 8,96, plata 10,49, níquel 8,91, cinc 7,14, oro 19,3, cromo 7,19 y estaño 7,27.</p>
+<h2>Ejemplo</h2>
+<p>Un baño de sulfato de cobre con 2 A durante 1 hora: Q = 7.200 C, que son 74,6 mmol de electrones y 37,3 mmol de cobre. Se depositan <strong>2,37 g de cobre</strong>. Repartidos en una pieza de 100 cm², la capa mide unas 26,5 µm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En la práctica parte de la corriente se va en otras reacciones (sobre todo en desprender hidrógeno), así que la masa real es menor: el cromado duro, por ejemplo, tiene eficiencias del 10-25 %. El espesor es una media: la capa crece más en bordes y esquinas que en los huecos.</p>
+""",
+        "faq": [
+            ("¿Qué es la eficiencia de la corriente?", "La parte de la carga que realmente deposita el metal. En baños de cobre ácido o de níquel suele ser del 95-100 %; en cromo, mucho menos."),
+            ("¿Cuánto tarda en hacerse una capa de cierto grosor?", "Prueba con distintos tiempos hasta llegar al espesor que buscas; el espesor es proporcional al tiempo y a la corriente."),
+            ("¿Por qué se deposita menos oro que plata con la misma corriente?", "Porque cada ion de oro (Au³⁺) necesita tres electrones y el de plata (Ag⁺) solo uno. Aunque el átomo de oro pesa casi el doble, por cada amperio-hora se depositan unos 2,45 g de oro y 4,02 g de plata."),
+        ],
+        "relacionadas": ["masa-molar", "molaridad-disolucion", "potencia-electrica-energia", "ley-de-ohm"],
+    },
 ]
