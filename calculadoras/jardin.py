@@ -1744,7 +1744,7 @@ return [["Plantas que caben", pl, "int"], ["Plantas por metro cuadrado", pm2, "n
         "titulo": "Calculadora de necesidades de riego con la ETo y el Kc del cultivo",
         "titulo_seo": "Litros de riego según la evapotranspiración (ETo × Kc) de cada cultivo",
         "categoria": "jardin-y-campo",
-        "descripcion": "Calcula cuántos litros de riego necesita un cultivo o un jardín a partir de la evapotranspiración de referencia (ETo), el coeficiente de cultivo (Kc) y la lluvia.",
+        "descripcion": "Calcula los litros de riego que necesita un cultivo o un jardín con la evapotranspiración de referencia (ETo), el coeficiente de cultivo (Kc) y la lluvia.",
         "palabras": ["necesidades de riego", "eto kc", "evapotranspiracion cultivo", "calcular riego eto", "litros de riego por metro cuadrado", "coeficiente de cultivo kc", "riego deficitario"],
         "intro": "Busca la ETo de tu zona en la red agroclimática de tu comunidad (en verano suele estar entre 5 y 7 mm al día en gran parte de España). Elige el cultivo, la superficie, los días que quieres calcular, la lluvia útil de esos días y tu sistema de riego.",
         "campos": [

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganancia patrimonial con el método FIFO al vender parte de unas acciones | TodoCalcula</title>
+<meta name="description" content="Calcula la ganancia o pérdida al vender parte de unas acciones o fondos comprados en varias veces con el método FIFO, el que aplica Hacienda, y lo que te queda.">
+<link rel="canonical" href="https://todocalcula.es/ganancia-venta-fifo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ganancia patrimonial con el método FIFO al vender parte de unas acciones | TodoCalcula">
+<meta property="og:description" content="Calcula la ganancia o pérdida al vender parte de unas acciones o fondos comprados en varias veces con el método FIFO, el que aplica Hacienda, y lo que te queda.">
+<meta property="og:url" content="https://todocalcula.es/ganancia-venta-fifo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora FIFO: ganancia al vender parte de tus acciones o fondos", "url": "https://todocalcula.es/ganancia-venta-fifo/", "description": "Calcula la ganancia o pérdida al vender parte de unas acciones o fondos comprados en varias veces con el método FIFO, el que aplica Hacienda, y lo que te queda.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El FIFO va por bróker o por todas mis cuentas?", "acceptedAnswer": {"@type": "Answer", "text": "Por todas: Hacienda mira todas las acciones iguales que tengas, aunque estén en bancos o brókeres distintos. La compra más antigua puede estar en otra cuenta."}}, {"@type": "Question", "name": "¿Se aplica también a los fondos de inversión?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, a las participaciones del mismo fondo. Si traspasas de un fondo a otro sin tributar, las participaciones nuevas conservan las fechas y los valores de compra originales."}}, {"@type": "Question", "name": "¿Qué pasa con las acciones liberadas o los splits?", "acceptedAnswer": {"@type": "Answer", "text": "Las acciones recibidas en un split o una ampliación liberada reparten el coste de las antiguas y conservan su antigüedad. Ajusta las unidades y el precio de las compras antes de usar la calculadora."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora FIFO: ganancia al vender parte de tus acciones o fondos", "item": "https://todocalcula.es/ganancia-venta-fifo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora FIFO: ganancia al vender parte de tus acciones o fondos</span></nav>
+  <h1>Calculadora FIFO: ganancia al vender parte de tus acciones o fondos</h1>
+  <p class="intro">En cada compra escribe tres números: las acciones o participaciones, el precio por unidad y, si quieres, los gastos de esa compra (comisión, cánones). Por ejemplo, «100 10 5». Ponlas en orden, de la más antigua a la más reciente, y después los datos de la venta.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c1"><span class="et">Compra 1, la más antigua (unidades, precio, gastos)</span><input type="text" autocomplete="off" id="c1" name="c1" value="100 10 5" placeholder="100 10 5"></label><label class="campo" for="c2"><span class="et">Compra 2 (unidades, precio, gastos)</span><input type="text" autocomplete="off" id="c2" name="c2" value="50 14 5" placeholder="50 14 5"></label><label class="campo" for="c3"><span class="et">Compra 3 (unidades, precio, gastos)</span><input type="text" autocomplete="off" id="c3" name="c3" value="100 8 5" placeholder="100 8 5"></label><label class="campo" for="c4"><span class="et">Compra 4 (unidades, precio, gastos)</span><input type="text" autocomplete="off" id="c4" name="c4" value="" placeholder="20 12,5 3"></label><label class="campo" for="c5"><span class="et">Compra 5 (unidades, precio, gastos)</span><input type="text" autocomplete="off" id="c5" name="c5" value="" placeholder="20 12,5 3"></label><label class="campo" for="vu"><span class="et">Unidades que vendes</span><input type="number" inputmode="decimal" step="any" min="0" id="vu" name="vu" value="120"></label><label class="campo" for="vp"><span class="et">Precio de venta por unidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vp" name="vp" value="15"><span>€</span></div></label><label class="campo" for="vg"><span class="et">Gastos de la venta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vg" name="vg" value="8"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>El criterio FIFO</h2>
+<p>Cuando tienes valores homogéneos (las mismas acciones, o participaciones del mismo fondo) comprados en distintas fechas y vendes una parte, la Ley del IRPF (Ley 35/2006, artículo 37.2) considera que vendes primero los que compraste antes: <em>first in, first out</em>. La Agencia Tributaria lo explica en su manual práctico de Renta, en el capítulo de ganancias y pérdidas patrimoniales.</p>
+<code class="formula">ganancia = (unidades vendidas · precio − gastos de venta) − coste de las compras más antiguas</code>
+<p>El coste de cada compra incluye sus gastos, y si una compra se vende solo en parte, se toma la parte proporcional de su coste y de sus gastos.</p>
+<h2>Ejemplo</h2>
+<p>Compras 100 acciones a 10 € (5 € de gastos), luego 50 a 14 € (5 €) y luego 100 a 8 € (5 €). Vendes 120 a 15 € con 8 € de gastos: valor de transmisión 1.800 − 8 = 1.792 €. Por FIFO salen las 100 primeras (1.005 €) y 20 de la segunda compra (280 € + 2 € de gastos): 1.287 €. <strong>Ganancia: 505 €</strong>. Con el precio medio te habría salido 584,80 €, pero Hacienda no lo acepta para esto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La ganancia o la pérdida se declara en la base del ahorro. Si vendes con pérdidas y vuelves a comprar los mismos valores en los dos meses anteriores o posteriores (un año si no cotizan), la pérdida no se puede compensar hasta que vendas esos valores.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿El FIFO va por bróker o por todas mis cuentas?</summary><p>Por todas: Hacienda mira todas las acciones iguales que tengas, aunque estén en bancos o brókeres distintos. La compra más antigua puede estar en otra cuenta.</p></details><details><summary>¿Se aplica también a los fondos de inversión?</summary><p>Sí, a las participaciones del mismo fondo. Si traspasas de un fondo a otro sin tributar, las participaciones nuevas conservan las fechas y los valores de compra originales.</p></details><details><summary>¿Qué pasa con las acciones liberadas o los splits?</summary><p>Las acciones recibidas en un split o una ampliación liberada reparten el coste de las antiguas y conservan su antigüedad. Ajusta las unidades y el precio de las compras antes de usar la calculadora.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../precio-medio-acciones/"><strong>Precio medio de compra de acciones</strong><span>Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.</span></a><a class="tarjeta" href="../impuesto-ganancias-ahorro/"><strong>Impuestos de las ganancias del ahorro (IRPF)</strong><span>Calcula cuánto IRPF pagas por intereses, dividendos y ganancias de acciones o fondos con los tramos del ahorro (19 % al 30 %) y cuánto te queda por pagar.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a><a class="tarjeta" href="../ahorro-objetivo/"><strong>Calculadora de ahorro mensual para un objetivo</strong><span>Descubre cuánto tienes que ahorrar cada mes para llegar a una cantidad en una fecha. Para una entrada de piso, un coche o un viaje.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c1", "tipo": "texto"}, {"id": "c2", "tipo": "texto"}, {"id": "c3", "tipo": "texto"}, {"id": "c4", "tipo": "texto"}, {"id": "c5", "tipo": "texto"}, {"id": "vu", "tipo": "numero"}, {"id": "vp", "tipo": "numero"}, {"id": "vg", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var L = [], tu = 0, tc = 0;
+var ids = ["c1", "c2", "c3", "c4", "c5"];
+for (var k = 0; k < ids.length; k++) {
+  var s = String(v[ids[k]] || "").trim(); if (!s) continue;
+  var x = (s.match(/\d+(?:[.,]\d+)?/g) || []).map(function (y) { return Number(y.replace(",", ".")); });
+  if (x.length < 2 || !(x[0] > 0)) return "En la compra " + (k + 1) + " escribe al menos las unidades y el precio.";
+  var c = x[0] * x[1] + (x[2] || 0); L.push([k + 1, x[0], c]); tu += x[0]; tc += c;
+}
+if (!L.length) return "Escribe al menos una compra.";
+if (!(v.vu > 0)) return "Pon cuántas unidades vendes.";
+if (v.vu > tu + 1e-9) return "Vendes más unidades (" + v.vu + ") de las que compraste (" + tu + ").";
+if (isNaN(v.vp) || v.vp < 0) return "Pon el precio de venta.";
+var queda = v.vu, coste = 0, det = [];
+for (var i = 0; i < L.length && queda > 1e-9; i++) {
+  var u = Math.min(queda, L[i][1]), cu = L[i][2] * u / L[i][1];
+  coste += cu; queda -= u; det.push(["Sale de la compra " + L[i][0], u + " unidades, coste " + cu.toFixed(2).replace(".", ",") + " €", "texto"]);
+}
+var vt = v.vu * v.vp - (v.vg > 0 ? v.vg : 0), g = vt - coste, gm = vt - tc / tu * v.vu, ru = tu - v.vu, rc = tc - coste;
+var out = [[g >= 0 ? "Ganancia (FIFO)" : "Pérdida (FIFO)", Math.abs(g), "eur"], ["Valor de transmisión (venta − gastos)", vt, "eur"],
+           ["Valor de adquisición de lo vendido (FIFO)", coste, "eur"],
+           ["Resultado con el precio medio (solo comparación)", gm, "eur"],
+           ["Unidades que te quedan", ru, "num"]];
+if (ru > 1e-9) out.push(["Coste medio de lo que te queda (por unidad)", rc / ru, "eur"]);
+return out.concat(det);
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

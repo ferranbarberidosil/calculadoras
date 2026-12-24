@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litros de riego según la evapotranspiración (ETo × Kc) de cada cultivo | TodoCalcula</title>
+<meta name="description" content="Calcula los litros de riego que necesita un cultivo o un jardín con la evapotranspiración de referencia (ETo), el coeficiente de cultivo (Kc) y la lluvia.">
+<link rel="canonical" href="https://todocalcula.es/necesidades-riego-eto/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Litros de riego según la evapotranspiración (ETo × Kc) de cada cultivo | TodoCalcula">
+<meta property="og:description" content="Calcula los litros de riego que necesita un cultivo o un jardín con la evapotranspiración de referencia (ETo), el coeficiente de cultivo (Kc) y la lluvia.">
+<meta property="og:url" content="https://todocalcula.es/necesidades-riego-eto/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de necesidades de riego con la ETo y el Kc del cultivo", "url": "https://todocalcula.es/necesidades-riego-eto/", "description": "Calcula los litros de riego que necesita un cultivo o un jardín con la evapotranspiración de referencia (ETo), el coeficiente de cultivo (Kc) y la lluvia.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde encuentro la ETo de mi zona?", "acceptedAnswer": {"@type": "Answer", "text": "En las redes agroclimáticas de las comunidades autónomas y en el SIAR del Ministerio de Agricultura, que publican la ETo diaria de cada estación."}}, {"@type": "Question", "name": "¿Cuántos días riego?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del suelo: en arenosos, poco y a menudo; en arcillosos, más cantidad y más espaciado. Reparte los litros del periodo según lo que tu suelo pueda retener."}}, {"@type": "Question", "name": "¿Qué Kc tiene un huerto mezclado?", "acceptedAnswer": {"@type": "Answer", "text": "Para un huerto de verano variado, un Kc de 1,0 a 1,1 es una buena media."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Jardín y campo", "item": "https://todocalcula.es/categoria/jardin-y-campo/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de necesidades de riego con la ETo y el Kc del cultivo", "item": "https://todocalcula.es/necesidades-riego-eto/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/jardin-y-campo/">Jardín y campo</a> › <span>Calculadora de necesidades de riego con la ETo y el Kc del cultivo</span></nav>
+  <h1>Calculadora de necesidades de riego con la ETo y el Kc del cultivo</h1>
+  <p class="intro">Busca la ETo de tu zona en la red agroclimática de tu comunidad (en verano suele estar entre 5 y 7 mm al día en gran parte de España). Elige el cultivo, la superficie, los días que quieres calcular, la lluvia útil de esos días y tu sistema de riego.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="eto"><span class="et">Evapotranspiración de referencia (ETo)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="eto" name="eto" value="5"><span>mm/día</span></div></label><label class="campo" for="cu"><span class="et">Cultivo (Kc en pleno desarrollo)</span><select id="cu" name="cu"><option value="tom" selected>Tomate, pimiento, berenjena (1,15)</option><option value="hoja">Lechuga, espinaca, hortalizas de hoja (1,00)</option><option value="maiz">Maíz (1,20)</option><option value="cucu">Calabacín, pepino, melón, sandía (1,00-1,05)</option><option value="cesp1">Césped de clima templado (0,95)</option><option value="cesp2">Césped de clima cálido, gramas (0,85)</option><option value="olivo">Olivo (0,70)</option><option value="citri">Cítricos (0,65)</option><option value="frut">Frutales de hueso y pepita (0,95)</option><option value="vina">Viña de vino (0,70)</option><option value="otro">Otro: pongo el Kc</option></select></label><label class="campo" for="kc" data-segun="{&quot;cu&quot;: {&quot;tom&quot;: null, &quot;hoja&quot;: null, &quot;maiz&quot;: null, &quot;cucu&quot;: null, &quot;cesp1&quot;: null, &quot;cesp2&quot;: null, &quot;olivo&quot;: null, &quot;citri&quot;: null, &quot;frut&quot;: null, &quot;vina&quot;: null}}"><span class="et">Coeficiente de cultivo (Kc)</span><input type="number" inputmode="decimal" step="any" min="0" id="kc" name="kc" value="1"></label><label class="campo" for="s"><span class="et">Superficie</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="s" name="s" value="20"><span>m²</span></div></label><label class="campo" for="dias"><span class="et">Días a calcular</span><input type="number" inputmode="decimal" step="1" min="1" id="dias" name="dias" value="7"></label><label class="campo" for="ll"><span class="et">Lluvia útil en esos días</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ll" name="ll" value="0"><span>mm</span></div></label><label class="campo" for="ef"><span class="et">Sistema de riego</span><select id="ef" name="ef"><option value="0.9" selected>Goteo (90 % de eficiencia)</option><option value="0.75">Aspersión o difusores (75 %)</option><option value="0.6">A manta o por surcos (60 %)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Es el método de la FAO (manual n.º 56 de riego y drenaje). La ETo es el agua que pierde un césped de referencia por evaporación y transpiración; cada cultivo pierde más o menos según su coeficiente Kc. A eso se le resta la lluvia útil y se divide por la eficiencia del riego, porque parte del agua se pierde:</p>
+<code class="formula">ETc = ETo · Kc &nbsp;&nbsp; riego = (ETc · días − lluvia útil) / eficiencia</code>
+<p>Un milímetro equivale a un litro por metro cuadrado, así que basta multiplicar por la superficie.</p>
+<h2>Ejemplo</h2>
+<p>Unas tomateras en 20 m² con una ETo de 5 mm/día: ETc = 5 · 1,15 = 5,75 mm/día. En 7 días sin lluvia son 40,25 l/m²; con goteo (90 %), 44,7 l/m², es decir, <strong>894 litros a la semana</strong>, unos 128 litros al día.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los Kc son los de pleno desarrollo de la FAO: al principio del cultivo son menores (0,4-0,7) y al final, en muchos cultivos, bajan. La lluvia útil es la que queda en el suelo: los chubascos fuertes se escurren y una lluvia de menos de 5 mm apenas cuenta. Para árboles con poca cobertura o con riego deficitario, se suele regar menos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Dónde encuentro la ETo de mi zona?</summary><p>En las redes agroclimáticas de las comunidades autónomas y en el SIAR del Ministerio de Agricultura, que publican la ETo diaria de cada estación.</p></details><details><summary>¿Cuántos días riego?</summary><p>Depende del suelo: en arenosos, poco y a menudo; en arcillosos, más cantidad y más espaciado. Reparte los litros del periodo según lo que tu suelo pueda retener.</p></details><details><summary>¿Qué Kc tiene un huerto mezclado?</summary><p>Para un huerto de verano variado, un Kc de 1,0 a 1,1 es una buena media.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../riego-jardin-litros/"><strong>Calculadora de litros de riego para el jardín</strong><span>Calcula cuántos litros de riego a la semana necesita tu jardín, césped o huerto según la superficie, el clima, las plantas, el sistema de riego y la lluvia.</span></a><a class="tarjeta" href="../goteo-tiempo-riego/"><strong>Calculadora de tiempo de riego por goteo</strong><span>Calcula cuántos minutos regar con goteo para dar a cada planta los litros que necesita, según los goteros y su caudal, y el caudal total del sector.</span></a><a class="tarjeta" href="../pluviometria-aspersion/"><strong>Calculadora de pluviometría de un riego por aspersión</strong><span>Calcula cuántos litros por metro cuadrado y hora (mm/h) echa un riego por aspersión y cuántos minutos regar para dar la dosis que necesita el césped.</span></a><a class="tarjeta" href="../deposito-agua-lluvia/"><strong>Calculadora de agua de lluvia que puedes recoger del tejado</strong><span>Calcula los litros de lluvia que puedes recoger al año del tejado según su superficie, la lluvia de tu zona y la cubierta, y qué depósito poner.</span></a><a class="tarjeta" href="../semillas-cesped/"><strong>Calculadora de semillas de césped por metro cuadrado</strong><span>Calcula cuántos kilos de semilla de césped necesitas para sembrar o resembrar un jardín según los metros cuadrados, y cuántos sacos comprar.</span></a><a class="tarjeta" href="../tierra-macetas-litros/"><strong>Calculadora de litros de sustrato para macetas y jardineras</strong><span>Calcula cuántos litros de tierra o sustrato caben en tus macetas redondas o jardineras rectangulares y cuántos sacos necesitas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "eto", "tipo": "numero"}, {"id": "cu", "tipo": "opciones"}, {"id": "kc", "tipo": "numero"}, {"id": "s", "tipo": "numero"}, {"id": "dias", "tipo": "numero"}, {"id": "ll", "tipo": "numero"}, {"id": "ef", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (isNaN(v.eto) || v.eto < 0) return "Pon la ETo en mm al día.";
+var K = { tom: 1.15, hoja: 1.0, maiz: 1.2, cucu: 1.05, cesp1: 0.95, cesp2: 0.85, olivo: 0.7, citri: 0.65, frut: 0.95, vina: 0.7 };
+var kc = v.cu === "otro" ? v.kc : K[v.cu];
+if (!(kc > 0)) return "Pon el coeficiente de cultivo (Kc).";
+if (!(v.s > 0) || !(v.dias >= 1)) return "Pon la superficie y los días a calcular.";
+var etc = v.eto * kc, nec = etc * v.dias, ll = v.ll > 0 ? v.ll : 0, neta = Math.max(0, nec - ll), bruta = neta / Number(v.ef);
+return [["Riego necesario en el periodo (litros)", bruta * v.s, "num"], ["Riego al día (litros)", bruta * v.s / v.dias, "num"],
+        ["Evapotranspiración del cultivo ETc (mm/día)", etc, "num"], ["Riego por m² en el periodo (litros/m²)", bruta, "num"],
+        ["Necesidad neta, sin pérdidas (litros)", neta * v.s, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
