@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] presion-osmotica — presión osmótica de una disolución con la ecuación de van 't Hoff (ciencia)
-- [ ] periodo-semidesintegracion-carbono14 — edad de una muestra por el carbono 14 que le queda (ciencia)
-- [ ] ley-de-stokes-sedimentacion — velocidad de caída de una partícula en un fluido (ley de Stokes) (ciencia)
-- [ ] efecto-joule-calor — calor que desprende una resistencia por efecto Joule (ciencia)
-- [ ] ley-de-hess-entalpia — entalpía de una reacción a partir de las entalpías de formación (ciencia)
 - [ ] potencia-carrera-running — potencia en vatios al correr según el peso, el ritmo y la pendiente (deporte-y-entrenamiento)
 - [ ] tiempo-recuperacion-entre-series — descanso entre series según el objetivo y la intensidad (deporte-y-entrenamiento)
 - [ ] ritmo-remo-ergometro — ritmo por 500 m, vatios y tiempo en el remoergómetro (deporte-y-entrenamiento)
@@ -1038,3 +1033,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] altura-arbol-sombra — publicada el 2026-12-24
 - [x] edad-arbol-perimetro — publicada el 2026-12-24
 - [x] mezcla-gasolina-aceite-2t — publicada el 2026-12-24
+- [x] presion-osmotica — publicada el 2026-12-24
+- [x] periodo-semidesintegracion-carbono14 — publicada el 2026-12-24
+- [x] ley-de-stokes-sedimentacion — publicada el 2026-12-24
+- [x] efecto-joule-calor — publicada el 2026-12-24
+- [x] ley-de-hess-entalpia — publicada el 2026-12-24

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ley de Stokes: velocidad de caída de una partícula en un fluido | TodoCalcula</title>
+<meta name="description" content="Calcula la velocidad terminal de una partícula que cae en agua, aire u otro fluido con la ley de Stokes, el tiempo que tarda en bajar y su número de Reynolds.">
+<link rel="canonical" href="https://todocalcula.es/ley-de-stokes-sedimentacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ley de Stokes: velocidad de caída de una partícula en un fluido | TodoCalcula">
+<meta property="og:description" content="Calcula la velocidad terminal de una partícula que cae en agua, aire u otro fluido con la ley de Stokes, el tiempo que tarda en bajar y su número de Reynolds.">
+<meta property="og:url" content="https://todocalcula.es/ley-de-stokes-sedimentacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ley de Stokes: velocidad de sedimentación", "url": "https://todocalcula.es/ley-de-stokes-sedimentacion/", "description": "Calcula la velocidad terminal de una partícula que cae en agua, aire u otro fluido con la ley de Stokes, el tiempo que tarda en bajar y su número de Reynolds.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el número de Reynolds?", "acceptedAnswer": {"@type": "Answer", "text": "Compara las fuerzas de inercia con las viscosas. Por debajo de 1 el fluido rodea la partícula de forma ordenada y la ley de Stokes es exacta; por encima aparecen remolinos y la fórmula se queda corta."}}, {"@type": "Question", "name": "¿Qué viscosidad tienen otros fluidos?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente, a 20 °C: aceite de oliva unos 80 mPa·s, leche unos 2 mPa·s, sangre 3-4 mPa·s, miel varios miles. Elige «Otro fluido» y ponla junto a su densidad."}}, {"@type": "Question", "name": "¿Por qué el polvo fino flota en el aire tanto tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque una partícula de 10 µm cae a unos 3 mm/s en aire, y cualquier corriente la vuelve a levantar. Las de 1 µm caen cien veces más despacio."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ley de Stokes: velocidad de sedimentación", "item": "https://todocalcula.es/ley-de-stokes-sedimentacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ley de Stokes: velocidad de sedimentación</span></nav>
+  <h1>Calculadora de la ley de Stokes: velocidad de sedimentación</h1>
+  <p class="intro">Pon el diámetro y la densidad de la partícula y elige el fluido. Si pones una altura, verás cuánto tarda en llegar al fondo. Sirve para granos de arena, gotas, polvo o lodos en un decantador.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="d"><span class="et">Diámetro de la partícula</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="50"><span>µm</span></div></label><label class="campo" for="rp"><span class="et">Densidad de la partícula</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rp" name="rp" value="2650"><span>kg/m³</span></div></label><label class="campo" for="fl"><span class="et">Fluido</span><select id="fl" name="fl"><option value="agua20" selected>Agua a 20 °C</option><option value="agua10">Agua a 10 °C</option><option value="agua40">Agua a 40 °C</option><option value="aire">Aire a 20 °C</option><option value="glic">Glicerina a 20 °C</option><option value="otro">Otro fluido</option></select></label><label class="campo" for="rf" data-segun="{&quot;fl&quot;: {&quot;agua20&quot;: null, &quot;agua10&quot;: null, &quot;agua40&quot;: null, &quot;aire&quot;: null, &quot;glic&quot;: null}}"><span class="et">Densidad del fluido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rf" name="rf" value="900"><span>kg/m³</span></div></label><label class="campo" for="mu" data-segun="{&quot;fl&quot;: {&quot;agua20&quot;: null, &quot;agua10&quot;: null, &quot;agua40&quot;: null, &quot;aire&quot;: null, &quot;glic&quot;: null}}"><span class="et">Viscosidad del fluido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mu" name="mu" value="50"><span>mPa·s</span></div></label><label class="campo" for="h"><span class="et">Altura de caída (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="1"><span>m</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ley de Stokes</h2>
+<p>Una partícula pequeña que cae en un fluido acelera hasta que el rozamiento viscoso iguala a su peso menos el empuje. A partir de ahí cae a velocidad constante, la velocidad terminal:</p>
+<code class="formula">v = 2/9 · (ρ<sub>p</sub> − ρ<sub>f</sub>) · g · r² / μ</code>
+<p>ρ<sub>p</sub> y ρ<sub>f</sub> son las densidades de la partícula y del fluido, r el radio, g = 9,81 m/s² y μ la viscosidad dinámica. Si la partícula es menos densa que el fluido, sube en vez de bajar (como una gota de aceite en agua). Valores usados: agua a 20 °C 998 kg/m³ y 1,002 mPa·s; a 10 °C 1,307 mPa·s; a 40 °C 0,653 mPa·s; aire 1,204 kg/m³ y 0,0181 mPa·s; glicerina 1.261 kg/m³ y 1.412 mPa·s.</p>
+<h2>Ejemplo</h2>
+<p>Un grano de arena fina de cuarzo de 50 µm (2.650 kg/m³) en agua a 20 °C: v = 2/9 · 1.652 · 9,81 · (25·10<sup>−6</sup>)² / 0,001002 ≈ <strong>2,25 mm/s</strong>. Tarda unos 7,4 minutos en bajar un metro. Su número de Reynolds es 0,11, así que la fórmula es válida.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad depende del cuadrado del tamaño: una partícula 10 veces más pequeña cae 100 veces más despacio. Por eso las arcillas tardan días en decantar y la arena segundos. La ley solo vale con flujo laminar (Reynolds menor que 1): para granos grandes o gotas de lluvia la velocidad real es menor que la calculada. El agua fría es más viscosa, así que en invierno los decantadores funcionan peor.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el número de Reynolds?</summary><p>Compara las fuerzas de inercia con las viscosas. Por debajo de 1 el fluido rodea la partícula de forma ordenada y la ley de Stokes es exacta; por encima aparecen remolinos y la fórmula se queda corta.</p></details><details><summary>¿Qué viscosidad tienen otros fluidos?</summary><p>Aproximadamente, a 20 °C: aceite de oliva unos 80 mPa·s, leche unos 2 mPa·s, sangre 3-4 mPa·s, miel varios miles. Elige «Otro fluido» y ponla junto a su densidad.</p></details><details><summary>¿Por qué el polvo fino flota en el aire tanto tiempo?</summary><p>Porque una partícula de 10 µm cae a unos 3 mm/s en aire, y cualquier corriente la vuelve a levantar. Las de 1 µm caen cien veces más despacio.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../empuje-arquimedes/"><strong>Calculadora del principio de Arquímedes: empuje y flotación</strong><span>Calcula el empuje de un líquido sobre un objeto (E = ρ · V · g), su peso aparente, si flota o se hunde y qué parte queda sumergida.</span></a><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../densidad-masa-volumen/"><strong>Calculadora de densidad, masa y volumen</strong><span>Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "d", "tipo": "numero"}, {"id": "rp", "tipo": "numero"}, {"id": "fl", "tipo": "opciones"}, {"id": "rf", "tipo": "numero"}, {"id": "mu", "tipo": "numero"}, {"id": "h", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var F = {agua20: [998.2, 1.002], agua10: [999.7, 1.307], agua40: [992.2, 0.653], aire: [1.204, 0.0181], glic: [1261, 1412], otro: [v.rf, v.mu]}[v.fl];
+var rf = F[0], mu = F[1] / 1000, r = v.d / 2 * 1e-6, g = 9.80665;
+if (!(r > 0) || !(mu > 0)) return "Pon el diámetro y la viscosidad.";
+var vt = 2 / 9 * (v.rp - rf) * g * r * r / mu, va = Math.abs(vt);
+var Re = rf * va * 2 * r / mu;
+var out = [[vt >= 0 ? "Velocidad de caída (mm/s)" : "Velocidad de subida (mm/s)", va * 1000, "num"], ["Velocidad (m/h)", va * 3600, "num"], ["Número de Reynolds", Re < 0.01 ? Re.toExponential(2).replace(".", ",") : Re.toFixed(3).replace(".", ","), "texto"]];
+if (v.h > 0 && va > 0) { var ts = v.h / va; out.push(["Tiempo para recorrer la altura", ts < 120 ? ts.toFixed(1).replace(".", ",") + " s" : ts < 7200 ? (ts / 60).toFixed(1).replace(".", ",") + " min" : (ts / 3600).toFixed(1).replace(".", ",") + " h", "texto"]); }
+out.push(["Validez", Re < 1 ? "Correcta: flujo laminar (Re < 1)." : "Re ≥ 1: la ley de Stokes sobrestima la velocidad; el resultado real será menor.", "texto"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

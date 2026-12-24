@@ -2247,4 +2247,250 @@ return out;
         ],
         "relacionadas": ["masa-molar", "molaridad-disolucion", "potencia-electrica-energia", "ley-de-ohm"],
     },
+    {
+        "slug": "presion-osmotica",
+        "titulo": "Calculadora de presión osmótica (ecuación de van 't Hoff)",
+        "titulo_seo": "Presión osmótica: calculadora con la ecuación de van 't Hoff π = i·M·R·T",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la presión osmótica de una disolución con la ecuación de van 't Hoff (π = i·M·R·T) o la masa molar de un soluto a partir de la presión medida.",
+        "palabras": ["presion osmotica", "ecuacion de van t hoff", "calcular presion osmotica", "factor de van t hoff", "osmosis", "propiedades coligativas", "masa molar presion osmotica"],
+        "intro": "Elige qué quieres calcular. Para la presión osmótica pon la concentración, el factor de van 't Hoff y la temperatura. Si has medido la presión, la calculadora te da la masa molar del soluto.",
+        "campos": [
+            {"id": "que", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "pi",
+             "opciones": [("pi", "La presión osmótica"), ("mm", "La masa molar del soluto")]},
+            {"id": "m", "etiqueta": "Concentración (molaridad)", "valor": 0.1, "paso": "any", "min": 0, "unidad": "mol/L",
+             "segun": {"que": {"mm": None}}},
+            {"id": "i", "etiqueta": "Factor de van 't Hoff (i)", "valor": 1, "paso": "any", "min": 0,
+             "segun": {"que": {"mm": None}}},
+            {"id": "masa", "etiqueta": "Masa de soluto disuelta", "valor": 2, "paso": "any", "min": 0, "unidad": "g",
+             "segun": {"que": {"pi": None}}},
+            {"id": "vol", "etiqueta": "Volumen de la disolución", "valor": 0.1, "paso": "any", "min": 0, "unidad": "L",
+             "segun": {"que": {"pi": None}}},
+            {"id": "pmed", "etiqueta": "Presión osmótica medida", "valor": 5.2, "paso": "any", "min": 0, "unidad": "mmHg",
+             "segun": {"que": {"pi": None}}},
+            {"id": "t", "etiqueta": "Temperatura", "valor": 25, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+var R = 0.082057366, T = v.t + 273.15;
+if (!(T > 0)) return "La temperatura no puede ser inferior a −273,15 °C.";
+if (v.que === "mm") {
+  if (!(v.masa > 0) || !(v.vol > 0) || !(v.pmed > 0)) return "Pon la masa, el volumen y la presión medida.";
+  var piAtm = v.pmed / 760, n = piAtm * v.vol / (R * T);
+  return [["Masa molar del soluto (g/mol)", v.masa / n, "num"], ["Moles de soluto (µmol)", n * 1e6, "num"], ["Molaridad (mmol/L)", n / v.vol * 1000, "num"], ["Presión en atmósferas", piAtm.toPrecision(4).replace(".", ",") + " atm", "texto"]];
+}
+if (!(v.m > 0) || !(v.i > 0)) return "Pon la concentración y el factor de van 't Hoff.";
+var pi = v.i * v.m * R * T;
+return [["Presión osmótica (atm)", pi, "num"], ["En bar", pi * 1.01325, "num"], ["En kPa", pi * 101.325, "num"], ["En mmHg", pi * 760, "num"], ["Osmolaridad (mOsm/L)", v.i * v.m * 1000, "num"], ["Temperatura absoluta (K)", T, "num"]];
+""",
+        "explicacion": """
+<h2>La ecuación de van 't Hoff</h2>
+<p>La presión osmótica es la presión que hay que aplicar a una disolución para que el agua pura no pase hacia ella a través de una membrana semipermeable. Para disoluciones diluidas se calcula como un gas ideal:</p>
+<code class="formula">π = i · M · R · T</code>
+<p>M es la molaridad (mol/L), T la temperatura en kelvin, R = 0,082057 L·atm/(mol·K) la constante de los gases e i el factor de van 't Hoff: el número de partículas que da cada unidad de soluto al disolverse. Vale 1 para la glucosa o la urea, unos 2 para el NaCl y unos 3 para el CaCl₂.</p>
+<p>Al revés, si se mide la presión osmótica de una disolución con una masa conocida de soluto, la masa molar es M<sub>molar</sub> = m · R · T / (π · V). Es un método clásico para medir la masa molar de proteínas y polímeros, porque da presiones fáciles de medir aunque haya muy pocos moles.</p>
+<h2>Ejemplo</h2>
+<p>Una disolución 0,1 M de glucosa a 25 °C: π = 1 · 0,1 · 0,082057 · 298,15 = <strong>2,45 atm</strong>, unos 248 kPa. Es la presión que tendría que vencer una ósmosis inversa para separar el agua de esa disolución.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La fórmula es exacta solo para disoluciones diluidas e ideales. En sales concentradas el factor i real es algo menor que el teórico, porque los iones se atraen entre sí. El agua de mar, por ejemplo, tiene una presión osmótica de unas 27 atm, que es el mínimo que necesitan las desaladoras.</p>
+""",
+        "faq": [
+            ("¿Qué valor pongo como factor de van 't Hoff?", "El número de iones o partículas que da el soluto al disolverse: 1 para azúcares y urea, 2 para NaCl o KCl, 3 para CaCl₂ o Na₂SO₄. En disoluciones reales suele ser algo menor; para el NaCl del suero fisiológico se usa a menudo 1,86."),
+            ("¿Qué diferencia hay entre osmolaridad y presión osmótica?", "La osmolaridad es la concentración total de partículas (i · M). La presión osmótica es la presión que esas partículas generan, y depende también de la temperatura."),
+            ("¿Por qué se usa la presión osmótica para medir masas molares?", "Porque incluso unos pocos miligramos de una proteína dan una presión de varios milímetros de mercurio, mucho más fácil de medir que el descenso del punto de congelación."),
+        ],
+        "relacionadas": ["molaridad-disolucion", "ley-gases-ideales", "masa-molar"],
+    },
+    {
+        "slug": "periodo-semidesintegracion-carbono14",
+        "titulo": "Calculadora de datación por carbono 14",
+        "titulo_seo": "Datación por carbono 14: calcula la edad de una muestra",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la edad de un resto orgánico por el carbono 14 que le queda, en porcentaje o por su actividad, con la semivida de 5.730 años o la de Libby.",
+        "palabras": ["carbono 14", "datacion por carbono 14", "calcular edad carbono 14", "semivida carbono 14", "periodo de semidesintegracion", "radiocarbono", "5730 años"],
+        "intro": "Pon el porcentaje de carbono 14 que conserva la muestra respecto a un ser vivo actual, o la actividad medida por gramo de carbono. La calculadora te da los años transcurridos desde que el organismo murió.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué dato tienes?", "tipo": "opciones", "valor": "pct",
+             "opciones": [("pct", "Porcentaje de carbono 14 que queda"), ("act", "Actividad medida de la muestra")]},
+            {"id": "pct", "etiqueta": "Carbono 14 que queda", "valor": 25, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"modo": {"act": None}}},
+            {"id": "act", "etiqueta": "Actividad de la muestra", "valor": 6.8, "paso": "any", "min": 0, "unidad": "desintegraciones/min por g de C",
+             "segun": {"modo": {"pct": None}}},
+            {"id": "ref", "etiqueta": "Actividad de un ser vivo actual", "valor": 13.56, "paso": "any", "min": 0, "unidad": "desintegraciones/min por g de C",
+             "segun": {"modo": {"pct": None}}},
+            {"id": "sv", "etiqueta": "Semivida del carbono 14", "tipo": "opciones", "valor": "5730",
+             "opciones": [("5730", "5.730 años (valor físico actual)"), ("5568", "5.568 años (Libby, edad convencional)")]},
+        ],
+        "calculo": r"""
+var f = v.modo === "act" ? (v.ref > 0 ? v.act / v.ref : NaN) : v.pct / 100;
+if (!(f > 0)) return "Pon un valor mayor que cero.";
+if (f > 1) return "La muestra no puede tener más carbono 14 que un ser vivo actual.";
+var T = Number(v.sv), edad = -T / Math.LN2 * Math.log(f);
+var out = [["Edad de la muestra (años)", edad, "int"], ["Semividas transcurridas", edad / T, "num"], ["Carbono 14 que queda (%)", f * 100, "num"], ["Constante de desintegración (por cada 1.000 años)", Math.LN2 / T * 1000, "num"]];
+if (edad > 50000) out.push(["Aviso", "Más de 50.000 años: queda tan poco carbono 14 que la datación ya no es fiable.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo funciona la datación por radiocarbono</h2>
+<p>Mientras un ser vivo respira o se alimenta, mantiene la misma proporción de carbono 14 que la atmósfera. Al morir deja de incorporarlo y el que tiene se desintegra poco a poco: cada 5.730 años queda la mitad. Midiendo cuánto queda se sabe cuánto tiempo ha pasado:</p>
+<code class="formula">t = −(T½ / ln 2) · ln(N / N₀)</code>
+<p>N/N₀ es la fracción de carbono 14 que queda (o la actividad de la muestra dividida entre la de un ser vivo actual) y T½ la semivida. La actividad de referencia del carbono moderno es de unas 13,56 desintegraciones por minuto y gramo de carbono (0,226 Bq/g); algunos libros usan 15,3.</p>
+<h2>Ejemplo</h2>
+<p>Un hueso conserva el 25 % del carbono 14 de un animal vivo. Han pasado dos semividas: t = −(5.730 / 0,6931) · ln 0,25 = <strong>11.460 años</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los laboratorios publican la «edad convencional de radiocarbono» con la semivida antigua de Libby (5.568 años), contada hacia atrás desde 1950, y luego la calibran con curvas que corrigen los cambios de carbono 14 en la atmósfera a lo largo del tiempo. Esta calculadora da la edad sin calibrar: sirve para ejercicios y estimaciones, no sustituye a una calibración. Por encima de unos 50.000 años queda menos del 0,2 % y la técnica deja de ser útil.</p>
+""",
+        "faq": [
+            ("¿Por qué hay dos semividas?", "Willard Libby usó 5.568 años cuando inventó el método. Luego se midió mejor y se fijó en 5.730 años, pero los laboratorios mantienen la de Libby para que las edades convencionales sean comparables entre sí. La diferencia es de un 3 %."),
+            ("¿Se puede datar una roca o un fósil de dinosaurio con carbono 14?", "No. El carbono 14 solo sirve para restos orgánicos de menos de unos 50.000 años. Para rocas y fósiles muy antiguos se usan otros isótopos, como el potasio-argón o el uranio-plomo."),
+            ("¿Qué es la calibración?", "La cantidad de carbono 14 en el aire no ha sido siempre igual. Las curvas de calibración, hechas con anillos de árboles y otros registros, convierten la edad de radiocarbono en años de calendario reales."),
+        ],
+        "relacionadas": ["desintegracion-radiactiva", "logaritmos", "energia-foton"],
+    },
+    {
+        "slug": "ley-de-stokes-sedimentacion",
+        "titulo": "Calculadora de la ley de Stokes: velocidad de sedimentación",
+        "titulo_seo": "Ley de Stokes: velocidad de caída de una partícula en un fluido",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad terminal de una partícula que cae en agua, aire u otro fluido con la ley de Stokes, el tiempo que tarda en bajar y su número de Reynolds.",
+        "palabras": ["ley de stokes", "velocidad de sedimentacion", "velocidad terminal particula", "sedimentacion particulas agua", "viscosidad", "stokes calculadora", "decantacion"],
+        "intro": "Pon el diámetro y la densidad de la partícula y elige el fluido. Si pones una altura, verás cuánto tarda en llegar al fondo. Sirve para granos de arena, gotas, polvo o lodos en un decantador.",
+        "campos": [
+            {"id": "d", "etiqueta": "Diámetro de la partícula", "valor": 50, "paso": "any", "min": 0, "unidad": "µm"},
+            {"id": "rp", "etiqueta": "Densidad de la partícula", "valor": 2650, "paso": "any", "min": 0, "unidad": "kg/m³"},
+            {"id": "fl", "etiqueta": "Fluido", "tipo": "opciones", "valor": "agua20",
+             "opciones": [("agua20", "Agua a 20 °C"), ("agua10", "Agua a 10 °C"), ("agua40", "Agua a 40 °C"), ("aire", "Aire a 20 °C"), ("glic", "Glicerina a 20 °C"), ("otro", "Otro fluido")]},
+            {"id": "rf", "etiqueta": "Densidad del fluido", "valor": 900, "paso": "any", "min": 0, "unidad": "kg/m³",
+             "segun": {"fl": {"agua20": None, "agua10": None, "agua40": None, "aire": None, "glic": None}}},
+            {"id": "mu", "etiqueta": "Viscosidad del fluido", "valor": 50, "paso": "any", "min": 0, "unidad": "mPa·s",
+             "segun": {"fl": {"agua20": None, "agua10": None, "agua40": None, "aire": None, "glic": None}}},
+            {"id": "h", "etiqueta": "Altura de caída (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var F = {agua20: [998.2, 1.002], agua10: [999.7, 1.307], agua40: [992.2, 0.653], aire: [1.204, 0.0181], glic: [1261, 1412], otro: [v.rf, v.mu]}[v.fl];
+var rf = F[0], mu = F[1] / 1000, r = v.d / 2 * 1e-6, g = 9.80665;
+if (!(r > 0) || !(mu > 0)) return "Pon el diámetro y la viscosidad.";
+var vt = 2 / 9 * (v.rp - rf) * g * r * r / mu, va = Math.abs(vt);
+var Re = rf * va * 2 * r / mu;
+var out = [[vt >= 0 ? "Velocidad de caída (mm/s)" : "Velocidad de subida (mm/s)", va * 1000, "num"], ["Velocidad (m/h)", va * 3600, "num"], ["Número de Reynolds", Re < 0.01 ? Re.toExponential(2).replace(".", ",") : Re.toFixed(3).replace(".", ","), "texto"]];
+if (v.h > 0 && va > 0) { var ts = v.h / va; out.push(["Tiempo para recorrer la altura", ts < 120 ? ts.toFixed(1).replace(".", ",") + " s" : ts < 7200 ? (ts / 60).toFixed(1).replace(".", ",") + " min" : (ts / 3600).toFixed(1).replace(".", ",") + " h", "texto"]); }
+out.push(["Validez", Re < 1 ? "Correcta: flujo laminar (Re < 1)." : "Re ≥ 1: la ley de Stokes sobrestima la velocidad; el resultado real será menor.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>La ley de Stokes</h2>
+<p>Una partícula pequeña que cae en un fluido acelera hasta que el rozamiento viscoso iguala a su peso menos el empuje. A partir de ahí cae a velocidad constante, la velocidad terminal:</p>
+<code class="formula">v = 2/9 · (ρ<sub>p</sub> − ρ<sub>f</sub>) · g · r² / μ</code>
+<p>ρ<sub>p</sub> y ρ<sub>f</sub> son las densidades de la partícula y del fluido, r el radio, g = 9,81 m/s² y μ la viscosidad dinámica. Si la partícula es menos densa que el fluido, sube en vez de bajar (como una gota de aceite en agua). Valores usados: agua a 20 °C 998 kg/m³ y 1,002 mPa·s; a 10 °C 1,307 mPa·s; a 40 °C 0,653 mPa·s; aire 1,204 kg/m³ y 0,0181 mPa·s; glicerina 1.261 kg/m³ y 1.412 mPa·s.</p>
+<h2>Ejemplo</h2>
+<p>Un grano de arena fina de cuarzo de 50 µm (2.650 kg/m³) en agua a 20 °C: v = 2/9 · 1.652 · 9,81 · (25·10<sup>−6</sup>)² / 0,001002 ≈ <strong>2,25 mm/s</strong>. Tarda unos 7,4 minutos en bajar un metro. Su número de Reynolds es 0,11, así que la fórmula es válida.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad depende del cuadrado del tamaño: una partícula 10 veces más pequeña cae 100 veces más despacio. Por eso las arcillas tardan días en decantar y la arena segundos. La ley solo vale con flujo laminar (Reynolds menor que 1): para granos grandes o gotas de lluvia la velocidad real es menor que la calculada. El agua fría es más viscosa, así que en invierno los decantadores funcionan peor.</p>
+""",
+        "faq": [
+            ("¿Qué es el número de Reynolds?", "Compara las fuerzas de inercia con las viscosas. Por debajo de 1 el fluido rodea la partícula de forma ordenada y la ley de Stokes es exacta; por encima aparecen remolinos y la fórmula se queda corta."),
+            ("¿Qué viscosidad tienen otros fluidos?", "Aproximadamente, a 20 °C: aceite de oliva unos 80 mPa·s, leche unos 2 mPa·s, sangre 3-4 mPa·s, miel varios miles. Elige «Otro fluido» y ponla junto a su densidad."),
+            ("¿Por qué el polvo fino flota en el aire tanto tiempo?", "Porque una partícula de 10 µm cae a unos 3 mm/s en aire, y cualquier corriente la vuelve a levantar. Las de 1 µm caen cien veces más despacio."),
+        ],
+        "relacionadas": ["empuje-arquimedes", "segunda-ley-newton", "densidad-masa-volumen"],
+    },
+    {
+        "slug": "efecto-joule-calor",
+        "titulo": "Calculadora del efecto Joule: calor que desprende una resistencia",
+        "titulo_seo": "Efecto Joule: calor y potencia que disipa una resistencia (Q = I²·R·t)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el calor que desprende una resistencia por efecto Joule (Q = I²·R·t) en julios, calorías y Wh, y cuántos grados calentaría una cantidad de agua.",
+        "palabras": ["efecto joule", "ley de joule", "calor resistencia", "q = i2 r t", "calor disipado resistencia", "julios a calorias", "energia calorifica electrica"],
+        "intro": "Elige qué dos datos eléctricos conoces y pon el tiempo. Si añades una cantidad de agua, verás cuántos grados subiría su temperatura si todo el calor se quedara en ella.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué datos tienes?", "tipo": "opciones", "valor": "vr",
+             "opciones": [("ir", "Corriente y resistencia"), ("vr", "Tensión y resistencia"), ("vi", "Tensión y corriente")]},
+            {"id": "volt", "etiqueta": "Tensión", "valor": 230, "paso": "any", "min": 0, "unidad": "V",
+             "segun": {"modo": {"ir": None}}},
+            {"id": "amp", "etiqueta": "Corriente", "valor": 5, "paso": "any", "min": 0, "unidad": "A",
+             "segun": {"modo": {"vr": None}}},
+            {"id": "res", "etiqueta": "Resistencia", "valor": 26.5, "paso": "any", "min": 0, "unidad": "Ω",
+             "segun": {"modo": {"vi": None}}},
+            {"id": "t", "etiqueta": "Tiempo", "valor": 3, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "agua", "etiqueta": "Agua que se calienta (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "litros"},
+        ],
+        "calculo": r"""
+var P;
+if (v.modo === "ir") P = v.amp * v.amp * v.res;
+else if (v.modo === "vr") { if (!(v.res > 0)) return "Pon una resistencia mayor que cero."; P = v.volt * v.volt / v.res; }
+else P = v.volt * v.amp;
+if (!(P > 0) || !(v.t > 0)) return "Pon valores mayores que cero.";
+var Q = P * v.t * 60;
+var out = [["Calor desprendido (kJ)", Q / 1000, "num"], ["Potencia disipada (W)", P, "num"], ["Calor en kilocalorías", Q / 4184, "num"], ["Energía en Wh", Q / 3600, "num"]];
+if (v.modo === "vr") out.push(["Corriente (A)", v.volt / v.res, "num"]);
+if (v.modo === "ir") out.push(["Tensión (V)", v.amp * v.res, "num"]);
+if (v.modo === "vi" && v.amp > 0) out.push(["Resistencia (Ω)", v.volt / v.amp, "num"]);
+if (v.agua > 0) out.push(["Subida de temperatura del agua (°C)", Q / (v.agua * 4186), "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>La ley de Joule</h2>
+<p>Cuando la corriente atraviesa un conductor, los electrones chocan con los átomos y la energía eléctrica se convierte en calor. La potencia que se disipa y el calor total son:</p>
+<code class="formula">P = I² · R = V² / R = V · I &nbsp;·&nbsp; Q = P · t</code>
+<p>Con P en vatios y t en segundos, Q sale en julios. 1 kcal son 4.184 J y 1 Wh son 3.600 J. Para el agua se usa un calor específico de 4.186 J/(kg·°C) y 1 kg por litro: ΔT = Q / (m · 4.186).</p>
+<h2>Ejemplo</h2>
+<p>Un hervidor de 26,5 Ω enchufado a 230 V disipa P = 230² / 26,5 ≈ 1.996 W. En 3 minutos desprende Q = 1.996 · 180 ≈ <strong>359 kJ</strong> (unas 86 kcal, 0,1 kWh). Si todo fuera a un litro de agua, la calentaría unos 85,8 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En estufas, hervidores, tostadoras y secadores el efecto Joule es lo que se busca. En cables y motores es una pérdida: por eso se transporta la electricidad a alta tensión, para que la corriente y las pérdidas I²·R sean pequeñas. En la práctica parte del calor se escapa al ambiente, así que el agua se calentará algo menos que lo calculado.</p>
+""",
+        "faq": [
+            ("¿Por qué el calor depende del cuadrado de la corriente?", "Porque al doblar la corriente pasan el doble de electrones y cada uno pierde el doble de energía al atravesar la misma resistencia. Por eso un cable sobrecargado se calienta tanto."),
+            ("¿Cómo sé la resistencia de un aparato?", "Con la potencia y la tensión de su etiqueta: R = V² / P. Un aparato de 2.000 W a 230 V tiene unos 26,5 Ω en funcionamiento."),
+            ("¿Cuánto cuesta el calor de una resistencia?", "Multiplica la energía en kWh (Wh / 1.000) por el precio de tu tarifa. Una resistencia de 2.000 W durante una hora gasta 2 kWh."),
+        ],
+        "relacionadas": ["ley-de-ohm", "potencia-electrica-energia", "calor-especifico", "resistencia-cable-resistividad"],
+    },
+    {
+        "slug": "ley-de-hess-entalpia",
+        "titulo": "Calculadora de la ley de Hess: entalpía de reacción",
+        "titulo_seo": "Entalpía de reacción con entalpías de formación (ley de Hess)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la entalpía de una reacción a partir de las entalpías de formación de reactivos y productos (ley de Hess) y si es exotérmica o endotérmica.",
+        "palabras": ["ley de hess", "entalpia de reaccion", "entalpia de formacion", "calcular entalpia", "reaccion exotermica endotermica", "variacion de entalpia", "termoquimica"],
+        "intro": "Pon el coeficiente estequiométrico y la entalpía estándar de formación de cada sustancia (los elementos puros como O₂ o H₂ valen 0). Deja a 0 los huecos que no uses. Viene con la combustión del metano: CH₄ + 2 O₂ → CO₂ + 2 H₂O(l).",
+        "campos": [
+            {"id": "a1", "etiqueta": "Reactivo 1: coeficiente", "valor": 1, "paso": "any", "min": 0},
+            {"id": "h1", "etiqueta": "Reactivo 1: entalpía de formación", "valor": -74.8, "paso": "any", "unidad": "kJ/mol"},
+            {"id": "a2", "etiqueta": "Reactivo 2: coeficiente", "valor": 2, "paso": "any", "min": 0},
+            {"id": "h2", "etiqueta": "Reactivo 2: entalpía de formación", "valor": 0, "paso": "any", "unidad": "kJ/mol"},
+            {"id": "a3", "etiqueta": "Reactivo 3: coeficiente", "valor": 0, "paso": "any", "min": 0},
+            {"id": "h3", "etiqueta": "Reactivo 3: entalpía de formación", "valor": 0, "paso": "any", "unidad": "kJ/mol"},
+            {"id": "b1", "etiqueta": "Producto 1: coeficiente", "valor": 1, "paso": "any", "min": 0},
+            {"id": "k1", "etiqueta": "Producto 1: entalpía de formación", "valor": -393.5, "paso": "any", "unidad": "kJ/mol"},
+            {"id": "b2", "etiqueta": "Producto 2: coeficiente", "valor": 2, "paso": "any", "min": 0},
+            {"id": "k2", "etiqueta": "Producto 2: entalpía de formación", "valor": -285.8, "paso": "any", "unidad": "kJ/mol"},
+            {"id": "b3", "etiqueta": "Producto 3: coeficiente", "valor": 0, "paso": "any", "min": 0},
+            {"id": "k3", "etiqueta": "Producto 3: entalpía de formación", "valor": 0, "paso": "any", "unidad": "kJ/mol"},
+            {"id": "n", "etiqueta": "Moles de reacción que ocurren (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "mol"},
+        ],
+        "calculo": r"""
+var R = v.a1 * v.h1 + v.a2 * v.h2 + v.a3 * v.h3, P = v.b1 * v.k1 + v.b2 * v.k2 + v.b3 * v.k3;
+if (!(v.a1 + v.a2 + v.a3 > 0) || !(v.b1 + v.b2 + v.b3 > 0)) return "Pon al menos un reactivo y un producto con coeficiente mayor que cero.";
+var dH = P - R;
+var out = [["Entalpía de reacción ΔH° (kJ)", dH, "num"], ["Tipo de reacción", dH < 0 ? "Exotérmica: desprende calor" : dH > 0 ? "Endotérmica: absorbe calor" : "Sin intercambio neto de calor", "texto"],
+           ["Suma de productos (kJ)", P, "num"], ["Suma de reactivos (kJ)", R, "num"]];
+if (v.n > 0 && v.n !== 1) out.push(["Calor para " + String(v.n).replace(".", ",") + " mol de reacción (kJ)", dH * v.n, "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>La ley de Hess</h2>
+<p>La entalpía es una función de estado: el calor de una reacción no depende del camino, solo de dónde empieza y dónde acaba. Por eso se puede calcular «deshaciendo» los reactivos en sus elementos y «formando» los productos:</p>
+<code class="formula">ΔH°<sub>reacción</sub> = Σ n · ΔH°<sub>f</sub>(productos) − Σ m · ΔH°<sub>f</sub>(reactivos)</code>
+<p>n y m son los coeficientes de la ecuación ajustada y ΔH°<sub>f</sub> las entalpías estándar de formación (25 °C y 1 bar), que vienen en las tablas termodinámicas. Por definición, la de un elemento en su forma más estable (O₂, H₂, N₂, C grafito) es cero.</p>
+<h2>Ejemplo</h2>
+<p>Combustión del metano: CH₄ + 2 O₂ → CO₂ + 2 H₂O(l). Con ΔH°<sub>f</sub> de −74,8 (CH₄), 0 (O₂), −393,5 (CO₂) y −285,8 kJ/mol (H₂O líquida): ΔH° = (−393,5 + 2 · −285,8) − (−74,8) = <strong>−890,3 kJ</strong> por mol de metano. Es negativa: la reacción desprende calor.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un ΔH negativo significa que la reacción es exotérmica y uno positivo que es endotérmica. El resultado está en kJ por «mol de reacción», es decir, tal como está escrita la ecuación: si quemas 2 mol de metano, el calor es el doble. Fíjate en el estado de cada sustancia: el agua líquida (−285,8) y el vapor (−241,8) tienen entalpías distintas.</p>
+""",
+        "faq": [
+            ("¿Dónde encuentro las entalpías de formación?", "En las tablas de los libros de química o en bases de datos como la del NIST. Algunas habituales en kJ/mol: CO₂ −393,5; H₂O líquida −285,8; H₂O gas −241,8; CO −110,5; NH₃ −45,9; CH₄ −74,8; C₂H₅OH líquido −277,7."),
+            ("¿Qué pasa si una reacción tiene más de tres reactivos o productos?", "Puedes sumar varias sustancias en un mismo hueco: pon coeficiente 1 y como entalpía la suma ya multiplicada de esas sustancias."),
+            ("¿Que una reacción sea exotérmica significa que ocurre sola?", "No necesariamente. Que ocurra espontáneamente depende de la energía libre de Gibbs, que tiene en cuenta también la entropía. Y aunque sea espontánea puede necesitar una chispa para empezar."),
+        ],
+        "relacionadas": ["reactivo-limitante", "masa-molar", "calor-especifico"],
+    },
 ]

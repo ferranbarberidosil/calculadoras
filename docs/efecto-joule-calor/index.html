@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efecto Joule: calor y potencia que disipa una resistencia (Q = I²·R·t) | TodoCalcula</title>
+<meta name="description" content="Calcula el calor que desprende una resistencia por efecto Joule (Q = I²·R·t) en julios, calorías y Wh, y cuántos grados calentaría una cantidad de agua.">
+<link rel="canonical" href="https://todocalcula.es/efecto-joule-calor/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Efecto Joule: calor y potencia que disipa una resistencia (Q = I²·R·t) | TodoCalcula">
+<meta property="og:description" content="Calcula el calor que desprende una resistencia por efecto Joule (Q = I²·R·t) en julios, calorías y Wh, y cuántos grados calentaría una cantidad de agua.">
+<meta property="og:url" content="https://todocalcula.es/efecto-joule-calor/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del efecto Joule: calor que desprende una resistencia", "url": "https://todocalcula.es/efecto-joule-calor/", "description": "Calcula el calor que desprende una resistencia por efecto Joule (Q = I²·R·t) en julios, calorías y Wh, y cuántos grados calentaría una cantidad de agua.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el calor depende del cuadrado de la corriente?", "acceptedAnswer": {"@type": "Answer", "text": "Porque al doblar la corriente pasan el doble de electrones y cada uno pierde el doble de energía al atravesar la misma resistencia. Por eso un cable sobrecargado se calienta tanto."}}, {"@type": "Question", "name": "¿Cómo sé la resistencia de un aparato?", "acceptedAnswer": {"@type": "Answer", "text": "Con la potencia y la tensión de su etiqueta: R = V² / P. Un aparato de 2.000 W a 230 V tiene unos 26,5 Ω en funcionamiento."}}, {"@type": "Question", "name": "¿Cuánto cuesta el calor de una resistencia?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica la energía en kWh (Wh / 1.000) por el precio de tu tarifa. Una resistencia de 2.000 W durante una hora gasta 2 kWh."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del efecto Joule: calor que desprende una resistencia", "item": "https://todocalcula.es/efecto-joule-calor/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora del efecto Joule: calor que desprende una resistencia</span></nav>
+  <h1>Calculadora del efecto Joule: calor que desprende una resistencia</h1>
+  <p class="intro">Elige qué dos datos eléctricos conoces y pon el tiempo. Si añades una cantidad de agua, verás cuántos grados subiría su temperatura si todo el calor se quedara en ella.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué datos tienes?</span><select id="modo" name="modo"><option value="ir">Corriente y resistencia</option><option value="vr" selected>Tensión y resistencia</option><option value="vi">Tensión y corriente</option></select></label><label class="campo" for="volt" data-segun="{&quot;modo&quot;: {&quot;ir&quot;: null}}"><span class="et">Tensión</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="volt" name="volt" value="230"><span>V</span></div></label><label class="campo" for="amp" data-segun="{&quot;modo&quot;: {&quot;vr&quot;: null}}"><span class="et">Corriente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="amp" name="amp" value="5"><span>A</span></div></label><label class="campo" for="res" data-segun="{&quot;modo&quot;: {&quot;vi&quot;: null}}"><span class="et">Resistencia</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="res" name="res" value="26.5"><span>Ω</span></div></label><label class="campo" for="t"><span class="et">Tiempo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="t" name="t" value="3"><span>min</span></div></label><label class="campo" for="agua"><span class="et">Agua que se calienta (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="agua" name="agua" value="1"><span>litros</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ley de Joule</h2>
+<p>Cuando la corriente atraviesa un conductor, los electrones chocan con los átomos y la energía eléctrica se convierte en calor. La potencia que se disipa y el calor total son:</p>
+<code class="formula">P = I² · R = V² / R = V · I &nbsp;·&nbsp; Q = P · t</code>
+<p>Con P en vatios y t en segundos, Q sale en julios. 1 kcal son 4.184 J y 1 Wh son 3.600 J. Para el agua se usa un calor específico de 4.186 J/(kg·°C) y 1 kg por litro: ΔT = Q / (m · 4.186).</p>
+<h2>Ejemplo</h2>
+<p>Un hervidor de 26,5 Ω enchufado a 230 V disipa P = 230² / 26,5 ≈ 1.996 W. En 3 minutos desprende Q = 1.996 · 180 ≈ <strong>359 kJ</strong> (unas 86 kcal, 0,1 kWh). Si todo fuera a un litro de agua, la calentaría unos 85,8 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En estufas, hervidores, tostadoras y secadores el efecto Joule es lo que se busca. En cables y motores es una pérdida: por eso se transporta la electricidad a alta tensión, para que la corriente y las pérdidas I²·R sean pequeñas. En la práctica parte del calor se escapa al ambiente, así que el agua se calentará algo menos que lo calculado.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el calor depende del cuadrado de la corriente?</summary><p>Porque al doblar la corriente pasan el doble de electrones y cada uno pierde el doble de energía al atravesar la misma resistencia. Por eso un cable sobrecargado se calienta tanto.</p></details><details><summary>¿Cómo sé la resistencia de un aparato?</summary><p>Con la potencia y la tensión de su etiqueta: R = V² / P. Un aparato de 2.000 W a 230 V tiene unos 26,5 Ω en funcionamiento.</p></details><details><summary>¿Cuánto cuesta el calor de una resistencia?</summary><p>Multiplica la energía en kWh (Wh / 1.000) por el precio de tu tarifa. Una resistencia de 2.000 W durante una hora gasta 2 kWh.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-ohm/"><strong>Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia</strong><span>Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.</span></a><a class="tarjeta" href="../potencia-electrica-energia/"><strong>Calculadora de potencia y energía eléctrica (julios y kWh)</strong><span>Calcula la potencia de un aparato (P = V · I) y la energía que consume en julios y en kWh según el tiempo que funciona, con su coste.</span></a><a class="tarjeta" href="../calor-especifico/"><strong>Calculadora de calor específico (Q = m · c · ΔT)</strong><span>Calcula el calor necesario para calentar o enfriar una sustancia (Q = m · c · ΔT) en julios, kcal y kWh, y cuánto tarda con una potencia dada.</span></a><a class="tarjeta" href="../resistencia-cable-resistividad/"><strong>Calculadora de la resistencia de un cable según su resistividad</strong><span>Calcula la resistencia eléctrica de un hilo o cable de cobre, aluminio u otro metal según su longitud, su sección y la temperatura, y la caída de tensión.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "volt", "tipo": "numero"}, {"id": "amp", "tipo": "numero"}, {"id": "res", "tipo": "numero"}, {"id": "t", "tipo": "numero"}, {"id": "agua", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var P;
+if (v.modo === "ir") P = v.amp * v.amp * v.res;
+else if (v.modo === "vr") { if (!(v.res > 0)) return "Pon una resistencia mayor que cero."; P = v.volt * v.volt / v.res; }
+else P = v.volt * v.amp;
+if (!(P > 0) || !(v.t > 0)) return "Pon valores mayores que cero.";
+var Q = P * v.t * 60;
+var out = [["Calor desprendido (kJ)", Q / 1000, "num"], ["Potencia disipada (W)", P, "num"], ["Calor en kilocalorías", Q / 4184, "num"], ["Energía en Wh", Q / 3600, "num"]];
+if (v.modo === "vr") out.push(["Corriente (A)", v.volt / v.res, "num"]);
+if (v.modo === "ir") out.push(["Tensión (V)", v.amp * v.res, "num"]);
+if (v.modo === "vi" && v.amp > 0) out.push(["Resistencia (Ω)", v.volt / v.amp, "num"]);
+if (v.agua > 0) out.push(["Subida de temperatura del agua (°C)", Q / (v.agua * 4186), "num"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

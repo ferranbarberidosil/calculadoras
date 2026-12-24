@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entalpía de reacción con entalpías de formación (ley de Hess) | TodoCalcula</title>
+<meta name="description" content="Calcula la entalpía de una reacción a partir de las entalpías de formación de reactivos y productos (ley de Hess) y si es exotérmica o endotérmica.">
+<link rel="canonical" href="https://todocalcula.es/ley-de-hess-entalpia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entalpía de reacción con entalpías de formación (ley de Hess) | TodoCalcula">
+<meta property="og:description" content="Calcula la entalpía de una reacción a partir de las entalpías de formación de reactivos y productos (ley de Hess) y si es exotérmica o endotérmica.">
+<meta property="og:url" content="https://todocalcula.es/ley-de-hess-entalpia/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la ley de Hess: entalpía de reacción", "url": "https://todocalcula.es/ley-de-hess-entalpia/", "description": "Calcula la entalpía de una reacción a partir de las entalpías de formación de reactivos y productos (ley de Hess) y si es exotérmica o endotérmica.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde encuentro las entalpías de formación?", "acceptedAnswer": {"@type": "Answer", "text": "En las tablas de los libros de química o en bases de datos como la del NIST. Algunas habituales en kJ/mol: CO₂ −393,5; H₂O líquida −285,8; H₂O gas −241,8; CO −110,5; NH₃ −45,9; CH₄ −74,8; C₂H₅OH líquido −277,7."}}, {"@type": "Question", "name": "¿Qué pasa si una reacción tiene más de tres reactivos o productos?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes sumar varias sustancias en un mismo hueco: pon coeficiente 1 y como entalpía la suma ya multiplicada de esas sustancias."}}, {"@type": "Question", "name": "¿Que una reacción sea exotérmica significa que ocurre sola?", "acceptedAnswer": {"@type": "Answer", "text": "No necesariamente. Que ocurra espontáneamente depende de la energía libre de Gibbs, que tiene en cuenta también la entropía. Y aunque sea espontánea puede necesitar una chispa para empezar."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la ley de Hess: entalpía de reacción", "item": "https://todocalcula.es/ley-de-hess-entalpia/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la ley de Hess: entalpía de reacción</span></nav>
+  <h1>Calculadora de la ley de Hess: entalpía de reacción</h1>
+  <p class="intro">Pon el coeficiente estequiométrico y la entalpía estándar de formación de cada sustancia (los elementos puros como O₂ o H₂ valen 0). Deja a 0 los huecos que no uses. Viene con la combustión del metano: CH₄ + 2 O₂ → CO₂ + 2 H₂O(l).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a1"><span class="et">Reactivo 1: coeficiente</span><input type="number" inputmode="decimal" step="any" min="0" id="a1" name="a1" value="1"></label><label class="campo" for="h1"><span class="et">Reactivo 1: entalpía de formación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="h1" name="h1" value="-74.8"><span>kJ/mol</span></div></label><label class="campo" for="a2"><span class="et">Reactivo 2: coeficiente</span><input type="number" inputmode="decimal" step="any" min="0" id="a2" name="a2" value="2"></label><label class="campo" for="h2"><span class="et">Reactivo 2: entalpía de formación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="h2" name="h2" value="0"><span>kJ/mol</span></div></label><label class="campo" for="a3"><span class="et">Reactivo 3: coeficiente</span><input type="number" inputmode="decimal" step="any" min="0" id="a3" name="a3" value="0"></label><label class="campo" for="h3"><span class="et">Reactivo 3: entalpía de formación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="h3" name="h3" value="0"><span>kJ/mol</span></div></label><label class="campo" for="b1"><span class="et">Producto 1: coeficiente</span><input type="number" inputmode="decimal" step="any" min="0" id="b1" name="b1" value="1"></label><label class="campo" for="k1"><span class="et">Producto 1: entalpía de formación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="k1" name="k1" value="-393.5"><span>kJ/mol</span></div></label><label class="campo" for="b2"><span class="et">Producto 2: coeficiente</span><input type="number" inputmode="decimal" step="any" min="0" id="b2" name="b2" value="2"></label><label class="campo" for="k2"><span class="et">Producto 2: entalpía de formación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="k2" name="k2" value="-285.8"><span>kJ/mol</span></div></label><label class="campo" for="b3"><span class="et">Producto 3: coeficiente</span><input type="number" inputmode="decimal" step="any" min="0" id="b3" name="b3" value="0"></label><label class="campo" for="k3"><span class="et">Producto 3: entalpía de formación</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="k3" name="k3" value="0"><span>kJ/mol</span></div></label><label class="campo" for="n"><span class="et">Moles de reacción que ocurren (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="n" name="n" value="1"><span>mol</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ley de Hess</h2>
+<p>La entalpía es una función de estado: el calor de una reacción no depende del camino, solo de dónde empieza y dónde acaba. Por eso se puede calcular «deshaciendo» los reactivos en sus elementos y «formando» los productos:</p>
+<code class="formula">ΔH°<sub>reacción</sub> = Σ n · ΔH°<sub>f</sub>(productos) − Σ m · ΔH°<sub>f</sub>(reactivos)</code>
+<p>n y m son los coeficientes de la ecuación ajustada y ΔH°<sub>f</sub> las entalpías estándar de formación (25 °C y 1 bar), que vienen en las tablas termodinámicas. Por definición, la de un elemento en su forma más estable (O₂, H₂, N₂, C grafito) es cero.</p>
+<h2>Ejemplo</h2>
+<p>Combustión del metano: CH₄ + 2 O₂ → CO₂ + 2 H₂O(l). Con ΔH°<sub>f</sub> de −74,8 (CH₄), 0 (O₂), −393,5 (CO₂) y −285,8 kJ/mol (H₂O líquida): ΔH° = (−393,5 + 2 · −285,8) − (−74,8) = <strong>−890,3 kJ</strong> por mol de metano. Es negativa: la reacción desprende calor.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un ΔH negativo significa que la reacción es exotérmica y uno positivo que es endotérmica. El resultado está en kJ por «mol de reacción», es decir, tal como está escrita la ecuación: si quemas 2 mol de metano, el calor es el doble. Fíjate en el estado de cada sustancia: el agua líquida (−285,8) y el vapor (−241,8) tienen entalpías distintas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Dónde encuentro las entalpías de formación?</summary><p>En las tablas de los libros de química o en bases de datos como la del NIST. Algunas habituales en kJ/mol: CO₂ −393,5; H₂O líquida −285,8; H₂O gas −241,8; CO −110,5; NH₃ −45,9; CH₄ −74,8; C₂H₅OH líquido −277,7.</p></details><details><summary>¿Qué pasa si una reacción tiene más de tres reactivos o productos?</summary><p>Puedes sumar varias sustancias en un mismo hueco: pon coeficiente 1 y como entalpía la suma ya multiplicada de esas sustancias.</p></details><details><summary>¿Que una reacción sea exotérmica significa que ocurre sola?</summary><p>No necesariamente. Que ocurra espontáneamente depende de la energía libre de Gibbs, que tiene en cuenta también la entropía. Y aunque sea espontánea puede necesitar una chispa para empezar.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../reactivo-limitante/"><strong>Reactivo limitante y rendimiento de una reacción</strong><span>Indica la reacción aA + bB → cC, las masas molares y los gramos de cada reactivo: calcula el reactivo limitante, el producto teórico y lo que sobra.</span></a><a class="tarjeta" href="../masa-molar/"><strong>Calculadora de masa molar</strong><span>Calcula la masa molar de una fórmula química (H2SO4, Ca(OH)2, CuSO4·5H2O…) y el porcentaje en masa de cada elemento.</span></a><a class="tarjeta" href="../calor-especifico/"><strong>Calculadora de calor específico (Q = m · c · ΔT)</strong><span>Calcula el calor necesario para calentar o enfriar una sustancia (Q = m · c · ΔT) en julios, kcal y kWh, y cuánto tarda con una potencia dada.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a1", "tipo": "numero"}, {"id": "h1", "tipo": "numero"}, {"id": "a2", "tipo": "numero"}, {"id": "h2", "tipo": "numero"}, {"id": "a3", "tipo": "numero"}, {"id": "h3", "tipo": "numero"}, {"id": "b1", "tipo": "numero"}, {"id": "k1", "tipo": "numero"}, {"id": "b2", "tipo": "numero"}, {"id": "k2", "tipo": "numero"}, {"id": "b3", "tipo": "numero"}, {"id": "k3", "tipo": "numero"}, {"id": "n", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var R = v.a1 * v.h1 + v.a2 * v.h2 + v.a3 * v.h3, P = v.b1 * v.k1 + v.b2 * v.k2 + v.b3 * v.k3;
+if (!(v.a1 + v.a2 + v.a3 > 0) || !(v.b1 + v.b2 + v.b3 > 0)) return "Pon al menos un reactivo y un producto con coeficiente mayor que cero.";
+var dH = P - R;
+var out = [["Entalpía de reacción ΔH° (kJ)", dH, "num"], ["Tipo de reacción", dH < 0 ? "Exotérmica: desprende calor" : dH > 0 ? "Endotérmica: absorbe calor" : "Sin intercambio neto de calor", "texto"],
+           ["Suma de productos (kJ)", P, "num"], ["Suma de reactivos (kJ)", R, "num"]];
+if (v.n > 0 && v.n !== 1) out.push(["Calor para " + String(v.n).replace(".", ",") + " mol de reacción (kJ)", dH * v.n, "num"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

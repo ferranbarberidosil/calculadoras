@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presión osmótica: calculadora con la ecuación de van &#x27;t Hoff π = i·M·R·T | TodoCalcula</title>
+<meta name="description" content="Calcula la presión osmótica de una disolución con la ecuación de van &#x27;t Hoff (π = i·M·R·T) o la masa molar de un soluto a partir de la presión medida.">
+<link rel="canonical" href="https://todocalcula.es/presion-osmotica/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Presión osmótica: calculadora con la ecuación de van &#x27;t Hoff π = i·M·R·T | TodoCalcula">
+<meta property="og:description" content="Calcula la presión osmótica de una disolución con la ecuación de van &#x27;t Hoff (π = i·M·R·T) o la masa molar de un soluto a partir de la presión medida.">
+<meta property="og:url" content="https://todocalcula.es/presion-osmotica/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de presión osmótica (ecuación de van 't Hoff)", "url": "https://todocalcula.es/presion-osmotica/", "description": "Calcula la presión osmótica de una disolución con la ecuación de van 't Hoff (π = i·M·R·T) o la masa molar de un soluto a partir de la presión medida.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué valor pongo como factor de van 't Hoff?", "acceptedAnswer": {"@type": "Answer", "text": "El número de iones o partículas que da el soluto al disolverse: 1 para azúcares y urea, 2 para NaCl o KCl, 3 para CaCl₂ o Na₂SO₄. En disoluciones reales suele ser algo menor; para el NaCl del suero fisiológico se usa a menudo 1,86."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre osmolaridad y presión osmótica?", "acceptedAnswer": {"@type": "Answer", "text": "La osmolaridad es la concentración total de partículas (i · M). La presión osmótica es la presión que esas partículas generan, y depende también de la temperatura."}}, {"@type": "Question", "name": "¿Por qué se usa la presión osmótica para medir masas molares?", "acceptedAnswer": {"@type": "Answer", "text": "Porque incluso unos pocos miligramos de una proteína dan una presión de varios milímetros de mercurio, mucho más fácil de medir que el descenso del punto de congelación."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de presión osmótica (ecuación de van 't Hoff)", "item": "https://todocalcula.es/presion-osmotica/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de presión osmótica (ecuación de van &#x27;t Hoff)</span></nav>
+  <h1>Calculadora de presión osmótica (ecuación de van &#x27;t Hoff)</h1>
+  <p class="intro">Elige qué quieres calcular. Para la presión osmótica pon la concentración, el factor de van &#x27;t Hoff y la temperatura. Si has medido la presión, la calculadora te da la masa molar del soluto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="que"><span class="et">¿Qué quieres calcular?</span><select id="que" name="que"><option value="pi" selected>La presión osmótica</option><option value="mm">La masa molar del soluto</option></select></label><label class="campo" for="m" data-segun="{&quot;que&quot;: {&quot;mm&quot;: null}}"><span class="et">Concentración (molaridad)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="0.1"><span>mol/L</span></div></label><label class="campo" for="i" data-segun="{&quot;que&quot;: {&quot;mm&quot;: null}}"><span class="et">Factor de van &#x27;t Hoff (i)</span><input type="number" inputmode="decimal" step="any" min="0" id="i" name="i" value="1"></label><label class="campo" for="masa" data-segun="{&quot;que&quot;: {&quot;pi&quot;: null}}"><span class="et">Masa de soluto disuelta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="masa" name="masa" value="2"><span>g</span></div></label><label class="campo" for="vol" data-segun="{&quot;que&quot;: {&quot;pi&quot;: null}}"><span class="et">Volumen de la disolución</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vol" name="vol" value="0.1"><span>L</span></div></label><label class="campo" for="pmed" data-segun="{&quot;que&quot;: {&quot;pi&quot;: null}}"><span class="et">Presión osmótica medida</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pmed" name="pmed" value="5.2"><span>mmHg</span></div></label><label class="campo" for="t"><span class="et">Temperatura</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t" name="t" value="25"><span>°C</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ecuación de van 't Hoff</h2>
+<p>La presión osmótica es la presión que hay que aplicar a una disolución para que el agua pura no pase hacia ella a través de una membrana semipermeable. Para disoluciones diluidas se calcula como un gas ideal:</p>
+<code class="formula">π = i · M · R · T</code>
+<p>M es la molaridad (mol/L), T la temperatura en kelvin, R = 0,082057 L·atm/(mol·K) la constante de los gases e i el factor de van 't Hoff: el número de partículas que da cada unidad de soluto al disolverse. Vale 1 para la glucosa o la urea, unos 2 para el NaCl y unos 3 para el CaCl₂.</p>
+<p>Al revés, si se mide la presión osmótica de una disolución con una masa conocida de soluto, la masa molar es M<sub>molar</sub> = m · R · T / (π · V). Es un método clásico para medir la masa molar de proteínas y polímeros, porque da presiones fáciles de medir aunque haya muy pocos moles.</p>
+<h2>Ejemplo</h2>
+<p>Una disolución 0,1 M de glucosa a 25 °C: π = 1 · 0,1 · 0,082057 · 298,15 = <strong>2,45 atm</strong>, unos 248 kPa. Es la presión que tendría que vencer una ósmosis inversa para separar el agua de esa disolución.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La fórmula es exacta solo para disoluciones diluidas e ideales. En sales concentradas el factor i real es algo menor que el teórico, porque los iones se atraen entre sí. El agua de mar, por ejemplo, tiene una presión osmótica de unas 27 atm, que es el mínimo que necesitan las desaladoras.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué valor pongo como factor de van &#x27;t Hoff?</summary><p>El número de iones o partículas que da el soluto al disolverse: 1 para azúcares y urea, 2 para NaCl o KCl, 3 para CaCl₂ o Na₂SO₄. En disoluciones reales suele ser algo menor; para el NaCl del suero fisiológico se usa a menudo 1,86.</p></details><details><summary>¿Qué diferencia hay entre osmolaridad y presión osmótica?</summary><p>La osmolaridad es la concentración total de partículas (i · M). La presión osmótica es la presión que esas partículas generan, y depende también de la temperatura.</p></details><details><summary>¿Por qué se usa la presión osmótica para medir masas molares?</summary><p>Porque incluso unos pocos miligramos de una proteína dan una presión de varios milímetros de mercurio, mucho más fácil de medir que el descenso del punto de congelación.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../molaridad-disolucion/"><strong>Calculadora de molaridad de una disolución</strong><span>Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.</span></a><a class="tarjeta" href="../ley-gases-ideales/"><strong>Calculadora de la ley de los gases ideales (PV = nRT)</strong><span>Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.</span></a><a class="tarjeta" href="../masa-molar/"><strong>Calculadora de masa molar</strong><span>Calcula la masa molar de una fórmula química (H2SO4, Ca(OH)2, CuSO4·5H2O…) y el porcentaje en masa de cada elemento.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "que", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "i", "tipo": "numero"}, {"id": "masa", "tipo": "numero"}, {"id": "vol", "tipo": "numero"}, {"id": "pmed", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var R = 0.082057366, T = v.t + 273.15;
+if (!(T > 0)) return "La temperatura no puede ser inferior a −273,15 °C.";
+if (v.que === "mm") {
+  if (!(v.masa > 0) || !(v.vol > 0) || !(v.pmed > 0)) return "Pon la masa, el volumen y la presión medida.";
+  var piAtm = v.pmed / 760, n = piAtm * v.vol / (R * T);
+  return [["Masa molar del soluto (g/mol)", v.masa / n, "num"], ["Moles de soluto (µmol)", n * 1e6, "num"], ["Molaridad (mmol/L)", n / v.vol * 1000, "num"], ["Presión en atmósferas", piAtm.toPrecision(4).replace(".", ",") + " atm", "texto"]];
+}
+if (!(v.m > 0) || !(v.i > 0)) return "Pon la concentración y el factor de van 't Hoff.";
+var pi = v.i * v.m * R * T;
+return [["Presión osmótica (atm)", pi, "num"], ["En bar", pi * 1.01325, "num"], ["En kPa", pi * 101.325, "num"], ["En mmHg", pi * 760, "num"], ["Osmolaridad (mOsm/L)", v.i * v.m * 1000, "num"], ["Temperatura absoluta (K)", T, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
