@@ -3215,4 +3215,56 @@ return [["Resistencia exacta (Ω)", r, "num"], ["Resistencia comercial (serie E1
         ],
         "relacionadas": ["ley-de-ohm", "codigo-colores-resistencias", "resistencias-serie-paralelo", "divisor-de-tension"],
     },
+    {
+        "slug": "tasa-compresion-zip",
+        "titulo": "Calculadora de compresión de archivos ZIP: tamaño y ahorro",
+        "titulo_seo": "Tasa de compresión de un ZIP: cuánto ocupa comprimido y porcentaje de ahorro",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la tasa de compresión y el porcentaje de ahorro de un archivo ZIP, o estima cuánto ocupará comprimido según el tipo de archivo.",
+        "palabras": ["tasa de compresion", "cuanto ocupa un zip", "porcentaje de compresion", "ratio de compresion calculadora", "comprimir archivo cuanto reduce", "zip reduce tamaño"],
+        "intro": "Pon el tamaño original y el comprimido para saber cuánto has ahorrado, o pon solo el original y el tipo de archivo para estimar cuánto ocupará el ZIP.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres hacer?", "tipo": "opciones", "valor": "real",
+             "opciones": [("real", "Calcular la compresión con los dos tamaños"), ("est", "Estimar el tamaño comprimido")]},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "MB",
+             "opciones": [("KB", "KB"), ("MB", "MB"), ("GB", "GB")]},
+            {"id": "o", "etiqueta": "Tamaño original", "valor": 100, "paso": "any", "min": 0},
+            {"id": "c", "etiqueta": "Tamaño comprimido", "valor": 25, "paso": "any", "min": 0,
+             "segun": {"modo": {"est": None}}},
+            {"id": "tipo", "etiqueta": "Tipo de archivo", "tipo": "opciones", "valor": "75",
+             "opciones": [("75", "Texto, código, CSV, JSON o HTML (ahorro ~75 %)"), ("90", "Registros (logs) muy repetitivos (~90 %)"),
+                          ("50", "Programas y ejecutables (~50 %)"), ("60", "Imágenes BMP o TIFF sin comprimir (~60 %)"),
+                          ("15", "Audio WAV sin comprimir (~15 %)"), ("10", "Documentos de Office o PDF (~10 %)"),
+                          ("2", "JPG, PNG, MP3, MP4 u otro ZIP (~2 %)")],
+             "segun": {"modo": {"real": None}}},
+        ],
+        "calculo": r"""
+if (!(v.o > 0)) return "Pon el tamaño original.";
+var c;
+if (v.modo === "real") { if (!(v.c > 0)) return "Pon el tamaño comprimido."; c = v.c; }
+else c = v.o * (1 - Number(v.tipo) / 100);
+var ah = (1 - c / v.o) * 100;
+var out = [["Ahorro de espacio (%)", ah, "pct"], ["Tasa de compresión (original : comprimido)", v.o / c, "num"],
+           ["Tamaño comprimido (" + v.u + ")", c, "num"], ["Espacio ahorrado (" + v.u + ")", v.o - c, "num"],
+           ["El ZIP ocupa del original (%)", c / v.o * 100, "pct"]];
+if (c > v.o) out.push(["Aviso", "El comprimido ocupa más que el original: el archivo ya estaba comprimido", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La tasa de compresión compara el tamaño original con el comprimido. El ahorro es la parte del tamaño que desaparece.</p>
+<code class="formula">Tasa = tamaño original / tamaño comprimido<br>Ahorro (%) = (1 − comprimido / original) × 100</code>
+<p>Para estimar, la calculadora usa ahorros típicos del formato ZIP (algoritmo Deflate) con cada tipo de archivo. Los ficheros con mucha repetición, como el texto y los registros, se comprimen muchísimo. Los que ya están comprimidos (JPG, PNG, MP3, MP4, DOCX o XLSX, que por dentro son un ZIP) apenas se reducen.</p>
+<h2>Ejemplo</h2>
+<p>Una carpeta de 100 MB de archivos CSV que queda en un ZIP de 25 MB tiene una tasa de compresión de 100 / 25 = <strong>4 : 1</strong> y un ahorro del <strong>75 %</strong>: se han ganado 75 MB.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las estimaciones son orientativas: cada archivo se comprime distinto según su contenido. Formatos como 7z o zstd con alta compresión suelen ahorrar algo más que el ZIP en texto, a cambio de tardar más. Si quieres enviar fotos o vídeos, comprimirlos en ZIP solo sirve para juntarlos en un archivo: para que ocupen menos hay que bajar su calidad o resolución.</p>
+""",
+        "faq": [
+            ("¿Por qué mi ZIP ocupa casi lo mismo?", "Porque los archivos ya estaban comprimidos: fotos JPG, vídeos MP4, música MP3 o documentos de Office. El ZIP no puede sacar más repetición de ellos."),
+            ("¿Qué significa una tasa de 4 : 1?", "Que el archivo comprimido ocupa la cuarta parte del original, es decir, un ahorro del 75 %."),
+            ("¿Se pierde calidad al comprimir en ZIP?", "No: el ZIP es una compresión sin pérdidas y, al descomprimir, recuperas los archivos exactamente iguales."),
+        ],
+        "relacionadas": ["tiempo-transferencia-usb", "coste-nube-almacenamiento", "peso-imagen-web", "copia-seguridad-tiempo"],
+    },
 ]

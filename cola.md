@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] cantidad-cordero-asado-personas — cuánto cordero o cochinillo asado comprar según los comensales (cocina-y-recetas)
-- [ ] tiempo-carrera-por-ritmo-temperatura — cuánto se ralentiza el ritmo de carrera con el calor y la humedad (deporte-y-entrenamiento)
-- [ ] calorias-entrenamiento-pesas — calorías en una sesión de pesas o de circuito según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] indice-esfuerzo-escalera — calorías y tiempo subiendo escaleras según los pisos y el peso (deporte-y-entrenamiento)
-- [ ] tasa-compresion-zip — cuánto ocupa un archivo comprimido y porcentaje de ahorro (tecnologia-e-informatica)
 - [ ] tiempo-carga-bateria-powerbank — cuántas cargas da una batería externa al móvil según los mAh y la tensión (tecnologia-e-informatica)
 - [ ] coste-energia-mineria-gpu — consumo y coste eléctrico de una tarjeta gráfica funcionando 24 horas (tecnologia-e-informatica)
 - [ ] energia-potencial-elastica-muelle — energía guardada en un muelle o una goma estirada (ciencia)
@@ -34,6 +29,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] cantidad-cordero-asado-personas — publicada el 2026-12-24
+- [x] tiempo-carrera-por-ritmo-temperatura — publicada el 2026-12-24
+- [x] calorias-entrenamiento-pesas — publicada el 2026-12-24
+- [x] indice-esfuerzo-escalera — publicada el 2026-12-24
+- [x] tasa-compresion-zip — publicada el 2026-12-24
 - [x] lena-chimenea-consumo-invierno — publicada el 2026-12-24
 - [x] carga-ganadera-pasto — publicada el 2026-12-24
 - [x] mezcla-sustrato-semilleros — publicada el 2026-12-24

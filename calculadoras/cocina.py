@@ -2956,4 +2956,51 @@ return out;
         ],
         "relacionadas": ["escalar-receta", "rendimiento-fritura-aceite", "coste-receta-racion", "tortilla-patatas-cantidades"],
     },
+    {
+        "slug": "cantidad-cordero-asado-personas",
+        "titulo": "Calculadora de cordero o cochinillo asado por personas",
+        "titulo_seo": "Cuánto cordero lechal o cochinillo comprar por persona para asar",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los kilos de cordero lechal, cordero recental o cochinillo que hay que comprar para asar según los adultos, los niños y si hay entrantes.",
+        "palabras": ["cuanto cordero por persona", "cordero lechal para 6 personas", "cochinillo para cuantas personas", "kilos de cordero asado por persona", "cuartos de lechal cuantos", "cordero asado navidad cantidad"],
+        "intro": "Pon cuántos adultos y niños comen, qué vas a asar y si el asado es el plato fuerte. Los pesos son en crudo y con hueso, que es como se compra.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 8, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 2, "paso": 1, "min": 0},
+            {"id": "tipo", "etiqueta": "Qué vas a asar", "tipo": "opciones", "valor": "lech",
+             "opciones": [("lech", "Cordero lechal (cuartos)"), ("rec", "Cordero recental o pascual (piernas y paletillas)"), ("coch", "Cochinillo entero")]},
+            {"id": "ap", "etiqueta": "Comida", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.8", "Con muchos entrantes"), ("1", "Normal: el asado es el plato principal"), ("1.2", "El asado es casi lo único")]},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas comen.";
+var D = {lech: [0.5, 1.5, "Cuartos de lechal (de unos 1,5 kg)", "1 h 30 min a 2 h a 170–180 °C, y un golpe de 200 °C al final para dorar"],
+         rec: [0.4, 1.5, "Piernas o paletillas (de unos 1,5 kg)", "1 h 30 min a 2 h a 170 °C por pieza"],
+         coch: [0.65, 4.5, "Cochinillos enteros (de unos 4,5 kg)", "unas 2 h a 180 °C y 20–30 min a 220 °C para que cruja la piel"]}[v.tipo];
+var kg = (v.ad + v.ni / 2) * D[0] * Number(v.ap);
+return [["Carne en crudo con hueso (kg)", kg, "num"], [D[2], Math.max(1, Math.ceil(kg / D[1])), "int"],
+        ["Por adulto (g)", D[0] * Number(v.ap) * 1000, "int"], ["Raciones (los niños cuentan media)", v.ad + v.ni / 2, "num"],
+        ["Tiempo de horno orientativo", D[3], "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuenta una cantidad de carne en crudo y con hueso por adulto y media por niño, y se ajusta según si hay muchos entrantes o el asado es casi lo único:</p>
+<ul>
+<li><strong>Cordero lechal</strong>: unos 500 g por adulto. Tiene mucho hueso y pierde bastante peso al asarse; un cuarto de lechal (1,3–1,8 kg) da para 2 o 3 personas.</li>
+<li><strong>Cordero recental o pascual</strong>: unos 400 g por adulto, porque tiene más carne en proporción al hueso.</li>
+<li><strong>Cochinillo</strong>: unos 650 g por adulto; uno de 4,5 kg da para unos 6–7 adultos.</li>
+</ul>
+<code class="formula">Kilos = (adultos + niños / 2) × kilos por adulto × ajuste de la comida</code>
+<h2>Ejemplo</h2>
+<p>Para 8 adultos y 2 niños con cordero lechal como plato principal: (8 + 1) × 0,5 = <strong>4,5 kg</strong>, es decir, 3 cuartos de lechal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son cantidades generosas, pensadas para que no falte. Si el asador o la carnicería te dice que un cuarto es pequeño, ajusta con el peso total. Encarga la pieza con tiempo en Navidad y pide que te la partan si tu horno es pequeño. Los tiempos de horno son orientativos: dependen del tamaño de la pieza y de tu horno.</p>
+""",
+        "faq": [
+            ("¿Para cuántas personas es un cuarto de lechal?", "Un cuarto de cordero lechal, de 1,3 a 1,8 kg, da para 2 o 3 personas si es el plato principal."),
+            ("¿Para cuántos da un cochinillo?", "Un cochinillo de 4 a 5 kg da para unos 6 u 7 adultos, o para más si hay muchos entrantes."),
+            ("¿Cuánto peso pierde el cordero al asarlo?", "Entre un 25 y un 35 % por el agua y la grasa que suelta. Además, una buena parte del peso es hueso, por eso se calcula tanto por persona."),
+        ],
+        "relacionadas": ["cantidad-carne-barbacoa-personas", "tiempo-coccion-carne", "temperatura-interna-carne", "tiempo-reposo-carne"],
+    },
 ]

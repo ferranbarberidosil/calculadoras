@@ -2722,4 +2722,150 @@ return [["Calorías en total (kcal)", ks + kb, "int"], ["Calorías en la subida 
         ],
         "relacionadas": ["calorias-esqui", "desnivel-tiempo-ruta", "calorias-caminar-pendiente", "peso-mochila-senderismo"],
     },
+    {
+        "slug": "tiempo-carrera-por-ritmo-temperatura",
+        "titulo": "Calculadora de ritmo de carrera con calor y humedad",
+        "titulo_seo": "Cuánto se ralentiza el ritmo de carrera con el calor y la humedad",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto ajustar tu ritmo de carrera con el calor y la humedad con la regla de la temperatura más el punto de rocío, y el tiempo final esperado.",
+        "palabras": ["ritmo carrera calor", "correr con calor ritmo", "ajuste ritmo humedad", "punto de rocio correr", "cuanto se pierde corriendo con calor", "maraton con calor tiempo"],
+        "intro": "Pon la temperatura y la humedad del día, el ritmo que harías con fresco y la distancia. La calculadora estima cuánto más lento conviene ir.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura", "valor": 25, "paso": "any", "min": -20, "max": 50, "unidad": "°C"},
+            {"id": "hr", "etiqueta": "Humedad relativa", "valor": 60, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "mm", "etiqueta": "Ritmo con tiempo fresco: minutos", "valor": 5, "paso": 1, "min": 0, "unidad": "min/km"},
+            {"id": "ss", "etiqueta": "Ritmo con tiempo fresco: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "km", "etiqueta": "Distancia", "valor": 10, "paso": "any", "min": 0, "unidad": "km"},
+        ],
+        "calculo": r"""
+if (!(v.hr > 0) || v.hr > 100) return "La humedad tiene que estar entre 1 % y 100 %.";
+var rit = v.mm * 60 + v.ss;
+if (!(rit > 0)) return "Pon tu ritmo con tiempo fresco.";
+if (!(v.km > 0)) return "Pon la distancia.";
+var a = 17.62, b = 243.12, g = Math.log(v.hr / 100) + a * v.t / (b + v.t), td = b * g / (a - g);
+var suma = (v.t * 9 / 5 + 32) + (td * 9 / 5 + 32);
+var P = [[100, 0], [110, 0.5], [120, 1], [130, 2], [140, 3], [150, 4.5], [160, 6], [170, 8], [180, 10]], pct = 0;
+if (suma > 180) pct = 10;
+else for (var i = 1; i < P.length; i++) if (suma <= P[i][0]) { pct = suma <= P[i - 1][0] ? P[i - 1][1] : P[i - 1][1] + (suma - P[i - 1][0]) / 10 * (P[i][1] - P[i - 1][1]); break; }
+function mmss(s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+var nr = rit * (1 + pct / 100);
+var aviso = suma > 180 ? "Calor extremo: mejor no correr fuerte hoy" : (suma > 150 ? "Calor duro: hidrátate y baja el ritmo" : (suma > 120 ? "Algo de calor: nota el esfuerzo" : "Condiciones buenas"));
+return [["Ralentización esperada (%)", pct, "num"], ["Ritmo ajustado (min/km)", mmss(nr), "texto"],
+        ["Tiempo con fresco", mmss(rit * v.km), "texto"], ["Tiempo esperado con este tiempo", mmss(nr * v.km), "texto"],
+        ["Punto de rocío (°C)", td, "num"], ["Temperatura + punto de rocío (°F)", suma, "num"], ["Valoración", aviso, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con calor, el cuerpo manda sangre a la piel para enfriarse y queda menos para los músculos. La humedad empeora las cosas porque el sudor se evapora peor. Una regla muy usada por los entrenadores de carrera (popularizada por el entrenador estadounidense Mark Hadley) suma la temperatura y el <strong>punto de rocío</strong>, los dos en grados Fahrenheit, y da un porcentaje de ajuste del ritmo:</p>
+<ul>
+<li>100 o menos: sin ajuste · 101–110: hasta 0,5 % · 111–120: 0,5–1 % · 121–130: 1–2 %</li>
+<li>131–140: 2–3 % · 141–150: 3–4,5 % · 151–160: 4,5–6 % · 161–170: 6–8 % · 171–180: 8–10 %</li>
+<li>Más de 180: no es recomendable correr fuerte.</li>
+</ul>
+<p>La calculadora obtiene el punto de rocío con la fórmula de Magnus a partir de la temperatura y la humedad, y reparte el ajuste de forma proporcional dentro de cada tramo.</p>
+<h2>Ejemplo</h2>
+<p>A 25 °C con un 60 % de humedad, el punto de rocío es de 16,7 °C. En Fahrenheit, 77 + 62 = 139: corresponde un ajuste de cerca del 2,9 %. Un ritmo de 5:00 min/km pasa a <strong>unos 5:09 min/km</strong>, y unos 10 km que harías en 50:00 se van a unos 51:27.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una guía, no una ley física: quien está aclimatado al calor pierde menos, y quien viene del frío, más. En competición, sal a un ritmo ajustado y aprieta solo al final si te encuentras bien. Bebe antes de tener sed, busca la sombra y para si notas mareo, escalofríos o dolor de cabeza: son síntomas de golpe de calor.</p>
+""",
+        "faq": [
+            ("¿Cuánto se pierde corriendo con calor?", "Con 25 °C y humedad media, alrededor de un 3 % del ritmo; con 30 °C y mucha humedad, un 6–8 %. En un maratón son varios minutos."),
+            ("¿Qué es el punto de rocío?", "La temperatura a la que el aire se saturaría de agua. Cuanto más alto, más humedad hay y peor se evapora el sudor: por encima de 18–20 °C se nota mucho al correr."),
+            ("¿Por qué se suma en Fahrenheit?", "Porque la regla se creó así y los tramos están en esa escala. La calculadora hace la conversión por ti."),
+        ],
+        "relacionadas": ["hidratacion-deporte", "ritmo-series-entrenamiento", "prediccion-tiempo-maraton", "ritmo-carrera-desnivel"],
+    },
+    {
+        "slug": "calorias-entrenamiento-pesas",
+        "titulo": "Calculadora de calorías haciendo pesas o circuito",
+        "titulo_seo": "Calorías quemadas en una sesión de pesas, circuito o kettlebell",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en una sesión de pesas, de ejercicios con tu peso, de circuito o de kettlebell, con los METs del Compendio de Actividades Físicas.",
+        "palabras": ["calorias pesas", "cuantas calorias se queman haciendo pesas", "calorias gimnasio una hora", "calorias entrenamiento de fuerza", "calorias circuito", "calorias kettlebell"],
+        "intro": "Pon tu peso, los minutos de la sesión (con los descansos normales entre series) y el tipo de entrenamiento.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de entrenamiento", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "tipo", "etiqueta": "Tipo de entrenamiento", "tipo": "opciones", "valor": "3.5",
+             "opciones": [("3.5", "Pesas: varios ejercicios de 8–15 repeticiones (3,5 METs)"), ("5", "Sentadillas y peso muerto (5 METs)"),
+                          ("6", "Pesas intensas: powerlifting o culturismo (6 METs)"), ("3", "Ejercicios con tu peso, suave (3 METs)"),
+                          ("6.5", "Ejercicios con tu peso, intenso (6,5 METs)"), ("5.0", "Circuito moderado (5 METs)"),
+                          ("7.5", "Circuito intenso con poco descanso (7,5 METs)"), ("9.8", "Swings con kettlebell (9,8 METs)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de entrenamiento.";
+var met = Number(v.tipo), kh = met * v.peso, k = kh * v.min / 60;
+return [["Calorías quemadas (kcal)", k, "int"], ["Calorías por hora (kcal/h)", kh, "int"],
+        ["Calorías por minuto (kcal/min)", kh / 60, "num"], ["Calorías extra sobre estar en reposo (kcal)", (met - 1) * v.peso * v.min / 60, "int"],
+        ["Intensidad (METs)", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos (versión de 2024, apartado de acondicionamiento físico, códigos 02032 a 02058). Un MET equivale al gasto en reposo, alrededor de 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × horas</code>
+<ul>
+<li>Pesas con varios ejercicios de 8–15 repeticiones: 3,5 METs. Sentadillas y peso muerto: 5. Powerlifting o culturismo intenso: 6.</li>
+<li>Ejercicios con el propio peso (sentadillas, zancadas, flexiones): 3 METs suaves y 6,5 intensos.</li>
+<li>Circuito moderado: 5 METs. Circuito intenso con poco descanso, incluso con kettlebell: 7,5. Swings con kettlebell: 9,8.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que hace una hora de pesas con varios ejercicios: 3,5 × 70 × 1 = <strong>245 kcal</strong>. Si la sesión fuera un circuito intenso, serían 7,5 × 70 = 525 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las pesas gastan menos calorías durante la sesión que correr o nadar, pero su objetivo es otro: ganar fuerza y músculo. Los METs ya tienen en cuenta descansos normales entre series; si pasas mucho rato con el móvil, cuenta solo el tiempo activo. Las «calorías extra» restan lo que gastarías igualmente sin entrenar.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una hora de gimnasio?", "Una persona de 70 kg gasta unas 245 kcal en una hora de pesas normal y de 350 a 525 kcal si hace circuitos con poco descanso."),
+            ("¿Se queman calorías después de entrenar con pesas?", "Sí, el metabolismo sigue algo elevado unas horas, pero suele ser poco: del orden de un 5–10 % extra de lo que gastaste en la sesión."),
+            ("¿Qué gasta más, pesas o cardio?", "Por minuto, el cardio continuo suele gastar más. Pero los circuitos intensos y los swings con kettlebell se acercan a correr a ritmo suave."),
+        ],
+        "relacionadas": ["una-repeticion-maxima", "volumen-entrenamiento", "proteina-deportistas", "calorias-saltar-comba"],
+    },
+    {
+        "slug": "indice-esfuerzo-escalera",
+        "titulo": "Calculadora de calorías subiendo escaleras",
+        "titulo_seo": "Calorías y tiempo subiendo escaleras según los pisos y tu peso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas y el tiempo que tardas subiendo escaleras según los pisos, las veces, tu peso y el ritmo, con los METs del Compendio.",
+        "palabras": ["calorias subir escaleras", "cuantas calorias se queman subiendo escaleras", "subir escaleras adelgazar", "calorias por piso", "subir escaleras ejercicio", "escaleras en vez de ascensor calorias"],
+        "intro": "Pon tu peso, cuántos pisos subes, cuántas veces y a qué ritmo. Cuenta solo la subida.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pisos", "etiqueta": "Pisos que subes", "valor": 5, "paso": "any", "min": 0},
+            {"id": "alt", "etiqueta": "Altura de cada piso", "valor": 3, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "En un edificio de viviendas, unos 3 m (unos 17–18 escalones)."},
+            {"id": "veces", "etiqueta": "Veces que subes", "valor": 4, "paso": 1, "min": 1,
+             "ayuda": "Por ejemplo, al día, o en las series de un entrenamiento."},
+            {"id": "rit", "etiqueta": "Ritmo", "tipo": "opciones", "valor": "gen",
+             "opciones": [("len", "Lento (unos 40 escalones por minuto)"), ("gen", "Normal (unos 60 escalones por minuto)"),
+                          ("rap", "Rápido, de uno en uno (unos 90 escalones por minuto)"), ("dos", "De dos en dos (unos 70 escalones por minuto)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.pisos > 0) || !(v.alt > 0) || !(v.veces >= 1)) return "Pon los pisos, la altura de cada piso y las veces que subes.";
+var R = {len: [4.5, 40], gen: [6.8, 60], rap: [9.3, 90], dos: [7.5, 70]}[v.rit];
+var h = v.pisos * v.alt * v.veces, esc = h / 0.17, min = esc / R[1];
+var k = R[0] * v.peso * min / 60;
+return [["Calorías quemadas (kcal)", k, "int"], ["Tiempo subiendo (min)", min, "num"], ["Escalones (de 17 cm)", esc, "int"],
+        ["Metros de desnivel", h, "num"], ["Calorías por piso (kcal)", k / (v.pisos * v.veces), "num"],
+        ["Trabajo mecánico de subir tu peso (kcal)", v.peso * 9.81 * h / 4184, "num"], ["Intensidad (METs)", R[0], "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos (versión de 2024): subir escaleras despacio, 4,5 METs; a ritmo normal, 6,8; rápido de uno en uno, 9,3; y de dos en dos, 7,5. El tiempo se estima con un escalón de 17 cm y un ritmo típico de escalones por minuto para cada caso.</p>
+<code class="formula">Escalones = pisos × altura × veces / 0,17<br>Minutos = escalones / escalones por minuto · kcal = METs × peso × horas</code>
+<p>También se muestra el trabajo mecánico de elevar tu cuerpo (peso × 9,81 × altura). El gasto real es unas cuatro o cinco veces mayor, porque los músculos convierten solo un 20–25 % de la energía en movimiento.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que sube 5 pisos de 3 m cuatro veces al día salva 60 m de desnivel: unos 353 escalones. A ritmo normal tarda unos 5,9 minutos y gasta 6,8 × 70 × 5,9 / 60 = <strong>unas 47 kcal</strong>, algo más de 2 kcal por piso.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Subir escaleras es de las actividades del día a día con más gasto por minuto: a ritmo normal, más que caminar rápido. Bajarlas gasta mucho menos (unos 3,5 METs) y no está incluido. Si te cuesta, empieza por unos pisos y sube poco a poco; si tienes problemas de rodilla o de corazón, consúltalo con tu médico.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman subiendo un piso?", "Una persona de 70 kg gasta unas 2 kcal por cada piso de 3 m a ritmo normal. Parece poco, pero subir 10 pisos al día son unas 100 kcal a la semana laboral."),
+            ("¿Es mejor subir de dos en dos?", "De dos en dos trabajas más los glúteos y los cuádriceps y subes antes, pero el gasto por minuto es parecido a subir de uno en uno a buen ritmo."),
+            ("¿Cuenta bajar las escaleras?", "Gasta poco, alrededor de la mitad que subirlas, y carga más las rodillas. Esta calculadora solo cuenta la subida."),
+        ],
+        "relacionadas": ["calorias-caminar-pendiente", "marcha-nordica-pasos", "desnivel-tiempo-ruta", "calorias-saltar-comba"],
+    },
 ]
