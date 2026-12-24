@@ -998,3 +998,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] necesidades-riego-eto — publicada el 2026-12-24
 - [x] corral-gallinas-espacio — publicada el 2026-12-24
 - [x] ganancia-venta-fifo — publicada el 2026-12-24
+- [x] edpi-sensibilidad-raton — publicada el 2026-12-24
+- [x] codificar-html-entidades — publicada el 2026-12-24
+- [x] convertir-formato-texto — publicada el 2026-12-24
+- [x] tamano-archivo-audio — publicada el 2026-12-24
+- [x] tamano-impresion-pixeles — publicada el 2026-12-24

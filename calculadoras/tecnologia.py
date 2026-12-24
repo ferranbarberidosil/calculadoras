@@ -2142,4 +2142,256 @@ return [["Coste al año", kwh * v.p, "eur"], ["Coste al mes", kwh * v.p / 12, "e
         ],
         "relacionadas": ["consumo-ordenador", "autonomia-sai", "raid-capacidad", "consumo-electrico"],
     },
+    {
+        "slug": "edpi-sensibilidad-raton",
+        "titulo": "Calculadora de eDPI y sensibilidad del ratón entre juegos",
+        "titulo_seo": "Calculadora de eDPI y cm/360: pasar la sensibilidad de CS2 a Valorant y Overwatch",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula tu eDPI, los centímetros que mueves el ratón para girar 360° y la sensibilidad equivalente en CS2, Apex, Valorant, Overwatch 2 y Call of Duty.",
+        "palabras": ["calculadora edpi", "cm/360", "pasar sensibilidad cs2 a valorant", "sensibilidad valorant overwatch", "convertir sensibilidad raton", "dpi y sensibilidad"],
+        "intro": "Pon los DPI de tu ratón, el juego en el que juegas y la sensibilidad que usas en él. Verás tu eDPI, los centímetros de alfombrilla para dar una vuelta completa y la sensibilidad que tienes que poner en los otros juegos para que se sienta igual.",
+        "campos": [
+            {"id": "dpi", "etiqueta": "DPI del ratón", "valor": 800, "paso": 1, "min": 1, "unidad": "DPI"},
+            {"id": "juego", "etiqueta": "Juego en el que tienes esa sensibilidad", "tipo": "opciones", "valor": "cs",
+             "opciones": [("cs", "CS2, CS:GO, Apex Legends o TF2"), ("val", "Valorant"), ("ow", "Overwatch 2 o Call of Duty")]},
+            {"id": "s", "etiqueta": "Sensibilidad en el juego", "valor": 1.5, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.dpi > 0)) return "Pon los DPI de tu ratón.";
+if (!(v.s > 0)) return "Pon la sensibilidad que usas en el juego.";
+var yaw = {cs: 0.022, val: 0.07, ow: 0.0066}[v.juego];
+if (!yaw) return "Elige el juego.";
+var grados = yaw * v.s * v.dpi, cm = 360 / grados * 2.54;
+return [["Centímetros para girar 360°", cm, "num"], ["eDPI", v.dpi * v.s, "num"],
+        ["Sensibilidad en CS2, Apex o TF2", v.s * yaw / 0.022, "num"],
+        ["Sensibilidad en Valorant", v.s * yaw / 0.07, "num"],
+        ["Sensibilidad en Overwatch 2 o Call of Duty", v.s * yaw / 0.0066, "num"]];
+""",
+        "explicacion": """
+<h2>Qué es el eDPI</h2>
+<p>El eDPI (DPI efectivos) es el producto de los DPI del ratón por la sensibilidad del juego. Sirve para comparar la sensibilidad de dos jugadores del mismo juego aunque usen DPI distintos: 400 DPI con sensibilidad 2 y 800 DPI con sensibilidad 1 dan el mismo eDPI, 800.</p>
+<h2>Cómo se pasa de un juego a otro</h2>
+<p>Cada juego gira la cámara un número fijo de grados por cada punto que lee del ratón y por cada unidad de sensibilidad. CS2, Apex y TF2 usan 0,022°; Valorant, 0,07°; Overwatch 2 y Call of Duty (desde Modern Warfare de 2019), 0,0066°. Para que se sienta igual, los grados por cuenta tienen que ser los mismos:</p>
+<code class="formula">sensibilidad nueva = sensibilidad · grados del juego de origen / grados del juego de destino<br>cm/360 = 360 / (grados · sensibilidad · DPI) · 2,54</code>
+<h2>Ejemplo</h2>
+<p>Con 800 DPI y sensibilidad 1,5 en CS2: eDPI 1.200 y 360 / (0,022 · 1,5 · 800) = 13,64 pulgadas, <strong>34,64 cm</strong> por vuelta. En Valorant sería 1,5 · 0,022 / 0,07 = 0,471 y en Overwatch 2, 1,5 · 0,022 / 0,0066 = 5.</p>
+""",
+        "faq": [
+            ("¿Qué sensibilidad usan los profesionales?", "En CS2 la mayoría juega entre 25 y 50 cm por vuelta (un eDPI de 700 a 1.100 aproximadamente). En Valorant el eDPI habitual va de 200 a 400. Es una referencia: lo importante es que puedas apuntar con precisión y girar con comodidad."),
+            ("¿Es mejor subir los DPI y bajar la sensibilidad?", "El giro es el mismo si el eDPI es el mismo. Unos DPI algo más altos (800 o 1.600) dan movimientos más suaves en sensibilidades bajas, pero lo que cuenta para apuntar son los cm/360."),
+            ("¿Afecta la aceleración del ratón?", "Sí. Este cálculo supone la entrada en bruto (raw input) y sin aceleración, tanto en el juego como en Windows."),
+        ],
+        "relacionadas": ["fps-a-milisegundos", "ppi-pantalla", "latencia-distancia"],
+    },
+    {
+        "slug": "codificar-html-entidades",
+        "titulo": "Codificar y descodificar entidades HTML",
+        "titulo_seo": "Escapar HTML online: convertir < > & y tildes en entidades y al revés",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Escapa un texto para meterlo en HTML (&lt;, &gt;, &amp;, &quot;) o convierte las entidades HTML, con nombre o numéricas, en texto normal.",
+        "palabras": ["entidades html", "escapar html", "html encode", "html decode", "convertir caracteres especiales html", "codigo html tildes"],
+        "intro": "Pega el texto y elige si quieres codificarlo (pasar los caracteres especiales a entidades) o descodificarlo (pasar las entidades a caracteres).",
+        "campos": [
+            {"id": "t", "etiqueta": "Texto", "tipo": "texto", "valor": "<p>Año & \"café\"</p>", "ejemplo": "<p>Año & \"café\"</p>"},
+            {"id": "modo", "etiqueta": "Qué quieres hacer", "tipo": "opciones", "valor": "cod",
+             "opciones": [("cod", "Codificar solo < > & \" '"), ("todo", "Codificar también tildes, ñ y símbolos"), ("dec", "Descodificar entidades a texto")]},
+        ],
+        "calculo": r"""
+var t = String(v.t);
+if (t === "") return "Escribe o pega un texto.";
+var nombres = {amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", copy: "©", reg: "®", trade: "™", euro: "€",
+  aacute: "á", eacute: "é", iacute: "í", oacute: "ó", uacute: "ú", Aacute: "Á", Eacute: "É", Iacute: "Í", Oacute: "Ó", Uacute: "Ú",
+  ntilde: "ñ", Ntilde: "Ñ", uuml: "ü", Uuml: "Ü", iexcl: "¡", iquest: "¿", ordf: "ª", ordm: "º", deg: "°", middot: "·",
+  laquo: "«", raquo: "»", hellip: "…", mdash: "—", ndash: "–", ccedil: "ç", Ccedil: "Ç", agrave: "à", egrave: "è", ograve: "ò"};
+var r, n = 0;
+if (v.modo === "dec") {
+  r = t.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[A-Za-z]+);/g, function (m, e) {
+    var c;
+    if (e.charAt(0) === "#") {
+      var cp = e.charAt(1) === "x" || e.charAt(1) === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      c = cp >= 0 && cp <= 0x10FFFF ? String.fromCodePoint(cp) : m;
+    } else c = nombres.hasOwnProperty(e) ? nombres[e] : m;
+    if (c !== m) n++;
+    return c;
+  });
+  return [["Texto descodificado", r, "texto"], ["Entidades convertidas", n, "int"]];
+}
+var base = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"};
+r = Array.from(t).map(function (c) {
+  if (base[c]) { n++; return base[c]; }
+  var cp = c.codePointAt(0);
+  if (v.modo === "todo" && cp > 126) { n++; return "&#" + cp + ";"; }
+  return c;
+}).join("");
+return [["Texto codificado", r, "texto"], ["Caracteres convertidos", n, "int"]];
+""",
+        "explicacion": """
+<h2>Para qué sirven las entidades HTML</h2>
+<p>En HTML, los signos <code>&lt;</code>, <code>&gt;</code> y <code>&amp;</code> tienen un significado especial: abren etiquetas y entidades. Si quieres que se vean como texto, hay que escribirlos como entidades. Lo mismo pasa con las comillas dentro de un atributo.</p>
+<h2>Qué hace cada opción</h2>
+<ul>
+<li><strong>Codificar solo lo imprescindible</strong>: cambia &amp; por <code>&amp;amp;</code>, &lt; por <code>&amp;lt;</code>, &gt; por <code>&amp;gt;</code>, las comillas dobles por <code>&amp;quot;</code> y el apóstrofo por <code>&amp;#39;</code>. Es lo que necesitas para mostrar código en una página o evitar que un texto rompa el HTML.</li>
+<li><strong>Codificar también tildes y símbolos</strong>: además, pasa cualquier carácter que no sea ASCII a su entidad numérica (la «ñ» queda <code>&amp;#241;</code>). Solo hace falta si el archivo no se guarda en UTF-8.</li>
+<li><strong>Descodificar</strong>: convierte las entidades numéricas (<code>&amp;#241;</code>, <code>&amp;#xF1;</code>) y las de nombre más usadas (<code>&amp;ntilde;</code>, <code>&amp;euro;</code>, <code>&amp;nbsp;</code>…) en el carácter que representan.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p><code>&lt;p&gt;Año &amp; "café"&lt;/p&gt;</code> codificado queda <code>&amp;lt;p&amp;gt;Año &amp;amp; &amp;quot;café&amp;quot;&amp;lt;/p&amp;gt;</code>: 7 caracteres convertidos.</p>
+""",
+        "faq": [
+            ("¿Escapar HTML protege contra XSS?", "Escapar los cinco caracteres especiales es la defensa básica al meter texto del usuario dentro del contenido de una etiqueta o de un atributo entre comillas. En otros sitios (dentro de un script, de una URL o de un estilo) hacen falta otras codificaciones."),
+            ("¿Tengo que escribir las tildes como entidades?", "No, si la página se guarda y se sirve en UTF-8, que es lo normal hoy. Las entidades para tildes solo hacen falta con codificaciones antiguas."),
+            ("¿Qué es &nbsp;?", "Un espacio que no permite partir la línea en ese punto. Al descodificarlo se convierte en ese espacio especial, que se ve igual que uno normal."),
+        ],
+        "relacionadas": ["codificar-url", "codificar-base64", "validar-json"],
+    },
+    {
+        "slug": "convertir-formato-texto",
+        "titulo": "Convertir texto a mayúsculas, minúsculas, camelCase o snake_case",
+        "titulo_seo": "Convertir texto a mayúsculas, minúsculas, camelCase, snake_case y kebab-case",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Pasa un texto a mayúsculas, minúsculas, tipo título, tipo oración, camelCase, PascalCase, snake_case, kebab-case o CONSTANTE de golpe.",
+        "palabras": ["convertir mayusculas minusculas", "camelcase", "snake case", "kebab case", "pasar texto a mayusculas", "tipo titulo"],
+        "intro": "Escribe o pega el texto. Verás a la vez todas las formas de escribirlo, para copiar la que necesites.",
+        "campos": [
+            {"id": "t", "etiqueta": "Texto", "tipo": "texto", "valor": "precio total del pedido", "ejemplo": "precio total del pedido"},
+            {"id": "tildes", "etiqueta": "Tildes en los formatos de programación", "tipo": "opciones", "valor": "quitar",
+             "opciones": [("quitar", "Quitarlas (á → a, ñ → n)"), ("dejar", "Dejarlas")]},
+        ],
+        "calculo": r"""
+var t = String(v.t).trim();
+if (t === "") return "Escribe o pega un texto.";
+var limpio = v.tildes === "dejar" ? t : t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+var pal = limpio.replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(/[^A-Za-z0-9\u00C0-\u024F]+/).filter(function (x) { return x !== ""; }).map(function (x) { return x.toLowerCase(); });
+if (!pal.length) return "El texto no tiene letras ni números.";
+var cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+var minus = t.toLowerCase();
+var oracion = minus.replace(/(^\s*|[.!?¡¿]\s+)([a-záéíóúüñ])/g, function (m, a, b) { return a + b.toUpperCase(); });
+var titulo = minus.replace(/(^|[\s\-(«"])([a-záéíóúüñ])/g, function (m, a, b) { return a + b.toUpperCase(); });
+return [["MAYÚSCULAS", t.toUpperCase(), "texto"], ["minúsculas", minus, "texto"],
+        ["Tipo oración", oracion, "texto"], ["Tipo Título", titulo, "texto"],
+        ["camelCase", pal[0] + pal.slice(1).map(cap).join(""), "texto"],
+        ["PascalCase", pal.map(cap).join(""), "texto"],
+        ["snake_case", pal.join("_"), "texto"], ["kebab-case", pal.join("-"), "texto"],
+        ["CONSTANTE", pal.join("_").toUpperCase(), "texto"]];
+""",
+        "explicacion": """
+<h2>Los formatos</h2>
+<ul>
+<li><strong>Tipo oración</strong>: mayúscula solo al principio y después de un punto, como se escribe en español.</li>
+<li><strong>Tipo Título</strong>: mayúscula en la primera letra de cada palabra. En español solo se usa en nombres propios y marcas; en títulos de libros o artículos la norma es mayúscula solo en la primera palabra.</li>
+<li><strong>camelCase</strong>: palabras juntas, la primera en minúscula y las demás con mayúscula inicial (<code>precioTotalDelPedido</code>). Es el habitual para variables en JavaScript y Java.</li>
+<li><strong>PascalCase</strong>: como camelCase, pero también la primera en mayúscula. Se usa para clases y componentes.</li>
+<li><strong>snake_case</strong>: palabras en minúscula unidas con guion bajo, típico de Python y de bases de datos.</li>
+<li><strong>kebab-case</strong>: unidas con guion, como en URL, clases CSS y nombres de archivo.</li>
+<li><strong>CONSTANTE</strong>: snake_case en mayúsculas, para constantes y variables de entorno.</li>
+</ul>
+<h2>Cómo se separan las palabras</h2>
+<p>Se corta el texto en los espacios, signos y cambios de minúscula a mayúscula (así <code>precioTotal</code> se reconoce como dos palabras). En los formatos de programación se quitan los signos y, si lo eliges, las tildes y la ñ, porque muchos lenguajes y sistemas no las aceptan en nombres.</p>
+""",
+        "faq": [
+            ("¿Por qué quitar las tildes en camelCase o snake_case?", "Muchos lenguajes, bases de datos y servidores no admiten letras con tilde en nombres de variables, columnas o URL, o dan problemas de codificación. Es más seguro usar solo letras ASCII."),
+            ("¿Los títulos en español llevan mayúscula en cada palabra?", "No. La Ortografía de la RAE indica mayúscula solo en la primera palabra del título de libros, películas o artículos. El tipo Título es una costumbre del inglés."),
+        ],
+        "relacionadas": ["contador-de-palabras", "codificar-url", "codificar-html-entidades"],
+    },
+    {
+        "slug": "tamano-archivo-audio",
+        "titulo": "Calculadora del tamaño de un archivo de audio",
+        "titulo_seo": "¿Cuánto ocupa un audio? Peso en MB de un MP3, WAV o FLAC según la duración",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto ocupa un archivo de audio en MB según su duración y su calidad: MP3 o AAC por kbps, o WAV sin comprimir según frecuencia, bits y canales.",
+        "palabras": ["tamaño archivo audio", "cuanto ocupa un mp3", "peso wav por minuto", "kbps a mb", "tamaño podcast mb", "cuanto pesa una cancion"],
+        "intro": "Elige si el audio está comprimido (MP3, AAC, Opus…), en cuyo caso basta con el bitrate en kbps, o sin comprimir (WAV o AIFF), en cuyo caso se calcula con la frecuencia de muestreo, los bits y los canales. Luego pon la duración.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de audio", "tipo": "opciones", "valor": "comp",
+             "opciones": [("comp", "Comprimido (MP3, AAC, Opus, OGG) por kbps"), ("pcm", "Sin comprimir (WAV, AIFF)")]},
+            {"id": "kbps", "etiqueta": "Bitrate", "valor": 192, "paso": "any", "min": 0, "unidad": "kbps",
+             "segun": {"tipo": {"comp": "Bitrate", "pcm": None}}},
+            {"id": "hz", "etiqueta": "Frecuencia de muestreo", "valor": 44100, "paso": "any", "min": 0, "unidad": "Hz",
+             "segun": {"tipo": {"comp": None, "pcm": "Frecuencia de muestreo"}}},
+            {"id": "bits", "etiqueta": "Profundidad de bits", "valor": 16, "paso": 1, "min": 1, "unidad": "bits",
+             "segun": {"tipo": {"comp": None, "pcm": "Profundidad de bits"}}},
+            {"id": "can", "etiqueta": "Canales", "valor": 2, "paso": 1, "min": 1,
+             "segun": {"tipo": {"comp": None, "pcm": "Canales (1 mono, 2 estéreo)"}}},
+            {"id": "min", "etiqueta": "Duración", "valor": 4, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.min > 0)) return "Pon la duración en minutos.";
+var kbps;
+if (v.tipo === "pcm") {
+  if (!(v.hz > 0) || !(v.bits > 0) || !(v.can > 0)) return "Pon la frecuencia de muestreo, los bits y los canales.";
+  kbps = v.hz * v.bits * v.can / 1000;
+} else {
+  if (!(v.kbps > 0)) return "Pon el bitrate en kbps.";
+  kbps = v.kbps;
+}
+var bytes = kbps * 1000 / 8 * v.min * 60;
+return [["Tamaño (MB)", bytes / 1e6, "num"], ["Tamaño (MiB)", bytes / 1048576, "num"],
+        ["Por minuto (MB)", bytes / v.min / 1e6, "num"], ["Bitrate (kbps)", kbps, "num"],
+        ["Horas que caben en 1 GB", 1e9 / (kbps * 1000 / 8) / 3600, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El bitrate dice cuántos kilobits ocupa cada segundo de audio. Se pasa a bytes dividiendo entre 8 y se multiplica por los segundos:</p>
+<code class="formula">tamaño (bytes) = kbps · 1.000 / 8 · segundos</code>
+<p>En el audio sin comprimir el bitrate sale de multiplicar la frecuencia de muestreo, los bits por muestra y los canales:</p>
+<code class="formula">kbps = Hz · bits · canales / 1.000</code>
+<h2>Ejemplos</h2>
+<p>Una canción de 4 minutos en MP3 a 192 kbps: 192.000 / 8 · 240 = 5,76 MB. La misma canción en WAV con calidad de CD (44.100 Hz, 16 bits, estéreo) va a 1.411,2 kbps y ocupa <strong>42,34 MB</strong>, unos 10,6 MB por minuto.</p>
+<h2>Bitrates habituales</h2>
+<ul>
+<li>Podcast o voz: de 64 a 128 kbps en MP3, o de 32 a 64 kbps en Opus.</li>
+<li>Música en MP3: 128 kbps aceptable, 192 kbps buena, 320 kbps la máxima del formato.</li>
+<li>FLAC (sin pérdidas): suele quedar entre el 50 % y el 70 % del WAV, según la música; usa el bitrate medio que te indique el reproductor.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre MB y MiB?", "1 MB son 1.000.000 de bytes y 1 MiB son 1.048.576 bytes. Windows muestra MiB aunque escriba «MB», por eso allí los archivos parecen un poco más pequeños."),
+            ("¿Por qué mi MP3 ocupa algo más de lo calculado?", "Por las etiquetas: la carátula, el título y otros datos ID3 pueden añadir desde unos pocos kB hasta más de 1 MB si la imagen es grande."),
+            ("¿Y si el MP3 es de bitrate variable (VBR)?", "Pon el bitrate medio. El tamaño real dependerá de la música, pero la estimación con la media es muy cercana."),
+        ],
+        "relacionadas": ["tamano-archivo-video", "megabits-a-megabytes", "tiempo-descarga"],
+    },
+    {
+        "slug": "tamano-impresion-pixeles",
+        "titulo": "Calculadora de tamaño de impresión según los píxeles y los ppp",
+        "titulo_seo": "¿A qué tamaño puedo imprimir una foto? Píxeles, ppp (DPI) y centímetros",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula a cuántos centímetros puedes imprimir una foto según sus píxeles y la resolución en ppp (DPI), y los megapíxeles que necesitas para un tamaño.",
+        "palabras": ["tamaño impresion foto", "pixeles a cm", "300 dpi tamaño", "a que tamaño puedo imprimir una foto", "ppp impresion", "megapixeles para imprimir"],
+        "intro": "Pon el ancho y el alto de la foto en píxeles (los ves en las propiedades del archivo) y la resolución de impresión en puntos por pulgada. Para fotos que se ven de cerca se usan 300 ppp.",
+        "campos": [
+            {"id": "w", "etiqueta": "Ancho de la imagen", "valor": 4000, "paso": 1, "min": 1, "unidad": "px"},
+            {"id": "h", "etiqueta": "Alto de la imagen", "valor": 3000, "paso": 1, "min": 1, "unidad": "px"},
+            {"id": "ppp", "etiqueta": "Resolución de impresión", "tipo": "opciones", "valor": "300",
+             "opciones": [("300", "300 ppp: fotos y revistas, vistas de cerca"), ("240", "240 ppp: buena calidad"), ("150", "150 ppp: pósteres vistos a un metro"), ("100", "100 ppp: carteles grandes vistos de lejos")]},
+        ],
+        "calculo": r"""
+if (!(v.w > 0) || !(v.h > 0)) return "Pon el ancho y el alto en píxeles.";
+var ppp = Number(v.ppp);
+if (!(ppp > 0)) return "Elige la resolución de impresión.";
+var cw = v.w / ppp * 2.54, ch = v.h / ppp * 2.54;
+var r = function (x) { return x.toFixed(1).replace(".", ","); };
+var a4 = Math.min(Math.max(v.w, v.h) / 29.7, Math.min(v.w, v.h) / 21) * 2.54;
+return [["Tamaño de impresión", r(cw) + " × " + r(ch) + " cm", "texto"],
+        ["Megapíxeles de la imagen", v.w * v.h / 1e6, "num"],
+        ["Resolución si la imprimes en A4 (ppp)", a4, "int"],
+        ["Tamaño a 150 ppp", r(v.w / 150 * 2.54) + " × " + r(v.h / 150 * 2.54) + " cm", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los ppp (puntos o píxeles por pulgada, DPI en inglés) indican cuántos píxeles se ponen en cada pulgada de papel. Una pulgada son 2,54 cm:</p>
+<code class="formula">tamaño (cm) = píxeles / ppp · 2,54</code>
+<h2>Ejemplo</h2>
+<p>Una foto de 4.000 × 3.000 píxeles (12 megapíxeles) a 300 ppp: 4.000 / 300 · 2,54 = 33,9 cm de ancho y 3.000 / 300 · 2,54 = <strong>25,4 cm</strong> de alto. Si la imprimes en un A4 (29,7 × 21 cm), quedaría a unos 342 ppp, más que suficiente.</p>
+<h2>Qué resolución elegir</h2>
+<p>Cuanto más lejos se mira una impresión, menos ppp necesita. 300 ppp es lo estándar para fotos y revistas; entre 150 y 200 ppp un póster sigue viéndose bien a un metro; una lona o un cartel que se ve a varios metros puede imprimirse a 100 ppp o menos.</p>
+""",
+        "faq": [
+            ("¿Cuántos megapíxeles necesito para imprimir en A4 a 300 ppp?", "Unos 3.508 × 2.480 píxeles, es decir, unos 8,7 megapíxeles. Cualquier móvil actual los supera."),
+            ("¿Cambiar los ppp del archivo mejora la calidad?", "No. Cambiar el valor de ppp sin cambiar los píxeles solo cambia el tamaño al que se imprime. Ampliar los píxeles con un programa tampoco añade detalle real, aunque los escaladores con IA pueden disimularlo."),
+            ("¿Qué pasa si la imprimo a menos ppp de los recomendados?", "Se puede imprimir, pero de cerca se notarán los bordes dentados o la falta de nitidez. Para un uso que se ve de lejos suele no importar."),
+        ],
+        "relacionadas": ["ppi-pantalla", "relacion-de-aspecto", "peso-imagen-web", "espacio-fotos-movil"],
+    },
 ]

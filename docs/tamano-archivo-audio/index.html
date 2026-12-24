@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto ocupa un audio? Peso en MB de un MP3, WAV o FLAC según la duración | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto ocupa un archivo de audio en MB según su duración y su calidad: MP3 o AAC por kbps, o WAV sin comprimir según frecuencia, bits y canales.">
+<link rel="canonical" href="https://todocalcula.es/tamano-archivo-audio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¿Cuánto ocupa un audio? Peso en MB de un MP3, WAV o FLAC según la duración | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto ocupa un archivo de audio en MB según su duración y su calidad: MP3 o AAC por kbps, o WAV sin comprimir según frecuencia, bits y canales.">
+<meta property="og:url" content="https://todocalcula.es/tamano-archivo-audio/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del tamaño de un archivo de audio", "url": "https://todocalcula.es/tamano-archivo-audio/", "description": "Calcula cuánto ocupa un archivo de audio en MB según su duración y su calidad: MP3 o AAC por kbps, o WAV sin comprimir según frecuencia, bits y canales.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre MB y MiB?", "acceptedAnswer": {"@type": "Answer", "text": "1 MB son 1.000.000 de bytes y 1 MiB son 1.048.576 bytes. Windows muestra MiB aunque escriba «MB», por eso allí los archivos parecen un poco más pequeños."}}, {"@type": "Question", "name": "¿Por qué mi MP3 ocupa algo más de lo calculado?", "acceptedAnswer": {"@type": "Answer", "text": "Por las etiquetas: la carátula, el título y otros datos ID3 pueden añadir desde unos pocos kB hasta más de 1 MB si la imagen es grande."}}, {"@type": "Question", "name": "¿Y si el MP3 es de bitrate variable (VBR)?", "acceptedAnswer": {"@type": "Answer", "text": "Pon el bitrate medio. El tamaño real dependerá de la música, pero la estimación con la media es muy cercana."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del tamaño de un archivo de audio", "item": "https://todocalcula.es/tamano-archivo-audio/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora del tamaño de un archivo de audio</span></nav>
+  <h1>Calculadora del tamaño de un archivo de audio</h1>
+  <p class="intro">Elige si el audio está comprimido (MP3, AAC, Opus…), en cuyo caso basta con el bitrate en kbps, o sin comprimir (WAV o AIFF), en cuyo caso se calcula con la frecuencia de muestreo, los bits y los canales. Luego pon la duración.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Tipo de audio</span><select id="tipo" name="tipo"><option value="comp" selected>Comprimido (MP3, AAC, Opus, OGG) por kbps</option><option value="pcm">Sin comprimir (WAV, AIFF)</option></select></label><label class="campo" for="kbps" data-segun="{&quot;tipo&quot;: {&quot;comp&quot;: &quot;Bitrate&quot;, &quot;pcm&quot;: null}}"><span class="et">Bitrate</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="kbps" name="kbps" value="192"><span>kbps</span></div></label><label class="campo" for="hz" data-segun="{&quot;tipo&quot;: {&quot;comp&quot;: null, &quot;pcm&quot;: &quot;Frecuencia de muestreo&quot;}}"><span class="et">Frecuencia de muestreo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="hz" name="hz" value="44100"><span>Hz</span></div></label><label class="campo" for="bits" data-segun="{&quot;tipo&quot;: {&quot;comp&quot;: null, &quot;pcm&quot;: &quot;Profundidad de bits&quot;}}"><span class="et">Profundidad de bits</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="1" id="bits" name="bits" value="16"><span>bits</span></div></label><label class="campo" for="can" data-segun="{&quot;tipo&quot;: {&quot;comp&quot;: null, &quot;pcm&quot;: &quot;Canales (1 mono, 2 estéreo)&quot;}}"><span class="et">Canales</span><input type="number" inputmode="decimal" step="1" min="1" id="can" name="can" value="2"></label><label class="campo" for="min"><span class="et">Duración</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="min" name="min" value="4"><span>min</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El bitrate dice cuántos kilobits ocupa cada segundo de audio. Se pasa a bytes dividiendo entre 8 y se multiplica por los segundos:</p>
+<code class="formula">tamaño (bytes) = kbps · 1.000 / 8 · segundos</code>
+<p>En el audio sin comprimir el bitrate sale de multiplicar la frecuencia de muestreo, los bits por muestra y los canales:</p>
+<code class="formula">kbps = Hz · bits · canales / 1.000</code>
+<h2>Ejemplos</h2>
+<p>Una canción de 4 minutos en MP3 a 192 kbps: 192.000 / 8 · 240 = 5,76 MB. La misma canción en WAV con calidad de CD (44.100 Hz, 16 bits, estéreo) va a 1.411,2 kbps y ocupa <strong>42,34 MB</strong>, unos 10,6 MB por minuto.</p>
+<h2>Bitrates habituales</h2>
+<ul>
+<li>Podcast o voz: de 64 a 128 kbps en MP3, o de 32 a 64 kbps en Opus.</li>
+<li>Música en MP3: 128 kbps aceptable, 192 kbps buena, 320 kbps la máxima del formato.</li>
+<li>FLAC (sin pérdidas): suele quedar entre el 50 % y el 70 % del WAV, según la música; usa el bitrate medio que te indique el reproductor.</li>
+</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre MB y MiB?</summary><p>1 MB son 1.000.000 de bytes y 1 MiB son 1.048.576 bytes. Windows muestra MiB aunque escriba «MB», por eso allí los archivos parecen un poco más pequeños.</p></details><details><summary>¿Por qué mi MP3 ocupa algo más de lo calculado?</summary><p>Por las etiquetas: la carátula, el título y otros datos ID3 pueden añadir desde unos pocos kB hasta más de 1 MB si la imagen es grande.</p></details><details><summary>¿Y si el MP3 es de bitrate variable (VBR)?</summary><p>Pon el bitrate medio. El tamaño real dependerá de la música, pero la estimación con la media es muy cercana.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tamano-archivo-video/"><strong>Cuánto ocupa un vídeo o un audio según el bitrate</strong><span>Calcula cuántos MB o GB ocupa un vídeo, una grabación o un audio según el bitrate y la duración, o el bitrate máximo para que quepa en un tamaño.</span></a><a class="tarjeta" href="../megabits-a-megabytes/"><strong>Pasar Mbps a MB/s (megabits a megabytes por segundo)</strong><span>Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.</span></a><a class="tarjeta" href="../tiempo-descarga/"><strong>Calculadora de tiempo de descarga</strong><span>Calcula cuánto tarda en descargarse un archivo, juego o película según su tamaño y la velocidad de tu fibra o de tus datos móviles.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "kbps", "tipo": "numero"}, {"id": "hz", "tipo": "numero"}, {"id": "bits", "tipo": "numero"}, {"id": "can", "tipo": "numero"}, {"id": "min", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.min > 0)) return "Pon la duración en minutos.";
+var kbps;
+if (v.tipo === "pcm") {
+  if (!(v.hz > 0) || !(v.bits > 0) || !(v.can > 0)) return "Pon la frecuencia de muestreo, los bits y los canales.";
+  kbps = v.hz * v.bits * v.can / 1000;
+} else {
+  if (!(v.kbps > 0)) return "Pon el bitrate en kbps.";
+  kbps = v.kbps;
+}
+var bytes = kbps * 1000 / 8 * v.min * 60;
+return [["Tamaño (MB)", bytes / 1e6, "num"], ["Tamaño (MiB)", bytes / 1048576, "num"],
+        ["Por minuto (MB)", bytes / v.min / 1e6, "num"], ["Bitrate (kbps)", kbps, "num"],
+        ["Horas que caben en 1 GB", 1e9 / (kbps * 1000 / 8) / 3600, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -102,6 +102,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] tiempo-render-video — cuánto tarda en exportarse un vídeo según la duración, la resolución y los fps de render (tecnologia-e-informatica)
 - [x] calculadora-cidr-rangos — dividir un rango de IP en subredes CIDR de distintos tamaños (VLSM) (tecnologia-e-informatica)
 - [x] coste-electrico-servidor — consumo y coste de luz al año de un servidor casero o un NAS (tecnologia-e-informatica)
+- [x] edpi-sensibilidad-raton — eDPI y centímetros por vuelta de 360° para pasar la sensibilidad del ratón entre juegos (tecnologia-e-informatica)
+- [x] codificar-html-entidades — escapar y desescapar texto con entidades HTML (&lt;, &amp;, &#...;) (tecnologia-e-informatica)
+- [x] convertir-formato-texto — pasar un texto a mayúsculas, minúsculas, camelCase, snake_case o kebab-case (tecnologia-e-informatica)
+- [x] tamano-archivo-audio — peso de un archivo de audio según el formato, la calidad y la duración (tecnologia-e-informatica)
+- [x] tamano-impresion-pixeles — tamaño máximo de impresión de una foto según sus píxeles y los ppp (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 
@@ -138,6 +143,9 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] coccion-altitud — temperatura de ebullición del agua y ajuste de tiempos de cocción según la altitud (cocina-y-recetas)
 - [x] rendimiento-fritura-aceite — cuántas veces reutilizar el aceite de freír y cuánto aceite necesita la freidora (cocina-y-recetas)
 - [x] coste-receta-racion — coste de una receta y precio por ración según lo que pagaste por cada ingrediente (cocina-y-recetas)
+- [ ] alcohol-residual-coccion — cuánto alcohol queda en un guiso o postre según cómo y cuánto se cocina (cocina-y-recetas)
+- [ ] ganache-proporciones — chocolate y nata para una ganache de cobertura, relleno o trufas (cocina-y-recetas)
+- [ ] porcentaje-panadero — pasar una receta de pan a porcentajes de panadero y al revés (cocina-y-recetas)
 
 ### Deporte y entrenamiento (deporte-y-entrenamiento)
 
@@ -179,6 +187,10 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] velocidad-saque-radar — velocidad de un saque o lanzamiento a partir de la distancia y el tiempo en vídeo (deporte-y-entrenamiento)
 - [x] carga-aguda-cronica — ratio de carga aguda:crónica (ACWR) para controlar el riesgo de lesión (deporte-y-entrenamiento)
 - [x] tiempo-natacion-aguas-abiertas — tiempo en una travesía a nado según el ritmo en piscina y la corriente (deporte-y-entrenamiento)
+- [ ] tss-ciclismo — Training Stress Score (TSS) y factor de intensidad de una salida en bici con potenciómetro (deporte-y-entrenamiento)
+- [ ] css-natacion — velocidad crítica de nado (CSS) con un test de 400 y 200 m y ritmos de entrenamiento (deporte-y-entrenamiento)
+- [ ] rast-test-anaerobico — potencia anaeróbica e índice de fatiga con el test RAST de 6 sprints (deporte-y-entrenamiento)
+- [ ] vdot-daniels — VDOT de Jack Daniels a partir de una marca y ritmos de entrenamiento (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 
@@ -220,6 +232,9 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] necesidades-riego-eto — litros de riego de un cultivo según la evapotranspiración (ETo) y el coeficiente del cultivo (jardin-y-campo)
 - [ ] fosa-septica-volumen — (sin fuente: el 2026-12-24 solo se encontró el criterio de la CH del Segura para fosas prefabricadas UNE-EN 12566-1, 3 m³ mínimo y 1 m³ más por cada 5 habitantes, sin aclarar para cuántos habitantes es el mínimo; cada confederación tiene sus requisitos) tamaño de la fosa séptica o del depósito de depuración según las personas de la casa (jardin-y-campo)
 - [x] corral-gallinas-espacio — metros cuadrados de gallinero, corral y aseladeros según el número de gallinas (jardin-y-campo)
+- [ ] altura-arbol-sombra — altura de un árbol midiendo su sombra o el ángulo desde el suelo (jardin-y-campo)
+- [ ] edad-arbol-perimetro — edad aproximada de un árbol según el perímetro del tronco y la especie (jardin-y-campo)
+- [ ] mezcla-gasolina-aceite-2t — aceite para la mezcla de un motor de dos tiempos (50:1, 40:1, 25:1) (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 
