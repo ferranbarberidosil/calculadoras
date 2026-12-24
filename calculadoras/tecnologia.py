@@ -3537,4 +3537,100 @@ return r;
         ],
         "relacionadas": ["peso-imagen-web", "tamano-impresion-pixeles", "rgb-a-hsl-cmyk", "dpi-escaneo-tamano-archivo"],
     },
+    {
+        "slug": "coste-carga-dispositivos-anual",
+        "titulo": "Calculadora de lo que cuesta cargar el móvil, la tablet y el portátil al año",
+        "titulo_seo": "Cuánto cuesta cargar el móvil, la tablet y el portátil al año en la factura de la luz",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto gastas de luz al año cargando el móvil, la tablet y el portátil según la capacidad de la batería, las cargas a la semana y el precio del kWh.",
+        "palabras": ["cuanto cuesta cargar el movil al año", "consumo cargar movil", "coste cargar portatil", "cuanta luz gasta cargar el movil", "kwh cargar tablet", "gasto electrico cargar dispositivos"],
+        "intro": "Pon la capacidad de la batería de cada aparato en Wh y cuántas cargas completas haces a la semana. Si no usas alguno, deja sus cargas en 0.",
+        "campos": [
+            {"id": "wm", "etiqueta": "Batería del móvil", "valor": 18, "paso": "any", "min": 0, "unidad": "Wh",
+             "ayuda": "Si solo sabes los mAh, multiplícalos por 3,85 y divide entre 1.000: 4.700 mAh son unos 18 Wh."},
+            {"id": "cm", "etiqueta": "Cargas completas del móvil a la semana", "valor": 7, "paso": "any", "min": 0},
+            {"id": "wt", "etiqueta": "Batería de la tablet", "valor": 30, "paso": "any", "min": 0, "unidad": "Wh"},
+            {"id": "ct", "etiqueta": "Cargas completas de la tablet a la semana", "valor": 2, "paso": "any", "min": 0},
+            {"id": "wp", "etiqueta": "Batería del portátil", "valor": 55, "paso": "any", "min": 0, "unidad": "Wh",
+             "ayuda": "Viene en la etiqueta de la batería o en la ficha técnica: un ultraligero tiene unos 40–60 Wh y uno grande, 70–100 Wh."},
+            {"id": "cp", "etiqueta": "Cargas completas del portátil a la semana", "valor": 4, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.wm >= 0) || !(v.wt >= 0) || !(v.wp >= 0) || !(v.cm >= 0) || !(v.ct >= 0) || !(v.cp >= 0)) return "Las baterías y las cargas no pueden ser negativas.";
+if (!(v.p >= 0)) return "Pon el precio de la luz.";
+var ef = 0.8;
+function kwh(w, c) { return w * c * 52 / ef / 1000; }
+var m = kwh(v.wm, v.cm), t = kwh(v.wt, v.ct), q = kwh(v.wp, v.cp), tot = m + t + q;
+if (!(tot > 0)) return "Pon al menos un aparato con cargas.";
+return [["Coste total al año", tot * v.p, "eur"], ["Consumo total al año (kWh)", tot, "num"],
+        ["Móvil: coste al año", m * v.p, "eur"], ["Tablet: coste al año", t * v.p, "eur"], ["Portátil: coste al año", q * v.p, "eur"],
+        ["Coste de una carga del móvil (céntimos)", v.wm / ef / 1000 * v.p * 100, "num"],
+        ["Coste de una carga del portátil (céntimos)", v.wp / ef / 1000 * v.p * 100, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La capacidad de la batería en vatios hora (Wh) es la energía que guarda. Para llenarla hay que sacar algo más del enchufe, porque el cargador y la propia batería se calientan: se supone que llega a la batería el 80 % de lo que se consume.</p>
+<code class="formula">kWh al año = Wh de la batería × cargas a la semana × 52 / 0,8 / 1.000<br>Coste = kWh × precio del kWh</code>
+<h2>Ejemplo</h2>
+<p>Un móvil de 18 Wh cargado cada día, una tablet de 30 Wh dos veces por semana y un portátil de 55 Wh cuatro veces: 6.552 + 3.120 + 11.440 = 21.112 Wh, que con las pérdidas son 26,4 kWh al año. A 0,15 €/kWh, <strong>menos de 4 € al año</strong> entre los tres. Cargar el móvil una vez cuesta unos 0,3 céntimos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cargar aparatos con batería gasta muy poco comparado con un frigorífico o un calefactor. Lo que más pesa es el portátil si lo usas enchufado muchas horas, porque entonces consume la potencia de trabajo y no solo la carga: para eso usa la calculadora de consumo de un ordenador. Un cargador enchufado sin nada conectado gasta muy poco, normalmente menos de 0,1 W, pero desenchufarlo no cuesta nada.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta cargar el móvil una vez?", "Menos de medio céntimo: una batería de 18 Wh necesita unos 22 Wh del enchufe, que a 0,15 €/kWh son 0,3 céntimos."),
+            ("¿Cómo paso los mAh de la batería a Wh?", "Multiplica los mAh por la tensión de la batería (unos 3,85 V en los móviles) y divide entre 1.000. Una batería de 5.000 mAh tiene unos 19 Wh."),
+            ("¿Gasta luz el cargador enchufado sin el móvil?", "Muy poca: la normativa europea de diseño ecológico limita el consumo sin carga de los cargadores pequeños a 0,1 W, así que no llega a 15 céntimos al año."),
+        ],
+        "relacionadas": ["tiempo-carga-movil", "consumo-aparatos-en-espera", "consumo-ordenador", "ciclos-carga-bateria-vida"],
+    },
+    {
+        "slug": "minutos-grabacion-tarjeta-sd",
+        "titulo": "Calculadora de minutos de vídeo en una tarjeta SD",
+        "titulo_seo": "Cuántos minutos de vídeo caben en una tarjeta SD de cámara de coche o deportiva",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos minutos u horas de vídeo caben en una tarjeta microSD o SD de una cámara de coche o deportiva según la capacidad, la calidad y las cámaras.",
+        "palabras": ["cuantas horas graba una tarjeta sd", "minutos de video en 64 gb", "tarjeta sd dashcam cuantas horas", "capacidad tarjeta gopro minutos", "cuanto graba una microsd de 128 gb", "bitrate camara coche"],
+        "intro": "Pon la capacidad de la tarjeta, elige la calidad de grabación o escribe el bitrate de tu cámara (viene en la ficha técnica), y si es una cámara de coche con delantera y trasera.",
+        "campos": [
+            {"id": "gb", "etiqueta": "Capacidad de la tarjeta", "valor": 64, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "cal", "etiqueta": "Calidad de grabación", "tipo": "opciones", "valor": "12",
+             "opciones": [("12", "Cámara de coche 1080p (unos 12 Mbps)"), ("18", "Cámara de coche 1440p o 2K (unos 18 Mbps)"),
+                          ("30", "Cámara de coche 4K (unos 30 Mbps)"), ("45", "Cámara deportiva 1080p o 2,7K (unos 45 Mbps)"),
+                          ("60", "Cámara deportiva 4K normal (unos 60 Mbps)"), ("100", "Cámara deportiva 4K o 5K de alta calidad (unos 100 Mbps)"),
+                          ("otro", "Otro bitrate (escríbelo)")]},
+            {"id": "br", "etiqueta": "Bitrate de tu cámara", "valor": 20, "paso": "any", "min": 0, "unidad": "Mbps",
+             "segun": {"cal": {"12": None, "18": None, "30": None, "45": None, "60": None, "100": None}}},
+            {"id": "nc", "etiqueta": "Cámaras que graban en la tarjeta", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Una"), ("2", "Dos: delantera y trasera con la misma calidad"), ("1.5", "Dos: delantera y trasera a menos calidad (la trasera a la mitad)")]},
+        ],
+        "calculo": r"""
+if (!(v.gb > 0)) return "Pon la capacidad de la tarjeta.";
+var mbps = v.cal === "otro" ? v.br : Number(v.cal);
+if (!(mbps > 0)) return "Pon el bitrate de tu cámara.";
+var tot = mbps * Number(v.nc);
+var seg = v.gb * 1e9 * 0.97 * 8 / (tot * 1e6), min = seg / 60;
+var h = Math.floor(min / 60), mm = Math.round(min - h * 60);
+if (mm === 60) { h++; mm = 0; }
+return [["Minutos de grabación", min, "int"], ["Tiempo en horas y minutos", h + " h " + mm + " min", "texto"],
+        ["Espacio por minuto de vídeo (MB)", tot * 60 / 8, "int"], ["Espacio por hora de vídeo (GB)", tot * 3600 / 8 / 1000, "num"],
+        ["Bitrate total que se graba (Mbps)", tot, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>bitrate</strong> es cuántos megabits por segundo ocupa el vídeo. Como un byte son 8 bits, un vídeo de 12 Mbps ocupa 1,5 MB cada segundo y 90 MB cada minuto. La capacidad de la tarjeta, en gigabytes del fabricante (mil millones de bytes), se divide entre lo que ocupa cada segundo:</p>
+<code class="formula">Segundos = GB × 1.000.000.000 × 0,97 × 8 / (Mbps × 1.000.000 × cámaras)</code>
+<p>Se descuenta un 3 % del espacio para el sistema de archivos y los archivos de la cámara. Los bitrates de cada calidad son valores típicos: cada modelo graba con el suyo, y si lo sabes, escríbelo en «Otro bitrate».</p>
+<h2>Ejemplo</h2>
+<p>Una tarjeta de 64 GB en una cámara de coche 1080p a 12 Mbps: 64 × 10⁹ × 0,97 × 8 / 12 × 10⁶ = 41.387 segundos, unos <strong>690 minutos, 11 horas y media</strong>. Con cámara delantera y trasera a la misma calidad, la mitad: unas 5 horas y 45 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las cámaras de coche graban en bucle: cuando la tarjeta se llena, borran lo más antiguo, salvo los vídeos bloqueados por un golpe. Si necesitas guardar más de un día de trayectos, usa una tarjeta más grande. Elige tarjetas de alta resistencia (High Endurance) para cámaras de coche y, para 4K, que sean al menos de clase V30 o U3, que garantizan 30 MB/s de escritura.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas graba una tarjeta de 32 GB en una cámara de coche?", "A 1080p con unos 12 Mbps, casi 6 horas. Con cámara trasera a la misma calidad, unas 3 horas."),
+            ("¿Cuántos minutos de vídeo 4K caben en 128 GB?", "Con una cámara deportiva a 60 Mbps, unos 275 minutos, más de 4 horas y media. A 100 Mbps, unas 2 horas y 45 minutos."),
+            ("¿Qué tarjeta necesito para grabar en 4K?", "Una con clase de velocidad V30 o U3, que asegura 30 MB/s de escritura continua. Para bitrates de 100 Mbps o más, mejor V60."),
+        ],
+        "relacionadas": ["tamano-archivo-video", "espacio-fotos-movil", "bitrate-streaming-obs", "almacenamiento-grabador-camaras"],
+    },
 ]

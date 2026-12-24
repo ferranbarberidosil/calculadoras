@@ -3010,4 +3010,134 @@ return r;
         ],
         "relacionadas": ["prediccion-tiempo-maraton", "tiempo-carrera-por-ritmo-temperatura", "vdot-daniels", "ritmo-series-entrenamiento"],
     },
+    {
+        "slug": "calorias-remo-kayak",
+        "titulo": "Calculadora de calorías en kayak, piragua o paddle surf",
+        "titulo_seo": "Calorías quemadas remando en kayak, piragua o paddle surf según peso y minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas remando en kayak, en piragua o canoa o haciendo paddle surf según tu peso, los minutos y la intensidad.",
+        "palabras": ["calorias kayak", "calorias paddle surf", "cuantas calorias se queman en piragua", "calorias remar canoa", "gasto calorico kayak hora", "paddle surf adelgazar"],
+        "intro": "Pon tu peso, cuánto tiempo remas y elige la actividad y el ritmo.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Tiempo remando", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Actividad y ritmo", "tipo": "opciones", "valor": "kay",
+             "opciones": [("can-s", "Piragua o canoa de paseo, suave (menos de 6 km/h)"), ("can-m", "Piragua o canoa a ritmo moderado (6–9 km/h)"),
+                          ("can-v", "Piragua o canoa a ritmo fuerte (más de 9 km/h)"), ("kay", "Kayak, esfuerzo moderado"),
+                          ("sup", "Paddle surf (remo de pie)"), ("can-c", "Piragüismo de competición o entrenamiento intenso")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos que remas.";
+var met = {"can-s": 2.8, "can-m": 5.8, "can-v": 12.5, "kay": 5, "sup": 6, "can-c": 12}[v.act];
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011), que indican cuántas veces más energía que en reposo gasta cada actividad: la canoa o piragua de paseo vale 2,8 METs; a ritmo moderado, 5,8; a ritmo fuerte, 12,5; el kayak a esfuerzo moderado, 5; el paddle surf, 6, y el piragüismo de competición, 12.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que hace una hora de kayak a esfuerzo moderado: 5 × 70 × 1 = <strong>350 kcal</strong>. La misma hora en paddle surf serían 420 kcal, y remando fuerte en piragua, unas 875.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación media. El viento en contra, las corrientes, las olas o llevar carga suben el gasto; dejarse llevar o parar a menudo lo bajan. En el paddle surf, mantener el equilibrio con olas también hace trabajar más el tronco y las piernas.</p>
+""",
+        "faq": [
+            ("¿Se queman más calorías en kayak o en paddle surf?", "A un ritmo parecido, el paddle surf gasta algo más (6 METs frente a 5), porque además de remar hay que mantener el equilibrio de pie."),
+            ("¿Cuántas calorías se queman en una hora de piragua?", "Para una persona de 70 kg, unas 200 kcal de paseo, 400 a ritmo moderado y más de 800 remando fuerte."),
+            ("¿Qué músculos trabaja el kayak?", "Sobre todo la espalda, los hombros, los brazos y el tronco, que es el que genera el giro de la palada. Las piernas ayudan a estabilizar y empujar."),
+        ],
+        "relacionadas": ["calorias-quemadas", "calorias-natacion", "ritmo-remo-ergometro", "calorias-diarias"],
+    },
+    {
+        "slug": "ritmo-10k-objetivo",
+        "titulo": "Calculadora de ritmo para correr 10 km en un tiempo objetivo",
+        "titulo_seo": "Ritmo por kilómetro para bajar de 50, 45 o 40 minutos en 10 km",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el ritmo por kilómetro que necesitas para correr un 10K en el tiempo que quieras, la velocidad media y los tiempos de paso de cada kilómetro.",
+        "palabras": ["ritmo 10k", "ritmo para bajar de 50 minutos en 10k", "ritmo 10 km en 45 minutos", "tiempos de paso 10k", "a que ritmo correr un 10k", "sub 40 10k ritmo"],
+        "intro": "Pon el tiempo en que quieres terminar los 10 km y cómo quieres repartir el esfuerzo.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas", "valor": 0, "paso": 1, "min": 0},
+            {"id": "m", "etiqueta": "Minutos", "valor": 50, "paso": 1, "min": 0, "max": 59},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+            {"id": "neg", "etiqueta": "Reparto del esfuerzo", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Ritmo constante"), ("1", "Parcial negativo suave: la segunda mitad un 1 % más rápida"),
+                          ("2", "Parcial negativo: la segunda mitad un 2 % más rápida")]},
+        ],
+        "calculo": r"""
+var t = v.h * 3600 + v.m * 60 + v.s;
+if (!(t > 0)) return "Pon el tiempo objetivo.";
+var D = 10;
+function mmss(s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+var f = Number(v.neg) / 100;
+var p1 = t / (D / 2 * (2 - f)), p2 = p1 * (1 - f);
+function paso(km) { return km <= D / 2 ? km * p1 : D / 2 * p1 + (km - D / 2) * p2; }
+var r = [["Ritmo medio (min/km)", mmss(t / D), "texto"], ["Velocidad media (km/h)", D / (t / 3600), "num"]];
+if (f > 0) { r.push(["Ritmo primera mitad (min/km)", mmss(p1), "texto"]); r.push(["Ritmo segunda mitad (min/km)", mmss(p2), "texto"]); }
+r.push(["Ritmo por cada 400 m de pista", mmss(t / D * 0.4), "texto"]);
+for (var k = 1; k <= 10; k++) r.push([k === 5 ? "Paso por el km 5 (mitad)" : k === 10 ? "Llegada (10 km)" : "Paso por el km " + k, mmss(paso(k)), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ritmo medio es el tiempo total dividido entre los 10 kilómetros. Si eliges un parcial negativo, la segunda mitad se corre un poco más rápida que la primera y la suma sigue dando el tiempo objetivo:</p>
+<code class="formula">Ritmo (min/km) = tiempo / 10<br>Con parcial negativo: ritmo 1.ª mitad = tiempo / (5 × (2 − f)); ritmo 2.ª mitad = ritmo 1.ª × (1 − f)</code>
+<p>También se da el tiempo por cada vuelta de 400 m, útil si entrenas en pista.</p>
+<h2>Ejemplo</h2>
+<p>Para bajar de <strong>50 minutos</strong> hay que correr a <strong>5:00 min/km</strong> (12 km/h), pasar por el km 5 en 25:00 y hacer cada vuelta de pista en 2:00. Para 45 minutos, el ritmo es de 4:30 min/km, y para 40 minutos, de 4:00 min/km.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los primeros kilómetros de una carrera suelen salir demasiado rápidos por los nervios: salir unos segundos más lento y terminar más rápido (parcial negativo) suele dar mejores marcas. Las carreras populares no siempre miden exactamente 10 km y el GPS se desvía algo, así que guíate por los carteles de cada kilómetro y deja unos segundos de margen.</p>
+""",
+        "faq": [
+            ("¿A qué ritmo hay que correr para hacer 10 km en 50 minutos?", "A 5:00 minutos por kilómetro, que son 12 km/h de media."),
+            ("¿Qué es un buen tiempo en 10 km?", "Depende de la edad y del entrenamiento. Para un corredor popular, bajar de 60 minutos es un primer objetivo habitual, y bajar de 50 o de 45 ya requiere un entrenamiento constante."),
+            ("¿Es mejor correr a ritmo constante o hacer parcial negativo?", "En un 10K funciona muy bien ir constante o hacer un parcial negativo suave. Salir demasiado rápido suele hacer perder más tiempo al final del que se gana al principio."),
+        ],
+        "relacionadas": ["ritmo-carrera", "ritmo-medio-maraton-objetivo", "prediccion-tiempo-maraton", "velocidad-a-ritmo"],
+    },
+    {
+        "slug": "calorias-patinaje",
+        "titulo": "Calculadora de calorías patinando en línea o sobre hielo",
+        "titulo_seo": "Calorías quemadas patinando: patines en línea, patinaje sobre hielo y ruedas",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas patinando con patines en línea, de cuatro ruedas o sobre hielo según tu peso, los minutos y la velocidad.",
+        "palabras": ["calorias patinar", "calorias patines en linea", "calorias patinaje sobre hielo", "cuantas calorias se queman patinando", "patinar adelgaza", "gasto calorico patinaje"],
+        "intro": "Pon tu peso, el tiempo que patinas y elige el tipo de patinaje y el ritmo.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Tiempo patinando", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Tipo de patinaje y ritmo", "tipo": "opciones", "valor": "lin-1",
+             "opciones": [("rue", "Patines de ruedas en general, de paseo"), ("lin-1", "Patines en línea a unos 14 km/h"),
+                          ("lin-2", "Patines en línea a unos 18 km/h"), ("lin-3", "Patines en línea a unos 21 km/h"),
+                          ("lin-4", "Patines en línea a 24 km/h o más"), ("hie-s", "Patinaje sobre hielo lento (menos de 14 km/h)"),
+                          ("hie-g", "Patinaje sobre hielo en general"), ("hie-r", "Patinaje sobre hielo rápido (más de 14 km/h)"),
+                          ("hie-c", "Patinaje de velocidad sobre hielo, competición")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos que patinas.";
+var met = {"rue": 7, "lin-1": 7.5, "lin-2": 9.8, "lin-3": 12.3, "lin-4": 14, "hie-s": 5.5, "hie-g": 7, "hie-r": 9, "hie-c": 13.3}[v.act];
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a correr a 8 km/h durante (min)", kcal / (8.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011). Los patines de ruedas en general valen 7 METs; los patines en línea, de 7,5 METs a unos 14 km/h hasta 14 METs a 24 km/h o más; el patinaje sobre hielo, 5,5 si es lento, 7 en general y 9 si es rápido, y el de velocidad de competición, 13,3.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que patina 45 minutos en línea a unos 14 km/h: 7,5 × 70 × 0,75 = <strong>394 kcal</strong>, 525 por hora. Es lo mismo que correr a 8 km/h (8,3 METs) unos 40 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Patinar trabaja mucho los glúteos, los cuádriceps y el equilibrio, con poco impacto en las articulaciones. El gasto real depende del terreno, las cuestas, el viento y cuánto tiempo vas deslizándote sin empujar: si paras a menudo, cuenta solo los minutos en movimiento.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman patinando una hora?", "Para una persona de 70 kg, unas 490 kcal de paseo con patines y de 525 a 980 kcal con patines en línea, según la velocidad."),
+            ("¿Se quema más patinando que corriendo?", "A ritmos parecidos de esfuerzo, el gasto es similar. Patinar rápido gasta tanto como correr, pero deslizarse suave gasta bastante menos."),
+            ("¿Patinar sobre hielo cansa más que sobre ruedas?", "A un ritmo de paseo es parecido. Sobre hielo cuesta más al principio por el equilibrio, pero una vez que se domina se desliza con menos esfuerzo."),
+        ],
+        "relacionadas": ["calorias-quemadas", "calorias-esqui", "calorias-ciclismo", "calorias-diarias"],
+    },
 ]
