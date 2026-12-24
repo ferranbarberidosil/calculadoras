@@ -1345,4 +1345,285 @@ return [["Velocidad orbital (km/s)", vo / 1000, "num"], ["Velocidad orbital (km/
         ],
         "relacionadas": ["fuerza-gravitatoria", "fuerza-centripeta", "tiro-parabolico", "notacion-cientifica"],
     },
+    {
+        "slug": "momento-de-fuerza",
+        "titulo": "Calculadora del momento de una fuerza (par de apriete)",
+        "titulo_seo": "Momento de una fuerza y par de apriete: M = F · d · sen θ",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el momento o par de una fuerza (en N·m y kgf·m) según la fuerza, la longitud de la palanca y el ángulo, o la fuerza que hace falta para un par dado.",
+        "palabras": ["momento de una fuerza", "par de apriete", "torque", "newton metro", "llave dinamometrica", "momento de torsion", "fuerza palanca"],
+        "intro": "Elige si quieres calcular el momento o la fuerza necesaria. El ángulo es el que forma la fuerza con la palanca (90° si empujas perpendicular, que es lo que más rinde).",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "m",
+             "opciones": [("m", "El momento (par) de una fuerza"), ("f", "La fuerza necesaria para un par")]},
+            {"id": "f", "etiqueta": "Fuerza", "valor": 200, "min": 0, "paso": "any",
+             "segun": {"modo": {"f": None}}},
+            {"id": "uf", "etiqueta": "Unidad de la fuerza", "tipo": "opciones", "valor": "n",
+             "opciones": [("n", "Newtons (N)"), ("kgf", "Kilos de fuerza (kgf)")], "segun": {"modo": {"f": None}}},
+            {"id": "m", "etiqueta": "Par que quieres conseguir", "valor": 110, "min": 0, "paso": "any", "unidad": "N·m",
+             "segun": {"modo": {"m": None}}},
+            {"id": "d", "etiqueta": "Longitud de la palanca (del eje al punto donde empujas)", "valor": 40, "min": 0, "paso": "any", "unidad": "cm"},
+            {"id": "ang", "etiqueta": "Ángulo entre la fuerza y la palanca", "valor": 90, "min": 0, "max": 180, "paso": "any", "unidad": "°"},
+        ],
+        "calculo": r"""
+var d = v.d / 100, s = Math.sin(v.ang * Math.PI / 180);
+if (!(d > 0)) return "La longitud de la palanca tiene que ser mayor que 0.";
+if (!(v.ang >= 0 && v.ang <= 180)) return "El ángulo tiene que estar entre 0 y 180 grados.";
+if (Math.abs(s) < 1e-9) return "Con 0° o 180° la fuerza empuja en la misma dirección que la palanca y no hace girar nada: el momento es 0.";
+var g = 9.80665;
+if (v.modo === "f") {
+  if (!(v.m > 0)) return "Pon el par que quieres conseguir, en N·m.";
+  var F = v.m / (d * s);
+  return [["Fuerza necesaria (N)", F, "num"], ["Fuerza necesaria (kgf)", F / g, "num"], ["Fuerza necesaria empujando a 90° (N)", v.m / d, "num"],
+          ["Brazo efectivo (cm)", d * s * 100, "num"]];
+}
+if (!(v.f > 0)) return "Pon una fuerza mayor que 0.";
+var Fn = v.uf === "kgf" ? v.f * g : v.f, M = Fn * d * s;
+return [["Momento o par (N·m)", M, "num"], ["Momento (kgf·m)", M / g, "num"], ["Momento (lbf·ft)", M / 1.3558179483, "num"],
+        ["Brazo efectivo (cm)", d * s * 100, "num"], ["Rendimiento frente a empujar a 90°", s * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>El momento de una fuerza (también llamado par o torque) mide cuánto hace girar una fuerza alrededor de un eje. Depende de la fuerza, de lo lejos del eje que se aplique y del ángulo:</p>
+<code class="formula">M = F · d · sen θ</code>
+<p>F es la fuerza en newtons, d la distancia del eje al punto donde se empuja en metros, y θ el ángulo entre la fuerza y la palanca. El resultado sale en newtons por metro (N·m). La parte d · sen θ es el <strong>brazo efectivo</strong>: la distancia perpendicular entre el eje y la línea de la fuerza.</p>
+<h2>Cómo se usa</h2>
+<ul>
+<li>Empujar perpendicular a la palanca (90°, sen θ = 1) da el máximo momento. A 45° solo se aprovecha el 71 %.</li>
+<li>Duplicar la longitud de la palanca duplica el momento: por eso una llave larga afloja mejor una tuerca.</li>
+<li>Para saber qué fuerza hace falta, se despeja: F = M ÷ (d · sen θ).</li>
+</ul>
+<p>Ejemplo: 200 N (unos 20 kg de fuerza) en una llave de 40 cm a 90° dan 200 × 0,40 = 80 N·m. Para apretar los tornillos de una rueda a 110 N·m con esa llave harían falta 275 N.</p>
+<p>Para pasar de N·m a kgf·m se divide entre 9,80665, y a libras-pie (lbf·ft), entre 1,3558.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre momento, par y torque?", "En la práctica, ninguna: los tres nombres se usan para lo mismo. «Par» es más habitual en motores y tornillos, y «torque» es el término inglés."),
+            ("¿Un N·m es lo mismo que un julio?", "Tienen las mismas unidades básicas, pero no es lo mismo: el julio mide energía o trabajo y el N·m de un momento mide la tendencia a girar. Por eso el par se escribe siempre en N·m."),
+            ("¿Cuánto se aprietan los tornillos de las ruedas de un coche?", "Lo dice el manual de cada coche; en turismos suele estar entre 80 y 140 N·m. Usa siempre una llave dinamométrica y el valor del fabricante."),
+        ],
+        "relacionadas": ["segunda-ley-newton", "trabajo-y-potencia-fisica", "fuerza-centripeta", "velocidad-angular-rpm"],
+    },
+    {
+        "slug": "calor-latente",
+        "titulo": "Calor latente: energía para fundir hielo o hervir agua",
+        "titulo_seo": "Calor latente del agua: energía para fundir, calentar y evaporar",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía para llevar agua o hielo de una temperatura a otra, con el calor latente de fusión y de vaporización, y cuánto tarda con una potencia dada.",
+        "palabras": ["calor latente", "calor latente de fusion", "calor latente de vaporizacion", "curva de calentamiento del agua", "energia para hervir agua", "fundir hielo energia", "cambio de estado"],
+        "intro": "Pon la masa de agua y las temperaturas de inicio y de fin. Por debajo de 0 °C es hielo y por encima de 100 °C es vapor (a presión normal). Si pones la potencia, verás cuánto tarda.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa de agua o hielo", "valor": 1, "min": 0, "paso": "any", "unidad": "kg"},
+            {"id": "t0", "etiqueta": "Temperatura inicial", "valor": -10, "min": -100, "max": 300, "paso": "any", "unidad": "°C"},
+            {"id": "t1", "etiqueta": "Temperatura final", "valor": 100, "min": -100, "max": 300, "paso": "any", "unidad": "°C"},
+            {"id": "fin", "etiqueta": "A 100 °C, ¿quieres evaporarla?", "tipo": "opciones", "valor": "no",
+             "opciones": [("no", "No, solo llevarla a hervir"), ("si", "Sí, evaporarla toda")],
+             "ayuda": "Solo cuenta si la temperatura final es 100 °C."},
+            {"id": "p", "etiqueta": "Potencia del aparato (0 si no la sabes)", "valor": 2000, "min": 0, "paso": "any", "unidad": "W"},
+        ],
+        "calculo": r"""
+var m = v.m, a = v.t0, b = v.t1;
+if (!(m > 0)) return "La masa tiene que ser mayor que 0.";
+if (!(a >= -100 && a <= 300 && b >= -100 && b <= 300)) return "Las temperaturas tienen que estar entre -100 y 300 °C.";
+if (b < a) return "La temperatura final tiene que ser mayor que la inicial (la calculadora calcula la energía para calentar).";
+var ci = 2.09, cw = 4.18, cv = 2.01, Lf = 334, Lv = 2257;
+var tramo = function (lo, hi) { return Math.max(0, Math.min(b, hi) - Math.max(a, lo)); };
+var qh = m * ci * tramo(-100, 0), qw = m * cw * tramo(0, 100), qv = m * cv * tramo(100, 300);
+var fus = a <= 0 && b > 0 ? m * Lf : 0;
+var vap = (a <= 100 && b > 100) || (b === 100 && v.fin === "si") ? m * Lv : 0;
+if (a === 0 && b === 0) return "Si empieza y acaba a 0 °C no cambia de temperatura. Para fundir el hielo, pon una temperatura final un poco mayor (por ejemplo, 0,1 °C).";
+var Q = qh + fus + qw + vap + qv;
+var r = [["Energía total (kJ)", Q, "num"], ["En kWh", Q / 3600, "num"], ["En kilocalorías", Q / 4.184, "num"]];
+if (qh) r.push(["Calentar el hielo (kJ)", qh, "num"]);
+if (fus) r.push(["Fundir el hielo, calor latente (kJ)", fus, "num"]);
+if (qw) r.push(["Calentar el agua líquida (kJ)", qw, "num"]);
+if (vap) r.push(["Evaporar el agua, calor latente (kJ)", vap, "num"]);
+if (qv) r.push(["Calentar el vapor (kJ)", qv, "num"]);
+if (v.p > 0) r.push(["Tiempo con esa potencia, sin pérdidas (min)", Q * 1000 / v.p / 60, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Calor sensible y calor latente</h2>
+<p>Al calentar una sustancia, la energía hace dos cosas distintas:</p>
+<ul>
+<li><strong>Subir la temperatura</strong> (calor sensible): Q = m · c · ΔT, con el calor específico c de cada estado.</li>
+<li><strong>Cambiar de estado</strong> sin cambiar de temperatura (calor latente): Q = m · L. Mientras el hielo se funde se queda a 0 °C, y mientras el agua hierve se queda a 100 °C.</li>
+</ul>
+<p>La calculadora suma todos los tramos entre la temperatura inicial y la final con los valores habituales del agua a presión atmosférica normal:</p>
+<code class="formula">c hielo = 2,09 kJ/(kg·K) · c agua = 4,18 · c vapor = 2,01 · L fusión = 334 kJ/kg · L vaporización = 2257 kJ/kg</code>
+<h2>Un ejemplo</h2>
+<p>Llevar 1 kg de hielo de −10 °C a agua hirviendo: calentar el hielo 1 × 2,09 × 10 = 20,9 kJ; fundirlo 334 kJ; calentar el agua de 0 a 100 °C 418 kJ. En total, 772,9 kJ (0,21 kWh). Evaporarla después costaría 2257 kJ más: casi tres veces todo lo anterior.</p>
+<h2>El tiempo</h2>
+<p>Si pones la potencia del aparato, el tiempo es energía ÷ potencia. Es un mínimo: un hervidor real pierde parte del calor, y una vitrocerámica o un fogón de gas pierden bastante más.</p>
+""",
+        "faq": [
+            ("¿Por qué el hielo tarda tanto en fundirse?", "Porque fundir 1 kg de hielo necesita 334 kJ, lo mismo que calentar ese kilo de agua unos 80 grados. Por eso el hielo enfría tanto una bebida."),
+            ("¿Por qué el vapor quema más que el agua hirviendo?", "Porque al condensarse sobre la piel suelta los 2257 kJ/kg de su calor latente, además del calor de enfriarse."),
+            ("¿Vale para otras alturas?", "En altura el agua hierve a menos de 100 °C (a unos 2000 m, a unos 93 °C). La calculadora usa los valores a nivel del mar; la energía total cambia poco."),
+        ],
+        "relacionadas": ["calor-especifico", "julios-a-calorias-kwh", "potencia-electrica-energia", "dilatacion-termica"],
+    },
+    {
+        "slug": "reactivo-limitante",
+        "titulo": "Reactivo limitante y rendimiento de una reacción",
+        "titulo_seo": "Calculadora de reactivo limitante, reactivo en exceso y producto teórico",
+        "categoria": "ciencia",
+        "descripcion": "Indica la reacción aA + bB → cC, las masas molares y los gramos de cada reactivo: calcula el reactivo limitante, el producto teórico y lo que sobra.",
+        "palabras": ["reactivo limitante", "reactivo en exceso", "estequiometria", "rendimiento teorico", "rendimiento de una reaccion", "calculos estequiometricos"],
+        "intro": "Escribe la reacción ajustada en la forma aA + bB → cC: los coeficientes, las masas molares (g/mol) y los gramos de cada reactivo. Por defecto: 2 H₂ + O₂ → 2 H₂O.",
+        "campos": [
+            {"id": "a", "etiqueta": "Coeficiente del reactivo A", "valor": 2, "min": 0, "paso": "any"},
+            {"id": "ma", "etiqueta": "Masa molar de A", "valor": 2.016, "min": 0, "paso": "any", "unidad": "g/mol"},
+            {"id": "ga", "etiqueta": "Gramos de A", "valor": 4, "min": 0, "paso": "any", "unidad": "g"},
+            {"id": "b", "etiqueta": "Coeficiente del reactivo B", "valor": 1, "min": 0, "paso": "any"},
+            {"id": "mb", "etiqueta": "Masa molar de B", "valor": 32, "min": 0, "paso": "any", "unidad": "g/mol"},
+            {"id": "gb", "etiqueta": "Gramos de B", "valor": 40, "min": 0, "paso": "any", "unidad": "g"},
+            {"id": "c", "etiqueta": "Coeficiente del producto C", "valor": 2, "min": 0, "paso": "any"},
+            {"id": "mc", "etiqueta": "Masa molar de C", "valor": 18.015, "min": 0, "paso": "any", "unidad": "g/mol"},
+            {"id": "real", "etiqueta": "Gramos de C obtenidos de verdad (0 si no lo sabes)", "valor": 0, "min": 0, "paso": "any", "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.a > 0 && v.b > 0 && v.c > 0)) return "Los coeficientes de la reacción tienen que ser mayores que 0.";
+if (!(v.ma > 0 && v.mb > 0 && v.mc > 0)) return "Las masas molares tienen que ser mayores que 0.";
+if (!(v.ga > 0 && v.gb > 0)) return "Pon los gramos de los dos reactivos.";
+var na = v.ga / v.ma, nb = v.gb / v.mb, xa = na / v.a, xb = nb / v.b;
+var lim = xa <= xb ? "A" : "B", x = Math.min(xa, xb);
+var prod = x * v.c * v.mc;
+var r = [["Reactivo limitante", xa === xb ? "Ninguno: están en proporción exacta" : "El reactivo " + lim, "texto"],
+         ["Moles de A", na, "num"], ["Moles de B", nb, "num"],
+         ["Producto C teórico (g)", prod, "num"], ["Producto C teórico (mol)", x * v.c, "num"]];
+if (xa !== xb) {
+  var ex = lim === "A" ? "B" : "A", sobra = lim === "A" ? (nb - x * v.b) * v.mb : (na - x * v.a) * v.ma;
+  r.push(["Sobra del reactivo " + ex + " (g)", sobra, "num"]);
+}
+if (v.real > 0) r.push(["Rendimiento de la reacción", v.real / prod * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es el reactivo limitante</h2>
+<p>En una reacción, los reactivos se gastan en la proporción que marcan los coeficientes de la ecuación ajustada. El <strong>reactivo limitante</strong> es el que se acaba primero: decide cuánto producto se forma. El otro queda en exceso.</p>
+<h2>Cómo se calcula</h2>
+<ol>
+<li>Se pasan los gramos a moles: n = gramos ÷ masa molar.</li>
+<li>Se divide cada número de moles entre su coeficiente. El reactivo con el cociente más pequeño es el limitante.</li>
+<li>Ese cociente (el «avance» de la reacción) multiplicado por el coeficiente del producto da los moles de producto, y por su masa molar, los gramos.</li>
+</ol>
+<code class="formula">limitante = el menor de nA ÷ a y nB ÷ b · producto = mínimo × c × masa molar de C</code>
+<h2>Ejemplo: formar agua</h2>
+<p>2 H₂ + O₂ → 2 H₂O con 4 g de hidrógeno y 40 g de oxígeno: 4 ÷ 2,016 = 1,984 mol de H₂ (÷ 2 = 0,992) y 40 ÷ 32 = 1,25 mol de O₂ (÷ 1 = 1,25). El limitante es el hidrógeno. Se forman 0,992 × 2 = 1,984 mol de agua, es decir, 35,75 g, y sobran (1,25 − 0,992) × 32 = 8,25 g de oxígeno.</p>
+<p>Si pones los gramos que has obtenido en el laboratorio, verás el <strong>rendimiento</strong>: obtenido ÷ teórico × 100.</p>
+""",
+        "faq": [
+            ("¿Tengo que ajustar antes la reacción?", "Sí. Los coeficientes tienen que ser los de la ecuación ajustada; si no, el resultado no vale."),
+            ("¿El reactivo limitante es el que tiene menos gramos?", "No necesariamente. Hay que comparar moles divididos entre su coeficiente: en el ejemplo del agua, el hidrógeno es limitante con 4 g frente a 40 g de oxígeno, pero podría no serlo con otras cantidades."),
+            ("¿Por qué el rendimiento real es menor del 100 %?", "Por reacciones secundarias, reacciones que no se completan y pérdidas al filtrar o trasvasar. Un rendimiento mayor del 100 % suele indicar que el producto sigue húmedo o impuro."),
+        ],
+        "relacionadas": ["masa-molar", "molaridad-disolucion", "ley-gases-ideales", "dilucion-concentracion"],
+    },
+    {
+        "slug": "carga-condensador-rc",
+        "titulo": "Carga y descarga de un condensador (circuito RC)",
+        "titulo_seo": "Circuito RC: constante de tiempo, carga y descarga de un condensador",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la constante de tiempo τ = R·C, la tensión y la corriente de un condensador al cargarse o descargarse en un momento dado y la energía que guarda.",
+        "palabras": ["circuito rc", "constante de tiempo", "carga de un condensador", "descarga condensador", "tau rc", "condensador tension tiempo"],
+        "intro": "Pon la resistencia, la capacidad del condensador, la tensión y el tiempo. En carga, la tensión es la de la fuente; en descarga, la que tenía el condensador al empezar.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué pasa?", "tipo": "opciones", "valor": "carga",
+             "opciones": [("carga", "Se carga desde 0 V"), ("desc", "Se descarga a través de la resistencia")]},
+            {"id": "r", "etiqueta": "Resistencia", "valor": 10, "min": 0, "paso": "any"},
+            {"id": "ur", "etiqueta": "Unidad de la resistencia", "tipo": "opciones", "valor": "k",
+             "opciones": [("1", "Ohmios (Ω)"), ("k", "Kiloohmios (kΩ)"), ("M", "Megaohmios (MΩ)")]},
+            {"id": "c", "etiqueta": "Capacidad", "valor": 100, "min": 0, "paso": "any"},
+            {"id": "uc", "etiqueta": "Unidad de la capacidad", "tipo": "opciones", "valor": "u",
+             "opciones": [("F", "Faradios (F)"), ("m", "Milifaradios (mF)"), ("u", "Microfaradios (µF)"), ("n", "Nanofaradios (nF)"), ("p", "Picofaradios (pF)")]},
+            {"id": "v0", "etiqueta": "Tensión", "valor": 12, "min": 0, "paso": "any", "unidad": "V",
+             "segun": {"modo": {"carga": "Tensión de la fuente", "desc": "Tensión inicial del condensador"}}},
+            {"id": "t", "etiqueta": "Tiempo transcurrido", "valor": 1, "min": 0, "paso": "any", "unidad": "s"},
+        ],
+        "calculo": r"""
+var R = v.r * { "1": 1, k: 1e3, M: 1e6 }[v.ur], C = v.c * { F: 1, m: 1e-3, u: 1e-6, n: 1e-9, p: 1e-12 }[v.uc];
+if (!(R > 0 && C > 0)) return "La resistencia y la capacidad tienen que ser mayores que 0.";
+if (!(v.v0 > 0)) return "Pon una tensión mayor que 0.";
+if (!(v.t >= 0)) return "El tiempo no puede ser negativo.";
+var tau = R * C, e = Math.exp(-v.t / tau);
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var vc = v.modo === "carga" ? v.v0 * (1 - e) : v.v0 * e, i = v.v0 / R * e;
+return [["Tensión en el condensador (V)", g(vc), "texto"], ["Constante de tiempo τ = R·C (s)", g(tau), "texto"],
+        [v.modo === "carga" ? "Carga completada" : "Carga que le queda", (v.modo === "carga" ? 1 - e : e) * 100, "pct"],
+        ["Corriente en ese momento (mA)", g(i * 1000), "texto"], ["Tiempo transcurrido en τ", g(v.t / tau), "texto"],
+        ["Energía guardada en ese momento (J)", g(0.5 * C * vc * vc), "texto"],
+        [v.modo === "carga" ? "Tiempo hasta el 99 % de carga (s)" : "Tiempo hasta bajar al 1 % (s)", g(tau * Math.log(100)), "texto"]];
+""",
+        "explicacion": """
+<h2>La constante de tiempo</h2>
+<p>Cuando un condensador se carga o se descarga a través de una resistencia, la tensión no cambia de golpe sino de forma exponencial. La rapidez la marca la <strong>constante de tiempo</strong>:</p>
+<code class="formula">τ = R · C</code>
+<p>Con R en ohmios y C en faradios, τ sale en segundos. 10 kΩ y 100 µF dan τ = 10 000 × 0,0001 = 1 s.</p>
+<h2>Las fórmulas</h2>
+<ul>
+<li><strong>Carga</strong> desde 0 V con una fuente V₀: V(t) = V₀ · (1 − e<sup>−t/τ</sup>).</li>
+<li><strong>Descarga</strong> desde V₀: V(t) = V₀ · e<sup>−t/τ</sup>.</li>
+<li>En los dos casos la corriente es I(t) = (V₀ / R) · e<sup>−t/τ</sup>: máxima al principio y cada vez menor.</li>
+<li>La energía guardada es E = ½ · C · V².</li>
+</ul>
+<h2>Cómo leer el resultado</h2>
+<p>Tras 1 τ el condensador está cargado al 63,2 %; tras 2 τ, al 86,5 %; tras 3 τ, al 95 %, y tras 5 τ, al 99,3 %. Por eso en electrónica se suele dar por cargado tras 5 τ. Para llegar exactamente al 99 % hacen falta τ · ln 100 ≈ 4,6 τ.</p>
+""",
+        "faq": [
+            ("¿Llega alguna vez al 100 %?", "En teoría, nunca: la curva se acerca cada vez más sin llegar. En la práctica, tras 5 τ la diferencia es menor del 1 % y se considera cargado."),
+            ("¿Para qué sirve un circuito RC?", "Para temporizadores, filtros de señal (pasa bajos y pasa altos), eliminar rebotes de pulsadores o suavizar la tensión de una fuente."),
+            ("¿Es peligroso descargar un condensador grande?", "Sí. Los condensadores de fuentes de alimentación y microondas pueden guardar tensiones peligrosas mucho tiempo después de desenchufar. Descárgalos siempre con una resistencia adecuada, nunca en cortocircuito."),
+        ],
+        "relacionadas": ["ley-de-ohm", "resistencias-serie-paralelo", "potencia-electrica-energia", "desintegracion-radiactiva"],
+    },
+    {
+        "slug": "ley-enfriamiento-newton",
+        "titulo": "Ley de enfriamiento de Newton: cuánto tarda en enfriarse",
+        "titulo_seo": "Ley de enfriamiento de Newton: calculadora de tiempo y temperatura",
+        "categoria": "ciencia",
+        "descripcion": "Con dos medidas de temperatura calcula la constante de enfriamiento, cuánto tardará algo en llegar a una temperatura y qué temperatura tendrá en un momento dado.",
+        "palabras": ["ley de enfriamiento de newton", "cuanto tarda en enfriarse", "constante de enfriamiento", "enfriamiento exponencial", "temperatura cafe enfriar"],
+        "intro": "Pon la temperatura del ambiente, la que tenía el objeto al principio y la que tenía al cabo de un rato. Con eso se calcula su ritmo de enfriamiento.",
+        "campos": [
+            {"id": "ta", "etiqueta": "Temperatura del ambiente", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "t0", "etiqueta": "Temperatura inicial del objeto", "valor": 90, "paso": "any", "unidad": "°C"},
+            {"id": "t1", "etiqueta": "Temperatura medida después", "valor": 75, "paso": "any", "unidad": "°C"},
+            {"id": "min1", "etiqueta": "Minutos entre las dos medidas", "valor": 5, "min": 0, "paso": "any", "unidad": "min"},
+            {"id": "obj", "etiqueta": "Temperatura que quieres alcanzar", "valor": 60, "paso": "any", "unidad": "°C"},
+            {"id": "tq", "etiqueta": "Ver la temperatura a los", "valor": 30, "min": 0, "paso": "any", "unidad": "min"},
+        ],
+        "calculo": r"""
+var d0 = v.t0 - v.ta, d1 = v.t1 - v.ta, dob = v.obj - v.ta;
+if (!(v.min1 > 0)) return "Los minutos entre las dos medidas tienen que ser más de 0.";
+if (d0 === 0) return "Si el objeto ya está a la temperatura del ambiente, no se enfría ni se calienta.";
+if (!(d1 / d0 > 0 && d1 / d0 < 1)) return "La segunda medida tiene que estar entre la temperatura inicial y la del ambiente.";
+var k = -Math.log(d1 / d0) / v.min1;
+var r = [];
+if (dob / d0 > 0 && dob / d0 < 1) r.push(["Tiempo hasta " + String(v.obj).replace(".", ",") + " °C desde el principio (min)", Math.log(d0 / dob) / k, "num"],
+                                          ["Desde la segunda medida (min)", Math.log(d1 / dob) / k, "num"]);
+else r.push(["Tiempo hasta la temperatura que quieres", dob === 0 ? "Nunca llega exactamente a la del ambiente: solo se acerca" : "Esa temperatura no está entre la inicial y la del ambiente", "texto"]);
+r.push(["Temperatura a los " + String(v.tq).replace(".", ",") + " min (°C)", v.ta + d0 * Math.exp(-k * v.tq), "num"],
+       ["Constante de enfriamiento k (por minuto)", k.toFixed(4).replace(".", ","), "texto"], ["Tiempo en reducir a la mitad la diferencia con el ambiente (min)", Math.LN2 / k, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>La ley</h2>
+<p>Un objeto caliente pierde calor más deprisa cuanto mayor es la diferencia con el ambiente. Por eso la temperatura no baja en línea recta, sino de forma exponencial:</p>
+<code class="formula">T(t) = T<sub>ambiente</sub> + (T<sub>0</sub> − T<sub>ambiente</sub>) · e<sup>−k·t</sup></code>
+<p>La constante k depende del objeto (tamaño, material, recipiente) y del entorno (aire quieto, viento, nevera). Se calcula con dos medidas:</p>
+<code class="formula">k = −ln[(T<sub>1</sub> − T<sub>a</sub>) ÷ (T<sub>0</sub> − T<sub>a</sub>)] ÷ t<sub>1</sub></code>
+<p>Y el tiempo para llegar a una temperatura objetivo se despeja: t = ln[(T<sub>0</sub> − T<sub>a</sub>) ÷ (T<sub>obj</sub> − T<sub>a</sub>)] ÷ k.</p>
+<h2>Ejemplo: un café</h2>
+<p>Un café a 90 °C en una habitación a 20 °C está a 75 °C a los 5 minutos. k = −ln(55/70) ÷ 5 = 0,0482 por minuto. Para bajar a 60 °C tarda ln(70/40) ÷ 0,0482 = 11,6 minutos desde que se sirvió.</p>
+<p>La misma fórmula vale para calentarse: una bebida fría en una habitación templada sube de temperatura siguiendo la misma curva.</p>
+<h2>Limitaciones</h2>
+<p>Es un modelo aproximado: funciona bien con diferencias de temperatura moderadas y un ambiente estable. Si hay evaporación fuerte (una sopa sin tapa), cambios de estado o el ambiente cambia, el resultado real se aparta.</p>
+""",
+        "faq": [
+            ("¿Llega algún día a la temperatura ambiente?", "Según la fórmula se acerca cada vez más sin llegar nunca del todo. En la práctica, cuando la diferencia es de unas décimas de grado ya no se aprecia."),
+            ("¿Sirve para enfriar comida antes de meterla en la nevera?", "Sirve para estimar el tiempo, pero por seguridad alimentaria se recomienda enfriar las comidas cocinadas cuanto antes y meterlas en la nevera en poco tiempo, repartidas en recipientes pequeños."),
+            ("¿Se usa en medicina forense?", "Sí, una versión de esta ley se usa para estimar la hora de la muerte a partir de la temperatura del cuerpo, aunque con correcciones porque el enfriamiento real no es exactamente exponencial."),
+        ],
+        "relacionadas": ["calor-especifico", "calor-latente", "desintegracion-radiactiva", "dilatacion-termica"],
+    },
 ]

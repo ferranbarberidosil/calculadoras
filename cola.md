@@ -951,3 +951,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] calculadora-ipv6 — publicada el 2026-12-24
 - [x] permisos-chmod — publicada el 2026-12-24
 - [x] consumo-datos-moviles — descartada (repetida con datos-moviles)
+- [x] momento-de-fuerza — publicada el 2026-12-24
+- [x] calor-latente — publicada el 2026-12-24
+- [x] reactivo-limitante — publicada el 2026-12-24
+- [x] carga-condensador-rc — publicada el 2026-12-24
+- [x] ley-enfriamiento-newton — publicada el 2026-12-24
