@@ -2590,4 +2590,140 @@ return out;
         ],
         "relacionadas": ["escalar-receta", "cantidad-paella-personas", "rendimiento-fritura-aceite", "coste-receta-racion"],
     },
+{
+        "slug": "masa-crepes-cantidades",
+        "titulo": "Calculadora de masa de crepes: harina, leche y huevos",
+        "titulo_seo": "Masa de crepes: cantidades de harina, leche, huevos y mantequilla por crepes",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, los huevos y la mantequilla de la masa de crepes según cuántas quieres hacer, su tamaño y si son dulces o saladas.",
+        "palabras": ["masa de crepes", "receta crepes cantidades", "crepes para 4 personas", "cuanta harina para crepes", "proporcion crepes leche harina huevo", "crepes caseras"],
+        "intro": "Di cuántas crepes quieres, de qué tamaño es tu sartén y si las vas a rellenar de dulce o de salado.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de crepes", "valor": 12, "paso": 1, "min": 1},
+            {"id": "tam", "etiqueta": "Tamaño de la sartén", "tipo": "opciones", "valor": "22",
+             "opciones": [("18", "Pequeña (18 cm)"), ("22", "Mediana (22–24 cm)"), ("28", "Grande o crepera (28–30 cm)")]},
+            {"id": "tipo", "etiqueta": "Tipo de crepes", "tipo": "opciones", "valor": "dulce",
+             "opciones": [("dulce", "Dulces"), ("salada", "Saladas")]},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas crepes quieres (al menos una).";
+var f = {"18": 0.7, "22": 1, "28": 1.6}[v.tam] * v.n / 12;
+var huevos = Math.max(1, Math.round(3 * f));
+var out = [["Harina de trigo (g)", 250 * f, "int"], ["Leche (ml)", 500 * f, "int"], ["Huevos", huevos, "int"],
+           ["Mantequilla derretida (g)", 50 * f, "int"], ["Sal (g)", 2 * f, "num"]];
+if (v.tipo === "dulce") out.push(["Azúcar (g)", 25 * f, "int"]);
+out.push(["Masa por crepe, aprox. (ml)", 950 * f / v.n, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>La proporción base</h2>
+<p>La masa clásica de crepes lleva el doble de leche que de harina, en peso, y unos 3 huevos por cada 250 g de harina. Con esta cantidad salen unas 12 crepes de 22–24 cm:</p>
+<code class="formula">250 g de harina · 500 ml de leche · 3 huevos · 50 g de mantequilla · una pizca de sal</code>
+<p>Para crepes dulces se añaden unos 25 g de azúcar. La calculadora escala la receta según el número de crepes y su tamaño: una crepe de 28–30 cm necesita alrededor de un 60 % más de masa que una de 22 cm, y una de 18 cm un 30 % menos.</p>
+<h2>Ejemplo</h2>
+<p>Para 12 crepes dulces medianas: 250 g de harina, 500 ml de leche, 3 huevos, 50 g de mantequilla, 2 g de sal y 25 g de azúcar. Cada crepe lleva unos 80 ml de masa, un cucharón pequeño.</p>
+<h2>Trucos</h2>
+<p>Bate primero la harina con los huevos y añade la leche poco a poco para que no salgan grumos. Deja reposar la masa al menos 30 minutos en la nevera: queda más fina y las crepes se rompen menos. Si la masa está espesa, añade un chorrito de leche; debe tener la textura de una nata líquida.</p>
+""",
+        "faq": [
+            ("¿Cuántas crepes salen con 250 g de harina?", "Unas 12 crepes de 22–24 cm, o 8 de 28–30 cm si usas una crepera grande."),
+            ("¿Cuántas crepes hay que calcular por persona?", "Como plato principal salado, 2 o 3 por persona; de postre, 2 por persona suele bastar."),
+            ("¿Se puede hacer sin mantequilla?", "Sí: cámbiala por la misma cantidad de aceite suave. La mantequilla da más sabor y ayuda a que no se peguen."),
+        ],
+        "relacionadas": ["escalar-receta", "sustituir-huevos", "calorias-receta", "coste-receta-racion"],
+    },
+    {
+        "slug": "horno-convencional-ventilador",
+        "titulo": "Conversor de horno convencional a horno con ventilador",
+        "titulo_seo": "Horno con ventilador o convencional: cuántos grados bajar y cuánto tiempo",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Pasa la temperatura y el tiempo de una receta de horno convencional (arriba y abajo) a horno con ventilador, o al revés, con su equivalencia en °F y en gas mark.",
+        "palabras": ["horno con ventilador temperatura", "horno convencional a ventilador", "cuantos grados bajar horno ventilador", "aire caliente horno grados", "gas mark a grados", "horno conveccion conversion"],
+        "intro": "Pon la temperatura y el tiempo que dice la receta y elige de qué tipo de horno a qué tipo quieres pasarla.",
+        "campos": [
+            {"id": "dir", "etiqueta": "Conversión", "tipo": "opciones", "valor": "c2v",
+             "opciones": [("c2v", "De convencional (arriba y abajo) a ventilador"), ("v2c", "De ventilador a convencional")]},
+            {"id": "t", "etiqueta": "Temperatura de la receta", "valor": 180, "paso": "any", "min": 0, "unidad": "°C"},
+            {"id": "min", "etiqueta": "Tiempo de la receta", "valor": 40, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.t > 0)) return "Pon la temperatura de la receta.";
+if (!(v.min >= 0)) return "El tiempo no puede ser negativo.";
+var c2v = v.dir === "c2v", t2 = c2v ? v.t - 20 : v.t + 20, conv = c2v ? v.t : t2;
+var gas = [[135, "1"], [145, "2"], [160, "3"], [175, "4"], [185, "5"], [195, "6"], [210, "7"], [225, "8"], [235, "9"]];
+var gm = conv < 125 ? "menos de 1" : conv > 250 ? "más de 9" : "";
+if (!gm) { gm = "1"; for (var i = 0; i < gas.length; i++) if (conv >= gas[i][0]) gm = gas[i][1]; }
+var out = [["Temperatura en el horno " + (c2v ? "con ventilador" : "convencional") + " (°C)", t2, "int"],
+           ["El mismo tiempo, mirando 5–10 min antes (min)", v.min, "int"],
+           ["O bien: misma temperatura con " + (c2v ? "un 10 % menos" : "un 10 % más") + " de tiempo (min)", c2v ? v.min * 0.9 : v.min * 1.1, "int"],
+           ["Temperatura de la receta en °F", v.t * 9 / 5 + 32, "int"],
+           ["Gas mark equivalente (horno convencional)", gm, "texto"]];
+return out;
+""",
+        "explicacion": """
+<h2>La regla de los 20 grados</h2>
+<p>El ventilador mueve el aire caliente y lo hace llegar mejor a la comida, así que cuece más rápido que un horno convencional a la misma temperatura. La regla habitual, la que dan los fabricantes de hornos y muchos libros de cocina, es:</p>
+<code class="formula">Ventilador = convencional − 20 °C, con el mismo tiempo<br>o bien: misma temperatura y alrededor de un 10 % menos de tiempo</code>
+<p>Para pasar una receta de horno con ventilador a convencional se hace lo contrario: 20 °C más.</p>
+<h2>Ejemplo</h2>
+<p>Un bizcocho a 180 °C durante 40 minutos en horno convencional se hace a <strong>160 °C con ventilador</strong> en unos 40 minutos; conviene pincharlo a los 30–35. Si prefieres no cambiar la temperatura, déjalo a 180 °C unos 36 minutos. 180 °C son 356 °F, o un gas mark 4.</p>
+<h2>Cuándo usar cada modo</h2>
+<p>El ventilador va muy bien para asados, verduras, galletas y para hornear varias bandejas a la vez. Para bizcochos, pan y masas que tienen que subir, muchos reposteros prefieren el modo convencional, porque el aire en movimiento puede secar o cuartear la superficie. Cada horno es distinto: si tu receta sale siempre pasada o cruda, ajusta 10 °C.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si la receta es para horno con ventilador?", "Muchas lo indican con «ventilador», «aire», «fan» o un símbolo de ventilador. Si no dice nada, suele ser para horno convencional (calor arriba y abajo)."),
+            ("¿Qué es el gas mark?", "Es la escala de los hornos de gas británicos. El 4 equivale a unos 180 °C, el 6 a 200 °C y el 8 a 230 °C."),
+            ("¿Y la freidora de aire?", "Funciona como un horno con ventilador pequeño y potente: se suele bajar otros 10–20 °C y reducir el tiempo un 20 %. Tienes una calculadora específica."),
+        ],
+        "relacionadas": ["freidora-de-aire", "microondas-potencia", "tiempo-coccion-carne", "cambiar-molde-receta"],
+    },
+    {
+        "slug": "cantidad-carne-barbacoa-personas",
+        "titulo": "Calculadora de cantidad de carne para una barbacoa",
+        "titulo_seo": "Cuánta carne comprar para una barbacoa: kilos por persona, pan y carbón",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los kilos de carne, chorizo, pollo y costillas, el pan, el carbón y la bebida para una barbacoa según los adultos, los niños y el apetito.",
+        "palabras": ["cuanta carne por persona barbacoa", "carne para barbacoa", "barbacoa para 10 personas", "kilos de carne por persona", "cuanto carbon barbacoa", "parrillada cantidades"],
+        "intro": "Pon cuántos adultos y niños vienen y si la carne es el plato fuerte o hay muchas más cosas de picar.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 8, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 2, "paso": 1, "min": 0},
+            {"id": "ap", "etiqueta": "Apetito", "tipo": "opciones", "valor": "350",
+             "opciones": [("250", "Poco: hay muchos entrantes y guarniciones"), ("350", "Normal"), ("450", "Mucho: la carne es casi lo único")]},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas vienen.";
+var g = Number(v.ap), carne = (v.ad * g + v.ni * g / 2) / 1000;
+var pan = (v.ad * 60 + v.ni * 30) / 1000;
+return [["Carne en total, en crudo (kg)", carne, "num"],
+        ["Chuletas, secreto, entrecot o similar, 40 % (kg)", carne * 0.40, "num"],
+        ["Costillas, 25 % (kg)", carne * 0.25, "num"],
+        ["Chorizos, morcillas y salchichas, 20 % (kg)", carne * 0.20, "num"],
+        ["Pollo (alitas, muslos), 15 % (kg)", carne * 0.15, "num"],
+        ["Pan (kg)", pan, "num"], ["Barras de pan de 250 g", Math.ceil(pan / 0.25), "int"],
+        ["Carbón vegetal, orientativo (kg)", Math.max(1.5, carne * 0.7), "num"],
+        ["Bebida (litros)", v.ad * 1 + v.ni * 0.5, "num"]];
+""",
+        "explicacion": """
+<h2>Cuánta carne por persona</h2>
+<p>En una barbacoa se suele calcular entre 250 y 450 g de carne cruda por adulto, contando el hueso de chuletas y costillas, y la mitad por niño:</p>
+<code class="formula">Carne (kg) = (adultos × gramos por adulto + niños × la mitad) / 1.000</code>
+<ul>
+<li><strong>250 g</strong> si hay entrantes, ensaladas, patatas y postre.</li>
+<li><strong>350 g</strong> en una barbacoa normal con algo de picar.</li>
+<li><strong>450 g</strong> si la carne es casi lo único o son grandes comedores.</li>
+</ul>
+<p>El reparto (40 % de piezas como chuletas o secreto, 25 % de costillas, 20 % de embutido y 15 % de pollo) es una propuesta variada; cámbialo a tu gusto manteniendo el total.</p>
+<h2>Ejemplo</h2>
+<p>8 adultos y 2 niños con apetito normal: 8 × 350 + 2 × 175 = 3.150 g, es decir, <strong>3,15 kg de carne</strong>: 1,26 kg de chuletas o similar, 0,79 kg de costillas, 0,63 kg de chorizo y salchichas y 0,47 kg de pollo. Hacen falta unas 3 barras de pan, unos 2,2 kg de carbón y 9 litros de bebida.</p>
+<h2>Carbón y bebida</h2>
+<p>El carbón es orientativo: depende de la barbacoa, del viento y de cuánto tiempo la tengas encendida. Una bolsa de 3 kg da para una barbacoa de 8–10 personas en una parrilla mediana. Para la bebida se calcula 1 litro por adulto y medio por niño, más si hace calor.</p>
+""",
+        "faq": [
+            ("¿Cuánta carne por persona sin hueso?", "Si compras carne sin hueso (lomo, secreto, entrecot), basta con unos 250–300 g por adulto en una comida normal."),
+            ("¿Y si hay más platos además de la barbacoa?", "Elige «Poco» en el apetito: con entrantes, ensaladas y postre, 250 g por adulto suelen sobrar."),
+            ("¿Cuánto chorizo por persona?", "Uno o dos chorizos o salchichas por persona, unos 70–100 g, como parte del total de carne."),
+        ],
+        "relacionadas": ["cantidad-paella-personas", "tiempo-coccion-carne", "temperatura-interna-carne", "coste-receta-racion"],
+    },
 ]

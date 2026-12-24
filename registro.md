@@ -202,3 +202,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Tecnología: tierra para un bancal elevado, riego de árboles frutales, tiempo de envío por puerto serie, pulsaciones por minuto y años de vida de la batería según los ciclos) | 1035 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Ciencia: merengue, días de sal del jamón, tortilla de patatas, humedad absoluta y punto de rocío y ley de Faraday; añadidas 15 ideas nuevas a cola.md) | 1040 |
 | 2026-12-24 | 5 (publicadas directamente, Ciencia y Tecnología: oscilador masa-muelle, resonancia de un circuito LC o RLC, densidad de una mezcla de líquidos, tamaño de un escaneo según los ppp y CRC32 de un texto) | 1045 |
+| 2026-12-24 | 5 (publicadas directamente, Tecnología, Cocina y Deporte: tamaño de una tabla de base de datos, masa de crepes, horno convencional a ventilador, carne para una barbacoa y calorías esquiando) | 1050 |

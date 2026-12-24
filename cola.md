@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] tamano-base-datos-filas — cuánto ocupa una tabla de base de datos según las filas y las columnas (tecnologia-e-informatica)
-- [ ] masa-crepes-cantidades — harina, leche y huevos para crepes según cuántas quieres (cocina-y-recetas)
-- [ ] horno-convencional-ventilador — temperatura y tiempo al pasar de horno convencional a horno con ventilador (cocina-y-recetas)
-- [ ] cantidad-carne-barbacoa-personas — kilos de carne, chorizo y pan para una barbacoa según las personas (cocina-y-recetas)
-- [ ] calorias-esqui — calorías esquiando o haciendo snowboard según el tiempo y la intensidad (deporte-y-entrenamiento)
 - [ ] distancia-golpe-golf — distancia de un golpe de golf según la velocidad del palo (deporte-y-entrenamiento)
 - [ ] calorias-padel-tenis — calorías jugando al pádel o al tenis según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] rendimiento-aceite-aceituna — litros de aceite que salen de los kilos de aceituna según el rendimiento graso (jardin-y-campo)
@@ -36,6 +31,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] tamano-base-datos-filas — publicada el 2026-12-24
+- [x] masa-crepes-cantidades — publicada el 2026-12-24
+- [x] horno-convencional-ventilador — publicada el 2026-12-24
+- [x] cantidad-carne-barbacoa-personas — publicada el 2026-12-24
+- [x] calorias-esqui — publicada el 2026-12-24
 - [x] oscilador-masa-muelle — publicada el 2026-12-24
 - [x] circuito-lc-resonancia — publicada el 2026-12-24
 - [x] densidad-mezcla-liquidos — publicada el 2026-12-24

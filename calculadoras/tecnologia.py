@@ -2892,4 +2892,62 @@ return [["CRC32 (hexadecimal)", hx(crc), "texto"], ["CRC32 (decimal)", String(cr
         ],
         "relacionadas": ["hash-sha256", "codificar-base64", "validar-json", "convertir-formato-texto"],
     },
+{
+        "slug": "tamano-base-datos-filas",
+        "titulo": "Calculadora de tamaño de una tabla de base de datos",
+        "titulo_seo": "Cuánto ocupa una tabla de base de datos según filas y columnas (PostgreSQL y MySQL)",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Estima cuánto ocupa una tabla de PostgreSQL o MySQL (InnoDB) según el número de filas, las columnas de cada tipo, la longitud media del texto y los índices.",
+        "palabras": ["tamaño base de datos", "cuanto ocupa una tabla", "tamaño tabla postgresql", "tamaño tabla mysql", "estimar tamaño base de datos", "bytes por fila", "tamaño indice base de datos"],
+        "intro": "Pon cuántas filas tendrá la tabla, cuántas columnas hay de cada tipo, la longitud media de los textos y cuántos índices tiene. Es una estimación para planificar el disco.",
+        "campos": [
+            {"id": "filas", "etiqueta": "Número de filas", "valor": 1000000, "paso": 1, "min": 0},
+            {"id": "motor", "etiqueta": "Base de datos", "tipo": "opciones", "valor": "pg",
+             "opciones": [("pg", "PostgreSQL"), ("my", "MySQL o MariaDB (InnoDB)")]},
+            {"id": "ni", "etiqueta": "Columnas de enteros (int) o booleanos", "valor": 2, "paso": 1, "min": 0,
+             "ayuda": "Cuenta cada booleano como un entero: es una aproximación por arriba."},
+            {"id": "nb", "etiqueta": "Columnas de 8 bytes (bigint, double, fecha y hora)", "valor": 3, "paso": 1, "min": 0},
+            {"id": "nt", "etiqueta": "Columnas de texto (varchar, text)", "valor": 2, "paso": 1, "min": 0},
+            {"id": "lt", "etiqueta": "Longitud media de cada texto", "valor": 30, "paso": "any", "min": 0, "unidad": "caracteres",
+             "ayuda": "Los acentos y la ñ ocupan 2 bytes en UTF-8; si hay muchos, súmalos aparte."},
+            {"id": "idx", "etiqueta": "Índices además de la clave primaria", "valor": 2, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.filas >= 0)) return "Pon el número de filas.";
+if (!(v.ni >= 0) || !(v.nb >= 0) || !(v.nt >= 0) || !(v.lt >= 0) || !(v.idx >= 0)) return "Los números de columnas y la longitud no pueden ser negativos.";
+var pg = v.motor === "pg";
+var cab = pg ? 28 : 20;
+var fila = cab + 4 * v.ni + 8 * v.nb + v.nt * (v.lt + (pg ? 1 : 2));
+var tabla = v.filas * fila / 0.9;
+var porIdx = pg ? 24 : 30;
+var indices = v.filas * porIdx / 0.9 * (v.idx + (pg ? 1 : 0));
+var mb = function (b) { return b / 1048576; };
+var out = [["Bytes por fila (aprox.)", fila, "int"], ["Tamaño de la tabla (MB)", mb(tabla), "num"],
+           ["Tamaño de los índices (MB)", mb(indices), "num"], ["Total (MB)", mb(tabla + indices), "num"],
+           ["Total (GB)", (tabla + indices) / 1073741824, "num"]];
+out.push(["Nota", pg ? "En PostgreSQL la clave primaria es un índice aparte y ya está incluida en los índices." : "En InnoDB la tabla se guarda dentro de la clave primaria, así que no se cuenta como índice aparte.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se estima</h2>
+<p>Cada fila ocupa la suma de sus columnas más una cabecera fija del motor. Los tamaños aproximados son:</p>
+<ul>
+<li><strong>int</strong>: 4 bytes; <strong>bigint, double y timestamp</strong>: 8 bytes.</li>
+<li><strong>Texto</strong>: los bytes del texto más 1 byte de longitud en PostgreSQL (textos cortos) o 1–2 en InnoDB.</li>
+<li><strong>Cabecera por fila</strong>: unos 28 bytes en PostgreSQL (23 de cabecera alineados a 24 más 4 del puntero de la página) y unos 20 en InnoDB (5 de cabecera más 13 de los campos ocultos de transacción).</li>
+</ul>
+<code class="formula">Tabla ≈ filas × bytes por fila / 0,9<br>Cada índice ≈ filas × (24 a 30 bytes) / 0,9</code>
+<p>El 0,9 representa el espacio libre que dejan las páginas (el factor de relleno). Los índices se calculan para una clave numérica de 8 bytes; un índice sobre una columna de texto ocupa más.</p>
+<h2>Ejemplo</h2>
+<p>Un millón de filas en PostgreSQL con 2 enteros, 3 columnas de 8 bytes y 2 textos de 30 caracteres: 28 + 8 + 24 + 2 × 31 = 122 bytes por fila. La tabla ocupa 1.000.000 × 122 / 0,9 = 135,6 millones de bytes, unos <strong>129 MB</strong>. La clave primaria y los dos índices suman unos 76 MB, así que el total ronda los 206 MB.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es un orden de magnitud para dimensionar el disco o el plan de la nube. El tamaño real depende del alineamiento de las columnas, de los valores nulos (que casi no ocupan), de las filas borradas que aún no se han limpiado y de la compresión. Para la cifra exacta, crea la tabla con datos de prueba y mira <code>pg_total_relation_size</code> en PostgreSQL o <code>information_schema.tables</code> en MySQL.</p>
+""",
+        "faq": [
+            ("¿Cuánto ocupa un millón de filas?", "Depende de las columnas: con unas pocas columnas numéricas y algo de texto, entre 100 y 300 MB contando los índices. Con textos largos (descripciones, JSON) puede llegar a varios GB."),
+            ("¿Por qué la base de datos ocupa más que lo calculado?", "Por las filas borradas o actualizadas que todavía no se han limpiado (VACUUM en PostgreSQL, OPTIMIZE TABLE en MySQL), los registros de transacciones y los índices sobre columnas de texto."),
+            ("¿Los valores nulos ocupan espacio?", "Casi nada: PostgreSQL usa un bit por columna en la cabecera y no guarda el valor. Si muchas columnas son nulas, la tabla ocupará menos de lo calculado."),
+        ],
+        "relacionadas": ["coste-nube-almacenamiento", "raid-capacidad", "copia-seguridad-tiempo", "trafico-web-hosting"],
+    },
 ]

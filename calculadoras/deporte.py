@@ -2445,4 +2445,49 @@ return out;
         ],
         "relacionadas": ["marcha-nordica-pasos", "desnivel-tiempo-ruta", "calorias-ciclismo", "peso-mochila-senderismo"],
     },
+{
+        "slug": "calorias-esqui",
+        "titulo": "Calculadora de calorías esquiando o haciendo snowboard",
+        "titulo_seo": "Calorías quemadas esquiando o en snowboard: día de pistas y esquí de fondo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en un día de esquí alpino, snowboard o esquí de fondo según tu peso, las horas, el tiempo bajando y la intensidad.",
+        "palabras": ["calorias esquiando", "calorias esqui", "cuantas calorias se queman esquiando", "calorias snowboard", "gasto calorico esqui de fondo", "calorias dia de esqui"],
+        "intro": "Pon tu peso, las horas que pasas en pistas y qué parte de ese tiempo estás bajando de verdad (el resto es remonte, colas y paradas).",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "act", "etiqueta": "Modalidad e intensidad", "tipo": "opciones", "valor": "5.3",
+             "opciones": [("4.3", "Esquí alpino o snowboard, suave"), ("5.3", "Esquí alpino o snowboard, moderado"),
+                          ("8", "Esquí alpino o snowboard, intenso o competición"), ("6.8", "Esquí de fondo, lento"),
+                          ("9", "Esquí de fondo, moderado"), ("12.5", "Esquí de fondo, rápido")]},
+            {"id": "h", "etiqueta": "Horas en pistas", "valor": 4, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "pct", "etiqueta": "Tiempo bajando o esquiando de verdad", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "En esquí alpino suele ser un 30–50 %; en esquí de fondo, casi el 100 %."},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.h > 0)) return "Pon las horas en pistas.";
+if (!(v.pct >= 0) || v.pct > 100) return "El tiempo esquiando tiene que estar entre 0 % y 100 %.";
+var met = Number(v.act), ha = v.h * v.pct / 100, hr = v.h - ha;
+var ka = met * v.peso * ha, kr = 1.3 * v.peso * hr;
+return [["Calorías en total (kcal)", ka + kr, "int"], ["Calorías esquiando (kcal)", ka, "int"],
+        ["Calorías en remontes y paradas (kcal)", kr, "int"], ["Calorías por hora de esquí efectivo (kcal/h)", met * v.peso, "int"],
+        ["Tiempo esquiando de verdad (h)", ha, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011), que miden cuántas veces más energía que en reposo gasta cada actividad. Para el esquí alpino y el snowboard, el compendio da valores <strong>solo para el tiempo activo</strong>: 4,3 METs suave, 5,3 moderado y 8 intenso. Para el esquí de fondo, 6,8, 9 y 12,5 METs según la velocidad.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<p>El tiempo en el telesilla, en las colas y parado se cuenta como estar de pie quieto (1,3 METs).</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg pasa 4 horas en pistas esquiando a ritmo moderado, la mitad del tiempo bajando: 5,3 × 70 × 2 = 742 kcal esquiando y 1,3 × 70 × 2 = 182 kcal en remontes. En total, unas <strong>924 kcal</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación media: el frío, la nieve pesada, el desnivel de las pistas y la técnica cambian bastante el gasto. Un principiante que se cae mucho y se levanta gasta más energía que un esquiador experto que baja relajado a la misma velocidad.</p>
+""",
+        "faq": [
+            ("¿Se quema más esquiando o con snowboard?", "Son muy parecidos: el compendio les da los mismos METs. Lo que más cambia el gasto es la intensidad y cuánto tiempo estás bajando de verdad."),
+            ("¿El frío hace gastar más calorías?", "Un poco, sobre todo si tiritas, pero con buena ropa el efecto es pequeño frente al del ejercicio."),
+            ("¿Por qué el esquí de fondo gasta tanto?", "Porque mueves brazos y piernas sin parar y subes por tu propio pie: es uno de los deportes con más gasto energético por hora."),
+        ],
+        "relacionadas": ["calorias-ciclismo", "calorias-caminar-pendiente", "calorias-natacion", "hidratacion-deporte"],
+    },
 ]
