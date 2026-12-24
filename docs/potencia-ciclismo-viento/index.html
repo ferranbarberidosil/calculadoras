@@ -73,7 +73,7 @@ var th = Math.atan(v.pend / 100);
 function pot(viento) { var rel = s + viento; var F = crr * v.kg * g * Math.cos(th) + v.kg * g * Math.sin(th) + 0.5 * rho * cda * rel * Math.abs(rel); return F * s / ef; }
 var P = pot(w), P0 = pot(0);
 var out = [["Potencia necesaria con viento (W)", Math.max(P, 0), "int"], ["Potencia sin viento (W)", Math.max(P0, 0), "int"],
-           ["Diferencia por el viento (W)", P - P0, "int"], ["Viento aparente (km/h)", (s + w) * 3.6, "num"],
+           ["Diferencia por el viento (W)", Math.max(P, 0) - Math.max(P0, 0), "int"], ["Viento aparente (km/h)", (s + w) * 3.6, "num"],
            ["Gasto aproximado (kcal/h)", Math.max(P, 0) * 3.6 / 4.184 / 0.24, "int"]];
 if (P <= 0) out.push(["Nota", "Con este viento y esta pendiente avanzas sin pedalear (o tendrías que frenar).", "texto"]);
 return out;

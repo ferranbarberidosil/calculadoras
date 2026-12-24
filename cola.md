@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] consumo-datos-videollamada — datos móviles que gasta una videollamada según la calidad y la duración (tecnologia-e-informatica)
-- [ ] duracion-bateria-portatil — horas de batería de un portátil según los Wh y el consumo (tecnologia-e-informatica)
-- [ ] cuajada-queso-rendimiento — kilos de queso que salen de unos litros de leche según el tipo (cocina-y-recetas)
-- [ ] azucar-invertido-sustituir — cuánto azúcar invertido, miel o glucosa usar en lugar de azúcar (cocina-y-recetas)
-- [ ] hidratacion-masa-fresca-pasta — harina, huevo y agua para pasta fresca casera por raciones (cocina-y-recetas)
 - [ ] abono-cesped-dosis — kilos de abono para el césped según los metros y la riqueza en nitrógeno (jardin-y-campo)
 - [ ] secado-lena-tiempo — cuánto tarda en secarse la leña según la especie y cómo se apila (jardin-y-campo)
 - [ ] caudal-bomba-riego-altura — potencia de bomba para regar según el caudal y la altura (jardin-y-campo)
@@ -1053,3 +1048,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] potencia-ciclismo-viento — publicada el 2026-12-24
 - [x] momento-de-inercia — descartada (repetida con energia-cinetica-rotacion, que ya calcula el momento de inercia de discos, aros, esferas y varillas)
 - [x] tiempo-carga-dispositivos-usb — descartada (repetida con tiempo-carga-movil)
+- [x] consumo-datos-videollamada — publicada el 2026-12-24
+- [x] duracion-bateria-portatil — publicada el 2026-12-24
+- [x] cuajada-queso-rendimiento — publicada el 2026-12-24
+- [x] azucar-invertido-sustituir — publicada el 2026-12-24
+- [x] hidratacion-masa-fresca-pasta — publicada el 2026-12-24

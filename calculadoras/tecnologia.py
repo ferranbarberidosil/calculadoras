@@ -2573,4 +2573,100 @@ return [["HEX", "#" + hx(r) + hx(g) + hx(b), "texto"], ["RGB", "rgb(" + r + ", "
         ],
         "relacionadas": ["hex-a-rgb", "contraste-color-wcag", "binario-decimal-hexadecimal"],
     },
+    {
+        "slug": "consumo-datos-videollamada",
+        "titulo": "Calculadora de datos móviles que gasta una videollamada",
+        "titulo_seo": "¿Cuántos datos gasta una videollamada? MB por minuto según la calidad",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos megas o gigas gasta una videollamada según la calidad del vídeo, la duración y cuántas haces al mes, y qué parte de tu tarifa consume.",
+        "palabras": ["cuantos datos gasta una videollamada", "consumo datos videollamada", "megas videollamada", "datos zoom", "datos whatsapp videollamada", "gigas videollamada hora", "consumo datos teams meet"],
+        "intro": "Elige la calidad de la llamada, cuánto dura y cuántas haces al mes. Si pones los gigas de tu tarifa, verás qué parte se llevan las videollamadas. Se cuentan los datos que envías y los que recibes, porque los dos gastan.",
+        "campos": [
+            {"id": "q", "etiqueta": "Tipo y calidad de la llamada", "tipo": "opciones", "valor": "1.2-1.2",
+             "opciones": [("0.08-0.08", "Solo voz (cámara apagada)"), ("0.6-0.6", "Vídeo entre dos, calidad baja (360p)"), ("1.2-1.2", "Vídeo entre dos, HD (720p)"), ("3.8-3.8", "Vídeo entre dos, Full HD (1080p)"),
+                          ("1.0-0.6", "Reunión en grupo, calidad baja (360p)"), ("2.6-1.8", "Reunión en grupo, HD (720p)"), ("3.8-3.0", "Reunión en grupo, Full HD (1080p)")]},
+            {"id": "min", "etiqueta": "Duración de cada llamada", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "n", "etiqueta": "Llamadas al mes", "valor": 20, "paso": 1, "min": 0},
+            {"id": "tarifa", "etiqueta": "Datos de tu tarifa al mes (opcional)", "valor": 50, "paso": "any", "min": 0, "unidad": "GB"},
+        ],
+        "calculo": r"""
+var p = String(v.q).split("-"), sube = parseFloat(p[0]), baja = parseFloat(p[1]);
+if (!(v.min > 0)) return "Pon la duración de la llamada en minutos.";
+var mbMin = (sube + baja) * 60 / 8;
+var llamada = mbMin * v.min, mes = llamada * (v.n > 0 ? v.n : 0) / 1000;
+var out = [["Datos por llamada (MB)", llamada, "int"], ["Datos por minuto (MB)", mbMin, "num"], ["Datos por hora (GB)", mbMin * 60 / 1000, "num"],
+           ["Datos al mes (GB)", mes, "num"], ["Velocidad necesaria, subida + bajada (Mbps)", sube + baja, "num"]];
+if (v.tarifa > 0 && v.n > 0) {
+  out.push(["Parte de tu tarifa", mes / v.tarifa * 100, "pct"]);
+  out.push(["Horas de videollamada que caben en tu tarifa", v.tarifa * 1000 / (mbMin * 60), "num"]);
+}
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una videollamada envía tu imagen y recibe la de los demás a la vez. Se toman las tasas de bits de subida y de bajada que publica Zoom en su guía de consumo de ancho de banda y se pasan a megas:</p>
+<code class="formula">MB por minuto = (Mbps de subida + Mbps de bajada) × 60 / 8</code>
+<p>Valores usados (subida / bajada): solo voz 0,08 / 0,08 Mbps; entre dos, 360p 0,6 / 0,6, 720p 1,2 / 1,2 y 1080p 3,8 / 3,8; en grupo, 360p 1,0 / 0,6, 720p 2,6 / 1,8 y 1080p 3,8 / 3,0. 1 GB = 1.000 MB.</p>
+<h2>Ejemplo</h2>
+<p>Una videollamada HD entre dos personas de 60 minutos: (1,2 + 1,2) × 60 / 8 = 18 MB por minuto, es decir, <strong>1.080 MB</strong> (unos 1,08 GB). Con 20 al mes son 21,6 GB, el 43 % de una tarifa de 50 GB.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son valores máximos aproximados con la imagen a pantalla completa. Si la conexión es mala, la aplicación baja la calidad y gasta menos; con la ventana pequeña o en la vista de galería también suele bajar. WhatsApp, Google Meet o Teams gastan cantidades parecidas para la misma calidad. Compartir pantalla sin vídeo gasta muy poco.</p>
+""",
+        "faq": [
+            ("¿Cuántos datos gasta una videollamada de WhatsApp?", "Depende de la calidad que fije la conexión, pero en el móvil suele moverse entre la calidad baja y la HD: entre 9 y 18 MB por minuto, es decir, de unos 540 MB a 1 GB por hora."),
+            ("¿Cómo gasto menos datos?", "Apaga la cámara cuando no haga falta (la voz sola gasta unos 1,2 MB por minuto), activa el modo de ahorro de datos de la aplicación o baja la resolución del vídeo en sus ajustes."),
+            ("¿Qué velocidad de internet necesito?", "Para HD entre dos, al menos 1,2 Mbps de subida y otros tantos de bajada; para reuniones en grupo en HD, unos 2,6 Mbps de subida y 1,8 de bajada. Mejor tener margen."),
+        ],
+        "relacionadas": ["ancho-banda-necesario", "bitrate-streaming-obs", "tiempo-descarga"],
+    },
+    {
+        "slug": "duracion-bateria-portatil",
+        "titulo": "Calculadora de horas de batería de un portátil",
+        "titulo_seo": "¿Cuántas horas dura la batería de mi portátil? Según los Wh y el consumo",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántas horas dura la batería de un portátil según su capacidad en Wh (o mAh), su estado de salud y el consumo en vatios de lo que haces.",
+        "palabras": ["duracion bateria portatil", "horas bateria portatil", "autonomia portatil", "wh bateria portatil", "cuanto dura la bateria del portatil", "mah a wh portatil", "consumo portatil vatios"],
+        "intro": "Pon la capacidad de la batería (viene en la etiqueta o en las especificaciones, en Wh o en mAh), su salud y el consumo según lo que hagas. Si no sabes el consumo, elige un uso típico.",
+        "campos": [
+            {"id": "ud", "etiqueta": "La capacidad viene en", "tipo": "opciones", "valor": "wh",
+             "opciones": [("wh", "Vatios hora (Wh)"), ("mah", "Miliamperios hora (mAh)")]},
+            {"id": "cap", "etiqueta": "Capacidad de la batería", "valor": 56, "paso": "any", "min": 0,
+             "segun": {"ud": {"wh": "Capacidad de la batería (Wh)", "mah": "Capacidad de la batería (mAh)"}}},
+            {"id": "volt", "etiqueta": "Tensión nominal de la batería", "valor": 11.55, "paso": "any", "min": 0, "unidad": "V",
+             "segun": {"ud": {"wh": None, "mah": "Tensión nominal de la batería"}}},
+            {"id": "salud", "etiqueta": "Salud de la batería", "valor": 90, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "uso", "etiqueta": "Qué haces con el portátil", "tipo": "opciones", "valor": "10",
+             "opciones": [("6", "Leer, escribir, ofimática con brillo bajo (unos 6 W)"), ("10", "Navegar y ver vídeos (unos 10 W)"), ("18", "Videollamadas o muchas pestañas (unos 18 W)"), ("35", "Edición de fotos o programar compilando (unos 35 W)"), ("60", "Juegos (unos 60 W)"), ("otro", "Sé el consumo en vatios")]},
+            {"id": "w", "etiqueta": "Consumo del portátil", "valor": 12, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"uso": {"6": None, "10": None, "18": None, "35": None, "60": None, "otro": "Consumo del portátil"}}},
+        ],
+        "calculo": r"""
+if (!(v.cap > 0)) return "Pon la capacidad de la batería.";
+var wh = v.ud === "mah" ? v.cap * v.volt / 1000 : v.cap;
+if (!(wh > 0)) return "Pon la tensión nominal de la batería (suele ser 7,7 V, 11,4 V, 11,55 V o 15,4 V).";
+var s = Math.min(Math.max(v.salud, 1), 100) / 100;
+var w = v.uso === "otro" ? v.w : parseFloat(v.uso);
+if (!(w > 0)) return "Pon el consumo en vatios.";
+var util = wh * s, h = util / w;
+var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; }
+return [["Duración estimada (horas)", h, "horas"], ["En horas y minutos", hh + " h " + mm + " min", "texto"],
+        ["Hasta quedar al 20 % (horas)", h * 0.8, "horas"], ["Energía disponible (Wh)", util, "num"], ["Capacidad de fábrica (Wh)", wh, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La capacidad en vatios hora dice cuánta energía guarda la batería. Dividida entre lo que consume el portátil en vatios, da las horas:</p>
+<code class="formula">horas = Wh × salud / consumo (W) &nbsp;·&nbsp; Wh = mAh × V / 1.000</code>
+<p>La salud es el porcentaje de capacidad que conserva la batería frente a la nueva: en Windows aparece en el informe <code>powercfg /batteryreport</code> (capacidad completa frente a capacidad de diseño) y en Mac en Ajustes &gt; Batería &gt; Estado. Los consumos de cada uso son valores típicos de portátiles de 13 a 15 pulgadas.</p>
+<h2>Ejemplo</h2>
+<p>Un portátil con batería de 56 Wh al 90 % de salud, navegando y viendo vídeos (unos 10 W): 56 × 0,9 / 10 = <strong>5,04 horas</strong>, unas 5 horas. Hasta quedar al 20 % serían unas 4 horas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El consumo real cambia mucho con el brillo de la pantalla, el procesador y lo que haya abierto: un portátil para juegos con gráfica dedicada puede pasar de 100 W. Para saber el tuyo, mira la tasa de descarga en el informe de batería de Windows o en aplicaciones como HWiNFO o coconutBattery. Las cifras del fabricante suelen medirse con brillo bajo y poca carga, por eso son más optimistas.</p>
+""",
+        "faq": [
+            ("¿Cómo paso los mAh de la batería a Wh?", "Multiplica los mAh por la tensión nominal y divide entre 1.000. Una batería de 4.800 mAh a 11,55 V tiene 4.800 × 11,55 / 1.000 = 55,4 Wh."),
+            ("¿Por qué mi portátil dura menos que lo que dice el fabricante?", "Porque las pruebas de los fabricantes usan brillo bajo y tareas ligeras, y porque la batería pierde capacidad con los ciclos: tras 2 o 3 años es normal que esté entre el 80 % y el 90 %."),
+            ("¿Cuántos Wh puedo llevar en el avión?", "Las baterías de portátiles normales están por debajo de 100 Wh y pueden viajar en cabina sin permiso. Entre 100 y 160 Wh hace falta la aprobación de la aerolínea."),
+        ],
+        "relacionadas": ["dimensionar-bateria-portatil", "autonomia-bateria-mah", "consumo-ordenador", "autonomia-sai"],
+    },
 ]

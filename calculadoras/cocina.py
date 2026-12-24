@@ -2307,4 +2307,143 @@ return out;
         ],
         "relacionadas": ["temperatura-interna-carne", "tiempo-coccion-carne", "sous-vide-tiempo"],
     },
+    {
+        "slug": "cuajada-queso-rendimiento",
+        "titulo": "Calculadora de rendimiento del queso: cuántos kilos salen de la leche",
+        "titulo_seo": "¿Cuántos litros de leche hacen falta para un kilo de queso? Rendimiento quesero",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos kilos de queso salen de unos litros de leche de vaca, cabra u oveja según el tipo de queso, con la fórmula de Van Slyke.",
+        "palabras": ["rendimiento queso", "cuantos litros de leche para un kilo de queso", "kilos de queso por litro de leche", "hacer queso casero", "rendimiento quesero", "formula van slyke", "queso de oveja litros"],
+        "intro": "Elige la leche, el tipo de queso que quieres hacer y los litros que tienes. El tipo de queso marca cuánta humedad queda en él: cuanto más curado, menos kilos salen. Si conoces la grasa y la proteína de tu leche, elige «Otra leche».",
+        "campos": [
+            {"id": "lt", "etiqueta": "Leche", "valor": 10, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "tipo", "etiqueta": "Tipo de leche", "tipo": "opciones", "valor": "vaca",
+             "opciones": [("vaca", "Vaca (3,7 % de grasa)"), ("cabra", "Cabra (3,8 % de grasa)"), ("oveja", "Oveja (7 % de grasa)"), ("otra", "Otra leche (pongo grasa y caseína)")]},
+            {"id": "gr", "etiqueta": "Grasa de la leche", "valor": 3.5, "paso": "any", "min": 0, "unidad": "%",
+             "segun": {"tipo": {"vaca": None, "cabra": None, "oveja": None, "otra": "Grasa de la leche"}}},
+            {"id": "cas", "etiqueta": "Caseína de la leche (unos 3/4 de la proteína)", "valor": 2.5, "paso": "any", "min": 0, "unidad": "%",
+             "segun": {"tipo": {"vaca": None, "cabra": None, "oveja": None, "otra": "Caseína de la leche (unos 3/4 de la proteína)"}}},
+            {"id": "q", "etiqueta": "Tipo de queso", "tipo": "opciones", "valor": "38",
+             "opciones": [("60", "Fresco tipo Burgos (60 % de humedad)"), ("45", "Tierno (45 %)"), ("38", "Semicurado (38 %)"), ("33", "Curado (33 %)"), ("28", "Viejo o añejo (28 %)")]},
+        ],
+        "calculo": r"""
+var t = {vaca: [3.7, 2.6], cabra: [3.8, 2.5], oveja: [7.0, 4.5]};
+var F, C;
+if (v.tipo === "otra") { F = v.gr; C = v.cas; } else { F = t[v.tipo][0]; C = t[v.tipo][1]; }
+if (!(v.lt > 0)) return "Pon los litros de leche.";
+if (!(F >= 0) || !(C > 0.5)) return "Pon la grasa y la caseína de la leche (la caseína suele estar entre el 2 % y el 5 %).";
+var W = parseFloat(v.q) / 100;
+var y = (0.93 * F + C - 0.1) * 1.09 / (1 - W);
+var kg = y * v.lt / 100;
+return [["Queso que sale (kg)", kg, "num"], ["Rendimiento (kg por 100 litros)", y, "num"], ["Litros de leche por kilo de queso", 100 / y, "num"],
+        ["Suero que queda (litros aprox.)", Math.max(v.lt - kg, 0), "num"]];
+""",
+        "explicacion": """
+<h2>La fórmula de Van Slyke</h2>
+<p>El queso retiene casi toda la caseína y la mayor parte de la grasa de la leche, más agua y algo de sal. Por eso el rendimiento se calcula a partir de esos componentes y de la humedad final del queso:</p>
+<code class="formula">kg de queso por 100 kg de leche = (0,93 · grasa + caseína − 0,1) · 1,09 / (1 − humedad)</code>
+<p>0,93 es la parte de la grasa que queda en la cuajada, 0,1 la caseína que se pierde en el suero y 1,09 tiene en cuenta la sal y otros sólidos. Se usan leches típicas: vaca con 3,7 % de grasa y 2,6 % de caseína, cabra con 3,8 % y 2,5 %, y oveja con 7 % y 4,5 %. Se toma un litro de leche como un kilo.</p>
+<h2>Ejemplo</h2>
+<p>10 litros de leche de vaca para un queso semicurado (38 % de humedad): (0,93 · 3,7 + 2,6 − 0,1) · 1,09 / 0,62 ≈ 10,4 kg por 100 litros. Salen unos <strong>1,04 kg de queso</strong>, es decir, hacen falta unos 9,6 litros por kilo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: el rendimiento real depende de la raza y la época, del corte de la cuajada, del prensado y del tiempo de curación (el queso pierde agua y peso al madurar). Con leche de oveja salen casi el doble de kilos que con la de vaca. Los quesos de cuajada ácida, como el requesón, siguen otras proporciones.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros de leche hacen falta para un kilo de queso?", "De vaca, unos 6 litros para un queso fresco y entre 9 y 11 para uno semicurado o curado. De oveja, unos 5 o 6 litros para un curado."),
+            ("¿Puedo hacer queso con leche del supermercado?", "Con leche pasteurizada entera sí, aunque conviene añadir un poco de cloruro cálcico para que cuaje bien. La leche UHT (de brik) cuaja mal porque el calor altera sus proteínas."),
+            ("¿Por qué pierde peso el queso al curarse?", "Porque se va secando: un queso que pasa del 45 % al 33 % de humedad pierde casi una quinta parte de su peso."),
+        ],
+        "relacionadas": ["escalar-receta", "coste-receta-racion", "salmuera-sal"],
+    },
+    {
+        "slug": "azucar-invertido-sustituir",
+        "titulo": "Calculadora para sustituir azúcar por azúcar invertido, miel o glucosa",
+        "titulo_seo": "Cuánto azúcar invertido, miel, dextrosa o glucosa usar en lugar de azúcar",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto azúcar invertido, miel, dextrosa, glucosa o fructosa poner en lugar de parte del azúcar de una receta para que endulce igual.",
+        "palabras": ["sustituir azucar por azucar invertido", "azucar invertido cantidad", "sustituir azucar por miel", "poder edulcorante", "dextrosa por azucar", "glucosa en lugar de azucar", "pod azucares heladeria"],
+        "intro": "Pon el azúcar de la receta, qué parte quieres cambiar y por qué producto. En pastelería y heladería se suele sustituir entre el 10 % y el 30 % del azúcar por azúcar invertido o glucosa para que la masa quede más tierna o el helado menos duro.",
+        "campos": [
+            {"id": "az", "etiqueta": "Azúcar de la receta", "valor": 200, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "pct", "etiqueta": "Parte del azúcar que quieres sustituir", "valor": 25, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "prod", "etiqueta": "Sustituir por", "tipo": "opciones", "valor": "inv",
+             "opciones": [("inv", "Azúcar invertido (tipo Trimoline)"), ("miel", "Miel"), ("dex", "Dextrosa en polvo"), ("glupol", "Glucosa atomizada en polvo (DE 38-40)"), ("gluliq", "Jarabe de glucosa líquido (DE 40)"), ("fru", "Fructosa")]},
+        ],
+        "calculo": r"""
+var t = {inv: [1.25, 0.80, "azúcar invertido"], miel: [1.30, 0.80, "miel"], dex: [0.70, 0.92, "dextrosa"], glupol: [0.45, 0.95, "glucosa en polvo"], gluliq: [0.40, 0.80, "jarabe de glucosa"], fru: [1.70, 1.0, "fructosa"]};
+var p = t[v.prod];
+if (!(v.az > 0)) return "Pon los gramos de azúcar de la receta.";
+if (!(v.pct > 0) || v.pct > 100) return "Pon un porcentaje entre 1 y 100.";
+var quitar = v.az * v.pct / 100, prod = quitar / p[0], resto = v.az - quitar;
+var out = [["Gramos de " + p[2], prod, "int"], ["Azúcar que se queda", resto, "int"], ["Azúcar que quitas", quitar, "int"],
+           ["Agua que aporta el producto (g)", prod * (1 - p[1]), "int"],
+           ["Sólidos de azúcar de la mezcla frente a la receta", (resto + prod * p[1]) / v.az * 100, "pct"]];
+if (p[0] < 1) out.push(["Aviso", "Este producto endulza menos que el azúcar: para igualar el dulzor hay que poner más peso, y la masa o el helado tendrá más sólidos.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>El poder edulcorante</h2>
+<p>Cada azúcar endulza distinto. En pastelería y heladería se compara con la sacarosa (el azúcar de mesa), que vale 1, con el llamado poder edulcorante o POD. Para conseguir el mismo dulzor:</p>
+<code class="formula">gramos del sustituto = azúcar que quitas / POD del sustituto</code>
+<p>Valores habituales en las tablas de heladería, por peso de producto: azúcar invertido 1,25 (con un 80 % de sólidos), miel 1,3 (80 %), dextrosa 0,7 (92 %), glucosa atomizada 0,45 (95 %), jarabe de glucosa 0,4 (80 %) y fructosa 1,7.</p>
+<h2>Ejemplo</h2>
+<p>Una receta con 200 g de azúcar en la que quieres cambiar el 25 % por azúcar invertido: quitas 50 g de azúcar y pones 50 / 1,25 = <strong>40 g de azúcar invertido</strong>, con 150 g de azúcar normal. El invertido aporta unos 8 g de agua.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El azúcar invertido y la miel retienen humedad: los bizcochos duran más tiernos y los helados quedan más cremosos, porque bajan el punto de congelación. La glucosa y la dextrosa endulzan menos y dan cuerpo, por eso se usan en helados y ganaches. Cambiar más del 30 % suele notarse en el color (se tuesta antes) y en la textura. Los valores son medios: cada marca varía un poco.</p>
+""",
+        "faq": [
+            ("¿Qué es el azúcar invertido?", "Un jarabe espeso que resulta de romper la sacarosa en glucosa y fructosa, calentándola con agua y un ácido. Endulza más que el azúcar, no cristaliza y mantiene la humedad."),
+            ("¿Puedo usar miel en lugar de azúcar invertido?", "Sí: tienen un poder edulcorante y una humedad parecidos, pero la miel aporta su sabor y su color, y tuesta antes en el horno."),
+            ("¿Por qué el helado queda menos duro con dextrosa?", "Porque las moléculas pequeñas como la dextrosa bajan más el punto de congelación que el azúcar, así que a la misma temperatura hay menos agua congelada."),
+        ],
+        "relacionadas": ["azucar-almibar", "helado-casero-mezcla", "ganache-proporciones", "escalar-receta"],
+    },
+    {
+        "slug": "hidratacion-masa-fresca-pasta",
+        "titulo": "Calculadora de masa de pasta fresca casera por raciones",
+        "titulo_seo": "Pasta fresca casera: cuánta harina, huevo y agua por persona",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, los huevos y el agua para hacer pasta fresca casera según las raciones y el tipo de masa: al huevo, mixta o de sémola y agua.",
+        "palabras": ["pasta fresca casera cantidades", "masa pasta fresca", "cuanta harina pasta fresca por persona", "huevos por 100 g de harina", "pasta fresca sin huevo", "hidratacion pasta fresca", "tallarines caseros receta"],
+        "intro": "Elige el tipo de masa, cuántas raciones quieres y la harina por ración (100 g para un plato principal, 70 g para un primero o pasta rellena). La regla clásica italiana es un huevo por cada 100 g de harina.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de masa", "tipo": "opciones", "valor": "huevo",
+             "opciones": [("huevo", "Al huevo (un huevo por cada 100 g)"), ("yemas", "Al huevo con yemas, más rica (tagliatelle, ravioli)"), ("mixta", "Mitad huevo, mitad agua"), ("agua", "Sin huevo: sémola de trigo duro y agua (orecchiette)")]},
+            {"id": "rac", "etiqueta": "Raciones", "valor": 4, "paso": 1, "min": 1},
+            {"id": "hr", "etiqueta": "Harina por ración", "valor": 100, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "hv", "etiqueta": "Peso de un huevo sin cáscara", "valor": 55, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.rac > 0) || !(v.hr > 0)) return "Pon las raciones y la harina por ración.";
+if (!(v.hv > 0)) return "Pon el peso de un huevo sin cáscara (un huevo M pesa unos 55 g).";
+var H = v.rac * v.hr, out = [["Harina (g)", H, "int"]];
+var liq;
+if (v.tipo === "huevo") { var hu = H * 0.55; liq = hu; out.push(["Huevos enteros", hu / v.hv, "num"], ["Peso de huevo (g)", hu, "int"]); }
+else if (v.tipo === "yemas") { var y = Math.round(H / 100 * 2), hu2 = Math.max(H * 0.55 - y * 18, 0); liq = hu2 + y * 18; out.push(["Yemas", y, "int"], ["Huevo entero además de las yemas (g)", hu2, "int"], ["Huevos enteros (aprox.)", hu2 / v.hv, "num"]); }
+else if (v.tipo === "mixta") { var hu3 = H * 0.30, ag = H * 0.20; liq = hu3 + ag; out.push(["Huevos enteros", hu3 / v.hv, "num"], ["Peso de huevo (g)", hu3, "int"], ["Agua tibia (g)", ag, "int"]); }
+else { var ag2 = H * 0.50; liq = ag2; out.push(["Agua tibia (g)", ag2, "int"]); }
+out.push(["Peso de la masa (g)", H + liq, "int"], ["Masa por ración (g)", (H + liq) / v.rac, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Las proporciones</h2>
+<p>La pasta fresca es una masa muy seca comparada con la del pan. Las proporciones que se usan aquí son las clásicas, en peso de la harina:</p>
+<ul>
+<li><strong>Al huevo:</strong> 55 g de huevo (un huevo M) por cada 100 g de harina.</li>
+<li><strong>Con yemas:</strong> el mismo líquido total, pero 2 yemas (unos 18 g cada una) por cada 100 g de harina y el resto huevo entero. Queda más amarilla y sedosa.</li>
+<li><strong>Mixta:</strong> 30 g de huevo y 20 g de agua por cada 100 g.</li>
+<li><strong>Sin huevo:</strong> sémola de trigo duro con un 50 % de agua tibia.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Pasta al huevo para 4 raciones de 100 g: 400 g de harina y 400 × 0,55 = 220 g de huevo, es decir, <strong>4 huevos</strong> de 55 g. Sale una masa de unos 620 g, unos 155 g por persona.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La harina y el tamaño de los huevos varían, así que empieza con la cantidad calculada y ajusta: si la masa se desmorona, añade una cucharadita de agua; si se pega, un poco de harina. Una mezcla de harina 00 y sémola de trigo duro a partes iguales da una pasta firme y fácil de trabajar. Deja reposar la masa envuelta 30 minutos antes de estirarla.</p>
+""",
+        "faq": [
+            ("¿Cuánta pasta fresca por persona?", "Unos 100 g de harina por persona para un plato principal (unos 150 g de pasta fresca) y 70 g para un primero o si la pasta va rellena."),
+            ("¿Qué harina es mejor para la pasta fresca?", "La harina 00 da una pasta fina y suave; la sémola de trigo duro, más firme y rugosa. Mezclarlas a partes iguales es un buen punto de partida."),
+            ("¿Cuánto tiempo se cuece la pasta fresca?", "Muy poco: entre 2 y 4 minutos en agua hirviendo con sal, según el grosor. Está lista cuando sube a la superficie y queda al dente."),
+        ],
+        "relacionadas": ["cantidad-pasta-arroz-por-persona", "escalar-receta", "porcentaje-panadero"],
+    },
 ]
