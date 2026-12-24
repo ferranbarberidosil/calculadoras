@@ -3659,4 +3659,42 @@ return [["Calorías quemadas (kcal)", k, "int"], ["Calorías por hora (kcal/h)",
         ],
         "relacionadas": ["calorias-ciclismo", "calorias-crossfit-hiit", "ftp-zonas-potencia", "vatios-por-kilo"],
     },
+    {
+        "slug": "calorias-eliptica-escaladora",
+        "titulo": "Calculadora de calorías en la elíptica o la escaladora",
+        "titulo_seo": "Calorías quemadas en la elíptica o la escaladora según el peso y los minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en la elíptica o en la máquina escaladora de escalones según tu peso, los minutos y la intensidad, con el Compendio de 2024.",
+        "palabras": ["calorias eliptica", "cuantas calorias se queman en la eliptica", "calorias eliptica 30 minutos", "calorias escaladora", "calorias stair climber", "eliptica o bici estatica calorias"],
+        "intro": "Pon tu peso y cuánto tiempo entrenas, y elige la máquina y la intensidad.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Duración", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "tipo", "etiqueta": "Máquina e intensidad", "tipo": "opciones", "valor": "5.0",
+             "opciones": [("5.0", "Elíptica, esfuerzo moderado (puedes hablar)"), ("9.0", "Elíptica, esfuerzo intenso"), ("9.3", "Escaladora de escalones (stair climber)")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos.";
+var met = Number(v.tipo), kh = met * v.peso, k = kh * v.min / 60;
+return [["Calorías quemadas (kcal)", k, "int"], ["Calorías por hora (kcal/h)", kh, "int"],
+        ["Calorías por minuto (kcal/min)", kh / 60, "num"], ["Calorías por encima del reposo (kcal)", (met - 1) * v.peso * v.min / 60, "int"],
+        ["Intensidad (METs)", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos (versión de 2024): elíptica con esfuerzo moderado, 5,0 METs (código 02048); elíptica con esfuerzo intenso, 9,0 METs (02049); y escaladora o cinta de escalones, 9,3 METs (02065). Un MET es el gasto en reposo, alrededor de 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que hace 30 minutos de elíptica a ritmo moderado gasta 5,0 × 70 × 0,5 = <strong>175 kcal</strong>. A ritmo intenso serían 315 kcal, y en la escaladora, unas 326 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El total incluye lo que gastarías igualmente en reposo; la línea «por encima del reposo» es lo que añade el ejercicio. Las pantallas de las máquinas suelen dar cifras más altas, sobre todo si no les pones tu peso. Apoyarte en las barras de la escaladora reduce bastante el gasto real.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en 30 minutos de elíptica?", "Una persona de 70 kg gasta unas 175 kcal a ritmo moderado y unas 315 kcal a ritmo intenso."),
+            ("¿Se quema más en la elíptica o en la bici estática?", "A intensidad parecida son similares: la bici estática a ritmo general tiene 6,8 METs, entre la elíptica moderada (5,0) y la intensa (9,0)."),
+            ("¿Cuántas calorías quema la escaladora?", "Unas 650 kcal por hora para una persona de 70 kg (9,3 METs), sin apoyarse en las barras."),
+        ],
+        "relacionadas": ["calorias-spinning-bici-estatica", "calorias-crossfit-hiit", "indice-esfuerzo-escalera", "calorias-caminar-pendiente"],
+    },
 ]

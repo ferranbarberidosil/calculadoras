@@ -3819,4 +3819,55 @@ return r;
         ],
         "relacionadas": ["produccion-almendro-kilos", "produccion-nogal-nueces", "marco-plantacion", "riego-arboles-frutales"],
     },
+    {
+        "slug": "pastor-electrico-hilo-postes",
+        "titulo": "Calculadora de pastor eléctrico: hilo, postes y aisladores",
+        "titulo_seo": "Pastor eléctrico: metros de hilo o cinta, postes y aisladores para un cercado",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los metros de hilo, cordón o cinta, los postes, los aisladores y los rollos que necesitas para un pastor eléctrico según el perímetro y las líneas.",
+        "palabras": ["pastor electrico cuanto hilo", "pastor electrico postes distancia", "cercado electrico calculo", "cinta pastor electrico metros", "aisladores pastor electrico", "cerca electrica vacas caballos ovejas"],
+        "intro": "Pon el largo y el ancho del cercado (o su perímetro), cuántas líneas de hilo vas a poner y cada cuántos metros va un poste. Si es una línea recta que no cierra, pon el largo y deja el ancho a 0.",
+        "campos": [
+            {"id": "la", "etiqueta": "Largo del cercado", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "an", "etiqueta": "Ancho del cercado", "valor": 50, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "h", "etiqueta": "Líneas de hilo o cinta", "tipo": "opciones", "valor": "2", "opciones": [("1", "1 línea (vacas)"), ("2", "2 líneas (vacas, caballos)"), ("3", "3 líneas (caballos, cerdos)"), ("4", "4 líneas (ovejas, cabras)"), ("5", "5 líneas (ovejas, cabras, contra jabalíes)")]},
+            {"id": "s", "etiqueta": "Distancia entre postes", "valor": 8, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pu", "etiqueta": "Ancho total de las puertas", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "m", "etiqueta": "Margen para atar y tensar", "valor": 5, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "r", "etiqueta": "Metros de cada rollo", "valor": 250, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+if (!(v.la > 0)) return "Pon el largo del cercado.";
+var cerr = v.an > 0, per = cerr ? 2 * (v.la + v.an) : v.la;
+var tramo = per - (v.pu || 0);
+if (!(tramo > 0)) return "Las puertas no pueden ocupar todo el perímetro.";
+if (!(v.s > 0)) return "Pon la distancia entre postes.";
+var h = Number(v.h), hilo = tramo * h * (1 + (v.m || 0) / 100);
+var postes = cerr ? Math.ceil(per / v.s - 1e-9) : Math.ceil(per / v.s - 1e-9) + 1;
+var esq = cerr ? 4 : 2;
+var r = [["Hilo, cordón o cinta (m)", hilo, "int"],
+         ["Perímetro (m)", per, "int"],
+         ["Postes en total (aprox.)", postes, "int"],
+         ["Aisladores (aprox.)", postes * h, "int"],
+         ["Postes de esquina o de tensión", esq, "int"]];
+if (v.r > 0) r.push(["Rollos", Math.ceil(hilo / v.r - 1e-9), "int"]);
+if (cerr) r.push(["Superficie cercada (m²)", v.la * v.an, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">perímetro = 2 × (largo + ancho)<br>hilo = (perímetro − puertas) × líneas × (1 + margen)<br>postes = perímetro / distancia entre postes · aisladores = postes × líneas</code>
+<p>Si el cercado no cierra (una línea recta), el hilo se cuenta solo sobre el largo y hace falta un poste más para el final. Las puertas se descuentan del hilo, pero no de los postes: en cada lado de una puerta va un poste igualmente.</p>
+<h2>Ejemplo</h2>
+<p>Un cercado de 100 × 50 m tiene 300 m de perímetro. Quitando 4 m de puerta y con 2 líneas y un 5 % de margen, hacen falta <strong>unos 622 m de hilo</strong>: 3 rollos de 250 m. Con un poste cada 8 m son unos 38 postes y 76 aisladores.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En terreno llano y con hilo bien tensado se suelen poner postes cada 8 a 15 m; con cinta ancha, en zonas de viento o en terreno irregular, cada 4 a 6 m. Las esquinas y los extremos llevan postes más fuertes, con riostra. La altura de las líneas depende del animal: para vacas, una a la altura de la nariz (unos 80–90 cm); para ovejas y cabras, varias más bajas y juntas. Elige un pastor (el aparato) con potencia suficiente para la longitud total de hilo y la vegetación que vaya a tocarlo; mira lo que indica el fabricante.</p>
+""",
+        "faq": [
+            ("¿Cada cuántos metros se pone un poste del pastor eléctrico?", "Con hilo o cordón, cada 8 a 15 m en terreno llano. Con cinta ancha o mucho viento, cada 4 a 6 m."),
+            ("¿Cuántos hilos necesito para un pastor eléctrico?", "Para vacas suele bastar con 1 o 2 líneas; para caballos, 2 o 3; para ovejas y cabras, de 3 a 5 líneas más bajas."),
+            ("¿Cuánto hilo necesito para una hectárea?", "Un cuadrado de una hectárea (100 × 100 m) tiene 400 m de perímetro: con 2 líneas son unos 800 m de hilo más el margen."),
+        ],
+        "relacionadas": ["vallado-finca", "carga-ganadera-pasto", "corral-gallinas-espacio", "hectareas-metros"],
+    },
 ]

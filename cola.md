@@ -21,9 +21,30 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
+- [ ] masa-croissant-hojaldre — mantequilla, harina y pliegues para croissants u hojaldre según las piezas (cocina-y-recetas)
+- [ ] cantidad-cochinillo-lechazo-personas — kilos de cochinillo o lechazo asado según los comensales (cocina-y-recetas)
+- [ ] masa-pasta-choux-profiteroles — huevos, harina y mantequilla para profiteroles o lionesas según las piezas (cocina-y-recetas)
+- [ ] fermentacion-chucrut-kimchi-sal — sal y tiempo para fermentar chucrut o kimchi según los kilos de col (cocina-y-recetas)
+- [ ] masa-tortitas-pancakes — harina, leche, huevos y levadura para tortitas americanas según cuántas quieras (cocina-y-recetas)
+- [ ] tiempo-descarga-juego-consola — cuánto tarda en descargarse un juego según los GB y la velocidad real de la fibra (tecnologia-e-informatica)
+- [ ] consumo-televisor-pulgadas — consumo y coste de luz de una tele según las pulgadas, la tecnología y las horas (tecnologia-e-informatica)
+- [ ] precio-por-gb-tarifa-movil — euros por GB de una tarifa móvil o de fibra para comparar ofertas (tecnologia-e-informatica)
+- [ ] velocidad-wifi-real-estandar — velocidad real que se puede esperar del wifi según el estándar (wifi 5, 6 o 7), el ancho de canal y las antenas (tecnologia-e-informatica)
+- [ ] produccion-olivo-kilos-arbol — kilos de aceituna por olivo y por hectárea según el marco y el riego (jardin-y-campo)
+- [ ] produccion-cerezo-kilos — kilos de cerezas por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] agua-bebedero-gallinas-dias — cuántos días dura un bebedero o un comedero de gallinas según su capacidad (jardin-y-campo)
+- [ ] calorias-cinta-correr-inclinacion — calorías en la cinta de correr según la velocidad, la inclinación y el peso (deporte-y-entrenamiento)
+- [ ] calorias-tenis-mesa-badminton — calorías jugando al ping-pong o al bádminton según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] poleas-polipasto-fuerza — fuerza necesaria para levantar un peso con poleas o un polipasto según el número de poleas (ciencia)
+- [ ] calor-combustion-combustibles — energía que libera quemar un combustible según su poder calorífico y la masa (ciencia)
 
 ## Hechas
 
+- [x] kombucha-casera-proporciones — publicada el 2026-12-24
+- [x] masa-tempura-rebozado — publicada el 2026-12-24
+- [x] cafe-gramos-por-taza — publicada el 2026-12-24
+- [x] calorias-eliptica-escaladora — publicada el 2026-12-24
+- [x] pastor-electrico-hilo-postes — publicada el 2026-12-24
 - [x] yogur-casero-proporciones — publicada el 2026-12-24
 - [x] resonancia-circuito-lc — descartada (repetida: ya existe circuito-lc-resonancia)
 - [x] produccion-naranjo-kilos — publicada el 2026-12-24

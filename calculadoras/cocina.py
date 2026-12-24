@@ -3778,4 +3778,151 @@ return [["Yogur natural de inicio (g)", yog, "int"],
         ],
         "relacionadas": ["escalar-receta", "coste-receta-racion", "conservacion-nevera", "calorias-receta"],
     },
+    {
+        "slug": "kombucha-casera-proporciones",
+        "titulo": "Calculadora de kombucha casera: té, azúcar y líquido de arranque",
+        "titulo_seo": "Kombucha casera: cuánto té, azúcar y kombucha madre por litro",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el té, el azúcar y la kombucha de arranque para hacer kombucha casera con los litros que quieras, y cuántas botellas salen para la segunda fermentación.",
+        "palabras": ["kombucha casera proporciones", "cuanto azucar lleva la kombucha", "kombucha por litro te azucar", "como hacer kombucha cantidades", "scoby kombucha liquido iniciador", "segunda fermentacion kombucha"],
+        "intro": "Pon los litros de kombucha que quieres preparar y el tamaño de las botellas. Necesitas un scoby (la «madre») con algo de kombucha ya fermentada.",
+        "campos": [
+            {"id": "l", "etiqueta": "Kombucha que vas a preparar", "valor": 2, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "te", "etiqueta": "Té", "tipo": "opciones", "valor": "5", "opciones": [("5", "Té negro o verde normal (5 g por litro)"), ("7", "Más intenso (7 g por litro)"), ("4", "Suave (4 g por litro)")]},
+            {"id": "az", "etiqueta": "Azúcar por litro", "valor": 70, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "ar", "etiqueta": "Kombucha de arranque", "valor": 10, "paso": "any", "min": 0, "max": 50, "unidad": "%"},
+            {"id": "bot", "etiqueta": "Capacidad de cada botella", "valor": 500, "paso": "any", "min": 0, "unidad": "ml"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros que quieres preparar.";
+if (!(v.bot > 0)) return "Pon la capacidad de las botellas.";
+if (!(v.ar >= 5 && v.ar <= 50)) return "Usa entre un 5 y un 50 % de kombucha de arranque (lo normal es un 10 %).";
+var ml = v.l * 1000, arr = ml * v.ar / 100, agua = ml - arr;
+var r = [["Agua (ml)", agua, "int"],
+         ["Kombucha de arranque (ml)", arr, "int"],
+         ["Té (g)", Number(v.te) * agua / 1000, "num"],
+         ["Bolsitas de té de 2 g", Math.ceil(Number(v.te) * agua / 1000 / 2 - 1e-9), "int"],
+         ["Azúcar (g)", v.az * agua / 1000, "int"],
+         ["Botellas para la segunda fermentación", Math.floor((ml - arr) / v.bot), "int"],
+         ["Kombucha que guardas para la siguiente tanda (ml)", arr, "int"],
+         ["Primera fermentación", "7 a 14 días a 20–26 °C", "texto"]];
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La kombucha es té azucarado fermentado por un cultivo de levaduras y bacterias (el scoby). Las proporciones más habituales por litro son unos 5 g de té (2 o 3 bolsitas), unos 70 g de azúcar y un 10 % de kombucha ya fermentada, que acidifica el té desde el principio y lo protege de mohos.</p>
+<code class="formula">kombucha de arranque = litros × 10 %<br>agua = litros − arranque<br>té = 5 g × litros de agua · azúcar = 70 g × litros de agua</code>
+<h2>Ejemplo</h2>
+<p>Para 2 litros: 200 ml de kombucha de arranque, 1.800 ml de agua, 9 g de té (5 bolsitas de 2 g) y <strong>126 g de azúcar</strong>. Al terminar guardas 200 ml con el scoby para la siguiente tanda y embotellas el resto: 3 botellas de 500 ml.</p>
+<h2>Cómo se hace</h2>
+<p>Haz una infusión con parte del agua caliente, disuelve el azúcar, completa con agua fría y espera a que esté a temperatura ambiente (el calor mata el cultivo). Añade la kombucha de arranque y el scoby, tapa con una tela y deja fermentar de 7 a 14 días; pruébala desde el séptimo: cuanto más tiempo, menos dulce y más ácida. Para que tenga gas, embotéllala con un poco de fruta o zumo (un 10 %) y déjala 2 a 4 días cerrada antes de meterla en la nevera. Abre las botellas con cuidado: el gas acumulado puede hacerlas reventar.</p>
+""",
+        "faq": [
+            ("¿Cuánto azúcar lleva la kombucha?", "Unos 70 g por litro (entre 50 y 100 g). Las levaduras se comen buena parte durante la fermentación, así que la bebida acaba con mucho menos."),
+            ("¿Se puede hacer kombucha con miel o edulcorante?", "Los edulcorantes no sirven porque el cultivo no puede fermentarlos. La miel puede usarse, pero cambia el sabor y la fermentación; el azúcar blanco es lo más fiable."),
+            ("¿Cuándo está lista la kombucha?", "Cuando tiene un punto ácido que te guste, normalmente entre 7 y 14 días. Si huele a vinagre fuerte, se ha pasado: puedes usarla como arranque."),
+        ],
+        "relacionadas": ["yogur-casero-proporciones", "licor-casero-graduacion", "cerveza-casera-densidad", "escalar-receta"],
+    },
+    {
+        "slug": "masa-tempura-rebozado",
+        "titulo": "Calculadora de masa de tempura y rebozado",
+        "titulo_seo": "Masa de tempura, rebozado con cerveza o a la romana: cantidades por persona",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua helada, la cerveza o los huevos para rebozar verduras, gambas, calamares o pescado en tempura, con cerveza o a la romana.",
+        "palabras": ["masa de tempura proporciones", "tempura casera cantidades", "rebozado con cerveza proporciones", "calamares a la romana masa", "cuanta harina para rebozar", "masa para rebozar verduras"],
+        "intro": "Pon cuántos sois, los gramos de verdura, marisco o pescado por persona y el tipo de masa que quieres hacer.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "g", "etiqueta": "Verdura, marisco o pescado por persona", "valor": 150, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "t", "etiqueta": "Tipo de masa", "tipo": "opciones", "valor": "tempura", "opciones": [("tempura", "Tempura japonesa (agua helada y huevo)"), ("cerveza", "Rebozado con cerveza"), ("romana", "A la romana (harina y huevo batido)")]},
+        ],
+        "calculo": r"""
+if (!(v.p > 0) || !(v.g > 0)) return "Pon las personas y los gramos por persona.";
+var prod = v.p * v.g, h = prod * 0.3;
+var r = [["Producto para rebozar (g)", prod, "int"], ["Harina (g)", h, "int"]];
+if (v.t === "tempura") {
+  r.push(["Agua muy fría (ml)", h * 1.5, "int"]);
+  r.push(["Huevos", Math.max(1, Math.round(h / 120)), "int"]);
+} else if (v.t === "cerveza") {
+  r.push(["Cerveza muy fría (ml)", h * 1.4, "int"]);
+  r.push(["Huevos (opcional)", Math.max(1, Math.round(h / 150)), "int"]);
+  r.push(["Levadura química (g)", h * 0.03, "num"]);
+} else {
+  r.push(["Huevos para el baño", Math.max(1, Math.ceil(prod / 200 - 1e-9)), "int"]);
+}
+r.push(["Sal (g)", h * 0.01 + (v.t === "romana" ? prod * 0.005 : 0), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Como referencia, se cuentan unos <strong>30 g de harina por cada 100 g</strong> de producto, que da para una capa fina y un poco de margen. A partir de la harina, cada masa tiene su proporción:</p>
+<ul>
+<li><strong>Tempura:</strong> por cada 100 g de harina, unos 150 ml de agua muy fría y alrededor de un huevo por cada 120 g de harina. La harina floja (de repostería) o mezclada con un poco de maicena da una tempura más crujiente.</li>
+<li><strong>Con cerveza:</strong> por cada 100 g de harina, unos 140 ml de cerveza fría y una pizca de levadura química (3 %). El gas la hace más esponjosa.</li>
+<li><strong>A la romana:</strong> se pasa el producto por harina y después por huevo batido; un huevo da para unos 200 g de producto.</li>
+</ul>
+<code class="formula">harina = personas × gramos por persona × 0,3<br>agua de la tempura = harina × 1,5 · cerveza = harina × 1,4</code>
+<h2>Ejemplo</h2>
+<p>Para 4 personas con 150 g de verdura o gambas cada una (600 g), la tempura lleva unos <strong>180 g de harina, 270 ml de agua muy fría y 2 huevos</strong>.</p>
+<h2>Consejos</h2>
+<p>Mezcla la tempura justo antes de freír, con palillos y sin batir demasiado: los grumos son buenos, porque si se desarrolla el gluten queda gomosa. El agua tiene que estar helada (puedes poner cubitos). Fríe en tandas pequeñas con el aceite a 170–180 °C y escurre sobre rejilla o papel.</p>
+""",
+        "faq": [
+            ("¿Cuál es la proporción de la masa de tempura?", "Más o menos 1 parte de harina por 1,5 de agua muy fría, en volumen parecido, con un huevo por cada 120 g de harina. Debe quedar como una nata líquida con grumos."),
+            ("¿Por qué la tempura no queda crujiente?", "Suele ser porque el agua no estaba fría, se batió demasiado o el aceite no estaba bastante caliente. Freír demasiadas piezas a la vez también enfría el aceite."),
+            ("¿Cuánta harina necesito para rebozar calamares?", "Unos 30 g por cada 100 g de calamar. Para 600 g, unos 180 g de harina y 3 huevos si los haces a la romana."),
+        ],
+        "relacionadas": ["rendimiento-fritura-aceite", "cantidad-marisco-personas", "escalar-receta", "sustituir-huevos"],
+    },
+    {
+        "slug": "cafe-gramos-por-taza",
+        "titulo": "Calculadora de gramos de café por taza",
+        "titulo_seo": "Cuántos gramos de café por taza: cafetera italiana, de filtro, prensa o espresso",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos gramos de café molido y cuánta agua necesitas según la cafetera (italiana, de filtro, prensa francesa, espresso o V60) y las tazas.",
+        "palabras": ["cuantos gramos de cafe por taza", "proporcion cafe agua", "cafe cafetera italiana gramos", "ratio cafe filtro", "prensa francesa proporcion", "gramos cafe espresso"],
+        "intro": "Elige cómo preparas el café, cuántas tazas y de qué tamaño. Puedes ajustar la intensidad si te gusta más suave o más fuerte.",
+        "campos": [
+            {"id": "m", "etiqueta": "Método", "tipo": "opciones", "valor": "60", "opciones": [("60", "Cafetera de goteo o de filtro (60 g por litro)"), ("62.5", "Filtro manual V60 o Chemex (1:16)"), ("66.7", "Prensa francesa (1:15)"), ("110", "Cafetera italiana o moka (unos 110 g por litro)"), ("espresso", "Espresso (un café de unos 30 ml)")]},
+            {"id": "n", "etiqueta": "Tazas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "ml", "etiqueta": "Tamaño de cada taza", "valor": 150, "paso": "any", "min": 0, "unidad": "ml", "segun": {"m": {"60": "Tamaño de cada taza", "62.5": "Tamaño de cada taza", "66.7": "Tamaño de cada taza", "110": "Tamaño de cada taza", "espresso": None}}},
+            {"id": "i", "etiqueta": "Intensidad", "tipo": "opciones", "valor": "1", "opciones": [("0.85", "Más suave"), ("1", "Normal"), ("1.15", "Más fuerte")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas tazas quieres.";
+var i = Number(v.i);
+if (v.m === "espresso") {
+  var g = 8 * i * v.n;
+  return [["Café molido (g)", g, "num"], ["Café por taza (g)", 8 * i, "num"], ["Café en la taza (ml)", 30 * v.n, "int"],
+          ["Cucharadas soperas rasas (aprox.)", g / 7, "num"], ["Proporción", "1:2 (café : bebida)", "texto"]];
+}
+if (!(v.ml > 0)) return "Pon el tamaño de las tazas.";
+var agua = v.n * v.ml, gr = agua / 1000 * Number(v.m) * i;
+return [["Café molido (g)", gr, "num"], ["Agua (ml)", agua, "int"], ["Café por taza (g)", gr / v.n, "num"],
+        ["Cucharadas soperas rasas (aprox.)", gr / 7, "num"], ["Proporción café : agua", "1:" + (agua / gr).toFixed(1).replace(".", ","), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada método tiene una proporción de café y agua con la que suele salir equilibrado:</p>
+<ul>
+<li><strong>Goteo o filtro:</strong> unos 60 g de café por litro de agua (alrededor de 1:17), una de las proporciones más habituales para el café de filtro.</li>
+<li><strong>V60 o Chemex:</strong> 1:16, unos 62 g por litro.</li>
+<li><strong>Prensa francesa:</strong> 1:15, unos 67 g por litro, con molienda gruesa y 4 minutos de infusión.</li>
+<li><strong>Italiana o moka:</strong> el filtro se llena hasta arriba sin apretar, y sale bastante más concentrado: unos 110 g por litro de agua del depósito.</li>
+<li><strong>Espresso:</strong> unos 8 g por café (16 a 18 g para uno doble), con una bebida del doble de peso.</li>
+</ul>
+<code class="formula">gramos = litros de agua × gramos por litro × intensidad</code>
+<h2>Ejemplo</h2>
+<p>4 tazas de 150 ml en una cafetera de filtro son 600 ml de agua: 0,6 × 60 = <strong>36 g de café</strong>, unas 5 cucharadas soperas rasas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una cucharada sopera rasa de café molido pesa unos 7 g, pero cambia con la molienda. Si el café sale amargo y áspero, prueba a molerlo más grueso; si sale ácido y aguado, más fino o con algo más de café. Lo más preciso es pesarlo.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de café se ponen por taza?", "En cafetera de filtro, unos 9 g por taza de 150 ml. En espresso, de 7 a 9 g por café."),
+            ("¿Cuánto café lleva una cafetera italiana de 6 tazas?", "Una de 6 tazas tiene un depósito de unos 300 ml y su filtro admite unos 30 a 33 g de café molido. Se llena sin apretar."),
+            ("¿Cuántos gramos tiene una cucharada de café?", "Una cucharada sopera rasa de café molido tiene unos 7 g, y colmada, unos 10 g."),
+        ],
+        "relacionadas": ["cafe-cold-brew", "escalar-receta", "coste-receta-racion", "tiempo-hervir-agua"],
+    },
 ]
