@@ -2868,4 +2868,177 @@ return [["Turba (L)", t, "num"], ["Fibra de coco (L)", c, "num"], ["Perlita (L)"
         ],
         "relacionadas": ["tierra-macetas-litros", "compost-proporcion", "tierra-bancal-elevado", "germinacion-semillas-siembra"],
     },
+    {
+        "slug": "compostera-volumen-familia",
+        "titulo": "Calculadora del tamaño de la compostera según la familia",
+        "titulo_seo": "Qué tamaño de compostera necesito: litros según personas y restos de jardín",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros de compostera necesitas según las personas de casa, los restos de cocina y de jardín y el tiempo que tarda en madurar el compost.",
+        "palabras": ["tamaño compostera", "que compostera comprar", "litros compostera familia", "compostera 4 personas", "capacidad compostador", "compostera domestica tamaño"],
+        "intro": "Pon cuántos sois en casa, cuántos restos de cocina tira cada uno y los restos de jardín de una semana normal.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "kg", "etiqueta": "Restos de cocina por persona a la semana", "valor": 1.5, "paso": "any", "min": 0, "unidad": "kg",
+             "ayuda": "Pieles, restos de fruta y verdura, posos de café, cáscaras de huevo. Una persona suele tirar entre 1 y 2 kg a la semana."},
+            {"id": "jar", "etiqueta": "Restos de jardín a la semana (hojas, césped, poda fina)", "valor": 10, "paso": "any", "min": 0, "unidad": "L",
+             "ayuda": "Un cubo normal son 10 L. Si no tienes jardín, pon 0."},
+            {"id": "m", "etiqueta": "Meses que tarda en hacerse el compost", "valor": 6, "paso": "any", "min": 1, "max": 24, "unidad": "meses",
+             "ayuda": "Con buen volteo y humedad, de 4 a 6 meses; sin cuidarlo mucho, de 9 a 12."},
+        ],
+        "calculo": r"""
+if (!(v.p >= 1) || !(v.kg >= 0) || !(v.jar >= 0) || !(v.m >= 1)) return "Revisa los datos: las personas y los meses tienen que ser al menos 1.";
+var cocina = v.p * v.kg / 0.5;
+var sem = cocina + v.jar;
+if (!(sem > 0)) return "Pon algún resto de cocina o de jardín.";
+var semanas = v.m * 52 / 12;
+var aportado = sem * semanas;
+var cap = aportado * 0.5;
+var tallas = [220, 300, 400, 600, 800, 1000];
+var t = tallas.filter(function (x) { return x >= cap; })[0];
+var rec = t ? t + " L" : Math.ceil(cap / 1000) + " composteras de 1000 L (o un compostador de obra)";
+return [["Capacidad mínima de la compostera (L)", cap, "num"],
+        ["Tamaño comercial recomendado", rec, "texto"],
+        ["Restos que echas a la semana (L)", sem, "num"],
+        ["Restos en todo el ciclo (L)", aportado, "num"],
+        ["Compost maduro que obtendrás por ciclo (L, aprox.)", aportado * 0.3, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se pasan los restos de cocina a litros: los restos de cocina frescos pesan alrededor de <strong>medio kilo por litro</strong>. Se suman los restos de jardín y se multiplica por las semanas que tarda el compost en hacerse.</p>
+<code class="formula">Restos por semana (L) = personas × kg por persona / 0,5 + restos de jardín<br>Capacidad ≈ restos por semana × semanas del ciclo × 0,5</code>
+<p>El factor 0,5 se debe a que los restos van perdiendo volumen mientras se descomponen: al final del proceso ocupan un tercio o menos de lo que echaste. Así, la compostera no necesita guardar todo lo que tiras, sino más o menos la mitad.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de 4 personas que tira 1,5 kg por persona a la semana produce 6 kg de restos de cocina, unos 12 litros. Con 10 litros de restos de jardín son 22 L a la semana. En 6 meses (26 semanas) echan unos 570 L, así que la compostera debe tener <strong>unos 290 L</strong>: les sirve una de 300 L.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si tienes mucho césped u hojas en otoño, una sola compostera se te puede quedar pequeña: muchas familias usan dos, una que se llena y otra que madura. Para un piso con terraza, una vermicompostera con lombrices de 30 a 60 L basta para 2 o 3 personas. El compost que obtienes es aproximado, porque depende de la humedad y de lo que eches.</p>
+""",
+        "faq": [
+            ("¿Qué compostera necesita una familia de 4?", "Sin apenas jardín, una de 220 a 300 litros. Con jardín y césped, de 400 a 600 litros, o dos composteras que se van alternando."),
+            ("¿Cuánto compost sale de una compostera?", "Alrededor de un 30 % del volumen de restos que echas. De una compostera de 300 L llena salen unos 80–100 L de compost maduro."),
+            ("¿Cuánto tarda en hacerse el compost?", "De 4 a 6 meses si lo volteas, lo mantienes húmedo y mezclas restos verdes y secos. Sin voltearlo, puede tardar casi un año."),
+        ],
+        "relacionadas": ["compost-proporcion", "acolchado-mulching-volumen", "mezcla-sustrato-semilleros", "produccion-huerto"],
+    },
+    {
+        "slug": "fertirrigacion-dosis-abono",
+        "titulo": "Calculadora de fertirrigación: gramos de abono soluble por litro de riego",
+        "titulo_seo": "Fertirrigación: cuánto abono soluble echar por litro según ppm de nitrógeno o conductividad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los gramos de abono soluble por litro de agua de riego según las ppm de nitrógeno que quieres, la conductividad (CE) o una dosis fija.",
+        "palabras": ["fertirrigacion dosis", "gramos abono por litro", "ppm nitrogeno riego", "conductividad abono riego", "dosis abono soluble", "calculo fertirrigacion"],
+        "intro": "Elige cómo quieres fijar la dosis: por las ppm de nitrógeno, por la conductividad del agua o con los gramos por litro de la etiqueta. Si usas inyector o dosificador, pon su proporción.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Cómo quieres calcular la dosis", "tipo": "opciones", "valor": "ppm",
+             "opciones": [("ppm", "Por ppm de nitrógeno"), ("ce", "Por conductividad (CE)"), ("gl", "Gramos por litro de la etiqueta")]},
+            {"id": "n", "etiqueta": "Nitrógeno (N) del abono", "valor": 20, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "Es el primer número del NPK: en un 20-20-20, un 20 %."},
+            {"id": "ppm", "etiqueta": "Nitrógeno que quieres en el agua", "valor": 150, "paso": "any", "min": 0, "unidad": "ppm",
+             "ayuda": "Hortalizas en crecimiento: 100–200 ppm. Plántulas y plantas de interior: 50–100 ppm.",
+             "segun": {"modo": {"ppm": "Nitrógeno que quieres en el agua", "ce": None, "gl": None}}},
+            {"id": "ceo", "etiqueta": "Conductividad final que quieres", "valor": 1.8, "paso": "any", "min": 0, "unidad": "mS/cm",
+             "segun": {"modo": {"ppm": None, "ce": "Conductividad final que quieres", "gl": None}}},
+            {"id": "cea", "etiqueta": "Conductividad de tu agua sin abono", "valor": 0.6, "paso": "any", "min": 0, "unidad": "mS/cm",
+             "ayuda": "Mídela con un conductímetro. El agua del grifo suele estar entre 0,2 y 1 mS/cm."},
+            {"id": "f", "etiqueta": "Conductividad que sube 1 g/L de este abono", "valor": 1, "paso": "any", "min": 0.01, "unidad": "mS/cm",
+             "ayuda": "Viene en la ficha técnica del abono. Si no la tienes, deja 1: es lo habitual en los abonos solubles completos."},
+            {"id": "gl", "etiqueta": "Dosis de la etiqueta", "valor": 1, "paso": "any", "min": 0, "unidad": "g/L",
+             "segun": {"modo": {"ppm": None, "ce": None, "gl": "Dosis de la etiqueta"}}},
+            {"id": "lit", "etiqueta": "Litros de agua del depósito o de un riego", "valor": 200, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "iny", "etiqueta": "Proporción del inyector (1 : …)", "valor": 0, "paso": "any", "min": 0,
+             "ayuda": "Si usas un inyector o dosificador de 1:100, pon 100. Si mezclas el abono directamente en el agua de riego, deja 0."},
+        ],
+        "calculo": r"""
+if (!(v.lit > 0)) return "Pon los litros de agua del riego.";
+var g;
+if (v.modo === "ppm") {
+  if (!(v.n > 0)) return "Para calcular por ppm, el abono tiene que llevar nitrógeno: pon su porcentaje de N.";
+  g = v.ppm / (v.n * 10);
+} else if (v.modo === "ce") {
+  if (!(v.f > 0)) return "Pon cuánto sube la conductividad 1 g/L del abono.";
+  if (v.ceo <= v.cea) return "La conductividad que quieres tiene que ser mayor que la de tu agua sin abono.";
+  g = (v.ceo - v.cea) / v.f;
+} else {
+  g = v.gl;
+}
+if (!(g >= 0)) return "Revisa los datos.";
+var r = [["Abono por litro de agua de riego (g/L)", g, "num"],
+         ["Abono para todo el depósito (g)", g * v.lit, "num"],
+         ["Nitrógeno en el agua (ppm)", g * v.n * 10, "num"],
+         ["Conductividad final estimada (mS/cm)", v.cea + g * v.f, "num"]];
+if (v.iny > 0) {
+  r.splice(1, 0, ["Abono por litro de solución madre del inyector (g/L)", g * v.iny, "num"]);
+  if (g * v.iny > 250) r.push(["Aviso", "La solución madre pasa de 250 g/L: muchos abonos no se disuelven tanto. Usa un inyector de menos proporción o reparte en dos depósitos.", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una ppm es un miligramo por litro. Un abono con un 20 % de nitrógeno aporta 200 mg de N por cada gramo, así que se divide el nitrógeno que quieres entre lo que da cada gramo:</p>
+<code class="formula">g/L = ppm de N / (% de N × 10)<br>g/L = (CE que quieres − CE del agua) / CE que sube 1 g/L</code>
+<p>Si usas un inyector o dosificador de proporción 1:100, por cada litro de solución madre se riegan 100 litros, así que la solución madre tiene que ser 100 veces más concentrada.</p>
+<h2>Ejemplo</h2>
+<p>Para regar con 150 ppm de nitrógeno usando un abono 20-20-20: 150 / (20 × 10) = <strong>0,75 g por litro</strong>. En un depósito de 200 L son 150 g de abono. Si el agua tenía 0,6 mS/cm, la conductividad final será de unos 0,6 + 0,75 = 1,35 mS/cm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La conductividad es la forma más práctica de vigilar la concentración en el día a día: mide el agua que sale por el gotero. La mayoría de las hortalizas van bien entre 1,5 y 2,5 mS/cm; las plántulas, las fresas y las plantas de hoja, con menos. Si la conductividad del agua de drenaje sube mucho, el suelo está acumulando sales y conviene regar alguna vez solo con agua. La relación entre gramos y conductividad cambia con cada abono: si tienes la ficha técnica, usa su dato.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de abono soluble se echan por litro?", "Para la mayoría de hortalizas, entre 0,5 y 1,5 g por litro de agua de riego. En plantas de interior y semilleros, la mitad o menos."),
+            ("¿Qué son las ppm de nitrógeno?", "Miligramos de nitrógeno por litro de agua. Con un abono 20-20-20, 1 g/L da 200 ppm de N."),
+            ("¿Qué conductividad debe tener el agua de riego con abono?", "Para hortalizas, en general entre 1,5 y 2,5 mS/cm; para plántulas y cultivos sensibles a la sal, entre 0,8 y 1,5 mS/cm."),
+        ],
+        "relacionadas": ["abono-npk", "goteo-tiempo-riego", "necesidades-riego-eto", "riego-macetas-frecuencia"],
+    },
+    {
+        "slug": "invernadero-ventilacion-renovaciones",
+        "titulo": "Calculadora de ventilación de un invernadero: caudal, ventiladores y ventanas",
+        "titulo_seo": "Ventilación de un invernadero: renovaciones por hora, caudal y número de ventiladores",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el caudal de aire que necesita tu invernadero según su tamaño y las renovaciones por hora, cuántos ventiladores poner y cuánta ventana abrir.",
+        "palabras": ["ventilacion invernadero", "renovaciones por hora invernadero", "ventilador invernadero caudal", "cuantas ventanas invernadero", "extractor invernadero", "calculo ventilacion invernadero"],
+        "intro": "Pon las medidas del invernadero, la época del año y el caudal de los ventiladores que quieres usar.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "h", "etiqueta": "Altura media", "valor": 2.8, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "La media entre la altura del lateral y la de la cumbrera."},
+            {"id": "ren", "etiqueta": "Época", "tipo": "opciones", "valor": "ver",
+             "opciones": [("ver", "Verano: quitar calor (60 renovaciones/hora)"), ("pri", "Primavera y otoño (30 renovaciones/hora)"),
+                          ("inv", "Invierno: solo quitar humedad (10 renovaciones/hora)"), ("per", "Otro número de renovaciones")]},
+            {"id": "rp", "etiqueta": "Renovaciones por hora", "valor": 40, "paso": "any", "min": 0,
+             "segun": {"ren": {"ver": None, "pri": None, "inv": None, "per": "Renovaciones por hora"}}},
+            {"id": "q", "etiqueta": "Caudal de cada ventilador", "valor": 5000, "paso": "any", "min": 0, "unidad": "m³/h",
+             "ayuda": "Viene en la ficha del ventilador. Usa el caudal con algo de presión, no el máximo «a boca libre»."},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.a > 0) || !(v.h > 0)) return "Pon el largo, el ancho y la altura del invernadero.";
+var R = {ver: 60, pri: 30, inv: 10};
+var n = v.ren === "per" ? v.rp : R[v.ren];
+if (!(n > 0)) return "Pon un número de renovaciones por hora mayor que cero.";
+var vol = v.l * v.a * v.h, suelo = v.l * v.a;
+var caudal = vol * n;
+var r = [["Caudal de aire necesario (m³/h)", caudal, "num"],
+         ["Volumen del invernadero (m³)", vol, "num"],
+         ["Caudal por minuto (m³/min)", caudal / 60, "num"]];
+if (v.q > 0) r.push(["Ventiladores necesarios", Math.ceil(caudal / v.q - 1e-9), "int"]);
+r.push(["Superficie de ventanas para ventilación natural (m², 20 % del suelo)", suelo * 0.2, "num"]);
+r.push(["Superficie de ventanas mínima (m², 15 % del suelo)", suelo * 0.15, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una renovación es cambiar una vez todo el aire del invernadero. El caudal necesario es el volumen del invernadero por las renovaciones que quieres en una hora:</p>
+<code class="formula">Volumen = largo × ancho × altura media<br>Caudal (m³/h) = volumen × renovaciones por hora<br>Ventiladores = caudal / caudal de cada ventilador</code>
+<p>Como referencia orientativa, en verano se busca cambiar el aire aproximadamente una vez por minuto (60 renovaciones por hora) para que la temperatura dentro no suba mucho más que fuera. En primavera y otoño basta con la mitad, y en invierno solo se ventila para quitar humedad y evitar hongos.</p>
+<h2>Ejemplo</h2>
+<p>Un invernadero de 10 × 6 m con 2,8 m de altura media tiene 168 m³. En verano necesita 168 × 60 = <strong>10 080 m³/h</strong>: con ventiladores de 5000 m³/h, harían falta 3. Si se ventila solo con ventanas, conviene que sumen unos 12 m² (el 20 % de los 60 m² de suelo).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Coloca los ventiladores en un extremo y las entradas de aire en el contrario, para que el aire cruce todo el invernadero. En la ventilación natural funcionan mejor las ventanas cenitales (arriba) combinadas con laterales, porque el aire caliente sube. En zonas de mucho sol, la ventilación sola no basta: hace falta también malla de sombreo o encalado.</p>
+""",
+        "faq": [
+            ("¿Cuántas renovaciones de aire necesita un invernadero?", "En verano, alrededor de una por minuto (60 por hora). En primavera y otoño, unas 30 por hora, y en invierno, de 5 a 10 por hora para quitar humedad."),
+            ("¿Cuánta ventana necesita un invernadero?", "Para ventilar sin ventiladores, las ventanas deben sumar entre el 15 y el 25 % de la superficie de suelo, mejor con parte de ellas en el techo."),
+            ("¿Dónde se pone el ventilador del invernadero?", "En una pared extrema, sacando el aire, con la entrada de aire en la pared contraria. Así el aire recorre todo el invernadero."),
+        ],
+        "relacionadas": ["invernadero-calefaccion", "sombreo-malla-invernadero", "grados-dia-cultivo", "helada-proteccion-cultivos"],
+    },
 ]

@@ -3003,4 +3003,113 @@ return [["Carne en crudo con hueso (kg)", kg, "num"], [D[2], Math.max(1, Math.ce
         ],
         "relacionadas": ["cantidad-carne-barbacoa-personas", "tiempo-coccion-carne", "temperatura-interna-carne", "tiempo-reposo-carne"],
     },
+    {
+        "slug": "bizcocho-molde-cantidades",
+        "titulo": "Calculadora de cantidades de bizcocho según el tamaño del molde",
+        "titulo_seo": "Cantidades de un bizcocho según el molde: huevos, harina, azúcar y levadura",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los huevos, la harina, el azúcar, el aceite, la leche y la levadura de un bizcocho para tu molde redondo, cuadrado, rectangular o de plum cake.",
+        "palabras": ["cantidades bizcocho molde", "bizcocho molde 24 cm", "cuantos huevos bizcocho", "receta bizcocho segun molde", "bizcocho molde rectangular cantidades", "ingredientes bizcocho"],
+        "intro": "Elige la forma del molde y pon sus medidas. La receta base es un bizcocho esponjoso sencillo de aceite y leche.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma del molde", "tipo": "opciones", "valor": "red",
+             "opciones": [("red", "Redondo"), ("cua", "Cuadrado o rectangular"), ("plu", "Alargado de plum cake")]},
+            {"id": "d", "etiqueta": "Diámetro", "valor": 24, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"f": {"red": "Diámetro", "cua": "Largo", "plu": "Largo"}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 20, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"f": {"red": None, "cua": "Ancho", "plu": "Ancho"}}},
+        ],
+        "calculo": r"""
+if (!(v.d > 0) || (v.f !== "red" && !(v.a > 0))) return "Pon las medidas del molde.";
+var area = v.f === "red" ? Math.PI * Math.pow(v.d / 2, 2) : v.d * v.a;
+var k = area / (Math.PI * 11 * 11);
+if (v.f === "plu") k *= 1.5;
+var h = 4 * k;
+var hu = Math.max(1, Math.round(h));
+return [["Huevos (medianos)", hu, "int"],
+        ["Huevo exacto (g sin cáscara, 50 g por huevo)", h * 50, "num"],
+        ["Harina de trigo (g)", 200 * k, "num"],
+        ["Azúcar (g)", 200 * k, "num"],
+        ["Aceite de girasol o de oliva suave (ml)", 100 * k, "num"],
+        ["Leche (ml)", 120 * k, "num"],
+        ["Levadura química (g)", 16 * k, "num"],
+        ["Factor respecto a un molde redondo de 22 cm", k, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base es para un <strong>molde redondo de 22 cm</strong>: 4 huevos, 200 g de harina, 200 g de azúcar, 100 ml de aceite, 120 ml de leche y un sobre de levadura química (16 g). Para que el bizcocho salga con la misma altura, las cantidades se multiplican por la relación entre la superficie de tu molde y la del molde base:</p>
+<code class="formula">Superficie del molde redondo = π × (diámetro / 2)²<br>Superficie del rectangular = largo × ancho<br>Factor = superficie de tu molde / 380 cm²</code>
+<p>Los moldes de plum cake son estrechos y se llenan mucho más alto, así que su factor se multiplica por 1,5.</p>
+<h2>Ejemplo</h2>
+<p>Un molde redondo de 24 cm tiene π × 12² = 452 cm², un 19 % más que el de 22 cm. Lleva 4,8 huevos (en la práctica, <strong>5 huevos</strong>), 238 g de harina, 238 g de azúcar, 119 ml de aceite, 143 ml de leche y 19 g de levadura.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el número de huevos no sale redondo, redondea y ajusta un poco la leche: medio huevo más o menos no estropea el bizcocho. Llena el molde hasta la mitad o dos tercios como mucho, porque sube. Con un molde más grande el bizcocho tarda algo más en hacerse: pínchalo con un palillo en el centro y sácalo cuando salga limpio, normalmente a 180 °C entre 30 y 45 minutos.</p>
+""",
+        "faq": [
+            ("¿Cuántos huevos lleva un bizcocho de molde de 24 cm?", "Con esta receta, unos 5 huevos, 240 g de harina y 240 g de azúcar. Un molde de 20 cm lleva unos 3 huevos."),
+            ("¿Cómo adapto la receta a un molde rectangular?", "Calcula la superficie (largo × ancho) y compárala con la del molde de la receta. Un molde de 30 × 20 cm (600 cm²) lleva un 58 % más que uno redondo de 22 cm."),
+            ("¿Cuánto tiempo de horno necesita un bizcocho?", "A 180 °C, con calor arriba y abajo, entre 30 y 45 minutos según el tamaño. Uno de plum cake, más alto, puede necesitar 50 o 60 minutos."),
+        ],
+        "relacionadas": ["cambiar-molde-receta", "escalar-receta", "sustituir-huevos", "horno-convencional-ventilador"],
+    },
+    {
+        "slug": "caldo-huesos-proporciones",
+        "titulo": "Calculadora de caldo casero: agua, huesos, carne y verduras",
+        "titulo_seo": "Proporciones para hacer caldo casero de pollo, de huesos, de pescado o de verduras",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el agua, los huesos o la carne, las verduras y el tiempo para hacer los litros de caldo casero que quieres: pollo, ternera, pescado o verduras.",
+        "palabras": ["proporcion caldo casero", "cuanta agua para caldo", "caldo de huesos cantidades", "caldo de pollo litros", "fumet pescado proporciones", "caldo de verduras cantidades"],
+        "intro": "Elige el tipo de caldo y cuántos litros quieres que te queden al final.",
+        "campos": [
+            {"id": "l", "etiqueta": "Litros de caldo que quieres al final", "valor": 3, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "t", "etiqueta": "Tipo de caldo", "tipo": "opciones", "valor": "pol",
+             "opciones": [("pol", "Pollo o gallina"), ("ter", "Huesos de ternera o cocido"), ("pes", "Pescado (fumet)"), ("ver", "Verduras")]},
+            {"id": "olla", "etiqueta": "Cómo lo cueces", "tipo": "opciones", "valor": "nor",
+             "opciones": [("nor", "Olla normal, a fuego suave"), ("exp", "Olla exprés")]},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros de caldo que quieres.";
+var D = {
+  pol: {evap: 1.3, hu: 0.5, ver: 0.15, h: "2 a 3 horas", he: "40 minutos", nom: "Carcasas, alas o media gallina (kg)"},
+  ter: {evap: 1.5, hu: 0.6, ver: 0.15, h: "4 a 6 horas", he: "1 hora y media", nom: "Huesos de ternera, rodilla y caña (kg)"},
+  pes: {evap: 1.1, hu: 0.4, ver: 0.1, h: "25 a 30 minutos", he: "no recomendable (se enturbia)", nom: "Espinas y cabezas de pescado blanco (kg)"},
+  ver: {evap: 1.2, hu: 0, ver: 0.5, h: "45 minutos a 1 hora", he: "15 minutos", nom: ""}
+};
+var d = D[v.t];
+var evap = v.olla === "exp" ? 1.05 : d.evap;
+var agua = v.l * evap;
+var r = [["Agua al empezar (L)", agua, "num"]];
+if (d.hu > 0) r.push([d.nom, agua * d.hu, "num"]);
+var vk = agua * d.ver;
+r.push(["Verduras en total (kg)", vk, "num"]);
+r.push(["· Zanahoria (g)", vk * 1000 * 0.3, "num"]);
+r.push(["· Puerro (g)", vk * 1000 * 0.3, "num"]);
+r.push(["· Cebolla (g)", vk * 1000 * 0.25, "num"]);
+r.push(["· Apio o chirivía (g)", vk * 1000 * 0.15, "num"]);
+r.push(["Tiempo de cocción", v.olla === "exp" ? d.he : d.h, "texto"]);
+r.push(["Sal al final, para probar (g, unos 6 g/L)", v.l * 6, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un caldo cocido a fuego suave pierde agua por evaporación, así que hay que empezar con más agua de la que quieres al final. Las proporciones de la calculadora son las habituales de la cocina casera:</p>
+<ul>
+<li><strong>Pollo o gallina</strong>: medio kilo de carcasas o carne con hueso por litro de agua; se empieza con un 30 % más de agua y se cuece de 2 a 3 horas.</li>
+<li><strong>Huesos de ternera</strong>: 600 g de huesos por litro, un 50 % más de agua y de 4 a 6 horas, para sacar la gelatina.</li>
+<li><strong>Pescado</strong>: 400 g de espinas y cabezas por litro y solo 25–30 minutos; si se cuece más, amarga.</li>
+<li><strong>Verduras</strong>: medio kilo de verduras por litro y menos de una hora.</li>
+</ul>
+<p>En los caldos de carne y pescado se añaden unos 150 g de verduras por litro de agua (100 g en el de pescado), repartidos entre zanahoria, puerro, cebolla y apio. En la olla exprés casi no se evapora, así que basta con un 5 % más de agua.</p>
+<h2>Ejemplo</h2>
+<p>Para 3 litros de caldo de pollo en olla normal se empieza con 3 × 1,3 = <strong>3,9 L de agua</strong>, 1,95 kg de carcasas o gallina y unos 585 g de verduras (175 g de zanahoria, 175 g de puerro, 146 g de cebolla y 88 g de apio), y se cuece de 2 a 3 horas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Empieza siempre con agua fría y quita la espuma de los primeros minutos para que el caldo salga limpio. Que hierva muy suave, sin borbotones. Sala al final, cuando ya tengas los litros que querías, porque al reducirse se concentra la sal. Si queda menos caldo del previsto, añade agua caliente; si queda más, redúcelo a fuego vivo sin tapa.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua se pone para hacer caldo?", "Para un caldo de pollo en olla normal, alrededor de un 30 % más de los litros que quieres al final; para uno de huesos que cuece muchas horas, un 50 % más."),
+            ("¿Cuántos huesos hacen falta por litro de caldo?", "Unos 500–600 g de huesos o carcasas por litro de agua. Con menos, el caldo queda flojo."),
+            ("¿Cuánto tiempo se cuece un caldo de pescado?", "Entre 25 y 30 minutos desde que empieza a hervir. Más tiempo saca sabores amargos de las espinas."),
+        ],
+        "relacionadas": ["olla-express-tiempos", "coccion-legumbres", "salmuera-sal", "escalar-receta"],
+    },
 ]
