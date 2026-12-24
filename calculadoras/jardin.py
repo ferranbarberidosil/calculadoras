@@ -745,4 +745,252 @@ return [["Altura manométrica total (m)", H, "num"],
         ],
         "relacionadas": ["goteo-tiempo-riego", "litros-por-minuto-caudal", "potencia-electrica-energia"],
     },
+    {
+        "slug": "produccion-huerto",
+        "titulo": "Calculadora de producción de un huerto",
+        "titulo_seo": "Cuánto produce un huerto: kilos de tomates, pimientos o patatas por metro cuadrado",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos dará tu huerto según los metros cuadrados y el cultivo, cuántas plantas caben y cuánto recogerás cada semana.",
+        "palabras": ["produccion huerto", "cuanto produce una tomatera", "kilos por metro cuadrado huerto", "rendimiento huerto urbano", "cuantos metros de huerto para una familia", "cosecha huerto kilos"],
+        "intro": "Pon los metros cuadrados que dedicas a un cultivo. Si tienes varios, calcula cada uno por separado y suma.",
+        "campos": [
+            {"id": "cul", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "tomate",
+             "opciones": [("tomate", "Tomate"), ("pimiento", "Pimiento"), ("berenjena", "Berenjena"), ("calabacin", "Calabacín"), ("pepino", "Pepino"),
+                          ("lechuga", "Lechuga"), ("judia", "Judía verde"), ("patata", "Patata"), ("cebolla", "Cebolla"), ("zanahoria", "Zanahoria"),
+                          ("ajo", "Ajo"), ("fresa", "Fresa")]},
+            {"id": "m2", "etiqueta": "Superficie del cultivo", "valor": 10, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "man", "etiqueta": "Cuidados y clima", "tipo": "opciones", "valor": "normal",
+             "opciones": [("bajo", "Pocos cuidados o mal año"), ("normal", "Normales"), ("alto", "Muy buenos (riego, abono y sol)")]},
+            {"id": "per", "etiqueta": "Personas en casa", "valor": 3, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.m2 > 0)) return "Pon los metros cuadrados del cultivo.";
+if (!(v.per >= 1)) return "Pon cuántas personas sois en casa.";
+var C = {tomate: [5, 2.5, 10], pimiento: [3, 3, 10], berenjena: [3, 2.5, 10], calabacin: [5, 1, 10], pepino: [5, 2, 8],
+         lechuga: [3, 10, 2], judia: [1.5, 10, 6], patata: [3, 4, 1], cebolla: [3, 25, 1], zanahoria: [3, 60, 2],
+         ajo: [1, 25, 1], fresa: [1, 6, 8]}[v.cul];
+var f = {bajo: 0.6, normal: 1, alto: 1.4}[v.man];
+var kg = C[0] * v.m2 * f, pl = C[1] * v.m2;
+var r = [["Cosecha de la temporada (kg)", kg, "num"], ["Plantas que caben (aprox.)", pl, "int"],
+         ["Kilos por persona", kg / v.per, "num"], ["Kilos por planta", kg / pl, "num"]];
+if (C[2] > 1) r.splice(2, 0, ["Kilos por semana durante la cosecha (" + C[2] + " semanas)", kg / C[2], "num"]);
+else r.splice(2, 0, ["Cosecha", "Se recoge de una vez; se guarda bien en un sitio fresco y seco.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica la superficie por un rendimiento medio de huerto familiar en kilos por metro cuadrado y temporada, y se ajusta según los cuidados (×0,6 con pocos cuidados, ×1,4 con muy buenos):</p>
+<code class="formula">cosecha = m² · kg por m² · ajuste &nbsp;&nbsp; plantas = m² · plantas por m²</code>
+<p>Rendimientos orientativos: tomate y calabacín, 5 kg/m²; pepino, 5; pimiento, berenjena, lechuga, patata, cebolla y zanahoria, 3; judía verde, 1,5; ajo y fresa, 1.</p>
+<h2>Ejemplo</h2>
+<p>10 m² de tomateras con cuidados normales: 10 · 5 = <strong>50 kg</strong> en la temporada, de unas 25 plantas. Repartidos en unas 10 semanas de recogida, son 5 kg a la semana.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Son medias de huertos familiares: un huerto profesional con riego por goteo e invernadero da bastante más, y uno en sombra o con plagas, menos. Las verduras de recogida continua (tomate, pimiento, calabacín, judía) producen durante semanas; las de raíz y bulbo (patata, cebolla, ajo) se cosechan de una vez.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da una tomatera?", "Una tomatera bien cuidada da entre 2 y 4 kg en la temporada; las variedades de cherry, algo menos en peso pero muchos más frutos."),
+            ("¿Cuántos metros de huerto necesita una familia?", "Para tener verdura fresca casi todo el verano, una familia de 3 o 4 personas suele apañarse con 30-50 m² bien aprovechados. Para autoabastecerse todo el año hacen falta 100 m² o más."),
+            ("¿Cuántas plantas de calabacín pongo?", "Pocas: cada planta ocupa casi un metro cuadrado y da varios kilos. Para una familia, 2 o 3 plantas suelen bastar."),
+        ],
+        "relacionadas": ["marco-plantacion", "calendario-siembra-cosecha", "riego-jardin-litros", "rendimiento-cosecha-hectarea"],
+    },
+    {
+        "slug": "colmena-miel",
+        "titulo": "Calculadora de producción de miel por colmena",
+        "titulo_seo": "Cuánta miel da una colmena: kilos, tarros e ingresos según el número de colmenas",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de miel y cuántos tarros sacarás según el número de colmenas y lo que da cada una, y cuánto puedes ganar al venderla.",
+        "palabras": ["cuanta miel da una colmena", "produccion de miel por colmena", "kilos de miel por colmena", "rentabilidad colmenas", "apicultura ingresos", "tarros de miel"],
+        "intro": "La media en España ronda los 11 kg de miel por colmena y año, pero varía mucho según la floración, la lluvia y el manejo. Si sabes lo que te dieron otros años, usa esa cifra.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de colmenas", "valor": 10, "paso": 1, "min": 0},
+            {"id": "kg", "etiqueta": "Miel por colmena y año", "valor": 11, "paso": "any", "min": 0, "unidad": "kg",
+             "ayuda": "Unos 8-12 kg en colmenas fijas de aficionado; 20 kg o más en trashumancia."},
+            {"id": "tarro", "etiqueta": "Tamaño del tarro", "tipo": "opciones", "valor": "500",
+             "opciones": [("250", "250 g"), ("500", "500 g"), ("1000", "1 kg")]},
+            {"id": "precio", "etiqueta": "Precio de venta", "valor": 10, "paso": "any", "min": 0, "unidad": "€/kg"},
+            {"id": "coste", "etiqueta": "Gastos por colmena y año", "valor": 40, "paso": "any", "min": 0, "unidad": "€",
+             "ayuda": "Tratamientos contra la varroa, alimentación, cera, tarros, desplazamientos…"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas colmenas tienes.";
+if (v.kg < 0 || v.precio < 0 || v.coste < 0) return "Los valores no pueden ser negativos.";
+var tot = v.n * v.kg, ing = tot * v.precio, gas = v.n * v.coste;
+return [["Miel al año (kg)", tot, "num"], ["Tarros", Math.floor(tot * 1000 / Number(v.tarro)), "int"],
+        ["Ingresos por la venta", ing, "eur"], ["Gastos", gas, "eur"], ["Beneficio", ing - gas, "eur"],
+        ["Beneficio por colmena", (ing - gas) / v.n, "eur"],
+        ["Cera de opérculo (kg, aprox.)", tot * 0.015, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">miel = colmenas · kg por colmena &nbsp;&nbsp; beneficio = miel · precio − colmenas · gastos por colmena</code>
+<p>La cera de los opérculos que se cortan al extraer la miel ronda el 1-2 % del peso de la miel; se toma un 1,5 %.</p>
+<h2>De dónde sale la media</h2>
+<p>Según los indicadores del sector apícola del Ministerio de Agricultura, Pesca y Alimentación (MAPA), en 2021 se produjeron en España 34 065 toneladas de miel con unos 3,05 millones de colmenas registradas: alrededor de <strong>11 kg por colmena</strong>. En 2024 la producción fue de 33 134 toneladas, tras dos años muy bajos por la sequía. Los apicultores profesionales que trasladan las colmenas a distintas floraciones sacan bastante más.</p>
+<h2>Ejemplo</h2>
+<p>10 colmenas a 11 kg son <strong>110 kg</strong> de miel, 220 tarros de medio kilo. Vendidos a 10 €/kg son 1100 €; con 40 € de gastos por colmena, quedan 700 € de beneficio.</p>
+<h2>Ten en cuenta</h2>
+<p>Hay que dejar a las abejas miel suficiente para el invierno. En España todas las colmenas tienen que estar inscritas en el registro de explotaciones ganaderas (REGA) de tu comunidad autónoma, y para vender miel hay que cumplir las normas de etiquetado y de sanidad.</p>
+""",
+        "faq": [
+            ("¿Cuánta miel da una colmena al año?", "En España, de media, unos 11 kg, con años mucho peores en sequía. Una colmena fuerte en una buena zona puede dar 20-30 kg."),
+            ("¿Cuántas colmenas puede tener un aficionado?", "Depende de la comunidad autónoma: muchas consideran autoconsumo hasta unas 15 colmenas, pero todas deben registrarse. Consulta las normas de tu comunidad."),
+            ("¿Cuándo se cosecha la miel?", "Normalmente al final de las floraciones principales, de finales de primavera a final del verano, cuando la mayoría de los panales están operculados."),
+        ],
+        "relacionadas": ["gallinas-huevos", "rendimiento-cosecha-hectarea", "margen-beneficio"],
+    },
+    {
+        "slug": "cal-suelo-ph",
+        "titulo": "Calculadora de cal para subir el pH del suelo",
+        "titulo_seo": "Cuánta cal echar para subir el pH del suelo del huerto o el jardín",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de caliza, dolomita o cal hacen falta para subir el pH de un suelo ácido según su textura, su materia orgánica y la superficie.",
+        "palabras": ["cal para subir ph suelo", "encalado", "cuanta cal echar al huerto", "subir ph tierra", "caliza agricola dosis", "dolomita jardin", "suelo acido"],
+        "intro": "Pon el pH que tiene tu suelo (con un análisis o un medidor) y el que quieres. La textura y la materia orgánica cambian mucho la dosis: un suelo arcilloso necesita bastante más cal que uno arenoso.",
+        "campos": [
+            {"id": "ph", "etiqueta": "pH actual del suelo", "valor": 5.5, "paso": "any", "min": 4.5, "max": 6.5},
+            {"id": "obj", "etiqueta": "pH que quieres", "valor": 6.5, "paso": "any", "min": 4.5, "max": 6.5,
+             "ayuda": "La mayoría de las hortalizas y el césped van bien entre 6 y 6,5."},
+            {"id": "tex", "etiqueta": "Textura del suelo", "tipo": "opciones", "valor": "franco",
+             "opciones": [("arena", "Arenoso (suelto, no hace bola)"), ("franco", "Franco (intermedio)"), ("arcilla", "Arcilloso (pegajoso, hace bola)")]},
+            {"id": "mo", "etiqueta": "Color y materia orgánica", "tipo": "opciones", "valor": "clara",
+             "opciones": [("clara", "Tierra clara, poca materia orgánica"), ("oscura", "Tierra oscura, mucha materia orgánica")]},
+            {"id": "mat", "etiqueta": "Producto", "tipo": "opciones", "valor": "caliza",
+             "opciones": [("caliza", "Caliza agrícola (carbonato cálcico)"), ("dolomita", "Dolomita (con magnesio)"), ("apagada", "Cal apagada (hidróxido cálcico)"), ("viva", "Cal viva (óxido cálcico)")]},
+            {"id": "m2", "etiqueta": "Superficie", "valor": 100, "paso": "any", "min": 0, "unidad": "m²"},
+        ],
+        "calculo": r"""
+if (!(v.ph >= 4.5 && v.ph <= 6.5) || !(v.obj >= 4.5 && v.obj <= 6.5)) return "Los pH tienen que estar entre 4,5 y 6,5 para este cálculo.";
+if (v.obj <= v.ph) return "El pH que quieres tiene que ser mayor que el actual. Para bajarlo se usa azufre, no cal.";
+if (!(v.m2 > 0)) return "Pon la superficie en metros cuadrados.";
+var T = {clara: {arena: [4000, 3000, 2000, 500, 0], franco: [6000, 5000, 3000, 1000, 0], arcilla: [8000, 7000, 5000, 2000, 0]},
+         oscura: {arena: [6000, 5000, 3000, 1000, 0], franco: [8000, 6000, 4000, 2000, 0], arcilla: [10000, 8000, 6000, 3000, 0]}}[v.mo][v.tex];
+var N = function (p) { var i = Math.min(3, Math.floor((p - 4.5) / 0.5)), x = (p - 4.5 - 0.5 * i) / 0.5; return T[i] + (T[i + 1] - T[i]) * x; };
+var kgha = (N(v.ph) - N(v.obj)) * 0.4536 / 0.4047;
+var f = {caliza: 1, dolomita: 0.92, apagada: 0.74, viva: 0.56}[v.mat];
+var gm2 = kgha * f / 10, tot = gm2 * v.m2 / 1000;
+var r = [["Producto necesario (kg)", tot, "num"], ["Dosis (g por m²)", gm2, "int"], ["Dosis (kg por hectárea)", kgha * f, "int"],
+         ["Equivalente en caliza (g por m²)", kgha / 10, "int"]];
+if (kgha * f > 2000) r.push(["Consejo", "Es una dosis alta: repártela en dos aplicaciones, una este año y otra el siguiente.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>De dónde salen las cifras</h2>
+<p>Se usa la tabla orientativa de la Extensión de la Universidad Estatal de Colorado («Changing Soil pH»), que da la caliza necesaria para llevar el suelo a pH 6,5 según el pH de partida, la textura y la materia orgánica. Por ejemplo, para un suelo franco claro: 6000 libras por acre desde pH 4,5, 5000 desde 5,0, 3000 desde 5,5 y 1000 desde 6,0. Entre esos puntos se interpola y se pasa a kilos por hectárea (1 lb/acre = 1,12 kg/ha):</p>
+<code class="formula">caliza = dosis(pH actual) − dosis(pH deseado) &nbsp;&nbsp; producto = caliza · factor</code>
+<p>Los factores para otros productos, por su poder neutralizante frente al carbonato cálcico, son 0,92 para la dolomita, 0,74 para la cal apagada y 0,56 para la cal viva.</p>
+<h2>Ejemplo</h2>
+<p>100 m² de suelo franco claro a pH 5,5 que quieres subir a 6,5 con caliza: 3000 lb/acre = 3363 kg/ha = 336 g/m², es decir, unos <strong>33,6 kg</strong> de caliza.</p>
+<h2>Cómo aplicarla</h2>
+<p>Esparce la cal en otoño o invierno, mézclala con los primeros 15-20 cm de tierra y riega. Tarda meses en hacer efecto, así que vuelve a medir el pH al año. La cal viva y la apagada actúan más deprisa, pero queman las plantas y la piel: no las eches con cultivos y usa guantes y gafas. Para una dosis exacta, lo mejor es un análisis de suelo con la necesidad de cal.</p>
+""",
+        "faq": [
+            ("¿Cada cuánto hay que echar cal?", "Normalmente cada 3 o 4 años, cuando un análisis vuelva a dar el pH bajo. Echar cal de más puede subir el pH demasiado y bloquear nutrientes como el hierro."),
+            ("¿Caliza o dolomita?", "La dolomita aporta además magnesio, útil si el análisis muestra que falta. Si no, la caliza agrícola es la opción normal y más barata."),
+            ("¿Se puede echar cal y abono a la vez?", "Mejor no con abonos nitrogenados amoniacales ni con estiércol fresco, porque se pierde nitrógeno. Separa las aplicaciones unas semanas."),
+        ],
+        "relacionadas": ["abono-npk", "ph-concentracion", "compost-proporcion", "semillas-cesped"],
+    },
+    {
+        "slug": "arboles-sombra-tiempo",
+        "titulo": "Cuántos años tarda un árbol en dar sombra",
+        "titulo_seo": "Cuánto tarda en crecer un árbol de sombra: años según la especie",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos años tardará un árbol en llegar a la altura que quieres para dar sombra según su especie, su tamaño al plantarlo y los cuidados.",
+        "palabras": ["cuanto tarda en crecer un arbol", "arboles de sombra rapido crecimiento", "cuanto crece un arbol al año", "arbol que de sombra rapido", "crecimiento paulownia", "cuanto crece un platano de sombra"],
+        "intro": "Elige la especie y pon la altura que tiene el árbol al plantarlo. Para sentarse debajo a la sombra, suele hacer falta un árbol de al menos 4 o 5 metros.",
+        "campos": [
+            {"id": "esp", "etiqueta": "Especie", "tipo": "opciones", "valor": "platano",
+             "opciones": [("paulownia", "Paulownia (muy rápido, 1,5 m/año)"), ("chopo", "Chopo o álamo (1 m/año)"), ("platano", "Plátano de sombra (60 cm/año)"),
+                          ("morera", "Morera sin fruto (60 cm/año)"), ("acacia", "Falsa acacia o mimosa (60 cm/año)"), ("fresno", "Fresno (50 cm/año)"),
+                          ("tilo", "Tilo o almez (40 cm/año)"), ("roble", "Roble (30 cm/año)"), ("olivo", "Olivo, encina o algarrobo (20 cm/año)"), ("otro", "Otra (pongo yo el crecimiento)")]},
+            {"id": "crec", "etiqueta": "Crecimiento al año", "valor": 50, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"esp": {"paulownia": None, "chopo": None, "platano": None, "morera": None, "acacia": None, "fresno": None, "tilo": None, "roble": None, "olivo": None}}},
+            {"id": "ini", "etiqueta": "Altura al plantarlo", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "obj", "etiqueta": "Altura que quieres", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "cond", "etiqueta": "Condiciones", "tipo": "opciones", "valor": "normal",
+             "opciones": [("malas", "Secano, suelo pobre o mucho viento"), ("normal", "Normales"), ("buenas", "Riego, buen suelo y sol")]},
+        ],
+        "calculo": r"""
+var c = {paulownia: 150, chopo: 100, platano: 60, morera: 60, acacia: 60, fresno: 50, tilo: 40, roble: 30, olivo: 20}[v.esp];
+if (v.esp === "otro") c = v.crec;
+if (!(c > 0)) return "Pon cuánto crece al año en centímetros.";
+if (v.ini < 0 || !(v.obj > 0)) return "Pon las alturas en metros.";
+c = c * {malas: 0.6, normal: 1, buenas: 1.3}[v.cond] / 100;
+if (v.obj <= v.ini) return "El árbol ya tiene esa altura o más.";
+var anios = (v.obj - v.ini) / c;
+return [["Años para llegar a esa altura", anios, "anios"], ["Crecimiento al año (m)", c, "num"],
+        ["Altura en 5 años (m)", v.ini + 5 * c, "num"], ["Altura en 10 años (m)", v.ini + 10 * c, "num"],
+        ["Diámetro de copa a esa altura (m, aprox.)", v.obj * 0.6, "num"],
+        ["Sombra a mediodía en verano (m², aprox.)", Math.PI * Math.pow(v.obj * 0.3, 2), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">años = (altura deseada − altura al plantar) / crecimiento al año</code>
+<p>El crecimiento anual es una media orientativa de los primeros años, que son los de crecimiento más rápido, y se ajusta según las condiciones (×0,6 en secano o suelo pobre, ×1,3 con riego y buen suelo). La copa se estima en un 60 % de la altura, típico de un árbol joven de sombra, y la sombra de mediodía en verano, con el sol casi encima, como el círculo de la copa.</p>
+<h2>Ejemplo</h2>
+<p>Un plátano de sombra de 2 m que quieres que llegue a 5 m, con condiciones normales: (5 − 2) / 0,6 = <strong>5 años</strong>. Tendrá una copa de unos 3 m de diámetro y dará unos 7 m² de sombra a mediodía.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Es una aproximación: cada ejemplar, el clima, el riego y la poda cambian mucho el crecimiento, y los árboles crecen más despacio a medida que se hacen mayores. Los de crecimiento muy rápido, como la paulownia o el chopo, suelen tener la madera más frágil y vivir menos; los lentos, como la encina, dan una sombra más duradera.</p>
+""",
+        "faq": [
+            ("¿Qué árbol da sombra más rápido?", "La paulownia y el chopo son de los más rápidos, con más de un metro al año en buenas condiciones. El plátano de sombra, la morera sin fruto y la falsa acacia son opciones rápidas y más resistentes en ciudad."),
+            ("¿A qué distancia de la casa se planta un árbol de sombra?", "Como norma general, a una distancia de al menos la mitad del diámetro de la copa adulta, y más lejos en especies con raíces agresivas como el chopo o el sauce, que pueden dañar cimientos y tuberías."),
+            ("¿Conviene plantar un árbol grande para ganar tiempo?", "Ayuda, pero un árbol joven y pequeño arraiga mejor y a menudo alcanza al grande en pocos años. Si lo compras grande, riégalo bien los dos primeros veranos."),
+        ],
+        "relacionadas": ["marco-plantacion", "riego-jardin-litros", "goteo-tiempo-riego"],
+    },
+    {
+        "slug": "potencia-motosierra-cortacesped",
+        "titulo": "Consumo de gasolina de un cortacésped, desbrozadora o motosierra",
+        "titulo_seo": "Cuánta gasolina gasta un cortacésped o una motosierra por hora",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros de gasolina por hora gasta un cortacésped, una desbrozadora o una motosierra según su potencia, cuánto cuesta y el aceite de la mezcla.",
+        "palabras": ["consumo cortacesped", "cuanta gasolina gasta una motosierra", "consumo desbrozadora litros hora", "mezcla 2 tiempos 50 1", "coste cortar cesped gasolina", "litros por hora motosierra"],
+        "intro": "Busca la potencia del motor en la ficha o la placa de la máquina (en kW o en CV). La carga es cuánto se esfuerza el motor: cortar hierba normal es una carga media.",
+        "campos": [
+            {"id": "maq", "etiqueta": "Máquina", "tipo": "opciones", "valor": "cesped",
+             "opciones": [("cesped", "Cortacésped (motor de 4 tiempos)"), ("tractor", "Tractor cortacésped (4 tiempos)"), ("desbro", "Desbrozadora (2 tiempos)"),
+                          ("moto", "Motosierra (2 tiempos)"), ("setos", "Cortasetos o sopladora (2 tiempos)")]},
+            {"id": "pot", "etiqueta": "Potencia del motor", "valor": 2.6, "paso": "any", "min": 0},
+            {"id": "uni", "etiqueta": "Unidad de la potencia", "tipo": "opciones", "valor": "kw",
+             "opciones": [("kw", "kW"), ("cv", "CV")]},
+            {"id": "carga", "etiqueta": "Carga del motor", "valor": 60, "paso": 5, "min": 10, "max": 100, "unidad": "%",
+             "ayuda": "Hierba corta: 40-50 %. Hierba alta o madera gruesa: 70-90 %."},
+            {"id": "h", "etiqueta": "Horas de trabajo", "valor": 2, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "precio", "etiqueta": "Precio de la gasolina", "valor": 1.55, "paso": "any", "min": 0, "unidad": "€/L"},
+            {"id": "mez", "etiqueta": "Proporción de la mezcla", "valor": 50, "paso": 1, "min": 10, "unidad": ":1",
+             "ayuda": "Lo indica el fabricante: 50:1 es lo más habitual.",
+             "segun": {"maq": {"cesped": None, "tractor": None}}},
+        ],
+        "calculo": r"""
+if (!(v.pot > 0)) return "Pon la potencia del motor.";
+if (!(v.carga > 0 && v.carga <= 100)) return "La carga tiene que estar entre 10 y 100 %.";
+if (v.h < 0 || v.precio < 0) return "Las horas y el precio no pueden ser negativos.";
+var kw = v.uni === "cv" ? v.pot * 0.7355 : v.pot;
+var dos = v.maq === "desbro" || v.maq === "moto" || v.maq === "setos";
+var cons = kw * v.carga / 100 * (dos ? 0.55 : 0.40) / 0.745;
+var lit = cons * v.h;
+var r = [["Consumo (litros por hora)", cons, "num"], ["Gasolina para el trabajo (L)", lit, "num"],
+         ["Coste de la gasolina", lit * v.precio, "eur"], ["Coste por hora", cons * v.precio, "eur"]];
+if (dos) { if (!(v.mez > 0)) return "Pon la proporción de la mezcla."; r.push(["Aceite de 2 tiempos para esa gasolina (ml)", lit * 1000 / v.mez, "int"], ["Aceite por cada 5 L de gasolina (ml)", 5000 / v.mez, "int"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El consumo de un motor de gasolina se estima con su consumo específico: los gramos de gasolina que quema por cada kilovatio y hora de trabajo. En motores pequeños ronda los 400 g/kWh en los de 4 tiempos y los 550 g/kWh en los de 2 tiempos, que son menos eficientes. La gasolina pesa unos 0,745 kg por litro:</p>
+<code class="formula">litros por hora = kW · carga · consumo específico (kg/kWh) / 0,745</code>
+<p>Si la potencia está en CV, se pasa a kW multiplicando por 0,7355. En los motores de 2 tiempos, el aceite de la mezcla es la gasolina dividida por la proporción: a 50:1, 100 ml por cada 5 litros.</p>
+<h2>Ejemplo</h2>
+<p>Un cortacésped de 2,6 kW al 60 % de carga: 2,6 · 0,6 · 0,40 / 0,745 = <strong>0,84 L/h</strong>. En 2 horas gasta 1,7 L, unos 2,60 € a 1,55 €/L.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Es una estimación: el consumo real depende del estado del motor, del filtro del aire y de cómo se trabaje. Si la máquina tiene ficha de consumo del fabricante, usa esa cifra. Usa gasolina fresca (en los 2 tiempos, mezclada hace menos de un mes) y nunca rellenes el depósito con el motor caliente.</p>
+""",
+        "faq": [
+            ("¿Cuánta gasolina gasta un cortacésped por hora?", "Un cortacésped doméstico de 2-3 kW gasta entre 0,5 y 1 litro por hora. Un tractor cortacésped, de 1,5 a 3 litros."),
+            ("¿Cómo se hace la mezcla 50:1?", "Añade 20 ml de aceite de 2 tiempos por cada litro de gasolina: 100 ml en 5 litros. Mézclalo en un bidón aparte, nunca directamente en el depósito."),
+            ("¿Se puede usar gasolina de 95 o de 98?", "La mayoría de las máquinas de jardín funcionan con gasolina sin plomo de 95. Mira el manual: algunos fabricantes recomiendan gasolina de alquilato, que contamina menos y aguanta más tiempo sin estropearse."),
+        ],
+        "relacionadas": ["litros-gasolina-por-euros", "consumo-combustible", "semillas-cesped", "lena-estereo-kilos"],
+    },
 ]

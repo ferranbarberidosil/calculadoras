@@ -26,6 +26,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] desintegracion-radiactiva — vida media y cantidad que queda de un isótopo (ciencia)
 - [x] fuerza-gravitatoria — atracción gravitatoria entre dos masas (ciencia)
 - [x] potencia-electrica-energia — energía consumida por un aparato en julios y kWh (ciencia)
+- [ ] empuje-arquimedes — empuje y flotación de un objeto en un líquido (ciencia)
+- [ ] efecto-doppler — frecuencia percibida de una fuente en movimiento (ciencia)
+- [ ] dilatacion-termica — cuánto se dilata una barra o un líquido al calentarse (ciencia)
+- [ ] choque-conservacion-momento — velocidades tras un choque elástico o inelástico (ciencia)
+- [ ] ley-coulomb — fuerza eléctrica entre dos cargas (ciencia)
 
 ### Tecnología e informática (tecnologia-e-informatica)
 
@@ -47,6 +52,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] vida-util-ssd — años de vida de un SSD según los TBW y lo que escribes al día (tecnologia-e-informatica)
 - [x] dpi-impresion — (descartada: repetida con pixeles-a-centimetros) tamaño máximo de impresión de una foto según los píxeles y los ppp (tecnologia-e-informatica)
 - [x] autonomia-sai — cuántos minutos aguanta un SAI (UPS) según la batería y el consumo (tecnologia-e-informatica)
+- [ ] distancia-ver-tv — distancia ideal al televisor según las pulgadas y la resolución (tecnologia-e-informatica)
+- [ ] color-hex-rgb — convertir colores entre hexadecimal, RGB y HSL (tecnologia-e-informatica)
+- [ ] almacenamiento-grabador-camaras — disco duro necesario para grabar cámaras de vigilancia X días (tecnologia-e-informatica)
+- [ ] hash-sha256 — calcular el hash SHA-256 o MD5 de un texto (tecnologia-e-informatica)
+- [ ] alcance-wifi-paredes — pérdida de señal wifi según la distancia y las paredes (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 
@@ -70,6 +80,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] freidora-de-aire — pasar tiempos y temperaturas del horno a la freidora de aire (cocina-y-recetas)
 - [x] cafe-espresso-ratio — (descartada: repetida con proporcion-cafe-agua) ratio de café para espresso, filtro o prensa francesa (cocina-y-recetas)
 - [x] conservacion-nevera — cuántos días aguanta cada alimento en la nevera y el congelador (cocina-y-recetas)
+- [ ] tazas-a-gramos — pasar tazas y cucharadas a gramos según el ingrediente (cocina-y-recetas)
+- [ ] temperatura-caramelo-azucar — puntos del almíbar y el caramelo según la temperatura (cocina-y-recetas)
+- [ ] sustituir-huevos — cómo sustituir los huevos de una receta (cantidades) (cocina-y-recetas)
+- [ ] cantidad-pasta-persona — gramos de pasta, arroz o legumbre por persona (cocina-y-recetas)
+- [ ] fermentacion-masa-tiempo — tiempo de levado de una masa según la temperatura y la levadura (cocina-y-recetas)
 
 ### Deporte y entrenamiento (deporte-y-entrenamiento)
 
@@ -93,6 +108,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] puntuacion-elo — cambio de puntuación Elo tras una partida (deporte-y-entrenamiento)
 - [x] clasificacion-liga-puntos — puntos necesarios para ganar o salvarse en una liga (deporte-y-entrenamiento)
 - [x] tamano-raqueta-padel — peso y tamaño de pala de pádel o raqueta según el jugador (deporte-y-entrenamiento)
+- [ ] tiempo-triatlon — tiempo total de un triatlón según tus ritmos y transiciones (deporte-y-entrenamiento)
+- [ ] cadencia-zancada — cadencia y longitud de zancada al correr (deporte-y-entrenamiento)
+- [ ] carga-entrenamiento-trimp — carga de entrenamiento (TRIMP) según la frecuencia cardiaca (deporte-y-entrenamiento)
+- [ ] test-rockport — VO2 máx. con el test de caminata de Rockport (deporte-y-entrenamiento)
+- [ ] peso-mochila-senderismo — peso máximo recomendado de la mochila según tu peso (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 
@@ -103,19 +123,24 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] tierra-macetas-litros — litros de sustrato para macetas y jardineras (jardin-y-campo)
 - [x] marco-plantacion — cuántas plantas o árboles caben según el marco de plantación (jardin-y-campo)
 - [x] calendario-siembra-cosecha — fecha de cosecha según la fecha de siembra y el cultivo (jardin-y-campo)
-- [ ] produccion-huerto — cuánto produce un huerto según los metros y los cultivos (jardin-y-campo)
+- [x] produccion-huerto — cuánto produce un huerto según los metros y los cultivos (jardin-y-campo)
 - [x] deposito-agua-lluvia — cuánta agua de lluvia puedo recoger del tejado (jardin-y-campo)
 - [x] dosis-fitosanitario — dosis de producto por litro de agua para el pulverizador (jardin-y-campo)
 - [x] compost-proporcion — proporción de restos verdes y marrones para el compost (jardin-y-campo)
 - [x] lena-estereo-kilos — convertir estéreos, metros cúbicos y kilos de leña (jardin-y-campo)
 - [x] gallinas-huevos — cuántos huevos ponen tus gallinas y cuánto cuestan de pienso (jardin-y-campo)
-- [ ] colmena-miel — producción de miel según el número de colmenas (jardin-y-campo)
+- [x] colmena-miel — producción de miel según el número de colmenas (jardin-y-campo)
 - [x] rendimiento-cosecha-hectarea — rendimiento de una cosecha en kilos por hectárea (jardin-y-campo)
-- [ ] cal-suelo-ph — cantidad de cal para subir el pH del suelo (jardin-y-campo)
+- [x] cal-suelo-ph — cantidad de cal para subir el pH del suelo (jardin-y-campo)
 - [x] vallado-finca — metros de valla, postes y malla para cercar un terreno (jardin-y-campo)
 - [x] pendiente-terreno-riego — caudal de una bomba de riego según la altura y la distancia (jardin-y-campo)
-- [ ] arboles-sombra-tiempo — cuántos años tarda un árbol en dar sombra según su crecimiento (jardin-y-campo)
-- [ ] potencia-motosierra-cortacesped — consumo de gasolina de un cortacésped o motosierra (jardin-y-campo)
+- [x] arboles-sombra-tiempo — cuántos años tarda un árbol en dar sombra según su crecimiento (jardin-y-campo)
+- [x] potencia-motosierra-cortacesped — consumo de gasolina de un cortacésped o motosierra (jardin-y-campo)
+- [ ] estiercol-dosis — kilos de estiércol o compost por metro cuadrado de huerto (jardin-y-campo)
+- [ ] pluviometria-aspersion — litros por m² y hora de un riego por aspersión (jardin-y-campo)
+- [ ] plantas-seto-metro — cuántas plantas de seto hacen falta según los metros (jardin-y-campo)
+- [ ] acolchado-mulching-volumen — sacos o metros cúbicos de corteza o acolchado (jardin-y-campo)
+- [ ] heno-pacas-animales — pacas de heno o paja necesarias para el invierno según los animales (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 

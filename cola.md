@@ -891,3 +891,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] hidratacion-deporte — publicada el 2026-12-24
 - [x] marcha-nordica-pasos — publicada el 2026-12-24
 - [x] tamano-raqueta-padel — publicada el 2026-12-24
+- [x] produccion-huerto — publicada el 2026-12-24
+- [x] colmena-miel — publicada el 2026-12-24
+- [x] cal-suelo-ph — publicada el 2026-12-24
+- [x] arboles-sombra-tiempo — publicada el 2026-12-24
+- [x] potencia-motosierra-cortacesped — publicada el 2026-12-24
