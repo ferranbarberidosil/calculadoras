@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] calorias-golf-campo — calorías jugando al golf andando o en carrito según los hoyos (deporte-y-entrenamiento)
-- [ ] ritmo-maraton-objetivo — ritmo por kilómetro y tiempos de paso para un objetivo de maratón (deporte-y-entrenamiento)
-- [ ] calorias-senderismo-mochila — calorías haciendo senderismo según el peso de la mochila y el desnivel (deporte-y-entrenamiento)
-- [ ] calcotada-cantidades-personas — calçots, salsa romesco, carne y pan para una calçotada según las personas (cocina-y-recetas)
-- [ ] pulpo-a-la-gallega-cantidades — pulpo por persona, tiempo de cocción según el peso y pimentón y aceite (cocina-y-recetas)
 - [ ] desalar-bacalao-tiempo — horas de remojo y cambios de agua para desalar bacalao según el grosor (cocina-y-recetas)
 - [ ] canapes-por-persona — cuántos canapés y aperitivos por persona según el tipo de evento y la duración (cocina-y-recetas)
 - [ ] cantidad-sangria-jarra — vino, fruta, azúcar y refresco para una sangría según los litros (cocina-y-recetas)
@@ -1177,3 +1172,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] momento-inercia-figuras — publicada el 2026-12-24
 - [x] poder-resolucion-telescopio — publicada el 2026-12-24
 - [x] peso-en-otros-planetas — publicada el 2026-12-24
+- [x] calorias-golf-campo — publicada el 2026-12-24
+- [x] ritmo-maraton-objetivo — publicada el 2026-12-24
+- [x] calorias-senderismo-mochila — publicada el 2026-12-24
+- [x] calcotada-cantidades-personas — publicada el 2026-12-24
+- [x] pulpo-a-la-gallega-cantidades — publicada el 2026-12-24

@@ -3346,4 +3346,149 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-quemadas", "calorias-diarias", "calorias-caminar-pendiente", "calorias-yoga-pilates"],
     },
+    {
+        "slug": "calorias-golf-campo",
+        "titulo": "Calculadora de calorías jugando al golf",
+        "titulo_seo": "Calorías quemadas jugando al golf: 9 o 18 hoyos andando, con carrito o en buggy",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en una vuelta de golf de 9 o 18 hoyos según tu peso, si vas andando con la bolsa, con carrito o en buggy.",
+        "palabras": ["calorias golf", "cuantas calorias se queman jugando al golf", "calorias 18 hoyos", "golf adelgaza", "calorias golf andando", "calorias golf buggy"],
+        "intro": "Pon tu peso, los hoyos y cuánto dura tu vuelta, y elige cómo te mueves por el campo. Una vuelta de 18 hoyos suele durar de 4 a 4 horas y media.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "hoyos", "etiqueta": "Hoyos", "tipo": "opciones", "valor": "18", "opciones": [("9", "9 hoyos"), ("18", "18 hoyos")]},
+            {"id": "horas", "etiqueta": "Duración de la vuelta", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "modo", "etiqueta": "Cómo vas por el campo", "tipo": "opciones", "valor": "llevar",
+             "opciones": [("llevar", "Andando y cargando la bolsa"), ("carro", "Andando y tirando de un carrito"),
+                          ("buggy", "En buggy (coche eléctrico)"), ("gen", "No lo sé / combinado")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.horas > 0)) return "Pon cuánto dura la vuelta.";
+var met = {"llevar": 4.3, "carro": 5.3, "buggy": 3.5, "gen": 4.8}[v.modo];
+var kcal = met * v.peso * v.horas;
+var r = [["Calorías de la vuelta (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+         ["Calorías por hoyo (kcal)", kcal / Number(v.hoyos), "int"], ["Intensidad (METs)", met, "num"]];
+if (v.modo !== "buggy") r.push(["Distancia andando, orientativa (km)", Number(v.hoyos) * 0.4, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011), que mide el gasto de cada actividad en múltiplos del gasto en reposo: golf en general, 4,8 METs; andando y cargando los palos, 4,3; andando y tirando de un carrito, 5,3, y en buggy, 3,5.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<p>La distancia andando es orientativa: de media se recorren unos 400 metros por hoyo contando los desvíos hasta la bola, unos 7 km en 18 hoyos.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg que juega 18 hoyos en 4 horas cargando la bolsa: 4,3 × 75 × 4 = <strong>1.290 kcal</strong>, unas 72 kcal por hoyo. En buggy serían 3,5 × 75 × 4 = 1.050 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El Compendio da un valor algo más alto al carrito que a cargar la bolsa porque se basa en mediciones distintas; en la práctica, las dos formas de ir andando gastan parecido. Las esperas en el tee y los campos con mucho desnivel cambian bastante el resultado: tómalo como una estimación.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en 18 hoyos de golf?", "Para una persona de 75 kg, entre unas 1.050 kcal en buggy y unas 1.300–1.600 kcal andando, en una vuelta de 4 horas."),
+            ("¿Se queman calorías jugando al golf en buggy?", "Sí, menos que andando: unos 3,5 METs, como caminar despacio, porque sigues andando entre el buggy y la bola y haciendo los golpes."),
+            ("¿Cuántos kilómetros se andan en un campo de golf?", "En 18 hoyos se suelen andar de 6 a 9 km, según el campo y lo recta que vaya la bola."),
+        ],
+        "relacionadas": ["handicap-golf", "distancia-golpe-golf", "calorias-quemadas", "calorias-caminar-pendiente"],
+    },
+    {
+        "slug": "ritmo-maraton-objetivo",
+        "titulo": "Calculadora de ritmo para maratón: ritmo por km y tiempos de paso",
+        "titulo_seo": "Ritmo para tu objetivo de maratón: min/km y tiempos de paso cada 5 km",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Pon tu tiempo objetivo en la maratón y te da el ritmo por kilómetro, la velocidad y los tiempos de paso cada 5 km, en la media y en la meta.",
+        "palabras": ["ritmo maraton", "maraton en 4 horas ritmo", "tiempos de paso maraton", "ritmo por km maraton", "maraton sub 3 ritmo", "calculadora maraton ritmo"],
+        "intro": "Pon el tiempo en el que quieres acabar la maratón (42,195 km). Si quieres guardar fuerzas para el final, elige un parcial negativo.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas", "valor": 4, "paso": 1, "min": 0},
+            {"id": "m", "etiqueta": "Minutos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+            {"id": "neg", "etiqueta": "Reparto del esfuerzo", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Ritmo constante"), ("1", "Parcial negativo suave: la segunda mitad un 1 % más rápida"),
+                          ("2", "Parcial negativo: la segunda mitad un 2 % más rápida")]},
+        ],
+        "calculo": r"""
+var t = v.h * 3600 + v.m * 60 + v.s;
+if (!(t > 0)) return "Pon el tiempo objetivo.";
+var D = 42.195;
+function mmss(s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+var f = Number(v.neg) / 100;
+var p1 = t / (D / 2 * (2 - f));
+var p2 = p1 * (1 - f);
+function paso(km) { return km <= D / 2 ? km * p1 : D / 2 * p1 + (km - D / 2) * p2; }
+var r = [["Ritmo medio (min/km)", mmss(t / D), "texto"], ["Velocidad media (km/h)", D / (t / 3600), "num"]];
+if (f > 0) { r.push(["Ritmo primera mitad (min/km)", mmss(p1), "texto"]); r.push(["Ritmo segunda mitad (min/km)", mmss(p2), "texto"]); }
+[5, 10, 15, 20].forEach(function (k) { r.push(["Paso por el km " + k, mmss(paso(k)), "texto"]); });
+r.push(["Paso por la media (21,1 km)", mmss(paso(D / 2)), "texto"]);
+[25, 30, 35, 40].forEach(function (k) { r.push(["Paso por el km " + k, mmss(paso(k)), "texto"]); });
+r.push(["Llegada (42,195 km)", mmss(t), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La maratón mide 42,195 km. El ritmo medio es el tiempo objetivo dividido entre la distancia, y el tiempo de paso por cada punto es el ritmo multiplicado por los kilómetros recorridos:</p>
+<code class="formula">Ritmo (s/km) = tiempo objetivo (s) / 42,195<br>Paso por el km X = ritmo × X</code>
+<p>Con parcial negativo, la segunda mitad se corre un 1 % o un 2 % más rápida que la primera, y los ritmos se ajustan para que el tiempo final sea el mismo.</p>
+<h2>Ejemplo</h2>
+<p>Para acabar en 4:00:00 (14.400 segundos) hay que correr a 14.400 / 42,195 = 341,3 s/km, es decir, a <strong>5:41 por kilómetro</strong> (10,55 km/h). Se pasa por el km 10 en 56:53, por la media en 2:00:00 y por el km 30 en 2:50:38.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En maratón el error que más se paga es salir demasiado rápido: lo que se gana en los primeros kilómetros se pierde con creces después del 30. Un ritmo constante o un parcial negativo suave es lo más seguro. Los GPS suelen marcar algo más de distancia que la oficial, así que guíate por las marcas kilométricas del recorrido.</p>
+""",
+        "faq": [
+            ("¿A qué ritmo hay que correr una maratón en 4 horas?", "A 5:41 por kilómetro. Para ir con margen por los desvíos y el avituallamiento, muchos corredores apuntan a 5:35–5:38."),
+            ("¿Qué ritmo es una maratón en menos de 3 horas?", "El ritmo exacto es 4:15,9 por kilómetro: para bajar de 3 horas hay que ir a 4:15 o más rápido. Se pasa por la media en 1:30."),
+            ("¿Qué ritmo es una maratón en 3 horas y media?", "4:59 por kilómetro, unos 12 km/h, con paso por la media en 1:45."),
+        ],
+        "relacionadas": ["ritmo-medio-maraton-objetivo", "prediccion-tiempo-maraton", "ritmo-carrera", "ritmo-10k-objetivo"],
+    },
+    {
+        "slug": "calorias-senderismo-mochila",
+        "titulo": "Calculadora de calorías haciendo senderismo con mochila",
+        "titulo_seo": "Calorías quemadas en senderismo según el peso de la mochila, el desnivel y el terreno",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías de una ruta de senderismo o montaña según tu peso, la mochila, la distancia, el desnivel positivo, el tiempo y el terreno.",
+        "palabras": ["calorias senderismo", "calorias senderismo con mochila", "calorias ruta montaña", "calorias desnivel", "cuantas calorias se queman haciendo senderismo", "gasto calorico trekking"],
+        "intro": "Pon tu peso, el de la mochila, los kilómetros y el desnivel positivo de la ruta, y las horas en movimiento sin contar las paradas largas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "mochila", "etiqueta": "Peso de la mochila", "valor": 8, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "km", "etiqueta": "Distancia de la ruta", "valor": 12, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "desn", "etiqueta": "Desnivel positivo acumulado", "valor": 600, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "horas", "etiqueta": "Horas en movimiento", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "ter", "etiqueta": "Terreno", "tipo": "opciones", "valor": "1.2",
+             "opciones": [("1.0", "Asfalto o pista muy lisa"), ("1.1", "Pista o camino de tierra"), ("1.2", "Sendero con algo de matorral"),
+                          ("1.5", "Monte con mucho matorral"), ("2.1", "Arena suelta")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.mochila >= 0)) return "Pon el peso de la mochila (0 si no llevas).";
+if (!(v.km > 0) || !(v.horas > 0)) return "Pon la distancia y las horas en movimiento.";
+if (!(v.desn >= 0)) return "Pon el desnivel positivo (0 si es llano).";
+var W = v.peso, L = v.mochila, n = Number(v.ter);
+var V = v.km * 1000 / (v.horas * 3600);
+var G = Math.min(v.desn / (v.km * 1000 / 2) * 100, 40);
+function pandolf(g) { return 1.5 * W + 2 * (W + L) * Math.pow(L / W, 2) + n * (W + L) * (1.5 * V * V + 0.35 * V * g); }
+var Mllano = pandolf(0), Msub = pandolf(G);
+var kcal = (Mllano + Msub) / 2 * v.horas * 3600 / 4184;
+var sinMochila = (function () { var l = L; L = 0; var a = (pandolf(0) + pandolf(G)) / 2; L = l; return a * v.horas * 3600 / 4184; })();
+return [["Calorías de la ruta (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", kcal / v.horas, "int"],
+        ["Calorías que añade la mochila (kcal)", kcal - sinMochila, "int"],
+        ["Velocidad media (km/h)", v.km / v.horas, "num"], ["Pendiente media de las subidas", G, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa la ecuación de Pandolf, Givoni y Goldman (1977), la más usada para estimar el gasto al caminar con carga. Da la potencia metabólica en vatios según el peso de la persona (W), el de la carga (L), la velocidad (V, en m/s), la pendiente (G, en %) y un factor de terreno (η):</p>
+<code class="formula">M (W) = 1,5·W + 2·(W + L)·(L/W)² + η·(W + L)·(1,5·V² + 0,35·V·G)</code>
+<p>Se supone que la mitad de la distancia es de subida, con la pendiente que sale del desnivel positivo, y la otra mitad llana o de bajada, que se cuenta como llano. Los vatios se pasan a kilocalorías dividiendo los julios entre 4.184. Los factores de terreno son los del estudio original y de Soule y Goldman: 1,0 asfalto, 1,1 camino de tierra, 1,2 matorral ligero, 1,5 matorral denso y 2,1 arena suelta.</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg con 8 kg de mochila hace 12 km con 600 m de desnivel en 4 horas por sendero (η = 1,2). Va a 0,83 m/s, y las subidas tienen una pendiente media del 10 %. En llano gasta unos 205 W y subiendo unos 478 W; de media, 341 W durante 14.400 segundos: <strong>unas 1.170 kcal</strong>, de las que unas 90 se deben a la mochila.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La ecuación tiende a quedarse algo corta a velocidades muy lentas y no cuenta el esfuerzo extra de frenar en las bajadas fuertes, así que tómala como un mínimo razonable. Para la carga, la regla habitual es no llevar más del 10–20 % del peso corporal en rutas de un día.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una ruta de senderismo?", "En una ruta de 4 horas con 600 m de desnivel y una mochila ligera, una persona de 70 kg gasta unas 1.100–1.200 kcal."),
+            ("¿Cuánto añade llevar mochila?", "Depende del peso: una mochila de 8 kg aumenta el gasto alrededor de un 8 %, y una de 20 kg, casi un 25 %."),
+            ("¿Qué gasta más, la distancia o el desnivel?", "El desnivel pesa mucho: subir con una pendiente del 10 % puede duplicar el gasto de andar en llano a la misma velocidad."),
+        ],
+        "relacionadas": ["peso-mochila-senderismo", "calorias-caminar-pendiente", "calorias-quemadas", "tiempo-escalada-via-ferrata"],
+    },
 ]

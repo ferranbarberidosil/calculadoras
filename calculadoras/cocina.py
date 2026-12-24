@@ -3367,4 +3367,100 @@ return r;
         ],
         "relacionadas": ["masa-churros-cantidades", "escalar-receta", "masa-crepes-cantidades", "coste-receta-racion"],
     },
+    {
+        "slug": "calcotada-cantidades-personas",
+        "titulo": "Calculadora de calçotada: calçots, romesco, carne y pan por personas",
+        "titulo_seo": "Cuántos calçots por persona: cantidades para una calçotada con salsa romesco y carne",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos calçots, manojos, salsa romesco, carne a la brasa, pan y vino hacen falta para una calçotada según las personas y el apetito.",
+        "palabras": ["cuantos calçots por persona", "calçotada cantidades", "calçotada para 10 personas", "cuanta salsa romesco por persona", "manojo de calçots", "calcots por persona"],
+        "intro": "Pon cuántos adultos y niños vienen, elige el apetito y si después de los calçots habrá carne a la brasa.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 10, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 0, "paso": 1, "min": 0},
+            {"id": "ap", "etiqueta": "Apetito", "tipo": "opciones", "valor": "25",
+             "opciones": [("15", "Poco: unos 15 calçots por adulto"), ("25", "Normal: unos 25 por adulto (un manojo)"), ("40", "Mucho: unos 40 por adulto")]},
+            {"id": "carne", "etiqueta": "Segundo plato", "tipo": "opciones", "valor": "si",
+             "opciones": [("si", "Sí: carne a la brasa (butifarra, cordero)"), ("no", "No: solo calçots y postre")]},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas vienen.";
+var porAd = Number(v.ap), pers = v.ad + v.ni / 2;
+var calcots = Math.ceil(v.ad * porAd + v.ni * porAd / 2);
+var romesco = pers * (porAd * 4) / 1000;
+var gCarne = v.carne === "si" ? (porAd >= 40 ? 200 : 300) : 0;
+var r = [["Calçots", calcots, "int"], ["Manojos de 25 calçots", Math.ceil(calcots / 25), "int"],
+         ["Salsa romesco o salvitxada (kg)", romesco, "num"],
+         ["  Tomate maduro para asar (kg)", romesco * 0.45, "num"], ["  Almendra y avellana tostadas (g)", romesco * 150, "int"],
+         ["  Aceite de oliva (litros)", romesco * 0.3, "num"], ["  Ñoras", Math.ceil(romesco * 8), "int"],
+         ["  Cabezas de ajo para asar", Math.ceil(romesco * 2), "int"]];
+if (gCarne) { r.push(["Carne en total (kg)", pers * gCarne / 1000, "num"]);
+  r.push(["  Butifarra, 50 % (kg)", pers * gCarne / 2000, "num"]); r.push(["  Costillas o chuletas de cordero, 50 % (kg)", pers * gCarne / 2000, "num"]); }
+r.push(["Pan (barras de 250 g)", Math.ceil(pers / 3), "int"]);
+r.push(["Vino (botellas de 75 cl)", Math.ceil(v.ad * 0.4 / 0.75), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuántos calçots por persona</h2>
+<p>En una calçotada se calculan entre 15 y 40 calçots por adulto, y unos 25 en una comida normal, que es lo que trae un manojo. A los niños se les cuenta la mitad. Como los calçots se comen mojados en salsa, se cuentan unos 4 g de romesco por calçot:</p>
+<code class="formula">Calçots = adultos × calçots por adulto + niños × la mitad<br>Romesco (kg) = personas × calçots por adulto × 4 g / 1.000</code>
+<p>El desglose del romesco es orientativo (tomate asado, frutos secos, aceite, ñoras y ajo asado; se añade pan frito, vinagre y sal al gusto). Si hay carne después, se cuentan 300 g por adulto, o 200 g si el apetito es de muchos calçots, mitad butifarra y mitad cordero.</p>
+<h2>Ejemplo</h2>
+<p>10 adultos con apetito normal y carne: 250 calçots, es decir, <strong>10 manojos</strong>; 1 kg de romesco (unos 450 g de tomate, 150 g de almendra y avellana, 0,3 litros de aceite, 8 ñoras y 2 cabezas de ajo); 3 kg de carne a la brasa, 4 barras de pan y 6 botellas de vino.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los calçots se asan a fuego fuerte, mejor con sarmientos, hasta que la capa de fuera queda negra, y se envuelven en papel de periódico unos minutos para que acaben de hacerse. La temporada va de diciembre a abril, con el mejor momento en febrero y marzo.</p>
+""",
+        "faq": [
+            ("¿Cuántos calçots se comen por persona?", "Unos 25 de media, un manojo por adulto. Los grandes aficionados llegan a 40 o más, y con mucha carne después bastan 15."),
+            ("¿Cuánta salsa romesco por persona?", "Unos 100 g por adulto para 25 calçots. Haz algo más, porque también se usa con la carne."),
+            ("¿Cuánta carne para una calçotada?", "Unos 300 g por adulto entre butifarra y cordero, o 200 g si se comen muchos calçots."),
+        ],
+        "relacionadas": ["cantidad-carne-barbacoa-personas", "cantidad-paella-personas", "escalar-receta", "coste-receta-racion"],
+    },
+    {
+        "slug": "pulpo-a-la-gallega-cantidades",
+        "titulo": "Calculadora de pulpo a la gallega: cantidad por persona y tiempo de cocción",
+        "titulo_seo": "Pulpo a la gallega: cuánto pulpo por persona y cuánto tiempo cocerlo según el peso",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto pulpo crudo comprar por persona, el tiempo de cocción según el peso de cada pulpo y el pimentón, el aceite y los cachelos.",
+        "palabras": ["cuanto pulpo por persona", "tiempo coccion pulpo", "cuanto tiempo cocer un pulpo de 2 kilos", "pulpo a la gallega cantidades", "cuanto merma el pulpo al cocer", "pulpo a feira"],
+        "intro": "Pon cuántas personas comen, si es una tapa o el plato principal y cuánto pesa cada pulpo en crudo.",
+        "campos": [
+            {"id": "pers", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "rac", "etiqueta": "Tipo de ración", "tipo": "opciones", "valor": "150",
+             "opciones": [("80", "Tapa o para compartir con otros platos"), ("150", "Ración normal"), ("250", "Plato principal y de buen comer")]},
+            {"id": "kg", "etiqueta": "Peso de cada pulpo en crudo", "valor": 2, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "cach", "etiqueta": "Cachelos (patata cocida)", "tipo": "opciones", "valor": "si", "opciones": [("si", "Sí"), ("no", "No")]},
+        ],
+        "calculo": r"""
+if (!(v.pers > 0)) return "Pon cuántas personas comen.";
+if (!(v.kg > 0)) return "Pon cuánto pesa cada pulpo.";
+if (v.kg > 6) return "Para pulpos de más de 6 kg el tiempo varía mucho: cuécelo por partes o pínchalo a menudo.";
+var cocido = v.pers * Number(v.rac) / 1000, crudo = cocido / 0.55;
+var n = Math.ceil(crudo / v.kg - 0.05);
+var t = 10 + 13 * v.kg;
+var r = [["Pulpo crudo necesario (kg)", crudo, "num"], ["Pulpos de ese peso", Math.max(1, n), "int"],
+         ["Pulpo cocido que sale (kg)", cocido, "num"],
+         ["Tiempo de cocción de cada pulpo (min)", t, "int"], ["Reposo en el agua tras apagar (min)", 10, "int"],
+         ["Pimentón dulce y picante (g)", v.pers * 2, "int"], ["Aceite de oliva virgen extra (ml)", v.pers * 20, "int"],
+         ["Sal gruesa (g)", v.pers * 3, "int"]];
+if (v.cach === "si") r.push(["Patatas para cachelos (kg)", v.pers * 0.15, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cuánto pulpo por persona</h2>
+<p>El pulpo pierde casi la mitad de su peso al cocerlo, porque suelta mucha agua. Aquí se cuenta que rinde un 55 % del peso en crudo: para servir 150 g de pulpo cocido por persona hay que comprar unos 270 g en crudo.</p>
+<code class="formula">Pulpo crudo (kg) = personas × gramos cocidos por ración / 1.000 / 0,55</code>
+<h2>Tiempo de cocción</h2>
+<p>Como guía se usa unos 10 minutos más 13 minutos por kilo de cada pulpo, en agua hirviendo y después de «asustarlo» (meterlo y sacarlo tres veces): un pulpo de 1 kg, unos 23 minutos; uno de 2 kg, unos 36, y uno de 3 kg, unos 49. Después se deja reposar unos 10 minutos en el agua. Está hecho cuando un palillo entra con facilidad en la parte gruesa del tentáculo y la piel no se rompe. Si cueces varios pulpos a la vez en la misma olla, cuenta el tiempo del más grande.</p>
+<h2>Ejemplo</h2>
+<p>6 personas con ración normal: 0,9 kg de pulpo cocido, que salen de <strong>1,64 kg en crudo</strong>, es decir, un pulpo de 2 kg, que se cuece unos 36 minutos. Se sirve con unos 12 g de pimentón, 120 ml de aceite, sal gruesa y 900 g de patatas para los cachelos, cocidas en la misma agua del pulpo.</p>
+""",
+        "faq": [
+            ("¿Cuánto tiempo hay que cocer un pulpo de 2 kilos?", "Unos 35–40 minutos en agua hirviendo y otros 10 de reposo. Pínchalo para comprobarlo: el palillo tiene que entrar sin resistencia."),
+            ("¿Cuánto pulpo crudo por persona?", "Unos 150 g en crudo para una tapa, 270 g para una ración normal y 450 g si es el plato principal."),
+            ("¿Hay que congelar el pulpo antes de cocerlo?", "Es lo habitual: congelarlo al menos 24–48 horas rompe las fibras y queda más tierno. El que se vende congelado ya viene así."),
+        ],
+        "relacionadas": ["coccion-marisco-tiempo", "escalar-receta", "coste-receta-racion", "cantidad-paella-personas"],
+    },
 ]
