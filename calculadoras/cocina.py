@@ -2087,4 +2087,134 @@ return res;
         ],
         "relacionadas": ["hidratacion-masa-pan", "masa-madre-proporciones", "masa-pizza-bolas", "levadura-fresca-seca"],
     },
+    {
+        "slug": "temperatura-agua-masa-pan",
+        "titulo": "Calculadora de la temperatura del agua para la masa de pan",
+        "titulo_seo": "Temperatura del agua para el pan: cómo conseguir la temperatura de masa deseada",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula a qué temperatura poner el agua del amasado para que la masa de pan o pizza salga a la temperatura deseada, con o sin masa madre o prefermento.",
+        "palabras": ["temperatura del agua para el pan", "temperatura masa pan", "temperatura base pan", "agua fria amasado", "temperatura deseada de la masa", "friccion amasadora"],
+        "intro": "Pon la temperatura que quieres que tenga la masa al terminar de amasar, la de la harina y la de la cocina. Si usas masa madre o un prefermento (poolish, biga), pon también su temperatura.",
+        "campos": [
+            {"id": "tdm", "etiqueta": "Temperatura deseada de la masa", "valor": 24, "paso": "any", "unidad": "°C", "ayuda": "La mayoría de panes, entre 23 y 26 °C."},
+            {"id": "th", "etiqueta": "Temperatura de la harina", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "ta", "etiqueta": "Temperatura de la cocina", "valor": 22, "paso": "any", "unidad": "°C"},
+            {"id": "fr", "etiqueta": "Calentamiento por el amasado (fricción)", "valor": 8, "paso": "any", "min": 0, "unidad": "°C",
+             "ayuda": "Cuánto se calienta la masa al amasar. Orientativo: a mano, 2-4 °C; con amasadora, 6-12 °C. Mídelo una vez y ajústalo."},
+            {"id": "pf", "etiqueta": "¿Lleva masa madre o prefermento?", "tipo": "opciones", "valor": "no",
+             "opciones": [("no", "No (levadura directa)"), ("si", "Sí")]},
+            {"id": "tp", "etiqueta": "Temperatura de la masa madre o el prefermento", "valor": 22, "paso": "any", "unidad": "°C",
+             "segun": {"pf": {"no": None, "si": "Temperatura de la masa madre o el prefermento"}}},
+        ],
+        "calculo": r"""
+if ([v.tdm, v.th, v.ta].some(function (x) { return isNaN(x); })) return "Pon las tres temperaturas.";
+var fr = isNaN(v.fr) ? 0 : v.fr, agua, n;
+if (v.pf === "si") { if (isNaN(v.tp)) return "Pon la temperatura de la masa madre."; n = 4; agua = 4 * v.tdm - v.th - v.ta - fr - v.tp; }
+else { n = 3; agua = 3 * v.tdm - v.th - v.ta - fr; }
+var nota = "Agua del grifo o templada.";
+if (agua < 2) nota = "Muy fría: no llegarás solo con agua; enfría la harina en la nevera o usa parte del agua en hielo.";
+else if (agua < 10) nota = "Agua de la nevera o con algún cubito de hielo.";
+else if (agua > 45) nota = "Demasiado caliente para la levadura: mejor deja reposar más la masa o busca un sitio más cálido.";
+else if (agua > 30) nota = "Agua tibia (la levadura empieza a sufrir por encima de 45-50 °C).";
+return [["Temperatura del agua", agua, "num"], ["Cómo conseguirla", nota, "texto"], ["Temperatura base", n * v.tdm, "num"]].map(function (r, i) { if (i !== 1) r[0] += " (°C)"; return r; });
+""",
+        "explicacion": """
+<h2>La fórmula de la temperatura base</h2>
+<p>La masa sale a una temperatura que es, más o menos, la media de la temperatura de sus ingredientes y de la cocina, más lo que se calienta al amasar. Por eso los panaderos usan una «temperatura base»: la temperatura deseada multiplicada por el número de factores.</p>
+<code class="formula">sin prefermento: agua = 3 · T<sub>masa</sub> − T<sub>harina</sub> − T<sub>ambiente</sub> − fricción<br>con masa madre o prefermento: agua = 4 · T<sub>masa</sub> − T<sub>harina</sub> − T<sub>ambiente</sub> − T<sub>prefermento</sub> − fricción</code>
+<h2>Ejemplo</h2>
+<p>Quieres una masa a 24 °C, la harina está a 20 °C, la cocina a 22 °C y la amasadora calienta 8 °C: agua = 72 − 20 − 22 − 8 = <strong>22 °C</strong>. Si además lleva masa madre a 22 °C: 96 − 20 − 22 − 22 − 8 = 24 °C.</p>
+<h2>Cómo medir la fricción</h2>
+<p>Haz una masa, apunta las temperaturas de harina, ambiente y agua, y mide la masa al terminar con un termómetro de pincho. La fricción es: 3 · T<sub>masa medida</sub> − T<sub>harina</sub> − T<sub>ambiente</sub> − T<sub>agua</sub>. Con tu amasadora y tu tiempo de amasado será siempre parecida.</p>
+""",
+        "faq": [
+            ("¿Por qué importa la temperatura de la masa?", "Porque controla la velocidad de la fermentación. Un par de grados de más o de menos pueden adelantar o retrasar el levado casi una hora."),
+            ("¿Qué hago si sale el agua por debajo de 0 °C?", "No se puede con agua sola. Usa parte del agua en forma de hielo picado, enfría la harina en la nevera unas horas o amasa menos tiempo."),
+            ("¿Y si hago autólisis?", "Mide la temperatura de la mezcla de harina y agua tras la autólisis y úsala como «harina» con el resto del agua, o simplemente ajusta la fricción con la experiencia."),
+        ],
+        "relacionadas": ["porcentaje-panadero", "hidratacion-masa-pan", "fermentacion-masa-tiempo", "masa-madre-proporciones"],
+    },
+    {
+        "slug": "tiempo-hervir-agua",
+        "titulo": "Calculadora del tiempo y el coste de hervir agua",
+        "titulo_seo": "Cuánto tarda en hervir el agua y cuánto cuesta, según la potencia del fuego",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto tarda en hervir el agua en un hervidor, una placa de inducción, una vitrocerámica o un fuego de gas, la energía que gasta y lo que cuesta.",
+        "palabras": ["cuanto tarda en hervir el agua", "tiempo hervir agua", "energia para hervir agua", "coste hervir agua", "hervidor o induccion", "calentar agua tiempo"],
+        "intro": "Pon los litros de agua, la temperatura a la que sale del grifo, la potencia del hervidor o el fuego y su eficiencia (la parte del calor que llega al agua). El precio de la energía es opcional.",
+        "campos": [
+            {"id": "l", "etiqueta": "Agua", "valor": 1.5, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "ti", "etiqueta": "Temperatura inicial del agua", "valor": 15, "paso": "any", "unidad": "°C"},
+            {"id": "tf", "etiqueta": "Temperatura final", "valor": 100, "paso": "any", "unidad": "°C", "ayuda": "100 °C para hervir a nivel del mar (unos 97 °C a 1.000 m)."},
+            {"id": "p", "etiqueta": "Potencia", "valor": 2000, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "ef", "etiqueta": "Eficiencia", "valor": 85, "paso": "any", "min": 1, "max": 100, "unidad": "%",
+             "ayuda": "Orientativo: hervidor e inducción, 80-90 %; vitrocerámica, 70-75 %; gas, 40-55 %."},
+            {"id": "pr", "etiqueta": "Precio de la energía (opcional)", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros de agua.";
+if (!(v.p > 0)) return "Pon la potencia.";
+if (isNaN(v.ti) || isNaN(v.tf) || v.tf <= v.ti) return "La temperatura final tiene que ser mayor que la inicial.";
+var ef = v.ef > 0 ? Math.min(v.ef, 100) / 100 : 1;
+var q = v.l * 4186 * (v.tf - v.ti), e = q / ef, s = e / v.p, kwh = e / 3.6e6;
+var mm = Math.floor(s / 60), ss = Math.round(s - mm * 60); if (ss === 60) { mm++; ss = 0; }
+var out = [["Tiempo", mm + " min " + ss + " s", "texto"], ["Tiempo en minutos", s / 60, "num"],
+           ["Energía que gasta (kWh)", kwh, "num"], ["Calor que recibe el agua (kJ)", q / 1000, "num"]];
+if (v.pr > 0) out.push(["Coste", kwh * v.pr, "eur"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para calentar agua hace falta 4,186 kJ por cada litro y cada grado. No todo el calor llega al agua: parte se pierde en el aire y en el recipiente, y eso es la eficiencia.</p>
+<code class="formula">calor = litros · 4,186 kJ · (T<sub>final</sub> − T<sub>inicial</sub>)<br>energía gastada = calor / eficiencia &nbsp;·&nbsp; tiempo = energía / potencia</code>
+<h2>Ejemplo</h2>
+<p>1,5 litros de 15 a 100 °C necesitan 1,5 · 4,186 · 85 = 533,7 kJ. Con un hervidor de 2.000 W y una eficiencia del 85 %, gasta 627,9 kJ (0,174 kWh) y tarda <strong>5 min 14 s</strong>. A 0,15 €/kWh cuesta unos 2,6 céntimos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La eficiencia es lo que más cambia de un sistema a otro: el hervidor y la inducción calientan directamente el agua o el recipiente, mientras que en el gas buena parte del calor se escapa por los lados. Poner la tapa y calentar solo el agua que vas a usar ahorra tiempo y energía. Los valores de eficiencia son orientativos: un hervidor con mucha cal o una olla que no cubre el fuego rinden menos.</p>
+""",
+        "faq": [
+            ("¿Qué es más rápido, el hervidor o la inducción?", "Con la misma potencia, casi igual: los dos rondan el 80-90 % de eficiencia. Pero los hervidores suelen tener 2.000-3.000 W, más que una zona normal de inducción."),
+            ("¿Qué potencia tiene un fuego de gas?", "Un quemador doméstico normal tiene de 1 a 3 kW de potencia (mira la placa de características). Usa esa potencia y una eficiencia del 40-55 %."),
+            ("¿Por qué tarda más en la montaña?", "No tarda más: el agua hierve antes, a menos temperatura (unos 97 °C a 1.000 m). Lo que tarda más es cocinar los alimentos, porque el agua está menos caliente."),
+        ],
+        "relacionadas": ["coccion-altitud", "olla-express-tiempos", "microondas-potencia", "coccion-legumbres"],
+    },
+    {
+        "slug": "templar-chocolate",
+        "titulo": "Calculadora para templar chocolate",
+        "titulo_seo": "Templar chocolate: temperaturas de la curva y cantidad para el método de siembra",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Temperaturas para templar chocolate negro, con leche o blanco, y cuánto fundir y cuánto añadir sin fundir con el método de siembra.",
+        "palabras": ["templar chocolate", "curva de templado chocolate", "temperatura templado chocolate negro", "metodo siembra chocolate", "atemperar chocolate", "templar chocolate blanco"],
+        "intro": "Elige el tipo de chocolate y cuánto vas a usar en total. Con el método de siembra, fundes una parte y la enfrías añadiendo el resto en trozos pequeños o pastillas, sin fundir.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de chocolate", "tipo": "opciones", "valor": "negro",
+             "opciones": [("negro", "Negro (cobertura)"), ("leche", "Con leche"), ("blanco", "Blanco")]},
+            {"id": "g", "etiqueta": "Chocolate en total", "valor": 400, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "pc", "etiqueta": "Parte que añades sin fundir (siembra)", "valor": 25, "paso": "any", "min": 5, "max": 50, "unidad": "%",
+             "ayuda": "Lo habitual es entre un 20 y un 33 %."},
+        ],
+        "calculo": r"""
+var T = {negro: ["45-50", "27-28", "31-32"], leche: ["40-45", "26-27", "29-30"], blanco: ["40-45", "25-26", "28-29"]}[v.tipo];
+if (!(v.g > 0)) return "Pon la cantidad de chocolate.";
+var p = v.pc > 0 && v.pc < 100 ? v.pc / 100 : 0.25;
+return [["Chocolate a fundir", v.g * (1 - p), "num"], ["Chocolate para la siembra (sin fundir)", v.g * p, "num"],
+        ["1. Funde hasta", T[0] + " °C", "texto"], ["2. Enfría (con la siembra) hasta", T[1] + " °C", "texto"],
+        ["3. Trabájalo a", T[2] + " °C", "texto"]].map(function (r, i) { if (i < 2) r[0] += " (g)"; return r; });
+""",
+        "explicacion": """
+<h2>Por qué hay que templar</h2>
+<p>La manteca de cacao puede cristalizar de varias formas, y solo una (la forma V) da un chocolate brillante, que cruje al partirlo y no se derrite en los dedos. Templar consiste en fundir todos los cristales, enfriar para que se formen los buenos y subir un poco la temperatura para eliminar los inestables.</p>
+<h2>La curva de templado</h2>
+<p>Temperaturas orientativas para cobertura: negro, fundir a 45-50 °C, enfriar a 27-28 °C y trabajar a 31-32 °C; con leche, 40-45, 26-27 y 29-30 °C; blanco, 40-45, 25-26 y 28-29 °C. Cada fabricante indica su curva exacta en el envase: si la tienes, usa esa.</p>
+<h2>El método de siembra</h2>
+<p>Con 400 g de chocolate negro y un 25 % de siembra: funde <strong>300 g</strong> a 45-50 °C, añade los otros <strong>100 g</strong> en pastillas o picados sin fundir y remueve hasta bajar a 27-28 °C; si quedan trozos, sácalos. Después calienta un poco, unos segundos al microondas, hasta 31-32 °C.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si está bien templado?", "Moja la punta de un cuchillo o una tira de papel y déjala a temperatura ambiente: en 3-5 minutos debe endurecerse brillante y sin vetas."),
+            ("¿Sirve cualquier chocolate?", "Para bombones y figuras, mejor cobertura (con más manteca de cacao). El chocolate de tableta normal también se templa, pero queda más espeso."),
+            ("¿Qué pasa si me paso de temperatura al final?", "Se rompe el templado y hay que empezar otra vez: vuelve a fundir y repite la curva."),
+        ],
+        "relacionadas": ["ganache-proporciones", "temperatura-caramelo-azucar", "turron-casero-proporciones"],
+    },
 ]

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistencia de un hilo o cable: R = ρ·L/S según el material, la sección y la temperatura | TodoCalcula</title>
+<meta name="description" content="Calcula la resistencia eléctrica de un hilo o cable de cobre, aluminio u otro metal según su longitud, su sección y la temperatura, y la caída de tensión.">
+<link rel="canonical" href="https://todocalcula.es/resistencia-cable-resistividad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resistencia de un hilo o cable: R = ρ·L/S según el material, la sección y la temperatura | TodoCalcula">
+<meta property="og:description" content="Calcula la resistencia eléctrica de un hilo o cable de cobre, aluminio u otro metal según su longitud, su sección y la temperatura, y la caída de tensión.">
+<meta property="og:url" content="https://todocalcula.es/resistencia-cable-resistividad/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la resistencia de un cable según su resistividad", "url": "https://todocalcula.es/resistencia-cable-resistividad/", "description": "Calcula la resistencia eléctrica de un hilo o cable de cobre, aluminio u otro metal según su longitud, su sección y la temperatura, y la caída de tensión.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué los cables de aluminio son más gruesos?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el aluminio tiene un 60 % más de resistividad que el cobre: para la misma resistencia necesita más sección. A cambio pesa y cuesta mucho menos."}}, {"@type": "Question", "name": "¿Cómo paso del diámetro a la sección?", "acceptedAnswer": {"@type": "Answer", "text": "S = π · d² / 4. Un hilo de 1,38 mm de diámetro tiene 1,5 mm² de sección. Elige «Diámetro en mm» y la calculadora lo hace por ti."}}, {"@type": "Question", "name": "¿Para qué sirve el constantán?", "acceptedAnswer": {"@type": "Answer", "text": "Su resistividad casi no cambia con la temperatura, por eso se usa en resistencias de precisión y galgas extensométricas. El nicrom, en cambio, se usa para calentar: aguanta temperaturas muy altas."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la resistencia de un cable según su resistividad", "item": "https://todocalcula.es/resistencia-cable-resistividad/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de la resistencia de un cable según su resistividad</span></nav>
+  <h1>Calculadora de la resistencia de un cable según su resistividad</h1>
+  <p class="intro">Elige el material, pon la longitud del hilo y su sección en milímetros cuadrados (o su diámetro), y la temperatura. Si pones la corriente, también verás la caída de tensión y la potencia que se pierde en calor.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="mat"><span class="et">Material</span><select id="mat" name="mat"><option value="cu" selected>Cobre</option><option value="al">Aluminio</option><option value="ag">Plata</option><option value="au">Oro</option><option value="fe">Hierro</option><option value="w">Wolframio</option><option value="ni">Nicrom (resistencias de calefacción)</option><option value="cn">Constantán</option></select></label><label class="campo" for="l"><span class="et">Longitud del hilo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="l" name="l" value="100"><span>m</span></div></label><label class="campo" for="sm"><span class="et">¿Cómo das el grosor?</span><select id="sm" name="sm"><option value="s" selected>Sección en mm²</option><option value="d">Diámetro en mm</option></select></label><label class="campo" for="s" data-segun="{&quot;sm&quot;: {&quot;s&quot;: &quot;Sección (mm²)&quot;, &quot;d&quot;: &quot;Diámetro (mm)&quot;}}"><span class="et">Sección</span><input type="number" inputmode="decimal" step="any" min="0" id="s" name="s" value="1.5"></label><label class="campo" for="temp"><span class="et">Temperatura del hilo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="temp" name="temp" value="20"><span>°C</span></div></label><label class="campo" for="i"><span class="et">Corriente (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="i" name="i" value="10"><span>A</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La fórmula</h2>
+<p>La resistencia de un conductor crece con su longitud y baja con su sección. La constante que depende del material es la resistividad ρ:</p>
+<code class="formula">R = ρ · L / S &nbsp;·&nbsp; ρ(T) = ρ<sub>20</sub> · (1 + α · (T − 20 °C))</code>
+<p>Se usan valores de referencia a 20 °C (ρ en Ω·m y coeficiente α en 1/°C): cobre 1,68·10<sup>−8</sup> y 0,00393; aluminio 2,65·10<sup>−8</sup> y 0,00403; plata 1,59·10<sup>−8</sup>; oro 2,44·10<sup>−8</sup>; hierro 9,71·10<sup>−8</sup>; wolframio 5,6·10<sup>−8</sup>; nicrom 1,10·10<sup>−6</sup> y constantán 4,9·10<sup>−7</sup>. Con corriente, la caída de tensión es V = R · I y el calor P = R · I².</p>
+<h2>Ejemplo</h2>
+<p>Un hilo de cobre de 100 m y 1,5 mm² a 20 °C: R = 1,68·10<sup>−8</sup> · 100 / 1,5·10<sup>−6</sup> = <strong>1,12 Ω</strong>. Con 10 A caen 11,2 V y se pierden 112 W en calor. En una instalación, la corriente va y vuelve: un circuito a 50 m tiene 100 m de hilo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los metales conducen peor cuando se calientan: un cable de cobre a 70 °C tiene un 20 % más de resistencia que a 20 °C. Esta calculadora sirve para entender y estimar; para dimensionar una instalación eléctrica en una vivienda hay que seguir el Reglamento Electrotécnico de Baja Tensión y sus tablas.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué los cables de aluminio son más gruesos?</summary><p>Porque el aluminio tiene un 60 % más de resistividad que el cobre: para la misma resistencia necesita más sección. A cambio pesa y cuesta mucho menos.</p></details><details><summary>¿Cómo paso del diámetro a la sección?</summary><p>S = π · d² / 4. Un hilo de 1,38 mm de diámetro tiene 1,5 mm² de sección. Elige «Diámetro en mm» y la calculadora lo hace por ti.</p></details><details><summary>¿Para qué sirve el constantán?</summary><p>Su resistividad casi no cambia con la temperatura, por eso se usa en resistencias de precisión y galgas extensométricas. El nicrom, en cambio, se usa para calentar: aguanta temperaturas muy altas.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-ohm/"><strong>Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia</strong><span>Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.</span></a><a class="tarjeta" href="../resistencias-serie-paralelo/"><strong>Calculadora de resistencias en serie y en paralelo</strong><span>Calcula la resistencia equivalente de varias resistencias en serie y en paralelo y, si quieres, la corriente con una tensión dada.</span></a><a class="tarjeta" href="../potencia-electrica-energia/"><strong>Calculadora de potencia y energía eléctrica (julios y kWh)</strong><span>Calcula la potencia de un aparato (P = V · I) y la energía que consume en julios y en kWh según el tiempo que funciona, con su coste.</span></a><a class="tarjeta" href="../divisor-de-tension/"><strong>Divisor de tensión con dos resistencias</strong><span>Calcula la tensión de salida de un divisor de tensión con dos resistencias, con o sin carga, la corriente y qué R2 necesitas para una tensión dada.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "mat", "tipo": "opciones"}, {"id": "l", "tipo": "numero"}, {"id": "sm", "tipo": "opciones"}, {"id": "s", "tipo": "numero"}, {"id": "temp", "tipo": "numero"}, {"id": "i", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var M = {cu: [1.68e-8, 0.00393], al: [2.65e-8, 0.00403], ag: [1.59e-8, 0.0038], au: [2.44e-8, 0.0034], fe: [9.71e-8, 0.00651], w: [5.6e-8, 0.0045], ni: [1.10e-6, 0.0004], cn: [4.9e-7, 0.00001]}[v.mat];
+if (!(v.l > 0)) return "Pon la longitud del hilo.";
+if (!(v.s > 0)) return "Pon la sección o el diámetro.";
+var S = v.sm === "d" ? Math.PI * v.s * v.s / 4 : v.s;
+var t = isNaN(v.temp) ? 20 : v.temp, rho = M[0] * (1 + M[1] * (t - 20));
+if (!(rho > 0)) return "La temperatura es demasiado baja para esta aproximación.";
+var R = rho * v.l / (S * 1e-6);
+var out = [["Resistencia", R, "num"], ["Resistividad a esa temperatura (nΩ·m)", rho * 1e9, "num"], ["Sección (mm²)", S, "num"], ["Resistencia por kilómetro (Ω/km)", R / v.l * 1000, "num"]];
+out[0][0] = "Resistencia (Ω)";
+if (v.i > 0) out.push(["Caída de tensión en el hilo (V)", R * v.i, "num"], ["Potencia perdida en calor (W)", R * v.i * v.i, "num"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

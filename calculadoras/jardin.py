@@ -1974,4 +1974,91 @@ return [["Aceite (ml)", ml, "int"], ["Aceite por litro de gasolina (ml)", 1000 /
         ],
         "relacionadas": ["potencia-motosierra-cortacesped", "dosis-fitosanitario", "lena-estereo-kilos"],
     },
+    {
+        "slug": "litros-deposito-cilindrico-horizontal",
+        "titulo": "Calculadora de litros de un depósito cilíndrico horizontal",
+        "titulo_seo": "Litros que quedan en un depósito cilíndrico horizontal según la altura del líquido",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los litros de un depósito cilíndrico tumbado (gasóleo, agua) midiendo la altura del líquido con una varilla, y cuánto falta para llenarlo.",
+        "palabras": ["litros deposito cilindrico horizontal", "calcular litros deposito gasoil", "deposito tumbado litros varilla", "volumen cilindro horizontal parcialmente lleno", "cuantos litros quedan en el deposito", "tabla litros deposito"],
+        "intro": "Mide el diámetro interior y el largo del depósito, y la altura del líquido metiendo una varilla por la boca de arriba hasta el fondo. Sirve para depósitos con los extremos planos.",
+        "campos": [
+            {"id": "d", "etiqueta": "Diámetro interior", "valor": 100, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "l", "etiqueta": "Largo del depósito", "valor": 200, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Altura del líquido (lo que moja la varilla)", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "pr", "etiqueta": "Precio por litro (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/l", "ayuda": "Por ejemplo, el del gasóleo, para saber cuánto cuesta llenarlo."},
+        ],
+        "calculo": r"""
+if (!(v.d > 0) || !(v.l > 0)) return "Pon el diámetro y el largo del depósito.";
+if (isNaN(v.h) || v.h < 0) return "Pon la altura del líquido.";
+if (v.h > v.d) return "La altura del líquido no puede ser mayor que el diámetro.";
+var r = v.d / 2, h = v.h;
+function vol(h) { return v.l * (r * r * Math.acos((r - h) / r) - (r - h) * Math.sqrt(Math.max(0, 2 * r * h - h * h))) / 1000; }
+var tot = Math.PI * r * r * v.l / 1000, hay = vol(h), falta = tot - hay;
+var out = [["Litros que hay", hay, "num"], ["Capacidad total (litros)", tot, "num"], ["Litros que faltan para llenarlo", falta, "num"], ["Porcentaje lleno", hay / tot * 100, "pct"]];
+if (v.pr > 0) out.push(["Coste de llenarlo", falta * v.pr, "eur"]);
+for (var k = 1; k <= 3; k++) out.push(["A " + (v.d * k / 4).toFixed(1).replace(".0", "").replace(".", ",") + " cm de altura (" + (k * 25) + " % del diámetro), litros", vol(v.d * k / 4), "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un depósito tumbado los litros no son proporcionales a la altura: los primeros y los últimos centímetros tienen poco volumen, y los del centro, mucho. Se calcula el área del segmento de círculo mojado y se multiplica por el largo:</p>
+<code class="formula">área = r² · arccos((r − h) / r) − (r − h) · √(2·r·h − h²)<br>litros = área (cm²) · largo (cm) / 1.000</code>
+<p>donde r es el radio interior y h la altura del líquido.</p>
+<h2>Ejemplo</h2>
+<p>Un depósito de 1 m de diámetro y 2 m de largo tiene 1.570,8 litros de capacidad. Si la varilla sale mojada 30 cm, hay <strong>396,3 litros</strong> (el 25,2 %), aunque la altura sea el 30 % del diámetro. Faltan 1.174,5 litros para llenarlo.</p>
+<h2>Cómo medir bien</h2>
+<p>Mide el diámetro por dentro o resta dos veces el grosor de la chapa. Mete la varilla en vertical por el centro del depósito y comprueba que está nivelado: si está inclinado, mide en el centro del largo. Si los extremos son abombados, el depósito tiene algo más de capacidad de la que sale aquí.</p>
+""",
+        "faq": [
+            ("¿Por qué a media altura no tengo la mitad de los litros… o sí?", "A media altura sí: justo la mitad. Pero a un cuarto de la altura solo hay un 19,6 % y a tres cuartos un 80,4 %, por la forma redonda."),
+            ("¿Sirve para un depósito vertical?", "No: en uno vertical los litros son proporcionales a la altura. Basta con π · r² · altura."),
+            ("¿Y si el depósito es de 1.000 litros y me sale otra cosa?", "Los depósitos comerciales suelen tener los fondos abombados y una capacidad nominal redondeada. Ajusta el largo hasta que la capacidad total coincida con la de la placa y después mide."),
+        ],
+        "relacionadas": ["deposito-agua-lluvia", "estanque-bomba-caudal", "pozo-agua-litros"],
+    },
+    {
+        "slug": "pozo-agua-litros",
+        "titulo": "Calculadora de los litros de agua de un pozo",
+        "titulo_seo": "Cuántos litros de agua tiene un pozo y cuánto tarda la bomba en vaciarlo",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros de agua hay en un pozo según su diámetro y la altura del agua, y cuánto tarda la bomba en vaciarlo teniendo en cuenta lo que se recupera.",
+        "palabras": ["litros de agua de un pozo", "cuanta agua tiene mi pozo", "volumen pozo agua", "tiempo vaciar pozo bomba", "recuperacion pozo litros hora", "calcular agua pozo"],
+        "intro": "Mide el diámetro interior del pozo y la altura de la columna de agua: la profundidad hasta el fondo menos la profundidad hasta la superficie del agua. Pon el caudal de la bomba y, si lo sabes, cuánto se recupera el pozo por hora.",
+        "campos": [
+            {"id": "d", "etiqueta": "Diámetro interior del pozo", "valor": 1.2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "h", "etiqueta": "Altura de la columna de agua", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "q", "etiqueta": "Caudal de la bomba", "valor": 50, "paso": "any", "min": 0, "unidad": "l/min"},
+            {"id": "rec", "etiqueta": "Recuperación del pozo (opcional)", "valor": 600, "paso": "any", "min": 0, "unidad": "l/h"},
+        ],
+        "calculo": r"""
+if (!(v.d > 0) || !(v.h > 0)) return "Pon el diámetro del pozo y la altura del agua.";
+var L = Math.PI * Math.pow(v.d / 2, 2) * v.h * 1000, pm = Math.PI * Math.pow(v.d / 2, 2) * 1000;
+var out = [["Litros de agua en el pozo", L, "num"], ["Metros cúbicos", L / 1000, "num"], ["Litros por cada metro de altura", pm, "num"]];
+if (v.q > 0) {
+  var rec = v.rec > 0 ? v.rec / 60 : 0, neto = v.q - rec;
+  out.push(["Sin recuperación, se vacía en (minutos)", L / v.q, "num"]);
+  if (rec > 0) {
+    if (neto <= 0) out.push(["Con la recuperación", "El pozo se recupera tan rápido como bombeas: no llega a vaciarse.", "texto"]);
+    else out.push(["Con la recuperación, se vacía en (minutos)", L / neto, "num"], ["Agua que sacas hasta vaciarlo (litros)", L / neto * v.q, "num"]);
+  }
+}
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un pozo es un cilindro: el agua que contiene es el área del círculo por la altura del agua. Mientras bombeas, el pozo se va llenando por las paredes y el fondo a su ritmo de recuperación.</p>
+<code class="formula">litros = π · (diámetro / 2)² · altura del agua · 1.000<br>tiempo para vaciarlo = litros / (caudal de la bomba − recuperación)</code>
+<h2>Ejemplo</h2>
+<p>Un pozo de 1,2 m de diámetro con 3 m de agua tiene π · 0,6² · 3 = 3,39 m³: <strong>3.393 litros</strong>, unos 1.131 litros por cada metro. Una bomba de 50 l/min lo vacía en 68 minutos; si el pozo se recupera 600 l/h (10 l/min), tarda unos 85 minutos y sacas 4.241 litros.</p>
+<h2>Cómo saber la recuperación</h2>
+<p>Bombea un rato, para la bomba y mide cuánto sube el agua en una hora. Multiplica esos metros por los litros por metro de altura: esa es la recuperación en litros por hora. Cambia mucho entre verano e invierno.</p>
+""",
+        "faq": [
+            ("¿Cómo mido la altura del agua?", "Baja una cuerda con un peso hasta que toque el agua y apunta la profundidad; después, hasta el fondo. La diferencia es la columna de agua."),
+            ("¿Conviene vaciar el pozo del todo?", "No: la bomba no debe trabajar en seco y al vaciarlo puede arrastrar arena. Deja siempre un margen de agua por encima de la aspiración."),
+            ("¿Y si el pozo es cuadrado?", "Multiplica el lado por el lado por la altura del agua (en metros) y por 1.000 para tener los litros."),
+        ],
+        "relacionadas": ["litros-deposito-cilindrico-horizontal", "pendiente-terreno-riego", "goteo-tiempo-riego", "deposito-agua-lluvia"],
+    },
 ]

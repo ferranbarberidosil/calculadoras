@@ -2101,7 +2101,7 @@ return out;
         "titulo": "Calculadora de la tercera ley de Kepler",
         "titulo_seo": "Tercera ley de Kepler: periodo orbital según el semieje mayor, y al revés",
         "categoria": "ciencia",
-        "descripcion": "Calcula el periodo de una órbita a partir de su semieje mayor, o el semieje a partir del periodo, alrededor del Sol, la Tierra, la Luna, Júpiter o cualquier masa.",
+        "descripcion": "Calcula el periodo de una órbita según su semieje mayor, o el semieje según el periodo, alrededor del Sol, la Tierra, la Luna, Júpiter u otra masa.",
         "palabras": ["tercera ley de kepler", "periodo orbital calculadora", "kepler calculadora", "semieje mayor orbita", "orbita geoestacionaria altura", "t2 a3"],
         "intro": "Elige el cuerpo central y qué quieres calcular. La distancia es el semieje mayor de la órbita, medido desde el centro del cuerpo central (para una órbita circular, el radio de la órbita).",
         "campos": [

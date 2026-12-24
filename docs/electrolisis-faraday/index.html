@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leyes de Faraday: masa depositada en una electrólisis o un baño galvánico | TodoCalcula</title>
+<meta name="description" content="Calcula la masa de metal depositada en una electrólisis o un baño galvánico según la corriente y el tiempo (leyes de Faraday), y el espesor de la capa.">
+<link rel="canonical" href="https://todocalcula.es/electrolisis-faraday/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leyes de Faraday: masa depositada en una electrólisis o un baño galvánico | TodoCalcula">
+<meta property="og:description" content="Calcula la masa de metal depositada en una electrólisis o un baño galvánico según la corriente y el tiempo (leyes de Faraday), y el espesor de la capa.">
+<meta property="og:url" content="https://todocalcula.es/electrolisis-faraday/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de electrólisis: leyes de Faraday", "url": "https://todocalcula.es/electrolisis-faraday/", "description": "Calcula la masa de metal depositada en una electrólisis o un baño galvánico según la corriente y el tiempo (leyes de Faraday), y el espesor de la capa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la eficiencia de la corriente?", "acceptedAnswer": {"@type": "Answer", "text": "La parte de la carga que realmente deposita el metal. En baños de cobre ácido o de níquel suele ser del 95-100 %; en cromo, mucho menos."}}, {"@type": "Question", "name": "¿Cuánto tarda en hacerse una capa de cierto grosor?", "acceptedAnswer": {"@type": "Answer", "text": "Prueba con distintos tiempos hasta llegar al espesor que buscas; el espesor es proporcional al tiempo y a la corriente."}}, {"@type": "Question", "name": "¿Por qué se deposita menos oro que plata con la misma corriente?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cada ion de oro (Au³⁺) necesita tres electrones y el de plata (Ag⁺) solo uno. Aunque el átomo de oro pesa casi el doble, por cada amperio-hora se depositan unos 2,45 g de oro y 4,02 g de plata."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de electrólisis: leyes de Faraday", "item": "https://todocalcula.es/electrolisis-faraday/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de electrólisis: leyes de Faraday</span></nav>
+  <h1>Calculadora de electrólisis: leyes de Faraday</h1>
+  <p class="intro">Elige el metal que se deposita, pon la corriente y el tiempo. Si pones la superficie de la pieza, verás también el espesor de la capa. La eficiencia es la parte de la corriente que realmente deposita metal.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="met"><span class="et">Metal que se deposita</span><select id="met" name="met"><option value="cu" selected>Cobre (Cu²⁺)</option><option value="ag">Plata (Ag⁺)</option><option value="ni">Níquel (Ni²⁺)</option><option value="zn">Cinc (Zn²⁺)</option><option value="au">Oro (Au³⁺)</option><option value="cr">Cromo (Cr³⁺)</option><option value="sn">Estaño (Sn²⁺)</option></select></label><label class="campo" for="i"><span class="et">Corriente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="i" name="i" value="2"><span>A</span></div></label><label class="campo" for="t"><span class="et">Tiempo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="t" name="t" value="60"><span>min</span></div></label><label class="campo" for="ef"><span class="et">Eficiencia de la corriente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="ef" name="ef" value="100"><span>%</span></div></label><label class="campo" for="area"><span class="et">Superficie de la pieza (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="area" name="area" value="100"><span>cm²</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Las leyes de Faraday</h2>
+<p>La cantidad de sustancia que se deposita en un electrodo es proporcional a la carga eléctrica que pasa. Cada ion necesita tantos electrones como su carga (z):</p>
+<code class="formula">Q = I · t &nbsp;·&nbsp; m = (Q · eficiencia / F) · (M / z)<br>espesor = m / (densidad · superficie)</code>
+<p>F = 96.485,33 C/mol es la constante de Faraday (la carga de un mol de electrones), M la masa molar del metal y z la carga del ion. Densidades usadas (g/cm³): cobre 8,96, plata 10,49, níquel 8,91, cinc 7,14, oro 19,3, cromo 7,19 y estaño 7,27.</p>
+<h2>Ejemplo</h2>
+<p>Un baño de sulfato de cobre con 2 A durante 1 hora: Q = 7.200 C, que son 74,6 mmol de electrones y 37,3 mmol de cobre. Se depositan <strong>2,37 g de cobre</strong>. Repartidos en una pieza de 100 cm², la capa mide unas 26,5 µm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En la práctica parte de la corriente se va en otras reacciones (sobre todo en desprender hidrógeno), así que la masa real es menor: el cromado duro, por ejemplo, tiene eficiencias del 10-25 %. El espesor es una media: la capa crece más en bordes y esquinas que en los huecos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la eficiencia de la corriente?</summary><p>La parte de la carga que realmente deposita el metal. En baños de cobre ácido o de níquel suele ser del 95-100 %; en cromo, mucho menos.</p></details><details><summary>¿Cuánto tarda en hacerse una capa de cierto grosor?</summary><p>Prueba con distintos tiempos hasta llegar al espesor que buscas; el espesor es proporcional al tiempo y a la corriente.</p></details><details><summary>¿Por qué se deposita menos oro que plata con la misma corriente?</summary><p>Porque cada ion de oro (Au³⁺) necesita tres electrones y el de plata (Ag⁺) solo uno. Aunque el átomo de oro pesa casi el doble, por cada amperio-hora se depositan unos 2,45 g de oro y 4,02 g de plata.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../masa-molar/"><strong>Calculadora de masa molar</strong><span>Calcula la masa molar de una fórmula química (H2SO4, Ca(OH)2, CuSO4·5H2O…) y el porcentaje en masa de cada elemento.</span></a><a class="tarjeta" href="../molaridad-disolucion/"><strong>Calculadora de molaridad de una disolución</strong><span>Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.</span></a><a class="tarjeta" href="../potencia-electrica-energia/"><strong>Calculadora de potencia y energía eléctrica (julios y kWh)</strong><span>Calcula la potencia de un aparato (P = V · I) y la energía que consume en julios y en kWh según el tiempo que funciona, con su coste.</span></a><a class="tarjeta" href="../ley-de-ohm/"><strong>Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia</strong><span>Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "met", "tipo": "opciones"}, {"id": "i", "tipo": "numero"}, {"id": "t", "tipo": "numero"}, {"id": "ef", "tipo": "numero"}, {"id": "area", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var D = {cu: [63.546, 2, 8.96], ag: [107.868, 1, 10.49], ni: [58.693, 2, 8.908], zn: [65.38, 2, 7.14], au: [196.967, 3, 19.3], cr: [51.996, 3, 7.19], sn: [118.71, 2, 7.27]}[v.met];
+if (!(v.i > 0) || !(v.t > 0)) return "Pon la corriente y el tiempo.";
+var ef = v.ef > 0 ? v.ef / 100 : 1, F = 96485.33212;
+var Q = v.i * v.t * 60, ne = Q * ef / F, mol = ne / D[1], m = mol * D[0];
+var out = [["Masa depositada (g)", m, "num"], ["Carga que circula (C)", Q, "num"], ["Electrones útiles (mmol)", ne * 1000, "num"], ["Metal depositado (mmol)", mol * 1000, "num"],
+           ["Equivalente electroquímico (g por amperio-hora)", D[0] / D[1] / F * 3600, "num"]];
+if (v.area > 0) out.push(["Espesor de la capa (µm)", m / (D[2] * v.area) * 1e4, "num"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
