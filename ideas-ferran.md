@@ -151,11 +151,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] pendiente-terreno-riego — caudal de una bomba de riego según la altura y la distancia (jardin-y-campo)
 - [x] arboles-sombra-tiempo — cuántos años tarda un árbol en dar sombra según su crecimiento (jardin-y-campo)
 - [x] potencia-motosierra-cortacesped — consumo de gasolina de un cortacésped o motosierra (jardin-y-campo)
-- [ ] estiercol-dosis — kilos de estiércol o compost por metro cuadrado de huerto (jardin-y-campo)
-- [ ] pluviometria-aspersion — litros por m² y hora de un riego por aspersión (jardin-y-campo)
-- [ ] plantas-seto-metro — cuántas plantas de seto hacen falta según los metros (jardin-y-campo)
-- [ ] acolchado-mulching-volumen — sacos o metros cúbicos de corteza o acolchado (jardin-y-campo)
-- [ ] heno-pacas-animales — pacas de heno o paja necesarias para el invierno según los animales (jardin-y-campo)
+- [x] estiercol-dosis — kilos de estiércol o compost por metro cuadrado de huerto (jardin-y-campo)
+- [x] pluviometria-aspersion — litros por m² y hora de un riego por aspersión (jardin-y-campo)
+- [x] plantas-seto-metro — cuántas plantas de seto hacen falta según los metros (jardin-y-campo)
+- [x] acolchado-mulching-volumen — sacos o metros cúbicos de corteza o acolchado (jardin-y-campo)
+- [x] heno-pacas-animales — pacas de heno o paja necesarias para el invierno según los animales (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 

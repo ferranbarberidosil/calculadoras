@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluviometría de aspersores: litros por m² y hora y tiempo de riego | TodoCalcula</title>
+<meta name="description" content="Calcula cuántos litros por metro cuadrado y hora (mm/h) echa un riego por aspersión y cuántos minutos regar para dar la dosis que necesita el césped.">
+<link rel="canonical" href="https://todocalcula.es/pluviometria-aspersion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pluviometría de aspersores: litros por m² y hora y tiempo de riego | TodoCalcula">
+<meta property="og:description" content="Calcula cuántos litros por metro cuadrado y hora (mm/h) echa un riego por aspersión y cuántos minutos regar para dar la dosis que necesita el césped.">
+<meta property="og:url" content="https://todocalcula.es/pluviometria-aspersion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de pluviometría de un riego por aspersión", "url": "https://todocalcula.es/pluviometria-aspersion/", "description": "Calcula cuántos litros por metro cuadrado y hora (mm/h) echa un riego por aspersión y cuántos minutos regar para dar la dosis que necesita el césped.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo mido la pluviometría real de mis aspersores?", "acceptedAnswer": {"@type": "Answer", "text": "Reparte varios vasos de paredes rectas por la zona, riega 15 minutos y mide la altura de agua en milímetros. Multiplica la media por 4 y tendrás los mm/h reales."}}, {"@type": "Question", "name": "¿Se pueden mezclar difusores y aspersores en el mismo sector?", "acceptedAnswer": {"@type": "Answer", "text": "No es recomendable: los difusores echan 30-50 mm/h y los aspersores rotativos 10-15 mm/h. La zona de los difusores acabaría encharcada o la de los aspersores, seca."}}, {"@type": "Question", "name": "¿Cuánta agua necesita un césped?", "acceptedAnswer": {"@type": "Answer", "text": "En verano, de 4 a 6 litros por metro cuadrado al día en climas cálidos, y bastante menos en primavera y otoño. Es mejor regar menos días y más profundo que poco todos los días."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Jardín y campo", "item": "https://todocalcula.es/categoria/jardin-y-campo/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de pluviometría de un riego por aspersión", "item": "https://todocalcula.es/pluviometria-aspersion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/jardin-y-campo/">Jardín y campo</a> › <span>Calculadora de pluviometría de un riego por aspersión</span></nav>
+  <h1>Calculadora de pluviometría de un riego por aspersión</h1>
+  <p class="intro">Pon el caudal de cada aspersor (viene en la ficha o en la tabla de boquillas), cuántos riegan a la vez y la superficie que cubren, o la distancia entre ellos.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="q"><span class="et">Caudal de cada aspersor</span><input type="number" inputmode="decimal" step="any" min="0" id="q" name="q" value="600"></label><label class="campo" for="uq"><span class="et">Unidad del caudal</span><select id="uq" name="uq"><option value="lh" selected>Litros por hora (L/h)</option><option value="lm">Litros por minuto (L/min)</option><option value="m3">Metros cúbicos por hora (m³/h)</option></select></label><label class="campo" for="como"><span class="et">¿Cómo indicas la zona?</span><select id="como" name="como"><option value="sup" selected>Superficie total regada</option><option value="marco">Distancia entre aspersores</option></select></label><label class="campo" for="n" data-segun="{&quot;como&quot;: {&quot;marco&quot;: null}}"><span class="et">Aspersores que riegan a la vez</span><input type="number" inputmode="decimal" step="1" min="1" id="n" name="n" value="4"></label><label class="campo" for="area" data-segun="{&quot;como&quot;: {&quot;marco&quot;: null}}"><span class="et">Superficie regada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="area" name="area" value="100"><span>m²</span></div></label><label class="campo" for="ea" data-segun="{&quot;como&quot;: {&quot;sup&quot;: null}}"><span class="et">Distancia entre aspersores de una línea</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ea" name="ea" value="5"><span>m</span></div></label><label class="campo" for="ef" data-segun="{&quot;como&quot;: {&quot;sup&quot;: null}}"><span class="et">Distancia entre líneas de aspersores</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ef" name="ef" value="5"><span>m</span></div></label><label class="campo" for="dosis"><span class="et">Agua que quieres dar en cada riego</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="dosis" name="dosis" value="5"><span>L/m²</span></div><small>Un césped en verano necesita unos 4-6 L/m² al día.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la pluviometría</h2>
+<p>Es la cantidad de agua que cae sobre el terreno por unidad de superficie y de tiempo. Se mide en <strong>litros por metro cuadrado y hora</strong>, que es lo mismo que milímetros por hora (1 L/m² = 1 mm de lámina de agua).</p>
+<code class="formula">pluviometría (mm/h) = caudal total (L/h) / superficie regada (m²)</code>
+<p>Si indicas la distancia entre aspersores, cada aspersor de círculo completo reparte su caudal en un rectángulo de «distancia en la línea × distancia entre líneas». Con aspersores sectoriales (medio círculo o un cuarto), usa la superficie total y suma los caudales reales de cada uno.</p>
+<code class="formula">minutos de riego = dosis (L/m²) / pluviometría (mm/h) · 60</code>
+<h2>Ejemplo</h2>
+<p>Cuatro aspersores de 600 L/h que riegan 100 m² dan 2400 / 100 = <strong>24 mm/h</strong>. Para dar 5 L/m² hay que regar 5 / 24 · 60 = <strong>12,5 minutos</strong>, y se gastan 500 litros.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Una pluviometría por encima de lo que el suelo puede absorber (unos 10-15 mm/h en suelos arcillosos, más de 25 en arenosos) hace que el agua escurra. En ese caso es mejor regar en dos tandas cortas separadas media hora.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo mido la pluviometría real de mis aspersores?</summary><p>Reparte varios vasos de paredes rectas por la zona, riega 15 minutos y mide la altura de agua en milímetros. Multiplica la media por 4 y tendrás los mm/h reales.</p></details><details><summary>¿Se pueden mezclar difusores y aspersores en el mismo sector?</summary><p>No es recomendable: los difusores echan 30-50 mm/h y los aspersores rotativos 10-15 mm/h. La zona de los difusores acabaría encharcada o la de los aspersores, seca.</p></details><details><summary>¿Cuánta agua necesita un césped?</summary><p>En verano, de 4 a 6 litros por metro cuadrado al día en climas cálidos, y bastante menos en primavera y otoño. Es mejor regar menos días y más profundo que poco todos los días.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../riego-jardin-litros/"><strong>Calculadora de litros de riego para el jardín</strong><span>Calcula cuántos litros de riego a la semana necesita tu jardín, césped o huerto según la superficie, el clima, las plantas, el sistema de riego y la lluvia.</span></a><a class="tarjeta" href="../goteo-tiempo-riego/"><strong>Calculadora de tiempo de riego por goteo</strong><span>Calcula cuántos minutos regar con goteo para dar a cada planta los litros que necesita, según los goteros y su caudal, y el caudal total del sector.</span></a><a class="tarjeta" href="../semillas-cesped/"><strong>Calculadora de semillas de césped por metro cuadrado</strong><span>Calcula cuántos kilos de semilla de césped necesitas para sembrar o resembrar un jardín según los metros cuadrados, y cuántos sacos comprar.</span></a><a class="tarjeta" href="../deposito-agua-lluvia/"><strong>Calculadora de agua de lluvia que puedes recoger del tejado</strong><span>Calcula los litros de lluvia que puedes recoger al año del tejado según su superficie, la lluvia de tu zona y la cubierta, y qué depósito poner.</span></a><a class="tarjeta" href="../tierra-macetas-litros/"><strong>Calculadora de litros de sustrato para macetas y jardineras</strong><span>Calcula cuántos litros de tierra o sustrato caben en tus macetas redondas o jardineras rectangulares y cuántos sacos necesitas.</span></a><a class="tarjeta" href="../abono-npk/"><strong>Calculadora de abono NPK: cuántos kilos echar</strong><span>Calcula cuántos kilos de abono NPK (15-15-15, 8-15-15…) necesitas para aportar el nitrógeno, el fósforo y el potasio que pide tu cultivo en tu superficie.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "q", "tipo": "numero"}, {"id": "uq", "tipo": "opciones"}, {"id": "como", "tipo": "opciones"}, {"id": "n", "tipo": "numero"}, {"id": "area", "tipo": "numero"}, {"id": "ea", "tipo": "numero"}, {"id": "ef", "tipo": "numero"}, {"id": "dosis", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var q = v.q * { lh: 1, lm: 60, m3: 1000 }[v.uq];
+if (!(q > 0)) return "Pon el caudal de cada aspersor.";
+var total, area;
+if (v.como === "sup") {
+  if (!(v.n >= 1) || !(v.area > 0)) return "Pon el número de aspersores y la superficie regada.";
+  total = q * v.n; area = v.area;
+} else {
+  if (!(v.ea > 0) || !(v.ef > 0)) return "Pon las dos distancias entre aspersores.";
+  total = q; area = v.ea * v.ef;
+}
+var p = total / area;
+if (!(v.dosis >= 0)) return "La dosis no puede ser negativa.";
+var min = v.dosis / p * 60;
+var r = [["Pluviometría (L/m² por hora = mm/h)", p, "num"], ["Minutos de riego para la dosis", min, "num"],
+         ["Caudal total (L/h)", total, "int"]];
+if (v.como === "sup") r.push(["Agua gastada en cada riego (L)", v.dosis * area, "int"]);
+else r.push(["Superficie que cubre cada aspersor (m²)", area, "num"]);
+r.push(["Valoración", p > 25 ? "Alta: en suelos arcillosos o en pendiente el agua puede encharcar o escurrir. Mejor riega en dos tandas." : p < 8 ? "Baja, típica de difusores rotativos o aspersores de largo alcance: riegos largos." : "Normal para un césped o un jardín.", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

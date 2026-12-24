@@ -915,3 +915,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] cadencia-zancada — publicada el 2026-12-24
 - [x] test-rockport — publicada el 2026-12-24
 - [x] carga-entrenamiento-trimp — publicada el 2026-12-24
+- [x] estiercol-dosis — publicada el 2026-12-24
+- [x] pluviometria-aspersion — publicada el 2026-12-24
+- [x] plantas-seto-metro — publicada el 2026-12-24
+- [x] acolchado-mulching-volumen — publicada el 2026-12-24
+- [x] heno-pacas-animales — publicada el 2026-12-24

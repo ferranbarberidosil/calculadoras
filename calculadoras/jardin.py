@@ -993,4 +993,278 @@ return r;
         ],
         "relacionadas": ["litros-gasolina-por-euros", "consumo-combustible", "semillas-cesped", "lena-estereo-kilos"],
     },
+{
+        "slug": "estiercol-dosis",
+        "titulo": "Calculadora de estiércol y compost por metro cuadrado",
+        "titulo_seo": "Cuánto estiércol o compost echar por m² en el huerto",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de estiércol, gallinaza, compost o humus de lombriz necesita tu huerto según los metros cuadrados y cuántos sacos son.",
+        "palabras": ["cuanto estiercol por metro cuadrado", "dosis de compost huerto", "kilos de estiercol por m2", "gallinaza dosis", "humus de lombriz cantidad", "abonar huerto estiercol"],
+        "intro": "Pon la superficie, el tipo de abono orgánico y lo exigente que es el cultivo. Usa siempre estiércol bien maduro o compostado, nunca fresco.",
+        "campos": [
+            {"id": "sup", "etiqueta": "Superficie a abonar", "valor": 20, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "tipo", "etiqueta": "Abono orgánico", "tipo": "opciones", "valor": "vaca",
+             "opciones": [("vaca", "Estiércol de vaca maduro"), ("caballo", "Estiércol de caballo maduro"), ("oveja", "Estiércol de oveja o cabra"),
+                          ("gallina", "Gallinaza (estiércol de gallina) seca"), ("compost", "Compost"), ("humus", "Humus de lombriz")]},
+            {"id": "nivel", "etiqueta": "Necesidad del cultivo", "tipo": "opciones", "valor": "normal",
+             "opciones": [("bajo", "Poca (lechuga, legumbres, aromáticas, mantenimiento)"), ("normal", "Normal (la mayoría de hortalizas)"),
+                          ("alto", "Mucha (tomate, calabaza, patata, maíz o suelo muy pobre)")]},
+            {"id": "saco", "etiqueta": "Peso de cada saco", "valor": 25, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.sup > 0)) return "Pon la superficie que quieres abonar.";
+if (!(v.saco > 0)) return "Pon el peso de cada saco.";
+var d = { vaca: [4, 0.70, 0.5], caballo: [4, 0.60, 0.6], oveja: [3, 0.65, 0.8], gallina: [0.8, 0.50, 3], compost: [3, 0.55, 1], humus: [1.5, 0.60, 1.5] }[v.tipo];
+var f = { bajo: 0.6, normal: 1, alto: 1.5 }[v.nivel];
+var dosis = d[0] * f, kg = dosis * v.sup, litros = kg / d[1], n = kg * d[2] / 100 * 1000;
+return [["Abono necesario (kg)", kg, "num"], ["Dosis por metro cuadrado (kg/m²)", dosis, "num"],
+        ["Sacos de " + v.saco.toLocaleString("es-ES") + " kg", Math.ceil(kg / v.saco), "int"],
+        ["Volumen aproximado (litros)", litros, "int"], ["Carretillas de 80 litros", litros / 80, "num"],
+        ["Nitrógeno aportado (g por m²)", n / v.sup, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada abono orgánico tiene una dosis habitual por metro cuadrado y año, según lo concentrado que esté. La calculadora parte de estas dosis para un cultivo de necesidad normal:</p>
+<ul>
+<li>Estiércol de vaca o de caballo maduro: unos <strong>4 kg/m²</strong> (0,5-0,6 % de nitrógeno).</li>
+<li>Estiércol de oveja o cabra: unos <strong>3 kg/m²</strong> (alrededor del 0,8 % de nitrógeno).</li>
+<li>Gallinaza seca: unos <strong>0,8 kg/m²</strong>; es mucho más fuerte (cerca del 3 % de nitrógeno) y quema las raíces si se pasa.</li>
+<li>Compost: unos <strong>3 kg/m²</strong>. Humus de lombriz: unos <strong>1,5 kg/m²</strong>.</li>
+</ul>
+<p>Para cultivos poco exigentes se usa un 60 % de esa dosis y para los muy exigentes o un suelo pobre, un 50 % más.</p>
+<code class="formula">kilos = dosis (kg/m²) · factor del cultivo · superficie</code>
+<p>El volumen sale de la densidad aproximada de cada abono (entre 500 y 700 kg por metro cúbico) y el nitrógeno, de su riqueza media. Son valores orientativos: la composición real depende del animal, de la cama y de lo maduro que esté.</p>
+<h2>Ejemplo</h2>
+<p>Un huerto de 20 m² con estiércol de vaca y hortalizas normales: 4 · 20 = <strong>80 kg</strong>, es decir, 4 sacos de 25 kg o unos 114 litros, que aportan unos 20 g de nitrógeno por metro cuadrado.</p>
+""",
+        "faq": [
+            ("¿Cuándo se echa el estiércol?", "Lo ideal es repartirlo y enterrarlo superficialmente uno o dos meses antes de plantar, normalmente a finales de invierno o en otoño. El compost maduro y el humus se pueden echar justo antes de plantar."),
+            ("¿Se puede usar estiércol fresco?", "No conviene: puede quemar las raíces, trae semillas de malas hierbas y microbios, y huele. Déjalo madurar o compostar varios meses antes de usarlo en el huerto."),
+            ("¿Por qué hay que echar tan poca gallinaza?", "Porque es varias veces más rica en nitrógeno que el estiércol de vaca. Una dosis alta quema las plantas y saliniza el suelo."),
+        ],
+        "relacionadas": ["abono-npk", "compost-proporcion", "produccion-huerto", "cal-suelo-ph"],
+    },
+    {
+        "slug": "pluviometria-aspersion",
+        "titulo": "Calculadora de pluviometría de un riego por aspersión",
+        "titulo_seo": "Pluviometría de aspersores: litros por m² y hora y tiempo de riego",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros por metro cuadrado y hora (mm/h) echa un riego por aspersión y cuántos minutos regar para dar la dosis que necesita el césped.",
+        "palabras": ["pluviometria aspersores", "litros por m2 hora aspersion", "mm por hora aspersor", "tiempo de riego aspersores", "caudal aspersor", "cuanto regar con aspersores"],
+        "intro": "Pon el caudal de cada aspersor (viene en la ficha o en la tabla de boquillas), cuántos riegan a la vez y la superficie que cubren, o la distancia entre ellos.",
+        "campos": [
+            {"id": "q", "etiqueta": "Caudal de cada aspersor", "valor": 600, "paso": "any", "min": 0},
+            {"id": "uq", "etiqueta": "Unidad del caudal", "tipo": "opciones", "valor": "lh",
+             "opciones": [("lh", "Litros por hora (L/h)"), ("lm", "Litros por minuto (L/min)"), ("m3", "Metros cúbicos por hora (m³/h)")]},
+            {"id": "como", "etiqueta": "¿Cómo indicas la zona?", "tipo": "opciones", "valor": "sup",
+             "opciones": [("sup", "Superficie total regada"), ("marco", "Distancia entre aspersores")]},
+            {"id": "n", "etiqueta": "Aspersores que riegan a la vez", "valor": 4, "paso": 1, "min": 1,
+             "segun": {"como": {"marco": None}}},
+            {"id": "area", "etiqueta": "Superficie regada", "valor": 100, "paso": "any", "min": 0, "unidad": "m²",
+             "segun": {"como": {"marco": None}}},
+            {"id": "ea", "etiqueta": "Distancia entre aspersores de una línea", "valor": 5, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"como": {"sup": None}}},
+            {"id": "ef", "etiqueta": "Distancia entre líneas de aspersores", "valor": 5, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"como": {"sup": None}}},
+            {"id": "dosis", "etiqueta": "Agua que quieres dar en cada riego", "valor": 5, "paso": "any", "min": 0, "unidad": "L/m²",
+             "ayuda": "Un césped en verano necesita unos 4-6 L/m² al día."},
+        ],
+        "calculo": r"""
+var q = v.q * { lh: 1, lm: 60, m3: 1000 }[v.uq];
+if (!(q > 0)) return "Pon el caudal de cada aspersor.";
+var total, area;
+if (v.como === "sup") {
+  if (!(v.n >= 1) || !(v.area > 0)) return "Pon el número de aspersores y la superficie regada.";
+  total = q * v.n; area = v.area;
+} else {
+  if (!(v.ea > 0) || !(v.ef > 0)) return "Pon las dos distancias entre aspersores.";
+  total = q; area = v.ea * v.ef;
+}
+var p = total / area;
+if (!(v.dosis >= 0)) return "La dosis no puede ser negativa.";
+var min = v.dosis / p * 60;
+var r = [["Pluviometría (L/m² por hora = mm/h)", p, "num"], ["Minutos de riego para la dosis", min, "num"],
+         ["Caudal total (L/h)", total, "int"]];
+if (v.como === "sup") r.push(["Agua gastada en cada riego (L)", v.dosis * area, "int"]);
+else r.push(["Superficie que cubre cada aspersor (m²)", area, "num"]);
+r.push(["Valoración", p > 25 ? "Alta: en suelos arcillosos o en pendiente el agua puede encharcar o escurrir. Mejor riega en dos tandas." : p < 8 ? "Baja, típica de difusores rotativos o aspersores de largo alcance: riegos largos." : "Normal para un césped o un jardín.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Qué es la pluviometría</h2>
+<p>Es la cantidad de agua que cae sobre el terreno por unidad de superficie y de tiempo. Se mide en <strong>litros por metro cuadrado y hora</strong>, que es lo mismo que milímetros por hora (1 L/m² = 1 mm de lámina de agua).</p>
+<code class="formula">pluviometría (mm/h) = caudal total (L/h) / superficie regada (m²)</code>
+<p>Si indicas la distancia entre aspersores, cada aspersor de círculo completo reparte su caudal en un rectángulo de «distancia en la línea × distancia entre líneas». Con aspersores sectoriales (medio círculo o un cuarto), usa la superficie total y suma los caudales reales de cada uno.</p>
+<code class="formula">minutos de riego = dosis (L/m²) / pluviometría (mm/h) · 60</code>
+<h2>Ejemplo</h2>
+<p>Cuatro aspersores de 600 L/h que riegan 100 m² dan 2400 / 100 = <strong>24 mm/h</strong>. Para dar 5 L/m² hay que regar 5 / 24 · 60 = <strong>12,5 minutos</strong>, y se gastan 500 litros.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Una pluviometría por encima de lo que el suelo puede absorber (unos 10-15 mm/h en suelos arcillosos, más de 25 en arenosos) hace que el agua escurra. En ese caso es mejor regar en dos tandas cortas separadas media hora.</p>
+""",
+        "faq": [
+            ("¿Cómo mido la pluviometría real de mis aspersores?", "Reparte varios vasos de paredes rectas por la zona, riega 15 minutos y mide la altura de agua en milímetros. Multiplica la media por 4 y tendrás los mm/h reales."),
+            ("¿Se pueden mezclar difusores y aspersores en el mismo sector?", "No es recomendable: los difusores echan 30-50 mm/h y los aspersores rotativos 10-15 mm/h. La zona de los difusores acabaría encharcada o la de los aspersores, seca."),
+            ("¿Cuánta agua necesita un césped?", "En verano, de 4 a 6 litros por metro cuadrado al día en climas cálidos, y bastante menos en primavera y otoño. Es mejor regar menos días y más profundo que poco todos los días."),
+        ],
+        "relacionadas": ["riego-jardin-litros", "goteo-tiempo-riego", "semillas-cesped", "deposito-agua-lluvia"],
+    },
+    {
+        "slug": "plantas-seto-metro",
+        "titulo": "Calculadora de plantas para un seto",
+        "titulo_seo": "Cuántas plantas de seto necesito por metro",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas plantas necesitas para un seto según los metros, la especie (aligustre, boj, ciprés, laurel, photinia, tuya) y si lo plantas en una o dos filas.",
+        "palabras": ["cuantas plantas para un seto", "plantas de seto por metro", "distancia plantacion seto", "seto aligustre por metro", "cipres leylandii distancia", "seto doble fila tresbolillo"],
+        "intro": "Pon los metros de seto y la especie. Si ya sabes a qué distancia vas a plantar, elige «Otra distancia».",
+        "campos": [
+            {"id": "l", "etiqueta": "Longitud del seto", "valor": 20, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "esp", "etiqueta": "Planta", "tipo": "opciones", "valor": "35",
+             "opciones": [("25", "Boj (25 cm)"), ("35", "Aligustre (35 cm)"), ("40", "Tuya (40 cm)"), ("50", "Photinia o laurel (50 cm)"),
+                          ("60", "Pittosporum o eleagnus (60 cm)"), ("70", "Ciprés leylandii (70 cm)"), ("otra", "Otra distancia")]},
+            {"id": "d", "etiqueta": "Distancia entre plantas", "valor": 50, "paso": "any", "min": 0, "unidad": "cm",
+             "segun": {"esp": {"25": None, "35": None, "40": None, "50": None, "60": None, "70": None}}},
+            {"id": "filas", "etiqueta": "Filas", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Una fila"), ("2", "Dos filas al tresbolillo (seto más denso)")]},
+            {"id": "precio", "etiqueta": "Precio de cada planta", "valor": 3, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var d = v.esp === "otra" ? v.d : Number(v.esp);
+if (!(v.l > 0)) return "Pon la longitud del seto.";
+if (!(d > 0)) return "Pon la distancia entre plantas.";
+var filas = Number(v.filas);
+var porFila = Math.ceil(v.l * 100 / d - 1e-9);
+var total = porFila * filas;
+return [["Plantas necesarias", total, "int"], ["Plantas por fila", porFila, "int"],
+        ["Distancia entre plantas (cm)", d, "num"], ["Plantas por metro de seto", total / v.l, "num"],
+        ["Coste de las plantas", total * v.precio, "eur"],
+        ["Separación entre las dos filas", filas === 2 ? Math.round(d * 0.87) + " cm, con las plantas de una fila frente a los huecos de la otra" : "No aplica", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las plantas se reparten a lo largo del seto con la distancia recomendada para cada especie, dejando media distancia libre en cada extremo:</p>
+<code class="formula">plantas por fila = longitud (cm) / distancia entre plantas (cm), redondeado hacia arriba</code>
+<p>En un seto de dos filas al tresbolillo, cada fila lleva las mismas plantas, pero desplazadas media distancia, de modo que cada planta queda frente al hueco de la otra fila. La separación entre filas que da la calculadora (0,87 veces la distancia) forma triángulos equiláteros.</p>
+<h2>Distancias habituales</h2>
+<ul>
+<li>Boj: 20-30 cm (unas 4 plantas por metro).</li>
+<li>Aligustre: 30-40 cm (unas 3 por metro).</li>
+<li>Tuya: 40-50 cm. Photinia y laurel: 50-60 cm.</li>
+<li>Ciprés leylandii: 60-80 cm; crece muy deprisa y conviene no plantarlo más junto.</li>
+</ul>
+<p>Plantar más junto cierra antes el seto, pero cuesta más y las plantas compiten por el agua y la luz.</p>
+<h2>Ejemplo</h2>
+<p>Un seto de aligustre de 20 m a 35 cm: 2000 / 35 = 57,1, es decir, <strong>58 plantas</strong>. A 3 € cada una, 174 €.</p>
+""",
+        "faq": [
+            ("¿Cuándo se planta un seto?", "En otoño o a finales de invierno, fuera de las heladas fuertes. Las plantas en maceta se pueden plantar casi todo el año si se riegan bien en verano."),
+            ("¿Merece la pena hacer el seto en dos filas?", "Para un seto muy tupido o de más de 1,5 m de ancho, sí. Para un seto normal de jardín, una fila bien podada suele bastar."),
+            ("¿Qué seto crece más rápido?", "El ciprés leylandii puede crecer más de 50 cm al año. El aligustre y la photinia crecen rápido; el boj y el tejo, despacio."),
+        ],
+        "relacionadas": ["marco-plantacion", "vallado-finca", "goteo-tiempo-riego", "arboles-sombra-tiempo"],
+    },
+    {
+        "slug": "acolchado-mulching-volumen",
+        "titulo": "Calculadora de acolchado (mulching): corteza, astilla o grava",
+        "titulo_seo": "Cuánta corteza de pino o acolchado necesito: m³ y sacos",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos metros cúbicos, litros y sacos de corteza de pino, astilla, paja, grava o picón necesitas para acolchar una superficie con un grosor dado.",
+        "palabras": ["cuanta corteza de pino necesito", "mulching calcular", "acolchado jardin sacos", "metros cubicos corteza", "grava decorativa cuanta necesito", "espesor acolchado"],
+        "intro": "Pon la superficie, el grosor de la capa y el material. Para frenar las malas hierbas, la capa tiene que tener al menos 5 cm.",
+        "campos": [
+            {"id": "sup", "etiqueta": "Superficie a cubrir", "valor": 10, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "esp", "etiqueta": "Grosor de la capa", "valor": 7, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "corteza",
+             "opciones": [("corteza", "Corteza de pino"), ("astilla", "Astilla o restos de poda triturados"), ("paja", "Paja"),
+                          ("compost", "Compost"), ("picon", "Picón o grava volcánica"), ("grava", "Grava o canto rodado")]},
+            {"id": "saco", "etiqueta": "Tamaño del saco", "valor": 50, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "precio", "etiqueta": "Precio de cada saco", "valor": 6, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.sup > 0)) return "Pon la superficie a cubrir.";
+if (!(v.esp > 0)) return "Pon el grosor de la capa.";
+if (!(v.saco > 0)) return "Pon el tamaño del saco.";
+var dens = { corteza: 300, astilla: 350, paja: 100, compost: 550, picon: 900, grava: 1600 }[v.mat];
+var m3 = v.sup * v.esp / 100, l = m3 * 1000, sacos = Math.ceil(l / v.saco - 1e-9), sacosM = Math.ceil(l * 1.1 / v.saco - 1e-9);
+return [["Volumen necesario (m³)", m3, "num"], ["Litros", l, "int"], ["Sacos de " + v.saco.toLocaleString("es-ES") + " L", sacos, "int"],
+        ["Sacos con un 10 % de margen", sacosM, "int"], ["Coste (con margen)", sacosM * v.precio, "eur"],
+        ["Peso aproximado (kg)", m3 * dens, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen de acolchado es la superficie por el grosor de la capa (pasado a metros):</p>
+<code class="formula">volumen (m³) = superficie (m²) · grosor (cm) / 100</code>
+<p>Un metro cúbico son 1000 litros, así que el número de sacos es el volumen en litros dividido por el tamaño del saco. Los materiales orgánicos se asientan y se van descomponiendo, por eso la calculadora da también la cifra con un 10 % de margen.</p>
+<p>El peso sale de una densidad aproximada: unos 300 kg/m³ la corteza de pino, 350 la astilla, 100 la paja, 550 el compost, 900 el picón y 1600 la grava.</p>
+<h2>Grosores recomendados</h2>
+<ul>
+<li>Corteza, astilla y paja: <strong>5-10 cm</strong> para frenar las malas hierbas y guardar humedad.</li>
+<li>Compost como acolchado: 3-5 cm.</li>
+<li>Grava y picón decorativos: 4-6 cm, sobre una malla antihierbas.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>10 m² con 7 cm de corteza: 10 · 7 / 100 = <strong>0,7 m³</strong>, es decir, 700 litros o 14 sacos de 50 L (16 con margen). Pesa unos 210 kg.</p>
+""",
+        "faq": [
+            ("¿Cada cuánto hay que reponer la corteza de pino?", "Se descompone poco a poco y pierde color: normalmente hay que añadir una capa de 2-3 cm cada uno o dos años."),
+            ("¿Hace falta poner malla antihierbas?", "Bajo la grava, sí, para que no se mezcle con la tierra. Bajo la corteza o la astilla es opcional: una capa gruesa ya frena casi todas las hierbas y deja que la materia orgánica llegue al suelo."),
+            ("¿Cuántos sacos hay en un metro cúbico?", "1000 litros: 20 sacos de 50 L, 14 de 70 L o 25 de 40 L."),
+        ],
+        "relacionadas": ["tierra-macetas-litros", "compost-proporcion", "riego-jardin-litros"],
+    },
+    {
+        "slug": "heno-pacas-animales",
+        "titulo": "Calculadora de pacas de heno para el invierno",
+        "titulo_seo": "Cuántas pacas de heno necesito para el invierno",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos y pacas de heno necesitan tus caballos, vacas, ovejas, cabras o burros para pasar el invierno, según su peso y los días.",
+        "palabras": ["cuantas pacas de heno necesito", "heno caballo al dia", "consumo heno vaca", "pacas de heno invierno", "cuanto heno come una oveja", "kilos de heno por animal"],
+        "intro": "Pon la especie, cuántos animales tienes, su peso medio y los días que comerán sobre todo heno (sin pasto).",
+        "campos": [
+            {"id": "esp", "etiqueta": "Animal", "tipo": "opciones", "valor": "caballo",
+             "opciones": [("caballo", "Caballo o poni"), ("burro", "Burro"), ("vaca", "Vaca"), ("oveja", "Oveja"), ("cabra", "Cabra")]},
+            {"id": "n", "etiqueta": "Número de animales", "valor": 2, "paso": 1, "min": 1},
+            {"id": "peso", "etiqueta": "Peso medio de cada animal", "valor": 500, "paso": "any", "min": 0, "unidad": "kg",
+             "ayuda": "Orientativo: caballo 450-550 kg, poni 250, burro 200, vaca 500-650, oveja 60-80, cabra 50-70."},
+            {"id": "dias", "etiqueta": "Días que comerán heno", "valor": 120, "paso": 1, "min": 1},
+            {"id": "paca", "etiqueta": "Tipo de paca", "tipo": "opciones", "valor": "22",
+             "opciones": [("22", "Paca pequeña (unos 22 kg)"), ("300", "Rotopaca redonda (unos 300 kg)"), ("400", "Paca grande prismática (unos 400 kg)"), ("otra", "Otro peso")]},
+            {"id": "kgp", "etiqueta": "Peso de cada paca", "valor": 25, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"paca": {"22": None, "300": None, "400": None}}},
+            {"id": "perd", "etiqueta": "Desperdicio", "valor": 15, "paso": 1, "min": 0, "max": 50, "unidad": "%",
+             "ayuda": "Heno pisado o rechazado: 10-15 % en comedero, más si se echa en el suelo."},
+        ],
+        "calculo": r"""
+var pct = { caballo: 2, burro: 1.75, vaca: 2.5, oveja: 3, cabra: 3 }[v.esp];
+var kgp = v.paca === "otra" ? v.kgp : Number(v.paca);
+if (!(v.n >= 1) || !(v.peso > 0) || !(v.dias >= 1)) return "Pon el número de animales, su peso y los días.";
+if (!(kgp > 0)) return "Pon el peso de cada paca.";
+if (!(v.perd >= 0 && v.perd < 100)) return "El desperdicio tiene que estar entre 0 y 99 %.";
+var dia = v.peso * pct / 100, total = dia * v.n * v.dias / (1 - v.perd / 100);
+return [["Pacas necesarias", Math.ceil(total / kgp - 1e-9), "int"], ["Heno total con desperdicio (kg)", total, "int"],
+        ["Heno por animal y día (kg)", dia, "num"], ["Heno al día para todos (kg)", dia * v.n, "num"],
+        ["Toneladas", total / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los herbívoros comen cada día una cantidad de forraje proporcional a su peso. Cuando el heno es casi su única comida, se suele calcular así:</p>
+<ul>
+<li>Caballos y ponis: un <strong>2 %</strong> de su peso al día (10 kg para un caballo de 500 kg).</li>
+<li>Burros: un 1,75 %, porque aprovechan mejor la fibra y engordan con facilidad.</li>
+<li>Vacas: un 2,5 %.</li>
+<li>Ovejas y cabras: un 3 %.</li>
+</ul>
+<code class="formula">heno total = peso · % diario · animales · días / (1 − desperdicio)</code>
+<p>El desperdicio cubre el heno que se pisa, se moja o los animales rechazan. Después se divide por el peso de la paca y se redondea hacia arriba.</p>
+<h2>Ejemplo</h2>
+<p>Dos caballos de 500 kg durante 120 días: 10 kg · 2 · 120 = 2400 kg; con un 15 % de desperdicio, 2400 / 0,85 = <strong>2824 kg</strong>, que son <strong>129 pacas pequeñas</strong> de 22 kg.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Es una estimación para animales adultos en mantenimiento. Las yeguas que crían, las vacas de leche, los animales de trabajo o un invierno muy frío piden más; si hay algo de pasto o se da pienso, menos. Compra con algo de margen: el heno de buena calidad escasea al final del invierno.</p>
+""",
+        "faq": [
+            ("¿Cuánto heno come un caballo al día?", "Un caballo adulto de 500 kg come unos 10 kg de heno al día si no tiene pasto, aproximadamente media paca pequeña."),
+            ("¿Y la paja para la cama?", "Depende mucho del manejo. Como referencia, un caballo en cuadra usa de media a una paca pequeña de paja a la semana para reponer la cama, y bastante más al hacerla nueva."),
+            ("¿Cómo se guarda el heno?", "En un sitio seco, ventilado y con las pacas separadas del suelo con palés. El heno húmedo enmohece y puede llegar a calentarse y arder."),
+        ],
+        "relacionadas": ["gallinas-huevos", "rendimiento-cosecha-hectarea", "lena-estereo-kilos"],
+    },
 ]
