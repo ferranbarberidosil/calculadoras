@@ -21,16 +21,10 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] calorias-escalada-rocodromo — calorías escalando en rocódromo, en bloque o en roca según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] calorias-surf — calorías haciendo surf o bodyboard según el peso y el tiempo en el agua (deporte-y-entrenamiento)
-- [ ] ritmo-5k-objetivo — ritmo por kilómetro y tiempos de paso para un objetivo de 5 km (deporte-y-entrenamiento)
-- [ ] calorias-boxeo-artes-marciales — calorías en boxeo, kickboxing, judo o kárate según el peso y la intensidad (deporte-y-entrenamiento)
-- [ ] cantidad-cocido-madrileno-personas — garbanzos, carnes, verduras y fideos para un cocido según las personas (cocina-y-recetas)
 - [ ] cantidad-alioli-mayonesa — huevo, aceite, ajo y sal para una mayonesa o un alioli casero según la cantidad (cocina-y-recetas)
 - [ ] masa-bunuelos-cantidades — harina, leche, huevos y levadura para buñuelos de viento según las unidades (cocina-y-recetas)
 - [ ] coste-suscripciones-streaming-anual — cuánto pagas al año por tus suscripciones de series, música y nube, y por persona si las compartes (tecnologia-e-informatica)
 - [ ] resolucion-camara-vigilancia-dori — píxeles por metro de una cámara de vigilancia según la resolución, el ángulo y la distancia (detectar, reconocer, identificar) (tecnologia-e-informatica)
-- [ ] hash-md5-sha1 — calcular el hash MD5 y SHA-1 de un texto (tecnologia-e-informatica)
 - [ ] molalidad-fraccion-molar — molalidad, fracción molar y porcentaje en masa de una disolución (ciencia)
 - [ ] descenso-crioscopico-ebulloscopico — cuánto baja el punto de congelación o sube el de ebullición al disolver algo (ciencia)
 - [ ] ecuacion-bernoulli — presión y velocidad de un fluido en una tubería con la ecuación de Bernoulli (ciencia)
@@ -39,6 +33,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] calorias-escalada-rocodromo — publicada el 2026-12-24
+- [x] calorias-surf — publicada el 2026-12-24
+- [x] ritmo-5k-objetivo — publicada el 2026-12-24
+- [x] calorias-boxeo-artes-marciales — publicada el 2026-12-24
+- [x] cantidad-cocido-madrileno-personas — publicada el 2026-12-24
+- [x] hash-md5-sha1 — descartada (repetida con hash-sha256)
 - [x] coste-por-pagina-impresora — publicada el 2026-12-24
 - [x] gravedad-latitud-altitud — publicada el 2026-12-24
 - [x] radiacion-stefan-boltzmann — publicada el 2026-12-24

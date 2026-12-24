@@ -3140,4 +3140,170 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-quemadas", "calorias-esqui", "calorias-ciclismo", "calorias-diarias"],
     },
+    {
+        "slug": "calorias-escalada-rocodromo",
+        "titulo": "Calculadora de calorías escalando en rocódromo, en bloque o en roca",
+        "titulo_seo": "Calorías quemadas escalando: rocódromo, bloque y escalada en roca",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas escalando en rocódromo, haciendo bloque o en roca según tu peso, los minutos y la dificultad de las vías.",
+        "palabras": ["calorias escalada", "calorias rocodromo", "calorias bouldering", "cuantas calorias se queman escalando", "escalar adelgaza", "gasto calorico escalada"],
+        "intro": "Pon tu peso y los minutos que pasas escalando de verdad (sin contar los descansos largos entre vías) y elige el tipo de escalada.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos escalando", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Tipo de escalada", "tipo": "opciones", "valor": "baja",
+             "opciones": [("baja", "Vías o bloques de dificultad baja o media"), ("alta", "Vías o bloques de dificultad alta"),
+                          ("gen", "Escalada en roca o montaña, en general"), ("rap", "Rápel y descensos")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos que escalas.";
+var met = {"baja": 5.8, "alta": 7.5, "gen": 8, "rap": 5}[v.act];
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a correr a 8 km/h durante (min)", kcal / (8.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): escalar subiendo o atravesando roca de dificultad baja o moderada vale 5,8 METs; de dificultad alta, 7,5; la escalada en roca o montaña en general, 8, y el rápel, 5. El bloque y el rocódromo se cuentan según la dificultad de lo que escalas.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que escala 60 minutos vías de dificultad media: 5,8 × 70 × 1 = <strong>406 kcal</strong>. Es lo mismo que correr a 8 km/h unos 42 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En una sesión de rocódromo se pasa mucho tiempo descansando, asegurando al compañero o mirando el siguiente bloque. Si cuentas las dos horas de sesión completas, el resultado saldrá muy por encima del real: cuenta solo el tiempo que estás en la pared, que suele ser entre un tercio y la mitad de la sesión.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una hora de rocódromo?", "Para una persona de 70 kg, unas 400 kcal escalando vías de dificultad media y unas 525 kcal en vías difíciles, contando solo el tiempo en la pared."),
+            ("¿Se quema más haciendo bloque o vías?", "Por minuto en la pared es parecido a igual dificultad. En bloque se descansa más entre intentos, así que el gasto total de la sesión suele ser algo menor."),
+            ("¿Escalar sirve para adelgazar?", "Ayuda, porque gasta como un ejercicio aeróbico moderado y fortalece la espalda, los brazos y el agarre. Para perder peso cuenta sobre todo el balance de calorías del día."),
+        ],
+        "relacionadas": ["calorias-quemadas", "tiempo-escalada-via-ferrata", "calorias-entrenamiento-pesas", "calorias-diarias"],
+    },
+    {
+        "slug": "calorias-surf",
+        "titulo": "Calculadora de calorías haciendo surf o bodyboard",
+        "titulo_seo": "Calorías quemadas haciendo surf o bodyboard según el peso y el tiempo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas haciendo surf o bodyboard según tu peso, el tiempo en el agua y si es una sesión tranquila o de competición.",
+        "palabras": ["calorias surf", "calorias bodyboard", "cuantas calorias se queman haciendo surf", "surf adelgaza", "gasto calorico surf", "calorias surfear una hora"],
+        "intro": "Pon tu peso, el tiempo que pasas en el agua y elige el tipo de sesión.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Tiempo en el agua", "valor": 90, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Tipo de sesión", "tipo": "opciones", "valor": "gen",
+             "opciones": [("gen", "Surf o bodyboard, sesión normal"), ("comp", "Surf o bodyboard de competición o muy intenso")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos en el agua.";
+var met = v.act === "comp" ? 5 : 3;
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a caminar a 5 km/h durante (min)", kcal / (3.5 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011) da 3 METs al surf o bodyboard en general y 5 METs al de competición. Son valores medios de toda la sesión, que incluyen los ratos sentado en la tabla esperando olas.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que pasa 90 minutos en el agua en una sesión normal: 3 × 70 × 1,5 = <strong>315 kcal</strong>, igual que caminar a 5 km/h (3,5 METs) unos 77 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El gasto cambia mucho de un día a otro: con mar movido y corriente se rema casi todo el tiempo y el esfuerzo se acerca al valor de competición, y en un día de olas pequeñas se pasa mucho rato esperando. El agua fría también hace gastar algo más para mantener la temperatura. Toma el resultado como una estimación.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman haciendo surf una hora?", "Para una persona de 70 kg, unas 210 kcal en una sesión tranquila y unas 350 kcal si se rema sin parar o se compite."),
+            ("¿Por qué el surf gasta menos de lo que parece?", "Porque buena parte del tiempo se está sentado en la tabla esperando la ola. La remada es intensa, pero dura poco en cada serie."),
+            ("¿El bodyboard gasta lo mismo que el surf?", "El Compendio les da el mismo valor. En la práctica, en bodyboard se rema con los brazos y se patalea con aletas, con un esfuerzo parecido."),
+        ],
+        "relacionadas": ["calorias-quemadas", "calorias-remo-kayak", "calorias-natacion", "calorias-diarias"],
+    },
+    {
+        "slug": "ritmo-5k-objetivo",
+        "titulo": "Calculadora de ritmo para un 5K: min/km y tiempos de paso",
+        "titulo_seo": "Ritmo para correr 5 km en tu tiempo objetivo: min/km, pasos por kilómetro y vueltas de pista",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula a qué ritmo por kilómetro hay que correr para hacer 5 km en tu tiempo objetivo, con el paso por cada kilómetro y el tiempo por vuelta de pista.",
+        "palabras": ["ritmo 5k", "ritmo para correr 5 km en 25 minutos", "5 km en 30 minutos ritmo", "tiempos de paso 5k", "ritmo por kilometro 5k", "calculadora 5k"],
+        "intro": "Pon el tiempo en el que quieres terminar los 5 kilómetros y cómo quieres repartir el esfuerzo.",
+        "campos": [
+            {"id": "m", "etiqueta": "Minutos", "valor": 25, "paso": 1, "min": 0},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+            {"id": "neg", "etiqueta": "Reparto del esfuerzo", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Ritmo constante"), ("1", "Parcial negativo suave: la segunda mitad un 1 % más rápida"),
+                          ("2", "Parcial negativo: la segunda mitad un 2 % más rápida")]},
+        ],
+        "calculo": r"""
+var t = v.m * 60 + v.s;
+if (!(t > 0)) return "Pon el tiempo objetivo.";
+var D = 5;
+function mmss(s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+var f = Number(v.neg) / 100;
+var p1 = t / (D / 2 * (2 - f)), p2 = p1 * (1 - f);
+function paso(km) { return km <= D / 2 ? km * p1 : D / 2 * p1 + (km - D / 2) * p2; }
+var r = [["Ritmo medio (min/km)", mmss(t / D), "texto"], ["Velocidad media (km/h)", D / (t / 3600), "num"]];
+if (f > 0) { r.push(["Ritmo primera mitad (min/km)", mmss(p1), "texto"]); r.push(["Ritmo segunda mitad (min/km)", mmss(p2), "texto"]); }
+r.push(["Ritmo por cada 400 m de pista", mmss(t / D * 0.4), "texto"]);
+r.push(["Paso por el km 1", mmss(paso(1)), "texto"]); r.push(["Paso por el km 2", mmss(paso(2)), "texto"]);
+r.push(["Paso por el km 2,5 (mitad)", mmss(paso(2.5)), "texto"]); r.push(["Paso por el km 3", mmss(paso(3)), "texto"]);
+r.push(["Paso por el km 4", mmss(paso(4)), "texto"]); r.push(["Llegada (5 km)", mmss(paso(5)), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ritmo medio es el tiempo total dividido entre los 5 kilómetros. Con un parcial negativo, la segunda mitad se corre un poco más rápida que la primera y la suma sigue dando el tiempo objetivo:</p>
+<code class="formula">Ritmo (min/km) = tiempo / 5<br>Con parcial negativo: ritmo 1.ª mitad = tiempo / (2,5 × (2 − f)); ritmo 2.ª mitad = ritmo 1.ª × (1 − f)</code>
+<p>También se da el tiempo por cada vuelta de 400 m, por si entrenas en pista.</p>
+<h2>Ejemplo</h2>
+<p>Para hacer los 5 km en <strong>25 minutos</strong> hay que correr a <strong>5:00 min/km</strong> (12 km/h), pasar por la mitad en 12:30 y hacer cada vuelta de pista en 2:00. Para 30 minutos, el ritmo es de 6:00 min/km, y para 20 minutos, de 4:00 min/km.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un 5K es corto e intenso: salir demasiado rápido en el primer kilómetro se paga en el tercero y el cuarto. Muchas carreras populares no miden exactamente 5 km y el GPS se desvía algo, así que guíate por los carteles de cada kilómetro y deja unos segundos de margen.</p>
+""",
+        "faq": [
+            ("¿A qué ritmo hay que correr para hacer 5 km en 25 minutos?", "A 5:00 minutos por kilómetro, que son 12 km/h de media."),
+            ("¿Y para hacer 5 km en 30 minutos?", "A 6:00 minutos por kilómetro, 10 km/h. Es un objetivo habitual para quien empieza a correr."),
+            ("¿Qué es un buen tiempo en 5 km?", "Depende de la edad y del entrenamiento. Bajar de 30 minutos es un primer objetivo frecuente, y bajar de 25 o de 20 ya pide entrenar con constancia y hacer series."),
+        ],
+        "relacionadas": ["ritmo-10k-objetivo", "ritmo-carrera", "velocidad-a-ritmo", "ritmo-series-entrenamiento"],
+    },
+    {
+        "slug": "calorias-boxeo-artes-marciales",
+        "titulo": "Calculadora de calorías en boxeo, kickboxing, judo o kárate",
+        "titulo_seo": "Calorías quemadas en boxeo, kickboxing y artes marciales según el peso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas haciendo boxeo, saco, sparring, kickboxing, judo o kárate según tu peso, los minutos y la intensidad.",
+        "palabras": ["calorias boxeo", "calorias kickboxing", "calorias saco de boxeo", "calorias karate", "calorias judo", "cuantas calorias se queman en artes marciales"],
+        "intro": "Pon tu peso, los minutos de entrenamiento y elige qué haces. Si la clase tiene mucho tiempo de explicación o estiramientos, cuéntalo como ritmo suave.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de entrenamiento", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Actividad", "tipo": "opciones", "valor": "saco",
+             "opciones": [("saco", "Boxeo: golpear el saco"), ("spar", "Boxeo: sparring"), ("ring", "Boxeo: combate en el ring"),
+                          ("am-s", "Artes marciales (judo, kárate, kickboxing, taekwondo…) a ritmo suave o de aprendizaje"),
+                          ("am-m", "Artes marciales (judo, kárate, kickboxing, muay thai…) a ritmo moderado")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de entrenamiento.";
+var met = {"saco": 5.5, "spar": 7.8, "ring": 12.8, "am-s": 5.3, "am-m": 10.3}[v.act];
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a correr a 8 km/h durante (min)", kcal / (8.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): golpear el saco vale 5,5 METs; el sparring, 7,8; el combate en el ring, 12,8; las artes marciales a ritmo lento o de aprendizaje, 5,3, y a ritmo moderado (judo, jiu-jitsu, kárate, kickboxing, taekwondo o muay thai), 10,3.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que hace 60 minutos de saco: 5,5 × 70 × 1 = <strong>385 kcal</strong>. Con una hora de kickboxing a ritmo moderado serían 10,3 × 70 = 721 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una clase de una hora suele incluir calentamiento, explicaciones de técnica y estiramientos, que gastan bastante menos. Para no sobrestimar, cuenta como ritmo moderado solo los minutos de trabajo continuo y el resto como ritmo suave.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una hora de boxeo?", "Para una persona de 70 kg, unas 385 kcal golpeando el saco, unas 545 kcal haciendo sparring y casi 900 kcal en un combate continuo, que rara vez dura tanto."),
+            ("¿El kickboxing quema más que correr?", "A ritmo moderado, 10,3 METs, gasta algo más que correr a 8 km/h (8,3 METs). Una clase completa, con pausas, suele quedar por debajo."),
+            ("¿Cuántas calorías se queman en una clase de judo o kárate?", "Para 70 kg, de unas 370 kcal por hora a ritmo de aprendizaje a unas 720 kcal a ritmo moderado y continuo."),
+        ],
+        "relacionadas": ["calorias-quemadas", "calorias-entrenamiento-pesas", "calorias-saltar-comba", "calorias-diarias"],
+    },
 ]

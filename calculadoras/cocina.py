@@ -3240,4 +3240,45 @@ return [["Tomate maduro (kg)", L * 0.85, "num"], ["Pepino (g)", L * 100, "int"],
         ],
         "relacionadas": ["escalar-receta", "salsa-tomate-reduccion", "cantidad-comida-fiesta", "coste-receta-racion"],
     },
+    {
+        "slug": "cantidad-cocido-madrileno-personas",
+        "titulo": "Calculadora de cocido madrileño: ingredientes por personas",
+        "titulo_seo": "Cuántos garbanzos y carne para un cocido madrileño según las personas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los garbanzos, las carnes, el chorizo, la morcilla, las verduras, los fideos y el agua para un cocido madrileño según las personas y el apetito.",
+        "palabras": ["cocido madrileño cantidades", "cuantos garbanzos por persona cocido", "cocido para 6 personas", "ingredientes cocido madrileño", "cocido para 10 personas", "cuanta carne para un cocido"],
+        "intro": "Pon cuántas personas vais a comer y si el cocido es el plato único de una comida de mucho apetito o una ración normal.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "ap", "etiqueta": "Apetito", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.8", "Poco apetito o hay más platos"), ("1", "Normal: sopa y vuelco"), ("1.25", "Mucho apetito o queréis que sobre")]},
+        ],
+        "calculo": r"""
+var p = Math.round(v.p);
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var k = p * Number(v.ap);
+return [["Garbanzos secos (g)", k * 80, "int"], ["Morcillo de ternera (g)", k * 100, "int"],
+        ["Gallina o pollo (g)", k * 125, "int"], ["Tocino (g)", k * 30, "int"], ["Punta de jamón (g)", k * 25, "int"],
+        ["Chorizo (g)", k * 40, "int"], ["Morcilla (g)", k * 30, "int"],
+        ["Huesos de caña o de jamón", Math.max(1, Math.ceil(k / 4)), "int"],
+        ["Patatas medianas", Math.ceil(k), "int"], ["Zanahorias", Math.max(1, Math.ceil(k / 2)), "int"],
+        ["Repollo (g)", k * 100, "int"], ["Fideos finos para la sopa (g)", k * 20, "int"],
+        ["Agua para empezar (litros)", k * 0.75, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan cantidades caseras por persona para un cocido completo, con sopa y vuelco: 80 g de garbanzos secos, 100 g de morcillo, 125 g de gallina o pollo, 30 g de tocino, 25 g de punta de jamón, 40 g de chorizo, 30 g de morcilla, una patata, media zanahoria, 100 g de repollo, 20 g de fideos y unos tres cuartos de litro de agua. Se pone un hueso de caña o de jamón por cada cuatro raciones. El apetito multiplica todo por 0,8, 1 o 1,25.</p>
+<code class="formula">Cantidad = cantidad por persona × personas × apetito</code>
+<h2>Ejemplo</h2>
+<p>Para <strong>6 personas</strong> con apetito normal: 480 g de garbanzos, 600 g de morcillo, 750 g de gallina, 180 g de tocino, 150 g de punta de jamón, 240 g de chorizo, 180 g de morcilla, 2 huesos, 6 patatas, 3 zanahorias, 600 g de repollo, 120 g de fideos y unos 4,5 litros de agua.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los garbanzos se ponen en remojo la noche antes, con agua templada y una pizca de sal; al hidratarse pesan algo más del doble. El chorizo, la morcilla y el repollo se cuecen aparte para que el caldo no quede rojo ni amargue. Ve añadiendo agua caliente si se evapora mucha: lo que sobre de caldo se puede congelar para otra sopa.</p>
+""",
+        "faq": [
+            ("¿Cuántos garbanzos se ponen por persona en un cocido?", "Unos 80 g de garbanzos secos por persona, que una vez remojados y cocidos son unos 200 g. Si hay mucho apetito, hasta 100 g."),
+            ("¿Cuánta carne lleva un cocido para 4 personas?", "Con apetito normal, unos 400 g de morcillo, 500 g de gallina o pollo, 120 g de tocino y 100 g de punta de jamón, además de 160 g de chorizo y 120 g de morcilla."),
+            ("¿Cuánto tarda en hacerse un cocido?", "Unas 3 horas a fuego lento en olla normal, y unos 40 o 45 minutos en olla rápida, más el tiempo de las verduras y la sopa."),
+        ],
+        "relacionadas": ["escalar-receta", "olla-express-tiempos", "cantidad-comida-fiesta", "coste-receta-racion"],
+    },
 ]
