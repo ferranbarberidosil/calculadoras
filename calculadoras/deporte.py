@@ -1983,4 +1983,146 @@ return [["VDOT", vdot, "num"],
         ],
         "relacionadas": ["prediccion-tiempo-maraton", "ritmo-series-entrenamiento", "vo2max-cooper", "ritmo-carrera"],
     },
+    {
+        "slug": "potencia-carrera-running",
+        "titulo": "Calculadora de potencia en carrera (vatios al correr)",
+        "titulo_seo": "Potencia al correr: vatios según el peso, el ritmo y la pendiente",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Estima la potencia en vatios al correr según tu peso, el ritmo por kilómetro y la pendiente, y los vatios por kilo, como un potenciómetro de running.",
+        "palabras": ["potencia running", "vatios corriendo", "potencia carrera a pie", "calcular vatios running", "stryd potencia", "vatios por kilo correr", "potencia en cuesta"],
+        "intro": "Pon tu peso, el ritmo al que corres y la pendiente del terreno (negativa si es bajada). La calculadora estima los vatios que produces, parecido a lo que mide un potenciómetro de carrera.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Peso corporal", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "rmin", "etiqueta": "Ritmo: minutos por km", "valor": 5, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "rseg", "etiqueta": "Ritmo: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "pend", "etiqueta": "Pendiente", "valor": 0, "paso": "any", "unidad": "%"},
+            {"id": "re", "etiqueta": "Eficiencia de carrera (RE)", "valor": 1.0, "paso": "any", "min": 0.5, "max": 1.5},
+        ],
+        "calculo": r"""
+var s = v.rmin * 60 + v.rseg;
+if (!(v.peso > 0) || !(s > 0)) return "Pon el peso y el ritmo.";
+if (!(v.re > 0)) return "Pon una eficiencia de carrera mayor que cero (1,00 es lo habitual).";
+var vel = 1000 / s, g = 9.80665, gr = v.pend / 100, sen = gr / Math.sqrt(1 + gr * gr);
+var pLlano = v.peso * vel / v.re, pAire = 0.5 * 1.204 * 0.24 * vel * vel * vel, pSub = v.peso * g * vel * sen;
+var P = Math.max(0, pLlano + pAire + pSub);
+return [["Potencia estimada (W)", P, "int"], ["Vatios por kilo", P / v.peso, "num"], ["Velocidad (km/h)", vel * 3.6, "num"], ["Parte por avanzar en llano (W)", pLlano, "int"], ["Parte por la pendiente (W)", pSub, "int"], ["Parte por el aire (W)", pAire, "int"], ["Desnivel por hora (m)", vel * sen * 3600, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se estima la potencia al correr</h2>
+<p>Los potenciómetros de running suman la potencia para avanzar en llano, la necesaria para subir (o la que se ahorra al bajar) y la que se pierde contra el aire:</p>
+<code class="formula">P = m · v / RE + m · g · v · sen θ + ½ · ρ · CdA · v³</code>
+<p>m es el peso, v la velocidad en m/s, θ el ángulo de la pendiente y g = 9,81 m/s². RE es la eficiencia de carrera («running effectiveness»): la velocidad en m/s que consigues por cada vatio por kilo. En corredores habituales está entre 0,95 y 1,05, y 1,00 es un valor medio. Para el aire se usa una densidad de 1,204 kg/m³ y un área frontal efectiva CdA de 0,24 m², sin viento.</p>
+<h2>Ejemplo</h2>
+<p>Una corredora de 70 kg a 5:00 min/km (3,33 m/s) en llano: 70 · 3,33 / 1,00 ≈ 233 W para avanzar, más unos 5 W contra el aire: <strong>239 W</strong>, unos 3,4 W/kg. En una cuesta del 5 % al mismo ritmo añade 70 · 9,81 · 3,33 · 0,05 ≈ 114 W.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: cada marca de potenciómetro usa su propio modelo y los números no coinciden exactamente entre ellas. Lo útil es comparar contigo mismo: si a igual ritmo necesitas menos vatios, has mejorado tu eficiencia. En bajadas fuertes el modelo puede dar potencias muy bajas o cero, aunque las piernas trabajen frenando.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo mi eficiencia de carrera?", "Divide tu velocidad media en m/s entre tus vatios por kilo en una carrera en llano medida con potenciómetro. Si vas a 3,33 m/s con 3,3 W/kg, tu RE es 1,01."),
+            ("¿Por qué los vatios al correr son más altos que en bici?", "Porque los potenciómetros de carrera estiman casi toda la energía mecánica del movimiento, mientras que en la bici solo se mide la fuerza sobre los pedales. No se pueden comparar directamente."),
+            ("¿Cuántos vatios por kilo es un buen nivel?", "Depende del ritmo: unos 3 W/kg corresponden a correr a unos 5:40 min/km en llano y 4 W/kg a unos 4:15 min/km, con una eficiencia media."),
+        ],
+        "relacionadas": ["vatios-por-kilo", "ritmo-carrera-desnivel", "vdot-daniels", "ftp-zonas-potencia"],
+    },
+    {
+        "slug": "tiempo-recuperacion-entre-series",
+        "titulo": "Calculadora de descanso entre series",
+        "titulo_seo": "Descanso entre series: cuánto descansar según tu objetivo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto descansar entre series según tu objetivo (fuerza, potencia, hipertrofia o resistencia), el esfuerzo y el ejercicio, y la duración de la sesión.",
+        "palabras": ["descanso entre series", "cuanto descansar entre series", "tiempo de descanso gimnasio", "descanso hipertrofia", "descanso fuerza", "duracion entrenamiento pesas", "recuperacion entre series"],
+        "intro": "Elige tu objetivo, lo cerca del fallo que acabas cada serie y si el ejercicio es multiarticular. Con el número de ejercicios y series verás también cuánto durará la sesión.",
+        "campos": [
+            {"id": "obj", "etiqueta": "Objetivo", "tipo": "opciones", "valor": "hip",
+             "opciones": [("fue", "Fuerza máxima (1-6 repeticiones)"), ("pot", "Potencia y velocidad"), ("hip", "Hipertrofia (6-12 repeticiones)"), ("res", "Resistencia muscular (12 o más)")]},
+            {"id": "esf", "etiqueta": "Esfuerzo de cada serie", "tipo": "opciones", "valor": "cerca",
+             "opciones": [("lejos", "Lejos del fallo (me sobran 4 o más repeticiones)"), ("cerca", "Cerca del fallo (me sobran 1-3)"), ("fallo", "Hasta el fallo")]},
+            {"id": "tipo", "etiqueta": "Tipo de ejercicio", "tipo": "opciones", "valor": "multi",
+             "opciones": [("multi", "Multiarticular (sentadilla, press, peso muerto, remo)"), ("aisl", "De aislamiento (curl, extensiones, elevaciones)")]},
+            {"id": "ej", "etiqueta": "Número de ejercicios", "valor": 5, "paso": 1, "min": 1},
+            {"id": "ser", "etiqueta": "Series por ejercicio", "valor": 4, "paso": 1, "min": 1},
+            {"id": "dur", "etiqueta": "Duración de cada serie", "valor": 40, "paso": "any", "min": 0, "unidad": "s"},
+        ],
+        "calculo": r"""
+var R = {fue: [120, 300], pot: [120, 300], hip: [30, 90], res: [0, 30]}[v.obj];
+var k = {lejos: 0.25, cerca: 0.6, fallo: 1}[v.esf] * (v.tipo === "multi" ? 1 : 0.7);
+var d = Math.round((R[0] + (R[1] - R[0]) * k) / 5) * 5;
+if (v.obj === "res") d = Math.max(d, 10);
+function mmss(s) { var m = Math.floor(s / 60), r = Math.round(s - m * 60); return (m ? m + " min " : "") + (r || !m ? r + " s" : ""); }
+var out = [["Descanso recomendado", mmss(d), "texto"], ["Rango para este objetivo", (R[0] ? mmss(R[0]) : "menos de") + " – " + mmss(R[1]), "texto"]];
+if (v.ej >= 1 && v.ser >= 1) {
+  var n = Math.round(v.ej) * Math.round(v.ser), tot = n * v.dur + (n - 1) * d;
+  out.push(["Series en total", n, "int"], ["Tiempo descansando (min)", (n - 1) * d / 60, "num"], ["Duración de la sesión sin calentar (min)", tot / 60, "num"]);
+}
+return out;
+""",
+        "explicacion": """
+<h2>De qué depende el descanso</h2>
+<p>El descanso entre series sirve para recuperar la fosfocreatina de los músculos y llegar a la siguiente serie con fuerza. Las pautas clásicas de la NSCA (National Strength and Conditioning Association) para el entrenamiento de fuerza son:</p>
+<ul><li>Fuerza máxima y potencia: de 2 a 5 minutos.</li><li>Hipertrofia: de 30 a 90 segundos.</li><li>Resistencia muscular: 30 segundos o menos.</li></ul>
+<p>La calculadora se mueve dentro de ese rango: cuanto más cerca del fallo terminas la serie, más descanso; y los ejercicios de aislamiento, que cansan menos, necesitan un 30 % menos del margen que los multiarticulares.</p>
+<code class="formula">descanso = mínimo + (máximo − mínimo) · factor de esfuerzo · factor de ejercicio<br>duración = series · duración de la serie + (series − 1) · descanso</code>
+<h2>Ejemplo</h2>
+<p>Hipertrofia, cerca del fallo, en press de banca: 30 + 60 · 0,6 = 66 s, que se redondea a <strong>1 min 5 s</strong>. Con 5 ejercicios de 4 series de 40 s, la sesión dura unos 34 minutos sin contar el calentamiento.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son orientaciones, no reglas fijas. Estudios recientes han visto que en hipertrofia descansar 2 o 3 minutos en los ejercicios grandes permite mover más peso y ganar algo más de músculo que 1 minuto. Si en la siguiente serie no llegas a las repeticiones previstas, descansa más.</p>
+""",
+        "faq": [
+            ("¿Descansar poco quema más grasa?", "Hace la sesión más densa y algo más cansada, pero la diferencia en calorías es pequeña. Si el descanso corto te obliga a bajar mucho el peso, pierdes estímulo de fuerza."),
+            ("¿Cuenta el tiempo de cambiar los discos?", "Sí: el descanso es el tiempo entre que acabas una serie y empiezas la siguiente, hagas lo que hagas en medio."),
+            ("¿Y en un circuito o superserie?", "En las superseries alternas dos ejercicios de músculos distintos: mientras trabaja uno, el otro descansa. Puedes reducir el descanso entre bloques porque cada músculo ya ha recuperado durante el otro ejercicio."),
+        ],
+        "relacionadas": ["volumen-entrenamiento", "una-repeticion-maxima", "porcentajes-1rm"],
+    },
+    {
+        "slug": "ritmo-remo-ergometro",
+        "titulo": "Calculadora de remoergómetro: ritmo por 500 m y vatios",
+        "titulo_seo": "Remoergómetro: convierte el ritmo por 500 m en vatios y tiempo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Convierte el ritmo por 500 m del remoergómetro en vatios y calorías por hora, o al revés, y calcula el tiempo o el ritmo para una distancia como 2.000 m.",
+        "palabras": ["remoergometro", "ritmo 500 m remo", "vatios remo", "concept2 calculadora", "tiempo 2000 metros remo", "split 500m", "remo indoor"],
+        "intro": "Elige qué dato tienes: el ritmo por 500 m que marca el monitor, los vatios o una distancia con su tiempo. Verás el resto de datos y cuánto tardarías en 2.000 m a ese ritmo.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué dato tienes?", "tipo": "opciones", "valor": "ritmo",
+             "opciones": [("ritmo", "El ritmo por 500 m"), ("vat", "Los vatios"), ("dist", "Una distancia y su tiempo")]},
+            {"id": "pmin", "etiqueta": "Ritmo por 500 m: minutos", "valor": 2, "paso": 1, "min": 0, "unidad": "min",
+             "segun": {"modo": {"vat": None, "dist": None}}},
+            {"id": "pseg", "etiqueta": "Ritmo por 500 m: segundos", "valor": 0, "paso": "any", "min": 0, "max": 59.9, "unidad": "s",
+             "segun": {"modo": {"vat": None, "dist": None}}},
+            {"id": "w", "etiqueta": "Potencia", "valor": 200, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"modo": {"ritmo": None, "dist": None}}},
+            {"id": "d", "etiqueta": "Distancia", "valor": 2000, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"modo": {"ritmo": None, "vat": None}}},
+            {"id": "tmin", "etiqueta": "Tiempo: minutos", "valor": 8, "paso": 1, "min": 0, "unidad": "min",
+             "segun": {"modo": {"ritmo": None, "vat": None}}},
+            {"id": "tseg", "etiqueta": "Tiempo: segundos", "valor": 0, "paso": "any", "min": 0, "max": 59.9, "unidad": "s",
+             "segun": {"modo": {"ritmo": None, "vat": None}}},
+        ],
+        "calculo": r"""
+var p;
+if (v.modo === "ritmo") p = (v.pmin * 60 + v.pseg) / 500;
+else if (v.modo === "vat") p = v.w > 0 ? Math.pow(2.8 / v.w, 1 / 3) : NaN;
+else p = v.d > 0 ? (v.tmin * 60 + v.tseg) / v.d : NaN;
+if (!(p > 0)) return "Pon valores mayores que cero.";
+function t(s) { var h = Math.floor(s / 3600), m = Math.floor((s - h * 3600) / 60), r = s - h * 3600 - m * 60; r = Math.round(r * 10) / 10; if (r >= 60) { m++; r = 0; } var rs = (r < 10 ? "0" : "") + r.toFixed(1).replace(".", ","); return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + rs; }
+var W = 2.8 / (p * p * p);
+return [["Ritmo por 500 m", t(p * 500), "texto"], ["Potencia (W)", W, "int"], ["Calorías por hora (monitor)", 4 * W + 300, "int"], ["Velocidad (km/h)", 3.6 / p, "num"],
+        ["Tiempo en 2.000 m", t(p * 2000), "texto"], ["Tiempo en 5.000 m", t(p * 5000), "texto"], ["Distancia en 30 minutos (m)", 1800 / p, "int"]];
+""",
+        "explicacion": """
+<h2>La fórmula del remoergómetro</h2>
+<p>Los monitores de remoergómetro (como los Concept2) relacionan el ritmo y la potencia con una fórmula fija, porque la resistencia del volante crece con el cubo de la velocidad:</p>
+<code class="formula">vatios = 2,80 / ritmo³ &nbsp;·&nbsp; ritmo = (tiempo por 500 m) / 500 (en s/m)<br>calorías por hora = 4 · vatios + 300</code>
+<h2>Ejemplo</h2>
+<p>A 2:00 por 500 m el ritmo es 120 / 500 = 0,24 s/m. Vatios = 2,8 / 0,24³ = <strong>203 W</strong>, unas 1.110 kcal/h según el monitor. A ese ritmo, 2.000 m se hacen en 8:00,0.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como la potencia va con el cubo, bajar el ritmo cuesta cada vez más: pasar de 2:00 a 1:50 exige un 30 % más de vatios. Las calorías del monitor suponen una persona de unos 80 kg y un rendimiento fijo, así que son solo orientativas. El ritmo no depende del nivel de resistencia (el «damper»): ese mando solo cambia la sensación de cada palada.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen tiempo en 2.000 m?", "Para un adulto que empieza, entre 8 y 9 minutos está muy bien. Los remeros de competición bajan de 6 minutos los hombres y de 7 las mujeres."),
+            ("¿Sirve para cualquier remoergómetro?", "La fórmula es la de los monitores Concept2, la referencia en competiciones de remo indoor. Otras marcas usan cálculos parecidos, pero sus números pueden variar."),
+            ("¿Por qué el monitor dice más calorías que mi reloj?", "Porque la fórmula del monitor suma 300 kcal/h fijas de gasto basal y supone un cuerpo de referencia. Tu reloj usa tu peso y tu pulso."),
+        ],
+        "relacionadas": ["vatios-por-kilo", "calorias-quemadas", "ftp-zonas-potencia"],
+    },
 ]

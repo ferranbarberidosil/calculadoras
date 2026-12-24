@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potencia al correr: vatios según el peso, el ritmo y la pendiente | TodoCalcula</title>
+<meta name="description" content="Estima la potencia en vatios al correr según tu peso, el ritmo por kilómetro y la pendiente, y los vatios por kilo, como un potenciómetro de running.">
+<link rel="canonical" href="https://todocalcula.es/potencia-carrera-running/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Potencia al correr: vatios según el peso, el ritmo y la pendiente | TodoCalcula">
+<meta property="og:description" content="Estima la potencia en vatios al correr según tu peso, el ritmo por kilómetro y la pendiente, y los vatios por kilo, como un potenciómetro de running.">
+<meta property="og:url" content="https://todocalcula.es/potencia-carrera-running/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de potencia en carrera (vatios al correr)", "url": "https://todocalcula.es/potencia-carrera-running/", "description": "Estima la potencia en vatios al correr según tu peso, el ritmo por kilómetro y la pendiente, y los vatios por kilo, como un potenciómetro de running.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo mi eficiencia de carrera?", "acceptedAnswer": {"@type": "Answer", "text": "Divide tu velocidad media en m/s entre tus vatios por kilo en una carrera en llano medida con potenciómetro. Si vas a 3,33 m/s con 3,3 W/kg, tu RE es 1,01."}}, {"@type": "Question", "name": "¿Por qué los vatios al correr son más altos que en bici?", "acceptedAnswer": {"@type": "Answer", "text": "Porque los potenciómetros de carrera estiman casi toda la energía mecánica del movimiento, mientras que en la bici solo se mide la fuerza sobre los pedales. No se pueden comparar directamente."}}, {"@type": "Question", "name": "¿Cuántos vatios por kilo es un buen nivel?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del ritmo: unos 3 W/kg corresponden a correr a unos 5:40 min/km en llano y 4 W/kg a unos 4:15 min/km, con una eficiencia media."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de potencia en carrera (vatios al correr)", "item": "https://todocalcula.es/potencia-carrera-running/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de potencia en carrera (vatios al correr)</span></nav>
+  <h1>Calculadora de potencia en carrera (vatios al correr)</h1>
+  <p class="intro">Pon tu peso, el ritmo al que corres y la pendiente del terreno (negativa si es bajada). La calculadora estima los vatios que produces, parecido a lo que mide un potenciómetro de carrera.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="peso"><span class="et">Peso corporal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="peso" name="peso" value="70"><span>kg</span></div></label><label class="campo" for="rmin"><span class="et">Ritmo: minutos por km</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" id="rmin" name="rmin" value="5"><span>min</span></div></label><label class="campo" for="rseg"><span class="et">Ritmo: segundos</span><div class="con-unidad"><input type="number" inputmode="decimal" step="1" min="0" max="59" id="rseg" name="rseg" value="0"><span>s</span></div></label><label class="campo" for="pend"><span class="et">Pendiente</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="pend" name="pend" value="0"><span>%</span></div></label><label class="campo" for="re"><span class="et">Eficiencia de carrera (RE)</span><input type="number" inputmode="decimal" step="any" min="0.5" max="1.5" id="re" name="re" value="1.0"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se estima la potencia al correr</h2>
+<p>Los potenciómetros de running suman la potencia para avanzar en llano, la necesaria para subir (o la que se ahorra al bajar) y la que se pierde contra el aire:</p>
+<code class="formula">P = m · v / RE + m · g · v · sen θ + ½ · ρ · CdA · v³</code>
+<p>m es el peso, v la velocidad en m/s, θ el ángulo de la pendiente y g = 9,81 m/s². RE es la eficiencia de carrera («running effectiveness»): la velocidad en m/s que consigues por cada vatio por kilo. En corredores habituales está entre 0,95 y 1,05, y 1,00 es un valor medio. Para el aire se usa una densidad de 1,204 kg/m³ y un área frontal efectiva CdA de 0,24 m², sin viento.</p>
+<h2>Ejemplo</h2>
+<p>Una corredora de 70 kg a 5:00 min/km (3,33 m/s) en llano: 70 · 3,33 / 1,00 ≈ 233 W para avanzar, más unos 5 W contra el aire: <strong>239 W</strong>, unos 3,4 W/kg. En una cuesta del 5 % al mismo ritmo añade 70 · 9,81 · 3,33 · 0,05 ≈ 114 W.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: cada marca de potenciómetro usa su propio modelo y los números no coinciden exactamente entre ellas. Lo útil es comparar contigo mismo: si a igual ritmo necesitas menos vatios, has mejorado tu eficiencia. En bajadas fuertes el modelo puede dar potencias muy bajas o cero, aunque las piernas trabajen frenando.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo calculo mi eficiencia de carrera?</summary><p>Divide tu velocidad media en m/s entre tus vatios por kilo en una carrera en llano medida con potenciómetro. Si vas a 3,33 m/s con 3,3 W/kg, tu RE es 1,01.</p></details><details><summary>¿Por qué los vatios al correr son más altos que en bici?</summary><p>Porque los potenciómetros de carrera estiman casi toda la energía mecánica del movimiento, mientras que en la bici solo se mide la fuerza sobre los pedales. No se pueden comparar directamente.</p></details><details><summary>¿Cuántos vatios por kilo es un buen nivel?</summary><p>Depende del ritmo: unos 3 W/kg corresponden a correr a unos 5:40 min/km en llano y 4 W/kg a unos 4:15 min/km, con una eficiencia media.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../vatios-por-kilo/"><strong>Calculadora de vatios por kilo en ciclismo</strong><span>Calcula tus vatios por kilo a partir de tu potencia (FTP) y tu peso, qué nivel orientativo supone y cuánta potencia o peso necesitas para un objetivo.</span></a><a class="tarjeta" href="../ritmo-carrera-desnivel/"><strong>Calculadora de ritmo equivalente en llano para carreras con desnivel</strong><span>Convierte tu tiempo en una carrera de trail o con cuestas en kilómetros esfuerzo y en el ritmo equivalente que llevarías en llano.</span></a><a class="tarjeta" href="../vdot-daniels/"><strong>Calculadora de VDOT de Jack Daniels y ritmos de entrenamiento</strong><span>Calcula tu VDOT con la fórmula de Jack Daniels a partir de una carrera, tus ritmos de entrenamiento y los tiempos previstos en 5 km, 10 km, media y maratón.</span></a><a class="tarjeta" href="../ftp-zonas-potencia/"><strong>Calculadora de zonas de potencia en ciclismo según el FTP</strong><span>Calcula tus 7 zonas de entrenamiento en vatios según tu FTP (modelo de Coggan) y tus vatios por kilo. También desde un test de 20 minutos.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "peso", "tipo": "numero"}, {"id": "rmin", "tipo": "numero"}, {"id": "rseg", "tipo": "numero"}, {"id": "pend", "tipo": "numero"}, {"id": "re", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var s = v.rmin * 60 + v.rseg;
+if (!(v.peso > 0) || !(s > 0)) return "Pon el peso y el ritmo.";
+if (!(v.re > 0)) return "Pon una eficiencia de carrera mayor que cero (1,00 es lo habitual).";
+var vel = 1000 / s, g = 9.80665, gr = v.pend / 100, sen = gr / Math.sqrt(1 + gr * gr);
+var pLlano = v.peso * vel / v.re, pAire = 0.5 * 1.204 * 0.24 * vel * vel * vel, pSub = v.peso * g * vel * sen;
+var P = Math.max(0, pLlano + pAire + pSub);
+return [["Potencia estimada (W)", P, "int"], ["Vatios por kilo", P / v.peso, "num"], ["Velocidad (km/h)", vel * 3.6, "num"], ["Parte por avanzar en llano (W)", pLlano, "int"], ["Parte por la pendiente (W)", pSub, "int"], ["Parte por el aire (W)", pAire, "int"], ["Desnivel por hora (m)", vel * sen * 3600, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

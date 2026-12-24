@@ -193,3 +193,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Ciencia: rendimiento de Carnot, dilatación del tiempo en relatividad especial, tercera ley de Kepler, resistencia de un cable según su resistividad y masa depositada en una electrólisis con las leyes de Faraday) | 990 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Jardín y campo: temperatura del agua para la masa de pan, tiempo y coste de hervir agua, templar chocolate, litros de un depósito cilíndrico horizontal y litros de agua de un pozo; añadidas 15 ideas nuevas a cola.md) | 995 |
 | 2026-12-24 | 5 (publicadas directamente, Ciencia: presión osmótica con van 't Hoff, datación por carbono 14, ley de Stokes, efecto Joule y entalpía de reacción con la ley de Hess) | 1000 |
+| 2026-12-24 | 5 (publicadas directamente, Deporte y Tecnología: potencia al correr, descanso entre series, ritmo y vatios en el remoergómetro, cargas de una batería externa y tiempo de reconstrucción de un RAID) | 1005 |

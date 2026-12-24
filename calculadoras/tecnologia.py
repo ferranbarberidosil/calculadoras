@@ -2394,4 +2394,111 @@ return [["Tamaño de impresión", r(cw) + " × " + r(ch) + " cm", "texto"],
         ],
         "relacionadas": ["ppi-pantalla", "relacion-de-aspecto", "peso-imagen-web", "espacio-fotos-movil"],
     },
+    {
+        "slug": "dimensionar-bateria-portatil",
+        "titulo": "Calculadora de batería externa (power bank): cuántas cargas da",
+        "titulo_seo": "Power bank: cuántas veces carga tu móvil o portátil y qué capacidad necesitas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántas veces carga una batería externa tu móvil, tablet o portátil, o qué capacidad en mAh necesitas para un número de cargas.",
+        "palabras": ["power bank cuantas cargas", "bateria externa capacidad", "mah power bank movil", "cuantas veces carga una bateria externa", "power bank portatil wh", "elegir bateria externa", "20000 mah cuantas cargas"],
+        "intro": "Pon la capacidad de la batería externa y la de tu aparato (la del móvil suele venir en mAh y la del portátil en Wh). La calculadora tiene en cuenta las pérdidas al convertir la tensión y al cargar.",
+        "campos": [
+            {"id": "que", "etiqueta": "¿Qué quieres saber?", "tipo": "opciones", "valor": "cargas",
+             "opciones": [("cargas", "Cuántas cargas da mi batería externa"), ("cap", "Qué capacidad necesito")]},
+            {"id": "pb", "etiqueta": "Capacidad de la batería externa", "valor": 10000, "paso": "any", "min": 0, "unidad": "mAh",
+             "segun": {"que": {"cap": None}}},
+            {"id": "n", "etiqueta": "Cargas completas que quieres", "valor": 3, "paso": "any", "min": 0,
+             "segun": {"que": {"cargas": None}}},
+            {"id": "ud", "etiqueta": "La capacidad de tu aparato viene en", "tipo": "opciones", "valor": "mah",
+             "opciones": [("mah", "mAh (móviles, auriculares, relojes)"), ("wh", "Wh (portátiles, tablets)")]},
+            {"id": "dmah", "etiqueta": "Batería del aparato", "valor": 4500, "paso": "any", "min": 0, "unidad": "mAh",
+             "segun": {"ud": {"wh": None}}},
+            {"id": "dv", "etiqueta": "Tensión de la batería del aparato", "valor": 3.85, "paso": "any", "min": 0, "unidad": "V",
+             "segun": {"ud": {"wh": None}}},
+            {"id": "dwh", "etiqueta": "Batería del aparato", "valor": 50, "paso": "any", "min": 0, "unidad": "Wh",
+             "segun": {"ud": {"mah": None}}},
+            {"id": "ef", "etiqueta": "Eficiencia de la carga", "valor": 85, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var dev = v.ud === "wh" ? v.dwh : v.dmah * v.dv / 1000;
+if (!(dev > 0)) return "Pon la capacidad de la batería de tu aparato.";
+var ef = (v.ef > 0 ? v.ef : 85) / 100, V = 3.7;
+if (v.que === "cap") {
+  if (!(v.n > 0)) return "Pon cuántas cargas quieres.";
+  var wh = v.n * dev / ef;
+  return [["Capacidad necesaria (mAh a 3,7 V)", wh / V * 1000, "int"], ["Energía de la batería externa (Wh)", wh, "num"], ["Energía que llega al aparato (Wh)", v.n * dev, "num"], ["Batería de tu aparato (Wh)", dev, "num"]];
+}
+if (!(v.pb > 0)) return "Pon la capacidad de la batería externa.";
+var whPb = v.pb * V / 1000, util = whPb * ef;
+return [["Cargas completas", util / dev, "num"], ["Energía de la batería externa (Wh)", whPb, "num"], ["Energía útil tras las pérdidas (Wh)", util, "num"], ["Capacidad real aprovechable (mAh a la tensión del aparato)", v.ud === "mah" && v.dv > 0 ? util / v.dv * 1000 : util / V * 1000, "int"], ["Batería de tu aparato (Wh)", dev, "num"]];
+""",
+        "explicacion": """
+<h2>Por qué una batería de 10.000 mAh no da 10.000 mAh</h2>
+<p>Las baterías externas indican su capacidad a la tensión de sus celdas de litio, 3,7 V. Para cargar por USB la suben a 5 V o más, y al cargar el aparato también se pierde algo de energía en calor. Por eso conviene comparar en vatios-hora (Wh) y aplicar una eficiencia:</p>
+<code class="formula">Wh = mAh · V / 1.000<br>cargas = (mAh<sub>batería externa</sub> · 3,7 / 1.000) · eficiencia / Wh<sub>aparato</sub></code>
+<p>La eficiencia real suele estar entre el 60 % y el 90 %; el 85 % es un valor razonable para una batería de calidad con un cable corto. Las baterías de los móviles actuales trabajan a unos 3,85 V; la tensión viene en la batería o en las especificaciones.</p>
+<h2>Ejemplo</h2>
+<p>Una batería externa de 10.000 mAh guarda 10.000 · 3,7 / 1.000 = 37 Wh. Con un 85 % de eficiencia entrega unos 31,5 Wh. Un móvil de 4.500 mAh a 3,85 V tiene 17,3 Wh, así que se carga <strong>1,8 veces</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si cargas el móvil mientras lo usas, saldrán menos cargas. Las baterías también pierden capacidad con los años y con el frío. Para viajar en avión, las aerolíneas limitan las baterías externas por su energía en Wh, la cifra que da esta calculadora: consulta las condiciones de tu compañía antes de volar.</p>
+""",
+        "faq": [
+            ("¿Cuántas veces carga el móvil una batería de 20.000 mAh?", "Con un móvil de unos 4.500 mAh y un 85 % de eficiencia, unas 3,6 veces. Con un móvil de 5.000 mAh, unas 3,3."),
+            ("¿Puedo cargar un portátil con una batería externa?", "Solo si tiene salida USB-C Power Delivery con potencia suficiente (normalmente 45-100 W) y tu portátil carga por USB-C. Un portátil de 50 Wh necesita al menos unos 16.000 mAh para una carga completa."),
+            ("¿Dónde veo los Wh de mi batería externa?", "Suelen venir impresos en la propia batería, junto a los mAh. Si no, multiplica los mAh por 3,7 y divide entre 1.000."),
+        ],
+        "relacionadas": ["wh-a-mah", "autonomia-bateria-mah", "tiempo-carga-movil", "autonomia-sai"],
+    },
+    {
+        "slug": "calculadora-raid-reconstruccion",
+        "titulo": "Calculadora de reconstrucción de un RAID",
+        "titulo_seo": "Tiempo de reconstrucción de un RAID y riesgo de error de lectura (URE)",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tarda en reconstruirse un RAID 1, 5, 6 o 10 tras cambiar un disco y la probabilidad de un error de lectura irrecuperable (URE) en el proceso.",
+        "palabras": ["reconstruccion raid tiempo", "raid rebuild time", "cuanto tarda reconstruir raid 5", "ure raid 5", "error lectura irrecuperable", "riesgo raid 5 discos grandes", "rebuild nas"],
+        "intro": "Elige el nivel de RAID, pon cuántos discos tiene y su tamaño, y la velocidad a la que se reconstruye. Si el NAS sigue trabajando durante la reconstrucción, baja el porcentaje de velocidad disponible.",
+        "campos": [
+            {"id": "niv", "etiqueta": "Nivel de RAID", "tipo": "opciones", "valor": "r5",
+             "opciones": [("r1", "RAID 1 (espejo)"), ("r5", "RAID 5 (una paridad)"), ("r6", "RAID 6 (doble paridad)"), ("r10", "RAID 10")]},
+            {"id": "n", "etiqueta": "Número de discos", "valor": 4, "paso": 1, "min": 2},
+            {"id": "tb", "etiqueta": "Tamaño de cada disco", "valor": 8, "paso": "any", "min": 0, "unidad": "TB"},
+            {"id": "vel", "etiqueta": "Velocidad de reconstrucción", "valor": 150, "paso": "any", "min": 0, "unidad": "MB/s"},
+            {"id": "disp", "etiqueta": "Velocidad disponible (si el equipo sigue en uso)", "valor": 100, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "ure", "etiqueta": "Tasa de error de lectura de los discos (URE)", "tipo": "opciones", "valor": "14",
+             "opciones": [("14", "1 por cada 10¹⁴ bits (discos de escritorio)"), ("15", "1 por cada 10¹⁵ bits (discos NAS y empresa)"), ("16", "1 por cada 10¹⁶ bits")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), min = {r1: 2, r5: 3, r6: 4, r10: 4}[v.niv];
+if (!(n >= min)) return "Este nivel de RAID necesita al menos " + min + " discos.";
+if (v.niv === "r10" && n % 2) return "RAID 10 necesita un número par de discos.";
+if (!(v.tb > 0) || !(v.vel > 0)) return "Pon el tamaño de los discos y la velocidad.";
+var ef = v.vel * (v.disp > 0 ? v.disp : 100) / 100, s = v.tb * 1e12 / (ef * 1e6);
+var leer = (v.niv === "r1" || v.niv === "r10") ? v.tb : (n - 1) * v.tb;
+var bits = leer * 8e12, pErr = 1 - Math.exp(-bits / Math.pow(10, Number(v.ure)));
+var h = s / 3600, dur = h < 48 ? h.toFixed(1).replace(".", ",") + " horas" : (h / 24).toFixed(1).replace(".", ",") + " días";
+var out = [["Tiempo de reconstrucción", dur, "texto"], ["Datos que hay que leer (TB)", leer, "num"], ["Probabilidad de al menos un error de lectura (%)", pErr * 100, "num"]];
+out.push(["Qué pasa si hay un error", v.niv === "r6" ? "RAID 6 lo corrige con la segunda paridad: no se pierden datos." : "Sin redundancia durante la reconstrucción: ese bloque se pierde o la reconstrucción falla.", "texto"]);
+out.push(["Capacidad útil del RAID (TB)", {r1: v.tb, r5: (n - 1) * v.tb, r6: (n - 2) * v.tb, r10: n / 2 * v.tb}[v.niv], "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cuánto tarda la reconstrucción</h2>
+<p>Cuando falla un disco y se pone uno nuevo, el RAID tiene que escribirlo entero. El límite suele ser la velocidad de escritura secuencial del disco nuevo, y baja si el equipo sigue atendiendo a usuarios:</p>
+<code class="formula">tiempo = tamaño del disco / (velocidad · % disponible)</code>
+<p>Para rellenar el disco nuevo, un RAID 1 o 10 copia su espejo (lee un disco), y un RAID 5 o 6 recalcula los datos leyendo todos los demás discos.</p>
+<h2>El riesgo de error de lectura (URE)</h2>
+<p>Los fabricantes indican la tasa de errores de lectura irrecuperables: por ejemplo, 1 por cada 10¹⁴ bits leídos. Si se leen muchos bits, la probabilidad de encontrar al menos uno crece:</p>
+<code class="formula">P(error) = 1 − e<sup>−bits leídos / tasa URE</sup></code>
+<h2>Ejemplo</h2>
+<p>Un RAID 5 de 4 discos de 8 TB que se reconstruye a 150 MB/s: 8·10¹² / 150·10⁶ = 53.333 s, unas <strong>14,8 horas</strong>. Hay que leer 3 discos, 24 TB, que son 1,92·10¹⁴ bits. Con discos de 10¹⁴, la probabilidad teórica de un error es 1 − e<sup>−1,92</sup> = 85 %; con discos de 10¹⁵, del 17,5 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La tasa URE de las hojas de datos es un límite del fabricante, y los discos reales suelen fallar bastante menos, así que la probabilidad real es menor. Aun así, explica por qué con discos grandes se recomienda RAID 6 o RAID 10 en lugar de RAID 5. Y ningún RAID es una copia de seguridad: protege de un fallo de disco, no de un borrado, un ransomware o un incendio.</p>
+""",
+        "faq": [
+            ("¿A qué velocidad se reconstruye un RAID?", "Con discos mecánicos de NAS, entre 100 y 250 MB/s si el equipo está libre. Muchos NAS limitan la prioridad de la reconstrucción para no frenar el uso normal: entonces puede tardar el doble o más."),
+            ("¿Un error de lectura durante la reconstrucción hace perder todo el RAID?", "Depende del equipo. Algunas controladoras abortan la reconstrucción; otras siguen y solo se pierde el bloque afectado, que puede caer en un archivo concreto o en espacio vacío."),
+            ("¿Qué es mejor, RAID 6 o RAID 10?", "RAID 6 aprovecha más espacio y aguanta dos discos fallidos cualesquiera. RAID 10 reconstruye más rápido y rinde mejor en escrituras, pero si fallan los dos discos de un mismo espejo se pierden datos."),
+        ],
+        "relacionadas": ["raid-capacidad", "copia-seguridad-tiempo", "almacenamiento-grabador-camaras"],
+    },
 ]
