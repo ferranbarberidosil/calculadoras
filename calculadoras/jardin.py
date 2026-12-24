@@ -4008,4 +4008,156 @@ return r;
         ],
         "relacionadas": ["gallinas-huevos", "corral-gallinas-espacio", "consumo-agua-animales-granja", "pienso-ganado-consumo"],
     },
+    {
+        "slug": "produccion-melocotonero-kilos",
+        "titulo": "Calculadora de producción de melocotoneros y nectarinos",
+        "titulo_seo": "Cuántos kilos de melocotones da un melocotonero según su edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de melocotones o nectarinas que dan tus árboles según la edad y el tipo de plantación, por árbol y por hectárea, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un melocotonero", "produccion melocotonero por arbol", "kilos melocoton por hectarea", "produccion nectarina hectarea", "melocotonero cuando da fruto", "rendimiento melocotonero"],
+        "intro": "Pon cuántos melocotoneros o nectarinos tienes, su edad y el tipo de plantación. Si sabes lo que da un árbol adulto en tu finca, ponlo para afinar. La superficie y el precio son opcionales.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "valor": 4, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "s", "etiqueta": "Tipo de plantación", "tipo": "opciones", "valor": "vaso",
+             "opciones": [("vaso", "Tradicional en vaso, de 400 a 600 árboles/ha (unos 50 kg por árbol adulto)"), ("int", "Intensiva en eje o seto, de 1.000 a 1.500 árboles/ha (unos 30 kg)")]},
+            {"id": "kg", "etiqueta": "Kilos de un árbol adulto en tu finca (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ha", "etiqueta": "Superficie (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de venta (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+if (!(v.e >= 0)) return "Pon la edad de los árboles.";
+var e = Math.floor(v.e), f;
+if (v.s === "vaso") { f = [0, 0, 0.2, 0.5, 0.8][e]; if (e >= 5) f = 1; }
+else { f = [0, 0.1, 0.4, 0.8][e]; if (e >= 4) f = 1; }
+var adulto = v.kg > 0 ? v.kg : (v.s === "vaso" ? 50 : 30);
+var porArbol = adulto * f, tot = porArbol * v.n;
+var r = [["Kilos por árbol este año", porArbol, "num"], ["Fruta en total (kg)", tot, "int"], ["Porcentaje de plena producción", f * 100, "pct"]];
+if (v.ha > 0) { r.push(["Kilos por hectárea", tot / v.ha, "int"]); r.push(["Árboles por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+if (f === 0) r.push(["Aviso", "A esta edad el árbol todavía no da una cosecha que merezca la pena", "texto"]);
+if (e > 18) r.push(["Aviso", "Pasados los 15–20 años el melocotonero produce cada vez menos y se suele arrancar", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de lo que da un árbol en plena producción y se multiplica por un porcentaje según su edad. El melocotonero es un frutal precoz: empieza a dar fruta al segundo o tercer año.</p>
+<ul>
+<li><strong>Tradicional en vaso</strong> (de 400 a 600 árboles por hectárea): un 20 % de la cosecha adulta el segundo año, el 50 % el tercero, el 80 % el cuarto y plena producción desde el quinto, con unos 50 kg por árbol.</li>
+<li><strong>Intensiva en eje o seto</strong> (de 1.000 a 1.500 árboles por hectárea): produce antes y llega a plena producción hacia el cuarto año, con unos 30 kg por árbol.</li>
+</ul>
+<code class="formula">kilos = árboles × kilos de un árbol adulto × % de plena producción según la edad</code>
+<p>Sirve igual para nectarinas, paraguayos y platerinas. Son cifras orientativas de un año normal, con aclareo de frutos y riego; en secano la producción es bastante menor. Si pones los kilos de un árbol adulto de tu finca, se usan en lugar de la referencia.</p>
+<h2>Ejemplo</h2>
+<p>500 melocotoneros en vaso de 4 años en una hectárea están al 80 %: 50 × 0,8 = 40 kg por árbol, <strong>20.000 kg</strong> en total. A 0,60 €/kg serían 12.000 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las heladas en la floración, el granizo y la falta de aclareo cambian mucho la cosecha: sin aclarar salen muchos frutos pequeños que valen menos. Una plantación adulta bien llevada da entre 25.000 y 40.000 kg por hectárea.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de melocotones da un árbol?", "Un melocotonero adulto en vaso da de 40 a 60 kg en un año normal con riego. En plantaciones intensivas, de 20 a 40 kg por árbol."),
+            ("¿Cuántos años tarda un melocotonero en dar fruto?", "Empieza a dar algo al segundo o tercer año y llega a plena producción hacia el cuarto o quinto."),
+            ("¿Cuántos kilos de melocotón da una hectárea?", "Entre 25.000 y 40.000 kg en una plantación adulta de regadío bien llevada."),
+        ],
+        "relacionadas": ["produccion-cerezo-kilos", "produccion-almendro-kilos", "marco-plantacion", "rendimiento-cosecha-hectarea"],
+    },
+    {
+        "slug": "produccion-manzano-kilos",
+        "titulo": "Calculadora de producción de manzanos: kilos por árbol y por hectárea",
+        "titulo_seo": "Cuántos kilos de manzanas da un manzano según el patrón y la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de manzanas que dan tus manzanos según la edad y el patrón (vigoroso, semivigoroso o enanizante), por árbol y por hectárea, y su valor.",
+        "palabras": ["cuantos kilos da un manzano", "produccion manzano por arbol", "kilos manzanas por hectarea", "manzano m9 produccion", "manzano cuando da fruto", "rendimiento manzano patron"],
+        "intro": "Pon cuántos manzanos tienes, su edad y el patrón sobre el que están injertados. Si sabes lo que da un árbol adulto en tu finca, ponlo para afinar. La superficie y el precio son opcionales.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de manzanos", "valor": 1000, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "valor": 5, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "s", "etiqueta": "Patrón", "tipo": "opciones", "valor": "semi",
+             "opciones": [("vig", "Vigoroso o franco, de 250 a 400 árboles/ha (unos 100 kg por árbol adulto)"),
+                          ("semi", "Semivigoroso tipo MM106, de 800 a 1.200 árboles/ha (unos 45 kg)"),
+                          ("ena", "Enanizante tipo M9, de 2.500 a 3.500 árboles/ha (unos 20 kg)")]},
+            {"id": "kg", "etiqueta": "Kilos de un árbol adulto en tu finca (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ha", "etiqueta": "Superficie (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de venta (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de manzanos.";
+if (!(v.e >= 0)) return "Pon la edad de los árboles.";
+var e = Math.floor(v.e), t = {vig: [0, 0, 0, 0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85], semi: [0, 0, 0.1, 0.3, 0.5, 0.75], ena: [0, 0.1, 0.4, 0.7]}[v.s];
+var f = e < t.length ? t[e] : 1, adulto = v.kg > 0 ? v.kg : {vig: 100, semi: 45, ena: 20}[v.s];
+var porArbol = adulto * f, tot = porArbol * v.n;
+var r = [["Kilos por manzano este año", porArbol, "num"], ["Manzanas en total (kg)", tot, "int"], ["Porcentaje de plena producción", f * 100, "pct"]];
+if (v.ha > 0) { r.push(["Kilos por hectárea", tot / v.ha, "int"]); r.push(["Manzanos por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+if (f === 0) r.push(["Aviso", "A esta edad el manzano todavía no da una cosecha que merezca la pena", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que da un manzano depende sobre todo del <strong>patrón</strong>, la raíz sobre la que se injerta, que decide el tamaño del árbol y lo pronto que entra en producción:</p>
+<ul>
+<li><strong>Vigoroso o franco</strong>: árboles grandes de unos 100 kg en plena producción, que empiezan a dar fruta hacia el cuarto o quinto año y llegan al máximo hacia el décimo.</li>
+<li><strong>Semivigoroso (MM106)</strong>: unos 45 kg por árbol, empieza al segundo o tercer año y está a pleno rendimiento hacia el sexto.</li>
+<li><strong>Enanizante (M9)</strong>: árboles pequeños en espaldera de unos 20 kg, pero muy precoces (plena producción al cuarto año) y con muchos más árboles por hectárea.</li>
+</ul>
+<code class="formula">kilos = árboles × kilos de un árbol adulto × % de plena producción según la edad</code>
+<p>Son cifras orientativas de un año normal en regadío o zona húmeda. Si pones los kilos de un árbol adulto de tu finca, se usan en lugar de la referencia.</p>
+<h2>Ejemplo</h2>
+<p>1.000 manzanos sobre MM106 de 5 años en una hectárea están al 75 %: 45 × 0,75 = 33,75 kg por árbol, <strong>33.750 kg</strong> de manzana. A 0,40 €/kg serían 13.500 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El manzano tiende a la vecería: tras un año de mucha carga, el siguiente da menos. Se corrige con aclareo de frutos y poda. Las plantaciones modernas en M9 bien llevadas pasan de 50.000 kg por hectárea; las tradicionales en patrón franco suelen quedarse en 20.000–35.000.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de manzanas da un manzano?", "Un manzano grande en patrón franco da de 80 a 150 kg; uno en MM106, de 30 a 60 kg, y uno en M9, de 15 a 25 kg."),
+            ("¿Cuántos años tarda un manzano en dar fruto?", "En patrón enanizante M9, uno o dos años; en MM106, dos o tres, y en patrón franco, de cuatro a seis."),
+            ("¿Cuántos kilos de manzana da una hectárea?", "De 20.000 a 35.000 kg en plantaciones tradicionales y de 50.000 a 70.000 kg en plantaciones intensivas en M9."),
+        ],
+        "relacionadas": ["produccion-melocotonero-kilos", "produccion-cerezo-kilos", "marco-plantacion", "rendimiento-cosecha-hectarea"],
+    },
+    {
+        "slug": "alimentacion-colmenas-jarabe",
+        "titulo": "Calculadora de jarabe para alimentar colmenas",
+        "titulo_seo": "Cuánto azúcar y agua para el jarabe de las colmenas en otoño o primavera",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el azúcar y el agua para preparar jarabe 2:1 de otoño o 1:1 de primavera para alimentar tus colmenas, según cuántas tengas y cuánto les das.",
+        "palabras": ["jarabe para abejas proporcion", "alimentar colmenas azucar", "jarabe 2:1 abejas", "jarabe 1:1 colmenas primavera", "cuanto azucar por colmena", "alimentacion artificial abejas otoño"],
+        "intro": "Pon cuántas colmenas tienes, el tipo de jarabe y cuántos litros de jarabe le vas a dar a cada una en total.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de colmenas", "valor": 10, "paso": 1, "min": 1},
+            {"id": "tipo", "etiqueta": "Tipo de jarabe", "tipo": "opciones", "valor": "2",
+             "opciones": [("2", "Otoño, para reservas: 2:1 (2 kg de azúcar por litro de agua)"), ("1.5", "Intermedio 3:2 (1,5 kg por litro)"), ("1", "Primavera, estimulante: 1:1 (1 kg por litro)")]},
+            {"id": "l", "etiqueta": "Jarabe por colmena", "valor": 6, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "pr", "etiqueta": "Precio del azúcar (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas colmenas tienes.";
+if (!(v.l > 0)) return "Pon cuántos litros de jarabe das a cada colmena.";
+var r = Number(v.tipo), litrosAgua1 = 1 + 0.63 * r, jarabe = v.n * v.l;
+var agua = jarabe / litrosAgua1, azucar = agua * r;
+var res = [["Azúcar (kg)", azucar, "num"], ["Agua (litros)", agua, "num"], ["Jarabe total (litros)", jarabe, "num"],
+           ["Azúcar por colmena (kg)", azucar / v.n, "num"], ["Peso del jarabe por colmena (kg)", (azucar + agua) / v.n, "num"]];
+if (v.pr > 0) res.push(["Coste del azúcar", azucar * v.pr, "eur"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El jarabe se prepara disolviendo azúcar blanco en agua caliente (sin que llegue a hervir). La proporción se da en peso de azúcar por volumen de agua:</p>
+<ul>
+<li><strong>2:1 en otoño</strong>: muy concentrado, para que las abejas lo almacenen como reserva para el invierno sin tener que evaporar mucha agua.</li>
+<li><strong>1:1 en primavera</strong>: más parecido al néctar, estimula a la reina a poner y a la colonia a crecer.</li>
+</ul>
+<p>Al disolverse, cada kilo de azúcar añade unos 0,63 litros de volumen, así que 1 litro de agua con 2 kg de azúcar da unos 2,26 litros de jarabe, y con 1 kg, unos 1,63 litros.</p>
+<code class="formula">litros de jarabe por litro de agua = 1 + 0,63 × kg de azúcar por litro<br>agua = jarabe ÷ ese valor · azúcar = agua × proporción</code>
+<h2>Ejemplo</h2>
+<p>10 colmenas a 6 litros de jarabe 2:1 cada una son 60 litros: hacen falta 60 ÷ 2,26 = <strong>26,5 litros de agua y 53,1 kg de azúcar</strong>, unos 5,3 kg de azúcar por colmena.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para pasar el invierno, una colmena necesita según la zona de 12 a 20 kg de miel de reserva; pesa o revisa los cuadros antes de decidir cuánto darle. Alimenta al atardecer y dentro de la colmena para no provocar pillaje, y no uses miel de otras colmenas ni azúcar moreno, que puede sentar mal a las abejas.</p>
+""",
+        "faq": [
+            ("¿Cómo se hace el jarabe 2:1 para abejas?", "Se calienta 1 litro de agua y se disuelven 2 kg de azúcar blanco removiendo, sin que hierva. Salen unos 2,26 litros de jarabe."),
+            ("¿Cuándo se da jarabe 1:1 y cuándo 2:1?", "El 1:1 se da a finales del invierno y en primavera para estimular la cría. El 2:1, a finales del verano y en otoño, para que acumulen reservas."),
+            ("¿Cuánto azúcar necesita una colmena para el invierno?", "Depende de la miel que ya tenga: si le faltan reservas, se le suelen dar de 5 a 10 kg de azúcar en jarabe 2:1, repartidos en varias tomas antes del frío."),
+        ],
+        "relacionadas": ["colmena-miel", "azucar-almibar", "calendario-siembra-cosecha", "gallinas-huevos"],
+    },
 ]

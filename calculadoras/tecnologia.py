@@ -4416,4 +4416,51 @@ return r;
         ],
         "relacionadas": ["alcance-wifi-paredes", "ancho-banda-necesario", "tiempo-descarga-juego-consola", "latencia-distancia"],
     },
+    {
+        "slug": "tiempo-impresion-3d-pieza",
+        "titulo": "Calculadora de tiempo de impresión 3D de una pieza",
+        "titulo_seo": "Cuánto tarda en imprimirse una pieza en 3D según el peso y la velocidad",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tarda en imprimirse una pieza en 3D según los gramos de filamento, el material, la velocidad, la altura de capa y el ancho de línea.",
+        "palabras": ["tiempo impresion 3d", "cuanto tarda en imprimir una pieza 3d", "calcular tiempo impresora 3d", "metros de filamento por gramo", "caudal volumetrico impresion 3d", "velocidad impresion 3d tiempo"],
+        "intro": "Pon los gramos de filamento de la pieza (el laminador te los dice, o pesa una pieza igual), el material y los ajustes de impresión. El resultado es una estimación: el laminador da un tiempo más exacto para cada pieza.",
+        "campos": [
+            {"id": "g", "etiqueta": "Peso de la pieza", "valor": 50, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "1.24",
+             "opciones": [("1.24", "PLA (1,24 g/cm³)"), ("1.27", "PETG (1,27 g/cm³)"), ("1.04", "ABS (1,04 g/cm³)"), ("1.07", "ASA (1,07 g/cm³)"), ("1.21", "TPU flexible (1,21 g/cm³)")]},
+            {"id": "vel", "etiqueta": "Velocidad de impresión", "valor": 60, "paso": "any", "min": 0, "unidad": "mm/s"},
+            {"id": "h", "etiqueta": "Altura de capa", "valor": 0.2, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "w", "etiqueta": "Ancho de línea", "valor": 0.45, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "d", "etiqueta": "Diámetro del filamento", "tipo": "opciones", "valor": "1.75",
+             "opciones": [("1.75", "1,75 mm"), ("2.85", "2,85 mm")]},
+        ],
+        "calculo": r"""
+if (!(v.g > 0)) return "Pon los gramos de la pieza.";
+if (!(v.vel > 0) || !(v.h > 0) || !(v.w > 0)) return "Pon la velocidad, la altura de capa y el ancho de línea.";
+var vol = v.g / Number(v.mat) * 1000, caudal = v.vel * v.h * v.w, ef = caudal * 0.6;
+var seg = vol / ef + 300, horas = seg / 3600, hh = Math.floor(horas), mm = Math.round((horas - hh) * 60);
+if (mm === 60) { hh++; mm = 0; }
+var r = Number(v.d) / 2, metros = vol / (Math.PI * r * r) / 1000;
+var res = [["Tiempo de impresión", hh + " h " + mm + " min", "texto"], ["Tiempo (horas)", horas, "num"], ["Volumen de plástico (cm³)", vol / 1000, "num"],
+           ["Filamento (metros)", metros, "num"], ["Caudal a la velocidad indicada (mm³/s)", caudal, "num"]];
+if (caudal > 15) res.push(["Aviso", "Más de 15 mm³/s es mucho para un hotend normal: puede faltar plástico", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La impresora va depositando un hilo de plástico de una altura de capa por un ancho de línea. Lo que tarda depende del volumen de plástico que hay que poner y de lo rápido que lo pone, el <strong>caudal volumétrico</strong>:</p>
+<code class="formula">volumen (mm³) = gramos ÷ densidad × 1.000<br>caudal (mm³/s) = velocidad × altura de capa × ancho de línea<br>tiempo ≈ volumen ÷ (caudal × 0,6) + 5 min</code>
+<p>El factor 0,6 tiene en cuenta que la impresora no va siempre a la velocidad indicada: acelera y frena en cada esquina, hace desplazamientos sin extruir y los perímetros y la primera capa van más despacio. Se suman unos 5 minutos de calentamiento y nivelado. Los metros de filamento salen de dividir el volumen entre la sección del hilo.</p>
+<h2>Ejemplo</h2>
+<p>Una pieza de 50 g de PLA son 40,3 cm³ de plástico y unos 16,8 metros de filamento de 1,75 mm. A 60 mm/s con capas de 0,2 mm y líneas de 0,45 mm, el caudal es de 5,4 mm³/s; con el factor de 0,6 tarda unas <strong>3 h 32 min</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las impresoras rápidas modernas con buenas aceleraciones pueden acercarse a un factor de 0,8; las más antiguas o con muchos detalles pequeños, a 0,4. Si quieres imprimir más rápido, subir la altura de capa ayuda más que subir la velocidad, porque reduce el número de capas sin aumentar tanto los frenazos.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en imprimirse una pieza de 100 g?", "Con una impresora normal a 60 mm/s y capas de 0,2 mm, unas 7 horas. Con una impresora rápida a 200 mm/s, unas 2 o 3 horas."),
+            ("¿Cuántos metros de filamento tiene un kilo de PLA?", "Unos 330 metros de filamento de 1,75 mm, y unos 125 metros de 2,85 mm."),
+            ("¿Qué caudal aguanta un hotend?", "Un hotend normal funde bien hasta unos 10–15 mm³/s de PLA. Los de alto caudal llegan a 25–40 mm³/s."),
+        ],
+        "relacionadas": ["coste-impresion-3d", "consumo-impresora-3d", "tiempo-render-video", "coste-electrico-servidor"],
+    },
 ]

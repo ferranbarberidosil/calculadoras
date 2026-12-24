@@ -3912,4 +3912,42 @@ return [["Tiempo total", hh + " h " + mm + " min", "texto"], ["Tiempo en movimie
         ],
         "relacionadas": ["desnivel-tiempo-ruta", "subida-puerto-ciclismo", "calorias-ciclismo", "presion-neumaticos-bicicleta"],
     },
+    {
+        "slug": "calorias-aquagym",
+        "titulo": "Calorías en una clase de aquagym o de natación suave",
+        "titulo_seo": "Calorías que se queman en aquagym, caminar en el agua o aquarunning",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas en una clase de aquagym, caminando en el agua, con aquarunning o nadando de forma suave según tu peso y los minutos.",
+        "palabras": ["calorias aquagym", "cuantas calorias se queman en aquagym", "calorias caminar en el agua", "calorias aquarunning", "gimnasia acuatica calorias", "calorias natacion suave"],
+        "intro": "Pon tu peso, cuánto dura la sesión y qué haces en el agua. Para nadar largos de piscina a distintos estilos, usa la calculadora de calorías nadando.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Duración de la sesión", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Actividad", "tipo": "opciones", "valor": "5.5",
+             "opciones": [("2.5", "Caminar en el agua a ritmo suave"), ("4.5", "Caminar en el agua a ritmo moderado"), ("5.5", "Clase de aquagym o gimnasia acuática"),
+                          ("6", "Natación recreativa, sin hacer largos"), ("6.8", "Caminar en el agua a paso rápido"), ("9.8", "Aquarunning, correr en el agua")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon cuánto dura la sesión.";
+var met = Number(v.act), kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): <strong>caminar en el agua</strong> vale 2,5 METs a ritmo suave, 4,5 a ritmo moderado y 6,8 a paso rápido; una <strong>clase de aquagym</strong> o gimnasia acuática, 5,5; la <strong>natación recreativa</strong> sin hacer largos, 6, y el <strong>aquarunning</strong> (correr en el agua), 9,8. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg en una clase de aquagym de 45 minutos: 5,5 × 70 × 0,75 = <strong>289 kcal</strong>. Si la clase es de aquarunning, 9,8 × 70 × 0,75 = 515 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El agua sostiene el cuerpo y reduce el impacto en las articulaciones, por eso el aquagym es muy recomendable con sobrepeso, en el embarazo o al recuperarse de una lesión. El gasto real depende mucho de la intensidad: en una clase tranquila se quema menos, y en una con música rápida y saltos, más.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una clase de aquagym?", "Una persona de 70 kg quema unas 290 kcal en una clase de 45 minutos y unas 385 en una hora."),
+            ("¿Se adelgaza haciendo aquagym?", "Ayuda, como cualquier ejercicio regular: dos o tres clases por semana suman unas 600–1.000 kcal, siempre que la alimentación acompañe."),
+            ("¿Qué quema más, caminar en el agua o fuera?", "Caminar en el agua a paso rápido (6,8 METs) gasta más que caminar a paso ligero por la calle (4,3 METs), porque el agua frena el movimiento."),
+        ],
+        "relacionadas": ["calorias-natacion", "ritmo-natacion", "calorias-quemadas", "calorias-baile-zumba"],
+    },
 ]

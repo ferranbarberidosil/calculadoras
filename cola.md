@@ -21,13 +21,30 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] calorias-aquagym — calorías en una clase de aquagym o de natación suave según el peso y la intensidad (deporte-y-entrenamiento)
-- [ ] produccion-melocotonero-kilos — kilos de melocotones o nectarinas por árbol y por hectárea según la edad y el marco (jardin-y-campo)
-- [ ] produccion-manzano-kilos — kilos de manzanas por árbol y por hectárea según el patrón y la edad (jardin-y-campo)
-- [ ] alimentacion-colmenas-jarabe — azúcar y agua para el jarabe de alimentar colmenas en otoño o primavera según las colmenas (jardin-y-campo)
+- [ ] hash-md5-sha1 — generar el hash MD5 y SHA-1 de un texto (tecnologia-e-informatica)
+- [ ] tamano-gif-animado — cuánto pesa un GIF animado según la resolución, los fotogramas y los colores (tecnologia-e-informatica)
+- [ ] fuerza-viento-superficie-toldo — fuerza que hace el viento sobre un toldo, una valla o un cartel según la velocidad y la superficie (ciencia)
+- [ ] carga-nieve-tejado-peso — peso de la nieve sobre un tejado según el espesor y si es polvo, húmeda o hielo (ciencia)
+- [ ] energia-impacto-caida-objeto — energía y fuerza media de impacto de un objeto que cae desde una altura (ciencia)
+- [ ] cantidad-pollo-asado-personas — cuántos pollos asados comprar o hacer según los comensales y las guarniciones (cocina-y-recetas)
+- [ ] masa-pan-de-molde-cantidades — harina, agua, levadura y mantequilla para un pan de molde según el tamaño del molde (cocina-y-recetas)
+- [ ] cantidad-hielo-fiesta — kilos de hielo para una fiesta según los invitados, las horas y si es para bebidas o para enfriar (cocina-y-recetas)
+- [ ] cantidad-pescado-horno-personas — gramos de pescado entero o en lomos por persona para hacer al horno (cocina-y-recetas)
+- [ ] calorias-rugby-hockey — calorías jugando al rugby o al hockey según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] discos-barra-carga-peso — qué discos poner a cada lado de la barra para llegar a un peso (deporte-y-entrenamiento)
+- [ ] calorias-esqui-acuatico-wakeboard — calorías en esquí acuático, wakeboard o paddle surf según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] produccion-peral-kilos — kilos de peras por árbol y por hectárea según el patrón y la edad (jardin-y-campo)
+- [ ] produccion-higuera-higos-kilos — kilos de higos o brevas por higuera según la edad y el riego (jardin-y-campo)
+- [ ] produccion-limonero-kilos — kilos de limones por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-aguacate-kilos — kilos de aguacates por árbol y por hectárea según la edad y el marco (jardin-y-campo)
 
 ## Hechas
 
+- [x] calorias-aquagym — publicada el 2026-12-25
+- [x] produccion-melocotonero-kilos — publicada el 2026-12-25
+- [x] produccion-manzano-kilos — publicada el 2026-12-25
+- [x] alimentacion-colmenas-jarabe — publicada el 2026-12-25
+- [x] tiempo-impresion-3d-pieza — publicada el 2026-12-25
 - [x] cantidad-tapas-por-persona — publicada el 2026-12-25
 - [x] cantidad-legumbres-por-persona — publicada el 2026-12-25
 - [x] calorias-voleibol-balonmano — publicada el 2026-12-25
