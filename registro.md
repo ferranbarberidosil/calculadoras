@@ -225,3 +225,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo, Cocina y Deporte: producción de pistacheros, marisco por persona, galletas de mantequilla caseras, fideuá por personas y calorías en crossfit o HIIT) | 1151 |
 | 2026-12-24 | 5 (publicadas directamente, Tecnología y Ciencia: autonomía de un patinete eléctrico, carga de un patinete o bici eléctrica, tamaño de imagen de un proyector, ley de Henry y E = mc²; añadidas 16 ideas nuevas a cola.md) | 1156 |
 | 2026-12-24 | 5 (publicadas directamente, Ciencia, Deporte y Jardín y campo: campo eléctrico de una carga puntual, ley de Dalton, calorías en fútbol, baloncesto y otros deportes de equipo, kilómetros esfuerzo de un trail y capacidad de un silo de ensilado) | 1161 |
+| 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Tecnología: diámetro de tubería de riego, hanegadas y tahúllas a hectáreas, contador de caracteres de SMS, precio por TB de discos y balance de pérdidas de fibra óptica) | 1166 |

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pérdidas en dB de un enlace de fibra óptica y margen de potencia del receptor | TodoCalcula</title>
+<meta name="description" content="Calcula la atenuación total en dB de un enlace de fibra óptica monomodo o multimodo con sus conectores y empalmes, la potencia que llega y el margen que queda.">
+<link rel="canonical" href="https://todocalcula.es/balance-perdidas-fibra-optica/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pérdidas en dB de un enlace de fibra óptica y margen de potencia del receptor | TodoCalcula">
+<meta property="og:description" content="Calcula la atenuación total en dB de un enlace de fibra óptica monomodo o multimodo con sus conectores y empalmes, la potencia que llega y el margen que queda.">
+<meta property="og:url" content="https://todocalcula.es/balance-perdidas-fibra-optica/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de balance de pérdidas de un enlace de fibra óptica", "url": "https://todocalcula.es/balance-perdidas-fibra-optica/", "description": "Calcula la atenuación total en dB de un enlace de fibra óptica monomodo o multimodo con sus conectores y empalmes, la potencia que llega y el margen que queda.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto pierde la fibra óptica por kilómetro?", "acceptedAnswer": {"@type": "Answer", "text": "La monomodo, unos 0,35 dB/km a 1310 nm y 0,2–0,25 dB/km a 1550 nm. La multimodo, unos 3 dB/km a 850 nm."}}, {"@type": "Question", "name": "¿Cuánto pierde un conector de fibra?", "acceptedAnswer": {"@type": "Answer", "text": "Un par de conectores bien pulidos y limpios pierde unos 0,2–0,5 dB; la norma TIA-568 admite hasta 0,75 dB."}}, {"@type": "Question", "name": "¿Qué margen hace falta en un enlace de fibra?", "acceptedAnswer": {"@type": "Answer", "text": "Se suele dejar un mínimo de 3 dB por encima de la sensibilidad del receptor para cubrir el envejecimiento y las reparaciones."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de balance de pérdidas de un enlace de fibra óptica", "item": "https://todocalcula.es/balance-perdidas-fibra-optica/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de balance de pérdidas de un enlace de fibra óptica</span></nav>
+  <h1>Calculadora de balance de pérdidas de un enlace de fibra óptica</h1>
+  <p class="intro">Elige la fibra y la longitud de onda, la longitud del enlace y cuántos pares de conectores y empalmes tiene. La potencia del transmisor y la sensibilidad del receptor vienen en la ficha del SFP o del equipo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="fib"><span class="et">Fibra y longitud de onda</span><select id="fib" name="fib"><option value="sm1310" selected>Monomodo, 1310 nm</option><option value="sm1550">Monomodo, 1550 nm</option><option value="mm850">Multimodo, 850 nm</option><option value="mm1300">Multimodo, 1300 nm</option></select></label><label class="campo" for="crit"><span class="et">Valores de pérdida</span><select id="crit" name="crit"><option value="tip" selected>Típicos (instalación buena)</option><option value="max">Máximos de la norma (TIA-568)</option></select></label><label class="campo" for="km"><span class="et">Longitud del enlace</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="km" name="km" value="10"><span>km</span></div></label><label class="campo" for="con"><span class="et">Pares de conectores</span><input type="number" inputmode="decimal" step="1" min="0" id="con" name="con" value="2"></label><label class="campo" for="emp"><span class="et">Empalmes por fusión</span><input type="number" inputmode="decimal" step="1" min="0" id="emp" name="emp" value="4"></label><label class="campo" for="tx"><span class="et">Potencia del transmisor</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tx" name="tx" value="-5"><span>dBm</span></div></label><label class="campo" for="rx"><span class="et">Sensibilidad del receptor</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="rx" name="rx" value="-20"><span>dBm</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La luz pierde potencia en la propia fibra (por kilómetro), en cada par de conectores y en cada empalme. Las pérdidas en decibelios se suman:</p>
+<code class="formula">pérdida = atenuación (dB/km) × km + pérdida por conector × conectores + pérdida por empalme × empalmes<br>potencia en el receptor (dBm) = potencia del transmisor − pérdida<br>margen = potencia en el receptor − sensibilidad</code>
+<p>Valores típicos de una buena instalación: monomodo 0,35 dB/km a 1310 nm y 0,22 dB/km a 1550 nm; multimodo 3 dB/km a 850 nm y 1 dB/km a 1300 nm; 0,3 dB por par de conectores y 0,1 dB por empalme. Los máximos que admite la norma TIA-568 para certificar son 0,5 dB/km en monomodo de exterior, 3,5 y 1,5 dB/km en multimodo, 0,75 dB por par de conectores y 0,3 dB por empalme.</p>
+<h2>Ejemplo</h2>
+<p>Un enlace monomodo de 10 km a 1310 nm con 2 pares de conectores y 4 empalmes: 3,5 + 0,6 + 0,4 = <strong>4,5 dB</strong>. Con un transmisor de −5 dBm llegan −9,5 dBm, y con un receptor de −20 dBm de sensibilidad quedan 10,5 dB de margen. Con los valores máximos de la norma, la pérdida sería de 7,7 dB.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Deja al menos 3 dB de margen para el envejecimiento, la suciedad de los conectores y las reparaciones futuras. Si la potencia que llega es mayor que la máxima que admite el receptor (en enlaces muy cortos con SFP de largo alcance), hace falta un atenuador. Para comprobar un enlace real, mide con un medidor de potencia o un OTDR.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuánto pierde la fibra óptica por kilómetro?</summary><p>La monomodo, unos 0,35 dB/km a 1310 nm y 0,2–0,25 dB/km a 1550 nm. La multimodo, unos 3 dB/km a 850 nm.</p></details><details><summary>¿Cuánto pierde un conector de fibra?</summary><p>Un par de conectores bien pulidos y limpios pierde unos 0,2–0,5 dB; la norma TIA-568 admite hasta 0,75 dB.</p></details><details><summary>¿Qué margen hace falta en un enlace de fibra?</summary><p>Se suele dejar un mínimo de 3 dB por encima de la sensibilidad del receptor para cubrir el envejecimiento y las reparaciones.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../latencia-distancia/"><strong>Calculadora de latencia mínima por distancia (fibra óptica)</strong><span>Calcula la latencia mínima (ping) que impone la distancia entre dos puntos por fibra óptica o por radio, de ida y de ida y vuelta.</span></a><a class="tarjeta" href="../alcance-wifi-paredes/"><strong>Calculadora de señal wifi según la distancia y las paredes</strong><span>Estima la señal wifi (dBm) que llega a una habitación según la distancia al router, la banda (2,4, 5 o 6 GHz) y las paredes y techos que atraviesa.</span></a><a class="tarjeta" href="../megabits-a-megabytes/"><strong>Pasar Mbps a MB/s (megabits a megabytes por segundo)</strong><span>Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.</span></a><a class="tarjeta" href="../ancho-banda-necesario/"><strong>Calculadora de ancho de banda de subida (cámaras, directos y videollamadas)</strong><span>Calcula cuántos megas de subida necesitas para cámaras de vigilancia, emitir en directo y hacer videollamadas a la vez, y los datos que gastan al mes.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "fib", "tipo": "opciones"}, {"id": "crit", "tipo": "opciones"}, {"id": "km", "tipo": "numero"}, {"id": "con", "tipo": "numero"}, {"id": "emp", "tipo": "numero"}, {"id": "tx", "tipo": "numero"}, {"id": "rx", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.km >= 0) || !(v.con >= 0) || !(v.emp >= 0)) return "Revisa la longitud, los conectores y los empalmes.";
+var at = v.crit === "tip" ? {sm1310: 0.35, sm1550: 0.22, mm850: 3.0, mm1300: 1.0}[v.fib] : {sm1310: 0.5, sm1550: 0.5, mm850: 3.5, mm1300: 1.5}[v.fib];
+var pc = v.crit === "tip" ? 0.3 : 0.75, pe = v.crit === "tip" ? 0.1 : 0.3;
+var lf = at * v.km, lc = pc * v.con, le = pe * v.emp, tot = lf + lc + le;
+var llega = v.tx - tot, margen = llega - v.rx;
+return [["Pérdida total del enlace (dB)", tot, "num"], ["Pérdida de la fibra (dB)", lf, "num"],
+        ["Pérdida de los conectores (dB)", lc, "num"], ["Pérdida de los empalmes (dB)", le, "num"],
+        ["Potencia que llega al receptor (dBm)", llega, "num"], ["Margen sobre la sensibilidad (dB)", margen, "num"],
+        ["¿Funciona el enlace?", margen >= 3 ? "Sí, con margen suficiente (3 dB o más)" : margen >= 0 ? "Justo: menos de 3 dB de margen" : "No: llega menos potencia de la que necesita el receptor", "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

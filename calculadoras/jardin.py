@@ -3534,4 +3534,96 @@ return r;
         ],
         "relacionadas": ["heno-pacas-animales", "pienso-ganado-consumo", "carga-ganadera-pasto", "consumo-agua-animales-granja"],
     },
+{
+        "slug": "diametro-tuberia-riego",
+        "titulo": "Calculadora de diámetro de tubería de riego y pérdida de carga",
+        "titulo_seo": "Qué diámetro de tubería de riego necesito según el caudal, y cuánta presión se pierde",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el diámetro interior mínimo de una tubería de riego según el caudal y la velocidad del agua, y la pérdida de presión de tu tubería con Hazen-Williams.",
+        "palabras": ["diametro tuberia riego", "que diametro de tuberia necesito", "perdida de carga tuberia", "calculo tuberia polietileno riego", "caudal tuberia 32 mm", "hazen williams calculadora"],
+        "intro": "Pon el caudal que tiene que pasar (la suma de goteros o aspersores que riegan a la vez), el diámetro interior de la tubería que quieres comprobar y su longitud.",
+        "campos": [
+            {"id": "q", "etiqueta": "Caudal", "valor": 30, "paso": "any", "min": 0, "unidad": "L/min"},
+            {"id": "vmax", "etiqueta": "Velocidad máxima del agua", "valor": 1.5, "paso": "any", "min": 0, "unidad": "m/s"},
+            {"id": "d", "etiqueta": "Diámetro interior de tu tubería", "valor": 26, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "l", "etiqueta": "Longitud de la tubería", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "150", "opciones": [("150", "Polietileno o PVC (C = 150)"), ("130", "Polietileno viejo o con incrustaciones (C = 130)"), ("120", "Acero galvanizado (C = 120)")]},
+        ],
+        "calculo": r"""
+if (!(v.q > 0)) return "Pon el caudal.";
+if (!(v.vmax > 0)) return "Pon la velocidad máxima (1,5 m/s es lo habitual en riego).";
+var Q = v.q / 60000, dmin = Math.sqrt(4 * Q / (Math.PI * v.vmax)) * 1000;
+var r = [["Diámetro interior mínimo (mm)", dmin, "num"], ["Caudal (m³/h)", v.q * 0.06, "num"]];
+if (v.d > 0) {
+  var D = v.d / 1000, vel = Q / (Math.PI * D * D / 4);
+  var hf = 10.67 * Math.pow(Q, 1.852) / (Math.pow(v.mat, 1.852) * Math.pow(D, 4.8704));
+  r.push(["Velocidad del agua en tu tubería (m/s)", vel, "num"]);
+  r.push(["Pérdida de carga por cada 100 m (m.c.a.)", hf * 100, "num"]);
+  if (v.l > 0) { r.push(["Pérdida de carga en toda la tubería (m.c.a.)", hf * v.l, "num"]); r.push(["Pérdida de presión en toda la tubería (bar)", hf * v.l * 0.0981, "num"]); }
+  r.push(["¿Vale tu tubería?", vel <= v.vmax ? "Sí: el agua va a menos de " + String(v.vmax).replace(".", ",") + " m/s" : "Se queda pequeña: el agua va demasiado rápido", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El caudal es la velocidad del agua por la sección de la tubería. Para no perder demasiada presión ni tener golpes de ariete, en riego se procura que el agua no pase de 1,5 m/s (algunos usan 2 m/s en tuberías principales). De ahí sale el diámetro interior mínimo:</p>
+<code class="formula">D mínimo = √(4 × Q / (π × v máx))</code>
+<p>La pérdida de carga (presión que se pierde por el rozamiento) se calcula con la fórmula de Hazen-Williams, con el caudal Q en m³/s, el diámetro D en metros y el coeficiente C del material:</p>
+<code class="formula">pérdida (m) = 10,67 × L × Q^1,852 / (C^1,852 × D^4,87)<br>1 m de columna de agua = 0,0981 bar</code>
+<h2>Ejemplo</h2>
+<p>Para 30 L/min (1,8 m³/h) a 1,5 m/s hace falta un diámetro interior de al menos <strong>20,6 mm</strong>. Una tubería de polietileno de 32 mm con 26 mm de diámetro interior lleva el agua a 0,94 m/s y pierde unos 4 m de columna de agua (0,39 bar) cada 100 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Ojo: las tuberías de polietileno se venden por el diámetro exterior. El interior depende del grosor de la pared y de la presión nominal (PN): una de 32 mm puede tener de 26 a 28 mm por dentro. Mira la ficha del fabricante. Si la pérdida de presión en toda la tubería es mayor que lo que te sobra de la bomba o la red, sube un diámetro. Los codos, las llaves y los filtros añaden algo más de pérdida (un 10–20 % suele bastar como margen).</p>
+""",
+        "faq": [
+            ("¿Qué diámetro de tubería necesito para 2.000 litros por hora?", "2.000 L/h son 33 L/min: a 1,5 m/s hace falta un diámetro interior de unos 22 mm, así que una tubería de polietileno de 32 mm va bien."),
+            ("¿Qué velocidad del agua es la recomendada en riego?", "Entre 0,5 y 1,5 m/s. Por encima hay más pérdida de presión, ruido y golpes de ariete al cerrar las llaves."),
+            ("¿Cuánta presión se pierde en una tubería?", "Depende mucho del diámetro: al reducir el diámetro a la mitad, la pérdida se multiplica por unas 29. Por eso conviene no quedarse justo."),
+        ],
+        "relacionadas": ["caudal-bomba-riego-altura", "goteo-tiempo-riego", "litros-por-minuto-caudal", "ley-de-poiseuille-caudal"],
+    },
+    {
+        "slug": "hanegadas-tahullas-a-hectareas",
+        "titulo": "Conversor de hanegadas, tahúllas, mojadas y cuarteradas a hectáreas",
+        "titulo_seo": "Hanegadas, tahúllas, mojadas y cuarteradas a hectáreas y metros cuadrados",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Pasa hanegadas valencianas, tahúllas murcianas, mojadas catalanas y cuarteradas mallorquinas a hectáreas y m², y al revés, o usa el valor de tu zona.",
+        "palabras": ["hanegada a metros cuadrados", "cuanto es una hanegada", "tahulla en metros", "tahulla a hectareas", "mojada en metros cuadrados", "cuarterada a hectareas", "fanecada metros"],
+        "intro": "Escribe la superficie y su unidad. Estas medidas cambian de un pueblo a otro: si en tu zona se usa otro valor, elige «Otra medida de mi zona» y pon cuántos m² tiene.",
+        "campos": [
+            {"id": "x", "etiqueta": "Superficie", "valor": 10, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "831", "opciones": [("831", "Hanegadas o fanecadas (Valencia, 831 m²)"), ("1118", "Tahúllas (Murcia, 1.118 m²)"), ("4896", "Mojadas (Barcelona, 4.896 m²)"), ("7103", "Cuarteradas (Mallorca, 7.103 m²)"), ("10000", "Hectáreas"), ("1", "Metros cuadrados"), ("zona", "Otra medida de mi zona")]},
+            {"id": "mz", "etiqueta": "Metros cuadrados de la medida de tu zona", "valor": 1000, "paso": "any", "min": 0, "unidad": "m²", "segun": {"u": {"831": None, "1118": None, "4896": None, "7103": None, "10000": None, "1": None, "zona": "Metros cuadrados de la medida de tu zona"}}},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Escribe una superficie mayor que 0.";
+var f = v.u === "zona" ? v.mz : Number(v.u);
+if (!(f > 0)) return "Pon cuántos metros cuadrados tiene la medida de tu zona.";
+var m2 = v.x * f;
+return [["Hectáreas", m2 / 10000, "num"], ["Metros cuadrados", m2, "int"], ["Hanegadas (831 m²)", m2 / 831, "num"],
+        ["Tahúllas (1.118 m²)", m2 / 1118, "num"], ["Mojadas (4.896 m²)", m2 / 4896, "num"], ["Cuarteradas (7.103 m²)", m2 / 7103, "num"],
+        ["Fanegas de Castilla (6.440 m²)", m2 / 6439.56, "num"]];
+""",
+        "explicacion": """
+<h2>Las medidas tradicionales del Mediterráneo</h2>
+<p>Antes del sistema métrico, cada zona medía la tierra a su manera, y muchas escrituras, catastros antiguos y conversaciones de pueblo siguen usando estas unidades. Los valores más habituales son:</p>
+<ul>
+<li><strong>Hanegada o fanecada</strong> (Comunidad Valenciana): 831 m². Doce hanegadas son casi una hectárea.</li>
+<li><strong>Tahúlla</strong> (huerta de Murcia y parte de Alicante): 1.118 m².</li>
+<li><strong>Mojada</strong> (Barcelona y buena parte de Cataluña): 4.896 m², la mitad de una hectárea, aproximadamente.</li>
+<li><strong>Cuarterada</strong> (Mallorca): 7.103 m².</li>
+</ul>
+<code class="formula">m² = superficie × m² de la unidad<br>hectáreas = m² / 10.000</code>
+<h2>Ejemplo</h2>
+<p>Un campo de 10 hanegadas tiene 10 × 831 = 8.310 m², es decir, <strong>0,83 hectáreas</strong>. Son unas 7,4 tahúllas o 1,7 mojadas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son valores de referencia: la tahúlla de la Vega Baja, la mojada de otras comarcas catalanas o la cuarterada de Menorca e Ibiza pueden ser algo distintas. Si tienes una escritura o un dato de la cámara agraria con los m² exactos de la unidad de tu pueblo, usa «Otra medida de mi zona». Para trámites oficiales vale siempre la superficie del Catastro en m² o hectáreas.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros cuadrados tiene una hanegada?", "831 m² en la Comunidad Valenciana. Una hectárea son unas 12 hanegadas."),
+            ("¿Cuánto es una tahúlla en metros?", "En la huerta de Murcia, 1.118 m². Unas 9 tahúllas hacen una hectárea."),
+            ("¿Cuánto mide una mojada?", "Unos 4.896 m² en la zona de Barcelona, casi media hectárea, aunque en otras comarcas puede variar."),
+        ],
+        "relacionadas": ["fanegas-a-hectareas", "hectareas-metros", "acres-a-hectareas", "marco-plantacion"],
+    },
 ]

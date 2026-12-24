@@ -3947,4 +3947,143 @@ return [[v.modo === "tam" ? "Diagonal de la imagen (pulgadas)" : "Distancia del 
         ],
         "relacionadas": ["pulgadas-pantalla", "distancia-ideal-television", "relacion-de-aspecto", "ppi-pantalla"],
     },
+{
+        "slug": "contador-caracteres-sms",
+        "titulo": "Contador de caracteres de SMS: cuántos mensajes ocupa un texto",
+        "titulo_seo": "Cuántos SMS ocupa un mensaje: contador de caracteres con tildes y emojis",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Cuenta los caracteres de un SMS y calcula en cuántos mensajes se divide, según si usa el alfabeto GSM (160) o Unicode (70) por tildes como á o emojis.",
+        "palabras": ["contador caracteres sms", "cuantos caracteres tiene un sms", "sms 160 caracteres", "sms con tildes", "cuantos sms ocupa un mensaje", "longitud sms unicode"],
+        "intro": "Escribe o pega el mensaje. Te dice cuántos SMS ocupa y qué letras hacen que pase a Unicode, que admite menos caracteres por mensaje.",
+        "campos": [
+            {"id": "t", "etiqueta": "Mensaje", "tipo": "texto", "valor": "Hola, ¿quedamos mañana a las 8 en el café de siempre?", "ejemplo": "Escribe aquí tu SMS"},
+        ],
+        "calculo": r"""
+var s = String(v.t || "");
+if (s.length === 0) return "Escribe un mensaje.";
+var basico = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+var ext = "\f^{}\\[~]|€";
+var gsm = 0, fuera = [], letras = Array.from(s);
+letras.forEach(function (c) {
+  if (basico.indexOf(c) !== -1) gsm += 1;
+  else if (ext.indexOf(c) !== -1) gsm += 2;
+  else if (fuera.indexOf(c) === -1) fuera.push(c);
+});
+var uni = fuera.length > 0, n, por, uno, usados;
+if (!uni) { usados = gsm; uno = 160; por = 153; } else { usados = s.length; uno = 70; por = 67; }
+n = usados <= uno ? 1 : Math.ceil(usados / por);
+var cap = n === 1 ? uno : n * por;
+return [["SMS que ocupa", n, "int"], ["Codificación", uni ? "Unicode (UCS-2): 70 caracteres por SMS" : "GSM 7 bits: 160 caracteres por SMS", "texto"],
+        ["Caracteres escritos", letras.length, "int"], ["Caracteres que cuentan", usados, "int"],
+        ["Caracteres que quedan en el último SMS", cap - usados, "int"],
+        ["Caracteres que obligan a usar Unicode", uni ? fuera.slice(0, 15).join(" ") : "Ninguno", "texto"]];
+""",
+        "explicacion": """
+<h2>Cuántos caracteres caben en un SMS</h2>
+<p>Un SMS tiene 140 bytes. Si todo el texto usa el alfabeto GSM de 7 bits, caben <strong>160 caracteres</strong>. Si hay un solo carácter que no está en ese alfabeto, todo el mensaje pasa a Unicode (UCS-2, 16 bits por carácter) y solo caben <strong>70</strong>. Los mensajes largos se dividen en partes, y cada parte pierde unos caracteres por la cabecera que permite unirlas:</p>
+<code class="formula">GSM: 1 SMS hasta 160; si no, partes de 153<br>Unicode: 1 SMS hasta 70; si no, partes de 67</code>
+<p>En GSM, los caracteres ^ { } [ ] \\ ~ | y € cuentan doble. En Unicode, los emojis suelen contar como dos.</p>
+<h2>El problema de las tildes</h2>
+<p>El alfabeto GSM tiene ñ, é, ü, ¿ y ¡, pero no tiene á, í, ó, ú ni ç minúscula. Una sola «á» convierte el mensaje en Unicode. Por ejemplo, «Hola, ¿quedamos mañana a las 8 en el café de siempre?» ocupa 1 SMS en GSM con 53 caracteres; si escribes «allí», pasa a Unicode.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Importa sobre todo si envías SMS masivos o de pago por mensaje: un texto de 100 caracteres con una tilde cuesta 2 SMS en vez de 1. Algunos móviles y plataformas cambian las tildes por letras sin tilde para ahorrar, y otras usan tablas especiales para el español; esta calculadora usa el alfabeto GSM estándar.</p>
+""",
+        "faq": [
+            ("¿Cuántos caracteres tiene un SMS?", "160 si usa solo el alfabeto GSM, y 70 si tiene algún carácter especial como á, í, ó, ú o un emoji. Los mensajes más largos se dividen en partes de 153 o 67."),
+            ("¿Por qué mi SMS de 100 caracteres cuenta como 2?", "Porque tiene algún carácter fuera del alfabeto GSM (una tilde como á o un emoji) y pasa a Unicode, donde solo caben 70 caracteres por SMS."),
+            ("¿La ñ cuenta como carácter especial?", "No: la ñ, la Ñ, la é, la ü, ¿ y ¡ están en el alfabeto GSM y no cambian la codificación."),
+        ],
+        "relacionadas": ["contador-de-palabras", "codificar-url", "texto-a-binario", "convertir-formato-texto"],
+    },
+    {
+        "slug": "coste-por-tb-disco",
+        "titulo": "Calculadora de precio por terabyte de discos duros y SSD",
+        "titulo_seo": "Precio por TB: compara discos duros y SSD por euros por terabyte",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Compara hasta tres discos duros, SSD o tarjetas por su precio por terabyte y por gigabyte, y mira la capacidad real que verás en el ordenador.",
+        "palabras": ["precio por tb", "euros por terabyte disco duro", "comparar discos duros precio", "precio por gb ssd", "que disco duro sale mas barato", "capacidad real disco duro"],
+        "intro": "Pon el precio y la capacidad en TB de cada disco que quieras comparar (1 TB = 1.000 GB; un disco de 500 GB es 0,5 TB). Deja a 0 el que no uses.",
+        "campos": [
+            {"id": "p1", "etiqueta": "Precio del disco 1", "valor": 95, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "c1", "etiqueta": "Capacidad del disco 1", "valor": 4, "paso": "any", "min": 0, "unidad": "TB"},
+            {"id": "p2", "etiqueta": "Precio del disco 2", "valor": 160, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "c2", "etiqueta": "Capacidad del disco 2", "valor": 8, "paso": "any", "min": 0, "unidad": "TB"},
+            {"id": "p3", "etiqueta": "Precio del disco 3", "valor": 120, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "c3", "etiqueta": "Capacidad del disco 3", "valor": 2, "paso": "any", "min": 0, "unidad": "TB"},
+        ],
+        "calculo": r"""
+var d = [[v.p1, v.c1], [v.p2, v.c2], [v.p3, v.c3]], r = [], mejor = -1, mp = Infinity;
+d.forEach(function (x, i) { if (x[0] > 0 && x[1] > 0) { var e = x[0] / x[1]; if (e < mp) { mp = e; mejor = i; } } });
+if (mejor < 0) return "Pon el precio y la capacidad de al menos un disco.";
+r.push(["El más barato por TB", "Disco " + (mejor + 1) + ": " + mp.toFixed(2).replace(".", ",") + " €/TB", "texto"]);
+d.forEach(function (x, i) { if (x[0] > 0 && x[1] > 0) {
+  r.push(["Disco " + (i + 1) + ": precio por TB", x[0] / x[1], "eur"]);
+  r.push(["Disco " + (i + 1) + ": precio por GB (céntimos)", x[0] / (x[1] * 1000) * 100, "num"]);
+  r.push(["Disco " + (i + 1) + ": capacidad que verás en Windows (TiB)", x[1] * 1e12 / Math.pow(2, 40), "num"]);
+} });
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para comparar discos de distinto tamaño se divide el precio entre la capacidad:</p>
+<code class="formula">€/TB = precio / capacidad en TB<br>€/GB = precio / (capacidad en TB × 1.000)<br>TiB = TB × 10¹² / 2⁴⁰ ≈ TB × 0,909</code>
+<h2>Ejemplo</h2>
+<p>Un disco duro de 4 TB por 95 € sale a 23,75 €/TB; uno de 8 TB por 160 €, a <strong>20 €/TB</strong>, y un SSD de 2 TB por 120 €, a 60 €/TB. El de 8 TB es el más barato por terabyte, aunque cueste más.</p>
+<h2>Por qué el ordenador muestra menos capacidad</h2>
+<p>Los fabricantes cuentan 1 TB como 10¹² bytes, pero Windows divide entre 2⁴⁰ (tebibytes) y lo llama «TB». Por eso un disco de 4 TB aparece como unos 3,64 «TB». No te falta espacio: es la misma cantidad de bytes contada de otra forma. Además, el formato y las particiones ocupan un poco.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El precio por TB no lo es todo: un SSD es mucho más rápido y resistente a golpes, y un disco duro es mejor para guardar mucho a bajo coste. Para copias de seguridad, fíjate también en la garantía y, si es para un NAS, en que sea un modelo pensado para funcionar 24 horas.</p>
+""",
+        "faq": [
+            ("¿Por qué mi disco de 1 TB marca 931 GB?", "Porque el fabricante cuenta 1 TB como un billón de bytes y Windows divide entre 1.024 tres veces: 10¹² / 2³⁰ = 931 «GB»."),
+            ("¿Sale más barato un disco duro grande?", "Normalmente el precio por TB baja con la capacidad hasta un punto, y los modelos más grandes del mercado vuelven a ser más caros por TB."),
+            ("¿Cuánto cuesta un TB de SSD frente a uno de disco duro?", "Un SSD suele costar entre 2 y 4 veces más por TB que un disco duro mecánico, aunque la diferencia ha ido bajando."),
+        ],
+        "relacionadas": ["coste-nube-almacenamiento", "almacenamiento-nas-anios", "raid-capacidad", "vida-util-ssd"],
+    },
+    {
+        "slug": "balance-perdidas-fibra-optica",
+        "titulo": "Calculadora de balance de pérdidas de un enlace de fibra óptica",
+        "titulo_seo": "Pérdidas en dB de un enlace de fibra óptica y margen de potencia del receptor",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la atenuación total en dB de un enlace de fibra óptica monomodo o multimodo con sus conectores y empalmes, la potencia que llega y el margen que queda.",
+        "palabras": ["balance de perdidas fibra optica", "atenuacion fibra optica db km", "calculo perdidas fibra", "presupuesto optico", "perdida conector fibra", "margen enlace fibra optica"],
+        "intro": "Elige la fibra y la longitud de onda, la longitud del enlace y cuántos pares de conectores y empalmes tiene. La potencia del transmisor y la sensibilidad del receptor vienen en la ficha del SFP o del equipo.",
+        "campos": [
+            {"id": "fib", "etiqueta": "Fibra y longitud de onda", "tipo": "opciones", "valor": "sm1310", "opciones": [("sm1310", "Monomodo, 1310 nm"), ("sm1550", "Monomodo, 1550 nm"), ("mm850", "Multimodo, 850 nm"), ("mm1300", "Multimodo, 1300 nm")]},
+            {"id": "crit", "etiqueta": "Valores de pérdida", "tipo": "opciones", "valor": "tip", "opciones": [("tip", "Típicos (instalación buena)"), ("max", "Máximos de la norma (TIA-568)")]},
+            {"id": "km", "etiqueta": "Longitud del enlace", "valor": 10, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "con", "etiqueta": "Pares de conectores", "valor": 2, "paso": 1, "min": 0},
+            {"id": "emp", "etiqueta": "Empalmes por fusión", "valor": 4, "paso": 1, "min": 0},
+            {"id": "tx", "etiqueta": "Potencia del transmisor", "valor": -5, "paso": "any", "unidad": "dBm"},
+            {"id": "rx", "etiqueta": "Sensibilidad del receptor", "valor": -20, "paso": "any", "unidad": "dBm"},
+        ],
+        "calculo": r"""
+if (!(v.km >= 0) || !(v.con >= 0) || !(v.emp >= 0)) return "Revisa la longitud, los conectores y los empalmes.";
+var at = v.crit === "tip" ? {sm1310: 0.35, sm1550: 0.22, mm850: 3.0, mm1300: 1.0}[v.fib] : {sm1310: 0.5, sm1550: 0.5, mm850: 3.5, mm1300: 1.5}[v.fib];
+var pc = v.crit === "tip" ? 0.3 : 0.75, pe = v.crit === "tip" ? 0.1 : 0.3;
+var lf = at * v.km, lc = pc * v.con, le = pe * v.emp, tot = lf + lc + le;
+var llega = v.tx - tot, margen = llega - v.rx;
+return [["Pérdida total del enlace (dB)", tot, "num"], ["Pérdida de la fibra (dB)", lf, "num"],
+        ["Pérdida de los conectores (dB)", lc, "num"], ["Pérdida de los empalmes (dB)", le, "num"],
+        ["Potencia que llega al receptor (dBm)", llega, "num"], ["Margen sobre la sensibilidad (dB)", margen, "num"],
+        ["¿Funciona el enlace?", margen >= 3 ? "Sí, con margen suficiente (3 dB o más)" : margen >= 0 ? "Justo: menos de 3 dB de margen" : "No: llega menos potencia de la que necesita el receptor", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La luz pierde potencia en la propia fibra (por kilómetro), en cada par de conectores y en cada empalme. Las pérdidas en decibelios se suman:</p>
+<code class="formula">pérdida = atenuación (dB/km) × km + pérdida por conector × conectores + pérdida por empalme × empalmes<br>potencia en el receptor (dBm) = potencia del transmisor − pérdida<br>margen = potencia en el receptor − sensibilidad</code>
+<p>Valores típicos de una buena instalación: monomodo 0,35 dB/km a 1310 nm y 0,22 dB/km a 1550 nm; multimodo 3 dB/km a 850 nm y 1 dB/km a 1300 nm; 0,3 dB por par de conectores y 0,1 dB por empalme. Los máximos que admite la norma TIA-568 para certificar son 0,5 dB/km en monomodo de exterior, 3,5 y 1,5 dB/km en multimodo, 0,75 dB por par de conectores y 0,3 dB por empalme.</p>
+<h2>Ejemplo</h2>
+<p>Un enlace monomodo de 10 km a 1310 nm con 2 pares de conectores y 4 empalmes: 3,5 + 0,6 + 0,4 = <strong>4,5 dB</strong>. Con un transmisor de −5 dBm llegan −9,5 dBm, y con un receptor de −20 dBm de sensibilidad quedan 10,5 dB de margen. Con los valores máximos de la norma, la pérdida sería de 7,7 dB.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Deja al menos 3 dB de margen para el envejecimiento, la suciedad de los conectores y las reparaciones futuras. Si la potencia que llega es mayor que la máxima que admite el receptor (en enlaces muy cortos con SFP de largo alcance), hace falta un atenuador. Para comprobar un enlace real, mide con un medidor de potencia o un OTDR.</p>
+""",
+        "faq": [
+            ("¿Cuánto pierde la fibra óptica por kilómetro?", "La monomodo, unos 0,35 dB/km a 1310 nm y 0,2–0,25 dB/km a 1550 nm. La multimodo, unos 3 dB/km a 850 nm."),
+            ("¿Cuánto pierde un conector de fibra?", "Un par de conectores bien pulidos y limpios pierde unos 0,2–0,5 dB; la norma TIA-568 admite hasta 0,75 dB."),
+            ("¿Qué margen hace falta en un enlace de fibra?", "Se suele dejar un mínimo de 3 dB por encima de la sensibilidad del receptor para cubrir el envejecimiento y las reparaciones."),
+        ],
+        "relacionadas": ["latencia-distancia", "alcance-wifi-paredes", "megabits-a-megabytes", "ancho-banda-necesario"],
+    },
 ]

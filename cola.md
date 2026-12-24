@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] diametro-tuberia-riego — diámetro de tubería de riego necesario según el caudal y pérdida de carga (jardin-y-campo)
-- [ ] hanegadas-tahullas-a-hectareas — pasar hanegadas, tahúllas, mojadas y cuarteradas a hectáreas y metros cuadrados (jardin-y-campo)
-- [ ] contador-caracteres-sms — cuántos SMS ocupa un mensaje según los caracteres y las tildes o emojis (tecnologia-e-informatica)
-- [ ] coste-por-tb-disco — comparar discos duros y SSD por precio por terabyte (tecnologia-e-informatica)
-- [ ] balance-perdidas-fibra-optica — pérdidas en dB de un enlace de fibra óptica y margen de potencia (tecnologia-e-informatica)
 - [ ] horas-musica-por-gb — cuántas horas de música caben en un móvil o un pendrive según la calidad (tecnologia-e-informatica)
 - [ ] potencia-cargador-usb-c — cuánto tarda en cargarse el móvil o el portátil según los vatios del cargador USB-C (tecnologia-e-informatica)
 - [ ] refrigeracion-rack-btu — BTU y frigorías de aire acondicionado para un rack o un cuarto de servidores según los vatios (tecnologia-e-informatica)
@@ -1208,3 +1203,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] calorias-futbol-baloncesto — publicada el 2026-12-24
 - [x] km-esfuerzo-trail — publicada el 2026-12-24
 - [x] volumen-silo-ensilado — publicada el 2026-12-24
+- [x] diametro-tuberia-riego — publicada el 2026-12-24
+- [x] hanegadas-tahullas-a-hectareas — publicada el 2026-12-24
+- [x] contador-caracteres-sms — publicada el 2026-12-24
+- [x] coste-por-tb-disco — publicada el 2026-12-24
+- [x] balance-perdidas-fibra-optica — publicada el 2026-12-24

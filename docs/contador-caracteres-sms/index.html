@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuántos SMS ocupa un mensaje: contador de caracteres con tildes y emojis | TodoCalcula</title>
+<meta name="description" content="Cuenta los caracteres de un SMS y calcula en cuántos mensajes se divide, según si usa el alfabeto GSM (160) o Unicode (70) por tildes como á o emojis.">
+<link rel="canonical" href="https://todocalcula.es/contador-caracteres-sms/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuántos SMS ocupa un mensaje: contador de caracteres con tildes y emojis | TodoCalcula">
+<meta property="og:description" content="Cuenta los caracteres de un SMS y calcula en cuántos mensajes se divide, según si usa el alfabeto GSM (160) o Unicode (70) por tildes como á o emojis.">
+<meta property="og:url" content="https://todocalcula.es/contador-caracteres-sms/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Contador de caracteres de SMS: cuántos mensajes ocupa un texto", "url": "https://todocalcula.es/contador-caracteres-sms/", "description": "Cuenta los caracteres de un SMS y calcula en cuántos mensajes se divide, según si usa el alfabeto GSM (160) o Unicode (70) por tildes como á o emojis.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos caracteres tiene un SMS?", "acceptedAnswer": {"@type": "Answer", "text": "160 si usa solo el alfabeto GSM, y 70 si tiene algún carácter especial como á, í, ó, ú o un emoji. Los mensajes más largos se dividen en partes de 153 o 67."}}, {"@type": "Question", "name": "¿Por qué mi SMS de 100 caracteres cuenta como 2?", "acceptedAnswer": {"@type": "Answer", "text": "Porque tiene algún carácter fuera del alfabeto GSM (una tilde como á o un emoji) y pasa a Unicode, donde solo caben 70 caracteres por SMS."}}, {"@type": "Question", "name": "¿La ñ cuenta como carácter especial?", "acceptedAnswer": {"@type": "Answer", "text": "No: la ñ, la Ñ, la é, la ü, ¿ y ¡ están en el alfabeto GSM y no cambian la codificación."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Contador de caracteres de SMS: cuántos mensajes ocupa un texto", "item": "https://todocalcula.es/contador-caracteres-sms/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Contador de caracteres de SMS: cuántos mensajes ocupa un texto</span></nav>
+  <h1>Contador de caracteres de SMS: cuántos mensajes ocupa un texto</h1>
+  <p class="intro">Escribe o pega el mensaje. Te dice cuántos SMS ocupa y qué letras hacen que pase a Unicode, que admite menos caracteres por mensaje.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="t"><span class="et">Mensaje</span><input type="text" autocomplete="off" id="t" name="t" value="Hola, ¿quedamos mañana a las 8 en el café de siempre?" placeholder="Escribe aquí tu SMS"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cuántos caracteres caben en un SMS</h2>
+<p>Un SMS tiene 140 bytes. Si todo el texto usa el alfabeto GSM de 7 bits, caben <strong>160 caracteres</strong>. Si hay un solo carácter que no está en ese alfabeto, todo el mensaje pasa a Unicode (UCS-2, 16 bits por carácter) y solo caben <strong>70</strong>. Los mensajes largos se dividen en partes, y cada parte pierde unos caracteres por la cabecera que permite unirlas:</p>
+<code class="formula">GSM: 1 SMS hasta 160; si no, partes de 153<br>Unicode: 1 SMS hasta 70; si no, partes de 67</code>
+<p>En GSM, los caracteres ^ { } [ ] \ ~ | y € cuentan doble. En Unicode, los emojis suelen contar como dos.</p>
+<h2>El problema de las tildes</h2>
+<p>El alfabeto GSM tiene ñ, é, ü, ¿ y ¡, pero no tiene á, í, ó, ú ni ç minúscula. Una sola «á» convierte el mensaje en Unicode. Por ejemplo, «Hola, ¿quedamos mañana a las 8 en el café de siempre?» ocupa 1 SMS en GSM con 53 caracteres; si escribes «allí», pasa a Unicode.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Importa sobre todo si envías SMS masivos o de pago por mensaje: un texto de 100 caracteres con una tilde cuesta 2 SMS en vez de 1. Algunos móviles y plataformas cambian las tildes por letras sin tilde para ahorrar, y otras usan tablas especiales para el español; esta calculadora usa el alfabeto GSM estándar.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos caracteres tiene un SMS?</summary><p>160 si usa solo el alfabeto GSM, y 70 si tiene algún carácter especial como á, í, ó, ú o un emoji. Los mensajes más largos se dividen en partes de 153 o 67.</p></details><details><summary>¿Por qué mi SMS de 100 caracteres cuenta como 2?</summary><p>Porque tiene algún carácter fuera del alfabeto GSM (una tilde como á o un emoji) y pasa a Unicode, donde solo caben 70 caracteres por SMS.</p></details><details><summary>¿La ñ cuenta como carácter especial?</summary><p>No: la ñ, la Ñ, la é, la ü, ¿ y ¡ están en el alfabeto GSM y no cambian la codificación.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../contador-de-palabras/"><strong>Contador de palabras y caracteres</strong><span>Pega un texto y cuenta sus palabras, caracteres con y sin espacios, frases y el tiempo que se tarda en leerlo y en decirlo en voz alta.</span></a><a class="tarjeta" href="../codificar-url/"><strong>Codificar y descodificar URL (urlencode y urldecode)</strong><span>Codifica texto para usarlo en una URL (espacios como %20, tildes, eñes y símbolos) o descodifica una URL con códigos %XX a texto normal.</span></a><a class="tarjeta" href="../texto-a-binario/"><strong>Conversor de texto a binario</strong><span>Convierte texto a código binario, hexadecimal y códigos ASCII (UTF-8), y traduce binario o hexadecimal de vuelta a texto, con tildes y eñes.</span></a><a class="tarjeta" href="../convertir-formato-texto/"><strong>Convertir texto a mayúsculas, minúsculas, camelCase o snake_case</strong><span>Pasa un texto a mayúsculas, minúsculas, tipo título, tipo oración, camelCase, PascalCase, snake_case, kebab-case o CONSTANTE de golpe.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "t", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var s = String(v.t || "");
+if (s.length === 0) return "Escribe un mensaje.";
+var basico = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+var ext = "\f^{}\\[~]|€";
+var gsm = 0, fuera = [], letras = Array.from(s);
+letras.forEach(function (c) {
+  if (basico.indexOf(c) !== -1) gsm += 1;
+  else if (ext.indexOf(c) !== -1) gsm += 2;
+  else if (fuera.indexOf(c) === -1) fuera.push(c);
+});
+var uni = fuera.length > 0, n, por, uno, usados;
+if (!uni) { usados = gsm; uno = 160; por = 153; } else { usados = s.length; uno = 70; por = 67; }
+n = usados <= uno ? 1 : Math.ceil(usados / por);
+var cap = n === 1 ? uno : n * por;
+return [["SMS que ocupa", n, "int"], ["Codificación", uni ? "Unicode (UCS-2): 70 caracteres por SMS" : "GSM 7 bits: 160 caracteres por SMS", "texto"],
+        ["Caracteres escritos", letras.length, "int"], ["Caracteres que cuentan", usados, "int"],
+        ["Caracteres que quedan en el último SMS", cap - usados, "int"],
+        ["Caracteres que obligan a usar Unicode", uni ? fuera.slice(0, 15).join(" ") : "Ninguno", "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
