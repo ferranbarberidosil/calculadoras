@@ -4145,4 +4145,85 @@ return [["Harina (g)", 250 * f, "int"], ["Leche (ml)", 300 * f, "int"], ["Huevos
         ],
         "relacionadas": ["masa-crepes-cantidades", "sustituir-huevos", "escalar-receta", "calorias-receta"],
     },
+    {
+        "slug": "cantidad-croquetas-bechamel",
+        "titulo": "Calculadora de croquetas caseras: leche, harina y relleno",
+        "titulo_seo": "Cuánta leche, harina y jamón para hacer croquetas caseras",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la leche, la harina, la mantequilla, el relleno, el huevo y el pan rallado para hacer croquetas caseras según cuántas quieras y su tamaño.",
+        "palabras": ["cuanta leche para croquetas", "croquetas caseras cantidades", "bechamel para croquetas proporciones", "cuantas croquetas salen con un litro de leche", "croquetas de jamon receta cantidades", "masa de croquetas"],
+        "intro": "Pon cuántas croquetas quieres y su tamaño. El relleno puede ser jamón, pollo, bacalao, setas o lo que quieras picado fino.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de croquetas", "valor": 40, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "30",
+             "opciones": [("20", "Pequeñas, de aperitivo (unos 20 g)"), ("30", "Medianas (unos 30 g)"), ("45", "Grandes (unos 45 g)")]},
+            {"id": "x", "etiqueta": "Textura de la masa", "tipo": "opciones", "valor": "100",
+             "opciones": [("85", "Muy cremosa (85 g de harina por litro)"), ("100", "Cremosa clásica (100 g por litro)"), ("120", "Firme, fácil de formar (120 g por litro)")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas croquetas quieres.";
+var masa = v.n * Number(v.t), litros = masa / 1300, h = Number(v.x);
+return [["Leche entera (ml)", litros * 1000, "int"], ["Harina de trigo (g)", litros * h, "int"], ["Mantequilla (g)", litros * h, "int"],
+        ["Relleno picado: jamón, pollo… (g)", litros * 200, "int"], ["Cebolla (g, opcional)", litros * 100, "int"],
+        ["Huevos para rebozar", Math.max(1, Math.ceil(v.n / 20)), "int"], ["Pan rallado (g)", v.n * Number(v.t) * 0.12, "int"],
+        ["Masa total (g)", masa, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La masa de las croquetas es una bechamel espesa con el relleno. Por cada <strong>litro de leche</strong> se ponen unos <strong>100 g de harina y 100 g de mantequilla</strong> (o mitad mantequilla y mitad aceite de oliva) y unos 200 g de relleno picado. Al cocerla pierde parte del agua y salen unos 1.300 g de masa.</p>
+<code class="formula">litros de leche = croquetas × peso de cada una ÷ 1.300 g<br>harina = mantequilla = litros × 85–120 g</code>
+<p>Para rebozar se cuenta un huevo por cada 20 croquetas y un pan rallado que pesa más o menos el 12 % de la masa. Con menos harina quedan más cremosas pero cuesta más formarlas; con más, son fáciles de bolear pero más densas.</p>
+<h2>Ejemplo</h2>
+<p>40 croquetas medianas de 30 g son 1.200 g de masa: unos <strong>923 ml de leche</strong>, 92 g de harina, 92 g de mantequilla y 185 g de jamón picado. Para rebozarlas, 2 huevos y unos 144 g de pan rallado.</p>
+<h2>Consejos</h2>
+<p>Rehoga la harina en la mantequilla un par de minutos antes de añadir la leche caliente poco a poco, y cuece la masa sin dejar de remover 10–15 minutos, hasta que se despegue de las paredes. Déjala enfriar en la nevera tapada con film en contacto al menos 4 horas antes de formar las croquetas. Fríelas en aceite abundante a 180 °C.</p>
+""",
+        "faq": [
+            ("¿Cuántas croquetas salen con un litro de leche?", "Unas 40–45 croquetas medianas de 30 g, o unas 65 pequeñas de aperitivo."),
+            ("¿Cuánta harina lleva la bechamel de las croquetas?", "Entre 85 y 120 g por litro de leche, y la misma cantidad de mantequilla. Con 100 g por litro salen cremosas y se pueden formar bien."),
+            ("¿Se pueden congelar las croquetas?", "Sí, mejor ya rebozadas y sin freír, separadas en una bandeja y luego en bolsa. Se fríen directamente congeladas, sin descongelar."),
+        ],
+        "relacionadas": ["bechamel-proporciones", "rendimiento-fritura-aceite", "escalar-receta", "canapes-por-persona"],
+    },
+    {
+        "slug": "polvorones-mantecados-cantidades",
+        "titulo": "Calculadora de polvorones y mantecados caseros",
+        "titulo_seo": "Cantidades para polvorones o mantecados caseros según las piezas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la manteca, el azúcar glas y la almendra para hacer polvorones o mantecados caseros de Navidad según cuántas piezas quieras.",
+        "palabras": ["polvorones caseros receta cantidades", "mantecados caseros proporciones", "cuanta harina para polvorones", "polvorones de almendra cantidades", "mantecados de manteca de cerdo", "cuantos polvorones salen"],
+        "intro": "Elige si quieres polvorones de almendra o mantecados de canela, cuántas piezas y el tamaño. La harina se tuesta antes en el horno o en la sartén.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo", "tipo": "opciones", "valor": "pol",
+             "opciones": [("pol", "Polvorones de almendra"), ("man", "Mantecados de canela")]},
+            {"id": "n", "etiqueta": "Número de piezas", "valor": 30, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño de cada pieza", "tipo": "opciones", "valor": "35",
+             "opciones": [("25", "Pequeño (unos 25 g)"), ("35", "Normal (unos 35 g)"), ("45", "Grande (unos 45 g)")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas piezas quieres.";
+var masa = v.n * Number(v.t) * 1.05, base = v.tipo === "pol" ? 1050 : 970, f = masa / base;
+var r = [["Harina de trigo (g, antes de tostar)", 500 * f, "int"], ["Manteca de cerdo (g)", 250 * f, "int"], ["Azúcar glas (g)", 200 * f, "int"]];
+if (v.tipo === "pol") r.push(["Almendra molida tostada (g)", 100 * f, "int"]);
+else { r.push(["Canela molida (g)", 6 * f, "num"]); r.push(["Ajonjolí tostado (g, opcional)", 15 * f, "int"]); }
+r.push(["Masa total (g)", masa, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de una receta tradicional andaluza. Para <strong>polvorones de almendra</strong>: 500 g de harina tostada, 250 g de manteca de cerdo, 200 g de azúcar glas y 100 g de almendra molida tostada, unos 1.050 g de masa. Para <strong>mantecados de canela</strong>: la misma harina, manteca y azúcar, con canela y ajonjolí en lugar de almendra, unos 970 g.</p>
+<code class="formula">masa = piezas × peso × 1,05<br>cada ingrediente = receta base × masa ÷ masa de la receta</code>
+<p>Se añade un 5 % más de masa por los recortes al cortar las piezas con el molde.</p>
+<h2>Ejemplo</h2>
+<p>30 polvorones normales de 35 g necesitan 1.103 g de masa: <strong>525 g de harina</strong>, 263 g de manteca, 210 g de azúcar glas y 105 g de almendra molida.</p>
+<h2>Consejos</h2>
+<p>Tuesta la harina extendida en una bandeja a 150 °C unos 30–40 minutos, removiéndola cada 10, hasta que tenga un color crema; déjala enfriar del todo y tamízala. Mezcla la manteca a temperatura ambiente con el azúcar, añade la harina y la almendra, estira la masa a 1,5 cm, corta y hornea a 180 °C unos 15 minutos. Recién hechos se rompen: déjalos enfriar del todo antes de tocarlos.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre polvorón y mantecado?", "Los dos se hacen con harina, manteca de cerdo y azúcar. El polvorón lleva almendra y se rocía con azúcar glas, y es más quebradizo; el mantecado puede llevar canela, ajonjolí, limón u otros sabores."),
+            ("¿Por qué hay que tostar la harina?", "Para quitarle la humedad y el sabor a crudo. Así el polvorón queda seco y se deshace en la boca."),
+            ("¿Se puede hacer sin manteca de cerdo?", "Sí, con manteca vegetal o mantequilla, pero cambia el sabor y la textura: con mantequilla quedan más parecidos a una galleta de mantequilla."),
+        ],
+        "relacionadas": ["turron-casero-proporciones", "galletas-caseras-cantidades", "cantidad-turron-navidad-personas", "escalar-receta"],
+    },
 ]

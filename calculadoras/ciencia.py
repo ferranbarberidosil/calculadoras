@@ -3971,4 +3971,133 @@ return r;
         ],
         "relacionadas": ["plano-inclinado-rozamiento", "momento-de-fuerza", "trabajo-y-potencia-fisica", "relacion-transmision-engranajes"],
     },
+    {
+        "slug": "calor-combustion-combustibles",
+        "titulo": "Calculadora del calor de combustión de un combustible",
+        "titulo_seo": "Energía que libera quemar un combustible: poder calorífico y masa",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía que libera quemar butano, propano, gasolina, gasóleo, leña, pellets o hidrógeno según la masa y su poder calorífico, en MJ, kWh y kcal.",
+        "palabras": ["calor de combustion", "energia combustion combustible", "poder calorifico inferior", "cuanta energia da un kilo de butano", "q = m pci", "kwh por kilo de combustible"],
+        "intro": "Elige el combustible y pon cuántos kilos se queman. Si conoces su poder calorífico, ponlo para usarlo en lugar del valor de referencia. El rendimiento es lo que aprovecha la caldera, la estufa o el motor.",
+        "campos": [
+            {"id": "c", "etiqueta": "Combustible", "tipo": "opciones", "valor": "45.6",
+             "opciones": [("45.6", "Butano (45,6 MJ/kg)"), ("46.4", "Propano (46,4 MJ/kg)"), ("47.1", "Gas natural (47,1 MJ/kg)"),
+                          ("43.4", "Gasolina (43,4 MJ/kg)"), ("42.8", "Gasóleo (42,8 MJ/kg)"), ("26.8", "Etanol (26,8 MJ/kg)"),
+                          ("120", "Hidrógeno (120 MJ/kg)"), ("29", "Carbón de hulla (29 MJ/kg)"), ("29.5", "Carbón vegetal (29,5 MJ/kg)"),
+                          ("17.5", "Pellets de madera (17,5 MJ/kg)"), ("15", "Leña seca, 20 % de humedad (15 MJ/kg)")]},
+            {"id": "pci", "etiqueta": "Poder calorífico propio (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "MJ/kg"},
+            {"id": "m", "etiqueta": "Masa de combustible", "valor": 12.5, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ren", "etiqueta": "Rendimiento del aparato", "valor": 100, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "Pon cuántos kilos de combustible se queman.";
+if (!(v.ren > 0) || v.ren > 100) return "El rendimiento tiene que estar entre 1 y 100 %.";
+var pci = v.pci > 0 ? v.pci : Number(v.c), mj = pci * v.m, util = mj * v.ren / 100;
+return [["Energía liberada (MJ)", mj, "num"], ["Energía liberada (kWh)", mj / 3.6, "num"], ["Energía liberada (kcal)", mj * 238.846, "int"],
+        ["Energía aprovechada (kWh)", util / 3.6, "num"], ["Poder calorífico usado (MJ/kg)", pci, "num"],
+        ["Agua que calentaría de 15 a 60 °C (litros)", util * 1e6 / (4186 * 45), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El calor de combustión es la energía que se libera al quemar por completo un combustible. Se calcula multiplicando la masa por su <strong>poder calorífico inferior (PCI)</strong>, que es la energía útil cuando el vapor de agua de los humos sale sin condensar, como en casi todas las estufas, motores y calderas normales.</p>
+<code class="formula">Q (MJ) = masa (kg) × PCI (MJ/kg)<br>1 kWh = 3,6 MJ · 1 MJ = 238,85 kcal</code>
+<p>Los valores de referencia son medias habituales de las tablas técnicas: varían un poco según la composición de cada combustible y, en la leña, sobre todo según la humedad. La energía aprovechada aplica el rendimiento del aparato, y el último resultado dice cuántos litros de agua podrías calentar de 15 a 60 °C con ella (4.186 J por kilo y grado).</p>
+<h2>Ejemplo</h2>
+<p>Una bombona de butano de 12,5 kg: 12,5 × 45,6 = <strong>570 MJ</strong>, que son unos 158 kWh. Si se aprovechara todo, bastarían para calentar unos 3.000 litros de agua de 15 a 60 °C; con un calentador que rinda el 85 %, unos 2.570 litros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El poder calorífico superior (PCS) es entre un 5 y un 10 % mayor porque incluye el calor de condensar el vapor de agua de los humos; solo lo aprovechan las calderas de condensación. Para comparar combustibles por precio, divide lo que cuesta cada kilo entre los kWh que da.</p>
+""",
+        "faq": [
+            ("¿Cuánta energía tiene una bombona de butano?", "Una bombona normal de 12,5 kg tiene unos 570 MJ, es decir, unos 158 kWh de calor."),
+            ("¿Qué diferencia hay entre poder calorífico inferior y superior?", "El superior cuenta también el calor que se recupera al condensar el vapor de agua de los humos. El inferior no lo cuenta, y es el que se usa para estufas, motores y calderas normales."),
+            ("¿Qué combustible da más energía por kilo?", "El hidrógeno, con unos 120 MJ/kg, casi el triple que el gas natural, el butano o la gasolina. Pero por litro ocupa mucho más, porque es muy ligero."),
+        ],
+        "relacionadas": ["lena-poder-calorifico", "ley-de-hess-entalpia", "calor-especifico", "julios-a-calorias-kwh"],
+    },
+    {
+        "slug": "potencia-salto-agua-hidraulica",
+        "titulo": "Calculadora de potencia de un salto de agua o una microturbina",
+        "titulo_seo": "Potencia hidráulica de un salto de agua según el caudal y la altura",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la potencia y la energía que da un salto de agua, un molino o una microturbina según el caudal, la altura del salto y el rendimiento.",
+        "palabras": ["potencia salto de agua", "potencia hidraulica caudal altura", "microturbina potencia", "p = rho g q h", "cuantos kw da un salto de agua", "minicentral hidroelectrica potencia"],
+        "intro": "Pon el caudal de agua, la altura del salto (desde donde se toma el agua hasta la turbina) y el rendimiento del conjunto. Una microturbina con su generador aprovecha del 50 al 80 % de la energía del agua.",
+        "campos": [
+            {"id": "q", "etiqueta": "Caudal de agua", "valor": 20, "paso": "any", "min": 0, "unidad": "litros por segundo"},
+            {"id": "h", "etiqueta": "Altura del salto", "valor": 15, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ren", "etiqueta": "Rendimiento de la turbina y el generador", "valor": 65, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "hd", "etiqueta": "Horas de funcionamiento al día", "valor": 24, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+        ],
+        "calculo": r"""
+if (!(v.q > 0)) return "Pon el caudal de agua.";
+if (!(v.h > 0)) return "Pon la altura del salto.";
+if (!(v.ren > 0) || v.ren > 100) return "El rendimiento tiene que estar entre 1 y 100 %.";
+if (!(v.hd >= 0) || v.hd > 24) return "Las horas al día tienen que estar entre 0 y 24.";
+var bruta = 1000 * 9.81 * (v.q / 1000) * v.h, util = bruta * v.ren / 100, dia = util * v.hd / 1000;
+return [["Potencia eléctrica útil (W)", util, "int"], ["Potencia útil (kW)", util / 1000, "num"], ["Potencia bruta del agua (kW)", bruta / 1000, "num"],
+        ["Energía al día (kWh)", dia, "num"], ["Energía al año (kWh)", dia * 365, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El agua que cae pierde energía potencial. Cada segundo pasa una masa de agua igual al caudal (1 litro pesa 1 kg), y la potencia es esa energía por segundo:</p>
+<code class="formula">P (W) = ρ × g × Q × H × η<br>ρ = 1.000 kg/m³ · g = 9,81 m/s² · Q en m³/s · H en metros</code>
+<p>η es el rendimiento de todo el conjunto: pérdidas en la tubería, la turbina y el generador. Las grandes centrales llegan al 90 %; una microturbina doméstica suele quedarse entre el 50 y el 75 %. La altura que cuenta es el <strong>salto neto</strong>: si la tubería es larga o estrecha, pierde parte de la altura por rozamiento.</p>
+<h2>Ejemplo</h2>
+<p>20 litros por segundo con un salto de 15 m: 1.000 × 9,81 × 0,02 × 15 = 2.943 W de potencia bruta. Con un rendimiento del 65 %, quedan <strong>1.913 W</strong>, unos 45,9 kWh al día si funciona las 24 horas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo importante es el caudal en la época seca, no el de invierno: ese es el que tendrás todo el año. Aprovechar el agua de un río o arroyo para producir energía necesita una concesión de la confederación hidrográfica.</p>
+""",
+        "faq": [
+            ("¿Cuánta potencia da un salto de agua de 10 metros?", "Por cada litro por segundo, unos 98 W brutos; con un rendimiento del 65 %, unos 64 W. Con 50 l/s serían unos 3,2 kW."),
+            ("¿Qué es más importante, el caudal o la altura?", "Los dos cuentan igual en la fórmula: duplicar la altura o duplicar el caudal duplica la potencia. Pero con más altura la turbina y la tubería son más pequeñas y baratas."),
+            ("¿Cómo se mide el caudal de un arroyo?", "Con un cubo y un cronómetro si es pequeño, o midiendo la sección y la velocidad del agua con un flotador si es más grande."),
+        ],
+        "relacionadas": ["caudal-arroyo-flotador", "trabajo-y-potencia-fisica", "ecuacion-bernoulli", "presion-hidrostatica"],
+    },
+    {
+        "slug": "calor-conduccion-pared-fourier",
+        "titulo": "Calculadora de calor por conducción en una pared (ley de Fourier)",
+        "titulo_seo": "Calor que pasa por una pared o un cristal por conducción: ley de Fourier",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el calor que atraviesa una pared, un cristal o un aislante por conducción según el material, el grosor, la superficie y la diferencia de temperatura.",
+        "palabras": ["ley de fourier conduccion", "calor por conduccion pared", "flujo de calor q = k a dt / e", "perdidas de calor por una pared", "conductividad termica calculo", "transmitancia termica u"],
+        "intro": "Elige el material o pon su conductividad, el grosor de la capa, la superficie y las temperaturas a cada lado. El cálculo es para una sola capa de material, sin contar el aire pegado a las superficies.",
+        "campos": [
+            {"id": "mat", "etiqueta": "Material", "tipo": "opciones", "valor": "0.85",
+             "opciones": [("0.85", "Ladrillo macizo (0,85 W/m·K)"), ("0.49", "Ladrillo hueco (0,49 W/m·K)"), ("1.65", "Hormigón armado (1,65 W/m·K)"),
+                          ("2.8", "Piedra granito (2,8 W/m·K)"), ("1", "Vidrio (1 W/m·K)"), ("0.13", "Madera de pino (0,13 W/m·K)"),
+                          ("0.4", "Yeso (0,4 W/m·K)"), ("0.035", "Lana mineral o poliestireno (0,035 W/m·K)"), ("50", "Acero (50 W/m·K)"),
+                          ("230", "Aluminio (230 W/m·K)")]},
+            {"id": "k", "etiqueta": "Conductividad propia (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "W/m·K"},
+            {"id": "e", "etiqueta": "Grosor", "valor": 12, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "a", "etiqueta": "Superficie", "valor": 10, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "ti", "etiqueta": "Temperatura en un lado (dentro)", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "te", "etiqueta": "Temperatura en el otro lado (fuera)", "valor": 5, "paso": "any", "unidad": "°C"},
+            {"id": "t", "etiqueta": "Horas", "valor": 24, "paso": "any", "min": 0, "unidad": "h"},
+        ],
+        "calculo": r"""
+var k = v.k > 0 ? v.k : Number(v.mat);
+if (!(v.e > 0)) return "Pon el grosor del material.";
+if (!(v.a > 0)) return "Pon la superficie.";
+var dt = Math.abs(v.ti - v.te), u = k / (v.e / 100), w = u * v.a * dt;
+return [["Calor que pasa (W)", w, "int"], ["Calor por metro cuadrado (W/m²)", u * dt, "num"], ["Transmitancia de la capa, U (W/m²·K)", u, "num"],
+        ["Resistencia térmica, R (m²·K/W)", 1 / u, "num"], ["Energía en ese tiempo (kWh)", w * (v.t > 0 ? v.t : 0) / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La ley de Fourier dice que el calor que atraviesa una capa de material es proporcional a su conductividad, a la superficie y a la diferencia de temperatura, e inversamente proporcional al grosor:</p>
+<code class="formula">Q (W) = k × A × (T₁ − T₂) ÷ e<br>U = k ÷ e · R = e ÷ k</code>
+<p>k es la conductividad térmica del material (W/m·K), A la superficie en m² y e el grosor en metros. La transmitancia U dice cuántos vatios pasan por cada m² y cada grado de diferencia; la resistencia R es su inversa. Los valores de conductividad son de referencia para materiales secos; cada producto concreto tiene el suyo en su ficha técnica.</p>
+<h2>Ejemplo</h2>
+<p>10 m² de ladrillo macizo de 12 cm con 20 °C dentro y 5 °C fuera: U = 0,85 ÷ 0,12 = 7,08 W/m²·K, y Q = 7,08 × 10 × 15 = <strong>1.063 W</strong>. En 24 horas son unos 25,5 kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una pared real pierde algo menos, porque las capas de aire en contacto con cada cara también aíslan (en la normativa se suman unos 0,17 m²·K/W en un muro exterior) y porque suele tener varias capas. Si tienes varias capas, suma sus resistencias R y luego haz U = 1 ÷ R total. Fíjate en lo que aísla una capa de lana mineral: 5 cm equivalen a más de un metro de ladrillo macizo.</p>
+""",
+        "faq": [
+            ("¿Qué es la conductividad térmica?", "Lo bien que un material deja pasar el calor: los vatios que atraviesan un metro cuadrado de un metro de grosor con un grado de diferencia. Cuanto más baja, mejor aísla."),
+            ("¿Cuánto calor pierde una ventana?", "Un vidrio simple de 4 mm deja pasar mucho, pero el aire pegado a sus caras lo frena: en la práctica tiene una U de unos 5,7 W/m²·K. Un doble acristalamiento con cámara baja a 2,5–3 y uno bajo emisivo, a menos de 1,5."),
+            ("¿Cómo se calculan varias capas?", "Calcula la resistencia R = grosor ÷ conductividad de cada capa, súmalas y haz U = 1 ÷ R total. El calor que pasa es U × superficie × diferencia de temperatura."),
+        ],
+        "relacionadas": ["ley-enfriamiento-newton", "radiacion-stefan-boltzmann", "dilatacion-termica", "calor-especifico"],
+    },
 ]

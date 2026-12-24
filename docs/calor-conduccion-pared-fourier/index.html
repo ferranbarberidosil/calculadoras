@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calor que pasa por una pared o un cristal por conducción: ley de Fourier | TodoCalcula</title>
+<meta name="description" content="Calcula el calor que atraviesa una pared, un cristal o un aislante por conducción según el material, el grosor, la superficie y la diferencia de temperatura.">
+<link rel="canonical" href="https://todocalcula.es/calor-conduccion-pared-fourier/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calor que pasa por una pared o un cristal por conducción: ley de Fourier | TodoCalcula">
+<meta property="og:description" content="Calcula el calor que atraviesa una pared, un cristal o un aislante por conducción según el material, el grosor, la superficie y la diferencia de temperatura.">
+<meta property="og:url" content="https://todocalcula.es/calor-conduccion-pared-fourier/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de calor por conducción en una pared (ley de Fourier)", "url": "https://todocalcula.es/calor-conduccion-pared-fourier/", "description": "Calcula el calor que atraviesa una pared, un cristal o un aislante por conducción según el material, el grosor, la superficie y la diferencia de temperatura.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la conductividad térmica?", "acceptedAnswer": {"@type": "Answer", "text": "Lo bien que un material deja pasar el calor: los vatios que atraviesan un metro cuadrado de un metro de grosor con un grado de diferencia. Cuanto más baja, mejor aísla."}}, {"@type": "Question", "name": "¿Cuánto calor pierde una ventana?", "acceptedAnswer": {"@type": "Answer", "text": "Un vidrio simple de 4 mm deja pasar mucho, pero el aire pegado a sus caras lo frena: en la práctica tiene una U de unos 5,7 W/m²·K. Un doble acristalamiento con cámara baja a 2,5–3 y uno bajo emisivo, a menos de 1,5."}}, {"@type": "Question", "name": "¿Cómo se calculan varias capas?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula la resistencia R = grosor ÷ conductividad de cada capa, súmalas y haz U = 1 ÷ R total. El calor que pasa es U × superficie × diferencia de temperatura."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de calor por conducción en una pared (ley de Fourier)", "item": "https://todocalcula.es/calor-conduccion-pared-fourier/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de calor por conducción en una pared (ley de Fourier)</span></nav>
+  <h1>Calculadora de calor por conducción en una pared (ley de Fourier)</h1>
+  <p class="intro">Elige el material o pon su conductividad, el grosor de la capa, la superficie y las temperaturas a cada lado. El cálculo es para una sola capa de material, sin contar el aire pegado a las superficies.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="mat"><span class="et">Material</span><select id="mat" name="mat"><option value="0.85" selected>Ladrillo macizo (0,85 W/m·K)</option><option value="0.49">Ladrillo hueco (0,49 W/m·K)</option><option value="1.65">Hormigón armado (1,65 W/m·K)</option><option value="2.8">Piedra granito (2,8 W/m·K)</option><option value="1">Vidrio (1 W/m·K)</option><option value="0.13">Madera de pino (0,13 W/m·K)</option><option value="0.4">Yeso (0,4 W/m·K)</option><option value="0.035">Lana mineral o poliestireno (0,035 W/m·K)</option><option value="50">Acero (50 W/m·K)</option><option value="230">Aluminio (230 W/m·K)</option></select></label><label class="campo" for="k"><span class="et">Conductividad propia (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="k" name="k" value="0"><span>W/m·K</span></div></label><label class="campo" for="e"><span class="et">Grosor</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="e" name="e" value="12"><span>cm</span></div></label><label class="campo" for="a"><span class="et">Superficie</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="10"><span>m²</span></div></label><label class="campo" for="ti"><span class="et">Temperatura en un lado (dentro)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="ti" name="ti" value="20"><span>°C</span></div></label><label class="campo" for="te"><span class="et">Temperatura en el otro lado (fuera)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="te" name="te" value="5"><span>°C</span></div></label><label class="campo" for="t"><span class="et">Horas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="t" name="t" value="24"><span>h</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La ley de Fourier dice que el calor que atraviesa una capa de material es proporcional a su conductividad, a la superficie y a la diferencia de temperatura, e inversamente proporcional al grosor:</p>
+<code class="formula">Q (W) = k × A × (T₁ − T₂) ÷ e<br>U = k ÷ e · R = e ÷ k</code>
+<p>k es la conductividad térmica del material (W/m·K), A la superficie en m² y e el grosor en metros. La transmitancia U dice cuántos vatios pasan por cada m² y cada grado de diferencia; la resistencia R es su inversa. Los valores de conductividad son de referencia para materiales secos; cada producto concreto tiene el suyo en su ficha técnica.</p>
+<h2>Ejemplo</h2>
+<p>10 m² de ladrillo macizo de 12 cm con 20 °C dentro y 5 °C fuera: U = 0,85 ÷ 0,12 = 7,08 W/m²·K, y Q = 7,08 × 10 × 15 = <strong>1.063 W</strong>. En 24 horas son unos 25,5 kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una pared real pierde algo menos, porque las capas de aire en contacto con cada cara también aíslan (en la normativa se suman unos 0,17 m²·K/W en un muro exterior) y porque suele tener varias capas. Si tienes varias capas, suma sus resistencias R y luego haz U = 1 ÷ R total. Fíjate en lo que aísla una capa de lana mineral: 5 cm equivalen a más de un metro de ladrillo macizo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la conductividad térmica?</summary><p>Lo bien que un material deja pasar el calor: los vatios que atraviesan un metro cuadrado de un metro de grosor con un grado de diferencia. Cuanto más baja, mejor aísla.</p></details><details><summary>¿Cuánto calor pierde una ventana?</summary><p>Un vidrio simple de 4 mm deja pasar mucho, pero el aire pegado a sus caras lo frena: en la práctica tiene una U de unos 5,7 W/m²·K. Un doble acristalamiento con cámara baja a 2,5–3 y uno bajo emisivo, a menos de 1,5.</p></details><details><summary>¿Cómo se calculan varias capas?</summary><p>Calcula la resistencia R = grosor ÷ conductividad de cada capa, súmalas y haz U = 1 ÷ R total. El calor que pasa es U × superficie × diferencia de temperatura.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-enfriamiento-newton/"><strong>Ley de enfriamiento de Newton: cuánto tarda en enfriarse</strong><span>Con dos medidas de temperatura calcula la constante de enfriamiento, cuánto tarda algo en llegar a una temperatura y la que tendrá en un momento dado.</span></a><a class="tarjeta" href="../radiacion-stefan-boltzmann/"><strong>Calculadora de radiación térmica con la ley de Stefan-Boltzmann</strong><span>Calcula la potencia que radia un cuerpo según su temperatura, superficie y emisividad con la ley de Stefan-Boltzmann, y el calor neto que pierde.</span></a><a class="tarjeta" href="../dilatacion-termica/"><strong>Calculadora de dilatación térmica (lineal y volumétrica)</strong><span>Calcula cuánto se dilata una barra, una tubería o un líquido al calentarse (ΔL = α · L · ΔT), con coeficientes del acero, aluminio, agua y más.</span></a><a class="tarjeta" href="../calor-especifico/"><strong>Calculadora de calor específico (Q = m · c · ΔT)</strong><span>Calcula el calor necesario para calentar o enfriar una sustancia (Q = m · c · ΔT) en julios, kcal y kWh, y cuánto tarda con una potencia dada.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "mat", "tipo": "opciones"}, {"id": "k", "tipo": "numero"}, {"id": "e", "tipo": "numero"}, {"id": "a", "tipo": "numero"}, {"id": "ti", "tipo": "numero"}, {"id": "te", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var k = v.k > 0 ? v.k : Number(v.mat);
+if (!(v.e > 0)) return "Pon el grosor del material.";
+if (!(v.a > 0)) return "Pon la superficie.";
+var dt = Math.abs(v.ti - v.te), u = k / (v.e / 100), w = u * v.a * dt;
+return [["Calor que pasa (W)", w, "int"], ["Calor por metro cuadrado (W/m²)", u * dt, "num"], ["Transmitancia de la capa, U (W/m²·K)", u, "num"],
+        ["Resistencia térmica, R (m²·K/W)", 1 / u, "num"], ["Energía en ese tiempo (kWh)", w * (v.t > 0 ? v.t : 0) / 1000, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
