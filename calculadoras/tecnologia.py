@@ -2669,4 +2669,131 @@ return [["Duración estimada (horas)", h, "horas"], ["En horas y minutos", hh + 
         ],
         "relacionadas": ["dimensionar-bateria-portatil", "autonomia-bateria-mah", "consumo-ordenador", "autonomia-sai"],
     },
+    {
+        "slug": "tiempo-transmision-puerto-serie",
+        "titulo": "Calculadora de tiempo de transmisión por puerto serie (UART) según los baudios",
+        "titulo_seo": "Tiempo de envío por puerto serie: baudios, bits de trama y bytes por segundo",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tarda en enviarse un archivo o un mensaje por puerto serie (UART, RS-232, RS-485) según los baudios, los bits de datos, la paridad y el bit de parada.",
+        "palabras": ["tiempo transmision puerto serie", "baudios a bytes por segundo", "uart velocidad", "9600 baudios cuanto tarda", "8n1 bytes por segundo", "rs232 velocidad transferencia", "calculadora baudios"],
+        "intro": "Pon la velocidad en baudios, la configuración de la trama (como 8N1) y lo que quieres enviar. Verás los bytes por segundo reales y el tiempo de envío.",
+        "campos": [
+            {"id": "baud", "etiqueta": "Velocidad", "valor": 9600, "paso": "any", "min": 0, "unidad": "baudios"},
+            {"id": "datos", "etiqueta": "Bits de datos", "tipo": "opciones", "valor": "8", "opciones": [("5", "5"), ("6", "6"), ("7", "7"), ("8", "8"), ("9", "9")]},
+            {"id": "par", "etiqueta": "Paridad", "tipo": "opciones", "valor": "0", "opciones": [("0", "Sin paridad (N)"), ("1", "Par o impar (E / O)")]},
+            {"id": "stop", "etiqueta": "Bits de parada", "tipo": "opciones", "valor": "1", "opciones": [("1", "1"), ("1.5", "1,5"), ("2", "2")]},
+            {"id": "tam", "etiqueta": "Cantidad a enviar", "valor": 1, "paso": "any", "min": 0},
+            {"id": "uni", "etiqueta": "Unidad", "tipo": "opciones", "valor": "1024", "opciones": [("1", "Bytes (caracteres)"), ("1024", "KB (1.024 bytes)"), ("1048576", "MB (1.048.576 bytes)")]},
+        ],
+        "calculo": r"""
+if (!(v.baud > 0)) return "Pon la velocidad en baudios.";
+if (!(v.tam > 0)) return "Pon cuánto quieres enviar.";
+var bits = 1 + parseFloat(v.datos) + parseFloat(v.par) + parseFloat(v.stop);
+var bytes = v.tam * parseFloat(v.uni), bps = v.baud / bits, t = bytes / bps;
+function dur(s) { if (s < 1) return (s * 1000).toFixed(1).replace(".", ",") + " ms"; if (s < 60) return s.toFixed(2).replace(".", ",") + " s"; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = Math.round(s % 60); return (h ? h + " h " : "") + m + " min " + ss + " s"; }
+var conf = v.datos + (v.par === "0" ? "N" : "E/O") + v.stop.replace(".", ",");
+return [["Tiempo de envío", dur(t), "texto"], ["Bytes por segundo", bps, "num"], ["Bits por trama (" + conf + ")", bits, "num"],
+        ["Tiempo por byte (ms)", 1000 / bps, "num"], ["Eficiencia (bits útiles / bits enviados)", parseFloat(v.datos) / bits * 100, "pct"], ["Bytes enviados", bytes, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una comunicación serie asíncrona (UART) cada byte viaja dentro de una trama: un bit de inicio, los bits de datos, un bit de paridad opcional y uno o dos bits de parada. Con la configuración más común, 8N1, cada byte ocupa 10 bits.</p>
+<code class="formula">Bytes por segundo = baudios / bits por trama<br>Tiempo = bytes / bytes por segundo</code>
+<p>En UART cada símbolo es un bit, así que los baudios coinciden con los bits por segundo de la línea.</p>
+<h2>Ejemplo</h2>
+<p>A 9.600 baudios con 8N1 se envían 9.600 / 10 = <strong>960 bytes por segundo</strong>. Un archivo de 1 KB (1.024 bytes) tarda 1.024 / 960 = 1,07 s. A 115.200 baudios serían 11.520 bytes por segundo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el mínimo teórico con la línea siempre ocupada. Si el programa hace pausas entre bytes, usa un protocolo con acuses (como XMODEM o Modbus) o el receptor controla el flujo, el tiempo real será mayor.</p>
+""",
+        "faq": [
+            ("¿Qué significa 8N1?", "8 bits de datos, sin paridad (N, de none) y 1 bit de parada. Junto con el bit de inicio, son 10 bits por byte."),
+            ("¿Baudios y bits por segundo son lo mismo?", "En un puerto serie UART sí, porque cada símbolo transporta un bit. En módems y radios con modulaciones más complejas, un baudio puede llevar varios bits."),
+            ("¿Qué velocidades son habituales?", "9.600 y 115.200 baudios son las más usadas; también 19.200, 38.400 y 57.600. Arduino y muchos módulos usan 9.600 o 115.200 por defecto."),
+        ],
+        "relacionadas": ["tiempo-transferencia-usb", "copia-seguridad-tiempo", "latencia-distancia", "bitrate-streaming-obs"],
+    },
+    {
+        "slug": "pulsaciones-por-minuto-mecanografia",
+        "titulo": "Calculadora de pulsaciones por minuto (mecanografía) con errores",
+        "titulo_seo": "Pulsaciones por minuto: calcula tus ppm y palabras por minuto netas con los errores",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula tus pulsaciones por minuto (ppm) y palabras por minuto, brutas y netas descontando los errores, y tu precisión al escribir.",
+        "palabras": ["pulsaciones por minuto", "calcular ppm mecanografia", "palabras por minuto", "ppm netas errores", "velocidad escribir teclado", "test mecanografia oposiciones", "wpm a ppm"],
+        "intro": "Pon cuántas pulsaciones (caracteres, incluidos los espacios) escribiste, el tiempo y los errores. Puedes ajustar cuántas pulsaciones resta cada error.",
+        "campos": [
+            {"id": "p", "etiqueta": "Pulsaciones escritas (caracteres con espacios)", "valor": 1200, "paso": 1, "min": 0},
+            {"id": "min", "etiqueta": "Minutos", "valor": 5, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "seg", "etiqueta": "Segundos", "valor": 0, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "err", "etiqueta": "Errores", "valor": 6, "paso": 1, "min": 0},
+            {"id": "pen", "etiqueta": "Pulsaciones que resta cada error", "valor": 5, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var t = (v.min || 0) + (v.seg || 0) / 60;
+if (!(v.p > 0) || !(t > 0)) return "Pon las pulsaciones y el tiempo.";
+if (!(v.err >= 0) || !(v.pen >= 0)) return "Los errores y la penalización no pueden ser negativos.";
+var bruto = v.p / t, neto = Math.max(v.p - v.err * v.pen, 0) / t;
+var prec = Math.max(v.p - v.err, 0) / v.p * 100;
+var nivel = neto < 150 ? "Principiante" : neto < 250 ? "Intermedio" : neto < 350 ? "Rápido" : "Muy rápido";
+return [["Pulsaciones netas por minuto", neto, "int"], ["Pulsaciones brutas por minuto", bruto, "int"],
+        ["Palabras netas por minuto", neto / 5, "num"], ["Palabras brutas por minuto", bruto / 5, "num"],
+        ["Precisión", prec, "pct"], ["Nivel orientativo", nivel, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las pulsaciones por minuto (ppm) son los caracteres escritos, contando espacios y signos, divididos entre los minutos. Para las palabras por minuto se toma la convención internacional de que una palabra son 5 pulsaciones.</p>
+<code class="formula">ppm brutas = pulsaciones / minutos<br>ppm netas = (pulsaciones − errores × penalización) / minutos</code>
+<p>Con la penalización por defecto, cada error resta una palabra (5 pulsaciones), que es el criterio habitual de las pruebas de palabras por minuto netas.</p>
+<h2>Ejemplo</h2>
+<p>1.200 pulsaciones en 5 minutos son 240 ppm brutas (48 palabras por minuto). Con 6 errores: (1.200 − 30) / 5 = <strong>234 ppm netas</strong>, 46,8 palabras por minuto, con una precisión del 99,5 %.</p>
+<h2>Oposiciones</h2>
+<p>Cada convocatoria fija su propia forma de corregir: unas restan un número de pulsaciones por error, otras eliminan la palabra o la línea, y piden un mínimo de ppm netas. Pon en el último campo la penalización que diga tus bases para calcularlo igual.</p>
+""",
+        "faq": [
+            ("¿Cuántas pulsaciones por minuto es bueno?", "Un adulto que escribe a menudo suele estar entre 150 y 250 ppm. Por encima de 300 ppm netas se considera una velocidad alta, propia de mecanógrafos entrenados."),
+            ("¿Cómo paso de palabras por minuto a pulsaciones?", "Multiplica por 5: 60 palabras por minuto son unas 300 pulsaciones por minuto."),
+            ("¿Cuentan los espacios como pulsaciones?", "Sí. Se cuentan todas las teclas que producen un carácter, incluidos los espacios y los signos de puntuación."),
+        ],
+        "relacionadas": ["convertir-formato-texto", "edpi-sensibilidad-raton", "fps-a-milisegundos"],
+    },
+    {
+        "slug": "ciclos-carga-bateria-vida",
+        "titulo": "Cuántos años durará la batería del móvil o del portátil según los ciclos de carga",
+        "titulo_seo": "Ciclos de carga de la batería: cuántos años dura el móvil o el portátil",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula en cuántos años la batería de tu móvil o portátil bajará al 80 % de su capacidad según los ciclos de carga y cuánto la usas al día.",
+        "palabras": ["ciclos de carga bateria", "cuanto dura la bateria del movil", "salud bateria 80", "vida util bateria portatil", "ciclos bateria iphone", "cuando cambiar bateria movil", "ciclo de carga que es"],
+        "intro": "Pon los ciclos que aguanta tu batería hasta el 80 % (lo indica el fabricante), qué porcentaje de batería gastas al día y los años que tiene. Verás cuánto le queda.",
+        "campos": [
+            {"id": "ciclos", "etiqueta": "Ciclos hasta el 80 % de capacidad", "valor": 1000, "paso": 1, "min": 1},
+            {"id": "uso", "etiqueta": "Batería que gastas al día", "valor": 80, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "edad", "etiqueta": "Años que tiene ya la batería", "valor": 2, "paso": "any", "min": 0, "unidad": "años"},
+        ],
+        "calculo": r"""
+if (!(v.ciclos > 0) || !(v.uso > 0)) return "Pon los ciclos de la batería y cuánta batería gastas al día.";
+if (!(v.edad >= 0)) return "Los años no pueden ser negativos.";
+var cd = v.uso / 100, anios = v.ciclos / (cd * 365), hechos = cd * 365 * v.edad;
+var salud = 100 - 20 * hechos / v.ciclos;
+var out = [["Años hasta llegar al 80 %", anios, "anios"], ["Ciclos al año", cd * 365, "int"], ["Ciclos hechos hasta ahora", hechos, "int"],
+           ["Capacidad estimada ahora", Math.max(salud, 0), "pct"]];
+out.push(["Años que le quedan hasta el 80 %", anios - v.edad > 0 ? (anios - v.edad).toFixed(1).replace(".", ",") + " años" : "Ya está por debajo del 80 %: es buen momento para cambiar la batería.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Qué es un ciclo de carga</h2>
+<p>Un ciclo de carga es gastar el equivalente al 100 % de la batería, aunque sea en varias veces: usar el 60 % un día y el 40 % al siguiente es un ciclo. Los fabricantes indican cuántos ciclos aguanta la batería antes de bajar al 80 % de su capacidad original, que es cuando se suele recomendar cambiarla.</p>
+<code class="formula">Años hasta el 80 % = ciclos / (batería gastada al día / 100 × 365)</code>
+<p>La capacidad actual se estima suponiendo que baja de forma lineal del 100 % al 80 % a lo largo de esos ciclos.</p>
+<h2>Ejemplo</h2>
+<p>Una batería de 1.000 ciclos en la que gastas el 80 % al día hace 0,8 × 365 = 292 ciclos al año: llegará al 80 % en 1.000 / 292 = <strong>3,4 años</strong>. Con 2 años lleva 584 ciclos y tendrá alrededor de un 88 % de capacidad.</p>
+<h2>Cuántos ciclos aguanta cada batería</h2>
+<p>Muchos móviles de gama media y los iPhone anteriores al 15 están pensados para unos 500 ciclos; los iPhone 15 y posteriores y la mayoría de portátiles recientes, para unos 1.000. Las baterías de litio-ferrofosfato (LFP) llegan a 2.000 o más. Consulta la ficha de tu modelo.</p>
+<p>Es una estimación: el calor, cargar a menudo al 100 % y dejar la batería a 0 la desgastan antes. Mantenerla entre el 20 % y el 80 % y lejos del calor alarga su vida.</p>
+""",
+        "faq": [
+            ("¿Cargar el móvil varias veces al día gasta más ciclos?", "No. Lo que cuenta es la energía total: cargar del 50 % al 100 % dos veces es un solo ciclo."),
+            ("¿Dónde veo la salud de la batería?", "En iPhone, en Ajustes > Batería > Estado y carga. En Android depende del fabricante; muchos lo muestran en los ajustes de batería o en la app de mantenimiento. En portátiles con Windows, el comando powercfg /batteryreport da los ciclos y la capacidad."),
+            ("¿Por qué el 80 %?", "Porque a partir de ahí la autonomía se nota claramente más corta y la batería puede apagarse con picos de consumo. Es el umbral que usan casi todos los fabricantes."),
+        ],
+        "relacionadas": ["duracion-bateria-portatil", "dimensionar-bateria-portatil", "vida-util-ssd", "autonomia-sai"],
+    },
 ]

@@ -2403,4 +2403,94 @@ return out;
         ],
         "relacionadas": ["estiercol-dosis", "abono-npk", "rendimiento-cosecha-hectarea", "dosis-fitosanitario"],
     },
+    {
+        "slug": "tierra-bancal-elevado",
+        "titulo": "Calculadora de tierra para un bancal elevado: litros de tierra, compost y relleno",
+        "titulo_seo": "Cuánta tierra necesita un bancal elevado: litros de tierra, compost y sacos",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los litros de tierra, compost, aireante y relleno de ramas para llenar un bancal elevado o una mesa de cultivo, y cuántos sacos son.",
+        "palabras": ["tierra bancal elevado", "cuanta tierra para un bancal", "litros bancal elevado", "llenar bancal elevado", "relleno bancal ramas", "mesa de cultivo sustrato", "sacos de tierra bancal"],
+        "intro": "Pon las medidas interiores del bancal y qué parte del fondo rellenarás con ramas o troncos. Verás cuánta tierra, compost y aireante comprar.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo interior", "valor": 200, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "a", "etiqueta": "Ancho interior", "valor": 100, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Altura a llenar", "valor": 60, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "rel", "etiqueta": "Parte del fondo con ramas, troncos o restos de poda", "valor": 30, "paso": "any", "min": 0, "max": 80, "unidad": "%"},
+            {"id": "mez", "etiqueta": "Mezcla de sustrato", "tipo": "opciones", "valor": "60-30-10",
+             "opciones": [("60-30-10", "60 % tierra, 30 % compost, 10 % aireante"), ("50-50-0", "50 % tierra, 50 % compost"), ("40-40-20", "40 % tierra, 40 % compost, 20 % aireante")]},
+            {"id": "saco", "etiqueta": "Tamaño del saco", "valor": 50, "paso": "any", "min": 0, "unidad": "L"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.a > 0) || !(v.h > 0)) return "Pon el largo, el ancho y la altura del bancal.";
+if (!(v.rel >= 0) || v.rel > 80) return "La parte de relleno tiene que estar entre 0 % y 80 %.";
+var tot = v.l * v.a * v.h / 1000, relleno = tot * v.rel / 100, sus = (tot - relleno) * 1.1;
+var p = v.mez.split("-").map(parseFloat);
+var out = [["Volumen del bancal (L)", tot, "int"], ["Relleno de ramas y troncos (L)", relleno, "int"],
+           ["Sustrato a comprar, con un 10 % por asentamiento (L)", sus, "int"],
+           ["Tierra vegetal (L)", sus * p[0] / 100, "int"], ["Compost o estiércol maduro (L)", sus * p[1] / 100, "int"]];
+if (p[2] > 0) out.push(["Aireante: perlita, arena gruesa o fibra de coco (L)", sus * p[2] / 100, "int"]);
+if (v.saco > 0) out.push(["Sacos de sustrato en total", Math.ceil(sus / v.saco - 1e-9), "int"]);
+out.push(["Volumen en m³", tot / 1000, "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen del bancal es largo × ancho × altura. Con las medidas en centímetros, dividir entre 1.000 da litros. En bancales altos se suele llenar el fondo con ramas, troncos y restos de poda (al estilo del cultivo hügel): ahorra tierra, drena y se va convirtiendo en humus.</p>
+<code class="formula">Sustrato (L) = volumen × (1 − % de relleno) × 1,10</code>
+<p>El 10 % extra compensa lo que se asienta la tierra el primer mes. El sustrato se reparte según la mezcla elegida.</p>
+<h2>Ejemplo</h2>
+<p>Un bancal de 200 × 100 cm lleno hasta 60 cm tiene 1.200 litros. Con un 30 % de ramas (360 L), quedan 840 L, que con el 10 % de asentamiento son <strong>924 L</strong> de sustrato: unos 554 L de tierra, 277 L de compost y 92 L de aireante. Son 19 sacos de 50 L.</p>
+<h2>Consejos</h2>
+<p>Deja al menos 30-40 cm de tierra buena encima del relleno para que las raíces tengan sitio. En mesas de cultivo poco profundas (20-30 cm) no pongas relleno. Cada año repón con 3-5 cm de compost lo que se ha asentado.</p>
+""",
+        "faq": [
+            ("¿Qué pongo en el fondo de un bancal elevado?", "Ramas gruesas y troncos abajo, luego ramas finas y restos de poda, y encima hojas o césped cortado. Evita maderas tratadas y plantas enfermas."),
+            ("¿Cuánto pesa la tierra de un bancal?", "La tierra húmeda pesa entre 1,2 y 1,6 kg por litro. Un bancal de 1.000 litros puede superar la tonelada, así que en terrazas consulta antes cuánto peso aguanta."),
+            ("¿Sirve tierra del jardín?", "Sí, si es suelta y sin malas hierbas. Mezclarla con compost mejora la estructura y los nutrientes."),
+        ],
+        "relacionadas": ["tierra-macetas-litros", "compost-proporcion", "acolchado-mulching-volumen", "produccion-huerto"],
+    },
+    {
+        "slug": "riego-arboles-frutales",
+        "titulo": "Calculadora de riego de árboles frutales: litros por árbol según la copa y el mes",
+        "titulo_seo": "Cuánta agua necesita un árbol frutal: litros al día y a la semana según el mes",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los litros de agua al día y a la semana que necesita un árbol frutal según el diámetro de la copa, el tipo de árbol y el mes.",
+        "palabras": ["riego arboles frutales", "cuanta agua necesita un arbol frutal", "litros por arbol", "riego frutales verano", "riego goteo frutales", "regar limonero litros", "riego olivo litros"],
+        "intro": "Pon el diámetro de la copa, el tipo de árbol, el mes y cómo riegas. Si conoces la evapotranspiración (ETo) de tu zona, ponla para afinar.",
+        "campos": [
+            {"id": "d", "etiqueta": "Diámetro de la copa", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "kc", "etiqueta": "Tipo de árbol", "tipo": "opciones", "valor": "0.8",
+             "opciones": [("0.8", "Frutal de hueso o pepita (melocotonero, manzano, peral, ciruelo…)"), ("0.65", "Cítrico (naranjo, limonero, mandarino)"), ("0.7", "Almendro, nogal o higuera"), ("0.55", "Olivo")]},
+            {"id": "mes", "etiqueta": "Mes", "tipo": "opciones", "valor": "6.5",
+             "opciones": [("1", "Enero"), ("1.5", "Febrero"), ("2.5", "Marzo"), ("3.5", "Abril"), ("4.5", "Mayo"), ("5.5", "Junio"), ("6.5", "Julio"), ("5.6", "Agosto"), ("4", "Septiembre"), ("2.4", "Octubre"), ("1.4", "Noviembre"), ("0.9", "Diciembre")]},
+            {"id": "eto", "etiqueta": "ETo de tu zona (0 = usar la orientativa del mes)", "valor": 0, "paso": "any", "min": 0, "unidad": "mm/día"},
+            {"id": "ef", "etiqueta": "Sistema de riego", "tipo": "opciones", "valor": "0.9",
+             "opciones": [("0.9", "Goteo"), ("0.75", "Microaspersión"), ("0.6", "Manguera o alcorque a mano")]},
+        ],
+        "calculo": r"""
+if (!(v.d > 0)) return "Pon el diámetro de la copa del árbol.";
+if (!(v.eto >= 0)) return "La ETo no puede ser negativa (pon 0 para usar la del mes).";
+var eto = v.eto > 0 ? v.eto : parseFloat(v.mes), kc = parseFloat(v.kc), ef = parseFloat(v.ef);
+var area = Math.PI * Math.pow(v.d / 2, 2), neto = eto * kc * area, bruto = neto / ef;
+return [["Litros al día por árbol", bruto, "num"], ["Litros a la semana por árbol", bruto * 7, "int"], ["Litros al mes por árbol", bruto * 30, "int"],
+        ["Agua que consume el árbol (L/día, sin pérdidas)", neto, "num"], ["Superficie de la copa (m²)", area, "num"], ["ETo usada (mm/día)", eto, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un árbol consume agua según el clima (la evapotranspiración de referencia, ETo), su tipo (coeficiente de cultivo, Kc) y la superficie que sombrea su copa. Un milímetro de agua sobre un metro cuadrado es un litro:</p>
+<code class="formula">Litros/día = ETo × Kc × π × (diámetro / 2)² / eficiencia del riego</code>
+<p>La ETo orientativa de cada mes corresponde a un clima mediterráneo de interior (de unos 1 mm/día en invierno a 6,5 en julio). Para afinar, usa la ETo de tu estación agroclimática más cercana (en España, la red SiAR del Ministerio de Agricultura o el servicio de tu comunidad).</p>
+<h2>Ejemplo</h2>
+<p>Un frutal de hueso con una copa de 3 m (7,07 m²) en julio: 6,5 × 0,8 × 7,07 = 36,8 L/día que consume. Con goteo (eficiencia del 90 %) hay que aportar <strong>40,8 litros al día</strong>, unos 286 a la semana.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Resta la lluvia útil de los días que llueva. Los árboles jóvenes, con poca copa, necesitan poca agua pero más a menudo. Los coeficientes son medios de la temporada: el olivo y el almendro aguantan bien un riego deficitario, mientras que los frutales de hueso necesitan más agua en el engorde del fruto.</p>
+""",
+        "faq": [
+            ("¿Cada cuánto riego un frutal?", "Con goteo, en verano, a diario o cada dos días. A mano, mejor riegos profundos una o dos veces por semana repartiendo los litros semanales."),
+            ("¿Dónde pongo los goteros?", "Bajo la proyección de la copa, no pegados al tronco: ahí están las raíces que absorben. Para árboles adultos se usan 4 a 8 goteros en anillo."),
+            ("¿Hay que regar en invierno?", "Los árboles de hoja caduca casi no consumen en invierno. Los cítricos y el olivo sí necesitan algo si no llueve en semanas."),
+        ],
+        "relacionadas": ["necesidades-riego-eto", "goteo-tiempo-riego", "riego-jardin-litros", "marco-plantacion"],
+    },
 ]

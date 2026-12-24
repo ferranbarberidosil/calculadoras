@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] tierra-bancal-elevado — litros de tierra, compost y relleno para llenar un bancal elevado (jardin-y-campo)
-- [ ] riego-arboles-frutales — litros de agua por árbol frutal según el tamaño de la copa y el mes (jardin-y-campo)
-- [ ] tiempo-transmision-puerto-serie — tiempo de envío por puerto serie según los baudios y los bits de trama (tecnologia-e-informatica)
-- [ ] pulsaciones-por-minuto-mecanografia — pulsaciones y palabras por minuto escribiendo a máquina, con los errores (tecnologia-e-informatica)
-- [ ] ciclos-carga-bateria-vida — cuántos años durará la batería del móvil o del portátil según los ciclos de carga (tecnologia-e-informatica)
 - [ ] merengue-proporciones — azúcar por clara para merengue francés, suizo o italiano (cocina-y-recetas)
 - [ ] salado-jamon-dias — días de sal para curar un jamón o una paleta según el peso (cocina-y-recetas)
 - [ ] tortilla-patatas-cantidades — huevos, patatas y aceite para una tortilla de patatas según las personas o la sartén (cocina-y-recetas)
@@ -1070,3 +1065,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] vam-test-pista — publicada el 2026-12-24
 - [x] calorias-caminar-pendiente — publicada el 2026-12-24
 - [x] purin-dosis-hectarea — publicada el 2026-12-24
+- [x] tierra-bancal-elevado — publicada el 2026-12-24
+- [x] riego-arboles-frutales — publicada el 2026-12-24
+- [x] tiempo-transmision-puerto-serie — publicada el 2026-12-24
+- [x] pulsaciones-por-minuto-mecanografia — publicada el 2026-12-24
+- [x] ciclos-carga-bateria-vida — publicada el 2026-12-24
