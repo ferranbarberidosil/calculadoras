@@ -2674,7 +2674,7 @@ return [["Duración estimada (horas)", h, "horas"], ["En horas y minutos", hh + 
         "titulo": "Calculadora de tiempo de transmisión por puerto serie (UART) según los baudios",
         "titulo_seo": "Tiempo de envío por puerto serie: baudios, bits de trama y bytes por segundo",
         "categoria": "tecnologia-e-informatica",
-        "descripcion": "Calcula cuánto tarda en enviarse un archivo o un mensaje por puerto serie (UART, RS-232, RS-485) según los baudios, los bits de datos, la paridad y el bit de parada.",
+        "descripcion": "Calcula cuánto tarda en enviarse un archivo por puerto serie (UART, RS-232, RS-485) según los baudios, los bits de datos, la paridad y la parada.",
         "palabras": ["tiempo transmision puerto serie", "baudios a bytes por segundo", "uart velocidad", "9600 baudios cuanto tarda", "8n1 bytes por segundo", "rs232 velocidad transferencia", "calculadora baudios"],
         "intro": "Pon la velocidad en baudios, la configuración de la trama (como 8N1) y lo que quieres enviar. Verás los bytes por segundo reales y el tiempo de envío.",
         "campos": [

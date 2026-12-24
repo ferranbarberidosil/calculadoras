@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiempo de envío por puerto serie: baudios, bits de trama y bytes por segundo | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tarda en enviarse un archivo por puerto serie (UART, RS-232, RS-485) según los baudios, los bits de datos, la paridad y la parada.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-transmision-puerto-serie/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiempo de envío por puerto serie: baudios, bits de trama y bytes por segundo | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tarda en enviarse un archivo por puerto serie (UART, RS-232, RS-485) según los baudios, los bits de datos, la paridad y la parada.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-transmision-puerto-serie/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de tiempo de transmisión por puerto serie (UART) según los baudios", "url": "https://todocalcula.es/tiempo-transmision-puerto-serie/", "description": "Calcula cuánto tarda en enviarse un archivo por puerto serie (UART, RS-232, RS-485) según los baudios, los bits de datos, la paridad y la parada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa 8N1?", "acceptedAnswer": {"@type": "Answer", "text": "8 bits de datos, sin paridad (N, de none) y 1 bit de parada. Junto con el bit de inicio, son 10 bits por byte."}}, {"@type": "Question", "name": "¿Baudios y bits por segundo son lo mismo?", "acceptedAnswer": {"@type": "Answer", "text": "En un puerto serie UART sí, porque cada símbolo transporta un bit. En módems y radios con modulaciones más complejas, un baudio puede llevar varios bits."}}, {"@type": "Question", "name": "¿Qué velocidades son habituales?", "acceptedAnswer": {"@type": "Answer", "text": "9.600 y 115.200 baudios son las más usadas; también 19.200, 38.400 y 57.600. Arduino y muchos módulos usan 9.600 o 115.200 por defecto."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de tiempo de transmisión por puerto serie (UART) según los baudios", "item": "https://todocalcula.es/tiempo-transmision-puerto-serie/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de tiempo de transmisión por puerto serie (UART) según los baudios</span></nav>
+  <h1>Calculadora de tiempo de transmisión por puerto serie (UART) según los baudios</h1>
+  <p class="intro">Pon la velocidad en baudios, la configuración de la trama (como 8N1) y lo que quieres enviar. Verás los bytes por segundo reales y el tiempo de envío.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="baud"><span class="et">Velocidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="baud" name="baud" value="9600"><span>baudios</span></div></label><label class="campo" for="datos"><span class="et">Bits de datos</span><select id="datos" name="datos"><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8" selected>8</option><option value="9">9</option></select></label><label class="campo" for="par"><span class="et">Paridad</span><select id="par" name="par"><option value="0" selected>Sin paridad (N)</option><option value="1">Par o impar (E / O)</option></select></label><label class="campo" for="stop"><span class="et">Bits de parada</span><select id="stop" name="stop"><option value="1" selected>1</option><option value="1.5">1,5</option><option value="2">2</option></select></label><label class="campo" for="tam"><span class="et">Cantidad a enviar</span><input type="number" inputmode="decimal" step="any" min="0" id="tam" name="tam" value="1"></label><label class="campo" for="uni"><span class="et">Unidad</span><select id="uni" name="uni"><option value="1">Bytes (caracteres)</option><option value="1024" selected>KB (1.024 bytes)</option><option value="1048576">MB (1.048.576 bytes)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En una comunicación serie asíncrona (UART) cada byte viaja dentro de una trama: un bit de inicio, los bits de datos, un bit de paridad opcional y uno o dos bits de parada. Con la configuración más común, 8N1, cada byte ocupa 10 bits.</p>
+<code class="formula">Bytes por segundo = baudios / bits por trama<br>Tiempo = bytes / bytes por segundo</code>
+<p>En UART cada símbolo es un bit, así que los baudios coinciden con los bits por segundo de la línea.</p>
+<h2>Ejemplo</h2>
+<p>A 9.600 baudios con 8N1 se envían 9.600 / 10 = <strong>960 bytes por segundo</strong>. Un archivo de 1 KB (1.024 bytes) tarda 1.024 / 960 = 1,07 s. A 115.200 baudios serían 11.520 bytes por segundo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el mínimo teórico con la línea siempre ocupada. Si el programa hace pausas entre bytes, usa un protocolo con acuses (como XMODEM o Modbus) o el receptor controla el flujo, el tiempo real será mayor.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significa 8N1?</summary><p>8 bits de datos, sin paridad (N, de none) y 1 bit de parada. Junto con el bit de inicio, son 10 bits por byte.</p></details><details><summary>¿Baudios y bits por segundo son lo mismo?</summary><p>En un puerto serie UART sí, porque cada símbolo transporta un bit. En módems y radios con modulaciones más complejas, un baudio puede llevar varios bits.</p></details><details><summary>¿Qué velocidades son habituales?</summary><p>9.600 y 115.200 baudios son las más usadas; también 19.200, 38.400 y 57.600. Arduino y muchos módulos usan 9.600 o 115.200 por defecto.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tiempo-transferencia-usb/"><strong>Calculadora de tiempo de copia por USB, Thunderbolt o red</strong><span>Calcula cuánto tarda en copiarse un archivo por USB 2.0, USB 3.x, USB4, Thunderbolt, cable de red o wifi, según la velocidad del disco.</span></a><a class="tarjeta" href="../copia-seguridad-tiempo/"><strong>¿Cuánto tarda una copia de seguridad?</strong><span>Calcula cuánto tarda en hacerse una copia de seguridad completa o incremental según el tamaño de los datos y la velocidad del disco, la red o la nube.</span></a><a class="tarjeta" href="../latencia-distancia/"><strong>Calculadora de latencia mínima por distancia (fibra óptica)</strong><span>Calcula la latencia mínima (ping) que impone la distancia entre dos puntos por fibra óptica o por radio, de ida y de ida y vuelta.</span></a><a class="tarjeta" href="../bitrate-streaming-obs/"><strong>Bitrate para hacer directos en OBS según la resolución</strong><span>Calcula el bitrate de vídeo para emitir en directo según la resolución y los FPS, la velocidad de subida que necesitas y cuánto ocupa una hora grabada.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "baud", "tipo": "numero"}, {"id": "datos", "tipo": "opciones"}, {"id": "par", "tipo": "opciones"}, {"id": "stop", "tipo": "opciones"}, {"id": "tam", "tipo": "numero"}, {"id": "uni", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (!(v.baud > 0)) return "Pon la velocidad en baudios.";
+if (!(v.tam > 0)) return "Pon cuánto quieres enviar.";
+var bits = 1 + parseFloat(v.datos) + parseFloat(v.par) + parseFloat(v.stop);
+var bytes = v.tam * parseFloat(v.uni), bps = v.baud / bits, t = bytes / bps;
+function dur(s) { if (s < 1) return (s * 1000).toFixed(1).replace(".", ",") + " ms"; if (s < 60) return s.toFixed(2).replace(".", ",") + " s"; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = Math.round(s % 60); return (h ? h + " h " : "") + m + " min " + ss + " s"; }
+var conf = v.datos + (v.par === "0" ? "N" : "E/O") + v.stop.replace(".", ",");
+return [["Tiempo de envío", dur(t), "texto"], ["Bytes por segundo", bps, "num"], ["Bits por trama (" + conf + ")", bits, "num"],
+        ["Tiempo por byte (ms)", 1000 / bps, "num"], ["Eficiencia (bits útiles / bits enviados)", parseFloat(v.datos) / bits * 100, "pct"], ["Bytes enviados", bytes, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
