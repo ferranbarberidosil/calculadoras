@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] oscilador-masa-muelle — periodo, frecuencia y velocidad máxima de una masa colgada de un muelle (ciencia)
-- [ ] circuito-lc-resonancia — frecuencia de resonancia de un circuito LC o RLC (ciencia)
-- [ ] densidad-mezcla-liquidos — densidad final de una mezcla de dos líquidos (ciencia)
-- [ ] dpi-escaneo-tamano-archivo — tamaño en píxeles y en MB de un documento escaneado según los ppp y el color (tecnologia-e-informatica)
-- [ ] crc32-checksum — calcular el CRC32 de un texto para comprobar que no ha cambiado (tecnologia-e-informatica)
 - [ ] tamano-base-datos-filas — cuánto ocupa una tabla de base de datos según las filas y las columnas (tecnologia-e-informatica)
 - [ ] masa-crepes-cantidades — harina, leche y huevos para crepes según cuántas quieres (cocina-y-recetas)
 - [ ] horno-convencional-ventilador — temperatura y tiempo al pasar de horno convencional a horno con ventilador (cocina-y-recetas)
@@ -41,6 +36,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] oscilador-masa-muelle — publicada el 2026-12-24
+- [x] circuito-lc-resonancia — publicada el 2026-12-24
+- [x] densidad-mezcla-liquidos — publicada el 2026-12-24
+- [x] dpi-escaneo-tamano-archivo — publicada el 2026-12-24
+- [x] crc32-checksum — publicada el 2026-12-24
 - [x] temperatura-agua-masa-pan — publicada el 2026-12-24
 - [x] tiempo-hervir-agua — publicada el 2026-12-24
 - [x] templar-chocolate — publicada el 2026-12-24

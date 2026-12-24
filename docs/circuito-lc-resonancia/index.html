@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frecuencia de resonancia LC y RLC: fórmula, factor de calidad y ancho de banda | TodoCalcula</title>
+<meta name="description" content="Calcula la frecuencia de resonancia de un circuito LC a partir de la bobina y el condensador y, con la resistencia, el factor de calidad Q y el ancho de banda.">
+<link rel="canonical" href="https://todocalcula.es/circuito-lc-resonancia/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frecuencia de resonancia LC y RLC: fórmula, factor de calidad y ancho de banda | TodoCalcula">
+<meta property="og:description" content="Calcula la frecuencia de resonancia de un circuito LC a partir de la bobina y el condensador y, con la resistencia, el factor de calidad Q y el ancho de banda.">
+<meta property="og:url" content="https://todocalcula.es/circuito-lc-resonancia/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de frecuencia de resonancia de un circuito LC o RLC", "url": "https://todocalcula.es/circuito-lc-resonancia/", "description": "Calcula la frecuencia de resonancia de un circuito LC a partir de la bobina y el condensador y, con la resistencia, el factor de calidad Q y el ancho de banda.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si duplico el condensador?", "acceptedAnswer": {"@type": "Answer", "text": "La frecuencia de resonancia se divide por √2: baja aproximadamente un 29 %. Lo mismo ocurre si duplicas la bobina."}}, {"@type": "Question", "name": "¿La resistencia cambia la frecuencia de resonancia?", "acceptedAnswer": {"@type": "Answer", "text": "En un RLC en serie, no: la frecuencia en la que la corriente es máxima sigue siendo 1/(2π√LC). La resistencia solo ensancha el pico y reduce el factor Q."}}, {"@type": "Question", "name": "¿Qué es el ancho de banda a −3 dB?", "acceptedAnswer": {"@type": "Answer", "text": "Es el rango de frecuencias alrededor de la resonancia en el que la potencia es al menos la mitad de la máxima."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de frecuencia de resonancia de un circuito LC o RLC", "item": "https://todocalcula.es/circuito-lc-resonancia/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de frecuencia de resonancia de un circuito LC o RLC</span></nav>
+  <h1>Calculadora de frecuencia de resonancia de un circuito LC o RLC</h1>
+  <p class="intro">Pon la inductancia de la bobina y la capacidad del condensador con sus unidades. Si añades la resistencia del circuito en serie, verás también el factor de calidad y el ancho de banda.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="l"><span class="et">Inductancia de la bobina</span><input type="number" inputmode="decimal" step="any" min="0" id="l" name="l" value="10"></label><label class="campo" for="ul"><span class="et">Unidad de la inductancia</span><select id="ul" name="ul"><option value="H">henrios (H)</option><option value="mH" selected>milihenrios (mH)</option><option value="uH">microhenrios (µH)</option></select></label><label class="campo" for="c"><span class="et">Capacidad del condensador</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="100"></label><label class="campo" for="uc"><span class="et">Unidad de la capacidad</span><select id="uc" name="uc"><option value="uF">microfaradios (µF)</option><option value="nF" selected>nanofaradios (nF)</option><option value="pF">picofaradios (pF)</option></select></label><label class="campo" for="r"><span class="et">Resistencia en serie (0 si no la sabes)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="10"><span>Ω</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La fórmula de la resonancia</h2>
+<p>En un circuito con una bobina (L) y un condensador (C), la energía pasa de uno a otro una y otra vez. Esto ocurre a la frecuencia en la que la reactancia de la bobina (ωL) es igual a la del condensador (1/ωC):</p>
+<code class="formula">f<sub>0</sub> = 1 / (2π · √(L · C))<br>Q = (1 / R) · √(L / C) &nbsp;&nbsp; Ancho de banda = f<sub>0</sub> / Q = R / (2π · L)</code>
+<p>En un RLC en serie, a esa frecuencia la impedancia es mínima (solo queda R) y la corriente es máxima. El factor de calidad Q indica lo «afilada» que es la resonancia: cuanto más alto, más estrecho es el rango de frecuencias que deja pasar.</p>
+<h2>Ejemplo</h2>
+<p>Una bobina de 10 mH y un condensador de 100 nF: L·C = 0,01 × 1·10⁻⁷ = 1·10⁻⁹, su raíz es 3,16·10⁻⁵ y f<sub>0</sub> = 1 / (2π × 3,16·10⁻⁵) = <strong>5.033 Hz</strong>. Con 10 Ω en serie, √(L/C) = 316 Ω, Q = 31,6 y el ancho de banda es de unos 159 Hz.</p>
+<h2>Para qué sirve</h2>
+<p>Así se sintonizan las radios, se diseñan filtros y osciladores y se calculan las bobinas de los cargadores inalámbricos. En un RLC en paralelo la frecuencia de resonancia ideal es la misma, pero el factor Q se calcula de otra forma (Q = R·√(C/L)).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pasa si duplico el condensador?</summary><p>La frecuencia de resonancia se divide por √2: baja aproximadamente un 29 %. Lo mismo ocurre si duplicas la bobina.</p></details><details><summary>¿La resistencia cambia la frecuencia de resonancia?</summary><p>En un RLC en serie, no: la frecuencia en la que la corriente es máxima sigue siendo 1/(2π√LC). La resistencia solo ensancha el pico y reduce el factor Q.</p></details><details><summary>¿Qué es el ancho de banda a −3 dB?</summary><p>Es el rango de frecuencias alrededor de la resonancia en el que la potencia es al menos la mitad de la máxima.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../carga-condensador-rc/"><strong>Carga y descarga de un condensador (circuito RC)</strong><span>Calcula la constante de tiempo τ = R·C, la tensión y la corriente de un condensador al cargarse o descargarse en un momento dado y la energía que guarda.</span></a><a class="tarjeta" href="../transformador-espiras/"><strong>Calculadora de transformador: tensión y corriente según las espiras</strong><span>Calcula la tensión y la corriente del secundario de un transformador ideal a partir de la tensión del primario y del número de espiras de cada bobinado.</span></a><a class="tarjeta" href="../campo-magnetico-solenoide/"><strong>Calculadora del campo magnético de un solenoide o bobina</strong><span>Calcula el campo magnético dentro de un solenoide o bobina según las espiras, la corriente, la longitud y el núcleo, y su inductancia aproximada.</span></a><a class="tarjeta" href="../fem-inducida-faraday/"><strong>Calculadora de fuerza electromotriz inducida (ley de Faraday)</strong><span>Calcula la fuerza electromotriz inducida en una bobina con la ley de Faraday según las espiras, el cambio del campo magnético, el área y el tiempo.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "l", "tipo": "numero"}, {"id": "ul", "tipo": "opciones"}, {"id": "c", "tipo": "numero"}, {"id": "uc", "tipo": "opciones"}, {"id": "r", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var fl = {H: 1, mH: 1e-3, uH: 1e-6}[v.ul], fc = {uF: 1e-6, nF: 1e-9, pF: 1e-12}[v.uc];
+if (!(v.l > 0) || !(v.c > 0)) return "Pon la inductancia y la capacidad (mayores que cero).";
+var L = v.l * fl, C = v.c * fc, f0 = 1 / (2 * Math.PI * Math.sqrt(L * C)), w0 = 2 * Math.PI * f0;
+var txt = f0 >= 1e6 ? (f0 / 1e6).toFixed(3).replace(".", ",") + " MHz" : f0 >= 1e3 ? (f0 / 1e3).toFixed(3).replace(".", ",") + " kHz" : f0.toFixed(2).replace(".", ",") + " Hz";
+var out = [["Frecuencia de resonancia", txt, "texto"], ["Frecuencia de resonancia (Hz)", f0, "num"],
+           ["Frecuencia angular (rad/s)", w0, "num"], ["Reactancia de la bobina y del condensador en resonancia (Ω)", w0 * L, "num"],
+           ["Periodo de la oscilación (µs)", 1e6 / f0, "num"]];
+if (v.r > 0) {
+  var q = Math.sqrt(L / C) / v.r;
+  out.push(["Factor de calidad Q (circuito en serie)", q, "num"]);
+  out.push(["Ancho de banda a −3 dB (Hz)", f0 / q, "num"]);
+}
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -2719,4 +2719,145 @@ return out;
         ],
         "relacionadas": ["campo-magnetico-solenoide", "transformador-espiras", "ley-coulomb", "carga-condensador-rc"],
     },
+{
+        "slug": "oscilador-masa-muelle",
+        "titulo": "Calculadora de oscilador masa-muelle (periodo y frecuencia)",
+        "titulo_seo": "Oscilador masa-muelle: periodo, frecuencia, velocidad máxima y energía",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el periodo, la frecuencia, la velocidad y la aceleración máximas y la energía de una masa que oscila colgada de un muelle (movimiento armónico simple).",
+        "palabras": ["oscilador armonico", "periodo masa muelle", "frecuencia muelle", "movimiento armonico simple", "mas calculadora", "constante elastica periodo", "velocidad maxima mas"],
+        "intro": "Pon la masa, la constante elástica del muelle y la amplitud de la oscilación (cuánto se separa la masa de su posición de equilibrio).",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa", "valor": 0.5, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "k", "etiqueta": "Constante elástica del muelle", "valor": 50, "paso": "any", "min": 0, "unidad": "N/m"},
+            {"id": "a", "etiqueta": "Amplitud", "valor": 5, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "Pon una masa mayor que cero.";
+if (!(v.k > 0)) return "Pon la constante elástica del muelle (mayor que cero).";
+if (!(v.a >= 0)) return "La amplitud no puede ser negativa.";
+var w = Math.sqrt(v.k / v.m), T = 2 * Math.PI / w, A = v.a / 100;
+return [["Periodo (s)", T, "num"], ["Frecuencia (Hz)", 1 / T, "num"], ["Frecuencia angular (rad/s)", w, "num"],
+        ["Velocidad máxima (m/s)", A * w, "num"], ["Aceleración máxima (m/s²)", A * w * w, "num"],
+        ["Energía de la oscilación (J)", 0.5 * v.k * A * A, "num"],
+        ["Alargamiento en reposo si cuelga en vertical (cm)", v.m * 9.81 / v.k * 100, "num"]];
+""",
+        "explicacion": """
+<h2>El movimiento armónico simple</h2>
+<p>Una masa unida a un muelle ideal, sin rozamiento, oscila con un movimiento armónico simple. La fuerza del muelle es proporcional a la distancia al equilibrio (ley de Hooke, F = −k·x), y de ahí salen estas fórmulas:</p>
+<code class="formula">ω = √(k / m) &nbsp;&nbsp; T = 2π · √(m / k) &nbsp;&nbsp; f = 1 / T<br>v<sub>máx</sub> = A · ω &nbsp;&nbsp; a<sub>máx</sub> = A · ω² &nbsp;&nbsp; E = ½ · k · A²</code>
+<p>El periodo no depende de la amplitud: una oscilación grande y una pequeña tardan lo mismo. Tampoco depende de la gravedad; si el muelle cuelga en vertical, la gravedad solo cambia el punto de equilibrio, que baja m·g/k.</p>
+<h2>Ejemplo</h2>
+<p>Una masa de 0,5 kg en un muelle de 50 N/m: ω = √(50 / 0,5) = 10 rad/s, así que el periodo es 2π / 10 = <strong>0,63 s</strong> y la frecuencia 1,59 Hz. Con 5 cm de amplitud, la velocidad máxima es 0,05 × 10 = 0,5 m/s, la aceleración máxima 5 m/s² y la energía ½ × 50 × 0,05² = 0,0625 J. Colgada, el muelle se estira 0,5 × 9,81 / 50 = 9,8 cm antes de empezar a oscilar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad es máxima al pasar por el equilibrio y nula en los extremos; la aceleración, al revés. En un muelle real hay rozamiento y la amplitud se va reduciendo, pero el periodo apenas cambia. Si el muelle tiene una masa apreciable, se suele sumar un tercio de ella a la masa que cuelga.</p>
+""",
+        "faq": [
+            ("¿Cómo mido la constante elástica de un muelle?", "Cuelga un peso conocido y mide cuánto se estira: k = m·g / alargamiento. Por ejemplo, 1 kg que estira el muelle 20 cm da k = 9,81 / 0,2 = 49 N/m."),
+            ("¿Por qué el periodo no depende de la amplitud?", "Porque al separarlo más, la fuerza del muelle también es mayor en la misma proporción, y la masa recorre más camino a más velocidad: los dos efectos se compensan."),
+            ("¿Qué pasa si pongo el doble de masa?", "El periodo se multiplica por √2, es decir, oscila un 41 % más despacio."),
+        ],
+        "relacionadas": ["ley-de-hooke", "periodo-pendulo", "ondas-estacionarias-cuerda", "segunda-ley-newton"],
+    },
+    {
+        "slug": "circuito-lc-resonancia",
+        "titulo": "Calculadora de frecuencia de resonancia de un circuito LC o RLC",
+        "titulo_seo": "Frecuencia de resonancia LC y RLC: fórmula, factor de calidad y ancho de banda",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la frecuencia de resonancia de un circuito LC a partir de la bobina y el condensador y, con la resistencia, el factor de calidad Q y el ancho de banda.",
+        "palabras": ["frecuencia de resonancia", "circuito lc", "circuito rlc", "resonancia lc calculadora", "factor de calidad", "ancho de banda rlc", "frecuencia resonancia bobina condensador"],
+        "intro": "Pon la inductancia de la bobina y la capacidad del condensador con sus unidades. Si añades la resistencia del circuito en serie, verás también el factor de calidad y el ancho de banda.",
+        "campos": [
+            {"id": "l", "etiqueta": "Inductancia de la bobina", "valor": 10, "paso": "any", "min": 0},
+            {"id": "ul", "etiqueta": "Unidad de la inductancia", "tipo": "opciones", "valor": "mH",
+             "opciones": [("H", "henrios (H)"), ("mH", "milihenrios (mH)"), ("uH", "microhenrios (µH)")]},
+            {"id": "c", "etiqueta": "Capacidad del condensador", "valor": 100, "paso": "any", "min": 0},
+            {"id": "uc", "etiqueta": "Unidad de la capacidad", "tipo": "opciones", "valor": "nF",
+             "opciones": [("uF", "microfaradios (µF)"), ("nF", "nanofaradios (nF)"), ("pF", "picofaradios (pF)")]},
+            {"id": "r", "etiqueta": "Resistencia en serie (0 si no la sabes)", "valor": 10, "paso": "any", "min": 0, "unidad": "Ω"},
+        ],
+        "calculo": r"""
+var fl = {H: 1, mH: 1e-3, uH: 1e-6}[v.ul], fc = {uF: 1e-6, nF: 1e-9, pF: 1e-12}[v.uc];
+if (!(v.l > 0) || !(v.c > 0)) return "Pon la inductancia y la capacidad (mayores que cero).";
+var L = v.l * fl, C = v.c * fc, f0 = 1 / (2 * Math.PI * Math.sqrt(L * C)), w0 = 2 * Math.PI * f0;
+var txt = f0 >= 1e6 ? (f0 / 1e6).toFixed(3).replace(".", ",") + " MHz" : f0 >= 1e3 ? (f0 / 1e3).toFixed(3).replace(".", ",") + " kHz" : f0.toFixed(2).replace(".", ",") + " Hz";
+var out = [["Frecuencia de resonancia", txt, "texto"], ["Frecuencia de resonancia (Hz)", f0, "num"],
+           ["Frecuencia angular (rad/s)", w0, "num"], ["Reactancia de la bobina y del condensador en resonancia (Ω)", w0 * L, "num"],
+           ["Periodo de la oscilación (µs)", 1e6 / f0, "num"]];
+if (v.r > 0) {
+  var q = Math.sqrt(L / C) / v.r;
+  out.push(["Factor de calidad Q (circuito en serie)", q, "num"]);
+  out.push(["Ancho de banda a −3 dB (Hz)", f0 / q, "num"]);
+}
+return out;
+""",
+        "explicacion": """
+<h2>La fórmula de la resonancia</h2>
+<p>En un circuito con una bobina (L) y un condensador (C), la energía pasa de uno a otro una y otra vez. Esto ocurre a la frecuencia en la que la reactancia de la bobina (ωL) es igual a la del condensador (1/ωC):</p>
+<code class="formula">f<sub>0</sub> = 1 / (2π · √(L · C))<br>Q = (1 / R) · √(L / C) &nbsp;&nbsp; Ancho de banda = f<sub>0</sub> / Q = R / (2π · L)</code>
+<p>En un RLC en serie, a esa frecuencia la impedancia es mínima (solo queda R) y la corriente es máxima. El factor de calidad Q indica lo «afilada» que es la resonancia: cuanto más alto, más estrecho es el rango de frecuencias que deja pasar.</p>
+<h2>Ejemplo</h2>
+<p>Una bobina de 10 mH y un condensador de 100 nF: L·C = 0,01 × 1·10⁻⁷ = 1·10⁻⁹, su raíz es 3,16·10⁻⁵ y f<sub>0</sub> = 1 / (2π × 3,16·10⁻⁵) = <strong>5.033 Hz</strong>. Con 10 Ω en serie, √(L/C) = 316 Ω, Q = 31,6 y el ancho de banda es de unos 159 Hz.</p>
+<h2>Para qué sirve</h2>
+<p>Así se sintonizan las radios, se diseñan filtros y osciladores y se calculan las bobinas de los cargadores inalámbricos. En un RLC en paralelo la frecuencia de resonancia ideal es la misma, pero el factor Q se calcula de otra forma (Q = R·√(C/L)).</p>
+""",
+        "faq": [
+            ("¿Qué pasa si duplico el condensador?", "La frecuencia de resonancia se divide por √2: baja aproximadamente un 29 %. Lo mismo ocurre si duplicas la bobina."),
+            ("¿La resistencia cambia la frecuencia de resonancia?", "En un RLC en serie, no: la frecuencia en la que la corriente es máxima sigue siendo 1/(2π√LC). La resistencia solo ensancha el pico y reduce el factor Q."),
+            ("¿Qué es el ancho de banda a −3 dB?", "Es el rango de frecuencias alrededor de la resonancia en el que la potencia es al menos la mitad de la máxima."),
+        ],
+        "relacionadas": ["carga-condensador-rc", "transformador-espiras", "campo-magnetico-solenoide", "fem-inducida-faraday"],
+    },
+    {
+        "slug": "densidad-mezcla-liquidos",
+        "titulo": "Calculadora de densidad de una mezcla de dos líquidos",
+        "titulo_seo": "Densidad de una mezcla de líquidos: fórmula y cuánto añadir para una densidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la densidad final de una mezcla de dos líquidos según sus volúmenes y densidades, y cuánto del segundo añadir para llegar a una densidad concreta.",
+        "palabras": ["densidad de una mezcla", "densidad mezcla liquidos", "calcular densidad mezcla", "media ponderada densidad", "densidad final mezcla", "mezclar liquidos densidad"],
+        "intro": "Pon el volumen y la densidad de cada líquido. Si quieres llegar a una densidad concreta, ponla también y verás cuánto del segundo líquido hace falta.",
+        "campos": [
+            {"id": "v1", "etiqueta": "Volumen del primer líquido", "valor": 3, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "d1", "etiqueta": "Densidad del primer líquido", "valor": 1, "paso": "any", "min": 0, "unidad": "kg/L (g/cm³)"},
+            {"id": "v2", "etiqueta": "Volumen del segundo líquido", "valor": 1, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "d2", "etiqueta": "Densidad del segundo líquido", "valor": 1.26, "paso": "any", "min": 0, "unidad": "kg/L (g/cm³)"},
+            {"id": "dt", "etiqueta": "Densidad que quieres conseguir (opcional)", "valor": 1.1, "paso": "any", "min": 0, "unidad": "kg/L (g/cm³)"},
+        ],
+        "calculo": r"""
+if (!(v.v1 > 0) || !(v.d1 > 0)) return "Pon el volumen y la densidad del primer líquido.";
+if (!(v.v2 >= 0) || !(v.d2 > 0)) return "Pon la densidad del segundo líquido (y su volumen, aunque sea 0).";
+var m1 = v.v1 * v.d1, m2 = v.v2 * v.d2, vt = v.v1 + v.v2, d = (m1 + m2) / vt;
+var out = [["Densidad de la mezcla (kg/L)", d, "num"], ["Densidad de la mezcla (kg/m³)", d * 1000, "num"],
+           ["Masa total (kg)", m1 + m2, "num"], ["Volumen total (L)", vt, "num"],
+           ["Porcentaje en masa del segundo líquido (%)", m2 / (m1 + m2) * 100, "num"],
+           ["Porcentaje en volumen del segundo líquido (%)", v.v2 / vt * 100, "num"]];
+if (v.dt > 0) {
+  var lo = Math.min(v.d1, v.d2), hi = Math.max(v.d1, v.d2);
+  if (v.d1 === v.d2) out.push(["Para la densidad objetivo", "Los dos líquidos tienen la misma densidad: la mezcla no cambia.", "texto"]);
+  else if (v.dt < lo || v.dt > hi || v.dt === v.d2) out.push(["Para la densidad objetivo", "No se puede: tiene que estar entre las densidades de los dos líquidos (y distinta de la del segundo).", "texto"]);
+  else {
+    var x = v.v1 * (v.dt - v.d1) / (v.d2 - v.dt);
+    out.push(["Segundo líquido necesario con " + String(v.v1).replace(".", ",") + " L del primero (L)", x, "num"]);
+  }
+}
+return out;
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>La densidad de una mezcla es su masa total dividida entre su volumen total. Si los volúmenes se suman sin contraerse (mezcla ideal), queda una media ponderada por volumen:</p>
+<code class="formula">ρ = (ρ<sub>1</sub>·V<sub>1</sub> + ρ<sub>2</sub>·V<sub>2</sub>) / (V<sub>1</sub> + V<sub>2</sub>)</code>
+<p>Para llegar a una densidad objetivo ρ<sub>t</sub> partiendo de un volumen V<sub>1</sub> del primer líquido, hace falta este volumen del segundo:</p>
+<code class="formula">V<sub>2</sub> = V<sub>1</sub> · (ρ<sub>t</sub> − ρ<sub>1</sub>) / (ρ<sub>2</sub> − ρ<sub>t</sub>)</code>
+<h2>Ejemplo</h2>
+<p>3 L de agua (1,00 kg/L) con 1 L de glicerina (1,26 kg/L): la masa total es 3 + 1,26 = 4,26 kg en 4 L, así que la densidad es <strong>1,065 kg/L</strong>. Para llegar a 1,10 kg/L con esos 3 L de agua harían falta 3 × 0,10 / 0,16 = 1,875 L de glicerina.</p>
+<h2>Cuándo no es exacto</h2>
+<p>Algunos líquidos se contraen al mezclarse: un litro de agua y uno de alcohol dan algo menos de dos litros. En esos casos la densidad real es un poco mayor que la calculada, y para un resultado exacto hay que usar tablas de la mezcla concreta o medirla con un densímetro.</p>
+""",
+        "faq": [
+            ("¿Puedo usar kg/m³ en lugar de kg/L?", "Sí, siempre que uses la misma unidad en todas las densidades. El resultado en kg/L multiplicado por 1.000 da kg/m³."),
+            ("¿Por qué la mezcla de agua y alcohol no cuadra?", "Porque sus moléculas se acomodan entre sí y el volumen final es menor que la suma. Esta calculadora supone que los volúmenes se suman sin cambios."),
+            ("¿Y si mezclo por peso en lugar de por volumen?", "Entonces la densidad de la mezcla es la masa total dividida por la suma de los volúmenes de cada parte (masa/densidad de cada una)."),
+        ],
+        "relacionadas": ["empuje-arquimedes", "presion-hidrostatica", "masa-molar", "presion-osmotica"],
+    },
 ]

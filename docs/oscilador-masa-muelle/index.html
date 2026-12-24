@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscilador masa-muelle: periodo, frecuencia, velocidad máxima y energía | TodoCalcula</title>
+<meta name="description" content="Calcula el periodo, la frecuencia, la velocidad y la aceleración máximas y la energía de una masa que oscila colgada de un muelle (movimiento armónico simple).">
+<link rel="canonical" href="https://todocalcula.es/oscilador-masa-muelle/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oscilador masa-muelle: periodo, frecuencia, velocidad máxima y energía | TodoCalcula">
+<meta property="og:description" content="Calcula el periodo, la frecuencia, la velocidad y la aceleración máximas y la energía de una masa que oscila colgada de un muelle (movimiento armónico simple).">
+<meta property="og:url" content="https://todocalcula.es/oscilador-masa-muelle/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de oscilador masa-muelle (periodo y frecuencia)", "url": "https://todocalcula.es/oscilador-masa-muelle/", "description": "Calcula el periodo, la frecuencia, la velocidad y la aceleración máximas y la energía de una masa que oscila colgada de un muelle (movimiento armónico simple).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo mido la constante elástica de un muelle?", "acceptedAnswer": {"@type": "Answer", "text": "Cuelga un peso conocido y mide cuánto se estira: k = m·g / alargamiento. Por ejemplo, 1 kg que estira el muelle 20 cm da k = 9,81 / 0,2 = 49 N/m."}}, {"@type": "Question", "name": "¿Por qué el periodo no depende de la amplitud?", "acceptedAnswer": {"@type": "Answer", "text": "Porque al separarlo más, la fuerza del muelle también es mayor en la misma proporción, y la masa recorre más camino a más velocidad: los dos efectos se compensan."}}, {"@type": "Question", "name": "¿Qué pasa si pongo el doble de masa?", "acceptedAnswer": {"@type": "Answer", "text": "El periodo se multiplica por √2, es decir, oscila un 41 % más despacio."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de oscilador masa-muelle (periodo y frecuencia)", "item": "https://todocalcula.es/oscilador-masa-muelle/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de oscilador masa-muelle (periodo y frecuencia)</span></nav>
+  <h1>Calculadora de oscilador masa-muelle (periodo y frecuencia)</h1>
+  <p class="intro">Pon la masa, la constante elástica del muelle y la amplitud de la oscilación (cuánto se separa la masa de su posición de equilibrio).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Masa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="0.5"><span>kg</span></div></label><label class="campo" for="k"><span class="et">Constante elástica del muelle</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="k" name="k" value="50"><span>N/m</span></div></label><label class="campo" for="a"><span class="et">Amplitud</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="5"><span>cm</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>El movimiento armónico simple</h2>
+<p>Una masa unida a un muelle ideal, sin rozamiento, oscila con un movimiento armónico simple. La fuerza del muelle es proporcional a la distancia al equilibrio (ley de Hooke, F = −k·x), y de ahí salen estas fórmulas:</p>
+<code class="formula">ω = √(k / m) &nbsp;&nbsp; T = 2π · √(m / k) &nbsp;&nbsp; f = 1 / T<br>v<sub>máx</sub> = A · ω &nbsp;&nbsp; a<sub>máx</sub> = A · ω² &nbsp;&nbsp; E = ½ · k · A²</code>
+<p>El periodo no depende de la amplitud: una oscilación grande y una pequeña tardan lo mismo. Tampoco depende de la gravedad; si el muelle cuelga en vertical, la gravedad solo cambia el punto de equilibrio, que baja m·g/k.</p>
+<h2>Ejemplo</h2>
+<p>Una masa de 0,5 kg en un muelle de 50 N/m: ω = √(50 / 0,5) = 10 rad/s, así que el periodo es 2π / 10 = <strong>0,63 s</strong> y la frecuencia 1,59 Hz. Con 5 cm de amplitud, la velocidad máxima es 0,05 × 10 = 0,5 m/s, la aceleración máxima 5 m/s² y la energía ½ × 50 × 0,05² = 0,0625 J. Colgada, el muelle se estira 0,5 × 9,81 / 50 = 9,8 cm antes de empezar a oscilar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad es máxima al pasar por el equilibrio y nula en los extremos; la aceleración, al revés. En un muelle real hay rozamiento y la amplitud se va reduciendo, pero el periodo apenas cambia. Si el muelle tiene una masa apreciable, se suele sumar un tercio de ella a la masa que cuelga.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo mido la constante elástica de un muelle?</summary><p>Cuelga un peso conocido y mide cuánto se estira: k = m·g / alargamiento. Por ejemplo, 1 kg que estira el muelle 20 cm da k = 9,81 / 0,2 = 49 N/m.</p></details><details><summary>¿Por qué el periodo no depende de la amplitud?</summary><p>Porque al separarlo más, la fuerza del muelle también es mayor en la misma proporción, y la masa recorre más camino a más velocidad: los dos efectos se compensan.</p></details><details><summary>¿Qué pasa si pongo el doble de masa?</summary><p>El periodo se multiplica por √2, es decir, oscila un 41 % más despacio.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-hooke/"><strong>Calculadora de la ley de Hooke (muelles)</strong><span>Calcula la fuerza de un muelle, su constante elástica o cuánto se estira con la ley de Hooke (F = k · x), y la energía elástica.</span></a><a class="tarjeta" href="../periodo-pendulo/"><strong>Calculadora del periodo de un péndulo simple</strong><span>Calcula el periodo y la frecuencia de un péndulo simple según su longitud, o la longitud que necesita para un periodo dado.</span></a><a class="tarjeta" href="../ondas-estacionarias-cuerda/"><strong>Frecuencias de una cuerda vibrante (ondas estacionarias)</strong><span>Calcula la velocidad de la onda, la frecuencia fundamental y los armónicos de una cuerda según su longitud, tensión y densidad, y la tensión para una nota.</span></a><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "numero"}, {"id": "k", "tipo": "numero"}, {"id": "a", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.m > 0)) return "Pon una masa mayor que cero.";
+if (!(v.k > 0)) return "Pon la constante elástica del muelle (mayor que cero).";
+if (!(v.a >= 0)) return "La amplitud no puede ser negativa.";
+var w = Math.sqrt(v.k / v.m), T = 2 * Math.PI / w, A = v.a / 100;
+return [["Periodo (s)", T, "num"], ["Frecuencia (Hz)", 1 / T, "num"], ["Frecuencia angular (rad/s)", w, "num"],
+        ["Velocidad máxima (m/s)", A * w, "num"], ["Aceleración máxima (m/s²)", A * w * w, "num"],
+        ["Energía de la oscilación (J)", 0.5 * v.k * A * A, "num"],
+        ["Alargamiento en reposo si cuelga en vertical (cm)", v.m * 9.81 / v.k * 100, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

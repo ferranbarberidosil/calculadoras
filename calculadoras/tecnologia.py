@@ -2796,4 +2796,100 @@ return out;
         ],
         "relacionadas": ["duracion-bateria-portatil", "dimensionar-bateria-portatil", "vida-util-ssd", "autonomia-sai"],
     },
+{
+        "slug": "dpi-escaneo-tamano-archivo",
+        "titulo": "Calculadora de tamaño de un escaneo según los ppp (dpi)",
+        "titulo_seo": "Tamaño de un documento escaneado: píxeles y MB según dpi y color",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los píxeles y lo que ocupa sin comprimir un documento o una foto escaneada según el tamaño del papel, la resolución en ppp (dpi) y el modo de color.",
+        "palabras": ["tamaño escaneo dpi", "cuanto ocupa un escaneo", "resolucion escaner", "ppp escanear", "300 dpi a4 pixeles", "dpi a pixeles", "escanear documento tamaño archivo"],
+        "intro": "Elige el tamaño del papel (o pon el tuyo en milímetros), la resolución del escáner en puntos por pulgada y el modo de color.",
+        "campos": [
+            {"id": "papel", "etiqueta": "Tamaño del papel", "tipo": "opciones", "valor": "a4",
+             "opciones": [("a4", "A4 (210 × 297 mm)"), ("a5", "A5 (148 × 210 mm)"), ("a3", "A3 (297 × 420 mm)"),
+                          ("carta", "Carta (216 × 279 mm)"), ("foto", "Foto 10 × 15 cm"), ("otro", "Otro tamaño")]},
+            {"id": "an", "etiqueta": "Ancho", "valor": 100, "paso": "any", "min": 0, "unidad": "mm",
+             "segun": {"papel": {"a4": None, "a5": None, "a3": None, "carta": None, "foto": None}}},
+            {"id": "al", "etiqueta": "Alto", "valor": 150, "paso": "any", "min": 0, "unidad": "mm",
+             "segun": {"papel": {"a4": None, "a5": None, "a3": None, "carta": None, "foto": None}}},
+            {"id": "ppp", "etiqueta": "Resolución", "valor": 300, "paso": 1, "min": 1, "unidad": "ppp (dpi)"},
+            {"id": "color", "etiqueta": "Modo de color", "tipo": "opciones", "valor": "24",
+             "opciones": [("24", "Color (24 bits)"), ("48", "Color de alta profundidad (48 bits)"),
+                          ("8", "Escala de grises (8 bits)"), ("1", "Blanco y negro (1 bit)")]},
+        ],
+        "calculo": r"""
+var tam = {a4: [210, 297], a5: [148, 210], a3: [297, 420], carta: [215.9, 279.4], foto: [101.6, 152.4]}[v.papel];
+var w = tam ? tam[0] : v.an, h = tam ? tam[1] : v.al;
+if (!(w > 0) || !(h > 0)) return "Pon el ancho y el alto del papel.";
+if (!(v.ppp > 0)) return "Pon la resolución en ppp.";
+var bits = Number(v.color), px = Math.round(w / 25.4 * v.ppp), py = Math.round(h / 25.4 * v.ppp);
+var bytes = px * py * bits / 8;
+var out = [["Tamaño en píxeles", px.toLocaleString("es-ES") + " × " + py.toLocaleString("es-ES"), "texto"],
+           ["Megapíxeles", px * py / 1e6, "num"],
+           ["Tamaño sin comprimir (MB)", bytes / 1e6, "num"],
+           ["Tamaño sin comprimir (MiB, como lo cuenta Windows)", bytes / 1048576, "num"]];
+if (bits >= 8) out.push(["JPEG de calidad alta, aproximado (MB)", bytes / 10 / 1e6, "num"]);
+else out.push(["PDF o TIFF comprimido (CCITT G4), aproximado (MB)", bytes / 15 / 1e6, "num"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una pulgada son 25,4 mm. El escáner toma tantos puntos por cada pulgada como diga su resolución, así que los píxeles de cada lado son:</p>
+<code class="formula">Píxeles = milímetros / 25,4 × ppp<br>Bytes sin comprimir = píxeles de ancho × píxeles de alto × bits por píxel / 8</code>
+<p>En color normal cada píxel ocupa 24 bits (3 bytes), en escala de grises 8 bits (1 byte) y en blanco y negro puro 1 bit. El tamaño sin comprimir es lo que ocupa un TIFF o un BMP sin compresión y lo que el escáner tiene que mover.</p>
+<h2>Ejemplo</h2>
+<p>Un A4 a 300 ppp: 210 / 25,4 × 300 = 2.480 píxeles de ancho y 297 / 25,4 × 300 = 3.508 de alto, unos 8,7 megapíxeles. En color ocupa 2.480 × 3.508 × 3 = 26,1 MB sin comprimir. En JPEG de buena calidad se queda en unos 2,6 MB, aunque depende mucho de lo que haya en la página.</p>
+<h2>Qué resolución usar</h2>
+<p>Para documentos de texto bastan 200–300 ppp en grises o blanco y negro. Para fotos que vas a imprimir al mismo tamaño, 300 ppp; si las quieres ampliar, 600 ppp o más. Las cifras comprimidas son orientativas: un documento con mucho blanco se comprime mucho más que una foto con detalle.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre ppp y dpi?", "Ninguna: ppp (puntos por pulgada) es la traducción de dpi (dots per inch). En escáneres también se ve ppi (píxeles por pulgada)."),
+            ("¿Por qué Windows me dice un tamaño menor?", "Porque cuenta en mebibytes (1 MiB = 1.048.576 bytes) aunque escriba MB. Por eso la calculadora muestra las dos cifras."),
+            ("¿Escanear a 1200 ppp mejora un documento?", "Para texto, no se nota y el archivo ocupa 16 veces más que a 300 ppp. Solo vale la pena para negativos, diapositivas o fotos pequeñas que vas a ampliar."),
+        ],
+        "relacionadas": ["tamano-impresion-pixeles", "peso-imagen-web", "ppi-pantalla", "espacio-fotos-movil"],
+    },
+    {
+        "slug": "crc32-checksum",
+        "titulo": "Calculadora de CRC32 de un texto (checksum)",
+        "titulo_seo": "Calcular CRC32 online: checksum de un texto en hexadecimal y Adler-32",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula el CRC32 de un texto (codificado en UTF-8) en hexadecimal y en decimal, y su Adler-32, para comprobar que no ha cambiado.",
+        "palabras": ["crc32", "calcular crc32", "crc32 online", "checksum texto", "suma de verificacion", "adler32", "crc32 hexadecimal"],
+        "intro": "Escribe o pega el texto. Se codifica en UTF-8 (como en casi todos los programas) y se calcula su CRC32 estándar (el de ZIP, PNG y Ethernet).",
+        "campos": [
+            {"id": "txt", "etiqueta": "Texto", "tipo": "texto", "valor": "123456789", "ejemplo": "Escribe el texto del que quieres el CRC32"},
+        ],
+        "calculo": r"""
+var s = String(v.txt == null ? "" : v.txt);
+var b = new TextEncoder().encode(s), crc = 0xFFFFFFFF, i, k;
+for (i = 0; i < b.length; i++) {
+  crc ^= b[i];
+  for (k = 0; k < 8; k++) crc = (crc & 1) ? (crc >>> 1) ^ 0xEDB88320 : crc >>> 1;
+}
+crc = (crc ^ 0xFFFFFFFF) >>> 0;
+var a = 1, d = 0;
+for (i = 0; i < b.length; i++) { a = (a + b[i]) % 65521; d = (d + a) % 65521; }
+var adler = ((d * 65536) + a) >>> 0;
+var hx = function (n) { var h = n.toString(16).toUpperCase(); while (h.length < 8) h = "0" + h; return h; };
+return [["CRC32 (hexadecimal)", hx(crc), "texto"], ["CRC32 (decimal)", String(crc), "texto"],
+        ["Adler-32 (hexadecimal)", hx(adler), "texto"], ["Bytes del texto en UTF-8", b.length, "int"]];
+""",
+        "explicacion": """
+<h2>Qué es el CRC32</h2>
+<p>El CRC32 (comprobación de redundancia cíclica de 32 bits) es una «huella» corta de unos datos. Si cambia un solo bit, el CRC32 cambia. Lo usan los archivos ZIP y PNG, las tramas de Ethernet y muchos protocolos para detectar errores de transmisión o de copia.</p>
+<p>Esta calculadora usa la variante estándar (IEEE 802.3): polinomio 0x04C11DB7 en forma reflejada (0xEDB88320), valor inicial 0xFFFFFFFF y XOR final con 0xFFFFFFFF. Es la que da <code>crc32</code> de zlib, de PHP o de Python.</p>
+<h2>Ejemplo</h2>
+<p>El texto de prueba clásico «123456789» da el CRC32 <strong>CBF43926</strong>, que es el valor de referencia con el que se comprueba cualquier implementación. Su Adler-32 es 091E01DE.</p>
+<h2>Para qué sirve y para qué no</h2>
+<p>Sirve para detectar errores accidentales: un archivo corrupto, un texto mal copiado o un cambio sin querer. <strong>No sirve como seguridad</strong>: es fácil fabricar dos textos con el mismo CRC32. Para comprobar que nadie ha manipulado algo, usa un hash criptográfico como SHA-256.</p>
+<p>Ojo con los saltos de línea y los espacios: «hola» y «hola » (con espacio) tienen CRC32 distintos, igual que un texto con saltos de línea de Windows (CRLF) o de Linux (LF).</p>
+""",
+        "faq": [
+            ("¿Por qué otro programa me da un CRC32 distinto?", "Puede usar otra variante (CRC-32C, CRC-32/BZIP2…), otra codificación del texto (Latin-1 en lugar de UTF-8) o incluir un salto de línea al final. Prueba con «123456789»: el CRC32 estándar es CBF43926."),
+            ("¿Qué diferencia hay entre CRC32 y Adler-32?", "Los dos son sumas de verificación de 32 bits. Adler-32 es más rápido de calcular, pero detecta peor los errores en textos cortos. zlib usa Adler-32 y ZIP usa CRC32."),
+            ("¿Puedo calcular el CRC32 de un archivo aquí?", "Esta calculadora trabaja con texto. Para un archivo, usa la orden crc32 en Linux o macOS, o 7-Zip en Windows (botón derecho, CRC SHA)."),
+        ],
+        "relacionadas": ["hash-sha256", "codificar-base64", "validar-json", "convertir-formato-texto"],
+    },
 ]

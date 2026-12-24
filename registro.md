@@ -201,3 +201,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Deporte y Jardín y campo: tiempos de natación entre piscina de 25 y 50 m, carga de entrenamiento sRPE, VAM con test de pista, calorías caminando en cuesta y dosis de purín por hectárea) | 1030 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Tecnología: tierra para un bancal elevado, riego de árboles frutales, tiempo de envío por puerto serie, pulsaciones por minuto y años de vida de la batería según los ciclos) | 1035 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Ciencia: merengue, días de sal del jamón, tortilla de patatas, humedad absoluta y punto de rocío y ley de Faraday; añadidas 15 ideas nuevas a cola.md) | 1040 |
+| 2026-12-24 | 5 (publicadas directamente, Ciencia y Tecnología: oscilador masa-muelle, resonancia de un circuito LC o RLC, densidad de una mezcla de líquidos, tamaño de un escaneo según los ppp y CRC32 de un texto) | 1045 |
