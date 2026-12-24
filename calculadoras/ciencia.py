@@ -1848,4 +1848,81 @@ return r;
         ],
         "relacionadas": ["efecto-doppler", "periodo-pendulo", "ley-de-hooke", "energia-foton"],
     },
+    {
+        "slug": "transformador-espiras",
+        "titulo": "Calculadora de transformador: tensión y corriente según las espiras",
+        "titulo_seo": "Relación de transformación: tensión y corriente según las espiras",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la tensión y la corriente del secundario de un transformador ideal a partir de la tensión del primario y del número de espiras de cada bobinado.",
+        "palabras": ["transformador espiras", "relacion de transformacion", "tension secundario transformador", "formula transformador", "calcular espiras transformador", "corriente primario secundario"],
+        "intro": "Pon la tensión del primario, las espiras de cada bobinado y la corriente que pide la carga conectada al secundario. Se supone un transformador ideal, sin pérdidas.",
+        "campos": [
+            {"id": "v1", "etiqueta": "Tensión del primario", "valor": 230, "paso": "any", "min": 0, "unidad": "V"},
+            {"id": "n1", "etiqueta": "Espiras del primario", "valor": 1000, "paso": "any", "min": 0},
+            {"id": "n2", "etiqueta": "Espiras del secundario", "valor": 52, "paso": "any", "min": 0},
+            {"id": "i2", "etiqueta": "Corriente en el secundario (carga)", "valor": 2, "paso": "any", "min": 0, "unidad": "A"},
+        ],
+        "calculo": r"""
+if (!(v.v1 > 0) || !(v.n1 > 0) || !(v.n2 > 0)) return "Pon la tensión del primario y las espiras de los dos bobinados.";
+var a = v.n1 / v.n2, v2 = v.v1 / a, i2 = v.i2 > 0 ? v.i2 : 0;
+return [["Tensión del secundario (V)", v2, "num"], ["Relación de transformación (N1/N2)", a, "num"],
+        ["Corriente en el primario (A)", i2 / a, "num"], ["Potencia transferida (W)", v2 * i2, "num"],
+        ["Tipo", a > 1 ? "Reductor (baja la tensión)" : (a < 1 ? "Elevador (sube la tensión)" : "Aislador 1:1"), "texto"]];
+""",
+        "explicacion": """
+<h2>La relación de transformación</h2>
+<p>En un transformador ideal, la tensión de cada bobinado es proporcional a su número de espiras, y la potencia que entra es la misma que sale. Por eso la corriente cambia al revés que la tensión:</p>
+<code class="formula">V2 = V1 · N2 / N1 &nbsp;&nbsp; I1 = I2 · N2 / N1 &nbsp;&nbsp; V1 · I1 = V2 · I2</code>
+<h2>Ejemplo</h2>
+<p>Con 230 V en un primario de 1.000 espiras y un secundario de 52: V2 = 230 · 52 / 1.000 = <strong>11,96 V</strong>. Si la carga pide 2 A, por el primario circulan 2 · 52 / 1.000 = 0,104 A, y la potencia es de unos 23,9 W en los dos lados.</p>
+<h2>Transformadores reales</h2>
+<p>Un transformador real tiene pérdidas en el cobre y en el hierro (rinde entre un 85 % y un 99 %), y su tensión de salida en vacío es algo mayor que con carga. Además, la tensión es alterna: un transformador no funciona con corriente continua.</p>
+""",
+        "faq": [
+            ("¿Cuántas espiras necesito para pasar de 230 V a 12 V?", "La relación es 230 / 12 = 19,2. Por ejemplo, 960 espiras en el primario y 50 en el secundario. En la práctica se añade un 5-10 % de espiras al secundario para compensar las pérdidas con carga."),
+            ("¿Por qué no funciona con corriente continua?", "Porque el transformador necesita un campo magnético que cambie para inducir tensión en el secundario. Con continua solo calentaría el bobinado primario."),
+            ("¿Qué grosor de hilo uso?", "Depende de la corriente: el bobinado con más amperios necesita hilo más grueso. En un reductor, el secundario lleva menos espiras pero de hilo más grueso."),
+        ],
+        "relacionadas": ["potencia-electrica-energia", "divisor-de-tension", "seccion-cable-electrico"],
+    },
+    {
+        "slug": "nivel-sonoro-distancia",
+        "titulo": "Calculadora de ruido según la distancia: cuántos decibelios baja",
+        "titulo_seo": "Atenuación del ruido con la distancia: decibelios a X metros",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuántos decibelios baja el ruido al alejarte de la fuente: una máquina (fuente puntual) o una carretera con mucho tráfico (fuente lineal).",
+        "palabras": ["ruido distancia decibelios", "atenuacion sonido distancia", "cuanto baja el ruido", "decibelios a 10 metros", "ley inversa cuadrado sonido", "6 db al doblar distancia"],
+        "intro": "Pon el nivel de ruido medido a una distancia y la distancia a la que quieres saberlo. Elige si la fuente es un punto (una máquina, un altavoz) o una línea (una carretera, una vía de tren).",
+        "campos": [
+            {"id": "l1", "etiqueta": "Nivel de ruido medido", "valor": 90, "paso": "any", "unidad": "dB"},
+            {"id": "r1", "etiqueta": "Distancia a la que se midió", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "r2", "etiqueta": "Distancia a la que quieres saberlo", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "f", "etiqueta": "Tipo de fuente", "tipo": "opciones", "valor": "20",
+             "opciones": [("20", "Puntual: máquina, altavoz, obra"), ("10", "Lineal: carretera o vía con tráfico continuo")]},
+        ],
+        "calculo": r"""
+if (isNaN(v.l1)) return "Pon el nivel de ruido medido.";
+if (!(v.r1 > 0) || !(v.r2 > 0)) return "Pon las dos distancias en metros.";
+var k = Number(v.f), at = k * Math.log10(v.r2 / v.r1), l2 = v.l1 - at;
+return [["Nivel de ruido a esa distancia (dB)", l2, "num"], ["Atenuación (dB)", at, "num"],
+        ["Bajada al doblar la distancia (dB)", k * Math.log10(2), "num"],
+        ["Intensidad sonora respecto a la medida", Math.pow(10, -at / 10) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al aire libre, el sonido se reparte en una superficie cada vez mayor. Desde una fuente puntual se extiende en esferas y la intensidad baja con el cuadrado de la distancia; desde una fuente lineal se extiende en cilindros y baja con la distancia:</p>
+<code class="formula">puntual: L2 = L1 − 20 · log<sub>10</sub>(r2 / r1)<br>lineal: L2 = L1 − 10 · log<sub>10</sub>(r2 / r1)</code>
+<p>Por eso, cada vez que doblas la distancia, el ruido de una máquina baja unos 6 dB y el de una carretera, unos 3 dB.</p>
+<h2>Ejemplo</h2>
+<p>Una máquina que da 90 dB a 1 metro, a 10 metros: 90 − 20 · log<sub>10</sub>(10) = <strong>70 dB</strong>. Si fuera una carretera con 90 dB a 1 m, a 10 m quedarían 80 dB.</p>
+<h2>Limitaciones</h2>
+<p>Es la atenuación geométrica en campo libre. En la realidad el ruido baja algo más por la absorción del aire y del suelo, y mucho más tras un muro o un edificio; en cambio, dentro de una sala las paredes reflejan el sonido y baja menos.</p>
+""",
+        "faq": [
+            ("¿Por qué 10 dB menos parece la mitad de ruido?", "Porque el oído percibe el ruido de forma logarítmica: 10 dB menos es una décima parte de intensidad, pero lo notamos aproximadamente como la mitad de volumen."),
+            ("¿Cuánto tengo que alejarme para bajar 20 dB?", "De una fuente puntual, 10 veces más lejos; de una carretera, 100 veces más lejos."),
+            ("¿Sirve en interiores?", "Solo cerca de la fuente. Más lejos domina el sonido reflejado en paredes y techo, y el nivel apenas baja con la distancia."),
+        ],
+        "relacionadas": ["decibelios-sumar", "efecto-doppler", "ondas-estacionarias-cuerda"],
+    },
 ]

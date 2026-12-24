@@ -5660,4 +5660,139 @@ return r;
         ],
         "relacionadas": ["beta-accion", "ratio-sharpe", "per-acciones", "valoracion-gordon-dividendos"],
     },
+    {
+        "slug": "participaciones-fondo",
+        "titulo": "Calculadora de participaciones de un fondo de inversión según el valor liquidativo",
+        "titulo_seo": "Participaciones de un fondo: cuántas compro y cuánto valen",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántas participaciones de un fondo compras con tu dinero según el valor liquidativo, y cuánto valen y cuánto ganas con el valor liquidativo actual.",
+        "palabras": ["participaciones fondo inversion", "valor liquidativo calcular", "cuantas participaciones compro", "valor participaciones fondo", "ganancia fondo valor liquidativo"],
+        "intro": "Pon el dinero que inviertes, el valor liquidativo del día de compra y el valor liquidativo de hoy (o el que quieras simular).",
+        "campos": [
+            {"id": "inv", "etiqueta": "Dinero invertido", "valor": 5000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vl1", "etiqueta": "Valor liquidativo al comprar", "valor": 12.3456, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vl2", "etiqueta": "Valor liquidativo actual", "valor": 13.5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "com", "etiqueta": "Comisión de suscripción (si la hay)", "valor": 0, "paso": "any", "min": 0, "max": 10, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.inv > 0) || !(v.vl1 > 0)) return "Pon el dinero invertido y el valor liquidativo de compra.";
+var c = (v.com > 0 ? v.com : 0) / 100, neto = v.inv * (1 - c), p = neto / v.vl1;
+var res = [["Participaciones compradas", p.toLocaleString("es-ES", {minimumFractionDigits: 4, maximumFractionDigits: 4}), "texto"]];
+if (c > 0) res.push(["Comisión de suscripción (€)", v.inv * c, "eur"]);
+if (v.vl2 > 0) { var val = p * v.vl2;
+  res.push(["Valor actual de tus participaciones", val, "eur"], ["Ganancia o pérdida", val - v.inv, "eur"],
+           ["Rentabilidad sobre lo invertido", (val / v.inv - 1) * 100, "pct"], ["Variación del valor liquidativo", (v.vl2 / v.vl1 - 1) * 100, "pct"]); }
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El valor liquidativo es el precio de una participación del fondo, que la gestora calcula cada día dividiendo el patrimonio del fondo entre las participaciones. Al invertir compras participaciones a ese precio:</p>
+<code class="formula">participaciones = dinero invertido · (1 − comisión de suscripción) / valor liquidativo de compra<br>valor actual = participaciones · valor liquidativo actual</code>
+<h2>Ejemplo</h2>
+<p>Con 5.000 € y un valor liquidativo de 12,3456 €, compras 5.000 / 12,3456 = <strong>405,0026 participaciones</strong>. Si el valor liquidativo sube a 13,50 €, valen 405,0026 · 13,50 = 5.467,54 €: ganas 467,54 €, un 9,35 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las comisiones de gestión y depósito ya están descontadas del valor liquidativo, así que la variación del valor liquidativo es tu rentabilidad real (salvo comisiones de suscripción o reembolso, que se cobran aparte y son poco habituales). La ganancia tributa como rendimiento del ahorro solo cuando reembolsas, y en España puedes traspasar entre fondos sin pagar impuestos.</p>
+""",
+        "faq": [
+            ("¿Por qué no sé el valor liquidativo al dar la orden?", "Porque los fondos se compran a un precio desconocido: si das la orden antes de la hora de corte, se aplica el valor liquidativo de ese día, que se publica después del cierre de los mercados."),
+            ("¿Puedo comprar participaciones con decimales?", "Sí. Los fondos admiten fracciones de participación, normalmente con varios decimales, así que siempre se invierte el importe exacto."),
+            ("¿Un valor liquidativo bajo es más barato?", "No. El número de participaciones que compras no importa; lo que importa es cuánto sube o baja el valor liquidativo en porcentaje."),
+        ],
+        "relacionadas": ["comisiones-fondos-inversion", "precio-medio-acciones", "ganancia-perdida-acciones", "fondo-indexado-vs-gestionado"],
+    },
+    {
+        "slug": "rentabilidad-anualizada-dias",
+        "titulo": "Calculadora de rentabilidad anualizada de una inversión de días o meses",
+        "titulo_seo": "Rentabilidad anualizada entre dos fechas (TAE de una inversión)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Convierte la rentabilidad de una inversión mantenida unos días o meses en rentabilidad anual equivalente, compuesta y simple, a partir de las fechas.",
+        "palabras": ["rentabilidad anualizada", "anualizar rentabilidad", "rentabilidad anual equivalente", "rentabilidad entre dos fechas", "anualizar rentabilidad dias", "rentabilidad anualizada formula"],
+        "intro": "Pon cuánto invertiste, cuánto tienes ahora (o cuánto recuperaste al vender) y las fechas de compra y venta.",
+        "campos": [
+            {"id": "ini", "etiqueta": "Valor inicial", "valor": 10000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "fin", "etiqueta": "Valor final", "valor": 10400, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "f1", "etiqueta": "Fecha de compra", "tipo": "fecha", "valor": "2026-01-02"},
+            {"id": "f2", "etiqueta": "Fecha de venta o de hoy", "tipo": "fecha", "valor": "2026-07-01"},
+        ],
+        "calculo": r"""
+if (!(v.ini > 0) || !(v.fin >= 0)) return "Pon el valor inicial y el final.";
+var fe = function (s) { var p = String(s || "").split("-"); return p.length === 3 ? Date.UTC(+p[0], +p[1] - 1, +p[2]) : NaN; };
+var d = Math.round((fe(v.f2) - fe(v.f1)) / 86400000);
+if (!(d > 0)) return "La fecha de venta tiene que ser posterior a la de compra.";
+var r = v.fin / v.ini - 1, ac = Math.pow(v.fin / v.ini, 365 / d) - 1;
+var res = [["Rentabilidad anualizada (compuesta)", ac * 100, "pct"], ["Rentabilidad del periodo", r * 100, "pct"],
+           ["Rentabilidad anualizada simple", r * 365 / d * 100, "pct"], ["Días de inversión", d, "int"],
+           ["Ganancia o pérdida", v.fin - v.ini, "eur"]];
+if (d < 365) res.push(["Aviso", "Con menos de un año, anualizar supone repetir el resultado todo el año; tómalo solo como referencia para comparar.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Anualizar es traducir lo que has ganado en un plazo cualquiera a lo que ganarías en un año al mismo ritmo, para poder comparar inversiones de duraciones distintas. Lo correcto es hacerlo con interés compuesto:</p>
+<code class="formula">anualizada = (valor final / valor inicial)<sup>365 / días</sup> − 1<br>simple = (valor final / valor inicial − 1) · 365 / días</code>
+<h2>Ejemplo</h2>
+<p>Inviertes 10.000 € el 2 de enero y el 1 de julio tienes 10.400 €: son 180 días y un 4 % de ganancia. Anualizado: 1,04<sup>365/180</sup> − 1 = <strong>8,28 %</strong>. La anualizada simple da 4 % · 365 / 180 = 8,11 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La compuesta es la que usan la TAE y los fondos de inversión para plazos de más de un año. Con plazos cortos, cualquier subida o bajada se magnifica: ganar un 2 % en una semana da una anualizada de más del 180 %, que no significa que vayas a ganarlo en un año. Por eso las rentabilidades de menos de un año se suelen dar sin anualizar.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre compuesta y simple?", "La compuesta supone que las ganancias se reinvierten y generan a su vez rentabilidad; la simple, que no. Para menos de un año la compuesta sale mayor si ganas y menos negativa si pierdes."),
+            ("¿Y si he hecho aportaciones por el camino?", "Entonces esta fórmula no vale: usa la TIR o la rentabilidad ponderada por tiempo, que tienen en cuenta cuándo entra y sale el dinero."),
+            ("¿Incluyo los dividendos?", "Sí: súmalos al valor final si los cobraste, para medir la rentabilidad total."),
+        ],
+        "relacionadas": ["crecimiento-anual-cagr", "rentabilidad-inversion", "tir-inversion", "apr-a-apy"],
+    },
+    {
+        "slug": "ahorro-varios-objetivos",
+        "titulo": "Calculadora de ahorro para varios objetivos a la vez",
+        "titulo_seo": "Cuánto ahorrar al mes para varios objetivos con plazos distintos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Escribe tus objetivos de ahorro con su importe y su plazo en meses: te dice cuánto apartar cada mes para cada uno y en total.",
+        "palabras": ["ahorro varios objetivos", "cuanto ahorrar al mes", "planificar ahorro metas", "objetivos de ahorro plazos", "ahorro vacaciones coche entrada", "presupuesto ahorro mensual"],
+        "intro": "Escribe cada objetivo como «importe en meses», separados por punto y coma (por ejemplo, unas vacaciones de 3.000 € en 12 meses). Si el dinero estará en una cuenta remunerada, pon su rentabilidad.",
+        "campos": [
+            {"id": "obj", "etiqueta": "Objetivos (importe en meses)", "tipo": "texto", "valor": "3000 en 12; 10000 en 36; 1500 en 6", "ejemplo": "Por ejemplo: 3000 en 12; 10000 en 36; 1500 en 6"},
+            {"id": "r", "etiqueta": "Rentabilidad anual del dinero ahorrado", "valor": 0, "paso": "any", "min": 0, "max": 20, "unidad": "%"},
+            {"id": "ya", "etiqueta": "Ya ahorrado para estos objetivos", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var partes = String(v.obj || "").split(";"), L = [];
+for (var i = 0; i < partes.length; i++) {
+  var s = partes[i].trim(); if (!s) continue;
+  var m = /^([\d.,\s]+?)\s*(?:€|eur|euros)?\s*(?:en|a)\s*(\d+)\s*(?:meses|mes|m)?$/i.exec(s);
+  if (!m) return "No entiendo «" + s + "». Escribe cada objetivo como «3000 en 12».";
+  var imp = Number(m[1].replace(/[\s.]/g, "").replace(",", ".")), n = Number(m[2]);
+  if (!(imp > 0) || !(n >= 1)) return "Revisa «" + s + "»: el importe y los meses tienen que ser mayores que cero.";
+  L.push([imp, n]);
+}
+if (!L.length) return "Escribe al menos un objetivo, por ejemplo «3000 en 12».";
+var rm = (v.r > 0 ? v.r : 0) / 1200, tot = 0; for (var i = 0; i < L.length; i++) tot += L[i][0];
+var ya = v.ya > 0 ? v.ya : 0, res = [], suma = 0, maxn = 0, aport = 0;
+for (var i = 0; i < L.length; i++) {
+  var falta = L[i][0] - ya * L[i][0] / tot, n = L[i][1];
+  var c = falta <= 0 ? 0 : (rm > 0 ? (falta - ya * L[i][0] / tot * (Math.pow(1 + rm, n) - 1)) * rm / (Math.pow(1 + rm, n) - 1) : falta / n);
+  if (c < 0) c = 0; suma += c; aport += c * n; if (n > maxn) maxn = n;
+  res.push(["Objetivo " + (i + 1) + ": " + L[i][0].toLocaleString("es-ES") + " € en " + n + " meses", c, "eur"]);
+}
+res.unshift(["Total a ahorrar al mes (mientras siguen todos)", suma, "eur"]);
+res.push(["Suma de los objetivos", tot, "eur"], ["Total que aportarás", aport, "eur"], ["Plazo del objetivo más lejano", maxn, "meses"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada objetivo tiene su propia cuota mensual: lo que falta dividido entre los meses que quedan. Si el dinero ahorrado da intereses, la cuota sale algo menor, con la fórmula de una renta que alcanza un valor futuro:</p>
+<code class="formula">sin intereses: cuota = importe / meses<br>con intereses: cuota = importe · i / ((1 + i)<sup>n</sup> − 1), con i = rentabilidad anual / 12</code>
+<p>Lo que ya tengas ahorrado se reparte entre los objetivos en proporción a su importe.</p>
+<h2>Ejemplo</h2>
+<p>Vacaciones de 3.000 € en 12 meses (250 €/mes), la entrada de un coche de 10.000 € en 36 meses (277,78 €/mes) y un ordenador de 1.500 € en 6 meses (250 €/mes): al principio tienes que apartar <strong>777,78 € al mes</strong>. A los 6 meses, al cumplir el primero, bajas a 527,78 €, y al año, a 277,78 €.</p>
+<h2>Cómo usarlo</h2>
+<p>Si el total mensual no te cabe en el presupuesto, alarga el plazo del objetivo menos urgente o rebaja su importe. Guardar cada objetivo en una cuenta o un «apartado» distinto ayuda a no gastar el dinero de uno en otro.</p>
+""",
+        "faq": [
+            ("¿Por qué la cuota total baja con el tiempo?", "Porque cuando cumples un objetivo deja de sumar su cuota. El total del principio es el máximo que tendrás que apartar."),
+            ("¿Qué rentabilidad pongo?", "La de la cuenta o el depósito donde guardes el dinero, después de impuestos si quieres afinar. Para plazos cortos lo prudente es no contar con rentabilidad de la bolsa."),
+            ("¿Puedo poner importes con decimales?", "Sí: escribe 1500,50 en 10. Los puntos de los miles se ignoran."),
+        ],
+        "relacionadas": ["ahorro-objetivo", "tiempo-ahorrar-compra", "presupuesto-mensual", "fondo-de-emergencia"],
+    },
 ]

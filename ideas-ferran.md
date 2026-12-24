@@ -36,8 +36,10 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] lentes-distancia-focal — imagen de una lente delgada: distancia y aumento (ciencia)
 - [x] energia-foton — energía de un fotón según la longitud de onda o la frecuencia (ciencia)
 - [x] velocidad-orbital-escape — velocidad orbital y de escape de un planeta (ciencia)
-- [ ] transformador-espiras — tensión y corriente de un transformador según las espiras (ciencia)
-- [ ] nivel-sonoro-distancia — cuánto baja el ruido en decibelios al alejarse de la fuente (ciencia)
+- [x] transformador-espiras — tensión y corriente de un transformador según las espiras (ciencia)
+- [x] nivel-sonoro-distancia — cuánto baja el ruido en decibelios al alejarse de la fuente (ciencia)
+- [ ] presion-atmosferica-altitud — presión atmosférica y densidad del aire según la altitud (atmósfera estándar) (ciencia)
+- [ ] campo-magnetico-solenoide — campo magnético dentro de un solenoide o una bobina según espiras y corriente (ciencia)
 
 ### Tecnología e informática (tecnologia-e-informatica)
 
@@ -96,7 +98,10 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] turron-casero-proporciones — almendra, miel y azúcar para un turrón casero duro o blando (cocina-y-recetas)
 - [x] roscon-de-reyes-masa — cantidades de la masa del roscón de Reyes según el tamaño (cocina-y-recetas)
 - [x] cerveza-casera-densidad — grados de una cerveza casera a partir de la densidad inicial y final (cocina-y-recetas)
-- [ ] coste-impresion-3d — coste de una pieza impresa en 3D: filamento, luz y desgaste (tecnologia-e-informatica)
+- [x] coste-impresion-3d — (ya existía en Compras y negocio; no se duplica) coste de una pieza impresa en 3D: filamento, luz y desgaste (tecnologia-e-informatica)
+- [ ] tiempo-render-video — cuánto tarda en exportarse un vídeo según la duración, la resolución y los fps de render (tecnologia-e-informatica)
+- [ ] calculadora-cidr-rangos — dividir un rango de IP en subredes CIDR de distintos tamaños (VLSM) (tecnologia-e-informatica)
+- [ ] coste-electrico-servidor — consumo y coste de luz al año de un servidor casero o un NAS (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 
@@ -130,6 +135,9 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] mermelada-fruta-azucar — azúcar y pectina para una mermelada según la fruta (cocina-y-recetas)
 - [x] sous-vide-tiempo — tiempo y temperatura de cocción al vacío según el grosor (cocina-y-recetas)
 - [x] helado-casero-mezcla — proporciones de leche, nata y azúcar para un helado casero (cocina-y-recetas)
+- [ ] coccion-altitud — temperatura de ebullición del agua y ajuste de tiempos de cocción según la altitud (cocina-y-recetas)
+- [ ] rendimiento-fritura-aceite — cuántas veces reutilizar el aceite de freír y cuánto aceite necesita la freidora (cocina-y-recetas)
+- [ ] coste-receta-racion — coste de una receta y precio por ración según lo que pagaste por cada ingrediente (cocina-y-recetas)
 
 ### Deporte y entrenamiento (deporte-y-entrenamiento)
 
@@ -167,6 +175,10 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] presion-neumaticos-bicicleta — presión de las ruedas de la bici según el peso y el ancho de la cubierta (deporte-y-entrenamiento)
 - [x] salto-vertical-potencia — potencia de piernas a partir del salto vertical (fórmula de Sayers) (deporte-y-entrenamiento)
 - [x] ritmo-carrera-desnivel — ritmo equivalente en llano de una carrera con cuestas (deporte-y-entrenamiento)
+- [ ] tiempo-paso-ironman — tiempos de paso y hora de llegada de un ironman o medio según los ritmos de cada tramo (deporte-y-entrenamiento)
+- [ ] velocidad-saque-radar — velocidad de un saque o lanzamiento a partir de la distancia y el tiempo en vídeo (deporte-y-entrenamiento)
+- [ ] carga-aguda-cronica — ratio de carga aguda:crónica (ACWR) para controlar el riesgo de lesión (deporte-y-entrenamiento)
+- [ ] tiempo-natacion-aguas-abiertas — tiempo en una travesía a nado según el ritmo en piscina y la corriente (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 
@@ -205,6 +217,9 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] lena-poder-calorifico — calor que da la leña según la especie y la humedad (jardin-y-campo)
 - [x] pienso-ganado-consumo — pienso o forraje al mes para ovejas, cabras, cerdos o caballos (jardin-y-campo)
 - [x] densidad-siembra-cultivos — plantas por metro cuadrado y semillas para cada cultivo del huerto (jardin-y-campo)
+- [ ] necesidades-riego-eto — litros de riego de un cultivo según la evapotranspiración (ETo) y el coeficiente del cultivo (jardin-y-campo)
+- [ ] fosa-septica-volumen — tamaño de la fosa séptica o del depósito de depuración según las personas de la casa (jardin-y-campo)
+- [ ] corral-gallinas-espacio — metros cuadrados de gallinero, corral y aseladeros según el número de gallinas (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 
