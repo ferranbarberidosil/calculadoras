@@ -910,3 +910,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] color-hex-rgb — descartada
 - [x] tazas-a-gramos — descartada
 - [x] cantidad-pasta-persona — descartada
+- [x] fermentacion-masa-tiempo — publicada el 2026-12-24
+- [x] tiempo-triatlon — publicada el 2026-12-24
+- [x] cadencia-zancada — publicada el 2026-12-24
+- [x] test-rockport — publicada el 2026-12-24
+- [x] carga-entrenamiento-trimp — publicada el 2026-12-24

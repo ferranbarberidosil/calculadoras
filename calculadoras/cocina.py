@@ -1035,4 +1035,59 @@ return res;
         ],
         "relacionadas": ["escalar-receta", "mantequilla-aceite", "calorias-receta"],
     },
+    {
+        "slug": "fermentacion-masa-tiempo",
+        "titulo": "Calculadora del tiempo de levado de una masa",
+        "titulo_seo": "Cuánto tiempo fermentar la masa según la temperatura y la levadura",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Estima cuánto tarda en doblar su volumen una masa de pan o pizza según la levadura que lleva y la temperatura, incluida la fermentación en nevera.",
+        "palabras": ["tiempo de levado", "cuanto tiempo fermentar masa", "fermentacion en frio", "levado pizza nevera", "tiempo fermentacion pan", "masa doble volumen"],
+        "intro": "Pon la harina, la levadura de tu receta y la temperatura de la masa (la de la cocina o la de la nevera). Es una estimación con reglas de panadero.",
+        "campos": [
+            {"id": "harina", "etiqueta": "Harina", "valor": 500, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "tipo", "etiqueta": "Tipo de levadura", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca activa"), ("inst", "Levadura seca instantánea")]},
+            {"id": "lev", "etiqueta": "Levadura", "valor": 10, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "t", "etiqueta": "Temperatura de la masa", "valor": 25, "paso": "any", "unidad": "°C",
+             "ayuda": "Entre 22 y 26 °C es lo habitual en casa; una nevera está a unos 4–5 °C."},
+        ],
+        "calculo": r"""
+if (!(v.harina > 0)) return "Pon los gramos de harina.";
+if (!(v.lev > 0)) return "Pon los gramos de levadura.";
+if (v.t < 2) return "Por debajo de unos 2 °C la levadura casi se detiene: la masa apenas fermentará.";
+if (v.t > 38) return "Por encima de unos 38 °C la levadura sufre y la masa fermenta mal y con sabor ácido. Busca un sitio más fresco.";
+var fac = { fresca: 1, seca: 0.4, inst: 1 / 3 }[v.tipo];
+var pctFresca = v.lev / fac / v.harina * 100;
+var h = 1.25 * (2 / pctFresca) * Math.pow(2, (25 - v.t) / 10);
+var hm = function (x) { var m = Math.round(x * 60); if (m < 60) return m + " min"; var hh = Math.floor(m / 60), mm = m % 60; return hh + " h" + (mm ? " " + mm + " min" : ""); };
+var res = [["Primera fermentación (hasta doblar el volumen)", hm(h), "texto"],
+           ["Segunda fermentación aproximada (formada)", hm(h * 0.6), "texto"],
+           ["Levadura sobre la harina", v.lev / v.harina * 100, "pct"],
+           ["Equivale a levadura fresca", pctFresca, "pct"]];
+if (pctFresca > 5) res.push(["Aviso", "Es mucha levadura: la masa subirá muy rápido y sabrá a levadura. Lo habitual es un 1–3 % de fresca sobre la harina.", "texto"]);
+if (v.t < 10) res.push(["Consejo", "En frío la masa gana sabor. Sácala de la nevera 1–2 horas antes de formarla u hornearla.", "texto"]);
+if (v.t > 30) res.push(["Consejo", "Con tanto calor la masa sube rápido pero gana poco sabor: vigílala y no te fíes solo del reloj.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>De qué depende el levado</h2>
+<p>La levadura se come los azúcares de la harina y suelta gas. Cuanto más levadura y más calor, más rápido sube la masa. La calculadora usa dos reglas de panadero muy extendidas:</p>
+<ul>
+<li><strong>La mitad de levadura, el doble de tiempo</strong> (y al revés).</li>
+<li><strong>Cada 10 °C menos, el tiempo se duplica, aproximadamente</strong>.</li>
+</ul>
+<p>Se parte de una referencia típica: una masa con un 2 % de levadura fresca sobre la harina a 25 °C dobla su volumen en algo más de una hora (1 h 15 min):</p>
+<code class="formula">t ≈ 1,25 h · (2 % / % de levadura fresca) · 2<sup>(25 − T) / 10</sup></code>
+<p>La levadura seca se pasa a fresca con las equivalencias habituales: 1 g de seca activa equivale a 2,5 g de fresca y 1 g de instantánea, a 3 g de fresca.</p>
+<h2>Ejemplo</h2>
+<p>500 g de harina con 10 g de levadura fresca (2 %) a 25 °C: unos <strong>1 h 15 min</strong>. La misma masa con 2 g (0,4 %) en la nevera a 4 °C: 1,25 · 5 · 2<sup>2,1</sup> ≈ <strong>27 horas</strong>, por eso las masas de pizza de nevera llevan tan poca levadura.</p>
+<p>Es una estimación: la harina, la hidratación, la sal y el azúcar también influyen. La mejor guía es la masa: está lista cuando ha doblado el volumen y, al hundir un dedo, el hueco vuelve despacio.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si la masa está lista?", "Cuando ha doblado su volumen y, al presionarla con un dedo enharinado, el hueco se recupera despacio. Si se recupera de golpe le falta; si no se recupera, se ha pasado."),
+            ("¿Vale para masa madre?", "No. La masa madre depende mucho de lo activa que esté, de la proporción y de la temperatura. Como orientación, con un 20 % de masa madre a 25 °C la primera fermentación suele durar entre 4 y 6 horas."),
+            ("¿Qué pasa si fermenta demasiado?", "Se pasa: pierde fuerza, se desinfla al hornearla y sabe ácida o a alcohol. Si lo notas a tiempo, desgasifícala, fórmala de nuevo y deja una segunda fermentación más corta."),
+        ],
+        "relacionadas": ["levadura-fresca-seca", "hidratacion-masa-pan", "masa-madre-proporciones"],
+    },
 ]

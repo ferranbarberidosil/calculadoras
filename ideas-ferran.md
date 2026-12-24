@@ -31,6 +31,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] dilatacion-termica — cuánto se dilata una barra o un líquido al calentarse (ciencia)
 - [x] choque-conservacion-momento — velocidades tras un choque elástico o inelástico (ciencia)
 - [x] ley-coulomb — fuerza eléctrica entre dos cargas (ciencia)
+- [ ] fuerza-centripeta — fuerza y aceleración centrípeta de un giro (ciencia)
+- [ ] plano-inclinado-rozamiento — aceleración y fuerzas en un plano inclinado con rozamiento (ciencia)
+- [ ] lentes-distancia-focal — imagen de una lente delgada: distancia y aumento (ciencia)
+- [ ] energia-foton — energía de un fotón según la longitud de onda o la frecuencia (ciencia)
+- [ ] velocidad-orbital-escape — velocidad orbital y de escape de un planeta (ciencia)
 
 ### Tecnología e informática (tecnologia-e-informatica)
 
@@ -57,6 +62,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] almacenamiento-grabador-camaras — disco duro necesario para grabar cámaras de vigilancia X días (tecnologia-e-informatica)
 - [x] hash-sha256 — calcular el hash SHA-256 o MD5 de un texto (tecnologia-e-informatica)
 - [x] alcance-wifi-paredes — pérdida de señal wifi según la distancia y las paredes (tecnologia-e-informatica)
+- [ ] poe-presupuesto-switch — potencia PoE necesaria en un switch según las cámaras, puntos de acceso y teléfonos (tecnologia-e-informatica)
+- [ ] trafico-web-hosting — transferencia mensual (GB) de una web según las visitas y el peso de las páginas (tecnologia-e-informatica)
+- [ ] tiempo-transferencia-usb — cuánto tarda en copiarse un archivo por USB 2.0, 3.0, Thunderbolt o red (tecnologia-e-informatica)
+- [ ] expresion-cron — explicar una expresión cron y las próximas ejecuciones (tecnologia-e-informatica)
+- [ ] generador-uuid — generar UUID v4 aleatorios (tecnologia-e-informatica)
 
 ### Cocina y recetas (cocina-y-recetas)
 
@@ -84,7 +94,12 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] temperatura-caramelo-azucar — puntos del almíbar y el caramelo según la temperatura (cocina-y-recetas)
 - [x] sustituir-huevos — cómo sustituir los huevos de una receta (cantidades) (cocina-y-recetas)
 - [x] cantidad-pasta-persona — gramos de pasta, arroz o legumbre por persona (cocina-y-recetas)
-- [ ] fermentacion-masa-tiempo — tiempo de levado de una masa según la temperatura y la levadura (cocina-y-recetas)
+- [x] fermentacion-masa-tiempo — tiempo de levado de una masa según la temperatura y la levadura (cocina-y-recetas)
+- [ ] masa-pizza-bolas — harina, agua, sal y levadura para N bolas de pizza de un peso (cocina-y-recetas)
+- [ ] cafe-cold-brew — proporción de café y agua y tiempo para un cold brew (cocina-y-recetas)
+- [ ] mermelada-fruta-azucar — azúcar y pectina para una mermelada según la fruta (cocina-y-recetas)
+- [ ] sous-vide-tiempo — tiempo y temperatura de cocción al vacío según el grosor (cocina-y-recetas)
+- [ ] helado-casero-mezcla — proporciones de leche, nata y azúcar para un helado casero (cocina-y-recetas)
 
 ### Deporte y entrenamiento (deporte-y-entrenamiento)
 
@@ -108,10 +123,10 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] puntuacion-elo — cambio de puntuación Elo tras una partida (deporte-y-entrenamiento)
 - [x] clasificacion-liga-puntos — puntos necesarios para ganar o salvarse en una liga (deporte-y-entrenamiento)
 - [x] tamano-raqueta-padel — peso y tamaño de pala de pádel o raqueta según el jugador (deporte-y-entrenamiento)
-- [ ] tiempo-triatlon — tiempo total de un triatlón según tus ritmos y transiciones (deporte-y-entrenamiento)
-- [ ] cadencia-zancada — cadencia y longitud de zancada al correr (deporte-y-entrenamiento)
-- [ ] carga-entrenamiento-trimp — carga de entrenamiento (TRIMP) según la frecuencia cardiaca (deporte-y-entrenamiento)
-- [ ] test-rockport — VO2 máx. con el test de caminata de Rockport (deporte-y-entrenamiento)
+- [x] tiempo-triatlon — tiempo total de un triatlón según tus ritmos y transiciones (deporte-y-entrenamiento)
+- [x] cadencia-zancada — cadencia y longitud de zancada al correr (deporte-y-entrenamiento)
+- [x] carga-entrenamiento-trimp — carga de entrenamiento (TRIMP) según la frecuencia cardiaca (deporte-y-entrenamiento)
+- [x] test-rockport — VO2 máx. con el test de caminata de Rockport (deporte-y-entrenamiento)
 - [ ] peso-mochila-senderismo — peso máximo recomendado de la mochila según tu peso (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)

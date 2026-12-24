@@ -930,4 +930,225 @@ return [["Peso recomendado (sin cordaje)", tlo + " a " + thi + " g", "texto"], [
         ],
         "relacionadas": ["puntuacion-elo", "calorias-quemadas", "clasificacion-liga-puntos"],
     },
+    {
+        "slug": "tiempo-triatlon",
+        "titulo": "Calculadora de tiempo de triatlón",
+        "titulo_seo": "Calculadora de triatlón: tiempo total con natación, bici, carrera y transiciones",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo en un triatlón sprint, olímpico, medio Ironman o Ironman según tu ritmo de natación, tu velocidad en bici, tu ritmo a pie y las transiciones.",
+        "palabras": ["calculadora triatlon", "tiempo triatlon olimpico", "tiempo ironman", "triatlon sprint tiempo", "medio ironman tiempo", "transiciones triatlon"],
+        "intro": "Elige la distancia y pon tus ritmos previstos en cada segmento y lo que tardas en las transiciones.",
+        "campos": [
+            {"id": "dist", "etiqueta": "Distancia", "tipo": "opciones", "valor": "olimpico",
+             "opciones": [("supersprint", "Supersprint (400 m / 10 km / 2,5 km)"), ("sprint", "Sprint (750 m / 20 km / 5 km)"),
+                          ("olimpico", "Olímpico (1,5 km / 40 km / 10 km)"), ("medio", "Medio Ironman 70.3 (1,9 km / 90 km / 21,1 km)"),
+                          ("ironman", "Ironman (3,8 km / 180 km / 42,2 km)"), ("otra", "Otra: pongo las distancias")]},
+            {"id": "dn", "etiqueta": "Distancia de natación", "valor": 1500, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"dist": {"supersprint": None, "sprint": None, "olimpico": None, "medio": None, "ironman": None}}},
+            {"id": "db", "etiqueta": "Distancia en bici", "valor": 40, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"dist": {"supersprint": None, "sprint": None, "olimpico": None, "medio": None, "ironman": None}}},
+            {"id": "dc", "etiqueta": "Distancia de carrera", "valor": 10, "paso": "any", "min": 0, "unidad": "km",
+             "segun": {"dist": {"supersprint": None, "sprint": None, "olimpico": None, "medio": None, "ironman": None}}},
+            {"id": "nm", "etiqueta": "Ritmo de natación: minutos por 100 m", "valor": 2, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "ns", "etiqueta": "Ritmo de natación: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "vb", "etiqueta": "Velocidad media en bici", "valor": 30, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "cm", "etiqueta": "Ritmo de carrera: minutos por km", "valor": 5, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "cs", "etiqueta": "Ritmo de carrera: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "t1", "etiqueta": "Transición 1 (agua a bici)", "valor": 3, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "t2", "etiqueta": "Transición 2 (bici a carrera)", "valor": 2, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var D = { supersprint: [400, 10, 2.5], sprint: [750, 20, 5], olimpico: [1500, 40, 10], medio: [1900, 90, 21.0975], ironman: [3800, 180, 42.195] };
+var d = v.dist === "otra" ? [v.dn, v.db, v.dc] : D[v.dist];
+var rn = v.nm * 60 + v.ns, rc = v.cm * 60 + v.cs;
+if (d[0] < 0 || d[1] < 0 || d[2] < 0) return "Las distancias no pueden ser negativas.";
+if (d[0] > 0 && !(rn > 0)) return "Pon tu ritmo de natación.";
+if (d[1] > 0 && !(v.vb > 0)) return "Pon tu velocidad en bici.";
+if (d[2] > 0 && !(rc > 0)) return "Pon tu ritmo de carrera.";
+if (v.t1 < 0 || v.t2 < 0) return "Las transiciones no pueden ser negativas.";
+var sn = d[0] / 100 * rn, sb = d[1] > 0 ? d[1] / v.vb * 3600 : 0, sc = d[2] * rc, st = (v.t1 + v.t2) * 60;
+var tot = sn + sb + sc + st;
+var hms = function (s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; };
+return [["Tiempo total", hms(tot), "texto"], ["Natación", hms(sn), "texto"], ["Bici", hms(sb), "texto"],
+        ["Carrera a pie", hms(sc), "texto"], ["Transiciones", hms(st), "texto"],
+        ["Peso de la bici en el tiempo total", tot > 0 ? sb / tot * 100 : 0, "pct"],
+        ["Velocidad media global (km/h)", tot > 0 ? (d[0] / 1000 + d[1] + d[2]) / (tot / 3600) : 0, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el tiempo de un triatlón</h2>
+<p>El tiempo final es la suma de los tres segmentos y de las dos transiciones, que en triatlón cuentan dentro del tiempo:</p>
+<code class="formula">Total = natación + T1 + bici + T2 + carrera</code>
+<ul>
+<li><strong>Natación</strong>: metros / 100 · ritmo por 100 m.</li>
+<li><strong>Bici</strong>: kilómetros / velocidad media.</li>
+<li><strong>Carrera</strong>: kilómetros · ritmo por kilómetro.</li>
+</ul>
+<p>Las distancias son las oficiales de cada formato: sprint 750 m, 20 km y 5 km; olímpico 1,5 km, 40 km y 10 km; medio Ironman 1,9 km, 90 km y 21,1 km, e Ironman 3,8 km, 180 km y 42,2 km.</p>
+<h2>Ejemplo</h2>
+<p>En un olímpico, nadando a 2:00 por 100 m (30 min), rodando a 30 km/h (1 h 20 min), corriendo a 5:00/km (50 min) y con 5 minutos de transiciones, el tiempo total es <strong>2:45:00</strong>.</p>
+<p>Ten en cuenta que en la carrera a pie, después de la bici, se suele ir algo más lento que en una carrera aislada, sobre todo en las distancias largas.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en un triatlón olímpico?", "Un triatleta popular suele terminar entre 2 h 30 min y 3 h 15 min. Los profesionales bajan de 1 h 50 min."),
+            ("¿Cuánto duran las transiciones?", "En un sprint u olímpico, entre 1 y 4 minutos cada una para un popular. En un Ironman, con cambio de ropa, pueden pasar de 5 minutos."),
+            ("¿Qué ritmo de carrera pongo?", "El que esperas llevar después de la bici, no el de tu mejor 10 km. Una referencia es sumar entre 10 y 30 segundos por kilómetro a tu ritmo de carrera habitual."),
+        ],
+        "relacionadas": ["ritmo-natacion", "ritmo-carrera", "prediccion-tiempo-maraton", "calorias-ciclismo"],
+    },
+    {
+        "slug": "cadencia-zancada",
+        "titulo": "Calculadora de cadencia y longitud de zancada al correr",
+        "titulo_seo": "Cadencia de carrera y longitud de zancada: pasos por minuto",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu longitud de zancada con el ritmo y la cadencia, o tu cadencia (pasos por minuto) con los pasos, la distancia y el tiempo de una carrera.",
+        "palabras": ["cadencia carrera", "longitud de zancada", "pasos por minuto correr", "cadencia 180", "zancada running", "calcular cadencia"],
+        "intro": "Elige qué datos tienes: tu ritmo y tu cadencia (por ejemplo, del reloj) o los pasos, la distancia y el tiempo de una carrera.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Conozco", "tipo": "opciones", "valor": "ritmo",
+             "opciones": [("ritmo", "Mi ritmo y mi cadencia"), ("pasos", "Los pasos, la distancia y el tiempo")]},
+            {"id": "rm", "etiqueta": "Ritmo: minutos por km", "valor": 5, "paso": 1, "min": 0, "unidad": "min", "segun": {"modo": {"pasos": None}}},
+            {"id": "rs", "etiqueta": "Ritmo: segundos", "valor": 30, "paso": 1, "min": 0, "max": 59, "unidad": "s", "segun": {"modo": {"pasos": None}}},
+            {"id": "cad", "etiqueta": "Cadencia", "valor": 170, "paso": "any", "min": 0, "unidad": "pasos/min", "segun": {"modo": {"pasos": None}}},
+            {"id": "np", "etiqueta": "Pasos totales", "valor": 8500, "paso": 1, "min": 0, "segun": {"modo": {"ritmo": None}}},
+            {"id": "km", "etiqueta": "Distancia", "valor": 9, "paso": "any", "min": 0, "unidad": "km", "segun": {"modo": {"ritmo": None}}},
+            {"id": "min", "etiqueta": "Tiempo", "valor": 50, "paso": "any", "min": 0, "unidad": "min", "segun": {"modo": {"ritmo": None}}},
+            {"id": "alt", "etiqueta": "Tu altura (opcional)", "valor": 175, "paso": "any", "min": 0, "unidad": "cm",
+             "ayuda": "Para comparar la zancada con tu estatura. Pon 0 si no quieres."},
+        ],
+        "calculo": r"""
+var cad, paso, vel;
+if (v.modo === "ritmo") {
+  var r = v.rm * 60 + v.rs;
+  if (!(r > 0)) return "Pon tu ritmo por kilómetro.";
+  if (!(v.cad > 0)) return "Pon tu cadencia en pasos por minuto.";
+  vel = 1000 / r * 60; cad = v.cad; paso = vel / cad;
+} else {
+  if (!(v.np > 0) || !(v.km > 0) || !(v.min > 0)) return "Pon los pasos, la distancia y el tiempo.";
+  cad = v.np / v.min; paso = v.km * 1000 / v.np; vel = v.km * 1000 / v.min;
+}
+var rkm = 1000 / vel * 60, rmin = Math.floor(rkm / 60), rseg = Math.round(rkm % 60);
+if (rseg === 60) { rmin++; rseg = 0; }
+var res = [["Longitud de cada paso (m)", paso, "num"], ["Longitud de zancada completa, dos pasos (m)", paso * 2, "num"],
+           ["Cadencia (pasos por minuto)", cad, "num"], ["Ritmo", rmin + ":" + (rseg < 10 ? "0" : "") + rseg + " min/km", "texto"],
+           ["Velocidad (km/h)", vel * 60 / 1000, "num"], ["Pasos por kilómetro", 1000 / paso, "int"]];
+if (v.alt > 0) res.push(["Paso respecto a tu altura", paso / (v.alt / 100) * 100, "pct"]);
+res.push(["Paso con 180 pasos/min al mismo ritmo (m)", vel / 180, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Velocidad = cadencia × longitud de paso</h2>
+<p>Al correr solo hay dos formas de ir más rápido: dar más pasos por minuto (cadencia) o dar pasos más largos. Las dos están ligadas por la velocidad:</p>
+<code class="formula">Longitud de paso (m) = velocidad (m/min) / cadencia (pasos/min)</code>
+<p>En español se suele llamar «zancada» a cada paso, aunque en biomecánica la zancada completa son dos pasos (de un pie al mismo pie). La calculadora da las dos.</p>
+<h2>¿Qué cadencia es buena?</h2>
+<p>La cifra de 180 pasos por minuto se popularizó a partir de observaciones de corredores de élite en competición. Muchos corredores populares están entre 155 y 175. No hay una cadencia ideal para todos: depende de la altura, la velocidad y la técnica. Subirla un 5–10 % suele acortar el paso y reducir el impacto, algo útil si tiendes a apoyar el talón muy por delante del cuerpo.</p>
+<h2>Ejemplo</h2>
+<p>A 5:30 min/km vas a 181,8 m por minuto. Con una cadencia de 170, cada paso mide 181,8 / 170 = <strong>1,07 m</strong>, y la zancada completa, 2,14 m.</p>
+""",
+        "faq": [
+            ("¿Cómo mido mi cadencia?", "La mayoría de relojes deportivos la miden. Sin reloj, cuenta las veces que apoya un pie en 30 segundos y multiplica por 4."),
+            ("¿Tengo que correr a 180 pasos por minuto?", "No es obligatorio. Es una referencia, no una regla. Si quieres subir la cadencia, hazlo poco a poco, un 5 % cada vez."),
+            ("¿La cadencia cambia con la velocidad?", "Sí, aunque poco: al acelerar se alarga sobre todo el paso, y la cadencia sube algo menos."),
+        ],
+        "relacionadas": ["ritmo-carrera", "velocidad-a-ritmo", "prediccion-tiempo-maraton"],
+    },
+    {
+        "slug": "test-rockport",
+        "titulo": "Calculadora de VO2 máx. con el test de Rockport (caminando)",
+        "titulo_seo": "Test de Rockport: VO2 máx. caminando una milla",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu VO2 máx. con el test de caminata de Rockport: una milla (1609 m) caminando lo más rápido posible, con tu tiempo, pulso, peso, edad y sexo.",
+        "palabras": ["test de rockport", "vo2 max caminando", "test de la milla", "rockport walking test", "consumo maximo de oxigeno", "prueba de caminata"],
+        "intro": "Camina una milla (1609 m) lo más rápido que puedas sin correr y mide tu pulso al terminar. Pon los datos y verás tu VO2 máx. estimado.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "edad", "etiqueta": "Edad", "valor": 40, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "peso", "etiqueta": "Peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "tm", "etiqueta": "Tiempo en la milla: minutos", "valor": 15, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "ts", "etiqueta": "Tiempo en la milla: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "fc", "etiqueta": "Pulso al terminar", "valor": 140, "paso": 1, "min": 0, "unidad": "lpm",
+             "ayuda": "Tómalo justo al acabar: cuenta 15 segundos y multiplica por 4, o usa un pulsómetro."},
+        ],
+        "calculo": r"""
+var t = v.tm + v.ts / 60;
+if (!(v.edad > 0) || !(v.peso > 0)) return "Pon tu edad y tu peso.";
+if (!(t > 0)) return "Pon el tiempo que tardaste en la milla.";
+if (!(v.fc > 0)) return "Pon tu pulso al terminar.";
+if (v.edad < 18) return "El test de Rockport está pensado para adultos (se validó con personas de 30 a 69 años).";
+var lb = v.peso * 2.20462;
+var vo2 = 132.853 - 0.0769 * lb - 0.3877 * v.edad + 6.315 * (v.sexo === "h" ? 1 : 0) - 3.2649 * t - 0.1565 * v.fc;
+if (!(vo2 > 0)) return "Con esos datos sale un valor imposible: revisa el tiempo y el pulso.";
+var res = [["VO2 máx. estimado (ml/kg/min)", vo2, "num"], ["Capacidad aeróbica en METs", vo2 / 3.5, "num"],
+           ["Oxígeno máximo (litros/min)", vo2 * v.peso / 1000, "num"],
+           ["Velocidad de la caminata (km/h)", 1.609344 / (t / 60), "num"]];
+if (v.fc < 120) res.push(["Aviso", "Con el pulso por debajo de 120 lpm el test pierde precisión: probablemente no caminaste lo bastante rápido.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se hace el test de Rockport</h2>
+<p>Se camina una milla (1609 m) en terreno llano, por ejemplo cuatro vueltas a una pista de atletismo, lo más rápido posible sin llegar a correr. Al terminar se anota el tiempo y se mide el pulso enseguida. Es una prueba suave, pensada para personas sedentarias o mayores que no pueden hacer un test de carrera.</p>
+<h2>Fórmula</h2>
+<p>La ecuación de Kline y colaboradores (1987) estima el consumo máximo de oxígeno:</p>
+<code class="formula">VO2 máx = 132,853 − 0,0769 · peso (lb) − 0,3877 · edad + 6,315 · sexo − 3,2649 · tiempo (min) − 0,1565 · pulso</code>
+<p>Sexo vale 1 para hombres y 0 para mujeres. El peso va en libras (1 kg = 2,2046 lb). El error típico de la estimación es de unos ±5 ml/kg/min.</p>
+<h2>Ejemplo</h2>
+<p>Un hombre de 40 años y 70 kg (154,3 lb) que camina la milla en 15 minutos y acaba con 140 pulsaciones: 132,853 − 11,87 − 15,51 + 6,315 − 48,97 − 21,91 = <strong>40,9 ml/kg/min</strong>.</p>
+<p>El VO2 máx. mide la capacidad aeróbica: cuánto oxígeno puede usar tu cuerpo por minuto y por kilo. Cuanto más alto, mejor forma física de resistencia. Lo más útil es compararte contigo mismo: si repites el test cada pocos meses, verás tu progreso.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay con el test de Cooper?", "El de Cooper se hace corriendo 12 minutos a tope y es más exigente. El de Rockport se hace caminando, así que vale para personas con poca forma física o que no pueden correr."),
+            ("¿Por qué hay que caminar lo más rápido posible?", "La fórmula supone un esfuerzo alto. Si vas paseando, el pulso queda bajo y el resultado sale poco fiable."),
+            ("¿Es seguro?", "Es una prueba moderada, pero si tienes alguna enfermedad cardiaca, hipertensión o llevas mucho tiempo sin hacer ejercicio, consulta antes con tu médico."),
+        ],
+        "relacionadas": ["vo2max-cooper", "zonas-frecuencia-cardiaca", "marcha-nordica-pasos"],
+    },
+    {
+        "slug": "carga-entrenamiento-trimp",
+        "titulo": "Calculadora de carga de entrenamiento (TRIMP)",
+        "titulo_seo": "TRIMP de Banister: carga de entrenamiento con la frecuencia cardiaca",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el TRIMP de Banister de una sesión con su duración y tu frecuencia cardiaca media, en reposo y máxima, y la carga semanal si repites sesiones.",
+        "palabras": ["trimp", "carga de entrenamiento", "trimp banister", "impulso de entrenamiento", "carga interna entrenamiento", "frecuencia cardiaca carga"],
+        "intro": "Pon cuánto duró la sesión, tu pulso medio y tus pulsaciones en reposo y máximas. El TRIMP sirve para comparar la carga de sesiones distintas.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "dur", "etiqueta": "Duración de la sesión", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "fcm", "etiqueta": "Frecuencia cardiaca media de la sesión", "valor": 150, "paso": 1, "min": 0, "unidad": "lpm"},
+            {"id": "fcr", "etiqueta": "Frecuencia cardiaca en reposo", "valor": 60, "paso": 1, "min": 0, "unidad": "lpm"},
+            {"id": "fcx", "etiqueta": "Frecuencia cardiaca máxima", "valor": 190, "paso": 1, "min": 0, "unidad": "lpm",
+             "ayuda": "La tuya medida, o aproximadamente 220 menos tu edad."},
+            {"id": "ses", "etiqueta": "Sesiones como esta a la semana (opcional)", "valor": 3, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.dur > 0)) return "Pon la duración de la sesión.";
+if (!(v.fcx > v.fcr) || !(v.fcr > 0)) return "La frecuencia máxima tiene que ser mayor que la de reposo.";
+if (v.fcm <= v.fcr) return "El pulso medio tiene que ser mayor que el de reposo.";
+if (v.fcm > v.fcx) return "El pulso medio no puede ser mayor que el máximo.";
+var x = (v.fcm - v.fcr) / (v.fcx - v.fcr);
+var y = v.sexo === "h" ? 0.64 * Math.exp(1.92 * x) : 0.86 * Math.exp(1.67 * x);
+var trimp = v.dur * x * y;
+var nivel = trimp < 50 ? "Suave" : trimp < 100 ? "Moderada" : trimp < 200 ? "Alta" : "Muy alta";
+var res = [["TRIMP de la sesión", trimp, "num"], ["Carga orientativa", nivel, "texto"],
+           ["Reserva de frecuencia cardiaca usada", x * 100, "pct"],
+           ["TRIMP por minuto", y * x, "num"]];
+if (v.ses > 0) res.push(["Carga semanal (TRIMP)", trimp * v.ses, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es el TRIMP</h2>
+<p>El TRIMP (impulso de entrenamiento) lo propuso Eric Banister en los años setenta para medir la carga interna de una sesión con un solo número, combinando cuánto dura y lo intensa que es para tu corazón.</p>
+<h2>Fórmula de Banister</h2>
+<code class="formula">TRIMP = duración (min) · ΔFC · 0,64 · e<sup>1,92 · ΔFC</sup></code>
+<p>ΔFC es la fracción de la reserva de frecuencia cardiaca que usas: (FC media − FC reposo) / (FC máxima − FC reposo). Para mujeres se usan 0,86 y 1,67 en lugar de 0,64 y 1,92. El factor exponencial hace que el tiempo a alta intensidad pese mucho más que el tiempo suave.</p>
+<h2>Ejemplo</h2>
+<p>Un hombre con 60 pulsaciones en reposo y 190 de máxima entrena 60 minutos con una media de 150: ΔFC = 90 / 130 = 0,692. TRIMP = 60 · 0,692 · 0,64 · e<sup>1,329</sup> ≈ <strong>100</strong>.</p>
+<p>La escala de carga (suave por debajo de 50, moderada hasta 100, alta hasta 200 y muy alta por encima) es solo orientativa. El TRIMP es más útil para comparar tus propias sesiones y vigilar que la carga semanal no suba de golpe.</p>
+""",
+        "faq": [
+            ("¿Para qué sirve el TRIMP?", "Para comparar sesiones distintas (un rodaje largo y suave frente a unas series cortas) y controlar cómo evoluciona tu carga semana a semana."),
+            ("¿Vale para entrenamientos de fuerza?", "Poco. El pulso refleja mal la carga de las pesas o de los ejercicios muy cortos. El TRIMP funciona mejor en deportes de resistencia."),
+            ("¿Y si la sesión tiene partes muy distintas?", "Con la frecuencia media se pierde detalle. Para unas series es más preciso calcular el TRIMP de cada parte y sumarlos."),
+        ],
+        "relacionadas": ["zonas-frecuencia-cardiaca", "volumen-entrenamiento", "ritmo-series-entrenamiento"],
+    },
 ]
