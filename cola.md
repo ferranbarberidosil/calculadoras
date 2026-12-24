@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] campo-electrico-carga-puntual — campo eléctrico y potencial de una carga puntual (ciencia)
-- [ ] ley-de-dalton-presiones-parciales — presiones parciales de una mezcla de gases con la ley de Dalton (ciencia)
-- [ ] calorias-futbol-baloncesto — calorías jugando un partido de fútbol, baloncesto, balonmano o vóley (deporte-y-entrenamiento)
-- [ ] km-esfuerzo-trail — kilómetros esfuerzo y tiempo estimado de una carrera de montaña según el desnivel (deporte-y-entrenamiento)
-- [ ] volumen-silo-ensilado — toneladas de ensilado que caben en un silo de trinchera o de torre y para cuántos días de ganado da (jardin-y-campo)
 - [ ] diametro-tuberia-riego — diámetro de tubería de riego necesario según el caudal y pérdida de carga (jardin-y-campo)
 - [ ] hanegadas-tahullas-a-hectareas — pasar hanegadas, tahúllas, mojadas y cuarteradas a hectáreas y metros cuadrados (jardin-y-campo)
 - [ ] contador-caracteres-sms — cuántos SMS ocupa un mensaje según los caracteres y las tildes o emojis (tecnologia-e-informatica)
@@ -1208,3 +1203,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tamano-imagen-proyector — publicada el 2026-12-24
 - [x] ley-de-henry-solubilidad — publicada el 2026-12-24
 - [x] equivalencia-masa-energia — publicada el 2026-12-24
+- [x] campo-electrico-carga-puntual — publicada el 2026-12-24
+- [x] ley-de-dalton-presiones-parciales — publicada el 2026-12-24
+- [x] calorias-futbol-baloncesto — publicada el 2026-12-24
+- [x] km-esfuerzo-trail — publicada el 2026-12-24
+- [x] volumen-silo-ensilado — publicada el 2026-12-24

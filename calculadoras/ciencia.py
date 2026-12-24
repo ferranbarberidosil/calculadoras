@@ -3794,4 +3794,90 @@ return [["Energía (J)", g(E), "texto"], ["Energía (kWh)", g(E / 3.6e6), "texto
         ],
         "relacionadas": ["energia-foton", "desintegracion-radiactiva", "potencia-electrica-energia", "efecto-fotoelectrico"],
     },
+{
+        "slug": "campo-electrico-carga-puntual",
+        "titulo": "Calculadora de campo eléctrico y potencial de una carga puntual",
+        "titulo_seo": "Campo eléctrico y potencial eléctrico de una carga puntual a una distancia",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la intensidad del campo eléctrico (N/C) y el potencial (V) que crea una carga puntual a una distancia, en el vacío o en otro medio.",
+        "palabras": ["campo electrico carga puntual", "intensidad de campo electrico", "potencial electrico formula", "calcular campo electrico", "campo electrico n/c", "potencial electrico carga puntual ejercicios"],
+        "intro": "Pon la carga en microculombios (con signo menos si es negativa) y la distancia al punto. En el aire, deja la permitividad relativa en 1.",
+        "campos": [
+            {"id": "q", "etiqueta": "Carga", "valor": 2, "paso": "any", "unidad": "µC"},
+            {"id": "r", "etiqueta": "Distancia al punto", "valor": 0.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "er", "etiqueta": "Permitividad relativa del medio", "valor": 1, "paso": "any", "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.r > 0)) return "Pon una distancia mayor que 0.";
+if (!(v.er >= 1)) return "La permitividad relativa tiene que ser 1 o más (1 en el vacío o el aire, unos 80 en el agua).";
+if (v.q === 0) return "Pon una carga distinta de 0.";
+var k = 8.9875517923e9, q = v.q * 1e-6;
+var E = k * Math.abs(q) / (v.er * v.r * v.r), V = k * q / (v.er * v.r);
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+return [["Intensidad del campo eléctrico (N/C)", g(E), "texto"], ["Potencial eléctrico (V)", g(V), "texto"],
+        ["Sentido del campo", q > 0 ? "Hacia fuera de la carga (se aleja)" : "Hacia la carga (apunta a ella)", "texto"],
+        ["Fuerza sobre un electrón en ese punto (N)", g(E * 1.602176634e-19), "texto"],
+        ["Energía potencial de 1 µC en ese punto (J)", g(V * 1e-6), "texto"]];
+""",
+        "explicacion": """
+<h2>Las fórmulas</h2>
+<p>Una carga puntual q crea a su alrededor un campo eléctrico que disminuye con el cuadrado de la distancia, y un potencial que disminuye con la distancia:</p>
+<code class="formula">E = k × |q| / (ε<sub>r</sub> × r²)<br>V = k × q / (ε<sub>r</sub> × r)<br>k = 8,98755·10⁹ N·m²/C²</code>
+<p>ε<sub>r</sub> es la permitividad relativa del medio: 1 en el vacío (el aire, 1,0006, casi igual), unos 80 en el agua y entre 2 y 10 en plásticos y vidrios. El campo es un vector: si la carga es positiva apunta hacia fuera, y si es negativa, hacia la carga. El potencial es un número con signo.</p>
+<h2>Ejemplo</h2>
+<p>Una carga de 2 µC a 0,5 m en el aire: E = 8,98755·10⁹ × 2·10⁻⁶ / 0,25 = <strong>71.900 N/C</strong>, y V = 8,98755·10⁹ × 2·10⁻⁶ / 0,5 = 35.950 V.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El campo es la fuerza que notaría una carga de 1 culombio puesta en ese punto: multiplicado por otra carga da la fuerza de Coulomb. El potencial es la energía por culombio: multiplicado por una carga da su energía potencial. Si hay varias cargas, los campos se suman como vectores y los potenciales como números.</p>
+""",
+        "faq": [
+            ("¿Cuál es la fórmula del campo eléctrico de una carga puntual?", "E = k·q / r², con k = 8,99·10⁹ N·m²/C², la carga en culombios y la distancia en metros. Sale en N/C (o V/m, que es lo mismo)."),
+            ("¿Qué diferencia hay entre campo y potencial eléctrico?", "El campo es un vector que indica la fuerza por unidad de carga; el potencial es un escalar que indica la energía por unidad de carga. El campo baja con 1/r² y el potencial con 1/r."),
+            ("¿Por qué el campo es menor en el agua?", "Porque las moléculas del agua se orientan y apantallan la carga: su permitividad relativa es de unos 80, así que el campo es unas 80 veces menor que en el vacío."),
+        ],
+        "relacionadas": ["ley-coulomb", "carga-condensador-rc", "fuerza-gravitatoria", "campo-magnetico-solenoide"],
+    },
+    {
+        "slug": "ley-de-dalton-presiones-parciales",
+        "titulo": "Calculadora de la ley de Dalton: presiones parciales de una mezcla de gases",
+        "titulo_seo": "Ley de Dalton: presión parcial de cada gas de una mezcla y fracción molar",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fracción molar y la presión parcial de cada gas de una mezcla de hasta cuatro gases con la ley de Dalton, a partir de la presión total.",
+        "palabras": ["ley de dalton", "presiones parciales", "ley de dalton ejercicios", "presion parcial de un gas", "fraccion molar presion parcial", "presion parcial oxigeno"],
+        "intro": "Pon la presión total en la unidad que quieras (atm, bar, kPa, mmHg): las presiones parciales salen en la misma. Las cantidades pueden ser moles, gramos convertidos a moles o porcentajes en volumen.",
+        "campos": [
+            {"id": "pt", "etiqueta": "Presión total de la mezcla", "valor": 1, "paso": "any", "min": 0},
+            {"id": "n1", "etiqueta": "Moles o % del gas 1", "valor": 78, "paso": "any", "min": 0},
+            {"id": "n2", "etiqueta": "Moles o % del gas 2", "valor": 21, "paso": "any", "min": 0},
+            {"id": "n3", "etiqueta": "Moles o % del gas 3", "valor": 1, "paso": "any", "min": 0},
+            {"id": "n4", "etiqueta": "Moles o % del gas 4 (opcional)", "valor": 0, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.pt > 0)) return "Pon la presión total.";
+var n = [v.n1, v.n2, v.n3, v.n4];
+if (n.some(function (x) { return x < 0; })) return "Las cantidades no pueden ser negativas.";
+var tot = n.reduce(function (a, b) { return a + b; }, 0);
+if (!(tot > 0)) return "Pon la cantidad de al menos un gas.";
+var r = [];
+n.forEach(function (x, i) { if (x > 0) { r.push(["Presión parcial del gas " + (i + 1), x / tot * v.pt, "num"]); } });
+n.forEach(function (x, i) { if (x > 0) { r.push(["Fracción molar del gas " + (i + 1), x / tot * 100, "pct"]); } });
+r.push(["Cantidad total (moles o %)", tot, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>La ley de Dalton</h2>
+<p>En una mezcla de gases que no reaccionan entre sí, cada gas ejerce la presión que tendría si ocupara él solo todo el recipiente (su presión parcial), y la presión total es la suma de todas:</p>
+<code class="formula">P<sub>total</sub> = P₁ + P₂ + P₃ + …<br>P<sub>i</sub> = x<sub>i</sub> × P<sub>total</sub>&nbsp;&nbsp;&nbsp;x<sub>i</sub> = n<sub>i</sub> / n<sub>total</sub></code>
+<p>x<sub>i</sub> es la fracción molar: los moles de ese gas entre los moles totales. En gases ideales, el porcentaje en volumen es igual a la fracción molar, por eso puedes poner porcentajes.</p>
+<h2>Ejemplo</h2>
+<p>El aire seco tiene un 78 % de nitrógeno, un 21 % de oxígeno y un 1 % de argón. A 1 atm, la presión parcial del oxígeno es 0,21 × 1 = <strong>0,21 atm</strong>; la del nitrógeno, 0,78 atm, y la del argón, 0,01 atm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La presión parcial es la que cuenta para respirar, para la solubilidad de un gas (ley de Henry) y para las reacciones. En buceo, al bajar a 10 m la presión total se duplica a 2 bar y el oxígeno del aire pasa a 0,42 bar; por encima de 1,4–1,6 bar de oxígeno hay riesgo de toxicidad. Si recoges un gas sobre agua, resta la presión de vapor del agua a la presión total.</p>
+""",
+        "faq": [
+            ("¿Qué dice la ley de Dalton?", "Que la presión total de una mezcla de gases es la suma de las presiones parciales de cada gas, y que cada presión parcial es la fracción molar del gas por la presión total."),
+            ("¿Cuál es la presión parcial del oxígeno en el aire?", "Unas 0,21 atm (21,2 kPa) a nivel del mar. A 3.000 m de altitud baja a unas 0,14 atm, aunque el porcentaje sigue siendo el 21 %."),
+            ("¿Puedo poner gramos en vez de moles?", "No directamente: divide los gramos de cada gas entre su masa molar para tener moles. Si pones gramos, los gases ligeros saldrían con menos presión de la real."),
+        ],
+        "relacionadas": ["ley-gases-ideales", "ley-de-henry-solubilidad", "molalidad-fraccion-molar", "presion-atmosferica-altitud"],
+    },
 ]

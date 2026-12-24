@@ -3487,4 +3487,51 @@ return r;
         ],
         "relacionadas": ["produccion-almendro-kilos", "produccion-nogal-nueces", "marco-plantacion", "poda-olivo-produccion-alternancia"],
     },
+{
+        "slug": "volumen-silo-ensilado",
+        "titulo": "Calculadora de capacidad de un silo de ensilado",
+        "titulo_seo": "Cuántas toneladas de ensilado caben en un silo de trinchera o de torre y para cuántos días da",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el volumen y las toneladas de ensilado de maíz o hierba de un silo de trinchera o de torre, la materia seca y cuántos días de comida da para tu ganado.",
+        "palabras": ["capacidad silo ensilado", "toneladas ensilado silo trinchera", "densidad ensilado maiz", "calcular silo de maiz", "cuanto ensilado necesito vacas", "volumen silo"],
+        "intro": "Elige el tipo de silo y pon sus medidas. La densidad depende de lo bien pisado que esté: un silo de maíz bien compactado tiene unos 700 kg/m³.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Tipo de silo", "tipo": "opciones", "valor": "trin", "opciones": [("trin", "Trinchera o plataforma (rectangular)"), ("torre", "Torre (cilíndrico)")]},
+            {"id": "l", "etiqueta": "Largo", "valor": 30, "paso": "any", "min": 0, "unidad": "m", "segun": {"tipo": {"trin": "Largo", "torre": None}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 10, "paso": "any", "min": 0, "unidad": "m", "segun": {"tipo": {"trin": "Ancho", "torre": "Diámetro interior"}}},
+            {"id": "h", "etiqueta": "Altura media del ensilado", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "dens", "etiqueta": "Densidad del ensilado", "valor": 700, "paso": "any", "min": 0, "unidad": "kg/m³"},
+            {"id": "ms", "etiqueta": "Materia seca", "valor": 33, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "perd", "etiqueta": "Pérdidas de conservación", "valor": 10, "paso": "any", "min": 0, "max": 90, "unidad": "%"},
+            {"id": "anim", "etiqueta": "Número de animales", "valor": 50, "paso": "any", "min": 0},
+            {"id": "cons", "etiqueta": "Ensilado por animal y día", "valor": 30, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.a > 0) || !(v.h > 0) || (v.tipo === "trin" && !(v.l > 0))) return "Pon las medidas del silo.";
+if (!(v.dens > 0)) return "Pon la densidad del ensilado.";
+if (!(v.ms > 0 && v.ms <= 100) || !(v.perd >= 0 && v.perd < 100)) return "Revisa la materia seca y las pérdidas.";
+var vol = v.tipo === "trin" ? v.l * v.a * v.h : Math.PI * v.a * v.a / 4 * v.h;
+var t = vol * v.dens / 1000, util = t * (1 - v.perd / 100);
+var r = [["Ensilado que cabe (t de materia fresca)", t, "num"], ["Volumen del silo (m³)", vol, "num"],
+         ["Materia seca (t)", t * v.ms / 100, "num"], ["Ensilado aprovechable tras las pérdidas (t)", util, "num"],
+         ["Densidad en materia seca (kg MS/m³)", v.dens * v.ms / 100, "int"]];
+if (v.anim > 0 && v.cons > 0) r.push(["Días de comida para tus animales", util * 1000 / (v.anim * v.cons), "dias"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen de un silo de trinchera es largo × ancho × altura media, y el de una torre, π × diámetro² / 4 × altura. Las toneladas salen de multiplicar por la densidad del ensilado:</p>
+<code class="formula">toneladas = volumen (m³) × densidad (kg/m³) / 1.000<br>materia seca = toneladas × % MS<br>días = toneladas × (1 − pérdidas) × 1.000 / (animales × kg por animal y día)</code>
+<h2>Ejemplo</h2>
+<p>Una trinchera de 30 × 10 m con 3 m de ensilado de maíz tiene 900 m³. A 700 kg/m³ caben <strong>630 t</strong>, con un 33 % de materia seca: 208 t de MS. Con un 10 % de pérdidas quedan 567 t, que dan para 378 días a 50 vacas que comen 30 kg al día.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La densidad es lo que más cambia el resultado: un silo de maíz bien pisado tiene unos 650–800 kg/m³ de materia fresca (alrededor de 225–250 kg de materia seca por m³), y uno de hierba, algo menos. Cuanto más compacto, menos aire queda y menos se pierde. Las pérdidas habituales están entre el 8 y el 20 %, más en la capa de arriba y en el frente si se avanza despacio. Para saber la densidad real, pesa una muestra de volumen conocido.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos pesa un metro cúbico de ensilado de maíz?", "Entre 650 y 800 kg de materia fresca si está bien pisado. Con un 33 % de materia seca son unos 215–265 kg de MS por m³."),
+            ("¿Cuánto ensilado come una vaca al día?", "Una vaca de leche puede comer entre 25 y 40 kg de ensilado de maíz al día según la ración; una de carne o una novilla, menos."),
+            ("¿Cuánto se pierde en un silo?", "Normalmente entre un 8 y un 20 % de la materia seca, por la fermentación, el aire que entra al abrirlo y la capa superior estropeada."),
+        ],
+        "relacionadas": ["heno-pacas-animales", "pienso-ganado-consumo", "carga-ganadera-pasto", "consumo-agua-animales-granja"],
+    },
 ]

@@ -3530,4 +3530,89 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-entrenamiento-pesas", "calorias-saltar-comba", "calorias-quemadas", "tiempo-recuperacion-entre-series"],
     },
+{
+        "slug": "calorias-futbol-baloncesto",
+        "titulo": "Calculadora de calorías jugando al fútbol, baloncesto, balonmano o vóley",
+        "titulo_seo": "Calorías que se queman jugando un partido de fútbol, baloncesto, balonmano o voleibol",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en un partido de fútbol, baloncesto, balonmano, voleibol, rugby o waterpolo según tu peso, los minutos y la intensidad.",
+        "palabras": ["calorias futbol", "cuantas calorias se queman jugando al futbol", "calorias baloncesto", "calorias partido de baloncesto", "calorias voleibol", "calorias balonmano"],
+        "intro": "Pon tu peso y los minutos que juegas de verdad (sin contar el descanso ni el tiempo en el banquillo), y elige el deporte.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos jugados", "valor": 90, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "dep", "etiqueta": "Deporte e intensidad", "tipo": "opciones", "valor": "fut-r",
+             "opciones": [("fut-r", "Fútbol, pachanga o recreativo"), ("fut-c", "Fútbol, partido de competición"),
+                          ("bal-g", "Baloncesto, en general"), ("bal-p", "Baloncesto, partido"), ("bal-t", "Baloncesto, tirar a canasta"),
+                          ("bm", "Balonmano"), ("vol-r", "Voleibol recreativo"), ("vol-c", "Voleibol de competición en pista"),
+                          ("vol-p", "Vóley playa"), ("rug-c", "Rugby, competición"), ("rug-t", "Rugby sin placajes (touch)"), ("wp", "Waterpolo")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos jugados.";
+var met = {"fut-r": 7, "fut-c": 10, "bal-g": 6.5, "bal-p": 8, "bal-t": 4.5, "bm": 12, "vol-r": 3, "vol-c": 6, "vol-p": 8, "rug-c": 8.3, "rug-t": 6.3, "wp": 10}[v.dep];
+var kcal = met * v.peso * v.min / 60;
+return [["Calorías del partido (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a correr a 8 km/h durante (min)", kcal / (8.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011), que miden cuántas veces más energía que en reposo gasta cada actividad: fútbol de competición 10, fútbol recreativo 7, partido de baloncesto 8, baloncesto en general 6,5, tirar a canasta 4,5, balonmano 12, voleibol de competición 6, voleibol recreativo 3, vóley playa 8, rugby de competición 8,3, rugby sin placajes 6,3 y waterpolo 10.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg que juega 90 minutos de fútbol recreativo: 7 × 75 × 1,5 = <strong>788 kcal</strong>, unas 525 por hora. Es como correr a 8 km/h algo más de una hora y cuarto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pon solo el tiempo en el campo: el descanso y el banquillo gastan casi lo de estar sentado. La posición también influye: un centrocampista corre mucho más que un portero, que gasta bastante menos que la media. Los METs ya tienen en cuenta las pausas normales del juego.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en un partido de fútbol?", "Una persona de 75 kg quema unas 500–750 kcal por hora según la intensidad: entre 800 y 1.100 kcal en un partido completo de 90 minutos."),
+            ("¿Se quema más jugando al fútbol o al baloncesto?", "Por hora, un partido de fútbol de competición gasta algo más (10 METs frente a 8), pero en baloncesto se juega con más cambios y el tiempo real en pista suele ser menor."),
+            ("¿Y en un partido de fútbol 7 o fútbol sala?", "El compendio no tiene un valor propio: usa fútbol recreativo para una pachanga y fútbol de competición si es un partido de liga a ritmo alto."),
+        ],
+        "relacionadas": ["calorias-padel-tenis", "calorias-quemadas", "hidratacion-deporte", "calorias-crossfit-hiit"],
+    },
+    {
+        "slug": "km-esfuerzo-trail",
+        "titulo": "Calculadora de kilómetros esfuerzo y tiempo de una carrera de montaña",
+        "titulo_seo": "Kilómetros esfuerzo de un trail según el desnivel y tiempo estimado de carrera",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula los kilómetros esfuerzo de una carrera de trail o de montaña (km + desnivel positivo / 100) y estima tu tiempo según tu ritmo y el terreno.",
+        "palabras": ["kilometros esfuerzo", "km esfuerzo trail", "calcular km esfuerzo", "tiempo carrera de montaña", "km effort itra", "cuanto tardare en un trail"],
+        "intro": "Pon la distancia y el desnivel positivo de la carrera (vienen en el reglamento o en el track), y tu ritmo por kilómetro corriendo en llano por pista o asfalto a ritmo de tirada larga.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia", "valor": 21, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "dp", "etiqueta": "Desnivel positivo", "valor": 1200, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "rm", "etiqueta": "Tu ritmo en llano: minutos", "valor": 6, "paso": 1, "min": 0, "unidad": "min/km"},
+            {"id": "rs", "etiqueta": "Tu ritmo en llano: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "ter", "etiqueta": "Terreno", "tipo": "opciones", "valor": "1.1", "opciones": [("1", "Pista y camino ancho"), ("1.1", "Sendero normal"), ("1.25", "Sendero técnico, piedra o raíces"), ("1.4", "Muy técnico o alta montaña")]},
+        ],
+        "calculo": r"""
+if (!(v.km > 0)) return "Pon la distancia de la carrera.";
+if (!(v.dp >= 0)) return "Pon el desnivel positivo.";
+var ritmo = v.rm + v.rs / 60;
+if (!(ritmo > 0)) return "Pon tu ritmo por kilómetro.";
+var ke = v.km + v.dp / 100, t = ke * ritmo * v.ter;
+function hm(m) { var h = Math.floor(m / 60), mi = Math.round(m - h * 60); if (mi === 60) { h++; mi = 0; } return h + " h " + mi + " min"; }
+var rk = t / v.km, rmin = Math.floor(rk), rseg = Math.round((rk - rmin) * 60); if (rseg === 60) { rmin++; rseg = 0; }
+return [["Kilómetros esfuerzo", ke, "num"], ["Tiempo estimado", hm(t), "texto"],
+        ["Ritmo medio por km real", rmin + ":" + String(rseg).padStart(2, "0") + " min/km", "texto"],
+        ["Desnivel por kilómetro (m/km)", v.dp / v.km, "int"], ["Velocidad media (km/h)", v.km / (t / 60), "num"]];
+""",
+        "explicacion": """
+<h2>Qué son los kilómetros esfuerzo</h2>
+<p>Los kilómetros esfuerzo permiten comparar carreras con distinta distancia y desnivel. Es el método que usa la International Trail Running Association (ITRA): cada 100 m de desnivel positivo cuentan como un kilómetro más en llano.</p>
+<code class="formula">km esfuerzo = km + desnivel positivo (m) / 100<br>tiempo ≈ km esfuerzo × ritmo en llano × factor de terreno</code>
+<p>El factor de terreno es una aproximación: en sendero técnico se corre más despacio aunque no haya desnivel. El desnivel negativo no se suma, aunque las bajadas largas cansan mucho las piernas.</p>
+<h2>Ejemplo</h2>
+<p>Un trail de 21 km con 1.200 m de desnivel positivo tiene 21 + 12 = <strong>33 km esfuerzo</strong>. Con un ritmo en llano de 6:00 min/km y sendero normal: 33 × 6 × 1,1 = 218 min, unas 3 h 38 min, a una media de 10:22 min por kilómetro real.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación para planificar avituallamientos, comida y material, no una predicción exacta. En carreras largas el ritmo baja con las horas, y el calor, la altitud y la noche añaden tiempo. Compara con tus carreras anteriores: si en un trail parecido tardaste más, ajusta el ritmo o el factor de terreno.</p>
+""",
+        "faq": [
+            ("¿Cómo se calculan los kilómetros esfuerzo?", "Se suma a la distancia en km el desnivel positivo dividido entre 100. Una carrera de 42 km y 2.500 m D+ tiene 67 km esfuerzo."),
+            ("¿Cuánto se tarda en un trail de 20 km?", "Depende del desnivel: con 1.000 m D+ son 30 km esfuerzo; a un ritmo en llano de 6 min/km, entre 3 y 3,5 horas en sendero normal."),
+            ("¿Cuenta el desnivel negativo?", "En la fórmula de la ITRA no. Aun así, las bajadas técnicas o muy largas pueden hacerte ir más lento de lo previsto."),
+        ],
+        "relacionadas": ["desnivel-tiempo-ruta", "ritmo-carrera-desnivel", "hidratacion-deporte", "tiempo-carrera-por-ritmo-temperatura"],
+    },
 ]

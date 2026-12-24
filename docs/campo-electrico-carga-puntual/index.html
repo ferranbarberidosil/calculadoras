@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campo eléctrico y potencial eléctrico de una carga puntual a una distancia | TodoCalcula</title>
+<meta name="description" content="Calcula la intensidad del campo eléctrico (N/C) y el potencial (V) que crea una carga puntual a una distancia, en el vacío o en otro medio.">
+<link rel="canonical" href="https://todocalcula.es/campo-electrico-carga-puntual/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Campo eléctrico y potencial eléctrico de una carga puntual a una distancia | TodoCalcula">
+<meta property="og:description" content="Calcula la intensidad del campo eléctrico (N/C) y el potencial (V) que crea una carga puntual a una distancia, en el vacío o en otro medio.">
+<meta property="og:url" content="https://todocalcula.es/campo-electrico-carga-puntual/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de campo eléctrico y potencial de una carga puntual", "url": "https://todocalcula.es/campo-electrico-carga-puntual/", "description": "Calcula la intensidad del campo eléctrico (N/C) y el potencial (V) que crea una carga puntual a una distancia, en el vacío o en otro medio.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la fórmula del campo eléctrico de una carga puntual?", "acceptedAnswer": {"@type": "Answer", "text": "E = k·q / r², con k = 8,99·10⁹ N·m²/C², la carga en culombios y la distancia en metros. Sale en N/C (o V/m, que es lo mismo)."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre campo y potencial eléctrico?", "acceptedAnswer": {"@type": "Answer", "text": "El campo es un vector que indica la fuerza por unidad de carga; el potencial es un escalar que indica la energía por unidad de carga. El campo baja con 1/r² y el potencial con 1/r."}}, {"@type": "Question", "name": "¿Por qué el campo es menor en el agua?", "acceptedAnswer": {"@type": "Answer", "text": "Porque las moléculas del agua se orientan y apantallan la carga: su permitividad relativa es de unos 80, así que el campo es unas 80 veces menor que en el vacío."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de campo eléctrico y potencial de una carga puntual", "item": "https://todocalcula.es/campo-electrico-carga-puntual/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de campo eléctrico y potencial de una carga puntual</span></nav>
+  <h1>Calculadora de campo eléctrico y potencial de una carga puntual</h1>
+  <p class="intro">Pon la carga en microculombios (con signo menos si es negativa) y la distancia al punto. En el aire, deja la permitividad relativa en 1.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="q"><span class="et">Carga</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="q" name="q" value="2"><span>µC</span></div></label><label class="campo" for="r"><span class="et">Distancia al punto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="0.5"><span>m</span></div></label><label class="campo" for="er"><span class="et">Permitividad relativa del medio</span><input type="number" inputmode="decimal" step="any" min="1" id="er" name="er" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Las fórmulas</h2>
+<p>Una carga puntual q crea a su alrededor un campo eléctrico que disminuye con el cuadrado de la distancia, y un potencial que disminuye con la distancia:</p>
+<code class="formula">E = k × |q| / (ε<sub>r</sub> × r²)<br>V = k × q / (ε<sub>r</sub> × r)<br>k = 8,98755·10⁹ N·m²/C²</code>
+<p>ε<sub>r</sub> es la permitividad relativa del medio: 1 en el vacío (el aire, 1,0006, casi igual), unos 80 en el agua y entre 2 y 10 en plásticos y vidrios. El campo es un vector: si la carga es positiva apunta hacia fuera, y si es negativa, hacia la carga. El potencial es un número con signo.</p>
+<h2>Ejemplo</h2>
+<p>Una carga de 2 µC a 0,5 m en el aire: E = 8,98755·10⁹ × 2·10⁻⁶ / 0,25 = <strong>71.900 N/C</strong>, y V = 8,98755·10⁹ × 2·10⁻⁶ / 0,5 = 35.950 V.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El campo es la fuerza que notaría una carga de 1 culombio puesta en ese punto: multiplicado por otra carga da la fuerza de Coulomb. El potencial es la energía por culombio: multiplicado por una carga da su energía potencial. Si hay varias cargas, los campos se suman como vectores y los potenciales como números.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuál es la fórmula del campo eléctrico de una carga puntual?</summary><p>E = k·q / r², con k = 8,99·10⁹ N·m²/C², la carga en culombios y la distancia en metros. Sale en N/C (o V/m, que es lo mismo).</p></details><details><summary>¿Qué diferencia hay entre campo y potencial eléctrico?</summary><p>El campo es un vector que indica la fuerza por unidad de carga; el potencial es un escalar que indica la energía por unidad de carga. El campo baja con 1/r² y el potencial con 1/r.</p></details><details><summary>¿Por qué el campo es menor en el agua?</summary><p>Porque las moléculas del agua se orientan y apantallan la carga: su permitividad relativa es de unos 80, así que el campo es unas 80 veces menor que en el vacío.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-coulomb/"><strong>Calculadora de la ley de Coulomb: fuerza entre cargas</strong><span>Calcula la fuerza eléctrica entre dos cargas puntuales con la ley de Coulomb (F = k · q₁ · q₂ / r²), si se atraen o se repelen y el campo eléctrico.</span></a><a class="tarjeta" href="../carga-condensador-rc/"><strong>Carga y descarga de un condensador (circuito RC)</strong><span>Calcula la constante de tiempo τ = R·C, la tensión y la corriente de un condensador al cargarse o descargarse en un momento dado y la energía que guarda.</span></a><a class="tarjeta" href="../fuerza-gravitatoria/"><strong>Calculadora de fuerza gravitatoria (ley de gravitación universal)</strong><span>Calcula la fuerza de atracción gravitatoria entre dos masas con la ley de Newton, F = G · m₁ · m₂ / r², y la gravedad en la superficie.</span></a><a class="tarjeta" href="../campo-magnetico-solenoide/"><strong>Calculadora del campo magnético de un solenoide o bobina</strong><span>Calcula el campo magnético dentro de un solenoide o bobina según las espiras, la corriente, la longitud y el núcleo, y su inductancia aproximada.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "q", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "er", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.r > 0)) return "Pon una distancia mayor que 0.";
+if (!(v.er >= 1)) return "La permitividad relativa tiene que ser 1 o más (1 en el vacío o el aire, unos 80 en el agua).";
+if (v.q === 0) return "Pon una carga distinta de 0.";
+var k = 8.9875517923e9, q = v.q * 1e-6;
+var E = k * Math.abs(q) / (v.er * v.r * v.r), V = k * q / (v.er * v.r);
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+return [["Intensidad del campo eléctrico (N/C)", g(E), "texto"], ["Potencial eléctrico (V)", g(V), "texto"],
+        ["Sentido del campo", q > 0 ? "Hacia fuera de la carga (se aleja)" : "Hacia la carga (apunta a ella)", "texto"],
+        ["Fuerza sobre un electrón en ese punto (N)", g(E * 1.602176634e-19), "texto"],
+        ["Energía potencial de 1 µC en ese punto (J)", g(V * 1e-6), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
