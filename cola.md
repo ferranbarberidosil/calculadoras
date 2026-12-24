@@ -901,3 +901,12 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] dilatacion-termica — publicada el 2026-12-24
 - [x] choque-conservacion-momento — publicada el 2026-12-24
 - [x] ley-coulomb — publicada el 2026-12-24
+- [x] almacenamiento-grabador-camaras — publicada el 2026-12-24
+- [x] hash-sha256 — publicada el 2026-12-24
+- [x] alcance-wifi-paredes — publicada el 2026-12-24
+- [x] temperatura-caramelo-azucar — publicada el 2026-12-24
+- [x] sustituir-huevos — publicada el 2026-12-24
+- [x] distancia-ver-tv — descartada
+- [x] color-hex-rgb — descartada
+- [x] tazas-a-gramos — descartada
+- [x] cantidad-pasta-persona — descartada

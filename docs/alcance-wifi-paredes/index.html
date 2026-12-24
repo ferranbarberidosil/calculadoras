@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pérdida de señal wifi por distancia y paredes: ¿llegará el wifi? | TodoCalcula</title>
+<meta name="description" content="Estima la señal wifi (dBm) que llega a una habitación según la distancia al router, la banda (2,4, 5 o 6 GHz) y las paredes y techos que atraviesa.">
+<link rel="canonical" href="https://todocalcula.es/alcance-wifi-paredes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pérdida de señal wifi por distancia y paredes: ¿llegará el wifi? | TodoCalcula">
+<meta property="og:description" content="Estima la señal wifi (dBm) que llega a una habitación según la distancia al router, la banda (2,4, 5 o 6 GHz) y las paredes y techos que atraviesa.">
+<meta property="og:url" content="https://todocalcula.es/alcance-wifi-paredes/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de señal wifi según la distancia y las paredes", "url": "https://todocalcula.es/alcance-wifi-paredes/", "description": "Estima la señal wifi (dBm) que llega a una habitación según la distancia al router, la banda (2,4, 5 o 6 GHz) y las paredes y techos que atraviesa.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es mejor 2,4 GHz o 5 GHz?", "acceptedAnswer": {"@type": "Answer", "text": "2,4 GHz llega más lejos y atraviesa mejor las paredes, pero es más lento y está más saturado. 5 GHz y 6 GHz son mucho más rápidos cerca del router o con pocas paredes."}}, {"@type": "Question", "name": "¿Por qué el resultado no coincide con lo que mide mi móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Es una estimación con valores medios. Influyen las antenas, la orientación, los muebles, los electrodomésticos y las redes de los vecinos. Úsalo para comparar ubicaciones del router."}}, {"@type": "Question", "name": "¿Qué es un dBm?", "acceptedAnswer": {"@type": "Answer", "text": "Una medida de potencia en escala logarítmica: 0 dBm es 1 milivatio y cada 10 dB menos es diez veces menos potencia. Por eso las señales wifi son números negativos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de señal wifi según la distancia y las paredes", "item": "https://todocalcula.es/alcance-wifi-paredes/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de señal wifi según la distancia y las paredes</span></nav>
+  <h1>Calculadora de señal wifi según la distancia y las paredes</h1>
+  <p class="intro">Pon la distancia en línea recta desde el router y cuántas paredes y techos hay en medio. El resultado es una estimación: cada casa es distinta.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="banda"><span class="et">Banda wifi</span><select id="banda" name="banda"><option value="24" selected>2,4 GHz</option><option value="5">5 GHz</option><option value="6">6 GHz (wifi 6E y 7)</option></select></label><label class="campo" for="pot"><span class="et">Potencia del router</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="pot" name="pot" value="20"><span>dBm</span></div><small>En la UE el máximo es 20 dBm (100 mW) en 2,4 GHz y 23 dBm en la parte baja de 5 GHz. Si no lo sabes, deja 20.</small></label><label class="campo" for="d"><span class="et">Distancia al router</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="10"><span>m</span></div></label><label class="campo" for="tab"><span class="et">Tabiques ligeros (pladur, madera)</span><input type="number" inputmode="decimal" step="1" min="0" id="tab" name="tab" value="2"></label><label class="campo" for="lad"><span class="et">Paredes de ladrillo</span><input type="number" inputmode="decimal" step="1" min="0" id="lad" name="lad" value="1"></label><label class="campo" for="hor"><span class="et">Muros de hormigón o carga</span><input type="number" inputmode="decimal" step="1" min="0" id="hor" name="hor" value="0"></label><label class="campo" for="forj"><span class="et">Techos o suelos entre plantas</span><input type="number" inputmode="decimal" step="1" min="0" id="forj" name="forj" value="0"></label><label class="campo" for="cris"><span class="et">Cristales o ventanas</span><input type="number" inputmode="decimal" step="1" min="0" id="cris" name="cris" value="0"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se estima la señal</h2>
+<p>La señal que llega es la potencia del router menos lo que se pierde por el camino:</p>
+<code class="formula">Señal (dBm) = Potencia (dBm) − Pérdida por distancia − Pérdida por paredes</code>
+<p>La pérdida por distancia es la de propagación en espacio libre: 20·log₁₀(d) + 20·log₁₀(f) − 27,55, con d en metros y f en MHz. Cada vez que se duplica la distancia se pierden unos 6 dB, y la banda de 5 GHz pierde unos 7 dB más que la de 2,4 GHz a la misma distancia.</p>
+<h2>Pérdidas orientativas por obstáculo</h2>
+<p>En 2,4 / 5 / 6 GHz: tabique ligero 3 / 4 / 5 dB, pared de ladrillo 6 / 10 / 12 dB, muro de hormigón 12 / 18 / 20 dB, forjado entre plantas 15 / 20 / 22 dB y cristal 2 / 3 / 4 dB. Son valores medios: un muro con malla metálica, un espejo o un armario lleno pueden restar mucho más.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Por encima de −60 dBm la señal es muy buena; hasta −67 dBm basta para vídeo y videollamadas; de −70 a −80 dBm la conexión es lenta e inestable, y por debajo de −80 dBm casi no funciona.</p>
+<h2>Ejemplo</h2>
+<p>Un router de 20 dBm en 2,4 GHz a 10 m pierde 60,2 dB por distancia. Con dos tabiques y una pared de ladrillo (12 dB más), llegan unos <strong>−52 dBm</strong>: una señal muy buena.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Es mejor 2,4 GHz o 5 GHz?</summary><p>2,4 GHz llega más lejos y atraviesa mejor las paredes, pero es más lento y está más saturado. 5 GHz y 6 GHz son mucho más rápidos cerca del router o con pocas paredes.</p></details><details><summary>¿Por qué el resultado no coincide con lo que mide mi móvil?</summary><p>Es una estimación con valores medios. Influyen las antenas, la orientación, los muebles, los electrodomésticos y las redes de los vecinos. Úsalo para comparar ubicaciones del router.</p></details><details><summary>¿Qué es un dBm?</summary><p>Una medida de potencia en escala logarítmica: 0 dBm es 1 milivatio y cada 10 dB menos es diez veces menos potencia. Por eso las señales wifi son números negativos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ancho-banda-necesario/"><strong>Calculadora de ancho de banda de subida (cámaras, directos y videollamadas)</strong><span>Calcula cuántos megas de subida necesitas para cámaras de vigilancia, emitir en directo y hacer videollamadas a la vez, y los datos que gastan al mes.</span></a><a class="tarjeta" href="../latencia-distancia/"><strong>Calculadora de latencia mínima por distancia (fibra óptica)</strong><span>Calcula la latencia mínima (ping) que impone la distancia entre dos puntos por fibra óptica o por radio, de ida y de ida y vuelta.</span></a><a class="tarjeta" href="../tiempo-descarga/"><strong>Calculadora de tiempo de descarga</strong><span>Calcula cuánto tarda en descargarse un archivo, juego o película según su tamaño y la velocidad de tu fibra o de tus datos móviles.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "banda", "tipo": "opciones"}, {"id": "pot", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "tab", "tipo": "numero"}, {"id": "lad", "tipo": "numero"}, {"id": "hor", "tipo": "numero"}, {"id": "forj", "tipo": "numero"}, {"id": "cris", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = { "24": 2437, "5": 5500, "6": 6100 }[v.banda];
+var P = { "24": [3, 6, 12, 15, 2], "5": [4, 10, 18, 20, 3], "6": [5, 12, 20, 22, 4] }[v.banda];
+if (!(v.d > 0)) return "La distancia tiene que ser mayor que 0.";
+if ([v.tab, v.lad, v.hor, v.forj, v.cris].some(function (x) { return x < 0; })) return "El número de paredes no puede ser negativo.";
+var d = Math.max(v.d, 1);
+var fspl = 20 * Math.log10(d) + 20 * Math.log10(f) - 27.55;
+var obst = v.tab * P[0] + v.lad * P[1] + v.hor * P[2] + v.forj * P[3] + v.cris * P[4];
+var s = v.pot - fspl - obst;
+var cal = s >= -50 ? "Excelente" : s >= -60 ? "Muy buena: vale para todo" : s >= -67 ? "Buena: suficiente para vídeo y videollamadas" :
+          s >= -70 ? "Justa: navegar y correo, con cortes en vídeo" : s >= -80 ? "Débil: conexión inestable y lenta" : "Sin conexión útil";
+var res = [["Señal estimada (dBm)", s, "num"], ["Calidad esperada", cal, "texto"],
+           ["Pérdida por distancia (dB)", fspl, "num"], ["Pérdida por paredes y techos (dB)", obst, "num"]];
+if (s < -67) {
+  var margen = -67 - s;
+  res.push(["Le faltan para una buena señal (dB)", margen, "num"]);
+  if (v.banda !== "24") res.push(["Consejo", "Prueba la banda de 2,4 GHz, que atraviesa mejor las paredes, o pon un punto de acceso o un sistema mesh más cerca.", "texto"]);
+  else res.push(["Consejo", "Acerca el router, súbelo a una zona alta y despejada o pon un punto de acceso, un sistema mesh o un PLC con wifi.", "texto"]);
+}
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

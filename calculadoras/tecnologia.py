@@ -841,4 +841,235 @@ return r;
         ],
         "relacionadas": ["consumo-ordenador", "fuente-alimentacion-pc", "autonomia-bateria-mah", "wh-a-mah"],
     },
+    {
+        "slug": "almacenamiento-grabador-camaras",
+        "titulo": "Calculadora de disco duro para cámaras de vigilancia",
+        "titulo_seo": "Cuántos TB necesito para grabar cámaras de vigilancia X días",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos terabytes de disco necesita un grabador (NVR o DVR) según las cámaras, la resolución, el códec, las horas de grabación y los días.",
+        "palabras": ["disco duro camaras vigilancia", "cuantos tb necesito nvr", "almacenamiento camaras seguridad", "calculadora dvr", "dias de grabacion", "bitrate camara ip"],
+        "intro": "Pon cuántas cámaras tienes, su resolución y cuántos días quieres guardar. Si conoces el bitrate de tus cámaras, elige «Otro» y ponlo.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de cámaras", "valor": 4, "paso": 1, "min": 1},
+            {"id": "res", "etiqueta": "Resolución", "tipo": "opciones", "valor": "1080",
+             "opciones": [("720", "720p (1 MP)"), ("1080", "1080p Full HD (2 MP)"), ("4mp", "2K (4 MP)"), ("5mp", "5 MP"),
+                          ("4k", "4K (8 MP)"), ("otro", "Otro: pongo el bitrate")]},
+            {"id": "codec", "etiqueta": "Compresión de vídeo", "tipo": "opciones", "valor": "h265",
+             "opciones": [("h264", "H.264"), ("h265", "H.265 / H.265+")], "segun": {"res": {"otro": None}}},
+            {"id": "br", "etiqueta": "Bitrate de cada cámara", "valor": 2048, "paso": "any", "min": 0, "unidad": "kbps",
+             "ayuda": "Lo indica la configuración de la cámara o del grabador (1 Mbps = 1024 kbps).",
+             "segun": {"res": {"720": None, "1080": None, "4mp": None, "5mp": None, "4k": None}}},
+            {"id": "h", "etiqueta": "Horas de grabación al día", "valor": 24, "paso": "any", "min": 0, "max": 24, "unidad": "h",
+             "ayuda": "24 si graba siempre. Si solo graba al detectar movimiento, pon las horas aproximadas con movimiento."},
+            {"id": "dias", "etiqueta": "Días que quieres guardar", "valor": 30, "paso": 1, "min": 1, "unidad": "días"},
+        ],
+        "calculo": r"""
+var T = { "720": [2048, 1024], "1080": [4096, 2048], "4mp": [6144, 3072], "5mp": [8192, 4096], "4k": [12288, 6144] };
+var kbps = v.res === "otro" ? v.br : T[v.res][v.codec === "h264" ? 0 : 1];
+if (!(v.n >= 1)) return "Pon al menos una cámara.";
+if (!(kbps > 0)) return "El bitrate tiene que ser mayor que 0.";
+if (!(v.h > 0 && v.h <= 24)) return "Las horas de grabación al día tienen que estar entre 0 y 24.";
+if (!(v.dias >= 1)) return "Pon al menos un día de grabación.";
+var bytesDia = kbps * 1024 / 8 * 3600 * v.h * v.n;
+var total = bytesDia * v.dias;
+var TB = total / 1e12, GBdia = bytesDia / 1e9;
+var tam = [1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], rec = null;
+for (var i = 0; i < tam.length; i++) if (tam[i] >= TB * 1.1) { rec = tam[i]; break; }
+return [["Espacio necesario (TB)", TB, "num"], ["Espacio necesario (GB)", total / 1e9, "int"],
+        ["Por día, todas las cámaras (GB)", GBdia, "num"], ["Por día y cámara (GB)", GBdia / v.n, "num"],
+        ["Bitrate por cámara (Mbps)", kbps / 1024, "num"],
+        ["Disco recomendado (con un 10 % de margen)", rec ? rec + " TB" : "Más de 24 TB: hacen falta varios discos", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula el espacio de grabación</h2>
+<p>Cada cámara envía un flujo de vídeo con un bitrate (bits por segundo). El espacio que ocupa es ese bitrate por el tiempo grabado:</p>
+<code class="formula">Espacio (bytes) = bitrate (bits/s) / 8 · 3600 · horas al día · días · cámaras</code>
+<h2>Bitrates orientativos</h2>
+<p>Si no conoces el bitrate, la calculadora usa valores típicos de cámaras de vigilancia a unos 15–25 fotogramas por segundo: 720p, 2 Mbps en H.264; 1080p, 4 Mbps; 4 MP, 6 Mbps; 5 MP, 8 Mbps y 4K, 12 Mbps. Con H.265 se toma la mitad, porque comprime aproximadamente el doble. Cada fabricante y cada escena son distintos: una calle con mucho tráfico ocupa más que un pasillo vacío.</p>
+<h2>Ejemplo</h2>
+<p>4 cámaras 1080p en H.265 (2 Mbps = 2048 kbps) grabando las 24 horas generan 2048 · 1024 / 8 · 86 400 · 4 ≈ <strong>90,6 GB al día</strong>. Para guardar 30 días hacen falta unos <strong>2,7 TB</strong>, así que conviene un disco de 3 o 4 TB.</p>
+""",
+        "faq": [
+            ("¿Por qué mi disco de 4 TB muestra menos espacio?", "Los fabricantes cuentan 1 TB como 10¹² bytes, mientras que muchos sistemas lo muestran en TiB (2⁴⁰ bytes). Un disco de 4 TB aparece como unos 3,6 TB."),
+            ("¿Cuánto ahorra grabar solo con movimiento?", "Depende de la escena. En una entrada con poco paso, la grabación por movimiento puede reducir el espacio a una décima parte o menos. Pon en horas al día el tiempo aproximado con movimiento."),
+            ("¿Qué pasa cuando se llena el disco?", "Casi todos los grabadores sobrescriben lo más antiguo. Por eso el disco marca cuántos días hacia atrás puedes ver."),
+        ],
+        "relacionadas": ["tamano-archivo-video", "raid-capacidad", "megabits-a-megabytes", "coste-nube-almacenamiento"],
+    },
+    {
+        "slug": "hash-sha256",
+        "titulo": "Generador de hash SHA-256, SHA-1 y MD5 online",
+        "titulo_seo": "Calcular el hash SHA-256, SHA-1 o MD5 de un texto",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula el hash SHA-256, SHA-1 o MD5 de un texto al instante en tu navegador, con tildes y eñes (UTF-8). También compara con un hash esperado.",
+        "palabras": ["sha256 online", "generador hash", "md5 online", "sha1 online", "calcular hash", "hash de un texto", "sha-256"],
+        "intro": "Escribe o pega el texto y elige el algoritmo. El cálculo se hace en tu navegador: el texto no se envía a ningún sitio.",
+        "campos": [
+            {"id": "x", "etiqueta": "Texto", "tipo": "texto", "valor": "Hola, mundo", "ejemplo": "Pega aquí el texto"},
+            {"id": "alg", "etiqueta": "Algoritmo", "tipo": "opciones", "valor": "sha256",
+             "opciones": [("sha256", "SHA-256"), ("sha1", "SHA-1"), ("md5", "MD5")]},
+            {"id": "may", "etiqueta": "Letras del resultado", "tipo": "opciones", "valor": "min",
+             "opciones": [("min", "Minúsculas"), ("may", "Mayúsculas")]},
+            {"id": "esp", "etiqueta": "Hash esperado para comparar (opcional)", "tipo": "texto", "valor": "", "ejemplo": "Déjalo vacío si no quieres comparar"},
+        ],
+        "calculo": r"""
+var HASHJS = function (s, alg) {
+var b = Array.from(new TextEncoder().encode(s)), n = b.length, i, j;
+var hex = function (w, le) { var o = ""; for (var k = 0; k < 4; k++) { var x = le ? (w >>> (8 * k)) & 255 : (w >>> (24 - 8 * k)) & 255; o += (x < 16 ? "0" : "") + x.toString(16); } return o; };
+var rotl = function (x, c) { return (x << c) | (x >>> (32 - c)); };
+var pad = function (le) {
+  var m = b.slice(); m.push(128); while (m.length % 64 !== 56) m.push(0);
+  var bits = n * 8, hi = Math.floor(bits / 4294967296), lo = bits >>> 0, L = [];
+  for (j = 0; j < 4; j++) L.push((lo >>> (8 * j)) & 255); for (j = 0; j < 4; j++) L.push((hi >>> (8 * j)) & 255);
+  if (!le) L.reverse();
+  m = m.concat(L); var w = [];
+  for (j = 0; j < m.length; j += 4) w.push(le ? (m[j] | m[j + 1] << 8 | m[j + 2] << 16 | m[j + 3] << 24) : (m[j] << 24 | m[j + 1] << 16 | m[j + 2] << 8 | m[j + 3]));
+  return w;
+};
+var out = "";
+if (alg === "md5") {
+  var w = pad(true), K = [], R = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+  for (i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  var a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+  for (j = 0; j < w.length; j += 16) {
+    var A = a0, B = b0, C = c0, D = d0;
+    for (i = 0; i < 64; i++) {
+      var F, g;
+      if (i < 16) { F = (B & C) | (~B & D); g = i; } else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+      else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; } else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+      var T = D; D = C; C = B; B = (B + rotl((A + F + K[i] + w[j + g]) | 0, R[(i >> 4) * 4 + i % 4])) | 0; A = T;
+    }
+    a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+  }
+  return hex(a0, 1) + hex(b0, 1) + hex(c0, 1) + hex(d0, 1);
+}
+var w = pad(false);
+if (alg === "sha1") {
+  var h = [0x67452301, 0xefcdab89 | 0, 0x98badcfe | 0, 0x10325476, 0xc3d2e1f0 | 0];
+  for (j = 0; j < w.length; j += 16) {
+    var W = w.slice(j, j + 16);
+    for (i = 16; i < 80; i++) W[i] = rotl(W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16], 1);
+    var a = h[0], bb = h[1], c = h[2], d = h[3], e = h[4];
+    for (i = 0; i < 80; i++) {
+      var f, k;
+      if (i < 20) { f = (bb & c) | (~bb & d); k = 0x5a827999; } else if (i < 40) { f = bb ^ c ^ d; k = 0x6ed9eba1; }
+      else if (i < 60) { f = (bb & c) | (bb & d) | (c & d); k = 0x8f1bbcdc | 0; } else { f = bb ^ c ^ d; k = 0xca62c1d6 | 0; }
+      var t = (rotl(a, 5) + f + e + k + W[i]) | 0; e = d; d = c; c = rotl(bb, 30); bb = a; a = t;
+    }
+    h[0] = (h[0] + a) | 0; h[1] = (h[1] + bb) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0; h[4] = (h[4] + e) | 0;
+  }
+  return h.map(function (x) { return hex(x); }).join("");
+}
+var P = [], H = [], KK = [], cand = 2;
+while (P.length < 64) { var pr = true; for (i = 0; i < P.length && P[i] * P[i] <= cand; i++) if (cand % P[i] === 0) { pr = false; break; } if (pr) P.push(cand); cand++; }
+var fr = function (x) { return ((x - Math.floor(x)) * 4294967296) | 0; };
+for (i = 0; i < 64; i++) { KK[i] = fr(Math.cbrt(P[i])); if (i < 8) H[i] = fr(Math.sqrt(P[i])); }
+var rotr = function (x, c) { return (x >>> c) | (x << (32 - c)); };
+for (j = 0; j < w.length; j += 16) {
+  var W = w.slice(j, j + 16);
+  for (i = 16; i < 64; i++) {
+    var s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3), s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+    W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+  }
+  var x = H.slice();
+  for (i = 0; i < 64; i++) {
+    var S1 = rotr(x[4], 6) ^ rotr(x[4], 11) ^ rotr(x[4], 25), ch = (x[4] & x[5]) ^ (~x[4] & x[6]);
+    var t1 = (x[7] + S1 + ch + KK[i] + W[i]) | 0;
+    var S0 = rotr(x[0], 2) ^ rotr(x[0], 13) ^ rotr(x[0], 22), mj = (x[0] & x[1]) ^ (x[0] & x[2]) ^ (x[1] & x[2]);
+    var t2 = (S0 + mj) | 0;
+    x = [(t1 + t2) | 0, x[0], x[1], x[2], (x[3] + t1) | 0, x[4], x[5], x[6]];
+  }
+  for (i = 0; i < 8; i++) H[i] = (H[i] + x[i]) | 0;
+}
+return H.map(function (y) { return hex(y); }).join("");
+};
+var s = String(v.x), h = HASHJS(s, v.alg);
+if (v.may === "may") h = h.toUpperCase();
+var res = [["Hash " + { sha256: "SHA-256", sha1: "SHA-1", md5: "MD5" }[v.alg], h, "texto"],
+           ["Longitud del hash", h.length + " caracteres hexadecimales (" + h.length * 4 + " bits)", "texto"],
+           ["Bytes del texto (UTF-8)", new TextEncoder().encode(s).length, "int"]];
+var e = String(v.esp || "").trim().toLowerCase();
+if (e) res.push(["Comparación", e === h.toLowerCase() ? "Coincide con el hash esperado" : "No coincide con el hash esperado", "texto"]);
+if (v.alg !== "sha256") res.push(["Aviso", "MD5 y SHA-1 ya no se consideran seguros: sirven para comprobar archivos o datos, no para contraseñas ni firmas.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es un hash</h2>
+<p>Una función hash convierte cualquier texto en una huella de longitud fija. El mismo texto da siempre el mismo hash, y el mínimo cambio (una letra, un espacio, una mayúscula) da un hash completamente distinto. No se puede volver atrás: a partir del hash no se recupera el texto.</p>
+<h2>Algoritmos</h2>
+<ul>
+<li><strong>SHA-256</strong>: 256 bits (64 caracteres hexadecimales). Es el estándar actual para comprobar descargas, firmas digitales y cadenas de bloques.</li>
+<li><strong>SHA-1</strong>: 160 bits (40 caracteres). Se considera roto desde que en 2017 se publicó la primera colisión práctica.</li>
+<li><strong>MD5</strong>: 128 bits (32 caracteres). Muy rápido y muy usado para sumas de control, pero inseguro frente a ataques.</li>
+</ul>
+<h2>Cómo se calcula aquí</h2>
+<p>El texto se convierte en bytes con UTF-8, como hacen casi todos los programas, y se le aplica el algoritmo en tu propio navegador. Por ejemplo, el SHA-256 de un texto vacío es e3b0c442…b855, el valor de referencia del estándar.</p>
+""",
+        "faq": [
+            ("¿Por qué me sale un hash distinto que en otro programa?", "Casi siempre por un salto de línea o un espacio al final, que también cuentan. Comprueba también que el otro programa use UTF-8."),
+            ("¿Sirve para guardar contraseñas?", "No directamente. Las contraseñas se guardan con funciones lentas y con sal, como bcrypt, scrypt o Argon2. Un SHA-256 sin sal se puede atacar con diccionarios."),
+            ("¿Puedo calcular el hash de un archivo?", "Esta calculadora trabaja con texto. Para un archivo puedes usar «certutil -hashfile archivo SHA256» en Windows o «sha256sum archivo» en Linux y Mac."),
+        ],
+        "relacionadas": ["codificar-base64", "fortaleza-contrasena", "generador-de-contrasenas", "binario-decimal-hexadecimal"],
+    },
+    {
+        "slug": "alcance-wifi-paredes",
+        "titulo": "Calculadora de señal wifi según la distancia y las paredes",
+        "titulo_seo": "Pérdida de señal wifi por distancia y paredes: ¿llegará el wifi?",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Estima la señal wifi (dBm) que llega a una habitación según la distancia al router, la banda (2,4, 5 o 6 GHz) y las paredes y techos que atraviesa.",
+        "palabras": ["alcance wifi", "señal wifi paredes", "perdida señal wifi", "dbm wifi", "2,4 ghz o 5 ghz", "wifi no llega habitacion", "atenuacion paredes wifi"],
+        "intro": "Pon la distancia en línea recta desde el router y cuántas paredes y techos hay en medio. El resultado es una estimación: cada casa es distinta.",
+        "campos": [
+            {"id": "banda", "etiqueta": "Banda wifi", "tipo": "opciones", "valor": "24",
+             "opciones": [("24", "2,4 GHz"), ("5", "5 GHz"), ("6", "6 GHz (wifi 6E y 7)")]},
+            {"id": "pot", "etiqueta": "Potencia del router", "valor": 20, "paso": "any", "unidad": "dBm",
+             "ayuda": "En la UE el máximo es 20 dBm (100 mW) en 2,4 GHz y 23 dBm en la parte baja de 5 GHz. Si no lo sabes, deja 20."},
+            {"id": "d", "etiqueta": "Distancia al router", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "tab", "etiqueta": "Tabiques ligeros (pladur, madera)", "valor": 2, "paso": 1, "min": 0},
+            {"id": "lad", "etiqueta": "Paredes de ladrillo", "valor": 1, "paso": 1, "min": 0},
+            {"id": "hor", "etiqueta": "Muros de hormigón o carga", "valor": 0, "paso": 1, "min": 0},
+            {"id": "forj", "etiqueta": "Techos o suelos entre plantas", "valor": 0, "paso": 1, "min": 0},
+            {"id": "cris", "etiqueta": "Cristales o ventanas", "valor": 0, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var f = { "24": 2437, "5": 5500, "6": 6100 }[v.banda];
+var P = { "24": [3, 6, 12, 15, 2], "5": [4, 10, 18, 20, 3], "6": [5, 12, 20, 22, 4] }[v.banda];
+if (!(v.d > 0)) return "La distancia tiene que ser mayor que 0.";
+if ([v.tab, v.lad, v.hor, v.forj, v.cris].some(function (x) { return x < 0; })) return "El número de paredes no puede ser negativo.";
+var d = Math.max(v.d, 1);
+var fspl = 20 * Math.log10(d) + 20 * Math.log10(f) - 27.55;
+var obst = v.tab * P[0] + v.lad * P[1] + v.hor * P[2] + v.forj * P[3] + v.cris * P[4];
+var s = v.pot - fspl - obst;
+var cal = s >= -50 ? "Excelente" : s >= -60 ? "Muy buena: vale para todo" : s >= -67 ? "Buena: suficiente para vídeo y videollamadas" :
+          s >= -70 ? "Justa: navegar y correo, con cortes en vídeo" : s >= -80 ? "Débil: conexión inestable y lenta" : "Sin conexión útil";
+var res = [["Señal estimada (dBm)", s, "num"], ["Calidad esperada", cal, "texto"],
+           ["Pérdida por distancia (dB)", fspl, "num"], ["Pérdida por paredes y techos (dB)", obst, "num"]];
+if (s < -67) {
+  var margen = -67 - s;
+  res.push(["Le faltan para una buena señal (dB)", margen, "num"]);
+  if (v.banda !== "24") res.push(["Consejo", "Prueba la banda de 2,4 GHz, que atraviesa mejor las paredes, o pon un punto de acceso o un sistema mesh más cerca.", "texto"]);
+  else res.push(["Consejo", "Acerca el router, súbelo a una zona alta y despejada o pon un punto de acceso, un sistema mesh o un PLC con wifi.", "texto"]);
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se estima la señal</h2>
+<p>La señal que llega es la potencia del router menos lo que se pierde por el camino:</p>
+<code class="formula">Señal (dBm) = Potencia (dBm) − Pérdida por distancia − Pérdida por paredes</code>
+<p>La pérdida por distancia es la de propagación en espacio libre: 20·log₁₀(d) + 20·log₁₀(f) − 27,55, con d en metros y f en MHz. Cada vez que se duplica la distancia se pierden unos 6 dB, y la banda de 5 GHz pierde unos 7 dB más que la de 2,4 GHz a la misma distancia.</p>
+<h2>Pérdidas orientativas por obstáculo</h2>
+<p>En 2,4 / 5 / 6 GHz: tabique ligero 3 / 4 / 5 dB, pared de ladrillo 6 / 10 / 12 dB, muro de hormigón 12 / 18 / 20 dB, forjado entre plantas 15 / 20 / 22 dB y cristal 2 / 3 / 4 dB. Son valores medios: un muro con malla metálica, un espejo o un armario lleno pueden restar mucho más.</p>
+<h2>Cómo leer el resultado</h2>
+<p>Por encima de −60 dBm la señal es muy buena; hasta −67 dBm basta para vídeo y videollamadas; de −70 a −80 dBm la conexión es lenta e inestable, y por debajo de −80 dBm casi no funciona.</p>
+<h2>Ejemplo</h2>
+<p>Un router de 20 dBm en 2,4 GHz a 10 m pierde 60,2 dB por distancia. Con dos tabiques y una pared de ladrillo (12 dB más), llegan unos <strong>−52 dBm</strong>: una señal muy buena.</p>
+""",
+        "faq": [
+            ("¿Es mejor 2,4 GHz o 5 GHz?", "2,4 GHz llega más lejos y atraviesa mejor las paredes, pero es más lento y está más saturado. 5 GHz y 6 GHz son mucho más rápidos cerca del router o con pocas paredes."),
+            ("¿Por qué el resultado no coincide con lo que mide mi móvil?", "Es una estimación con valores medios. Influyen las antenas, la orientación, los muebles, los electrodomésticos y las redes de los vecinos. Úsalo para comparar ubicaciones del router."),
+            ("¿Qué es un dBm?", "Una medida de potencia en escala logarítmica: 0 dBm es 1 milivatio y cada 10 dB menos es diez veces menos potencia. Por eso las señales wifi son números negativos."),
+        ],
+        "relacionadas": ["ancho-banda-necesario", "latencia-distancia", "tiempo-descarga"],
+    },
 ]

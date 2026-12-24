@@ -894,4 +894,145 @@ return [["Cómelo o congélalo antes del", lim.toLocaleDateString("es-ES", { wee
         ],
         "relacionadas": ["tiempo-descongelar", "temperatura-interna-carne", "escalar-receta"],
     },
+    {
+        "slug": "temperatura-caramelo-azucar",
+        "titulo": "Puntos del almíbar y del caramelo según la temperatura",
+        "titulo_seo": "Temperatura del azúcar: punto de hebra, bola, lámina y caramelo",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Averigua en qué punto está tu almíbar según la temperatura (hebra, bola, lámina, caramelo) o a cuántos grados llevarlo, con corrección por altitud.",
+        "palabras": ["puntos del almibar", "temperatura caramelo", "punto de bola", "punto de hebra", "punto de lamina", "termometro azucar", "temperatura azucar"],
+        "intro": "Elige si quieres saber el punto que corresponde a una temperatura o la temperatura de un punto. Si vives en altura, pon la altitud.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres saber?", "tipo": "opciones", "valor": "punto",
+             "opciones": [("punto", "En qué punto está mi almíbar"), ("temp", "A qué temperatura llevarlo")]},
+            {"id": "t", "etiqueta": "Temperatura del termómetro", "valor": 115, "paso": "any", "unidad": "°C",
+             "segun": {"modo": {"temp": None}}},
+            {"id": "p", "etiqueta": "Punto que buscas", "tipo": "opciones", "valor": "2",
+             "opciones": [("0", "Hebra fina"), ("1", "Hebra fuerte"), ("2", "Bola blanda"), ("3", "Bola firme"), ("4", "Bola dura"),
+                          ("5", "Lámina (quebradizo suave)"), ("6", "Quebradizo duro"), ("7", "Caramelo rubio"), ("8", "Caramelo oscuro")],
+             "segun": {"modo": {"punto": None}}},
+            {"id": "alt", "etiqueta": "Altitud de tu cocina", "valor": 0, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "En altura el agua hierve antes y todos los puntos bajan: aproximadamente 1 °C cada 300 m."},
+        ],
+        "calculo": r"""
+var P = [
+  ["Hebra fina", 103, 106, "Forma un hilo fino que se rompe entre los dedos.", "Almíbar para bizcochos, frutas en almíbar."],
+  ["Hebra fuerte", 106, 112, "El hilo entre los dedos se estira sin romperse.", "Glaseados, yema pastelera, mazapán."],
+  ["Bola blanda", 112, 116, "En agua fría forma una bola blanda que se aplasta al sacarla.", "Merengue italiano, fudge, crema de mantequilla."],
+  ["Bola firme", 118, 120, "La bola mantiene la forma pero cede al apretarla.", "Caramelos blandos (toffee), turrón blando."],
+  ["Bola dura", 121, 130, "La bola es dura pero aún moldeable.", "Nubes (marshmallow), turrón, gominolas."],
+  ["Lámina (quebradizo suave)", 132, 143, "En agua fría forma hilos duros que se doblan un poco antes de romperse.", "Caramelos masticables, toffee duro."],
+  ["Quebradizo duro", 146, 154, "Los hilos se rompen como el cristal.", "Caramelos duros, piruletas, crocanti, azúcar soplado."],
+  ["Caramelo rubio", 160, 170, "El azúcar se colorea de dorado y huele a caramelo.", "Flan, crema catalana, caramelo líquido."],
+  ["Caramelo oscuro", 170, 180, "Color ámbar oscuro y sabor más amargo.", "Salsas de caramelo intensas, decoraciones."]];
+if (v.alt < 0) return "La altitud no puede ser negativa.";
+var corr = v.alt / 300;
+var f = function (x) { return (x - corr).toLocaleString("es-ES", { maximumFractionDigits: 0 }); };
+if (v.modo === "temp") {
+  var q = P[Number(v.p)];
+  var res = [["Temperatura del punto (°C)", f(q[1]) + " – " + f(q[2]) + " °C", "texto"],
+             ["En grados Fahrenheit", ((q[1] - corr) * 1.8 + 32).toFixed(0) + " – " + ((q[2] - corr) * 1.8 + 32).toFixed(0) + " °F", "texto"],
+             ["Prueba sin termómetro", q[3], "texto"], ["Se usa para", q[4], "texto"]];
+  if (corr > 0) res.push(["Corrección por altitud (°C)", -corr, "num"]);
+  return res;
+}
+var T = v.t + corr, p = null, entre = null;
+for (var i = 0; i < P.length; i++) {
+  if (T >= P[i][1] && T <= P[i][2]) { p = P[i]; break; }
+  if (i < P.length - 1 && T > P[i][2] && T < P[i + 1][1]) { entre = [P[i], P[i + 1]]; break; }
+}
+var res = [];
+if (T < 103) res.push(["Punto", "Todavía es un almíbar ligero (no llega a hebra)", "texto"]);
+else if (T > 180) res.push(["Punto", "Pasado: por encima de unos 180 °C el caramelo se quema y amarga", "texto"]);
+else if (entre) res.push(["Punto", "Entre " + entre[0][0].toLowerCase() + " y " + entre[1][0].toLowerCase(), "texto"]);
+else { res.push(["Punto", p[0], "texto"]); res.push(["Prueba sin termómetro", p[3], "texto"]); res.push(["Se usa para", p[4], "texto"]); }
+res.push(["Equivalente a nivel del mar (°C)", T, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Por qué importa la temperatura</h2>
+<p>Al hervir un almíbar, el agua se evapora y la concentración de azúcar sube. Cuanto más concentrado está, más alta es su temperatura de ebullición. Por eso la temperatura indica cuánta agua queda y qué textura tendrá el almíbar al enfriarse.</p>
+<h2>Los puntos del azúcar (a nivel del mar)</h2>
+<ul>
+<li><strong>Hebra</strong>: 103–112 °C.</li>
+<li><strong>Bola blanda</strong>: 112–116 °C; <strong>bola firme</strong>: 118–120 °C; <strong>bola dura</strong>: 121–130 °C.</li>
+<li><strong>Lámina o quebradizo suave</strong>: 132–143 °C; <strong>quebradizo duro</strong>: 146–154 °C.</li>
+<li><strong>Caramelo</strong>: 160–170 °C rubio y 170–180 °C oscuro. Más allá se quema.</li>
+</ul>
+<p>Los márgenes son orientativos y varían un poco según la receta.</p>
+<h2>Corrección por altitud</h2>
+<p>El agua hierve a unos 100 °C a nivel del mar y aproximadamente 1 °C menos cada 300 m. Todos los puntos bajan lo mismo: en Madrid (unos 650 m), la bola blanda está unos 2 °C más abajo. La forma más precisa es medir a qué temperatura hierve el agua en tu cocina y restar la diferencia con 100 °C.</p>
+""",
+        "faq": [
+            ("¿Cómo sé el punto sin termómetro?", "Echa unas gotas del almíbar en un vaso de agua muy fría y observa: un hilo que se deshace es hebra, una bolita blanda es bola blanda, y unos hilos que se rompen como cristal son quebradizo duro."),
+            ("¿Por qué se me cristaliza el almíbar?", "Por remover cuando ya hierve o por cristales de azúcar en las paredes del cazo. Pincela las paredes con agua y añade unas gotas de limón o una cucharada de glucosa."),
+            ("¿Qué punto necesita el merengue italiano?", "El almíbar se suele llevar a 118–121 °C, entre bola blanda y bola firme, y se vierte en hilo sobre las claras montadas."),
+        ],
+        "relacionadas": ["azucar-almibar", "celsius-fahrenheit", "grados-brix-densidad"],
+    },
+    {
+        "slug": "sustituir-huevos",
+        "titulo": "Cómo sustituir los huevos de una receta",
+        "titulo_seo": "Sustituto del huevo: cantidades de linaza, chía, plátano o aquafaba",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta linaza, chía, plátano, compota, yogur, aquafaba o tofu necesitas para sustituir los huevos de una receta, y para qué sirve cada uno.",
+        "palabras": ["sustituir huevo", "sustituto del huevo", "huevo de linaza", "huevo de chia", "aquafaba", "receta sin huevo", "reemplazar huevo reposteria"],
+        "intro": "Pon cuántos huevos lleva la receta y elige el sustituto. Verás las cantidades exactas y en qué tipo de receta funciona mejor.",
+        "campos": [
+            {"id": "n", "etiqueta": "Huevos de la receta", "valor": 2, "paso": "any", "min": 0},
+            {"id": "s", "etiqueta": "Sustituto", "tipo": "opciones", "valor": "lino",
+             "opciones": [("lino", "Linaza molida y agua"), ("chia", "Semillas de chía y agua"), ("platano", "Plátano maduro"),
+                          ("manzana", "Compota o puré de manzana"), ("yogur", "Yogur natural (o vegetal)"), ("aquafaba", "Aquafaba (agua de garbanzos)"),
+                          ("tofu", "Tofu sedoso"), ("bicarb", "Bicarbonato y vinagre")]},
+        ],
+        "calculo": r"""
+var n = v.n;
+if (!(n > 0)) return "Pon cuántos huevos lleva la receta.";
+var r = function (x) { return x.toLocaleString("es-ES", { maximumFractionDigits: 1 }); };
+var S = {
+  lino: [function () { return r(n) + " cucharadas de linaza molida (" + r(7 * n) + " g) + " + r(3 * n) + " cucharadas de agua (" + r(45 * n) + " ml)"; },
+         "Mézclalo y deja reposar 5–10 minutos, hasta que espese como un gel.", "Galletas, bizcochos densos, magdalenas, tortitas y hamburguesas vegetales. Da un ligero sabor a nuez."],
+  chia: [function () { return r(n) + " cucharadas de chía (" + r(12 * n) + " g) + " + r(3 * n) + " cucharadas de agua (" + r(45 * n) + " ml)"; },
+         "Deja reposar 10–15 minutos. Puedes molerla para que no se noten las semillas.", "Las mismas recetas que la linaza: aglutina bien, pero no esponja."],
+  platano: [function () { return r(60 * n) + " g de plátano muy maduro chafado (unos " + r(n / 2) + " plátanos medianos)"; },
+         "Cháfalo con un tenedor hasta que no queden grumos.", "Bizcochos, muffins, tortitas y brownies. Aporta humedad, dulzor y sabor a plátano."],
+  manzana: [function () { return r(60 * n) + " g de compota de manzana sin azúcar (unas " + r(n / 4) + " tazas)"; },
+         "Si la receta es muy esponjosa, añade además 1/4 de cucharadita de levadura química por huevo.", "Bizcochos, magdalenas y panes dulces. Puedes reducir un poco el azúcar."],
+  yogur: [function () { return r(60 * n) + " g de yogur natural o vegetal"; },
+         "Úsalo natural, sin azúcar, para no alterar el dulzor.", "Bizcochos, muffins y masas húmedas."],
+  aquafaba: [function () { return r(3 * n) + " cucharadas de aquafaba (" + r(45 * n) + " ml); si solo sustituyes claras, " + r(2 * n) + " cucharadas (" + r(30 * n) + " ml)"; },
+         "Es el líquido de cocer garbanzos o el de un bote. Se monta como las claras, con unas gotas de limón.", "Merengues, mousses, macarons y bizcochos esponjosos. Es la única que se monta como la clara."],
+  tofu: [function () { return r(60 * n) + " g de tofu sedoso triturado"; },
+         "Tritúralo hasta que quede una crema lisa.", "Quiches, tortillas sin huevo, flanes y bizcochos densos."],
+  bicarb: [function () { return r(n) + " cucharaditas de bicarbonato (" + r(5 * n) + " g) + " + r(n) + " cucharadas de vinagre o zumo de limón (" + r(15 * n) + " ml)"; },
+         "Añade el vinagre al final y mete la masa en el horno enseguida: la reacción empieza al mezclar.", "Bizcochos y magdalenas en los que el huevo sirve sobre todo para esponjar."]
+}[v.s];
+var res = [["Cantidad", S[0](), "texto"], ["Cómo prepararlo", S[1], "texto"], ["Funciona mejor en", S[2], "texto"],
+           ["Peso de huevo que sustituyes (sin cáscara)", 50 * n, "int"]];
+if (n > 3) res.push(["Aviso", "Con más de 3 huevos el huevo es la base de la receta y los sustitutos cambian mucho el resultado: busca mejor una receta pensada sin huevo.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Para qué sirve el huevo en una receta</h2>
+<p>Antes de sustituirlo, piensa qué hace en tu receta: <strong>aglutina</strong> (une los ingredientes), <strong>esponja</strong> (atrapa aire al batirlo), <strong>da humedad</strong> o <strong>da estructura</strong> al cuajar. Cada sustituto cumple mejor una de estas funciones.</p>
+<h2>Equivalencias por cada huevo</h2>
+<p>Un huevo mediano pesa unos 50 g sin cáscara (unos 30 g de clara y 20 g de yema). Por cada huevo:</p>
+<ul>
+<li><strong>Linaza</strong>: 1 cucharada molida (7 g) + 3 cucharadas de agua (45 ml).</li>
+<li><strong>Chía</strong>: 1 cucharada (12 g) + 3 cucharadas de agua.</li>
+<li><strong>Plátano, compota de manzana, yogur o tofu sedoso</strong>: unos 60 g.</li>
+<li><strong>Aquafaba</strong>: 3 cucharadas (45 ml) por huevo entero o 2 por clara.</li>
+<li><strong>Bicarbonato y vinagre</strong>: 1 cucharadita de bicarbonato + 1 cucharada de vinagre.</li>
+</ul>
+<p>Las cucharadas son de 15 ml y las cucharaditas de 5 ml. Son equivalencias de cocina habituales y orientativas.</p>
+<h2>Ejemplo</h2>
+<p>Un bizcocho con 2 huevos se puede hacer con 2 cucharadas de linaza molida (14 g) y 6 cucharadas de agua (90 ml), reposadas 10 minutos.</p>
+""",
+        "faq": [
+            ("¿Cuál es el mejor sustituto para un bizcocho esponjoso?", "La aquafaba montada o la combinación de bicarbonato y vinagre, porque aportan aire. La linaza y la chía aglutinan pero dejan la miga más densa."),
+            ("¿Puedo sustituir los huevos de una tortilla?", "No con estos sustitutos. Para una tortilla sin huevo se usa harina de garbanzo mezclada con agua, o tofu sedoso con un poco de almidón."),
+            ("¿Cambia el tiempo de horno?", "Con plátano, compota o yogur la masa es más húmeda y puede necesitar unos minutos más. Comprueba con un palillo."),
+        ],
+        "relacionadas": ["escalar-receta", "mantequilla-aceite", "calorias-receta"],
+    },
 ]
