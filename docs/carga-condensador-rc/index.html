@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuito RC: constante de tiempo, carga y descarga de un condensador | TodoCalcula</title>
+<meta name="description" content="Calcula la constante de tiempo τ = R·C, la tensión y la corriente de un condensador al cargarse o descargarse en un momento dado y la energía que guarda.">
+<link rel="canonical" href="https://todocalcula.es/carga-condensador-rc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Circuito RC: constante de tiempo, carga y descarga de un condensador | TodoCalcula">
+<meta property="og:description" content="Calcula la constante de tiempo τ = R·C, la tensión y la corriente de un condensador al cargarse o descargarse en un momento dado y la energía que guarda.">
+<meta property="og:url" content="https://todocalcula.es/carga-condensador-rc/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Carga y descarga de un condensador (circuito RC)", "url": "https://todocalcula.es/carga-condensador-rc/", "description": "Calcula la constante de tiempo τ = R·C, la tensión y la corriente de un condensador al cargarse o descargarse en un momento dado y la energía que guarda.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Llega alguna vez al 100 %?", "acceptedAnswer": {"@type": "Answer", "text": "En teoría, nunca: la curva se acerca cada vez más sin llegar. En la práctica, tras 5 τ la diferencia es menor del 1 % y se considera cargado."}}, {"@type": "Question", "name": "¿Para qué sirve un circuito RC?", "acceptedAnswer": {"@type": "Answer", "text": "Para temporizadores, filtros de señal (pasa bajos y pasa altos), eliminar rebotes de pulsadores o suavizar la tensión de una fuente."}}, {"@type": "Question", "name": "¿Es peligroso descargar un condensador grande?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los condensadores de fuentes de alimentación y microondas pueden guardar tensiones peligrosas mucho tiempo después de desenchufar. Descárgalos siempre con una resistencia adecuada, nunca en cortocircuito."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Carga y descarga de un condensador (circuito RC)", "item": "https://todocalcula.es/carga-condensador-rc/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Carga y descarga de un condensador (circuito RC)</span></nav>
+  <h1>Carga y descarga de un condensador (circuito RC)</h1>
+  <p class="intro">Pon la resistencia, la capacidad del condensador, la tensión y el tiempo. En carga, la tensión es la de la fuente; en descarga, la que tenía el condensador al empezar.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué pasa?</span><select id="modo" name="modo"><option value="carga" selected>Se carga desde 0 V</option><option value="desc">Se descarga a través de la resistencia</option></select></label><label class="campo" for="r"><span class="et">Resistencia</span><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="10"></label><label class="campo" for="ur"><span class="et">Unidad de la resistencia</span><select id="ur" name="ur"><option value="1">Ohmios (Ω)</option><option value="k" selected>Kiloohmios (kΩ)</option><option value="M">Megaohmios (MΩ)</option></select></label><label class="campo" for="c"><span class="et">Capacidad</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="100"></label><label class="campo" for="uc"><span class="et">Unidad de la capacidad</span><select id="uc" name="uc"><option value="F">Faradios (F)</option><option value="m">Milifaradios (mF)</option><option value="u" selected>Microfaradios (µF)</option><option value="n">Nanofaradios (nF)</option><option value="p">Picofaradios (pF)</option></select></label><label class="campo" for="v0" data-segun="{&quot;modo&quot;: {&quot;carga&quot;: &quot;Tensión de la fuente&quot;, &quot;desc&quot;: &quot;Tensión inicial del condensador&quot;}}"><span class="et">Tensión</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="v0" name="v0" value="12"><span>V</span></div></label><label class="campo" for="t"><span class="et">Tiempo transcurrido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="t" name="t" value="1"><span>s</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La constante de tiempo</h2>
+<p>Cuando un condensador se carga o se descarga a través de una resistencia, la tensión no cambia de golpe sino de forma exponencial. La rapidez la marca la <strong>constante de tiempo</strong>:</p>
+<code class="formula">τ = R · C</code>
+<p>Con R en ohmios y C en faradios, τ sale en segundos. 10 kΩ y 100 µF dan τ = 10 000 × 0,0001 = 1 s.</p>
+<h2>Las fórmulas</h2>
+<ul>
+<li><strong>Carga</strong> desde 0 V con una fuente V₀: V(t) = V₀ · (1 − e<sup>−t/τ</sup>).</li>
+<li><strong>Descarga</strong> desde V₀: V(t) = V₀ · e<sup>−t/τ</sup>.</li>
+<li>En los dos casos la corriente es I(t) = (V₀ / R) · e<sup>−t/τ</sup>: máxima al principio y cada vez menor.</li>
+<li>La energía guardada es E = ½ · C · V².</li>
+</ul>
+<h2>Cómo leer el resultado</h2>
+<p>Tras 1 τ el condensador está cargado al 63,2 %; tras 2 τ, al 86,5 %; tras 3 τ, al 95 %, y tras 5 τ, al 99,3 %. Por eso en electrónica se suele dar por cargado tras 5 τ. Para llegar exactamente al 99 % hacen falta τ · ln 100 ≈ 4,6 τ.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Llega alguna vez al 100 %?</summary><p>En teoría, nunca: la curva se acerca cada vez más sin llegar. En la práctica, tras 5 τ la diferencia es menor del 1 % y se considera cargado.</p></details><details><summary>¿Para qué sirve un circuito RC?</summary><p>Para temporizadores, filtros de señal (pasa bajos y pasa altos), eliminar rebotes de pulsadores o suavizar la tensión de una fuente.</p></details><details><summary>¿Es peligroso descargar un condensador grande?</summary><p>Sí. Los condensadores de fuentes de alimentación y microondas pueden guardar tensiones peligrosas mucho tiempo después de desenchufar. Descárgalos siempre con una resistencia adecuada, nunca en cortocircuito.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-ohm/"><strong>Calculadora de la ley de Ohm: tensión, intensidad, resistencia y potencia</strong><span>Escribe dos valores conocidos (voltios, amperios, ohmios o vatios) y calcula los otros dos con la ley de Ohm y la fórmula de la potencia.</span></a><a class="tarjeta" href="../resistencias-serie-paralelo/"><strong>Calculadora de resistencias en serie y en paralelo</strong><span>Calcula la resistencia equivalente de varias resistencias en serie y en paralelo y, si quieres, la corriente con una tensión dada.</span></a><a class="tarjeta" href="../potencia-electrica-energia/"><strong>Calculadora de potencia y energía eléctrica (julios y kWh)</strong><span>Calcula la potencia de un aparato (P = V · I) y la energía que consume en julios y en kWh según el tiempo que funciona, con su coste.</span></a><a class="tarjeta" href="../desintegracion-radiactiva/"><strong>Calculadora de desintegración radiactiva y vida media</strong><span>Calcula cuánto queda de un isótopo radiactivo tras un tiempo según su semivida, o la antigüedad de una muestra (datación por carbono 14).</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "r", "tipo": "numero"}, {"id": "ur", "tipo": "opciones"}, {"id": "c", "tipo": "numero"}, {"id": "uc", "tipo": "opciones"}, {"id": "v0", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var R = v.r * { "1": 1, k: 1e3, M: 1e6 }[v.ur], C = v.c * { F: 1, m: 1e-3, u: 1e-6, n: 1e-9, p: 1e-12 }[v.uc];
+if (!(R > 0 && C > 0)) return "La resistencia y la capacidad tienen que ser mayores que 0.";
+if (!(v.v0 > 0)) return "Pon una tensión mayor que 0.";
+if (!(v.t >= 0)) return "El tiempo no puede ser negativo.";
+var tau = R * C, e = Math.exp(-v.t / tau);
+var g = function (y) { if (y === 0) return "0"; var a = Math.abs(y); if (a >= 1e-3 && a < 1e9) return y.toLocaleString("es-ES", { maximumSignificantDigits: 4 }); var s = y.toExponential(3).split("e"); return s[0].replace(".", ",") + " × 10^" + Number(s[1]); };
+var vc = v.modo === "carga" ? v.v0 * (1 - e) : v.v0 * e, i = v.v0 / R * e;
+return [["Tensión en el condensador (V)", g(vc), "texto"], ["Constante de tiempo τ = R·C (s)", g(tau), "texto"],
+        [v.modo === "carga" ? "Carga completada" : "Carga que le queda", (v.modo === "carga" ? 1 - e : e) * 100, "pct"],
+        ["Corriente en ese momento (mA)", g(i * 1000), "texto"], ["Tiempo transcurrido en τ", g(v.t / tau), "texto"],
+        ["Energía guardada en ese momento (J)", g(0.5 * C * vc * vc), "texto"],
+        [v.modo === "carga" ? "Tiempo hasta el 99 % de carga (s)" : "Tiempo hasta bajar al 1 % (s)", g(tau * Math.log(100)), "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

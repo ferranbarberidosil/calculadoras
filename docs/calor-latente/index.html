@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calor latente del agua: energía para fundir, calentar y evaporar | TodoCalcula</title>
+<meta name="description" content="Calcula la energía para llevar agua o hielo de una temperatura a otra, con el calor latente de fusión y de vaporización, y cuánto tarda con una potencia dada.">
+<link rel="canonical" href="https://todocalcula.es/calor-latente/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calor latente del agua: energía para fundir, calentar y evaporar | TodoCalcula">
+<meta property="og:description" content="Calcula la energía para llevar agua o hielo de una temperatura a otra, con el calor latente de fusión y de vaporización, y cuánto tarda con una potencia dada.">
+<meta property="og:url" content="https://todocalcula.es/calor-latente/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calor latente: energía para fundir hielo o hervir agua", "url": "https://todocalcula.es/calor-latente/", "description": "Calcula la energía para llevar agua o hielo de una temperatura a otra, con el calor latente de fusión y de vaporización, y cuánto tarda con una potencia dada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué el hielo tarda tanto en fundirse?", "acceptedAnswer": {"@type": "Answer", "text": "Porque fundir 1 kg de hielo necesita 334 kJ, lo mismo que calentar ese kilo de agua unos 80 grados. Por eso el hielo enfría tanto una bebida."}}, {"@type": "Question", "name": "¿Por qué el vapor quema más que el agua hirviendo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque al condensarse sobre la piel suelta los 2257 kJ/kg de su calor latente, además del calor de enfriarse."}}, {"@type": "Question", "name": "¿Vale para otras alturas?", "acceptedAnswer": {"@type": "Answer", "text": "En altura el agua hierve a menos de 100 °C (a unos 2000 m, a unos 93 °C). La calculadora usa los valores a nivel del mar; la energía total cambia poco."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calor latente: energía para fundir hielo o hervir agua", "item": "https://todocalcula.es/calor-latente/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calor latente: energía para fundir hielo o hervir agua</span></nav>
+  <h1>Calor latente: energía para fundir hielo o hervir agua</h1>
+  <p class="intro">Pon la masa de agua y las temperaturas de inicio y de fin. Por debajo de 0 °C es hielo y por encima de 100 °C es vapor (a presión normal). Si pones la potencia, verás cuánto tarda.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="m"><span class="et">Masa de agua o hielo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="1"><span>kg</span></div></label><label class="campo" for="t0"><span class="et">Temperatura inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-100" max="300" id="t0" name="t0" value="-10"><span>°C</span></div></label><label class="campo" for="t1"><span class="et">Temperatura final</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-100" max="300" id="t1" name="t1" value="100"><span>°C</span></div></label><label class="campo" for="fin"><span class="et">A 100 °C, ¿quieres evaporarla?</span><select id="fin" name="fin"><option value="no" selected>No, solo llevarla a hervir</option><option value="si">Sí, evaporarla toda</option></select><small>Solo cuenta si la temperatura final es 100 °C.</small></label><label class="campo" for="p"><span class="et">Potencia del aparato (0 si no la sabes)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="2000"><span>W</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Calor sensible y calor latente</h2>
+<p>Al calentar una sustancia, la energía hace dos cosas distintas:</p>
+<ul>
+<li><strong>Subir la temperatura</strong> (calor sensible): Q = m · c · ΔT, con el calor específico c de cada estado.</li>
+<li><strong>Cambiar de estado</strong> sin cambiar de temperatura (calor latente): Q = m · L. Mientras el hielo se funde se queda a 0 °C, y mientras el agua hierve se queda a 100 °C.</li>
+</ul>
+<p>La calculadora suma todos los tramos entre la temperatura inicial y la final con los valores habituales del agua a presión atmosférica normal:</p>
+<code class="formula">c hielo = 2,09 kJ/(kg·K) · c agua = 4,18 · c vapor = 2,01 · L fusión = 334 kJ/kg · L vaporización = 2257 kJ/kg</code>
+<h2>Un ejemplo</h2>
+<p>Llevar 1 kg de hielo de −10 °C a agua hirviendo: calentar el hielo 1 × 2,09 × 10 = 20,9 kJ; fundirlo 334 kJ; calentar el agua de 0 a 100 °C 418 kJ. En total, 772,9 kJ (0,21 kWh). Evaporarla después costaría 2257 kJ más: casi tres veces todo lo anterior.</p>
+<h2>El tiempo</h2>
+<p>Si pones la potencia del aparato, el tiempo es energía ÷ potencia. Es un mínimo: un hervidor real pierde parte del calor, y una vitrocerámica o un fogón de gas pierden bastante más.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué el hielo tarda tanto en fundirse?</summary><p>Porque fundir 1 kg de hielo necesita 334 kJ, lo mismo que calentar ese kilo de agua unos 80 grados. Por eso el hielo enfría tanto una bebida.</p></details><details><summary>¿Por qué el vapor quema más que el agua hirviendo?</summary><p>Porque al condensarse sobre la piel suelta los 2257 kJ/kg de su calor latente, además del calor de enfriarse.</p></details><details><summary>¿Vale para otras alturas?</summary><p>En altura el agua hierve a menos de 100 °C (a unos 2000 m, a unos 93 °C). La calculadora usa los valores a nivel del mar; la energía total cambia poco.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../calor-especifico/"><strong>Calculadora de calor específico (Q = m · c · ΔT)</strong><span>Calcula el calor necesario para calentar o enfriar una sustancia (Q = m · c · ΔT) en julios, kcal y kWh, y cuánto tarda con una potencia dada.</span></a><a class="tarjeta" href="../julios-a-calorias-kwh/"><strong>Conversor de energía: julios, kWh, calorías y BTU</strong><span>Convierte energía entre julios, kilojulios, calorías, kilocalorías, vatios hora, kilovatios hora y BTU, al instante.</span></a><a class="tarjeta" href="../potencia-electrica-energia/"><strong>Calculadora de potencia y energía eléctrica (julios y kWh)</strong><span>Calcula la potencia de un aparato (P = V · I) y la energía que consume en julios y en kWh según el tiempo que funciona, con su coste.</span></a><a class="tarjeta" href="../dilatacion-termica/"><strong>Calculadora de dilatación térmica (lineal y volumétrica)</strong><span>Calcula cuánto se dilata una barra, una tubería o un líquido al calentarse (ΔL = α · L · ΔT), con coeficientes del acero, aluminio, agua y más.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "m", "tipo": "numero"}, {"id": "t0", "tipo": "numero"}, {"id": "t1", "tipo": "numero"}, {"id": "fin", "tipo": "opciones"}, {"id": "p", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var m = v.m, a = v.t0, b = v.t1;
+if (!(m > 0)) return "La masa tiene que ser mayor que 0.";
+if (!(a >= -100 && a <= 300 && b >= -100 && b <= 300)) return "Las temperaturas tienen que estar entre -100 y 300 °C.";
+if (b < a) return "La temperatura final tiene que ser mayor que la inicial (la calculadora calcula la energía para calentar).";
+var ci = 2.09, cw = 4.18, cv = 2.01, Lf = 334, Lv = 2257;
+var tramo = function (lo, hi) { return Math.max(0, Math.min(b, hi) - Math.max(a, lo)); };
+var qh = m * ci * tramo(-100, 0), qw = m * cw * tramo(0, 100), qv = m * cv * tramo(100, 300);
+var fus = a <= 0 && b > 0 ? m * Lf : 0;
+var vap = (a <= 100 && b > 100) || (b === 100 && v.fin === "si") ? m * Lv : 0;
+if (a === 0 && b === 0) return "Si empieza y acaba a 0 °C no cambia de temperatura. Para fundir el hielo, pon una temperatura final un poco mayor (por ejemplo, 0,1 °C).";
+var Q = qh + fus + qw + vap + qv;
+var r = [["Energía total (kJ)", Q, "num"], ["En kWh", Q / 3600, "num"], ["En kilocalorías", Q / 4.184, "num"]];
+if (qh) r.push(["Calentar el hielo (kJ)", qh, "num"]);
+if (fus) r.push(["Fundir el hielo, calor latente (kJ)", fus, "num"]);
+if (qw) r.push(["Calentar el agua líquida (kJ)", qw, "num"]);
+if (vap) r.push(["Evaporar el agua, calor latente (kJ)", vap, "num"]);
+if (qv) r.push(["Calentar el vapor (kJ)", qv, "num"]);
+if (v.p > 0) r.push(["Tiempo con esa potencia, sin pérdidas (min)", Q * 1000 / v.p / 60, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

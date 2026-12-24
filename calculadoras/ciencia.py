@@ -1581,7 +1581,7 @@ return [["Tensión en el condensador (V)", g(vc), "texto"], ["Constante de tiemp
         "titulo": "Ley de enfriamiento de Newton: cuánto tarda en enfriarse",
         "titulo_seo": "Ley de enfriamiento de Newton: calculadora de tiempo y temperatura",
         "categoria": "ciencia",
-        "descripcion": "Con dos medidas de temperatura calcula la constante de enfriamiento, cuánto tardará algo en llegar a una temperatura y qué temperatura tendrá en un momento dado.",
+        "descripcion": "Con dos medidas de temperatura calcula la constante de enfriamiento, cuánto tarda algo en llegar a una temperatura y la que tendrá en un momento dado.",
         "palabras": ["ley de enfriamiento de newton", "cuanto tarda en enfriarse", "constante de enfriamiento", "enfriamiento exponencial", "temperatura cafe enfriar"],
         "intro": "Pon la temperatura del ambiente, la que tenía el objeto al principio y la que tenía al cabo de un rato. Con eso se calcula su ritmo de enfriamiento.",
         "campos": [

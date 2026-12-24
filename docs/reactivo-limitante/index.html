@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de reactivo limitante, reactivo en exceso y producto teórico | TodoCalcula</title>
+<meta name="description" content="Indica la reacción aA + bB → cC, las masas molares y los gramos de cada reactivo: calcula el reactivo limitante, el producto teórico y lo que sobra.">
+<link rel="canonical" href="https://todocalcula.es/reactivo-limitante/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de reactivo limitante, reactivo en exceso y producto teórico | TodoCalcula">
+<meta property="og:description" content="Indica la reacción aA + bB → cC, las masas molares y los gramos de cada reactivo: calcula el reactivo limitante, el producto teórico y lo que sobra.">
+<meta property="og:url" content="https://todocalcula.es/reactivo-limitante/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Reactivo limitante y rendimiento de una reacción", "url": "https://todocalcula.es/reactivo-limitante/", "description": "Indica la reacción aA + bB → cC, las masas molares y los gramos de cada reactivo: calcula el reactivo limitante, el producto teórico y lo que sobra.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Tengo que ajustar antes la reacción?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los coeficientes tienen que ser los de la ecuación ajustada; si no, el resultado no vale."}}, {"@type": "Question", "name": "¿El reactivo limitante es el que tiene menos gramos?", "acceptedAnswer": {"@type": "Answer", "text": "No necesariamente. Hay que comparar moles divididos entre su coeficiente: en el ejemplo del agua, el hidrógeno es limitante con 4 g frente a 40 g de oxígeno, pero podría no serlo con otras cantidades."}}, {"@type": "Question", "name": "¿Por qué el rendimiento real es menor del 100 %?", "acceptedAnswer": {"@type": "Answer", "text": "Por reacciones secundarias, reacciones que no se completan y pérdidas al filtrar o trasvasar. Un rendimiento mayor del 100 % suele indicar que el producto sigue húmedo o impuro."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Reactivo limitante y rendimiento de una reacción", "item": "https://todocalcula.es/reactivo-limitante/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Reactivo limitante y rendimiento de una reacción</span></nav>
+  <h1>Reactivo limitante y rendimiento de una reacción</h1>
+  <p class="intro">Escribe la reacción ajustada en la forma aA + bB → cC: los coeficientes, las masas molares (g/mol) y los gramos de cada reactivo. Por defecto: 2 H₂ + O₂ → 2 H₂O.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Coeficiente del reactivo A</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="2"></label><label class="campo" for="ma"><span class="et">Masa molar de A</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ma" name="ma" value="2.016"><span>g/mol</span></div></label><label class="campo" for="ga"><span class="et">Gramos de A</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ga" name="ga" value="4"><span>g</span></div></label><label class="campo" for="b"><span class="et">Coeficiente del reactivo B</span><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="1"></label><label class="campo" for="mb"><span class="et">Masa molar de B</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mb" name="mb" value="32"><span>g/mol</span></div></label><label class="campo" for="gb"><span class="et">Gramos de B</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="gb" name="gb" value="40"><span>g</span></div></label><label class="campo" for="c"><span class="et">Coeficiente del producto C</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="2"></label><label class="campo" for="mc"><span class="et">Masa molar de C</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mc" name="mc" value="18.015"><span>g/mol</span></div></label><label class="campo" for="real"><span class="et">Gramos de C obtenidos de verdad (0 si no lo sabes)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="real" name="real" value="0"><span>g</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es el reactivo limitante</h2>
+<p>En una reacción, los reactivos se gastan en la proporción que marcan los coeficientes de la ecuación ajustada. El <strong>reactivo limitante</strong> es el que se acaba primero: decide cuánto producto se forma. El otro queda en exceso.</p>
+<h2>Cómo se calcula</h2>
+<ol>
+<li>Se pasan los gramos a moles: n = gramos ÷ masa molar.</li>
+<li>Se divide cada número de moles entre su coeficiente. El reactivo con el cociente más pequeño es el limitante.</li>
+<li>Ese cociente (el «avance» de la reacción) multiplicado por el coeficiente del producto da los moles de producto, y por su masa molar, los gramos.</li>
+</ol>
+<code class="formula">limitante = el menor de nA ÷ a y nB ÷ b · producto = mínimo × c × masa molar de C</code>
+<h2>Ejemplo: formar agua</h2>
+<p>2 H₂ + O₂ → 2 H₂O con 4 g de hidrógeno y 40 g de oxígeno: 4 ÷ 2,016 = 1,984 mol de H₂ (÷ 2 = 0,992) y 40 ÷ 32 = 1,25 mol de O₂ (÷ 1 = 1,25). El limitante es el hidrógeno. Se forman 0,992 × 2 = 1,984 mol de agua, es decir, 35,75 g, y sobran (1,25 − 0,992) × 32 = 8,25 g de oxígeno.</p>
+<p>Si pones los gramos que has obtenido en el laboratorio, verás el <strong>rendimiento</strong>: obtenido ÷ teórico × 100.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Tengo que ajustar antes la reacción?</summary><p>Sí. Los coeficientes tienen que ser los de la ecuación ajustada; si no, el resultado no vale.</p></details><details><summary>¿El reactivo limitante es el que tiene menos gramos?</summary><p>No necesariamente. Hay que comparar moles divididos entre su coeficiente: en el ejemplo del agua, el hidrógeno es limitante con 4 g frente a 40 g de oxígeno, pero podría no serlo con otras cantidades.</p></details><details><summary>¿Por qué el rendimiento real es menor del 100 %?</summary><p>Por reacciones secundarias, reacciones que no se completan y pérdidas al filtrar o trasvasar. Un rendimiento mayor del 100 % suele indicar que el producto sigue húmedo o impuro.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../masa-molar/"><strong>Calculadora de masa molar</strong><span>Calcula la masa molar de una fórmula química (H2SO4, Ca(OH)2, CuSO4·5H2O…) y el porcentaje en masa de cada elemento.</span></a><a class="tarjeta" href="../molaridad-disolucion/"><strong>Calculadora de molaridad de una disolución</strong><span>Calcula la molaridad de una disolución a partir de los gramos de soluto, o cuántos gramos hay que pesar para preparar un volumen a una concentración dada.</span></a><a class="tarjeta" href="../ley-gases-ideales/"><strong>Calculadora de la ley de los gases ideales (PV = nRT)</strong><span>Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.</span></a><a class="tarjeta" href="../dilucion-concentracion/"><strong>Calculadora de dilución: cuánta agua añadir</strong><span>Calcula cuánto producto concentrado y cuánta agua necesitas para conseguir la concentración que quieres (C1·V1 = C2·V2), con la proporción 1:X.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "numero"}, {"id": "ma", "tipo": "numero"}, {"id": "ga", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "mb", "tipo": "numero"}, {"id": "gb", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "mc", "tipo": "numero"}, {"id": "real", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.a > 0 && v.b > 0 && v.c > 0)) return "Los coeficientes de la reacción tienen que ser mayores que 0.";
+if (!(v.ma > 0 && v.mb > 0 && v.mc > 0)) return "Las masas molares tienen que ser mayores que 0.";
+if (!(v.ga > 0 && v.gb > 0)) return "Pon los gramos de los dos reactivos.";
+var na = v.ga / v.ma, nb = v.gb / v.mb, xa = na / v.a, xb = nb / v.b;
+var lim = xa <= xb ? "A" : "B", x = Math.min(xa, xb);
+var prod = x * v.c * v.mc;
+var r = [["Reactivo limitante", xa === xb ? "Ninguno: están en proporción exacta" : "El reactivo " + lim, "texto"],
+         ["Moles de A", na, "num"], ["Moles de B", nb, "num"],
+         ["Producto C teórico (g)", prod, "num"], ["Producto C teórico (mol)", x * v.c, "num"]];
+if (xa !== xb) {
+  var ex = lim === "A" ? "B" : "A", sobra = lim === "A" ? (nb - x * v.b) * v.mb : (na - x * v.a) * v.ma;
+  r.push(["Sobra del reactivo " + ex + " (g)", sobra, "num"]);
+}
+if (v.real > 0) r.push(["Rendimiento de la reacción", v.real / prod * 100, "pct"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

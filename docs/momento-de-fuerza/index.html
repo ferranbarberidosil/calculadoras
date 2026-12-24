@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momento de una fuerza y par de apriete: M = F · d · sen θ | TodoCalcula</title>
+<meta name="description" content="Calcula el momento o par de una fuerza (en N·m y kgf·m) según la fuerza, la longitud de la palanca y el ángulo, o la fuerza que hace falta para un par dado.">
+<link rel="canonical" href="https://todocalcula.es/momento-de-fuerza/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Momento de una fuerza y par de apriete: M = F · d · sen θ | TodoCalcula">
+<meta property="og:description" content="Calcula el momento o par de una fuerza (en N·m y kgf·m) según la fuerza, la longitud de la palanca y el ángulo, o la fuerza que hace falta para un par dado.">
+<meta property="og:url" content="https://todocalcula.es/momento-de-fuerza/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del momento de una fuerza (par de apriete)", "url": "https://todocalcula.es/momento-de-fuerza/", "description": "Calcula el momento o par de una fuerza (en N·m y kgf·m) según la fuerza, la longitud de la palanca y el ángulo, o la fuerza que hace falta para un par dado.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre momento, par y torque?", "acceptedAnswer": {"@type": "Answer", "text": "En la práctica, ninguna: los tres nombres se usan para lo mismo. «Par» es más habitual en motores y tornillos, y «torque» es el término inglés."}}, {"@type": "Question", "name": "¿Un N·m es lo mismo que un julio?", "acceptedAnswer": {"@type": "Answer", "text": "Tienen las mismas unidades básicas, pero no es lo mismo: el julio mide energía o trabajo y el N·m de un momento mide la tendencia a girar. Por eso el par se escribe siempre en N·m."}}, {"@type": "Question", "name": "¿Cuánto se aprietan los tornillos de las ruedas de un coche?", "acceptedAnswer": {"@type": "Answer", "text": "Lo dice el manual de cada coche; en turismos suele estar entre 80 y 140 N·m. Usa siempre una llave dinamométrica y el valor del fabricante."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del momento de una fuerza (par de apriete)", "item": "https://todocalcula.es/momento-de-fuerza/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora del momento de una fuerza (par de apriete)</span></nav>
+  <h1>Calculadora del momento de una fuerza (par de apriete)</h1>
+  <p class="intro">Elige si quieres calcular el momento o la fuerza necesaria. El ángulo es el que forma la fuerza con la palanca (90° si empujas perpendicular, que es lo que más rinde).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué quieres calcular?</span><select id="modo" name="modo"><option value="m" selected>El momento (par) de una fuerza</option><option value="f">La fuerza necesaria para un par</option></select></label><label class="campo" for="f" data-segun="{&quot;modo&quot;: {&quot;f&quot;: null}}"><span class="et">Fuerza</span><input type="number" inputmode="decimal" step="any" min="0" id="f" name="f" value="200"></label><label class="campo" for="uf" data-segun="{&quot;modo&quot;: {&quot;f&quot;: null}}"><span class="et">Unidad de la fuerza</span><select id="uf" name="uf"><option value="n" selected>Newtons (N)</option><option value="kgf">Kilos de fuerza (kgf)</option></select></label><label class="campo" for="m" data-segun="{&quot;modo&quot;: {&quot;m&quot;: null}}"><span class="et">Par que quieres conseguir</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="110"><span>N·m</span></div></label><label class="campo" for="d"><span class="et">Longitud de la palanca (del eje al punto donde empujas)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="40"><span>cm</span></div></label><label class="campo" for="ang"><span class="et">Ángulo entre la fuerza y la palanca</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="180" id="ang" name="ang" value="90"><span>°</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La fórmula</h2>
+<p>El momento de una fuerza (también llamado par o torque) mide cuánto hace girar una fuerza alrededor de un eje. Depende de la fuerza, de lo lejos del eje que se aplique y del ángulo:</p>
+<code class="formula">M = F · d · sen θ</code>
+<p>F es la fuerza en newtons, d la distancia del eje al punto donde se empuja en metros, y θ el ángulo entre la fuerza y la palanca. El resultado sale en newtons por metro (N·m). La parte d · sen θ es el <strong>brazo efectivo</strong>: la distancia perpendicular entre el eje y la línea de la fuerza.</p>
+<h2>Cómo se usa</h2>
+<ul>
+<li>Empujar perpendicular a la palanca (90°, sen θ = 1) da el máximo momento. A 45° solo se aprovecha el 71 %.</li>
+<li>Duplicar la longitud de la palanca duplica el momento: por eso una llave larga afloja mejor una tuerca.</li>
+<li>Para saber qué fuerza hace falta, se despeja: F = M ÷ (d · sen θ).</li>
+</ul>
+<p>Ejemplo: 200 N (unos 20 kg de fuerza) en una llave de 40 cm a 90° dan 200 × 0,40 = 80 N·m. Para apretar los tornillos de una rueda a 110 N·m con esa llave harían falta 275 N.</p>
+<p>Para pasar de N·m a kgf·m se divide entre 9,80665, y a libras-pie (lbf·ft), entre 1,3558.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre momento, par y torque?</summary><p>En la práctica, ninguna: los tres nombres se usan para lo mismo. «Par» es más habitual en motores y tornillos, y «torque» es el término inglés.</p></details><details><summary>¿Un N·m es lo mismo que un julio?</summary><p>Tienen las mismas unidades básicas, pero no es lo mismo: el julio mide energía o trabajo y el N·m de un momento mide la tendencia a girar. Por eso el par se escribe siempre en N·m.</p></details><details><summary>¿Cuánto se aprietan los tornillos de las ruedas de un coche?</summary><p>Lo dice el manual de cada coche; en turismos suele estar entre 80 y 140 N·m. Usa siempre una llave dinamométrica y el valor del fabricante.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../trabajo-y-potencia-fisica/"><strong>Calculadora de trabajo y potencia (física)</strong><span>Calcula el trabajo que hace una fuerza (W = F · d · cos θ) y la potencia desarrollada en vatios y caballos de vapor.</span></a><a class="tarjeta" href="../fuerza-centripeta/"><strong>Calculadora de fuerza y aceleración centrípeta</strong><span>Calcula la fuerza y la aceleración centrípeta de un objeto que gira, a partir de la masa, el radio y la velocidad, el periodo o las revoluciones por minuto.</span></a><a class="tarjeta" href="../velocidad-angular-rpm/"><strong>Conversor de rpm a rad/s y velocidad lineal de una rueda</strong><span>Convierte revoluciones por minuto (rpm) a rad/s, hercios y grados por segundo, y calcula la velocidad lineal en el borde de una rueda o polea.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "f", "tipo": "numero"}, {"id": "uf", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "ang", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var d = v.d / 100, s = Math.sin(v.ang * Math.PI / 180);
+if (!(d > 0)) return "La longitud de la palanca tiene que ser mayor que 0.";
+if (!(v.ang >= 0 && v.ang <= 180)) return "El ángulo tiene que estar entre 0 y 180 grados.";
+if (Math.abs(s) < 1e-9) return "Con 0° o 180° la fuerza empuja en la misma dirección que la palanca y no hace girar nada: el momento es 0.";
+var g = 9.80665;
+if (v.modo === "f") {
+  if (!(v.m > 0)) return "Pon el par que quieres conseguir, en N·m.";
+  var F = v.m / (d * s);
+  return [["Fuerza necesaria (N)", F, "num"], ["Fuerza necesaria (kgf)", F / g, "num"], ["Fuerza necesaria empujando a 90° (N)", v.m / d, "num"],
+          ["Brazo efectivo (cm)", d * s * 100, "num"]];
+}
+if (!(v.f > 0)) return "Pon una fuerza mayor que 0.";
+var Fn = v.uf === "kgf" ? v.f * g : v.f, M = Fn * d * s;
+return [["Momento o par (N·m)", M, "num"], ["Momento (kgf·m)", M / g, "num"], ["Momento (lbf·ft)", M / 1.3558179483, "num"],
+        ["Brazo efectivo (cm)", d * s * 100, "num"], ["Rendimiento frente a empujar a 90°", s * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
