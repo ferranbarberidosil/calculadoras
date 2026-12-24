@@ -3759,7 +3759,7 @@ return [["Concentración (mol/L)", g(c), "texto"], ["Concentración (mg/L)", mgL
         "titulo": "Calculadora de E = mc²: energía equivalente a una masa",
         "titulo_seo": "E = mc²: cuánta energía equivale a una masa, en julios, kWh y toneladas de TNT",
         "categoria": "ciencia",
-        "descripcion": "Calcula la energía equivalente a una masa con la fórmula de Einstein E = mc², en julios, kilovatios hora y toneladas de TNT, o la masa que equivale a una energía.",
+        "descripcion": "Calcula la energía equivalente a una masa con la fórmula de Einstein E = mc², en julios, kWh y toneladas de TNT, o la masa que equivale a una energía.",
         "palabras": ["e=mc2", "e mc2 calculadora", "equivalencia masa energia", "energia de un gramo de materia", "formula de einstein", "masa a energia"],
         "intro": "Pon una masa y su unidad. Si quieres el cálculo al revés, elige «Energía» y pon los julios o los kWh.",
         "campos": [

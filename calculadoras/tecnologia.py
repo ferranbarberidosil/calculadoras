@@ -3864,7 +3864,7 @@ return [["Autonomía estimada (km)", util / c, "num"], ["Consumo (Wh/km)", c, "n
         "titulo": "Calculadora de tiempo y coste de carga de un patinete o una bici eléctrica",
         "titulo_seo": "Cuánto tarda en cargarse un patinete o una bici eléctrica y cuánto cuesta la carga",
         "categoria": "tecnologia-e-informatica",
-        "descripcion": "Calcula cuántas horas tarda en cargarse la batería de tu patinete o bici eléctrica según el cargador, y cuánto cuesta cada carga y al año en la factura de la luz.",
+        "descripcion": "Calcula cuántas horas tarda en cargarse la batería de tu patinete o bici eléctrica según el cargador, y cuánto cuesta cada carga y al año.",
         "palabras": ["cuanto tarda en cargar un patinete electrico", "tiempo de carga bici electrica", "cuanto cuesta cargar un patinete electrico", "coste carga bicicleta electrica", "cargador 2a cuantas horas", "consumo luz patinete electrico"],
         "intro": "Pon los voltios y amperios hora de la batería, los amperios del cargador (vienen en su etiqueta, en «Output»), desde qué porcentaje cargas y el precio de tu luz.",
         "campos": [
@@ -3911,7 +3911,7 @@ return [["Tiempo de carga", hh + " h " + mm + " min", "texto"], ["Tiempo de carg
         "titulo": "Calculadora de distancia y tamaño de imagen de un proyector",
         "titulo_seo": "Tamaño de la imagen de un proyector según la distancia y la relación de proyección",
         "categoria": "tecnologia-e-informatica",
-        "descripcion": "Calcula las pulgadas, el ancho y el alto de la imagen de un proyector según la distancia y la relación de proyección, o a qué distancia ponerlo para una pantalla.",
+        "descripcion": "Calcula las pulgadas, el ancho y el alto de la imagen de un proyector según la distancia y la relación de proyección, o a qué distancia ponerlo.",
         "palabras": ["distancia proyector pantalla", "calculadora proyector", "tamaño imagen proyector distancia", "relacion de proyeccion", "throw ratio calculadora", "a que distancia poner el proyector 100 pulgadas"],
         "intro": "La relación de proyección (throw ratio) viene en la ficha del proyector, por ejemplo 1,50:1. Si tiene zoom, pon el valor mínimo o el máximo para ver los dos extremos.",
         "campos": [
@@ -3945,6 +3945,6 @@ return [[v.modo === "tam" ? "Diagonal de la imagen (pulgadas)" : "Distancia del 
             ("¿Qué es un proyector de tiro corto?", "Uno con una relación de proyección menor que 1: da una imagen grande a poca distancia, por ejemplo 100 pulgadas a menos de 2 m."),
             ("¿Cómo sé la relación de proyección de mi proyector?", "Viene en la ficha técnica como «throw ratio» o «relación de proyección». Si no, mide la distancia y el ancho de la imagen y divide."),
         ],
-        "relacionadas": ["pulgadas-pantalla", "distancia-ver-tv", "relacion-de-aspecto", "ppi-pantalla"],
+        "relacionadas": ["pulgadas-pantalla", "distancia-ideal-television", "relacion-de-aspecto", "ppi-pantalla"],
     },
 ]
