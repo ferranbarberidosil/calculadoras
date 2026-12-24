@@ -2863,4 +2863,97 @@ return [["Botellas de cava (75 cl)", bot, "int"], ["Cava necesario (litros)", li
         ],
         "relacionadas": ["cantidad-turron-navidad-personas", "cantidad-comida-fiesta", "alcohol-en-sangre", "escalar-receta"],
     },
+    {
+        "slug": "masa-churros-cantidades",
+        "titulo": "Calculadora de masa de churros: harina, agua y sal por personas",
+        "titulo_seo": "Masa de churros caseros: cuánta harina y agua por persona, con chocolate",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua y la sal para hacer churros caseros según las personas, cuántos salen y, si quieres, el chocolate a la taza para acompañar.",
+        "palabras": ["masa de churros cantidades", "churros caseros proporciones", "churros para 4 personas", "cuanta harina para churros", "chocolate a la taza para churros", "receta churros harina agua"],
+        "intro": "Pon cuántas personas vais a merendar o desayunar y si quieres también chocolate a la taza. La masa es la clásica de churros: harina, agua hirviendo y sal.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "ap", "etiqueta": "Apetito", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.75", "Poco: unos 4 churros por persona"), ("1", "Normal: unos 6 churros por persona"), ("1.5", "Mucho: unos 9 churros por persona")]},
+            {"id": "cho", "etiqueta": "Chocolate a la taza", "tipo": "opciones", "valor": "si",
+             "opciones": [("si", "Sí, una taza por persona"), ("no", "No")]},
+        ],
+        "calculo": r"""
+if (!(v.p >= 1)) return "Pon cuántas personas sois.";
+var f = v.p * Number(v.ap), har = 62.5 * f;
+var out = [["Harina de trigo (g)", har, "int"], ["Agua (ml)", har, "int"], ["Sal (g)", har * 0.02, "num"],
+           ["Churros aproximados (de unos 12 cm)", Math.round(har * 2 / 20), "int"],
+           ["Aceite de girasol u oliva en la sartén (L)", v.p <= 6 ? 1 : 1.5, "num"],
+           ["Azúcar para espolvorear (g)", 10 * v.p, "int"]];
+if (v.cho === "si") out.push(["Leche para el chocolate (ml)", 165 * v.p, "int"], ["Chocolate negro para fundir (g)", 33 * v.p, "int"],
+                             ["Maicena (g)", 6 * v.p, "int"], ["Azúcar para el chocolate (g)", 8 * v.p, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La masa de churros clásica lleva el mismo peso de harina que de agua, y un 2 % de sal sobre la harina. Se calcula a partir de unos 62,5 g de harina por persona con apetito normal (250 g para 4 personas), que dan unos 125 g de masa: unos 6 churros de 12 cm, de unos 20 g cada uno.</p>
+<code class="formula">Harina (g) = 62,5 × personas × apetito · Agua (ml) = harina · Sal = 2 % de la harina</code>
+<p>El chocolate a la taza se calcula con una taza de unos 165 ml por persona: por cada litro de leche, unos 200 g de chocolate negro, 35–40 g de maicena y 50 g de azúcar.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 personas con apetito normal: <strong>250 g de harina</strong>, 250 ml de agua y 5 g de sal, que dan unos 25 churros. Para el chocolate, 660 ml de leche, 132 g de chocolate, 24 g de maicena y 32 g de azúcar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Hierve el agua con la sal, échala de golpe sobre la harina y remueve hasta que no queden grumos: la masa tiene que quedar firme y lisa. Rellena la churrera mientras está templada y fríe en aceite muy caliente (180–190 °C) hasta que estén dorados. Si la masa queda muy dura y cuesta pasarla por la churrera, añade una cucharada de agua caliente.</p>
+""",
+        "faq": [
+            ("¿Cuánta harina se necesita para churros?", "Unos 60 g por persona, con el mismo peso de agua hirviendo. Para 4 personas, 250 g de harina y 250 ml de agua."),
+            ("¿Por qué explotan los churros al freír?", "Suele ser por burbujas de aire en la masa. Llena bien la churrera, sin huecos, y pincha los churros con un palillo antes de freírlos si te pasa a menudo."),
+            ("¿Qué diferencia hay entre churros y porras?", "Las porras son más gruesas y su masa lleva levadura o bicarbonato, así que quedan más esponjosas por dentro. Los churros de esta calculadora llevan solo harina, agua y sal."),
+        ],
+        "relacionadas": ["rendimiento-fritura-aceite", "escalar-receta", "masa-crepes-cantidades", "coste-receta-racion"],
+    },
+    {
+        "slug": "masa-empanadillas-obleas",
+        "titulo": "Calculadora de empanadillas: obleas y relleno por unidades",
+        "titulo_seo": "Cuántas obleas y cuánto relleno para hacer empanadillas caseras",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las obleas, los paquetes y el relleno de atún, tomate y huevo para hacer empanadillas, o la masa casera de harina, aceite y vino si las haces tú.",
+        "palabras": ["empanadillas cantidades", "cuanto relleno por empanadilla", "obleas empanadillas cuantas", "masa casera empanadillas", "empanadillas de atun para 6", "relleno empanadillas atun tomate huevo"],
+        "intro": "Pon cuántas empanadillas quieres hacer, de qué tamaño y si usas obleas compradas o haces la masa. El relleno se calcula con la receta clásica de atún, tomate y huevo.",
+        "campos": [
+            {"id": "n", "etiqueta": "Empanadillas que quieres hacer", "valor": 24, "paso": 1, "min": 1,
+             "ayuda": "Como plato principal, unas 6 medianas por persona; de aperitivo, 2 o 3."},
+            {"id": "tam", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "m",
+             "opciones": [("p", "Pequeñas (oblea de unos 10 cm)"), ("m", "Medianas (oblea de unos 12 cm)"), ("g", "Grandes o empanadas (oblea de unos 16 cm)")]},
+            {"id": "mas", "etiqueta": "Masa", "tipo": "opciones", "valor": "com",
+             "opciones": [("com", "Obleas compradas"), ("cas", "Masa casera")]},
+            {"id": "paq", "etiqueta": "Obleas por paquete", "valor": 16, "paso": 1, "min": 1,
+             "segun": {"mas": {"cas": None}}},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1)) return "Pon cuántas empanadillas quieres hacer.";
+var T = {p: [20, 0.7], m: [30, 1], g: [55, 1.8]}[v.tam], r = v.n * T[0];
+var out = [["Relleno en total (g)", r, "int"], ["Atún en conserva escurrido (g)", r * 0.4, "int"],
+           ["Tomate frito (g)", r * 0.4, "int"], ["Huevos duros", Math.max(1, Math.round(r * 0.2 / 50)), "int"]];
+if (v.mas === "com") {
+  if (!(v.paq >= 1)) return "Pon cuántas obleas trae cada paquete.";
+  out.unshift(["Obleas", v.n, "int"], ["Paquetes de obleas", Math.ceil(v.n / v.paq), "int"]);
+} else {
+  var h = 12.5 * T[1] * v.n;
+  out.unshift(["Harina de trigo (g)", h, "int"], ["Aceite de oliva (ml)", h * 0.2, "int"], ["Vino blanco (ml)", h * 0.2, "int"],
+              ["Agua (ml)", h * 0.2, "int"], ["Sal (g)", h * 0.012, "num"]);
+}
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada empanadilla lleva una cucharada de relleno que depende del tamaño de la oblea: unos 20 g en las pequeñas, 30 g en las medianas y 55 g en las grandes. Si llenas más, cuesta cerrarlas y se abren al freír. El relleno clásico lleva un 40 % de atún escurrido, un 40 % de tomate frito y un 20 % de huevo duro picado (un huevo duro pelado pesa unos 50 g).</p>
+<p>La masa casera sigue la proporción de 250 g de harina, 50 ml de aceite, 50 ml de vino blanco, 50 ml de agua y una pizca de sal para unas 20 obleas medianas: 12,5 g de harina por oblea, un 30 % menos en las pequeñas y un 80 % más en las grandes (la superficie crece con el cuadrado del diámetro).</p>
+<code class="formula">Relleno = empanadillas × gramos por empanadilla<br>Harina (masa casera) = 12,5 g × factor de tamaño × empanadillas</code>
+<h2>Ejemplo</h2>
+<p>24 empanadillas medianas con obleas compradas: 24 obleas, es decir, 2 paquetes de 16, y 24 × 30 = <strong>720 g de relleno</strong>: unos 288 g de atún escurrido (5 latas pequeñas), 288 g de tomate frito y 3 huevos duros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Deja enfriar el relleno antes de montar las empanadillas y cierra los bordes apretando con un tenedor. Fríelas en aceite abundante a unos 180 °C o, si las prefieres al horno, píntalas con huevo batido y hornéalas unos 15–20 minutos a 200 °C. Con la masa casera, estírala fina y deja reposar la bola media hora antes.</p>
+""",
+        "faq": [
+            ("¿Cuánto relleno lleva cada empanadilla?", "Una oblea mediana de unos 12 cm admite unos 30 g de relleno, más o menos una cucharada colmada. Si te pasas, se abren al freír."),
+            ("¿Cuántas empanadillas salen por persona?", "Como plato principal se suelen calcular unas 6 medianas por persona; como aperitivo, 2 o 3."),
+            ("¿Para qué lleva vino la masa casera?", "El vino blanco y el aceite hacen la masa más crujiente y fácil de estirar. Se puede cambiar el vino por más agua, aunque queda algo menos crujiente."),
+        ],
+        "relacionadas": ["escalar-receta", "rendimiento-fritura-aceite", "coste-receta-racion", "tortilla-patatas-cantidades"],
+    },
 ]

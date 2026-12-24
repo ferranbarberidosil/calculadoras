@@ -2713,4 +2713,159 @@ return out;
         ],
         "relacionadas": ["calendario-siembra-cosecha", "grados-dia-cultivo", "invernadero-calefaccion", "punto-de-rocio"],
     },
+    {
+        "slug": "lena-chimenea-consumo-invierno",
+        "titulo": "Calculadora de leña para un invierno con chimenea o estufa",
+        "titulo_seo": "Cuánta leña gasta una chimenea o una estufa en un invierno: kilos y estéreos",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos y estéreos de leña que gasta una chimenea o una estufa en un invierno según la potencia, las horas al día, el rendimiento y la humedad.",
+        "palabras": ["cuanta leña gasta una chimenea", "leña para un invierno", "consumo leña estufa", "kilos de leña al dia", "cuantos estereos de leña necesito", "consumo chimenea por hora"],
+        "intro": "Pon el calor medio que da tu chimenea o estufa, cuántas horas la enciendes y cuántos días al año. La calculadora estima los kilos de leña y el coste.",
+        "campos": [
+            {"id": "pot", "etiqueta": "Calor medio que da encendida", "valor": 6, "paso": "any", "min": 0, "unidad": "kW",
+             "ayuda": "Una estufa de 8–10 kW nominales suele trabajar a 5–7 kW de media. Para una sala de 30–40 m² bastan 3–5 kW."},
+            {"id": "h", "etiqueta": "Horas encendida al día", "valor": 6, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "d", "etiqueta": "Días de uso al año", "valor": 150, "paso": 1, "min": 0, "unidad": "días",
+             "ayuda": "De noviembre a marzo son unos 150 días."},
+            {"id": "ren", "etiqueta": "Tipo de chimenea o estufa", "tipo": "opciones", "valor": "0.75",
+             "opciones": [("0.2", "Chimenea abierta (rendimiento ~20 %)"), ("0.65", "Chimenea cerrada o cassette (~65 %)"),
+                          ("0.75", "Estufa de leña moderna (~75 %)")]},
+            {"id": "hum", "etiqueta": "Humedad de la leña", "valor": 20, "paso": "any", "min": 0, "max": 60, "unidad": "%",
+             "ayuda": "Leña seca de un año: 15–20 %. Leña recién cortada: 40–50 %."},
+            {"id": "pre", "etiqueta": "Precio de la leña", "valor": 0.18, "paso": "any", "min": 0, "unidad": "€/kg",
+             "ayuda": "180 € la tonelada son 0,18 €/kg."},
+        ],
+        "calculo": r"""
+if (!(v.pot > 0) || !(v.h > 0) || !(v.d > 0)) return "Pon la potencia, las horas al día y los días de uso.";
+if (!(v.hum >= 0) || v.hum >= 60) return "La humedad tiene que estar entre 0 % y 60 %.";
+var w = v.hum / 100, ren = Number(v.ren);
+var pci = (18.5 * (1 - w) - 2.443 * w) / 3.6;
+var util = v.pot * v.h * v.d, kg = util / ren / pci;
+return [["Leña para la temporada (kg)", kg, "int"], ["Estéreos aproximados (leña apilada, ~400 kg)", kg / 400, "num"],
+        ["Leña al día (kg)", kg / v.d, "num"], ["Leña por hora (kg/h)", kg / v.d / v.h, "num"],
+        ["Calor útil en la casa (kWh)", util, "int"], ["Poder calorífico de la leña (kWh/kg)", pci, "num"],
+        ["Coste de la temporada (€)", kg * v.pre, "eur0"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula el calor que necesitas en la casa: potencia × horas × días. Ese calor se divide entre el rendimiento de la chimenea (la parte del calor de la leña que llega a la habitación; el resto se va por el tiro) y entre el poder calorífico de la leña, que baja mucho con la humedad.</p>
+<code class="formula">PCI (kWh/kg) = [18,5 × (1 − humedad) − 2,443 × humedad] / 3,6<br>Kilos de leña = potencia × horas × días / (rendimiento × PCI)</code>
+<p>Se usa un poder calorífico de 18,5 MJ/kg para madera seca de frondosas (encina, roble, olivo), como en la calculadora de poder calorífico de la leña.</p>
+<h2>Ejemplo</h2>
+<p>Una estufa moderna (75 %) que da 6 kW de media durante 6 horas al día y 150 días: el calor útil es 6 × 6 × 150 = 5400 kWh. La leña al 20 % de humedad da 3,98 kWh/kg, así que hacen falta 5400 / (0,75 × 3,98) = <strong>unos 1810 kg</strong>, algo más de 4 estéreos y medio. A 0,18 €/kg son unos 326 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: el consumo real depende del aislamiento de la casa, del frío que haga y de cómo cargues la estufa. Fíjate en la diferencia entre tipos: con una chimenea abierta, el mismo calor en la sala necesita casi cuatro veces más leña que con una estufa. Y quemar leña húmeda no solo da menos calor, también ensucia el cristal y el tiro.</p>
+""",
+        "faq": [
+            ("¿Cuánta leña gasta una chimenea al día?", "Una estufa moderna dando 6 kW durante 6 horas gasta unos 12 kg de leña seca al día. Una chimenea abierta, para dar el mismo calor, necesitaría más de 40 kg."),
+            ("¿Cuántos kilos tiene un estéreo de leña?", "Un estéreo (1 m³ de leña apilada) de encina o roble seco pesa unos 400 kg; de pino, bastante menos. Depende de la madera, de la humedad y de lo bien apilada que esté."),
+            ("¿Por qué es mejor la leña seca?", "Porque el agua de la leña se evapora gastando parte del calor. Con un 45 % de humedad la leña da casi la mitad de calor por kilo que con un 15 %."),
+        ],
+        "relacionadas": ["lena-poder-calorifico", "lena-estereo-kilos", "secado-lena-tiempo", "invernadero-calefaccion"],
+    },
+    {
+        "slug": "carga-ganadera-pasto",
+        "titulo": "Calculadora de carga ganadera de un prado",
+        "titulo_seo": "Carga ganadera: cuántas vacas, ovejas o caballos puede mantener un prado",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos animales puede mantener un prado o una finca según las hectáreas, los kilos de hierba que produce y lo que come cada animal al día.",
+        "palabras": ["carga ganadera", "cuantas vacas por hectarea", "cuantas ovejas por hectarea", "cuantos caballos por hectarea", "capacidad de pasto", "carga ganadera prado"],
+        "intro": "Pon la superficie del prado, cuánta hierba produce al año (en materia seca) y qué animales vas a meter. La calculadora estima cuántos puede mantener.",
+        "campos": [
+            {"id": "ha", "etiqueta": "Superficie de pasto", "valor": 10, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "prod", "etiqueta": "Producción de hierba (materia seca)", "valor": 4000, "paso": "any", "min": 0, "unidad": "kg/ha al año",
+             "ayuda": "Orientativo: pasto de secano pobre 1000–2500; dehesa o prado de secano bueno 2500–4500; prado de montaña húmedo 5000–8000; pradera de regadío 10 000–15 000."},
+            {"id": "apr", "etiqueta": "Aprovechamiento de la hierba", "valor": 60, "paso": "any", "min": 1, "max": 100, "unidad": "%",
+             "ayuda": "Parte de la hierba que comen de verdad: lo que se pisa, se ensucia o se deja para que rebrote no cuenta. Suele ser 50–70 %."},
+            {"id": "an", "etiqueta": "Animal", "tipo": "opciones", "valor": "12",
+             "opciones": [("12", "Vaca adulta (~550 kg): 12 kg de materia seca al día"), ("7", "Ternero o novilla (~300 kg): 7 kg/día"),
+                          ("10", "Caballo (~450 kg): 10 kg/día"), ("5", "Burro o poni (~200 kg): 5 kg/día"),
+                          ("1.5", "Oveja (~60 kg): 1,5 kg/día"), ("1.6", "Cabra (~55 kg): 1,6 kg/día")]},
+            {"id": "dias", "etiqueta": "Días de pastoreo al año", "valor": 365, "paso": 1, "min": 1, "max": 366, "unidad": "días",
+             "ayuda": "Si solo pastan una temporada, pon esos días: la hierba de todo el año se reparte en menos días."},
+        ],
+        "calculo": r"""
+if (!(v.ha > 0) || !(v.prod > 0)) return "Pon la superficie y la producción de hierba.";
+if (!(v.apr > 0) || v.apr > 100) return "El aprovechamiento tiene que estar entre 1 % y 100 %.";
+if (!(v.dias > 0)) return "Pon los días de pastoreo.";
+var cons = Number(v.an), disp = v.ha * v.prod * v.apr / 100, porAnimal = cons * v.dias;
+var n = disp / porAnimal;
+return [["Animales que puede mantener", n, "num"], ["Animales por hectárea", n / v.ha, "num"],
+        ["Hectáreas por animal", v.ha / n, "num"], ["Hierba aprovechable al año (kg de materia seca)", disp, "int"],
+        ["Lo que come un animal en ese tiempo (kg de materia seca)", porAnimal, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se compara la hierba que de verdad se pueden comer los animales con lo que come cada uno. Todo se mide en <strong>materia seca</strong> (la hierba sin el agua), porque la hierba fresca tiene un 70–85 % de agua y su peso engaña.</p>
+<code class="formula">Hierba aprovechable = hectáreas × producción × aprovechamiento<br>Animales = hierba aprovechable / (consumo diario × días)</code>
+<p>Como referencia, un rumiante come al día entre el 2 y el 3 % de su peso en materia seca. Los consumos de la lista son medias orientativas para animales sin grandes necesidades extra.</p>
+<h2>Ejemplo</h2>
+<p>Un prado de 10 ha que produce 4000 kg de materia seca por hectárea al año, con un 60 % de aprovechamiento, da 24 000 kg de hierba. Una vaca come 12 kg al día, es decir, 4380 kg al año: el prado mantiene 24 000 / 4380 = <strong>unas 5,5 vacas</strong> todo el año, algo más de media vaca por hectárea.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La hierba no crece igual todo el año: en primavera sobra y en verano o invierno falta. Aunque las cuentas del año salgan, normalmente hace falta guardar heno o comprar pienso para los meses malos. Una vaca con cría o en lactación come bastante más de la media. Si el prado se queda pelado o aparecen calvas, la carga es demasiado alta. Si tu finca recibe ayudas, la carga ganadera que piden se mide con sus propias reglas.</p>
+""",
+        "faq": [
+            ("¿Cuántas vacas caben por hectárea?", "Depende mucho del pasto: en un secano pobre, una vaca puede necesitar de 3 a 5 hectáreas; en un prado bueno de montaña, una hectárea mantiene casi una vaca; en una pradera de regadío, dos o más."),
+            ("¿Cuántas ovejas equivalen a una vaca?", "Por lo que comen, una vaca adulta come como unas 7 u 8 ovejas."),
+            ("¿Cómo sé cuánta hierba produce mi prado?", "Corta a ras la hierba de un cuadrado de 1 m × 1 m en el momento de máximo crecimiento, sécala y pésala: los gramos por metro cuadrado multiplicados por 10 son los kilos por hectárea de ese corte. Suma los cortes del año."),
+        ],
+        "relacionadas": ["heno-pacas-animales", "pienso-ganado-consumo", "consumo-agua-animales-granja", "vallado-finca"],
+    },
+    {
+        "slug": "mezcla-sustrato-semilleros",
+        "titulo": "Calculadora de sustrato casero: turba, fibra de coco, perlita y compost",
+        "titulo_seo": "Mezcla de sustrato casero para semilleros y macetas: proporciones y litros",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los litros de turba, fibra de coco, perlita y compost para hacer un sustrato casero para semilleros, macetas, huerto urbano o cactus.",
+        "palabras": ["sustrato casero semilleros", "mezcla de sustrato", "proporcion turba perlita", "sustrato para macetas casero", "fibra de coco y perlita proporcion", "sustrato cactus casero"],
+        "intro": "Elige para qué es el sustrato y cuántos litros quieres preparar. También puedes poner tus propias proporciones.",
+        "campos": [
+            {"id": "l", "etiqueta": "Litros de sustrato que quieres", "valor": 50, "paso": "any", "min": 0, "unidad": "L",
+             "ayuda": "Una maceta de 20 cm de diámetro lleva unos 4 L; una bandeja de semillero de 54 alveolos, unos 2–3 L."},
+            {"id": "rec", "etiqueta": "Para qué es", "tipo": "opciones", "valor": "sem",
+             "opciones": [("sem", "Semilleros (fino, ligero y con poco abono)"), ("mac", "Macetas y trasplante"),
+                          ("hue", "Huerto en maceta o mesa de cultivo"), ("cac", "Cactus y suculentas (muy drenante)"),
+                          ("per", "Mis propias proporciones")]},
+            {"id": "pt", "etiqueta": "Turba", "valor": 40, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"rec": {"sem": None, "mac": None, "hue": None, "cac": None, "per": "Turba"}}},
+            {"id": "pc", "etiqueta": "Fibra de coco", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"rec": {"sem": None, "mac": None, "hue": None, "cac": None, "per": "Fibra de coco"}}},
+            {"id": "pp", "etiqueta": "Perlita", "valor": 20, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"rec": {"sem": None, "mac": None, "hue": None, "cac": None, "per": "Perlita"}}},
+            {"id": "pk", "etiqueta": "Compost o humus de lombriz", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "segun": {"rec": {"sem": None, "mac": None, "hue": None, "cac": None, "per": "Compost o humus de lombriz"}}},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros de sustrato que quieres preparar.";
+var R = {sem: [40, 30, 20, 10], mac: [30, 25, 15, 30], hue: [20, 20, 10, 50], cac: [20, 20, 40, 20]};
+var p = v.rec === "per" ? [v.pt, v.pc, v.pp, v.pk] : R[v.rec];
+if (p.some(function (x) { return !(x >= 0); })) return "Los porcentajes no pueden ser negativos.";
+var s = p[0] + p[1] + p[2] + p[3];
+if (Math.abs(s - 100) > 0.5) return "Los cuatro porcentajes tienen que sumar 100 % (ahora suman " + s.toFixed(1).replace(".", ",") + " %).";
+var t = v.l * p[0] / 100, c = v.l * p[1] / 100, pe = v.l * p[2] / 100, k = v.l * p[3] / 100;
+return [["Turba (L)", t, "num"], ["Fibra de coco (L)", c, "num"], ["Perlita (L)", pe, "num"], ["Compost o humus (L)", k, "num"],
+        ["Ladrillos de fibra de coco de 650 g (~9 L cada uno)", Math.ceil(c / 9), "int"],
+        ["Proporción turba : coco : perlita : compost", p.join(" : "), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada litro de sustrato se reparte según los porcentajes de la mezcla. Se mide todo en volumen (litros), que es como se venden la turba, la perlita y el compost. Las recetas que usa la calculadora son mezclas habituales de jardinería:</p>
+<ul>
+<li><strong>Semilleros</strong>: 40 % turba, 30 % fibra de coco, 20 % perlita y 10 % compost tamizado. Ligero y con poco abono, que las semillas no lo necesitan y un exceso quema las raíces.</li>
+<li><strong>Macetas y trasplante</strong>: 30 % turba, 25 % coco, 15 % perlita y 30 % compost.</li>
+<li><strong>Huerto en maceta</strong>: 20 % turba, 20 % coco, 10 % perlita y 50 % compost, porque tomates y pimientos comen mucho.</li>
+<li><strong>Cactus y suculentas</strong>: 20 % turba, 20 % coco, 40 % perlita y 20 % compost, para que el agua no se quede.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Para 50 litros de sustrato de semilleros: 50 × 0,40 = <strong>20 L de turba</strong>, 15 L de fibra de coco, 10 L de perlita y 5 L de compost. Los 15 L de coco salen de 2 ladrillos prensados de 650 g.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Humedece la turba y la fibra de coco antes de mezclar: secas repelen el agua. Tamiza el compost para los semilleros y mezcla bien hasta que el color sea uniforme. Si quieres prescindir de la turba, sustitúyela por más fibra de coco y compost; en ese caso vigila el riego, porque el coco se seca antes por arriba.</p>
+""",
+        "faq": [
+            ("¿Qué mezcla es mejor para semilleros?", "Una mezcla ligera y fina con poco abono: por ejemplo, 40 % turba, 30 % fibra de coco, 20 % perlita y 10 % compost tamizado."),
+            ("¿Cuántos litros da un ladrillo de fibra de coco?", "Un ladrillo prensado de unos 650 g da de 8 a 9 litros al hidratarlo; uno de 5 kg, unos 60–70 litros. Mira el envase, porque cambia según la marca."),
+            ("¿Puedo usar tierra del jardín?", "Para semilleros no es buena idea: se apelmaza y puede traer hongos y semillas de malas hierbas. En macetas grandes se puede añadir algo de tierra tamizada a la mezcla."),
+        ],
+        "relacionadas": ["tierra-macetas-litros", "compost-proporcion", "tierra-bancal-elevado", "germinacion-semillas-siembra"],
+    },
 ]

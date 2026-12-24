@@ -207,3 +207,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Tecnología: paquetes y sobrecarga según la MTU, complemento a dos, tiempo de carga de una web, coste de una impresión 3D y resistencia para un LED) | 1060 |
 | 2026-12-24 | 6 (publicadas directamente, Cocina y Deporte: turrón y polvorones para Navidad, vinagreta, cava y uvas para Nochevieja, calorías saltando a la comba, tiempo de una vía ferrata y calorías con raquetas o esquí de montaña) | 1066 |
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Ciencia: leña de poda de un olivar, riesgo de helada esta noche, caudal de un arroyo con flotador, mezcla de hielo y agua y relación de transmisión de engranajes y poleas; añadidas 15 ideas nuevas a cola.md) | 1071 |
+| 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Cocina: leña para un invierno, carga ganadera de un prado, sustrato casero para semilleros, masa de churros y empanadillas) | 1076 |

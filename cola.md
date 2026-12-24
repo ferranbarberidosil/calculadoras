@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] lena-chimenea-consumo-invierno — cuánta leña se gasta en un invierno con una chimenea o una estufa según las horas y la potencia (jardin-y-campo)
-- [ ] carga-ganadera-pasto — cuántos animales puede mantener un prado según los kilos de hierba y lo que come cada uno (jardin-y-campo)
-- [ ] mezcla-sustrato-semilleros — proporciones de turba, fibra de coco, perlita y compost para un sustrato casero (jardin-y-campo)
-- [ ] masa-churros-cantidades — harina, agua y aceite para hacer churros según las personas (cocina-y-recetas)
-- [ ] masa-empanadillas-obleas — cantidad de relleno y obleas para empanadillas según las unidades (cocina-y-recetas)
 - [ ] cantidad-cordero-asado-personas — cuánto cordero o cochinillo asado comprar según los comensales (cocina-y-recetas)
 - [ ] tiempo-carrera-por-ritmo-temperatura — cuánto se ralentiza el ritmo de carrera con el calor y la humedad (deporte-y-entrenamiento)
 - [ ] calorias-entrenamiento-pesas — calorías en una sesión de pesas o de circuito según el peso y los minutos (deporte-y-entrenamiento)
@@ -39,6 +34,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] lena-chimenea-consumo-invierno — publicada el 2026-12-24
+- [x] carga-ganadera-pasto — publicada el 2026-12-24
+- [x] mezcla-sustrato-semilleros — publicada el 2026-12-24
+- [x] masa-churros-cantidades — publicada el 2026-12-24
+- [x] masa-empanadillas-obleas — publicada el 2026-12-24
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
 - [x] relacion-transmision-engranajes — publicada el 2026-12-24
