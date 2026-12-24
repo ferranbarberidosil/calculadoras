@@ -1008,3 +1008,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] rast-test-anaerobico — publicada el 2026-12-24
 - [x] vdot-daniels — publicada el 2026-12-24
 - [x] alcohol-residual-coccion — publicada el 2026-12-24
+- [x] ganache-proporciones — publicada el 2026-12-24
+- [x] porcentaje-panadero — publicada el 2026-12-24
+- [x] altura-arbol-sombra — publicada el 2026-12-24
+- [x] edad-arbol-perimetro — publicada el 2026-12-24
+- [x] mezcla-gasolina-aceite-2t — publicada el 2026-12-24

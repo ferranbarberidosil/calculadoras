@@ -1830,4 +1830,148 @@ return res;
         ],
         "relacionadas": ["gallinas-huevos", "incubacion-huevos-fecha", "pienso-ganado-consumo"],
     },
+    {
+        "slug": "altura-arbol-sombra",
+        "titulo": "Calcular la altura de un árbol con su sombra o con un ángulo",
+        "titulo_seo": "¿Cuánto mide un árbol? Calcula su altura con la sombra o con el ángulo de visión",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la altura de un árbol, un poste o un edificio midiendo su sombra y la de un palo, o la distancia y el ángulo con el que ves la copa.",
+        "palabras": ["altura de un arbol", "medir altura arbol sombra", "calcular altura con angulo", "clinometro arbol", "cuanto mide un arbol", "altura arbol trigonometria"],
+        "intro": "Con sol, clava un palo vertical, mide su altura y su sombra y mide también la sombra del árbol. Sin sol, aléjate del árbol, mide la distancia hasta el tronco y el ángulo con el que ves la copa (con una app de clinómetro del móvil).",
+        "campos": [
+            {"id": "met", "etiqueta": "Método", "tipo": "opciones", "valor": "sombra",
+             "opciones": [("sombra", "Con la sombra y un palo"), ("ang", "Con la distancia y el ángulo")]},
+            {"id": "hp", "etiqueta": "Altura del palo", "valor": 1, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"met": {"sombra": "Altura del palo", "ang": None}}},
+            {"id": "sp", "etiqueta": "Sombra del palo", "valor": 1.5, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"met": {"sombra": "Sombra del palo", "ang": None}}},
+            {"id": "sa", "etiqueta": "Sombra del árbol", "valor": 15, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"met": {"sombra": "Sombra del árbol (desde el tronco)", "ang": None}}},
+            {"id": "d", "etiqueta": "Distancia al tronco", "valor": 20, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"met": {"sombra": None, "ang": "Distancia al tronco"}}},
+            {"id": "a", "etiqueta": "Ángulo hasta la copa", "valor": 30, "paso": "any", "min": 0, "max": 89, "unidad": "°",
+             "segun": {"met": {"sombra": None, "ang": "Ángulo hasta la copa"}}},
+            {"id": "ojo", "etiqueta": "Altura de tus ojos", "valor": 1.6, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"met": {"sombra": None, "ang": "Altura de tus ojos (o del móvil)"}}},
+        ],
+        "calculo": r"""
+var h;
+if (v.met === "ang") {
+  if (!(v.d > 0)) return "Pon la distancia hasta el tronco en metros.";
+  if (!(v.a > 0) || v.a >= 90) return "Pon el ángulo hasta la copa, entre 0 y 90 grados.";
+  if (isNaN(v.ojo) || v.ojo < 0) return "Pon la altura de tus ojos.";
+  h = v.d * Math.tan(v.a * Math.PI / 180) + v.ojo;
+  return [["Altura del árbol (m)", h, "num"], ["Altura sobre tus ojos (m)", h - v.ojo, "num"]];
+}
+if (!(v.hp > 0) || !(v.sp > 0) || !(v.sa > 0)) return "Pon la altura y la sombra del palo y la sombra del árbol.";
+h = v.hp * v.sa / v.sp;
+return [["Altura del árbol (m)", h, "num"], ["Altura del sol sobre el horizonte (°)", Math.atan(v.hp / v.sp) * 180 / Math.PI, "num"]];
+""",
+        "explicacion": """
+<h2>Con la sombra</h2>
+<p>A la misma hora, el sol forma el mismo ángulo con el palo y con el árbol, así que sus alturas y sus sombras son proporcionales (es el método de Tales):</p>
+<code class="formula">altura del árbol = altura del palo · sombra del árbol / sombra del palo</code>
+<p>Ejemplo: un palo de 1 m da 1,5 m de sombra y el árbol, 15 m. El árbol mide 1 · 15 / 1,5 = <strong>10 m</strong>.</p>
+<h2>Con el ángulo</h2>
+<p>Desde donde estás, la copa se ve con un ángulo sobre la horizontal. La tangente de ese ángulo por la distancia al tronco da la altura por encima de tus ojos; luego se suma la altura de tus ojos:</p>
+<code class="formula">altura = distancia · tan(ángulo) + altura de los ojos</code>
+<p>Ejemplo: a 20 m del tronco, con un ángulo de 30° y los ojos a 1,6 m: 20 · 0,577 + 1,6 = 13,15 m.</p>
+<h2>Consejos para medir bien</h2>
+<ul>
+<li>Mide la sombra del árbol desde el centro del tronco hasta la punta de la sombra de la copa, en terreno llano.</li>
+<li>Con el método del ángulo, el error es menor si te colocas a una distancia parecida a la altura del árbol (ángulo cercano a 45°).</li>
+<li>Si el terreno tiene pendiente, mide desde el mismo nivel que la base del tronco.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Cómo mido el ángulo sin aparatos?", "Con el truco del lápiz o de la escuadra de 45°: si te alejas hasta ver la copa justo por la hipotenusa de una escuadra con un cateto horizontal, la altura del árbol es tu distancia al tronco más la altura de tus ojos."),
+            ("¿A qué hora mido la sombra?", "A cualquiera con sol, siempre que midas la del palo y la del árbol a la vez. Evita el amanecer y el atardecer: las sombras son tan largas que cuesta ver dónde acaban."),
+        ],
+        "relacionadas": ["arboles-sombra-tiempo", "edad-arbol-perimetro", "pendiente-terreno-riego"],
+    },
+    {
+        "slug": "edad-arbol-perimetro",
+        "titulo": "Calcular la edad de un árbol por el perímetro del tronco",
+        "titulo_seo": "¿Cuántos años tiene un árbol? Calcula su edad aproximada por el perímetro del tronco",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima la edad de un árbol sin cortarlo midiendo el perímetro del tronco a 1,30 m del suelo, según crezca aislado, en bosque o sea de crecimiento rápido.",
+        "palabras": ["edad de un arbol", "cuantos años tiene un arbol", "calcular edad arbol perimetro", "regla de mitchell", "edad arbol sin cortarlo", "perimetro tronco edad"],
+        "intro": "Mide con una cinta el contorno del tronco a 1,30 m del suelo (la altura del pecho). Elige cómo crece el árbol: el resultado es una estimación, no la edad exacta.",
+        "campos": [
+            {"id": "p", "etiqueta": "Perímetro del tronco a 1,30 m", "valor": 250, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "cre", "etiqueta": "Cómo crece", "tipo": "opciones", "valor": "2.5",
+             "opciones": [("2.5", "Aislado, con la copa libre (parque, campo, jardín)"), ("1.25", "En bosque, alineado en una calle o de crecimiento lento (tejo, encina, olivo)"), ("5", "Muy rápido (chopo, sauce, eucalipto, secuoya joven)")]},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Pon el perímetro del tronco en centímetros.";
+var c = Number(v.cre);
+if (!(c > 0)) return "Elige cómo crece el árbol.";
+var e = v.p / c;
+return [["Edad aproximada (años)", e, "int"], ["Horquilla probable (años)", Math.round(e * 0.75) + " a " + Math.round(e * 1.25), "texto"],
+        ["Diámetro del tronco (cm)", v.p / Math.PI, "num"], ["Crecimiento del perímetro (cm/año)", c, "num"]];
+""",
+        "explicacion": """
+<h2>La regla de Mitchell</h2>
+<p>El dendrólogo británico Alan Mitchell observó que la mayoría de los árboles con la copa bien desarrollada engordan el perímetro del tronco unos 2,5 cm al año. En un bosque, donde compiten por la luz, o en especies lentas, el ritmo baja a la mitad, unos 1,25 cm al año. Algunas especies muy rápidas pueden llegar a 5 cm al año en su juventud.</p>
+<code class="formula">edad ≈ perímetro a 1,30 m (cm) / crecimiento anual del perímetro (cm)</code>
+<h2>Ejemplo</h2>
+<p>Un árbol aislado con 250 cm de perímetro: 250 / 2,5 = <strong>unos 100 años</strong>. El mismo perímetro en un árbol de bosque indicaría unos 200 años.</p>
+<h2>Límites de la estimación</h2>
+<p>Es una regla práctica: el clima, el suelo, el agua y las podas cambian mucho el crecimiento, y los árboles muy viejos engordan más despacio. Por eso se da una horquilla del ±25 %. La edad exacta solo se conoce contando los anillos con una barrena de Pressler o en un tocón, o con documentos de cuándo se plantó.</p>
+""",
+        "faq": [
+            ("¿Por qué se mide a 1,30 m?", "Es la altura normalizada en selvicultura (diámetro a la altura del pecho). Más abajo, el ensanchamiento de las raíces daría un perímetro mayor del real."),
+            ("¿Y si el tronco se divide antes de 1,30 m?", "Mide justo por debajo de donde se separa, o mide cada tronco y usa como perímetro la raíz cuadrada de la suma de sus cuadrados."),
+            ("¿Sirve para palmeras?", "No. Las palmeras no engordan el tronco con los años como los árboles: su edad se estima por la altura del estípite o por las cicatrices de las hojas."),
+        ],
+        "relacionadas": ["arboles-sombra-tiempo", "altura-arbol-sombra", "marco-plantacion"],
+    },
+    {
+        "slug": "mezcla-gasolina-aceite-2t",
+        "titulo": "Mezcla de gasolina y aceite para motores de dos tiempos",
+        "titulo_seo": "Mezcla 2 tiempos: cuánto aceite por litro de gasolina (50:1, 40:1, 25:1)",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los mililitros de aceite que lleva la gasolina para una motosierra, desbrozadora, moto o barca de dos tiempos según la proporción 50:1, 40:1 o 25:1.",
+        "palabras": ["mezcla 2 tiempos", "mezcla 50 1", "cuanto aceite por litro de gasolina", "mezcla motosierra", "mezcla desbrozadora", "proporcion 40 1"],
+        "intro": "Mira en el manual o en el depósito de la máquina la proporción de mezcla (por ejemplo 50:1, que significa 50 partes de gasolina por 1 de aceite) y pon cuántos litros de gasolina vas a mezclar.",
+        "campos": [
+            {"id": "l", "etiqueta": "Gasolina", "valor": 5, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "r", "etiqueta": "Proporción gasolina : aceite", "valor": 50, "paso": "any", "min": 1, "unidad": ": 1"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros de gasolina.";
+if (!(v.r >= 10) || v.r > 150) return "Pon la proporción de la mezcla (el primer número de 50:1, entre 10 y 150).";
+var ml = v.l * 1000 / v.r;
+return [["Aceite (ml)", ml, "int"], ["Aceite por litro de gasolina (ml)", 1000 / v.r, "num"],
+        ["Porcentaje de aceite sobre la gasolina", 100 / v.r, "pct"], ["Mezcla total (litros)", v.l + ml / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La proporción indica cuántas partes de gasolina van por cada parte de aceite. Para saber el aceite, se dividen los mililitros de gasolina entre el primer número:</p>
+<code class="formula">aceite (ml) = litros de gasolina · 1.000 / proporción</code>
+<h2>Ejemplo</h2>
+<p>5 litros de gasolina a 50:1: 5.000 / 50 = <strong>100 ml de aceite</strong>, es decir, 20 ml por litro (un 2 %). A 40:1 serían 125 ml y a 25:1, 200 ml.</p>
+<h2>Tabla rápida por litro de gasolina</h2>
+<ul>
+<li>100:1 → 10 ml</li>
+<li>50:1 → 20 ml</li>
+<li>40:1 → 25 ml</li>
+<li>33:1 → 30 ml</li>
+<li>25:1 → 40 ml</li>
+<li>20:1 → 50 ml</li>
+</ul>
+<h2>Consejos</h2>
+<ul>
+<li>Usa siempre la proporción del fabricante y aceite específico para motores de 2 tiempos (los sintéticos suelen ir a 50:1).</li>
+<li>En un bidón homologado, echa la mitad de la gasolina, luego el aceite y después el resto de la gasolina. Agita antes de cada uso.</li>
+<li>Prepara solo lo que vayas a gastar en un mes o dos: la gasolina mezclada pierde propiedades.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Qué pasa si echo poco aceite?", "El motor se lubrica mal, se calienta y el pistón puede griparse. Es peor quedarse corto que pasarse."),
+            ("¿Y si echo demasiado?", "Hace más humo, ensucia la bujía y el escape y pierde algo de potencia, pero no suele romper el motor. Corrige la mezcla añadiendo gasolina."),
+            ("¿Qué gasolina uso?", "Gasolina sin plomo de 95 octanos, salvo que el fabricante indique otra. Hay también mezclas ya preparadas que duran más tiempo sin estropearse."),
+        ],
+        "relacionadas": ["potencia-motosierra-cortacesped", "dosis-fitosanitario", "lena-estereo-kilos"],
+    },
 ]

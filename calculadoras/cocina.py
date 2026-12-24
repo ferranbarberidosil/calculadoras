@@ -1992,4 +1992,99 @@ return [["Alcohol que queda (g)", g, "num"], ["Por ración (g)", g / v.rac, "num
         ],
         "relacionadas": ["alcohol-en-sangre", "licor-casero-graduacion", "escalar-receta"],
     },
+    {
+        "slug": "ganache-proporciones",
+        "titulo": "Calculadora de ganache: chocolate y nata según el uso",
+        "titulo_seo": "Proporciones de ganache: cuánto chocolate y nata para cubrir, rellenar o hacer trufas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los gramos de chocolate y nata para una ganache de cobertura, relleno, trufas o montada, con chocolate negro, con leche o blanco.",
+        "palabras": ["proporcion ganache", "ganache chocolate nata", "ganache para cubrir tarta", "ganache montada proporciones", "trufas chocolate nata cantidad", "ganache chocolate blanco"],
+        "intro": "Elige el tipo de chocolate, para qué quieres la ganache y cuántos gramos necesitas en total. Las proporciones son en peso.",
+        "campos": [
+            {"id": "total", "etiqueta": "Ganache que necesitas", "valor": 500, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "uso", "etiqueta": "Para qué es", "tipo": "opciones", "valor": "cob",
+             "opciones": [("cob", "Cobertura brillante o goteo (drip)"), ("rel", "Relleno de tarta o macarons"), ("tru", "Trufas o bombones"), ("mon", "Ganache montada")]},
+            {"id": "choc", "etiqueta": "Chocolate", "tipo": "opciones", "valor": "negro",
+             "opciones": [("negro", "Negro (50 % a 70 % de cacao)"), ("leche", "Con leche"), ("blanco", "Blanco")]},
+        ],
+        "calculo": r"""
+if (!(v.total > 0)) return "Pon los gramos de ganache que necesitas.";
+var base = {cob: 1, rel: 1.5, tru: 2, mon: 0.5}[v.uso], f = {negro: 1, leche: 1.5, blanco: 2}[v.choc];
+if (!base || !f) return "Elige el uso y el tipo de chocolate.";
+var r = base * f, choc = v.total * r / (r + 1), nata = v.total - choc;
+var txt = (r >= 1 ? (Math.round(r * 100) / 100).toString().replace(".", ",") + " : 1" : "1 : " + (Math.round(100 / r) / 100).toString().replace(".", ","));
+return [["Chocolate (g)", choc, "int"], ["Nata para montar, 35 % de grasa (g)", nata, "int"],
+        ["Proporción chocolate : nata", txt, "texto"]];
+""",
+        "explicacion": """
+<h2>Las proporciones</h2>
+<p>La ganache es una emulsión de chocolate y nata. Cuanto más chocolate, más firme queda al enfriarse. Con chocolate negro, las proporciones de partida en peso son:</p>
+<ul>
+<li><strong>Cobertura o goteo</strong>: 1 : 1, fluida en templado y con brillo.</li>
+<li><strong>Relleno</strong>: 1,5 : 1, se puede extender y aguanta el peso de las capas.</li>
+<li><strong>Trufas</strong>: 2 : 1, firme para bolear con las manos.</li>
+<li><strong>Montada</strong>: 1 : 2, se deja reposar en la nevera unas horas y se monta como una nata.</li>
+</ul>
+<p>El chocolate con leche y el blanco tienen menos manteca de cacao y sólidos de cacao, así que endurecen menos: se usa en torno a 1,5 veces más chocolate con leche y el doble de chocolate blanco que de negro para la misma textura.</p>
+<code class="formula">chocolate = total · r / (r + 1) &nbsp;&nbsp; nata = total − chocolate</code>
+<h2>Ejemplo</h2>
+<p>500 g de ganache de cobertura con chocolate negro: 1 : 1, es decir, 250 g de chocolate y 250 g de nata. Con chocolate blanco la proporción pasa a 2 : 1: 333 g de chocolate y 167 g de nata.</p>
+<h2>Cómo se hace</h2>
+<p>Calienta la nata hasta que empiece a hervir, viértela sobre el chocolate troceado, espera un minuto y mezcla desde el centro hacia fuera hasta que quede lisa y brillante. Para cobertura, úsala templada (unos 30-35 °C); para relleno o trufas, déjala cristalizar unas horas.</p>
+""",
+        "faq": [
+            ("¿Qué nata uso?", "Nata para montar de 35 % de materia grasa. Con nata de cocinar, más ligera, la ganache queda más blanda y puede cortarse."),
+            ("¿Por qué se me ha cortado la ganache?", "Por exceso de temperatura o porque la proporción de grasa no casa. Añade una cucharada de nata o leche templada y bate con la batidora de brazo para volver a emulsionarla."),
+            ("¿Las proporciones son exactas?", "Son un punto de partida. Cada chocolate tiene un porcentaje de cacao distinto: si queda blanda, añade chocolate; si queda dura, añade nata caliente."),
+        ],
+        "relacionadas": ["escalar-receta", "temperatura-caramelo-azucar", "turron-casero-proporciones"],
+    },
+    {
+        "slug": "porcentaje-panadero",
+        "titulo": "Calculadora de porcentajes de panadero",
+        "titulo_seo": "Porcentaje de panadero: pasa tu receta de pan a porcentajes y escálala",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Pasa una receta de pan o pizza a porcentajes de panadero (hidratación, sal, levadura) y calcula las cantidades para otra cantidad de harina.",
+        "palabras": ["porcentaje panadero", "porcentajes de panaderia", "formula panadero", "hidratacion sal levadura porcentaje", "receta pan en porcentajes", "escalar receta pan"],
+        "intro": "Pon los gramos de cada ingrediente de tu receta. Todos se expresan como porcentaje del peso de la harina. Si pones otra cantidad de harina, verás la receta escalada.",
+        "campos": [
+            {"id": "h", "etiqueta": "Harina", "valor": 500, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "a", "etiqueta": "Agua (u otro líquido)", "valor": 350, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "s", "etiqueta": "Sal", "valor": 10, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "l", "etiqueta": "Levadura", "valor": 3, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "o", "etiqueta": "Otros (aceite, azúcar, mantequilla…)", "valor": 0, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "nh", "etiqueta": "Harina para la nueva receta", "valor": 1000, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.h > 0)) return "Pon los gramos de harina de la receta.";
+if ([v.a, v.s, v.l, v.o].some(function (x) { return isNaN(x) || x < 0; })) return "Las cantidades no pueden ser negativas.";
+var p = function (x) { return x / v.h * 100; }, k = v.nh > 0 ? v.nh / v.h : 1;
+var g = function (x) { return String(Math.round(x * k * 10) / 10).replace(".", ","); };
+var res = [["Hidratación (agua)", p(v.a), "pct"], ["Sal", p(v.s), "pct"], ["Levadura", p(v.l), "pct"]];
+if (v.o > 0) res.push(["Otros", p(v.o), "pct"]);
+res.push(["Porcentaje total de la fórmula", p(v.h + v.a + v.s + v.l + v.o), "pct"]);
+res.push(["Peso de la masa (g)", v.h + v.a + v.s + v.l + v.o, "int"]);
+if (v.nh > 0) res.push(["Nueva receta (g)", "harina " + g(v.h) + " · agua " + g(v.a) + " · sal " + g(v.s) + " · levadura " + g(v.l) + (v.o > 0 ? " · otros " + g(v.o) : ""), "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es el porcentaje de panadero</h2>
+<p>En panadería, cada ingrediente se expresa como porcentaje del peso de la harina, que siempre vale 100 %. Así una receta se entiende de un vistazo y se escala a cualquier cantidad sin errores.</p>
+<code class="formula">% ingrediente = gramos del ingrediente / gramos de harina · 100<br>gramos para la nueva receta = % · harina nueva / 100</code>
+<p>Si usas varias harinas, súmalas: entre todas hacen el 100 %. La masa madre se reparte: su harina va con la harina y su agua, con el agua.</p>
+<h2>Ejemplo</h2>
+<p>500 g de harina, 350 g de agua, 10 g de sal y 3 g de levadura seca: 70 % de hidratación, 2 % de sal y 0,6 % de levadura. La fórmula suma 172,6 %. Para 1.000 g de harina: 700 g de agua, 20 g de sal y 6 g de levadura.</p>
+<h2>Valores habituales</h2>
+<ul>
+<li>Sal: del 1,8 % al 2,2 %.</li>
+<li>Levadura fresca: del 0,5 % al 3 % según el tiempo de fermentación; la seca, un tercio.</li>
+<li>Hidratación: 55-62 % en pan de molde o bagels, 65-70 % en barra y pizza, 75-85 % en chapata o pan rústico de miga abierta.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué no suma 100 %?", "Porque la referencia es solo la harina. La suma de todos los porcentajes es mayor que 100 y sirve para calcular la harina a partir del peso de masa que quieres: harina = masa / suma · 100."),
+            ("¿La leche o los huevos cuentan como agua?", "Cuentan como líquido, pero no del todo: la leche lleva un 87 % de agua y el huevo en torno a un 75 %. Para la hidratación real, suma solo esa parte."),
+        ],
+        "relacionadas": ["hidratacion-masa-pan", "masa-madre-proporciones", "masa-pizza-bolas", "levadura-fresca-seca"],
+    },
 ]
