@@ -2165,4 +2165,198 @@ return [["Malla necesaria (m²)", techo + extra, "num"], ["Sombreo recomendado",
         ],
         "relacionadas": ["invernadero-calefaccion", "vallado-finca", "produccion-huerto"],
     },
+    {
+        "slug": "abono-cesped-dosis",
+        "titulo": "Calculadora de abono para el césped: kilos según los metros",
+        "titulo_seo": "¿Cuánto abono echar al césped? Kilos según los m² y el nitrógeno",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de abono echar al césped según los metros cuadrados, el porcentaje de nitrógeno del saco y la dosis por aplicación, y cuánto al año.",
+        "palabras": ["abono cesped cantidad", "cuanto abono echar al cesped", "gramos abono cesped m2", "abonar cesped kilos", "dosis nitrogeno cesped", "abono npk cesped", "sacos de abono cesped"],
+        "intro": "Pon los metros de césped y los tres números del saco de abono (N-P-K, por ejemplo 20-5-10). La dosis se calcula por el nitrógeno, que es lo que más necesita el césped. Elige una dosis normal si no sabes cuál.",
+        "campos": [
+            {"id": "m2", "etiqueta": "Superficie de césped", "valor": 100, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "n", "etiqueta": "Nitrógeno del abono (primer número, N)", "valor": 20, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "p", "etiqueta": "Fósforo del abono (segundo número, P₂O₅)", "valor": 5, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "k", "etiqueta": "Potasio del abono (tercer número, K₂O)", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "dosis", "etiqueta": "Dosis de nitrógeno por aplicación", "tipo": "opciones", "valor": "4",
+             "opciones": [("2.5", "Baja: 2,5 g de N por m² (abono de liberación rápida, césped poco exigente)"), ("4", "Normal: 4 g de N por m²"), ("5", "Alta: 5 g de N por m² (liberación lenta, césped muy pisado)")]},
+            {"id": "ap", "etiqueta": "Aplicaciones al año", "valor": 4, "paso": 1, "min": 1, "max": 12},
+            {"id": "saco", "etiqueta": "Peso del saco", "valor": 25, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.m2 > 0)) return "Pon los metros cuadrados de césped.";
+if (!(v.n > 0)) return "El abono tiene que llevar nitrógeno: pon el primer número del saco.";
+var d = parseFloat(v.dosis), gm2 = d / (v.n / 100), kg = gm2 * v.m2 / 1000, anual = kg * (v.ap > 0 ? v.ap : 1);
+var out = [["Abono por aplicación (kg)", kg, "num"], ["Gramos de abono por m²", gm2, "num"], ["Abono al año (kg)", anual, "num"],
+           ["Nitrógeno al año (g por m²)", d * (v.ap > 0 ? v.ap : 1), "num"],
+           ["Fósforo P₂O₅ por aplicación (g por m²)", gm2 * v.p / 100, "num"], ["Potasio K₂O por aplicación (g por m²)", gm2 * v.k / 100, "num"]];
+if (v.saco > 0) out.push(["Sacos al año", Math.round(anual / v.saco * 10) / 10, "num"]);
+if (d * v.ap > 25) out.push(["Aviso", "Más de 25 g de nitrógeno por m² al año es demasiado para casi cualquier césped: reduce la dosis o las aplicaciones.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los servicios de extensión agraria recomiendan abonar el césped por el nitrógeno: entre 2,5 y 5 gramos de nitrógeno por metro cuadrado en cada aplicación, y entre 10 y 25 g al año según el tipo de césped y el uso. Como el saco indica el porcentaje de nitrógeno:</p>
+<code class="formula">g de abono por m² = g de N por m² / (N % / 100) &nbsp;·&nbsp; kg totales = g/m² × m² / 1.000</code>
+<p>El fósforo y el potasio que aportas salen de multiplicar los gramos de abono por el segundo y el tercer número del saco.</p>
+<h2>Ejemplo</h2>
+<p>100 m² de césped con un abono 20-5-10 y una dosis normal de 4 g de N por m²: 4 / 0,20 = 20 g de abono por m², es decir, <strong>2 kg por aplicación</strong>. Con 4 aplicaciones al año son 8 kg: un tercio de un saco de 25 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el saco trae instrucciones, síguelas: la dosis cambia con el tipo de abono (los de liberación lenta admiten más de una vez). Reparte el abono con una abonadora o a voleo en dos pasadas cruzadas y riega después para que no queme la hierba. Abona en primavera y otoño, que es cuando más crece el césped de clima templado, y evita los meses de más calor.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de abono por metro cuadrado echo al césped?", "Con un abono del 20 % de nitrógeno, unos 20 g por m² en cada aplicación (un puñado generoso). Con un abono más concentrado, menos; con uno orgánico, de pocas unidades de nitrógeno, bastante más."),
+            ("¿Cuántas veces al año hay que abonar el césped?", "Entre 3 y 5 veces en un césped normal: a principios de primavera, a finales de primavera, a finales de verano y en otoño. Un césped poco pisado puede bastar con 2."),
+            ("¿Qué pasa si echo demasiado abono?", "El césped amarillea o se quema por exceso de sales, crece demasiado y el nitrógeno sobrante acaba en el agua subterránea. Más no es mejor."),
+        ],
+        "relacionadas": ["abono-npk", "semillas-cesped", "riego-jardin-litros", "tepe-cesped-rollos"],
+    },
+    {
+        "slug": "secado-lena-tiempo",
+        "titulo": "Calculadora de cuánto tarda en secarse la leña",
+        "titulo_seo": "¿Cuánto tarda en secarse la leña? Meses según la especie y cómo se apila",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos meses tarda en secarse la leña de encina, roble, pino, olivo y otras especies según cómo la cortes y la apiles, y desde cuándo podrás quemarla.",
+        "palabras": ["cuanto tarda en secarse la leña", "secado leña", "leña seca meses", "secar leña encina", "secar leña roble", "como secar leña", "humedad leña"],
+        "intro": "Elige la especie, si la leña está partida, su largo y dónde la apilas, y pon la fecha en que se cortó. El resultado es una estimación para un clima templado o mediterráneo: lo seguro es medir la humedad con un higrómetro antes de quemarla.",
+        "campos": [
+            {"id": "esp", "etiqueta": "Especie", "tipo": "opciones", "valor": "18",
+             "opciones": [("6", "Chopo o álamo"), ("8", "Pino"), ("8b", "Abedul"), ("9", "Fresno"), ("12", "Eucalipto"), ("12b", "Haya"), ("12c", "Castaño"), ("15", "Roble"), ("18", "Encina"), ("18b", "Olivo"), ("18c", "Almendro o frutales")]},
+            {"id": "part", "etiqueta": "Cómo está la leña", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Partida en trozos"), ("1.6", "Troncos enteros sin partir")]},
+            {"id": "largo", "etiqueta": "Largo de los trozos", "tipo": "opciones", "valor": "0.9",
+             "opciones": [("0.9", "25 a 35 cm (para estufa)"), ("1", "40 a 50 cm (para chimenea)"), ("1.25", "1 metro")]},
+            {"id": "lugar", "etiqueta": "Dónde se apila", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Al aire, separada del suelo y con techo"), ("1.2", "Al aire, sin cubrir"), ("1.35", "A la sombra o con poca ventilación"), ("1.6", "En un cuarto o garaje cerrado")]},
+            {"id": "f", "etiqueta": "Fecha en que se cortó", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var base = parseFloat(v.esp), m = base * parseFloat(v.part) * parseFloat(v.largo) * parseFloat(v.lugar);
+var out = [["Tiempo de secado estimado (meses)", m, "num"], ["Rango orientativo (meses)", (Math.round(m * 0.8 * 10) / 10 + " a " + Math.round(m * 1.25 * 10) / 10).replace(/\./g, ","), "texto"]];
+var p = String(v.f).split("-");
+if (p.length === 3) {
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  if (!isNaN(d.getTime())) {
+    var dias = Math.round(m * 30.44);
+    var fin = new Date(d.getTime() + dias * 86400000);
+    var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    out.push(["Lista para quemar, aproximadamente", meses[fin.getUTCMonth()] + " de " + fin.getUTCFullYear(), "texto"]);
+  }
+}
+out.push(["Humedad objetivo", "Por debajo del 20 % (la leña recién cortada tiene entre el 40 % y el 55 %)", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La leña recién cortada tiene entre un 40 % y un 55 % de agua. Para que arda bien, caliente y no ensucie la chimenea, debe bajar del 20 %, el límite de la clase de leña seca M20 de la norma de biocombustibles sólidos (UNE-EN ISO 17225-5). Se parte de unos meses típicos para cada especie, partida, en trozos de 40-50 cm y apilada al aire con techo, y se ajusta:</p>
+<code class="formula">meses = meses de la especie × factor de partido × factor de largo × factor del lugar</code>
+<p>Meses de base: chopo 6; pino y abedul 8; fresno 9; eucalipto, haya y castaño 12; roble 15; encina, olivo y frutales 18. Los troncos sin partir tardan un 60 % más, los trozos cortos un 10 % menos y los de un metro un 25 % más. A la sombra o sin ventilación se seca un 35 % más despacio y en un cuarto cerrado un 60 % más.</p>
+<h2>Ejemplo</h2>
+<p>Encina partida en trozos de 33 cm, apilada al aire con techo: 18 × 1 × 0,9 × 1 = <strong>16,2 meses</strong>. Si se cortó en enero, estará lista hacia la primavera del año siguiente, a tiempo para el otro invierno.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: el clima manda. En zonas secas y con viento la leña seca antes; en zonas húmedas, bastante después. Un higrómetro de leña cuesta poco: clávalo en una cara recién partida de un trozo del centro de la pila. Por encima del 25 % todavía no está lista.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si la leña está seca?", "Lo más fiable es un higrómetro (menos del 20 %). Sin él: la leña seca pesa menos, tiene grietas en los extremos, la corteza se suelta y al golpear dos trozos suena hueco, no sordo."),
+            ("¿Cuál es la mejor forma de apilar la leña?", "Partida, separada del suelo con palés o listones, en filas con hueco entre ellas, en un sitio soleado y con viento, y con un techo que tape solo la parte de arriba para que no se moje pero ventile por los lados."),
+            ("¿Qué pasa si quemo leña verde?", "Da mucho menos calor, porque gran parte de la energía se gasta en evaporar el agua, hace humo y deja alquitrán (creosota) en el tubo de la chimenea, que puede provocar un incendio."),
+        ],
+        "relacionadas": ["lena-poder-calorifico", "lena-estereo-kilos", "potencia-motosierra-cortacesped"],
+    },
+    {
+        "slug": "caudal-bomba-riego-altura",
+        "titulo": "Calculadora de bomba de riego: potencia según el caudal y la altura",
+        "titulo_seo": "Potencia de la bomba de riego según caudal, altura y metros de tubería",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la altura manométrica y la potencia en kW y CV que necesita la bomba de riego según el caudal, el desnivel, la tubería y la presión de los emisores.",
+        "palabras": ["potencia bomba riego", "que bomba necesito para regar", "altura manometrica bomba", "calcular bomba de agua", "caudal y altura bomba", "cv bomba riego", "bomba para goteo"],
+        "intro": "Pon el caudal que necesitas, el desnivel desde el agua hasta el punto más alto de riego, la tubería y la presión que piden los goteros o aspersores. La calculadora suma las pérdidas por rozamiento en la tubería.",
+        "campos": [
+            {"id": "q", "etiqueta": "Caudal de riego", "valor": 3, "paso": "any", "min": 0, "unidad": "m³/h"},
+            {"id": "h", "etiqueta": "Desnivel desde el nivel del agua hasta el punto más alto", "valor": 10, "paso": "any", "unidad": "m"},
+            {"id": "L", "etiqueta": "Longitud de la tubería principal", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "d", "etiqueta": "Diámetro interior de la tubería", "valor": 27, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "pres", "etiqueta": "Presión que necesitan los emisores", "tipo": "opciones", "valor": "2",
+             "opciones": [("1", "Goteo: 1 bar"), ("1.5", "Goteo o microaspersión: 1,5 bar"), ("2", "Difusores: 2 bar"), ("3", "Aspersores: 3 bar"), ("4", "Aspersores grandes o cañón: 4 bar")]},
+            {"id": "ef", "etiqueta": "Rendimiento de la bomba", "valor": 50, "paso": "any", "min": 10, "max": 90, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.q > 0)) return "Pon el caudal en metros cúbicos por hora.";
+if (!(v.d > 0) || !(v.L >= 0)) return "Pon el diámetro interior y la longitud de la tubería.";
+if (!(v.ef > 0)) return "Pon el rendimiento de la bomba (si no lo sabes, un 50 %).";
+var Q = v.q / 3600, D = v.d / 1000;
+var hf = 10.67 * v.L * Math.pow(Q, 1.852) / (Math.pow(140, 1.852) * Math.pow(D, 4.87));
+var hl = hf * 1.1;
+var hp = parseFloat(v.pres) * 10.2;
+var H = v.h + hl + hp;
+var vel = Q / (Math.PI * D * D / 4);
+var Ph = 1000 * 9.81 * Q * H / 1000, Pe = Ph / (v.ef / 100);
+var out = [["Altura manométrica total (m)", H, "num"], ["Potencia de la bomba (kW)", Pe, "num"], ["Potencia de la bomba (CV)", Pe / 0.7355, "num"],
+           ["Con un 20 % de margen (kW)", Pe * 1.2, "num"], ["Pérdidas en la tubería (m)", hl, "num"], ["Altura por la presión de los emisores (m)", hp, "num"],
+           ["Velocidad del agua en la tubería (m/s)", vel, "num"], ["Caudal (litros por minuto)", v.q * 1000 / 60, "num"]];
+if (vel > 2) out.push(["Aviso", "El agua va a más de 2 m/s: la tubería es estrecha para este caudal y las pérdidas son grandes. Usa un diámetro mayor.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La bomba tiene que subir el agua, vencer el rozamiento de la tubería y llegar con presión a los emisores. Todo se suma en metros de columna de agua (altura manométrica):</p>
+<code class="formula">H = desnivel + pérdidas + presión (bar) × 10,2 &nbsp;·&nbsp; P (kW) = 9,81 × Q (m³/s) × H / rendimiento</code>
+<p>Las pérdidas de la tubería se calculan con la fórmula de Hazen-Williams para tubo de polietileno o PVC (C = 140), y se añade un 10 % por codos, válvulas y filtros. 1 CV son 0,7355 kW.</p>
+<h2>Ejemplo</h2>
+<p>3 m³/h de riego por difusores (2 bar) en un punto 10 m por encima del agua, con 100 m de tubería de 27 mm de diámetro interior: las pérdidas son de unos 10,8 m y la altura total de unos 41,2 m. Con una bomba del 50 % de rendimiento hacen falta unos <strong>0,67 kW</strong> (0,91 CV); con un 20 % de margen, unos 0,81 kW, así que conviene una bomba de 1,1 kW (1,5 CV).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con la altura y el caudal, busca en la curva de la bomba que el punto de trabajo (3 m³/h a 41 m, en el ejemplo) quede dentro de su zona buena: no basta con mirar los CV. Si la bomba aspira desde un pozo, el desnivel se cuenta desde el nivel del agua, no desde la bomba, y las bombas de superficie no aspiran más de unos 7 metros. Para tuberías de polietileno, el diámetro interior es menor que el nominal: un tubo de 32 mm tiene entre 26 y 28 mm por dentro.</p>
+""",
+        "faq": [
+            ("¿Qué es la altura manométrica?", "La altura total que la bomba es capaz de dar al agua, contando el desnivel, el rozamiento en la tubería y la presión con la que tiene que salir. Es el dato que aparece en las curvas de las bombas."),
+            ("¿Qué presión necesitan los goteros y los aspersores?", "Los goteros suelen trabajar a 1-1,5 bar (los autocompensantes, entre 0,5 y 4), los difusores de jardín a unos 2 bar y los aspersores de turbina entre 2,5 y 4 bar. Lo indica el fabricante."),
+            ("¿Cómo sé el caudal que necesito?", "Suma el caudal de los emisores que riegan a la vez: por ejemplo, 300 goteros de 4 L/h son 1.200 L/h, es decir, 1,2 m³/h. Si no da, divide el riego en sectores."),
+        ],
+        "relacionadas": ["goteo-tiempo-riego", "pluviometria-aspersion", "pendiente-terreno-riego", "pozo-agua-litros"],
+    },
+    {
+        "slug": "consumo-agua-animales-granja",
+        "titulo": "Calculadora de agua que beben los animales de granja",
+        "titulo_seo": "Litros de agua al día de vacas, ovejas, cabras, cerdos, caballos y gallinas",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros de agua beben al día y al mes tus vacas, ovejas, cabras, cerdos, caballos, conejos o gallinas, y qué depósito necesitas.",
+        "palabras": ["cuanta agua bebe una vaca", "litros agua oveja dia", "consumo agua animales", "agua gallinas al dia", "cuanta agua bebe un caballo", "deposito agua ganado", "bebedero ganado litros"],
+        "intro": "Elige el animal, cuántos tienes, el tiempo que hace y los días de reserva que quieres tener en el depósito. Los consumos son medios para animales adultos; ten siempre agua limpia a su disposición y vigila que no falte en verano.",
+        "campos": [
+            {"id": "an", "etiqueta": "Animal", "tipo": "opciones", "valor": "oveja",
+             "opciones": [("vacaleche", "Vaca de leche"), ("vacacarne", "Vaca de carne o novillo"), ("caballo", "Caballo"), ("burro", "Burro"), ("oveja", "Oveja"), ("ovejalac", "Oveja o cabra dando leche"), ("cabra", "Cabra"),
+                          ("cerdo", "Cerdo de engorde"), ("cerda", "Cerda con lechones"), ("conejo", "Conejo"), ("gallina", "Gallina")]},
+            {"id": "n", "etiqueta": "Número de animales", "valor": 20, "paso": 1, "min": 0},
+            {"id": "clima", "etiqueta": "Tiempo", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.8", "Fresco o invierno"), ("1", "Templado"), ("1.5", "Calor (más de 30 °C)")]},
+            {"id": "dias", "etiqueta": "Días de reserva en el depósito", "valor": 3, "paso": "any", "min": 0, "unidad": "días"},
+        ],
+        "calculo": r"""
+var t = {vacaleche: [100, "80 a 150"], vacacarne: [40, "30 a 55"], caballo: [35, "25 a 45"], burro: [18, "15 a 25"], oveja: [6, "4 a 8"], ovejalac: [9, "7 a 12"], cabra: [6, "4 a 8"],
+         cerdo: [8, "6 a 10"], cerda: [25, "20 a 30"], conejo: [0.35, "0,25 a 0,5"], gallina: [0.25, "0,2 a 0,3"]};
+var a = t[v.an];
+if (!(v.n > 0)) return "Pon cuántos animales tienes.";
+var f = parseFloat(v.clima), uno = a[0] * f, dia = uno * v.n;
+var out = [["Agua al día (litros)", dia, "int"], ["Por animal y día (litros)", uno, "num"], ["Agua al mes (m³)", dia * 30 / 1000, "num"],
+           ["Rango habitual por animal, tiempo templado (litros/día)", a[1], "texto"]];
+if (v.dias > 0) out.push(["Depósito para " + String(v.dias).replace(".", ",") + " días (litros)", dia * v.dias, "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica un consumo medio por animal adulto, el número de animales y un factor por el tiempo que hace:</p>
+<code class="formula">litros al día = consumo medio × animales × factor de clima (0,8 fresco · 1 templado · 1,5 calor)</code>
+<p>Consumos medios usados (litros al día, tiempo templado): vaca de leche 100; vaca de carne 40; caballo 35; burro 18; oveja y cabra 6, y 9 si dan leche; cerdo de engorde 8; cerda con lechones 25; conejo 0,35; gallina 0,25. Son valores orientativos de las guías de manejo ganadero; la producción de leche, el tamaño, la comida (el pasto verde lleva mucha agua, el pienso seco nada) y la temperatura los cambian mucho.</p>
+<h2>Ejemplo</h2>
+<p>20 ovejas en tiempo templado: 6 × 20 = <strong>120 litros al día</strong>, 3,6 m³ al mes. Para tener 3 días de reserva hace falta un depósito de al menos 360 litros. Con calor, 180 litros al día.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Calcula el depósito y los bebederos para el día más caluroso, no para la media. Una vaca de leche de alta producción puede pasar de 150 litros al día en verano. Los bebederos tienen que dar el agua deprisa: las vacas beben mucho de golpe después del ordeño. Si los animales comen pasto fresco, beben menos.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua bebe una vaca al día?", "Una vaca de leche, entre 80 y 150 litros, unos 4 o 5 litros por cada litro de leche que da. Una vaca de carne o un novillo, entre 30 y 55 litros, y bastante más con calor."),
+            ("¿Cuánta agua beben las gallinas?", "Unos 250 ml al día cada una, aproximadamente el doble de lo que comen en pienso. Con calor pueden beber el doble."),
+            ("¿Cuánta agua necesita un caballo?", "Entre 25 y 45 litros al día en reposo; con trabajo o calor, hasta 60 o más."),
+        ],
+        "relacionadas": ["pienso-ganado-consumo", "gallinas-huevos", "deposito-agua-lluvia", "heno-pacas-animales"],
+    },
 ]

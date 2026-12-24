@@ -197,3 +197,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Tecnología, Cocina y Jardín y campo: conversor de colores HEX, RGB, HSL y CMYK, salsa de tomate casera, reposo de la carne, riego de macetas y malla de sombreo; añadidas 15 ideas nuevas a cola.md) | 1010 |
 | 2026-12-24 | 5 (publicadas directamente, Ciencia y Deporte: ley de Poiseuille, ley de Boyle-Mariotte, calorías nadando, índice de fatiga en sprints y vatios en bici con viento; descartadas 2 ideas repetidas de cola.md) | 1015 |
 | 2026-12-24 | 5 (publicadas directamente, Tecnología y Cocina: datos de una videollamada, horas de batería del portátil, rendimiento del queso, sustituir azúcar por azúcar invertido o glucosa y masa de pasta fresca) | 1020 |
+| 2026-12-24 | 5 (publicadas directamente, Jardín y campo y Ciencia: abono para el césped, secado de la leña, potencia de la bomba de riego, agua que beben los animales de granja y leyes de Charles y Gay-Lussac; añadidas 15 ideas nuevas a cola.md) | 1025 |

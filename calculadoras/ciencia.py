@@ -2588,4 +2588,45 @@ return [["Volumen final", v2, "num"], ["El volumen se multiplica por", v2 / v.v1
         ],
         "relacionadas": ["ley-gases-ideales", "presion-atmosferica-altitud", "presion-fuerza-area"],
     },
+    {
+        "slug": "ley-de-charles-gay-lussac",
+        "titulo": "Calculadora de la ley de Charles y la ley de Gay-Lussac",
+        "titulo_seo": "Ley de Charles y ley de Gay-Lussac: volumen o presión de un gas al cambiar la temperatura",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el volumen final de un gas a presión constante (ley de Charles) o la presión final a volumen constante (ley de Gay-Lussac) al cambiar la temperatura.",
+        "palabras": ["ley de charles", "ley de gay lussac", "v1/t1 = v2/t2", "p1/t1 = p2/t2", "volumen gas temperatura", "presion gas temperatura", "proceso isobarico isocorico"],
+        "intro": "Elige la ley: Charles si el gas puede dilatarse a presión constante (un globo) o Gay-Lussac si está en un recipiente rígido (una bombona). Pon las temperaturas en grados Celsius; la calculadora las pasa a kelvin.",
+        "campos": [
+            {"id": "ley", "etiqueta": "Qué cambia con la temperatura", "tipo": "opciones", "valor": "charles",
+             "opciones": [("charles", "El volumen, a presión constante (ley de Charles)"), ("gay", "La presión, a volumen constante (ley de Gay-Lussac)")]},
+            {"id": "x1", "etiqueta": "Volumen inicial", "valor": 2, "paso": "any", "min": 0,
+             "segun": {"ley": {"charles": "Volumen inicial", "gay": "Presión inicial (absoluta)"}}},
+            {"id": "t1", "etiqueta": "Temperatura inicial", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "t2", "etiqueta": "Temperatura final", "valor": 80, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+var T1 = v.t1 + 273.15, T2 = v.t2 + 273.15;
+if (!(T1 > 0) || !(T2 > 0)) return "Las temperaturas no pueden estar por debajo del cero absoluto (−273,15 °C).";
+if (!(v.x1 > 0)) return "Pon un valor inicial mayor que cero.";
+var x2 = v.x1 * T2 / T1, nom = v.ley === "charles" ? "Volumen" : "Presión";
+return [[nom + " final", x2, "num"], ["Cambio", (x2 / v.x1 - 1) * 100, "pct"], ["Temperatura inicial (K)", T1, "num"], ["Temperatura final (K)", T2, "num"],
+        [nom + " entre temperatura (constante)", v.x1 / T1, "num"]];
+""",
+        "explicacion": """
+<h2>Las leyes de Charles y Gay-Lussac</h2>
+<p>Con la cantidad de gas fija, el volumen (si la presión no cambia) y la presión (si el volumen no cambia) son proporcionales a la temperatura absoluta:</p>
+<code class="formula">Charles: V₁ / T₁ = V₂ / T₂ &nbsp;·&nbsp; Gay-Lussac: P₁ / T₁ = P₂ / T₂ &nbsp;·&nbsp; T (K) = T (°C) + 273,15</code>
+<p>Es imprescindible usar kelvin: con grados Celsius saldrían resultados absurdos, como un volumen negativo por debajo de 0 °C. La presión tiene que ser absoluta. El resultado sale en la misma unidad que el dato inicial.</p>
+<h2>Ejemplo</h2>
+<p>Un globo con 2 L de aire a 20 °C (293,15 K) se calienta a 80 °C (353,15 K): V₂ = 2 × 353,15 / 293,15 = <strong>2,41 L</strong>, un 20,5 % más. Si el mismo aire estuviera en un recipiente rígido a 1 bar, la presión subiría a 1,205 bar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pasar de 20 °C a 80 °C parece cuadruplicar la temperatura, pero en kelvin solo sube un 20 %, y eso es lo que crecen el volumen o la presión. Por eso los aerosoles avisan de no exponerlos al calor: en un recipiente cerrado la presión sube con la temperatura. Si cambian a la vez presión, volumen y temperatura, usa la ley combinada o la de los gases ideales.</p>
+""",
+        "faq": [
+            ("¿Por qué hay que usar kelvin?", "Porque las leyes de los gases parten del cero absoluto (−273,15 °C), donde el volumen o la presión de un gas ideal serían cero. Solo la escala kelvin empieza ahí."),
+            ("¿Cuánto sube la presión de las ruedas con el calor?", "La presión absoluta sube con la temperatura en kelvin: de 15 °C a 45 °C, un 10 %. Un neumático a 2,2 bar de manómetro (3,2 absolutos) pasaría a unos 2,5 bar."),
+            ("¿Qué diferencia hay entre las leyes de Charles, Gay-Lussac y Boyle?", "Charles relaciona volumen y temperatura a presión constante; Gay-Lussac, presión y temperatura a volumen constante; Boyle, presión y volumen a temperatura constante. Las tres juntas forman la ley combinada de los gases."),
+        ],
+        "relacionadas": ["ley-de-boyle-mariotte", "ley-gases-ideales", "dilatacion-termica"],
+    },
 ]

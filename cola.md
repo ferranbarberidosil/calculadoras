@@ -21,9 +21,21 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] abono-cesped-dosis — kilos de abono para el césped según los metros y la riqueza en nitrógeno (jardin-y-campo)
-- [ ] secado-lena-tiempo — cuánto tarda en secarse la leña según la especie y cómo se apila (jardin-y-campo)
-- [ ] caudal-bomba-riego-altura — potencia de bomba para regar según el caudal y la altura (jardin-y-campo)
+- [ ] conversion-piscina-corta-larga — convertir tiempos de natación entre piscina de 25 m y de 50 m (deporte-y-entrenamiento)
+- [ ] carga-sesion-rpe — carga de entrenamiento de la sesión con el esfuerzo percibido (RPE × minutos) y monotonía semanal (deporte-y-entrenamiento)
+- [ ] vam-test-pista — velocidad aeróbica máxima (VAM) con un test de pista y ritmos de series (deporte-y-entrenamiento)
+- [ ] calorias-caminar-pendiente — calorías caminando en cinta o en cuesta según la inclinación y la velocidad (deporte-y-entrenamiento)
+- [ ] purin-dosis-hectarea — metros cúbicos de purín o estiércol líquido por hectárea según el nitrógeno que lleva (jardin-y-campo)
+- [ ] tierra-bancal-elevado — litros de tierra, compost y relleno para llenar un bancal elevado (jardin-y-campo)
+- [ ] riego-arboles-frutales — litros de agua por árbol frutal según el tamaño de la copa y el mes (jardin-y-campo)
+- [ ] tiempo-transmision-puerto-serie — tiempo de envío por puerto serie según los baudios y los bits de trama (tecnologia-e-informatica)
+- [ ] pulsaciones-por-minuto-mecanografia — pulsaciones y palabras por minuto escribiendo a máquina, con los errores (tecnologia-e-informatica)
+- [ ] ciclos-carga-bateria-vida — cuántos años durará la batería del móvil o del portátil según los ciclos de carga (tecnologia-e-informatica)
+- [ ] merengue-proporciones — azúcar por clara para merengue francés, suizo o italiano (cocina-y-recetas)
+- [ ] salado-jamon-dias — días de sal para curar un jamón o una paleta según el peso (cocina-y-recetas)
+- [ ] tortilla-patatas-cantidades — huevos, patatas y aceite para una tortilla de patatas según las personas o la sartén (cocina-y-recetas)
+- [ ] humedad-relativa-absoluta — humedad absoluta y gramos de agua del aire según la temperatura y la humedad relativa (ciencia)
+- [ ] fem-inducida-faraday — fuerza electromotriz inducida en una bobina con la ley de Faraday (ciencia)
 
 ## Hechas
 
@@ -1053,3 +1065,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] cuajada-queso-rendimiento — publicada el 2026-12-24
 - [x] azucar-invertido-sustituir — publicada el 2026-12-24
 - [x] hidratacion-masa-fresca-pasta — publicada el 2026-12-24
+- [x] abono-cesped-dosis — publicada el 2026-12-24
+- [x] secado-lena-tiempo — publicada el 2026-12-24
+- [x] caudal-bomba-riego-altura — publicada el 2026-12-24
+- [x] ley-de-charles-gay-lussac — publicada el 2026-12-24
+- [x] consumo-agua-animales-granja — publicada el 2026-12-24
