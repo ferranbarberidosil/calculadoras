@@ -3615,4 +3615,48 @@ return [["Kilómetros esfuerzo", ke, "num"], ["Tiempo estimado", hm(t), "texto"]
         ],
         "relacionadas": ["desnivel-tiempo-ruta", "ritmo-carrera-desnivel", "hidratacion-deporte", "tiempo-carrera-por-ritmo-temperatura"],
     },
+    {
+        "slug": "calorias-spinning-bici-estatica",
+        "titulo": "Calculadora de calorías en spinning o bici estática",
+        "titulo_seo": "Calorías quemadas en spinning o bici estática según el peso, los vatios y los minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en una clase de spinning o en la bici estática según tu peso, los minutos y la intensidad o los vatios, con el Compendio de 2024.",
+        "palabras": ["calorias spinning", "calorias bici estatica", "cuantas calorias se queman en spinning", "calorias bicicleta estatica 30 minutos", "calorias ciclo indoor", "bici estatica vatios calorias"],
+        "intro": "Pon tu peso y cuánto dura la sesión. Elige una clase de spinning o, si tu bici muestra los vatios, la potencia media.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Duración", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "tipo", "etiqueta": "Tipo de sesión", "tipo": "opciones", "valor": "9.0",
+             "opciones": [("9.0", "Clase de spinning o ciclo indoor"), ("8.8", "Bici con clases virtuales interactivas"), ("6.8", "Bici estática, ritmo general"),
+                          ("3.5", "Muy suave: 25–30 W"), ("4.0", "Suave: unos 50 W"), ("5.0", "Unos 60 W"), ("5.8", "70–80 W"), ("6.0", "90–100 W"),
+                          ("6.8b", "101–125 W"), ("8.0", "126–150 W"), ("10.3", "151–199 W"), ("10.8", "200–229 W"), ("12.5", "230–250 W"), ("13.8", "270–305 W")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de la sesión.";
+var met = parseFloat(v.tipo), kh = met * v.peso, k = kh * v.min / 60;
+return [["Calorías quemadas (kcal)", k, "int"], ["Calorías por hora (kcal/h)", kh, "int"],
+        ["Calorías por minuto (kcal/min)", kh / 60, "num"], ["Calorías por encima del reposo (kcal)", (met - 1) * v.peso * v.min / 60, "int"],
+        ["Intensidad (METs)", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos (versión de 2024, códigos 01200 a 01290 de bicicleta estática). Un MET es el gasto en reposo, alrededor de 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal = METs × peso (kg) × horas</code>
+<ul>
+<li>Clase de spinning o RPM: 9,0 METs. Clases virtuales interactivas: 8,8. Bici estática en general: 6,8.</li>
+<li>Por potencia: 25–30 W, 3,5 METs; 50 W, 4,0; 60 W, 5,0; 70–80 W, 5,8; 90–100 W, 6,0; 101–125 W, 6,8; 126–150 W, 8,0; 151–199 W, 10,3; 200–229 W, 10,8; 230–250 W, 12,5; 270–305 W, 13,8.</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg en una clase de spinning de 45 minutos: 9,0 × 70 × 0,75 = <strong>unas 473 kcal</strong>. Pedaleando a 100 W durante el mismo tiempo gastaría 6,0 × 70 × 0,75 = 315 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El total incluye lo que gastarías igualmente sentado; la línea «por encima del reposo» es lo que añade el ejercicio. Si tu bici muestra los vatios medios, elige ese tramo: es más preciso que la intensidad de la clase. Las calorías que muestran las bicis de gimnasio suelen salir de fórmulas parecidas y pueden no tener en cuenta tu peso.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en una clase de spinning?", "Una persona de 70 kg quema unas 630 kcal en una hora de spinning y unas 470 kcal en 45 minutos."),
+            ("¿Cuántas calorías se queman en 30 minutos de bici estática?", "A ritmo general (6,8 METs), una persona de 70 kg gasta unas 240 kcal en 30 minutos."),
+            ("¿Se quema más en spinning o en la bici estática por mi cuenta?", "Normalmente en spinning: la clase (9 METs) gasta un tercio más que pedalear a ritmo general (6,8 METs), porque alterna sprints, subidas con resistencia y pedaleo de pie."),
+        ],
+        "relacionadas": ["calorias-ciclismo", "calorias-crossfit-hiit", "ftp-zonas-potencia", "vatios-por-kilo"],
+    },
 ]

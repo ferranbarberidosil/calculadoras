@@ -3734,4 +3734,48 @@ return [["Fideos (g)", Math.round(f), "int"], ["Caldo de pescado o fumet (litros
         ],
         "relacionadas": ["cantidad-paella-personas", "cantidad-marisco-personas", "cantidad-pasta-arroz-por-persona", "arroz-agua-proporcion"],
     },
+    {
+        "slug": "yogur-casero-proporciones",
+        "titulo": "Calculadora de yogur casero: leche, yogur y tarros",
+        "titulo_seo": "Yogur casero: cuánta leche, cuánto yogur de inicio y cuántos tarros salen",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto yogur de inicio, leche en polvo y azúcar necesitas para hacer yogur casero con los litros de leche que tengas, y cuántos tarros salen.",
+        "palabras": ["yogur casero proporciones", "cuanto yogur por litro de leche", "yogur casero yogurtera", "como hacer yogur casero cantidades", "yogur casero espeso leche en polvo", "tarros de yogur con un litro"],
+        "intro": "Pon la leche que vas a usar, el tamaño de los tarros y cómo te gusta el yogur. El azúcar es opcional (también puedes endulzarlo al comerlo).",
+        "campos": [
+            {"id": "l", "etiqueta": "Leche", "valor": 1, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "tar", "etiqueta": "Capacidad de cada tarro", "valor": 125, "paso": "any", "min": 0, "unidad": "ml"},
+            {"id": "tex", "etiqueta": "Textura", "tipo": "opciones", "valor": "0", "opciones": [("0", "Normal, solo leche y yogur"), ("30", "Más espeso, con leche en polvo"), ("50", "Muy espeso, tipo griego, con más leche en polvo")]},
+            {"id": "az", "etiqueta": "Azúcar por litro (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros de leche.";
+if (!(v.tar > 0)) return "Pon la capacidad de los tarros.";
+var yog = 125 * v.l, lp = Number(v.tex) * v.l, az = (v.az || 0) * v.l;
+var vol = v.l * 1000 + yog;
+return [["Yogur natural de inicio (g)", yog, "int"],
+        ["Yogures naturales de 125 g", Math.ceil(v.l - 1e-9), "int"],
+        ["Leche en polvo (g)", lp, "int"],
+        ["Azúcar (g)", az, "int"],
+        ["Tarros que salen", Math.floor(vol / v.tar), "int"],
+        ["Yogur que sale (ml, aprox.)", vol, "int"],
+        ["Temperatura para fermentar", "40–45 °C", "texto"],
+        ["Tiempo de fermentación", "6 a 10 horas (8 h en yogurtera)", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La proporción clásica es <strong>un yogur natural de 125 g por cada litro de leche</strong>. El yogur aporta las bacterias (Lactobacillus bulgaricus y Streptococcus thermophilus) que convierten la lactosa en ácido láctico y espesan la leche.</p>
+<code class="formula">yogur de inicio = 125 g × litros<br>leche en polvo = 30 a 50 g × litros (opcional)<br>tarros = (leche + yogur) / capacidad del tarro</code>
+<h2>Ejemplo</h2>
+<p>Con 1 litro de leche y un yogur natural salen unos 1.125 ml de yogur: <strong>9 tarros de 125 ml</strong>. Para hacerlo más espeso, añade 30 g de leche en polvo (unas 3 cucharadas).</p>
+<h2>Cómo se hace</h2>
+<p>Templa la leche a unos 40–45 °C (si es leche fresca, hiérvela antes y déjala enfriar), mezcla bien el yogur y, si quieres, la leche en polvo y el azúcar, reparte en los tarros y mantenlos a esa temperatura de 6 a 10 horas, en yogurtera o en el horno apagado con la luz encendida. Cuanto más tiempo, más ácido y firme queda. Después, a la nevera; aguanta bien unos 7 a 10 días. Guarda un yogur de cada tanda para la siguiente.</p>
+""",
+        "faq": [
+            ("¿Cuánto yogur se pone por litro de leche?", "Un yogur natural de 125 g por litro. Poner más no lo hace mejor: a veces queda más ácido y con suero."),
+            ("¿Por qué mi yogur casero queda líquido?", "Normalmente porque la temperatura fue demasiado baja o alta (por encima de 50 °C las bacterias mueren), porque el yogur de inicio no tenía bacterias vivas o porque fermentó poco tiempo."),
+            ("¿Se puede hacer con leche desnatada?", "Sí, pero queda más líquido. Añadir 30 a 50 g de leche en polvo por litro ayuda a que espese."),
+        ],
+        "relacionadas": ["escalar-receta", "coste-receta-racion", "conservacion-nevera", "calorias-receta"],
+    },
 ]

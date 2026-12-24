@@ -3880,4 +3880,52 @@ return r;
         ],
         "relacionadas": ["ley-gases-ideales", "ley-de-henry-solubilidad", "molalidad-fraccion-molar", "presion-atmosferica-altitud"],
     },
+    {
+        "slug": "movimiento-armonico-simple",
+        "titulo": "Calculadora de movimiento armónico simple (MAS)",
+        "titulo_seo": "Movimiento armónico simple: posición, velocidad y aceleración en un instante",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la posición, la velocidad y la aceleración de un movimiento armónico simple en cualquier instante a partir de la amplitud, el periodo o la frecuencia y la fase.",
+        "palabras": ["movimiento armonico simple calculadora", "mas posicion velocidad aceleracion", "ecuacion mas x(t)", "velocidad maxima mas", "frecuencia angular", "fase inicial mas"],
+        "intro": "Pon la amplitud, el periodo o la frecuencia, la fase inicial y el instante en el que quieres conocer el movimiento. Se usa la ecuación x(t) = A · cos(ω·t + φ).",
+        "campos": [
+            {"id": "a", "etiqueta": "Amplitud", "valor": 0.1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "modo", "etiqueta": "Dato que conoces", "tipo": "opciones", "valor": "T", "opciones": [("T", "El periodo (s)"), ("f", "La frecuencia (Hz)"), ("w", "La frecuencia angular (rad/s)")]},
+            {"id": "d", "etiqueta": "Periodo (s)", "valor": 2, "paso": "any", "min": 0, "segun": {"modo": {"T": "Periodo (s)", "f": "Frecuencia (Hz)", "w": "Frecuencia angular (rad/s)"}}},
+            {"id": "fi", "etiqueta": "Fase inicial", "valor": 0, "paso": "any", "unidad": "grados"},
+            {"id": "t", "etiqueta": "Instante", "valor": 0.25, "paso": "any", "unidad": "s"},
+        ],
+        "calculo": r"""
+if (!(v.a > 0)) return "Pon una amplitud mayor que 0.";
+if (!(v.d > 0)) return "Pon un periodo, una frecuencia o una frecuencia angular mayor que 0.";
+var w = v.modo === "T" ? 2 * Math.PI / v.d : (v.modo === "f" ? 2 * Math.PI * v.d : v.d);
+var fase = w * v.t + (v.fi || 0) * Math.PI / 180;
+var x = v.a * Math.cos(fase), vel = -v.a * w * Math.sin(fase), ac = -w * w * x;
+function lim(z) { return Math.abs(z) < 1e-12 ? 0 : z; }
+return [["Posición x (m)", lim(x), "num"],
+        ["Velocidad (m/s)", lim(vel), "num"],
+        ["Aceleración (m/s²)", lim(ac), "num"],
+        ["Velocidad máxima (m/s)", v.a * w, "num"],
+        ["Aceleración máxima (m/s²)", v.a * w * w, "num"],
+        ["Frecuencia angular ω (rad/s)", w, "num"],
+        ["Periodo (s)", 2 * Math.PI / w, "num"],
+        ["Frecuencia (Hz)", w / (2 * Math.PI), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un movimiento armónico simple el cuerpo oscila alrededor de su posición de equilibrio y la aceleración es siempre proporcional a la distancia y de sentido contrario. Sus ecuaciones son:</p>
+<code class="formula">x(t) = A · cos(ω·t + φ)<br>v(t) = −A · ω · sen(ω·t + φ)<br>a(t) = −ω² · x(t)<br>ω = 2π / T = 2π · f</code>
+<p>A es la amplitud, ω la frecuencia angular, T el periodo, f la frecuencia y φ la fase inicial (en la calculadora, en grados). La velocidad máxima, A·ω, se alcanza al pasar por el centro; la aceleración máxima, A·ω², en los extremos.</p>
+<h2>Ejemplo</h2>
+<p>Con A = 0,1 m, T = 2 s (ω = π rad/s) y φ = 0, en t = 0,25 s la fase es π/4: x = 0,1 · cos 45° = <strong>0,0707 m</strong>, v = −0,1 · π · sen 45° = −0,222 m/s y a = −π² · 0,0707 = −0,698 m/s².</p>
+<h2>Cómo interpretarlo</h2>
+<p>El signo indica el sentido: una velocidad negativa significa que el cuerpo se mueve hacia valores de x más pequeños. Algunos libros escriben la ecuación con seno, x = A · sen(ω·t + φ); es el mismo movimiento con la fase desplazada 90°, así que si tu problema usa seno, resta 90° a su fase inicial antes de ponerla aquí.</p>
+""",
+        "faq": [
+            ("¿Dónde es máxima la velocidad en un MAS?", "En la posición de equilibrio (x = 0). En los extremos la velocidad es cero y la aceleración es máxima."),
+            ("¿Qué es la fase inicial?", "El ángulo que indica dónde está el cuerpo en t = 0. Con coseno y φ = 0 empieza en el extremo positivo (x = A)."),
+            ("¿Cómo paso de frecuencia a frecuencia angular?", "Multiplica por 2π: una frecuencia de 1 Hz equivale a 6,28 rad/s."),
+        ],
+        "relacionadas": ["oscilador-masa-muelle", "periodo-pendulo", "ondas-estacionarias-cuerda", "energia-potencial-elastica-muelle"],
+    },
 ]

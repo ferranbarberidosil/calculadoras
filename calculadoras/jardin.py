@@ -3722,4 +3722,101 @@ return r;
         ],
         "relacionadas": ["heno-pacas-animales", "rendimiento-cosecha-hectarea", "carga-ganadera-pasto", "pienso-ganado-consumo"],
     },
+    {
+        "slug": "produccion-naranjo-kilos",
+        "titulo": "Calculadora de producción de naranjos y mandarinos",
+        "titulo_seo": "Cuántos kilos de naranjas o mandarinas da un árbol y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de naranjas o mandarinas por árbol y por hectárea según la edad de los árboles y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un naranjo", "produccion naranjo por arbol", "kilos de naranjas por hectarea", "produccion mandarino kilos", "rendimiento citricos hectarea", "naranjos por hectarea"],
+        "intro": "Pon cuántos árboles tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 400, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "tipo": "opciones", "valor": "80", "opciones": [("8", "3 a 4 años (unos 8 kg por árbol)"), ("25", "5 a 7 años (unos 25 kg)"), ("50", "8 a 12 años (unos 50 kg)"), ("80", "Adultos, más de 12 años (unos 80 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 100, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"8": None, "25": None, "50": None, "80": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">cosecha (kg) = árboles × kilos por árbol<br>hectáreas = árboles × distancia entre filas × distancia entre árboles / 10.000</code>
+<p>Si no sabes lo que dan tus árboles, el cálculo usa valores orientativos para cítricos en regadío bien llevados: unos 8 kg a los 3 o 4 años, 25 kg de los 5 a los 7, 50 kg de los 8 a los 12 y unos 80 kg en árboles adultos.</p>
+<h2>Ejemplo</h2>
+<p>400 naranjos adultos a 6 × 4 m ocupan 0,96 ha (417 árboles por hectárea). Con 80 kg por árbol dan 32.000 kg, es decir, <strong>unos 33.300 kg por hectárea</strong>. A 0,25 €/kg la cosecha valdría 8.000 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La producción real varía mucho con la variedad, el patrón, el riego, el abonado, las heladas y el año: un naranjo adulto muy vigoroso puede pasar de 150 kg, y uno viejo o mal regado quedarse en 30. Muchas mandarinas, como las clementinas, son veceras: alternan un año de mucha carga con otro de poca. Para afinar, pesa la cosecha de unos cuantos árboles representativos y usa «Mis propios kilos».</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de naranjas da un naranjo?", "Un naranjo adulto en regadío suele dar de 50 a 120 kg al año. Los primeros años da poco: de 5 a 10 kg a los 3 o 4 años."),
+            ("¿Cuántos naranjos caben en una hectárea?", "Con un marco de 6 × 4 m caben unos 417; con 5 × 3 m, unos 667. Los marcos más estrechos producen antes pero necesitan más poda."),
+            ("¿Cuándo empieza a dar fruto un naranjo?", "Un árbol injertado de vivero empieza a dar algo de fruta al segundo o tercer año y llega a su producción plena hacia los 10 o 12 años."),
+        ],
+        "relacionadas": ["marco-plantacion", "riego-arboles-frutales", "produccion-almendro-kilos", "rendimiento-cosecha-hectarea"],
+    },
+    {
+        "slug": "produccion-avellano-kilos",
+        "titulo": "Calculadora de producción de avellanos",
+        "titulo_seo": "Cuántos kilos de avellanas da un avellano y una hectárea, en cáscara y en grano",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de avellana en cáscara y en grano de tu plantación según la edad de los avellanos, el riego, el marco y el rendimiento de la variedad.",
+        "palabras": ["produccion avellano por arbol", "kilos de avellana por hectarea", "cuantos kilos da un avellano", "rendimiento avellana grano", "avellanos por hectarea", "rentabilidad avellano"],
+        "intro": "Pon los avellanos, su edad o lo que dan, el marco de plantación y el rendimiento en grano de tu variedad. El precio es opcional.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de avellanos", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad y riego", "tipo": "opciones", "valor": "5", "opciones": [("1", "3 a 5 años (alrededor de 1 kg por árbol)"), ("3", "6 a 8 años (unos 3 kg)"), ("5", "Adultos en regadío (unos 5 kg)"), ("2", "Adultos en secano (unos 2 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Avellana en cáscara por árbol", "valor": 4, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"1": None, "3": None, "5": None, "2": None, "propio": "Avellana en cáscara por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre avellanos de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "rend", "etiqueta": "Rendimiento en grano de la variedad", "valor": 45, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "pr", "etiqueta": "Precio de la avellana en cáscara (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de avellanos.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+if (!(v.rend > 0 && v.rend <= 100)) return "Pon un rendimiento en grano entre 1 y 100 %.";
+var c = v.n * kg, g = c * v.rend / 100;
+var r = [["Avellana en cáscara (kg)", c, "int"], ["Avellana en grano (kg)", g, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Avellanos por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Cáscara por hectárea (kg/ha)", c / ha, "int"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", c * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">cáscara (kg) = avellanos × kg por árbol<br>grano (kg) = cáscara × rendimiento / 100<br>hectáreas = avellanos × distancia entre filas × distancia en la fila / 10.000</code>
+<p>El <strong>rendimiento en grano</strong> es la parte del peso de la avellana en cáscara que es fruto: suele estar entre el 40 y el 48 % (la Negreta, la variedad típica de Tarragona, ronda el 45 %).</p>
+<h2>Ejemplo</h2>
+<p>500 avellanos adultos en regadío a 5 × 4 m ocupan una hectárea. Con 5 kg por árbol dan <strong>2.500 kg de avellana en cáscara</strong> y, con un rendimiento del 45 %, 1.125 kg de grano.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los valores por edad son orientativos. Un avellanar tradicional de secano suele quedarse entre 500 y 1.000 kg de cáscara por hectárea, mientras que uno en regadío bien llevado puede dar de 2.000 a 3.000 kg o más. Las heladas en la floración (en pleno invierno), la falta de polinizadores y los años de sequía bajan mucho la cosecha. Las avellanas se suelen vender en cáscara y el precio se ajusta según el rendimiento del lote.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de avellanas da un avellano?", "En secano, de 1 a 3 kg en cáscara por árbol adulto; en regadío, de 4 a 6 kg o más."),
+            ("¿Cuántos avellanos se plantan por hectárea?", "Con el marco tradicional de 5 × 4 m, unos 500; en plantaciones intensivas, de 600 a 800."),
+            ("¿Cuándo empieza a producir un avellano?", "Da sus primeras avellanas al tercer o cuarto año y llega a la producción plena hacia los 8 o 10 años."),
+        ],
+        "relacionadas": ["produccion-almendro-kilos", "produccion-nogal-nueces", "marco-plantacion", "riego-arboles-frutales"],
+    },
 ]

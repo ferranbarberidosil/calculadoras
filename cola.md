@@ -21,14 +21,15 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] produccion-naranjo-kilos — kilos de naranjas o mandarinas por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] produccion-avellano-kilos — kilos de avellanas por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] movimiento-armonico-simple — posición, velocidad y aceleración en un movimiento armónico simple (ciencia)
-- [ ] resonancia-circuito-lc — frecuencia de resonancia de un circuito LC (ciencia)
-- [ ] calorias-spinning-bici-estatica — calorías en una clase de spinning o en bici estática según el peso y la intensidad (deporte-y-entrenamiento)
 
 ## Hechas
 
+- [x] yogur-casero-proporciones — publicada el 2026-12-24
+- [x] resonancia-circuito-lc — descartada (repetida: ya existe circuito-lc-resonancia)
+- [x] produccion-naranjo-kilos — publicada el 2026-12-24
+- [x] produccion-avellano-kilos — publicada el 2026-12-24
+- [x] movimiento-armonico-simple — publicada el 2026-12-24
+- [x] calorias-spinning-bici-estatica — publicada el 2026-12-24
 - [x] horas-musica-por-gb — publicada el 2026-12-24
 - [x] potencia-cargador-usb-c — publicada el 2026-12-24
 - [x] refrigeracion-rack-btu — publicada el 2026-12-24
