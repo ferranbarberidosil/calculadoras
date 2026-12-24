@@ -21,19 +21,19 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] horas-musica-por-gb — cuántas horas de música caben en un móvil o un pendrive según la calidad (tecnologia-e-informatica)
-- [ ] potencia-cargador-usb-c — cuánto tarda en cargarse el móvil o el portátil según los vatios del cargador USB-C (tecnologia-e-informatica)
-- [ ] refrigeracion-rack-btu — BTU y frigorías de aire acondicionado para un rack o un cuarto de servidores según los vatios (tecnologia-e-informatica)
 - [ ] produccion-naranjo-kilos — kilos de naranjas o mandarinas por árbol y por hectárea según la edad (jardin-y-campo)
 - [ ] produccion-avellano-kilos — kilos de avellanas por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] plastico-invernadero-tunel — metros de plástico para cubrir un invernadero de túnel según el ancho, el alto y el largo (jardin-y-campo)
-- [ ] pacas-heno-hectarea — cuántas pacas de paja o heno salen por hectárea según el rendimiento y el tamaño de la paca (jardin-y-campo)
 - [ ] movimiento-armonico-simple — posición, velocidad y aceleración en un movimiento armónico simple (ciencia)
 - [ ] resonancia-circuito-lc — frecuencia de resonancia de un circuito LC (ciencia)
 - [ ] calorias-spinning-bici-estatica — calorías en una clase de spinning o en bici estática según el peso y la intensidad (deporte-y-entrenamiento)
 
 ## Hechas
 
+- [x] horas-musica-por-gb — publicada el 2026-12-24
+- [x] potencia-cargador-usb-c — publicada el 2026-12-24
+- [x] refrigeracion-rack-btu — publicada el 2026-12-24
+- [x] plastico-invernadero-tunel — publicada el 2026-12-24
+- [x] pacas-heno-hectarea — publicada el 2026-12-24
 - [x] descenso-crioscopico-ebulloscopico — publicada el 2026-12-24
 - [x] ecuacion-bernoulli — publicada el 2026-12-24
 - [x] cepas-vina-hectarea — publicada el 2026-12-24

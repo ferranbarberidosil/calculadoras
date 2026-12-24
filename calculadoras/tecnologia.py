@@ -4086,4 +4086,140 @@ return [["Pérdida total del enlace (dB)", tot, "num"], ["Pérdida de la fibra (
         ],
         "relacionadas": ["latencia-distancia", "alcance-wifi-paredes", "megabits-a-megabytes", "ancho-banda-necesario"],
     },
+    {
+        "slug": "horas-musica-por-gb",
+        "titulo": "Calculadora de horas de música por GB",
+        "titulo_seo": "Cuántas horas de música y canciones caben en GB según la calidad",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántas horas de música y cuántas canciones caben en tu móvil, pendrive o tarjeta según los GB libres y la calidad (kbps) del audio.",
+        "palabras": ["cuantas canciones caben en 1 gb", "horas de musica por gb", "canciones en 32 gb", "cuanto ocupa una cancion mp3", "musica 320 kbps cuanto ocupa", "spotify descargas espacio"],
+        "intro": "Pon el espacio que quieres dedicar a la música y elige la calidad. Si no sabes la calidad, en Spotify «Muy alta» son 320 kbps y en Apple Music la calidad normal son 256 kbps.",
+        "campos": [
+            {"id": "gb", "etiqueta": "Espacio para música", "valor": 32, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "k", "etiqueta": "Calidad del audio", "tipo": "opciones", "valor": "320", "opciones": [("96", "Baja: 96 kbps"), ("128", "Normal: 128 kbps (MP3 o AAC)"), ("160", "160 kbps (Spotify «Alta»)"), ("256", "256 kbps (AAC de Apple Music)"), ("320", "320 kbps (MP3 máximo, Spotify «Muy alta»)"), ("900", "Sin pérdida FLAC/ALAC, unos 900 kbps"), ("1411", "Calidad CD sin comprimir: 1.411 kbps"), ("otra", "Otra calidad")]},
+            {"id": "ko", "etiqueta": "Calidad en kbps", "valor": 192, "paso": "any", "min": 0, "unidad": "kbps", "segun": {"k": {"96": None, "128": None, "160": None, "256": None, "320": None, "900": None, "1411": None, "otra": "Calidad en kbps"}}},
+            {"id": "dur", "etiqueta": "Duración media de una canción", "valor": 3.5, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var k = v.k === "otra" ? v.ko : Number(v.k);
+if (!(v.gb > 0)) return "Pon el espacio en GB.";
+if (!(k > 0)) return "Pon la calidad en kbps.";
+if (!(v.dur > 0)) return "Pon la duración media de una canción.";
+var seg = v.gb * 1e9 * 8 / (k * 1000);
+return [["Horas de música", seg / 3600, "num"],
+        ["Canciones (aprox.)", Math.floor(seg / (v.dur * 60)), "int"],
+        ["Días seguidos de música", seg / 86400, "num"],
+        ["Espacio por minuto (MB)", k * 60 / 8 / 1000, "num"],
+        ["Espacio por canción (MB)", k * v.dur * 60 / 8 / 1000, "num"],
+        ["Canciones por GB", Math.floor(1e9 * 8 / (k * 1000) / (v.dur * 60)), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La calidad de un archivo de audio se mide en kilobits por segundo (kbps): cuántos datos se usan para cada segundo de música. Con ese dato y el espacio libre se sabe cuántos segundos caben:</p>
+<code class="formula">segundos = GB × 1.000.000.000 × 8 / (kbps × 1.000)<br>MB por minuto = kbps × 60 / 8 / 1.000</code>
+<p>Se usan GB de 1.000 millones de bytes, que es como los cuentan los fabricantes de móviles, tarjetas y pendrives.</p>
+<h2>Ejemplo</h2>
+<p>En 32 GB a 320 kbps caben 32 × 10⁹ × 8 / 320.000 = 800.000 segundos, es decir, <strong>222 horas de música</strong>. Con canciones de 3,5 minutos son unas 3.800 canciones. Cada minuto ocupa 2,4 MB y cada canción, 8,4 MB.</p>
+<h2>Cómo interpretarlo</h2>
+<p>A 128 kbps cabe 2,5 veces más música que a 320 kbps, y la diferencia se nota poco con auriculares normales. Los formatos sin pérdida (FLAC o ALAC) no tienen un bitrate fijo: dependen de la canción y suelen ir de 700 a 1.100 kbps a calidad CD, y bastante más en alta resolución (24 bits). Las apps de streaming añaden algo de espacio para la caché y las carátulas, así que deja un margen.</p>
+""",
+        "faq": [
+            ("¿Cuántas canciones caben en 1 GB?", "A 320 kbps, unas 119 canciones de 3,5 minutos; a 128 kbps, unas 297; y en FLAC (unos 900 kbps), unas 42."),
+            ("¿Cuánto ocupa una canción en MP3?", "Una canción de 3,5 minutos ocupa unos 3,4 MB a 128 kbps y unos 8,4 MB a 320 kbps."),
+            ("¿Cuánto ocupa descargar música en Spotify?", "Depende de la calidad elegida para descargas: en «Muy alta» (320 kbps) cada hora ocupa unos 144 MB; en «Normal» (96 kbps), unos 43 MB."),
+        ],
+        "relacionadas": ["tamano-archivo-audio", "espacio-fotos-movil", "minutos-grabacion-tarjeta-sd", "megabits-a-megabytes"],
+    },
+    {
+        "slug": "potencia-cargador-usb-c",
+        "titulo": "Calculadora de tiempo de carga según los vatios del cargador USB-C",
+        "titulo_seo": "Cuánto tarda en cargar el móvil o el portátil según los vatios del cargador",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tarda en cargarse tu móvil o portátil con un cargador USB-C de 20, 30, 65 o 100 W, según la batería y la potencia que admite el aparato.",
+        "palabras": ["cuanto tarda en cargar el movil", "cargador 65w cuanto tarda", "tiempo de carga usb c", "cargador 20w o 30w", "cargar portatil usb c tiempo", "vatios cargador movil"],
+        "intro": "Elige si es un móvil o un portátil y pon su batería, los vatios del cargador y la potencia máxima que admite el aparato (viene en su ficha técnica). Carga siempre a la menor de las dos.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Aparato", "tipo": "opciones", "valor": "movil", "opciones": [("movil", "Móvil o tablet (batería en mAh)"), ("portatil", "Portátil (batería en Wh)")]},
+            {"id": "cap", "etiqueta": "Batería del móvil (mAh)", "valor": 5000, "paso": "any", "min": 0, "segun": {"tipo": {"movil": "Batería del móvil (mAh)", "portatil": "Batería del portátil (Wh)"}}},
+            {"id": "wc", "etiqueta": "Potencia del cargador", "valor": 65, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "wd", "etiqueta": "Potencia máxima que admite el aparato", "valor": 25, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "de", "etiqueta": "Carga inicial", "valor": 0, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "a", "etiqueta": "Cargar hasta", "valor": 100, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.cap > 0)) return "Pon la capacidad de la batería.";
+if (!(v.wc > 0) || !(v.wd > 0)) return "Pon los vatios del cargador y los que admite el aparato.";
+if (!(v.de >= 0) || !(v.a <= 100) || !(v.a > v.de)) return "La carga final tiene que ser mayor que la inicial y como mucho del 100 %.";
+var wh = v.tipo === "movil" ? v.cap * 3.85 / 1000 : v.cap;
+var p = Math.min(v.wc, v.wd), ef = 0.85;
+var e1 = wh * (Math.min(v.a, 80) - Math.min(v.de, 80)) / 100;
+var e2 = wh * (Math.max(v.a, 80) - Math.max(v.de, 80)) / 100;
+var h = e1 / (p * ef) + e2 / (p * 0.5 * ef);
+var mm = Math.round(h * 60);
+return [["Tiempo de carga (minutos)", h * 60, "int"],
+        ["Tiempo en horas y minutos", Math.floor(mm / 60) + " h " + (mm % 60) + " min", "texto"],
+        ["Potencia real de carga (W)", p, "num"],
+        ["Energía de la batería (Wh)", wh, "num"],
+        ["Energía que se carga (Wh)", e1 + e2, "num"],
+        ["Hasta el 80 % (minutos)", e1 / (p * ef) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El cargador y el aparato acuerdan la potencia por USB Power Delivery: se carga a la <strong>menor</strong> de las dos. Un cargador de 65 W no carga más rápido un móvil que solo admite 25 W. La batería del móvil se pasa de mAh a Wh con su tensión nominal típica (3,85 V):</p>
+<code class="formula">Wh = mAh × 3,85 / 1.000<br>P = mín(vatios del cargador, vatios del aparato)</code>
+<p>Se supone un rendimiento del 85 % (parte de la energía se pierde en calor). Hasta el 80 % la carga va a la potencia máxima; del 80 al 100 % la batería la reduce para cuidarse, y el cálculo usa la mitad de la potencia en ese tramo:</p>
+<code class="formula">tiempo = energía hasta 80 % / (P × 0,85) + energía del 80 al 100 % / (P × 0,5 × 0,85)</code>
+<h2>Ejemplo</h2>
+<p>Un móvil de 5.000 mAh (19,3 Wh) que admite 25 W, con un cargador de 65 W, carga a 25 W. Del 0 al 80 % tarda unos 43 minutos y del 80 al 100 %, unos 22 más: en total, <strong>unos 65 minutos</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación. Cada fabricante tiene su curva de carga: algunos bajan la potencia antes, si el móvil se calienta o si lo usas mientras carga. El cable también cuenta: para más de 60 W hace falta un cable USB-C con chip de 5 A (e-marker).</p>
+""",
+        "faq": [
+            ("¿Puedo usar un cargador de 65 W en un móvil de 25 W?", "Sí. Con USB-C Power Delivery el móvil solo pide la potencia que admite, así que cargará a 25 W como máximo y sin peligro."),
+            ("¿Por qué el último 20 % tarda tanto?", "Porque la batería baja la corriente cuando se acerca al 100 % para no dañarse. Por eso muchos móviles cargan del 0 al 50 % muy rápido y luego mucho más despacio."),
+            ("¿Qué cargador necesito para un portátil?", "Uno con al menos los vatios del cargador original del portátil. Con menos potencia carga más despacio y, si lo usas con mucha carga de trabajo, puede ir descargándose aunque esté enchufado."),
+        ],
+        "relacionadas": ["tiempo-carga-bateria-powerbank", "duracion-bateria-portatil", "coste-carga-dispositivos-anual", "ciclos-carga-bateria-vida"],
+    },
+    {
+        "slug": "refrigeracion-rack-btu",
+        "titulo": "Calculadora de BTU y frigorías para un rack o cuarto de servidores",
+        "titulo_seo": "Aire acondicionado para un rack o CPD: BTU, frigorías y kW según los vatios",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula el calor que generan tus servidores, switches y SAI y qué potencia de aire acondicionado necesitas, en kW, BTU/h y frigorías/h.",
+        "palabras": ["btu rack servidores", "aire acondicionado cuarto servidores", "refrigeracion cpd calculo", "frigorias sala de servidores", "calor disipado servidor btu", "vatios a btu rack"],
+        "intro": "Pon el consumo real de los equipos (servidores, switches, SAI…), que puedes ver en los SAI o con un medidor. Añade las personas que trabajan dentro y la iluminación si la hay.",
+        "campos": [
+            {"id": "w", "etiqueta": "Consumo eléctrico de los equipos", "valor": 3000, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "lu", "etiqueta": "Iluminación de la sala", "valor": 0, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "pe", "etiqueta": "Personas dentro habitualmente", "valor": 0, "paso": 1, "min": 0},
+            {"id": "m", "etiqueta": "Margen de seguridad y crecimiento", "valor": 20, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.w > 0)) return "Pon el consumo de los equipos en vatios.";
+var base = v.w + (v.lu || 0) + 100 * (v.pe || 0);
+var t = base * (1 + (v.m || 0) / 100);
+return [["Potencia de frío necesaria (kW)", t / 1000, "num"],
+        ["BTU por hora", t * 3.412, "int"],
+        ["Frigorías por hora", t * 0.86, "int"],
+        ["Toneladas de refrigeración", t * 3.412 / 12000, "num"],
+        ["Calor generado sin margen (W)", base, "int"],
+        ["BTU por hora sin margen", base * 3.412, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Casi toda la electricidad que consume un equipo informático acaba convertida en calor dentro de la sala, así que el aire acondicionado tiene que sacar tantos vatios de calor como vatios consumen los equipos. A eso se suman la iluminación y unos 100 W por persona.</p>
+<code class="formula">calor (W) = equipos + iluminación + 100 × personas<br>BTU/h = W × 3,412 · frigorías/h = W × 0,86 · 1 tonelada = 12.000 BTU/h</code>
+<h2>Ejemplo</h2>
+<p>Un rack que consume 3.000 W, con un 20 % de margen, necesita 3,6 kW de frío: unos <strong>12.300 BTU/h</strong> o 3.100 frigorías/h, algo más de una tonelada de refrigeración. Un split doméstico de 12.000 BTU se quedaría justo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Usa el consumo real, no la potencia de las fuentes de alimentación: un servidor con fuente de 800 W suele gastar mucho menos. El cálculo no incluye el calor que entra por paredes, ventanas o techo; en una sala con sol o mal aislada añade más margen. Para salas que funcionan todo el año, mejor equipos pensados para trabajar de forma continua y, si el servicio es crítico, dos unidades por si una falla.</p>
+""",
+        "faq": [
+            ("¿Cuántos BTU genera un servidor?", "Cada vatio que consume genera 3,41 BTU/h de calor. Un servidor que gasta 400 W produce unos 1.365 BTU/h."),
+            ("¿Cuántas frigorías necesito para un cuarto de servidores?", "Multiplica los vatios que consumen los equipos por 0,86 y añade un margen del 20 al 30 %. Para 2.000 W, unas 2.100 frigorías/h."),
+            ("¿A qué temperatura debe estar una sala de servidores?", "Las recomendaciones habituales (ASHRAE) sitúan el aire que entra en los equipos entre 18 y 27 °C."),
+        ],
+        "relacionadas": ["coste-electrico-servidor", "autonomia-sai", "btu-a-frigorias", "frigorias-aire-acondicionado"],
+    },
 ]

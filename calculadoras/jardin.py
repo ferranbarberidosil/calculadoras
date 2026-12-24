@@ -3626,4 +3626,100 @@ return [["Hectáreas", m2 / 10000, "num"], ["Metros cuadrados", m2, "int"], ["Ha
         ],
         "relacionadas": ["fanegas-a-hectareas", "hectareas-metros", "acres-a-hectareas", "marco-plantacion"],
     },
+    {
+        "slug": "plastico-invernadero-tunel",
+        "titulo": "Calculadora de plástico para invernadero de túnel",
+        "titulo_seo": "Metros de plástico para un invernadero de túnel según ancho, alto y largo",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el ancho y el largo de la lámina de plástico para cubrir un invernadero o microtúnel, los frontales, los m² totales y lo que pesa según las galgas.",
+        "palabras": ["plastico invernadero tunel metros", "cuanto plastico necesito invernadero", "ancho plastico invernadero", "plastico 800 galgas peso", "microtunel plastico medidas", "lamina invernadero calcular"],
+        "intro": "Pon el ancho del túnel en el suelo, su altura en el centro y el largo. Añade lo que vas a enterrar a cada lado y lo que sobra en cada extremo para sujetarlo.",
+        "campos": [
+            {"id": "an", "etiqueta": "Ancho del túnel en el suelo", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "al", "etiqueta": "Altura en el centro", "valor": 2.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "la", "etiqueta": "Largo del túnel", "valor": 20, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "en", "etiqueta": "Plástico para enterrar o sujetar en cada lateral", "valor": 0.3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ex", "etiqueta": "Sobrante en cada extremo", "valor": 0.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "fr", "etiqueta": "Frontales", "tipo": "opciones", "valor": "si", "opciones": [("si", "Cerrar también los dos frontales con plástico"), ("no", "Sin frontales (o de otro material)")]},
+            {"id": "mi", "etiqueta": "Grosor del plástico", "valor": 200, "paso": "any", "min": 0, "unidad": "micras", "ayuda": "200 micras son 800 galgas (1 galga = 0,25 micras)."},
+        ],
+        "calculo": r"""
+if (!(v.an > 0) || !(v.al > 0) || !(v.la > 0)) return "Pon el ancho, la altura y el largo del túnel.";
+var a = v.an / 2, b = v.al;
+var arco = Math.PI / 2 * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b)));
+var ancho = arco + 2 * (v.en || 0), largo = v.la + 2 * (v.ex || 0);
+var cub = ancho * largo, fro = v.fr === "si" ? Math.PI * a * b : 0;
+var tot = cub + fro;
+var r = [["Ancho de la lámina para la cubierta (m)", ancho, "num"],
+         ["Largo de la lámina (m)", largo, "num"],
+         ["Plástico de la cubierta (m²)", cub, "num"]];
+if (fro > 0) r.push(["Plástico de los dos frontales (m²)", fro, "num"]);
+r.push(["Plástico total (m²)", tot, "num"]);
+r.push(["Longitud del arco (m)", arco, "num"]);
+r.push(["Superficie cubierta en el suelo (m²)", v.an * v.la, "num"]);
+if (v.mi > 0) r.push(["Peso del plástico (kg)", tot * v.mi * 1e-6 * 920, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El arco del túnel se trata como media elipse, con la mitad del ancho y la altura como semiejes (si la altura es la mitad del ancho, es un medio círculo). Su longitud se obtiene con la aproximación de Ramanujan:</p>
+<code class="formula">arco = π/2 × (3(a + b) − √((3a + b)(a + 3b)))<br>a = ancho / 2 · b = altura</code>
+<p>Al arco se le suma lo que se entierra a cada lado, y al largo lo que sobra en cada extremo. Cada frontal es media elipse, con un área de π × a × b / 2. El peso se calcula con la densidad del polietileno (920 kg/m³):</p>
+<code class="formula">kg = m² × micras / 1.000.000 × 920</code>
+<h2>Ejemplo</h2>
+<p>Un túnel de 5 m de ancho, 2,5 m de alto y 20 m de largo tiene un arco de 7,85 m. Enterrando 30 cm a cada lado, la lámina tiene que medir <strong>8,45 m de ancho y 21 m de largo</strong> (177 m²). Los frontales suman 19,6 m² más: 197 m² en total, que en 800 galgas pesan unos 36 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El plástico de invernadero se vende en anchos fijos (por ejemplo 6, 8, 10 o 12 m): elige el siguiente ancho que cubra tu medida. Para los frontales se suelen aprovechar recortes, pero deja algo de margen para las puertas y para fijarlo al marco. Si el túnel tiene paredes laterales rectas, mide el contorno de un arco con una cinta y usa ese dato como referencia.</p>
+""",
+        "faq": [
+            ("¿Qué ancho de plástico necesito para un túnel de 3 metros?", "Si tiene 1,5 m de alto en el centro, el arco mide unos 4,7 m; con 30 cm para enterrar a cada lado necesitas un plástico de al menos 5,3 m, así que uno de 6 m."),
+            ("¿Qué son las galgas del plástico?", "Una medida del grosor: 1 galga son 0,25 micras. Para invernaderos se usa de 600 a 800 galgas (150 a 200 micras); para microtúneles, menos."),
+            ("¿Cuánto dura el plástico de invernadero?", "El tratado contra los rayos ultravioleta dura de 2 a 4 campañas según el grosor y el sol de la zona; el plástico normal se rompe en pocos meses."),
+        ],
+        "relacionadas": ["invernadero-ventilacion-renovaciones", "invernadero-calefaccion", "sombreo-malla-invernadero", "tierra-bancal-elevado"],
+    },
+    {
+        "slug": "pacas-heno-hectarea",
+        "titulo": "Calculadora de pacas de paja o heno por hectárea",
+        "titulo_seo": "Cuántas pacas de paja o heno salen por hectárea según el rendimiento",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas pacas pequeñas, grandes o redondas de paja o heno saldrán de tu campo según las hectáreas, los kilos por hectárea y el peso de cada paca.",
+        "palabras": ["cuantas pacas salen por hectarea", "pacas de paja por hectarea", "rendimiento heno hectarea", "peso paca de paja", "pacas alfalfa hectarea", "paca grande cuanto pesa"],
+        "intro": "Pon las hectáreas, los kilos de paja o heno que esperas por hectárea y el tipo de paca. Si sabes lo que pesan tus pacas, elige «Otro peso».",
+        "campos": [
+            {"id": "ha", "etiqueta": "Superficie", "valor": 10, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "kh", "etiqueta": "Paja o heno por hectárea", "valor": 3000, "paso": "any", "min": 0, "unidad": "kg/ha"},
+            {"id": "p", "etiqueta": "Tipo de paca", "tipo": "opciones", "valor": "22", "opciones": [("22", "Pequeña (unos 22 kg)"), ("300", "Gran paca de 120 × 70 cm (unos 300 kg)"), ("400", "Gran paca de 120 × 90 cm (unos 400 kg)"), ("250", "Redonda de 1,2 m (unos 250 kg)"), ("400r", "Redonda de 1,5 m (unos 400 kg)"), ("otro", "Otro peso")]},
+            {"id": "po", "etiqueta": "Peso de cada paca", "valor": 350, "paso": "any", "min": 0, "unidad": "kg", "segun": {"p": {"22": None, "300": None, "400": None, "250": None, "400r": None, "otro": "Peso de cada paca"}}},
+            {"id": "pr", "etiqueta": "Precio por paca (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.ha > 0)) return "Pon la superficie en hectáreas.";
+if (!(v.kh > 0)) return "Pon los kilos por hectárea.";
+var kg = v.p === "otro" ? v.po : parseFloat(v.p);
+if (!(kg > 0)) return "Pon el peso de cada paca.";
+var tot = v.ha * v.kh, n = tot / kg;
+var r = [["Pacas en total", Math.round(n), "int"],
+         ["Pacas por hectárea", n / v.ha, "num"],
+         ["Cosecha total (kg)", tot, "int"],
+         ["Cosecha total (toneladas)", tot / 1000, "num"]];
+if (v.pr > 0) { r.push(["Valor de las pacas", Math.round(n) * v.pr, "eur0"]); r.push(["Precio por tonelada", v.pr / kg * 1000, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Basta con dividir lo que se cosecha entre lo que pesa cada paca:</p>
+<code class="formula">kg totales = hectáreas × kg por hectárea<br>pacas = kg totales / peso de una paca</code>
+<h2>Ejemplo</h2>
+<p>10 hectáreas de paja de cereal a 3.000 kg/ha dan 30 toneladas. En pacas pequeñas de 22 kg son <strong>unas 1.364 pacas</strong>, 136 por hectárea. En grandes pacas de 400 kg serían 75.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El rendimiento cambia mucho. La paja de trigo o cebada suele dar de 2.000 a 4.000 kg/ha en secano y más en regadío, según la altura del corte y la variedad. La alfalfa en regadío da de 1.500 a 3.000 kg de heno por hectárea en cada corte, con varios cortes al año. El peso de las pacas depende de la empacadora, de la presión y de la humedad: pesa unas cuantas y usa tu media con «Otro peso» para afinar.</p>
+""",
+        "faq": [
+            ("¿Cuánto pesa una paca de paja pequeña?", "Entre 18 y 25 kg, según la empacadora y la humedad. Las de heno de alfalfa suelen pesar algo más."),
+            ("¿Cuánto pesa una paca grande?", "Las prismáticas de 120 × 70 cm pesan unos 250 a 350 kg, y las de 120 × 90 cm, de 350 a 500 kg. Las redondas de 1,5 m, unos 300 a 500 kg."),
+            ("¿Cuántas pacas de paja salen por hectárea?", "Con 3.000 kg/ha, unas 136 pacas pequeñas de 22 kg o unas 8 grandes de 400 kg por hectárea."),
+        ],
+        "relacionadas": ["heno-pacas-animales", "rendimiento-cosecha-hectarea", "carga-ganadera-pasto", "pienso-ganado-consumo"],
+    },
 ]
