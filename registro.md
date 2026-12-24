@@ -203,3 +203,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Cocina y Ciencia: merengue, días de sal del jamón, tortilla de patatas, humedad absoluta y punto de rocío y ley de Faraday; añadidas 15 ideas nuevas a cola.md) | 1040 |
 | 2026-12-24 | 5 (publicadas directamente, Ciencia y Tecnología: oscilador masa-muelle, resonancia de un circuito LC o RLC, densidad de una mezcla de líquidos, tamaño de un escaneo según los ppp y CRC32 de un texto) | 1045 |
 | 2026-12-24 | 5 (publicadas directamente, Tecnología, Cocina y Deporte: tamaño de una tabla de base de datos, masa de crepes, horno convencional a ventilador, carne para una barbacoa y calorías esquiando) | 1050 |
+| 2026-12-24 | 5 (publicadas directamente, Deporte y Jardín y campo: distancia de un golpe de golf, calorías en pádel y tenis, aceite que sale de la aceituna, tierra para nivelar un terreno y producción de una cría de conejos; añadidas 15 ideas nuevas a cola.md) | 1055 |

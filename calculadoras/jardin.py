@@ -2493,4 +2493,134 @@ return [["Litros al día por árbol", bruto, "num"], ["Litros a la semana por á
         ],
         "relacionadas": ["necesidades-riego-eto", "goteo-tiempo-riego", "riego-jardin-litros", "marco-plantacion"],
     },
+{
+        "slug": "rendimiento-aceite-aceituna",
+        "titulo": "Calculadora de aceite que sale de la aceituna (rendimiento)",
+        "titulo_seo": "Cuántos litros de aceite salen de 100 kg de aceitunas según el rendimiento",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos y los litros de aceite de oliva que salen de tus aceitunas según el rendimiento de la almazara, y cuántos kilos hacen falta para un litro.",
+        "palabras": ["rendimiento aceituna aceite", "cuantos litros de aceite salen de 100 kilos de aceitunas", "rendimiento graso aceituna", "kilos de aceituna por litro de aceite", "calcular aceite almazara", "rendimiento olivar"],
+        "intro": "Pon los kilos de aceituna que llevas a la almazara y el rendimiento (el porcentaje de aceite que te da). Si lo sabes, añade el precio del aceite para ver lo que vale.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Aceituna", "valor": 1000, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "r", "etiqueta": "Rendimiento en aceite", "valor": 20, "paso": "any", "min": 0, "max": 40, "unidad": "%",
+             "ayuda": "El que te da la almazara: suele estar entre el 15 % y el 25 %, más alto a final de campaña."},
+            {"id": "pr", "etiqueta": "Precio del aceite (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/L"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon los kilos de aceituna.";
+if (!(v.r > 0) || v.r > 40) return "El rendimiento tiene que estar entre 0 % y 40 %.";
+var kgA = v.kg * v.r / 100, L = kgA / 0.916;
+var out = [["Aceite (kg)", kgA, "num"], ["Aceite (litros)", L, "num"],
+           ["Aceituna por cada litro de aceite (kg)", v.kg / L, "num"], ["Litros de aceite por cada 100 kg de aceituna", L / v.kg * 100, "num"]];
+if (v.pr > 0) out.push(["Valor del aceite (€)", L * v.pr, "eur"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>rendimiento</strong> es el porcentaje del peso de la aceituna que sale como aceite en la almazara. Como el aceite pesa menos que el agua (su densidad es de unos 0,916 kg por litro), un kilo de aceite son algo más de un litro:</p>
+<code class="formula">Aceite (kg) = kilos de aceituna × rendimiento / 100<br>Aceite (litros) = aceite (kg) / 0,916</code>
+<h2>Ejemplo</h2>
+<p>1.000 kg de aceituna con un rendimiento del 20 % dan 200 kg de aceite, que son 200 / 0,916 = <strong>218 litros</strong>. Hacen falta unos 4,6 kg de aceituna para cada litro.</p>
+<h2>De qué depende el rendimiento</h2>
+<p>La variedad, el riego, la madurez y la humedad de la aceituna. Al principio de la campaña la aceituna tiene más agua y rinde menos (15–18 %), aunque da un aceite más verde y afrutado; al final, ya madura y más seca, puede pasar del 22–25 %. Hay que distinguir el <em>rendimiento graso</em> (todo el aceite que contiene la aceituna, medido en laboratorio) del <em>rendimiento industrial</em> (el que realmente sale en la almazara), que es algo menor.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros de aceite salen de 100 kg de aceitunas?", "Entre 16 y 27 litros, según el rendimiento: con un 20 %, unos 22 litros."),
+            ("¿Cuántos kilos de aceitunas hacen falta para un litro de aceite?", "Entre 4 y 6 kg. Con un rendimiento del 20 % son unos 4,6 kg."),
+            ("¿Por qué la almazara me da menos de lo calculado?", "Puede descontar la maquila (lo que cobra por molturar, a veces en aceite) o aplicar el rendimiento industrial en lugar del graso. Pregunta cómo hace la liquidación."),
+        ],
+        "relacionadas": ["rendimiento-cosecha-hectarea", "marco-plantacion", "produccion-huerto", "dosis-fitosanitario"],
+    },
+    {
+        "slug": "tierra-nivelar-terreno",
+        "titulo": "Calculadora de tierra para nivelar o rellenar un terreno",
+        "titulo_seo": "Cuántos m³ de tierra necesito para rellenar o nivelar un terreno",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los m³ y las toneladas de tierra para rellenar o nivelar una parcela según su tamaño, la profundidad y la compactación, y los camiones necesarios.",
+        "palabras": ["tierra para rellenar terreno", "metros cubicos de tierra", "nivelar terreno tierra", "cuanta tierra necesito", "rellenar parcela tierra", "camiones de tierra", "calcular m3 tierra"],
+        "intro": "Pon el largo y el ancho de la zona y cuánto hay que rellenar en el punto más bajo y en el más alto. Si el relleno es igual en todas partes, pon la misma cifra en los dos.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo", "valor": 20, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "h1", "etiqueta": "Relleno en la parte que menos necesita", "valor": 10, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h2", "etiqueta": "Relleno en la parte que más necesita", "valor": 50, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "comp", "etiqueta": "Extra por compactación", "valor": 20, "paso": "any", "min": 0, "max": 50, "unidad": "%",
+             "ayuda": "La tierra suelta baja al asentarse: suele calcularse un 15–25 % más."},
+            {"id": "cam", "etiqueta": "Capacidad del camión", "valor": 8, "paso": "any", "min": 0, "unidad": "m³"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.a > 0)) return "Pon el largo y el ancho de la zona.";
+if (!(v.h1 >= 0) || !(v.h2 >= 0) || v.h1 + v.h2 <= 0) return "Pon cuánto hay que rellenar.";
+if (!(v.comp >= 0)) return "El extra por compactación no puede ser negativo.";
+var area = v.l * v.a, hm = (v.h1 + v.h2) / 2 / 100, vc = area * hm, vs = vc * (1 + v.comp / 100);
+var out = [["Superficie (m²)", area, "num"], ["Relleno medio (cm)", hm * 100, "num"],
+           ["Volumen del hueco a rellenar (m³)", vc, "num"], ["Tierra suelta a pedir (m³)", vs, "num"],
+           ["Peso aproximado (toneladas)", vs * 1.4, "num"]];
+if (v.cam > 0) out.push(["Viajes de camión", Math.ceil(vs / v.cam), "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Si el terreno baja de forma uniforme de un lado a otro, el relleno medio es la media entre el punto que menos necesita y el que más. El volumen es la superficie por ese relleno medio, y a eso se le suma un extra porque la tierra suelta se asienta y pierde volumen al compactarse:</p>
+<code class="formula">Volumen = largo × ancho × (relleno mínimo + relleno máximo) / 2<br>Tierra a pedir = volumen × (1 + compactación / 100)</code>
+<p>El peso se estima con una densidad de 1,4 toneladas por metro cúbico de tierra suelta; la tierra húmeda o arcillosa pesa más (hasta 1,8 t/m³).</p>
+<h2>Ejemplo</h2>
+<p>Una parcela de 20 × 10 m que necesita 10 cm de relleno en un extremo y 50 cm en el otro: el relleno medio es de 30 cm y el hueco, 200 × 0,30 = 60 m³. Con un 20 % de extra por compactación hay que pedir <strong>72 m³</strong> de tierra, unas 100 toneladas: 9 viajes de un camión de 8 m³.</p>
+<h2>Consejos</h2>
+<p>Si el terreno es irregular, divídelo en zonas, calcula cada una por separado y súmalas. Extiende y compacta la tierra en capas de 20–30 cm (con rodillo o pisón, y regando un poco) para que no se hunda después. Si vas a sembrar césped o plantar, deja los últimos 10–15 cm de tierra vegetal de buena calidad.</p>
+""",
+        "faq": [
+            ("¿Cuánto pesa un metro cúbico de tierra?", "Entre 1,2 y 1,8 toneladas, según la humedad y el tipo de tierra. La tierra vegetal suelta y seca está en la parte baja del rango."),
+            ("¿Cuánto cabe en un camión?", "Un camión de dos ejes lleva unos 6–8 m³ y uno de bañera grande, 15–20 m³. Pregunta al proveedor, porque también hay límite de peso."),
+            ("¿Por qué pedir más tierra que el hueco?", "Porque la tierra que llega suelta ocupa más que una vez compactada. Si pides el volumen justo, el terreno quedará más bajo de lo previsto al asentarse."),
+        ],
+        "relacionadas": ["tierra-bancal-elevado", "pendiente-terreno-riego", "tepe-cesped-rollos", "acolchado-mulching-volumen"],
+    },
+    {
+        "slug": "conejos-cria-produccion",
+        "titulo": "Calculadora de producción de una cría de conejos",
+        "titulo_seo": "Cría de conejos: gazapos al año, kilos de carne y pienso según las conejas",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los gazapos al año, los kilos de conejo y el pienso que necesita una cría de conejos según el número de conejas y el ritmo de partos.",
+        "palabras": ["cria de conejos", "produccion conejos", "cuantos gazapos al año", "pienso conejos consumo", "rentabilidad conejos", "conejas reproductoras", "granja de conejos calculadora"],
+        "intro": "Pon el número de conejas reproductoras y los datos de tu manejo. Los valores de partida son orientativos para una cría semiintensiva.",
+        "campos": [
+            {"id": "c", "etiqueta": "Conejas reproductoras", "valor": 10, "paso": 1, "min": 1},
+            {"id": "p", "etiqueta": "Partos por coneja al año", "valor": 6, "paso": "any", "min": 0, "max": 9,
+             "ayuda": "Unos 4–5 en cría extensiva, 6 en semiintensiva y 7–8 en intensiva."},
+            {"id": "d", "etiqueta": "Gazapos destetados por parto", "valor": 8, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Bajas durante el engorde", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "pv", "etiqueta": "Peso de venta o sacrificio", "valor": 2.1, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ic", "etiqueta": "Pienso por kilo de conejo producido (índice global)", "valor": 3.8, "paso": "any", "min": 0, "unidad": "kg",
+             "ayuda": "Incluye el pienso de las madres y los machos; suele estar entre 3,5 y 4,5."},
+        ],
+        "calculo": r"""
+if (!(v.c >= 1)) return "Pon cuántas conejas tienes.";
+if (!(v.p > 0) || !(v.d > 0)) return "Pon los partos al año y los gazapos destetados por parto.";
+if (!(v.m >= 0) || v.m > 100) return "Las bajas tienen que estar entre 0 % y 100 %.";
+if (!(v.pv > 0)) return "Pon el peso de venta.";
+var dest = v.c * v.p * v.d, ven = dest * (1 - v.m / 100), kv = ven * v.pv;
+return [["Gazapos destetados al año", dest, "int"], ["Conejos para vender o consumir al año", ven, "int"],
+        ["Conejos por semana", ven / 52, "num"], ["Kilos de conejo vivo al año", kv, "int"],
+        ["Kilos de canal al año (57 %)", kv * 0.57, "int"], ["Pienso al año (kg)", kv * v.ic, "int"],
+        ["Pienso al mes (kg)", kv * v.ic / 12, "int"], ["Machos recomendados (1 por cada 8–10 conejas)", Math.ceil(v.c / 10), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La producción sale de multiplicar las conejas por los partos de cada una y por los gazapos que llegan al destete, y descontar las bajas del engorde. El pienso se estima con el índice de conversión global de la granja: los kilos de pienso que se gastan, contando madres, machos y reposición, por cada kilo de conejo que sale vendido.</p>
+<code class="formula">Conejos al año = conejas × partos × destetados × (1 − bajas)<br>Pienso = conejos × peso de venta × índice de conversión</code>
+<p>El rendimiento a la canal (la carne limpia, sin piel ni vísceras) ronda el 55–60 % del peso vivo; la calculadora usa un 57 %.</p>
+<h2>Ejemplo</h2>
+<p>10 conejas con 6 partos al año y 8 gazapos destetados por parto dan 480 gazapos. Con un 10 % de bajas quedan <strong>432 conejos</strong>, unos 8 por semana. A 2,1 kg son 907 kg de conejo vivo y unos 517 kg de canal. Con un índice de 3,8 hacen falta unos 3.450 kg de pienso al año, casi 290 kg al mes, y un macho para cubrirlas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son cifras medias. La época del año, las enfermedades, la calidad del pienso y el manejo cambian mucho el resultado. Si vas a vender la carne o tener más que unos pocos animales para casa, consulta en tu comunidad autónoma el registro de la explotación y las normas de sanidad y bienestar animal.</p>
+""",
+        "faq": [
+            ("¿Cuántas crías tiene una coneja al año?", "Con 5–7 partos al año y 8–9 gazapos destetados por parto, entre 40 y 60 gazapos."),
+            ("¿Cuánto come un conejo de engorde?", "Desde el destete (unos 35 días) hasta la venta (unos 63–70 días) come entre 5 y 6 kg de pienso en total, alrededor de 120–150 g al día al final."),
+            ("¿Cuántos machos necesito?", "Con monta natural, un macho por cada 8–10 conejas, y conviene tener uno de reserva. Con inseminación artificial no hacen falta."),
+        ],
+        "relacionadas": ["gallinas-huevos", "pienso-ganado-consumo", "gestacion-animales-granja", "consumo-agua-animales-granja"],
+    },
 ]

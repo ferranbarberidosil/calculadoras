@@ -2490,4 +2490,85 @@ return [["Calorías en total (kcal)", ka + kr, "int"], ["Calorías esquiando (kc
         ],
         "relacionadas": ["calorias-ciclismo", "calorias-caminar-pendiente", "calorias-natacion", "hidratacion-deporte"],
     },
+{
+        "slug": "distancia-golpe-golf",
+        "titulo": "Calculadora de distancia de un golpe de golf según la velocidad del palo",
+        "titulo_seo": "Distancia de golf según la velocidad del palo: driver, maderas y hierros",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Estima la distancia de vuelo (carry) y la velocidad de bola de tu golpe de golf según la velocidad del palo: driver, maderas, híbridos y hierros.",
+        "palabras": ["distancia golf velocidad palo", "velocidad de swing distancia", "cuanto pega el driver", "carry golf calculadora", "smash factor", "velocidad de bola golf", "distancia driver mph"],
+        "intro": "Pon la velocidad de la cabeza del palo que te da el radar o el simulador y elige el palo. El resultado es la distancia de vuelo, sin contar lo que rueda la bola.",
+        "campos": [
+            {"id": "vel", "etiqueta": "Velocidad de la cabeza del palo", "valor": 95, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la velocidad", "tipo": "opciones", "valor": "mph",
+             "opciones": [("mph", "Millas por hora (mph)"), ("kmh", "Kilómetros por hora (km/h)")]},
+            {"id": "palo", "etiqueta": "Palo", "tipo": "opciones", "valor": "driver",
+             "opciones": [("driver", "Driver"), ("madera", "Madera 3"), ("hibrido", "Híbrido"), ("h5", "Hierro 5"), ("h7", "Hierro 7"), ("pw", "Pitching wedge")]},
+        ],
+        "calculo": r"""
+if (!(v.vel > 0)) return "Pon la velocidad del palo.";
+var mph = v.u === "kmh" ? v.vel / 1.609344 : v.vel;
+var p = {driver: [1.48, 2.43], madera: [1.48, 2.27], hibrido: [1.46, 2.25], h5: [1.40, 2.06], h7: [1.33, 1.91], pw: [1.23, 1.64]}[v.palo];
+var bola = mph * p[0], yd = mph * p[1];
+return [["Distancia de vuelo, carry (m)", yd * 0.9144, "int"], ["Distancia de vuelo, carry (yardas)", yd, "int"],
+        ["Velocidad de bola estimada (mph)", bola, "int"], ["Velocidad de bola estimada (km/h)", bola * 1.609344, "int"],
+        ["Factor de impacto (smash factor) supuesto", p[0], "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se estima</h2>
+<p>La distancia depende sobre todo de la velocidad de la bola, y esta de la velocidad del palo y de la calidad del impacto (el <em>smash factor</em>, velocidad de bola dividida entre la del palo). La calculadora usa las proporciones de los promedios de los jugadores profesionales medidos con radar:</p>
+<code class="formula">Velocidad de bola = velocidad del palo × smash factor<br>Carry ≈ velocidad del palo (mph) × yardas por mph del palo</code>
+<p>Para el driver se usa un smash factor de 1,48 y unas 2,43 yardas por cada mph; para el hierro 7, 1,33 y 1,91 yardas por mph; el resto de palos, valores intermedios.</p>
+<h2>Ejemplo</h2>
+<p>Con el driver a 95 mph (153 km/h), la bola sale a unas 141 mph y vuela unas 231 yardas, es decir, unos <strong>211 metros</strong> de carry. Después la bola rueda, más o menos según el terreno.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es la distancia que lograría un golpe bien centrado y con un ángulo de salida y efecto parecidos a los de un profesional. Un jugador aficionado suele golpear algo peor (smash factor de 1,40–1,45 con el driver) y lanzar con más efecto, así que puede quedarse un 5–10 % por debajo. Para ganar metros, lo primero es centrar el golpe; después, subir la velocidad del palo.</p>
+""",
+        "faq": [
+            ("¿Qué velocidad de palo tiene un aficionado?", "Con el driver, un aficionado masculino medio ronda las 90–95 mph y una aficionada las 70–75 mph. Los profesionales del circuito pasan de 110 mph."),
+            ("¿Qué es el smash factor?", "La velocidad de bola dividida entre la del palo. Mide lo bien que transmites la energía: el máximo con un driver es de alrededor de 1,50."),
+            ("¿Cuánto rueda la bola después del carry?", "Con el driver, entre 10 y 30 metros en una calle firme; casi nada si el terreno está blando o mojado. Con los hierros cortos, apenas unos metros."),
+        ],
+        "relacionadas": ["handicap-golf", "velocidad-saque-radar", "salto-vertical-potencia", "vatios-por-kilo"],
+    },
+    {
+        "slug": "calorias-padel-tenis",
+        "titulo": "Calculadora de calorías jugando al pádel o al tenis",
+        "titulo_seo": "Calorías que se queman jugando al pádel o al tenis según peso y minutos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas en un partido de pádel o de tenis según tu peso, los minutos de juego y si es individual, dobles, recreativo o de competición.",
+        "palabras": ["calorias padel", "cuantas calorias se queman jugando al padel", "calorias tenis", "calorias partido de tenis", "gasto calorico padel", "calorias tenis dobles"],
+        "intro": "Pon tu peso, cuánto dura el partido y elige el deporte y el tipo de partido.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Duración del partido", "valor": 90, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "dep", "etiqueta": "Deporte y tipo de partido", "tipo": "opciones", "valor": "padel-r",
+             "opciones": [("padel-r", "Pádel recreativo"), ("padel-c", "Pádel de competición"),
+                          ("tenis-d", "Tenis, dobles"), ("tenis-g", "Tenis, en general"), ("tenis-i", "Tenis, individuales"),
+                          ("tenis-p", "Tenis, pelotear sin partido")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon la duración del partido.";
+var met = {"padel-r": 6, "padel-c": 8, "tenis-d": 6, "tenis-g": 7.3, "tenis-i": 8, "tenis-p": 5}[v.dep];
+var h = v.min / 60, kcal = met * v.peso * h;
+return [["Calorías del partido (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"],
+        ["Intensidad (METs)", met, "num"], ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): el tenis individual vale 8 METs, el tenis en general 7,3, los dobles 6 y pelotear sin jugar un partido 5. El compendio no tiene un valor propio para el pádel; como se juega siempre por parejas en una pista pequeña, se usa el de los dobles de tenis (6) para un partido recreativo y el de individuales (8) para uno de competición.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg que juega un partido de pádel recreativo de 90 minutos: 6 × 75 × 1,5 = <strong>675 kcal</strong>, unas 450 por hora. Es lo mismo que caminar a paso ligero (4,3 METs) algo más de dos horas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una media: en un partido hay pausas entre puntos, cambios de lado y descansos, y eso ya está reflejado en los METs. Los puntos largos, el nivel de los jugadores y el calor pueden subir el gasto real; un partido muy tranquilo, bajarlo.</p>
+""",
+        "faq": [
+            ("¿Se quema más jugando al pádel o al tenis?", "Un partido de tenis individual suele gastar más, porque cubres toda la pista tú solo. El pádel y los dobles de tenis tienen un gasto parecido."),
+            ("¿Cuántas calorías se queman en una hora de pádel?", "Entre 350 y 500 kcal para una persona de 60–80 kg en un partido recreativo, y más en uno de competición."),
+            ("¿Sirve para adelgazar?", "Ayuda a gastar energía y es más fácil de mantener que otros ejercicios porque es divertido, pero el peso depende sobre todo del balance entre lo que comes y lo que gastas."),
+        ],
+        "relacionadas": ["tamano-raqueta-padel", "calorias-esqui", "calorias-natacion", "hidratacion-deporte"],
+    },
 ]
