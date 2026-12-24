@@ -3925,4 +3925,224 @@ return [["Café molido (g)", gr, "num"], ["Agua (ml)", agua, "int"], ["Café por
         ],
         "relacionadas": ["cafe-cold-brew", "escalar-receta", "coste-receta-racion", "tiempo-hervir-agua"],
     },
+    {
+        "slug": "masa-croissant-hojaldre",
+        "titulo": "Calculadora de masa para croissants u hojaldre",
+        "titulo_seo": "Cantidades para croissants u hojaldre casero: harina, mantequilla y pliegues",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, la mantequilla de plegado y el resto de ingredientes para hacer croissants u hojaldre casero según las piezas que quieras.",
+        "palabras": ["masa croissant cantidades", "receta croissant proporciones", "hojaldre casero cantidades", "mantequilla para hojaldre", "cuantos pliegues hojaldre", "masa hojaldrada"],
+        "intro": "Elige si haces croissants u hojaldre, cuántas piezas y lo que pesa cada una en crudo. Se añade un 10 % para los recortes.",
+        "campos": [
+            {"id": "t", "etiqueta": "Qué vas a hacer", "tipo": "opciones", "valor": "croissant",
+             "opciones": [("croissant", "Croissants (masa fermentada con levadura)"), ("hojaldre", "Hojaldre clásico (sin levadura)")]},
+            {"id": "n", "etiqueta": "Número de piezas", "valor": 12, "paso": 1, "min": 1,
+             "segun": {"t": {"croissant": "Número de croissants", "hojaldre": "Número de piezas o de láminas"}}},
+            {"id": "p", "etiqueta": "Peso de cada pieza en crudo", "valor": 60, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas piezas quieres hacer.";
+if (!(v.p > 0)) return "Pon lo que pesa cada pieza en crudo.";
+var total = v.n * v.p * 1.1;
+if (v.t === "croissant") {
+  var h = total / 2.29;
+  return [["Harina de fuerza (g)", h, "int"], ["Leche o agua fría (ml)", h * 0.55, "int"], ["Azúcar (g)", h * 0.10, "int"],
+          ["Sal (g)", h * 0.02, "num"], ["Levadura fresca (g)", h * 0.04, "num"], ["Mantequilla en la masa (g)", h * 0.08, "int"],
+          ["Mantequilla para plegar (g)", h * 0.50, "int"], ["Masa total (g)", total, "int"],
+          ["Pliegues", "3 vueltas sencillas (27 capas de mantequilla)", "texto"]];
+}
+var h2 = total / 2.42;
+return [["Harina floja o de todo uso (g)", h2, "int"], ["Agua fría (ml)", h2 * 0.50, "int"], ["Sal (g)", h2 * 0.02, "num"],
+        ["Mantequilla en la masa (g)", h2 * 0.10, "int"], ["Mantequilla para plegar (g)", h2 * 0.80, "int"], ["Masa total (g)", total, "int"],
+        ["Pliegues", "6 vueltas sencillas (729 capas de mantequilla)", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suma el peso de todas las piezas en crudo y se añade un 10 % por los recortes que quedan al cortar los triángulos o las láminas. Ese total se reparte con las proporciones de panadero, que van referidas a la harina (100 %):</p>
+<ul>
+<li><strong>Croissant:</strong> harina 100 %, leche o agua 55 %, azúcar 10 %, levadura fresca 4 %, mantequilla en la masa 8 %, sal 2 % y mantequilla para plegar 50 %. En total, 229 %.</li>
+<li><strong>Hojaldre clásico:</strong> harina 100 %, agua 50 %, mantequilla en la masa 10 %, sal 2 % y mantequilla para plegar 80 %. En total, 242 %.</li>
+</ul>
+<code class="formula">masa total = piezas × peso × 1,1<br>harina = masa total ÷ suma de porcentajes</code>
+<p>Cada vuelta sencilla (plegar en tres, como una carta) multiplica por 3 las capas: 3 vueltas dan 27 capas y 6 vueltas, 729.</p>
+<h2>Ejemplo</h2>
+<p>12 croissants de 60 g son 720 g; con el 10 % de recortes, 792 g de masa. La harina es 792 ÷ 2,29 = <strong>346 g</strong>, con 190 ml de leche, 35 g de azúcar, 14 g de levadura fresca, 28 g de mantequilla en la masa y 173 g de mantequilla para plegar.</p>
+<h2>Consejos</h2>
+<p>La mantequilla de plegar y la masa deben estar a una temperatura parecida (unos 10–14 °C): si la mantequilla está muy dura se rompe en trozos, y si está blanda se mezcla con la masa y no se forman capas. Deja reposar en la nevera 20–30 minutos entre vueltas.</p>
+""",
+        "faq": [
+            ("¿Cuánta mantequilla lleva el hojaldre?", "En el hojaldre clásico, la mantequilla de plegar es del 70 al 100 % del peso de la harina. Con 500 g de harina, unos 400 g."),
+            ("¿Cuántas vueltas se le dan a la masa de croissant?", "Lo habitual son 3 vueltas sencillas, o una doble y una sencilla. Más vueltas dan capas tan finas que el croissant pierde el hojaldrado."),
+            ("¿Cuánto pesa un croissant en crudo?", "Uno normal pesa de 50 a 70 g antes de fermentar y hornear. Los mini croissants, unos 25 a 30 g."),
+        ],
+        "relacionadas": ["porcentaje-panadero", "levadura-fresca-seca", "fermentacion-masa-tiempo", "escalar-receta"],
+    },
+    {
+        "slug": "cantidad-cochinillo-lechazo-personas",
+        "titulo": "Calculadora de cochinillo o lechazo por persona",
+        "titulo_seo": "Cuántos kilos de cochinillo o lechazo asado comprar según los comensales",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos kilos de cochinillo o de lechazo asado comprar según los comensales y el apetito, cuántas piezas son y lo que cuestan.",
+        "palabras": ["cochinillo para cuantas personas", "cuanto lechazo por persona", "kilos de cochinillo por persona", "cuarto de lechazo para cuantos", "cordero lechal por persona", "cochinillo asado cantidad"],
+        "intro": "Elige el asado, cuántos sois y si es el plato principal o hay mucho más para comer. El precio es opcional.",
+        "campos": [
+            {"id": "t", "etiqueta": "Asado", "tipo": "opciones", "valor": "cochinillo",
+             "opciones": [("cochinillo", "Cochinillo (lechón)"), ("lechazo", "Lechazo o cordero lechal")]},
+            {"id": "n", "etiqueta": "Comensales adultos", "valor": 8, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños (comen la mitad)", "valor": 0, "paso": 1, "min": 0},
+            {"id": "a", "etiqueta": "Apetito y resto del menú", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.8", "Hay muchos entrantes"), ("1", "Normal, es el plato principal"), ("1.25", "Buen apetito o pocos acompañamientos")]},
+            {"id": "pr", "etiqueta": "Precio por kilo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+var pers = v.n + v.ni / 2;
+if (!(pers > 0)) return "Pon cuántos comensales sois.";
+var a = Number(v.a);
+if (v.t === "cochinillo") {
+  var kg = pers * 0.75 * a;
+  var r = [["Cochinillo en crudo (kg)", kg, "num"], ["Cochinillos enteros de unos 4,5 kg", kg / 4.5, "num"],
+           ["Cuartos de cochinillo (de 1,1 kg aprox.)", Math.ceil(kg / 1.125 - 1e-9), "int"], ["Por persona (kg)", 0.75 * a, "num"]];
+} else {
+  var kg = pers * 0.5 * a;
+  var r = [["Lechazo en crudo (kg)", kg, "num"], ["Lechazos enteros de unos 6 kg", kg / 6, "num"],
+           ["Cuartos de lechazo (de 1,5 kg aprox.)", Math.ceil(kg / 1.5 - 1e-9), "int"], ["Por persona (kg)", 0.5 * a, "num"]];
+}
+if (v.pr > 0) r.push(["Coste aproximado", kg * v.pr, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuenta el peso en crudo con hueso, que es como se compran. El cochinillo tiene mucho hueso y piel y poca carne por kilo, así que se calculan unos <strong>750 g por persona</strong>: un cochinillo de 4,5 kg da para unas 6 personas. El lechazo o cordero lechal rinde algo más; se cuentan unos <strong>500 g por persona</strong>, y un cuarto de 1,5 kg da para 3.</p>
+<code class="formula">kilos = (adultos + niños ÷ 2) × kg por persona × apetito</code>
+<p>El apetito multiplica por 0,8 si hay muchos entrantes y por 1,25 si coméis mucho o el asado va casi solo.</p>
+<h2>Ejemplo</h2>
+<p>8 adultos con cochinillo como plato principal: 8 × 0,75 = <strong>6 kg</strong>, algo más de un cochinillo entero (1,3) o 6 cuartos. Si fuera lechazo, 8 × 0,5 = 4 kg, unos 3 cuartos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los cochinillos para asar suelen pesar entre 4 y 6 kg en canal, y los lechazos de 4,5 a 7 kg. Pregunta al carnicero cuánto pesa la pieza: si el número de piezas sale con decimales, redondea hacia arriba o completa con cuartos.</p>
+""",
+        "faq": [
+            ("¿Para cuántas personas es un cochinillo?", "Uno de 4 a 5 kg da para 5 o 6 personas como plato principal, y hasta 8 si hay muchos entrantes."),
+            ("¿Para cuántos da un cuarto de lechazo?", "Un cuarto de unos 1,5 kg da para 2 o 3 personas. Un lechazo entero, para 10 o 12."),
+            ("¿Cuánto tarda en asarse un cochinillo?", "Entero, unas 2 horas a 180 °C, más un último golpe de calor a 220 °C para que la piel quede crujiente. Un cuarto de lechazo tarda de 1,5 a 2 horas a 170 °C."),
+        ],
+        "relacionadas": ["cantidad-cordero-asado-personas", "tiempo-coccion-carne", "temperatura-interna-carne", "cantidad-carne-barbacoa-personas"],
+    },
+    {
+        "slug": "masa-pasta-choux-profiteroles",
+        "titulo": "Calculadora de masa choux para profiteroles, lionesas o éclairs",
+        "titulo_seo": "Cantidades de pasta choux: huevos, harina y mantequilla para profiteroles",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el agua, la mantequilla, la harina y los huevos de la pasta choux para hacer profiteroles, lionesas o éclairs según las piezas, y cuánto relleno necesitas.",
+        "palabras": ["pasta choux cantidades", "receta profiteroles cantidades", "masa lionesas", "cuantos huevos pasta choux", "masa eclairs", "masa bocaditos de nata"],
+        "intro": "Elige qué vas a hacer y cuántas piezas. El peso en crudo de cada una ya viene puesto según el tipo.",
+        "campos": [
+            {"id": "t", "etiqueta": "Qué vas a hacer", "tipo": "opciones", "valor": "15",
+             "opciones": [("15", "Profiteroles o bocaditos (unos 15 g de masa)"), ("25", "Lionesas o choux grandes (unos 25 g)"), ("40", "Éclairs o pepitos (unos 40 g)")]},
+            {"id": "n", "etiqueta": "Número de piezas", "valor": 30, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas piezas quieres hacer.";
+var g = Number(v.t), masa = v.n * g, f = masa / 600;
+return [["Agua o mitad agua y mitad leche (ml)", 250 * f, "int"], ["Mantequilla (g)", 100 * f, "int"], ["Harina (g)", 150 * f, "int"],
+        ["Huevos medianos", Math.max(1, Math.round(4 * f)), "int"], ["Sal (g)", 3 * f, "num"], ["Azúcar (g, opcional)", 5 * f, "num"],
+        ["Masa total (g)", masa, "int"], ["Relleno de nata o crema (g)", masa * 1.5, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base de pasta choux lleva <strong>250 ml de agua, 100 g de mantequilla, 150 g de harina y 4 huevos</strong> (unos 200 g), con una pizca de sal. Al cocer la masa en el fuego se evapora parte del agua y quedan unos 600 g de masa. Se multiplica esa receta por las veces que cabe la masa que necesitas.</p>
+<code class="formula">masa = piezas × gramos por pieza<br>factor = masa ÷ 600</code>
+<p>Para el relleno se cuenta una vez y media el peso de la masa cruda, porque la pieza se hincha y queda hueca.</p>
+<h2>Ejemplo</h2>
+<p>30 profiteroles de 15 g son 450 g de masa; el factor es 0,75. Necesitas <strong>188 ml de agua, 75 g de mantequilla, 113 g de harina y 3 huevos</strong>, y unos 675 g de nata montada o crema pastelera para rellenarlos.</p>
+<h2>Consejos</h2>
+<p>Añade los huevos de uno en uno y para cuando la masa caiga de la espátula formando un pico en forma de V: según el tamaño de los huevos y lo que se haya secado la masa, puede sobrar parte del último. Hornea a 190–200 °C sin abrir el horno los primeros 15 minutos, o se bajan.</p>
+""",
+        "faq": [
+            ("¿Cuántos profiteroles salen con 4 huevos?", "Con la receta de 4 huevos (150 g de harina) salen unos 40 profiteroles pequeños, unas 24 lionesas o 15 éclairs."),
+            ("¿Por qué se bajan los profiteroles?", "Casi siempre porque se abrió el horno pronto o se sacaron sin estar secos por dentro. También porque la masa quedó demasiado blanda por exceso de huevo."),
+            ("¿Se puede congelar la pasta choux?", "Sí: congela las piezas crudas ya formadas en la bandeja y hornéalas después sin descongelar, con unos minutos más."),
+        ],
+        "relacionadas": ["merengue-proporciones", "ganache-proporciones", "masa-churros-cantidades", "escalar-receta"],
+    },
+    {
+        "slug": "fermentacion-chucrut-kimchi-sal",
+        "titulo": "Calculadora de sal y tiempo para fermentar chucrut o kimchi",
+        "titulo_seo": "Cuánta sal poner al chucrut o al kimchi y cuánto tiempo fermenta",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los gramos de sal para fermentar chucrut o kimchi según los kilos de col, cuántos días fermenta a tu temperatura y el tamaño de los tarros.",
+        "palabras": ["cuanta sal chucrut", "chucrut casero proporciones", "sal para kimchi", "cuanto tiempo fermenta el chucrut", "fermentar col", "porcentaje sal fermentacion"],
+        "intro": "Pon los kilos de col ya limpia y cortada, el porcentaje de sal y la temperatura de la habitación donde va a fermentar.",
+        "campos": [
+            {"id": "t", "etiqueta": "Fermentado", "tipo": "opciones", "valor": "chucrut",
+             "opciones": [("chucrut", "Chucrut (col blanca o lombarda)"), ("kimchi", "Kimchi (col china)")]},
+            {"id": "kg", "etiqueta": "Col limpia y cortada", "valor": 2, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "s", "etiqueta": "Sal sobre el peso de la col", "valor": 2, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "temp", "etiqueta": "Temperatura de la habitación", "valor": 20, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0)) return "Pon los kilos de col.";
+if (!(v.s > 0)) return "Pon el porcentaje de sal.";
+if (v.temp < 10 || v.temp > 30) return "Pon una temperatura entre 10 y 30 °C: fuera de ese rango la fermentación no es segura o casi se para.";
+var base = v.t === "chucrut" ? 28 : 2;
+var dias = base * Math.pow(2, (20 - v.temp) / 10);
+var r = [["Sal (g)", v.kg * v.s * 10, "num"], ["Días de fermentación aprox.", dias, "num"],
+         ["Capacidad de los tarros (l)", v.kg * 1.2, "num"], ["Salmuera para cubrir, por litro de agua (g de sal)", v.s * 10, "num"]];
+if (v.s < 1.5) r.push(["Aviso", "Con menos del 1,5 % de sal pueden crecer mohos y bacterias no deseadas", "texto"]);
+if (v.s > 3.5) r.push(["Aviso", "Con más del 3,5 % fermenta muy despacio y queda muy salado", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La sal se calcula como un porcentaje del peso de la col: para el chucrut lo habitual es el <strong>2 %</strong> (20 g por kilo), y se suele trabajar entre el 1,5 y el 2,5 %. La sal saca el agua de la col y frena los microbios no deseados, mientras que las bacterias lácticas sí la toleran.</p>
+<code class="formula">sal (g) = kg de col × % × 10<br>días ≈ días a 20 °C × 2^((20 − T) ÷ 10)</code>
+<p>El tiempo es una estimación: a 20 °C el chucrut tarda unas 4 semanas y el kimchi se deja de 1 a 3 días fuera antes de pasarlo a la nevera. Cada 10 °C menos, la fermentación va más o menos a la mitad de velocidad.</p>
+<h2>Ejemplo</h2>
+<p>2 kg de col al 2 % llevan <strong>40 g de sal</strong>. A 20 °C, el chucrut estará listo en unos 28 días, y hacen falta tarros de unos 2,4 litros en total.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La col tiene que quedar siempre cubierta por su propio líquido; si no suelta bastante, cubre con salmuera de la misma concentración. Pruébalo a partir de la segunda semana: está listo cuando tiene el punto ácido que te gusta. Si aparece moho de colores o huele a podrido, tíralo.</p>
+""",
+        "faq": [
+            ("¿Cuánta sal lleva el chucrut?", "Unos 20 g por kilo de col (el 2 %). Entre 15 y 25 g por kilo funciona bien."),
+            ("¿Cuánto tiempo tiene que fermentar el chucrut?", "De 3 a 6 semanas a temperatura ambiente (18–22 °C). Con más calor va más rápido pero queda más blando."),
+            ("¿Qué sal se usa para fermentar?", "Sal sin yodo ni antiaglomerantes, como la sal marina o la sal gruesa normal. El yodo puede frenar las bacterias de la fermentación."),
+        ],
+        "relacionadas": ["salmuera-sal", "kombucha-casera-proporciones", "yogur-casero-proporciones", "conservacion-nevera"],
+    },
+    {
+        "slug": "masa-tortitas-pancakes",
+        "titulo": "Calculadora de masa de tortitas americanas (pancakes)",
+        "titulo_seo": "Cantidades para tortitas americanas: harina, leche, huevos y levadura",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, la leche, los huevos, la levadura y el azúcar para hacer tortitas americanas o pancakes según cuántas quieras y su tamaño.",
+        "palabras": ["receta tortitas cantidades", "masa pancakes proporciones", "tortitas americanas para 4", "cuanta harina para tortitas", "pancakes caseros", "masa tortitas cuantas salen"],
+        "intro": "Pon cuántas tortitas quieres y de qué tamaño. Un desayuno normal son 3 o 4 tortitas medianas por persona.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de tortitas", "valor": 12, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.6", "Pequeñas, de unos 8 cm (30 ml de masa)"), ("1", "Medianas, de unos 12 cm (50 ml)"), ("1.8", "Grandes, de unos 18 cm (90 ml)")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas tortitas quieres.";
+var f = v.n * Number(v.t) / 12;
+return [["Harina (g)", 250 * f, "int"], ["Leche (ml)", 300 * f, "int"], ["Huevos", Math.max(1, Math.round(2 * f)), "int"],
+        ["Mantequilla derretida (g)", 30 * f, "int"], ["Azúcar (g)", 30 * f, "int"], ["Levadura química (g)", 10 * f, "num"],
+        ["Sal (g)", 2 * f, "num"], ["Masa total (ml aprox.)", 50 * Number(v.t) * v.n, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para unas <strong>12 tortitas medianas</strong> de 12 cm: 250 g de harina, 300 ml de leche, 2 huevos, 30 g de mantequilla derretida, 30 g de azúcar, 10 g de levadura química (polvo de hornear) y una pizca de sal. Son unos 600 ml de masa, 50 ml por tortita.</p>
+<code class="formula">factor = tortitas × tamaño ÷ 12<br>cada ingrediente = receta base × factor</code>
+<p>Una tortita pequeña lleva el 60 % de la masa de una mediana, y una grande, 1,8 veces.</p>
+<h2>Ejemplo</h2>
+<p>Para 12 tortitas medianas (4 personas a 3 cada una) el factor es 1: <strong>250 g de harina, 300 ml de leche y 2 huevos</strong>. Para 20 pequeñas, el factor es 20 × 0,6 ÷ 12 = 1 también.</p>
+<h2>Consejos</h2>
+<p>Mezcla lo seco por un lado y lo líquido por otro y júntalos sin batir demasiado: unos grumos pequeños no importan y la tortita queda más esponjosa. Deja reposar la masa 10 minutos. Cocina en sartén a fuego medio con muy poca mantequilla y dales la vuelta cuando salgan burbujas en la superficie.</p>
+""",
+        "faq": [
+            ("¿Cuántas tortitas salen con 250 g de harina?", "Unas 12 medianas, de 12 cm, o unas 20 pequeñas."),
+            ("¿Cuántas tortitas por persona?", "Para desayunar, 3 o 4 medianas por adulto y 2 por niño, según lo que acompañe."),
+            ("¿Se pueden hacer sin huevo?", "Sí: cambia cada huevo por 50 ml más de leche y una cucharadita más de levadura, o por medio plátano chafado."),
+        ],
+        "relacionadas": ["masa-crepes-cantidades", "sustituir-huevos", "escalar-receta", "calorias-receta"],
+    },
 ]
