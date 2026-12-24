@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validar JSON online: encuentra el error y minifica el JSON | TodoCalcula</title>
+<meta name="description" content="Comprueba si un JSON es válido, dice dónde está el error y qué suele causarlo, y te da el JSON minificado con su tamaño, número de claves y profundidad.">
+<link rel="canonical" href="https://todocalcula.es/validar-json/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Validar JSON online: encuentra el error y minifica el JSON | TodoCalcula">
+<meta property="og:description" content="Comprueba si un JSON es válido, dice dónde está el error y qué suele causarlo, y te da el JSON minificado con su tamaño, número de claves y profundidad.">
+<meta property="og:url" content="https://todocalcula.es/validar-json/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Validador de JSON online (comprobar y minificar)", "url": "https://todocalcula.es/validar-json/", "description": "Comprueba si un JSON es válido, dice dónde está el error y qué suele causarlo, y te da el JSON minificado con su tamaño, número de claves y profundidad.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo pegar un JSON de varias líneas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Al pegarlo en el campo los saltos de línea desaparecen, pero eso no cambia el JSON: los espacios y saltos entre elementos no cuentan."}}, {"@type": "Question", "name": "¿Se envía mi JSON a algún servidor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Se comprueba en tu navegador; puedes usarlo con datos privados."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre JSON y un objeto de JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "JSON es un formato de texto más estricto: comillas dobles obligatorias, sin funciones, sin comentarios ni comas finales. Todo JSON válido es JavaScript válido, pero no al revés."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Validador de JSON online (comprobar y minificar)", "item": "https://todocalcula.es/validar-json/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Validador de JSON online (comprobar y minificar)</span></nav>
+  <h1>Validador de JSON online (comprobar y minificar)</h1>
+  <p class="intro">Pega el JSON en el campo (puede ir en una sola línea). Se comprueba en tu navegador con el mismo analizador que usan las webs.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x"><span class="et">JSON</span><input type="text" autocomplete="off" id="x" name="x" value="{&quot;nombre&quot;: &quot;Ana&quot;, &quot;edad&quot;: 34, &quot;aficiones&quot;: [&quot;leer&quot;, &quot;nadar&quot;], &quot;activo&quot;: true}" placeholder="{&quot;clave&quot;: &quot;valor&quot;}"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué comprueba</h2>
+<p>La calculadora analiza el texto con <code>JSON.parse</code>, el analizador estándar del navegador, que sigue la especificación de JSON (RFC 8259). Si es válido, cuenta las claves de todos los objetos, mide la profundidad (cuántos niveles de objetos y listas hay uno dentro de otro) y lo devuelve <strong>minificado</strong>: sin espacios ni saltos de línea, que es como ocupa menos al enviarlo por una API.</p>
+<h2>Los errores más habituales</h2>
+<ul>
+<li><strong>Comillas simples</strong>: en JSON las cadenas y las claves van siempre entre comillas dobles: <code>{"a": "b"}</code>, nunca <code>{'a': 'b'}</code>.</li>
+<li><strong>Claves sin comillas</strong>: <code>{nombre: "Ana"}</code> vale en JavaScript, pero no en JSON.</li>
+<li><strong>Coma final</strong>: <code>[1, 2, 3,]</code> da error.</li>
+<li><strong>Comentarios</strong>: JSON no admite <code>//</code> ni <code>/* */</code>.</li>
+<li><strong>Valores que no existen</strong>: <code>undefined</code>, <code>NaN</code> o <code>Infinity</code>; usa <code>null</code> o un número.</li>
+</ul>
+<p>Cuando el JSON no es válido, verás el mensaje del analizador, el punto aproximado donde falla y, si la detecta, la causa más probable.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Puedo pegar un JSON de varias líneas?</summary><p>Sí. Al pegarlo en el campo los saltos de línea desaparecen, pero eso no cambia el JSON: los espacios y saltos entre elementos no cuentan.</p></details><details><summary>¿Se envía mi JSON a algún servidor?</summary><p>No. Se comprueba en tu navegador; puedes usarlo con datos privados.</p></details><details><summary>¿Qué diferencia hay entre JSON y un objeto de JavaScript?</summary><p>JSON es un formato de texto más estricto: comillas dobles obligatorias, sin funciones, sin comentarios ni comas finales. Todo JSON válido es JavaScript válido, pero no al revés.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../codificar-url/"><strong>Codificar y descodificar URL (urlencode y urldecode)</strong><span>Codifica texto para usarlo en una URL (espacios como %20, tildes, eñes y símbolos) o descodifica una URL con códigos %XX a texto normal.</span></a><a class="tarjeta" href="../codificar-base64/"><strong>Codificar y descodificar Base64 online</strong><span>Codifica texto en Base64 o descodifica Base64 a texto al instante, con tildes, eñes y emojis (UTF-8) y opción de Base64 para URL.</span></a><a class="tarjeta" href="../hash-sha256/"><strong>Generador de hash SHA-256, SHA-1 y MD5 online</strong><span>Calcula el hash SHA-256, SHA-1 o MD5 de un texto al instante en tu navegador, con tildes y eñes (UTF-8). También compara con un hash esperado.</span></a><a class="tarjeta" href="../expresion-cron/"><strong>Explicador de expresiones cron con próximas ejecuciones</strong><span>Escribe una expresión cron (como */15 9-17 * * 1-5) y verás en español qué significa y las próximas cinco fechas y horas en que se ejecutará.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var s = String(v.x).trim();
+if (!s) return "Pega un JSON para comprobarlo.";
+var obj;
+try { obj = JSON.parse(s); }
+catch (e) {
+  var m = /position (\d+)/.exec(e.message), pos = m ? Number(m[1]) : -1;
+  var r = [["Resultado", "JSON NO válido", "texto"], ["Error", e.message, "texto"]];
+  if (pos >= 0) r.push(["Cerca de", "carácter " + (pos + 1) + ": …" + s.slice(Math.max(0, pos - 15), pos) + " ⟶ " + s.slice(pos, pos + 15) + "…", "texto"]);
+  var pistas = [];
+  if (/'[^']*'\s*:/.test(s) || /:\s*'/.test(s)) pistas.push("usa comillas dobles \" en vez de simples '");
+  if (/,\s*[}\]]/.test(s)) pistas.push("quita la coma que hay antes de un } o un ]");
+  if (/[{,]\s*[A-Za-z_][\w]*\s*:/.test(s)) pistas.push("las claves tienen que ir entre comillas dobles");
+  if (/\/\/|\/\*/.test(s)) pistas.push("JSON no admite comentarios");
+  if (/\b(undefined|NaN|Infinity)\b/.test(s)) pistas.push("undefined, NaN e Infinity no existen en JSON (usa null)");
+  if (pistas.length) r.push(["Posible causa", pistas.join("; "), "texto"]);
+  return r;
+}
+var claves = 0, prof = 0;
+var recorre = function (o, d) {
+  if (d > prof) prof = d;
+  if (Array.isArray(o)) o.forEach(function (x) { recorre(x, d + 1); });
+  else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { claves++; recorre(o[k], d + 1); });
+};
+recorre(obj, 0);
+var min = JSON.stringify(obj), bytes = function (t) { return new TextEncoder().encode(t).length; };
+var tipo = Array.isArray(obj) ? "lista (array) con " + obj.length + " elementos" : obj === null ? "null" : typeof obj === "object" ? "objeto con " + Object.keys(obj).length + " claves" : typeof obj;
+return [["Resultado", "JSON válido", "texto"], ["Raíz", tipo, "texto"], ["Claves en total", claves, "int"], ["Profundidad máxima", prof, "int"],
+  ["Tamaño original (bytes)", bytes(s), "int"], ["Tamaño minificado (bytes)", bytes(min), "int"], ["JSON minificado", min, "texto"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

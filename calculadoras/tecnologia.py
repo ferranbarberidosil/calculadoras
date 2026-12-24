@@ -1422,4 +1422,337 @@ return out;
         ],
         "relacionadas": ["hash-sha256", "codificar-base64", "fortaleza-contrasena", "timestamp-unix-a-fecha"],
     },
+    {
+        "slug": "codificar-url",
+        "titulo": "Codificar y descodificar URL (urlencode y urldecode)",
+        "titulo_seo": "Codificar y descodificar URL online: %20, tildes y caracteres especiales",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Codifica texto para usarlo en una URL (espacios como %20, tildes, eñes y símbolos) o descodifica una URL con códigos %XX a texto normal.",
+        "palabras": ["urlencode", "urldecode", "codificar url", "descodificar url", "%20", "encodeuricomponent", "caracteres especiales url", "percent encoding"],
+        "intro": "Elige si quieres codificar o descodificar y pega el texto. Todo se hace en tu navegador: no se envía a ningún sitio.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres hacer?", "tipo": "opciones", "valor": "cod",
+             "opciones": [("cod", "Codificar texto para una URL"), ("dec", "Descodificar una URL a texto")]},
+            {"id": "x", "etiqueta": "Texto", "tipo": "texto", "valor": "café con leche & 100% azúcar", "ejemplo": "https://ejemplo.com/buscar?q=año nuevo",
+             "segun": {"modo": {"cod": "Texto a codificar", "dec": "URL o texto codificado"}}},
+            {"id": "tipo", "etiqueta": "Qué vas a codificar", "tipo": "opciones", "valor": "comp",
+             "opciones": [("comp", "Un valor o parámetro (codifica también / ? & = #)"),
+                          ("url", "Una URL entera (respeta / ? & = # :)"),
+                          ("form", "Datos de formulario (espacios como +)")],
+             "segun": {"modo": {"dec": None}}},
+        ],
+        "calculo": r"""
+var s = String(v.x);
+if (v.modo === "cod") {
+  var out;
+  try {
+    if (v.tipo === "url") out = encodeURI(s);
+    else {
+      out = encodeURIComponent(s).replace(/[!'()*]/g, function (c) { return "%" + c.charCodeAt(0).toString(16).toUpperCase(); });
+      if (v.tipo === "form") out = out.replace(/%20/g, "+");
+    }
+  } catch (e) { return "El texto tiene un carácter que no se puede codificar (un emoji partido o un carácter suelto no válido)."; }
+  var n = (out.match(/%[0-9A-F]{2}/g) || []).length;
+  return [["Texto codificado", out || "(vacío)", "texto"], ["Caracteres antes", s.length, "int"], ["Caracteres después", out.length, "int"], ["Bytes convertidos a %XX", n, "int"]];
+}
+var t = s.replace(/\+/g, " ");
+var res;
+try { res = decodeURIComponent(t); }
+catch (e) { return "No se puede descodificar: hay un % que no va seguido de dos cifras hexadecimales válidas (como %20) o los códigos no forman texto UTF-8."; }
+var r = [["Texto descodificado", res || "(vacío)", "texto"], ["Códigos %XX encontrados", (s.match(/%[0-9A-Fa-f]{2}/g) || []).length, "int"]];
+if (s.indexOf("+") >= 0) r.push(["Nota", "Los + se han leído como espacios, como en los formularios. Si el + era un signo más de verdad, estaría codificado como %2B.", "texto"]);
+var q = res.indexOf("?");
+if (q >= 0) {
+  var pares = res.slice(q + 1).split("#")[0].split("&").filter(function (p) { return p; });
+  for (var i = 0; i < pares.length && i < 10; i++) { var kv = pares[i].split("="); r.push(["Parámetro «" + kv[0] + "»", kv.slice(1).join("=") || "(vacío)", "texto"]); }
+}
+return r;
+""",
+        "explicacion": """
+<h2>Por qué hay que codificar las URL</h2>
+<p>Una URL solo puede llevar letras sin tilde, números y unos pocos símbolos. Todo lo demás (espacios, tildes, eñes, emojis o símbolos con significado propio como <code>&amp;</code> o <code>?</code>) se escribe con la <strong>codificación por porcentaje</strong>: cada byte del carácter en UTF-8 se convierte en un <code>%</code> seguido de dos cifras hexadecimales.</p>
+<code class="formula">espacio → %20 · á → %C3%A1 · ñ → %C3%B1 · &amp; → %26 · € → %E2%82%AC</code>
+<p>Las letras con tilde ocupan 2 bytes en UTF-8 (dos códigos %XX) y el euro o muchos emojis, 3 o 4.</p>
+<h2>Qué opción elegir</h2>
+<ul>
+<li><strong>Un valor o parámetro</strong> (como <code>encodeURIComponent</code> de JavaScript o <code>rawurlencode</code> de PHP): codifica también <code>/ ? &amp; = #</code>. Es lo que necesitas para meter un texto dentro de un parámetro, por ejemplo <code>?q=</code>, sin romper la URL.</li>
+<li><strong>Una URL entera</strong> (<code>encodeURI</code>): deja tal cual los símbolos que estructuran la URL y solo codifica espacios, tildes y otros caracteres no permitidos.</li>
+<li><strong>Datos de formulario</strong> (<code>application/x-www-form-urlencoded</code>, como <code>urlencode</code> de PHP): igual que un parámetro, pero los espacios se escriben como <code>+</code>.</li>
+</ul>
+<p>Al descodificar, la calculadora convierte los <code>+</code> en espacios y, si el texto es una URL con parámetros, los muestra uno a uno.</p>
+""",
+        "faq": [
+            ("¿Es lo mismo %20 que +?", "Los dos significan un espacio, pero el + solo vale en la parte de los parámetros (después de ?) y en formularios. En la ruta de la URL hay que usar %20."),
+            ("¿Codificar una URL la protege o la cifra?", "No. Es solo una forma de escribir los caracteres; cualquiera puede descodificarla. Para ocultar datos hace falta cifrado (HTTPS) y no ponerlos en la URL."),
+            ("¿Por qué una ñ se convierte en %C3%B1 y no en un solo código?", "Porque la URL se codifica en UTF-8, y en UTF-8 la ñ ocupa dos bytes (C3 y B1). Cada byte lleva su propio %."),
+        ],
+        "relacionadas": ["codificar-base64", "hash-sha256", "texto-a-binario", "validar-json"],
+    },
+    {
+        "slug": "validar-json",
+        "titulo": "Validador de JSON online (comprobar y minificar)",
+        "titulo_seo": "Validar JSON online: encuentra el error y minifica el JSON",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Comprueba si un JSON es válido, dice dónde está el error y qué suele causarlo, y te da el JSON minificado con su tamaño, número de claves y profundidad.",
+        "palabras": ["validar json", "json validator", "comprobar json", "minificar json", "json valido", "error json", "json lint"],
+        "intro": "Pega el JSON en el campo (puede ir en una sola línea). Se comprueba en tu navegador con el mismo analizador que usan las webs.",
+        "campos": [
+            {"id": "x", "etiqueta": "JSON", "tipo": "texto", "valor": "{\"nombre\": \"Ana\", \"edad\": 34, \"aficiones\": [\"leer\", \"nadar\"], \"activo\": true}",
+             "ejemplo": "{\"clave\": \"valor\"}"},
+        ],
+        "calculo": r"""
+var s = String(v.x).trim();
+if (!s) return "Pega un JSON para comprobarlo.";
+var obj;
+try { obj = JSON.parse(s); }
+catch (e) {
+  var m = /position (\d+)/.exec(e.message), pos = m ? Number(m[1]) : -1;
+  var r = [["Resultado", "JSON NO válido", "texto"], ["Error", e.message, "texto"]];
+  if (pos >= 0) r.push(["Cerca de", "carácter " + (pos + 1) + ": …" + s.slice(Math.max(0, pos - 15), pos) + " ⟶ " + s.slice(pos, pos + 15) + "…", "texto"]);
+  var pistas = [];
+  if (/'[^']*'\s*:/.test(s) || /:\s*'/.test(s)) pistas.push("usa comillas dobles \" en vez de simples '");
+  if (/,\s*[}\]]/.test(s)) pistas.push("quita la coma que hay antes de un } o un ]");
+  if (/[{,]\s*[A-Za-z_][\w]*\s*:/.test(s)) pistas.push("las claves tienen que ir entre comillas dobles");
+  if (/\/\/|\/\*/.test(s)) pistas.push("JSON no admite comentarios");
+  if (/\b(undefined|NaN|Infinity)\b/.test(s)) pistas.push("undefined, NaN e Infinity no existen en JSON (usa null)");
+  if (pistas.length) r.push(["Posible causa", pistas.join("; "), "texto"]);
+  return r;
+}
+var claves = 0, prof = 0;
+var recorre = function (o, d) {
+  if (d > prof) prof = d;
+  if (Array.isArray(o)) o.forEach(function (x) { recorre(x, d + 1); });
+  else if (o && typeof o === "object") Object.keys(o).forEach(function (k) { claves++; recorre(o[k], d + 1); });
+};
+recorre(obj, 0);
+var min = JSON.stringify(obj), bytes = function (t) { return new TextEncoder().encode(t).length; };
+var tipo = Array.isArray(obj) ? "lista (array) con " + obj.length + " elementos" : obj === null ? "null" : typeof obj === "object" ? "objeto con " + Object.keys(obj).length + " claves" : typeof obj;
+return [["Resultado", "JSON válido", "texto"], ["Raíz", tipo, "texto"], ["Claves en total", claves, "int"], ["Profundidad máxima", prof, "int"],
+  ["Tamaño original (bytes)", bytes(s), "int"], ["Tamaño minificado (bytes)", bytes(min), "int"], ["JSON minificado", min, "texto"]];
+""",
+        "explicacion": """
+<h2>Qué comprueba</h2>
+<p>La calculadora analiza el texto con <code>JSON.parse</code>, el analizador estándar del navegador, que sigue la especificación de JSON (RFC 8259). Si es válido, cuenta las claves de todos los objetos, mide la profundidad (cuántos niveles de objetos y listas hay uno dentro de otro) y lo devuelve <strong>minificado</strong>: sin espacios ni saltos de línea, que es como ocupa menos al enviarlo por una API.</p>
+<h2>Los errores más habituales</h2>
+<ul>
+<li><strong>Comillas simples</strong>: en JSON las cadenas y las claves van siempre entre comillas dobles: <code>{"a": "b"}</code>, nunca <code>{'a': 'b'}</code>.</li>
+<li><strong>Claves sin comillas</strong>: <code>{nombre: "Ana"}</code> vale en JavaScript, pero no en JSON.</li>
+<li><strong>Coma final</strong>: <code>[1, 2, 3,]</code> da error.</li>
+<li><strong>Comentarios</strong>: JSON no admite <code>//</code> ni <code>/* */</code>.</li>
+<li><strong>Valores que no existen</strong>: <code>undefined</code>, <code>NaN</code> o <code>Infinity</code>; usa <code>null</code> o un número.</li>
+</ul>
+<p>Cuando el JSON no es válido, verás el mensaje del analizador, el punto aproximado donde falla y, si la detecta, la causa más probable.</p>
+""",
+        "faq": [
+            ("¿Puedo pegar un JSON de varias líneas?", "Sí. Al pegarlo en el campo los saltos de línea desaparecen, pero eso no cambia el JSON: los espacios y saltos entre elementos no cuentan."),
+            ("¿Se envía mi JSON a algún servidor?", "No. Se comprueba en tu navegador; puedes usarlo con datos privados."),
+            ("¿Qué diferencia hay entre JSON y un objeto de JavaScript?", "JSON es un formato de texto más estricto: comillas dobles obligatorias, sin funciones, sin comentarios ni comas finales. Todo JSON válido es JavaScript válido, pero no al revés."),
+        ],
+        "relacionadas": ["codificar-url", "codificar-base64", "hash-sha256", "expresion-cron"],
+    },
+    {
+        "slug": "bitrate-streaming-obs",
+        "titulo": "Bitrate para hacer directos en OBS según la resolución",
+        "titulo_seo": "Qué bitrate poner en OBS para emitir en YouTube o Twitch",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula el bitrate de vídeo para emitir en directo según la resolución y los FPS, la velocidad de subida que necesitas y cuánto ocupa una hora grabada.",
+        "palabras": ["bitrate obs", "bitrate youtube directo", "bitrate twitch", "que bitrate poner", "velocidad subida streaming", "bitrate 1080p 60fps", "obs configuracion directo"],
+        "intro": "Elige la resolución y los fotogramas por segundo de tu emisión. Si emites en una plataforma con límite de bitrate, indícalo.",
+        "campos": [
+            {"id": "res", "etiqueta": "Resolución", "tipo": "opciones", "valor": "1080",
+             "opciones": [("2160", "4K (2160p)"), ("1440", "1440p"), ("1080", "1080p (Full HD)"), ("720", "720p (HD)"), ("480", "480p")]},
+            {"id": "fps", "etiqueta": "Fotogramas por segundo", "tipo": "opciones", "valor": 60,
+             "opciones": [(30, "30 FPS (o 25)"), (60, "60 FPS (o 50)")]},
+            {"id": "plat", "etiqueta": "Plataforma", "tipo": "opciones", "valor": "yt",
+             "opciones": [("yt", "YouTube (sin límite práctico)"), ("lim", "Otra con un bitrate máximo (Twitch, Kick…)")]},
+            {"id": "lim", "etiqueta": "Bitrate máximo de la plataforma", "valor": 6000, "min": 500, "paso": 100, "unidad": "kbps",
+             "ayuda": "Míralo en las instrucciones de emisión de tu plataforma.", "segun": {"plat": {"yt": None}}},
+            {"id": "aud", "etiqueta": "Bitrate de audio", "valor": 160, "min": 64, "paso": 32, "unidad": "kbps"},
+        ],
+        "calculo": r"""
+var T = {2160: [42000, 50000], 1440: [21000, 34000], 1080: [14000, 17000], 720: [8000, 8000], 480: [4000, 4000]};
+var W = {2160: 3840, 1440: 2560, 1080: 1920, 720: 1280, 480: 854};
+var res = Number(v.res), fps = Number(v.fps), fila = T[res];
+if (!fila) return "Elige una resolución.";
+if (!(v.aud > 0)) return "Pon el bitrate de audio en kbps (lo normal es 128 o 160).";
+var yt = fps >= 50 ? fila[1] : fila[0], br = yt, nota = "Recomendación de YouTube para H.264";
+if (v.plat === "lim") {
+  if (!(v.lim > 0)) return "Pon el bitrate máximo de la plataforma en kbps.";
+  br = Math.min(yt, v.lim); nota = br < yt ? "Limitado por la plataforma (YouTube recomendaría " + yt + " kbps)" : "Por debajo del límite de la plataforma";
+}
+var pix = W[res] * res * fps, bpp = br * 1000 / pix;
+var total = br + v.aud, subida = total * 1.35 / 1000;
+var gbh = total * 1000 * 3600 / 8 / 1e9;
+var cal = bpp >= 0.07 ? "Buena para casi cualquier contenido" : bpp >= 0.04 ? "Correcta; en juegos con mucho movimiento puede pixelarse" : "Justa: con tanto movimiento se verá pixelado. Baja la resolución o los FPS";
+var r = [["Bitrate de vídeo (kbps)", br, "int"], ["Origen", nota, "texto"], ["Bitrate total, vídeo + audio (kbps)", total, "int"],
+  ["Velocidad de subida mínima con un 35 % de margen (Mbps)", subida, "num"], ["Bits por píxel", bpp, "num"], ["Calidad esperada", cal, "texto"], ["Una hora grabada ocupa (GB)", gbh, "num"]];
+if (v.plat === "lim" && bpp < 0.04) {
+  var alt = [[720, 60], [720, 30], [480, 30]].filter(function (a) { return br * 1000 / (W[a[0]] * a[0] * a[1]) >= 0.05; })[0];
+  if (alt) r.push(["Sugerencia", "Con " + br + " kbps se verá mejor a " + alt[0] + "p y " + alt[1] + " FPS", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>De dónde salen las cifras</h2>
+<p>Para YouTube se usa la tabla oficial de <strong>ajustes del codificador para emisiones en directo</strong> de la ayuda de YouTube (consultada en diciembre de 2026) para H.264: 4K a 42/50 Mbps (30/60 FPS), 1440p a 21/34 Mbps, 1080p a 14/17 Mbps, 720p a 8 Mbps y 480p a 4 Mbps. YouTube recomienda un audio de 128 kbps en estéreo.</p>
+<p>Otras plataformas, como Twitch o Kick, ponen un <strong>bitrate máximo</strong> a la mayoría de canales. Si eliges esa opción, la calculadora no pasa de tu límite y te avisa si la imagen va a quedarse corta.</p>
+<h2>Bits por píxel: la calidad que puedes esperar</h2>
+<code class="formula">bits por píxel = bitrate ÷ (ancho × alto × FPS)</code>
+<p>Indica cuántos bits le tocan a cada píxel de cada fotograma. Con H.264 y por encima de 0,07 la imagen suele verse limpia; entre 0,04 y 0,07 aguanta bien en charlas o juegos tranquilos, y por debajo aparecen bloques en cuanto hay movimiento. Es una orientación: el resultado real depende del contenido y del preajuste del codificador.</p>
+<h2>Velocidad de subida y espacio</h2>
+<p>La conexión tiene que subir el bitrate total con margen, porque la velocidad real varía. Se suma un 35 % (lo habitual es dejar entre un 25 y un 50 %). Si además grabas el directo con el mismo bitrate, cada hora ocupa bitrate total × 3600 ÷ 8 bytes.</p>
+""",
+        "faq": [
+            ("¿Qué pasa si pongo más bitrate del que permite mi conexión?", "OBS empieza a perder fotogramas («frames perdidos por la red») y la emisión se corta o se ve a saltos. Haz un test de velocidad y deja al menos un 25 % de margen."),
+            ("¿Es mejor 1080p a 30 FPS o 720p a 60 FPS?", "Con un bitrate limitado, en juegos rápidos suele verse mejor 720p a 60 FPS; en charlas, tutoriales o juegos lentos, 1080p a 30 FPS da más nitidez."),
+            ("¿Y si uso HEVC o AV1?", "Son codificadores más eficientes: con el mismo bitrate dan más calidad, o la misma calidad con menos bitrate. Solo úsalos si tu plataforma los acepta en directo."),
+        ],
+        "relacionadas": ["ancho-banda-necesario", "tamano-archivo-video", "megabits-a-megabytes", "fps-a-milisegundos"],
+    },
+    {
+        "slug": "calculadora-ipv6",
+        "titulo": "Calculadora de subredes IPv6",
+        "titulo_seo": "Calculadora IPv6: prefijo, rango, dirección expandida y subredes /64",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Escribe una dirección IPv6 con su prefijo y obtén la forma expandida y abreviada, la red, el rango de direcciones, cuántas hay y cuántas subredes /64 caben.",
+        "palabras": ["calculadora ipv6", "subred ipv6", "prefijo ipv6", "ipv6 expandida", "rango ipv6", "ipv6 /64", "ipv6 /48"],
+        "intro": "Escribe la dirección IPv6 y el prefijo (el número tras la barra). También puedes escribirlo junto: 2001:db8::1/48.",
+        "campos": [
+            {"id": "ip", "etiqueta": "Dirección IPv6", "tipo": "texto", "valor": "2001:db8:abcd:12::1/56", "ejemplo": "2001:db8::1/64"},
+            {"id": "pre", "etiqueta": "Prefijo (si no lo has escrito con barra)", "valor": 64, "min": 0, "max": 128, "paso": 1, "unidad": "/"},
+        ],
+        "calculo": r"""
+var s = String(v.ip).trim().toLowerCase(), pre = v.pre;
+if (s.indexOf("/") >= 0) { var pp = s.split("/"); s = pp[0].trim(); pre = Number(pp[1]); }
+s = s.replace(/^\[|\]$/g, "").split("%")[0];
+if (!(pre >= 0 && pre <= 128 && Math.floor(pre) === pre)) return "El prefijo tiene que ser un número entero entre 0 y 128.";
+var m4 = /(\d+\.\d+\.\d+\.\d+)$/.exec(s);
+if (m4) { var o = m4[1].split(".").map(Number); if (o.some(function (x) { return x > 255; })) return "La parte IPv4 del final no es válida."; s = s.slice(0, -m4[1].length) + (o[0] * 256 + o[1]).toString(16) + ":" + (o[2] * 256 + o[3]).toString(16); }
+var partes = s.split("::");
+if (partes.length > 2) return "Solo puede haber un :: en una dirección IPv6.";
+var lee = function (t) { return t ? t.split(":") : []; };
+var a = lee(partes[0]), b = partes.length === 2 ? lee(partes[1]) : [];
+var falta = 8 - a.length - b.length;
+if (partes.length === 2 ? falta < 1 : falta !== 0) return "Una dirección IPv6 tiene 8 grupos de hasta 4 cifras hexadecimales (o menos con ::).";
+var g = a.concat(Array(partes.length === 2 ? falta : 0).fill("0"), b);
+for (var i = 0; i < 8; i++) if (!/^[0-9a-f]{1,4}$/.test(g[i])) return "El grupo «" + g[i] + "» no es válido: cada grupo tiene de 1 a 4 cifras hexadecimales (0-9, a-f).";
+var n = g.map(function (x) { return parseInt(x, 16); });
+var red = [], fin = [];
+for (var j = 0; j < 8; j++) {
+  var bits = Math.max(0, Math.min(16, pre - 16 * j)), mask = bits === 0 ? 0 : (0xffff << (16 - bits)) & 0xffff;
+  red.push(n[j] & mask); fin.push((n[j] & mask) | (~mask & 0xffff));
+}
+var hex4 = function (x) { return ("000" + x.toString(16)).slice(-4); };
+var exp = function (arr) { return arr.map(hex4).join(":"); };
+var comp = function (arr) {
+  var best = -1, bl = 0;
+  for (var k = 0; k < 8; k++) { if (arr[k] !== 0) continue; var q = k; while (q < 8 && arr[q] === 0) q++; if (q - k > bl && q - k >= 2) { best = k; bl = q - k; } k = q; }
+  var t = arr.map(function (x) { return x.toString(16); });
+  if (best < 0) return t.join(":");
+  return t.slice(0, best).join(":") + "::" + t.slice(best + bl).join(":");
+};
+var e = 128 - pre;
+var cant = e <= 53 ? Math.pow(2, e).toLocaleString("es-ES") : "2^" + e + " (unos " + Math.pow(2, e).toExponential(2).replace(".", ",").replace("e+", " × 10^") + ")";
+var tipo = n[0] === 0 && n.slice(1, 7).every(function (x) { return x === 0; }) && n[7] === 1 ? "Loopback (::1)" :
+  n.every(function (x) { return x === 0; }) ? "Dirección sin especificar (::)" :
+  n[0] === 0x2001 && n[1] === 0x0db8 ? "Documentación y ejemplos (2001:db8::/32)" :
+  (n[0] & 0xffc0) === 0xfe80 ? "Enlace local (fe80::/10)" : (n[0] & 0xfe00) === 0xfc00 ? "Local única, privada (fc00::/7)" :
+  (n[0] & 0xff00) === 0xff00 ? "Multidifusión (ff00::/8)" : (n[0] & 0xe000) === 0x2000 ? "Unidifusión global, pública (2000::/3)" : "Otro rango reservado";
+var r = [["Red", comp(red) + "/" + pre, "texto"], ["Dirección abreviada", comp(n), "texto"], ["Dirección expandida", exp(n), "texto"],
+  ["Primera dirección", exp(red), "texto"], ["Última dirección", exp(fin), "texto"], ["Direcciones en la subred", cant, "texto"], ["Tipo", tipo, "texto"]];
+if (pre <= 64) r.push(["Subredes /64 que caben", 64 - pre <= 53 ? Math.pow(2, 64 - pre).toLocaleString("es-ES") : "2^" + (64 - pre), "texto"]);
+else r.push(["Aviso", "Una subred más pequeña que /64 no funciona con la autoconfiguración SLAAC de los dispositivos.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se escribe una IPv6</h2>
+<p>Una dirección IPv6 tiene 128 bits, escritos como 8 grupos de 4 cifras hexadecimales separados por dos puntos. Para acortarla se aplican dos reglas (RFC 5952):</p>
+<ul>
+<li>Se quitan los ceros a la izquierda de cada grupo: <code>0db8</code> → <code>db8</code>.</li>
+<li>La secuencia más larga de grupos a cero se sustituye por <code>::</code>, solo una vez.</li>
+</ul>
+<p>Así, <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> se escribe <code>2001:db8::1</code>.</p>
+<h2>El prefijo y el rango</h2>
+<p>El prefijo dice cuántos bits del principio son la red. La dirección de red se obtiene poniendo a cero el resto de bits, y la última, poniéndolos a uno. En IPv6 no hay dirección de broadcast: todas las direcciones del rango se pueden usar.</p>
+<code class="formula">direcciones = 2^(128 − prefijo) · subredes /64 = 2^(64 − prefijo)</code>
+<h2>Tamaños habituales</h2>
+<ul>
+<li><strong>/64</strong>: una red local. Es el tamaño estándar, el que necesitan los dispositivos para configurarse solos (SLAAC).</li>
+<li><strong>/56</strong>: lo que suelen dar los operadores a una casa: 256 redes /64.</li>
+<li><strong>/48</strong>: lo habitual para una empresa o sede: 65.536 redes /64.</li>
+</ul>
+""",
+        "faq": [
+            ("¿Por qué mi operador me da un /56 o un /64?", "Para que puedas tener una o varias redes en casa. Con un /64 solo tienes una red; con un /56 puedes crear 256, por ejemplo una para invitados o para domótica."),
+            ("¿Las direcciones fe80:: salen a internet?", "No. Son de enlace local: todos los dispositivos con IPv6 tienen una y solo sirven dentro de la misma red. Las que salen a internet empiezan normalmente por 2 o 3."),
+            ("¿Puedo escribir una IPv4 dentro de una IPv6?", "Sí, en la forma ::ffff:192.168.1.1. La calculadora convierte los cuatro números del final en los dos últimos grupos hexadecimales."),
+        ],
+        "relacionadas": ["calculadora-subredes-ip", "binario-decimal-hexadecimal", "latencia-distancia", "codificar-url"],
+    },
+    {
+        "slug": "permisos-chmod",
+        "titulo": "Calculadora de permisos chmod (Linux)",
+        "titulo_seo": "Calculadora chmod: permisos 755, 644 y rwxr-xr-x explicados",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Convierte permisos de Linux entre número (755, 644) y letras (rwxr-xr-x), explica qué puede hacer el dueño, el grupo y los demás y te da el comando chmod.",
+        "palabras": ["chmod", "calculadora chmod", "permisos linux", "chmod 755", "chmod 644", "rwxr-xr-x", "permisos unix octal", "chmod 777"],
+        "intro": "Escribe los permisos como número (755, 0644, 4755) o como letras (rwxr-xr-x, como los muestra ls -l). Se detecta solo.",
+        "campos": [
+            {"id": "p", "etiqueta": "Permisos", "tipo": "texto", "valor": "755", "ejemplo": "rw-r--r--"},
+            {"id": "f", "etiqueta": "Archivo o carpeta (para el comando)", "tipo": "texto", "valor": "script.sh", "ejemplo": "archivo.txt"},
+        ],
+        "calculo": r"""
+var s = String(v.p).trim(), oct;
+var L = ["---", "--x", "-w-", "-wx", "r--", "r-x", "rw-", "rwx"];
+if (/^[0-7]{3,4}$/.test(s)) {
+  oct = s.length === 3 ? "0" + s : s;
+} else {
+  var t = s.length === 10 ? s.slice(1) : s;
+  if (!/^[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(t)) return "Escribe los permisos como 3 o 4 cifras del 0 al 7 (755) o como 9 letras del tipo rwxr-xr-x.";
+  var esp = 0, d = "";
+  for (var i = 0; i < 3; i++) {
+    var c = t.substr(i * 3, 3), x = c[2], val = (c[0] === "r" ? 4 : 0) + (c[1] === "w" ? 2 : 0) + (/[xst]/.test(x) ? 1 : 0);
+    if (/[sStT]/.test(x)) esp += [4, 2, 1][i];
+    d += val;
+  }
+  oct = String(esp) + d;
+}
+var e = Number(oct[0]), u = oct.slice(1).split("").map(Number);
+var sim = u.map(function (x) { return L[x]; });
+if (e & 4) sim[0] = sim[0].slice(0, 2) + (u[0] & 1 ? "s" : "S");
+if (e & 2) sim[1] = sim[1].slice(0, 2) + (u[1] & 1 ? "s" : "S");
+if (e & 1) sim[2] = sim[2].slice(0, 2) + (u[2] & 1 ? "t" : "T");
+var desc = function (x) { var a = []; if (x & 4) a.push("leer"); if (x & 2) a.push("escribir"); if (x & 1) a.push("ejecutar o entrar"); return a.length ? a.join(", ") : "nada"; };
+var num = e ? oct : oct.slice(1), f = String(v.f || "").trim() || "archivo";
+var r = [["Comando", "chmod " + num + " " + (/\s/.test(f) ? "\"" + f + "\"" : f), "texto"], ["En número (octal)", num, "texto"], ["En letras (como ls -l)", sim.join(""), "texto"],
+  ["Dueño (u)", desc(u[0]), "texto"], ["Grupo (g)", desc(u[1]), "texto"], ["Otros (o)", desc(u[2]), "texto"],
+  ["Forma simbólica", "u=" + L[u[0]].replace(/-/g, "") + ",g=" + L[u[1]].replace(/-/g, "") + ",o=" + L[u[2]].replace(/-/g, ""), "texto"]];
+var esps = []; if (e & 4) esps.push("setuid (se ejecuta con los permisos del dueño)"); if (e & 2) esps.push("setgid (con los del grupo; en carpetas, los archivos nuevos heredan el grupo)"); if (e & 1) esps.push("sticky (en carpetas, solo el dueño de cada archivo puede borrarlo)");
+if (esps.length) r.push(["Permisos especiales", esps.join("; "), "texto"]);
+if (u[2] & 2) r.push(["Cuidado", "Cualquier usuario del sistema puede modificarlo. Casi nunca hace falta: en webs y servidores usa 755 o 644.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo funcionan los permisos</h2>
+<p>En Linux, macOS y otros sistemas Unix cada archivo tiene permisos para tres tipos de usuario: el <strong>dueño</strong> (u), el <strong>grupo</strong> (g) y los <strong>demás</strong> (o). Para cada uno hay tres permisos, y cada permiso vale un número:</p>
+<code class="formula">leer (r) = 4 · escribir (w) = 2 · ejecutar (x) = 1</code>
+<p>Se suman los de cada tipo de usuario: rwx = 4 + 2 + 1 = 7, r-x = 4 + 1 = 5, rw- = 4 + 2 = 6. Así, <strong>755</strong> es rwxr-xr-x: el dueño lo hace todo y los demás pueden leer y ejecutar.</p>
+<p>En las carpetas, «ejecutar» significa poder entrar en ellas y acceder a lo que contienen.</p>
+<h2>Los más usados</h2>
+<ul>
+<li><strong>644</strong> (rw-r--r--): archivos normales y páginas web.</li>
+<li><strong>755</strong> (rwxr-xr-x): carpetas y programas o scripts.</li>
+<li><strong>600</strong> (rw-------): archivos privados, como claves SSH.</li>
+<li><strong>777</strong> (rwxrwxrwx): todo para todos. Evítalo: cualquiera puede modificar el archivo.</li>
+</ul>
+<h2>La cuarta cifra</h2>
+<p>Si se escriben 4 cifras, la primera son los permisos especiales: 4 = setuid, 2 = setgid y 1 = sticky. Por ejemplo, la carpeta /tmp tiene 1777. En las letras aparecen como s o t en lugar de la x (en mayúscula si la x no está).</p>
+""",
+        "faq": [
+            ("¿Qué significa chmod 755?", "Que el dueño puede leer, escribir y ejecutar (7), y el grupo y los demás pueden leer y ejecutar (5 y 5). Es lo normal para carpetas y scripts."),
+            ("¿Qué permisos pongo en WordPress?", "Lo habitual es 755 para las carpetas y 644 para los archivos, y 600 o 640 para wp-config.php."),
+            ("¿Cómo cambio los permisos de una carpeta y todo su contenido?", "Con chmod -R, pero cuidado: aplicaría el mismo número a carpetas y archivos. Mejor usar find: find carpeta -type d -exec chmod 755 {} + y find carpeta -type f -exec chmod 644 {} +."),
+        ],
+        "relacionadas": ["binario-decimal-hexadecimal", "fortaleza-contrasena", "expresion-cron", "calculadora-subredes-ip"],
+    },
 ]

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora chmod: permisos 755, 644 y rwxr-xr-x explicados | TodoCalcula</title>
+<meta name="description" content="Convierte permisos de Linux entre número (755, 644) y letras (rwxr-xr-x), explica qué puede hacer el dueño, el grupo y los demás y te da el comando chmod.">
+<link rel="canonical" href="https://todocalcula.es/permisos-chmod/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora chmod: permisos 755, 644 y rwxr-xr-x explicados | TodoCalcula">
+<meta property="og:description" content="Convierte permisos de Linux entre número (755, 644) y letras (rwxr-xr-x), explica qué puede hacer el dueño, el grupo y los demás y te da el comando chmod.">
+<meta property="og:url" content="https://todocalcula.es/permisos-chmod/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de permisos chmod (Linux)", "url": "https://todocalcula.es/permisos-chmod/", "description": "Convierte permisos de Linux entre número (755, 644) y letras (rwxr-xr-x), explica qué puede hacer el dueño, el grupo y los demás y te da el comando chmod.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa chmod 755?", "acceptedAnswer": {"@type": "Answer", "text": "Que el dueño puede leer, escribir y ejecutar (7), y el grupo y los demás pueden leer y ejecutar (5 y 5). Es lo normal para carpetas y scripts."}}, {"@type": "Question", "name": "¿Qué permisos pongo en WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Lo habitual es 755 para las carpetas y 644 para los archivos, y 600 o 640 para wp-config.php."}}, {"@type": "Question", "name": "¿Cómo cambio los permisos de una carpeta y todo su contenido?", "acceptedAnswer": {"@type": "Answer", "text": "Con chmod -R, pero cuidado: aplicaría el mismo número a carpetas y archivos. Mejor usar find: find carpeta -type d -exec chmod 755 {} + y find carpeta -type f -exec chmod 644 {} +."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de permisos chmod (Linux)", "item": "https://todocalcula.es/permisos-chmod/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de permisos chmod (Linux)</span></nav>
+  <h1>Calculadora de permisos chmod (Linux)</h1>
+  <p class="intro">Escribe los permisos como número (755, 0644, 4755) o como letras (rwxr-xr-x, como los muestra ls -l). Se detecta solo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="p"><span class="et">Permisos</span><input type="text" autocomplete="off" id="p" name="p" value="755" placeholder="rw-r--r--"></label><label class="campo" for="f"><span class="et">Archivo o carpeta (para el comando)</span><input type="text" autocomplete="off" id="f" name="f" value="script.sh" placeholder="archivo.txt"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo funcionan los permisos</h2>
+<p>En Linux, macOS y otros sistemas Unix cada archivo tiene permisos para tres tipos de usuario: el <strong>dueño</strong> (u), el <strong>grupo</strong> (g) y los <strong>demás</strong> (o). Para cada uno hay tres permisos, y cada permiso vale un número:</p>
+<code class="formula">leer (r) = 4 · escribir (w) = 2 · ejecutar (x) = 1</code>
+<p>Se suman los de cada tipo de usuario: rwx = 4 + 2 + 1 = 7, r-x = 4 + 1 = 5, rw- = 4 + 2 = 6. Así, <strong>755</strong> es rwxr-xr-x: el dueño lo hace todo y los demás pueden leer y ejecutar.</p>
+<p>En las carpetas, «ejecutar» significa poder entrar en ellas y acceder a lo que contienen.</p>
+<h2>Los más usados</h2>
+<ul>
+<li><strong>644</strong> (rw-r--r--): archivos normales y páginas web.</li>
+<li><strong>755</strong> (rwxr-xr-x): carpetas y programas o scripts.</li>
+<li><strong>600</strong> (rw-------): archivos privados, como claves SSH.</li>
+<li><strong>777</strong> (rwxrwxrwx): todo para todos. Evítalo: cualquiera puede modificar el archivo.</li>
+</ul>
+<h2>La cuarta cifra</h2>
+<p>Si se escriben 4 cifras, la primera son los permisos especiales: 4 = setuid, 2 = setgid y 1 = sticky. Por ejemplo, la carpeta /tmp tiene 1777. En las letras aparecen como s o t en lugar de la x (en mayúscula si la x no está).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué significa chmod 755?</summary><p>Que el dueño puede leer, escribir y ejecutar (7), y el grupo y los demás pueden leer y ejecutar (5 y 5). Es lo normal para carpetas y scripts.</p></details><details><summary>¿Qué permisos pongo en WordPress?</summary><p>Lo habitual es 755 para las carpetas y 644 para los archivos, y 600 o 640 para wp-config.php.</p></details><details><summary>¿Cómo cambio los permisos de una carpeta y todo su contenido?</summary><p>Con chmod -R, pero cuidado: aplicaría el mismo número a carpetas y archivos. Mejor usar find: find carpeta -type d -exec chmod 755 {} + y find carpeta -type f -exec chmod 644 {} +.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../binario-decimal-hexadecimal/"><strong>Conversor de binario, decimal y hexadecimal</strong><span>Convierte números enteros entre binario, octal, decimal y hexadecimal, en cualquier sentido, con números grandes incluidos.</span></a><a class="tarjeta" href="../fortaleza-contrasena/"><strong>¿Es segura mi contraseña? Tiempo para adivinarla</strong><span>Calcula la entropía de una contraseña y cuánto tardaría un atacante en adivinarla por fuerza bruta. Se calcula en tu navegador, sin enviarla.</span></a><a class="tarjeta" href="../expresion-cron/"><strong>Explicador de expresiones cron con próximas ejecuciones</strong><span>Escribe una expresión cron (como */15 9-17 * * 1-5) y verás en español qué significa y las próximas cinco fechas y horas en que se ejecutará.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a><a class="tarjeta" href="../ppi-pantalla/"><strong>Calculadora de PPI: píxeles por pulgada de una pantalla</strong><span>Calcula la densidad de píxeles (PPI) de un monitor, móvil o tele según su resolución y sus pulgadas, el tamaño del píxel y la distancia para no verlos.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "p", "tipo": "texto"}, {"id": "f", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var s = String(v.p).trim(), oct;
+var L = ["---", "--x", "-w-", "-wx", "r--", "r-x", "rw-", "rwx"];
+if (/^[0-7]{3,4}$/.test(s)) {
+  oct = s.length === 3 ? "0" + s : s;
+} else {
+  var t = s.length === 10 ? s.slice(1) : s;
+  if (!/^[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(t)) return "Escribe los permisos como 3 o 4 cifras del 0 al 7 (755) o como 9 letras del tipo rwxr-xr-x.";
+  var esp = 0, d = "";
+  for (var i = 0; i < 3; i++) {
+    var c = t.substr(i * 3, 3), x = c[2], val = (c[0] === "r" ? 4 : 0) + (c[1] === "w" ? 2 : 0) + (/[xst]/.test(x) ? 1 : 0);
+    if (/[sStT]/.test(x)) esp += [4, 2, 1][i];
+    d += val;
+  }
+  oct = String(esp) + d;
+}
+var e = Number(oct[0]), u = oct.slice(1).split("").map(Number);
+var sim = u.map(function (x) { return L[x]; });
+if (e & 4) sim[0] = sim[0].slice(0, 2) + (u[0] & 1 ? "s" : "S");
+if (e & 2) sim[1] = sim[1].slice(0, 2) + (u[1] & 1 ? "s" : "S");
+if (e & 1) sim[2] = sim[2].slice(0, 2) + (u[2] & 1 ? "t" : "T");
+var desc = function (x) { var a = []; if (x & 4) a.push("leer"); if (x & 2) a.push("escribir"); if (x & 1) a.push("ejecutar o entrar"); return a.length ? a.join(", ") : "nada"; };
+var num = e ? oct : oct.slice(1), f = String(v.f || "").trim() || "archivo";
+var r = [["Comando", "chmod " + num + " " + (/\s/.test(f) ? "\"" + f + "\"" : f), "texto"], ["En número (octal)", num, "texto"], ["En letras (como ls -l)", sim.join(""), "texto"],
+  ["Dueño (u)", desc(u[0]), "texto"], ["Grupo (g)", desc(u[1]), "texto"], ["Otros (o)", desc(u[2]), "texto"],
+  ["Forma simbólica", "u=" + L[u[0]].replace(/-/g, "") + ",g=" + L[u[1]].replace(/-/g, "") + ",o=" + L[u[2]].replace(/-/g, ""), "texto"]];
+var esps = []; if (e & 4) esps.push("setuid (se ejecuta con los permisos del dueño)"); if (e & 2) esps.push("setgid (con los del grupo; en carpetas, los archivos nuevos heredan el grupo)"); if (e & 1) esps.push("sticky (en carpetas, solo el dueño de cada archivo puede borrarlo)");
+if (esps.length) r.push(["Permisos especiales", esps.join("; "), "texto"]);
+if (u[2] & 2) r.push(["Cuidado", "Cualquier usuario del sistema puede modificarlo. Casi nunca hace falta: en webs y servidores usa 755 o 644.", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

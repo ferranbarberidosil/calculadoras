@@ -945,3 +945,9 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] estanque-bomba-caudal — publicada el 2026-12-24
 - [x] germinacion-semillas-siembra — publicada el 2026-12-24
 - [x] tepe-cesped-rollos — publicada el 2026-12-24
+- [x] codificar-url — publicada el 2026-12-24
+- [x] validar-json — publicada el 2026-12-24
+- [x] bitrate-streaming-obs — publicada el 2026-12-24
+- [x] calculadora-ipv6 — publicada el 2026-12-24
+- [x] permisos-chmod — publicada el 2026-12-24
+- [x] consumo-datos-moviles — descartada (repetida con datos-moviles)

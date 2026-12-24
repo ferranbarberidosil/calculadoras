@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué bitrate poner en OBS para emitir en YouTube o Twitch | TodoCalcula</title>
+<meta name="description" content="Calcula el bitrate de vídeo para emitir en directo según la resolución y los FPS, la velocidad de subida que necesitas y cuánto ocupa una hora grabada.">
+<link rel="canonical" href="https://todocalcula.es/bitrate-streaming-obs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Qué bitrate poner en OBS para emitir en YouTube o Twitch | TodoCalcula">
+<meta property="og:description" content="Calcula el bitrate de vídeo para emitir en directo según la resolución y los FPS, la velocidad de subida que necesitas y cuánto ocupa una hora grabada.">
+<meta property="og:url" content="https://todocalcula.es/bitrate-streaming-obs/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Bitrate para hacer directos en OBS según la resolución", "url": "https://todocalcula.es/bitrate-streaming-obs/", "description": "Calcula el bitrate de vídeo para emitir en directo según la resolución y los FPS, la velocidad de subida que necesitas y cuánto ocupa una hora grabada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué pasa si pongo más bitrate del que permite mi conexión?", "acceptedAnswer": {"@type": "Answer", "text": "OBS empieza a perder fotogramas («frames perdidos por la red») y la emisión se corta o se ve a saltos. Haz un test de velocidad y deja al menos un 25 % de margen."}}, {"@type": "Question", "name": "¿Es mejor 1080p a 30 FPS o 720p a 60 FPS?", "acceptedAnswer": {"@type": "Answer", "text": "Con un bitrate limitado, en juegos rápidos suele verse mejor 720p a 60 FPS; en charlas, tutoriales o juegos lentos, 1080p a 30 FPS da más nitidez."}}, {"@type": "Question", "name": "¿Y si uso HEVC o AV1?", "acceptedAnswer": {"@type": "Answer", "text": "Son codificadores más eficientes: con el mismo bitrate dan más calidad, o la misma calidad con menos bitrate. Solo úsalos si tu plataforma los acepta en directo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Bitrate para hacer directos en OBS según la resolución", "item": "https://todocalcula.es/bitrate-streaming-obs/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Bitrate para hacer directos en OBS según la resolución</span></nav>
+  <h1>Bitrate para hacer directos en OBS según la resolución</h1>
+  <p class="intro">Elige la resolución y los fotogramas por segundo de tu emisión. Si emites en una plataforma con límite de bitrate, indícalo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="res"><span class="et">Resolución</span><select id="res" name="res"><option value="2160">4K (2160p)</option><option value="1440">1440p</option><option value="1080" selected>1080p (Full HD)</option><option value="720">720p (HD)</option><option value="480">480p</option></select></label><label class="campo" for="fps"><span class="et">Fotogramas por segundo</span><select id="fps" name="fps"><option value="30">30 FPS (o 25)</option><option value="60" selected>60 FPS (o 50)</option></select></label><label class="campo" for="plat"><span class="et">Plataforma</span><select id="plat" name="plat"><option value="yt" selected>YouTube (sin límite práctico)</option><option value="lim">Otra con un bitrate máximo (Twitch, Kick…)</option></select></label><label class="campo" for="lim" data-segun="{&quot;plat&quot;: {&quot;yt&quot;: null}}"><span class="et">Bitrate máximo de la plataforma</span><div class="con-unidad"><input type="number" inputmode="decimal" step="100" min="500" id="lim" name="lim" value="6000"><span>kbps</span></div><small>Míralo en las instrucciones de emisión de tu plataforma.</small></label><label class="campo" for="aud"><span class="et">Bitrate de audio</span><div class="con-unidad"><input type="number" inputmode="decimal" step="32" min="64" id="aud" name="aud" value="160"><span>kbps</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>De dónde salen las cifras</h2>
+<p>Para YouTube se usa la tabla oficial de <strong>ajustes del codificador para emisiones en directo</strong> de la ayuda de YouTube (consultada en diciembre de 2026) para H.264: 4K a 42/50 Mbps (30/60 FPS), 1440p a 21/34 Mbps, 1080p a 14/17 Mbps, 720p a 8 Mbps y 480p a 4 Mbps. YouTube recomienda un audio de 128 kbps en estéreo.</p>
+<p>Otras plataformas, como Twitch o Kick, ponen un <strong>bitrate máximo</strong> a la mayoría de canales. Si eliges esa opción, la calculadora no pasa de tu límite y te avisa si la imagen va a quedarse corta.</p>
+<h2>Bits por píxel: la calidad que puedes esperar</h2>
+<code class="formula">bits por píxel = bitrate ÷ (ancho × alto × FPS)</code>
+<p>Indica cuántos bits le tocan a cada píxel de cada fotograma. Con H.264 y por encima de 0,07 la imagen suele verse limpia; entre 0,04 y 0,07 aguanta bien en charlas o juegos tranquilos, y por debajo aparecen bloques en cuanto hay movimiento. Es una orientación: el resultado real depende del contenido y del preajuste del codificador.</p>
+<h2>Velocidad de subida y espacio</h2>
+<p>La conexión tiene que subir el bitrate total con margen, porque la velocidad real varía. Se suma un 35 % (lo habitual es dejar entre un 25 y un 50 %). Si además grabas el directo con el mismo bitrate, cada hora ocupa bitrate total × 3600 ÷ 8 bytes.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué pasa si pongo más bitrate del que permite mi conexión?</summary><p>OBS empieza a perder fotogramas («frames perdidos por la red») y la emisión se corta o se ve a saltos. Haz un test de velocidad y deja al menos un 25 % de margen.</p></details><details><summary>¿Es mejor 1080p a 30 FPS o 720p a 60 FPS?</summary><p>Con un bitrate limitado, en juegos rápidos suele verse mejor 720p a 60 FPS; en charlas, tutoriales o juegos lentos, 1080p a 30 FPS da más nitidez.</p></details><details><summary>¿Y si uso HEVC o AV1?</summary><p>Son codificadores más eficientes: con el mismo bitrate dan más calidad, o la misma calidad con menos bitrate. Solo úsalos si tu plataforma los acepta en directo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ancho-banda-necesario/"><strong>Calculadora de ancho de banda de subida (cámaras, directos y videollamadas)</strong><span>Calcula cuántos megas de subida necesitas para cámaras de vigilancia, emitir en directo y hacer videollamadas a la vez, y los datos que gastan al mes.</span></a><a class="tarjeta" href="../tamano-archivo-video/"><strong>Cuánto ocupa un vídeo o un audio según el bitrate</strong><span>Calcula cuántos MB o GB ocupa un vídeo, una grabación o un audio según el bitrate y la duración, o el bitrate máximo para que quepa en un tamaño.</span></a><a class="tarjeta" href="../megabits-a-megabytes/"><strong>Pasar Mbps a MB/s (megabits a megabytes por segundo)</strong><span>Convierte la velocidad de tu conexión en Mbps a MB/s de descarga, y al revés. Ve también cuánto tarda en bajar 1 GB.</span></a><a class="tarjeta" href="../fps-a-milisegundos/"><strong>Convertir FPS a milisegundos por fotograma</strong><span>Convierte fotogramas por segundo (FPS) a milisegundos por fotograma (frame time) y al revés, con la diferencia entre dos tasas de refresco.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "res", "tipo": "opciones"}, {"id": "fps", "tipo": "opciones"}, {"id": "plat", "tipo": "opciones"}, {"id": "lim", "tipo": "numero"}, {"id": "aud", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var T = {2160: [42000, 50000], 1440: [21000, 34000], 1080: [14000, 17000], 720: [8000, 8000], 480: [4000, 4000]};
+var W = {2160: 3840, 1440: 2560, 1080: 1920, 720: 1280, 480: 854};
+var res = Number(v.res), fps = Number(v.fps), fila = T[res];
+if (!fila) return "Elige una resolución.";
+if (!(v.aud > 0)) return "Pon el bitrate de audio en kbps (lo normal es 128 o 160).";
+var yt = fps >= 50 ? fila[1] : fila[0], br = yt, nota = "Recomendación de YouTube para H.264";
+if (v.plat === "lim") {
+  if (!(v.lim > 0)) return "Pon el bitrate máximo de la plataforma en kbps.";
+  br = Math.min(yt, v.lim); nota = br < yt ? "Limitado por la plataforma (YouTube recomendaría " + yt + " kbps)" : "Por debajo del límite de la plataforma";
+}
+var pix = W[res] * res * fps, bpp = br * 1000 / pix;
+var total = br + v.aud, subida = total * 1.35 / 1000;
+var gbh = total * 1000 * 3600 / 8 / 1e9;
+var cal = bpp >= 0.07 ? "Buena para casi cualquier contenido" : bpp >= 0.04 ? "Correcta; en juegos con mucho movimiento puede pixelarse" : "Justa: con tanto movimiento se verá pixelado. Baja la resolución o los FPS";
+var r = [["Bitrate de vídeo (kbps)", br, "int"], ["Origen", nota, "texto"], ["Bitrate total, vídeo + audio (kbps)", total, "int"],
+  ["Velocidad de subida mínima con un 35 % de margen (Mbps)", subida, "num"], ["Bits por píxel", bpp, "num"], ["Calidad esperada", cal, "texto"], ["Una hora grabada ocupa (GB)", gbh, "num"]];
+if (v.plat === "lim" && bpp < 0.04) {
+  var alt = [[720, 60], [720, 30], [480, 30]].filter(function (a) { return br * 1000 / (W[a[0]] * a[0] * a[1]) >= 0.05; })[0];
+  if (alt) r.push(["Sugerencia", "Con " + br + " kbps se verá mejor a " + alt[0] + "p y " + alt[1] + " FPS", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

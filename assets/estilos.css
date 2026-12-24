@@ -43,7 +43,7 @@ h2 { font-size: 1.35rem; margin-top: 32px; }
 .resultados { background: var(--verde-claro); border-color: #a7f3d0; align-self: start; position: sticky; top: 80px; }
 .res { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #a7f3d0; }
 .res:last-child { border-bottom: 0; }
-.res strong { text-align: right; font-variant-numeric: tabular-nums; }
+.res strong { text-align: right; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
 .res.principal { flex-direction: column; gap: 2px; padding-top: 0; }
 .res.principal strong { font-size: 2rem; text-align: left; color: var(--verde-oscuro); line-height: 1.2; }
 .aviso { color: var(--suave); margin: 0; }
