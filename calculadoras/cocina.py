@@ -1090,4 +1090,268 @@ return res;
         ],
         "relacionadas": ["levadura-fresca-seca", "hidratacion-masa-pan", "masa-madre-proporciones"],
     },
+    {
+        "slug": "masa-pizza-bolas",
+        "titulo": "Calculadora de masa de pizza por bolas",
+        "titulo_seo": "Masa de pizza: harina, agua, sal y levadura para N bolas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Di cuántas bolas de pizza quieres y cuánto pesa cada una: te da los gramos de harina, agua, sal, levadura y aceite con porcentajes de panadero.",
+        "palabras": ["masa de pizza", "calculadora masa pizza", "bolas de pizza", "harina para pizza", "hidratacion pizza", "receta masa pizza gramos", "pizza napolitana masa"],
+        "intro": "Pon el número de bolas, el peso de cada una y los porcentajes de tu receta. Los porcentajes se cuentan sobre la harina, como hacen los pizzeros.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de bolas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "peso", "etiqueta": "Peso de cada bola", "valor": 250, "paso": "any", "min": 0, "unidad": "g",
+             "ayuda": "Unos 250 g para una pizza napolitana de 30 cm; 180–200 g para una fina de 28 cm."},
+            {"id": "hid", "etiqueta": "Hidratación (agua sobre la harina)", "valor": 65, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "sal", "etiqueta": "Sal sobre la harina", "valor": 2.8, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "tipo", "etiqueta": "Tipo de levadura", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca activa"), ("inst", "Levadura seca instantánea")]},
+            {"id": "lev", "etiqueta": "Levadura fresca sobre la harina", "valor": 0.5, "paso": "any", "min": 0, "unidad": "%",
+             "ayuda": "Pon el porcentaje en levadura fresca: 0,1–0,3 % para 24 h en nevera, 0,5–1 % para 6–8 h a temperatura ambiente, 2 % para una masa rápida."},
+            {"id": "aceite", "etiqueta": "Aceite sobre la harina", "valor": 0, "paso": "any", "min": 0, "unidad": "%",
+             "ayuda": "La napolitana no lleva; una pizza de horno de casa suele llevar un 2–3 %."},
+        ],
+        "calculo": r"""
+if (!(v.n >= 1) || !(v.peso > 0)) return "Pon el número de bolas y el peso de cada una.";
+if (v.hid < 0 || v.sal < 0 || v.lev < 0 || v.aceite < 0) return "Los porcentajes no pueden ser negativos.";
+var total = v.n * v.peso;
+var harina = total / (1 + (v.hid + v.sal + v.lev + v.aceite) / 100);
+var levF = harina * v.lev / 100;
+var fac = { fresca: 1, seca: 0.4, inst: 1 / 3 }[v.tipo];
+var nombre = { fresca: "Levadura fresca", seca: "Levadura seca activa", inst: "Levadura seca instantánea" }[v.tipo];
+var res = [["Harina (g)", harina, "num"],
+           ["Agua (ml)", harina * v.hid / 100, "num"],
+           ["Sal (g)", harina * v.sal / 100, "num"],
+           [nombre + " (g)", levF * fac, "num"]];
+if (v.aceite > 0) res.push(["Aceite (ml, aprox.)", harina * v.aceite / 100, "num"]);
+res.push(["Masa total (g)", total, "num"]);
+if (v.hid > 80) res.push(["Aviso", "Más de un 80 % de hidratación es una masa muy pegajosa, difícil de bolear sin práctica.", "texto"]);
+if (v.hid < 55) res.push(["Aviso", "Con menos de un 55 % de agua la masa queda dura y seca.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula la masa</h2>
+<p>En panadería todo se expresa en <strong>porcentaje sobre la harina</strong>: la harina es el 100 % y el resto de ingredientes se miden respecto a ella. Así la masa total es:</p>
+<code class="formula">masa total = harina · (1 + (hidratación + sal + levadura + aceite) / 100)</code>
+<p>Como sabes la masa total (bolas × peso de cada una), se despeja la harina y de ahí sale el resto. Todos los resultados están en gramos.</p>
+<p>La levadura se indica en fresca y se convierte con las equivalencias habituales: 1 g de seca activa equivale a 2,5 g de fresca, y 1 g de instantánea a unos 3 g de fresca.</p>
+<h2>Ejemplo</h2>
+<p>4 bolas de 250 g = 1000 g de masa. Con un 65 % de agua, un 2,8 % de sal y un 0,5 % de levadura fresca: harina = 1000 / 1,683 ≈ <strong>594 g</strong>, agua ≈ 386 g, sal ≈ 16,6 g y levadura fresca ≈ 3 g.</p>
+<p>Al amasar siempre se pierde algo de masa pegada al bol: si quieres bolas exactas, pide un 2–3 % más de peso.</p>
+""",
+        "faq": [
+            ("¿Qué hidratación es mejor para la pizza?", "Para empezar, entre un 60 y un 65 %. La napolitana clásica ronda el 58–65 % y las masas de larga fermentación o de pala, del 70 al 80 %, que dan una miga más alveolada pero cuestan más de trabajar."),
+            ("¿Qué harina uso?", "Una harina de fuerza media (W 260–320) o una harina tipo 00 para pizza. Con harina floja la masa se rompe al estirarla, sobre todo si es muy hidratada o fermenta muchas horas."),
+            ("¿Cuánto tiempo tiene que fermentar?", "Depende de la levadura y la temperatura. Con poca levadura (0,1–0,3 %) se deja 24 horas o más en la nevera; con un 2 %, una o dos horas a temperatura ambiente. La calculadora del tiempo de levado te lo estima."),
+        ],
+        "relacionadas": ["hidratacion-masa-pan", "fermentacion-masa-tiempo", "levadura-fresca-seca"],
+    },
+    {
+        "slug": "cafe-cold-brew",
+        "titulo": "Calculadora de cold brew: café, agua y tiempo",
+        "titulo_seo": "Proporción de café y agua para un cold brew y cuánto tiempo dejarlo",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto café molido necesitas para un cold brew, cuánto líquido te queda, cómo diluirlo y cuántas horas dejarlo infusionar en frío.",
+        "palabras": ["cold brew", "proporcion cold brew", "cafe en frio", "como hacer cold brew", "cold brew concentrado", "cafe frio cuanto tiempo"],
+        "intro": "Pon el agua que vas a usar y elige si quieres un concentrado (para diluir después) o un cold brew listo para beber.",
+        "campos": [
+            {"id": "agua", "etiqueta": "Agua", "valor": 1000, "paso": "any", "min": 0, "unidad": "ml"},
+            {"id": "estilo", "etiqueta": "Qué quieres hacer", "tipo": "opciones", "valor": "conc",
+             "opciones": [("conc", "Concentrado (1:5), para diluir"), ("fuerte", "Listo para beber, intenso (1:8)"), ("suave", "Listo para beber, suave (1:12)")]},
+            {"id": "lugar", "etiqueta": "Dónde lo dejas", "tipo": "opciones", "valor": "nevera",
+             "opciones": [("nevera", "En la nevera"), ("ambiente", "A temperatura ambiente (unos 20 °C)")]},
+        ],
+        "calculo": r"""
+if (!(v.agua > 0)) return "Pon los mililitros de agua.";
+var r = { conc: 5, fuerte: 8, suave: 12 }[v.estilo];
+var cafe = v.agua / r;
+var liquido = Math.max(0, v.agua - 2 * cafe);
+var res = [["Café molido grueso (g)", cafe, "num"],
+           ["Proporción café : agua", "1:" + r, "texto"],
+           ["Líquido que obtendrás (ml, aprox.)", liquido, "num"],
+           ["Tiempo de infusión", v.lugar === "nevera" ? "16 a 24 horas" : "12 a 16 horas", "texto"]];
+if (v.estilo === "conc") {
+  res.push(["Para servir", "Mezcla 1 parte de concentrado con 1 de agua o leche (unos " + Math.round(liquido * 2) + " ml de bebida)", "texto"]);
+}
+res.push(["Conservación", "Filtrado y en la nevera, hasta unos 7 días (el concentrado aguanta mejor que el diluido)", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El cold brew se hace dejando café molido en agua fría muchas horas. La fuerza depende de la <strong>proporción entre café y agua</strong>, en peso (1 ml de agua pesa 1 g):</p>
+<ul>
+<li><strong>1:5</strong> para un concentrado que luego se diluye a partes iguales.</li>
+<li><strong>1:8</strong> para un cold brew intenso listo para beber.</li>
+<li><strong>1:12</strong> para uno suave, parecido a un café de filtro frío.</li>
+</ul>
+<code class="formula">café (g) = agua (ml) / proporción</code>
+<p>El café molido retiene agua: se calcula que cada gramo se queda con unos 2 ml. Por eso el líquido que obtienes es menor que el agua que pones: <em>líquido ≈ agua − 2 · café</em>.</p>
+<h2>Ejemplo</h2>
+<p>Con 1 litro de agua y proporción 1:5 necesitas <strong>200 g de café</strong> y obtienes unos 600 ml de concentrado, que diluido al 50 % da unos 1,2 litros de bebida.</p>
+<p>Usa molienda gruesa (como para prensa francesa): si es fina, el café sale amargo y cuesta mucho filtrarlo.</p>
+""",
+        "faq": [
+            ("¿Es mejor hacerlo en la nevera o fuera?", "En la nevera es más seguro y el sabor queda más limpio, pero tarda más (16 a 24 horas). A temperatura ambiente basta con 12 a 16 horas; después, fíltralo y guárdalo en frío."),
+            ("¿El cold brew tiene más cafeína?", "El concentrado sí, porque lleva mucho café. Una vez diluido, una taza tiene una cafeína parecida o algo menor que un café de filtro, según la proporción."),
+            ("¿Qué pasa si lo dejo más de 24 horas?", "Empieza a extraer sabores amargos y leñosos. Es mejor ajustar la fuerza con la proporción que con más horas."),
+        ],
+        "relacionadas": ["proporcion-cafe-agua", "cafeina-diaria", "escalar-receta"],
+    },
+    {
+        "slug": "mermelada-fruta-azucar",
+        "titulo": "Calculadora de azúcar y pectina para mermelada",
+        "titulo_seo": "Cuánto azúcar y pectina echar a una mermelada casera según la fruta",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el azúcar, la pectina y el limón para una mermelada casera según los kilos de fruta, lo dulce que la quieres y la pectina natural de la fruta.",
+        "palabras": ["mermelada casera", "cuanto azucar mermelada", "proporcion azucar fruta mermelada", "pectina mermelada", "mermelada baja en azucar", "mermelada de fresa azucar"],
+        "intro": "Pesa la fruta ya limpia (sin huesos, pieles ni rabitos), elige el tipo de mermelada y qué fruta usas.",
+        "campos": [
+            {"id": "fruta", "etiqueta": "Fruta limpia", "valor": 1000, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "dulce", "etiqueta": "Tipo de mermelada", "tipo": "opciones", "valor": "trad",
+             "opciones": [("trad", "Tradicional (75 % de azúcar sobre la fruta)"), ("media", "Menos dulce (50 %)"), ("baja", "Baja en azúcar (30 %)")]},
+            {"id": "pect", "etiqueta": "Fruta", "tipo": "opciones", "valor": "baja",
+             "opciones": [("alta", "Rica en pectina: manzana, membrillo, cítricos, grosella"), ("media", "Pectina media: albaricoque, ciruela, mora, frambuesa"), ("baja", "Poca pectina: fresa, cereza, melocotón, pera, higo")]},
+        ],
+        "calculo": r"""
+if (!(v.fruta > 0)) return "Pon los gramos de fruta limpia.";
+var pa = { trad: 0.75, media: 0.5, baja: 0.3 }[v.dulce];
+var azucar = v.fruta * pa;
+var gkg = { alta: 0, media: 5, baja: 10 }[v.pect];
+if (v.dulce === "baja") gkg = Math.max(gkg, 10);
+var pectina = v.fruta / 1000 * gkg;
+var limon = v.fruta / 1000 * (v.pect === "alta" ? 15 : 30);
+var rend = (v.fruta + azucar) * 0.8;
+var res = [["Azúcar (g)", azucar, "num"],
+           ["Pectina en polvo (g)", pectina, "num"],
+           ["Zumo de limón (ml)", limon, "num"],
+           ["Mermelada que saldrá (g, aprox.)", rend, "num"],
+           ["Tarros de 250 g", Math.ceil(rend / 250), "int"]];
+if (v.dulce === "baja") res.push(["Aviso", "Con poco azúcar usa pectina especial para mermeladas bajas en azúcar, esteriliza bien los tarros y guárdala en la nevera una vez abierta: se conserva menos.", "texto"]);
+if (pectina === 0) res.push(["Consejo", "Esta fruta tiene pectina de sobra: no hace falta añadirla.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una mermelada cuaja gracias a tres cosas: <strong>azúcar</strong>, <strong>pectina</strong> y <strong>acidez</strong>. La calculadora usa proporciones caseras habituales:</p>
+<ul>
+<li><strong>Azúcar</strong>: el 75 % del peso de la fruta en una mermelada tradicional, el 50 % en una menos dulce y el 30 % en una baja en azúcar.</li>
+<li><strong>Pectina</strong>: nada si la fruta es rica en pectina, unos 5 g por kilo si tiene una cantidad media y unos 10 g por kilo si tiene poca o si haces una mermelada baja en azúcar.</li>
+<li><strong>Limón</strong>: unos 30 ml de zumo por kilo (15 ml si la fruta ya es ácida, como los cítricos o la manzana verde).</li>
+</ul>
+<p>Al cocer se evapora agua: se estima que la mermelada final pesa un 80 % de la fruta más el azúcar. Depende de lo que la reduzcas.</p>
+<h2>Ejemplo</h2>
+<p>1 kg de fresas para una mermelada tradicional: <strong>750 g de azúcar</strong>, 10 g de pectina y 30 ml de zumo de limón. Salen unos 1400 g, unos 6 tarros de 250 g.</p>
+<p>Sigue siempre las instrucciones de tu pectina: algunas marcas piden otra dosis o mezclarla antes con el azúcar.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si la mermelada está en su punto?", "Pon un plato en el congelador, echa una gota de mermelada y espera un minuto: si al empujarla con el dedo se arruga, está lista. También se puede medir: el punto suele estar entre 104 y 105 °C."),
+            ("¿Puedo hacerla sin azúcar?", "Sí, con edulcorantes o solo fruta, pero el azúcar también conserva. Una mermelada sin azúcar dura menos: guárdala en la nevera y consúmela en pocas semanas."),
+            ("¿Por qué ha quedado líquida?", "Le faltó cocción, pectina o acidez. Puedes volver a hervirla unos minutos con un poco más de limón o de pectina."),
+        ],
+        "relacionadas": ["azucar-almibar", "temperatura-caramelo-azucar", "escalar-receta"],
+    },
+    {
+        "slug": "sous-vide-tiempo",
+        "titulo": "Calculadora de tiempo de cocción sous vide según el grosor",
+        "titulo_seo": "Sous vide: tiempo y temperatura de cocción al vacío según el grosor",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Estima cuánto tarda el centro de un filete en llegar a la temperatura del baño sous vide según su grosor, y qué temperatura usar para cada alimento.",
+        "palabras": ["sous vide tiempo", "coccion al vacio tiempo", "sous vide grosor", "temperatura sous vide", "roner tiempo", "sous vide filete"],
+        "intro": "Elige el alimento y el punto, y pon el grosor de la pieza en su parte más gruesa. El cálculo es para piezas planas (filetes, pechugas, lomos).",
+        "campos": [
+            {"id": "al", "etiqueta": "Alimento y punto", "tipo": "opciones", "valor": "ter57",
+             "opciones": [("ter54", "Ternera o buey, poco hecha (54 °C)"), ("ter57", "Ternera o buey, al punto (57 °C)"), ("cer", "Cerdo, jugoso (60 °C)"), ("pol", "Pechuga de pollo (63 °C)"), ("sal", "Salmón, jugoso (50 °C)"), ("otra", "Otra temperatura")]},
+            {"id": "tb", "etiqueta": "Temperatura del baño", "valor": 57, "paso": "any", "unidad": "°C",
+             "segun": {"al": {"ter54": None, "ter57": None, "cer": None, "pol": None, "sal": None}}},
+            {"id": "mm", "etiqueta": "Grosor de la pieza", "valor": 25, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "ini", "etiqueta": "Cómo está la pieza al empezar", "tipo": "opciones", "valor": "nevera",
+             "opciones": [("nevera", "Recién sacada de la nevera (5 °C)"), ("cong", "Congelada")]},
+        ],
+        "calculo": r"""
+var tbs = { ter54: 54, ter57: 57, cer: 60, pol: 63, sal: 50 };
+var tb = v.al === "otra" ? v.tb : tbs[v.al];
+if (!(v.mm > 0)) return "Pon el grosor de la pieza en milímetros.";
+if (v.mm > 80) return "Para piezas de más de 8 cm de grosor esta estimación no es fiable: usa un termómetro de sonda.";
+if (!(tb >= 40) || tb > 90) return "Pon una temperatura de baño entre 40 y 90 °C.";
+var L = v.mm / 1000, a = 1.1e-7, th = 0.5 / (tb - 5);
+var s = L * L / (Math.PI * Math.PI * a) * Math.log(4 / (Math.PI * th));
+if (v.ini === "cong") s *= 1.5;
+var hm = function (x) { var m = Math.ceil(x / 60 / 5) * 5; var hh = Math.floor(m / 60), mm = m % 60; return (hh ? hh + " h" + (mm ? " " : "") : "") + (mm || !hh ? mm + " min" : ""); };
+var res = [["Tiempo hasta que el centro llega a " + tb + " °C", hm(s), "texto"],
+           ["Temperatura del baño", tb, "num"],
+           ["Tiempo recomendado en el baño", hm(s + 1800) + " a " + hm(s + 1800 + 7200), "texto"]];
+if (tb < 54.5) res.push(["Seguridad", "Por debajo de 54,5 °C no dejes la pieza más de 4 horas en total. Si es pescado poco hecho, usa pescado congelado antes (para eliminar el anisakis) o apto para consumir crudo.", "texto"]);
+if (v.al === "pol" || v.al === "cer") res.push(["Seguridad", "Para que la carne quede pasteurizada no basta con que el centro llegue a la temperatura: tiene que mantenerse un rato. Por eso conviene no bajar del tiempo recomendado.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En el sous vide la pieza se calienta despacio en agua a la temperatura exacta del punto que quieres. Lo que más influye en el tiempo es el <strong>grosor</strong>: el calor tarda en llegar al centro y el tiempo crece con el <strong>cuadrado</strong> del grosor (el doble de grueso, unas cuatro veces más tiempo).</p>
+<p>La calculadora usa la ecuación del calor para una placa, con una difusividad térmica típica de la carne (1,1·10⁻⁷ m²/s), hasta que el centro queda a medio grado del baño:</p>
+<code class="formula">t ≈ e² / (π² · α) · ln(4 / (π · θ)), con θ = 0,5 / (T<sub>baño</sub> − 5)</code>
+<p>Si la pieza está congelada se suma un 50 % al tiempo. El <strong>tiempo recomendado</strong> añade entre media hora y dos horas y media de margen: dentro de ese rango la carne no se pasa, porque nunca supera la temperatura del baño.</p>
+<h2>Ejemplo</h2>
+<p>Un filete de ternera de 25 mm al punto (57 °C), recién sacado de la nevera: el centro llega en unos <strong>50 minutos</strong>; lo ideal es dejarlo entre 1 h 20 min y 3 h 20 min y después marcarlo en la sartén muy caliente.</p>
+<p>Es una estimación: las piezas cilíndricas o pequeñas tardan menos y las de hueso, más. Con un termómetro de sonda sales de dudas.</p>
+""",
+        "faq": [
+            ("¿Se puede pasar la carne en sous vide?", "De punto no, porque nunca supera la temperatura del baño. Pero si la dejas muchas horas más de la cuenta, la textura se vuelve blanda o harinosa."),
+            ("¿Por qué el pescado se hace a tan poca temperatura?", "Porque sus proteínas cuajan antes. A 50 °C queda jugoso, pero no está pasteurizado: usa pescado congelado previamente o apto para comer crudo, y cómelo enseguida."),
+            ("¿Hay que marcar la carne después?", "Sí, conviene. El sous vide no dora: un minuto por lado en una sartén muy caliente le da el color y el sabor tostado."),
+        ],
+        "relacionadas": ["temperatura-interna-carne", "tiempo-coccion-carne", "conservacion-nevera"],
+    },
+    {
+        "slug": "helado-casero-mezcla",
+        "titulo": "Calculadora de mezcla para helado casero",
+        "titulo_seo": "Proporciones de leche, nata y azúcar para un helado casero",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta leche entera, nata y azúcar llevar a un helado casero según la cantidad, lo cremoso que lo quieres y si lleva yemas.",
+        "palabras": ["helado casero", "proporciones helado", "base helado leche nata", "receta helado gramos", "cuanta nata helado", "helado de crema casero"],
+        "intro": "Pon cuánta mezcla quieres, el azúcar y lo cremoso que lo quieres. Se calcula con leche entera (3,6 % de grasa) y nata para montar (35 %).",
+        "campos": [
+            {"id": "m", "etiqueta": "Mezcla total", "valor": 1000, "paso": "any", "min": 0, "unidad": "g",
+             "ayuda": "1000 g de mezcla dan aproximadamente 1,2–1,4 litros de helado en heladera."},
+            {"id": "grasa", "etiqueta": "Textura", "tipo": "opciones", "valor": "12",
+             "opciones": [("8", "Ligero (8 % de grasa)"), ("12", "Cremoso (12 %)"), ("15", "Muy cremoso (15 %)")]},
+            {"id": "az", "etiqueta": "Azúcar sobre la mezcla", "valor": 17, "paso": "any", "min": 0, "unidad": "%",
+             "ayuda": "Entre un 15 y un 20 %. Con menos queda duro al congelar; con más, muy blando."},
+            {"id": "yemas", "etiqueta": "Yemas de huevo", "valor": 5, "paso": 1, "min": 0,
+             "ayuda": "Una yema pesa unos 18 g. Ponlo a 0 para un helado tipo Filadelfia, sin huevo."},
+        ],
+        "calculo": r"""
+if (!(v.m > 0)) return "Pon los gramos de mezcla.";
+if (v.az < 0 || v.yemas < 0) return "El azúcar y las yemas no pueden ser negativos.";
+var f = Number(v.grasa) / 100;
+var S = v.m * v.az / 100, Y = Math.round(v.yemas) * 18;
+var base = v.m - S - Y;
+if (base <= 0) return "Demasiado azúcar o demasiadas yemas para esa cantidad de mezcla.";
+var N = (f * v.m - 0.27 * Y - 0.036 * base) / (0.35 - 0.036);
+if (N < 0) return "Con tantas yemas ya pasas de la grasa elegida sin nata: quita yemas o elige una textura más cremosa.";
+if (N > base) return "No se llega a esa grasa ni solo con nata: baja la textura o el azúcar.";
+var L = base - N;
+var res = [["Leche entera (g)", L, "num"],
+           ["Nata para montar, 35 % (g)", N, "num"],
+           ["Azúcar (g)", S, "num"]];
+if (Y > 0) res.push(["Yemas", Math.round(v.yemas) + " (unos " + Y + " g)", "texto"]);
+res.push(["Grasa de la mezcla", f * 100, "pct"]);
+if (Y > 0) res.push(["Seguridad", "Cuece la leche y la nata con las yemas y el azúcar sin dejar de remover hasta 82–85 °C (napa la cuchara), enfría rápido y deja reposar en la nevera antes de mantecar.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La textura de un helado depende sobre todo de la <strong>grasa</strong> y del <strong>azúcar</strong>. La grasa lo hace cremoso y el azúcar impide que se congele como un bloque. La calculadora fija el azúcar y las yemas y reparte el resto entre leche y nata para llegar a la grasa elegida:</p>
+<code class="formula">0,036 · leche + 0,35 · nata + 0,27 · yemas = grasa · mezcla</code>
+<p>Se usa leche entera con un 3,6 % de grasa, nata con un 35 % y yemas de unos 18 g con un 27 % de grasa. Son valores típicos: mira la etiqueta de tus productos si quieres afinar.</p>
+<h2>Ejemplo</h2>
+<p>1000 g de helado cremoso (12 %) con un 17 % de azúcar y 5 yemas: 170 g de azúcar, 90 g de yemas, unos <strong>520 g de leche entera</strong> y <strong>220 g de nata</strong>.</p>
+<p>Los sabores (chocolate, frutos secos, fruta) cambian el resultado: el chocolate y los frutos secos aportan grasa; la fruta, agua, y conviene subir un poco el azúcar.</p>
+""",
+        "faq": [
+            ("¿Por qué mi helado casero queda duro?", "Suele faltarle azúcar o grasa, o se congeló despacio. Sácalo 10 minutos antes de servir, sube el azúcar al 18–20 % o cambia parte del azúcar por un poco de dextrosa o miel."),
+            ("¿Puedo hacerlo sin heladera?", "Sí: mételo en el congelador y remuévelo con un tenedor cada 30 minutos durante las primeras 3 horas para romper los cristales de hielo."),
+            ("¿Hace falta cocer las yemas?", "Sí. Las yemas crudas pueden llevar salmonela: cuece la crema hasta unos 82–85 °C sin que hierva, o usa huevo pasteurizado."),
+        ],
+        "relacionadas": ["calorias-receta", "escalar-receta", "azucar-almibar"],
+    },
 ]

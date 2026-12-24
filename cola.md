@@ -930,3 +930,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] lentes-distancia-focal — publicada el 2026-12-24
 - [x] energia-foton — publicada el 2026-12-24
 - [x] velocidad-orbital-escape — publicada el 2026-12-24
+- [x] masa-pizza-bolas — publicada el 2026-12-24
+- [x] cafe-cold-brew — publicada el 2026-12-24
+- [x] mermelada-fruta-azucar — publicada el 2026-12-24
+- [x] sous-vide-tiempo — publicada el 2026-12-24
+- [x] helado-casero-mezcla — publicada el 2026-12-24

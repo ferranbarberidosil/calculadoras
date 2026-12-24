@@ -95,11 +95,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] sustituir-huevos — cómo sustituir los huevos de una receta (cantidades) (cocina-y-recetas)
 - [x] cantidad-pasta-persona — gramos de pasta, arroz o legumbre por persona (cocina-y-recetas)
 - [x] fermentacion-masa-tiempo — tiempo de levado de una masa según la temperatura y la levadura (cocina-y-recetas)
-- [ ] masa-pizza-bolas — harina, agua, sal y levadura para N bolas de pizza de un peso (cocina-y-recetas)
-- [ ] cafe-cold-brew — proporción de café y agua y tiempo para un cold brew (cocina-y-recetas)
-- [ ] mermelada-fruta-azucar — azúcar y pectina para una mermelada según la fruta (cocina-y-recetas)
-- [ ] sous-vide-tiempo — tiempo y temperatura de cocción al vacío según el grosor (cocina-y-recetas)
-- [ ] helado-casero-mezcla — proporciones de leche, nata y azúcar para un helado casero (cocina-y-recetas)
+- [x] masa-pizza-bolas — harina, agua, sal y levadura para N bolas de pizza de un peso (cocina-y-recetas)
+- [x] cafe-cold-brew — proporción de café y agua y tiempo para un cold brew (cocina-y-recetas)
+- [x] mermelada-fruta-azucar — azúcar y pectina para una mermelada según la fruta (cocina-y-recetas)
+- [x] sous-vide-tiempo — tiempo y temperatura de cocción al vacío según el grosor (cocina-y-recetas)
+- [x] helado-casero-mezcla — proporciones de leche, nata y azúcar para un helado casero (cocina-y-recetas)
 
 ### Deporte y entrenamiento (deporte-y-entrenamiento)
 
