@@ -3155,4 +3155,89 @@ return r;
         ],
         "relacionadas": ["porcentaje-panadero", "levadura-fresca-seca", "hidratacion-masa-pan", "cantidad-carne-barbacoa-personas"],
     },
+    {
+        "slug": "cantidad-arroz-con-leche",
+        "titulo": "Calculadora de arroz con leche: cantidades por raciones",
+        "titulo_seo": "Arroz con leche casero: cuánta leche, arroz y azúcar por persona",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la leche, el arroz, el azúcar, la canela y el limón para hacer arroz con leche casero según las raciones y si lo quieres más cremoso o más espeso.",
+        "palabras": ["arroz con leche cantidades", "arroz con leche para 4 personas", "cuanto arroz por litro de leche", "proporcion arroz con leche", "arroz con leche cremoso", "receta arroz con leche asturiano"],
+        "intro": "Pon cuántas raciones quieres y cómo te gusta la textura. La receta es la clásica: arroz redondo cocido despacio en leche entera con canela y piel de limón.",
+        "campos": [
+            {"id": "r", "etiqueta": "Raciones (cuencos de unos 180 g)", "valor": 6, "paso": 1, "min": 1},
+            {"id": "tx", "etiqueta": "Textura", "tipo": "opciones", "valor": "100",
+             "opciones": [("80", "Muy cremoso y caldoso (80 g de arroz por litro)"), ("100", "Cremoso clásico (100 g por litro)"), ("120", "Espeso, para cortar a cucharadas (120 g por litro)")]},
+            {"id": "az", "etiqueta": "Dulzor", "tipo": "opciones", "valor": "100",
+             "opciones": [("70", "Poco dulce (70 g de azúcar por litro)"), ("100", "Normal (100 g por litro)"), ("130", "Muy dulce (130 g por litro)")]},
+        ],
+        "calculo": r"""
+if (!(v.r >= 1)) return "Pon cuántas raciones quieres.";
+var L = v.r / 5.5, arroz = L * Number(v.tx), az = L * Number(v.az);
+var min = 40 + Math.min(30, (L - 1) * 10);
+return [["Leche entera (litros)", L, "num"], ["Arroz redondo (g)", arroz, "int"], ["Azúcar (g)", az, "int"],
+        ["Ramas de canela", Math.max(1, Math.round(L)), "int"], ["Limones (solo la piel)", Math.max(0.5, Math.round(L) / 2), "num"],
+        ["Mantequilla, opcional (g)", L * 15, "int"], ["Tiempo de cocción a fuego lento (min)", min, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de la proporción clásica: por cada <strong>litro de leche entera</strong>, 100 g de arroz redondo, 100 g de azúcar, una rama de canela y la piel de medio limón. Durante la cocción lenta la leche se reduce, y un litro da unas 5 o 6 raciones de 180 g.</p>
+<code class="formula">Leche (l) = raciones / 5,5<br>Arroz (g) = leche × gramos por litro de la textura<br>Azúcar (g) = leche × gramos por litro del dulzor</code>
+<p>El arroz espesa la leche al soltar almidón, así que con más arroz por litro queda más espeso. La mantequilla, que se añade al final, es opcional y le da más brillo y cremosidad.</p>
+<h2>Ejemplo</h2>
+<p>Para 6 raciones clásicas: 6 / 5,5 = <strong>1,1 litros de leche</strong>, 109 g de arroz, 109 g de azúcar, una rama de canela y la piel de medio limón. Cuece unos 40–45 minutos a fuego muy suave, removiendo a menudo.</p>
+<h2>Cómo hacerlo</h2>
+<p>Calienta la leche con la canela y la piel de limón (sin la parte blanca, que amarga). Cuando hierva, añade el arroz sin lavar y baja el fuego al mínimo. Remueve cada pocos minutos para que no se pegue. El azúcar va al final, en los últimos 5–10 minutos, porque si se pone al principio el grano se queda duro. Retira la canela y el limón, y deja templar: espesa bastante al enfriarse. Sirve con canela en polvo o con el azúcar quemado por encima.</p>
+""",
+        "faq": [
+            ("¿Cuánto arroz se pone por litro de leche?", "Unos 100 g de arroz redondo por litro para un arroz con leche cremoso. Con 80 g queda más caldoso y con 120 g, espeso."),
+            ("¿Por qué el azúcar se echa al final?", "Porque el azúcar dificulta que el grano absorba la leche: si se pone al principio, el arroz tarda más y puede quedar duro."),
+            ("¿Qué arroz es mejor para arroz con leche?", "Un arroz redondo, que suelta almidón y queda meloso. El arroz largo o vaporizado queda suelto y no espesa la leche."),
+        ],
+        "relacionadas": ["escalar-receta", "arroz-agua-proporcion", "coste-receta-racion", "raciones-tarta"],
+    },
+    {
+        "slug": "cantidad-gazpacho-salmorejo",
+        "titulo": "Calculadora de gazpacho y salmorejo: ingredientes por litros",
+        "titulo_seo": "Cuánto tomate, pan y aceite para un gazpacho o un salmorejo por litros",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el tomate, el pan, el aceite, el ajo, el vinagre y la sal para hacer gazpacho andaluz o salmorejo cordobés según los litros, y cuántas raciones salen.",
+        "palabras": ["gazpacho cantidades", "salmorejo cantidades", "cuanto tomate para un litro de gazpacho", "salmorejo cordobes proporciones", "gazpacho para 10 personas", "cuantos kilos de tomate para salmorejo"],
+        "intro": "Elige si es gazpacho o salmorejo y pon cuántos litros quieres. Si lo piensas por personas, cuenta un cuarto de litro por persona de gazpacho y 200 ml de salmorejo.",
+        "campos": [
+            {"id": "t", "etiqueta": "Qué vas a hacer", "tipo": "opciones", "valor": "gaz",
+             "opciones": [("gaz", "Gazpacho andaluz"), ("sal", "Salmorejo cordobés")]},
+            {"id": "l", "etiqueta": "Litros que quieres", "valor": 2, "paso": "any", "min": 0, "unidad": "l"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon cuántos litros quieres.";
+var L = v.l;
+if (v.t === "sal") {
+  var tom = L / 1.2;
+  return [["Tomate maduro (kg)", tom, "num"], ["Pan de telera o de miga dura del día anterior (g)", tom * 200, "int"],
+          ["Aceite de oliva virgen extra (ml)", tom * 100 / 0.916, "int"], ["Dientes de ajo", Math.max(1, Math.round(tom)), "int"],
+          ["Sal (g)", tom * 5, "int"], ["Huevos duros para la guarnición", Math.ceil(L * 5 / 2), "int"],
+          ["Jamón en taquitos para la guarnición (g)", L * 5 * 15, "int"], ["Raciones de 200 ml", L * 5, "num"]];
+}
+return [["Tomate maduro (kg)", L * 0.85, "num"], ["Pepino (g)", L * 100, "int"], ["Pimiento verde (g)", L * 50, "int"],
+        ["Dientes de ajo", Math.max(1, Math.round(L * 0.5)), "int"], ["Pan del día anterior, opcional (g)", L * 30, "int"],
+        ["Aceite de oliva virgen extra (ml)", L * 50, "int"], ["Vinagre de Jerez (ml)", L * 15, "int"], ["Sal (g)", L * 5, "int"],
+        ["Agua fría, según la textura (ml)", L * 100, "int"], ["Vasos o platos de 250 ml", L * 4, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>salmorejo cordobés</strong> sigue la proporción tradicional de Córdoba: por cada kilo de tomate, 200 g de pan de telera, 100 g de aceite de oliva virgen extra, un diente de ajo y sal al gusto (aquí, 5 g). Con un kilo de tomate salen unos 1,2 litros.</p>
+<p>Para el <strong>gazpacho andaluz</strong> se usa una proporción casera por litro: 850 g de tomate, 100 g de pepino, 50 g de pimiento verde, medio diente de ajo, 50 ml de aceite, 15 ml de vinagre, 5 g de sal y un poco de pan y agua para ajustar la textura.</p>
+<code class="formula">Salmorejo: tomate (kg) = litros / 1,2<br>Gazpacho: tomate (kg) = litros × 0,85</code>
+<h2>Ejemplo</h2>
+<p>Para 2 litros de gazpacho: 1,7 kg de tomate, 200 g de pepino, 100 g de pimiento verde, un diente de ajo, 100 ml de aceite, 30 ml de vinagre y 10 g de sal. Salen 8 vasos. Para 2 litros de salmorejo: 1,67 kg de tomate, 333 g de pan, 182 ml de aceite, 2 dientes de ajo y 8 g de sal, para 10 cuencos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sabor depende sobre todo del tomate: usa tomate muy maduro, de pera o de rama. Tritura primero el tomate con el ajo y la sal, añade el pan y, al final, el aceite en hilo para que emulsione. Pásalo por un colador fino si lo quieres sin pieles ni pepitas, y prueba al final el punto de sal y vinagre. Los dos están mejor después de unas horas en la nevera.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre gazpacho y salmorejo?", "El salmorejo lleva mucho más pan y aceite y no lleva pepino ni pimiento, así que queda espeso como una crema y se come con cuchara. El gazpacho es más líquido y se bebe."),
+            ("¿Cuánto gazpacho por persona?", "Un vaso de 250 ml si es de entrante o para beber. Si es el plato principal en verano, calcula 350 ml."),
+            ("¿Cuánto dura el gazpacho en la nevera?", "Unos 3 días bien tapado. El salmorejo, 2 o 3 días; la guarnición de huevo y jamón se añade al servir."),
+        ],
+        "relacionadas": ["escalar-receta", "salsa-tomate-reduccion", "cantidad-comida-fiesta", "coste-receta-racion"],
+    },
 ]

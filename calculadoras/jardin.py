@@ -3041,4 +3041,140 @@ return r;
         ],
         "relacionadas": ["invernadero-calefaccion", "sombreo-malla-invernadero", "grados-dia-cultivo", "helada-proteccion-cultivos"],
     },
+    {
+        "slug": "riego-cesped-minutos-aspersor",
+        "titulo": "Calculadora de minutos de riego del césped con aspersores",
+        "titulo_seo": "Cuántos minutos regar el césped con aspersor según el caudal y la época",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos minutos regar el césped con aspersores o difusores según la superficie, el caudal, la época del año y los riegos por semana.",
+        "palabras": ["cuanto tiempo regar cesped aspersor", "minutos riego cesped", "riego cesped verano minutos", "pluviometria aspersor", "programar riego cesped", "cuanta agua necesita el cesped"],
+        "intro": "Pon los metros de césped que riega el sector, cuántos aspersores o difusores tiene y su caudal (viene en la ficha o en la boquilla), la época y cuántos días a la semana riegas.",
+        "campos": [
+            {"id": "s", "etiqueta": "Superficie de césped del sector", "valor": 100, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "n", "etiqueta": "Número de aspersores o difusores", "valor": 4, "paso": 1, "min": 1},
+            {"id": "q", "etiqueta": "Caudal de cada aspersor", "valor": 800, "paso": "any", "min": 0, "unidad": "l/h",
+             "ayuda": "Un difusor suele gastar de 200 a 500 l/h y un aspersor de turbina de 500 a 1.500 l/h. Si lo tienes en l/min, multiplícalo por 60."},
+            {"id": "ep", "etiqueta": "Época del año (clima templado o mediterráneo)", "tipo": "opciones", "valor": "5",
+             "opciones": [("1", "Invierno: 1 mm al día"), ("2.5", "Otoño: 2,5 mm al día"), ("3.5", "Primavera: 3,5 mm al día"),
+                          ("5", "Verano: 5 mm al día"), ("6.5", "Verano muy caluroso o seco: 6,5 mm al día")]},
+            {"id": "r", "etiqueta": "Riegos por semana", "valor": 3, "paso": 1, "min": 1, "max": 14},
+        ],
+        "calculo": r"""
+if (!(v.s > 0)) return "Pon la superficie de césped.";
+if (!(v.n > 0) || !(v.q > 0)) return "Pon cuántos aspersores hay y su caudal.";
+if (!(v.r > 0)) return "Pon cuántos días a la semana riegas.";
+var ef = 0.75, mmSem = Number(v.ep) * 7 / ef;
+var pluv = v.n * v.q / v.s;
+var mmRiego = mmSem / v.r, min = mmRiego / pluv * 60;
+var mm = Math.floor(min), ss = Math.round((min - mm) * 60);
+if (ss === 60) { mm++; ss = 0; }
+return [["Minutos de cada riego", min, "num"], ["Tiempo en minutos y segundos", mm + " min " + ss + " s", "texto"],
+        ["Pluviometría del sector (mm/h)", pluv, "num"], ["Agua en cada riego (l)", mmRiego * v.s, "int"],
+        ["Agua a la semana (l)", mmSem * v.s, "int"], ["Agua al mes, unos 30 días (m³)", mmSem * v.s / 7 * 30 / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un litro de agua repartido en un metro cuadrado es <strong>1 mm</strong> de riego. Por eso la <strong>pluviometría</strong> del sector, lo que «llueve» con los aspersores en una hora, es el caudal total dividido entre la superficie:</p>
+<code class="formula">Pluviometría (mm/h) = aspersores × caudal (l/h) / superficie (m²)<br>Agua a la semana (mm) = necesidad diaria × 7 / 0,75<br>Minutos por riego = (agua a la semana / riegos) / pluviometría × 60</code>
+<p>La necesidad diaria de cada época es una media orientativa para un césped en un clima templado o mediterráneo (la evapotranspiración del césped). Se divide entre 0,75 porque el riego por aspersión pierde parte del agua por viento, evaporación y zonas que se mojan de más: la FAO da eficiencias de aplicación del 65 al 85 % para la aspersión.</p>
+<h2>Ejemplo</h2>
+<p>100 m² con 4 aspersores de 800 l/h dan 3.200 l/h, una pluviometría de 32 mm/h. En verano el césped gasta unos 5 mm al día: 35 mm a la semana, que con las pérdidas son 46,7 mm. Repartidos en 3 riegos, son 15,6 mm por riego: <strong>unos 29 minutos</strong> cada vez.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Riega al amanecer o de noche, cuando hay menos viento y evaporación. Si ves charcos o el agua corre antes de terminar, divide el riego en dos tandas con media hora entre ellas para que la tierra lo absorba. Si llueve, descuenta los litros de lluvia de esa semana. Para afinar la pluviometría real, pon unos vasos rectos repartidos por el césped durante 15 minutos y mide los milímetros de agua que recogen.</p>
+""",
+        "faq": [
+            ("¿Cuántos minutos se riega el césped con difusores?", "Los difusores tienen una pluviometría alta, de 30 a 50 mm/h, así que en verano bastan 10 a 20 minutos por riego. Los aspersores de turbina, con 10 a 15 mm/h, necesitan de 30 a 60 minutos."),
+            ("¿Es mejor regar poco cada día o mucho pocos días?", "Pocos riegos más largos: el agua llega más hondo, las raíces crecen más y el césped aguanta mejor el calor. Tres riegos a la semana en verano suelen ser suficientes."),
+            ("¿Cómo sé si el césped tiene sed?", "Si al pisarlo la hierba no se levanta y queda la huella, o toma un tono gris azulado, necesita agua."),
+        ],
+        "relacionadas": ["riego-jardin-litros", "necesidades-riego-eto", "goteo-tiempo-riego", "semillas-cesped"],
+    },
+    {
+        "slug": "patatas-siembra-kilos",
+        "titulo": "Calculadora de patatas de siembra para el huerto",
+        "titulo_seo": "Cuántos kilos de patata de siembra necesito según los metros del huerto",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas plantas de patata caben en tu huerto según el marco de plantación, los kilos de patata de siembra que hay que comprar y la cosecha esperada.",
+        "palabras": ["cuantos kilos de patata para sembrar", "patata de siembra por metro cuadrado", "marco plantacion patatas", "cuantas patatas plantar", "kilos patata siembra hectarea", "cosecha de patatas por planta"],
+        "intro": "Pon los metros cuadrados que vas a dedicar a la patata, la distancia entre surcos y entre plantas, y el peso de cada trozo o patata que vas a enterrar.",
+        "campos": [
+            {"id": "s", "etiqueta": "Superficie para patatas", "valor": 20, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "dl", "etiqueta": "Distancia entre surcos", "valor": 70, "paso": "any", "min": 1, "unidad": "cm",
+             "ayuda": "Lo habitual es de 60 a 80 cm para poder aporcar."},
+            {"id": "dp", "etiqueta": "Distancia entre plantas en el surco", "valor": 30, "paso": "any", "min": 1, "unidad": "cm",
+             "ayuda": "De 25 a 35 cm; más juntas dan patatas más pequeñas."},
+            {"id": "g", "etiqueta": "Peso de cada patata o trozo de siembra", "valor": 50, "paso": "any", "min": 1, "unidad": "g",
+             "ayuda": "Una patata de siembra de calibre 35–55 mm pesa unos 40–70 g. Si partes patatas grandes, cada trozo debe pesar al menos 40 g y tener 2 o 3 ojos."},
+        ],
+        "calculo": r"""
+if (!(v.s > 0)) return "Pon la superficie.";
+if (!(v.dl > 0) || !(v.dp > 0)) return "Pon las distancias entre surcos y entre plantas.";
+if (!(v.g > 0)) return "Pon el peso de cada patata de siembra.";
+var dens = 10000 / (v.dl * v.dp), pl = Math.floor(v.s * dens + 1e-9);
+var kg = pl * v.g / 1000;
+return [["Plantas que caben", pl, "int"], ["Patata de siembra a comprar (kg)", kg * 1.05, "num"],
+        ["Plantas por m²", dens, "num"], ["Siembra equivalente por hectárea (kg/ha)", dens * 10000 * v.g / 1000, "int"],
+        ["Cosecha esperada, mínimo (kg)", pl * 0.6, "int"], ["Cosecha esperada, buena (kg)", pl * 1.2, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada planta ocupa un rectángulo de la distancia entre surcos por la distancia entre plantas. Con un marco de 70 × 30 cm, cada una ocupa 0,21 m², y caben 4,8 plantas por metro cuadrado.</p>
+<code class="formula">Plantas = superficie (m²) × 10.000 / (surcos (cm) × plantas (cm))<br>Kilos de siembra = plantas × peso de cada patata / 1.000 (+ 5 % de margen)</code>
+<p>Se añade un 5 % por si alguna patata sale podrida o sin brotar. La cosecha se estima entre 0,6 y 1,2 kg por planta, que es lo normal en un huerto familiar según la variedad, el riego y el suelo.</p>
+<h2>Ejemplo</h2>
+<p>20 m² con un marco de 70 × 30 cm: 20 × 10.000 / 2.100 = <strong>95 plantas</strong>. Con patatas de siembra de 50 g hacen falta 4,75 kg, unos <strong>5 kg</strong> con el margen. Puedes esperar una cosecha de 57 a 114 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el campo se siembran unos 2.000–2.500 kg de patata por hectárea, y la calculadora da ese orden con los valores por defecto. Compra patata de siembra certificada, no de consumo: está libre de virus y no lleva antigerminantes. Pon las patatas a brotar en un sitio con luz unas semanas antes y entiérralas a 8–10 cm cuando la tierra pase de 10 °C.</p>
+""",
+        "faq": [
+            ("¿Cuántas patatas salen de una planta?", "En un huerto, de 0,6 a 1,2 kg por planta, unas 6 a 12 patatas medianas. Con buen riego y variedades productivas puede ser más."),
+            ("¿Se puede partir la patata de siembra?", "Sí, si es grande. Cada trozo debe tener al menos 2 o 3 ojos y pesar unos 40 g. Deja que la herida se seque uno o dos días antes de plantarlo."),
+            ("¿Cuántos kilos de patata de siembra hacen falta por hectárea?", "Entre 2.000 y 2.500 kg con patatas de 45–55 g y un marco de 70–75 × 30 cm."),
+        ],
+        "relacionadas": ["marco-plantacion", "produccion-huerto", "abono-npk", "calendario-siembra-cosecha"],
+    },
+    {
+        "slug": "poda-olivo-produccion-alternancia",
+        "titulo": "Calculadora de vecería del olivo: año de carga y de descarga",
+        "titulo_seo": "Vecería del olivo: índice de alternancia entre año de carga y de descarga",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el índice de vecería o alternancia de tus olivos con las cosechas de un año de carga y uno de descarga, la producción media y el aceite que sale.",
+        "palabras": ["veceria olivo", "año de carga y descarga olivo", "alternancia olivar", "indice de veceria", "produccion media olivar", "por que el olivo da un año si y otro no"],
+        "intro": "Pon los kilos de aceituna de un año bueno (de carga) y del siguiente año malo (de descarga), y el rendimiento graso que te dio la almazara.",
+        "campos": [
+            {"id": "a", "etiqueta": "Cosecha del año de carga", "valor": 6000, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "b", "etiqueta": "Cosecha del año de descarga", "valor": 2000, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "rg", "etiqueta": "Rendimiento graso de la aceituna", "valor": 20, "paso": "any", "min": 0, "max": 40, "unidad": "%",
+             "ayuda": "El que da la almazara: suele estar entre el 16 y el 24 %."},
+            {"id": "pa", "etiqueta": "Precio del aceite (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.a >= 0) || !(v.b >= 0) || v.a + v.b <= 0) return "Pon las cosechas de los dos años.";
+if (!(v.rg >= 0)) return "Pon el rendimiento graso.";
+var A = Math.max(v.a, v.b), B = Math.min(v.a, v.b);
+var I = (A - B) / (A + B), med = (A + B) / 2;
+var nivel = I < 0.2 ? "Baja: producción casi regular" : I < 0.5 ? "Moderada" : I < 0.8 ? "Fuerte" : "Muy fuerte: casi un año sin cosecha";
+var r = [["Índice de vecería (0 a 1)", I, "num"], ["Alternancia", nivel, "texto"],
+         ["Producción media por año (kg)", med, "int"], ["El año malo da, respecto al bueno", B / A * 100, "pct"],
+         ["Aceite medio por año (kg)", med * v.rg / 100, "int"], ["Aceite medio por año (litros)", med * v.rg / 100 / 0.916, "int"]];
+if (v.pa > 0) r.push(["Ingreso medio por año del aceite", med * v.rg / 100 * v.pa, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El olivo tiene tendencia a la <strong>vecería</strong>: un año de mucha cosecha agota sus reservas y el árbol apenas florece al año siguiente. Para medirla se usa el índice de alternancia de dos años seguidos:</p>
+<code class="formula">Índice = (cosecha del año de carga − cosecha del año de descarga) / (suma de las dos)<br>Aceite = producción media × rendimiento graso / 100</code>
+<p>Un índice de 0 es una producción igual todos los años y uno de 1, un año con cosecha y otro sin nada. Por debajo de 0,2 la alternancia es baja; entre 0,2 y 0,5, moderada, y desde 0,5, fuerte. Para pasar los kilos de aceite a litros se usa una densidad de 0,916 kg/l.</p>
+<h2>Ejemplo</h2>
+<p>Un olivar que da 6.000 kg un año y 2.000 kg al siguiente tiene un índice de (6.000 − 2.000) / 8.000 = <strong>0,5</strong>: alternancia fuerte. La producción media es de 4.000 kg de aceituna al año, que con un rendimiento del 20 % son 800 kg de aceite, unos 873 litros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La vecería se suaviza con una poda cada año, más suave en el año de descarga y más intensa antes del de carga, con un riego y un abonado regulares y recogiendo la aceituna pronto en los años de mucha carga para que el árbol no se agote. Compara varios años si puedes: el índice de dos años solos se ve muy afectado por una helada o una sequía.</p>
+""",
+        "faq": [
+            ("¿Por qué el olivo da un año sí y otro no?", "Porque las aceitunas de un año de mucha carga consumen las reservas que el árbol necesita para formar las yemas de flor del año siguiente, que brotan en la madera del año anterior."),
+            ("¿Cómo se reduce la vecería?", "Con una poda anual equilibrada, riego y abonado regulares, un aclareo de fruto en los años de carga excesiva y una recolección temprana."),
+            ("¿Qué índice de vecería es normal?", "En olivar tradicional de secano es frecuente un índice de 0,4 a 0,6. En olivar de regadío bien manejado suele bajar de 0,3."),
+        ],
+        "relacionadas": ["rendimiento-aceite-aceituna", "poda-lena-olivo-kilos", "marco-plantacion", "riego-arboles-frutales"],
+    },
 ]

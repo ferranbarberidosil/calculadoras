@@ -21,12 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] riego-cesped-minutos-aspersor — minutos de riego del césped con aspersor según el caudal, la superficie y la época (jardin-y-campo)
-- [ ] patatas-siembra-kilos — kilos de patata de siembra y plantas para un huerto según los metros y el marco (jardin-y-campo)
-- [ ] poda-olivo-produccion-alternancia — reparto de la cosecha de aceituna entre años de carga y descarga (jardin-y-campo)
-- [ ] cantidad-arroz-con-leche — leche, arroz, azúcar y canela para un arroz con leche según las raciones (cocina-y-recetas)
-- [ ] croquetas-cantidades-masa — bechamel, harina, leche y relleno para hacer un número de croquetas (cocina-y-recetas)
-- [ ] cantidad-gazpacho-salmorejo — tomate, pan, aceite, ajo y vinagre para un gazpacho o un salmorejo según los litros (cocina-y-recetas)
 - [ ] calorias-remo-kayak — calorías remando en kayak, piragua o paddle surf según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] ritmo-10k-objetivo — ritmo por kilómetro y tiempos de paso para un objetivo de 10 km (deporte-y-entrenamiento)
 - [ ] calorias-patinaje — calorías patinando en línea o sobre hielo según el peso y el ritmo (deporte-y-entrenamiento)
@@ -39,6 +33,12 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] riego-cesped-minutos-aspersor — publicada el 2026-12-24
+- [x] patatas-siembra-kilos — publicada el 2026-12-24
+- [x] poda-olivo-produccion-alternancia — publicada el 2026-12-24
+- [x] cantidad-arroz-con-leche — publicada el 2026-12-24
+- [x] cantidad-gazpacho-salmorejo — publicada el 2026-12-24
+- [x] croquetas-cantidades-masa — descartada (repetida con bechamel-proporciones, que ya calcula la masa de croquetas y cuántas salen)
 - [x] tiempo-carga-bateria-powerbank — publicada el 2026-12-24
 - [x] coste-energia-mineria-gpu — publicada el 2026-12-24
 - [x] energia-potencial-elastica-muelle — publicada el 2026-12-24
