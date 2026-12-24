@@ -4222,4 +4222,198 @@ return [["Potencia de frío necesaria (kW)", t / 1000, "num"],
         ],
         "relacionadas": ["coste-electrico-servidor", "autonomia-sai", "btu-a-frigorias", "frigorias-aire-acondicionado"],
     },
+    {
+        "slug": "tiempo-descarga-juego-consola",
+        "titulo": "Calculadora del tiempo de descarga de un juego",
+        "titulo_seo": "Cuánto tarda en descargarse un juego según los GB y la velocidad de la fibra",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuánto tarda en descargarse un juego o una actualización en la consola o el PC según los GB, la velocidad de tu fibra y si vas por cable o wifi.",
+        "palabras": ["cuanto tarda en descargar un juego", "tiempo descarga juego ps5", "tiempo de descarga gb mbps", "descargar juego fibra 600 megas", "tiempo descarga xbox", "calcular tiempo descarga steam"],
+        "intro": "Pon lo que ocupa el juego, la velocidad que tienes contratada y cómo está conectada la consola o el ordenador.",
+        "campos": [
+            {"id": "gb", "etiqueta": "Tamaño del juego o la actualización", "valor": 100, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "mb", "etiqueta": "Velocidad contratada", "valor": 600, "paso": "any", "min": 0, "unidad": "Mbps"},
+            {"id": "c", "etiqueta": "Conexión", "tipo": "opciones", "valor": "0.9",
+             "opciones": [("0.9", "Cable de red (aprovecha un 90 %)"), ("0.6", "Wifi cerca del router (un 60 %)"), ("0.3", "Wifi lejos o con paredes (un 30 %)")]},
+        ],
+        "calculo": r"""
+if (!(v.gb > 0)) return "Pon lo que ocupa el juego.";
+if (!(v.mb > 0)) return "Pon la velocidad de tu conexión.";
+var real = v.mb * Number(v.c), s = v.gb * 8000 / real;
+var h = Math.floor(s / 3600), m = Math.round((s - h * 3600) / 60);
+if (m === 60) { h++; m = 0; }
+return [["Tiempo de descarga", (h > 0 ? h + " h " : "") + m + " min", "texto"], ["Tiempo en horas", s / 3600, "horas"],
+        ["Velocidad real estimada (Mbps)", real, "int"], ["Velocidad real (MB/s)", real / 8, "num"],
+        ["GB por hora", real / 8 * 3600 / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los juegos se miden en <strong>gigabytes (GB)</strong> y la fibra en <strong>megabits por segundo (Mbps)</strong>. Un byte son 8 bits, así que 1 GB son 8.000 megabits. Se divide entre la velocidad real, que es menor que la contratada:</p>
+<code class="formula">segundos = GB × 8.000 ÷ (Mbps × aprovechamiento)</code>
+<p>Por cable se suele llegar al 90 % de lo contratado. Por wifi depende mucho de la distancia y del router: cerca, un 60 % es habitual; con paredes de por medio, puede bajar al 30 % o menos.</p>
+<h2>Ejemplo</h2>
+<p>Un juego de 100 GB con fibra de 600 Mbps por cable: 600 × 0,9 = 540 Mbps reales, que son 67,5 MB/s. 100 × 8.000 ÷ 540 = 1.481 segundos, unos <strong>25 minutos</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el tiempo mínimo: los servidores de PlayStation, Xbox, Nintendo o Steam a veces van más lentos en días de lanzamiento, y la descarga se reparte con lo que estén usando otros en casa. Si la consola instala mientras descarga, también puede tardar algo más al final.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en descargar 100 GB con 300 megas?", "Por cable, unos 50 minutos. Por wifi cerca del router, alrededor de 1 h 15 min."),
+            ("¿Por qué descargo más lento de lo que tengo contratado?", "Por el wifi, por el servidor de la tienda o porque otros aparatos están usando la conexión. Prueba con cable y en otra hora."),
+            ("¿Qué diferencia hay entre MB/s y Mbps?", "MB/s son megabytes por segundo, lo que suelen mostrar las consolas; Mbps son megabits por segundo, lo que se contrata. 1 MB/s son 8 Mbps."),
+        ],
+        "relacionadas": ["ancho-banda-necesario", "alcance-wifi-paredes", "tiempo-transferencia-usb", "copia-seguridad-tiempo"],
+    },
+    {
+        "slug": "consumo-televisor-pulgadas",
+        "titulo": "Calculadora del consumo de un televisor según las pulgadas",
+        "titulo_seo": "Cuánto gasta una tele de 55 o 65 pulgadas al año: consumo y coste de luz",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los vatios, los kWh y lo que cuesta al año tener encendida una tele según las pulgadas, si es LED u OLED y las horas que la ves.",
+        "palabras": ["consumo television 55 pulgadas", "cuanto gasta una tele al año", "consumo tele oled", "vatios televisor 65 pulgadas", "coste luz television", "consumo tv led kwh"],
+        "intro": "Pon las pulgadas, la tecnología y las horas que está encendida al día. Si sabes los vatios de tu tele (vienen en la etiqueta energética), ponlos y se usarán en lugar de la estimación.",
+        "campos": [
+            {"id": "pul", "etiqueta": "Tamaño de la pantalla", "valor": 55, "paso": "any", "min": 0, "unidad": "pulgadas"},
+            {"id": "t", "etiqueta": "Tecnología", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "LED o LCD"), ("1.1", "QLED o Mini LED"), ("1.3", "OLED")]},
+            {"id": "w", "etiqueta": "Vatios de tu tele (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Déjalo en 0 para estimarlo por el tamaño."},
+            {"id": "h", "etiqueta": "Horas encendida al día", "valor": 4, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "pre", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.h >= 0) || v.h > 24) return "Las horas al día tienen que estar entre 0 y 24.";
+if (!(v.pre > 0)) return "Pon el precio de la luz.";
+var p = v.w;
+if (!(p > 0)) {
+  if (!(v.pul > 0)) return "Pon las pulgadas de la tele o sus vatios.";
+  var cm = v.pul * 2.54, area = cm * cm * 0.4273 / 100;
+  p = area * Number(v.t) + 10;
+}
+var kwh = (p * v.h + 0.5 * (24 - v.h)) * 365 / 1000;
+return [["Potencia encendida (W)", p, "int"], ["Consumo al año (kWh)", kwh, "int"], ["Coste al año", kwh * v.pre, "eur"],
+        ["Coste al mes", kwh * v.pre / 12, "eur"], ["Coste por hora de tele", p / 1000 * v.pre, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El consumo de una tele crece con la superficie de la pantalla. Para una pantalla 16:9, la superficie en decímetros cuadrados es más o menos 0,427 × (pulgadas × 2,54)² ÷ 100. Se estima la potencia con <strong>1 W por dm² en una LED</strong>, 1,1 en una QLED o Mini LED y 1,3 en una OLED, más unos 10 W de la electrónica. Es el consumo típico con imagen normal; con HDR y el brillo al máximo puede ser bastante más.</p>
+<code class="formula">kWh al año = (W × horas + 0,5 W × horas en espera) × 365 ÷ 1.000</code>
+<h2>Ejemplo</h2>
+<p>Una tele LED de 55 pulgadas tiene unos 83 dm² de pantalla: unos 93 W. Encendida 4 horas al día y en espera el resto, gasta unos <strong>140 kWh al año</strong>, que a 0,15 €/kWh son 21 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La etiqueta energética europea indica los vatios en modo SDR y en HDR: si los pones en la casilla de vatios, el cálculo será más exacto. Bajar el brillo, quitar el modo «vívido» y activar el sensor de luz ambiente puede reducir el consumo un 20–30 %.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume una tele de 55 pulgadas?", "Una LED de 55 pulgadas suele consumir entre 70 y 120 W encendida, y una OLED algo más. En espera, menos de 0,5 W."),
+            ("¿Gasta más una tele OLED que una LED?", "Con imágenes claras, sí: una OLED puede gastar un 20–30 % más. Con escenas oscuras gasta menos, porque sus píxeles negros están apagados."),
+            ("¿Cuánto cuesta tener la tele encendida una hora?", "Con una tele de 100 W y la luz a 0,15 €/kWh, 1,5 céntimos por hora."),
+        ],
+        "relacionadas": ["consumo-aparatos-en-espera", "consumo-ordenador", "tamano-imagen-proyector", "coste-carga-dispositivos-anual"],
+    },
+    {
+        "slug": "precio-por-gb-tarifa-movil",
+        "titulo": "Calculadora del precio por GB de una tarifa móvil",
+        "titulo_seo": "Comparar tarifas móviles: cuánto pagas por cada GB de datos",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Compara dos tarifas de móvil o de fibra y móvil: calcula los euros por GB, lo que pagas por cada GB que de verdad gastas y la diferencia al año.",
+        "palabras": ["precio por gb tarifa movil", "comparar tarifas moviles", "euros por gb", "tarifa movil mas barata por gb", "cuanto pago por cada gb", "comparador tarifas datos"],
+        "intro": "Pon el precio al mes y los GB de cada tarifa (0 si son ilimitados) y los GB que gastas de verdad al mes; los ves en los ajustes del móvil o en la app de tu compañía.",
+        "campos": [
+            {"id": "pa", "etiqueta": "Precio de la tarifa A al mes", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ga", "etiqueta": "GB de la tarifa A (0 = ilimitados)", "valor": 30, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "pb", "etiqueta": "Precio de la tarifa B al mes", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "gbb", "etiqueta": "GB de la tarifa B (0 = ilimitados)", "valor": 100, "paso": "any", "min": 0, "unidad": "GB"},
+            {"id": "uso", "etiqueta": "GB que gastas al mes", "valor": 20, "paso": "any", "min": 0, "unidad": "GB"},
+        ],
+        "calculo": r"""
+if (!(v.pa > 0) || !(v.pb > 0)) return "Pon el precio de las dos tarifas.";
+if (!(v.ga >= 0) || !(v.gbb >= 0)) return "Pon los GB de las dos tarifas (0 si son ilimitados).";
+var r = [];
+r.push(["Tarifa A: euros por GB incluido", v.ga > 0 ? v.pa / v.ga : "Ilimitados", v.ga > 0 ? "eur" : "texto"]);
+r.push(["Tarifa B: euros por GB incluido", v.gbb > 0 ? v.pb / v.gbb : "Ilimitados", v.gbb > 0 ? "eur" : "texto"]);
+if (v.uso > 0) {
+  r.push(["Tarifa A: euros por GB que gastas", v.pa / v.uso, "eur"]);
+  r.push(["Tarifa B: euros por GB que gastas", v.pb / v.uso, "eur"]);
+  var okA = v.ga === 0 || v.ga >= v.uso, okB = v.gbb === 0 || v.gbb >= v.uso;
+  var txt;
+  if (okA && okB) txt = v.pa < v.pb ? "La A: te llega y es más barata" : (v.pb < v.pa ? "La B: te llega y es más barata" : "Cuestan lo mismo y las dos te llegan");
+  else if (okA) txt = "La A: la B no te llega para lo que gastas";
+  else if (okB) txt = "La B: la A no te llega para lo que gastas";
+  else txt = "Ninguna te llega para lo que gastas";
+  r.push(["Te conviene", txt, "texto"]);
+}
+r.push(["Diferencia de precio al año", Math.abs(v.pa - v.pb) * 12, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio por GB incluido es el precio de la tarifa dividido entre los GB que trae. Sirve para ver qué tarifa ofrece más datos por euro, pero lo que importa de verdad es lo que pagas por cada GB que <strong>gastas</strong>: si tu tarifa trae 100 GB y usas 20, cada GB te sale cinco veces más caro de lo que parece.</p>
+<code class="formula">€/GB incluido = precio ÷ GB de la tarifa<br>€/GB gastado = precio ÷ GB que usas al mes</code>
+<p>La recomendación elige la tarifa más barata entre las que te llegan para lo que gastas.</p>
+<h2>Ejemplo</h2>
+<p>La tarifa A cuesta 10 € con 30 GB (0,33 €/GB) y la B 15 € con 100 GB (0,15 €/GB). La B parece más barata por GB, pero si gastas 20 GB al mes te llega con la A, y te ahorras <strong>60 € al año</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Deja un margen de un 20–30 % sobre lo que gastas normalmente, por los meses de vacaciones o si te quedas sin wifi. Compara también los minutos, la permanencia y la velocidad del 5G, que no entran en el cálculo.</p>
+""",
+        "faq": [
+            ("¿Cuántos GB necesito al mes?", "Con wifi en casa y el trabajo, de 10 a 20 GB suelen bastar. Si ves vídeo o usas el móvil como router fuera de casa, de 50 GB en adelante."),
+            ("¿Dónde veo los GB que gasto?", "En los ajustes del móvil, en el apartado de datos móviles, o en la app o el área de cliente de tu compañía."),
+            ("¿Merece la pena una tarifa de datos ilimitados?", "Solo si gastas mucho de forma habitual. Si no, pagas por datos que no usas."),
+        ],
+        "relacionadas": ["coste-suscripciones-streaming-anual", "consumo-datos-videollamada", "ancho-banda-necesario", "coste-por-tb-disco"],
+    },
+    {
+        "slug": "velocidad-wifi-real-estandar",
+        "titulo": "Calculadora de la velocidad real del wifi según el estándar",
+        "titulo_seo": "Velocidad real del wifi 5, wifi 6 y wifi 7 según el canal y las antenas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la velocidad teórica y la real que puedes esperar del wifi 4, 5, 6 o 7 según el ancho de canal, las antenas del dispositivo y la distancia al router.",
+        "palabras": ["velocidad real wifi 6", "velocidad maxima wifi 5", "wifi 7 velocidad real", "ancho de canal wifi velocidad", "velocidad wifi 2x2", "cuantos megas da el wifi"],
+        "intro": "Elige el estándar que soportan a la vez el router y el dispositivo (el más bajo de los dos), el ancho de canal y las antenas o flujos del dispositivo, que suele ser 2 en móviles y portátiles.",
+        "campos": [
+            {"id": "e", "etiqueta": "Estándar wifi", "tipo": "opciones", "valor": "6",
+             "opciones": [("4", "Wifi 4 (802.11n)"), ("5", "Wifi 5 (802.11ac)"), ("6", "Wifi 6 o 6E (802.11ax)"), ("7", "Wifi 7 (802.11be)")]},
+            {"id": "c", "etiqueta": "Ancho de canal", "tipo": "opciones", "valor": "80",
+             "opciones": [("20", "20 MHz (habitual en 2,4 GHz)"), ("40", "40 MHz"), ("80", "80 MHz (habitual en 5 GHz)"), ("160", "160 MHz"), ("320", "320 MHz (solo wifi 7 en 6 GHz)")]},
+            {"id": "f", "etiqueta": "Antenas o flujos del dispositivo", "valor": 2, "paso": 1, "min": 1, "max": 4,
+             "ayuda": "Si el router tiene menos, pon el número del router."},
+            {"id": "d", "etiqueta": "Dónde estás", "tipo": "opciones", "valor": "0.6",
+             "opciones": [("0.6", "En la misma habitación que el router"), ("0.4", "Una pared de por medio"), ("0.2", "Dos paredes o más, u otra planta")]},
+            {"id": "fib", "etiqueta": "Velocidad de tu fibra (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "Mbps"},
+        ],
+        "calculo": r"""
+var t = {"4": {"20": 72.2, "40": 150}, "5": {"20": 86.7, "40": 200, "80": 433.3, "160": 866.7},
+         "6": {"20": 143.4, "40": 286.8, "80": 600.5, "160": 1201}, "7": {"20": 172.1, "40": 344.1, "80": 720.6, "160": 1441.2, "320": 2882.4}}[v.e];
+var flujo = t[v.c];
+if (!flujo) return "El wifi " + v.e + " no admite canales de " + v.c + " MHz. Elige un ancho de canal menor.";
+if (!(v.f >= 1 && v.f <= 4)) return "Pon entre 1 y 4 antenas o flujos.";
+var f = Math.round(v.f), phy = flujo * f, real = phy * Number(v.d);
+var r = [["Velocidad teórica de enlace (Mbps)", phy, "int"], ["Velocidad real estimada (Mbps)", real, "int"], ["Velocidad real (MB/s)", real / 8, "num"]];
+if (v.fib > 0) {
+  r.push(["Velocidad de internet que notarás (Mbps)", Math.min(real, v.fib * 0.95), "int"]);
+  r.push(["Qué te limita", real < v.fib * 0.95 ? "El wifi" : "Tu fibra", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada estándar tiene una velocidad máxima de enlace por cada flujo espacial (antena), que depende del ancho de canal. Son las cifras de la modulación más alta de cada estándar: 64-QAM en wifi 4, 256-QAM en wifi 5, 1024-QAM en wifi 6 y 4096-QAM en wifi 7.</p>
+<ul>
+<li><strong>Wifi 5 a 80 MHz:</strong> 433 Mbps por flujo.</li>
+<li><strong>Wifi 6 a 80 MHz:</strong> 600 Mbps por flujo; a 160 MHz, 1.201.</li>
+<li><strong>Wifi 7 a 160 MHz:</strong> 1.441 Mbps por flujo; a 320 MHz, 2.882.</li>
+</ul>
+<code class="formula">velocidad teórica = Mbps por flujo × flujos<br>velocidad real ≈ teórica × factor de distancia</code>
+<p>En la práctica, por las cabeceras del protocolo y porque el aire se comparte, cerca del router se consigue alrededor del 60 % de la velocidad de enlace. Con una pared baja la señal y la modulación, y se estima el 40 %; con dos paredes o más, el 20 %.</p>
+<h2>Ejemplo</h2>
+<p>Un móvil con wifi 6 y 2 antenas, en un canal de 80 MHz, enlaza a 600,5 × 2 = 1.201 Mbps. En la misma habitación del router puede llegar a unos <strong>720 Mbps reales</strong>; con una pared de por medio, a unos 480.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación para una red sin muchas interferencias. En la banda de 2,4 GHz, con canales de 20 MHz y muchos vecinos, la velocidad real puede ser bastante menor. Si te queda lejos el router, un sistema mesh o un punto de acceso por cable mejora más que cambiar de estándar.</p>
+""",
+        "faq": [
+            ("¿Cuál es la velocidad real del wifi 6?", "Con un móvil o portátil de 2 antenas en 5 GHz y 80 MHz, entre 500 y 800 Mbps cerca del router. Con 160 MHz puede pasar de 1 Gbps."),
+            ("¿Por qué mi wifi no llega a los 600 megas de la fibra?", "Porque el wifi pierde velocidad con la distancia y las paredes, y porque el dispositivo puede tener solo 1 o 2 antenas o usar la banda de 2,4 GHz."),
+            ("¿Merece la pena el wifi 7?", "Si tienes fibra de más de 1 Gbps y dispositivos compatibles, sí. Con fibras de 300 a 600 Mbps, el wifi 6 ya es suficiente cerca del router."),
+        ],
+        "relacionadas": ["alcance-wifi-paredes", "ancho-banda-necesario", "tiempo-descarga-juego-consola", "latencia-distancia"],
+    },
 ]

@@ -3870,4 +3870,50 @@ return r;
         ],
         "relacionadas": ["vallado-finca", "carga-ganadera-pasto", "corral-gallinas-espacio", "hectareas-metros"],
     },
+    {
+        "slug": "produccion-olivo-kilos-arbol",
+        "titulo": "Calculadora de producción de olivos: kilos de aceituna por árbol y por hectárea",
+        "titulo_seo": "Cuántos kilos de aceituna da un olivo y una hectárea según el marco y el riego",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de aceituna de tu olivar por árbol y por hectárea según el marco y el sistema (secano, regadío o superintensivo), y el aceite que darían.",
+        "palabras": ["cuantos kilos da un olivo", "kilos aceituna por hectarea", "produccion olivo secano", "produccion olivar superintensivo", "olivos por hectarea marco", "rendimiento olivar regadio"],
+        "intro": "Pon la superficie y el marco de plantación (la distancia entre filas y entre olivos). Si sabes los kilos que da cada árbol en un año normal, ponlos; si no, se usa una cifra orientativa según el sistema.",
+        "campos": [
+            {"id": "ha", "etiqueta": "Superficie del olivar", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "a", "etiqueta": "Distancia entre filas", "valor": 7, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "b", "etiqueta": "Distancia entre olivos de la fila", "valor": 7, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "s", "etiqueta": "Sistema", "tipo": "opciones", "valor": "18",
+             "opciones": [("18", "Tradicional de secano (unos 18 kg por árbol)"), ("35", "Tradicional de regadío (unos 35 kg)"),
+                          ("28", "Intensivo de regadío (unos 28 kg)"), ("7", "Superintensivo en seto (unos 7 kg)")]},
+            {"id": "kg", "etiqueta": "Kilos por olivo si los sabes (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "rend", "etiqueta": "Rendimiento en aceite (opcional)", "valor": 20, "paso": "any", "min": 0, "max": 40, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.ha > 0)) return "Pon la superficie del olivar.";
+if (!(v.a > 0) || !(v.b > 0)) return "Pon las dos distancias del marco de plantación.";
+var porHa = 10000 / (v.a * v.b), arb = porHa * v.ha;
+var kg = v.kg > 0 ? v.kg : Number(v.s);
+var tot = arb * kg;
+var r = [["Olivos por hectárea", porHa, "int"], ["Olivos en total", arb, "int"], ["Kilos por olivo usados", kg, "num"],
+         ["Aceituna en total (kg)", tot, "int"], ["Aceituna por hectárea (kg/ha)", tot / v.ha, "int"]];
+if (v.rend > 0) { r.push(["Aceite (kg)", tot * v.rend / 100, "int"]); r.push(["Aceite (litros)", tot * v.rend / 100 / 0.916, "int"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se cuentan los olivos: una hectárea son 10.000 m², y cada olivo ocupa la distancia entre filas por la distancia entre árboles. Después se multiplican por los kilos de aceituna de cada uno.</p>
+<code class="formula">olivos por hectárea = 10.000 ÷ (distancia entre filas × distancia entre olivos)<br>kilos = olivos × kilos por olivo</code>
+<p>Si no pones tus kilos por árbol, se usa una cifra orientativa de un año normal en plena producción: unos <strong>18 kg</strong> en un olivar tradicional de secano (80 a 150 olivos por hectárea), <strong>35 kg</strong> en tradicional de regadío, <strong>28 kg</strong> en intensivo de regadío (de 200 a 600 olivos por hectárea) y <strong>7 kg</strong> en superintensivo en seto (de 1.200 a 2.000 por hectárea). El aceite se calcula con el rendimiento graso y una densidad de 0,916 kg por litro.</p>
+<h2>Ejemplo</h2>
+<p>Una hectárea con marco de 7 × 7 m tiene 204 olivos. En secano, a 18 kg por árbol, da unos <strong>3.670 kg de aceituna</strong>. Con un rendimiento del 20 % son 735 kg de aceite, unos 800 litros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El olivo es muy vecero: alterna años de mucha y de poca cosecha, y la lluvia de primavera y otoño cambia mucho la producción del secano. Usa la media de varios años de tu finca para que el cálculo se acerque a la realidad, y ten en cuenta que los olivos jóvenes no llegan a plena producción hasta los 7–10 años en tradicional o 3–4 en superintensivo.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de aceituna da un olivo?", "Un olivo tradicional adulto de secano da de 10 a 30 kg en un año normal, y de regadío, de 25 a 50 kg. En superintensivo, de 5 a 10 kg por árbol."),
+            ("¿Cuántos olivos caben en una hectárea?", "Con marco de 10 × 10 m, 100; con 7 × 7 m, 204; con 6 × 4 m, 416; y en superintensivo, con 4 × 1,5 m, 1.666."),
+            ("¿Cuántos kilos de aceituna da una hectárea de olivar?", "En secano tradicional, de 2.000 a 4.000 kg en un año normal; en intensivo o superintensivo de regadío, de 8.000 a 12.000 kg."),
+        ],
+        "relacionadas": ["rendimiento-aceite-aceituna", "marco-plantacion", "poda-olivo-produccion-alternancia", "poda-lena-olivo-kilos"],
+    },
 ]

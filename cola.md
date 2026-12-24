@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] tiempo-descarga-juego-consola — cuánto tarda en descargarse un juego según los GB y la velocidad real de la fibra (tecnologia-e-informatica)
-- [ ] consumo-televisor-pulgadas — consumo y coste de luz de una tele según las pulgadas, la tecnología y las horas (tecnologia-e-informatica)
-- [ ] precio-por-gb-tarifa-movil — euros por GB de una tarifa móvil o de fibra para comparar ofertas (tecnologia-e-informatica)
-- [ ] velocidad-wifi-real-estandar — velocidad real que se puede esperar del wifi según el estándar (wifi 5, 6 o 7), el ancho de canal y las antenas (tecnologia-e-informatica)
-- [ ] produccion-olivo-kilos-arbol — kilos de aceituna por olivo y por hectárea según el marco y el riego (jardin-y-campo)
 - [ ] produccion-cerezo-kilos — kilos de cerezas por árbol y por hectárea según la edad (jardin-y-campo)
 - [ ] agua-bebedero-gallinas-dias — cuántos días dura un bebedero o un comedero de gallinas según su capacidad (jardin-y-campo)
 - [ ] calorias-cinta-correr-inclinacion — calorías en la cinta de correr según la velocidad, la inclinación y el peso (deporte-y-entrenamiento)
@@ -35,6 +30,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] tiempo-descarga-juego-consola — publicada el 2026-12-24
+- [x] consumo-televisor-pulgadas — publicada el 2026-12-24
+- [x] precio-por-gb-tarifa-movil — publicada el 2026-12-24
+- [x] velocidad-wifi-real-estandar — publicada el 2026-12-24
+- [x] produccion-olivo-kilos-arbol — publicada el 2026-12-24
 - [x] masa-croissant-hojaldre — publicada el 2026-12-24
 - [x] cantidad-cochinillo-lechazo-personas — publicada el 2026-12-24
 - [x] masa-pasta-choux-profiteroles — publicada el 2026-12-24
