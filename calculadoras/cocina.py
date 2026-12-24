@@ -2217,4 +2217,94 @@ return [["Chocolate a fundir", v.g * (1 - p), "num"], ["Chocolate para la siembr
         ],
         "relacionadas": ["ganache-proporciones", "temperatura-caramelo-azucar", "turron-casero-proporciones"],
     },
+    {
+        "slug": "salsa-tomate-reduccion",
+        "titulo": "Calculadora de salsa de tomate: cuánto tomate necesito",
+        "titulo_seo": "Salsa de tomate casera: cuánto tomate necesitas y cuánto reduce",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta salsa de tomate sale de unos kilos de tomate según lo espesa que la quieras, o cuánto tomate necesitas para la salsa que buscas.",
+        "palabras": ["salsa de tomate casera cantidad", "cuanto tomate para salsa", "cuanto reduce la salsa de tomate", "tomate frito casero rendimiento", "kilos de tomate salsa", "reducir salsa", "conserva tomate casero"],
+        "intro": "Elige si partes de una cantidad de tomate o de la salsa que quieres obtener, el tipo de tomate y lo espesa que te gusta. Un truco: pesa la olla vacía y ve pesándola mientras reduce.",
+        "campos": [
+            {"id": "que", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "salsa",
+             "opciones": [("salsa", "Cuánta salsa me sale"), ("tom", "Cuánto tomate necesito")]},
+            {"id": "kg", "etiqueta": "Tomate que tengo", "valor": 2, "paso": "any", "min": 0, "unidad": "kg",
+             "segun": {"que": {"tom": None}}},
+            {"id": "obj", "etiqueta": "Salsa que quiero", "valor": 1000, "paso": "any", "min": 0, "unidad": "g",
+             "segun": {"que": {"salsa": None}}},
+            {"id": "tipo", "etiqueta": "Tomate", "tipo": "opciones", "valor": "pelar",
+             "opciones": [("pelar", "Fresco, pelado y sin semillas"), ("entero", "Fresco, triturado con piel"), ("lata", "Triturado o entero en lata")]},
+            {"id": "tex", "etiqueta": "Textura de la salsa", "tipo": "opciones", "valor": "media",
+             "opciones": [("ligera", "Ligera (pierde un 25 % de agua)"), ("media", "Media, tipo tomate frito (40 %)"), ("espesa", "Espesa, para pizza o conserva (60 %)")]},
+        ],
+        "calculo": r"""
+var rend = {pelar: 0.85, entero: 0.95, lata: 1}[v.tipo], ev = {ligera: 0.25, media: 0.4, espesa: 0.6}[v.tex];
+var f = rend * (1 - ev);
+var kg = v.que === "tom" ? v.obj / 1000 / f : v.kg;
+if (!(kg > 0)) return "Pon una cantidad mayor que cero.";
+var limpio = kg * 1000 * rend, salsa = limpio * (1 - ev);
+return [[v.que === "tom" ? "Tomate que necesitas (kg)" : "Salsa que obtienes (g)", v.que === "tom" ? kg : salsa, v.que === "tom" ? "num" : "int"],
+        ["Tomate limpio que va a la olla (g)", limpio, "int"], ["Agua que debe evaporarse (g)", limpio - salsa, "int"], ["Salsa por cada kg de tomate (g)", f * 1000, "int"],
+        ["Raciones de pasta (unos 90 g de salsa cada una)", salsa / 90, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tomate es agua en un 93-95 %. La salsa sale de lo que queda tras quitar piel y semillas (si se quitan) y de evaporar parte del agua al cocer:</p>
+<code class="formula">salsa = tomate · aprovechamiento · (1 − evaporación)</code>
+<p>Se usan estas cifras orientativas: al pelar y quitar semillas se pierde un 15 %; triturado con piel, un 5 % (piel que queda en el colador o en la olla); el de lata se aprovecha entero. La evaporación es del 25 % para una salsa ligera, el 40 % para una textura de tomate frito y el 60 % para una salsa espesa de pizza o de conserva.</p>
+<h2>Ejemplo</h2>
+<p>2 kg de tomate fresco pelado y sin semillas dan 1.700 g limpios. Para una textura media se evapora el 40 %, 680 g de agua: quedan unos <strong>1.020 g de salsa</strong>, suficientes para unas 11 raciones de pasta.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los tomates de pera o de tipo canario tienen más carne y menos agua que los de ensalada: rinden algo más y reducen antes. Una olla ancha y baja evapora mucho más rápido que una alta. El aceite y el sofrito que añadas suman peso a la salsa final.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en reducir una salsa de tomate?", "En una sartén o cazuela ancha a fuego medio, una salsa de textura media tarda entre 30 y 45 minutos. Una salsa espesa para pizza o conserva puede llevar más de una hora."),
+            ("¿Cómo sé que ya ha reducido lo suficiente?", "Pesa la olla vacía antes de empezar. Cuando el peso de la olla con la salsa menos el de la olla vacía coincida con la salsa que da la calculadora, está lista."),
+            ("¿Qué tomate es mejor para salsa?", "Los de pera, los canarios maduros o los de rama bien rojos. Tienen más pulpa, menos agua y más sabor que los de ensalada."),
+        ],
+        "relacionadas": ["escalar-receta", "coste-receta-racion", "mermelada-fruta-azucar"],
+    },
+    {
+        "slug": "tiempo-reposo-carne",
+        "titulo": "Calculadora de reposo de la carne: cuándo sacarla del horno",
+        "titulo_seo": "Reposo de la carne: cuánto sube la temperatura y a cuántos grados sacarla",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos grados sube la carne al reposar fuera del horno, a qué temperatura sacarla para llegar al punto que quieres y cuánto tiempo dejarla reposar.",
+        "palabras": ["reposo de la carne", "cuanto reposar un asado", "temperatura residual carne", "carryover cooking", "a que temperatura sacar la carne del horno", "reposo carne horno", "tiempo de reposo"],
+        "intro": "Elige el tipo de pieza, su peso, la temperatura del horno y la temperatura final que buscas en el centro. Verás a cuántos grados sacarla para que termine de hacerse mientras reposa.",
+        "campos": [
+            {"id": "pz", "etiqueta": "Tipo de pieza", "tipo": "opciones", "valor": "asado",
+             "opciones": [("filete", "Filete, chuleta o entrecot"), ("media", "Pieza mediana (solomillo, magret, lomo pequeño)"), ("asado", "Asado o pieza grande (redondo, pierna, costillar)"), ("ave", "Ave entera (pollo, pavo)")]},
+            {"id": "kg", "etiqueta": "Peso de la pieza", "valor": 2, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "horno", "etiqueta": "Temperatura del horno o de la plancha", "valor": 200, "paso": "any", "min": 0, "unidad": "°C"},
+            {"id": "fin", "etiqueta": "Temperatura final que quieres en el centro", "valor": 57, "paso": "any", "min": 0, "unidad": "°C"},
+        ],
+        "calculo": r"""
+if (!(v.kg > 0) || !(v.fin > 0) || !(v.horno > 0)) return "Pon el peso y las temperaturas.";
+var base = {filete: 2, media: 3.5, asado: 5, ave: 5}[v.pz];
+if (v.pz !== "filete") base *= Math.min(1.4, Math.max(0.7, Math.pow(v.kg / {media: 1, asado: 2, ave: 2}[v.pz], 0.3)));
+var fh = Math.min(1.5, Math.max(0.4, 0.5 + (v.horno - 100) / 200)), sube = base * fh;
+var rep = v.pz === "filete" ? 5 : Math.round(Math.min(40, Math.max(10, v.kg * 10)) / 5) * 5;
+var out = [["Sácala del horno a (°C)", Math.round((v.fin - sube) * 2) / 2, "num"], ["Subida de temperatura al reposar (°C)", sube, "num"], ["Tiempo de reposo", rep + " minutos", "texto"]];
+if (v.pz === "ave" && v.fin < 74) out.push(["Aviso", "Para aves se recomienda llegar al menos a 74 °C en la parte más gruesa del muslo.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Por qué la carne sigue haciéndose al sacarla</h2>
+<p>Al salir del horno, la parte exterior de la pieza está mucho más caliente que el centro, y ese calor sigue avanzando hacia dentro durante unos minutos. La subida depende sobre todo del tamaño de la pieza y de lo caliente que estuviera el horno. La calculadora usa estas subidas de referencia con un horno a 200 °C:</p>
+<ul><li>Filetes y chuletas: unos 2 °C.</li><li>Piezas medianas de 1 kg: unos 3,5 °C.</li><li>Asados y aves de 2 kg: unos 5 °C.</li></ul>
+<code class="formula">subida = referencia · (peso / peso de referencia)<sup>0,3</sup> · factor del horno<br>factor del horno = 0,5 + (T<sub>horno</sub> − 100) / 200</code>
+<p>El reposo recomendado es de unos 5 minutos para filetes y de 10 minutos por kilo en piezas grandes, entre 10 y 40 minutos.</p>
+<h2>Ejemplo</h2>
+<p>Un redondo de 2 kg asado a 200 °C que quieres al punto (57 °C en el centro): subirá unos 5 °C, así que hay que sacarlo a <strong>52 °C</strong> y dejarlo reposar 20 minutos tapado con papel de aluminio sin apretar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: la forma de la pieza, el hueso y si la tapas o no cambian la subida. Usa siempre un termómetro de sonda en la parte más gruesa. El reposo también ayuda a que los jugos se repartan y no se salgan al cortar. Con cocciones a baja temperatura (menos de 120 °C) la subida es mínima.</p>
+""",
+        "faq": [
+            ("¿Hay que tapar la carne mientras reposa?", "Con papel de aluminio suelto, sin cerrarlo, para que no se enfríe demasiado. Si lo cierras, el vapor ablanda la costra."),
+            ("¿Qué temperatura interior corresponde a cada punto?", "En vacuno, orientativamente: poco hecha 50-52 °C, al punto 55-57 °C, al punto más 60-63 °C y bien hecha 70 °C o más."),
+            ("¿Y el pollo?", "Las aves deben llegar al menos a 74 °C en la parte más gruesa, que es la temperatura que recomienda el Departamento de Agricultura de Estados Unidos (USDA) para eliminar bacterias como la salmonela."),
+        ],
+        "relacionadas": ["temperatura-interna-carne", "tiempo-coccion-carne", "sous-vide-tiempo"],
+    },
 ]

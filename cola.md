@@ -21,11 +21,21 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] rgb-a-hsl-cmyk — convertir colores entre RGB, HSL y CMYK (tecnologia-e-informatica)
-- [ ] salsa-tomate-reduccion — cuánto tomate necesito y cuánto reduce una salsa al cocerla (cocina-y-recetas)
-- [ ] tiempo-reposo-carne — tiempo de reposo de un asado y subida de temperatura tras sacarlo del horno (cocina-y-recetas)
-- [ ] riego-macetas-frecuencia — litros y frecuencia de riego de macetas según el tamaño y la época (jardin-y-campo)
-- [ ] sombreo-malla-invernadero — porcentaje de sombreo y metros de malla para un invernadero o una pérgola (jardin-y-campo)
+- [ ] momento-de-inercia — momento de inercia de cilindros, esferas, varillas y discos (ciencia)
+- [ ] ley-de-poiseuille-caudal — caudal de un fluido viscoso por un tubo según su radio y la presión (ciencia)
+- [ ] ley-de-boyle-mariotte — presión y volumen de un gas a temperatura constante (ciencia)
+- [ ] calorias-natacion — calorías que se gastan nadando según el estilo, el ritmo y el peso (deporte-y-entrenamiento)
+- [ ] indice-fatiga-sprint — índice de fatiga en series de sprint repetidos (deporte-y-entrenamiento)
+- [ ] potencia-ciclismo-viento — vatios necesarios en bici con viento de cara o de espalda (deporte-y-entrenamiento)
+- [ ] consumo-datos-videollamada — datos móviles que gasta una videollamada según la calidad y la duración (tecnologia-e-informatica)
+- [ ] duracion-bateria-portatil — horas de batería de un portátil según los Wh y el consumo (tecnologia-e-informatica)
+- [ ] tiempo-carga-dispositivos-usb — tiempo de carga según la potencia del cargador USB y la batería (tecnologia-e-informatica)
+- [ ] cuajada-queso-rendimiento — kilos de queso que salen de unos litros de leche según el tipo (cocina-y-recetas)
+- [ ] azucar-invertido-sustituir — cuánto azúcar invertido, miel o glucosa usar en lugar de azúcar (cocina-y-recetas)
+- [ ] hidratacion-masa-fresca-pasta — harina, huevo y agua para pasta fresca casera por raciones (cocina-y-recetas)
+- [ ] abono-cesped-dosis — kilos de abono para el césped según los metros y la riqueza en nitrógeno (jardin-y-campo)
+- [ ] secado-lena-tiempo — cuánto tarda en secarse la leña según la especie y cómo se apila (jardin-y-campo)
+- [ ] caudal-bomba-riego-altura — potencia de bomba para regar según el caudal y la altura (jardin-y-campo)
 
 ## Hechas
 
@@ -1038,3 +1048,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ritmo-remo-ergometro — publicada el 2026-12-24
 - [x] dimensionar-bateria-portatil — publicada el 2026-12-24
 - [x] calculadora-raid-reconstruccion — publicada el 2026-12-24
+- [x] rgb-a-hsl-cmyk — publicada el 2026-12-24
+- [x] salsa-tomate-reduccion — publicada el 2026-12-24
+- [x] tiempo-reposo-carne — publicada el 2026-12-24
+- [x] riego-macetas-frecuencia — publicada el 2026-12-24
+- [x] sombreo-malla-invernadero — publicada el 2026-12-24

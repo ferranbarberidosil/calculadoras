@@ -2501,4 +2501,76 @@ return out;
         ],
         "relacionadas": ["raid-capacidad", "copia-seguridad-tiempo", "almacenamiento-grabador-camaras"],
     },
+    {
+        "slug": "rgb-a-hsl-cmyk",
+        "titulo": "Conversor de colores: HEX, RGB, HSL, HSV y CMYK",
+        "titulo_seo": "Convertir colores entre RGB, HSL, CMYK y HEX",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Convierte un color entre HEX, RGB, HSL, HSV y CMYK al instante. Escribe el color en el formato que tengas y copia el resto para CSS, diseño o imprenta.",
+        "palabras": ["rgb a hsl", "rgb a cmyk", "cmyk a rgb", "hsl a rgb", "convertir colores", "conversor de colores", "hex a cmyk", "codigo de color"],
+        "intro": "Elige el formato que tienes y escribe el color: un código como #3A7BD5, o los números separados por comas o espacios (por ejemplo 58, 123, 213). Verás el mismo color en todos los formatos.",
+        "campos": [
+            {"id": "fmt", "etiqueta": "Formato del color que tienes", "tipo": "opciones", "valor": "hex",
+             "opciones": [("hex", "HEX (#RRGGBB)"), ("rgb", "RGB (0-255)"), ("hsl", "HSL (grados, %, %)"), ("cmyk", "CMYK (%, %, %, %)")]},
+            {"id": "col", "etiqueta": "Color", "tipo": "texto", "valor": "#3A7BD5", "ejemplo": "#3A7BD5 · 58, 123, 213 · 215, 65, 53"},
+        ],
+        "calculo": r"""
+var s = String(v.col || "").trim(), r, g, b;
+if (v.fmt === "hex") {
+  var h = s.replace(/^#/, "");
+  if (/^[0-9a-f]{3}$/i.test(h)) h = h.replace(/(.)/g, "$1$1");
+  if (!/^[0-9a-f]{6}$/i.test(h)) return "Escribe un código HEX de 6 cifras, como #3A7BD5.";
+  r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16);
+} else {
+  var n = (s.match(/-?\d+(?:[.,]\d+)?/g) || []).map(function (x) { return parseFloat(x.replace(",", ".")); });
+  var need = v.fmt === "cmyk" ? 4 : 3;
+  if (n.length < need) return "Escribe " + need + " números separados por comas o espacios.";
+  if (v.fmt === "rgb") {
+    if (n.slice(0, 3).some(function (x) { return x < 0 || x > 255; })) return "Cada valor RGB va de 0 a 255.";
+    r = n[0]; g = n[1]; b = n[2];
+  } else if (v.fmt === "hsl") {
+    var H = ((n[0] % 360) + 360) % 360, S = n[1] / 100, L = n[2] / 100;
+    if (S < 0 || S > 1 || L < 0 || L > 1) return "La saturación y la luminosidad van de 0 a 100.";
+    var C = (1 - Math.abs(2 * L - 1)) * S, X = C * (1 - Math.abs((H / 60) % 2 - 1)), m = L - C / 2;
+    var t = H < 60 ? [C, X, 0] : H < 120 ? [X, C, 0] : H < 180 ? [0, C, X] : H < 240 ? [0, X, C] : H < 300 ? [X, 0, C] : [C, 0, X];
+    r = (t[0] + m) * 255; g = (t[1] + m) * 255; b = (t[2] + m) * 255;
+  } else {
+    if (n.slice(0, 4).some(function (x) { return x < 0 || x > 100; })) return "Cada valor CMYK va de 0 a 100.";
+    var K = n[3] / 100;
+    r = 255 * (1 - n[0] / 100) * (1 - K); g = 255 * (1 - n[1] / 100) * (1 - K); b = 255 * (1 - n[2] / 100) * (1 - K);
+  }
+}
+r = Math.round(r); g = Math.round(g); b = Math.round(b);
+var R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn, hue = 0;
+if (d) hue = mx === R ? 60 * (((G - B) / d) % 6) : mx === G ? 60 * ((B - R) / d + 2) : 60 * ((R - G) / d + 4);
+hue = Math.round((hue + 360) % 360);
+var l = (mx + mn) / 2, sl = d ? d / (1 - Math.abs(2 * l - 1)) : 0, sv = mx ? d / mx : 0;
+var k = 1 - mx, c = mx ? (1 - R - k) / mx : 0, mm = mx ? (1 - G - k) / mx : 0, y = mx ? (1 - B - k) / mx : 0;
+function p(x) { return Math.round(x * 100); }
+function hx(x) { return (x < 16 ? "0" : "") + x.toString(16).toUpperCase(); }
+return [["HEX", "#" + hx(r) + hx(g) + hx(b), "texto"], ["RGB", "rgb(" + r + ", " + g + ", " + b + ")", "texto"], ["HSL", "hsl(" + hue + ", " + p(sl) + " %, " + p(l) + " %)", "texto"],
+        ["HSV / HSB", hue + "°, " + p(sv) + " %, " + p(mx) + " %", "texto"], ["CMYK", p(c) + " %, " + p(mm) + " %, " + p(y) + " %, " + p(k) + " %", "texto"]];
+""",
+        "explicacion": """
+<h2>Los formatos de color</h2>
+<ul><li><strong>RGB</strong>: cantidad de rojo, verde y azul de 0 a 255. Es como trabajan las pantallas.</li>
+<li><strong>HEX</strong>: los mismos tres números en hexadecimal (00 a FF), como se escriben en CSS y en los programas de diseño.</li>
+<li><strong>HSL</strong>: tono (0-360°), saturación y luminosidad. Es más intuitivo para crear variantes más claras u oscuras de un color.</li>
+<li><strong>HSV o HSB</strong>: tono, saturación y brillo, el que usan los selectores de color de muchos programas.</li>
+<li><strong>CMYK</strong>: porcentajes de tinta cian, magenta, amarilla y negra, como se imprime.</li></ul>
+<h2>Las fórmulas</h2>
+<code class="formula">L = (máx + mín) / 2 &nbsp;·&nbsp; S = (máx − mín) / (1 − |2L − 1|)<br>K = 1 − máx &nbsp;·&nbsp; C = (1 − R − K) / (1 − K), y lo mismo para M e Y</code>
+<p>R, G y B se pasan antes a valores de 0 a 1 dividiéndolos entre 255. El tono depende de qué canal es el máximo.</p>
+<h2>Ejemplo</h2>
+<p>#3A7BD5 es rgb(58, 123, 213). El máximo es el azul (0,835) y el mínimo el rojo (0,227): L = 53 %, S = 65 % y el tono es <strong>215°</strong>. En CMYK: K = 16 %, C = 73 %, M = 42 % e Y = 0 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La conversión a CMYK es la fórmula directa, sin perfil de color. Una imprenta usa perfiles ICC (como FOGRA39) que ajustan las tintas al papel, así que sus valores pueden diferir algo. Además, hay colores de pantalla muy saturados que no se pueden imprimir tal cual.</p>
+""",
+        "faq": [
+            ("¿Por qué el color impreso no se parece al de la pantalla?", "Porque la pantalla emite luz (RGB) y el papel la refleja con tintas (CMYK), y el rango de colores que se pueden imprimir es menor. Los azules y verdes muy vivos son los que más cambian."),
+            ("¿Qué diferencia hay entre HSL y HSV?", "En HSL, una luminosidad del 100 % es siempre blanco; en HSV, un brillo del 100 % es el color más puro. Por eso el mismo color tiene valores distintos en cada uno."),
+            ("¿Puedo escribir el HEX de 3 cifras?", "Sí: #39F se interpreta como #3399FF."),
+        ],
+        "relacionadas": ["hex-a-rgb", "contraste-color-wcag", "binario-decimal-hexadecimal"],
+    },
 ]

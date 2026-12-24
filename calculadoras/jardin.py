@@ -2061,4 +2061,108 @@ return out;
         ],
         "relacionadas": ["litros-deposito-cilindrico-horizontal", "pendiente-terreno-riego", "goteo-tiempo-riego", "deposito-agua-lluvia"],
     },
+    {
+        "slug": "riego-macetas-frecuencia",
+        "titulo": "Calculadora de riego de macetas: cuánta agua y cada cuántos días",
+        "titulo_seo": "Cuánto y cada cuánto regar una maceta según su tamaño y la época",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos litros echar a una maceta en cada riego y cada cuántos días regarla según su tamaño, la planta, la época del año y dónde está.",
+        "palabras": ["cuanto regar una maceta", "cada cuanto regar plantas", "riego macetas verano", "litros agua maceta", "frecuencia de riego", "regar plantas en maceta", "riego terraza"],
+        "intro": "Pon el diámetro y la altura de la maceta, y elige el tipo de planta, la época y dónde está. Es una guía para empezar: antes de regar, mete un dedo en la tierra; si los primeros centímetros están secos, toca regar.",
+        "campos": [
+            {"id": "d", "etiqueta": "Diámetro de la maceta (arriba)", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Altura de la maceta", "valor": 28, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "forma", "etiqueta": "Forma", "tipo": "opciones", "valor": "cono",
+             "opciones": [("cono", "Más estrecha abajo (la habitual)"), ("cil", "Recta (cilíndrica)"), ("cuad", "Cuadrada o jardinera (el diámetro es el lado)")]},
+            {"id": "pl", "etiqueta": "Tipo de planta", "tipo": "opciones", "valor": "normal",
+             "opciones": [("cactus", "Cactus y suculentas"), ("medit", "Aromáticas y mediterráneas (romero, lavanda)"), ("normal", "Plantas de flor y ornamentales"), ("huerto", "Hortalizas (tomate, pimiento, lechuga)")]},
+            {"id": "ep", "etiqueta": "Época", "tipo": "opciones", "valor": "verano",
+             "opciones": [("verano", "Verano"), ("prim", "Primavera u otoño"), ("inv", "Invierno")]},
+            {"id": "luz", "etiqueta": "Dónde está", "tipo": "opciones", "valor": "sol",
+             "opciones": [("sol", "Exterior a pleno sol"), ("semi", "Exterior en semisombra"), ("int", "Interior")]},
+            {"id": "n", "etiqueta": "Número de macetas iguales", "valor": 1, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.d > 0) || !(v.h > 0)) return "Pon el diámetro y la altura.";
+var V = v.forma === "cuad" ? v.d * v.d * v.h / 1000 : Math.PI * v.d * v.d / 4 * v.h / 1000 * (v.forma === "cono" ? 0.771 : 1);
+var dosis = V * 0.25;
+var dias = {verano: 2, prim: 4, inv: 8}[v.ep] * {cactus: 3, medit: 1.5, normal: 1, huerto: 0.7}[v.pl] * {sol: 0.8, semi: 1, int: 1.3}[v.luz] * Math.min(1.6, Math.max(0.6, Math.pow(V / 10, 0.3)));
+var cada = Math.max(1, Math.round(dias)), n = Math.max(1, Math.round(v.n || 1));
+return [["Agua en cada riego (litros)", dosis, "num"], ["Regar cada", cada === 1 ? "día" : cada + " días", "texto"], ["Volumen de tierra de la maceta (litros)", V, "num"],
+        ["Agua a la semana (litros)", dosis * 7 / cada * n, "num"], ["Agua al mes (litros)", dosis * 30 / cada * n, "num"]];
+""",
+        "explicacion": """
+<h2>Cuánta agua en cada riego</h2>
+<p>Una maceta se riega bien cuando el agua moja toda la tierra y empieza a salir un poco por el agujero de abajo. En un sustrato normal eso es aproximadamente la cuarta parte de su volumen:</p>
+<code class="formula">volumen = π · D² / 4 · altura (· 0,77 si es más estrecha abajo)<br>agua por riego ≈ 25 % del volumen</code>
+<h2>Cada cuántos días</h2>
+<p>Se parte de una frecuencia orientativa para una maceta de 10 litros con plantas de flor en semisombra: cada 2 días en verano, cada 4 en primavera y otoño y cada 8 en invierno. Se multiplica por 3 en cactus y suculentas, por 1,5 en mediterráneas y por 0,7 en hortalizas; por 0,8 a pleno sol y por 1,3 en interior. Las macetas pequeñas se secan antes: la frecuencia se ajusta con (volumen / 10)<sup>0,3</sup>.</p>
+<h2>Ejemplo</h2>
+<p>Una maceta de 30 cm de diámetro y 28 cm de alto, más estrecha abajo, tiene unos 15,3 litros de tierra. Necesita unos <strong>3,8 litros por riego</strong>. Con una planta de flor a pleno sol en verano, toca regar cada 2 días: unos 13 litros a la semana.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una guía para empezar, no un calendario fijo: el viento, el tipo de maceta (el barro seca más que el plástico) y el sustrato cambian mucho el resultado. Más plantas mueren por exceso de riego que por falta: si la tierra sigue húmeda a 2-3 cm de profundidad, espera un día más. En verano, riega a primera hora o al atardecer.</p>
+""",
+        "faq": [
+            ("¿Es mejor regar poco cada día o mucho de vez en cuando?", "Mucho de vez en cuando: un riego que empapa toda la tierra hace que las raíces crezcan hacia abajo. Los riegos cortos solo mojan la superficie."),
+            ("¿Hay que dejar el agua en el plato?", "No. Vacía el plato unos 15-30 minutos después de regar, salvo en pleno verano con plantas que beben mucho. El agua estancada pudre las raíces."),
+            ("¿Cuánto se riegan los cactus en invierno?", "Muy poco o nada si están en exterior y hace frío: una vez al mes o menos. Con la calculadora saldrá un riego cada 3-4 semanas, y aun así comprueba que la tierra esté totalmente seca."),
+        ],
+        "relacionadas": ["tierra-macetas-litros", "riego-jardin-litros", "goteo-tiempo-riego", "necesidades-riego-eto"],
+    },
+    {
+        "slug": "sombreo-malla-invernadero",
+        "titulo": "Calculadora de malla de sombreo para invernadero o pérgola",
+        "titulo_seo": "Malla de sombreo: porcentaje recomendado y metros para invernadero o pérgola",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los metros cuadrados de malla de sombreo para un invernadero, túnel o pérgola y el porcentaje de sombra que conviene según el cultivo o el uso.",
+        "palabras": ["malla de sombreo", "porcentaje malla sombreo", "malla sombreo invernadero", "cuantos metros de malla", "malla ocultacion pergola", "sombreo huerto verano", "malla 50 sombra"],
+        "intro": "Elige qué vas a cubrir y para qué, y pon sus medidas. Verás el porcentaje de sombreo recomendado y cuánta malla comprar, con un margen en cada lado para atarla.",
+        "campos": [
+            {"id": "uso", "etiqueta": "Para qué es", "tipo": "opciones", "valor": "hort",
+             "opciones": [("hort", "Hortalizas de verano (tomate, pimiento, pepino)"), ("hoja", "Lechugas, espinacas y hojas"), ("plant", "Semilleros, plantones y esquejes"), ("sombra", "Plantas de sombra (helechos, orquídeas, hostas)"), ("pers", "Zona de estar, pérgola o aparcamiento")]},
+            {"id": "est", "etiqueta": "Qué vas a cubrir", "tipo": "opciones", "valor": "plano",
+             "opciones": [("plano", "Techo plano (pérgola, umbráculo)"), ("tunel", "Invernadero de túnel (arco)")]},
+            {"id": "l", "etiqueta": "Largo", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "alt", "etiqueta": "Altura de los laterales a cubrir (0 si no)", "valor": 0, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"est": {"tunel": None}}},
+            {"id": "ext", "etiqueta": "¿Cubrir también los dos extremos del túnel?", "tipo": "opciones", "valor": "no",
+             "opciones": [("no", "No"), ("si", "Sí")],
+             "segun": {"est": {"plano": None}}},
+            {"id": "mg", "etiqueta": "Margen por cada lado para atarla", "valor": 20, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+var U = {hort: [30, 40], hoja: [40, 50], plant: [50, 50], sombra: [60, 70], pers: [70, 90]}[v.uso];
+if (!(v.l > 0) || !(v.a > 0)) return "Pon el largo y el ancho.";
+var m = (v.mg || 0) / 100, ancho, largo = v.l + 2 * m, extra = 0;
+if (v.est === "tunel") { ancho = Math.PI * v.a / 2 + 2 * m; if (v.ext === "si") extra = 2 * Math.PI * v.a * v.a / 8; }
+else { ancho = v.a + 2 * m; if (v.alt > 0) extra = 2 * (v.l + v.a) * v.alt; }
+var techo = ancho * largo;
+var rec = U[0] === U[1] ? U[0] + " %" : U[0] + " – " + U[1] + " %";
+return [["Malla necesaria (m²)", techo + extra, "num"], ["Sombreo recomendado", rec, "texto"], ["Pieza para el techo", largo.toFixed(2).replace(".", ",") + " m × " + ancho.toFixed(2).replace(".", ",") + " m", "texto"],
+        [v.est === "tunel" ? "Malla para los extremos (m²)" : "Malla para los laterales (m²)", extra, "num"], ["Luz que deja pasar", (100 - U[1]) + " – " + (100 - U[0]) + " %", "texto"]];
+""",
+        "explicacion": """
+<h2>Qué porcentaje de sombreo elegir</h2>
+<p>El porcentaje indica cuánta luz para la malla: una del 40 % deja pasar el 60 % del sol. Como guía orientativa:</p>
+<ul><li>Hortalizas de fruto en verano (tomate, pimiento, pepino): 30-40 %. Necesitan mucha luz; la malla solo evita quemaduras y golpes de calor.</li>
+<li>Lechugas, espinacas y hojas: 40-50 %, para que no se suban a flor con el calor.</li>
+<li>Semilleros, plantones y esquejes: en torno al 50 %.</li>
+<li>Plantas de sombra (helechos, orquídeas, hostas): 60-70 %.</li>
+<li>Personas, coches y zonas de estar: 70-90 %.</li></ul>
+<h2>Cuánta malla hace falta</h2>
+<code class="formula">techo plano = (largo + 2·margen) · (ancho + 2·margen)<br>túnel: ancho del arco = π · ancho / 2 + 2·margen · extremos = 2 · π · ancho² / 8<br>laterales = 2 · (largo + ancho) · altura</code>
+<p>En un túnel se supone un arco semicircular, el más habitual. Si tu túnel es más bajo, el arco real será algo más corto: mídelo con una cinta de un lado al otro por encima para afinar.</p>
+<h2>Ejemplo</h2>
+<p>Una pérgola de 5 × 4 m con 20 cm de margen en cada lado necesita una pieza de 5,40 × 4,40 m: <strong>23,76 m²</strong>. Para un huerto de tomates bajo esa pérgola, conviene una malla del 30-40 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En climas muy soleados (el sur de España en julio y agosto) se puede subir un escalón de sombreo; en zonas nubladas, bajarlo. La malla de color claro refleja más calor que la negra, que se calienta. Retírala en otoño para no quitar luz cuando las plantas la necesitan.</p>
+""",
+        "faq": [
+            ("¿Malla negra, verde o blanca?", "La negra es la más común y barata. La verde se integra mejor en jardines. La blanca o aluminizada refleja el sol y deja la zona algo más fresca, por eso se usa mucho en invernaderos."),
+            ("¿Las mallas de sombreo se estiran?", "Muy poco, pero se tensan con el viento. Pon ojales o refuerzos cada 50 cm y deja un margen para atarla, sin tensarla del todo, para que no se rasgue en un temporal."),
+            ("¿Cuánto bajan la temperatura?", "Bajo una malla del 50 % la temperatura del aire puede bajar unos grados, y la de las hojas y el suelo bastante más, porque reciben menos sol directo."),
+        ],
+        "relacionadas": ["invernadero-calefaccion", "vallado-finca", "produccion-huerto"],
+    },
 ]
