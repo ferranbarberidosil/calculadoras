@@ -1378,4 +1378,234 @@ return [["Puntos DOTS", d, "num"],
         ],
         "relacionadas": ["una-repeticion-maxima", "porcentajes-1rm", "vatios-por-kilo"],
     },
+    {
+        "slug": "escalada-grados-conversion",
+        "titulo": "Conversor de grados de escalada: francés, UIAA, YDS y británico",
+        "titulo_seo": "Equivalencia de grados de escalada: francés, UIAA, YDS y británico",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Escribe un grado de escalada deportiva (6a+, VII-, 5.10b…) y mira su equivalencia en la escala francesa, UIAA, americana (YDS) y británica técnica.",
+        "palabras": ["equivalencia grados escalada", "conversor grados escalada", "grado frances a yds", "grado uiaa", "6a escalada equivale", "tabla grados escalada", "5.10 escalada"],
+        "intro": "Escribe el grado tal como lo ves en la reseña: francés (6a+), UIAA en números romanos (VII-) o americano YDS (5.10b). La calculadora detecta la escala sola.",
+        "campos": [
+            {"id": "g", "etiqueta": "Grado de la vía", "tipo": "texto", "valor": "6a+", "ejemplo": "Por ejemplo: 6a+, 7b, VII-, VIII+, 5.10b o 5.12a"},
+        ],
+        "calculo": r"""
+var T = [["3","III","5.3","—"],["4a","IV-","5.4","—"],["4b","IV","5.5","4a"],["4c","IV+","5.6","4a"],
+ ["5a","V","5.7","4b"],["5b","V+","5.8","4c"],["5c","VI-","5.9","5a"],["6a","VI","5.10a","5a"],
+ ["6a+","VI+","5.10b","5b"],["6b","VII-","5.10c","5b"],["6b+","VII","5.10d","5c"],["6c","VII+","5.11a","5c"],
+ ["6c+","VIII-","5.11b","6a"],["7a","VIII","5.11d","6a"],["7a+","VIII+","5.12a","6a"],["7b","IX-","5.12b","6b"],
+ ["7b+","IX-","5.12c","6b"],["7c","IX","5.12d","6b"],["7c+","IX+","5.13a","6c"],["8a","X-","5.13b","6c"],
+ ["8a+","X","5.13c","6c"],["8b","X+","5.13d","7a"],["8b+","XI-","5.14a","7a"],["8c","XI","5.14b","7a"],
+ ["8c+","XI+","5.14c","7b"],["9a","XI+","5.14d","7b"],["9a+","XII-","5.15a","7b"],["9b","XII","5.15b","7b"],
+ ["9b+","XII+","5.15c","7b"],["9c","XIII-","5.15d","7b"]];
+var g = String(v.g || "").trim().toLowerCase().replace(/\s+/g, "").replace("−", "-");
+if (!g) return "Escribe un grado, por ejemplo 6a+, VII- o 5.10b.";
+var filas = [], escala = "";
+var yv = function (s) { var m = /^5\.(\d{1,2})([abcd])?$/.exec(s); if (!m) return NaN; var n = Number(m[1]); return n + (m[2] ? "abcd".indexOf(m[2]) * 0.25 : (n >= 10 ? 0.375 : 0)); };
+if (/^5\.\d/.test(g)) {
+  escala = "americana (YDS)";
+  var x = yv(g); if (isNaN(x)) return "No reconozco ese grado YDS. Escríbelo como 5.9, 5.10a o 5.12c.";
+  var mejor = 1e9;
+  for (var i = 0; i < T.length; i++) { var d = Math.abs(yv(T[i][2]) - x); if (d < mejor - 1e-9) { mejor = d; filas = [T[i]]; } else if (Math.abs(d - mejor) < 1e-9) filas.push(T[i]); }
+} else if (/^[ivx]+[+-]?$/.test(g)) {
+  escala = "UIAA";
+  for (var i = 0; i < T.length; i++) if (T[i][1].toLowerCase() === g) filas.push(T[i]);
+  if (!filas.length) { var base = g.replace(/[+-]$/, ""); for (var i = 0; i < T.length; i++) if (T[i][1].toLowerCase().replace(/[+-]$/, "") === base) filas.push(T[i]); }
+} else {
+  escala = "francesa";
+  for (var i = 0; i < T.length; i++) if (T[i][0] === g) filas.push(T[i]);
+  if (!filas.length && /^[3-9]$/.test(g)) for (var i = 0; i < T.length; i++) if (T[i][0].charAt(0) === g) filas.push(T[i]);
+}
+if (!filas.length) return "No reconozco ese grado. Escribe un grado francés (6a+), UIAA (VII-) o YDS (5.10b), entre el 3 y el 9c.";
+var une = function (k) { var u = []; for (var i = 0; i < filas.length; i++) if (u.indexOf(filas[i][k]) < 0) u.push(filas[i][k]); return u.join(" / "); };
+return [["Grado francés", une(0), "texto"], ["UIAA", une(1), "texto"], ["Americano (YDS)", une(2), "texto"],
+        ["Británico técnico (aprox.)", une(3), "texto"], ["Escala detectada", escala, "texto"]];
+""",
+        "explicacion": """
+<h2>Las escalas más usadas</h2>
+<ul>
+<li><strong>Francesa:</strong> la de la escalada deportiva en España y casi toda Europa. Va de 3 a 9c, con letras a, b, c y el signo +.</li>
+<li><strong>UIAA:</strong> números romanos con + y −. Se usa mucho en Alemania, Austria y en vías clásicas de montaña.</li>
+<li><strong>YDS (Yosemite Decimal System):</strong> la americana. Las vías de escalada van de 5.0 a 5.15d; desde 5.10 se divide en a, b, c y d.</li>
+<li><strong>Británica técnica:</strong> 4a, 4b, 5a… mide el paso más difícil. En el Reino Unido se combina con un grado de compromiso (VS, E1, E2…) que depende de los seguros, y que esta tabla no incluye.</li>
+</ul>
+<h2>Cómo se usa la tabla</h2>
+<p>Cada fila agrupa grados de dificultad parecida. Por ejemplo, un <strong>6a+</strong> francés equivale a un VI+ UIAA, a un 5.10b americano y a un 5b británico técnico. Si un grado UIAA o YDS cae entre dos grados franceses, verás los dos (por ejemplo, IX− da 7b / 7b+).</p>
+<h2>Son equivalencias aproximadas</h2>
+<p>No hay una conversión oficial: cada escala nació en una zona con su roca y su estilo, y las tablas que publican las federaciones y las guías varían medio grado. Úsala para orientarte al escalar en otro país, no como una equivalencia exacta.</p>
+""",
+        "faq": [
+            ("¿Un 6a francés es lo mismo que un 5.10a?", "Aproximadamente sí. En la mayoría de tablas el 6a francés se sitúa entre el 5.9 y el 5.10a americanos, y el VI UIAA."),
+            ("¿Sirve para bloque (boulder)?", "No. El bloque tiene sus propias escalas (Fontainebleau, con mayúsculas como 6A, y la V americana) y no equivalen a los grados de vía."),
+            ("¿Por qué el grado británico no tiene la E?", "Porque el grado E1, E2… depende de lo expuesta y protegida que sea la vía, no solo de la dificultad del paso. Aquí solo se muestra el grado técnico."),
+        ],
+        "relacionadas": ["desnivel-tiempo-ruta", "peso-mochila-senderismo", "vatios-por-kilo"],
+    },
+    {
+        "slug": "subida-puerto-ciclismo",
+        "titulo": "Calculadora de tiempo de subida a un puerto en bici según tus vatios",
+        "titulo_seo": "Tiempo de subida a un puerto en bici: vatios, peso y pendiente",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto tardas en subir un puerto en bicicleta según tu potencia en vatios, tu peso, el de la bici, la longitud y la pendiente media.",
+        "palabras": ["tiempo subida puerto bici", "calculadora vatios subida", "cuanto tardo en subir un puerto", "velocidad subida ciclismo", "vam ciclismo", "potencia subida puerto"],
+        "intro": "Pon la potencia media que puedes mantener en la subida, tu peso y el de la bici, y los datos del puerto (longitud y pendiente media).",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia media", "valor": 250, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "mc", "etiqueta": "Tu peso (con ropa y casco)", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "mb", "etiqueta": "Peso de la bici", "valor": 8, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "km", "etiqueta": "Longitud de la subida", "valor": 10, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "p", "etiqueta": "Pendiente media", "valor": 7, "paso": "any", "min": 0, "max": 30, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.w > 0) || !(v.mc > 0) || !(v.km > 0)) return "Pon tu potencia, tu peso y la longitud de la subida.";
+if (!(v.p >= 0) || v.p > 30) return "Pon una pendiente media entre 0 y 30 %.";
+var m = v.mc + (v.mb > 0 ? v.mb : 0), th = Math.atan(v.p / 100), g = 9.81, crr = 0.005, cda = 0.4, rho = 1.1, ef = 0.975;
+var F = m * g * (Math.sin(th) + crr * Math.cos(th)), P = v.w * ef;
+var lo = 0, hi = 40;
+for (var i = 0; i < 100; i++) { var x = (lo + hi) / 2; if (F * x + 0.5 * rho * cda * x * x * x > P) hi = x; else lo = x; }
+var vel = (lo + hi) / 2, t = v.km * 1000 / vel, desn = v.km * 1000 * Math.sin(th);
+var h = Math.floor(t / 3600), mi = Math.floor(t % 3600 / 60), s = Math.round(t % 60); if (s === 60) { mi++; s = 0; } if (mi === 60) { h++; mi = 0; }
+return [["Tiempo de subida", (h ? h + " h " : "") + mi + " min " + s + " s", "texto"],
+        ["Velocidad media (km/h)", vel * 3.6, "num"],
+        ["Desnivel aproximado (m)", desn, "int"],
+        ["Velocidad de ascenso, VAM (m/h)", desn / t * 3600, "int"],
+        ["Tu potencia por kilo (W/kg)", v.w / v.mc, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La potencia que llega a la rueda (descontando un 2,5 % de pérdidas en la transmisión) se gasta en vencer la gravedad, la rodadura y el aire:</p>
+<code class="formula">P · 0,975 = v · m · g · (sen θ + Crr · cos θ) + ½ · ρ · CdA · v³</code>
+<p>m es tu peso más el de la bici, θ el ángulo de la pendiente, Crr = 0,005 (buen asfalto), CdA = 0,4 m² (postura de subida, manos arriba) y ρ = 1,1 kg/m³ (aire a media montaña). La calculadora busca la velocidad v que cumple la igualdad y divide la distancia entre ella.</p>
+<h2>Ejemplo</h2>
+<p>Con 250 W, 70 kg de ciclista y 8 kg de bici, en 10 km al 7 %: la gravedad y la rodadura piden unos 57 N, y la velocidad que cuadra es de unos 4,0 m/s (14,4 km/h). La subida se hace en unos <strong>41 minutos y medio</strong>, con una VAM de unos 1.000 m/h.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En pendientes fuertes casi toda la potencia se va en subir peso, por eso los vatios por kilo mandan. El resultado supone una pendiente constante y sin viento; con rampas irregulares, viento en contra o mal asfalto tardarás algo más.</p>
+""",
+        "faq": [
+            ("¿Qué potencia pongo si no tengo potenciómetro?", "Puedes estimarla con tu FTP: en un puerto de 30 a 60 minutos se suele mantener entre el 90 y el 100 % del FTP. Si no conoces tu FTP, usa tiempos de subidas que ya hayas hecho para ajustar."),
+            ("¿Cuánto gano bajando 1 kg de la bici?", "En una subida de 40 minutos al 7 %, cada kilo menos (de bici o de ciclista) ahorra unos 20 a 30 segundos con 250 W."),
+            ("¿Qué es la VAM?", "La velocidad de ascenso media: los metros de desnivel que subes en una hora. Los ciclistas aficionados en forma suelen estar entre 800 y 1.200 m/h."),
+        ],
+        "relacionadas": ["vatios-por-kilo", "ftp-zonas-potencia", "desarrollo-bicicleta", "calorias-ciclismo"],
+    },
+    {
+        "slug": "presion-neumaticos-bicicleta",
+        "titulo": "Calculadora de presión de neumáticos de bicicleta según peso y ancho",
+        "titulo_seo": "Presión de las ruedas de la bici según tu peso y el ancho de la cubierta",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la presión orientativa de la rueda delantera y trasera de tu bici de carretera o gravel según tu peso, el de la bici y el ancho de la cubierta.",
+        "palabras": ["presion neumaticos bicicleta", "presion ruedas bici", "cuanta presion llevar bici", "presion cubierta 28 mm", "psi bicicleta carretera", "presion gravel peso"],
+        "intro": "Pon tu peso, el de la bici con lo que lleves encima y el ancho real de las cubiertas. Verás la presión para la rueda delantera y la trasera.",
+        "campos": [
+            {"id": "mc", "etiqueta": "Tu peso (con ropa)", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "mb", "etiqueta": "Peso de la bici con bidones y bolsas", "valor": 9, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "w", "etiqueta": "Ancho de la cubierta", "valor": 28, "paso": "any", "min": 18, "max": 60, "unidad": "mm"},
+            {"id": "rep", "etiqueta": "Reparto del peso", "tipo": "opciones", "valor": "40",
+             "opciones": [("40", "Carretera: 40 % delante y 60 % detrás"), ("45", "Gravel o cicloturismo: 45 % y 55 %")]},
+        ],
+        "calculo": r"""
+if (!(v.mc > 0) || !(v.w > 0)) return "Pon tu peso y el ancho de la cubierta.";
+if (v.w < 20 || v.w > 50) return "La fórmula vale para cubiertas de 20 a 50 mm de ancho (carretera y gravel).";
+var tot = v.mc + (v.mb > 0 ? v.mb : 0), fd = Number(v.rep) / 100, lb = 2.20462;
+var psi = function (kg) { return 600 * kg * lb / (v.w * v.w) + 0.75 * v.w - 25; };
+var d = psi(tot * fd), t = psi(tot * (1 - fd));
+return [["Rueda trasera (psi)", t, "int"], ["Rueda trasera (bar)", t * 0.0689476, "num"],
+        ["Rueda delantera (psi)", d, "int"], ["Rueda delantera (bar)", d * 0.0689476, "num"],
+        ["Peso total sobre las ruedas (kg)", tot, "num"]];
+""",
+        "explicacion": """
+<h2>De dónde sale la presión</h2>
+<p>El método clásico es el de Frank Berto: elegir la presión con la que la cubierta se aplasta un 15 % de su altura con el peso que soporta. Así rueda bien, agarra y no pellizca la cámara. Su tabla se resume en esta fórmula aproximada:</p>
+<code class="formula">presión (psi) = 600 · carga (lb) / ancho² (mm) + 0,75 · ancho − 25</code>
+<p>La carga de cada rueda es el peso total (ciclista y bici) por su reparto: en carretera, alrededor de un 40 % delante y un 60 % detrás. 1 kg son 2,2046 lb y 1 psi son 0,0689 bar.</p>
+<h2>Ejemplo</h2>
+<p>75 kg de ciclista y 9 kg de bici son 84 kg. Detrás van 50,4 kg (111 lb); con cubiertas de 28 mm: 600 · 111 / 784 + 21 − 25 = <strong>81 psi (5,6 bar)</strong>. Delante, con 33,6 kg (74 lb), salen unos 53 psi (3,6 bar).</p>
+<h2>Cómo ajustarla</h2>
+<p>Es un punto de partida. Las cubiertas tubeless y las llantas anchas modernas suelen ir bien con un 10-15 % menos; en asfalto roto o con lluvia, baja algo más. No pases nunca de la presión máxima marcada en la cubierta ni en la llanta.</p>
+""",
+        "faq": [
+            ("¿Por qué detrás va más presión?", "Porque la rueda trasera soporta más peso: en una bici de carretera, alrededor del 60 % del total."),
+            ("¿Vale para tubeless?", "Sí como referencia, pero sin cámara no hay riesgo de pellizco y se suele rodar un 10-15 % por debajo, con más comodidad y agarre."),
+            ("¿Vale para bicis de montaña?", "No del todo: con cubiertas de más de 2 pulgadas (unos 50 mm) se usan presiones mucho más bajas, que dependen del terreno y del tipo de carcasa."),
+        ],
+        "relacionadas": ["desarrollo-bicicleta", "calorias-ciclismo", "subida-puerto-ciclismo"],
+    },
+    {
+        "slug": "salto-vertical-potencia",
+        "titulo": "Calculadora de potencia de piernas con el salto vertical (fórmula de Sayers)",
+        "titulo_seo": "Potencia del salto vertical: fórmulas de Sayers y Lewis",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la potencia máxima de tus piernas en vatios a partir de la altura de tu salto vertical y tu peso, con las fórmulas de Sayers y de Lewis.",
+        "palabras": ["potencia salto vertical", "formula sayers", "salto vertical vatios", "potencia piernas salto", "test salto vertical", "formula lewis salto"],
+        "intro": "Mide cuántos centímetros subes en un salto vertical con contramovimiento (el típico salto de pie, bajando un poco antes de saltar) y pon tu peso.",
+        "campos": [
+            {"id": "h", "etiqueta": "Altura del salto", "valor": 40, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "m", "etiqueta": "Tu peso", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.h > 0) || !(v.m > 0)) return "Pon la altura del salto en centímetros y tu peso.";
+if (v.h > 120) return "Revisa la altura: pon los centímetros que sube tu cuerpo, no la altura que alcanzas con la mano.";
+var say = 60.7 * v.h + 45.3 * v.m - 2055, lew = Math.sqrt(4.9) * v.m * Math.sqrt(v.h / 100) * 9.81;
+if (!(say > 0)) return "Con estos datos la fórmula de Sayers no da un resultado válido. Revisa la altura y el peso.";
+return [["Potencia máxima, Sayers (W)", say, "int"], ["Potencia por kilo, Sayers (W/kg)", say / v.m, "num"],
+        ["Potencia media, Lewis (W)", lew, "int"], ["Velocidad de despegue (m/s)", Math.sqrt(2 * 9.81 * v.h / 100), "num"]];
+""",
+        "explicacion": """
+<h2>Las fórmulas</h2>
+<p>Sayers y sus colaboradores (1999) ajustaron con plataformas de fuerza una ecuación que estima la potencia pico de las piernas a partir del salto y el peso. La fórmula de Lewis, más antigua, da una potencia media del despegue y sale mucho más baja:</p>
+<code class="formula">Sayers: P (W) = 60,7 · altura (cm) + 45,3 · peso (kg) − 2.055<br>Lewis: P (W) = √4,9 · peso · √altura (m) · 9,81</code>
+<h2>Ejemplo</h2>
+<p>Con un salto de 40 cm y 75 kg: Sayers da 60,7 · 40 + 45,3 · 75 − 2.055 = <strong>3.771 W</strong>, unos 50 W/kg. Lewis da √4,9 · 75 · √0,40 · 9,81 = 1.030 W. La velocidad al despegar es √(2 · 9,81 · 0,40) = 2,8 m/s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Usa siempre la misma fórmula y el mismo tipo de salto para comparar tu evolución. Como referencia orientativa, en adultos activos un salto con contramovimiento de 30 a 40 cm es habitual en hombres y de 20 a 30 cm en mujeres; los deportistas de saltos y velocidad superan a menudo los 50 cm.</p>
+""",
+        "faq": [
+            ("¿Cómo mido la altura del salto?", "Lo más fácil es con una app que cronometra el tiempo de vuelo en vídeo o con una alfombra de contacto. También puedes marcar en la pared hasta dónde llegas de pie y saltando, y restar."),
+            ("¿Por qué Lewis da mucho menos que Sayers?", "Porque miden cosas distintas: Sayers estima la potencia pico (el instante de máximo empuje) y Lewis una potencia media. No se deben mezclar."),
+            ("¿Puedo usar el salto con impulso de brazos?", "La fórmula de Sayers se hizo con saltos con contramovimiento. Si balanceas los brazos saltarás más y la potencia saldrá algo inflada."),
+        ],
+        "relacionadas": ["vatios-por-kilo", "una-repeticion-maxima", "indice-masa-libre-grasa"],
+    },
+    {
+        "slug": "ritmo-carrera-desnivel",
+        "titulo": "Calculadora de ritmo equivalente en llano para carreras con desnivel",
+        "titulo_seo": "Ritmo equivalente en llano con desnivel: kilómetros esfuerzo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Convierte tu tiempo en una carrera de trail o con cuestas en kilómetros esfuerzo y en el ritmo equivalente que llevarías en llano.",
+        "palabras": ["ritmo equivalente llano", "kilometros esfuerzo", "km esfuerzo trail", "ritmo con desnivel", "ritmo trail running", "desnivel positivo ritmo"],
+        "intro": "Pon la distancia, el desnivel positivo acumulado y el tiempo que tardaste (o el que quieres hacer). Verás tu ritmo real y el que equivale en llano.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia", "valor": 21, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "d", "etiqueta": "Desnivel positivo acumulado", "valor": 1000, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "h", "etiqueta": "Horas", "valor": 2, "paso": 1, "min": 0, "unidad": "h"},
+            {"id": "mi", "etiqueta": "Minutos", "valor": 30, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s", "etiqueta": "Segundos", "valor": 0, "paso": 1, "min": 0, "unidad": "s"},
+        ],
+        "calculo": r"""
+var t = (v.h || 0) * 3600 + (v.mi || 0) * 60 + (v.s || 0), d = v.d > 0 ? v.d : 0;
+if (!(v.km > 0) || !(t > 0)) return "Pon la distancia y el tiempo.";
+var ke = v.km + d / 100;
+var r = function (sk) { var x = Math.round(sk), m = Math.floor(x / 60), s = x % 60; return m + ":" + (s < 10 ? "0" : "") + s + " min/km"; };
+var hms = function (x) { x = Math.round(x); var h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60), s = x % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s; };
+return [["Ritmo equivalente en llano", r(t / ke), "texto"], ["Kilómetros esfuerzo", ke, "num"],
+        ["Tu ritmo real", r(t / v.km), "texto"],
+        ["Tiempo equivalente para la misma distancia en llano", hms(t / ke * v.km), "texto"],
+        ["Desnivel por kilómetro (m/km)", d / v.km, "int"]];
+""",
+        "explicacion": """
+<h2>Los kilómetros esfuerzo</h2>
+<p>En trail se compara la dureza de carreras distintas sumando a la distancia un kilómetro por cada 100 metros de desnivel positivo. Es el criterio que usa la ITRA (la asociación internacional de trail running) para clasificar las carreras:</p>
+<code class="formula">km esfuerzo = km + desnivel positivo (m) / 100<br>ritmo equivalente en llano = tiempo / km esfuerzo</code>
+<h2>Ejemplo</h2>
+<p>Una carrera de 21 km con 1.000 m de desnivel positivo son 21 + 10 = <strong>31 km esfuerzo</strong>. Si tardas 2 h 30 min (150 minutos), tu ritmo real es de 7:09 min/km, pero el equivalente en llano es 150 / 31 = <strong>4:50 min/km</strong>: en una carrera llana de 21 km harías unas 1:41:36.</p>
+<h2>Limitaciones</h2>
+<p>Es una regla sencilla: no tiene en cuenta las bajadas técnicas, la altitud, el barro ni el calor, que pueden ralentizarte mucho. Sirve para comparar carreras y planificar ritmos, no para predecir un tiempo exacto.</p>
+""",
+        "faq": [
+            ("¿Y el desnivel negativo?", "La regla de la ITRA solo suma el positivo. Las bajadas cuestan menos energía, aunque en terreno técnico también te frenan."),
+            ("¿Sirve para planificar una carrera de montaña?", "Sí: divide tu tiempo objetivo entre los km esfuerzo de la carrera y compáralo con tu ritmo en llano para ver si es realista."),
+            ("¿Qué desnivel es mucho?", "Por encima de 50 m por kilómetro la carrera ya es claramente de montaña; por encima de 80-100 m/km hay muchos tramos en los que casi todo el mundo camina."),
+        ],
+        "relacionadas": ["desnivel-tiempo-ruta", "prediccion-tiempo-maraton", "ritmo-series-entrenamiento"],
+    },
 ]

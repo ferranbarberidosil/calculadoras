@@ -972,3 +972,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] ratio-sortino — publicada el 2026-12-24
 - [x] volatilidad-anualizada — publicada el 2026-12-24
 - [x] rentabilidad-exigida-capm — publicada el 2026-12-24
+- [x] escalada-grados-conversion — publicada el 2026-12-24
+- [x] subida-puerto-ciclismo — publicada el 2026-12-24
+- [x] presion-neumaticos-bicicleta — publicada el 2026-12-24
+- [x] salto-vertical-potencia — publicada el 2026-12-24
+- [x] ritmo-carrera-desnivel — publicada el 2026-12-24

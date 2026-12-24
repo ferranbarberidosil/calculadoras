@@ -162,11 +162,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] puntuacion-decatlon — puntos de cada prueba del decatlón con las fórmulas de World Athletics (deporte-y-entrenamiento)
 - [x] swolf-natacion — SWOLF y distancia por brazada en natación (deporte-y-entrenamiento)
 - [x] puntos-dots-powerlifting — puntos DOTS de powerlifting según el peso corporal y el total (deporte-y-entrenamiento)
-- [ ] escalada-grados-conversion — equivalencia de grados de escalada: francés, UIAA, YDS y británico (deporte-y-entrenamiento)
-- [ ] subida-puerto-ciclismo — tiempo para subir un puerto según los vatios, el peso y la pendiente (deporte-y-entrenamiento)
-- [ ] presion-neumaticos-bicicleta — presión de las ruedas de la bici según el peso y el ancho de la cubierta (deporte-y-entrenamiento)
-- [ ] salto-vertical-potencia — potencia de piernas a partir del salto vertical (fórmula de Sayers) (deporte-y-entrenamiento)
-- [ ] ritmo-carrera-desnivel — ritmo equivalente en llano de una carrera con cuestas (deporte-y-entrenamiento)
+- [x] escalada-grados-conversion — equivalencia de grados de escalada: francés, UIAA, YDS y británico (deporte-y-entrenamiento)
+- [x] subida-puerto-ciclismo — tiempo para subir un puerto según los vatios, el peso y la pendiente (deporte-y-entrenamiento)
+- [x] presion-neumaticos-bicicleta — presión de las ruedas de la bici según el peso y el ancho de la cubierta (deporte-y-entrenamiento)
+- [x] salto-vertical-potencia — potencia de piernas a partir del salto vertical (fórmula de Sayers) (deporte-y-entrenamiento)
+- [x] ritmo-carrera-desnivel — ritmo equivalente en llano de una carrera con cuestas (deporte-y-entrenamiento)
 
 ### Jardín, huerto y campo (jardin-y-campo)
 
