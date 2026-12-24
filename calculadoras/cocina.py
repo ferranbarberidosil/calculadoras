@@ -4226,4 +4226,81 @@ return r;
         ],
         "relacionadas": ["turron-casero-proporciones", "galletas-caseras-cantidades", "cantidad-turron-navidad-personas", "escalar-receta"],
     },
+    {
+        "slug": "cantidad-tapas-por-persona",
+        "titulo": "Calculadora de tapas y raciones por persona",
+        "titulo_seo": "Cuántas tapas o raciones pedir o preparar según los comensales",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas tapas o raciones pedir en el bar o preparar en casa según los adultos, los niños y si es un aperitivo o toda la comida o cena.",
+        "palabras": ["cuantas tapas por persona", "cuantas raciones pedir para 4", "cena de tapas cantidades", "raciones para compartir por persona", "picoteo para invitados cantidad", "tapeo cuantas raciones"],
+        "intro": "Pon cuántos adultos y niños sois y si las tapas son un aperitivo antes de comer o la comida o cena entera. Una ración para compartir equivale más o menos a 4 tapas.",
+        "campos": [
+            {"id": "a", "etiqueta": "Adultos", "valor": 6, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 0, "paso": 1, "min": 0},
+            {"id": "m", "etiqueta": "Tipo de comida", "tipo": "opciones", "valor": "7",
+             "opciones": [("3", "Aperitivo antes de comer (3 tapas por adulto)"), ("5", "Picoteo ligero (5 tapas)"), ("7", "Comida o cena de tapas (7 tapas)"), ("9", "Comida o cena con mucho apetito (9 tapas)")]},
+        ],
+        "calculo": r"""
+if (!(v.a >= 0) || !(v.ni >= 0) || v.a + v.ni <= 0) return "Pon cuántas personas sois.";
+var tpa = Number(v.m), eq = v.a + v.ni * 0.5, tapas = Math.ceil(eq * tpa), rac = Math.ceil(tapas / 4);
+var variedad = Math.min(12, Math.max(3, Math.ceil(rac * 0.8)));
+return [["Tapas en total", tapas, "int"], ["Raciones para compartir", rac, "int"], ["Platos distintos recomendados", variedad, "int"],
+        ["Barras de pan", Math.ceil(eq * (tpa >= 7 ? 0.25 : 0.15)), "int"], ["Tapas por adulto", tpa, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuenta cuántas tapas come cada adulto según el tipo de comida: unas <strong>3 en un aperitivo</strong> antes de comer, 5 en un picoteo ligero y <strong>unas 7 si las tapas son la comida o la cena</strong> (9 si hay mucho apetito o gente joven). Cada niño cuenta como medio adulto.</p>
+<code class="formula">tapas = (adultos + niños × 0,5) × tapas por adulto<br>raciones = tapas ÷ 4 (redondeando hacia arriba)</code>
+<p>Una ración para compartir (un plato de patatas bravas, de calamares, de croquetas…) equivale a unas 4 tapas. Se recomienda que haya variedad: más o menos tantos platos distintos como el 80 % de las raciones, hasta 12.</p>
+<h2>Ejemplo</h2>
+<p>6 adultos que cenan de tapas: 6 × 7 = <strong>42 tapas</strong>, que son unas 11 raciones para compartir. Con 9 platos distintos y 2 barras de pan iréis bien.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el bar es mejor pedir en dos tandas: primero el 70 % de las raciones y luego lo que apetezca. Si hay platos contundentes (huevos rotos, carne, tortilla), quita alguna ración; si casi todo es ligero (ensaladilla, pimientos, aceitunas), añade una o dos.</p>
+""",
+        "faq": [
+            ("¿Cuántas raciones se piden para 4 personas?", "Si es la cena, unas 7 raciones para compartir; si es un aperitivo antes de comer, 3 raciones bastan."),
+            ("¿Cuántas tapas come una persona?", "En un aperitivo, 2 o 3. Si las tapas son la comida o la cena, entre 6 y 8 por adulto."),
+            ("¿Qué diferencia hay entre tapa, media ración y ración?", "La tapa es una porción para una persona; la media ración, para dos o tres, y la ración, para compartir entre tres o cuatro."),
+        ],
+        "relacionadas": ["canapes-por-persona", "cantidad-croquetas-bechamel", "coste-receta-racion", "cantidad-sangria-jarra"],
+    },
+    {
+        "slug": "cantidad-legumbres-por-persona",
+        "titulo": "Calculadora de legumbres por persona: lentejas, garbanzos y alubias",
+        "titulo_seo": "Cuántos gramos de lentejas, garbanzos o alubias por persona",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos gramos de lentejas, garbanzos o alubias en seco poner por persona, lo que pesarán cocidas y cuántos botes de conserva equivalen.",
+        "palabras": ["cuantos gramos de lentejas por persona", "garbanzos por persona en seco", "alubias por persona gramos", "cuanto pesan las lentejas cocidas", "legumbres en seco cuanto crecen", "botes de garbanzos por persona"],
+        "intro": "Elige la legumbre, cuántas personas sois y si es el plato principal o una guarnición o ensalada.",
+        "campos": [
+            {"id": "l", "etiqueta": "Legumbre", "tipo": "opciones", "valor": "len",
+             "opciones": [("len", "Lentejas"), ("gar", "Garbanzos"), ("alu", "Alubias o judías"), ("gui", "Guisantes secos o habas secas")]},
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "u", "etiqueta": "Cómo se sirven", "tipo": "opciones", "valor": "80",
+             "opciones": [("80", "Plato principal, guiso o potaje (80 g en seco)"), ("60", "Primer plato ligero (60 g)"), ("40", "Guarnición, ensalada o hummus (40 g)")]},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Pon cuántas personas sois.";
+var x = {len: 2.5, gar: 2.3, alu: 2.5, gui: 2.2}[v.l], seco = v.p * Number(v.u), coc = seco * x;
+return [["Legumbre en seco (g)", seco, "int"], ["Peso ya cocida (g)", coc, "int"], ["Cocida por persona (g)", coc / v.p, "int"],
+        ["Botes de conserva de 400 g (240 g escurridos)", Math.ceil(coc / 240), "int"], ["Agua para el remojo (litros)", v.l === "len" ? 0 : seco * 3 / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo habitual es poner <strong>80 g de legumbre en seco por persona</strong> en un guiso o potaje que es el plato principal (de 70 a 100 g según el apetito), unos 60 g en un primer plato y 40 g en una guarnición, una ensalada o un hummus.</p>
+<p>Al cocerse absorben agua y pesan más: las lentejas y las alubias, unas <strong>2,5 veces</strong> lo que pesaban en seco; los garbanzos, unas 2,3 veces, y los guisantes o habas secas, unas 2,2.</p>
+<code class="formula">seco = personas × gramos por persona<br>cocida = seco × factor de la legumbre</code>
+<p>Un bote de conserva de 400 g trae unos 240 g de legumbre escurrida. El remojo (8–12 horas para garbanzos y alubias) se hace con unas 3 veces su peso de agua; las lentejas no lo necesitan.</p>
+<h2>Ejemplo</h2>
+<p>Unas lentejas para 4 como plato principal: 4 × 80 = <strong>320 g en seco</strong>, que cocidas pesan unos 800 g, 200 g por persona. Equivalen a 4 botes de conserva.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el guiso lleva mucha verdura, chorizo o patata, puedes bajar a 60–70 g por persona. Las legumbres cocidas se conservan 3 o 4 días en la nevera y se pueden congelar con su caldo.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de lentejas por persona?", "Unos 80 g en seco si son el plato principal, y de 40 a 60 g si son un primero ligero o una guarnición."),
+            ("¿Cuánto pesan 100 g de garbanzos cocidos?", "100 g de garbanzos secos pesan unos 230 g una vez cocidos."),
+            ("¿Cuántas personas comen con un bote de garbanzos?", "Un bote de 400 g trae unos 240 g escurridos: da para 1 o 2 personas como plato principal, o para 3 o 4 en ensalada."),
+        ],
+        "relacionadas": ["coccion-legumbres", "olla-express-tiempos", "cantidad-cocido-madrileno-personas", "escalar-receta"],
+    },
 ]

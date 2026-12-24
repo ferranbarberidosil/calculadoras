@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] cantidad-tapas-por-persona — cuántas tapas o raciones pedir o preparar según los comensales y si es comida o picoteo (cocina-y-recetas)
-- [ ] cantidad-legumbres-por-persona — gramos de lentejas, garbanzos o alubias en seco por persona y lo que pesan cocidas (cocina-y-recetas)
-- [ ] calorias-voleibol-balonmano — calorías jugando al voleibol, vóley playa o balonmano según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] carbohidratos-geles-carrera — gramos de hidratos, geles y bebida para una maratón, un trail o una ruta en bici según la duración (deporte-y-entrenamiento)
-- [ ] tiempo-ruta-btt-desnivel — tiempo de una ruta en bicicleta de montaña según los kilómetros, el desnivel y el nivel (deporte-y-entrenamiento)
 - [ ] calorias-aquagym — calorías en una clase de aquagym o de natación suave según el peso y la intensidad (deporte-y-entrenamiento)
 - [ ] produccion-melocotonero-kilos — kilos de melocotones o nectarinas por árbol y por hectárea según la edad y el marco (jardin-y-campo)
 - [ ] produccion-manzano-kilos — kilos de manzanas por árbol y por hectárea según el patrón y la edad (jardin-y-campo)
@@ -33,6 +28,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] cantidad-tapas-por-persona — publicada el 2026-12-25
+- [x] cantidad-legumbres-por-persona — publicada el 2026-12-25
+- [x] calorias-voleibol-balonmano — publicada el 2026-12-25
+- [x] carbohidratos-geles-carrera — publicada el 2026-12-25
+- [x] tiempo-ruta-btt-desnivel — publicada el 2026-12-25
 - [x] calor-combustion-combustibles — publicada el 2026-12-25
 - [x] potencia-salto-agua-hidraulica — publicada el 2026-12-25
 - [x] calor-conduccion-pared-fourier — publicada el 2026-12-25

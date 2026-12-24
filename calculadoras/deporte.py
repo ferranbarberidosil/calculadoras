@@ -3781,4 +3781,135 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-padel-tenis", "calorias-saltar-comba", "calorias-futbol-baloncesto", "hidratacion-deporte"],
     },
+    {
+        "slug": "calorias-voleibol-balonmano",
+        "titulo": "Calorías jugando al voleibol, vóley playa o balonmano",
+        "titulo_seo": "Calorías que se queman jugando al voleibol, vóley playa o balonmano",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas jugando al voleibol, al vóley playa o al balonmano según tu peso, los minutos de juego y si es recreativo o de competición.",
+        "palabras": ["calorias voleibol", "calorias voley playa", "calorias balonmano", "cuantas calorias se queman jugando al voleibol", "mets voleibol", "gasto calorico balonmano partido"],
+        "intro": "Pon tu peso, el tiempo de juego y el deporte. Si en el partido estás mucho rato en el banquillo, pon solo los minutos que juegas.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Tiempo de juego", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "dep", "etiqueta": "Deporte", "tipo": "opciones", "valor": "6",
+             "opciones": [("3", "Voleibol recreativo, entre amigos"), ("6", "Voleibol de competición en pista"), ("8", "Vóley playa"),
+                          ("8.1", "Balonmano recreativo o entrenamiento"), ("12", "Balonmano de competición, partido")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon cuánto tiempo juegas.";
+var met = Math.round(Number(v.dep)), kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): el <strong>voleibol recreativo</strong> vale 3 METs, el <strong>voleibol de competición</strong> en pista 6, el <strong>vóley playa</strong> 8, el <strong>balonmano</strong> en equipo 8 y el balonmano de competición, con el juego continuo de un partido, 12. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que juega una hora de voleibol de competición: 6 × 70 × 1 = <strong>420 kcal</strong>. En vóley playa, por correr y saltar en la arena, serían 8 × 70 = 560 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son medias que incluyen las pausas normales del juego. En el voleibol hay muchas paradas entre puntos, por eso gasta menos que el balonmano, que es casi continuo. En la comparación con caminar se usan 4,3 METs, que es caminar a unos 5,6 km/h.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman jugando al voleibol?", "Una persona de 70 kg quema unas 210 kcal por hora jugando de forma recreativa y unas 420 en un partido de competición."),
+            ("¿Se queman más calorías en el vóley playa?", "Sí: moverse y saltar en la arena cuesta más. Se calcula con 8 METs, unas 560 kcal por hora para 70 kg."),
+            ("¿Cuántas calorías se queman en un partido de balonmano?", "Unas 840 kcal por hora de juego para una persona de 70 kg en un partido de competición, y unas 560 en un entrenamiento o partido recreativo."),
+        ],
+        "relacionadas": ["calorias-futbol-baloncesto", "calorias-padel-tenis", "calorias-quemadas", "calorias-tenis-mesa-badminton"],
+    },
+    {
+        "slug": "carbohidratos-geles-carrera",
+        "titulo": "Calculadora de hidratos y geles para una maratón, un trail o una ruta en bici",
+        "titulo_seo": "Cuántos geles y gramos de hidratos tomar en una maratón o un trail",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula los gramos de hidratos de carbono por hora, cuántos geles llevar y cada cuánto tomarlos en una maratón, un trail o una ruta en bici según la duración.",
+        "palabras": ["cuantos geles en una maraton", "gramos de hidratos por hora carrera", "carbohidratos por hora ciclismo", "cada cuanto tomar un gel", "nutricion maraton geles", "geles para un trail"],
+        "intro": "Pon cuánto vas a tardar, lo acostumbrado que está tu estómago a comer en carrera, los gramos de hidratos de tu gel y lo que bebes de bebida isotónica.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas", "valor": 3, "paso": 1, "min": 0, "unidad": "h"},
+            {"id": "mi", "etiqueta": "Minutos", "valor": 30, "paso": 1, "min": 0, "max": 59, "unidad": "min"},
+            {"id": "tol", "etiqueta": "Tu estómago", "tipo": "opciones", "valor": "60",
+             "opciones": [("60", "Normal: hasta 60 g por hora"), ("90", "Entrenado para comer en carrera: hasta 90 g por hora")]},
+            {"id": "gel", "etiqueta": "Hidratos de cada gel", "valor": 25, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "beb", "etiqueta": "Bebida isotónica por hora", "valor": 0.4, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "con", "etiqueta": "Hidratos de la bebida", "valor": 60, "paso": "any", "min": 0, "unidad": "g por litro"},
+        ],
+        "calculo": r"""
+var d = (v.h || 0) + (v.mi || 0) / 60;
+if (!(d > 0)) return "Pon cuánto vas a tardar.";
+if (!(v.gel > 0)) return "Pon los gramos de hidratos de cada gel.";
+var gh = d < 1.25 ? 0 : (d < 2.5 ? Math.min(45, Number(v.tol)) : Number(v.tol));
+var total = gh * d, bebida = Math.min(total, (v.beb || 0) * (v.con || 0) * d), geles = Math.max(0, Math.ceil((total - bebida) / v.gel - 1e-9));
+var r = [["Hidratos por hora (g)", gh, "int"], ["Hidratos en total (g)", total, "int"], ["Hidratos de la bebida (g)", bebida, "int"], ["Geles que llevar", geles, "int"]];
+if (geles > 0) r.push(["Un gel cada (minutos)", (d * 60 - 30) / geles, "int"]);
+if (gh === 0) r.push(["Aviso", "En menos de 75 minutos no hace falta comer: basta con agua y haber comido bien antes", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se siguen las recomendaciones de nutrición deportiva del American College of Sports Medicine y de Jeukendrup (2014) para el ejercicio de resistencia:</p>
+<ul>
+<li><strong>Menos de 75 minutos</strong>: no hace falta tomar hidratos.</li>
+<li><strong>De 75 minutos a 2 horas y media</strong>: de 30 a 60 g por hora. Se usan 45 g.</li>
+<li><strong>Más de 2 horas y media</strong>: hasta 60 g por hora, o hasta 90 g si el estómago está entrenado y el gel o la bebida mezcla glucosa y fructosa.</li>
+</ul>
+<code class="formula">hidratos totales = g por hora × horas<br>geles = (total − hidratos de la bebida) ÷ g de cada gel</code>
+<p>Los geles se reparten a partir de la primera media hora: el intervalo es el tiempo que queda dividido entre el número de geles.</p>
+<h2>Ejemplo</h2>
+<p>Una maratón en 3 h 30 min con un estómago normal: 60 g por hora, 210 g en total. Bebiendo 0,4 litros por hora de isotónica de 60 g/l, entran 84 g; faltan 126 g, que son <strong>6 geles de 25 g</strong>, uno cada 30 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Prueba siempre los geles y la bebida en los entrenamientos largos, nunca por primera vez el día de la carrera. Toma cada gel con unos sorbos de agua. Si tienes molestias de estómago, baja la cantidad por hora y súbela poco a poco en los entrenamientos.</p>
+""",
+        "faq": [
+            ("¿Cuántos geles hay que tomar en una maratón?", "Para unas 3 o 4 horas, entre 5 y 8 geles de 25 g, según lo que te aporte la bebida isotónica. Más o menos uno cada 30–40 minutos desde la primera media hora."),
+            ("¿Cuántos gramos de hidratos por hora en carrera?", "De 30 a 60 g por hora en pruebas de hasta 2 horas y media, y de 60 a 90 g en las más largas si tu estómago lo tolera."),
+            ("¿Hace falta tomar geles en un 10 km o una media maratón?", "En un 10 km no. En una media maratón de más de 1 h 15 min puede ayudar uno o dos geles, sobre todo si vas justo."),
+        ],
+        "relacionadas": ["hidratacion-deporte", "prediccion-tiempo-maraton", "ritmo-maraton-objetivo", "km-esfuerzo-trail"],
+    },
+    {
+        "slug": "tiempo-ruta-btt-desnivel",
+        "titulo": "Calculadora de tiempo de una ruta en bicicleta de montaña (BTT)",
+        "titulo_seo": "Cuánto se tarda en una ruta de BTT según los kilómetros y el desnivel",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto tardarás en una ruta en bicicleta de montaña según los kilómetros, el desnivel positivo, el tipo de terreno y tu nivel.",
+        "palabras": ["tiempo ruta btt", "cuanto se tarda en una ruta de mtb", "tiempo ruta bici montaña desnivel", "velocidad media btt", "calcular tiempo ruta bicicleta", "ruta btt 40 km cuanto tiempo"],
+        "intro": "Pon la distancia y el desnivel positivo (los metros que se suben en total), el tipo de camino y tu nivel. Puedes añadir el tiempo de paradas.",
+        "campos": [
+            {"id": "km", "etiqueta": "Distancia", "valor": 40, "paso": "any", "min": 0, "unidad": "km"},
+            {"id": "d", "etiqueta": "Desnivel positivo", "valor": 1000, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "n", "etiqueta": "Tu nivel", "tipo": "opciones", "valor": "m",
+             "opciones": [("p", "Principiante o sale poco"), ("m", "Medio, sale cada semana"), ("e", "Experto o entrenado")]},
+            {"id": "t", "etiqueta": "Terreno", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.9", "Pistas anchas y caminos fáciles"), ("1", "Mezcla de pistas y senderos"), ("1.25", "Senderos técnicos con piedras o raíces")]},
+            {"id": "par", "etiqueta": "Paradas", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.km > 0)) return "Pon la distancia de la ruta.";
+if (!(v.d >= 0)) return "Pon el desnivel positivo.";
+var vel = {p: 14, m: 18, e: 22}[v.n], vam = {p: 450, m: 650, e: 900}[v.n];
+var mov = (v.km / vel + v.d / vam) * Number(v.t), tot = mov + (v.par || 0) / 60;
+var hh = Math.floor(tot), mm = Math.round((tot - hh) * 60); if (mm === 60) { hh++; mm = 0; }
+return [["Tiempo total", hh + " h " + mm + " min", "texto"], ["Tiempo en movimiento (h)", mov, "num"], ["Velocidad media en movimiento (km/h)", v.km / mov, "num"],
+        ["Velocidad media con paradas (km/h)", v.km / tot, "num"], ["Desnivel por kilómetro (m/km)", v.d / v.km, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa una regla parecida a la de Naismith para el senderismo: un tiempo por la distancia más un tiempo extra por los metros que se suben, y se corrige según el terreno.</p>
+<code class="formula">horas = (km ÷ velocidad en llano + desnivel ÷ metros que subes por hora) × terreno</code>
+<p>Las referencias por nivel son orientativas para BTT: un <strong>principiante</strong> rueda a unos 14 km/h y sube unos 450 metros por hora; un nivel <strong>medio</strong>, 18 km/h y 650 m/h, y un <strong>experto</strong>, 22 km/h y 900 m/h. En senderos técnicos se tarda un 25 % más y en pistas anchas, un 10 % menos.</p>
+<h2>Ejemplo</h2>
+<p>40 km con 1.000 m de desnivel, nivel medio, terreno mixto: 40 ÷ 18 + 1.000 ÷ 650 = 2,22 + 1,54 = 3,76 horas en movimiento. Con 20 minutos de paradas, unas <strong>4 h 6 min</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El calor, el barro, una bici eléctrica o ir en grupo cambian mucho el tiempo. Si ya has hecho rutas parecidas, compara con tu tiempo real y elige el nivel que más se acerque. Lleva siempre luz si la ruta puede acabar cerca de la puesta de sol.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en hacer 30 km en bici de montaña?", "Con 600 m de desnivel y un nivel medio, unas 2 h 30 min en movimiento por pistas y senderos. Por pistas fáciles, algo más de 2 horas."),
+            ("¿Cuál es una velocidad media normal en BTT?", "Entre 10 y 15 km/h contando las subidas para un ciclista medio. En rutas llanas por pista se pueden superar los 18 km/h."),
+            ("¿Qué es el desnivel positivo?", "La suma de todos los metros que subes en la ruta, aunque luego bajes. Una ruta circular que sube 800 m tiene 800 m de desnivel positivo."),
+        ],
+        "relacionadas": ["desnivel-tiempo-ruta", "subida-puerto-ciclismo", "calorias-ciclismo", "presion-neumaticos-bicicleta"],
+    },
 ]
