@@ -3885,7 +3885,7 @@ return r;
         "titulo": "Calculadora de movimiento armónico simple (MAS)",
         "titulo_seo": "Movimiento armónico simple: posición, velocidad y aceleración en un instante",
         "categoria": "ciencia",
-        "descripcion": "Calcula la posición, la velocidad y la aceleración de un movimiento armónico simple en cualquier instante a partir de la amplitud, el periodo o la frecuencia y la fase.",
+        "descripcion": "Calcula la posición, la velocidad y la aceleración de un movimiento armónico simple en cualquier instante según la amplitud, el periodo y la fase.",
         "palabras": ["movimiento armonico simple calculadora", "mas posicion velocidad aceleracion", "ecuacion mas x(t)", "velocidad maxima mas", "frecuencia angular", "fase inicial mas"],
         "intro": "Pon la amplitud, el periodo o la frecuencia, la fase inicial y el instante en el que quieres conocer el movimiento. Se usa la ecuación x(t) = A · cos(ω·t + φ).",
         "campos": [

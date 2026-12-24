@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movimiento armónico simple: posición, velocidad y aceleración en un instante | TodoCalcula</title>
+<meta name="description" content="Calcula la posición, la velocidad y la aceleración de un movimiento armónico simple en cualquier instante según la amplitud, el periodo y la fase.">
+<link rel="canonical" href="https://todocalcula.es/movimiento-armonico-simple/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Movimiento armónico simple: posición, velocidad y aceleración en un instante | TodoCalcula">
+<meta property="og:description" content="Calcula la posición, la velocidad y la aceleración de un movimiento armónico simple en cualquier instante según la amplitud, el periodo y la fase.">
+<meta property="og:url" content="https://todocalcula.es/movimiento-armonico-simple/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de movimiento armónico simple (MAS)", "url": "https://todocalcula.es/movimiento-armonico-simple/", "description": "Calcula la posición, la velocidad y la aceleración de un movimiento armónico simple en cualquier instante según la amplitud, el periodo y la fase.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde es máxima la velocidad en un MAS?", "acceptedAnswer": {"@type": "Answer", "text": "En la posición de equilibrio (x = 0). En los extremos la velocidad es cero y la aceleración es máxima."}}, {"@type": "Question", "name": "¿Qué es la fase inicial?", "acceptedAnswer": {"@type": "Answer", "text": "El ángulo que indica dónde está el cuerpo en t = 0. Con coseno y φ = 0 empieza en el extremo positivo (x = A)."}}, {"@type": "Question", "name": "¿Cómo paso de frecuencia a frecuencia angular?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica por 2π: una frecuencia de 1 Hz equivale a 6,28 rad/s."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de movimiento armónico simple (MAS)", "item": "https://todocalcula.es/movimiento-armonico-simple/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de movimiento armónico simple (MAS)</span></nav>
+  <h1>Calculadora de movimiento armónico simple (MAS)</h1>
+  <p class="intro">Pon la amplitud, el periodo o la frecuencia, la fase inicial y el instante en el que quieres conocer el movimiento. Se usa la ecuación x(t) = A · cos(ω·t + φ).</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="a"><span class="et">Amplitud</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="0.1"><span>m</span></div></label><label class="campo" for="modo"><span class="et">Dato que conoces</span><select id="modo" name="modo"><option value="T" selected>El periodo (s)</option><option value="f">La frecuencia (Hz)</option><option value="w">La frecuencia angular (rad/s)</option></select></label><label class="campo" for="d" data-segun="{&quot;modo&quot;: {&quot;T&quot;: &quot;Periodo (s)&quot;, &quot;f&quot;: &quot;Frecuencia (Hz)&quot;, &quot;w&quot;: &quot;Frecuencia angular (rad/s)&quot;}}"><span class="et">Periodo (s)</span><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="2"></label><label class="campo" for="fi"><span class="et">Fase inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="fi" name="fi" value="0"><span>grados</span></div></label><label class="campo" for="t"><span class="et">Instante</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="t" name="t" value="0.25"><span>s</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En un movimiento armónico simple el cuerpo oscila alrededor de su posición de equilibrio y la aceleración es siempre proporcional a la distancia y de sentido contrario. Sus ecuaciones son:</p>
+<code class="formula">x(t) = A · cos(ω·t + φ)<br>v(t) = −A · ω · sen(ω·t + φ)<br>a(t) = −ω² · x(t)<br>ω = 2π / T = 2π · f</code>
+<p>A es la amplitud, ω la frecuencia angular, T el periodo, f la frecuencia y φ la fase inicial (en la calculadora, en grados). La velocidad máxima, A·ω, se alcanza al pasar por el centro; la aceleración máxima, A·ω², en los extremos.</p>
+<h2>Ejemplo</h2>
+<p>Con A = 0,1 m, T = 2 s (ω = π rad/s) y φ = 0, en t = 0,25 s la fase es π/4: x = 0,1 · cos 45° = <strong>0,0707 m</strong>, v = −0,1 · π · sen 45° = −0,222 m/s y a = −π² · 0,0707 = −0,698 m/s².</p>
+<h2>Cómo interpretarlo</h2>
+<p>El signo indica el sentido: una velocidad negativa significa que el cuerpo se mueve hacia valores de x más pequeños. Algunos libros escriben la ecuación con seno, x = A · sen(ω·t + φ); es el mismo movimiento con la fase desplazada 90°, así que si tu problema usa seno, resta 90° a su fase inicial antes de ponerla aquí.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Dónde es máxima la velocidad en un MAS?</summary><p>En la posición de equilibrio (x = 0). En los extremos la velocidad es cero y la aceleración es máxima.</p></details><details><summary>¿Qué es la fase inicial?</summary><p>El ángulo que indica dónde está el cuerpo en t = 0. Con coseno y φ = 0 empieza en el extremo positivo (x = A).</p></details><details><summary>¿Cómo paso de frecuencia a frecuencia angular?</summary><p>Multiplica por 2π: una frecuencia de 1 Hz equivale a 6,28 rad/s.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../oscilador-masa-muelle/"><strong>Calculadora de oscilador masa-muelle (periodo y frecuencia)</strong><span>Calcula el periodo, la frecuencia, la velocidad y la aceleración máximas y la energía de una masa que oscila colgada de un muelle (movimiento armónico simple).</span></a><a class="tarjeta" href="../periodo-pendulo/"><strong>Calculadora del periodo de un péndulo simple</strong><span>Calcula el periodo y la frecuencia de un péndulo simple según su longitud, o la longitud que necesita para un periodo dado.</span></a><a class="tarjeta" href="../ondas-estacionarias-cuerda/"><strong>Frecuencias de una cuerda vibrante (ondas estacionarias)</strong><span>Calcula la velocidad de la onda, la frecuencia fundamental y los armónicos de una cuerda según su longitud, tensión y densidad, y la tensión para una nota.</span></a><a class="tarjeta" href="../energia-potencial-elastica-muelle/"><strong>Calculadora de energía potencial elástica de un muelle</strong><span>Calcula la energía potencial elástica de un muelle o una goma estirada con E = ½ k x², la fuerza y la velocidad con la que lanzaría un objeto.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "a", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}, {"id": "d", "tipo": "numero"}, {"id": "fi", "tipo": "numero"}, {"id": "t", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.a > 0)) return "Pon una amplitud mayor que 0.";
+if (!(v.d > 0)) return "Pon un periodo, una frecuencia o una frecuencia angular mayor que 0.";
+var w = v.modo === "T" ? 2 * Math.PI / v.d : (v.modo === "f" ? 2 * Math.PI * v.d : v.d);
+var fase = w * v.t + (v.fi || 0) * Math.PI / 180;
+var x = v.a * Math.cos(fase), vel = -v.a * w * Math.sin(fase), ac = -w * w * x;
+function lim(z) { return Math.abs(z) < 1e-12 ? 0 : z; }
+return [["Posición x (m)", lim(x), "num"],
+        ["Velocidad (m/s)", lim(vel), "num"],
+        ["Aceleración (m/s²)", lim(ac), "num"],
+        ["Velocidad máxima (m/s)", v.a * w, "num"],
+        ["Aceleración máxima (m/s²)", v.a * w * w, "num"],
+        ["Frecuencia angular ω (rad/s)", w, "num"],
+        ["Periodo (s)", 2 * Math.PI / w, "num"],
+        ["Frecuencia (Hz)", w / (2 * Math.PI), "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

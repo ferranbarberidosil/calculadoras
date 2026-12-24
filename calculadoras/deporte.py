@@ -3620,7 +3620,7 @@ return [["Kilómetros esfuerzo", ke, "num"], ["Tiempo estimado", hm(t), "texto"]
         "titulo": "Calculadora de calorías en spinning o bici estática",
         "titulo_seo": "Calorías quemadas en spinning o bici estática según el peso, los vatios y los minutos",
         "categoria": "deporte-y-entrenamiento",
-        "descripcion": "Calcula las calorías que gastas en una clase de spinning o en la bici estática según tu peso, los minutos y la intensidad o los vatios, con el Compendio de 2024.",
+        "descripcion": "Calcula las calorías que gastas en una clase de spinning o en la bici estática según tu peso, los minutos y la intensidad o los vatios.",
         "palabras": ["calorias spinning", "calorias bici estatica", "cuantas calorias se queman en spinning", "calorias bicicleta estatica 30 minutos", "calorias ciclo indoor", "bici estatica vatios calorias"],
         "intro": "Pon tu peso y cuánto dura la sesión. Elige una clase de spinning o, si tu bici muestra los vatios, la potencia media.",
         "campos": [
