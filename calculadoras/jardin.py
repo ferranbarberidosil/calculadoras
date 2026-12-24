@@ -1267,4 +1267,240 @@ return [["Pacas necesarias", Math.ceil(total / kgp - 1e-9), "int"], ["Heno total
         ],
         "relacionadas": ["gallinas-huevos", "rendimiento-cosecha-hectarea", "lena-estereo-kilos"],
     },
+    {
+        "slug": "incubacion-huevos-fecha",
+        "titulo": "Calculadora de incubación de huevos: fecha de eclosión",
+        "titulo_seo": "Cuándo nacen los pollitos: fecha de eclosión de huevos en incubadora",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el día en que eclosionan los huevos de gallina, pato, oca, codorniz o pavo, cuándo dejar de voltearlos y cuándo mirarlos al trasluz.",
+        "palabras": ["incubacion huevos", "dias incubacion gallina", "fecha eclosion huevos", "cuanto tarda en nacer un pollito", "incubadora huevos dias", "incubacion pato dias"],
+        "intro": "Elige la especie y el día en que pusiste los huevos en la incubadora (o bajo la clueca).",
+        "campos": [
+            {"id": "esp", "etiqueta": "Especie", "tipo": "opciones", "valor": "gallina",
+             "opciones": [("gallina", "Gallina (21 días)"), ("codorniz", "Codorniz japonesa (17 días)"), ("paloma", "Paloma (18 días)"), ("perdiz", "Perdiz (24 días)"), ("faisan", "Faisán (24 días)"), ("pato", "Pato común (28 días)"), ("pavo", "Pavo (28 días)"), ("oca", "Oca (30 días)"), ("mudo", "Pato mudo o criollo (35 días)")]},
+            {"id": "ini", "etiqueta": "Día en que empieza la incubación", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var d = { gallina: 21, codorniz: 17, paloma: 18, perdiz: 24, faisan: 24, pato: 28, pavo: 28, oca: 30, mudo: 35 }[v.esp];
+var f0 = new Date(v.ini + "T12:00:00");
+if (isNaN(f0)) return "Pon la fecha en que empieza la incubación.";
+var mas = function (n) { var f = new Date(f0.getTime() + n * 86400000); return f.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); };
+var ovo = Math.round(d / 3);
+return [["Fecha prevista de eclosión", mas(d), "texto"],
+        ["Días de incubación", d, "int"],
+        ["Primer miraje al trasluz (día " + Math.min(7, ovo) + ")", mas(Math.min(7, ovo)), "texto"],
+        ["Deja de voltear los huevos (día " + (d - 3) + ")", mas(d - 3), "texto"],
+        ["Si no han nacido, espera hasta", mas(d + 2), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada especie tiene un tiempo de incubación bastante fijo si la temperatura es correcta (unos 37,5–37,8 °C en incubadora de aire forzado). La calculadora suma esos días a la fecha de inicio:</p>
+<ul>
+<li>Gallina: 21 días. Codorniz japonesa: 17. Paloma: 18.</li>
+<li>Perdiz y faisán: 24. Pato común y pavo: 28. Oca: 30. Pato mudo: 35.</li>
+</ul>
+<p>Los <strong>tres últimos días</strong> no se voltean los huevos y se sube la humedad para que el pollito pueda romper la cáscara. El primer <strong>miraje al trasluz</strong> se hace hacia el día 7 (antes en especies de incubación corta) para retirar los huevos sin desarrollo.</p>
+<h2>Ejemplo</h2>
+<p>Huevos de gallina puestos en la incubadora el 1 de marzo: se dejan de voltear el 19 de marzo y nacen hacia el <strong>22 de marzo</strong>.</p>
+<p>Es normal que nazcan un día antes o uno o dos días después: una temperatura algo baja retrasa la eclosión y una alta la adelanta.</p>
+""",
+        "faq": [
+            ("¿Cuántas veces hay que voltear los huevos?", "Al menos 3 veces al día (mejor un número impar, para que no pasen siempre la noche del mismo lado), hasta tres días antes de la eclosión. Muchas incubadoras lo hacen solas."),
+            ("¿Qué humedad necesita la incubadora?", "Para gallina, en torno al 45–55 % durante la incubación y al 65–75 % los tres últimos días. Las aves acuáticas suelen necesitar algo más."),
+            ("¿Puedo ayudar a un pollito a salir del huevo?", "Mejor no, salvo que lleve muchas horas atascado: al romper la cáscara se puede dañar la membrana y hacerle sangrar. Lo normal es que tarde entre 12 y 24 horas desde que pica el cascarón."),
+        ],
+        "relacionadas": ["gallinas-huevos", "calendario-siembra-cosecha", "heno-pacas-animales"],
+    },
+    {
+        "slug": "gestacion-animales-granja",
+        "titulo": "Calculadora de gestación de animales: fecha de parto",
+        "titulo_seo": "Fecha de parto de vaca, oveja, cabra, cerda, yegua, perra o gata",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la fecha probable de parto de una vaca, oveja, cabra, cerda, yegua, burra, coneja, perra o gata a partir del día de la cubrición.",
+        "palabras": ["gestacion vaca dias", "fecha parto oveja", "calculadora gestacion animales", "cuanto dura la gestacion de una cabra", "gestacion cerda", "gestacion yegua", "cuanto dura el embarazo de una perra"],
+        "intro": "Elige el animal y pon la fecha de la monta o la inseminación.",
+        "campos": [
+            {"id": "an", "etiqueta": "Animal", "tipo": "opciones", "valor": "vaca",
+             "opciones": [("vaca", "Vaca"), ("oveja", "Oveja"), ("cabra", "Cabra"), ("cerda", "Cerda"), ("yegua", "Yegua"), ("burra", "Burra"), ("coneja", "Coneja"), ("perra", "Perra"), ("gata", "Gata")]},
+            {"id": "f", "etiqueta": "Fecha de la cubrición", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+var t = { vaca: [283, 279, 292], oveja: [147, 144, 152], cabra: [150, 145, 155], cerda: [114, 112, 116], yegua: [340, 320, 360], burra: [365, 350, 380], coneja: [31, 29, 33], perra: [63, 58, 68], gata: [65, 60, 70] }[v.an];
+var f0 = new Date(v.f + "T12:00:00");
+if (isNaN(f0)) return "Pon la fecha de la cubrición.";
+var mas = function (n) { var f = new Date(f0.getTime() + n * 86400000); return f.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }); };
+var hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+var dias = Math.round((hoy - f0) / 86400000);
+var res = [["Fecha probable de parto", mas(t[0]), "texto"],
+           ["Margen normal", "Del " + mas(t[1]) + " al " + mas(t[2]), "texto"],
+           ["Duración media de la gestación", t[0], "dias"]];
+if (dias >= 0 && dias <= t[2]) res.push(["Días de gestación hoy", dias, "dias"], ["Faltan aproximadamente", Math.max(0, t[0] - dias), "dias"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suma a la fecha de la cubrición la <strong>duración media de la gestación</strong> de cada especie. También se da un margen, porque la raza, la edad, el número de crías y la época del año la alargan o acortan unos días:</p>
+<ul>
+<li>Vaca: 283 días (279–292). Oveja: 147 (144–152). Cabra: 150 (145–155).</li>
+<li>Cerda: 114 días, los famosos «tres meses, tres semanas y tres días».</li>
+<li>Yegua: unos 340 días (320–360). Burra: unos 365 (350–380).</li>
+<li>Coneja: 31 días. Perra: 63 (58–68). Gata: 65 (60–70).</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Una vaca inseminada el 1 de enero parirá hacia el <strong>11 de octubre</strong>, normalmente entre el 7 y el 20 de octubre.</p>
+<p>Las fechas son orientativas. Para confirmar la gestación y seguir el parto, consulta con tu veterinario.</p>
+""",
+        "faq": [
+            ("¿Cuánto dura la gestación de una cerda?", "Unos 114 días de media: tres meses, tres semanas y tres días. Es raro que se adelante o retrase más de dos o tres días."),
+            ("¿Por qué la yegua tiene tanto margen?", "La gestación de la yegua es muy variable: depende de la estación (las que paren en primavera suelen alargarla), del sexo del potro y de la propia yegua. Pasar de los 340 días es frecuente y no suele ser un problema."),
+            ("¿Cómo sé si mi perra está preñada?", "El veterinario puede confirmarlo con una ecografía a partir del día 25 aproximadamente, o con una radiografía a partir del día 45, que además permite contar los cachorros."),
+        ],
+        "relacionadas": ["incubacion-huevos-fecha", "heno-pacas-animales", "gallinas-huevos"],
+    },
+    {
+        "slug": "estanque-bomba-caudal",
+        "titulo": "Calculadora de litros de un estanque y caudal de la bomba",
+        "titulo_seo": "Litros de un estanque de jardín y qué bomba y filtro necesita",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los litros de agua de un estanque de jardín y el caudal de bomba y filtro que necesita según tenga peces, plantas o carpas koi.",
+        "palabras": ["litros estanque", "bomba estanque caudal", "filtro estanque litros", "calcular volumen estanque", "estanque koi bomba", "que bomba necesito para mi estanque"],
+        "intro": "Mide el largo, el ancho y la profundidad media del estanque, y elige qué va a tener.",
+        "campos": [
+            {"id": "forma", "etiqueta": "Forma", "tipo": "opciones", "valor": "rect",
+             "opciones": [("rect", "Rectangular"), ("oval", "Ovalada o redonda"), ("irreg", "Irregular (forma libre)")]},
+            {"id": "l", "etiqueta": "Largo", "valor": 3, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"forma": {"oval": "Largo (diámetro mayor)", "irreg": "Largo máximo"}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 2, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"forma": {"oval": "Ancho (diámetro menor)", "irreg": "Ancho máximo"}}},
+            {"id": "p", "etiqueta": "Profundidad media", "valor": 0.8, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "uso", "etiqueta": "Qué tiene el estanque", "tipo": "opciones", "valor": "peces",
+             "opciones": [("plantas", "Solo plantas o pocos peces"), ("peces", "Peces de colores"), ("koi", "Carpas koi")]},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.a > 0) || !(v.p > 0)) return "Pon el largo, el ancho y la profundidad media.";
+var k = { rect: 1, oval: Math.PI / 4, irreg: 0.85 }[v.forma];
+var litros = v.l * v.a * v.p * k * 1000;
+var h = { plantas: 2, peces: 1.5, koi: 1 }[v.uso];
+var caudal = litros / h;
+var res = [["Volumen de agua (litros)", litros, "int"],
+           ["Superficie del estanque (m²)", v.l * v.a * k, "num"],
+           ["Caudal mínimo de la bomba (litros por hora)", caudal, "int"],
+           ["Renovación", "Todo el volumen pasa por el filtro cada " + String(h).replace(".", ",") + " h", "texto"],
+           ["Filtro", "Elige un filtro para al menos " + Math.ceil(litros * (v.uso === "koi" ? 2 : 1.5) / 1000) * 1000 + " litros de estanque", "texto"]];
+if (v.uso === "koi" && v.p < 1.2) res.push(["Aviso", "Para carpas koi se recomienda al menos 1,2–1,5 m de profundidad en alguna zona, para que pasen el invierno y el verano sin cambios bruscos de temperatura.", "texto"]);
+if (v.uso !== "plantas" && v.p < 0.6) res.push(["Aviso", "Con menos de 60 cm de profundidad el agua se calienta mucho en verano y puede helarse en invierno.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen es largo × ancho × profundidad media, por 1000 para pasarlo a litros. En un estanque ovalado se multiplica por π/4 (0,785), y en uno de forma libre se toma un 85 % del rectángulo que lo contiene:</p>
+<code class="formula">litros = largo · ancho · profundidad media · forma · 1000</code>
+<p>La <strong>bomba</strong> debe mover todo el agua del estanque por el filtro cada cierto tiempo. La regla habitual de los fabricantes es:</p>
+<ul>
+<li>Cada 2 horas en un estanque de plantas o con pocos peces.</li>
+<li>Cada hora y media con peces de colores.</li>
+<li>Cada hora con carpas koi, que comen y ensucian mucho más.</li>
+</ul>
+<p>Los fabricantes de filtros indican los litros máximos de estanque que soportan, normalmente para un estanque sin peces: por eso se aconseja elegir uno para 1,5 o 2 veces tu volumen.</p>
+<h2>Ejemplo</h2>
+<p>Un estanque rectangular de 3 × 2 m y 0,8 m de profundidad media tiene <strong>4800 litros</strong>. Con peces de colores necesita una bomba de al menos 3200 litros por hora y un filtro para unos 8000 litros.</p>
+<p>El caudal de una bomba baja cuanto más alto tiene que subir el agua (a una cascada, por ejemplo): mira la curva del fabricante a la altura que necesitas.</p>
+""",
+        "faq": [
+            ("¿Cómo mido la profundidad media?", "Mide la profundidad en varios puntos (zona de plantas, zona honda) y haz la media. Si el estanque tiene escalones, cuenta cada zona por separado y suma los litros."),
+            ("¿Cuántos peces caben en mi estanque?", "Como orientación, un pez de colores adulto por cada 50–100 litros, y una carpa koi por cada 1000 litros. Si hay más, el agua se ensucia y necesitarás más filtro."),
+            ("¿Tengo que tener la bomba encendida todo el día?", "Con peces, sí: el filtro biológico necesita agua circulando siempre para que vivan las bacterias que limpian el agua. Sin peces, puedes programarla unas horas al día."),
+        ],
+        "relacionadas": ["deposito-agua-lluvia", "riego-jardin-litros", "litros-piscina"],
+    },
+    {
+        "slug": "germinacion-semillas-siembra",
+        "titulo": "Calculadora de semillas a sembrar según la germinación",
+        "titulo_seo": "Cuántas semillas sembrar para tener las plantas que quieres",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas semillas sembrar para obtener las plantas que quieres según el porcentaje de germinación del sobre y las que se pierden al trasplantar.",
+        "palabras": ["cuantas semillas sembrar", "porcentaje germinacion", "tasa de germinacion semillas", "semillas por planta", "semillero cuantas semillas", "prueba de germinacion"],
+        "intro": "Pon las plantas que quieres, el porcentaje de germinación (viene en el sobre o haz una prueba) y las pérdidas que esperas.",
+        "campos": [
+            {"id": "plantas", "etiqueta": "Plantas que quieres", "valor": 30, "paso": 1, "min": 1},
+            {"id": "germ", "etiqueta": "Germinación de las semillas", "valor": 80, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "Las semillas viejas germinan peor: si el sobre tiene más de dos o tres años, haz una prueba con 10 semillas en un papel húmedo."},
+            {"id": "perd", "etiqueta": "Plántulas que se pierden (trasplante, plagas)", "valor": 15, "paso": "any", "min": 0, "max": 99, "unidad": "%"},
+            {"id": "golpe", "etiqueta": "Semillas por alvéolo o golpe", "valor": 2, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+if (!(v.plantas >= 1)) return "Pon cuántas plantas quieres.";
+if (!(v.germ > 0) || v.germ > 100) return "La germinación tiene que estar entre 1 y 100 %.";
+if (v.perd < 0 || v.perd >= 100) return "Las pérdidas tienen que estar entre 0 y 99 %.";
+var p = v.germ / 100, s = 1 - v.perd / 100;
+var sem = Math.ceil(v.plantas / (p * s));
+var g = Math.max(1, Math.round(v.golpe));
+var alv = Math.ceil(v.plantas / s);
+var prob = 1 - Math.pow(1 - p, g);
+return [["Semillas que debes sembrar (sueltas)", sem, "int"],
+        ["Alvéolos o golpes con " + g + " semilla" + (g > 1 ? "s" : ""), Math.ceil(alv / prob), "int"],
+        ["Semillas en alvéolos", Math.ceil(alv / prob) * g, "int"],
+        ["Alvéolos en los que nacerá al menos una", prob * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>No todas las semillas nacen ni todas las plántulas llegan a ser plantas. Si una semilla germina con probabilidad g y una plántula sobrevive con probabilidad s:</p>
+<code class="formula">semillas = plantas / (g · s)</code>
+<p>Si siembras <strong>varias semillas por alvéolo</strong> (y luego aclaras dejando la mejor), la probabilidad de que nazca al menos una en el alvéolo es 1 − (1 − g)<sup>n</sup>. Así se calcula cuántos alvéolos hacen falta.</p>
+<h2>Ejemplo</h2>
+<p>Para 30 plantas de tomate con semillas al 80 % de germinación y un 15 % de pérdidas: 30 / (0,8 · 0,85) = 44,1, es decir, <strong>45 semillas</strong> sueltas. Sembrando 2 por alvéolo, nace al menos una en el 96 % de los alvéolos y hacen falta 38 alvéolos (76 semillas): gastas más semillas, pero te aseguras plantas en casi todos.</p>
+""",
+        "faq": [
+            ("¿Cómo hago una prueba de germinación?", "Pon 10 semillas en un papel de cocina húmedo, dóblalo, mételo en una bolsa y déjalo en un sitio templado. Pasados los días que indique el sobre, cuenta las que han germinado: si son 7, tu germinación es del 70 %."),
+            ("¿Cuánto duran las semillas?", "Depende de la especie. Las de tomate, calabaza o lechuga aguantan bien 3–5 años si se guardan secas y frescas; las de cebolla, puerro o chirivía pierden mucha germinación al año o a los dos."),
+            ("¿Por qué no germinan mis semillas?", "Las causas más comunes son el frío, el exceso de agua (se pudren), sembrarlas demasiado hondas o que sean viejas. Como regla, entierra la semilla a dos o tres veces su tamaño."),
+        ],
+        "relacionadas": ["calendario-siembra-cosecha", "marco-plantacion", "produccion-huerto"],
+    },
+    {
+        "slug": "tepe-cesped-rollos",
+        "titulo": "Calculadora de rollos de césped natural (tepe)",
+        "titulo_seo": "Cuántos rollos de tepe necesito y cuánto cuesta el césped en rollo",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos rollos de tepe o césped natural en rollo necesitas para tu jardín, con un margen para los cortes, y cuánto te costará.",
+        "palabras": ["rollos de tepe", "cesped en rollo", "cuantos rollos de cesped necesito", "tepe precio m2", "calcular cesped natural", "metros de cesped jardin"],
+        "intro": "Pon la superficie (o el largo y el ancho), el tamaño de cada rollo y su precio.",
+        "campos": [
+            {"id": "largo", "etiqueta": "Largo de la zona", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ancho", "etiqueta": "Ancho de la zona", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "rollo", "etiqueta": "Superficie de cada rollo", "valor": 1, "paso": "any", "min": 0, "unidad": "m²",
+             "ayuda": "Lo más habitual es 1 m² (2,5 m × 0,4 m)."},
+            {"id": "forma", "etiqueta": "Forma del jardín", "tipo": "opciones", "valor": "recta",
+             "opciones": [("recta", "Rectangular, pocos cortes (5 % de margen)"), ("curva", "Con curvas, parterres o árboles (10 %)")]},
+            {"id": "precio", "etiqueta": "Precio por m² (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.largo > 0) || !(v.ancho > 0)) return "Pon el largo y el ancho de la zona.";
+if (!(v.rollo > 0)) return "Pon la superficie de cada rollo.";
+var sup = v.largo * v.ancho;
+var marg = v.forma === "recta" ? 0.05 : 0.10;
+var rollos = Math.ceil(sup * (1 + marg) / v.rollo);
+var res = [["Rollos que necesitas", rollos, "int"],
+           ["Superficie a cubrir (m²)", sup, "num"],
+           ["Césped que compras (m²)", rollos * v.rollo, "num"]];
+if (v.precio > 0) res.push(["Coste del césped", rollos * v.rollo * v.precio, "eur"]);
+res.push(["Riego tras colocarlo", "Unos 10–15 litros por m² el primer día y riego diario las dos primeras semanas: unos " + Math.round(sup * 10) + "–" + Math.round(sup * 15) + " litros el primer día", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica el largo por el ancho para obtener los metros cuadrados, se añade un margen para los cortes y se divide entre la superficie de cada rollo, redondeando hacia arriba:</p>
+<code class="formula">rollos = superficie · (1 + margen) / superficie de cada rollo</code>
+<p>El margen es del 5 % en jardines rectos y del 10 % si hay curvas, parterres o árboles, porque se desperdicia más al recortar. Si tu jardín tiene una forma complicada, divídelo en rectángulos y suma.</p>
+<h2>Ejemplo</h2>
+<p>Un jardín de 10 × 6 m = 60 m². Con un 5 % de margen: 63 m², es decir, <strong>63 rollos de 1 m²</strong>. A 5 € el m², unos 315 €.</p>
+<p>El tepe es un producto vivo: colócalo el mismo día que te llega, al tresbolillo (como los ladrillos) y con las juntas bien apretadas.</p>
+""",
+        "faq": [
+            ("¿Cuándo es mejor poner tepe?", "En otoño y en primavera, con temperaturas suaves. En verano se puede, pero hay que regarlo mucho más; con heladas, mejor esperar."),
+            ("¿Cuándo puedo pisar el césped nuevo?", "Evita pisarlo las dos o tres primeras semanas, hasta que enraíce: si al tirar de una esquina no se levanta, ya está agarrado. El primer corte se hace hacia la tercera semana, sin bajar mucho la altura."),
+            ("¿Hay que preparar la tierra?", "Sí: quita las malas hierbas y las piedras, labra unos 15 cm, nivela, añade un poco de abono de fondo y rastrilla. Un buen suelo es lo que hace que el tepe agarre."),
+        ],
+        "relacionadas": ["semillas-cesped", "riego-jardin-litros", "abono-npk"],
+    },
 ]

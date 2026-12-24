@@ -173,3 +173,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Ciencia: fuerza centrípeta, plano inclinado con rozamiento, lentes delgadas, energía de un fotón y velocidad orbital y de escape) | 890 |
 | 2026-12-24 | 5 (publicadas directamente, Cocina y recetas: masa de pizza por bolas, cold brew, azúcar y pectina para mermelada, tiempo de sous vide según el grosor y mezcla para helado casero) | 895 |
 | 2026-12-24 | 5 (publicadas directamente, Deporte y entrenamiento: peso de la mochila de senderismo, desarrollo de la bicicleta, puntos de decatlón, SWOLF en natación y puntos DOTS de powerlifting; añadidas 4 ideas nuevas de Deporte y 5 de Jardín en ideas-ferran.md) | 900 |
+| 2026-12-24 | 5 (publicadas directamente, Jardín y campo: fecha de eclosión de huevos, gestación de animales de granja, litros y bomba de un estanque, semillas según la germinación y rollos de tepe) | 905 |

@@ -940,3 +940,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] puntuacion-decatlon — publicada el 2026-12-24
 - [x] swolf-natacion — publicada el 2026-12-24
 - [x] puntos-dots-powerlifting — publicada el 2026-12-24
+- [x] incubacion-huevos-fecha — publicada el 2026-12-24
+- [x] gestacion-animales-granja — publicada el 2026-12-24
+- [x] estanque-bomba-caudal — publicada el 2026-12-24
+- [x] germinacion-semillas-siembra — publicada el 2026-12-24
+- [x] tepe-cesped-rollos — publicada el 2026-12-24

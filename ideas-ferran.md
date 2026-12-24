@@ -160,6 +160,11 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] plantas-seto-metro — cuántas plantas de seto hacen falta según los metros (jardin-y-campo)
 - [x] acolchado-mulching-volumen — sacos o metros cúbicos de corteza o acolchado (jardin-y-campo)
 - [x] heno-pacas-animales — pacas de heno o paja necesarias para el invierno según los animales (jardin-y-campo)
+- [x] incubacion-huevos-fecha — fecha de eclosión de huevos de gallina, pato, oca o codorniz (jardin-y-campo)
+- [x] gestacion-animales-granja — fecha de parto de vaca, oveja, cabra, cerda, yegua, perra o gata (jardin-y-campo)
+- [x] estanque-bomba-caudal — litros de un estanque y caudal de la bomba y el filtro (jardin-y-campo)
+- [x] germinacion-semillas-siembra — semillas a sembrar según la germinación y las pérdidas (jardin-y-campo)
+- [x] tepe-cesped-rollos — rollos de tepe o césped en rollo para un jardín y su coste (jardin-y-campo)
 
 ## Objetivo: 100 calculadoras de Ahorro e inversión (pedido el 2026-12-22)
 
