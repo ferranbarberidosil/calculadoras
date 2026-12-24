@@ -2254,4 +2254,195 @@ return out;
         ],
         "relacionadas": ["calorias-ciclismo", "vatios-por-kilo", "subida-puerto-ciclismo", "ftp-zonas-potencia"],
     },
+    {
+        "slug": "conversion-piscina-corta-larga",
+        "titulo": "Convertir tiempos de natación entre piscina de 25 m y de 50 m",
+        "titulo_seo": "Conversor de tiempos de natación: piscina corta (25 m) a larga (50 m) y al revés",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Convierte un tiempo de natación de piscina corta (25 m) a piscina larga (50 m) o al revés según el estilo, con factores orientativos.",
+        "palabras": ["convertir tiempo piscina 25 a 50", "piscina corta piscina larga", "conversion tiempos natacion", "tiempo piscina olimpica", "25 metros a 50 metros natacion", "equivalencia marcas natacion"],
+        "intro": "Pon tu tiempo, el estilo y en qué piscina lo hiciste. Verás el tiempo equivalente en la otra piscina y el ritmo por cada 100 metros.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tiempo nadado (min:seg,centésimas)", "tipo": "texto", "valor": "1:00,00", "ejemplo": "1:05,30"},
+            {"id": "dir", "etiqueta": "Piscina donde lo nadaste", "tipo": "opciones", "valor": "corta",
+             "opciones": [("corta", "Piscina corta (25 m) → pasar a larga"), ("larga", "Piscina larga (50 m) → pasar a corta")]},
+            {"id": "est", "etiqueta": "Estilo", "tipo": "opciones", "valor": "1.03",
+             "opciones": [("1.03", "Libre (crol)"), ("1.06", "Espalda"), ("1.035", "Braza"), ("1.0350", "Mariposa"), ("1.045", "Estilos")]},
+            {"id": "d", "etiqueta": "Distancia de la prueba", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+function seg(s) { var p = String(s).trim().replace(",", ".").split(":"), t = 0; for (var i = 0; i < p.length; i++) { var x = parseFloat(p[i]); if (isNaN(x) || x < 0) return NaN; t = t * 60 + x; } return t; }
+function fmt(t) { t = Math.round(t * 100) / 100; var m = Math.floor(t / 60), s = t - m * 60; var ss = (s < 10 ? "0" : "") + s.toFixed(2).replace(".", ","); return m > 0 ? m + ":" + ss : s.toFixed(2).replace(".", ",") + " s"; }
+var t = seg(v.t);
+if (!(t > 0)) return "Escribe el tiempo como minutos:segundos,centésimas, por ejemplo 1:05,30, o solo segundos, por ejemplo 32,5.";
+var f = parseFloat(v.est);
+var t2 = v.dir === "corta" ? t * f : t / f;
+var out = [["Tiempo equivalente en piscina " + (v.dir === "corta" ? "larga (50 m)" : "corta (25 m)"), fmt(t2), "texto"],
+           ["Diferencia (s)", Math.abs(t2 - t), "num"], ["Factor aplicado", f, "num"]];
+if (v.d > 0) { out.push(["Ritmo por 100 m en tu piscina", fmt(t / v.d * 100), "texto"]); out.push(["Ritmo por 100 m en la otra piscina", fmt(t2 / v.d * 100), "texto"]); }
+return out;
+""",
+        "explicacion": """
+<h2>Por qué no se nada igual en 25 m que en 50 m</h2>
+<p>En una piscina corta hay el doble de virajes. En cada viraje te impulsas en la pared y buceas unos metros, que es más rápido que nadar. Por eso los tiempos en piscina corta son más bajos, sobre todo en espalda, donde el buceo con patada de delfín pesa mucho.</p>
+<h2>Cómo se calcula</h2>
+<p>Se multiplica el tiempo de piscina corta por un factor según el estilo para pasarlo a piscina larga, y se divide para hacer lo contrario:</p>
+<code class="formula">Tiempo en 50 m = tiempo en 25 m × factor</code>
+<p>Los factores (libre 1,03; braza y mariposa 1,035; estilos 1,045; espalda 1,06) son orientativos: salen de comparar las mejores marcas mundiales en las dos piscinas, que en libre difieren en torno a un 3 % y en espalda alrededor de un 6 %.</p>
+<h2>Ejemplo</h2>
+<p>Un 100 libre en 1:00,00 en piscina corta equivale a unos 60 × 1,03 = 61,80 s, es decir, <strong>1:01,80</strong> en piscina larga.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación. Si tus virajes son muy buenos, la diferencia real será mayor; si giras despacio o no buceas tras la pared, será menor. Para marcas mínimas oficiales de un campeonato, consulta siempre la normativa de tu federación: muchas no aceptan tiempos convertidos.</p>
+""",
+        "faq": [
+            ("¿Por qué soy más rápido en piscina corta?", "Por los virajes: en un 100 hay tres virajes en piscina corta y uno en larga. Cada impulso en la pared y el buceo posterior es más rápido que nadar."),
+            ("¿Sirve para piscinas de yardas?", "No. Las piscinas de 25 yardas (22,86 m) de Estados Unidos necesitan otra conversión porque la distancia es distinta."),
+            ("¿Vale la conversión para las mínimas de un campeonato?", "Depende de la federación. Muchas piden la marca hecha en el tipo de piscina del campeonato; la conversión solo sirve como referencia."),
+        ],
+        "relacionadas": ["ritmo-natacion", "css-natacion", "swolf-natacion", "calorias-natacion"],
+    },
+    {
+        "slug": "carga-sesion-rpe",
+        "titulo": "Calculadora de carga de entrenamiento con RPE (sRPE), monotonía y strain",
+        "titulo_seo": "Carga de entrenamiento sRPE: RPE × minutos, monotonía y strain semanal (Foster)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la carga de cada día con el método sRPE de Foster (esfuerzo percibido × minutos), la carga semanal, la monotonía y el strain.",
+        "palabras": ["carga sesion rpe", "srpe calculadora", "monotonia entrenamiento foster", "strain entrenamiento", "carga interna entrenamiento", "rpe por minutos", "unidades arbitrarias carga"],
+        "intro": "Escribe los 7 días de la semana separados por punto y coma. Cada día va como minutos x RPE (de 0 a 10); pon 0 los días de descanso y une con + si hiciste dos sesiones.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sesiones de la semana (minutos x RPE por día)", "tipo": "texto", "valor": "60x7; 0; 45x5; 90x8; 0; 30x4; 120x6", "ejemplo": "60x7; 0; 45x5+30x3; 90x8; 0; 30x4; 120x6"},
+        ],
+        "calculo": r"""
+var dias = String(v.s).split(";"), c = [];
+for (var i = 0; i < dias.length; i++) {
+  var d = dias[i].trim(); if (d === "") continue;
+  var tot = 0, ses = d.split("+");
+  for (var j = 0; j < ses.length; j++) {
+    var x = ses[j].trim().toLowerCase().replace(/,/g, ".");
+    if (x === "0" || x === "") continue;
+    var p = x.split(/[x×*]/);
+    if (p.length !== 2) return "Revisa el día " + (c.length + 1) + ": escribe minutos x RPE, por ejemplo 60x7, o 0 si descansaste.";
+    var mi = parseFloat(p[0]), r = parseFloat(p[1]);
+    if (!(mi >= 0) || !(r >= 0) || r > 10) return "Revisa el día " + (c.length + 1) + ": los minutos tienen que ser positivos y el RPE de 0 a 10.";
+    tot += mi * r;
+  }
+  c.push(tot);
+}
+if (c.length !== 7) return "Pon exactamente 7 días separados por punto y coma (has puesto " + c.length + ").";
+var sum = 0; for (var k = 0; k < 7; k++) sum += c[k];
+var media = sum / 7, sq = 0; for (var k2 = 0; k2 < 7; k2++) sq += Math.pow(c[k2] - media, 2);
+var sd = Math.sqrt(sq / 7);
+if (sum === 0) return "No hay ninguna sesión: todos los días están a 0.";
+var mono = sd > 0 ? media / sd : NaN;
+var out = [["Carga semanal (UA)", sum, "int"], ["Carga media diaria (UA)", media, "int"], ["Desviación típica diaria (UA)", sd, "int"]];
+if (isFinite(mono)) {
+  out.push(["Monotonía", mono, "num"]); out.push(["Strain (carga × monotonía)", sum * mono, "int"]);
+  out.push(["Valoración de la monotonía", mono > 2 ? "Alta: alterna más días duros y suaves" : mono > 1.5 ? "Moderada" : "Buena variación entre días", "texto"]);
+} else out.push(["Monotonía", "Todos los días tienen la misma carga: la monotonía no se puede calcular (es máxima).", "texto"]);
+out.push(["Día de más carga (UA)", Math.max.apply(null, c), "int"]);
+return out;
+""",
+        "explicacion": """
+<h2>El método sRPE de Foster</h2>
+<p>Carl Foster propuso medir la carga interna de una sesión multiplicando su duración por el esfuerzo percibido (RPE) en una escala de 0 a 10, preguntado unos 30 minutos después de acabar. El resultado se da en unidades arbitrarias (UA):</p>
+<code class="formula">Carga de la sesión = minutos × RPE</code>
+<p>Con las cargas de los 7 días (los de descanso cuentan como 0) se calculan:</p>
+<code class="formula">Monotonía = carga media diaria / desviación típica diaria<br>Strain = carga semanal × monotonía</code>
+<p>Aquí la desviación típica se calcula sobre los 7 días (desviación poblacional).</p>
+<h2>Ejemplo</h2>
+<p>Con 60x7; 0; 45x5; 90x8; 0; 30x4; 120x6 las cargas diarias son 420, 0, 225, 720, 0, 120 y 720 UA. La carga semanal es 2.205 UA, la media 315 UA y la desviación típica unos 289 UA. Monotonía = 315 / 289 ≈ <strong>1,09</strong> y strain ≈ 2.405.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Foster observó que una monotonía por encima de 2 (todos los días parecidos) junto con un strain alto se asociaba a más enfermedades y sobreentrenamiento. Lo útil es comparar tus semanas entre sí: subidas bruscas de carga o strain merecen una semana más suave.</p>
+""",
+        "faq": [
+            ("¿Qué escala de RPE uso?", "La escala CR-10 de Borg modificada: 0 reposo, 3 moderado, 5 duro, 7 muy duro y 10 máximo. Pregunta el RPE de toda la sesión unos 30 minutos después de terminar."),
+            ("¿Cuentan el calentamiento y la vuelta a la calma?", "Sí: se usa la duración total de la sesión, incluido el calentamiento y la vuelta a la calma."),
+            ("¿Qué diferencia hay con el TRIMP?", "El TRIMP usa la frecuencia cardiaca y necesita pulsómetro. El sRPE solo necesita un reloj y tu valoración del esfuerzo, y sirve también para fuerza y deportes de equipo."),
+        ],
+        "relacionadas": ["carga-entrenamiento-trimp", "carga-aguda-cronica", "volumen-entrenamiento", "tss-ciclismo"],
+    },
+    {
+        "slug": "vam-test-pista",
+        "titulo": "Calculadora de VAM (velocidad aeróbica máxima) con un test de pista y ritmos de series",
+        "titulo_seo": "VAM con test de 5 o 6 minutos: velocidad aeróbica máxima y ritmos de series",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu velocidad aeróbica máxima (VAM) con la distancia de un test de 5 o 6 minutos y obtén ritmos de series al 70-110 % de la VAM.",
+        "palabras": ["calculadora vam", "velocidad aerobica maxima", "test 6 minutos vam", "test 5 minutos vam", "ritmos series vam", "vam running", "porcentaje vam"],
+        "intro": "Corre a tope durante 5 o 6 minutos en pista y apunta los metros recorridos. Verás tu VAM, tu VO2 máx. estimado y los ritmos para series a distintos porcentajes de la VAM.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia recorrida en el test", "valor": 1500, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "min", "etiqueta": "Duración del test", "tipo": "opciones", "valor": "6", "opciones": [("6", "6 minutos"), ("5", "5 minutos")]},
+        ],
+        "calculo": r"""
+if (!(v.d > 0)) return "Pon los metros que recorriste en el test.";
+var vam = v.d / 1000 / (parseFloat(v.min) / 60);
+if (vam < 6 || vam > 30) return "La distancia no encaja con un test de " + v.min + " minutos. Revisa los metros.";
+function rit(kmh) { var s = Math.round(3600 / kmh); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60) + " min/km"; }
+function t(m, kmh) { var s = m / (kmh / 3.6); var mm = Math.floor(s / 60), ss = Math.round(s - mm * 60); if (ss === 60) { mm++; ss = 0; } return (mm > 0 ? mm + ":" + (ss < 10 ? "0" : "") + ss : ss + " s"); }
+var out = [["VAM (km/h)", vam, "num"], ["Ritmo a VAM", rit(vam), "texto"], ["VO2 máx. estimado (ml/kg/min)", vam * 3.5, "num"]];
+var pc = [110, 105, 100, 95, 90, 80, 70];
+for (var i = 0; i < pc.length; i++) { var k = vam * pc[i] / 100; out.push(["Al " + pc[i] + " % de VAM", rit(k) + " · 200 m en " + t(200, k) + " · 400 m en " + t(400, k), "texto"]); }
+return out;
+""",
+        "explicacion": """
+<h2>Qué es la VAM</h2>
+<p>La velocidad aeróbica máxima es la velocidad más baja a la que alcanzas tu consumo máximo de oxígeno. Se puede aguantar unos 4 a 8 minutos, por eso un test a tope de 5 o 6 minutos da una buena estimación: tu velocidad media en el test es aproximadamente tu VAM.</p>
+<code class="formula">VAM (km/h) = metros recorridos / 1.000 / (minutos / 60)</code>
+<p>El VO2 máx. se estima multiplicando la VAM por 3,5, la relación clásica de Léger y Mercier para la carrera.</p>
+<h2>Ejemplo</h2>
+<p>1.500 metros en 6 minutos son 1,5 km en 0,1 horas: VAM = <strong>15 km/h</strong>, un ritmo de 4:00 min/km. El VO2 máx. estimado es 15 × 3,5 = 52,5 ml/kg/min. Al 100 % de VAM, cada 400 m se corren en 1:36.</p>
+<h2>Cómo usar los porcentajes</h2>
+<p>Las series cortas (30 s a 1 min, o 200-400 m) se suelen hacer al 100-110 % de la VAM; las de 1.000 m o más, al 90-95 %; el umbral está en torno al 80-85 %, y el rodaje suave por debajo del 70 %. Haz el test descansado, después de calentar, en pista y con buen tiempo.</p>
+""",
+        "faq": [
+            ("¿Qué test es mejor, 5 o 6 minutos?", "Los dos dan resultados parecidos. El de 6 minutos es el más usado en atletismo popular; el de 5 minutos encaja mejor si eres muy rápido."),
+            ("¿Cada cuánto repito el test?", "Cada 6 a 8 semanas, o al empezar un nuevo bloque de entrenamiento, para actualizar los ritmos."),
+            ("¿Por qué no me sale igual que el test de Cooper?", "El test de Cooper dura 12 minutos y a ese tiempo ya no puedes ir a tu VAM: estima bien el VO2 máx., pero da una velocidad más baja."),
+        ],
+        "relacionadas": ["vo2max-cooper", "ritmo-series-entrenamiento", "vdot-daniels", "prediccion-tiempo-maraton"],
+    },
+    {
+        "slug": "calorias-caminar-pendiente",
+        "titulo": "Calorías caminando en cinta o en cuesta según la inclinación y la velocidad",
+        "titulo_seo": "Calorías en cinta inclinada: gasto al caminar en cuesta (ecuación ACSM)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas caminando en cinta o en cuesta según la velocidad, la inclinación, tu peso y los minutos, con la ecuación del ACSM.",
+        "palabras": ["calorias cinta inclinada", "calorias caminar cuesta", "gasto caminar pendiente", "cinta inclinacion calorias", "12 3 30 calorias", "caminar en cuesta adelgazar", "ecuacion acsm caminar"],
+        "intro": "Pon la velocidad, la inclinación de la cinta o de la cuesta, tu peso y cuánto tiempo caminas. Verás las calorías con y sin pendiente.",
+        "campos": [
+            {"id": "vel", "etiqueta": "Velocidad", "valor": 5, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "inc", "etiqueta": "Inclinación", "valor": 10, "paso": "any", "min": 0, "max": 40, "unidad": "%"},
+            {"id": "kg", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Tiempo", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (!(v.vel > 0) || !(v.kg > 0) || !(v.min > 0)) return "Pon la velocidad, tu peso y los minutos.";
+if (!(v.inc >= 0)) return "Pon la inclinación (0 si es llano).";
+var S = v.vel * 1000 / 60, G = v.inc / 100, corre = v.vel > 7.5;
+var vo2 = corre ? 0.2 * S + 0.9 * S * G + 3.5 : 0.1 * S + 1.8 * S * G + 3.5;
+var vo20 = corre ? 0.2 * S + 3.5 : 0.1 * S + 3.5;
+var kmin = vo2 * v.kg / 1000 * 5, k0 = vo20 * v.kg / 1000 * 5;
+var out = [["Calorías totales (kcal)", kmin * v.min, "int"], ["Calorías por minuto (kcal)", kmin, "num"],
+           ["Calorías en llano a la misma velocidad (kcal)", k0 * v.min, "int"], ["Calorías extra por la pendiente (kcal)", (kmin - k0) * v.min, "int"],
+           ["Intensidad (MET)", vo2 / 3.5, "num"], ["Desnivel subido (m)", v.vel * 1000 * v.min / 60 * G / Math.sqrt(1 + G * G), "int"]];
+if (corre) out.push(["Nota", "A más de 7,5 km/h se usa la ecuación de carrera del ACSM, porque a esa velocidad casi todo el mundo corre.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usa la ecuación metabólica para caminar del American College of Sports Medicine (ACSM), que estima el oxígeno que consumes según la velocidad y la pendiente:</p>
+<code class="formula">VO2 (ml/kg/min) = 0,1 × S + 1,8 × S × G + 3,5</code>
+<p>S es la velocidad en metros por minuto y G la pendiente en tanto por uno (10 % = 0,10). Cada litro de oxígeno equivale a unas 5 kcal, así que las calorías por minuto son VO2 × peso / 1.000 × 5. Por encima de 7,5 km/h se usa la ecuación de carrera: 0,2 × S + 0,9 × S × G + 3,5.</p>
+<h2>Ejemplo</h2>
+<p>A 5 km/h (83,3 m/min), con un 10 % de inclinación y 70 kg: VO2 = 8,33 + 15,0 + 3,5 = 26,8 ml/kg/min. Son 26,8 × 70 / 1.000 × 5 = 9,4 kcal por minuto, unas <strong>282 kcal</strong> en 30 minutos. En llano serían solo 123 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el gasto total, incluido el que tendrías en reposo. La ecuación es fiable entre unos 3 y 7 km/h; si te agarras a las barras de la cinta gastas bastante menos. En cuesta real, el viento y el terreno suben algo el gasto.</p>
+""",
+        "faq": [
+            ("¿Cuánto se gasta en el entrenamiento 12-3-30?", "Es caminar 30 minutos al 12 % de inclinación a 3 millas por hora (4,8 km/h). Para una persona de 70 kg salen unas 300 kcal con esta ecuación."),
+            ("¿Agarrarse a la cinta reduce las calorías?", "Sí. Apoyar los brazos descarga parte del peso y reduce el esfuerzo, a veces más de un 20 %. Camina con los brazos libres."),
+            ("¿Es mejor caminar en cuesta o correr en llano?", "Caminar en cuesta da un gasto parecido con menos impacto en las articulaciones. Correr gasta más por minuto a igual sensación en personas entrenadas."),
+        ],
+        "relacionadas": ["marcha-nordica-pasos", "desnivel-tiempo-ruta", "calorias-ciclismo", "peso-mochila-senderismo"],
+    },
 ]

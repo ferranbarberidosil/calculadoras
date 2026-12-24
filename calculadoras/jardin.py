@@ -2359,4 +2359,48 @@ return out;
         ],
         "relacionadas": ["pienso-ganado-consumo", "gallinas-huevos", "deposito-agua-lluvia", "heno-pacas-animales"],
     },
+    {
+        "slug": "purin-dosis-hectarea",
+        "titulo": "Calculadora de purín por hectárea según el nitrógeno",
+        "titulo_seo": "Dosis de purín por hectárea: m³ según el nitrógeno y límite de 170 kg N",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los metros cúbicos de purín o estiércol líquido por hectárea para aportar el nitrógeno que necesita el cultivo, y cuántas cisternas son.",
+        "palabras": ["purin por hectarea", "dosis purin nitrogeno", "cuantos m3 de purin por hectarea", "purin cerdo nitrogeno", "170 kg nitrogeno zona vulnerable", "estiercol liquido dosis", "cisternas purin"],
+        "intro": "Pon el nitrógeno que quieres aportar, lo que lleva tu purín por metro cúbico y qué parte aprovecha el cultivo. Verás los m³ por hectárea, el total y las cisternas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Nitrógeno útil que necesita el cultivo", "valor": 100, "paso": "any", "min": 0, "unidad": "kg N/ha"},
+            {"id": "riq", "etiqueta": "Nitrógeno total del purín", "valor": 5, "paso": "any", "min": 0, "unidad": "kg N/m³"},
+            {"id": "ef", "etiqueta": "Nitrógeno que aprovecha el cultivo el primer año", "valor": 70, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "ha", "etiqueta": "Superficie", "valor": 10, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "cis", "etiqueta": "Capacidad de la cisterna", "valor": 15, "paso": "any", "min": 0, "unidad": "m³"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0) || !(v.riq > 0)) return "Pon el nitrógeno que necesitas y el que lleva el purín por m³.";
+if (!(v.ef > 0) || v.ef > 100) return "El nitrógeno aprovechable tiene que estar entre 1 % y 100 %.";
+var dosis = v.n / (v.riq * v.ef / 100), ntot = dosis * v.riq;
+var out = [["Dosis de purín (m³/ha)", dosis, "num"], ["Nitrógeno total aplicado (kg N/ha)", ntot, "num"]];
+if (v.ha > 0) { out.push(["Purín total (m³)", dosis * v.ha, "num"]); if (v.cis > 0) out.push(["Cisternas necesarias", Math.ceil(dosis * v.ha / v.cis - 1e-9), "int"]); }
+out.push(["Dosis máxima con 170 kg N/ha (m³/ha)", 170 / v.riq, "num"]);
+out.push(["Zona vulnerable a nitratos", ntot > 170 ? "Supera el límite general de 170 kg de N de estiércoles por hectárea y año: reduce la dosis o completa con abono mineral." : "Dentro del límite general de 170 kg de N de estiércoles por hectárea y año.", "texto"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>No todo el nitrógeno del purín está disponible el primer año: una parte se pierde como amoniaco al aplicarlo y otra está en forma orgánica y se libera despacio. Por eso la dosis se calcula con el nitrógeno aprovechable:</p>
+<code class="formula">m³/ha = N útil necesario / (N total del purín × % aprovechable)</code>
+<p>El nitrógeno total aplicado es la dosis por la riqueza del purín, y es el que cuenta para el límite legal.</p>
+<h2>Ejemplo</h2>
+<p>Para aportar 100 kg de N útil con un purín de 5 kg N/m³ del que se aprovecha el 70 %: 100 / (5 × 0,70) = <strong>28,6 m³/ha</strong>, que suponen 143 kg de N total. En 10 ha son 286 m³, 20 cisternas de 15 m³.</p>
+<h2>El límite en zonas vulnerables</h2>
+<p>El Real Decreto 47/2022 (anexo 3) fija para las zonas vulnerables a la contaminación por nitratos un máximo de estiércol que contenga 170 kg de nitrógeno por hectárea y año. Las comunidades autónomas pueden concretarlo en sus programas de actuación, así que consulta el de tu zona.</p>
+<h2>Cómo saber la riqueza de tu purín</h2>
+<p>Varía mucho con la especie, la alimentación y el agua de limpieza: el purín de cerdo suele estar entre 3 y 7 kg N/m³ y el de vacuno entre 2 y 5. Lo mejor es un análisis o un medidor rápido de conductividad o densidad calibrado para tu tipo de purín.</p>
+""",
+        "faq": [
+            ("¿Qué porcentaje de nitrógeno aprovecha el cultivo?", "Depende del momento y la forma de aplicación. Con purín enterrado o aplicado con tubos colgantes justo antes de sembrar puede rondar el 60-80 %; con abanico en superficie y sin enterrar se pierde mucho más."),
+            ("¿El límite de 170 kg es para todo el abonado?", "No. Es el nitrógeno que procede de estiércoles y purines. El resto del abonado se ajusta al plan de abonado y a las necesidades del cultivo que fije tu comunidad autónoma."),
+            ("¿Cuándo no se puede echar purín?", "Los programas de actuación de cada comunidad marcan periodos prohibidos, distancias a cauces y pozos y límites en terrenos helados, encharcados o con mucha pendiente."),
+        ],
+        "relacionadas": ["estiercol-dosis", "abono-npk", "rendimiento-cosecha-hectarea", "dosis-fitosanitario"],
+    },
 ]

@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] conversion-piscina-corta-larga — convertir tiempos de natación entre piscina de 25 m y de 50 m (deporte-y-entrenamiento)
-- [ ] carga-sesion-rpe — carga de entrenamiento de la sesión con el esfuerzo percibido (RPE × minutos) y monotonía semanal (deporte-y-entrenamiento)
-- [ ] vam-test-pista — velocidad aeróbica máxima (VAM) con un test de pista y ritmos de series (deporte-y-entrenamiento)
-- [ ] calorias-caminar-pendiente — calorías caminando en cinta o en cuesta según la inclinación y la velocidad (deporte-y-entrenamiento)
-- [ ] purin-dosis-hectarea — metros cúbicos de purín o estiércol líquido por hectárea según el nitrógeno que lleva (jardin-y-campo)
 - [ ] tierra-bancal-elevado — litros de tierra, compost y relleno para llenar un bancal elevado (jardin-y-campo)
 - [ ] riego-arboles-frutales — litros de agua por árbol frutal según el tamaño de la copa y el mes (jardin-y-campo)
 - [ ] tiempo-transmision-puerto-serie — tiempo de envío por puerto serie según los baudios y los bits de trama (tecnologia-e-informatica)
@@ -1070,3 +1065,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] caudal-bomba-riego-altura — publicada el 2026-12-24
 - [x] ley-de-charles-gay-lussac — publicada el 2026-12-24
 - [x] consumo-agua-animales-granja — publicada el 2026-12-24
+- [x] conversion-piscina-corta-larga — publicada el 2026-12-24
+- [x] carga-sesion-rpe — publicada el 2026-12-24
+- [x] vam-test-pista — publicada el 2026-12-24
+- [x] calorias-caminar-pendiente — publicada el 2026-12-24
+- [x] purin-dosis-hectarea — publicada el 2026-12-24

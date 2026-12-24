@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carga de entrenamiento sRPE: RPE × minutos, monotonía y strain semanal (Foster) | TodoCalcula</title>
+<meta name="description" content="Calcula la carga de cada día con el método sRPE de Foster (esfuerzo percibido × minutos), la carga semanal, la monotonía y el strain.">
+<link rel="canonical" href="https://todocalcula.es/carga-sesion-rpe/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carga de entrenamiento sRPE: RPE × minutos, monotonía y strain semanal (Foster) | TodoCalcula">
+<meta property="og:description" content="Calcula la carga de cada día con el método sRPE de Foster (esfuerzo percibido × minutos), la carga semanal, la monotonía y el strain.">
+<meta property="og:url" content="https://todocalcula.es/carga-sesion-rpe/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de carga de entrenamiento con RPE (sRPE), monotonía y strain", "url": "https://todocalcula.es/carga-sesion-rpe/", "description": "Calcula la carga de cada día con el método sRPE de Foster (esfuerzo percibido × minutos), la carga semanal, la monotonía y el strain.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué escala de RPE uso?", "acceptedAnswer": {"@type": "Answer", "text": "La escala CR-10 de Borg modificada: 0 reposo, 3 moderado, 5 duro, 7 muy duro y 10 máximo. Pregunta el RPE de toda la sesión unos 30 minutos después de terminar."}}, {"@type": "Question", "name": "¿Cuentan el calentamiento y la vuelta a la calma?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: se usa la duración total de la sesión, incluido el calentamiento y la vuelta a la calma."}}, {"@type": "Question", "name": "¿Qué diferencia hay con el TRIMP?", "acceptedAnswer": {"@type": "Answer", "text": "El TRIMP usa la frecuencia cardiaca y necesita pulsómetro. El sRPE solo necesita un reloj y tu valoración del esfuerzo, y sirve también para fuerza y deportes de equipo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Deporte y entrenamiento", "item": "https://todocalcula.es/categoria/deporte-y-entrenamiento/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de carga de entrenamiento con RPE (sRPE), monotonía y strain", "item": "https://todocalcula.es/carga-sesion-rpe/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a> › <span>Calculadora de carga de entrenamiento con RPE (sRPE), monotonía y strain</span></nav>
+  <h1>Calculadora de carga de entrenamiento con RPE (sRPE), monotonía y strain</h1>
+  <p class="intro">Escribe los 7 días de la semana separados por punto y coma. Cada día va como minutos x RPE (de 0 a 10); pon 0 los días de descanso y une con + si hiciste dos sesiones.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="s"><span class="et">Sesiones de la semana (minutos x RPE por día)</span><input type="text" autocomplete="off" id="s" name="s" value="60x7; 0; 45x5; 90x8; 0; 30x4; 120x6" placeholder="60x7; 0; 45x5+30x3; 90x8; 0; 30x4; 120x6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>El método sRPE de Foster</h2>
+<p>Carl Foster propuso medir la carga interna de una sesión multiplicando su duración por el esfuerzo percibido (RPE) en una escala de 0 a 10, preguntado unos 30 minutos después de acabar. El resultado se da en unidades arbitrarias (UA):</p>
+<code class="formula">Carga de la sesión = minutos × RPE</code>
+<p>Con las cargas de los 7 días (los de descanso cuentan como 0) se calculan:</p>
+<code class="formula">Monotonía = carga media diaria / desviación típica diaria<br>Strain = carga semanal × monotonía</code>
+<p>Aquí la desviación típica se calcula sobre los 7 días (desviación poblacional).</p>
+<h2>Ejemplo</h2>
+<p>Con 60x7; 0; 45x5; 90x8; 0; 30x4; 120x6 las cargas diarias son 420, 0, 225, 720, 0, 120 y 720 UA. La carga semanal es 2.205 UA, la media 315 UA y la desviación típica unos 289 UA. Monotonía = 315 / 289 ≈ <strong>1,09</strong> y strain ≈ 2.405.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Foster observó que una monotonía por encima de 2 (todos los días parecidos) junto con un strain alto se asociaba a más enfermedades y sobreentrenamiento. Lo útil es comparar tus semanas entre sí: subidas bruscas de carga o strain merecen una semana más suave.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué escala de RPE uso?</summary><p>La escala CR-10 de Borg modificada: 0 reposo, 3 moderado, 5 duro, 7 muy duro y 10 máximo. Pregunta el RPE de toda la sesión unos 30 minutos después de terminar.</p></details><details><summary>¿Cuentan el calentamiento y la vuelta a la calma?</summary><p>Sí: se usa la duración total de la sesión, incluido el calentamiento y la vuelta a la calma.</p></details><details><summary>¿Qué diferencia hay con el TRIMP?</summary><p>El TRIMP usa la frecuencia cardiaca y necesita pulsómetro. El sRPE solo necesita un reloj y tu valoración del esfuerzo, y sirve también para fuerza y deportes de equipo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../carga-entrenamiento-trimp/"><strong>Calculadora de carga de entrenamiento (TRIMP)</strong><span>Calcula el TRIMP de Banister de una sesión con su duración y tu frecuencia cardiaca media, en reposo y máxima, y la carga semanal si repites sesiones.</span></a><a class="tarjeta" href="../carga-aguda-cronica/"><strong>Calculadora del ratio de carga aguda:crónica (ACWR)</strong><span>Calcula el ratio de carga aguda:crónica (ACWR) con la carga de las últimas cuatro semanas y cuánto puedes entrenar esta semana sin pasarte.</span></a><a class="tarjeta" href="../volumen-entrenamiento/"><strong>Calculadora de volumen de entrenamiento de fuerza</strong><span>Calcula el volumen total (tonelaje) de tu entrenamiento de fuerza sumando series, repeticiones y kilos, y la intensidad media frente a tu 1RM.</span></a><a class="tarjeta" href="../tss-ciclismo/"><strong>Calculadora de TSS y factor de intensidad en ciclismo</strong><span>Calcula el TSS (Training Stress Score) y el factor de intensidad (IF) de una salida en bici a partir de la duración, la potencia normalizada y tu FTP.</span></a><a class="tarjeta" href="../una-repeticion-maxima/"><strong>Calculadora de 1RM (repetición máxima) en press de banca, sentadilla o peso muerto</strong><span>Estima tu repetición máxima (1RM) a partir del peso que levantas y las repeticiones que haces, con las fórmulas de Epley, Brzycki y Lombardi.</span></a><a class="tarjeta" href="../porcentajes-1rm/"><strong>Tabla de pesos según los porcentajes de tu 1RM</strong><span>Escribe tu 1RM y obtén los kilos que corresponden a cada porcentaje, del 50 % al 100 %, con las repeticiones aproximadas que puedes hacer con cada uno.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "s", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var dias = String(v.s).split(";"), c = [];
+for (var i = 0; i < dias.length; i++) {
+  var d = dias[i].trim(); if (d === "") continue;
+  var tot = 0, ses = d.split("+");
+  for (var j = 0; j < ses.length; j++) {
+    var x = ses[j].trim().toLowerCase().replace(/,/g, ".");
+    if (x === "0" || x === "") continue;
+    var p = x.split(/[x×*]/);
+    if (p.length !== 2) return "Revisa el día " + (c.length + 1) + ": escribe minutos x RPE, por ejemplo 60x7, o 0 si descansaste.";
+    var mi = parseFloat(p[0]), r = parseFloat(p[1]);
+    if (!(mi >= 0) || !(r >= 0) || r > 10) return "Revisa el día " + (c.length + 1) + ": los minutos tienen que ser positivos y el RPE de 0 a 10.";
+    tot += mi * r;
+  }
+  c.push(tot);
+}
+if (c.length !== 7) return "Pon exactamente 7 días separados por punto y coma (has puesto " + c.length + ").";
+var sum = 0; for (var k = 0; k < 7; k++) sum += c[k];
+var media = sum / 7, sq = 0; for (var k2 = 0; k2 < 7; k2++) sq += Math.pow(c[k2] - media, 2);
+var sd = Math.sqrt(sq / 7);
+if (sum === 0) return "No hay ninguna sesión: todos los días están a 0.";
+var mono = sd > 0 ? media / sd : NaN;
+var out = [["Carga semanal (UA)", sum, "int"], ["Carga media diaria (UA)", media, "int"], ["Desviación típica diaria (UA)", sd, "int"]];
+if (isFinite(mono)) {
+  out.push(["Monotonía", mono, "num"]); out.push(["Strain (carga × monotonía)", sum * mono, "int"]);
+  out.push(["Valoración de la monotonía", mono > 2 ? "Alta: alterna más días duros y suaves" : mono > 1.5 ? "Moderada" : "Buena variación entre días", "texto"]);
+} else out.push(["Monotonía", "Todos los días tienen la misma carga: la monotonía no se puede calcular (es máxima).", "texto"]);
+out.push(["Día de más carga (UA)", Math.max.apply(null, c), "int"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
