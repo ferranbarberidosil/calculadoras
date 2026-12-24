@@ -5856,4 +5856,265 @@ return out.concat(det);
         ],
         "relacionadas": ["ganancia-perdida-acciones", "precio-medio-acciones", "impuesto-ganancias-ahorro"],
     },
+    {
+        "slug": "rentabilidad-ponderada-tiempo",
+        "titulo": "Calculadora de rentabilidad ponderada por tiempo (TWR)",
+        "titulo_seo": "Rentabilidad ponderada por tiempo (TWR) de una cartera con aportaciones y retiradas",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad ponderada por tiempo (TWR) de tu cartera aunque hayas aportado o retirado dinero, y la rentabilidad anualizada.",
+        "palabras": ["rentabilidad ponderada por tiempo", "twr calculadora", "time weighted return", "rentabilidad cartera con aportaciones", "rentabilidad real de mi cartera", "twr fondos"],
+        "intro": "Escribe lo que valía la cartera al empezar y, en cada movimiento, dos números separados por un espacio: lo que valía la cartera justo antes del movimiento y el dinero que metiste (en positivo) o sacaste (en negativo). Por ejemplo, «11000 5000». Al final, el valor de hoy.",
+        "campos": [
+            {"id": "v0", "etiqueta": "Valor de la cartera al empezar", "valor": 10000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "m1", "etiqueta": "Movimiento 1 (valor antes, aportación o retirada)", "tipo": "texto", "valor": "11000 5000", "ejemplo": "11000 5000"},
+            {"id": "m2", "etiqueta": "Movimiento 2 (valor antes, aportación o retirada)", "tipo": "texto", "valor": "15200 -2000", "ejemplo": "15200 -2000"},
+            {"id": "m3", "etiqueta": "Movimiento 3 (valor antes, aportación o retirada)", "tipo": "texto", "valor": "", "ejemplo": "14000 1000"},
+            {"id": "m4", "etiqueta": "Movimiento 4 (valor antes, aportación o retirada)", "tipo": "texto", "valor": "", "ejemplo": "14000 1000"},
+            {"id": "m5", "etiqueta": "Movimiento 5 (valor antes, aportación o retirada)", "tipo": "texto", "valor": "", "ejemplo": "14000 1000"},
+            {"id": "vf", "etiqueta": "Valor de la cartera hoy", "valor": 14520, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "an", "etiqueta": "Tiempo total transcurrido", "valor": 2, "paso": "any", "min": 0, "unidad": "años", "ayuda": "Para anualizar la rentabilidad. Pon 0 si no te interesa."},
+        ],
+        "calculo": r"""
+function num(t) { t = t.replace(/,$/, ""); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ""); return Number(t.replace(",", ".")); }
+if (!(v.v0 > 0)) return "Pon el valor de la cartera al empezar.";
+if (isNaN(v.vf) || v.vf < 0) return "Pon el valor de la cartera hoy.";
+var ini = v.v0, f = 1, aport = 0, det = [], n = 0, ids = ["m1", "m2", "m3", "m4", "m5"];
+for (var k = 0; k < ids.length; k++) {
+  var s = String(v[ids[k]] || "").trim(); if (!s) continue;
+  var x = s.split(/[\s;]+/).map(num);
+  if (x.length < 2 || isNaN(x[0]) || isNaN(x[1]) || x[0] < 0) return "En el movimiento " + (k + 1) + " escribe el valor antes del movimiento y la aportación (o la retirada en negativo), separados por un espacio.";
+  var r = x[0] / ini - 1; f *= 1 + r; n++;
+  det.push(["Tramo " + n + " (hasta el movimiento " + (k + 1) + ")", r * 100, "pct"]);
+  ini = x[0] + x[1]; aport += x[1];
+  if (!(ini > 0)) return "Después del movimiento " + (k + 1) + " la cartera se queda a cero o en negativo: empieza el cálculo después de ese momento.";
+}
+var rl = v.vf / ini - 1; f *= 1 + rl; n++;
+det.push(["Tramo " + n + " (hasta hoy)", rl * 100, "pct"]);
+var out = [["Rentabilidad ponderada por tiempo (TWR)", (f - 1) * 100, "pct"]];
+if (v.an > 0) out.push(["TWR anualizada", (Math.pow(f, 1 / v.an) - 1) * 100, "pct"]);
+out.push(["Ganancia en euros (valor final − inicial − aportaciones netas)", v.vf - v.v0 - aport, "eur"], ["Aportaciones netas", aport, "eur"]);
+return out.concat(det);
+""",
+        "explicacion": """
+<h2>Qué es la rentabilidad ponderada por tiempo</h2>
+<p>Si metes o sacas dinero de una cartera, comparar el valor final con el inicial no sirve: parte de la subida es dinero tuyo. La TWR (<em>time-weighted return</em>) corta el periodo en tramos en cada movimiento, calcula la rentabilidad de cada tramo y las encadena. Así mide solo lo que han hecho las inversiones, sin que influya cuándo ni cuánto aportaste. Es la medida que usan las gestoras para comparar fondos.</p>
+<code class="formula">r<sub>i</sub> = valor antes del movimiento / (valor al empezar el tramo) − 1<br>TWR = (1 + r<sub>1</sub>) · (1 + r<sub>2</sub>) · … · (1 + r<sub>n</sub>) − 1<br>anualizada = (1 + TWR)<sup>1/años</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Empiezas con 10.000 €. Cuando la cartera vale 11.000 € (+10 %) aportas 5.000 € y pasas a 16.000 €. Cuando vale 15.200 € (−5 %) sacas 2.000 € y te quedan 13.200 €. Hoy vale 14.520 € (+10 %). La TWR es 1,10 · 0,95 · 1,10 − 1 = <strong>14,95 %</strong>; en dos años, un 7,22 % anual. En euros has ganado 14.520 − 10.000 − 3.000 = 1.520 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La TWR sirve para comparar tu gestión con un índice o con un fondo. Si quieres saber cuánto ha rendido tu dinero teniendo en cuenta cuándo lo metiste, usa la TIR (rentabilidad ponderada por dinero): puede salir muy distinta si aportaste mucho justo antes de una caída o de una subida.</p>
+""",
+        "faq": [
+            ("¿Qué valor pongo «antes del movimiento»?", "El valor de mercado de la cartera justo antes de meter o sacar el dinero, sin contar ese dinero. Lo ves en el extracto del bróker del día de la aportación."),
+            ("¿Por qué la TWR no coincide con la rentabilidad que me da mi bróker?", "Muchos brókeres muestran la rentabilidad ponderada por dinero (TIR) o una simple ganancia entre lo invertido. Si aportaste mucho antes de una subida, la TIR sale más alta que la TWR, y al revés."),
+            ("¿Y los dividendos?", "Si se reinvierten o se quedan en la cuenta de la cartera, no son un movimiento: forman parte del valor. Solo cuenta como retirada el dinero que sacas fuera."),
+        ],
+        "relacionadas": ["tir-inversion", "rentabilidad-cartera", "crecimiento-anual-cagr", "rentabilidad-inversion"],
+    },
+    {
+        "slug": "ratio-calmar",
+        "titulo": "Calculadora del ratio de Calmar",
+        "titulo_seo": "Ratio de Calmar: rentabilidad anual frente a la máxima caída (drawdown)",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ratio de Calmar de un fondo o una estrategia: la rentabilidad anual compuesta dividida entre la mayor caída (máximo drawdown).",
+        "palabras": ["ratio de calmar", "calmar ratio calculadora", "rentabilidad drawdown", "ratio rentabilidad riesgo drawdown", "calmar fondo inversion"],
+        "intro": "Pon la rentabilidad anual compuesta (o el valor al principio y al final y los años) y la mayor caída desde un máximo que haya tenido la inversión en ese periodo.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué rentabilidad tienes?", "tipo": "opciones", "valor": "cagr",
+             "opciones": [("cagr", "La rentabilidad anual compuesta"), ("val", "El valor inicial, el final y los años")]},
+            {"id": "cagr", "etiqueta": "Rentabilidad anual compuesta", "valor": 12, "paso": "any", "unidad": "%",
+             "segun": {"modo": {"cagr": "Rentabilidad anual compuesta", "val": None}}},
+            {"id": "vi", "etiqueta": "Valor inicial", "valor": 10000, "paso": "any", "min": 0, "unidad": "€",
+             "segun": {"modo": {"cagr": None, "val": "Valor inicial"}}},
+            {"id": "vf", "etiqueta": "Valor final", "valor": 17623, "paso": "any", "min": 0, "unidad": "€",
+             "segun": {"modo": {"cagr": None, "val": "Valor final"}}},
+            {"id": "an", "etiqueta": "Años", "valor": 5, "paso": "any", "min": 0, "unidad": "años",
+             "segun": {"modo": {"cagr": None, "val": "Años"}}},
+            {"id": "dd", "etiqueta": "Máxima caída (drawdown)", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%", "ayuda": "Escríbela en positivo: una caída del 30 % es 30."},
+        ],
+        "calculo": r"""
+var c;
+if (v.modo === "val") {
+  if (!(v.vi > 0) || !(v.vf > 0) || !(v.an > 0)) return "Pon el valor inicial, el final y los años.";
+  c = Math.pow(v.vf / v.vi, 1 / v.an) - 1;
+} else { if (isNaN(v.cagr)) return "Pon la rentabilidad anual."; c = v.cagr / 100; }
+var d = Math.abs(v.dd) / 100;
+if (!(d > 0) || d >= 1) return "La máxima caída tiene que estar entre 0 y 100 %.";
+var cal = c / d, txt;
+if (cal < 0) txt = "Negativo: la inversión ha perdido dinero en el periodo.";
+else if (cal < 0.5) txt = "Bajo: mucha caída para la rentabilidad que da.";
+else if (cal < 1) txt = "Aceptable: lo habitual en renta variable a largo plazo.";
+else if (cal < 3) txt = "Bueno: la rentabilidad anual supera la peor caída.";
+else txt = "Muy alto: comprueba que el periodo sea lo bastante largo.";
+var out = [["Ratio de Calmar", cal, "num"], ["Valoración", txt, "texto"], ["Rentabilidad anual compuesta", c * 100, "pct"],
+           ["Subida necesaria para recuperar la caída", d / (1 - d) * 100, "pct"]];
+if (c > 0) out.push(["Años para recuperar la caída al ritmo medio", Math.log(1 / (1 - d)) / Math.log(1 + c), "anios"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ratio de Calmar compara lo que gana una inversión al año con lo peor que lo ha pasado quien la tenía: la mayor caída desde un máximo hasta el mínimo siguiente (el máximo <em>drawdown</em>).</p>
+<code class="formula">Calmar = rentabilidad anual compuesta / |máxima caída|<br>subida para recuperar = caída / (1 − caída)</code>
+<p>En su versión original se calcula con los últimos 36 meses, pero puedes usar cualquier periodo, siempre el mismo para todas las inversiones que compares.</p>
+<h2>Ejemplo</h2>
+<p>Un fondo que gana un 12 % anual y llegó a caer un 30 %: Calmar = 12 / 30 = <strong>0,40</strong>. Para recuperar una caída del 30 % hace falta subir un 42,86 %, y al 12 % anual eso son unos 3,1 años.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto, mejor: más rentabilidad por cada punto de caída que has tenido que aguantar. A diferencia del ratio de Sharpe, que mide la volatilidad, el de Calmar se fija en la peor racha, que es lo que hace que mucha gente venda en mal momento. Un periodo corto sin grandes caídas da ratios engañosamente altos.</p>
+""",
+        "faq": [
+            ("¿De dónde saco la máxima caída?", "De la ficha del fondo (a veces aparece como «máximo drawdown» o «pérdida máxima») o calculándola con los valores liquidativos con la calculadora de máximo drawdown."),
+            ("¿Qué es un buen ratio de Calmar?", "Para un fondo de bolsa, por encima de 0,5 está bien y por encima de 1 es muy bueno. Lo importante es comparar inversiones parecidas en el mismo periodo."),
+            ("¿En qué se diferencia del ratio de Sterling?", "El de Sterling usa la media de las peores caídas de cada año en lugar de la peor de todas, y suele restarle un 10 %. El de Calmar es más sencillo y más exigente."),
+        ],
+        "relacionadas": ["maximo-drawdown", "ratio-sharpe", "ratio-sortino", "crecimiento-anual-cagr"],
+    },
+    {
+        "slug": "ampliacion-capital-derechos",
+        "titulo": "Calculadora del valor del derecho de suscripción en una ampliación de capital",
+        "titulo_seo": "Valor teórico del derecho de suscripción y precio tras una ampliación de capital",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor teórico del derecho de suscripción, el precio de la acción tras la ampliación y cuántas acciones nuevas puedes suscribir con tus derechos.",
+        "palabras": ["valor teorico derecho de suscripcion", "ampliacion de capital calculadora", "derechos de suscripcion cuanto valen", "precio ex derecho", "acudir a ampliacion de capital", "ampliacion liberada"],
+        "intro": "Pon el precio de la acción antes de la ampliación, el precio al que se emiten las nuevas (0 si es una ampliación liberada) y la proporción: cuántas acciones nuevas se dan por cada tantas antiguas.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio de la acción antes de la ampliación", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "e", "etiqueta": "Precio de emisión de las acciones nuevas", "valor": 7, "paso": "any", "min": 0, "unidad": "€", "ayuda": "0 si es una ampliación liberada (gratis)."},
+            {"id": "n", "etiqueta": "Acciones nuevas…", "valor": 1, "paso": "any", "min": 0},
+            {"id": "a", "etiqueta": "…por cada tantas acciones antiguas", "valor": 4, "paso": "any", "min": 0},
+            {"id": "mias", "etiqueta": "Acciones que tienes", "valor": 1000, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Pon el precio de la acción.";
+if (!(v.n > 0) || !(v.a > 0)) return "Pon la proporción de la ampliación, por ejemplo 1 nueva por cada 4 antiguas.";
+if (isNaN(v.e) || v.e < 0) return "Pon el precio de emisión (0 si es liberada).";
+if (v.e >= v.p) return "El precio de emisión es igual o mayor que el de la acción: el derecho no tiene valor teórico y no compensa acudir.";
+var d = (v.p - v.e) * v.n / (v.a + v.n), ex = (v.a * v.p + v.n * v.e) / (v.a + v.n);
+var m = v.mias > 0 ? v.mias : 0, nuevas = Math.floor(m * v.n / v.a + 1e-9), sobran = m - nuevas * v.a / v.n;
+return [["Valor teórico del derecho", d, "eur"], ["Precio teórico de la acción tras la ampliación", ex, "eur"],
+        ["Derechos que recibes (uno por acción)", m, "int"], ["Derechos necesarios por acción nueva", v.a / v.n, "num"],
+        ["Acciones nuevas que puedes suscribir", nuevas, "int"], ["Lo que pagas por ellas", nuevas * v.e, "eur"],
+        ["Derechos que te sobran", Math.round(sobran * 1e6) / 1e6, "num"],
+        ["Si vendes todos los derechos, cobras (teórico)", m * d, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una ampliación de capital, la empresa emite acciones nuevas, normalmente por debajo del precio de mercado. Para que los accionistas no pierdan, cada acción antigua recibe un derecho de suscripción. Su valor teórico es la parte de la acción que se «diluye»:</p>
+<code class="formula">derecho = (P − E) · N / (A + N)<br>precio tras la ampliación = (A · P + N · E) / (A + N)</code>
+<p>P es el precio antes de la ampliación, E el de emisión, y se dan N acciones nuevas por cada A antiguas.</p>
+<h2>Ejemplo</h2>
+<p>La acción cotiza a 10 € y se emite 1 nueva a 7 € por cada 4 antiguas. El derecho vale (10 − 7) · 1 / 5 = <strong>0,60 €</strong> y la acción queda en (4 · 10 + 7) / 5 = 9,40 €. Con 1.000 acciones recibes 1.000 derechos y puedes suscribir 250 acciones nuevas pagando 1.750 €, o vender los derechos por unos 600 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En teoría, acudir o vender los derechos da lo mismo: lo que pierde tu acción lo compensa el derecho. Lo que no debes hacer es no hacer nada, porque los derechos caducan. En la práctica, el derecho cotiza en bolsa durante el periodo de suscripción y su precio puede apartarse del teórico.</p>
+<h2>Impuestos en España</h2>
+<p>Según el manual de la Renta de la Agencia Tributaria, el importe de la venta de derechos de suscripción de valores cotizados es una ganancia patrimonial del año en que los vendes, sin valor de adquisición, y el banco o el bróker practica una retención del 19 % sobre lo que cobras.</p>
+""",
+        "faq": [
+            ("¿Qué es una ampliación liberada?", "Una en la que las acciones nuevas se dan gratis (precio de emisión 0), con cargo a reservas. Pon 0 en el precio de emisión: el derecho vale P · N / (A + N)."),
+            ("¿Qué hago con los derechos que me sobran?", "Puedes venderlos en bolsa o comprar los que te falten para completar una acción nueva más. Si no haces nada, el banco suele venderlos al final del periodo, pero no siempre."),
+            ("¿Cómo tributa la venta de derechos?", "Desde 2017, como ganancia patrimonial en la base del ahorro, con una retención del 19 % que aplica la entidad depositaria (manual práctico de la Renta de la Agencia Tributaria)."),
+        ],
+        "relacionadas": ["split-acciones", "precio-medio-acciones", "ganancia-perdida-acciones", "per-acciones"],
+    },
+    {
+        "slug": "split-acciones",
+        "titulo": "Calculadora de split y contrasplit de acciones",
+        "titulo_seo": "Split o contrasplit: cuántas acciones tendrás y a qué precio",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántas acciones tendrás y a qué precio tras un split (desdoblamiento) o un contrasplit (agrupación), y tu nuevo precio medio de compra.",
+        "palabras": ["split acciones calculadora", "contrasplit calculadora", "reverse split", "desdoblamiento de acciones", "agrupacion de acciones", "split 4 por 1", "precio despues del split"],
+        "intro": "Pon cuántas acciones tienes, su precio y la proporción del split: cuántas acciones nuevas se dan por cada tantas antiguas. Un split 4 por 1 es «4 por cada 1»; un contrasplit 1 por 10 es «1 por cada 10».",
+        "campos": [
+            {"id": "acc", "etiqueta": "Acciones que tienes", "valor": 30, "paso": "any", "min": 0},
+            {"id": "pr", "etiqueta": "Precio de la acción antes", "valor": 150, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pm", "etiqueta": "Tu precio medio de compra (opcional)", "valor": 120, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "n", "etiqueta": "Acciones nuevas…", "valor": 3, "paso": "any", "min": 0},
+            {"id": "a", "etiqueta": "…por cada tantas acciones antiguas", "valor": 1, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.acc > 0) || !(v.pr > 0)) return "Pon las acciones que tienes y su precio.";
+if (!(v.n > 0) || !(v.a > 0)) return "Pon la proporción, por ejemplo 4 nuevas por cada 1 antigua.";
+var f = v.n / v.a, tot = v.acc * f, ent = Math.floor(tot + 1e-9), fr = tot - ent, np = v.pr / f;
+var out = [["Acciones después", ent, "int"], ["Precio teórico después", np, "eur"],
+           ["Valor de tu posición (no cambia)", v.acc * v.pr, "eur"],
+           ["Tipo de operación", f > 1 ? "Split: más acciones, más baratas" : (f < 1 ? "Contrasplit: menos acciones, más caras" : "Sin cambio"), "texto"]];
+if (fr > 1e-6) out.push(["Fracción de acción que sobra", Math.round(fr * 1e6) / 1e6, "num"], ["Se suele pagar en efectivo, aprox.", fr * np, "eur"]);
+if (v.pm > 0) out.push(["Tu nuevo precio medio de compra", v.pm / f, "eur"]);
+return out;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un split la empresa divide cada acción en varias; en un contrasplit junta varias en una. Tu dinero no cambia: cambian el número de acciones y el precio en la misma proporción.</p>
+<code class="formula">factor = acciones nuevas / acciones antiguas<br>acciones después = acciones · factor<br>precio después = precio / factor &nbsp;·&nbsp; precio medio después = precio medio / factor</code>
+<h2>Ejemplos</h2>
+<p>Tienes 30 acciones a 150 € y hay un split 3 por 1: pasas a <strong>90 acciones a 50 €</strong>, y tu precio medio de 120 € queda en 40 €. En un contrasplit 1 por 10 con 125 acciones a 0,50 €, tendrías 12,5 acciones: te dan 12 acciones a 5 € y la media acción que sobra se suele pagar en efectivo (unos 2,50 €).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un split no te hace ganar ni perder: solo abarata la acción para que sea más fácil comprarla. Un contrasplit suele hacerse cuando la cotización ha caído mucho. Para Hacienda, las acciones que tienes después conservan la fecha de compra y el coste total de las originales.</p>
+""",
+        "faq": [
+            ("¿Tengo que pagar impuestos por un split?", "No: no hay venta. Solo se reparte el coste de compra entre más (o menos) acciones. Si en un contrasplit te pagan en efectivo la fracción sobrante, eso sí es una venta de esa parte."),
+            ("¿Por qué después del split la cotización no es exactamente la teórica?", "Porque el mercado sigue moviéndose. El precio teórico es el de cierre dividido por el factor; a partir de ahí cotiza libremente."),
+            ("¿Cómo pongo un split 3 por 2?", "Escribe 3 nuevas por cada 2 antiguas: factor 1,5. Con 100 acciones a 30 € tendrías 150 a 20 €."),
+        ],
+        "relacionadas": ["precio-medio-acciones", "ampliacion-capital-derechos", "ganancia-perdida-acciones", "per-acciones"],
+    },
+    {
+        "slug": "rentabilidad-bono-cupon-corrido",
+        "titulo": "Calculadora del cupón corrido y el precio sucio de un bono",
+        "titulo_seo": "Cupón corrido y precio sucio de un bono entre dos fechas de cupón",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el cupón corrido de un bono o una obligación entre dos fechas de cupón y el precio sucio que pagas al comprarlo, con varias bases de cálculo.",
+        "palabras": ["cupon corrido calculadora", "precio sucio bono", "precio limpio y precio sucio", "intereses devengados bono", "comprar bono entre cupones", "cupon corrido bonos del estado"],
+        "intro": "Pon el nominal que compras, el cupón anual, cada cuánto paga, la fecha del último cupón, la fecha de compra (liquidación) y el precio limpio en porcentaje del nominal que ves en la cotización.",
+        "campos": [
+            {"id": "nom", "etiqueta": "Nominal que compras", "valor": 1000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "cup", "etiqueta": "Cupón anual", "valor": 3, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "fr", "etiqueta": "Pago del cupón", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Anual"), ("2", "Semestral"), ("4", "Trimestral"), ("12", "Mensual")]},
+            {"id": "f0", "etiqueta": "Fecha del último cupón pagado", "tipo": "fecha", "valor": "2026-06-15"},
+            {"id": "fl", "etiqueta": "Fecha de compra (liquidación)", "tipo": "fecha", "valor": "2026-10-01"},
+            {"id": "pl", "etiqueta": "Precio limpio (cotización)", "valor": 98.5, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "base", "etiqueta": "Base de cálculo", "tipo": "opciones", "valor": "aa",
+             "opciones": [("aa", "Real/real (bonos del Estado y la mayoría de bonos en euros)"), ("365", "Real/365"), ("360", "Real/360"), ("30", "30/360")]},
+        ],
+        "calculo": r"""
+if (!(v.nom > 0)) return "Pon el nominal.";
+if (isNaN(v.cup) || v.cup < 0) return "Pon el cupón anual.";
+if (!v.f0 || !v.fl) return "Pon las dos fechas.";
+var a = new Date(v.f0 + "T00:00:00Z"), b = new Date(v.fl + "T00:00:00Z");
+if (isNaN(a) || isNaN(b)) return "Revisa las fechas.";
+var fr = Number(v.fr), m = 12 / fr, nx = new Date(a.getTime()); nx.setUTCMonth(nx.getUTCMonth() + m);
+if (b < a) return "La fecha de compra tiene que ser posterior al último cupón.";
+if (b >= nx) return "Entre el último cupón y la compra ya se ha pagado otro cupón: pon la fecha del cupón más reciente.";
+var dia = 864e5, d = Math.round((b - a) / dia), per = Math.round((nx - a) / dia), cpn = v.nom * v.cup / 100 / fr, cc;
+if (v.base === "aa") cc = cpn * d / per;
+else if (v.base === "365") cc = v.nom * v.cup / 100 * d / 365;
+else if (v.base === "360") cc = v.nom * v.cup / 100 * d / 360;
+else {
+  var d1 = Math.min(a.getUTCDate(), 30), d2 = b.getUTCDate(); if (d2 === 31 && d1 === 30) d2 = 30;
+  var d30 = 360 * (b.getUTCFullYear() - a.getUTCFullYear()) + 30 * (b.getUTCMonth() - a.getUTCMonth()) + (d2 - d1);
+  cc = v.nom * v.cup / 100 * d30 / 360; d = d30;
+}
+var limpio = v.nom * v.pl / 100;
+return [["Cupón corrido", cc, "eur"], ["Precio sucio (lo que pagas)", limpio + cc, "eur"], ["Precio limpio", limpio, "eur"],
+        ["Precio sucio en % del nominal", (limpio + cc) / v.nom * 100, "pct"],
+        ["Días desde el último cupón", d, "dias"], ["Próximo cupón", nx.toISOString().slice(0, 10).split("-").reverse().join("/"), "texto"],
+        ["Importe del próximo cupón", cpn, "eur"]];
+""",
+        "explicacion": """
+<h2>Precio limpio, cupón corrido y precio sucio</h2>
+<p>Los bonos cotizan a precio <em>limpio</em>, en porcentaje del nominal y sin los intereses acumulados. Pero quien vende tiene derecho a la parte del cupón que se ha generado desde el último pago, así que el comprador se la paga aparte: es el cupón corrido. Lo que pagas en total es el precio sucio.</p>
+<code class="formula">cupón corrido = cupón del periodo · días desde el último cupón / días del periodo (real/real)<br>precio sucio = nominal · precio limpio / 100 + cupón corrido</code>
+<p>Con otras bases se usa el cupón anual · días / 365, / 360 o con meses de 30 días (30/360).</p>
+<h2>Ejemplo</h2>
+<p>Compras 1.000 € nominales de un bono al 3 % anual que pagó el último cupón el 15/06/2026, con liquidación el 01/10/2026 y precio limpio del 98,50 %. Han pasado 108 días de un periodo de 365: cupón corrido = 30 · 108 / 365 = <strong>8,88 €</strong>. Pagas 985 + 8,88 = 993,88 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El cupón corrido no es un coste: lo recuperas en el próximo cupón, que cobras entero. Fíjate en la fecha de liquidación, que suele ser uno o dos días hábiles después de la orden, y en la base de cálculo que indique el folleto de emisión.</p>
+""",
+        "faq": [
+            ("¿Qué base de cálculo uso?", "La que diga el folleto del bono. Los bonos y obligaciones del Estado español y la mayoría de bonos en euros usan real/real; muchos bonos de empresas de EE. UU. usan 30/360."),
+            ("¿Qué pasa si compro justo antes del pago del cupón?", "Pagas casi un cupón entero como cupón corrido y unos días después cobras el cupón completo: te sale igual. Por eso el momento de compra no importa en sí, solo el precio."),
+            ("¿Por qué el precio limpio y no el sucio?", "Porque el sucio da un salto cada vez que se paga un cupón aunque el bono no haya cambiado de valor. El limpio permite comparar precios entre días."),
+        ],
+        "relacionadas": ["precio-bono-tir", "duracion-bono", "rentabilidad-letras-del-tesoro"],
+    },
 ]

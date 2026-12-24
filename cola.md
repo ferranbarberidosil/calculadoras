@@ -21,16 +21,16 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] rentabilidad-ponderada-tiempo — rentabilidad ponderada por tiempo (TWR) de una cartera con aportaciones (ahorro-e-inversion)
-- [ ] ratio-calmar — ratio de Calmar: rentabilidad anual frente a la mayor caída (ahorro-e-inversion)
-- [ ] ampliacion-capital-derechos — valor teórico del derecho de suscripción en una ampliación de capital (ahorro-e-inversion)
-- [ ] split-acciones — precio y número de acciones tras un split o contrasplit (ahorro-e-inversion)
-- [ ] rentabilidad-bono-cupon-corrido — precio sucio y cupón corrido de un bono entre dos fechas de cupón (ahorro-e-inversion)
 
 ## Hechas
 
 (La fábrica mueve aquí las que publica, con la fecha, en formato `- [x] slug — publicada el AAAA-MM-DD`.)
 
+- [x] rentabilidad-ponderada-tiempo — publicada el 2026-12-24
+- [x] ratio-calmar — publicada el 2026-12-24
+- [x] ampliacion-capital-derechos — publicada el 2026-12-24
+- [x] split-acciones — publicada el 2026-12-24
+- [x] rentabilidad-bono-cupon-corrido — publicada el 2026-12-24
 - [x] riego-jardin-litros — publicada el 2026-12-24
 - [x] compost-proporcion — publicada el 2026-12-24
 - [x] gallinas-huevos — publicada el 2026-12-24

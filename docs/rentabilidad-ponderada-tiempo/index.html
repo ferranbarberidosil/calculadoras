@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentabilidad ponderada por tiempo (TWR) de una cartera con aportaciones y retiradas | TodoCalcula</title>
+<meta name="description" content="Calcula la rentabilidad ponderada por tiempo (TWR) de tu cartera aunque hayas aportado o retirado dinero, y la rentabilidad anualizada.">
+<link rel="canonical" href="https://todocalcula.es/rentabilidad-ponderada-tiempo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rentabilidad ponderada por tiempo (TWR) de una cartera con aportaciones y retiradas | TodoCalcula">
+<meta property="og:description" content="Calcula la rentabilidad ponderada por tiempo (TWR) de tu cartera aunque hayas aportado o retirado dinero, y la rentabilidad anualizada.">
+<meta property="og:url" content="https://todocalcula.es/rentabilidad-ponderada-tiempo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de rentabilidad ponderada por tiempo (TWR)", "url": "https://todocalcula.es/rentabilidad-ponderada-tiempo/", "description": "Calcula la rentabilidad ponderada por tiempo (TWR) de tu cartera aunque hayas aportado o retirado dinero, y la rentabilidad anualizada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué valor pongo «antes del movimiento»?", "acceptedAnswer": {"@type": "Answer", "text": "El valor de mercado de la cartera justo antes de meter o sacar el dinero, sin contar ese dinero. Lo ves en el extracto del bróker del día de la aportación."}}, {"@type": "Question", "name": "¿Por qué la TWR no coincide con la rentabilidad que me da mi bróker?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos brókeres muestran la rentabilidad ponderada por dinero (TIR) o una simple ganancia entre lo invertido. Si aportaste mucho antes de una subida, la TIR sale más alta que la TWR, y al revés."}}, {"@type": "Question", "name": "¿Y los dividendos?", "acceptedAnswer": {"@type": "Answer", "text": "Si se reinvierten o se quedan en la cuenta de la cartera, no son un movimiento: forman parte del valor. Solo cuenta como retirada el dinero que sacas fuera."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de rentabilidad ponderada por tiempo (TWR)", "item": "https://todocalcula.es/rentabilidad-ponderada-tiempo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de rentabilidad ponderada por tiempo (TWR)</span></nav>
+  <h1>Calculadora de rentabilidad ponderada por tiempo (TWR)</h1>
+  <p class="intro">Escribe lo que valía la cartera al empezar y, en cada movimiento, dos números separados por un espacio: lo que valía la cartera justo antes del movimiento y el dinero que metiste (en positivo) o sacaste (en negativo). Por ejemplo, «11000 5000». Al final, el valor de hoy.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="v0"><span class="et">Valor de la cartera al empezar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="v0" name="v0" value="10000"><span>€</span></div></label><label class="campo" for="m1"><span class="et">Movimiento 1 (valor antes, aportación o retirada)</span><input type="text" autocomplete="off" id="m1" name="m1" value="11000 5000" placeholder="11000 5000"></label><label class="campo" for="m2"><span class="et">Movimiento 2 (valor antes, aportación o retirada)</span><input type="text" autocomplete="off" id="m2" name="m2" value="15200 -2000" placeholder="15200 -2000"></label><label class="campo" for="m3"><span class="et">Movimiento 3 (valor antes, aportación o retirada)</span><input type="text" autocomplete="off" id="m3" name="m3" value="" placeholder="14000 1000"></label><label class="campo" for="m4"><span class="et">Movimiento 4 (valor antes, aportación o retirada)</span><input type="text" autocomplete="off" id="m4" name="m4" value="" placeholder="14000 1000"></label><label class="campo" for="m5"><span class="et">Movimiento 5 (valor antes, aportación o retirada)</span><input type="text" autocomplete="off" id="m5" name="m5" value="" placeholder="14000 1000"></label><label class="campo" for="vf"><span class="et">Valor de la cartera hoy</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vf" name="vf" value="14520"><span>€</span></div></label><label class="campo" for="an"><span class="et">Tiempo total transcurrido</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="an" name="an" value="2"><span>años</span></div><small>Para anualizar la rentabilidad. Pon 0 si no te interesa.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Qué es la rentabilidad ponderada por tiempo</h2>
+<p>Si metes o sacas dinero de una cartera, comparar el valor final con el inicial no sirve: parte de la subida es dinero tuyo. La TWR (<em>time-weighted return</em>) corta el periodo en tramos en cada movimiento, calcula la rentabilidad de cada tramo y las encadena. Así mide solo lo que han hecho las inversiones, sin que influya cuándo ni cuánto aportaste. Es la medida que usan las gestoras para comparar fondos.</p>
+<code class="formula">r<sub>i</sub> = valor antes del movimiento / (valor al empezar el tramo) − 1<br>TWR = (1 + r<sub>1</sub>) · (1 + r<sub>2</sub>) · … · (1 + r<sub>n</sub>) − 1<br>anualizada = (1 + TWR)<sup>1/años</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>Empiezas con 10.000 €. Cuando la cartera vale 11.000 € (+10 %) aportas 5.000 € y pasas a 16.000 €. Cuando vale 15.200 € (−5 %) sacas 2.000 € y te quedan 13.200 €. Hoy vale 14.520 € (+10 %). La TWR es 1,10 · 0,95 · 1,10 − 1 = <strong>14,95 %</strong>; en dos años, un 7,22 % anual. En euros has ganado 14.520 − 10.000 − 3.000 = 1.520 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La TWR sirve para comparar tu gestión con un índice o con un fondo. Si quieres saber cuánto ha rendido tu dinero teniendo en cuenta cuándo lo metiste, usa la TIR (rentabilidad ponderada por dinero): puede salir muy distinta si aportaste mucho justo antes de una caída o de una subida.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué valor pongo «antes del movimiento»?</summary><p>El valor de mercado de la cartera justo antes de meter o sacar el dinero, sin contar ese dinero. Lo ves en el extracto del bróker del día de la aportación.</p></details><details><summary>¿Por qué la TWR no coincide con la rentabilidad que me da mi bróker?</summary><p>Muchos brókeres muestran la rentabilidad ponderada por dinero (TIR) o una simple ganancia entre lo invertido. Si aportaste mucho antes de una subida, la TIR sale más alta que la TWR, y al revés.</p></details><details><summary>¿Y los dividendos?</summary><p>Si se reinvierten o se quedan en la cuenta de la cartera, no son un movimiento: forman parte del valor. Solo cuenta como retirada el dinero que sacas fuera.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tir-inversion/"><strong>Calculadora de TIR con fechas (flujos irregulares)</strong><span>Calcula la TIR anual de una inversión con aportaciones y cobros en fechas irregulares, como la función TIR.NO.PER (XIRR) de Excel.</span></a><a class="tarjeta" href="../rentabilidad-cartera/"><strong>Rentabilidad de una cartera con varios fondos</strong><span>Calcula la rentabilidad total de tu cartera a partir del peso y la rentabilidad de cada fondo, acción o activo, y la ganancia en euros.</span></a><a class="tarjeta" href="../crecimiento-anual-cagr/"><strong>Calculadora de CAGR (tasa de crecimiento anual compuesta)</strong><span>Calcula la tasa de crecimiento anual compuesta (CAGR o TACC) entre un valor inicial y uno final en varios años: inversiones, ventas o usuarios.</span></a><a class="tarjeta" href="../rentabilidad-inversion/"><strong>Calculadora de rentabilidad de una inversión</strong><span>Calcula la rentabilidad total y anualizada (TAE o CAGR) de una inversión a partir del valor inicial, el final y los años.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "v0", "tipo": "numero"}, {"id": "m1", "tipo": "texto"}, {"id": "m2", "tipo": "texto"}, {"id": "m3", "tipo": "texto"}, {"id": "m4", "tipo": "texto"}, {"id": "m5", "tipo": "texto"}, {"id": "vf", "tipo": "numero"}, {"id": "an", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+function num(t) { t = t.replace(/,$/, ""); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ""); return Number(t.replace(",", ".")); }
+if (!(v.v0 > 0)) return "Pon el valor de la cartera al empezar.";
+if (isNaN(v.vf) || v.vf < 0) return "Pon el valor de la cartera hoy.";
+var ini = v.v0, f = 1, aport = 0, det = [], n = 0, ids = ["m1", "m2", "m3", "m4", "m5"];
+for (var k = 0; k < ids.length; k++) {
+  var s = String(v[ids[k]] || "").trim(); if (!s) continue;
+  var x = s.split(/[\s;]+/).map(num);
+  if (x.length < 2 || isNaN(x[0]) || isNaN(x[1]) || x[0] < 0) return "En el movimiento " + (k + 1) + " escribe el valor antes del movimiento y la aportación (o la retirada en negativo), separados por un espacio.";
+  var r = x[0] / ini - 1; f *= 1 + r; n++;
+  det.push(["Tramo " + n + " (hasta el movimiento " + (k + 1) + ")", r * 100, "pct"]);
+  ini = x[0] + x[1]; aport += x[1];
+  if (!(ini > 0)) return "Después del movimiento " + (k + 1) + " la cartera se queda a cero o en negativo: empieza el cálculo después de ese momento.";
+}
+var rl = v.vf / ini - 1; f *= 1 + rl; n++;
+det.push(["Tramo " + n + " (hasta hoy)", rl * 100, "pct"]);
+var out = [["Rentabilidad ponderada por tiempo (TWR)", (f - 1) * 100, "pct"]];
+if (v.an > 0) out.push(["TWR anualizada", (Math.pow(f, 1 / v.an) - 1) * 100, "pct"]);
+out.push(["Ganancia en euros (valor final − inicial − aportaciones netas)", v.vf - v.v0 - aport, "eur"], ["Aportaciones netas", aport, "eur"]);
+return out.concat(det);
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

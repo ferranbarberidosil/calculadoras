@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio de Calmar: rentabilidad anual frente a la máxima caída (drawdown) | TodoCalcula</title>
+<meta name="description" content="Calcula el ratio de Calmar de un fondo o una estrategia: la rentabilidad anual compuesta dividida entre la mayor caída (máximo drawdown).">
+<link rel="canonical" href="https://todocalcula.es/ratio-calmar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ratio de Calmar: rentabilidad anual frente a la máxima caída (drawdown) | TodoCalcula">
+<meta property="og:description" content="Calcula el ratio de Calmar de un fondo o una estrategia: la rentabilidad anual compuesta dividida entre la mayor caída (máximo drawdown).">
+<meta property="og:url" content="https://todocalcula.es/ratio-calmar/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del ratio de Calmar", "url": "https://todocalcula.es/ratio-calmar/", "description": "Calcula el ratio de Calmar de un fondo o una estrategia: la rentabilidad anual compuesta dividida entre la mayor caída (máximo drawdown).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿De dónde saco la máxima caída?", "acceptedAnswer": {"@type": "Answer", "text": "De la ficha del fondo (a veces aparece como «máximo drawdown» o «pérdida máxima») o calculándola con los valores liquidativos con la calculadora de máximo drawdown."}}, {"@type": "Question", "name": "¿Qué es un buen ratio de Calmar?", "acceptedAnswer": {"@type": "Answer", "text": "Para un fondo de bolsa, por encima de 0,5 está bien y por encima de 1 es muy bueno. Lo importante es comparar inversiones parecidas en el mismo periodo."}}, {"@type": "Question", "name": "¿En qué se diferencia del ratio de Sterling?", "acceptedAnswer": {"@type": "Answer", "text": "El de Sterling usa la media de las peores caídas de cada año en lugar de la peor de todas, y suele restarle un 10 %. El de Calmar es más sencillo y más exigente."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del ratio de Calmar", "item": "https://todocalcula.es/ratio-calmar/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora del ratio de Calmar</span></nav>
+  <h1>Calculadora del ratio de Calmar</h1>
+  <p class="intro">Pon la rentabilidad anual compuesta (o el valor al principio y al final y los años) y la mayor caída desde un máximo que haya tenido la inversión en ese periodo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">¿Qué rentabilidad tienes?</span><select id="modo" name="modo"><option value="cagr" selected>La rentabilidad anual compuesta</option><option value="val">El valor inicial, el final y los años</option></select></label><label class="campo" for="cagr" data-segun="{&quot;modo&quot;: {&quot;cagr&quot;: &quot;Rentabilidad anual compuesta&quot;, &quot;val&quot;: null}}"><span class="et">Rentabilidad anual compuesta</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="cagr" name="cagr" value="12"><span>%</span></div></label><label class="campo" for="vi" data-segun="{&quot;modo&quot;: {&quot;cagr&quot;: null, &quot;val&quot;: &quot;Valor inicial&quot;}}"><span class="et">Valor inicial</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vi" name="vi" value="10000"><span>€</span></div></label><label class="campo" for="vf" data-segun="{&quot;modo&quot;: {&quot;cagr&quot;: null, &quot;val&quot;: &quot;Valor final&quot;}}"><span class="et">Valor final</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vf" name="vf" value="17623"><span>€</span></div></label><label class="campo" for="an" data-segun="{&quot;modo&quot;: {&quot;cagr&quot;: null, &quot;val&quot;: &quot;Años&quot;}}"><span class="et">Años</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="an" name="an" value="5"><span>años</span></div></label><label class="campo" for="dd"><span class="et">Máxima caída (drawdown)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="dd" name="dd" value="30"><span>%</span></div><small>Escríbela en positivo: una caída del 30 % es 30.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El ratio de Calmar compara lo que gana una inversión al año con lo peor que lo ha pasado quien la tenía: la mayor caída desde un máximo hasta el mínimo siguiente (el máximo <em>drawdown</em>).</p>
+<code class="formula">Calmar = rentabilidad anual compuesta / |máxima caída|<br>subida para recuperar = caída / (1 − caída)</code>
+<p>En su versión original se calcula con los últimos 36 meses, pero puedes usar cualquier periodo, siempre el mismo para todas las inversiones que compares.</p>
+<h2>Ejemplo</h2>
+<p>Un fondo que gana un 12 % anual y llegó a caer un 30 %: Calmar = 12 / 30 = <strong>0,40</strong>. Para recuperar una caída del 30 % hace falta subir un 42,86 %, y al 12 % anual eso son unos 3,1 años.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más alto, mejor: más rentabilidad por cada punto de caída que has tenido que aguantar. A diferencia del ratio de Sharpe, que mide la volatilidad, el de Calmar se fija en la peor racha, que es lo que hace que mucha gente venda en mal momento. Un periodo corto sin grandes caídas da ratios engañosamente altos.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿De dónde saco la máxima caída?</summary><p>De la ficha del fondo (a veces aparece como «máximo drawdown» o «pérdida máxima») o calculándola con los valores liquidativos con la calculadora de máximo drawdown.</p></details><details><summary>¿Qué es un buen ratio de Calmar?</summary><p>Para un fondo de bolsa, por encima de 0,5 está bien y por encima de 1 es muy bueno. Lo importante es comparar inversiones parecidas en el mismo periodo.</p></details><details><summary>¿En qué se diferencia del ratio de Sterling?</summary><p>El de Sterling usa la media de las peores caídas de cada año en lugar de la peor de todas, y suele restarle un 10 %. El de Calmar es más sencillo y más exigente.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../maximo-drawdown/"><strong>Máximo drawdown: la mayor caída de una inversión</strong><span>Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.</span></a><a class="tarjeta" href="../ratio-sharpe/"><strong>Ratio de Sharpe de una inversión</strong><span>Calcula el ratio de Sharpe de un fondo o una cartera a partir de su rentabilidad, su volatilidad y el tipo sin riesgo, y compara dos inversiones.</span></a><a class="tarjeta" href="../ratio-sortino/"><strong>Ratio de Sortino de una inversión</strong><span>Calcula el ratio de Sortino de un fondo o una cartera a partir de sus rentabilidades, con la desviación a la baja, y compáralo con el ratio de Sharpe.</span></a><a class="tarjeta" href="../crecimiento-anual-cagr/"><strong>Calculadora de CAGR (tasa de crecimiento anual compuesta)</strong><span>Calcula la tasa de crecimiento anual compuesta (CAGR o TACC) entre un valor inicial y uno final en varios años: inversiones, ventas o usuarios.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "cagr", "tipo": "numero"}, {"id": "vi", "tipo": "numero"}, {"id": "vf", "tipo": "numero"}, {"id": "an", "tipo": "numero"}, {"id": "dd", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var c;
+if (v.modo === "val") {
+  if (!(v.vi > 0) || !(v.vf > 0) || !(v.an > 0)) return "Pon el valor inicial, el final y los años.";
+  c = Math.pow(v.vf / v.vi, 1 / v.an) - 1;
+} else { if (isNaN(v.cagr)) return "Pon la rentabilidad anual."; c = v.cagr / 100; }
+var d = Math.abs(v.dd) / 100;
+if (!(d > 0) || d >= 1) return "La máxima caída tiene que estar entre 0 y 100 %.";
+var cal = c / d, txt;
+if (cal < 0) txt = "Negativo: la inversión ha perdido dinero en el periodo.";
+else if (cal < 0.5) txt = "Bajo: mucha caída para la rentabilidad que da.";
+else if (cal < 1) txt = "Aceptable: lo habitual en renta variable a largo plazo.";
+else if (cal < 3) txt = "Bueno: la rentabilidad anual supera la peor caída.";
+else txt = "Muy alto: comprueba que el periodo sea lo bastante largo.";
+var out = [["Ratio de Calmar", cal, "num"], ["Valoración", txt, "texto"], ["Rentabilidad anual compuesta", c * 100, "pct"],
+           ["Subida necesaria para recuperar la caída", d / (1 - d) * 100, "pct"]];
+if (c > 0) out.push(["Años para recuperar la caída al ritmo medio", Math.log(1 / (1 - d)) / Math.log(1 + c), "anios"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split o contrasplit: cuántas acciones tendrás y a qué precio | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas acciones tendrás y a qué precio tras un split (desdoblamiento) o un contrasplit (agrupación), y tu nuevo precio medio de compra.">
+<link rel="canonical" href="https://todocalcula.es/split-acciones/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Split o contrasplit: cuántas acciones tendrás y a qué precio | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas acciones tendrás y a qué precio tras un split (desdoblamiento) o un contrasplit (agrupación), y tu nuevo precio medio de compra.">
+<meta property="og:url" content="https://todocalcula.es/split-acciones/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de split y contrasplit de acciones", "url": "https://todocalcula.es/split-acciones/", "description": "Calcula cuántas acciones tendrás y a qué precio tras un split (desdoblamiento) o un contrasplit (agrupación), y tu nuevo precio medio de compra.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Tengo que pagar impuestos por un split?", "acceptedAnswer": {"@type": "Answer", "text": "No: no hay venta. Solo se reparte el coste de compra entre más (o menos) acciones. Si en un contrasplit te pagan en efectivo la fracción sobrante, eso sí es una venta de esa parte."}}, {"@type": "Question", "name": "¿Por qué después del split la cotización no es exactamente la teórica?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el mercado sigue moviéndose. El precio teórico es el de cierre dividido por el factor; a partir de ahí cotiza libremente."}}, {"@type": "Question", "name": "¿Cómo pongo un split 3 por 2?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe 3 nuevas por cada 2 antiguas: factor 1,5. Con 100 acciones a 30 € tendrías 150 a 20 €."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de split y contrasplit de acciones", "item": "https://todocalcula.es/split-acciones/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Calculadora de split y contrasplit de acciones</span></nav>
+  <h1>Calculadora de split y contrasplit de acciones</h1>
+  <p class="intro">Pon cuántas acciones tienes, su precio y la proporción del split: cuántas acciones nuevas se dan por cada tantas antiguas. Un split 4 por 1 es «4 por cada 1»; un contrasplit 1 por 10 es «1 por cada 10».</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="acc"><span class="et">Acciones que tienes</span><input type="number" inputmode="decimal" step="any" min="0" id="acc" name="acc" value="30"></label><label class="campo" for="pr"><span class="et">Precio de la acción antes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pr" name="pr" value="150"><span>€</span></div></label><label class="campo" for="pm"><span class="et">Tu precio medio de compra (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="pm" name="pm" value="120"><span>€</span></div></label><label class="campo" for="n"><span class="et">Acciones nuevas…</span><input type="number" inputmode="decimal" step="any" min="0" id="n" name="n" value="3"></label><label class="campo" for="a"><span class="et">…por cada tantas acciones antiguas</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En un split la empresa divide cada acción en varias; en un contrasplit junta varias en una. Tu dinero no cambia: cambian el número de acciones y el precio en la misma proporción.</p>
+<code class="formula">factor = acciones nuevas / acciones antiguas<br>acciones después = acciones · factor<br>precio después = precio / factor &nbsp;·&nbsp; precio medio después = precio medio / factor</code>
+<h2>Ejemplos</h2>
+<p>Tienes 30 acciones a 150 € y hay un split 3 por 1: pasas a <strong>90 acciones a 50 €</strong>, y tu precio medio de 120 € queda en 40 €. En un contrasplit 1 por 10 con 125 acciones a 0,50 €, tendrías 12,5 acciones: te dan 12 acciones a 5 € y la media acción que sobra se suele pagar en efectivo (unos 2,50 €).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un split no te hace ganar ni perder: solo abarata la acción para que sea más fácil comprarla. Un contrasplit suele hacerse cuando la cotización ha caído mucho. Para Hacienda, las acciones que tienes después conservan la fecha de compra y el coste total de las originales.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Tengo que pagar impuestos por un split?</summary><p>No: no hay venta. Solo se reparte el coste de compra entre más (o menos) acciones. Si en un contrasplit te pagan en efectivo la fracción sobrante, eso sí es una venta de esa parte.</p></details><details><summary>¿Por qué después del split la cotización no es exactamente la teórica?</summary><p>Porque el mercado sigue moviéndose. El precio teórico es el de cierre dividido por el factor; a partir de ahí cotiza libremente.</p></details><details><summary>¿Cómo pongo un split 3 por 2?</summary><p>Escribe 3 nuevas por cada 2 antiguas: factor 1,5. Con 100 acciones a 30 € tendrías 150 a 20 €.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../precio-medio-acciones/"><strong>Precio medio de compra de acciones</strong><span>Calcula el precio medio de tus acciones, fondos o criptomonedas después de varias compras a distintos precios, y tu ganancia o pérdida con el precio actual.</span></a><a class="tarjeta" href="../ampliacion-capital-derechos/"><strong>Calculadora del valor del derecho de suscripción en una ampliación de capital</strong><span>Calcula el valor teórico del derecho de suscripción, el precio de la acción tras la ampliación y cuántas acciones nuevas puedes suscribir con tus derechos.</span></a><a class="tarjeta" href="../ganancia-perdida-acciones/"><strong>Ganancia o pérdida al vender acciones</strong><span>Calcula cuánto ganas o pierdes al vender acciones, contando las comisiones y los dividendos, y la rentabilidad total y anual de la operación.</span></a><a class="tarjeta" href="../per-acciones/"><strong>PER de una acción y precio objetivo</strong><span>Calcula el PER de una acción a partir de su precio y beneficio por acción, la rentabilidad del beneficio y un precio objetivo según el PER que consideres justo.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "acc", "tipo": "numero"}, {"id": "pr", "tipo": "numero"}, {"id": "pm", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "a", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.acc > 0) || !(v.pr > 0)) return "Pon las acciones que tienes y su precio.";
+if (!(v.n > 0) || !(v.a > 0)) return "Pon la proporción, por ejemplo 4 nuevas por cada 1 antigua.";
+var f = v.n / v.a, tot = v.acc * f, ent = Math.floor(tot + 1e-9), fr = tot - ent, np = v.pr / f;
+var out = [["Acciones después", ent, "int"], ["Precio teórico después", np, "eur"],
+           ["Valor de tu posición (no cambia)", v.acc * v.pr, "eur"],
+           ["Tipo de operación", f > 1 ? "Split: más acciones, más baratas" : (f < 1 ? "Contrasplit: menos acciones, más caras" : "Sin cambio"), "texto"]];
+if (fr > 1e-6) out.push(["Fracción de acción que sobra", Math.round(fr * 1e6) / 1e6, "num"], ["Se suele pagar en efectivo, aprox.", fr * np, "eur"]);
+if (v.pm > 0) out.push(["Tu nuevo precio medio de compra", v.pm / f, "eur"]);
+return out;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
