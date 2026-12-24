@@ -1608,4 +1608,106 @@ return [["Ritmo equivalente en llano", r(t / ke), "texto"], ["Kilómetros esfuer
         ],
         "relacionadas": ["desnivel-tiempo-ruta", "prediccion-tiempo-maraton", "ritmo-series-entrenamiento"],
     },
+    {
+        "slug": "tiempo-paso-ironman",
+        "titulo": "Calculadora de tiempos de paso de un Ironman o medio Ironman",
+        "titulo_seo": "Tiempos de paso y hora de llegada en un Ironman o un 70.3",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula a qué hora saldrás del agua, de la bici y llegarás a meta en un Ironman o un medio Ironman según tus ritmos, y el margen sobre los cierres de control.",
+        "palabras": ["tiempos de paso ironman", "hora de llegada ironman", "calculadora ironman", "corte natacion ironman", "tiempo de corte 70.3", "plan de carrera ironman", "split ironman"],
+        "intro": "Elige la distancia, pon la hora de salida y tus ritmos previstos. Los tiempos de corte (desde tu salida) vienen con los habituales, pero cada prueba fija los suyos en su guía del atleta: cámbialos si son distintos.",
+        "campos": [
+            {"id": "dist", "etiqueta": "Distancia", "tipo": "opciones", "valor": "ironman",
+             "opciones": [("ironman", "Ironman (3,8 km / 180 km / 42,2 km)"), ("medio", "Medio Ironman 70.3 (1,9 km / 90 km / 21,1 km)")]},
+            {"id": "hs", "etiqueta": "Hora de salida", "tipo": "texto", "valor": "07:00", "ejemplo": "07:00"},
+            {"id": "nm", "etiqueta": "Ritmo de natación: minutos por 100 m", "valor": 2, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "ns", "etiqueta": "Ritmo de natación: segundos", "valor": 10, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "t1", "etiqueta": "Transición 1 (agua a bici)", "valor": 8, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "vb", "etiqueta": "Velocidad media en bici", "valor": 28, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "t2", "etiqueta": "Transición 2 (bici a carrera)", "valor": 5, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "cm", "etiqueta": "Ritmo de carrera: minutos por km", "valor": 6, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "cs", "etiqueta": "Ritmo de carrera: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59, "unidad": "s"},
+            {"id": "cn", "etiqueta": "Corte de natación (horas desde la salida)", "valor": 2.333, "paso": "any", "min": 0, "unidad": "h",
+             "ayuda": "Habituales: 2 h 20 min (2,333) en Ironman y 1 h 10 min (1,167) en 70.3."},
+            {"id": "cb", "etiqueta": "Corte de la bici (horas desde la salida)", "valor": 10.5, "paso": "any", "min": 0, "unidad": "h",
+             "ayuda": "Habituales: 10 h 30 min en Ironman y 5 h 30 min en 70.3."},
+            {"id": "cf", "etiqueta": "Tiempo máximo total", "valor": 17, "paso": "any", "min": 0, "unidad": "h",
+             "ayuda": "Habituales: 17 h en Ironman y 8 h 30 min en 70.3."},
+        ],
+        "calculo": r"""
+var D = { ironman: [3800, 180, 42.195], medio: [1900, 90, 21.0975] }, d = D[v.dist];
+var m = String(v.hs).trim().match(/^(\d{1,2})[:.h ](\d{2})$/);
+if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) return "Escribe la hora de salida como 07:00.";
+var rn = v.nm * 60 + v.ns, rc = v.cm * 60 + v.cs;
+if (!(rn > 0) || !(v.vb > 0) || !(rc > 0)) return "Pon tus ritmos de natación, bici y carrera.";
+if (v.t1 < 0 || v.t2 < 0) return "Las transiciones no pueden ser negativas.";
+var h0 = Number(m[1]) * 3600 + Number(m[2]) * 60;
+var sn = d[0] / 100 * rn, a1 = sn + v.t1 * 60, ab = a1 + d[1] / v.vb * 3600, a2 = ab + v.t2 * 60, ac = a2 + d[2] * rc;
+var mitad = a2 + d[2] / 2 * rc;
+function dur(s) { s = Math.round(s); var h = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + (mm < 10 ? "0" : "") + mm + ":" + (x < 10 ? "0" : "") + x; }
+function hora(s) { s = Math.round(h0 + s); var dd = Math.floor(s / 86400); s = s % 86400; var h = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60); return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm + (dd ? " (día siguiente)" : ""); }
+function corte(t, c) { if (!(c > 0)) return "sin corte"; var mg = c * 3600 - t; return mg >= 0 ? "margen de " + dur(mg) : "fuera de corte por " + dur(-mg); }
+return [["Hora de llegada a meta", hora(ac) + " (tiempo total " + dur(ac) + ")", "texto"],
+        ["Salida del agua", hora(sn) + " · " + dur(sn) + " · " + corte(sn, v.cn), "texto"],
+        ["Salida en bici (tras T1)", hora(a1) + " · " + dur(a1), "texto"],
+        ["Llegada de la bici", hora(ab) + " · " + dur(ab) + " · " + corte(ab, v.cb), "texto"],
+        ["Salida a correr (tras T2)", hora(a2) + " · " + dur(a2), "texto"],
+        ["Mitad de la carrera a pie", hora(mitad) + " · " + dur(mitad), "texto"],
+        ["Meta", hora(ac) + " · " + dur(ac) + " · " + corte(ac, v.cf), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman los tramos en orden: natación (distancia / 100 · ritmo por 100 m), la primera transición, la bici (distancia / velocidad), la segunda transición y la carrera (km · ritmo por km). Cada tiempo acumulado se suma a la hora de salida para saber la hora del reloj, y se compara con los cierres de control.</p>
+<h2>Ejemplo</h2>
+<p>En un Ironman con salida a las 07:00, nadando a 2:10 por 100 m (1 h 22 min 20 s), 8 min de T1, 180 km a 28 km/h (6 h 25 min 43 s), 5 min de T2 y una maratón a 6:00 por km (4 h 13 min 10 s): llegada a meta a las <strong>19:14</strong>, con 12 h 14 min de carrera, muy por dentro de las 17 h.</p>
+<h2>Los tiempos de corte</h2>
+<p>Los cierres se cuentan desde que entras en el agua y los fija cada prueba en su guía del atleta. Los más habituales son 2 h 20 min para nadar, 10 h 30 min para terminar la bici y 17 h para llegar a meta en Ironman, y 1 h 10 min, 5 h 30 min y 8 h 30 min en un 70.3. Algunas pruebas añaden cortes intermedios en la bici o en la carrera.</p>
+""",
+        "faq": [
+            ("¿Las transiciones cuentan en el corte?", "Sí. El reloj no se para: el corte de la bici incluye la natación y la primera transición, y el de meta, todo."),
+            ("¿Cuánto se tarda en una transición de Ironman?", "Los grupos de edad suelen tardar de 5 a 10 minutos en la T1 (quitarse el neopreno, ponerse el casco y las zapatillas) y de 3 a 6 en la T2."),
+            ("¿Qué ritmo de carrera pongo?", "En la maratón de un Ironman casi todo el mundo va bastante más lento que en una maratón sola: es habitual sumar de 45 a 90 segundos por km a tu ritmo de maratón."),
+        ],
+        "relacionadas": ["tiempo-triatlon", "ritmo-natacion", "prediccion-tiempo-maraton", "hidratacion-deporte"],
+    },
+    {
+        "slug": "velocidad-saque-radar",
+        "titulo": "Calculadora de velocidad de un saque o lanzamiento con vídeo",
+        "titulo_seo": "Velocidad de un saque o un lanzamiento con la cámara del móvil (km/h)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula a cuántos km/h va un saque de tenis, un lanzamiento de béisbol, un chut o un remate a partir de la distancia recorrida y los fotogramas del vídeo.",
+        "palabras": ["velocidad saque tenis", "medir velocidad saque con el movil", "radar velocidad pelota", "velocidad lanzamiento beisbol", "velocidad de un chut", "km/h con video", "calcular velocidad pelota"],
+        "intro": "Graba el golpe con el móvil, mejor a cámara lenta y desde un lado. Cuenta los fotogramas entre el golpe (o la salida de la mano) y el bote o la llegada, y pon la distancia que recorre la pelota y los fotogramas por segundo del vídeo.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia recorrida por la pelota", "valor": 18.29, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "Tenis, de la línea de fondo a la línea de saque contraria: 18,29 m. Béisbol, del montículo al home: 18,44 m. Penalti de fútbol: 11 m."},
+            {"id": "f", "etiqueta": "Fotogramas contados", "valor": 22, "paso": "any", "min": 0},
+            {"id": "fps", "etiqueta": "Fotogramas por segundo del vídeo", "tipo": "opciones", "valor": "60",
+             "opciones": [("30", "30 fps"), ("60", "60 fps"), ("120", "120 fps (cámara lenta)"), ("240", "240 fps (cámara lenta)"), ("480", "480 fps"), ("960", "960 fps")]},
+        ],
+        "calculo": r"""
+if (!(v.d > 0)) return "Pon la distancia que recorre la pelota en metros.";
+if (!(v.f > 0)) return "Pon cuántos fotogramas has contado.";
+var t = v.f / Number(v.fps), ms = v.d / t, tm = 1 / Number(v.fps);
+var lo = v.d / ((v.f + 1) * tm) * 3.6, hi = v.d / (Math.max(v.f - 1, 0.5) * tm) * 3.6;
+return [["Velocidad media (km/h)", ms * 3.6, "num"], ["Velocidad (m/s)", ms, "num"], ["Velocidad (mph)", ms * 2.236936, "num"],
+        ["Tiempo de vuelo (s)", t, "num"],
+        ["Margen por ±1 fotograma (km/h)", lo.toFixed(0) + " – " + hi.toFixed(0), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El vídeo es un reloj: cada fotograma dura 1/fps segundos. Con los fotogramas que tarda la pelota en recorrer una distancia conocida sale el tiempo, y la velocidad es distancia entre tiempo:</p>
+<code class="formula">tiempo = fotogramas / fps &nbsp;&nbsp; velocidad (km/h) = distancia / tiempo · 3,6</code>
+<h2>Ejemplo</h2>
+<p>Un saque que tarda 22 fotogramas en un vídeo a 60 fps en llegar a la línea de saque (18,29 m): 22 / 60 = 0,367 s y 18,29 / 0,367 = 49,9 m/s, unos <strong>180 km/h</strong> de media.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es la velocidad <strong>media</strong> del recorrido. Los radares de los torneos dan la velocidad máxima, justo al salir de la raqueta o de la mano, que es mayor: una pelota de tenis pierde bastante velocidad por el roce con el aire, así que el radar marcaría bastante más que la media. Al contar fotogramas puedes equivocarte en uno: el margen te dice cuánto cambia el resultado, y por eso conviene grabar con más fps.</p>
+""",
+        "faq": [
+            ("¿Cuántos fps necesito?", "Cuantos más, mejor. A 30 fps un error de un fotograma cambia el resultado mucho; a 240 fps (la cámara lenta de casi todos los móviles) el error baja a un 1-2 %."),
+            ("¿Cómo cuento los fotogramas?", "Abre el vídeo en un editor que permita avanzar fotograma a fotograma, apunta el número (o el tiempo) del golpe y el de la llegada, y réstalos."),
+            ("¿Por qué el radar marca más?", "Porque mide la velocidad máxima, al principio, y la pelota se frena con el aire. Lo que calcula esta herramienta es la media de todo el trayecto."),
+        ],
+        "relacionadas": ["fps-a-milisegundos", "tamano-raqueta-padel", "salto-vertical-potencia"],
+    },
 ]

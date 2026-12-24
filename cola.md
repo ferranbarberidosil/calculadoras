@@ -989,3 +989,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] tiempo-render-video — publicada el 2026-12-24
 - [x] calculadora-cidr-rangos — publicada el 2026-12-24
 - [x] coste-electrico-servidor — publicada el 2026-12-24
+- [x] coccion-altitud — publicada el 2026-12-24
+- [x] rendimiento-fritura-aceite — publicada el 2026-12-24
+- [x] coste-receta-racion — publicada el 2026-12-24
+- [x] tiempo-paso-ironman — publicada el 2026-12-24
+- [x] velocidad-saque-radar — publicada el 2026-12-24

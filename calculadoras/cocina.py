@@ -1795,4 +1795,142 @@ return r;
         ],
         "relacionadas": ["licor-casero-graduacion", "grados-brix-densidad", "alcohol-en-sangre", "fermentacion-masa-tiempo"],
     },
+    {
+        "slug": "coccion-altitud",
+        "titulo": "Calculadora de cocción en altura: a qué temperatura hierve el agua",
+        "titulo_seo": "Temperatura de ebullición del agua según la altitud y tiempo de cocción",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula a cuántos grados hierve el agua según la altitud y cuánto más tarda en cocerse la pasta, el arroz, las legumbres o los huevos en la montaña.",
+        "palabras": ["temperatura ebullicion agua altitud", "a que temperatura hierve el agua en la montaña", "cocinar en altura", "tiempo coccion altitud", "punto de ebullicion altura", "cocer pasta en altura"],
+        "intro": "Pon la altitud del lugar donde cocinas y el tiempo de cocción que indica la receta o el paquete (pensado para el nivel del mar). Sirve para todo lo que se cuece en agua hirviendo.",
+        "campos": [
+            {"id": "h", "etiqueta": "Altitud", "valor": 2000, "paso": "any", "min": 0, "max": 8848, "unidad": "m"},
+            {"id": "t", "etiqueta": "Tiempo de cocción al nivel del mar", "valor": 10, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+if (isNaN(v.h) || v.h < 0 || v.h > 8848) return "Pon la altitud en metros (de 0 a 8.848).";
+if (!(v.t > 0)) return "Pon el tiempo de cocción de la receta en minutos.";
+var P = Math.pow(1 - 0.0065 * v.h / 288.15, 5.25588);
+var Tb = 1 / (1 / 373.15 - 8.314 * Math.log(P) / 40660) - 273.15;
+var f = Math.pow(2, (100 - Tb) / 10), t2 = v.t * f;
+return [["El agua hierve a (°C)", Tb, "num"], ["Tiempo de cocción ajustado (min)", t2, "num"],
+        ["Minutos de más", t2 - v.t, "num"], ["Presión del aire (hPa)", P * 1013.25, "num"]];
+""",
+        "explicacion": """
+<h2>Por qué el agua hierve antes en la montaña</h2>
+<p>El agua hierve cuando la presión de su vapor iguala la del aire. Arriba hay menos presión (la calculamos con la atmósfera estándar) y el agua hierve a menos temperatura, según la ecuación de Clausius-Clapeyron:</p>
+<code class="formula">1 / T<sub>eb</sub> = 1 / 373,15 − (R / ΔH) · ln(P / P<sub>0</sub>)</code>
+<p>con R = 8,314 J/(mol·K) y ΔH = 40.660 J/mol, el calor de vaporización del agua. Sale aproximadamente 1 °C menos por cada 300 m.</p>
+<h2>El tiempo de cocción</h2>
+<p>Como el agua está menos caliente, los alimentos se cuecen más despacio. Para estimar cuánto, usamos una regla habitual en química de alimentos: la velocidad de cocción se reduce a la mitad por cada 10 °C menos (tiempo × 2<sup>(100 − T)/10</sup>). Es una aproximación: compruébalo probando el alimento.</p>
+<h2>Ejemplo</h2>
+<p>A 2.000 m, la presión es de unos 795 hPa y el agua hierve a <strong>93,2 °C</strong>. Una pasta de 10 minutos necesitará unos 16.</p>
+<p>Subir el fuego no sirve: el agua no pasa de su punto de ebullición. Lo que sí funciona es tapar la olla y, para legumbres o carnes, usar olla exprés, que vuelve a subir la temperatura por encima de 100 °C.</p>
+""",
+        "faq": [
+            ("¿A qué temperatura hierve el agua en el Everest?", "A unos 70 °C (según la presión del día, entre 69 y 72 °C). Por eso allí es casi imposible cocer un huevo duro o unas legumbres sin olla a presión."),
+            ("¿Afecta a los bizcochos y al pan?", "Sí, pero de otra forma: en altura la masa sube más rápido y se seca antes. Se suele reducir algo la levadura y el azúcar, añadir un poco de líquido y subir el horno unos 10-15 °C."),
+            ("¿Y a la olla exprés?", "También pierde algo de temperatura en altura, pero sigue cociendo por encima de 100 °C. Basta con alargar el tiempo un poco, en torno a un 5 % por cada 300 m por encima de 600 m, según indican muchos fabricantes."),
+        ],
+        "relacionadas": ["olla-express-tiempos", "coccion-legumbres", "arroz-agua-proporcion", "presion-atmosferica-altitud"],
+    },
+    {
+        "slug": "rendimiento-fritura-aceite",
+        "titulo": "Calculadora de aceite para freír: cuántas veces reutilizarlo y cuánto poner",
+        "titulo_seo": "¿Cuántas veces se puede reutilizar el aceite de freír? Cantidad y coste por fritura",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas veces puedes reutilizar el aceite de la freidora según el aceite y lo que fríes, cuánta comida cabe por tanda y lo que cuesta cada fritura.",
+        "palabras": ["cuantas veces se puede reutilizar el aceite", "reutilizar aceite freidora", "cuanto aceite lleva una freidora", "aceite de oliva o girasol para freir", "coste aceite fritura", "cada cuanto cambiar aceite freidora"],
+        "intro": "Elige el aceite y lo que vas a freír, y pon los litros que lleva tu freidora o tu sartén honda, el precio del litro y cuánta comida quieres freír.",
+        "campos": [
+            {"id": "ac", "etiqueta": "Tipo de aceite", "tipo": "opciones", "valor": "5",
+             "opciones": [("5", "Oliva (virgen extra, virgen o refinado)"), ("4", "Girasol alto oleico"), ("2", "Girasol normal o semillas")]},
+            {"id": "al", "etiqueta": "Qué vas a freír", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Patatas o verduras sin rebozar"), ("0.7", "Carne o pollo, croquetas, rebozados"), ("0.5", "Pescado o empanados con mucho pan rallado")]},
+            {"id": "l", "etiqueta": "Aceite de la freidora", "valor": 3, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "p", "etiqueta": "Precio del aceite", "valor": 4.5, "paso": "any", "min": 0, "unidad": "€/litro"},
+            {"id": "g", "etiqueta": "Comida a freír", "valor": 800, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros de aceite de la freidora.";
+var usos = Math.max(1, Math.round(Number(v.ac) * Number(v.al)));
+var maxT = v.l * 150, tandas = v.g > 0 ? Math.ceil(v.g / maxT) : 0;
+var coste = v.p > 0 ? v.l * v.p : 0;
+return [["Veces que puedes usarlo (aprox.)", usos, "int"], ["Comida por tanda, como máximo (g)", maxT, "num"],
+        ["Tandas para freír lo que quieres", tandas, "int"], ["Coste del aceite", coste, "eur"],
+        ["Coste del aceite por fritura", coste / usos, "eur"],
+        ["Aceite que se gasta cada vez (absorbido), aprox. (ml)", v.g * 0.1, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada fritura oxida el aceite y le deja restos y agua de los alimentos. Cuánto aguanta depende sobre todo de dos cosas:</p>
+<ul>
+<li><strong>El aceite</strong>: el de oliva y el de girasol alto oleico resisten mucho mejor el calor que el girasol normal o el de semillas, por su grasa monoinsaturada y sus antioxidantes. Tomamos como referencia unos 5 usos para el de oliva, 4 para el alto oleico y 2 para el de semillas.</li>
+<li><strong>Lo que fríes</strong>: el pan rallado, la harina y el pescado sueltan restos y sabor, y lo degradan antes. Por eso se multiplica por 0,7 o 0,5.</li>
+</ul>
+<p>Para que el aceite no se enfríe al echar la comida, conviene no pasar de unos <strong>150 g de comida por litro</strong> en cada tanda. Y la comida absorbe en torno a un 5-15 % de su peso en aceite, más los rebozados.</p>
+<h2>Ejemplo</h2>
+<p>Una freidora con 3 litros de aceite de oliva a 4,50 €/l para patatas: unos 5 usos, hasta 450 g por tanda y 13,50 € de aceite, que salen a 2,70 € por fritura. Para 800 g de patatas, 2 tandas.</p>
+<h2>Cuándo tirar el aceite</h2>
+<p>Las cifras son orientativas. Cámbialo antes si echa humo a la temperatura normal, se ha oscurecido mucho, hace espuma, se ha vuelto espeso o huele y sabe a rancio. Fríe a 160-180 °C, sin pasar de los 180 °C, y fíltralo en frío después de cada uso.</p>
+""",
+        "faq": [
+            ("¿Es mejor freír con aceite de oliva?", "Para reutilizar, sí: es el que mejor aguanta el calor. El de girasol alto oleico es una alternativa más barata que también resiste bien."),
+            ("¿Se puede mezclar aceite nuevo con el usado?", "Se puede rellenar lo que se ha gastado, pero el aceite viejo acelera la degradación del nuevo. Si el usado ya está oscuro o huele, cámbialo entero."),
+            ("¿Cómo se tira el aceite usado?", "Nunca por el fregadero: guárdalo frío en una botella cerrada y llévalo a un punto limpio o a un contenedor de aceite usado."),
+        ],
+        "relacionadas": ["freidora-de-aire", "mantequilla-aceite", "calorias-receta"],
+    },
+    {
+        "slug": "coste-receta-racion",
+        "titulo": "Calculadora del coste de una receta y precio por ración",
+        "titulo_seo": "Escandallo de una receta: coste por ración y precio de venta",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto cuesta una receta y cada ración a partir del precio de cada ingrediente y la parte que usas, y el precio de venta según el food cost.",
+        "palabras": ["coste de una receta", "precio por racion", "escandallo receta", "calcular coste plato", "food cost", "cuanto cuesta hacer una receta", "precio de venta de un plato"],
+        "intro": "En cada ingrediente escribe tres números: lo que pagaste por el paquete, lo que trae el paquete y lo que usas en la receta, en la misma unidad (gramos, mililitros o unidades). Por ejemplo, «1,10 500 400» es un paquete de 500 g a 1,10 € del que usas 400 g. Deja vacíos los que sobren.",
+        "campos": [
+            {"id": "i1", "etiqueta": "Ingrediente 1 (precio, paquete, cantidad usada)", "tipo": "texto", "valor": "1,10 500 400", "ejemplo": "1,10 500 400"},
+            {"id": "i2", "etiqueta": "Ingrediente 2 (precio, paquete, cantidad usada)", "tipo": "texto", "valor": "0,95 800 400", "ejemplo": "0,95 800 400"},
+            {"id": "i3", "etiqueta": "Ingrediente 3 (precio, paquete, cantidad usada)", "tipo": "texto", "valor": "5,50 500 500", "ejemplo": "5,50 500 500"},
+            {"id": "i4", "etiqueta": "Ingrediente 4 (precio, paquete, cantidad usada)", "tipo": "texto", "valor": "1,50 1000 150", "ejemplo": "1,50 1000 150"},
+            {"id": "i5", "etiqueta": "Ingrediente 5 (precio, paquete, cantidad usada)", "tipo": "texto", "valor": "2,20 200 50", "ejemplo": "2,20 200 50"},
+            {"id": "i6", "etiqueta": "Ingrediente 6 (precio, paquete, cantidad usada)", "tipo": "texto", "valor": "", "ejemplo": "3 12 2"},
+            {"id": "ex", "etiqueta": "Extra por aceite, sal, especias y energía", "valor": 10, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "r", "etiqueta": "Raciones que salen", "valor": 4, "paso": "any", "min": 0},
+            {"id": "fc", "etiqueta": "Food cost objetivo (para precio de venta)", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%",
+             "ayuda": "Parte del precio de venta que se va en ingredientes. En restauración suele estar entre el 25 % y el 35 %. Pon 0 si no vendes."},
+        ],
+        "calculo": r"""
+var ids = ["i1", "i2", "i3", "i4", "i5", "i6"], tot = 0, n = 0, res = [];
+for (var k = 0; k < ids.length; k++) {
+  var s = String(v[ids[k]] || "").trim();
+  if (!s) continue;
+  var nums = (s.match(/\d+(?:[.,]\d+)?/g) || []).map(function (x) { return Number(x.replace(",", ".")); });
+  if (nums.length < 3 || !(nums[1] > 0)) return "En el ingrediente " + (k + 1) + " escribe tres números: precio, cantidad del paquete y cantidad usada.";
+  var c = nums[0] * nums[2] / nums[1]; tot += c; n++;
+  res.push(["Coste del ingrediente " + (k + 1), c, "eur"]);
+}
+if (!n) return "Escribe al menos un ingrediente.";
+if (!(v.r > 0)) return "Pon cuántas raciones salen.";
+var ex = v.ex > 0 ? v.ex : 0, total = tot * (1 + ex / 100), rac = total / v.r;
+var out = [["Coste por ración", rac, "eur"], ["Coste total de la receta", total, "eur"]];
+if (v.fc > 0 && v.fc < 100) out.push(["Precio de venta por ración (sin IVA)", rac / (v.fc / 100), "eur"]);
+return out.concat(res);
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>De cada ingrediente solo cuenta la parte que usas: el precio del paquete multiplicado por la fracción que gastas. Después se suma un porcentaje para lo que es difícil de medir (aceite, sal, especias, gas o luz) y se divide entre las raciones:</p>
+<code class="formula">coste ingrediente = precio · cantidad usada / cantidad del paquete<br>coste por ración = suma · (1 + extra) / raciones</code>
+<p>Si vendes el plato, el precio de venta sale de dividir el coste de la ración entre el <em>food cost</em>, la parte del precio que se va en materia prima.</p>
+<h2>Ejemplo</h2>
+<p>Unos macarrones para 4: pasta 1,10 · 400/500 = 0,88 €; tomate 0,95 · 400/800 = 0,48 €; carne 5,50 €; cebolla 1,50 · 150/1.000 = 0,23 €; queso 2,20 · 50/200 = 0,55 €. Suman 7,63 €, y con un 10 % de extra, 8,39 €: <strong>2,10 € por ración</strong>. Con un food cost del 30 %, se vendería a unos 6,99 € sin IVA.</p>
+""",
+        "faq": [
+            ("¿Qué es un escandallo?", "Es la ficha de coste de un plato en hostelería: lista cada ingrediente, su cantidad, su precio y lo que pesa después de limpiarlo, para saber cuánto cuesta cada ración."),
+            ("¿Y la merma de limpiar el pescado o pelar la fruta?", "Pon como cantidad usada el peso que compras, no el que queda limpio. Si pagaste 1 kg de pescado y aprovechas 600 g, la cantidad usada es 1.000 g."),
+            ("¿El precio de venta lleva IVA?", "No. Al precio que sale hay que sumarle el IVA de hostelería que corresponda para obtener el precio de carta."),
+        ],
+        "relacionadas": ["escalar-receta", "calorias-receta", "cantidad-paella-personas"],
+    },
 ]

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escandallo de una receta: coste por ración y precio de venta | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto cuesta una receta y cada ración a partir del precio de cada ingrediente y la parte que usas, y el precio de venta según el food cost.">
+<link rel="canonical" href="https://todocalcula.es/coste-receta-racion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Escandallo de una receta: coste por ración y precio de venta | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto cuesta una receta y cada ración a partir del precio de cada ingrediente y la parte que usas, y el precio de venta según el food cost.">
+<meta property="og:url" content="https://todocalcula.es/coste-receta-racion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del coste de una receta y precio por ración", "url": "https://todocalcula.es/coste-receta-racion/", "description": "Calcula cuánto cuesta una receta y cada ración a partir del precio de cada ingrediente y la parte que usas, y el precio de venta según el food cost.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un escandallo?", "acceptedAnswer": {"@type": "Answer", "text": "Es la ficha de coste de un plato en hostelería: lista cada ingrediente, su cantidad, su precio y lo que pesa después de limpiarlo, para saber cuánto cuesta cada ración."}}, {"@type": "Question", "name": "¿Y la merma de limpiar el pescado o pelar la fruta?", "acceptedAnswer": {"@type": "Answer", "text": "Pon como cantidad usada el peso que compras, no el que queda limpio. Si pagaste 1 kg de pescado y aprovechas 600 g, la cantidad usada es 1.000 g."}}, {"@type": "Question", "name": "¿El precio de venta lleva IVA?", "acceptedAnswer": {"@type": "Answer", "text": "No. Al precio que sale hay que sumarle el IVA de hostelería que corresponda para obtener el precio de carta."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Cocina y recetas", "item": "https://todocalcula.es/categoria/cocina-y-recetas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del coste de una receta y precio por ración", "item": "https://todocalcula.es/coste-receta-racion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/cocina-y-recetas/">Cocina y recetas</a> › <span>Calculadora del coste de una receta y precio por ración</span></nav>
+  <h1>Calculadora del coste de una receta y precio por ración</h1>
+  <p class="intro">En cada ingrediente escribe tres números: lo que pagaste por el paquete, lo que trae el paquete y lo que usas en la receta, en la misma unidad (gramos, mililitros o unidades). Por ejemplo, «1,10 500 400» es un paquete de 500 g a 1,10 € del que usas 400 g. Deja vacíos los que sobren.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="i1"><span class="et">Ingrediente 1 (precio, paquete, cantidad usada)</span><input type="text" autocomplete="off" id="i1" name="i1" value="1,10 500 400" placeholder="1,10 500 400"></label><label class="campo" for="i2"><span class="et">Ingrediente 2 (precio, paquete, cantidad usada)</span><input type="text" autocomplete="off" id="i2" name="i2" value="0,95 800 400" placeholder="0,95 800 400"></label><label class="campo" for="i3"><span class="et">Ingrediente 3 (precio, paquete, cantidad usada)</span><input type="text" autocomplete="off" id="i3" name="i3" value="5,50 500 500" placeholder="5,50 500 500"></label><label class="campo" for="i4"><span class="et">Ingrediente 4 (precio, paquete, cantidad usada)</span><input type="text" autocomplete="off" id="i4" name="i4" value="1,50 1000 150" placeholder="1,50 1000 150"></label><label class="campo" for="i5"><span class="et">Ingrediente 5 (precio, paquete, cantidad usada)</span><input type="text" autocomplete="off" id="i5" name="i5" value="2,20 200 50" placeholder="2,20 200 50"></label><label class="campo" for="i6"><span class="et">Ingrediente 6 (precio, paquete, cantidad usada)</span><input type="text" autocomplete="off" id="i6" name="i6" value="" placeholder="3 12 2"></label><label class="campo" for="ex"><span class="et">Extra por aceite, sal, especias y energía</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ex" name="ex" value="10"><span>%</span></div></label><label class="campo" for="r"><span class="et">Raciones que salen</span><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="4"></label><label class="campo" for="fc"><span class="et">Food cost objetivo (para precio de venta)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="fc" name="fc" value="30"><span>%</span></div><small>Parte del precio de venta que se va en ingredientes. En restauración suele estar entre el 25 % y el 35 %. Pon 0 si no vendes.</small></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>De cada ingrediente solo cuenta la parte que usas: el precio del paquete multiplicado por la fracción que gastas. Después se suma un porcentaje para lo que es difícil de medir (aceite, sal, especias, gas o luz) y se divide entre las raciones:</p>
+<code class="formula">coste ingrediente = precio · cantidad usada / cantidad del paquete<br>coste por ración = suma · (1 + extra) / raciones</code>
+<p>Si vendes el plato, el precio de venta sale de dividir el coste de la ración entre el <em>food cost</em>, la parte del precio que se va en materia prima.</p>
+<h2>Ejemplo</h2>
+<p>Unos macarrones para 4: pasta 1,10 · 400/500 = 0,88 €; tomate 0,95 · 400/800 = 0,48 €; carne 5,50 €; cebolla 1,50 · 150/1.000 = 0,23 €; queso 2,20 · 50/200 = 0,55 €. Suman 7,63 €, y con un 10 % de extra, 8,39 €: <strong>2,10 € por ración</strong>. Con un food cost del 30 %, se vendería a unos 6,99 € sin IVA.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un escandallo?</summary><p>Es la ficha de coste de un plato en hostelería: lista cada ingrediente, su cantidad, su precio y lo que pesa después de limpiarlo, para saber cuánto cuesta cada ración.</p></details><details><summary>¿Y la merma de limpiar el pescado o pelar la fruta?</summary><p>Pon como cantidad usada el peso que compras, no el que queda limpio. Si pagaste 1 kg de pescado y aprovechas 600 g, la cantidad usada es 1.000 g.</p></details><details><summary>¿El precio de venta lleva IVA?</summary><p>No. Al precio que sale hay que sumarle el IVA de hostelería que corresponda para obtener el precio de carta.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../escalar-receta/"><strong>Calculadora para adaptar una receta a más o menos raciones</strong><span>Escribe los ingredientes de tu receta y las raciones que quieres: te da las cantidades nuevas de cada uno, multiplicadas o divididas.</span></a><a class="tarjeta" href="../calorias-receta/"><strong>Calculadora de calorías de una receta por ración</strong><span>Suma las calorías de los ingredientes de una receta y calcula cuántas tiene cada ración y cada 100 gramos del plato terminado.</span></a><a class="tarjeta" href="../cantidad-paella-personas/"><strong>Calculadora de paella por personas</strong><span>Calcula cuánto arroz, caldo e ingredientes necesitas para una paella valenciana o de marisco según las personas, y qué tamaño de paellera usar.</span></a><a class="tarjeta" href="../cambiar-molde-receta/"><strong>Calculadora para adaptar una receta a un molde de otro tamaño</strong><span>Calcula por cuánto multiplicar los ingredientes de una tarta o bizcocho al pasar a un molde redondo, cuadrado o rectangular de otro tamaño.</span></a><a class="tarjeta" href="../levadura-fresca-seca/"><strong>Conversor de levadura fresca, seca y de panadero instantánea</strong><span>Convierte gramos de levadura fresca a levadura seca activa o instantánea, y al revés, para pan, pizza y bollería.</span></a><a class="tarjeta" href="../hidratacion-masa-pan/"><strong>Calculadora de hidratación de la masa y porcentajes de panadero</strong><span>Calcula el porcentaje de hidratación real de tu masa de pan o pizza y los porcentajes de panadero de la sal, la levadura y la masa madre.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "i1", "tipo": "texto"}, {"id": "i2", "tipo": "texto"}, {"id": "i3", "tipo": "texto"}, {"id": "i4", "tipo": "texto"}, {"id": "i5", "tipo": "texto"}, {"id": "i6", "tipo": "texto"}, {"id": "ex", "tipo": "numero"}, {"id": "r", "tipo": "numero"}, {"id": "fc", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var ids = ["i1", "i2", "i3", "i4", "i5", "i6"], tot = 0, n = 0, res = [];
+for (var k = 0; k < ids.length; k++) {
+  var s = String(v[ids[k]] || "").trim();
+  if (!s) continue;
+  var nums = (s.match(/\d+(?:[.,]\d+)?/g) || []).map(function (x) { return Number(x.replace(",", ".")); });
+  if (nums.length < 3 || !(nums[1] > 0)) return "En el ingrediente " + (k + 1) + " escribe tres números: precio, cantidad del paquete y cantidad usada.";
+  var c = nums[0] * nums[2] / nums[1]; tot += c; n++;
+  res.push(["Coste del ingrediente " + (k + 1), c, "eur"]);
+}
+if (!n) return "Escribe al menos un ingrediente.";
+if (!(v.r > 0)) return "Pon cuántas raciones salen.";
+var ex = v.ex > 0 ? v.ex : 0, total = tot * (1 + ex / 100), rac = total / v.r;
+var out = [["Coste por ración", rac, "eur"], ["Coste total de la receta", total, "eur"]];
+if (v.fc > 0 && v.fc < 100) out.push(["Precio de venta por ración (sin IVA)", rac / (v.fc / 100), "eur"]);
+return out.concat(res);
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

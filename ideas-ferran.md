@@ -135,9 +135,9 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] mermelada-fruta-azucar — azúcar y pectina para una mermelada según la fruta (cocina-y-recetas)
 - [x] sous-vide-tiempo — tiempo y temperatura de cocción al vacío según el grosor (cocina-y-recetas)
 - [x] helado-casero-mezcla — proporciones de leche, nata y azúcar para un helado casero (cocina-y-recetas)
-- [ ] coccion-altitud — temperatura de ebullición del agua y ajuste de tiempos de cocción según la altitud (cocina-y-recetas)
-- [ ] rendimiento-fritura-aceite — cuántas veces reutilizar el aceite de freír y cuánto aceite necesita la freidora (cocina-y-recetas)
-- [ ] coste-receta-racion — coste de una receta y precio por ración según lo que pagaste por cada ingrediente (cocina-y-recetas)
+- [x] coccion-altitud — temperatura de ebullición del agua y ajuste de tiempos de cocción según la altitud (cocina-y-recetas)
+- [x] rendimiento-fritura-aceite — cuántas veces reutilizar el aceite de freír y cuánto aceite necesita la freidora (cocina-y-recetas)
+- [x] coste-receta-racion — coste de una receta y precio por ración según lo que pagaste por cada ingrediente (cocina-y-recetas)
 
 ### Deporte y entrenamiento (deporte-y-entrenamiento)
 
@@ -175,8 +175,8 @@ Ferran ha pedido crear apartados nuevos con calculadoras nuevas, sin mover las q
 - [x] presion-neumaticos-bicicleta — presión de las ruedas de la bici según el peso y el ancho de la cubierta (deporte-y-entrenamiento)
 - [x] salto-vertical-potencia — potencia de piernas a partir del salto vertical (fórmula de Sayers) (deporte-y-entrenamiento)
 - [x] ritmo-carrera-desnivel — ritmo equivalente en llano de una carrera con cuestas (deporte-y-entrenamiento)
-- [ ] tiempo-paso-ironman — tiempos de paso y hora de llegada de un ironman o medio según los ritmos de cada tramo (deporte-y-entrenamiento)
-- [ ] velocidad-saque-radar — velocidad de un saque o lanzamiento a partir de la distancia y el tiempo en vídeo (deporte-y-entrenamiento)
+- [x] tiempo-paso-ironman — tiempos de paso y hora de llegada de un ironman o medio según los ritmos de cada tramo (deporte-y-entrenamiento)
+- [x] velocidad-saque-radar — velocidad de un saque o lanzamiento a partir de la distancia y el tiempo en vídeo (deporte-y-entrenamiento)
 - [ ] carga-aguda-cronica — ratio de carga aguda:crónica (ACWR) para controlar el riesgo de lesión (deporte-y-entrenamiento)
 - [ ] tiempo-natacion-aguas-abiertas — tiempo en una travesía a nado según el ritmo en piscina y la corriente (deporte-y-entrenamiento)
 

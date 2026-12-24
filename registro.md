@@ -184,3 +184,4 @@
 | 2026-12-24 | 5 (publicadas directamente, Jardín y campo: grados-día de un cultivo, calefacción de un invernadero, poder calorífico de la leña, pienso y forraje para el ganado y plantas y semillas por metro cuadrado) | 945 |
 | 2026-12-24 | 5 (publicadas directamente, Ciencia y Ahorro e inversión: transformador según las espiras, ruido según la distancia, participaciones de un fondo, rentabilidad anualizada entre dos fechas y ahorro para varios objetivos; coste-impresion-3d no se hace porque ya existía) | 950 |
 | 2026-12-24 | 5 (publicadas directamente, Ciencia y Tecnología: presión atmosférica según la altitud, campo magnético de un solenoide, tiempo de render de un vídeo, subredes VLSM y coste de luz de un servidor casero) | 955 |
+| 2026-12-24 | 5 (publicadas directamente, Cocina y Deporte: cocción en altura, reutilizar el aceite de freír, coste de una receta por ración, tiempos de paso de un Ironman y velocidad de un saque con vídeo) | 960 |
