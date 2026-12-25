@@ -6038,4 +6038,96 @@ return res;
         ],
         "relacionadas": ["precio-por-token-ia", "ancho-banda-memoria-ram", "coste-energia-mineria-gpu", "gb-a-gib-capacidad-real-disco"],
     },
+    {
+        "slug": "probabilidad-colision-hash-cumpleanos",
+        "titulo": "Probabilidad de que dos identificadores o hashes coincidan",
+        "titulo_seo": "Probabilidad de colisión de un hash o un UUID (paradoja del cumpleaños)",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la probabilidad de que se repitan dos hashes, UUID o códigos aleatorios según los bits y cuántos generas, con la paradoja del cumpleaños.",
+        "palabras": ["probabilidad colision hash", "paradoja del cumpleaños hash", "colision uuid probabilidad", "cuantos ids aleatorios sin repetir", "birthday attack", "colision identificadores aleatorios"],
+        "intro": "Elige cuántos bits aleatorios tiene cada identificador (o pon cuántos códigos distintos son posibles) y cuántos vas a generar.",
+        "campos": [
+            {"id": "b", "etiqueta": "Tipo de identificador", "tipo": "opciones", "valor": "32", "opciones": [("32", "32 bits (CRC32, un entero)"), ("48", "48 bits"), ("64", "64 bits"), ("122", "UUID versión 4 (122 bits aleatorios)"), ("128", "128 bits (MD5)"), ("160", "160 bits (SHA-1)"), ("256", "256 bits (SHA-256)"), ("otro", "Otro: pongo cuántos valores distintos hay")]},
+            {"id": "nv", "etiqueta": "Valores distintos posibles", "valor": 1000000, "paso": "any", "min": 1, "ayuda": "Por ejemplo, un código de 6 cifras tiene 1.000.000 de valores; uno de 8 letras y números (36 símbolos), 36⁸ ≈ 2,8 billones.", "segun": {"b": {"32": None, "48": None, "64": None, "122": None, "128": None, "160": None, "256": None, "otro": "Valores distintos posibles"}}},
+            {"id": "n", "etiqueta": "Cuántos identificadores generas", "valor": 100000, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var N = v.b === "otro" ? +v.nv : Math.pow(2, +v.b), n = +v.n;
+if (!(N >= 1)) return "Pon cuántos valores distintos son posibles.";
+if (!(n >= 0)) return "Pon cuántos identificadores vas a generar.";
+var x = n * (n - 1) / (2 * N), p = n > N ? 1 : -Math.expm1(-x);
+var n50 = Math.sqrt(2 * N * Math.LN2), n1 = Math.sqrt(2 * N * 0.01005);
+var res = [["Probabilidad de al menos una coincidencia (%)", p * 100, "pct"],
+           ["Coincidencias esperadas", x, "num"],
+           ["Identificadores para un 50 % de probabilidad", n50, "num"],
+           ["Identificadores para un 1 % de probabilidad", n1, "num"]];
+if (p > 0 && p < 0.01) res.splice(1, 0, ["Es decir, 1 entre", 1 / p, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>La paradoja del cumpleaños</h2>
+<p>En un grupo de solo 23 personas hay más de un 50 % de probabilidad de que dos cumplan años el mismo día. Con los identificadores aleatorios pasa lo mismo: las coincidencias aparecen mucho antes de agotar los valores posibles, porque lo que cuenta son las parejas que se pueden formar. La aproximación habitual es:</p>
+<code class="formula">p ≈ 1 − e<sup>−n(n−1) / (2N)</sup><br>n para un 50 % ≈ 1,177 × √N</code>
+<p>N es el número de valores posibles (2 elevado a los bits) y n el número de identificadores generados. Supone que se generan al azar y de forma uniforme, como hace un buen hash o un UUID versión 4.</p>
+<h2>Ejemplo</h2>
+<p>Con 100.000 identificadores de 32 bits (N ≈ 4.295 millones): n(n−1)/2N = 1,16 y p = 1 − e<sup>−1,16</sup> = <strong>68,8 %</strong>. Basta con unos 77.000 para llegar al 50 %. Con UUID v4, en cambio, harían falta unos 2,7 trillones (2,7 × 10<sup>18</sup>) para un 50 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Duplicar los bits eleva al cuadrado la cantidad que puedes generar con el mismo riesgo. Para identificadores de bases de datos o archivos, 64 bits se quedan cortos a partir de unos cientos de millones; 122 o 128 bits son de sobra para casi cualquier uso. En seguridad, esta paradoja es la base del «ataque de cumpleaños» contra funciones hash débiles.</p>
+""",
+        "faq": [
+            ("¿Pueden repetirse dos UUID?", "En teoría sí, pero es tan improbable que en la práctica no pasa: generando mil millones por segundo durante 85 años habría un 50 % de probabilidad de una sola repetición."),
+            ("¿Cuántos códigos de 6 cifras puedo generar sin repetir?", "Con un millón de valores posibles, a partir de unos 1.180 códigos al azar ya hay un 50 % de probabilidad de que alguno se repita."),
+            ("¿Por qué se considera inseguro MD5?", "No solo por la paradoja del cumpleaños: se han encontrado métodos para fabricar colisiones a propósito mucho más rápido. Para seguridad se usa SHA-256 o superior."),
+        ],
+        "relacionadas": ["hash-sha256", "fortaleza-contrasena", "binario-decimal-hexadecimal", "probabilidad-loteria"],
+    },
+    {
+        "slug": "fallo-disco-mtbf-afr",
+        "titulo": "Probabilidad de que falle un disco duro según el MTBF o la tasa anual de fallos",
+        "titulo_seo": "MTBF a tasa anual de fallos (AFR): probabilidad de que falle un disco o un SSD",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula la probabilidad de que falle un disco duro o un SSD en un año, o alguno de varios discos en varios años, según su MTBF o su tasa anual de fallos.",
+        "palabras": ["mtbf a afr", "probabilidad fallo disco duro", "tasa anual de fallos", "mtbf disco duro significado", "fiabilidad ssd mtbf", "fallo discos nas raid"],
+        "intro": "Pon el MTBF que da el fabricante (en horas) o la tasa anual de fallos en porcentaje, cuántos discos tienes y durante cuántos años quieres saber el riesgo.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "mtbf", "opciones": [("mtbf", "MTBF en horas"), ("afr", "Tasa anual de fallos (AFR) en %")]},
+            {"id": "x", "etiqueta": "MTBF", "valor": 1000000, "paso": "any", "min": 0, "unidad": "horas", "segun": {"modo": {"mtbf": "MTBF", "afr": "Tasa anual de fallos"}}},
+            {"id": "n", "etiqueta": "Número de discos", "valor": 8, "paso": 1, "min": 1},
+            {"id": "a", "etiqueta": "Años", "valor": 5, "paso": "any", "min": 0},
+            {"id": "h", "etiqueta": "Horas encendido al día", "valor": 24, "paso": "any", "min": 0, "max": 24, "unidad": "h", "segun": {"modo": {"afr": None}}},
+        ],
+        "calculo": r"""
+var x = +v.x, n = Math.round(+v.n), a = +v.a, h = +v.h, afr, mtbf;
+if (!(x > 0)) return v.modo === "mtbf" ? "Pon el MTBF en horas." : "Pon la tasa anual de fallos.";
+if (!(n >= 1)) return "Pon cuántos discos tienes.";
+if (!(a >= 0)) return "Pon cuántos años.";
+if (v.modo === "mtbf") {
+  if (!(h > 0 && h <= 24)) return "Pon las horas al día que está encendido, de 1 a 24.";
+  mtbf = x; afr = -Math.expm1(-h * 365 / x);
+} else {
+  if (!(x < 100)) return "La tasa anual de fallos tiene que ser menor del 100 %.";
+  afr = x / 100; mtbf = -8760 / Math.log(1 - afr);
+}
+var pa = -Math.expm1(n * a * Math.log(1 - afr));
+return [["Probabilidad de que falle al menos uno (%)", pa * 100, "pct"], ["Tasa anual de fallos de cada disco (%)", afr * 100, "pct"],
+        ["Fallos esperados en ese tiempo", n * a * afr, "num"], ["Probabilidad de que un disco aguante esos años (%)", Math.pow(1 - afr, a) * 100, "pct"],
+        ["MTBF equivalente (horas)", mtbf, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El MTBF (tiempo medio entre fallos) no es la vida del disco: es una medida estadística de muchos discos durante su vida útil. Suponiendo una tasa de fallos constante, se pasa a probabilidad anual así:</p>
+<code class="formula">AFR = 1 − e<sup>−horas al año ÷ MTBF</sup><br>probabilidad de que falle alguno = 1 − (1 − AFR)<sup>discos × años</sup></code>
+<p>Si el disco está encendido 24 horas, un año son 8.760 horas. Con la tasa anual de fallos (AFR) se calcula directamente.</p>
+<h2>Ejemplo</h2>
+<p>Un disco con un MTBF de 1.000.000 de horas encendido todo el día tiene una AFR de 1 − e<sup>−0,00876</sup> = 0,87 %. Con 8 discos durante 5 años son 40 «años-disco»: 1 − (1 − 0,0087)<sup>40</sup> = <strong>29,5 %</strong> de probabilidad de que al menos uno falle.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las tasas reales suelen ser algo peores que las del fabricante: las estadísticas publicadas de grandes centros de datos rondan entre el 1 % y el 2 % anual en discos duros. Además, los fallos se concentran en los primeros meses y al final de la vida, a partir de 4 o 5 años. Con muchos discos, que falle alguno es casi seguro: por eso se usan RAID y copias de seguridad.</p>
+""",
+        "faq": [
+            ("¿Un MTBF de un millón de horas significa que el disco dura 114 años?", "No. Significa que, en un grupo grande de discos dentro de su vida útil, falla de media uno por cada millón de horas de funcionamiento sumadas. Cada disco dura bastantes menos años."),
+            ("¿Qué es la AFR?", "La tasa anual de fallos: el porcentaje de discos que se espera que fallen en un año. Muchos fabricantes la dan junto al MTBF."),
+            ("¿Fallan menos los SSD?", "Suelen tener tasas anuales algo menores que los discos duros, pero también fallan, y su desgaste depende de cuántos datos se escriben."),
+        ],
+        "relacionadas": ["raid-capacidad", "copia-seguridad-tiempo", "coste-por-tb-disco", "uptime-disponibilidad"],
+    },
 ]

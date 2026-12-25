@@ -24,11 +24,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] probabilidad-colision-hash-cumpleanos — probabilidad de que dos identificadores o hashes coincidan (paradoja del cumpleaños) (tecnologia-e-informatica)
-- [ ] fallo-disco-mtbf-afr — probabilidad de que falle un disco en un año según el MTBF o la tasa anual de fallos (tecnologia-e-informatica)
-- [ ] cantidad-empanada-gallega-personas — tamaño de la empanada y cantidades de masa y relleno según las personas (cocina-y-recetas)
-- [ ] cantidad-pisto-personas — verduras para hacer pisto según las personas (cocina-y-recetas)
-- [ ] magdalenas-caseras-cantidades — ingredientes de las magdalenas según cuántas quieras hacer (cocina-y-recetas)
 - [ ] tarta-de-queso-molde-cantidades — ingredientes de la tarta de queso según el tamaño del molde (cocina-y-recetas)
 
 ## Hechas
@@ -1500,3 +1495,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [x] rueda-y-eje-torno-manivela — publicada el 2026-12-25
 - [x] ancho-banda-memoria-ram — publicada el 2026-12-25
 - [x] memoria-vram-modelo-ia — publicada el 2026-12-25
+- [x] probabilidad-colision-hash-cumpleanos — publicada el 2026-12-25
+- [x] fallo-disco-mtbf-afr — publicada el 2026-12-25
+- [x] cantidad-empanada-gallega-personas — publicada el 2026-12-25
+- [x] cantidad-pisto-personas — publicada el 2026-12-25
+- [x] magdalenas-caseras-cantidades — publicada el 2026-12-25

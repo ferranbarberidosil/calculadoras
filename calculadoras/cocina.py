@@ -5418,4 +5418,127 @@ return [["Hamburguesas", n, "int"], ["Carne picada (kg)", n * p / 1000, "num"], 
         ],
         "relacionadas": ["cantidad-carne-barbacoa-personas", "masa-pan-hamburguesa", "cantidad-comida-fiesta", "cantidad-albondigas-personas"],
     },
+    {
+        "slug": "cantidad-empanada-gallega-personas",
+        "titulo": "Empanada gallega: tamaño y cantidades según las personas",
+        "titulo_seo": "Empanada gallega para X personas: tamaño de la bandeja, masa y relleno",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula el tamaño de la bandeja, la harina, la levadura y el relleno de atún, cebolla y pimiento de una empanada gallega según las personas.",
+        "palabras": ["empanada gallega para 10 personas", "cantidades empanada gallega", "masa empanada gallega cantidad", "empanada de atun cantidades", "tamaño bandeja empanada", "empanada gallega personas"],
+        "intro": "Pon cuántas personas sois y si la empanada va de plato principal o de entrante o merienda. Te dice el tamaño de la bandeja y las cantidades de masa y de relleno de atún.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 8, "paso": 1, "min": 1},
+            {"id": "uso", "etiqueta": "Cómo se va a comer", "tipo": "opciones", "valor": "ent", "opciones": [("pri", "Plato principal"), ("ent", "Entrante, merienda o picoteo")]},
+        ],
+        "calculo": r"""
+var p = Math.round(+v.p);
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var f = p / (v.uso === "pri" ? 6 : 10), area = 1200 * f;
+var lado = Math.sqrt(area / 12);
+return [["Superficie de la bandeja (cm²)", area, "int"], ["Bandeja rectangular aproximada", Math.round(lado * 3) + " × " + Math.round(lado * 4) + " cm", "texto"],
+        ["O bien un molde redondo de (cm de diámetro)", Math.sqrt(area * 4 / Math.PI), "int"],
+        ["Harina de trigo (g)", 500 * f, "int"], ["Levadura fresca de panadería (g)", 15 * f, "int"], ["Agua tibia (ml)", 200 * f, "int"],
+        ["Aceite del sofrito para la masa (ml)", 50 * f, "int"], ["Huevos (1 para la masa, 1 para pintar)", Math.max(1, Math.round(2 * f)), "int"],
+        ["Cebollas (g)", 600 * f, "int"], ["Pimiento rojo y verde (g en total)", 300 * f, "int"],
+        ["Atún en aceite escurrido (g)", 250 * f, "int"], ["Huevos cocidos para el relleno", Math.max(1, Math.round(2 * f)), "int"],
+        ["Tomate frito (g)", 150 * f, "int"], ["Aceite de oliva para el sofrito (ml)", 150 * f, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de una empanada casera en una bandeja de horno de 30 × 40 cm (1.200 cm²), que da para unas 6 personas como plato principal o unas 10 como entrante. Las cantidades se multiplican según las personas:</p>
+<code class="formula">factor = personas ÷ 6 (plato principal) o ÷ 10 (entrante)<br>masa base: 500 g de harina, 15 g de levadura fresca, 200 ml de agua, 50 ml del aceite del sofrito, 1 huevo y sal<br>relleno base: 600 g de cebolla, 300 g de pimiento, 250 g de atún, 2 huevos cocidos y 150 g de tomate frito</code>
+<p>La bandeja propuesta mantiene la proporción 3:4 de las bandejas de horno; si usas un molde redondo, se da el diámetro con la misma superficie.</p>
+<h2>Ejemplo</h2>
+<p>Para 8 personas como entrante, el factor es 0,8: una bandeja de unos 960 cm² (27 × 36 cm), 400 g de harina, 12 g de levadura, 160 ml de agua, 480 g de cebolla, 240 g de pimiento y <strong>200 g de atún</strong> escurrido, unas 3 latas medianas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sofrito tiene que ir muy pochado y bien escurrido: el aceite que suelta se usa en la masa y le da sabor. Se hornea a 180-200 °C unos 35-45 minutos, hasta que esté dorada por arriba y por abajo. El mismo relleno sirve para empanada de bonito, de zamburiñas o de carne, cambiando el atún por el mismo peso del otro ingrediente.</p>
+""",
+        "faq": [
+            ("¿Cuántas personas comen con una empanada de bandeja de horno?", "Una bandeja de 30 × 40 cm da para unas 6 personas como plato principal o unas 10 si es entrante o merienda."),
+            ("¿Cuánta harina lleva la masa de una empanada?", "Unos 500 g para una bandeja de horno normal, con la masa repartida entre la base y la tapa."),
+            ("¿Se puede congelar la empanada?", "Sí, mejor ya horneada y en porciones. Se descongela en la nevera y se calienta en el horno para que la masa vuelva a quedar crujiente."),
+        ],
+        "relacionadas": ["masa-empanadillas-obleas", "cambiar-molde-receta", "levadura-fresca-seca", "cantidad-tapas-por-persona"],
+    },
+    {
+        "slug": "cantidad-pisto-personas",
+        "titulo": "Cuántas verduras hacen falta para hacer pisto según las personas",
+        "titulo_seo": "Pisto para X personas: kilos de tomate, calabacín, pimiento y cebolla",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos tomates, calabacines, pimientos y cebollas comprar para hacer pisto según las personas, y cuánto pisto saldrá, como plato o guarnición.",
+        "palabras": ["pisto para 4 personas cantidades", "cantidades pisto manchego", "cuanto pisto por persona", "verduras para pisto", "pisto ingredientes cantidad", "pisto con huevo para personas"],
+        "intro": "Pon cuántas personas sois y si el pisto es el plato principal (con huevo frito, por ejemplo) o una guarnición.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "uso", "etiqueta": "Cómo se va a comer", "tipo": "opciones", "valor": "pri", "opciones": [("pri", "Plato principal"), ("gua", "Guarnición o tapa")]},
+            {"id": "hu", "etiqueta": "Huevos fritos por persona", "valor": 1, "paso": 1, "min": 0, "segun": {"uso": {"gua": None}}},
+        ],
+        "calculo": r"""
+var p = Math.round(+v.p);
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var k = p * (v.uso === "pri" ? 1 : 0.5);
+var tom = 250 * k, cal = 125 * k, ceb = 75 * k, pv = 50 * k, pr = 50 * k;
+var res = [["Tomates maduros (g)", tom, "int"], ["Tomates (unidades de 150 g)", Math.max(1, Math.ceil(tom / 150)), "int"],
+           ["Calabacín (g)", cal, "int"], ["Calabacines (de 250 g)", Math.max(1, Math.ceil(cal / 250)), "int"],
+           ["Cebolla (g)", ceb, "int"], ["Cebollas (de 150 g)", Math.max(1, Math.ceil(ceb / 150)), "int"],
+           ["Pimiento verde (g)", pv, "int"], ["Pimiento rojo (g)", pr, "int"],
+           ["Aceite de oliva (ml)", 15 * k, "int"], ["Pisto que sale ya hecho (g, aprox.)", (tom + cal + ceb + pv + pr) * 0.55, "int"]];
+if (v.uso === "pri" && +v.hu > 0) res.push(["Huevos", p * Math.round(+v.hu), "int"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuentan unos 550 g de verdura cruda por persona cuando el pisto es el plato principal y la mitad cuando acompaña. El tomate es la mitad del peso; el resto se reparte entre calabacín, cebolla y pimientos:</p>
+<code class="formula">por persona (plato principal): 250 g de tomate, 125 g de calabacín, 75 g de cebolla, 50 g de pimiento verde, 50 g de pimiento rojo y 15 ml de aceite<br>pisto hecho ≈ 55 % del peso de la verdura cruda</code>
+<h2>Ejemplo</h2>
+<p>Para 4 personas como plato principal: 1 kg de tomate (7 tomates medianos), 500 g de calabacín (2), 300 g de cebolla (2), 200 g de pimiento verde, 200 g de pimiento rojo y 60 ml de aceite. Salen <strong>unos 1.200 g de pisto</strong>, y 4 huevos para acompañar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Al cocinarse a fuego lento, las verduras pierden casi la mitad de su peso en agua. El orden habitual es cebolla, pimientos, calabacín y, al final, el tomate pelado, con una pizca de azúcar si está ácido. Hay quien añade berenjena: si la pones, quita el mismo peso de calabacín. El pisto aguanta 3 o 4 días en la nevera y se congela bien.</p>
+""",
+        "faq": [
+            ("¿Cuánto pisto por persona?", "Unos 300 g ya hecho como plato principal y unos 150 g como guarnición, que salen de 550 g y de 275 g de verdura cruda."),
+            ("¿El pisto lleva berenjena?", "El pisto manchego clásico no la lleva; en otras zonas sí. Puedes cambiar parte del calabacín por berenjena."),
+            ("¿Cuánto tiempo se tarda en hacer pisto?", "Entre 45 minutos y una hora a fuego lento, hasta que el tomate se reduce y las verduras quedan tiernas."),
+        ],
+        "relacionadas": ["salsa-tomate-reduccion", "cantidad-gazpacho-salmorejo", "escalar-receta", "cantidad-ensaladilla-rusa-personas"],
+    },
+    {
+        "slug": "magdalenas-caseras-cantidades",
+        "titulo": "Ingredientes de las magdalenas caseras según cuántas quieras hacer",
+        "titulo_seo": "Magdalenas caseras: cantidades de huevo, azúcar, aceite y harina para X magdalenas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos huevos, azúcar, aceite, harina, leche y levadura necesitas para hacer las magdalenas caseras que quieras, en cápsulas normales o grandes.",
+        "palabras": ["magdalenas caseras cantidades", "receta magdalenas 12 unidades", "cuantos huevos para magdalenas", "magdalenas para 24", "ingredientes magdalenas esponjosas", "masa magdalenas cantidad"],
+        "intro": "Pon cuántas magdalenas quieres hacer y el tamaño de las cápsulas. Te dice los ingredientes y el tiempo de horno.",
+        "campos": [
+            {"id": "n", "etiqueta": "Magdalenas", "valor": 12, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño de las cápsulas", "tipo": "opciones", "valor": "n", "opciones": [("m", "Mini (unos 20 g de masa)"), ("n", "Normales (unos 50 g de masa)"), ("g", "Grandes tipo muffin (unos 80 g de masa)")]},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n);
+if (!(n >= 1)) return "Pon cuántas magdalenas quieres hacer.";
+var peso = {m: 20, n: 50, g: 80}[v.t] || 50, f = n * peso / 600;
+var hu = 3 * f;
+return [["Huevos", hu, "num"], ["Huevos redondeando", Math.max(1, Math.round(hu)), "int"], ["Azúcar (g)", 150 * f, "int"],
+        ["Aceite de girasol o de oliva suave (ml)", 130 * f, "int"], ["Leche (ml)", 50 * f, "int"], ["Harina de trigo (g)", 170 * f, "int"],
+        ["Levadura química (g)", 8 * f, "num"], ["Ralladura de limón (limones)", Math.max(0.5, Math.round(f * 2) / 2), "num"],
+        ["Masa total (g, aprox.)", n * peso, "int"],
+        ["Horno", v.t === "m" ? "Precalentado a 220 °C; a 200 °C unos 10 minutos" : (v.t === "g" ? "Precalentado a 220 °C; a 190 °C unos 20-22 minutos" : "Precalentado a 220 °C; a 200 °C unos 15-18 minutos"), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de una receta casera que da unos 600 g de masa, suficiente para 12 magdalenas normales de unos 50 g. Las cantidades se multiplican según el peso total de masa que necesitas:</p>
+<code class="formula">factor = magdalenas × gramos de masa por magdalena ÷ 600<br>receta base: 3 huevos, 150 g de azúcar, 130 ml de aceite, 50 ml de leche, 170 g de harina, 8 g de levadura química y la ralladura de 1 limón</code>
+<h2>Ejemplo</h2>
+<p>Para 24 magdalenas normales, el factor es 2: <strong>6 huevos</strong>, 300 g de azúcar, 260 ml de aceite, 100 ml de leche, 340 g de harina y 16 g de levadura (un sobre). Para 12 grandes tipo muffin hacen falta 960 g de masa: unos 5 huevos (4,8).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el número de huevos sale con decimales, redondea y bate un huevo aparte para añadir solo la parte que falta. El secreto del «copete» es batir bien los huevos con el azúcar hasta que blanqueen, dejar reposar la masa en la nevera al menos una hora y meterlas en el horno muy caliente. Llena las cápsulas solo hasta tres cuartos.</p>
+""",
+        "faq": [
+            ("¿Cuántas magdalenas salen con 3 huevos?", "Con esta receta, unas 12 magdalenas normales, unas 30 mini o unas 7 u 8 grandes tipo muffin."),
+            ("¿Por qué no suben mis magdalenas?", "Suele ser por no batir bastante los huevos con el azúcar, por no dejar reposar la masa en frío o por un horno poco caliente al principio."),
+            ("¿Se puede usar mantequilla en vez de aceite?", "Sí, la misma cantidad en peso de mantequilla derretida. Quedan con más sabor pero algo menos jugosas al día siguiente."),
+        ],
+        "relacionadas": ["bizcocho-molde-cantidades", "escalar-receta", "galletas-caseras-cantidades", "mantequilla-aceite"],
+    },
 ]
