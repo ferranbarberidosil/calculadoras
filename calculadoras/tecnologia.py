@@ -5700,4 +5700,46 @@ return r;
         ],
         "relacionadas": ["ahorro-cambiar-frigorifico", "consumo-electrodomesticos", "precio-hora-luz", "consumo-aparatos-en-espera"],
     },
+    {
+        "slug": "velocidad-corte-rpm",
+        "titulo": "Calculadora de revoluciones (rpm) según la velocidad de corte",
+        "titulo_seo": "Revoluciones del taladro, la fresadora o el torno según la velocidad de corte y el diámetro",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula las revoluciones por minuto del taladro, la fresa o el torno a partir de la velocidad de corte y el diámetro, y el avance en mm/min.",
+        "palabras": ["velocidad de corte rpm", "calcular revoluciones taladro", "rpm segun diametro broca", "formula velocidad de corte", "rpm torno fresadora", "avance mm/min"],
+        "intro": "Elige si quieres sacar las revoluciones o la velocidad de corte. Pon el diámetro de la broca, la fresa o la pieza (en el torno) y, si quieres el avance, cuántos milímetros avanza por vuelta.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "rpm", "opciones": [("rpm", "Las revoluciones (rpm)"), ("vc", "La velocidad de corte (m/min)")]},
+            {"id": "vc", "etiqueta": "Velocidad de corte", "valor": 25, "paso": "any", "min": 0, "unidad": "m/min",
+             "segun": {"modo": {"rpm": "Velocidad de corte", "vc": None}}},
+            {"id": "n", "etiqueta": "Revoluciones por minuto", "valor": 800, "paso": "any", "min": 0, "unidad": "rpm",
+             "segun": {"modo": {"rpm": None, "vc": "Revoluciones por minuto"}}},
+            {"id": "d", "etiqueta": "Diámetro de la herramienta o de la pieza", "valor": 10, "paso": "any", "min": 0, "unidad": "mm", "ayuda": "En el taladro y la fresadora, el de la broca o la fresa; en el torno, el de la pieza."},
+            {"id": "f", "etiqueta": "Avance por vuelta (opcional)", "valor": 0.1, "paso": "any", "min": 0, "unidad": "mm/vuelta", "ayuda": "En una fresa, multiplica el avance por diente por el número de dientes."},
+        ],
+        "calculo": r"""
+if (!(v.d > 0)) return "Pon el diámetro en milímetros.";
+var n, vc;
+if (v.modo === "vc") { if (!(v.n > 0)) return "Pon las revoluciones por minuto."; n = v.n; vc = Math.PI * v.d * n / 1000; } else { if (!(v.vc > 0)) return "Pon la velocidad de corte."; vc = v.vc; n = vc * 1000 / (Math.PI * v.d); }
+var r = v.modo === "vc" ? [["Velocidad de corte (m/min)", vc, "num"], ["Revoluciones por minuto", n, "num"]] : [["Revoluciones por minuto", n, "num"], ["Velocidad de corte (m/min)", vc, "num"]];
+r.push(["Velocidad en el filo (m/s)", vc / 60, "num"]);
+if (v.f > 0) r.push(["Avance (mm/min)", n * v.f, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La velocidad de corte es lo rápido que pasa el filo por el material, en metros por minuto. En cada vuelta el filo recorre la circunferencia, π × diámetro:</p>
+<code class="formula">rpm = velocidad de corte × 1.000 ÷ (π × diámetro en mm)<br>velocidad de corte = π × diámetro × rpm ÷ 1.000<br>avance (mm/min) = rpm × avance por vuelta</code>
+<h2>Ejemplo</h2>
+<p>Una broca de 10 mm de acero rápido (HSS) en acero suave, a unos 25 m/min, tiene que girar a 25 × 1.000 ÷ (3,1416 × 10) ≈ <strong>796 rpm</strong>. Con un avance de 0,1 mm por vuelta, avanza unos 80 mm por minuto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad de corte adecuada la da el fabricante de la herramienta según el material de la herramienta y de la pieza. Como orientación, con herramientas de acero rápido se usan velocidades bajas en acero inoxidable y acero duro, algo más altas en acero suave, y bastante más altas en latón, aluminio y plásticos; con metal duro se puede ir varias veces más rápido. Cuanto más gruesa es la broca, menos revoluciones. Si la herramienta se calienta, chirría o se quema, baja las rpm.</p>
+""",
+        "faq": [
+            ("¿Por qué una broca gruesa tiene que girar más despacio?", "Porque con el mismo giro su filo recorre más distancia por vuelta. Para mantener la misma velocidad de corte, las rpm bajan al subir el diámetro."),
+            ("¿Qué pasa si voy demasiado rápido?", "La herramienta se calienta, pierde el filo y se puede quemar o romper. Si vas demasiado lento, cortas peor y tardas más, aunque la herramienta sufre menos."),
+            ("¿Dónde encuentro la velocidad de corte?", "En el catálogo del fabricante de la broca o la fresa, según el material que vas a mecanizar. Empieza por el valor más bajo que indique."),
+        ],
+        "relacionadas": ["velocidad-angular-rpm", "relacion-transmision-engranajes", "poleas-polipasto-fuerza", "par-motor-nm-kgm"],
+    },
 ]

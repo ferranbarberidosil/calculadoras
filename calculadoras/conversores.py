@@ -4879,4 +4879,41 @@ return r;
         ],
         "relacionadas": ["metros-cubicos-litros", "julios-a-calorias-kwh", "gasto-calefaccion", "coste-cocinar-induccion-gas"],
     },
+    {
+        "slug": "pies-cubicos-a-litros",
+        "titulo": "Pies cúbicos a litros y m³, y CFM a litros por minuto",
+        "titulo_seo": "Convertir pies cúbicos (ft³) a litros y m³, y CFM a l/min y m³/h",
+        "categoria": "conversores",
+        "descripcion": "Convierte pies cúbicos a litros, metros cúbicos y galones, y el caudal en CFM de compresores y extractores a litros por minuto y m³/h.",
+        "palabras": ["pies cubicos a litros", "ft3 a litros", "pies cubicos a metros cubicos", "cfm a litros por minuto", "cfm a m3/h", "convertir cfm compresor"],
+        "intro": "Escribe la cantidad y elige su unidad. Si es un volumen (pies cúbicos, litros o m³), te lo pasamos a las otras unidades de volumen; si es un caudal (CFM, l/min o m³/h), a las otras de caudal.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 10, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "ft3", "opciones": [("ft3", "Pies cúbicos (ft³)"), ("l", "Litros"), ("m3", "Metros cúbicos (m³)"), ("cfm", "CFM (pies cúbicos por minuto)"), ("lmin", "Litros por minuto"), ("m3h", "Metros cúbicos por hora")]},
+        ],
+        "calculo": r"""
+if (!(v.x >= 0) || v.x === "") return "Escribe una cantidad.";
+var F = 28.316846592, x = Number(v.x), l;
+if (v.u === "ft3" || v.u === "cfm") l = x * F; else if (v.u === "m3" || v.u === "m3h") l = x * 1000; else l = x;
+if (v.u === "ft3" || v.u === "l" || v.u === "m3")
+  return [["Litros", l, "num"], ["Pies cúbicos (ft³)", l / F, "num"], ["Metros cúbicos (m³)", l / 1000, "num"], ["Galones de EE. UU.", l / 3.785411784, "num"], ["Pulgadas cúbicas", l / 0.016387064, "num"]];
+return [["Litros por minuto", l, "num"], ["CFM (pies cúbicos por minuto)", l / F, "num"], ["Metros cúbicos por hora", l * 60 / 1000, "num"], ["Litros por segundo", l / 60, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se convierte</h2>
+<p>Un pie mide exactamente 0,3048 m, así que un pie cúbico es 0,3048³ m³:</p>
+<code class="formula">1 ft³ = 28,316846592 litros = 0,0283168 m³<br>1 CFM = 28,3168 l/min = 1,699 m³/h</code>
+<p>Para pasar de litros a pies cúbicos se divide entre 28,3168. Un galón de EE. UU. son 3,785 litros.</p>
+<h2>Ejemplo</h2>
+<p>Un frigorífico americano de 25 ft³ tiene 25 × 28,32 = <strong>708 litros</strong>. Un compresor que da 10 CFM mueve 283 litros por minuto, unos 17 m³/h.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En los compresores, el caudal en CFM o en l/min puede ser el aspirado (lo que entra) o el efectivo (lo que sale de verdad, que es menor). Para elegir una herramienta neumática compara siempre el caudal efectivo del compresor con lo que pide la herramienta, con un margen del 20 al 30 %.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros es un pie cúbico?", "28,32 litros, aproximadamente. El valor exacto es 28,316846592 litros."),
+            ("¿Qué significa CFM?", "Cubic feet per minute, pies cúbicos por minuto. Es la unidad de caudal de aire habitual en compresores, extractores y campanas de fabricación americana."),
+            ("¿Cuántos m³/h son 100 CFM?", "Unos 170 m³/h: 100 × 1,699."),
+        ],
+        "relacionadas": ["metros-cubicos-litros", "pulgadas-cubicas-a-cc", "litros-por-minuto-caudal", "litros-galones"],
+    },
 ]

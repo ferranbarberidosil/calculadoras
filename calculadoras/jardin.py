@@ -5282,4 +5282,50 @@ return [["Presión (bar)", b, "num"], ["Presión (kPa)", b * 100, "num"], ["Pres
         ],
         "relacionadas": ["presion-hidrostatica", "caudal-bomba-riego-altura", "goteo-tiempo-riego", "deposito-agua-lluvia"],
     },
+    {
+        "slug": "semillas-pradera-mezcla",
+        "titulo": "Calculadora de semillas para una pradera con mezcla de especies",
+        "titulo_seo": "Kilos de semilla de cada especie para sembrar una pradera o un prado",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de cada semilla necesitas para sembrar una pradera o un prado con una mezcla de especies, según la superficie y la dosis.",
+        "palabras": ["semillas pradera mezcla", "kilos semilla pradera hectarea", "dosis siembra pradera", "mezcla raigras trebol", "sembrar prado cuanta semilla", "semilla pasto por hectarea"],
+        "intro": "Pon la superficie, la dosis total de semilla por hectárea y qué porcentaje de la mezcla es cada especie (en peso). Te decimos los kilos de cada una y el total con un margen para pérdidas.",
+        "campos": [
+            {"id": "s", "etiqueta": "Superficie a sembrar", "valor": 2, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la superficie", "tipo": "opciones", "valor": "ha", "opciones": [("ha", "Hectáreas"), ("m2", "Metros cuadrados"), ("fan", "Fanegas (6.440 m²)")]},
+            {"id": "dosis", "etiqueta": "Dosis total de semilla", "valor": 30, "paso": "any", "min": 0, "unidad": "kg/ha", "ayuda": "La que indica el saco o el técnico para la mezcla entera."},
+            {"id": "p1", "etiqueta": "Porcentaje de la especie principal (por ejemplo, raigrás)", "valor": 60, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "p2", "etiqueta": "Porcentaje de la segunda especie (por ejemplo, dactilo o festuca)", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "p3", "etiqueta": "Porcentaje de la tercera especie (por ejemplo, trébol)", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "extra", "etiqueta": "Semilla de más por pérdidas", "valor": 10, "paso": "any", "min": 0, "max": 100, "unidad": "%", "ayuda": "Para pájaros, mala germinación o tierra poco preparada."},
+        ],
+        "calculo": r"""
+if (!(v.s > 0)) return "Pon la superficie a sembrar.";
+if (!(v.dosis > 0)) return "Pon la dosis de semilla por hectárea.";
+var p1 = v.p1 > 0 ? v.p1 : 0, p2 = v.p2 > 0 ? v.p2 : 0, p3 = v.p3 > 0 ? v.p3 : 0, suma = p1 + p2 + p3;
+if (suma > 100.001) return "Los porcentajes suman " + suma + " %: no pueden pasar del 100 %.";
+var ha = v.u === "m2" ? v.s / 10000 : (v.u === "fan" ? v.s * 0.644 : v.s);
+var tot = ha * v.dosis * (1 + (v.extra > 0 ? v.extra : 0) / 100), p4 = 100 - suma;
+var r = [["Semilla total", tot, "num"], ["Kilos de la especie principal", tot * p1 / 100, "num"], ["Kilos de la segunda especie", tot * p2 / 100, "num"], ["Kilos de la tercera especie", tot * p3 / 100, "num"]];
+if (p4 > 0.001) r.push(["Kilos del resto de la mezcla (" + Math.round(p4 * 10) / 10 + " %)", tot * p4 / 100, "num"]);
+r.push(["Gramos por metro cuadrado", tot * 1000 / (ha * 10000), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula la semilla total de la mezcla y luego se reparte según el porcentaje en peso de cada especie:</p>
+<code class="formula">semilla total (kg) = hectáreas × dosis (kg/ha) × (1 + margen)<br>kilos de una especie = semilla total × su porcentaje</code>
+<p>Una hectárea son 10.000 m². Si los porcentajes no llegan al 100 %, lo que falta se muestra como «resto de la mezcla».</p>
+<h2>Ejemplo</h2>
+<p>Para 2 ha a 30 kg/ha con un 10 % de margen hacen falta 2 × 30 × 1,10 = <strong>66 kg</strong>. Con una mezcla de 60 % de raigrás, 30 % de dactilo y 10 % de trébol son 39,6 kg, 19,8 kg y 6,6 kg. Salen 3,3 g por metro cuadrado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La dosis depende de las especies, del tamaño de la semilla y del uso (siega o pastoreo): las semillas pequeñas, como el trébol, se siembran a pocos kilos por hectárea, y las gramíneas, a bastantes más. Usa siempre la dosis que indica el proveedor o el técnico de tu zona; esta calculadora solo hace el reparto. Si siembras a voleo, en lugar de con sembradora, suele hacer falta más margen.</p>
+""",
+        "faq": [
+            ("¿Los porcentajes de la mezcla son en peso o en número de semillas?", "En las etiquetas de las mezclas comerciales suelen ir en peso, y así los usa la calculadora. Una semilla de trébol pesa mucho menos que una de raigrás, así que un 10 % en peso son muchas semillas."),
+            ("¿Qué margen de semilla pongo?", "Con la tierra bien preparada y sembradora, un 5 o 10 % basta. A voleo, en terreno irregular o con muchos pájaros, mejor un 15 o 20 %."),
+            ("¿Cómo mezclo las semillas?", "Mezcla bien las especies antes de sembrar, o siembra por separado las de tamaño muy distinto, porque las pequeñas se van al fondo de la tolva."),
+        ],
+        "relacionadas": ["semillas-cesped", "densidad-siembra-cultivos", "germinacion-semillas-siembra", "abono-cesped-dosis"],
+    },
 ]

@@ -5252,4 +5252,41 @@ return r;
         ],
         "relacionadas": ["fuerza-viento-superficie-toldo", "potencia-salto-agua-hidraulica", "densidad-aire-temperatura-humedad", "potencia-electrica-energia"],
     },
+    {
+        "slug": "aceleracion-0-100-coche",
+        "titulo": "Aceleración de un coche de 0 a 100 km/h",
+        "titulo_seo": "Aceleración media, fuerza g y distancia de un coche según su tiempo de 0 a 100 km/h",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la aceleración media en m/s² y en g de un coche según lo que tarda de 0 a 100 km/h, la distancia que recorre y la potencia media necesaria.",
+        "palabras": ["aceleracion 0 a 100", "0-100 km/h aceleracion m/s2", "fuerza g coche", "cuantos g acelera un coche", "aceleracion media coche", "distancia 0 a 100"],
+        "intro": "Pon cuántos segundos tarda el coche en llegar a la velocidad final (normalmente 100 km/h). Si pones también la masa, te damos la fuerza y la potencia media que hacen falta.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tiempo de aceleración", "valor": 7, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "vf", "etiqueta": "Velocidad final", "valor": 100, "paso": "any", "min": 0, "unidad": "km/h", "ayuda": "Para el 0-60 mph de los coches americanos, pon 96,56 km/h."},
+            {"id": "m", "etiqueta": "Masa del coche con el conductor (opcional)", "valor": 1500, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+if (!(v.t > 0)) return "Pon el tiempo que tarda en acelerar.";
+if (!(v.vf > 0)) return "Pon la velocidad final.";
+var vms = v.vf / 3.6, a = vms / v.t;
+var r = [["Aceleración media (m/s²)", a, "num"], ["Aceleración media en g", a / 9.80665, "num"], ["Distancia recorrida (m)", vms * v.t / 2, "num"], ["Velocidad final (m/s)", vms, "num"]];
+if (v.m > 0) { var pw = 0.5 * v.m * vms * vms / v.t; r.push(["Fuerza media de empuje (N)", v.m * a, "num"]); r.push(["Potencia media en las ruedas (kW)", pw / 1000, "num"]); r.push(["Potencia media en las ruedas (CV)", pw / 735.49875, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se supone que el coche acelera de forma uniforme, como en un movimiento rectilíneo uniformemente acelerado. Primero se pasa la velocidad a metros por segundo (dividiendo entre 3,6):</p>
+<code class="formula">a = v ÷ t · en g = a ÷ 9,80665 · distancia = v × t ÷ 2<br>fuerza = m × a · potencia media = ½ m v² ÷ t</code>
+<h2>Ejemplo</h2>
+<p>Un coche que hace el 0-100 en 7 s llega a 27,78 m/s, así que acelera de media 27,78 ÷ 7 = <strong>3,97 m/s²</strong>, unos 0,40 g. Recorre 27,78 × 7 ÷ 2 ≈ 97 m. Con 1.500 kg, la fuerza media es de unos 5.950 N y la potencia media que llega a las ruedas, unos 83 kW (112 CV).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una media: en la realidad el coche acelera más al principio y menos al final, porque crecen el rozamiento del aire y las marchas largas. La potencia calculada es la mínima que tiene que llegar a las ruedas como media; el motor anunciado tiene que ser bastante mayor, porque hay pérdidas en la transmisión, el aire y los neumáticos, y porque no da toda su potencia a cualquier régimen. Un coche de calle normal acelera entre 0,25 y 0,4 g; un deportivo muy rápido pasa de 1 g.</p>
+""",
+        "faq": [
+            ("¿Cuántos g acelera un coche que hace el 0-100 en 3 segundos?", "Unos 0,94 g: 27,78 m/s ÷ 3 s = 9,26 m/s², casi la aceleración de la gravedad."),
+            ("¿Qué distancia recorre un coche de 0 a 100 km/h?", "Con aceleración uniforme, la velocidad media es la mitad de la final: en 10 s recorre unos 139 m y en 5 s unos 69 m."),
+            ("¿Por qué la potencia calculada es menor que la del motor?", "Porque es la media que llega a las ruedas solo para ganar velocidad. Se pierde energía en la caja de cambios, en los neumáticos y contra el aire, y el motor no da su potencia máxima durante todo el arranque."),
+        ],
+        "relacionadas": ["mrua-aceleracion", "segunda-ley-newton", "energia-cinetica-potencial", "par-motor-nm-kgm"],
+    },
 ]

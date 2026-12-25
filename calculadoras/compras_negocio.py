@@ -4758,4 +4758,51 @@ return [["Conclusión", dec, "texto"], ["Coste de comprar, por año", ca, "eur"]
         ],
         "relacionadas": ["coste-total-propiedad", "precio-hora-maquina", "periodo-recuperacion-payback", "plan-anual-o-mensual"],
     },
+    {
+        "slug": "coste-energia-motor-electrico",
+        "titulo": "Calculadora del coste de la luz de un motor eléctrico",
+        "titulo_seo": "Coste de la electricidad de un motor eléctrico según la potencia, el rendimiento y las horas",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánta electricidad gasta un motor eléctrico y cuánto cuesta al año según su potencia, la carga, el rendimiento y las horas de uso.",
+        "palabras": ["coste energia motor electrico", "consumo motor electrico kwh", "cuanto gasta un motor electrico", "consumo motor trifasico", "ahorro motor eficiente ie3 ie4", "coste electricidad motor industrial"],
+        "intro": "Pon la potencia de la placa del motor, a qué porcentaje de esa potencia trabaja de media, su rendimiento, las horas que funciona y el precio de la luz. Si quieres comparar con un motor más eficiente, pon también su rendimiento.",
+        "campos": [
+            {"id": "p", "etiqueta": "Potencia del motor (la de la placa)", "valor": 7.5, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la potencia", "tipo": "opciones", "valor": "kw", "opciones": [("kw", "kW"), ("cv", "CV"), ("hp", "HP")]},
+            {"id": "carga", "etiqueta": "Carga media", "valor": 75, "paso": "any", "min": 0, "max": 150, "unidad": "%", "ayuda": "Qué parte de la potencia de la placa usa de media. Un motor bien elegido suele trabajar entre el 60 y el 100 %."},
+            {"id": "ef", "etiqueta": "Rendimiento del motor", "valor": 90, "paso": "any", "min": 1, "max": 100, "unidad": "%", "ayuda": "Viene en la placa o en la ficha técnica (η)."},
+            {"id": "h", "etiqueta": "Horas de funcionamiento al día", "valor": 8, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "d", "etiqueta": "Días de uso al año", "valor": 250, "paso": "any", "min": 0, "max": 366, "unidad": "días"},
+            {"id": "pr", "etiqueta": "Precio de la electricidad", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "ef2", "etiqueta": "Rendimiento de un motor más eficiente (opcional)", "valor": 93, "paso": "any", "min": 0, "max": 100, "unidad": "%", "ayuda": "Déjalo en 0 si no quieres comparar."},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Pon la potencia del motor.";
+if (!(v.ef > 0 && v.ef <= 100)) return "El rendimiento tiene que estar entre 1 y 100 %.";
+if (!(v.carga > 0)) return "Pon la carga media del motor.";
+var kw = v.u === "cv" ? v.p * 0.73549875 : (v.u === "hp" ? v.p * 0.745699872 : v.p);
+var mec = kw * v.carga / 100, pel = mec / (v.ef / 100);
+var horas = (v.h > 0 ? v.h : 0) * (v.d > 0 ? v.d : 0), kwh = pel * horas, pr = v.pr > 0 ? v.pr : 0;
+var r = [["Coste de la electricidad al año", kwh * pr, "eur"], ["Potencia eléctrica que consume", pel, "num"], ["Energía al año (kWh)", kwh, "num"], ["Coste por hora de funcionamiento", pel * pr, "eur"], ["Pérdidas en calor al año (kWh)", kwh - mec * horas, "num"]];
+if (v.ef2 > v.ef && v.ef2 <= 100) { var kwh2 = mec / (v.ef2 / 100) * horas; r.push(["Ahorro al año con el motor más eficiente", (kwh - kwh2) * pr, "eur"]); r.push(["kWh ahorrados al año", kwh - kwh2, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La potencia de la placa de un motor es la potencia <strong>mecánica</strong> que da en el eje a plena carga. Para darla, el motor toma de la red algo más, porque una parte se pierde en calor. Esa diferencia es el rendimiento (η):</p>
+<code class="formula">potencia eléctrica (kW) = potencia de placa × carga ÷ rendimiento<br>energía al año (kWh) = potencia eléctrica × horas al día × días al año<br>coste = energía × precio del kWh</code>
+<p>Si la potencia está en caballos, se pasa a kW: 1 CV = 0,7355 kW y 1 HP = 0,7457 kW.</p>
+<h2>Ejemplo</h2>
+<p>Un motor de 7,5 kW que trabaja al 75 % de carga con un rendimiento del 90 % toma 7,5 × 0,75 ÷ 0,90 = 6,25 kW. Durante 8 horas y 250 días son 12.500 kWh, que a 0,15 €/kWh cuestan <strong>1.875 € al año</strong>. Con un motor del 93 % consumiría 12.097 kWh: se ahorran unos 403 kWh y 60 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En un motor que funciona muchas horas, la electricidad que gasta durante su vida suele costar bastante más que el propio motor. Por eso un motor de mayor rendimiento o un variador de frecuencia (que baja la velocidad cuando no hace falta toda la potencia) se pueden pagar solos en pocos años. El cálculo no incluye la energía reactiva ni el término de potencia de la factura.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un motor de 1 CV?", "Un CV son unos 0,74 kW mecánicos. Con un rendimiento del 80 % y a plena carga toma unos 0,92 kW de la red, así que gasta unos 0,92 kWh por hora de funcionamiento."),
+            ("¿Qué es la carga del motor?", "La parte de su potencia nominal que usa de verdad. Un motor de 10 kW que mueve una máquina que solo pide 6 kW trabaja al 60 % de carga."),
+            ("¿Dónde veo el rendimiento?", "En la placa de características o en la ficha técnica del fabricante, como η o «efficiency». Las clases IE1 a IE4 indican de menos a más eficiente."),
+            ("¿Un motor grande trabajando poco gasta más?", "Un motor muy sobredimensionado trabaja con poca carga, y a menos de la mitad de carga su rendimiento baja. Elegir la potencia justa también ahorra."),
+        ],
+        "relacionadas": ["consumo-electrico", "precio-hora-maquina", "coste-total-propiedad", "periodo-recuperacion-payback"],
+    },
 ]
