@@ -5438,4 +5438,219 @@ return r;
         ],
         "relacionadas": ["ganancias-profesor-online", "ganancias-afiliacion", "roi-marketing", "punto-equilibrio"],
     },
+{
+        "slug": "horas-trabajadas-en-la-vida",
+        "titulo": "Cuántas horas trabajarás en toda tu vida",
+        "titulo_seo": "¿Cuántas horas trabajamos en la vida? Calcula tus horas de trabajo y trayecto en toda la vida laboral",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas horas trabajarás en toda tu vida laboral, más el tiempo de ir y volver, y qué parte de tu vida y de tus horas despierto supone.",
+        "palabras": ["horas trabajadas en la vida", "cuantas horas trabajamos en la vida", "horas de trabajo en toda la vida", "cuantos años de mi vida trabajo", "tiempo de vida trabajando", "horas laborales vida"],
+        "intro": "Pon a qué edad empezaste (o empezarás) a trabajar, hasta qué edad piensas hacerlo, tu jornada y las semanas al año que no trabajas entre vacaciones y festivos.",
+        "campos": [
+            {"id": "ei", "etiqueta": "Edad a la que empiezas a trabajar", "valor": 22, "paso": 1, "min": 10, "max": 90, "unidad": "años"},
+            {"id": "ef", "etiqueta": "Edad a la que dejas de trabajar", "valor": 67, "paso": 1, "min": 11, "max": 100, "unidad": "años"},
+            {"id": "h", "etiqueta": "Horas de trabajo a la semana", "valor": 40, "paso": 0.5, "min": 0, "max": 168, "unidad": "h"},
+            {"id": "d", "etiqueta": "Días de trabajo a la semana", "valor": 5, "paso": 1, "min": 1, "max": 7, "unidad": "días"},
+            {"id": "s", "etiqueta": "Semanas al año sin trabajar (vacaciones y festivos)", "valor": 7, "paso": 0.5, "min": 0, "max": 52, "unidad": "semanas"},
+            {"id": "tr", "etiqueta": "Trayecto al día, ida y vuelta", "valor": 40, "paso": 1, "min": 0, "unidad": "minutos"},
+        ],
+        "calculo": r"""
+var ei = +v.ei, ef = +v.ef, h = +v.h, d = +v.d, s = +v.s, tr = +v.tr;
+if (!(ef > ei)) return "La edad final tiene que ser mayor que la de inicio.";
+if (!(h > 0 && d >= 1 && s >= 0 && s < 52)) return "Revisa la jornada y las semanas sin trabajar.";
+var anios = ef - ei, sem = 52.18 - s, ht = anios * sem * h, htr = anios * sem * d * tr / 60, tot = ht + htr;
+var vida = anios * 365.25 * 24, desp = anios * 365.25 * 16;
+return [["Horas de trabajo en toda la vida", Math.round(ht), "int"], ["Horas de trayecto", Math.round(htr), "int"], ["Total trabajo + trayecto (horas)", Math.round(tot), "int"],
+        ["Equivale a (días enteros de 24 h)", tot / 24, "num"], ["Equivale a (años enteros de 24 h)", tot / 8766, "num"],
+        ["Parte del tiempo de esos años", tot / vida * 100, "pct"], ["Parte de las horas despierto de esos años (16 h al día)", tot / desp * 100, "pct"],
+        ["Años de vida laboral", anios, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplican los años de vida laboral por las semanas que trabajas cada año y por las horas de cada semana. Al tiempo de trabajo se le suma el del trayecto, que se cuenta por cada día trabajado:</p>
+<code class="formula">semanas trabajadas al año = 52,18 − semanas de vacaciones y festivos<br>horas de trabajo = años × semanas al año × horas a la semana<br>horas de trayecto = años × semanas al año × días a la semana × minutos ÷ 60</code>
+<p>Para comparar, el total se divide entre todas las horas de esos años (8.766 al año) y entre las horas que pasas despierto, suponiendo 8 horas de sueño.</p>
+<h2>Ejemplo</h2>
+<p>De los 22 a los 67 años son 45 años. Con 40 horas a la semana y 7 semanas sin trabajar al año (unos 22 días de vacaciones y 14 festivos), salen 45 × 45,18 × 40 = <strong>81.324 horas</strong> de trabajo. Con 40 minutos de trayecto al día se suman otras 6.777 horas: en total, 88.101 horas, el equivalente a más de 10 años seguidos día y noche y alrededor de un tercio de las horas despierto de esa etapa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación con una jornada constante: en la realidad hay años con más horas, jornadas parciales, paro o excedencias. Sirve para darse cuenta del peso del trabajo y del trayecto en la vida, por ejemplo al comparar una oferta con teletrabajo o más cerca de casa.</p>
+""",
+        "faq": [
+            ("¿Cuántas horas trabaja una persona en toda su vida?", "Con una jornada de 40 horas durante 45 años, unas 80.000 horas, sin contar el trayecto. Equivale a más de 9 años seguidos día y noche."),
+            ("¿Qué parte de la vida pasamos trabajando?", "Durante la vida laboral, con jornada completa, en torno a un 20 % de todas las horas y alrededor de un 30 % de las horas despierto."),
+            ("¿Cuentan las vacaciones y los festivos?", "Sí: pon las semanas al año que no trabajas. En España, con unos 22 días laborables de vacaciones y 14 festivos, salen unas 7 semanas."),
+        ],
+        "relacionadas": ["dias-para-jubilacion", "tiempo-trayecto-al-ano", "jornada-anual-horas", "horas-trabajo-para-comprar"],
+    },
+    {
+        "slug": "tarifa-transcripcion-audio",
+        "titulo": "Tarifa de transcripción de audio: precio y horas",
+        "titulo_seo": "Cuánto cobrar por transcribir un audio: precio por minuto y horas de trabajo (calculadora)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por transcribir un audio o un vídeo, las horas de trabajo que lleva y lo que ganas por hora real según tu tarifa por minuto.",
+        "palabras": ["tarifa transcripcion", "cuanto cobrar por transcribir", "precio transcripcion por minuto", "cuanto se tarda en transcribir una hora de audio", "precio transcribir audio", "transcripcion freelance tarifa"],
+        "intro": "Pon los minutos de audio, cuántas horas tardas en transcribir una hora de audio (depende de la calidad y del número de voces), tu tarifa por minuto y lo que quieres ganar por hora.",
+        "campos": [
+            {"id": "min", "etiqueta": "Duración del audio", "valor": 60, "paso": "any", "min": 0, "unidad": "minutos"},
+            {"id": "r", "etiqueta": "Horas de trabajo por cada hora de audio", "valor": 4, "paso": 0.5, "min": 0.5, "unidad": "h"},
+            {"id": "t", "etiqueta": "Tarifa por minuto de audio", "valor": 1, "paso": "any", "min": 0, "unidad": "€/min"},
+            {"id": "obj", "etiqueta": "Lo que quieres ganar por hora de trabajo", "valor": 20, "paso": "any", "min": 0, "unidad": "€/h"},
+        ],
+        "calculo": r"""
+var min = +v.min, r = +v.r, t = +v.t, obj = +v.obj;
+if (!(min > 0 && r > 0)) return "Pon los minutos de audio y las horas por hora de audio.";
+var horas = min / 60 * r, precio = min * t, res = [["Horas de trabajo", horas, "horas"], ["Precio con tu tarifa", precio, "eur"]];
+if (t > 0) res.push(["Lo que ganas por hora de trabajo", precio / horas, "eur"]);
+if (obj > 0) { var tn = obj * r / 60; res.push(["Tarifa por minuto para ganar tu objetivo", tn, "eur"]); res.push(["Precio total con esa tarifa", tn * min, "eur"]); }
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Transcribir lleva mucho más tiempo que lo que dura el audio: hay que parar, rebobinar, buscar nombres y revisar. Con un audio limpio y una voz, una persona con práctica tarda unas 3 o 4 horas por cada hora de audio; con varias voces, ruido, acentos o términos técnicos puede pasar de 6. La calculadora cruza ese ritmo con la tarifa:</p>
+<code class="formula">horas de trabajo = minutos de audio ÷ 60 × horas por hora de audio<br>precio = minutos × tarifa por minuto<br>ganancia por hora = precio ÷ horas de trabajo<br>tarifa necesaria = objetivo por hora × horas por hora de audio ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Una entrevista de 60 minutos a 4 horas por hora de audio son 4 horas de trabajo. A 1 €/minuto cobras 60 €, es decir, <strong>15 € por hora</strong>. Para ganar 20 € por hora tendrías que cobrar 20 × 4 ÷ 60 = 1,33 € por minuto, 80 € en total.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Mide tu ritmo real con un par de encargos antes de fijar precios. Es habitual cobrar más por audios difíciles, por entrega urgente, por transcripción literal (con muletillas y pausas) o por añadir marcas de tiempo. Si trabajas como autónomo, recuerda que de lo que cobras salen la cuota, los impuestos y el tiempo que no facturas.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en transcribir una hora de audio?", "Entre 3 y 4 horas con un audio claro y una sola voz, y 6 horas o más si hay varias personas, ruido o vocabulario técnico."),
+            ("¿Cuánto cobrar por minuto de transcripción?", "Depende del idioma, la dificultad y el mercado. Lo mejor es partir de lo que quieres ganar por hora y de tu ritmo: con 4 horas por hora de audio y 20 €/h, sale a 1,33 € por minuto."),
+            ("¿Se cobra por minuto de audio o por hora de trabajo?", "Lo habitual es cobrar por minuto de audio, porque el cliente sabe lo que va a pagar desde el principio. La hora de trabajo te sirve para comprobar que la tarifa te compensa."),
+        ],
+        "relacionadas": ["tarifa-traduccion-palabra", "tarifa-redactor-articulo", "tarifa-freelance", "tarifa-efectiva-proyecto"],
+    },
+    {
+        "slug": "llamadas-necesarias-ventas",
+        "titulo": "Llamadas y reuniones necesarias para el objetivo de ventas",
+        "titulo_seo": "Cuántas llamadas necesito para cumplir mi objetivo de ventas (embudo comercial)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas llamadas, conversaciones y reuniones necesitas para llegar a tu objetivo de ventas según tus tasas de conversión, y cuántas al día.",
+        "palabras": ["cuantas llamadas necesito para vender", "embudo de ventas calculadora", "llamadas en frio objetivo", "tasa de conversion ventas", "actividad comercial necesaria", "reuniones necesarias ventas", "pipeline ventas calculadora"],
+        "intro": "Pon tu objetivo de facturación, el importe medio de cada venta y tus tasas de conversión en cada paso. Si no las conoces, usa las de los últimos meses.",
+        "campos": [
+            {"id": "obj", "etiqueta": "Objetivo de facturación del periodo", "valor": 20000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tk", "etiqueta": "Importe medio de cada venta", "valor": 2000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "c1", "etiqueta": "Llamadas en las que hablas con alguien", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "c2", "etiqueta": "Conversaciones que acaban en reunión", "valor": 20, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "c3", "etiqueta": "Reuniones que acaban en venta", "valor": 25, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "dias", "etiqueta": "Días laborables del periodo", "valor": 20, "paso": 1, "min": 1, "unidad": "días"},
+        ],
+        "calculo": r"""
+var obj = +v.obj, tk = +v.tk, c1 = +v.c1 / 100, c2 = +v.c2 / 100, c3 = +v.c3 / 100, dias = +v.dias;
+if (!(obj > 0 && tk > 0)) return "Pon el objetivo y el importe medio de cada venta.";
+if (!(c1 > 0 && c2 > 0 && c3 > 0 && c1 <= 1 && c2 <= 1 && c3 <= 1)) return "Las tasas de conversión tienen que estar entre 0 y 100 %.";
+if (!(dias >= 1)) return "Pon los días laborables.";
+var ventas = Math.ceil(obj / tk - 1e-9), reun = Math.ceil(ventas / c3 - 1e-9), conv = Math.ceil(reun / c2 - 1e-9), llam = Math.ceil(conv / c1 - 1e-9);
+return [["Llamadas necesarias", llam, "int"], ["Conversaciones", conv, "int"], ["Reuniones", reun, "int"], ["Ventas", ventas, "int"],
+        ["Llamadas al día", llam / dias, "num"], ["Reuniones a la semana (5 días)", reun / dias * 5, "num"],
+        ["Conversión total de llamada a venta", c1 * c2 * c3 * 100, "pct"], ["Facturación por cada llamada", obj / llam, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un embudo comercial va de muchas llamadas a pocas ventas. Se parte del objetivo y se sube hacia atrás dividiendo por la tasa de conversión de cada paso:</p>
+<code class="formula">ventas = objetivo ÷ importe medio<br>reuniones = ventas ÷ % de reuniones que cierran<br>conversaciones = reuniones ÷ % de conversaciones que dan reunión<br>llamadas = conversaciones ÷ % de llamadas en las que hablas con alguien</code>
+<p>Cada paso se redondea hacia arriba, porque no se puede hacer media reunión.</p>
+<h2>Ejemplo</h2>
+<p>Para facturar 20.000 € con ventas de 2.000 € hacen falta 10 ventas. Si cierras 1 de cada 4 reuniones, necesitas 40 reuniones; si 1 de cada 5 conversaciones da reunión, 200 conversaciones; y si hablas con alguien en el 30 % de las llamadas, <strong>667 llamadas</strong>. En 20 días laborables son unas 33 llamadas al día.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado muestra dónde está la palanca: mejorar un poco una tasa reduce mucho la actividad necesaria. Pasar del 25 al 33 % de cierre en reuniones baja las llamadas de 667 a unas 500. Usa tus datos reales del CRM y revísalos cada mes: las tasas cambian con el producto, el precio y la calidad de la lista de contactos.</p>
+""",
+        "faq": [
+            ("¿Cuántas llamadas hacen falta para conseguir una venta?", "Depende de tu embudo. Con un 30 % de contacto, un 20 % de reuniones y un 25 % de cierre, una de cada 67 llamadas acaba en venta."),
+            ("¿Qué es una buena tasa de cierre?", "Varía mucho por sector y por tipo de venta. Lo importante es medir la tuya y ver cómo evoluciona: en venta consultiva entre empresas es habitual cerrar entre el 15 y el 30 % de las reuniones."),
+            ("¿Qué hago si me salen demasiadas llamadas al día?", "Mejora alguna tasa de conversión (mejor lista de contactos, mejor guion, mejor seguimiento) o sube el importe medio de cada venta: las dos cosas reducen mucho la actividad necesaria."),
+        ],
+        "relacionadas": ["objetivo-ventas-diario", "comision-ventas", "embudo-seleccion-candidatos", "objetivo-ventas-beneficio"],
+    },
+    {
+        "slug": "calendario-vacaciones-equipo-cobertura",
+        "titulo": "Vacaciones del equipo sin bajar de la cobertura mínima",
+        "titulo_seo": "Cuántas personas pueden coger vacaciones a la vez: reparto de vacaciones con cobertura mínima",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántas personas del equipo pueden estar de vacaciones a la vez sin bajar de la cobertura mínima y si caben todas las vacaciones en el periodo.",
+        "palabras": ["reparto de vacaciones equipo", "cuantas personas pueden coger vacaciones a la vez", "cobertura minima vacaciones", "planificar vacaciones equipo", "calendario vacaciones empresa", "turnos de vacaciones"],
+        "intro": "Pon cuántas personas tiene el equipo, cuántos días laborables de vacaciones tiene cada una, cuántas tienen que estar siempre trabajando y los días laborables del periodo en que se pueden coger.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas en el equipo", "valor": 8, "paso": 1, "min": 1},
+            {"id": "dv", "etiqueta": "Días laborables de vacaciones por persona", "valor": 22, "paso": 1, "min": 0, "unidad": "días"},
+            {"id": "cob", "etiqueta": "Personas que tienen que estar siempre trabajando", "valor": 6, "paso": 1, "min": 0},
+            {"id": "p", "etiqueta": "Días laborables del periodo para coger vacaciones", "valor": 220, "paso": 1, "min": 1, "unidad": "días"},
+        ],
+        "calculo": r"""
+var n = Math.round(+v.n), dv = +v.dv, cob = Math.round(+v.cob), p = Math.round(+v.p);
+if (!(n >= 1 && dv >= 0 && p >= 1)) return "Revisa los datos del equipo y del periodo.";
+if (cob >= n) return "Si tienen que estar todas las personas trabajando, nadie puede coger vacaciones a la vez: baja la cobertura mínima.";
+var max = n - cob, tot = n * dv, nec = Math.ceil(tot / max - 1e-9), cabe = nec <= p;
+var r = [["Personas que pueden estar de vacaciones a la vez", max, "int"], ["Total de días de vacaciones del equipo", tot, "int"],
+         ["Días laborables mínimos para que quepan todas", nec, "int"], ["¿Caben en el periodo?", cabe ? "Sí, sobran " + (p - nec) + " días laborables" : "No: faltan " + (nec - p) + " días laborables", "texto"],
+         ["Personas de vacaciones de media cada día", tot / p, "num"], ["Días que puede coger cada persona como máximo en el periodo", Math.min(dv, Math.floor(p * max / n)), "int"]];
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Si un equipo de n personas necesita que siempre haya al menos c trabajando, cada día solo pueden estar fuera n − c personas. Con eso se calcula cuántos días laborables hacen falta, como mínimo, para que todo el mundo coja sus vacaciones:</p>
+<code class="formula">a la vez = personas − cobertura mínima<br>días de vacaciones del equipo = personas × días por persona<br>días laborables necesarios = días del equipo ÷ personas a la vez (redondeado hacia arriba)</code>
+<h2>Ejemplo</h2>
+<p>Un equipo de 8 personas con 22 días laborables de vacaciones cada una suma 176 días. Si tiene que haber siempre 6 trabajando, pueden faltar 2 a la vez, así que hacen falta al menos 176 ÷ 2 = <strong>88 días laborables</strong> con dos personas fuera. Repartidas en todo el año (220 días laborables) caben de sobra. Si todos quisieran cogerlas en julio y agosto (unos 44 días laborables), cada uno podría coger como mucho 11 días en verano.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el mínimo teórico con un reparto perfecto: en la práctica conviene dejar margen para bajas, permisos y picos de trabajo. Las fechas de vacaciones se fijan de común acuerdo entre la empresa y la plantilla, siguiendo el convenio colectivo y el calendario de vacaciones de la empresa, que cada trabajador debe conocer al menos dos meses antes (artículo 38 del Estatuto de los Trabajadores). Esta calculadora solo ayuda con la parte numérica del reparto.</p>
+""",
+        "faq": [
+            ("¿Cuántas personas pueden estar de vacaciones a la vez?", "Las que sobren por encima de la cobertura mínima. En un equipo de 8 que necesita a 6 trabajando, pueden faltar 2 a la vez."),
+            ("¿Por qué no caben las vacaciones en verano?", "Porque el número de días-persona de vacaciones supera lo que permite la cobertura en esos meses. Hay que repartir parte de las vacaciones en otras épocas o reforzar el equipo."),
+            ("¿Cómo se cuentan los días de vacaciones?", "Usa siempre la misma unidad: si las vacaciones están en días laborables, el periodo también tiene que ir en días laborables."),
+        ],
+        "relacionadas": ["dias-vacaciones-laborables-naturales", "capacidad-equipo-horas", "turnos-cobertura-24-7", "vacaciones-proporcionales"],
+    },
+    {
+        "slug": "anios-hasta-sueldo-objetivo",
+        "titulo": "Años hasta llegar a un sueldo con las subidas anuales",
+        "titulo_seo": "Cuántos años tardaré en llegar a un sueldo con subidas anuales (con y sin inflación)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuántos años tardarás en llegar a un sueldo objetivo con una subida anual, en euros de cada año y descontando la inflación, y qué subida necesitas.",
+        "palabras": ["cuantos años tardare en ganar", "sueldo objetivo subidas anuales", "crecimiento salarial años", "llegar a un sueldo", "subida anual necesaria", "proyeccion salarial", "evolucion sueldo inflacion"],
+        "intro": "Pon tu sueldo bruto anual de hoy, el que quieres llegar a cobrar, la subida que esperas cada año, la inflación prevista y en cuántos años te gustaría conseguirlo.",
+        "campos": [
+            {"id": "a", "etiqueta": "Sueldo bruto anual actual", "valor": 30000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "o", "etiqueta": "Sueldo bruto anual objetivo", "valor": 45000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "s", "etiqueta": "Subida media cada año", "valor": 3, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "i", "etiqueta": "Inflación media prevista", "valor": 2, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "pl", "etiqueta": "Años en los que quieres conseguirlo", "valor": 10, "paso": 1, "min": 1, "unidad": "años"},
+        ],
+        "calculo": r"""
+var a = +v.a, o = +v.o, s = +v.s / 100, i = +v.i / 100, pl = +v.pl;
+if (!(a > 0 && o > 0)) return "Pon el sueldo actual y el objetivo.";
+if (o <= a) return "El sueldo objetivo ya es menor o igual que el actual.";
+if (!(pl >= 1)) return "Pon en cuántos años quieres conseguirlo.";
+var r = [];
+if (s > 0) { var n = Math.log(o / a) / Math.log(1 + s); r.push(["Años hasta el objetivo (en euros de cada año)", n, "anios"]); r.push(["Año en que lo alcanzas", String(new Date().getFullYear() + Math.ceil(n - 1e-9)), "texto"]); }
+else r.push(["Años hasta el objetivo (en euros de cada año)", "Nunca, sin subidas", "texto"]);
+var real = (1 + s) / (1 + i) - 1;
+if (real > 0) r.push(["Años hasta el objetivo en poder de compra de hoy", Math.log(o / a) / Math.log(1 + real), "anios"]);
+else r.push(["Años hasta el objetivo en poder de compra de hoy", "Nunca: la subida no supera la inflación", "texto"]);
+r.push(["Subida real anual (descontada la inflación)", real * 100, "pct"]);
+var nec = Math.pow(o / a, 1 / pl) - 1;
+r.push(["Subida anual necesaria para llegar en tu plazo", nec * 100, "pct"]);
+r.push(["Subida anual necesaria en poder de compra de hoy", ((1 + nec) * (1 + i) - 1) * 100, "pct"]);
+r.push(["Sueldo dentro de tu plazo con tu subida", a * Math.pow(1 + s, pl), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las subidas salariales se acumulan igual que el interés compuesto: cada año sube un porcentaje sobre el sueldo del año anterior. Para saber cuántos años hacen falta se despeja el tiempo con logaritmos:</p>
+<code class="formula">años = ln(objetivo ÷ actual) ÷ ln(1 + subida)<br>subida real = (1 + subida) ÷ (1 + inflación) − 1<br>subida necesaria = (objetivo ÷ actual)^(1 ÷ años) − 1</code>
+<p>El primer resultado cuenta euros de cada año. El segundo usa la subida real, para que el objetivo tenga el mismo poder de compra que esos euros hoy.</p>
+<h2>Ejemplo</h2>
+<p>Para pasar de 30.000 a 45.000 € con subidas del 3 % hacen falta ln(1,5) ÷ ln(1,03) = <strong>13,7 años</strong>. Con una inflación del 2 %, la subida real es solo del 0,98 % y para cobrar 45.000 € de hoy harían falta 41,6 años. Para conseguirlo en 10 años necesitarías subidas del 4,14 % anual, o del 6,2 % si quieres que esos 45.000 € valgan como los de hoy.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las subidas medias por convenio suelen ir cerca de la inflación, así que el poder de compra apenas cambia con ellas: los saltos grandes suelen llegar con ascensos o cambios de empresa. Usa esta calculadora para ver cuánto te acercan las subidas normales a tu objetivo y cuánto tendría que aportar un cambio de puesto.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en duplicarse un sueldo con subidas del 3 %?", "Unos 23,4 años. Con la regla del 72, 72 ÷ 3 = 24 años, una buena aproximación."),
+            ("¿Por qué tengo en cuenta la inflación?", "Porque si los precios suben lo mismo que tu sueldo, cobras más euros pero puedes comprar lo mismo. La subida real es la que mejora tu poder de compra."),
+            ("¿Qué subida necesito para llegar a un sueldo en X años?", "Divide el objetivo entre el sueldo actual, eleva el resultado a 1 dividido entre los años y resta 1. La calculadora lo hace por ti."),
+        ],
+        "relacionadas": ["subida-salarial", "subida-salarial-revision-ipc", "perdida-poder-adquisitivo", "comparar-ofertas-trabajo"],
+    },
 ]

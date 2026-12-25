@@ -25,14 +25,14 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] horas-trabajadas-en-la-vida — cuántas horas habré trabajado en toda mi vida laboral y qué parte de mi vida es (trabajo-y-sueldo)
-- [ ] tarifa-transcripcion-audio — precio y horas de trabajo de transcribir un audio según los minutos y la tarifa (trabajo-y-sueldo)
-- [ ] llamadas-necesarias-ventas — llamadas, reuniones y propuestas necesarias para llegar al objetivo de ventas (trabajo-y-sueldo)
-- [ ] calendario-vacaciones-equipo-cobertura — cuántas personas pueden coger vacaciones a la vez sin bajar de la cobertura mínima (trabajo-y-sueldo)
-- [ ] anios-hasta-sueldo-objetivo — cuántos años tardaré en llegar a un sueldo con las subidas anuales, con y sin inflación (trabajo-y-sueldo)
 
 ## Hechas
 
+- [x] horas-trabajadas-en-la-vida — publicada el 2026-12-25
+- [x] tarifa-transcripcion-audio — publicada el 2026-12-25
+- [x] llamadas-necesarias-ventas — publicada el 2026-12-25
+- [x] calendario-vacaciones-equipo-cobertura — publicada el 2026-12-25
+- [x] anios-hasta-sueldo-objetivo — publicada el 2026-12-25
 - [x] potencia-anaerobica-margaria-kalamen — publicada el 2026-12-25
 - [x] pintas-a-litros — publicada el 2026-12-25
 - [x] grados-baume-densidad — publicada el 2026-12-25
