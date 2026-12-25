@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ley de Malus: intensidad de la luz tras un polarizador según el ángulo | TodoCalcula</title>
+<meta name="description" content="Calcula qué parte de la luz atraviesa un polarizador según el ángulo con la polarización de la luz, con la ley de Malus, para luz natural o ya polarizada.">
+<link rel="canonical" href="https://todocalcula.es/ley-de-malus-polarizacion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ley de Malus: intensidad de la luz tras un polarizador según el ángulo | TodoCalcula">
+<meta property="og:description" content="Calcula qué parte de la luz atraviesa un polarizador según el ángulo con la polarización de la luz, con la ley de Malus, para luz natural o ya polarizada.">
+<meta property="og:url" content="https://todocalcula.es/ley-de-malus-polarizacion/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ley de Malus: luz que pasa por un polarizador", "url": "https://todocalcula.es/ley-de-malus-polarizacion/", "description": "Calcula qué parte de la luz atraviesa un polarizador según el ángulo con la polarización de la luz, con la ley de Malus, para luz natural o ya polarizada.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué con dos polarizadores cruzados no pasa luz?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el segundo solo deja pasar la luz que vibra a 90° de la que sale del primero, y cos² 90° = 0."}}, {"@type": "Question", "name": "¿Qué pasa si pongo un tercer polarizador en medio?", "acceptedAnswer": {"@type": "Answer", "text": "Vuelve a pasar luz. Con uno a 45° entre dos cruzados, pasa una octava parte de la luz natural: ½ × cos² 45° × cos² 45°."}}, {"@type": "Question", "name": "¿Para qué sirven las gafas polarizadas?", "acceptedAnswer": {"@type": "Answer", "text": "Cortan la luz reflejada en superficies como el agua, la nieve o el asfalto, que está polarizada sobre todo en horizontal, y quitan los deslumbramientos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Ley de Malus: luz que pasa por un polarizador", "item": "https://todocalcula.es/ley-de-malus-polarizacion/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Ley de Malus: luz que pasa por un polarizador</span></nav>
+  <h1>Ley de Malus: luz que pasa por un polarizador</h1>
+  <p class="intro">Pon la intensidad de la luz que llega y el ángulo entre la polarización de la luz (o el primer polarizador) y el polarizador por el que pasa.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="i0"><span class="et">Intensidad de la luz que llega</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="i0" name="i0" value="100"><span>W/m² o %</span></div></label><label class="campo" for="tipo"><span class="et">Luz que llega</span><select id="tipo" name="tipo"><option value="nat" selected>Luz natural (pasa por dos polarizadores)</option><option value="pol">Luz ya polarizada (pasa por un polarizador)</option></select></label><label class="campo" for="ang"><span class="et">Ángulo entre los dos ejes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="ang" name="ang" value="60"><span>°</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ley de Malus</h2>
+<p>Un polarizador ideal deja pasar solo la parte de la luz que vibra en la dirección de su eje. Si la luz ya está polarizada y forma un ángulo θ con el eje, sale:</p>
+<code class="formula">I = I<sub>0</sub> · cos² θ</code>
+<p>La luz natural (la del Sol o de una bombilla) vibra en todas las direcciones: el primer polarizador deja pasar la mitad, y el segundo aplica la ley de Malus sobre esa mitad.</p>
+<h2>Ejemplo</h2>
+<p>Luz natural de 100 W/m² que pasa por dos polarizadores girados 60°: tras el primero quedan 50 W/m², y tras el segundo 50 × cos² 60° = 50 × 0,25 = <strong>12,5 W/m²</strong>, el 12,5 % de la luz inicial.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con los ejes paralelos (0°) pasa todo lo que dejó el primer polarizador; con los ejes cruzados (90°), nada. A 45° pasa la mitad. Los polarizadores reales absorben algo más de luz, así que el resultado es un máximo. Es lo que hacen las gafas de sol polarizadas con los reflejos del agua y del asfalto, que llegan polarizados en horizontal.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué con dos polarizadores cruzados no pasa luz?</summary><p>Porque el segundo solo deja pasar la luz que vibra a 90° de la que sale del primero, y cos² 90° = 0.</p></details><details><summary>¿Qué pasa si pongo un tercer polarizador en medio?</summary><p>Vuelve a pasar luz. Con uno a 45° entre dos cruzados, pasa una octava parte de la luz natural: ½ × cos² 45° × cos² 45°.</p></details><details><summary>¿Para qué sirven las gafas polarizadas?</summary><p>Cortan la luz reflejada en superficies como el agua, la nieve o el asfalto, que está polarizada sobre todo en horizontal, y quitan los deslumbramientos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ley-de-snell/"><strong>Calculadora de la ley de Snell (refracción de la luz)</strong><span>Calcula el ángulo de refracción de la luz al pasar de un medio a otro con la ley de Snell, el ángulo límite y si hay reflexión total.</span></a><a class="tarjeta" href="../energia-foton/"><strong>Calculadora de la energía de un fotón</strong><span>Calcula la energía de un fotón en julios y electronvoltios a partir de su longitud de onda o su frecuencia, y su zona del espectro (visible, UV, rayos X…).</span></a><a class="tarjeta" href="../angulo-limite-reflexion-total/"><strong>Calculadora del ángulo límite y la reflexión total interna</strong><span>Calcula el ángulo límite de la reflexión total interna entre dos medios con sus índices de refracción, y si un rayo dado se refleja o sale.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a><a class="tarjeta" href="../tiro-parabolico/"><strong>Calculadora de tiro parabólico</strong><span>Calcula el alcance, la altura máxima y el tiempo de vuelo de un tiro parabólico según la velocidad inicial, el ángulo y la altura de salida.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "i0", "tipo": "numero"}, {"id": "tipo", "tipo": "opciones"}, {"id": "ang", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var I0 = +v.i0, t = v.ang * Math.PI / 180;
+if (!(I0 > 0)) return "Pon la intensidad de la luz que llega.";
+if (!isFinite(t)) return "Pon el ángulo en grados.";
+var I1 = v.tipo === "nat" ? I0 / 2 : I0, c2 = Math.pow(Math.cos(t), 2), I = I1 * c2;
+var res = [["Intensidad que sale", I, "num"], ["Porcentaje de la luz inicial", I / I0 * 100, "pct"], ["cos² del ángulo", c2, "num"]];
+if (v.tipo === "nat") res.push(["Intensidad tras el primer polarizador", I1, "num"]);
+return res;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -24,18 +24,27 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] radio-schwarzschild-agujero-negro — radio de Schwarzschild de una masa: el tamaño de su horizonte de sucesos (ciencia)
-- [ ] magnitud-aparente-absoluta-estrella — magnitud absoluta, aparente y distancia de una estrella (ciencia)
-- [ ] masa-aire-habitacion — cuántos kilos pesa el aire de una habitación según la temperatura (ciencia)
-- [ ] refraccion-profundidad-aparente — profundidad aparente de una piscina o un estanque vista desde fuera (ciencia)
-- [ ] ley-de-malus-polarizacion — intensidad de la luz tras un polarizador según el ángulo (ciencia)
-- [ ] distancia-ideal-pantalla-tv — a qué distancia ver la tele según las pulgadas y la resolución (tecnologia-e-informatica)
-- [ ] tiempo-subida-archivo-nube — cuánto tarda en subir un archivo o una copia a la nube según la velocidad de subida (tecnologia-e-informatica)
 - [ ] calorias-subir-escaleras — calorías subiendo escaleras según el peso, los pisos o los minutos (deporte-y-entrenamiento)
-- [ ] cantidad-roscon-reyes-personas — tamaño del roscón de Reyes que comprar según las personas (cocina-y-recetas)
+- [ ] dbm-a-milivatios — pasar dBm a milivatios y al revés (potencia de wifi y radio) (tecnologia-e-informatica)
+- [ ] gb-a-gib-capacidad-real-disco — por qué un disco de 1 TB marca 931 GB: GB frente a GiB (tecnologia-e-informatica)
+- [ ] perdida-senal-espacio-libre — pérdida de señal de wifi o radio en el espacio libre según la distancia y la frecuencia (tecnologia-e-informatica)
+- [ ] consumo-aerotermia-bomba-calor — consumo de luz y coste de la calefacción con aerotermia según el SCOP (tecnologia-e-informatica)
+- [ ] ley-de-hubble-distancia — velocidad de alejamiento y distancia de una galaxia con la ley de Hubble (ciencia)
+- [ ] equivalencia-masa-energia — energía de una masa con E = mc² (ciencia)
+- [ ] fuerza-arrastre-aerodinamico — resistencia del aire y potencia necesaria según la velocidad (ciencia)
+- [ ] cantidad-albondigas-personas — carne y albóndigas que hacer según las personas (cocina-y-recetas)
+- [ ] cantidad-hamburguesas-personas — hamburguesas, carne y panes para una comida o barbacoa (cocina-y-recetas)
 
 ## Hechas
 
+- [x] radio-schwarzschild-agujero-negro — publicada el 2026-12-25
+- [x] magnitud-aparente-absoluta-estrella — publicada el 2026-12-25
+- [x] masa-aire-habitacion — publicada el 2026-12-25
+- [x] refraccion-profundidad-aparente — publicada el 2026-12-25
+- [x] ley-de-malus-polarizacion — publicada el 2026-12-25
+- [x] distancia-ideal-pantalla-tv — descartada: repetida, ya existe distancia-ideal-television
+- [x] tiempo-subida-archivo-nube — descartada: repetida, la cubren tiempo-descarga y copia-seguridad-tiempo
+- [x] cantidad-roscon-reyes-personas — descartada: repetida, ya existe roscon-de-reyes-masa
 - [x] aumento-lupa-microscopio — publicada el 2026-12-25
 - [x] velocidad-agua-tuberia-caudal — publicada el 2026-12-25
 - [x] centro-masas-particulas — publicada el 2026-12-25

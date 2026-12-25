@@ -5655,4 +5655,214 @@ return res;
         ],
         "relacionadas": ["lentes-distancia-focal", "poder-resolucion-telescopio", "espejos-esfericos-imagen"],
     },
+{
+        "slug": "radio-schwarzschild-agujero-negro",
+        "titulo": "Radio de Schwarzschild de un agujero negro",
+        "titulo_seo": "Radio de Schwarzschild: tamaño del horizonte de sucesos de un agujero negro",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el radio de Schwarzschild de cualquier masa: el tamaño que tendría su horizonte de sucesos si se comprimiera hasta ser un agujero negro.",
+        "palabras": ["radio de schwarzschild", "horizonte de sucesos", "tamaño agujero negro", "radio agujero negro masa", "si la tierra fuera un agujero negro", "agujero negro sol tamaño"],
+        "intro": "Pon la masa y elige la unidad: kilos, masas de la Tierra o masas del Sol. Verás el radio que tendría su horizonte de sucesos y su densidad media.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la masa", "tipo": "opciones", "valor": "sol", "opciones": [("sol", "masas del Sol"), ("tierra", "masas de la Tierra"), ("kg", "kilogramos")]},
+        ],
+        "calculo": r"""
+var M = +v.m * {sol: 1.98847e30, tierra: 5.9722e24, kg: 1}[v.u];
+if (!(M > 0)) return "Pon una masa mayor que cero.";
+var G = 6.6743e-11, c = 299792458, r = 2 * G * M / (c * c);
+var f = function (x) { if (x >= 0.01 && x < 1e7) return x.toLocaleString("es-ES", {maximumSignificantDigits: 4}); var e = Math.floor(Math.log10(x)), b = x / Math.pow(10, e); return b.toLocaleString("es-ES", {maximumSignificantDigits: 4}) + " × 10^" + e; };
+var dens = M / (4 / 3 * Math.PI * r * r * r);
+return [["Radio de Schwarzschild (metros)", f(r), "texto"], ["Radio de Schwarzschild (km)", f(r / 1000), "texto"],
+        ["Diámetro del horizonte (metros)", f(2 * r), "texto"], ["Densidad media dentro del horizonte (kg/m³)", f(dens), "texto"],
+        ["Masa (kg)", f(M), "texto"]];
+""",
+        "explicacion": """
+<h2>La fórmula</h2>
+<p>El radio de Schwarzschild es la distancia al centro en la que la velocidad de escape iguala la velocidad de la luz. Depende solo de la masa:</p>
+<code class="formula">r<sub>s</sub> = 2 · G · M ÷ c²</code>
+<p>con G = 6,6743 × 10⁻¹¹ N·m²/kg² (constante de la gravitación) y c = 299.792.458 m/s. La masa del Sol es de 1,988 × 10³⁰ kg y la de la Tierra de 5,972 × 10²⁴ kg.</p>
+<h2>Ejemplo</h2>
+<p>Para el Sol: 2 × 6,6743 × 10⁻¹¹ × 1,988 × 10³⁰ ÷ (299.792.458)² = <strong>unos 2.950 metros</strong>, menos de 3 km. Si la Tierra se comprimiera hasta ser un agujero negro, su horizonte tendría un radio de unos 8,9 milímetros: el tamaño de una canica.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El radio crece en proporción a la masa: un agujero negro diez veces más masivo es diez veces más grande. Por eso la densidad media dentro del horizonte baja muchísimo en los agujeros negros gigantes: la del centro de nuestra galaxia, Sagitario A*, con unos 4 millones de masas solares, tiene un radio de unos 12 millones de km. El Sol y la Tierra no se convertirán en agujeros negros: no tienen masa suficiente para colapsar así.</p>
+""",
+        "faq": [
+            ("¿Qué es el horizonte de sucesos?", "La frontera de un agujero negro a partir de la cual nada, ni siquiera la luz, puede escapar. En un agujero negro sin giro ni carga está justo en el radio de Schwarzschild."),
+            ("¿Cuánto mediría el Sol como agujero negro?", "Unos 2,95 km de radio, casi 6 km de diámetro, frente a los 696.000 km de radio que tiene ahora."),
+            ("¿Vale para agujeros negros que giran?", "Es una aproximación. En un agujero negro que gira (de Kerr), el horizonte es algo más pequeño, hasta la mitad en el caso de giro máximo."),
+        ],
+        "relacionadas": ["velocidad-orbital-escape", "fuerza-gravitatoria", "dilatacion-tiempo-relatividad", "anos-luz-a-km"],
+    },
+    {
+        "slug": "magnitud-aparente-absoluta-estrella",
+        "titulo": "Magnitud aparente, absoluta y distancia de una estrella",
+        "titulo_seo": "Magnitud absoluta, magnitud aparente y distancia de una estrella (módulo de distancia)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la magnitud absoluta de una estrella con su brillo aparente y su distancia, o la distancia a partir de las dos magnitudes, con el módulo de distancia.",
+        "palabras": ["magnitud absoluta", "magnitud aparente", "modulo de distancia", "distancia estrella magnitud", "calcular magnitud absoluta", "brillo estrella parsecs"],
+        "intro": "Elige qué quieres calcular y pon los otros dos datos. La distancia puede ir en parsecs o en años luz. Recuerda que en astronomía, cuanto más baja es la magnitud, más brilla la estrella.",
+        "campos": [
+            {"id": "q", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "M", "opciones": [("M", "Magnitud absoluta"), ("m", "Magnitud aparente"), ("d", "Distancia")]},
+            {"id": "m", "etiqueta": "Magnitud aparente (m)", "valor": -1.46, "paso": "any", "segun": {"q": {"M": "Magnitud aparente (m)", "m": None, "d": "Magnitud aparente (m)"}}},
+            {"id": "M", "etiqueta": "Magnitud absoluta (M)", "valor": 1.43, "paso": "any", "segun": {"q": {"M": None, "m": "Magnitud absoluta (M)", "d": "Magnitud absoluta (M)"}}},
+            {"id": "d", "etiqueta": "Distancia", "valor": 2.64, "paso": "any", "min": 0, "segun": {"q": {"M": "Distancia", "m": "Distancia", "d": None}}},
+            {"id": "u", "etiqueta": "Unidad de la distancia", "tipo": "opciones", "valor": "pc", "opciones": [("pc", "parsecs"), ("al", "años luz")]},
+        ],
+        "calculo": r"""
+var k = v.u === "al" ? 3.26156 : 1, m = +v.m, M = +v.M, dpc = +v.d / k;
+if (v.q === "d") {
+  if (!isFinite(m) || !isFinite(M)) return "Pon las dos magnitudes.";
+  dpc = Math.pow(10, (m - M + 5) / 5);
+} else {
+  if (!(dpc > 0)) return "Pon una distancia mayor que cero.";
+  if (v.q === "M") { if (!isFinite(m)) return "Pon la magnitud aparente."; M = m - 5 * Math.log10(dpc) + 5; }
+  else { if (!isFinite(M)) return "Pon la magnitud absoluta."; m = M + 5 * Math.log10(dpc) - 5; }
+}
+var res = [];
+if (v.q === "M") res.push(["Magnitud absoluta (M)", M, "num"]);
+if (v.q === "m") res.push(["Magnitud aparente (m)", m, "num"]);
+if (v.q === "d") { res.push(["Distancia (parsecs)", dpc, "num"]); res.push(["Distancia (años luz)", dpc * 3.26156, "num"]); }
+res.push(["Módulo de distancia (m − M)", m - M, "num"]);
+res.push(["Luminosidad visual comparada con el Sol (veces)", Math.pow(10, (4.83 - M) / 2.5), "num"]);
+res.push(["Se ve a simple vista", m <= 6 ? "Sí, con cielo oscuro (magnitud 6 o menos)" : "No, hacen falta prismáticos o telescopio", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>El módulo de distancia</h2>
+<p>La magnitud aparente (m) es lo que brilla una estrella vista desde la Tierra. La absoluta (M) es lo que brillaría a 10 parsecs (32,6 años luz). Las dos se relacionan con la distancia d en parsecs:</p>
+<code class="formula">m − M = 5 · log₁₀(d) − 5<br>d = 10<sup>(m − M + 5) ÷ 5</sup></code>
+<p>Cada 5 magnitudes de diferencia son un factor 100 de brillo. La luminosidad respecto al Sol se compara con su magnitud absoluta visual, 4,83: L ÷ L<sub>Sol</sub> = 10<sup>(4,83 − M) ÷ 2,5</sup>.</p>
+<h2>Ejemplo</h2>
+<p>Sirio tiene magnitud aparente −1,46 y está a 2,64 parsecs: M = −1,46 − 5 · log₁₀(2,64) + 5 = <strong>1,43</strong>. Es unas 23 veces más luminosa que el Sol en luz visible.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La escala va al revés: cuanto más negativa es la magnitud, más brilla. El ojo humano llega a magnitud 6 con cielo oscuro. El cálculo no tiene en cuenta el polvo interestelar, que apaga la luz de las estrellas lejanas y las hace parecer más lejos de lo que están.</p>
+""",
+        "faq": [
+            ("¿Qué magnitud absoluta tiene el Sol?", "Unos 4,83 en luz visible. Su magnitud aparente, vista desde la Tierra, es de −26,7."),
+            ("¿Qué es un parsec?", "La distancia a la que una estrella se mueve un segundo de arco en el cielo cuando la Tierra recorre su órbita. Equivale a 3,26 años luz, unos 30,9 billones de km."),
+            ("¿Por qué una magnitud menor es más brillante?", "Es una escala heredada de la Antigüedad: las estrellas más brillantes eran de primera magnitud y las más débiles, de sexta. Hoy se ha hecho exacta con logaritmos."),
+        ],
+        "relacionadas": ["anos-luz-a-km", "ley-de-wien-temperatura", "radiacion-stefan-boltzmann", "tiempo-luz-llegar-planetas"],
+    },
+    {
+        "slug": "masa-aire-habitacion",
+        "titulo": "Cuánto pesa el aire de una habitación",
+        "titulo_seo": "Cuánto pesa el aire de una habitación: kilos de aire según el volumen y la temperatura",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuántos kilos de aire hay en una habitación, un salón o una casa según sus medidas, la temperatura y la altitud a la que está.",
+        "palabras": ["cuanto pesa el aire de una habitacion", "masa del aire", "peso del aire", "kilos de aire en una casa", "densidad del aire", "cuanto pesa un metro cubico de aire"],
+        "intro": "Pon el largo, el ancho y el alto de la habitación, la temperatura del aire y la altitud de tu ciudad sobre el nivel del mar.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho", "valor": 3, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "h", "etiqueta": "Alto", "valor": 2.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "z", "etiqueta": "Altitud sobre el nivel del mar", "valor": 0, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var V = v.l * v.a * v.h, T = +v.t + 273.15, z = +v.z || 0;
+if (!(V > 0)) return "Pon el largo, el ancho y el alto de la habitación.";
+if (!(T > 0)) return "La temperatura tiene que estar por encima del cero absoluto (−273,15 °C).";
+if (z >= 11000) return "Pon una altitud por debajo de 11.000 m.";
+var P = 101325 * Math.pow(1 - 2.25577e-5 * z, 5.25588), rho = P / (287.05 * T), m = rho * V;
+return [["Masa del aire (kg)", m, "num"], ["Volumen (m³)", V, "num"], ["Densidad del aire (kg/m³)", rho, "num"],
+        ["Presión estimada a esa altitud (hPa)", P / 100, "num"], ["Equivale a botellas de agua de 1,5 L", m / 1.5, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La masa del aire es su densidad por el volumen. La densidad se saca de la ecuación de los gases ideales con la constante del aire seco, 287,05 J/(kg·K), y la presión de la atmósfera estándar a la altitud que pongas:</p>
+<code class="formula">V = largo × ancho × alto<br>P = 101.325 × (1 − 2,25577 × 10⁻⁵ × altitud)<sup>5,25588</sup> Pa<br>ρ = P ÷ (287,05 × T) &nbsp; (T en kelvin)<br>masa = ρ × V</code>
+<h2>Ejemplo</h2>
+<p>Una habitación de 4 × 3 × 2,5 m tiene 30 m³. A 20 °C y al nivel del mar, el aire tiene una densidad de 101.325 ÷ (287,05 × 293,15) = 1,204 kg/m³, así que pesa <strong>unos 36 kg</strong>: como un niño de diez años.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El aire caliente pesa menos que el frío: a 30 °C la misma habitación tendría alrededor de 1 kg menos de aire. En ciudades altas, como Madrid a 650 m, hay un 7 % menos de aire que en la costa. La humedad apenas cambia el resultado (el vapor de agua es más ligero que el aire seco); si la quieres tener en cuenta, usa la calculadora de densidad del aire húmedo.</p>
+""",
+        "faq": [
+            ("¿Cuánto pesa un metro cúbico de aire?", "Alrededor de 1,2 kg al nivel del mar y a 20 °C. A 0 °C son unos 1,29 kg."),
+            ("¿Por qué no notamos el peso del aire?", "Porque la presión empuja igual en todas direcciones y nuestro cuerpo tiene la misma presión por dentro. Además, el aire de la habitación no está encima de nosotros, sino alrededor."),
+            ("¿Cuánto aire hay en un piso entero?", "Un piso de 90 m² con 2,5 m de techo tiene unos 225 m³ de aire: unos 270 kg."),
+        ],
+        "relacionadas": ["densidad-aire-temperatura-humedad", "ley-gases-ideales", "presion-atmosferica-altitud"],
+    },
+    {
+        "slug": "refraccion-profundidad-aparente",
+        "titulo": "Profundidad aparente de una piscina vista desde fuera",
+        "titulo_seo": "Profundidad aparente: por qué la piscina parece menos honda de lo que es",
+        "categoria": "ciencia",
+        "descripcion": "Calcula a qué profundidad parece estar el fondo de una piscina, un estanque o un río visto desde fuera, por la refracción de la luz.",
+        "palabras": ["profundidad aparente", "piscina parece menos profunda", "refraccion agua profundidad", "profundidad real y aparente", "indice de refraccion agua", "fondo piscina refraccion"],
+        "intro": "Pon la profundidad real, el líquido y el ángulo desde el que miras, medido desde la vertical: 0° es mirar justo desde arriba.",
+        "campos": [
+            {"id": "d", "etiqueta": "Profundidad real", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "liq", "etiqueta": "Líquido", "tipo": "opciones", "valor": "agua", "opciones": [("agua", "Agua dulce (n = 1,333)"), ("mar", "Agua de mar (n = 1,339)"), ("aceite", "Aceite de oliva (n = 1,47)"), ("otro", "Otro: pongo el índice de refracción")]},
+            {"id": "n", "etiqueta": "Índice de refracción del líquido", "valor": 1.333, "paso": "any", "min": 1, "segun": {"liq": {"agua": None, "mar": None, "aceite": None, "otro": "Índice de refracción del líquido"}}},
+            {"id": "ang", "etiqueta": "Ángulo de mirada desde la vertical", "valor": 0, "paso": "any", "min": 0, "max": 89, "unidad": "°"},
+        ],
+        "calculo": r"""
+var n = v.liq === "otro" ? +v.n : {agua: 1.333, mar: 1.339, aceite: 1.47}[v.liq], d = +v.d, a = +v.ang || 0;
+if (!(d > 0)) return "Pon la profundidad real.";
+if (!(n >= 1)) return "El índice de refracción tiene que ser 1 o más.";
+if (!(a >= 0 && a < 90)) return "El ángulo tiene que estar entre 0° y 89°.";
+var ap;
+if (a < 1e-6) ap = d / n;
+else { var ta = a * Math.PI / 180, tw = Math.asin(Math.sin(ta) / n); ap = d * Math.tan(tw) / Math.tan(ta); }
+return [["Profundidad aparente (m)", ap, "num"], ["Parece menos honda en (m)", d - ap, "num"], ["Parece un porcentaje de la real", ap / d * 100, "pct"],
+        ["Profundidad aparente mirando desde arriba (m)", d / n, "num"]];
+""",
+        "explicacion": """
+<h2>Por qué el fondo parece más cerca</h2>
+<p>La luz que sale del fondo se desvía al pasar del agua al aire (refracción, ley de Snell). El ojo prolonga los rayos en línea recta y ve el fondo más arriba de donde está. Mirando desde arriba, la profundidad aparente es la real dividida por el índice de refracción. Mirando en ángulo, el efecto es mayor:</p>
+<code class="formula">desde arriba: d<sub>aparente</sub> = d ÷ n<br>en ángulo: sen θ<sub>aire</sub> = n · sen θ<sub>agua</sub> &nbsp;→&nbsp; d<sub>aparente</sub> = d · tan θ<sub>agua</sub> ÷ tan θ<sub>aire</sub></code>
+<h2>Ejemplo</h2>
+<p>Una piscina de 2 m mirada desde arriba parece tener 2 ÷ 1,333 = <strong>1,50 m</strong>. Mirando con 45° de inclinación, el rayo va por el agua con 32° y el fondo parece estar a 1,25 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El agua siempre engaña a favor de parecer menos profunda: una cuarta parte menos como mínimo. Por eso no hay que tirarse de cabeza fiándose de la vista, y los niños pueden creer que hacen pie donde no lo hacen. Por lo mismo, un palo metido en el agua parece doblado y los peces están más hondos de lo que parece.</p>
+""",
+        "faq": [
+            ("¿Cuánto menos profunda parece una piscina?", "Mirando desde arriba, parece tener tres cuartas partes de su profundidad real. Mirando de lado, todavía menos."),
+            ("¿Y desde dentro del agua?", "Pasa lo contrario: un objeto que está fuera del agua parece más lejos de lo que está, porque la luz se desvía en sentido opuesto."),
+            ("¿Qué índice de refracción tiene el agua?", "Unos 1,333 para la luz visible a temperatura ambiente. El agua de mar, por la sal, llega a unos 1,34."),
+        ],
+        "relacionadas": ["ley-de-snell", "angulo-limite-reflexion-total", "lentes-distancia-focal"],
+    },
+    {
+        "slug": "ley-de-malus-polarizacion",
+        "titulo": "Ley de Malus: luz que pasa por un polarizador",
+        "titulo_seo": "Ley de Malus: intensidad de la luz tras un polarizador según el ángulo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula qué parte de la luz atraviesa un polarizador según el ángulo con la polarización de la luz, con la ley de Malus, para luz natural o ya polarizada.",
+        "palabras": ["ley de malus", "polarizador intensidad", "luz polarizada angulo", "dos polarizadores", "intensidad luz polarizada", "cos cuadrado polarizacion"],
+        "intro": "Pon la intensidad de la luz que llega y el ángulo entre la polarización de la luz (o el primer polarizador) y el polarizador por el que pasa.",
+        "campos": [
+            {"id": "i0", "etiqueta": "Intensidad de la luz que llega", "valor": 100, "paso": "any", "min": 0, "unidad": "W/m² o %"},
+            {"id": "tipo", "etiqueta": "Luz que llega", "tipo": "opciones", "valor": "nat", "opciones": [("nat", "Luz natural (pasa por dos polarizadores)"), ("pol", "Luz ya polarizada (pasa por un polarizador)")]},
+            {"id": "ang", "etiqueta": "Ángulo entre los dos ejes", "valor": 60, "paso": "any", "unidad": "°"},
+        ],
+        "calculo": r"""
+var I0 = +v.i0, t = v.ang * Math.PI / 180;
+if (!(I0 > 0)) return "Pon la intensidad de la luz que llega.";
+if (!isFinite(t)) return "Pon el ángulo en grados.";
+var I1 = v.tipo === "nat" ? I0 / 2 : I0, c2 = Math.pow(Math.cos(t), 2), I = I1 * c2;
+var res = [["Intensidad que sale", I, "num"], ["Porcentaje de la luz inicial", I / I0 * 100, "pct"], ["cos² del ángulo", c2, "num"]];
+if (v.tipo === "nat") res.push(["Intensidad tras el primer polarizador", I1, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>La ley de Malus</h2>
+<p>Un polarizador ideal deja pasar solo la parte de la luz que vibra en la dirección de su eje. Si la luz ya está polarizada y forma un ángulo θ con el eje, sale:</p>
+<code class="formula">I = I<sub>0</sub> · cos² θ</code>
+<p>La luz natural (la del Sol o de una bombilla) vibra en todas las direcciones: el primer polarizador deja pasar la mitad, y el segundo aplica la ley de Malus sobre esa mitad.</p>
+<h2>Ejemplo</h2>
+<p>Luz natural de 100 W/m² que pasa por dos polarizadores girados 60°: tras el primero quedan 50 W/m², y tras el segundo 50 × cos² 60° = 50 × 0,25 = <strong>12,5 W/m²</strong>, el 12,5 % de la luz inicial.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con los ejes paralelos (0°) pasa todo lo que dejó el primer polarizador; con los ejes cruzados (90°), nada. A 45° pasa la mitad. Los polarizadores reales absorben algo más de luz, así que el resultado es un máximo. Es lo que hacen las gafas de sol polarizadas con los reflejos del agua y del asfalto, que llegan polarizados en horizontal.</p>
+""",
+        "faq": [
+            ("¿Por qué con dos polarizadores cruzados no pasa luz?", "Porque el segundo solo deja pasar la luz que vibra a 90° de la que sale del primero, y cos² 90° = 0."),
+            ("¿Qué pasa si pongo un tercer polarizador en medio?", "Vuelve a pasar luz. Con uno a 45° entre dos cruzados, pasa una octava parte de la luz natural: ½ × cos² 45° × cos² 45°."),
+            ("¿Para qué sirven las gafas polarizadas?", "Cortan la luz reflejada en superficies como el agua, la nieve o el asfalto, que está polarizada sobre todo en horizontal, y quitan los deslumbramientos."),
+        ],
+        "relacionadas": ["ley-de-snell", "energia-foton", "angulo-limite-reflexion-total"],
+    },
 ]
