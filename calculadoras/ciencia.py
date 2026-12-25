@@ -4605,4 +4605,225 @@ return [["Tiempo a la distancia media", t(d[1] / c), "texto"], ["Cuando está m�
         ],
         "relacionadas": ["anos-luz-a-km", "peso-en-otros-planetas", "edad-en-otros-planetas", "velocidad-media"],
     },
+    {
+        "slug": "magnitud-terremoto-energia",
+        "titulo": "Calculadora de energía de un terremoto según su magnitud",
+        "titulo_seo": "Energía de un terremoto según la magnitud: julios, toneladas de TNT y comparación",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la energía que libera un terremoto según su magnitud, en julios y en toneladas de TNT, y cuántas veces más fuerte es que otro de otra magnitud.",
+        "palabras": ["energia de un terremoto", "magnitud terremoto energia", "terremoto toneladas de tnt", "cuantas veces mas fuerte es un terremoto de magnitud 7", "escala richter energia", "diferencia entre magnitud 6 y 7"],
+        "intro": "Pon la magnitud del terremoto (la que dan los institutos geológicos, como el IGN o el USGS) y, si quieres compararlo, la de otro terremoto.",
+        "campos": [
+            {"id": "m", "etiqueta": "Magnitud del terremoto", "valor": 6, "paso": "any", "min": -2, "max": 10},
+            {"id": "m2", "etiqueta": "Magnitud del terremoto con el que comparar (opcional)", "valor": 5, "paso": "any", "min": -2, "max": 10},
+        ],
+        "calculo": r"""
+if (!(v.m >= -2 && v.m <= 10)) return "Pon una magnitud entre -2 y 10.";
+var E = Math.pow(10, 1.5 * v.m + 4.8), tnt = E / 4.184e9;
+function nivel(m) { return m < 3 ? "Microterremoto: casi nunca se nota" : m < 4 ? "Menor: se nota, rara vez hace daños" : m < 5 ? "Ligero: se nota en casa, daños muy raros" : m < 6 ? "Moderado: puede dañar edificios débiles" : m < 7 ? "Fuerte: daños en zonas pobladas" : m < 8 ? "Mayor: daños graves en zonas amplias" : "Gran terremoto: destrucción en cientos de kilómetros"; }
+var r = [["Energía liberada (julios)", E.toExponential(2).replace(".", ",").replace("e+", " × 10^"), "texto"],
+         ["Equivale a toneladas de TNT", tnt, "num"], ["Equivale a kWh", E / 3.6e6, "int"], ["Tipo de terremoto", nivel(v.m), "texto"]];
+if (v.m2 !== undefined && v.m2 !== "" && v.m2 >= -2 && v.m2 <= 10 && v.m2 !== v.m) {
+  var d = v.m - v.m2;
+  r.push(["Veces más energía que el otro", Math.pow(10, 1.5 * d), "num"]);
+  r.push(["Veces más amplitud de las ondas en el sismógrafo", Math.pow(10, d), "num"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La magnitud mide el tamaño de un terremoto en una escala logarítmica. La relación de Gutenberg y Richter, la que usa el Servicio Geológico de Estados Unidos (USGS), da la energía que se libera en forma de ondas sísmicas:</p>
+<code class="formula">log<sub>10</sub> E (julios) = 1,5 × M + 4,8<br>veces más energía = 10<sup>1,5 × (M₁ − M₂)</sup> &nbsp;&nbsp; veces más amplitud = 10<sup>M₁ − M₂</sup></code>
+<p>Para comparar con explosiones se usa la equivalencia de 1 tonelada de TNT = 4.184 millones de julios. Hoy los institutos geológicos dan casi siempre la magnitud momento (Mw), que es la que mejor se ajusta a esta fórmula; la antigua escala de Richter solo valía para terremotos cercanos y moderados.</p>
+<h2>Ejemplo</h2>
+<p>Un terremoto de magnitud 6: 10<sup>1,5 × 6 + 4,8</sup> = 10<sup>13,8</sup> ≈ 6,3 × 10<sup>13</sup> julios, unas <strong>15.000 toneladas de TNT</strong>. Comparado con uno de magnitud 5, libera 10<sup>1,5</sup> ≈ 31,6 veces más energía y mueve la aguja del sismógrafo 10 veces más.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cada punto de magnitud son unas 32 veces más energía, y dos puntos, unas 1.000 veces. Los daños no dependen solo de la magnitud: también de la profundidad, la distancia, el tipo de suelo y cómo están construidos los edificios. Lo que se siente en cada lugar se mide con otra escala, la de intensidad (EMS-98 en Europa), que va en números romanos.</p>
+""",
+        "faq": [
+            ("¿Cuántas veces más fuerte es un terremoto de magnitud 7 que uno de 6?", "Libera unas 32 veces más energía, y sus ondas tienen 10 veces más amplitud en el sismógrafo."),
+            ("¿Cuánta energía libera un terremoto de magnitud 8?", "Unos 6,3 × 10¹⁶ julios, que equivalen a unos 15 millones de toneladas de TNT."),
+            ("¿Qué diferencia hay entre magnitud e intensidad?", "La magnitud mide la energía del terremoto en su origen y es una sola cifra; la intensidad mide lo que se siente y los daños en cada lugar, y cambia según la distancia."),
+        ],
+        "relacionadas": ["equivalencia-masa-energia", "energia-impacto-caida-objeto", "julios-a-calorias-kwh", "decibelios-sumar"],
+    },
+    {
+        "slug": "temperatura-ebullicion-agua-altitud",
+        "titulo": "A qué temperatura hierve el agua según la altitud",
+        "titulo_seo": "Temperatura de ebullición del agua según la altitud o la presión",
+        "categoria": "ciencia",
+        "descripcion": "Calcula a qué temperatura hierve el agua según la altitud a la que estás o la presión del aire, y cuánto más tarda en cocerse la comida en la montaña.",
+        "palabras": ["temperatura de ebullicion del agua segun la altitud", "a que temperatura hierve el agua en la montaña", "punto de ebullicion altitud", "a cuantos grados hierve el agua a 2000 metros", "hervir agua en altura", "ebullicion agua presion"],
+        "intro": "Pon la altitud en metros sobre el nivel del mar, o elige poner directamente la presión del aire si la conoces (por ejemplo, la de una olla a presión).",
+        "campos": [
+            {"id": "modo", "etiqueta": "Calcular con", "tipo": "opciones", "valor": "alt",
+             "opciones": [("alt", "La altitud"), ("pre", "La presión")]},
+            {"id": "h", "etiqueta": "Altitud", "valor": 2000, "paso": "any", "min": -500, "max": 9000, "unidad": "m",
+             "segun": {"modo": {"alt": "Altitud", "pre": None}}},
+            {"id": "p", "etiqueta": "Presión", "valor": 1013.25, "paso": "any", "min": 0, "unidad": "hPa",
+             "segun": {"modo": {"alt": None, "pre": "Presión"}}},
+        ],
+        "calculo": r"""
+var P;
+if (v.modo === "pre") {
+  if (!(v.p > 0)) return "Pon la presión en hectopascales.";
+  P = v.p * 100;
+} else {
+  if (!(v.h >= -500 && v.h <= 9000)) return "Pon una altitud entre -500 y 9.000 m.";
+  P = 101325 * Math.pow(1 - 2.25577e-5 * v.h, 5.25588);
+}
+var mm = P / 133.322;
+var T = 1730.63 / (8.07131 - Math.log10(mm)) - 233.426;
+if (T < 1 || T > 200) return "Con esa presión el resultado sale del rango de la fórmula (de 1 a 200 °C).";
+return [["El agua hierve a (°C)", T, "num"], ["Diferencia con el nivel del mar (°C)", T - 100, "num"],
+        ["Presión del aire (hPa)", P / 100, "num"], ["Presión (atm)", P / 101325, "num"],
+        ["Para cocer legumbres o pasta", T < 98 ? "Tardan más: alarga la cocción o usa la olla a presión" : (T > 101 ? "Se cuecen más deprisa que a nivel del mar" : "Casi igual que a nivel del mar"), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El agua hierve cuando la presión de su vapor iguala a la del aire que la rodea. Al subir, hay menos aire encima y la presión baja, así que el agua hierve antes. Primero se calcula la presión con la atmósfera estándar internacional y después la temperatura con la ecuación de Antoine para el agua, válida de 1 a 100 °C y una buena aproximación hasta unos 200 °C:</p>
+<code class="formula">P (Pa) = 101.325 × (1 − 0,0000225577 × h)<sup>5,25588</sup><br>T (°C) = 1.730,63 ÷ (8,07131 − log<sub>10</sub> P en mmHg) − 233,426</code>
+<h2>Ejemplo</h2>
+<p>A 2.000 m la presión estándar es de unos 795 hPa (596 mmHg): 1.730,63 ÷ (8,07131 − 2,7755) − 233,426 = <strong>93,4 °C</strong>, más de 6 grados menos que en la playa.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como regla rápida, el agua hierve más o menos 1 °C menos por cada 300 metros de altitud. Hervir a menos temperatura hace que la pasta, el arroz o las legumbres tarden más en cocerse, y por eso en la montaña se usa la olla a presión, que sube la presión y hace hervir el agua a unos 115 o 120 °C. La presión real cambia con el tiempo que hace: con borrasca, el agua hierve algo antes.</p>
+""",
+        "faq": [
+            ("¿A qué temperatura hierve el agua a 2.000 metros?", "A unos 93,4 °C con la presión estándar."),
+            ("¿Por qué el agua hierve antes en la montaña?", "Porque la presión del aire es menor, y el agua necesita menos temperatura para que su vapor iguale esa presión."),
+            ("¿A qué temperatura hierve el agua en la olla a presión?", "Con 1 bar de sobrepresión (unos 2.026 hPa en total), a unos 120 °C."),
+        ],
+        "relacionadas": ["presion-atmosferica-altitud", "presion-vapor-agua-temperatura", "olla-express-tiempos", "descenso-crioscopico-ebulloscopico"],
+    },
+    {
+        "slug": "densidad-aire-temperatura-humedad",
+        "titulo": "Calculadora de densidad del aire según la temperatura y la humedad",
+        "titulo_seo": "Densidad del aire seco y húmedo según la temperatura, la presión y la humedad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la densidad del aire en kg/m³ según la temperatura, la presión y la humedad relativa, y cuánto cambia respecto al aire estándar a 15 °C.",
+        "palabras": ["densidad del aire", "densidad del aire segun la temperatura", "densidad aire humedo", "densidad del aire kg/m3", "calcular densidad del aire", "el aire humedo pesa menos"],
+        "intro": "Pon la temperatura del aire, la presión (la de los partes del tiempo es la reducida al nivel del mar; en altura usa la presión real del lugar) y la humedad relativa.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 25, "paso": "any", "min": -80, "max": 60, "unidad": "°C"},
+            {"id": "p", "etiqueta": "Presión del aire", "valor": 1013.25, "paso": "any", "min": 0, "unidad": "hPa"},
+            {"id": "hr", "etiqueta": "Humedad relativa", "valor": 60, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.t >= -80 && v.t <= 60)) return "Pon una temperatura entre -80 y 60 °C.";
+if (!(v.p > 0)) return "Pon la presión en hectopascales.";
+if (!(v.hr >= 0 && v.hr <= 100)) return "Pon la humedad relativa, entre 0 y 100 %.";
+var T = v.t + 273.15, P = v.p * 100;
+var es = 610.78 * Math.pow(10, 7.5 * v.t / (v.t + 237.3));
+var pv = Math.min(P, es * v.hr / 100), pd = P - pv;
+var rho = pd / (287.058 * T) + pv / (461.495 * T), seco = P / (287.058 * T);
+return [["Densidad del aire (kg/m³)", rho, "num"], ["Densidad si el aire fuera seco (kg/m³)", seco, "num"],
+        ["Diferencia con el aire estándar de 1,225 kg/m³", (rho / 1.225 - 1) * 100, "pct"],
+        ["Presión del vapor de agua (hPa)", pv / 100, "num"], ["Masa de 1 m³ de aire (gramos)", rho * 1000, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El aire húmedo es una mezcla de aire seco y vapor de agua, y cada uno se trata como un gas ideal. La presión del vapor sale de la humedad relativa y de la presión de saturación, que se calcula con la fórmula de Magnus-Tetens:</p>
+<code class="formula">e<sub>s</sub> (Pa) = 610,78 × 10<sup>7,5·t ÷ (t + 237,3)</sup> &nbsp;&nbsp; p<sub>v</sub> = e<sub>s</sub> × HR ÷ 100<br>ρ = (P − p<sub>v</sub>) ÷ (287,058 × T) + p<sub>v</sub> ÷ (461,495 × T)</code>
+<p>T es la temperatura en kelvin (°C + 273,15), P la presión en pascales, 287,058 J/(kg·K) la constante del aire seco y 461,495 J/(kg·K) la del vapor de agua.</p>
+<h2>Ejemplo</h2>
+<p>A 25 °C, 1.013,25 hPa y 60 % de humedad: e<sub>s</sub> = 31,7 hPa y p<sub>v</sub> = 19,0 hPa. ρ = 99.425 ÷ (287,058 × 298,15) + 1.902 ÷ (461,495 × 298,15) = 1,1617 + 0,0138 = <strong>1,175 kg/m³</strong>, un 4 % menos que el aire estándar (15 °C, seco, 1,225 kg/m³).</p>
+<h2>Cómo interpretarlo</h2>
+<p>El aire caliente pesa menos que el frío, y aunque parezca raro, el húmedo pesa menos que el seco, porque una molécula de agua (18 g/mol) es más ligera que la media del aire (29 g/mol). Por eso los aviones necesitan más pista los días de calor, los motores rinden algo menos y una pelota llega algo más lejos en verano y en altura.</p>
+""",
+        "faq": [
+            ("¿Cuál es la densidad del aire?", "A 15 °C, aire seco y nivel del mar (1.013,25 hPa), 1,225 kg/m³: un metro cúbico de aire pesa algo más de 1,2 kilos."),
+            ("¿El aire húmedo pesa más o menos que el seco?", "Menos, porque el vapor de agua es más ligero que el nitrógeno y el oxígeno a los que sustituye."),
+            ("¿Cómo cambia la densidad del aire con la temperatura?", "Baja más o menos un 0,35 % por cada grado que sube, a la misma presión."),
+        ],
+        "relacionadas": ["presion-atmosferica-altitud", "ley-gases-ideales", "humedad-relativa-absoluta", "densidad-masa-volumen"],
+    },
+    {
+        "slug": "titulacion-acido-base",
+        "titulo": "Calculadora de valoración o titulación ácido-base",
+        "titulo_seo": "Calculadora de titulación ácido-base: concentración de la muestra con el volumen gastado",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la concentración de un ácido o una base con una valoración: molaridad del valorante, volumen gastado en la bureta y volumen de la muestra.",
+        "palabras": ["calculadora titulacion acido base", "valoracion acido base calcular concentracion", "punto de equivalencia volumen", "titulacion naoh hcl", "calcular molaridad titulacion", "valoracion h2so4 naoh"],
+        "intro": "Pon la concentración de la disolución de la bureta (el valorante), los mililitros que has gastado hasta el punto de equivalencia, los mililitros de muestra y cuántos moles de valorante reaccionan con cada mol de la muestra.",
+        "campos": [
+            {"id": "cv", "etiqueta": "Concentración del valorante", "valor": 0.1, "paso": "any", "min": 0, "unidad": "mol/L"},
+            {"id": "vv", "etiqueta": "Volumen gastado en la bureta", "valor": 12.5, "paso": "any", "min": 0, "unidad": "ml"},
+            {"id": "vm", "etiqueta": "Volumen de la muestra", "valor": 25, "paso": "any", "min": 0, "unidad": "ml"},
+            {"id": "n", "etiqueta": "Reacción", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "1 a 1: HCl, HNO₃ o CH₃COOH con NaOH; NaOH con HCl"), ("2", "2 a 1: H₂SO₄ con NaOH; Ca(OH)₂ o Na₂CO₃ con HCl"), ("3", "3 a 1: H₃PO₄ con NaOH hasta el tercer protón"), ("0.5", "1 a 2: NaOH con H₂SO₄")]},
+            {"id": "mm", "etiqueta": "Masa molar de la muestra (opcional, para g/L)", "valor": 36.46, "paso": "any", "min": 0, "unidad": "g/mol"},
+        ],
+        "calculo": r"""
+if (!(v.cv > 0)) return "Pon la concentración del valorante.";
+if (!(v.vv > 0)) return "Pon el volumen gastado en la bureta.";
+if (!(v.vm > 0)) return "Pon el volumen de la muestra.";
+var n = Number(v.n);
+var molV = v.cv * v.vv / 1000, molM = molV / n, c = molM / (v.vm / 1000);
+var r = [["Concentración de la muestra (mol/L)", c, "num"], ["Moles de valorante gastados", molV, "num"],
+         ["Moles de la muestra", molM, "num"], ["Milimoles de la muestra", molM * 1000, "num"]];
+if (v.mm > 0) { r.push(["Concentración en masa (g/L)", c * v.mm, "num"]); r.push(["Gramos en la muestra", molM * v.mm, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En el punto de equivalencia, los moles de valorante que has añadido con la bureta son justo los que hacen falta para reaccionar con toda la muestra, según la reacción ajustada. Por ejemplo, H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O: hacen falta 2 moles de NaOH por cada mol de ácido sulfúrico.</p>
+<code class="formula">moles de valorante = C<sub>valorante</sub> × V<sub>gastado</sub><br>moles de muestra = moles de valorante ÷ moles de valorante por mol de muestra<br>C<sub>muestra</sub> = moles de muestra ÷ V<sub>muestra</sub></code>
+<p>Los volúmenes se pasan de mililitros a litros dividiendo entre 1.000. La concentración en gramos por litro es la molaridad por la masa molar (36,46 g/mol el HCl, 98,08 el H₂SO₄, 40,00 el NaOH, 60,05 el ácido acético).</p>
+<h2>Ejemplo</h2>
+<p>25 ml de HCl se valoran con NaOH 0,1 M y se gastan 12,5 ml: 0,1 × 0,0125 = 0,00125 mol de NaOH, que son 0,00125 mol de HCl en 0,025 L: <strong>0,05 mol/L</strong>, 1,82 g/L. Si la muestra fuera H₂SO₄, sería la mitad: 0,025 mol/L.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La precisión depende de leer bien la bureta y de elegir el indicador adecuado: fenolftaleína para ácido débil con base fuerte, naranja de metilo para base débil con ácido fuerte; con ácido y base fuertes valen los dos. Repite la valoración al menos dos veces y usa la media de los volúmenes que coincidan en ±0,1 ml.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la concentración en una valoración?", "Multiplica la molaridad del valorante por los litros gastados, divide por los moles de valorante que reaccionan con cada mol de muestra y después por los litros de muestra."),
+            ("¿Qué es el punto de equivalencia?", "El momento en que se ha añadido la cantidad justa de valorante para reaccionar con toda la muestra. El indicador cambia de color cerca de ese punto (el punto final)."),
+            ("¿Por qué el ácido sulfúrico gasta el doble de NaOH?", "Porque tiene dos protones ácidos: cada mol de H₂SO₄ reacciona con 2 moles de NaOH."),
+        ],
+        "relacionadas": ["molaridad-disolucion", "ph-concentracion", "reactivo-limitante", "masa-molar"],
+    },
+    {
+        "slug": "distancia-eco-sonido",
+        "titulo": "Calculadora de distancia por el eco",
+        "titulo_seo": "Distancia por el eco: a cuántos metros está una pared, un acantilado o el fondo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula a qué distancia está una pared, una montaña o el fondo del mar a partir de los segundos que tarda en volver el eco, en el aire o en el agua.",
+        "palabras": ["distancia por el eco", "calcular distancia con el eco", "eco tiempo distancia formula", "a que distancia esta la montaña eco", "sonar profundidad tiempo", "velocidad del sonido eco"],
+        "intro": "Pon los segundos que pasan desde que haces el ruido hasta que oyes el eco, el medio por el que viaja el sonido y, si es aire, la temperatura.",
+        "campos": [
+            {"id": "s", "etiqueta": "Segundos hasta oír el eco", "valor": 2, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "m", "etiqueta": "Medio", "tipo": "opciones", "valor": "aire",
+             "opciones": [("aire", "Aire"), ("dulce", "Agua dulce (unos 1.482 m/s)"), ("mar", "Agua de mar (unos 1.500 m/s)")]},
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 20, "paso": "any", "min": -50, "max": 60, "unidad": "°C",
+             "segun": {"m": {"aire": "Temperatura del aire", "dulce": None, "mar": None}}},
+        ],
+        "calculo": r"""
+if (!(v.s > 0)) return "Pon los segundos que tarda el eco.";
+var c;
+if (v.m === "aire") {
+  if (!(v.t >= -50 && v.t <= 60)) return "Pon una temperatura entre -50 y 60 °C.";
+  c = 331.3 * Math.sqrt(1 + v.t / 273.15);
+} else c = v.m === "dulce" ? 1482 : 1500;
+var d = c * v.s / 2;
+var r = [["Distancia hasta el obstáculo (m)", d, "num"], ["Distancia (km)", d / 1000, "num"], ["Velocidad del sonido (m/s)", c, "num"],
+         ["Recorrido total del sonido, ida y vuelta (m)", c * v.s, "num"]];
+if (v.m === "aire") r.push(["Distancia mínima para oír un eco separado (m)", c * 0.1 / 2, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El sonido va hasta el obstáculo, rebota y vuelve, así que recorre dos veces la distancia. Por eso se multiplica la velocidad del sonido por el tiempo y se divide entre dos. En el aire, la velocidad depende de la temperatura; en el agua es más de cuatro veces mayor.</p>
+<code class="formula">distancia = velocidad del sonido × tiempo ÷ 2<br>velocidad en el aire = 331,3 × √(1 + T ÷ 273,15) m/s</code>
+<p>Para el agua se usan valores medios: unos 1.482 m/s en agua dulce a 20 °C y unos 1.500 m/s en el mar, que cambian algo con la temperatura, la salinidad y la profundidad. Es el mismo principio que usan las sondas de los barcos y los sensores de aparcamiento.</p>
+<h2>Ejemplo</h2>
+<p>Gritas frente a un acantilado y el eco vuelve a los 2 segundos, con 20 °C: la velocidad del sonido es de 343,2 m/s, así que 343,2 × 2 ÷ 2 = <strong>343 metros</strong>. Una sonda que recibe el eco del fondo del mar a los 0,1 segundos marca 1.500 × 0,1 ÷ 2 = 75 m de profundidad.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El oído solo separa el eco del sonido original si llega al menos una décima de segundo después: con menos de unos 17 metros hasta la pared, oyes reverberación, no eco. Medir el tiempo con un cronómetro a mano tiene un error de un par de décimas, así que la distancia es aproximada; repite varias veces y haz la media.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la distancia con el eco?", "Multiplica la velocidad del sonido (unos 343 m/s en el aire a 20 °C) por los segundos que tarda el eco y divide entre dos."),
+            ("¿A qué distancia hay que estar para oír eco?", "A unos 17 metros o más de la pared, para que el eco llegue al menos una décima de segundo después."),
+            ("¿Cómo mide un sonar la profundidad?", "Envía un pulso de sonido y mide cuánto tarda en volver del fondo: con 1.500 m/s en el mar, cada segundo de ida y vuelta son 750 metros."),
+        ],
+        "relacionadas": ["velocidad-sonido-temperatura", "distancia-rayo-trueno", "nivel-sonoro-distancia", "efecto-doppler"],
+    },
 ]

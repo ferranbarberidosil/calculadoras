@@ -249,3 +249,4 @@
 | 2026-12-25 | 4 (publicadas directamente, Jardín y campo y Tecnología: producción de chumberas, de frambuesas y arándanos y de uva por cepa y hectárea, y consumo de las luces de Navidad; añadidas 10 ideas nuevas a cola.md) | 1271 |
 | 2026-12-25 | 5 (publicadas directamente, Tecnología, Ciencia y Deporte: consumo del secador de pelo, del robot aspirador y de la cafetera, tiempo de la luz hasta la Luna, el Sol y los planetas y calorías en una mudanza) | 1276 |
 | 2026-12-25 | 5 (publicadas directamente, Deporte, Jardín y campo y Cocina: calorías pintando y haciendo bricolaje, tocando un instrumento y con videojuegos activos, producción de tomateras y potaje de vigilia por personas) | 1281 |
+| 2026-12-25 | 5 (publicadas directamente, Ciencia: energía de un terremoto según la magnitud, temperatura de ebullición del agua según la altitud, densidad del aire húmedo, valoración ácido-base y distancia por el eco; añadidas 5 ideas nuevas a cola.md) | 1286 |

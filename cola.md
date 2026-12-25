@@ -23,9 +23,19 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] consumo-deshumidificador-anual — cuánta luz gasta un deshumidificador al año según los vatios, las horas y los litros que saca (tecnologia-e-informatica)
+- [ ] consumo-purificador-aire-anual — consumo y coste al año de un purificador de aire según la velocidad y las horas al día (tecnologia-e-informatica)
+- [ ] consumo-ventilador-anual — cuánta luz gasta un ventilador de pie, de techo o de torre en verano (tecnologia-e-informatica)
+- [ ] consumo-depuradora-piscina-anual — consumo y coste de la depuradora de la piscina según la potencia de la bomba y las horas de filtrado (tecnologia-e-informatica)
+- [ ] consumo-frigorifico-etiqueta-anual — cuánto gasta un frigorífico al año según la clase de la etiqueta energética y los litros (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] magnitud-terremoto-energia — publicada el 2026-12-25
+- [x] temperatura-ebullicion-agua-altitud — publicada el 2026-12-25
+- [x] densidad-aire-temperatura-humedad — publicada el 2026-12-25
+- [x] titulacion-acido-base — publicada el 2026-12-25
+- [x] distancia-eco-sonido — publicada el 2026-12-25
 - [x] calorias-pintar-casa — publicada el 2026-12-25
 - [x] calorias-tocar-instrumento — publicada el 2026-12-25
 - [x] calorias-videojuegos-activos — publicada el 2026-12-25

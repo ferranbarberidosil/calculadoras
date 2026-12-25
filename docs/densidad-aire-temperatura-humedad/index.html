@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Densidad del aire seco y húmedo según la temperatura, la presión y la humedad | TodoCalcula</title>
+<meta name="description" content="Calcula la densidad del aire en kg/m³ según la temperatura, la presión y la humedad relativa, y cuánto cambia respecto al aire estándar a 15 °C.">
+<link rel="canonical" href="https://todocalcula.es/densidad-aire-temperatura-humedad/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Densidad del aire seco y húmedo según la temperatura, la presión y la humedad | TodoCalcula">
+<meta property="og:description" content="Calcula la densidad del aire en kg/m³ según la temperatura, la presión y la humedad relativa, y cuánto cambia respecto al aire estándar a 15 °C.">
+<meta property="og:url" content="https://todocalcula.es/densidad-aire-temperatura-humedad/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de densidad del aire según la temperatura y la humedad", "url": "https://todocalcula.es/densidad-aire-temperatura-humedad/", "description": "Calcula la densidad del aire en kg/m³ según la temperatura, la presión y la humedad relativa, y cuánto cambia respecto al aire estándar a 15 °C.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la densidad del aire?", "acceptedAnswer": {"@type": "Answer", "text": "A 15 °C, aire seco y nivel del mar (1.013,25 hPa), 1,225 kg/m³: un metro cúbico de aire pesa algo más de 1,2 kilos."}}, {"@type": "Question", "name": "¿El aire húmedo pesa más o menos que el seco?", "acceptedAnswer": {"@type": "Answer", "text": "Menos, porque el vapor de agua es más ligero que el nitrógeno y el oxígeno a los que sustituye."}}, {"@type": "Question", "name": "¿Cómo cambia la densidad del aire con la temperatura?", "acceptedAnswer": {"@type": "Answer", "text": "Baja más o menos un 0,35 % por cada grado que sube, a la misma presión."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de densidad del aire según la temperatura y la humedad", "item": "https://todocalcula.es/densidad-aire-temperatura-humedad/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora de densidad del aire según la temperatura y la humedad</span></nav>
+  <h1>Calculadora de densidad del aire según la temperatura y la humedad</h1>
+  <p class="intro">Pon la temperatura del aire, la presión (la de los partes del tiempo es la reducida al nivel del mar; en altura usa la presión real del lugar) y la humedad relativa.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="t"><span class="et">Temperatura del aire</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-80" max="60" id="t" name="t" value="25"><span>°C</span></div></label><label class="campo" for="p"><span class="et">Presión del aire</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="p" name="p" value="1013.25"><span>hPa</span></div></label><label class="campo" for="hr"><span class="et">Humedad relativa</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="hr" name="hr" value="60"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El aire húmedo es una mezcla de aire seco y vapor de agua, y cada uno se trata como un gas ideal. La presión del vapor sale de la humedad relativa y de la presión de saturación, que se calcula con la fórmula de Magnus-Tetens:</p>
+<code class="formula">e<sub>s</sub> (Pa) = 610,78 × 10<sup>7,5·t ÷ (t + 237,3)</sup> &nbsp;&nbsp; p<sub>v</sub> = e<sub>s</sub> × HR ÷ 100<br>ρ = (P − p<sub>v</sub>) ÷ (287,058 × T) + p<sub>v</sub> ÷ (461,495 × T)</code>
+<p>T es la temperatura en kelvin (°C + 273,15), P la presión en pascales, 287,058 J/(kg·K) la constante del aire seco y 461,495 J/(kg·K) la del vapor de agua.</p>
+<h2>Ejemplo</h2>
+<p>A 25 °C, 1.013,25 hPa y 60 % de humedad: e<sub>s</sub> = 31,7 hPa y p<sub>v</sub> = 19,0 hPa. ρ = 99.425 ÷ (287,058 × 298,15) + 1.902 ÷ (461,495 × 298,15) = 1,1617 + 0,0138 = <strong>1,175 kg/m³</strong>, un 4 % menos que el aire estándar (15 °C, seco, 1,225 kg/m³).</p>
+<h2>Cómo interpretarlo</h2>
+<p>El aire caliente pesa menos que el frío, y aunque parezca raro, el húmedo pesa menos que el seco, porque una molécula de agua (18 g/mol) es más ligera que la media del aire (29 g/mol). Por eso los aviones necesitan más pista los días de calor, los motores rinden algo menos y una pelota llega algo más lejos en verano y en altura.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuál es la densidad del aire?</summary><p>A 15 °C, aire seco y nivel del mar (1.013,25 hPa), 1,225 kg/m³: un metro cúbico de aire pesa algo más de 1,2 kilos.</p></details><details><summary>¿El aire húmedo pesa más o menos que el seco?</summary><p>Menos, porque el vapor de agua es más ligero que el nitrógeno y el oxígeno a los que sustituye.</p></details><details><summary>¿Cómo cambia la densidad del aire con la temperatura?</summary><p>Baja más o menos un 0,35 % por cada grado que sube, a la misma presión.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../presion-atmosferica-altitud/"><strong>Calculadora de presión atmosférica según la altitud</strong><span>Calcula la presión atmosférica, la temperatura y la densidad del aire a una altitud con el modelo de la atmósfera estándar internacional (ISA).</span></a><a class="tarjeta" href="../ley-gases-ideales/"><strong>Calculadora de la ley de los gases ideales (PV = nRT)</strong><span>Resuelve la ecuación de los gases ideales PV = nRT: calcula la presión, el volumen, los moles o la temperatura de un gas.</span></a><a class="tarjeta" href="../humedad-relativa-absoluta/"><strong>Calculadora de humedad absoluta, punto de rocío y agua del aire</strong><span>Convierte la humedad relativa en humedad absoluta (g/m³) según la temperatura, y calcula el punto de rocío y los litros de agua del aire de una habitación.</span></a><a class="tarjeta" href="../densidad-masa-volumen/"><strong>Calculadora de densidad, masa y volumen</strong><span>Calcula la densidad a partir de la masa y el volumen, o la masa o el volumen a partir de la densidad, en kg/m³ y g/cm³.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "t", "tipo": "numero"}, {"id": "p", "tipo": "numero"}, {"id": "hr", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.t >= -80 && v.t <= 60)) return "Pon una temperatura entre -80 y 60 °C.";
+if (!(v.p > 0)) return "Pon la presión en hectopascales.";
+if (!(v.hr >= 0 && v.hr <= 100)) return "Pon la humedad relativa, entre 0 y 100 %.";
+var T = v.t + 273.15, P = v.p * 100;
+var es = 610.78 * Math.pow(10, 7.5 * v.t / (v.t + 237.3));
+var pv = Math.min(P, es * v.hr / 100), pd = P - pv;
+var rho = pd / (287.058 * T) + pv / (461.495 * T), seco = P / (287.058 * T);
+return [["Densidad del aire (kg/m³)", rho, "num"], ["Densidad si el aire fuera seco (kg/m³)", seco, "num"],
+        ["Diferencia con el aire estándar de 1,225 kg/m³", (rho / 1.225 - 1) * 100, "pct"],
+        ["Presión del vapor de agua (hPa)", pv / 100, "num"], ["Masa de 1 m³ de aire (gramos)", rho * 1000, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
