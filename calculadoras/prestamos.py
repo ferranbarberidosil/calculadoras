@@ -6273,4 +6273,53 @@ return [["Cuota del primer año", cuotas[0], "eur"],
         ],
         "relacionadas": ["hipoteca-variable-escenarios-euribor", "euribor-revision-hipoteca", "cuadro-amortizacion-prestamo", "hipoteca-fija-vs-variable"],
     },
+    {
+        "slug": "hipoteca-ahorro-acortar-plazo",
+        "titulo": "Cuánto ahorras por cada año que acortas la hipoteca",
+        "titulo_seo": "Acortar el plazo de la hipoteca: intereses que ahorras por cada año y cuánto sube la cuota",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuántos intereses te ahorras por cada año que acortas el plazo de tu hipoteca y cuánto sube la cuota, de 1 a 5 años menos o los que elijas.",
+        "palabras": ["acortar plazo hipoteca", "cuanto ahorro acortando hipoteca", "reducir años hipoteca", "ahorro intereses reducir plazo", "hipoteca un año menos", "cuota si acorto la hipoteca"],
+        "intro": "Pon lo que te queda por pagar de la hipoteca, los años que faltan y el tipo de interés. Verás cuánto sube la cuota y cuántos intereses te ahorras si la terminas antes.",
+        "campos": [
+            {"id": "c", "etiqueta": "Capital pendiente", "valor": 150000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "n", "etiqueta": "Años que faltan", "valor": 25, "paso": 1, "min": 2},
+            {"id": "i", "etiqueta": "Tipo de interés (TIN)", "valor": 3, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "k", "etiqueta": "Años que quieres acortar", "valor": 5, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var C = +v.c, n = Math.round(+v.n), i = +v.i, k = Math.round(+v.k);
+if (!(C > 0 && n >= 2 && i >= 0)) return "Pon el capital, los años que faltan (2 o más) y el interés.";
+if (!(k >= 1 && k < n)) return "Los años que acortas tienen que ser al menos 1 y menos que los que faltan.";
+var r = i / 1200;
+function cuota(m) { return r === 0 ? C / m : C * r / (1 - Math.pow(1 + r, -m)); }
+var q0 = cuota(n * 12), I0 = q0 * n * 12 - C;
+var q1 = cuota((n - k) * 12), I1 = q1 * (n - k) * 12 - C;
+var e = function (x) { return Math.round(x).toLocaleString("es-ES") + " €"; };
+var tabla = [];
+for (var a = 1; a <= Math.min(5, n - 1); a++) {
+  var q = cuota((n - a) * 12);
+  tabla.push(a + (a === 1 ? " año" : " años") + " menos: +" + e(q - q0) + "/mes, ahorras " + e(I0 - (q * (n - a) * 12 - C)));
+}
+return [["Cuota actual", q0, "eur"], ["Cuota acortando " + k + (k === 1 ? " año" : " años"), q1, "eur"],
+        ["Subida de la cuota al mes", q1 - q0, "eur"], ["Intereses que te ahorras", I0 - I1, "eur"],
+        ["Ahorro medio por cada año acortado", (I0 - I1) / k, "eur"], ["Intereses que pagarías sin cambiar nada", I0, "eur"],
+        ["De 1 a 5 años menos", tabla.join(" · "), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con el sistema francés, la cuota de una hipoteca depende del capital pendiente, del interés mensual y del número de cuotas que quedan. Al quitar años, la cuota sube pero se pagan intereses durante menos tiempo:</p>
+<code class="formula">cuota = C × r ÷ (1 − (1 + r)<sup>−n</sup>), con r = TIN ÷ 12 y n = meses que quedan<br>intereses = cuota × n − C<br>ahorro = intereses con el plazo actual − intereses con el plazo más corto</code>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € pendientes a 25 años al 3 %, la cuota es de 711,32 € y pagarías 63.396 € de intereses. Si la terminas en 20 años, la cuota sube a 831,90 € (120,58 € más al mes) y los intereses bajan a 49.656 €: te ahorras <strong>13.740 €</strong>, unos 2.748 € por cada año que acortas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los primeros años que quitas son los que más ahorran por cada euro de subida de cuota. Antes de acortar, comprueba que la nueva cuota no pasa del 30-35 % de tus ingresos y que te queda un colchón para imprevistos. Puedes acortar el plazo con una amortización anticipada (el banco puede cobrar la comisión que marque tu contrato) o pidiendo una novación. En una hipoteca variable el cálculo vale para el tipo actual.</p>
+""",
+        "faq": [
+            ("¿Compensa acortar el plazo de la hipoteca?", "Si puedes permitirte la cuota más alta, sí: se pagan muchos menos intereses. Pero no te quedes sin ahorros de emergencia por hacerlo."),
+            ("¿Es mejor reducir plazo o cuota al amortizar?", "Reducir plazo ahorra más intereses; reducir cuota te deja más dinero libre cada mes. Con el mismo dinero amortizado, reducir plazo siempre ahorra más."),
+            ("¿Cuánto sube la cuota por cada año que quito?", "Depende del interés y de los años que queden. Con 150.000 € al 3 % a 25 años, quitar un año sube la cuota unos 20 € al mes."),
+        ],
+        "relacionadas": ["cuota-hipoteca-por-plazo", "amortizacion-anticipada", "ampliar-plazo-hipoteca", "pagar-mas-cada-mes-hipoteca"],
+    },
 ]

@@ -25,13 +25,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] hipoteca-ahorro-acortar-plazo — cuántos intereses ahorras por cada año que acortas el plazo de la hipoteca (prestamos-e-hipotecas)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] test-balke-15-minutos — VO2 máx con el test de Balke de 15 minutos corriendo (deporte-y-entrenamiento)
-- [ ] test-wingate-potencia — potencia pico, media e índice de fatiga del test de Wingate en cicloergómetro (deporte-y-entrenamiento)
-- [ ] test-yo-yo-intermitente — VO2 máx estimado con el test Yo-Yo de recuperación intermitente nivel 1 (deporte-y-entrenamiento)
-- [ ] calibrar-abonadora — dosis real de una abonadora en kg/ha a partir de una prueba en el campo (jardin-y-campo)
 - [ ] riego-a-manta-tiempo — horas de riego a manta o por surcos según la superficie, la lámina de agua y el caudal (jardin-y-campo)
 - [ ] dosis-semilla-cereal-kg-ha — kilos de semilla por hectárea de cereal según las plantas por m², el peso de mil granos y la germinación (jardin-y-campo)
 - [ ] unidades-fertilizantes-kilos-abono — kilos de abono comercial para aportar unas unidades fertilizantes de N, P y K (jardin-y-campo)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] hipoteca-ahorro-acortar-plazo — publicada el 2026-12-25
+- [x] test-balke-15-minutos — publicada el 2026-12-25
+- [x] test-wingate-potencia — publicada el 2026-12-25
+- [x] test-yo-yo-intermitente — publicada el 2026-12-25
+- [x] calibrar-abonadora — publicada el 2026-12-25
 - [x] evapotranspiracion-riego-hargreaves — publicada el 2026-12-25
 - [x] calibrar-pulverizador-tractor — publicada el 2026-12-25
 - [x] luz-diaria-plantas-dli — publicada el 2026-12-25

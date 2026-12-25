@@ -5689,4 +5689,119 @@ return [["Tiempo de reacción (milisegundos)", t * 1000, "num"], ["Tiempo de rea
         ],
         "relacionadas": ["salto-vertical-potencia", "indice-fatiga-sprint", "test-course-navette"],
     },
+    {
+        "slug": "test-balke-15-minutos",
+        "titulo": "Test de Balke de 15 minutos: VO2 máx",
+        "titulo_seo": "Test de Balke de 15 minutos corriendo: calcula tu VO2 máx con la distancia",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu VO2 máx con el test de Balke: corre 15 minutos lo más lejos posible y pon la distancia. Te da el consumo de oxígeno y tu ritmo medio.",
+        "palabras": ["test de balke", "balke 15 minutos", "test balke vo2max", "formula balke", "prueba de 15 minutos corriendo", "calcular vo2 max corriendo"],
+        "intro": "Calienta bien y corre durante 15 minutos a la máxima velocidad que puedas mantener, mejor en una pista de atletismo. Apunta los metros recorridos.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia recorrida en 15 minutos", "valor": 3200, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var d = +v.d;
+if (!(d > 0)) return "Pon los metros recorridos en 15 minutos.";
+var mmin = d / 15, vo2 = 0.172 * (mmin - 133) + 33.3;
+if (vo2 <= 0) return "La distancia es demasiado corta para aplicar la fórmula.";
+var ritmo = 15 / (d / 1000), mm = Math.floor(ritmo), ss = Math.round((ritmo - mm) * 60);
+if (ss === 60) { mm++; ss = 0; }
+return [["VO2 máx estimado (ml/kg/min)", vo2, "num"], ["Velocidad media (m/min)", mmin, "num"],
+        ["Velocidad media (km/h)", mmin * 0.06, "num"], ["Ritmo medio por kilómetro", mm + ":" + (ss < 10 ? "0" : "") + ss + " min/km", "texto"],
+        ["METs máximos aproximados", vo2 / 3.5, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Bruno Balke propuso en 1963 una prueba de campo en la que se corre durante 15 minutos. A partir de la velocidad media en metros por minuto, el consumo máximo de oxígeno se estima con su fórmula:</p>
+<code class="formula">velocidad (m/min) = distancia (m) ÷ 15<br>VO2 máx (ml/kg/min) = 0,172 × (velocidad − 133) + 33,3</code>
+<h2>Ejemplo</h2>
+<p>Si recorres 3.200 m en 15 minutos, tu velocidad media es 213,3 m/min (12,8 km/h, a 4:41 min/km). El VO2 máx sale de 0,172 × (213,3 − 133) + 33,3 = <strong>47,1 ml/kg/min</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como referencia, un adulto sedentario suele estar entre 30 y 40 ml/kg/min, una persona activa entre 40 y 50 y los fondistas de nivel superan los 60. La fórmula supone que vas al máximo y a ritmo constante: si sales demasiado rápido y te hundes, el resultado será menor que tu valor real. Es una estimación de campo; para un valor exacto hace falta una prueba de esfuerzo con análisis de gases.</p>
+""",
+        "faq": [
+            ("¿En qué se diferencia del test de Cooper?", "El de Cooper dura 12 minutos y el de Balke 15. Los dos estiman el VO2 máx con la distancia recorrida, pero con fórmulas distintas."),
+            ("¿Qué es un buen resultado en el test de Balke?", "Más de 3.400 m (VO2 máx de unos 50) es un nivel muy bueno para un adulto aficionado; menos de 2.400 m indica una forma aeróbica baja."),
+            ("¿Dónde conviene hacerlo?", "En una pista de atletismo de 400 m o un circuito llano y medido, sin viento fuerte y después de calentar 10 minutos."),
+        ],
+        "relacionadas": ["vo2max-cooper", "vdot-daniels", "test-rockport", "test-course-navette"],
+    },
+    {
+        "slug": "test-wingate-potencia",
+        "titulo": "Test de Wingate: potencia pico, media e índice de fatiga",
+        "titulo_seo": "Calculadora del test de Wingate: potencia pico, media, mínima e índice de fatiga",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la potencia pico, la potencia media y el índice de fatiga del test de Wingate de 30 segundos en cicloergómetro a partir de las vueltas del pedal.",
+        "palabras": ["test de wingate", "wingate potencia", "calcular wingate", "potencia anaerobica bicicleta", "indice de fatiga wingate", "wingate 30 segundos", "test anaerobico cicloergometro"],
+        "intro": "Pon tu peso, la carga del freno (normalmente el 7,5 % del peso corporal), las vueltas del pedal en los mejores 5 segundos, en los peores 5 segundos y en los 30 segundos de la prueba. Sirve para cicloergómetros de tipo Monark, que avanzan 6 m por vuelta.",
+        "campos": [
+            {"id": "p", "etiqueta": "Peso corporal", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "c", "etiqueta": "Carga del freno", "valor": 7.5, "paso": "any", "min": 0, "unidad": "% del peso"},
+            {"id": "vp", "etiqueta": "Vueltas en los mejores 5 segundos", "valor": 12, "paso": "any", "min": 0},
+            {"id": "vm", "etiqueta": "Vueltas en los peores 5 segundos", "valor": 7, "paso": "any", "min": 0},
+            {"id": "vt", "etiqueta": "Vueltas totales en 30 segundos", "valor": 58, "paso": "any", "min": 0},
+            {"id": "m", "etiqueta": "Metros por vuelta del volante", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var p = +v.p, c = +v.c, vp = +v.vp, vm = +v.vm, vt = +v.vt, m = +v.m;
+if (!(p > 0 && c > 0 && vp > 0 && vt > 0 && m > 0)) return "Pon el peso, la carga y las vueltas.";
+if (vm > vp) return "Las vueltas de los peores 5 segundos no pueden ser más que las de los mejores.";
+var f = p * c / 100 * 9.81;
+var pp = f * m * vp / 5, pm = f * m * vt / 30, pmin = f * m * vm / 5;
+return [["Potencia pico (W)", pp, "num"], ["Potencia pico por kilo (W/kg)", pp / p, "num"],
+        ["Potencia media (W)", pm, "num"], ["Potencia media por kilo (W/kg)", pm / p, "num"],
+        ["Potencia mínima (W)", pmin, "num"], ["Índice de fatiga", pp > 0 ? (pp - pmin) / pp * 100 : 0, "pct"],
+        ["Carga del freno (kg)", p * c / 100, "num"], ["Trabajo total (kJ)", f * m * vt / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El test de Wingate, desarrollado en el Instituto Wingate de Israel en los años 70, consiste en pedalear 30 segundos a tope contra una resistencia fija, normalmente de 0,075 kg por kilo de peso. En un cicloergómetro Monark cada vuelta del pedal mueve el volante 6 m, así que la potencia es la fuerza del freno por la distancia recorrida en cada tramo de tiempo:</p>
+<code class="formula">fuerza (N) = peso × carga % ÷ 100 × 9,81<br>potencia (W) = fuerza × metros por vuelta × vueltas ÷ segundos<br>índice de fatiga = (potencia pico − mínima) ÷ potencia pico × 100</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg con una carga del 7,5 % (5,63 kg, 55,2 N) que da 12 vueltas en los mejores 5 segundos tiene una potencia pico de 55,2 × 6 × 12 ÷ 5 = <strong>795 W</strong> (10,6 W/kg). Con 58 vueltas en total, la media es de 640 W, y con 7 vueltas en los peores 5 s el índice de fatiga es del 42 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La potencia pico refleja la potencia anaeróbica (sobre todo la vía de los fosfágenos) y la media, la capacidad anaeróbica láctica. Un índice de fatiga alto es típico de velocistas, que salen muy fuerte pero caen mucho; los deportistas de resistencia suelen tener índices más bajos. Si tu bicicleta es de otra marca, cambia los metros por vuelta.</p>
+""",
+        "faq": [
+            ("¿Qué carga se usa en el test de Wingate?", "La original es de 0,075 kg por kilo de peso corporal (7,5 %). En deportistas de potencia se suele subir al 9-10 %."),
+            ("¿Qué es una buena potencia pico en Wingate?", "En hombres jóvenes activos suele estar entre 9 y 11 W/kg, y en mujeres entre 7 y 9 W/kg. Los velocistas de élite superan los 13 W/kg."),
+            ("¿Qué indica el índice de fatiga?", "Cuánto cae la potencia del mejor al peor tramo de 5 segundos. Cuanto más alto, más rápido te fatigas."),
+        ],
+        "relacionadas": ["rast-test-anaerobico", "indice-fatiga-sprint", "potencia-anaerobica-margaria-kalamen", "vatios-por-kilo"],
+    },
+    {
+        "slug": "test-yo-yo-intermitente",
+        "titulo": "Test Yo-Yo de recuperación intermitente: VO2 máx",
+        "titulo_seo": "Test Yo-Yo intermitente nivel 1 (Yo-Yo IR1): VO2 máx según la distancia",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Estima el VO2 máx con el test Yo-Yo de recuperación intermitente nivel 1 (IR1) a partir de los metros recorridos o del nivel y el tramo alcanzados.",
+        "palabras": ["test yo yo", "yo-yo intermitente", "yo-yo ir1", "test yoyo vo2max", "yo yo test futbol", "yoyo recuperacion intermitente", "formula bangsbo yoyo"],
+        "intro": "En el Yo-Yo IR1 se hacen idas y vueltas de 20 m al ritmo de los pitidos, con 10 segundos de recuperación trotando entre cada una. Pon la distancia total que has recorrido (la suele dar la aplicación o la hoja de resultados).",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia total recorrida", "valor": 1600, "paso": 40, "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var d = +v.d;
+if (!(d > 0)) return "Pon los metros recorridos en el test.";
+var vo2 = d * 0.0084 + 36.4;
+return [["VO2 máx estimado (ml/kg/min)", vo2, "num"], ["Idas y vueltas de 40 m completadas", Math.floor(d / 40), "int"],
+        ["METs máximos aproximados", vo2 / 3.5, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El test Yo-Yo de recuperación intermitente lo diseñó el fisiólogo danés Jens Bangsbo para deportes de equipo como el fútbol, en los que se alternan esfuerzos intensos y pausas. Cada repetición son 2 × 20 m a una velocidad que va subiendo, seguidos de 10 s de recuperación. El test acaba cuando fallas dos veces en llegar a tiempo. Bangsbo, Iaia y Krustrup (2008) dieron esta fórmula para el nivel 1:</p>
+<code class="formula">VO2 máx (ml/kg/min) = distancia IR1 (m) × 0,0084 + 36,4</code>
+<h2>Ejemplo</h2>
+<p>Si recorres 1.600 m (40 repeticiones de 40 m), el VO2 máx estimado es 1.600 × 0,0084 + 36,4 = <strong>49,8 ml/kg/min</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La fórmula solo sirve para el nivel 1 (IR1), no para el nivel 2 ni para el Yo-Yo de resistencia. El test mide sobre todo la capacidad de repetir esfuerzos intensos, así que la estimación del VO2 máx es aproximada. Como referencia, los futbolistas profesionales suelen superar los 2.000-2.400 m, y los jugadores aficionados están entre 1.000 y 1.800 m.</p>
+""",
+        "faq": [
+            ("¿Cuál es la diferencia entre el Yo-Yo y la Course Navette?", "La Course Navette es continua y la velocidad sube cada minuto. El Yo-Yo IR1 tiene 10 segundos de recuperación entre repeticiones, como en un partido."),
+            ("¿Qué distancia es buena en el Yo-Yo IR1?", "Para un futbolista aficionado, más de 1.800 m es un buen resultado. Los profesionales de élite pueden pasar de 2.400 m."),
+            ("¿Vale la fórmula para el Yo-Yo nivel 2?", "No. El nivel 2 empieza a más velocidad y tiene su propia fórmula; esta solo es para el nivel 1."),
+        ],
+        "relacionadas": ["test-course-navette", "vo2max-cooper", "vam-test-pista", "test-balke-15-minutos"],
+    },
 ]

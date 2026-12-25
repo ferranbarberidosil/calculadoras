@@ -6050,4 +6050,48 @@ return [["DLI (mol/m² al día)", dli, "num"], ["Valoración", est, "texto"],
         ],
         "relacionadas": ["invernadero-calefaccion", "sombreo-malla-invernadero", "germinacion-semillas-siembra"],
     },
+    {
+        "slug": "calibrar-abonadora",
+        "titulo": "Calibrar una abonadora: dosis real en kg/ha",
+        "titulo_seo": "Calibrar la abonadora centrífuga: kg por hectárea con una prueba en el campo",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la dosis real de tu abonadora en kilos por hectárea con una prueba en el campo y cuánto debes ajustarla para llegar a la dosis que quieres.",
+        "palabras": ["calibrar abonadora", "calibrar abonadora centrifuga", "dosis abonadora kg ha", "regular abonadora", "kilos por hectarea abonadora", "prueba abonadora"],
+        "intro": "Pesa el abono que echa la abonadora al recorrer una distancia conocida (por ejemplo, recogiéndolo en una bolsa o pesando la tolva antes y después). Pon los kilos, los metros recorridos y el ancho de trabajo.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Abono que ha salido en la prueba", "valor": 12, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "d", "etiqueta": "Distancia recorrida", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho de trabajo", "valor": 12, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "obj", "etiqueta": "Dosis que quieres echar", "valor": 250, "paso": "any", "min": 0, "unidad": "kg/ha"},
+            {"id": "t", "etiqueta": "Capacidad de la tolva", "valor": 800, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var kg = +v.kg, d = +v.d, a = +v.a, obj = +v.obj, t = +v.t;
+if (!(kg > 0 && d > 0 && a > 0)) return "Pon los kilos, la distancia y el ancho de trabajo.";
+var m2 = d * a, dosis = kg * 10000 / m2;
+var r = [["Dosis real (kg/ha)", dosis, "num"], ["Superficie de la prueba (m²)", m2, "num"]];
+if (obj > 0) {
+  r.push(["Diferencia con la dosis deseada", (dosis - obj) / obj * 100, "pct"]);
+  r.push(["Kilos que deberían salir en la prueba", obj * m2 / 10000, "num"]);
+  r.push(["Ajuste", dosis > obj * 1.05 ? "Cierra la trampilla o ve más rápido" : (dosis < obj * 0.95 ? "Abre la trampilla o ve más despacio" : "Bien calibrada (±5 %)"), "texto"]);
+}
+if (t > 0) r.push(["Hectáreas por tolva con la dosis real", t / dosis, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La dosis es el abono que cae dividido entre la superficie sobre la que se reparte. En la prueba, esa superficie es la distancia recorrida por el ancho de trabajo (la distancia entre pasadas, no el alcance total del abanico):</p>
+<code class="formula">dosis (kg/ha) = kilos de la prueba × 10.000 ÷ (distancia (m) × ancho (m))</code>
+<h2>Ejemplo</h2>
+<p>Si en 100 m con un ancho de 12 m (1.200 m²) salen 12 kg, la dosis real es 12 × 10.000 ÷ 1.200 = <strong>100 kg/ha</strong>. Para echar 250 kg/ha deberían haber salido 30 kg: hay que abrir más la trampilla y repetir la prueba.</p>
+<h2>Cómo hacer la prueba</h2>
+<p>Hazla con el mismo abono que vas a echar (cada producto fluye distinto), a la velocidad y las revoluciones de la toma de fuerza de trabajo, y con la tolva al menos a media carga. Las tablas del fabricante son un buen punto de partida, pero la humedad y el granulado cambian mucho el caudal. Repite hasta quedar a menos de un 5 % de la dosis deseada.</p>
+""",
+        "faq": [
+            ("¿Qué ancho de trabajo pongo?", "La separación entre pasadas, que suele ser menor que el alcance del abanico para que se solapen los bordes y el reparto sea uniforme."),
+            ("¿Cambia la dosis si voy más rápido?", "Sí. Con la trampilla fija, la dosis baja en proporción a la velocidad: al doble de velocidad, la mitad de kilos por hectárea."),
+            ("¿Cada cuánto hay que calibrar la abonadora?", "Cada vez que cambies de abono o de dosis, y al menos una vez por campaña."),
+        ],
+        "relacionadas": ["abono-npk", "calibrar-pulverizador-tractor", "estiercol-dosis", "horas-tractor-labrar-hectarea"],
+    },
 ]
