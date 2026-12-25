@@ -4035,4 +4035,41 @@ return r;
         ],
         "relacionadas": ["una-repeticion-maxima", "porcentajes-1rm", "puntos-dots-powerlifting", "volumen-entrenamiento"],
     },
+    {
+        "slug": "calorias-esqui-acuatico-wakeboard",
+        "titulo": "Calorías en esquí acuático, wakeboard, paddle surf o windsurf",
+        "titulo_seo": "Calorías que se queman haciendo esquí acuático, wakeboard, paddle surf o windsurf",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas haciendo esquí acuático, wakeboard, paddle surf, windsurf o kitesurf según tu peso y los minutos en el agua.",
+        "palabras": ["calorias esqui acuatico", "calorias wakeboard", "calorias paddle surf", "cuantas calorias se queman haciendo paddle surf", "calorias windsurf", "calorias kitesurf"],
+        "intro": "Pon tu peso, los minutos que estás haciendo el deporte (en el esquí acuático y el wakeboard, solo el tiempo que te arrastra la lancha) y la actividad.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de actividad", "valor": 30, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Actividad", "tipo": "opciones", "valor": "6",
+             "opciones": [("6", "Esquí acuático o wakeboard"), ("6.01", "Paddle surf (remar de pie en la tabla)"), ("3", "Windsurf de paseo, sin competir"), ("11", "Windsurf o kitesurf en travesía")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de actividad.";
+var met = Math.round(Number(v.act) * 10) / 10, kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): el <strong>esquí acuático y el wakeboard</strong> valen 6 METs, igual que el <strong>paddle surf</strong> remando de pie; el <strong>windsurf</strong> de paseo, 3 METs, y el windsurf o el kitesurf en travesía, 11. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que hace 30 minutos de esquí acuático: 6 × 70 × 0,5 = <strong>210 kcal</strong>. Una hora de paddle surf le supone unas 420 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el esquí acuático y el wakeboard cuenta solo el tiempo que vas detrás de la lancha: las esperas en el agua o en el barco gastan muy poco. En el paddle surf el gasto cambia mucho con el viento, las olas y el ritmo de remada: de paseo en agua tranquila se quema menos, y en travesía o con viento en contra, bastante más.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman haciendo paddle surf?", "Una persona de 70 kg quema unas 420 kcal por hora remando de pie a un ritmo normal."),
+            ("¿El wakeboard es buen ejercicio?", "Sí: trabaja piernas, espalda, brazos y abdomen. Una persona de 70 kg gasta unas 7 kcal por minuto detrás de la lancha."),
+            ("¿Quema más el kitesurf o el windsurf?", "Depende de la intensidad: de paseo el windsurf es suave, pero en travesía o con viento fuerte cualquiera de los dos supera las 700 kcal por hora."),
+        ],
+        "relacionadas": ["calorias-surf", "calorias-remo-kayak", "calorias-natacion", "calorias-esqui"],
+    },
 ]

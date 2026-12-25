@@ -4160,4 +4160,218 @@ return res;
         ],
         "relacionadas": ["colmena-miel", "azucar-almibar", "calendario-siembra-cosecha", "gallinas-huevos"],
     },
+    {
+        "slug": "produccion-peral-kilos",
+        "titulo": "Calculadora de producción de perales: kilos por árbol y por hectárea",
+        "titulo_seo": "Cuántos kilos de peras da un peral según el patrón y la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de peras que dan tus perales según la edad y el patrón (franco, membrillero o plantación intensiva), por árbol y por hectárea, y su valor.",
+        "palabras": ["cuantos kilos da un peral", "produccion peral por arbol", "kilos de peras por hectarea", "peral membrillero produccion", "peral cuando da fruto", "rendimiento peral hectarea"],
+        "intro": "Pon cuántos perales tienes, su edad y el patrón sobre el que están injertados. Si sabes lo que da un árbol adulto en tu finca, ponlo para afinar. La superficie y el precio son opcionales.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de perales", "valor": 1000, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "valor": 5, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "s", "etiqueta": "Patrón", "tipo": "opciones", "valor": "semi",
+             "opciones": [("vig", "Franco o vigoroso, de 300 a 450 árboles/ha (unos 90 kg por árbol adulto)"),
+                          ("semi", "Membrillero, de 1.000 a 1.500 árboles/ha (unos 30 kg)"),
+                          ("ena", "Membrillero en plantación intensiva, de 2.500 a 3.500 árboles/ha (unos 15 kg)")]},
+            {"id": "kg", "etiqueta": "Kilos de un árbol adulto en tu finca (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ha", "etiqueta": "Superficie (opcional)", "valor": 1, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de venta (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de perales.";
+if (!(v.e >= 0)) return "Pon la edad de los árboles.";
+var e = Math.floor(v.e), t = {vig: [0, 0, 0, 0, 0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85], semi: [0, 0, 0, 0.1, 0.3, 0.5, 0.75], ena: [0, 0, 0.1, 0.35, 0.65, 0.85]}[v.s];
+var f = e < t.length ? t[e] : 1, adulto = v.kg > 0 ? v.kg : {vig: 90, semi: 30, ena: 15}[v.s];
+var porArbol = adulto * f, tot = porArbol * v.n;
+var r = [["Kilos por peral este año", porArbol, "num"], ["Peras en total (kg)", tot, "int"], ["Porcentaje de plena producción", f * 100, "pct"]];
+if (v.ha > 0) { r.push(["Kilos por hectárea", tot / v.ha, "int"]); r.push(["Perales por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+if (f === 0) r.push(["Aviso", "A esta edad el peral todavía no da una cosecha que merezca la pena", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El peral tarda más que el manzano en dar fruta, y lo que da depende sobre todo del <strong>patrón</strong>, la raíz sobre la que se injerta:</p>
+<ul>
+<li><strong>Franco o vigoroso</strong>: árboles grandes de unos 90 kg en plena producción, que empiezan a dar peras hacia el quinto o sexto año y llegan al máximo hacia los once.</li>
+<li><strong>Membrillero</strong>: árboles medianos de unos 30 kg, que empiezan al tercer año y están a pleno rendimiento hacia el séptimo.</li>
+<li><strong>Membrillero en plantación intensiva</strong> (eje o espaldera): árboles pequeños de unos 15 kg, muy precoces y con muchos árboles por hectárea.</li>
+</ul>
+<code class="formula">kilos = árboles × kilos de un árbol adulto × % de plena producción según la edad</code>
+<p>Son cifras orientativas de un año normal en regadío. Si pones los kilos de un árbol adulto de tu finca, se usan en lugar de la referencia.</p>
+<h2>Ejemplo</h2>
+<p>1.000 perales sobre membrillero de 5 años en una hectárea están al 50 %: 30 × 0,5 = 15 kg por árbol, <strong>15.000 kg</strong> de peras. Cuando sean adultos darán unos 30.000 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las variedades se comportan distinto: la Conferencia es muy productiva y regular, y la Blanquilla o la Ercolini suelen dar algo menos. El peral necesita polinizadores cerca (otra variedad que florezca a la vez) y sufre con las heladas en flor, que pueden dejar un año casi sin cosecha. Las plantaciones intensivas bien llevadas pasan de 40.000 kg por hectárea.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos de peras da un peral?", "Un peral grande en patrón franco da de 60 a 120 kg; uno sobre membrillero, de 20 a 40 kg, y uno en plantación intensiva, de 10 a 20 kg."),
+            ("¿Cuántos años tarda un peral en dar fruto?", "Sobre membrillero, unos tres años; en patrón franco, de cinco a siete."),
+            ("¿Cuántos kilos de peras da una hectárea?", "De 20.000 a 30.000 kg en plantaciones tradicionales y de 35.000 a 50.000 kg en plantaciones intensivas."),
+        ],
+        "relacionadas": ["produccion-manzano-kilos", "produccion-melocotonero-kilos", "marco-plantacion", "rendimiento-cosecha-hectarea"],
+    },
+    {
+        "slug": "produccion-higuera-higos-kilos",
+        "titulo": "Calculadora de producción de higueras: kilos de higos y brevas",
+        "titulo_seo": "Cuántos kilos de higos o brevas da una higuera según la edad y el riego",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de higos y brevas que dan tus higueras según la edad y si son de secano o de regadío, por árbol y por hectárea, y su valor.",
+        "palabras": ["cuantos kilos da una higuera", "produccion higuera por arbol", "kilos de higos por hectarea", "higuera cuando da fruto", "brevas por higuera", "higuera secano produccion"],
+        "intro": "Pon cuántas higueras tienes, su edad y si las riegas. Si sabes lo que da una higuera adulta en tu finca, ponlo para afinar. La superficie y el precio son opcionales.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de higueras", "valor": 100, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "valor": 6, "paso": 1, "min": 0, "unidad": "años"},
+            {"id": "s", "etiqueta": "Cultivo", "tipo": "opciones", "valor": "reg",
+             "opciones": [("sec", "Secano, de 150 a 280 árboles/ha (unos 25 kg por árbol adulto)"), ("reg", "Regadío, de 400 a 600 árboles/ha (unos 45 kg)")]},
+            {"id": "kg", "etiqueta": "Kilos de una higuera adulta en tu finca (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "ha", "etiqueta": "Superficie (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "pr", "etiqueta": "Precio de venta (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de higueras.";
+if (!(v.e >= 0)) return "Pon la edad de los árboles.";
+var e = Math.floor(v.e), t = [0, 0, 0.05, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9];
+var f = e < t.length ? t[e] : 1, adulto = v.kg > 0 ? v.kg : {sec: 25, reg: 45}[v.s];
+var porArbol = adulto * f, tot = porArbol * v.n;
+var r = [["Kilos por higuera este año", porArbol, "num"], ["Higos y brevas en total (kg)", tot, "int"], ["Porcentaje de plena producción", f * 100, "pct"],
+         ["Higos secos que darían (kg, aprox.)", tot / 3.5, "int"]];
+if (v.ha > 0) { r.push(["Kilos por hectárea", tot / v.ha, "int"]); r.push(["Higueras por hectárea", v.n / v.ha, "int"]); }
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+if (f === 0) r.push(["Aviso", "A esta edad la higuera todavía no da una cosecha que merezca la pena", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La higuera empieza a dar algo de fruta hacia el segundo o el tercer año y llega a plena producción hacia el noveno. Lo que da depende sobre todo del agua:</p>
+<ul>
+<li><strong>Secano</strong>: higueras grandes y separadas que dan unos 25 kg en un año normal.</li>
+<li><strong>Regadío</strong>: con riego por goteo y más árboles por hectárea, unos 45 kg por higuera adulta.</li>
+</ul>
+<code class="formula">kilos = higueras × kilos de un árbol adulto × % de plena producción según la edad</code>
+<p>Los kilos incluyen las brevas, que en las variedades bíferas salen a principios de verano en la madera del año anterior, y los higos, que maduran a finales de verano. Para higos secos se cuentan unos 3,5 kg de higo fresco por cada kilo seco.</p>
+<h2>Ejemplo</h2>
+<p>100 higueras de regadío de 6 años están al 60 %: 45 × 0,6 = 27 kg por árbol, <strong>2.700 kg</strong> de higos y brevas, o unos 770 kg si se secan.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son cifras orientativas: la higuera es muy rústica pero da mucho más con algo de riego en verano, y una higuera vieja y grande de un huerto puede pasar de 100 kg. Las lluvias en plena maduración rajan los higos y estropean parte de la cosecha. Si podas fuerte en invierno, perderás buena parte de las brevas de ese año.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da una higuera?", "Una higuera adulta da de 20 a 30 kg en secano y de 40 a 60 kg con riego. Una higuera vieja y grande puede pasar de 100 kg."),
+            ("¿Cuántos años tarda una higuera en dar higos?", "Da los primeros higos al segundo o tercer año y llega a plena producción hacia los 8 o 10 años."),
+            ("¿Qué diferencia hay entre brevas e higos?", "Las brevas son la primera cosecha, a principios de verano, y solo las dan las higueras bíferas. Los higos son la segunda, de agosto a octubre."),
+        ],
+        "relacionadas": ["produccion-almendro-kilos", "produccion-olivo-kilos-arbol", "riego-arboles-frutales", "marco-plantacion"],
+    },
+    {
+        "slug": "produccion-limonero-kilos",
+        "titulo": "Calculadora de producción de limoneros",
+        "titulo_seo": "Cuántos kilos de limones da un limonero y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de limones por árbol y por hectárea según la edad de los limoneros y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un limonero", "produccion limonero por arbol", "kilos de limones por hectarea", "limoneros por hectarea", "rendimiento limonero", "limonero cuando da fruto"],
+        "intro": "Pon cuántos limoneros tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 300, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "tipo": "opciones", "valor": "110", "opciones": [("10", "3 a 4 años (unos 10 kg por árbol)"), ("35", "5 a 7 años (unos 35 kg)"), ("70", "8 a 12 años (unos 70 kg)"), ("110", "Adultos, más de 12 años (unos 110 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 100, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"10": None, "35": None, "70": None, "110": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 7, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para limoneros en regadío y bien cuidados (variedades Fino o Verna):</p>
+<ul>
+<li>De 3 a 4 años: unos 10 kg por árbol.</li>
+<li>De 5 a 7 años: unos 35 kg.</li>
+<li>De 8 a 12 años: unos 70 kg.</li>
+<li>Adultos de más de 12 años: unos 110 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<h2>Ejemplo</h2>
+<p>300 limoneros adultos a 7 × 5 m: 300 × 110 = <strong>33.000 kg</strong> de limones en 1,05 hectáreas, unos 31.400 kg por hectárea con 286 árboles por hectárea.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El limonero es el cítrico que más produce por árbol, porque florece varias veces al año: el Fino se recoge en otoño e invierno y el Verna en primavera y verano. Las heladas, la falta de agua en verano y el exceso de carga de un año (que hace que el siguiente dé menos) cambian mucho la cosecha. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un limonero?", "Un limonero adulto en regadío da de 80 a 150 kg al año. Uno joven, de 3 o 4 años, unos 10 kg."),
+            ("¿Cuántos limoneros caben en una hectárea?", "Con el marco tradicional de 7 × 5 m, unos 285. Con plantaciones más densas, de 6 × 4 m, unos 415."),
+            ("¿Cuántos kilos de limones da una hectárea?", "Una plantación adulta bien llevada da de 30.000 a 45.000 kg por hectárea."),
+        ],
+        "relacionadas": ["produccion-naranjo-kilos", "marco-plantacion", "riego-arboles-frutales", "helada-proteccion-cultivos"],
+    },
+    {
+        "slug": "produccion-aguacate-kilos",
+        "titulo": "Calculadora de producción de aguacates",
+        "titulo_seo": "Cuántos kilos de aguacates da un árbol y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos de aguacates por árbol y por hectárea según la edad de los árboles y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un aguacate", "produccion aguacate por arbol", "kilos de aguacate por hectarea", "aguacates por hectarea", "rendimiento aguacate hass", "aguacate cuando da fruto"],
+        "intro": "Pon cuántos árboles tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 200, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad de los árboles", "tipo": "opciones", "valor": "45", "opciones": [("5", "3 a 4 años (unos 5 kg por árbol)"), ("20", "5 a 7 años (unos 20 kg)"), ("35", "8 a 10 años (unos 35 kg)"), ("45", "Adultos, más de 10 años (unos 45 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 50, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"5": None, "20": None, "35": None, "45": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Aguacates aproximados (de unos 220 g)", tot / 0.22, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para aguacates Hass injertados, en regadío y bien cuidados:</p>
+<ul>
+<li>De 3 a 4 años: unos 5 kg por árbol, las primeras cosechas.</li>
+<li>De 5 a 7 años: unos 20 kg.</li>
+<li>De 8 a 10 años: unos 35 kg.</li>
+<li>Adultos de más de 10 años: unos 45 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de aguacates se calcula con un peso medio de 220 g por pieza, que es lo normal en Hass.</p>
+<h2>Ejemplo</h2>
+<p>200 aguacates adultos a 6 × 6 m: 200 × 45 = <strong>9.000 kg</strong> en 0,72 hectáreas, unos 12.500 kg por hectárea con 278 árboles por hectárea, unos 41.000 aguacates.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El aguacate es muy vecero: tras un año de mucha carga suele venir uno flojo, así que conviene pensar en la media de varios años. En España la media de las plantaciones está por debajo de lo que dan las mejor llevadas, que pasan de 15.000 kg por hectárea. Necesita mucha agua, no aguanta las heladas ni los suelos encharcados, y un aguacate de semilla sin injertar puede tardar más de 8 años en dar fruta.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un árbol de aguacate?", "Un aguacate Hass adulto bien cuidado da de 30 a 60 kg al año, es decir, de 140 a 270 aguacates."),
+            ("¿Cuántos años tarda un aguacate en dar fruto?", "Un árbol injertado da las primeras cosechas al tercer o cuarto año. Uno de semilla puede tardar de 8 a 15 años y no siempre da buena fruta."),
+            ("¿Cuántos kilos de aguacate da una hectárea?", "Una plantación adulta da de 8.000 a 15.000 kg por hectárea, y más de 20.000 en las mejor llevadas en buenos años."),
+        ],
+        "relacionadas": ["produccion-naranjo-kilos", "riego-arboles-frutales", "marco-plantacion", "helada-proteccion-cultivos"],
+    },
 ]

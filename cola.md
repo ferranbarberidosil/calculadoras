@@ -21,14 +21,30 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] calorias-esqui-acuatico-wakeboard — calorías en esquí acuático, wakeboard o paddle surf según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] produccion-peral-kilos — kilos de peras por árbol y por hectárea según el patrón y la edad (jardin-y-campo)
-- [ ] produccion-higuera-higos-kilos — kilos de higos o brevas por higuera según la edad y el riego (jardin-y-campo)
-- [ ] produccion-limonero-kilos — kilos de limones por árbol y por hectárea según la edad (jardin-y-campo)
-- [ ] produccion-aguacate-kilos — kilos de aguacates por árbol y por hectárea según la edad y el marco (jardin-y-campo)
+- [ ] consumo-router-wifi-anual — consumo y coste al año del router, la ONT y los repetidores wifi encendidos todo el día (tecnologia-e-informatica)
+- [ ] autonomia-dron-bateria — minutos de vuelo de un dron según la batería, el peso y la potencia (tecnologia-e-informatica)
+- [ ] consumo-consola-anual — consumo eléctrico y coste al año de una consola según las horas de juego y el modelo (tecnologia-e-informatica)
+- [ ] presion-neumatico-temperatura — cómo cambia la presión de las ruedas del coche con la temperatura (ciencia)
+- [ ] lastre-plomos-buceo — kilos de plomo para bucear según el peso, el neopreno y si es agua dulce o salada (ciencia)
+- [ ] secado-ropa-tendedero-tiempo — cuánto tarda en secarse la ropa tendida según la temperatura, la humedad y el viento (ciencia)
+- [ ] cantidad-ensaladilla-rusa-personas — patatas, huevos, atún y mayonesa para una ensaladilla rusa según los comensales (cocina-y-recetas)
+- [ ] cantidad-chocolate-churros-personas — litros de chocolate a la taza y churros para una chocolatada según las personas (cocina-y-recetas)
+- [ ] cantidad-sushi-personas — piezas de sushi, arroz y pescado por persona para una cena (cocina-y-recetas)
+- [ ] calorias-petanca-bolos — calorías jugando a la petanca, a los bolos o al billar según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] calorias-cama-elastica-trampolin — calorías saltando en cama elástica o en un trampolín según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] produccion-ciruelo-kilos — kilos de ciruelas por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-albaricoquero-kilos — kilos de albaricoques por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-granado-kilos — kilos de granadas por árbol y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-kiwi-kilos — kilos de kiwis por planta y por hectárea según la edad y el emparrado (jardin-y-campo)
+- [ ] produccion-caqui-kilos — kilos de caquis por árbol y por hectárea según la edad (jardin-y-campo)
 
 ## Hechas
 
+- [x] calorias-esqui-acuatico-wakeboard — publicada el 2026-12-25
+- [x] produccion-peral-kilos — publicada el 2026-12-25
+- [x] produccion-higuera-higos-kilos — publicada el 2026-12-25
+- [x] produccion-limonero-kilos — publicada el 2026-12-25
+- [x] produccion-aguacate-kilos — publicada el 2026-12-25
 - [x] masa-pan-de-molde-cantidades — publicada el 2026-12-25
 - [x] cantidad-hielo-fiesta — publicada el 2026-12-25
 - [x] cantidad-pescado-horno-personas — publicada el 2026-12-25
