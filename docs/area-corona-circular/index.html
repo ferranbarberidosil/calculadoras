@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área y perímetro de una corona circular o un anillo | TodoCalcula</title>
+<meta name="description" content="Calcula el área de una corona circular (un anillo entre dos círculos con el mismo centro), su ancho y sus perímetros a partir de los radios o diámetros.">
+<link rel="canonical" href="https://todocalcula.es/area-corona-circular/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Área y perímetro de una corona circular o un anillo | TodoCalcula">
+<meta property="og:description" content="Calcula el área de una corona circular (un anillo entre dos círculos con el mismo centro), su ancho y sus perímetros a partir de los radios o diámetros.">
+<meta property="og:url" content="https://todocalcula.es/area-corona-circular/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del área de una corona circular", "url": "https://todocalcula.es/area-corona-circular/", "description": "Calcula el área de una corona circular (un anillo entre dos círculos con el mismo centro), su ancho y sus perímetros a partir de los radios o diámetros.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo la sección de un tubo?", "acceptedAnswer": {"@type": "Answer", "text": "Es una corona circular: usa el diámetro exterior y el interior del tubo. El resultado es la superficie de la pared, la que sirve para saber su peso por metro."}}, {"@type": "Question", "name": "¿Puedo usar el ancho en vez del radio interior?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: el radio interior es el exterior menos el ancho. Con un aro de 10 cm de radio y 3 cm de ancho, el radio interior es 7 cm."}}, {"@type": "Question", "name": "¿El área depende solo del ancho?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dos coronas del mismo ancho tienen más área cuanto más grandes son, porque A = π · (R + r) · (R − r)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del área de una corona circular", "item": "https://todocalcula.es/area-corona-circular/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del área de una corona circular</span></nav>
+  <h1>Calculadora del área de una corona circular</h1>
+  <p class="intro">Pon el radio (o el diámetro) del círculo grande y el del pequeño. La corona es la parte que queda entre los dos, como una arandela, un aro o el borde de una pista.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Medidas</span><select id="tipo" name="tipo"><option value="radio" selected>Radios</option><option value="diam">Diámetros</option></select></label><label class="campo" for="R" data-segun="{&quot;tipo&quot;: {&quot;radio&quot;: &quot;Radio exterior&quot;, &quot;diam&quot;: &quot;Diámetro exterior&quot;}}"><span class="et">Radio exterior</span><input type="number" inputmode="decimal" step="any" min="0" id="R" name="R" value="10"></label><label class="campo" for="r" data-segun="{&quot;tipo&quot;: {&quot;radio&quot;: &quot;Radio interior&quot;, &quot;diam&quot;: &quot;Diámetro interior&quot;}}"><span class="et">Radio interior</span><input type="number" inputmode="decimal" step="any" min="0" id="r" name="r" value="6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Una corona circular es la superficie entre dos circunferencias con el mismo centro. Su área es la del círculo grande menos la del pequeño:</p>
+<code class="formula">A = π · R² − π · r² = π · (R² − r²)<br>ancho = R − r</code>
+<p>Si tienes diámetros, divídelos entre 2 antes de usar la fórmula; la calculadora lo hace sola.</p>
+<h2>Ejemplo</h2>
+<p>Con un radio exterior de 10 cm y uno interior de 6 cm: A = π × (100 − 36) = π × 64 ≈ <strong>201,06 cm²</strong>. La corona mide 4 cm de ancho y ocupa el 64 % del círculo grande.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El área sale en la unidad de las medidas al cuadrado: si mides en centímetros, en cm². Sirve para calcular el material de una arandela, la superficie de un camino alrededor de una fuente redonda o la sección de un tubo (radio exterior e interior de la pared).</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo calculo la sección de un tubo?</summary><p>Es una corona circular: usa el diámetro exterior y el interior del tubo. El resultado es la superficie de la pared, la que sirve para saber su peso por metro.</p></details><details><summary>¿Puedo usar el ancho en vez del radio interior?</summary><p>Sí: el radio interior es el exterior menos el ancho. Con un aro de 10 cm de radio y 3 cm de ancho, el radio interior es 7 cm.</p></details><details><summary>¿El área depende solo del ancho?</summary><p>No. Dos coronas del mismo ancho tienen más área cuanto más grandes son, porque A = π · (R + r) · (R − r).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../area-figuras/"><strong>Calculadora de áreas y perímetros</strong><span>Calcula el área y el perímetro de un círculo, cuadrado, rectángulo o triángulo. Útil también para calcular metros cuadrados.</span></a><a class="tarjeta" href="../arco-sector-circular/"><strong>Calculadora de arco y sector circular</strong><span>Calcula la longitud de un arco, el área del sector circular, la cuerda y el área del segmento circular a partir del radio y el ángulo.</span></a><a class="tarjeta" href="../perimetro-figuras/"><strong>Calculadora de perímetro de figuras</strong><span>Calcula el perímetro de un cuadrado, rectángulo, triángulo, círculo (longitud de la circunferencia) o polígono regular.</span></a><a class="tarjeta" href="../area-perimetro-elipse/"><strong>Calculadora del área y el perímetro de una elipse</strong><span>Calcula el área y el perímetro de una elipse (u óvalo) a partir de sus ejes o semiejes, y también la excentricidad y la distancia de los focos.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "R", "tipo": "numero"}, {"id": "r", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.R > 0) || !(v.r >= 0)) return "Pon las dos medidas.";
+var R = Math.max(v.R, v.r), r = Math.min(v.R, v.r);
+if (v.tipo === "diam") { R /= 2; r /= 2; }
+if (R === r) return "Si los dos radios son iguales, la corona no tiene superficie.";
+var A = Math.PI * (R * R - r * r);
+return [["Área de la corona", A, "num"], ["Ancho de la corona (R − r)", R - r, "num"], ["Perímetro exterior", 2 * Math.PI * R, "num"], ["Perímetro interior", 2 * Math.PI * r, "num"], ["Área del círculo grande", Math.PI * R * R, "num"], ["Parte del círculo grande que ocupa la corona", A / (Math.PI * R * R) * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

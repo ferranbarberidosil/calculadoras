@@ -6170,4 +6170,222 @@ return r;
         ],
         "relacionadas": ["poligono-regular-area", "perimetro-figuras", "resolver-triangulo", "seno-coseno-tangente"],
     },
+    {
+        "slug": "area-corona-circular",
+        "titulo": "Calculadora del área de una corona circular",
+        "titulo_seo": "Área y perímetro de una corona circular o un anillo",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área de una corona circular (un anillo entre dos círculos con el mismo centro), su ancho y sus perímetros a partir de los radios o diámetros.",
+        "palabras": ["area corona circular", "corona circular formula", "area de un anillo", "superficie arandela", "area entre dos circulos", "perimetro corona circular"],
+        "intro": "Pon el radio (o el diámetro) del círculo grande y el del pequeño. La corona es la parte que queda entre los dos, como una arandela, un aro o el borde de una pista.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Medidas", "tipo": "opciones", "valor": "radio", "opciones": [("radio", "Radios"), ("diam", "Diámetros")]},
+            {"id": "R", "etiqueta": "Radio exterior", "valor": 10, "paso": "any", "min": 0, "segun": {"tipo": {"radio": "Radio exterior", "diam": "Diámetro exterior"}}},
+            {"id": "r", "etiqueta": "Radio interior", "valor": 6, "paso": "any", "min": 0, "segun": {"tipo": {"radio": "Radio interior", "diam": "Diámetro interior"}}},
+        ],
+        "calculo": r"""
+if (!(v.R > 0) || !(v.r >= 0)) return "Pon las dos medidas.";
+var R = Math.max(v.R, v.r), r = Math.min(v.R, v.r);
+if (v.tipo === "diam") { R /= 2; r /= 2; }
+if (R === r) return "Si los dos radios son iguales, la corona no tiene superficie.";
+var A = Math.PI * (R * R - r * r);
+return [["Área de la corona", A, "num"], ["Ancho de la corona (R − r)", R - r, "num"], ["Perímetro exterior", 2 * Math.PI * R, "num"], ["Perímetro interior", 2 * Math.PI * r, "num"], ["Área del círculo grande", Math.PI * R * R, "num"], ["Parte del círculo grande que ocupa la corona", A / (Math.PI * R * R) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una corona circular es la superficie entre dos circunferencias con el mismo centro. Su área es la del círculo grande menos la del pequeño:</p>
+<code class="formula">A = π · R² − π · r² = π · (R² − r²)<br>ancho = R − r</code>
+<p>Si tienes diámetros, divídelos entre 2 antes de usar la fórmula; la calculadora lo hace sola.</p>
+<h2>Ejemplo</h2>
+<p>Con un radio exterior de 10 cm y uno interior de 6 cm: A = π × (100 − 36) = π × 64 ≈ <strong>201,06 cm²</strong>. La corona mide 4 cm de ancho y ocupa el 64 % del círculo grande.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El área sale en la unidad de las medidas al cuadrado: si mides en centímetros, en cm². Sirve para calcular el material de una arandela, la superficie de un camino alrededor de una fuente redonda o la sección de un tubo (radio exterior e interior de la pared).</p>
+""",
+        "faq": [
+            ("¿Cómo calculo la sección de un tubo?", "Es una corona circular: usa el diámetro exterior y el interior del tubo. El resultado es la superficie de la pared, la que sirve para saber su peso por metro."),
+            ("¿Puedo usar el ancho en vez del radio interior?", "Sí: el radio interior es el exterior menos el ancho. Con un aro de 10 cm de radio y 3 cm de ancho, el radio interior es 7 cm."),
+            ("¿El área depende solo del ancho?", "No. Dos coronas del mismo ancho tienen más área cuanto más grandes son, porque A = π · (R + r) · (R − r)."),
+        ],
+        "relacionadas": ["area-figuras", "arco-sector-circular", "perimetro-figuras", "area-perimetro-elipse"],
+    },
+    {
+        "slug": "casquete-esferico",
+        "titulo": "Calculadora del volumen y la superficie de un casquete esférico",
+        "titulo_seo": "Volumen, superficie y radio de la base de un casquete esférico",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el volumen, la superficie curva y total y el radio de la base de un casquete esférico a partir del radio de la esfera o de la base y su altura.",
+        "palabras": ["casquete esferico", "volumen casquete esferico", "area casquete esferico", "segmento esferico una base", "volumen cupula", "radio esfera desde casquete"],
+        "intro": "Un casquete esférico es el trozo de esfera que queda al cortarla con un plano, como una cúpula o una lente. Pon su altura y el radio de la esfera o, si no lo sabes, el radio del círculo de la base.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué medidas tienes?", "tipo": "opciones", "valor": "R", "opciones": [("R", "Radio de la esfera y altura"), ("a", "Radio de la base y altura")]},
+            {"id": "R", "etiqueta": "Radio de la esfera", "valor": 10, "paso": "any", "min": 0, "segun": {"modo": {"R": "Radio de la esfera", "a": None}}},
+            {"id": "a", "etiqueta": "Radio de la base del casquete", "valor": 8, "paso": "any", "min": 0, "segun": {"modo": {"R": None, "a": "Radio de la base del casquete"}}},
+            {"id": "h", "etiqueta": "Altura del casquete", "valor": 4, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var h = v.h, R, a;
+if (!(h > 0)) return "Pon la altura del casquete.";
+if (v.modo === "a") {
+  if (!(v.a > 0)) return "Pon el radio de la base.";
+  a = v.a; R = (a * a + h * h) / (2 * h);
+} else {
+  if (!(v.R > 0)) return "Pon el radio de la esfera.";
+  R = v.R;
+  if (h > 2 * R) return "La altura del casquete no puede ser mayor que el diámetro de la esfera (" + String(2 * R).replace(".", ",") + ").";
+  a = Math.sqrt(h * (2 * R - h));
+}
+var V = Math.PI * h * h * (3 * R - h) / 3, Sc = 2 * Math.PI * R * h, Sb = Math.PI * a * a;
+return [["Volumen", V, "num"], ["Superficie curva", Sc, "num"], ["Superficie total (con la base)", Sc + Sb, "num"], ["Radio de la base", a, "num"], ["Radio de la esfera", R, "num"], ["Parte del volumen de la esfera", V / (4 / 3 * Math.PI * R * R * R) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con el radio de la esfera R y la altura del casquete h (la distancia desde la base hasta el punto más alto):</p>
+<code class="formula">V = π · h² · (3R − h) ÷ 3<br>superficie curva = 2π · R · h<br>radio de la base a = √(h · (2R − h))</code>
+<p>Si conoces el radio de la base a en lugar del de la esfera, se despeja R = (a² + h²) ÷ (2h), y el volumen también es V = π · h · (3a² + h²) ÷ 6.</p>
+<h2>Ejemplo</h2>
+<p>En una esfera de radio 10, un casquete de 4 de altura tiene una base de radio √(4 × 16) = 8, un volumen de π × 16 × 26 ÷ 3 ≈ <strong>435,63</strong> y una superficie curva de 2π × 10 × 4 ≈ 251,33.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las superficies salen en la unidad al cuadrado y el volumen, al cubo: con centímetros, cm² y cm³ (divide entre 1.000 para litros). Si la altura es igual al radio, el casquete es media esfera; si es el doble del radio, la esfera entera.</p>
+""",
+        "faq": [
+            ("¿Cómo saco el radio de una esfera de la que solo tengo un trozo?", "Mide el radio del círculo del corte (a) y la altura del trozo (h), y usa R = (a² + h²) ÷ (2h). Elige la opción «Radio de la base y altura»."),
+            ("¿Qué diferencia hay con un segmento esférico?", "El casquete tiene una sola base plana. Un segmento esférico de dos bases es la parte entre dos cortes paralelos."),
+            ("¿La superficie curva depende de dónde se corte?", "Solo de la altura: dos casquetes de la misma esfera y la misma altura tienen la misma superficie curva, se corten donde se corten."),
+        ],
+        "relacionadas": ["volumen-cono-esfera", "volumen", "area-corona-circular", "volumen-tronco-cono"],
+    },
+    {
+        "slug": "recta-paralela-perpendicular",
+        "titulo": "Calculadora de la recta paralela y perpendicular por un punto",
+        "titulo_seo": "Recta paralela y perpendicular a otra que pasa por un punto",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la ecuación de la recta paralela y de la perpendicular a una recta dada que pasan por un punto, en forma general y explícita.",
+        "palabras": ["recta paralela por un punto", "recta perpendicular por un punto", "ecuacion recta paralela", "ecuacion recta perpendicular", "pendiente perpendicular", "rectas paralelas y perpendiculares"],
+        "intro": "Escribe la recta en forma general Ax + By + C = 0 (por ejemplo, y = 2x + 3 es 2x − y + 3 = 0) y las coordenadas del punto por el que tiene que pasar la nueva recta.",
+        "campos": [
+            {"id": "A", "etiqueta": "Coeficiente de x (A)", "valor": 2, "paso": "any"},
+            {"id": "B", "etiqueta": "Coeficiente de y (B)", "valor": -1, "paso": "any"},
+            {"id": "C", "etiqueta": "Término independiente (C)", "valor": 3, "paso": "any"},
+            {"id": "x0", "etiqueta": "Coordenada x del punto", "valor": 1, "paso": "any"},
+            {"id": "y0", "etiqueta": "Coordenada y del punto", "valor": 4, "paso": "any"},
+        ],
+        "calculo": r"""
+var A = +v.A || 0, B = +v.B || 0, C = +v.C || 0, x0 = +v.x0 || 0, y0 = +v.y0 || 0;
+if (A === 0 && B === 0) return "A y B no pueden ser 0 a la vez: no sería una recta.";
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var gen = function (a, b, c) {
+  if (a < 0 || (a === 0 && b < 0)) { a = -a; b = -b; c = -c; }
+  var s = "", t = function (k, l) { if (Math.abs(k) < 1e-12) return; var abs = Math.abs(k); s += (s ? (k < 0 ? " − " : " + ") : (k < 0 ? "−" : "")) + (l && Math.abs(abs - 1) < 1e-12 ? "" : f(abs)) + l; };
+  t(a, "x"); t(b, "y"); t(c, ""); return s + " = 0";
+};
+var exp = function (a, b, c) {
+  if (Math.abs(b) < 1e-12) return "x = " + f(-c / a) + " (recta vertical)";
+  var m = -a / b, n = -c / b, s = "y = ";
+  if (Math.abs(m) > 1e-12) s += (Math.abs(m - 1) < 1e-12 ? "" : Math.abs(m + 1) < 1e-12 ? "−" : f(m).replace("-", "−")) + "x";
+  if (Math.abs(n) > 1e-12 || Math.abs(m) <= 1e-12) s += (Math.abs(m) > 1e-12 ? (n < 0 ? " − " : " + ") + f(Math.abs(n)) : f(n).replace("-", "−"));
+  return s;
+};
+var Cp = -(A * x0 + B * y0), Cq = -(B * x0 - A * y0);
+var pend = function (a, b) { return Math.abs(b) < 1e-12 ? "No tiene (vertical)" : f(-a / b).replace("-", "−"); };
+var r = [["Recta paralela", gen(A, B, Cp), "texto"], ["Paralela en forma explícita", exp(A, B, Cp), "texto"], ["Recta perpendicular", gen(B, -A, Cq), "texto"], ["Perpendicular en forma explícita", exp(B, -A, Cq), "texto"], ["Pendiente de la recta dada y de la paralela", pend(A, B), "texto"], ["Pendiente de la perpendicular", pend(B, -A), "texto"]];
+if (Math.abs(A * x0 + B * y0 + C) < 1e-9) r.push(["Aviso", "El punto está sobre la recta dada: la paralela es la misma recta.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Dos rectas paralelas tienen los mismos coeficientes A y B; solo cambia C. Para una perpendicular se intercambian A y B y se cambia el signo de uno. Después se busca la C que hace que la recta pase por el punto (x₀, y₀):</p>
+<code class="formula">paralela: A·x + B·y − (A·x₀ + B·y₀) = 0<br>perpendicular: B·x − A·y − (B·x₀ − A·y₀) = 0</code>
+<p>En forma explícita (y = mx + n), la paralela tiene la misma pendiente m y la perpendicular tiene la pendiente −1/m.</p>
+<h2>Ejemplo</h2>
+<p>La recta y = 2x + 3 es 2x − y + 3 = 0. La paralela por (1, 4) es 2x − y + 2 = 0, es decir, <strong>y = 2x + 2</strong>. La perpendicular es x + 2y − 9 = 0, o <strong>y = −0,5x + 4,5</strong>. Las dos pasan por (1, 4): 2 × 1 + 2 = 4 y −0,5 + 4,5 = 4.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si la recta es vertical (B = 0), la paralela también lo es (x = x₀) y la perpendicular es horizontal (y = y₀). El producto de las pendientes de dos rectas perpendiculares es siempre −1.</p>
+""",
+        "faq": [
+            ("¿Cómo paso y = mx + n a la forma general?", "Pasa todo a un lado: mx − y + n = 0. Así A = m, B = −1 y C = n."),
+            ("¿Cuál es la pendiente de una recta perpendicular?", "La inversa cambiada de signo: si la recta tiene pendiente 3, la perpendicular tiene −1/3."),
+            ("¿Y si el punto está en la recta?", "La paralela por ese punto es la propia recta, y la perpendicular la corta justo en él."),
+        ],
+        "relacionadas": ["ecuacion-de-la-recta", "distancia-punto-recta", "interseccion-dos-rectas", "pendiente-porcentaje-grados"],
+    },
+    {
+        "slug": "area-superficie-prisma-piramide",
+        "titulo": "Calculadora del área y el volumen de un prisma o una pirámide",
+        "titulo_seo": "Área lateral, área total y volumen de un prisma o una pirámide regular",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área de la base, el área lateral, el área total y el volumen de un prisma o una pirámide regular de cualquier número de lados.",
+        "palabras": ["area lateral prisma", "area total piramide", "area prisma hexagonal", "area piramide cuadrangular", "apotema piramide", "volumen prisma piramide"],
+        "intro": "Elige prisma o pirámide, pon cuántos lados tiene la base (3 triangular, 4 cuadrada, 6 hexagonal…), la longitud de un lado de la base y la altura del cuerpo.",
+        "campos": [
+            {"id": "cuerpo", "etiqueta": "Cuerpo", "tipo": "opciones", "valor": "piramide", "opciones": [("piramide", "Pirámide regular"), ("prisma", "Prisma regular")]},
+            {"id": "n", "etiqueta": "Número de lados de la base", "valor": 4, "paso": 1, "min": 3},
+            {"id": "l", "etiqueta": "Lado de la base", "valor": 6, "paso": "any", "min": 0},
+            {"id": "h", "etiqueta": "Altura", "valor": 4, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), l = v.l, h = v.h;
+if (!(n >= 3)) return "La base tiene que tener al menos 3 lados.";
+if (!(l > 0) || !(h > 0)) return "Pon el lado de la base y la altura.";
+var ab = l / (2 * Math.tan(Math.PI / n)), P = n * l, Ab = P * ab / 2;
+if (v.cuerpo === "prisma") {
+  var lat = P * h;
+  return [["Área total", lat + 2 * Ab, "num"], ["Área lateral", lat, "num"], ["Área de una base", Ab, "num"], ["Volumen", Ab * h, "num"], ["Perímetro de la base", P, "num"], ["Apotema de la base", ab, "num"]];
+}
+var ap = Math.sqrt(h * h + ab * ab), latp = P * ap / 2, arista = Math.sqrt(ap * ap + l * l / 4);
+return [["Área total", latp + Ab, "num"], ["Área lateral", latp, "num"], ["Área de la base", Ab, "num"], ["Volumen", Ab * h / 3, "num"], ["Apotema de la pirámide (altura de cada cara)", ap, "num"], ["Arista lateral", arista, "num"], ["Apotema de la base", ab, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La base es un polígono regular de n lados de longitud l. Su apotema (la distancia del centro al medio de un lado) y su área son:</p>
+<code class="formula">apotema de la base a<sub>b</sub> = l ÷ (2 · tan(180° ÷ n)) · área de la base = perímetro × a<sub>b</sub> ÷ 2</code>
+<p><strong>Prisma:</strong> área lateral = perímetro × altura; área total = lateral + 2 bases; volumen = base × altura.</p>
+<p><strong>Pirámide:</strong> la apotema de la pirámide (la altura de cada cara triangular) es a<sub>p</sub> = √(h² + a<sub>b</sub>²); área lateral = perímetro × a<sub>p</sub> ÷ 2; área total = lateral + base; volumen = base × altura ÷ 3.</p>
+<h2>Ejemplo</h2>
+<p>Una pirámide de base cuadrada de 6 cm de lado y 4 cm de altura: la apotema de la base es 3, la de la pirámide √(16 + 9) = 5, el área lateral 24 × 5 ÷ 2 = 60 cm², la total 60 + 36 = <strong>96 cm²</strong> y el volumen 36 × 4 ÷ 3 = 48 cm³.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La altura es la del cuerpo, en vertical desde la base hasta la cúspide (o hasta la otra base). No la confundas con la apotema de la pirámide, que se mide sobre una cara inclinada. Las áreas salen en unidades al cuadrado y el volumen, al cubo.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre altura y apotema en una pirámide?", "La altura va del vértice al centro de la base, en vertical. La apotema va del vértice al punto medio de un lado de la base, por la cara: siempre es mayor."),
+            ("¿Sirve para un cubo?", "Sí: un cubo es un prisma de base cuadrada (4 lados) con la altura igual al lado."),
+            ("¿Y si la base no es regular?", "Esta calculadora es para bases regulares. Con otra base, el área lateral del prisma sigue siendo perímetro × altura y el volumen, área de la base × altura."),
+        ],
+        "relacionadas": ["volumen", "poligono-regular-area", "angulos-poligono", "volumen-cono-esfera"],
+    },
+    {
+        "slug": "teorema-de-tales",
+        "titulo": "Calculadora del teorema de Tales",
+        "titulo_seo": "Teorema de Tales: segmento que falta y razón de proporcionalidad",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el segmento que falta con el teorema de Tales: segmentos proporcionales entre rectas paralelas, triángulos semejantes o alturas por la sombra.",
+        "palabras": ["teorema de tales", "teorema de tales calculadora", "segmentos proporcionales", "calcular altura con sombra", "triangulos en posicion de tales", "razon de proporcionalidad"],
+        "intro": "Si varias rectas paralelas cortan a dos rectas, los segmentos de una son proporcionales a los de la otra. Pon dos segmentos de la primera recta y el que corresponde al primero en la segunda, y te damos el que falta.",
+        "campos": [
+            {"id": "a", "etiqueta": "Segmento a (primera recta)", "valor": 3, "paso": "any", "min": 0},
+            {"id": "b", "etiqueta": "Segmento b (primera recta)", "valor": 5, "paso": "any", "min": 0},
+            {"id": "c", "etiqueta": "Segmento a' (segunda recta, el que corresponde a a)", "valor": 4.5, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.a > 0) || !(v.b > 0) || !(v.c > 0)) return "Pon los tres segmentos, mayores que 0.";
+var d = v.b * v.c / v.a;
+return [["Segmento b' (el que falta)", d, "num"], ["Razón de proporcionalidad (a' ÷ a)", v.c / v.a, "num"], ["Suma en la primera recta (a + b)", v.a + v.b, "num"], ["Suma en la segunda recta (a' + b')", v.c + d, "num"], ["Proporción", "a ÷ b = a' ÷ b'", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El teorema de Tales dice que, si dos rectas son cortadas por varias paralelas, los segmentos que quedan en una son proporcionales a los de la otra:</p>
+<code class="formula">a ÷ b = a' ÷ b' &nbsp;→&nbsp; b' = b × a' ÷ a</code>
+<p>Lo mismo pasa en dos triángulos en posición de Tales (uno dentro de otro, con un lado paralelo): sus lados son proporcionales.</p>
+<h2>Ejemplo</h2>
+<p>Si en la primera recta los segmentos miden 3 y 5 cm y en la segunda el primero mide 4,5 cm, el que falta mide 5 × 4,5 ÷ 3 = <strong>7,5 cm</strong>. La razón es 1,5: la segunda recta está «ampliada» un 50 %.</p>
+<p><strong>Altura por la sombra:</strong> un palo de 1 m da una sombra de 0,8 m y un árbol da una de 6 m a la misma hora. Pon a = 0,8 (sombra del palo), b = 6 (sombra del árbol) y a' = 1 (altura del palo): el árbol mide 6 × 1 ÷ 0,8 = 7,5 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Todas las medidas tienen que ir en la misma unidad. Lo importante es emparejar bien: a y a' son segmentos correspondientes (entre las mismas dos paralelas), igual que b y b'.</p>
+""",
+        "faq": [
+            ("¿Cómo calculo la altura de un edificio con su sombra?", "Mide a la vez la sombra de un objeto de altura conocida y la del edificio. La altura del edificio es la sombra del edificio × altura del objeto ÷ sombra del objeto."),
+            ("¿Qué son triángulos en posición de Tales?", "Dos triángulos que comparten un ángulo y tienen los lados opuestos paralelos. Son semejantes, así que sus lados son proporcionales."),
+            ("¿Es lo mismo que una regla de tres?", "En la práctica sí: la proporción a ÷ b = a' ÷ b' se resuelve con una regla de tres directa."),
+        ],
+        "relacionadas": ["regla-de-tres", "resolver-triangulo", "escala-planos", "numero-aureo-proporcion"],
+    },
 ]
