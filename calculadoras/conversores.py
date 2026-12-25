@@ -5512,4 +5512,130 @@ return r;
         ],
         "relacionadas": ["consumo-l100km-a-kml", "mpg-a-l100km", "wh-a-mah", "kw-a-cv"],
     },
+{
+        "slug": "pies-tablares-madera",
+        "titulo": "Pies tablares de madera a metros cúbicos",
+        "titulo_seo": "Pies tablares (board feet) a metros cúbicos y al revés, con el precio de la madera",
+        "categoria": "conversores",
+        "descripcion": "Calcula los pies tablares (board feet) de unas tablas por sus medidas, pásalos a metros cúbicos o al revés y saca el precio según el €/m³.",
+        "palabras": ["pies tablares", "board feet a m3", "pie tablar a metro cubico", "calcular pies tablares", "cuantos pies tablares tiene un metro cubico", "pt madera", "board foot"],
+        "intro": "Elige si quieres calcular los pies tablares de unas tablas por sus medidas o convertir una cantidad ya hecha. Si pones el precio por metro cúbico, te sale el coste.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres hacer", "tipo": "opciones", "valor": "med", "opciones": [("med", "Calcular por las medidas de las tablas"), ("bf", "Pasar pies tablares a m³"), ("m3", "Pasar m³ a pies tablares")]},
+            {"id": "g", "etiqueta": "Grosor", "valor": 2, "paso": "any", "min": 0, "unidad": "pulgadas", "segun": {"modo": {"med": "Grosor", "bf": None, "m3": None}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 6, "paso": "any", "min": 0, "unidad": "pulgadas", "segun": {"modo": {"med": "Ancho", "bf": None, "m3": None}}},
+            {"id": "l", "etiqueta": "Largo", "valor": 10, "paso": "any", "min": 0, "unidad": "pies", "segun": {"modo": {"med": "Largo", "bf": None, "m3": None}}},
+            {"id": "n", "etiqueta": "Número de tablas", "valor": 1, "paso": 1, "min": 1, "segun": {"modo": {"med": "Número de tablas", "bf": None, "m3": None}}},
+            {"id": "x", "etiqueta": "Cantidad", "valor": 100, "paso": "any", "min": 0, "segun": {"modo": {"med": None, "bf": "Pies tablares", "m3": "Metros cúbicos"}}},
+            {"id": "p", "etiqueta": "Precio de la madera (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/m³"},
+        ],
+        "calculo": r"""
+var BF = 0.0023597372, bf;
+if (v.modo === "med") {
+  var g = +v.g, a = +v.a, l = +v.l, n = +v.n;
+  if (!(g > 0 && a > 0 && l > 0 && n >= 1)) return "Pon el grosor, el ancho, el largo y el número de tablas.";
+  bf = g * a * l / 12 * n;
+} else {
+  var x = +v.x;
+  if (!(x > 0)) return "Pon una cantidad mayor que cero.";
+  bf = v.modo === "bf" ? x : x / BF;
+}
+var m3 = bf * BF, r = [["Pies tablares", bf, "num"], ["Metros cúbicos", m3, "num"], ["Litros (dm³)", m3 * 1000, "num"]];
+if (+v.p > 0) { r.push(["Precio total", m3 * v.p, "eur"]); r.push(["Precio por pie tablar", BF * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El pie tablar (board foot, «BF» o «pt») es la unidad de volumen con la que se vende la madera en EE. UU., Canadá y buena parte de Latinoamérica. Equivale a una tabla de 1 pulgada de grueso, 12 pulgadas de ancho y 1 pie de largo, es decir, 144 pulgadas cúbicas o 2,36 litros:</p>
+<code class="formula">pies tablares = grosor (pulg.) × ancho (pulg.) × largo (pies) ÷ 12 × tablas<br>1 pie tablar = 0,0023597 m³ · 1 m³ = 423,78 pies tablares</code>
+<h2>Ejemplo</h2>
+<p>Una tabla de 2 × 6 pulgadas y 10 pies de largo tiene 2 × 6 × 10 ÷ 12 = <strong>10 pies tablares</strong>, que son 0,0236 m³ (23,6 litros). Con la madera a 600 €/m³, esa tabla cuesta unos 14,16 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se usan las medidas nominales con las que se vende la tabla, no las reales tras cepillarla (una «2 × 4» suele medir 1,5 × 3,5 pulgadas). Si comparas precios de un aserradero que vende en pies tablares con otro que vende por metro cúbico, pásalo todo a la misma unidad. Si mides en centímetros, convierte antes: 1 pulgada son 2,54 cm y 1 pie, 30,48 cm.</p>
+""",
+        "faq": [
+            ("¿Cuántos pies tablares tiene un metro cúbico?", "Unos 423,78 pies tablares."),
+            ("¿Cómo se calculan los pies tablares de una tabla?", "Multiplica el grosor y el ancho en pulgadas por el largo en pies y divide entre 12."),
+            ("¿Cuánto mide un pie tablar?", "Es el volumen de una tabla de 1 pulgada × 12 pulgadas × 1 pie: 144 pulgadas cúbicas, unos 2,36 litros."),
+        ],
+        "relacionadas": ["metros-cubicos-litros", "pulgadas-a-milimetros", "pies-cubicos-a-litros", "cm-pulgadas"],
+    },
+    {
+        "slug": "grados-oechsle-densidad",
+        "titulo": "Grados Oechsle a densidad, Brix y alcohol probable",
+        "titulo_seo": "Grados Oechsle del mosto a densidad, grados Brix y alcohol probable del vino",
+        "categoria": "conversores",
+        "descripcion": "Convierte los grados Oechsle del mosto a densidad y grados Brix, o al revés, y estima el azúcar por litro y el alcohol probable del vino.",
+        "palabras": ["grados oechsle", "oechsle a brix", "oechsle a densidad", "alcohol probable mosto", "grado probable vino", "densidad del mosto", "brix a oechsle", "azucar del mosto"],
+        "intro": "Elige en qué unidad has medido el mosto (con el mostímetro, el densímetro o el refractómetro) y pon la lectura a 20 °C.",
+        "campos": [
+            {"id": "u", "etiqueta": "Mi medida está en", "tipo": "opciones", "valor": "oe", "opciones": [("oe", "Grados Oechsle (°Oe)"), ("sg", "Densidad (por ejemplo, 1,080)"), ("bx", "Grados Brix (°Bx)")]},
+            {"id": "x", "etiqueta": "Lectura", "valor": 80, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var x = +v.x, sg;
+if (v.u === "oe") { if (!(x >= 0 && x <= 200)) return "Pon entre 0 y 200 grados Oechsle."; sg = 1 + x / 1000; }
+else if (v.u === "sg") { if (!(x >= 1 && x <= 1.2)) return "Pon una densidad entre 1,000 y 1,200."; sg = x; }
+else { if (!(x >= 0 && x <= 45)) return "Pon entre 0 y 45 grados Brix."; sg = 1 + x / (258.6 - (x / 258.2) * 227.1); }
+var oe = (sg - 1) * 1000;
+var bx = ((182.4601 * sg - 775.6821) * sg + 1262.7794) * sg - 669.5622;
+var az = Math.max(0, oe * 2.66 - 30);
+return [["Grados Oechsle", oe, "num"], ["Densidad", sg, "num"], ["Grados Brix", Math.max(0, bx), "num"],
+        ["Azúcar aproximado (g/L)", az, "num"], ["Alcohol probable (% vol)", az / 16.83, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los grados Oechsle son la forma alemana y suiza de dar la densidad del mosto: los gramos que pesa un litro de mosto por encima de un litro de agua. Un mosto de densidad 1,080 tiene 80 °Oe. Los grados Brix miden el porcentaje de sólidos disueltos, casi todo azúcar. Para estimar el alcohol se calcula primero el azúcar del mosto con la regla práctica alemana y se divide entre 16,83 g/L, el azúcar que hace falta para obtener 1 % vol de alcohol:</p>
+<code class="formula">°Oe = (densidad − 1) × 1.000<br>Brix = ((182,4601 × d − 775,6821) × d + 1.262,7794) × d − 669,5622<br>azúcar (g/L) ≈ °Oe × 2,66 − 30<br>alcohol probable (% vol) ≈ azúcar ÷ 16,83</code>
+<h2>Ejemplo</h2>
+<p>Un mosto de 80 °Oe tiene una densidad de 1,080 y unos 19,3 °Brix. Su azúcar ronda los 80 × 2,66 − 30 = 183 g/L, así que el vino podría llegar a <strong>10,9 % vol</strong> si fermenta todo el azúcar.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: el azúcar real depende de la variedad y de los ácidos y otras sustancias del mosto, y la levadura no siempre lo fermenta todo. La lectura tiene que estar hecha a 20 °C o corregida por temperatura. Si mides con refractómetro, la conversión de Brix a densidad sirve para el mosto, pero no para el vino ya fermentado, porque el alcohol falsea la lectura.</p>
+""",
+        "faq": [
+            ("¿Cuántos grados Brix son 80 grados Oechsle?", "Unos 19,3 °Brix, que equivalen a una densidad de 1,080."),
+            ("¿Cómo se pasa de Oechsle a densidad?", "Divide los grados Oechsle entre 1.000 y suma 1: 90 °Oe son una densidad de 1,090."),
+            ("¿Cuánto alcohol dará mi mosto?", "Como orientación, un mosto de 80 °Oe puede dar cerca del 11 % vol, y uno de 90 °Oe, unos 12,4 % vol, si fermenta todo el azúcar."),
+        ],
+        "relacionadas": ["grados-brix-densidad", "grados-baume-densidad", "grados-plato-densidad-cerveza", "densidad-kg-m3-g-cm3"],
+    },
+    {
+        "slug": "galgas-chapa-a-milimetros",
+        "titulo": "Galga de chapa a milímetros (acero, galvanizado y aluminio)",
+        "titulo_seo": "Galga de chapa a milímetros: tabla de calibres de acero, acero galvanizado y aluminio",
+        "categoria": "conversores",
+        "descripcion": "Pasa el calibre o galga de una chapa de acero, acero galvanizado o aluminio a milímetros y pulgadas, con el peso por metro cuadrado.",
+        "palabras": ["galga a mm", "calibre chapa mm", "calibre 18 en mm", "galga chapa acero", "calibre lamina galvanizada", "gauge a milimetros", "espesor chapa calibre", "calibre aluminio mm"],
+        "intro": "Elige el material y el número de galga (calibre). Cuanto más alto es el número, más fina es la chapa.",
+        "campos": [
+            {"id": "m", "etiqueta": "Material", "tipo": "opciones", "valor": "ac", "opciones": [("ac", "Acero (chapa negra o laminada)"), ("gal", "Acero galvanizado"), ("al", "Aluminio")]},
+            {"id": "g", "etiqueta": "Galga o calibre", "valor": 18, "paso": 1, "min": 3, "max": 30},
+        ],
+        "calculo": r"""
+var ac = {3:0.2391,4:0.2242,5:0.2092,6:0.1943,7:0.1793,8:0.1644,9:0.1495,10:0.1345,11:0.1196,12:0.1046,13:0.0897,14:0.0747,15:0.0673,16:0.0598,17:0.0538,18:0.0478,19:0.0418,20:0.0359,21:0.0329,22:0.0299,23:0.0269,24:0.0239,25:0.0209,26:0.0179,27:0.0164,28:0.0149,29:0.0135,30:0.0120};
+var gal = {8:0.1681,9:0.1532,10:0.1382,11:0.1233,12:0.1084,13:0.0934,14:0.0785,15:0.0710,16:0.0635,17:0.0575,18:0.0516,19:0.0456,20:0.0396,21:0.0366,22:0.0336,23:0.0306,24:0.0276,25:0.0247,26:0.0217,27:0.0202,28:0.0187,29:0.0172,30:0.0157};
+var g = Math.round(+v.g), pul;
+if (!(g >= 3 && g <= 30)) return "Pon una galga entre 3 y 30.";
+if (v.m === "ac") pul = ac[g];
+else if (v.m === "gal") { pul = gal[g]; if (!pul) return "La tabla de chapa galvanizada empieza en la galga 8."; }
+else pul = 0.005 * Math.pow(92, (36 - g) / 39);
+var mm = pul * 25.4, dens = v.m === "al" ? 2.7 : 7.85;
+return [["Espesor (mm)", mm, "num"], ["Espesor (pulgadas)", pul, "num"], ["Peso aproximado por m² (kg)", mm * dens, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La galga (gauge o calibre) es la forma tradicional de dar el espesor de la chapa en EE. UU. y en muchos países de Latinoamérica. No es una medida lineal: cada material tiene su propia tabla. Para el acero se usa la Manufacturers' Standard Gauge; la chapa galvanizada tiene una tabla algo más gruesa porque incluye la capa de zinc, y el aluminio sigue la escala Brown &amp; Sharpe (la misma que el AWG de los cables):</p>
+<code class="formula">aluminio: espesor (pulg.) = 0,005 × 92^((36 − galga) ÷ 39)<br>mm = pulgadas × 25,4<br>peso (kg/m²) = mm × densidad (7,85 acero, 2,70 aluminio)</code>
+<h2>Ejemplo</h2>
+<p>Una chapa de acero de galga 18 mide 0,0478 pulgadas, es decir, <strong>1,21 mm</strong>, y pesa unos 9,5 kg por metro cuadrado. La misma galga en galvanizado son 1,31 mm, y en aluminio, 1,02 mm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los espesores son nominales; cada fabricante tiene sus tolerancias, así que si el espesor es crítico pide la medida en milímetros o mídela con un calibre. El acero inoxidable se suele vender con una tabla muy parecida a la del acero. En Europa la chapa se pide directamente en milímetros (0,8, 1, 1,2, 1,5 mm…).</p>
+""",
+        "faq": [
+            ("¿Cuántos milímetros tiene una chapa calibre 18?", "En acero, unos 1,21 mm; en acero galvanizado, 1,31 mm, y en aluminio, 1,02 mm."),
+            ("¿Qué calibre es una chapa de 1 mm?", "En acero, entre la galga 19 (1,06 mm) y la 20 (0,91 mm)."),
+            ("¿Por qué un número de galga más alto es más fino?", "Porque la escala viene del número de pasadas por la laminadora o la hilera: cuantas más pasadas, más fina sale la chapa."),
+        ],
+        "relacionadas": ["pulgadas-a-milimetros", "awg-a-mm2", "cm-pulgadas", "pulgadas-tuberia-a-milimetros"],
+    },
 ]

@@ -5653,4 +5653,82 @@ return r;
         ],
         "relacionadas": ["subida-salarial", "subida-salarial-revision-ipc", "perdida-poder-adquisitivo", "comparar-ofertas-trabajo"],
     },
+{
+        "slug": "tarifa-subtitulado-video",
+        "titulo": "Tarifa de subtitulado: precio y horas por minuto de vídeo",
+        "titulo_seo": "Cuánto cobrar por subtitular un vídeo: precio por minuto y horas de trabajo (calculadora)",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar por subtitular un vídeo, las horas de trabajo que lleva y lo que ganas por hora, o qué tarifa por minuto necesitas.",
+        "palabras": ["tarifa subtitulado", "cuanto cobrar por subtitular", "precio subtitulos por minuto", "cuanto se tarda en subtitular un video", "subtitulado freelance", "precio subtitular video", "tarifa subtitulador"],
+        "intro": "Pon los minutos del vídeo, cuántos minutos de trabajo te lleva cada minuto de vídeo (depende de si transcribes, traduces o solo sincronizas), tu tarifa y lo que quieres ganar por hora.",
+        "campos": [
+            {"id": "min", "etiqueta": "Duración del vídeo", "valor": 30, "paso": "any", "min": 0, "unidad": "minutos"},
+            {"id": "r", "etiqueta": "Minutos de trabajo por cada minuto de vídeo", "valor": 8, "paso": "any", "min": 0.5, "unidad": "min"},
+            {"id": "t", "etiqueta": "Tarifa por minuto de vídeo", "valor": 3, "paso": "any", "min": 0, "unidad": "€/min"},
+            {"id": "obj", "etiqueta": "Lo que quieres ganar por hora de trabajo", "valor": 25, "paso": "any", "min": 0, "unidad": "€/h"},
+        ],
+        "calculo": r"""
+var min = +v.min, r = +v.r, t = +v.t, obj = +v.obj;
+if (!(min > 0 && r > 0)) return "Pon los minutos del vídeo y los minutos de trabajo por minuto de vídeo.";
+var horas = min * r / 60, precio = min * t, res = [["Horas de trabajo", horas, "horas"], ["Precio con tu tarifa", precio, "eur"]];
+if (t > 0) res.push(["Lo que ganas por hora de trabajo", precio / horas, "eur"]);
+if (obj > 0) { var tn = obj * r / 60; res.push(["Tarifa por minuto para ganar tu objetivo", tn, "eur"]); res.push(["Precio total con esa tarifa", tn * min, "eur"]); }
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El subtitulado se cobra casi siempre por minuto de vídeo, pero lo que de verdad cuenta es el tiempo que te lleva: transcribir, partir el texto en subtítulos que se puedan leer, sincronizarlos con la imagen y revisarlo todo. Por eso la calculadora cruza tu tarifa con tu ritmo de trabajo:</p>
+<code class="formula">horas de trabajo = minutos de vídeo × minutos de trabajo por minuto ÷ 60<br>precio = minutos de vídeo × tarifa por minuto<br>ganancia por hora = precio ÷ horas de trabajo<br>tarifa necesaria = objetivo por hora × minutos de trabajo por minuto ÷ 60</code>
+<h2>Ejemplo</h2>
+<p>Un vídeo de 30 minutos a 8 minutos de trabajo por minuto son 4 horas. A 3 €/minuto cobras 90 €, es decir, <strong>22,50 € por hora</strong>. Para ganar 25 € por hora tendrías que cobrar 25 × 8 ÷ 60 = 3,33 € por minuto, 100 € en total.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ritmo cambia mucho según el encargo: si ya tienes la transcripción o una plantilla de subtítulos y solo traduces, irás bastante más rápido que si partes del audio; con varias voces, ruido, mucho texto en pantalla o subtítulos para personas sordas (con efectos de sonido e identificación de hablantes) irás más lento. Mide tu ritmo en un par de encargos y cobra aparte la urgencia o los formatos especiales.</p>
+""",
+        "faq": [
+            ("¿Cuánto se tarda en subtitular un minuto de vídeo?", "Depende del trabajo: solo sincronizar un texto ya hecho es rápido, y transcribir, ajustar y revisar desde cero puede llevar de 5 a 10 minutos o más por minuto de vídeo. Mide tu propio ritmo."),
+            ("¿Cuánto cobrar por subtitular un vídeo?", "Parte de lo que quieres ganar por hora y de tu ritmo: con 8 minutos de trabajo por minuto y 25 €/h, sale a 3,33 € por minuto de vídeo."),
+            ("¿Se cobra lo mismo por traducir subtítulos que por crearlos?", "Normalmente no: se fija una tarifa distinta para cada tipo de encargo, porque el tiempo que llevan es diferente."),
+        ],
+        "relacionadas": ["tarifa-transcripcion-audio", "tarifa-traduccion-palabra", "tarifa-freelance", "tarifa-efectiva-proyecto"],
+    },
+    {
+        "slug": "tarifa-locucion-por-minuto",
+        "titulo": "Cuánto cobrar por una locución",
+        "titulo_seo": "Cuánto cobrar por una locución: precio por minuto terminado, horas de estudio y derechos de uso",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula el precio de una locución según los minutos terminados, las horas de grabación y edición, tu tarifa por hora y el recargo por los derechos de uso.",
+        "palabras": ["cuanto cobrar por una locucion", "tarifa locutor", "precio locucion por minuto", "tarifa voz en off", "presupuesto locucion", "cuanto cobra un locutor", "precio grabar voz", "derechos de uso locucion"],
+        "intro": "Pon los minutos de audio terminado, cuánto tardas en grabar y editar cada minuto, lo que quieres cobrar por hora de trabajo y el recargo que aplicas por los derechos de uso.",
+        "campos": [
+            {"id": "min", "etiqueta": "Minutos de audio terminado", "valor": 10, "paso": "any", "min": 0, "unidad": "minutos"},
+            {"id": "rg", "etiqueta": "Minutos de grabación por minuto terminado", "valor": 15, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "re", "etiqueta": "Minutos de edición por minuto terminado", "valor": 20, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "h", "etiqueta": "Tu tarifa por hora de trabajo", "valor": 40, "paso": "any", "min": 0, "unidad": "€/h"},
+            {"id": "fijo", "etiqueta": "Mínimo o coste fijo por encargo (estudio, gestiones)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "der", "etiqueta": "Recargo por derechos de uso", "valor": 0, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var min = +v.min, rg = +v.rg, re = +v.re, h = +v.h, fijo = +v.fijo || 0, der = +v.der || 0;
+if (!(min > 0)) return "Pon los minutos de audio terminado.";
+if (!(h > 0)) return "Pon tu tarifa por hora.";
+var horas = min * (rg + re) / 60, base = horas * h + fijo, rec = base * der / 100, total = base + rec;
+return [["Horas de trabajo", horas, "horas"], ["Precio del trabajo", base, "eur"], ["Recargo por derechos de uso", rec, "eur"],
+        ["Precio total de la locución", total, "eur"], ["Precio por minuto terminado", total / min, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una locución lleva mucho más tiempo que lo que dura: hay que preparar el texto, grabar varias tomas, limpiar ruidos, cortar respiraciones y entregar en el formato pedido. Además, el precio sube según el uso que se le vaya a dar a la voz (un vídeo interno no vale lo mismo que un anuncio en televisión). La calculadora suma el trabajo y aplica tu recargo por derechos:</p>
+<code class="formula">horas = minutos terminados × (minutos de grabación + minutos de edición) ÷ 60<br>precio del trabajo = horas × tarifa por hora + coste fijo<br>total = precio del trabajo × (1 + recargo ÷ 100)</code>
+<h2>Ejemplo</h2>
+<p>Diez minutos terminados con 15 minutos de grabación y 20 de edición por minuto son 10 × 35 ÷ 60 = 5,83 horas. A 40 €/h, el trabajo vale 233,33 €. Si es para publicidad y aplicas un recargo del 50 % por los derechos, el total es <strong>350 €</strong>, 35 € por minuto terminado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El recargo por derechos lo fijas tú (o lo marcan las tarifas de tu sector o tu asociación): suele depender del medio (internet, radio, televisión), del territorio y del tiempo que se va a emitir. Pon un mínimo por encargo para que las locuciones muy cortas te compensen y deja claras por escrito las revisiones incluidas.</p>
+""",
+        "faq": [
+            ("¿Se cobra la locución por minuto o por hora?", "Las dos formas son habituales. Esta calculadora parte de tus horas reales para que el precio por minuto terminado te compense."),
+            ("¿Qué son los derechos de uso de una locución?", "El permiso para usar la grabación en un medio, un territorio y durante un tiempo. Un anuncio de televisión nacional suele pagar más derechos que un vídeo interno de empresa."),
+            ("¿Cuánto se tarda en grabar un minuto de locución?", "Depende del texto y de la experiencia, pero entre grabar tomas y editar es fácil superar los 30 minutos de trabajo por minuto terminado. Mide tu ritmo."),
+        ],
+        "relacionadas": ["tarifa-freelance", "tarifa-transcripcion-audio", "tarifa-fotografo-sesion", "presupuesto-proyecto-freelance"],
+    },
 ]
