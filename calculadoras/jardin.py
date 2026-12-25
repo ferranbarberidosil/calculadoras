@@ -6094,4 +6094,174 @@ return r;
         ],
         "relacionadas": ["abono-npk", "calibrar-pulverizador-tractor", "estiercol-dosis", "horas-tractor-labrar-hectarea"],
     },
+    {
+        "slug": "riego-a-manta-tiempo",
+        "titulo": "Tiempo de riego a manta o por surcos",
+        "titulo_seo": "Cuántas horas regar a manta o por surcos según la superficie, los litros por segundo y la lámina de agua",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántas horas tarda un riego a manta o por surcos según la superficie, la lámina de agua que quieres dar y el caudal que llega, en litros por segundo.",
+        "palabras": ["riego a manta tiempo", "riego por inundacion horas", "riego por surcos caudal", "litros por segundo riego", "cuanto tarda regar una parcela", "lamina de riego m3 hectarea", "tanda de riego horas"],
+        "intro": "Pon la superficie de la parcela, la lámina de agua que quieres aplicar (en milímetros: 1 mm = 1 litro por m²) y el caudal de la acequia o el hidrante. La eficiencia tiene en cuenta el agua que se pierde por escorrentía y filtración profunda.",
+        "campos": [
+            {"id": "s", "etiqueta": "Superficie de la parcela", "valor": 5000, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "l", "etiqueta": "Lámina de agua útil que quieres dar", "valor": 60, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "q", "etiqueta": "Caudal disponible", "valor": 20, "paso": "any", "min": 0, "unidad": "l/s"},
+            {"id": "ef", "etiqueta": "Eficiencia del riego", "valor": 60, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var s = +v.s, l = +v.l, q = +v.q, ef = +v.ef;
+if (!(s > 0 && l > 0 && q > 0)) return "Pon la superficie, la lámina y el caudal.";
+if (!(ef > 0 && ef <= 100)) return "La eficiencia tiene que estar entre 1 y 100 %.";
+var util = s * l / 1000, bruto = util / (ef / 100), h = bruto * 1000 / (q * 3600);
+var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+if (mm === 60) { hh++; mm = 0; }
+return [["Tiempo de riego", hh + " h " + mm + " min", "texto"], ["Tiempo de riego (horas)", h, "num"],
+        ["Agua que hay que soltar (m³)", bruto, "num"], ["Agua que aprovecha el cultivo (m³)", util, "num"],
+        ["Agua por hectárea (m³/ha)", bruto / s * 10000, "num"], ["Superficie regada por hora (m²)", s / h, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen que necesita la parcela es la superficie por la lámina de agua. Como en el riego por superficie una parte del agua se pierde, se divide entre la eficiencia. El tiempo es ese volumen dividido entre el caudal:</p>
+<code class="formula">agua útil (m³) = superficie (m²) × lámina (mm) ÷ 1.000<br>agua a soltar = agua útil ÷ eficiencia<br>horas = agua a soltar (m³) × 1.000 ÷ (caudal (l/s) × 3.600)</code>
+<h2>Ejemplo</h2>
+<p>Para dar 60 mm útiles a 5.000 m² hacen falta 300 m³. Con una eficiencia del 60 % hay que soltar 500 m³. Con 20 l/s (72 m³ por hora) el riego dura 500 ÷ 72 = <strong>6,9 horas, unas 6 h 57 min</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La eficiencia del riego a manta suele estar entre el 50 y el 70 %, y la de surcos bien nivelados puede llegar al 70-75 %. Una lámina de 50-80 mm es típica para un riego de superficie; dar más de lo que el suelo puede retener solo lava abono hacia abajo. Si riegas por turnos de una comunidad de regantes, compara el tiempo con la tanda que te asignan.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros cúbicos son un riego a manta por hectárea?", "Con una lámina útil de 60 mm y una eficiencia del 60 %, unos 1.000 m³ por hectárea en cada riego."),
+            ("¿Qué es la lámina de riego?", "La altura de agua que se aplica sobre el terreno. Un milímetro equivale a un litro por metro cuadrado o a 10 m³ por hectárea."),
+            ("¿Cómo sé el caudal de mi acequia?", "Se puede estimar con un aforador o midiendo la velocidad de un flotador y la sección del cauce. Las comunidades de regantes suelen dar el caudal de cada toma."),
+        ],
+        "relacionadas": ["necesidades-riego-eto", "evapotranspiracion-riego-hargreaves", "caudal-bomba-riego-altura", "pendiente-terreno-riego"],
+    },
+    {
+        "slug": "dosis-semilla-cereal-kg-ha",
+        "titulo": "Dosis de siembra de cereal en kg/ha",
+        "titulo_seo": "Kilos de semilla por hectárea: dosis de siembra de trigo, cebada o avena según las plantas por m² y el peso de mil granos",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los kilos de semilla por hectárea para sembrar trigo, cebada, avena u otro cultivo según las plantas por m², el peso de mil granos y la germinación.",
+        "palabras": ["dosis de siembra trigo", "kilos de semilla por hectarea", "dosis siembra cebada", "peso mil granos siembra", "calcular dosis de siembra", "semillas por metro cuadrado cereal", "kg semilla ha"],
+        "intro": "Pon cuántas plantas quieres por metro cuadrado, el peso de mil granos de tu semilla (viene en la etiqueta del saco certificado o se pesa), su germinación y qué porcentaje de las semillas crees que llegarán a nacer en tu campo.",
+        "campos": [
+            {"id": "p", "etiqueta": "Plantas que quieres por m²", "valor": 300, "paso": "any", "min": 0},
+            {"id": "pmg", "etiqueta": "Peso de mil granos", "valor": 45, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "g", "etiqueta": "Germinación de la semilla", "valor": 95, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "n", "etiqueta": "Nascencia en el campo", "valor": 85, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "ha", "etiqueta": "Superficie a sembrar", "valor": 10, "paso": "any", "min": 0, "unidad": "ha"},
+            {"id": "sc", "etiqueta": "Peso de cada saco", "valor": 25, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var p = +v.p, pmg = +v.pmg, g = +v.g, n = +v.n, ha = +v.ha, sc = +v.sc;
+if (!(p > 0 && pmg > 0)) return "Pon las plantas por m² y el peso de mil granos.";
+if (!(g > 0 && g <= 100 && n > 0 && n <= 100)) return "La germinación y la nascencia tienen que estar entre 1 y 100 %.";
+var sem = p / (g / 100) / (n / 100), kgha = sem * pmg / 100;
+var r = [["Dosis de siembra (kg/ha)", kgha, "num"], ["Semillas por m²", sem, "num"], ["Gramos por m²", kgha / 10, "num"]];
+if (ha > 0) { r.push(["Semilla total (kg)", kgha * ha, "num"]); if (sc > 0) r.push(["Sacos", Math.ceil(kgha * ha / sc), "int"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para que nazcan las plantas que quieres hay que sembrar más semillas, porque no todas germinan y algunas se pierden en el campo (terrones, sequía, pájaros, plagas). El peso de mil granos (PMG) convierte las semillas en kilos:</p>
+<code class="formula">semillas/m² = plantas/m² ÷ (germinación × nascencia)<br>kg/ha = semillas/m² × PMG (g) ÷ 100</code>
+<h2>Ejemplo</h2>
+<p>Para 300 plantas/m² de trigo con un PMG de 45 g, una germinación del 95 % y una nascencia del 85 % hay que sembrar 300 ÷ (0,95 × 0,85) = 371,5 semillas/m². Son 371,5 × 45 ÷ 100 = <strong>167 kg/ha</strong>, 1.672 kg para 10 hectáreas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación, el trigo y la cebada se siembran en España entre 250 y 450 semillas por m² según la zona, la fecha y si es de secano o regadío; las siembras tardías y los suelos pobres piden más. El PMG cambia mucho entre variedades y lotes (de 35 a 55 g en trigo), así que usar una dosis fija en kilos sin mirarlo puede dejarte con muchas más o muchas menos plantas de las previstas. Para semilla propia, haz una prueba de germinación antes.</p>
+""",
+        "faq": [
+            ("¿Cómo se mide el peso de mil granos?", "Cuenta 4 grupos de 100 semillas, pésalos, haz la media y multiplícala por 10. El de la semilla certificada viene en la etiqueta."),
+            ("¿Cuántos kilos de trigo se siembran por hectárea?", "Suelen ser de 140 a 220 kg/ha, pero lo correcto es calcularlo con las plantas que quieres y el peso de mil granos de tu lote."),
+            ("¿Qué nascencia pongo?", "Con buena preparación del suelo y humedad, un 85-90 %. En siembra directa, con terrones o con tempero escaso, mejor un 70-80 %."),
+        ],
+        "relacionadas": ["densidad-siembra-cultivos", "rendimiento-cosecha-hectarea", "calibrar-abonadora", "horas-tractor-labrar-hectarea"],
+    },
+    {
+        "slug": "unidades-fertilizantes-kilos-abono",
+        "titulo": "Unidades fertilizantes a kilos de abono",
+        "titulo_seo": "Pasar unidades fertilizantes (UF) de N, P y K a kilos de abono por hectárea",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos kilos de abono comercial (urea, 15-15-15, nitrato...) hacen falta por hectárea para aportar las unidades fertilizantes de N, P₂O₅ y K₂O que necesitas.",
+        "palabras": ["unidades fertilizantes", "unidades fertilizantes a kilos", "uf nitrogeno hectarea", "kilos de urea por hectarea", "calcular abonado 15 15 15", "unidades de nitrogeno abono", "riqueza abono npk"],
+        "intro": "Pon las unidades fertilizantes por hectárea que necesita tu cultivo (1 UF = 1 kg de nutriente), la riqueza del abono (los tres números del saco) y en qué nutriente te quieres basar para la dosis.",
+        "campos": [
+            {"id": "un", "etiqueta": "Unidades de nitrógeno (N) que necesitas", "valor": 120, "paso": "any", "min": 0, "unidad": "UF/ha"},
+            {"id": "up", "etiqueta": "Unidades de fósforo (P₂O₅) que necesitas", "valor": 60, "paso": "any", "min": 0, "unidad": "UF/ha"},
+            {"id": "uk", "etiqueta": "Unidades de potasio (K₂O) que necesitas", "valor": 60, "paso": "any", "min": 0, "unidad": "UF/ha"},
+            {"id": "rn", "etiqueta": "Riqueza del abono en N", "valor": 15, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "rp", "etiqueta": "Riqueza del abono en P₂O₅", "valor": 15, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "rk", "etiqueta": "Riqueza del abono en K₂O", "valor": 15, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "ref", "etiqueta": "Calcular la dosis según", "tipo": "opciones", "valor": "p", "opciones": [("n", "El nitrógeno"), ("p", "El fósforo"), ("k", "El potasio")]},
+            {"id": "ha", "etiqueta": "Superficie", "valor": 5, "paso": "any", "min": 0, "unidad": "ha"},
+        ],
+        "calculo": r"""
+var u = {n: +v.un, p: +v.up, k: +v.uk}, rq = {n: +v.rn, p: +v.rp, k: +v.rk}, ha = +v.ha, ref = v.ref;
+if (!(rq[ref] > 0)) return "El abono no tiene ese nutriente: elige otro para calcular la dosis.";
+if (!(u[ref] > 0)) return "Pon las unidades que necesitas del nutriente elegido.";
+var kg = u[ref] / rq[ref] * 100, nom = {n: "N", p: "P₂O₅", k: "K₂O"};
+var r = [["Abono por hectárea (kg)", kg, "num"]];
+if (ha > 0) r.push(["Abono para toda la superficie (kg)", kg * ha, "num"]);
+["n", "p", "k"].forEach(function (x) {
+  var ap = kg * rq[x] / 100;
+  r.push(["Aporta de " + nom[x] + " (UF/ha)", ap, "num"]);
+  if (x !== ref && u[x] > 0) r.push(["Falta (−) o sobra (+) de " + nom[x] + " (UF/ha)", ap - u[x], "num"]);
+});
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una unidad fertilizante (UF) es un kilo de nutriente: de nitrógeno (N), de fósforo expresado como P₂O₅ o de potasio expresado como K₂O. La riqueza del abono, los tres números del saco, dice cuántos kilos de cada uno hay en 100 kg de producto. Por eso:</p>
+<code class="formula">kg de abono por ha = UF necesarias ÷ riqueza (%) × 100<br>UF que aporta = kg de abono × riqueza (%) ÷ 100</code>
+<h2>Ejemplo</h2>
+<p>Para aportar 60 UF de fósforo con un 15-15-15 hacen falta 60 ÷ 15 × 100 = <strong>400 kg/ha</strong>. Esos 400 kg también aportan 60 UF de N y 60 de K₂O, así que si el cultivo necesita 120 UF de N faltan 60, que se pueden dar en cobertera: con urea (46 % N) serían 60 ÷ 46 × 100 = 130 kg/ha.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo habitual es calcular el abono de fondo según el fósforo o el potasio, que se mueven poco en el suelo, y completar el nitrógeno en una o varias coberteras. Las unidades que necesita cada cultivo dependen de la cosecha esperada y de un análisis de suelo. En las zonas vulnerables a la contaminación por nitratos hay límites máximos de nitrógeno por hectárea que fija cada comunidad autónoma.</p>
+""",
+        "faq": [
+            ("¿Qué es una unidad fertilizante?", "Un kilo de nutriente puro: de N, de P₂O₅ o de K₂O. 100 kg de urea al 46 % aportan 46 UF de nitrógeno."),
+            ("¿Cuántos kilos de urea son 100 unidades de nitrógeno?", "100 ÷ 46 × 100 = 217 kg de urea."),
+            ("¿Por qué el fósforo se expresa como P₂O₅?", "Por costumbre y por la normativa de abonos. Para pasarlo a fósforo puro (P) se multiplica por 0,436, y el K₂O a potasio (K), por 0,83."),
+        ],
+        "relacionadas": ["abono-npk", "calibrar-abonadora", "fertirrigacion-dosis-abono", "estiercol-dosis"],
+    },
+    {
+        "slug": "postes-espaldera-vina",
+        "titulo": "Materiales para una espaldera de viña o frutales",
+        "titulo_seo": "Cuántos postes, alambre y tensores necesito para una espaldera de viña o frutales",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los postes de cabecera e intermedios, los metros y kilos de alambre, los tensores y los anclajes de una espaldera de viña, olivar en seto o frutales.",
+        "palabras": ["espaldera viña materiales", "postes espaldera", "alambre espaldera viña", "cuantos postes por hectarea viña", "calcular espaldera", "espaldera frutales", "tensores alambre viña"],
+        "intro": "Pon cuántas filas tienes, su longitud, cada cuántos metros va un poste y cuántos alambres llevará la espaldera (por ejemplo, uno de formación y dos o tres pares para la vegetación).",
+        "campos": [
+            {"id": "f", "etiqueta": "Número de filas", "valor": 20, "paso": 1, "min": 1},
+            {"id": "l", "etiqueta": "Longitud de cada fila", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "s", "etiqueta": "Separación entre postes", "valor": 6, "paso": "any", "min": 0.5, "unidad": "m"},
+            {"id": "al", "etiqueta": "Alambres por fila", "valor": 5, "paso": 1, "min": 1},
+            {"id": "d", "etiqueta": "Diámetro del alambre", "tipo": "opciones", "valor": "2.7", "opciones": [("2.2", "2,2 mm"), ("2.5", "2,5 mm"), ("2.7", "2,7 mm"), ("3", "3 mm"), ("3.5", "3,5 mm")]},
+        ],
+        "calculo": r"""
+var f = Math.round(+v.f), l = +v.l, s = +v.s, al = Math.round(+v.al), d = +v.d;
+if (!(f >= 1 && l > 0 && s > 0 && al >= 1)) return "Pon las filas, la longitud, la separación y los alambres.";
+var tramos = Math.ceil(l / s), inter = Math.max(0, tramos - 1) * f, cab = 2 * f;
+var m = f * al * (l + 4) * 1.03, kgm = Math.PI * Math.pow(d / 2000, 2) * 7850;
+return [["Postes de cabecera (extremos)", cab, "int"], ["Postes intermedios", inter, "int"], ["Postes en total", cab + inter, "int"],
+        ["Alambre (m)", m, "num"], ["Alambre (kg)", m * kgm, "num"], ["Tensores", f * al, "int"],
+        ["Anclajes o vientos para las cabeceras", cab, "int"], ["Separación real entre postes (m)", l / tramos, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada fila lleva un poste fuerte en cada extremo (cabecera), atado a un anclaje enterrado, y postes intermedios repartidos a la misma distancia. El alambre recorre la fila entera tantas veces como alambres tenga, con unos 2 m más en cada extremo para atarlo y un 3 % para la tensión y los empalmes:</p>
+<code class="formula">postes intermedios por fila = ⌈longitud ÷ separación⌉ − 1<br>alambre (m) = filas × alambres × (longitud + 4) × 1,03<br>kg de alambre = metros × π × (diámetro ÷ 2)² × 7.850 kg/m³</code>
+<h2>Ejemplo</h2>
+<p>Con 20 filas de 100 m, postes cada 6 m y 5 alambres hacen falta 40 postes de cabecera y 16 intermedios por fila (320 en total), es decir, 360 postes. El alambre son 20 × 5 × 104 × 1,03 = 10.712 m; de 2,7 mm de diámetro pesa unos 45 g por metro, <strong>unos 481 kg</strong>. Se necesitan 100 tensores y 40 anclajes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En viña los postes intermedios suelen ir cada 5 a 7 m (una cada 4-6 cepas). Los alambres de carga, que sostienen el peso de la cosecha, conviene que sean más gruesos (2,7-3 mm) y los de vegetación pueden ser más finos. El peso de alambre es el teórico del acero; los rollos comerciales de alambre galvanizado o de alta resistencia pueden dar algo más o menos metros por kilo, así que compruébalo en la etiqueta.</p>
+""",
+        "faq": [
+            ("¿Cada cuántos metros se ponen los postes de una espaldera?", "En viña, entre 5 y 7 m. Con mucho viento o cargas pesadas, mejor más juntos."),
+            ("¿Cuántos postes hacen falta por hectárea de viña?", "Con calles de 2,5 m y postes cada 6 m, unos 700-750 postes por hectárea, contando las cabeceras."),
+            ("¿Qué alambre se usa para la espaldera?", "Alambre galvanizado o de aleación zinc-aluminio de 2,2 a 3 mm, o alambre de alta resistencia, que se estira menos y necesita menos tensado."),
+        ],
+        "relacionadas": ["cepas-vina-hectarea", "marco-plantacion", "vallado-finca", "tutores-tomateras-canas"],
+    },
 ]

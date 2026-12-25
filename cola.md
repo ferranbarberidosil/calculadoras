@@ -27,14 +27,22 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] riego-a-manta-tiempo — horas de riego a manta o por surcos según la superficie, la lámina de agua y el caudal (jardin-y-campo)
-- [ ] dosis-semilla-cereal-kg-ha — kilos de semilla por hectárea de cereal según las plantas por m², el peso de mil granos y la germinación (jardin-y-campo)
-- [ ] unidades-fertilizantes-kilos-abono — kilos de abono comercial para aportar unas unidades fertilizantes de N, P y K (jardin-y-campo)
-- [ ] postes-espaldera-vina — postes, alambre y tensores para una espaldera de viña o frutales (jardin-y-campo)
-- [ ] factor-caida-escalada — factor de caída y altura de la caída en escalada según la cuerda y la distancia al seguro (deporte-y-entrenamiento)
+- [ ] test-astrand-bicicleta — VO2 máx con el test de Åstrand-Rhyming en bicicleta según la potencia y el pulso (deporte-y-entrenamiento)
+- [ ] potencia-critica-ciclismo — potencia crítica y W' a partir de dos pruebas contrarreloj de distinta duración (deporte-y-entrenamiento)
+- [ ] velocidad-critica-running — velocidad crítica y reserva anaeróbica con dos tiempos de carrera (deporte-y-entrenamiento)
+- [ ] indice-wilks-powerlifting — puntos Wilks de powerlifting según el total y el peso corporal (deporte-y-entrenamiento)
+- [ ] coste-gasoil-tractor-hectarea — litros de gasóleo y coste por hectárea de una labor según la potencia del tractor y el rendimiento (jardin-y-campo)
+- [ ] volumen-caldo-copa-trv — litros de caldo por hectárea en frutales u olivar según el volumen de copa (método TRV) (jardin-y-campo)
+- [ ] horas-frio-frutales — horas frío acumuladas por un frutal a partir de las temperaturas horarias o medias (jardin-y-campo)
+- [ ] hipoteca-diferencial-ahorro — cuánto ahorras si el banco te baja el diferencial de la hipoteca variable (prestamos-e-hipotecas)
 
 ## Hechas
 
+- [x] riego-a-manta-tiempo — publicada el 2026-12-25
+- [x] dosis-semilla-cereal-kg-ha — publicada el 2026-12-25
+- [x] unidades-fertilizantes-kilos-abono — publicada el 2026-12-25
+- [x] postes-espaldera-vina — publicada el 2026-12-25
+- [x] factor-caida-escalada — publicada el 2026-12-25
 - [x] hipoteca-ahorro-acortar-plazo — publicada el 2026-12-25
 - [x] test-balke-15-minutos — publicada el 2026-12-25
 - [x] test-wingate-potencia — publicada el 2026-12-25

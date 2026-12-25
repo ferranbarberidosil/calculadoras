@@ -298,3 +298,4 @@
 | 2026-12-25 | 0 (fin de la tanda: 15 publicadas en total; añadidas 7 ideas nuevas a cola.md) | 1511 |
 | 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Deporte: ETo con la fórmula de Hargreaves, calibrar un pulverizador, integral de luz diaria (DLI), test de Cooper nadando y tiempo de reacción con la regla; añadidas 9 ideas nuevas a cola.md) | 1516 |
 | 2026-12-25 | 5 (publicadas directamente, Préstamos, Deporte y Jardín: intereses que ahorras por cada año que acortas la hipoteca, test de Balke de 15 minutos, test de Wingate, test Yo-Yo intermitente y calibrar una abonadora) | 1521 |
+| 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Deporte: tiempo de riego a manta, dosis de siembra de cereal en kg/ha, unidades fertilizantes a kilos de abono, materiales de una espaldera de viña y factor de caída en escalada; añadidas 8 ideas nuevas a cola.md) | 1526 |

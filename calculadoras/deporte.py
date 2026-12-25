@@ -5804,4 +5804,43 @@ return [["VO2 máx estimado (ml/kg/min)", vo2, "num"], ["Idas y vueltas de 40 m 
         ],
         "relacionadas": ["test-course-navette", "vo2max-cooper", "vam-test-pista", "test-balke-15-minutos"],
     },
+    {
+        "slug": "factor-caida-escalada",
+        "titulo": "Factor de caída en escalada",
+        "titulo_seo": "Calculadora del factor de caída en escalada: altura de la caída y gravedad según la cuerda",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el factor de caída y la altura de la caída en escalada según lo que has subido por encima del último seguro y la cuerda que hay entre tú y el asegurador.",
+        "palabras": ["factor de caida", "factor de caida escalada", "calcular factor de caida", "caida factor 2", "altura caida escalada", "fuerza de choque cuerda", "caida de primero escalada"],
+        "intro": "Pon cuántos metros estás por encima del último seguro (o de la reunión si no has puesto ninguno), la cuerda que hay desplegada entre tú y el asegurador y la comba que deja este.",
+        "campos": [
+            {"id": "h", "etiqueta": "Distancia por encima del último seguro", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "c", "etiqueta": "Cuerda entre tú y el asegurador", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "k", "etiqueta": "Comba que deja el asegurador", "valor": 0.5, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var h = +v.h, c = +v.c, k = +v.k;
+if (!(c > 0)) return "Pon los metros de cuerda desplegada.";
+if (!(h >= 0 && k >= 0)) return "Las distancias no pueden ser negativas.";
+var caida = 2 * h + k, cu = c + k, f = caida / cu;
+var g = f <= 0.3 ? "Caída suave" : f <= 0.7 ? "Caída moderada" : f <= 1.2 ? "Caída dura" : "Caída muy dura: riesgo alto para el material y el asegurador";
+return [["Factor de caída", f, "num"], ["Altura de la caída sin contar el estiramiento (m)", caida, "num"],
+        ["Valoración", g, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cuando un escalador cae de primero, cae el doble de lo que ha subido por encima del último seguro, más la comba. La cuerda frena la caída estirándose, y cuanta más cuerda haya desplegada, más energía puede absorber. El factor de caída compara las dos cosas:</p>
+<code class="formula">altura de la caída = 2 × distancia sobre el seguro + comba<br>factor de caída = altura de la caída ÷ cuerda desplegada</code>
+<p>En escalada con cuerda dinámica el factor va de 0 a 2. El máximo, factor 2, se da al caer por debajo de la reunión sin haber puesto ningún seguro: se cae el doble de la cuerda que hay.</p>
+<h2>Ejemplo</h2>
+<p>Si estás 2 m por encima de una chapa con 10 m de cuerda y el asegurador deja 0,5 m de comba, caes 2 × 2 + 0,5 = 4,5 m sobre 10,5 m de cuerda: un <strong>factor de 0,43</strong>. En cambio, si estás 2 m por encima de la reunión sin ningún seguro y sin comba, caes 4 m con solo 2 m de cuerda: factor 2, el máximo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La fuerza que reciben el escalador, el seguro y el asegurador depende del factor de caída, no de la altura: una caída larga con mucha cuerda puede ser más suave que una corta cerca de la reunión. Por eso conviene poner un seguro pronto al salir de una reunión. La norma UNE-EN 892 ensaya las cuerdas simples con una masa de 80 kg y un factor de caída de unos 1,77, y exige que la fuerza de choque de la primera caída no pase de 12 kN. El cálculo no cuenta el roce de la cuerda en los mosquetones y la roca, que hace que la caída real sea más dura. En vía ferrata, sin cuerda dinámica, los factores pueden ser mucho mayores que 2 y hace falta un disipador de energía.</p>
+""",
+        "faq": [
+            ("¿Qué es una caída de factor 2?", "La más dura posible en escalada con cuerda: caer por debajo de la reunión sin ningún seguro intermedio, recorriendo el doble de la cuerda desplegada."),
+            ("¿Una caída más larga es siempre peor?", "No. Con mucha cuerda desplegada, una caída larga puede tener un factor bajo y ser suave. Lo que manda es el factor de caída."),
+            ("¿Cómo se reduce el factor de caída?", "Poniendo un seguro poco después de salir de la reunión, asegurando con algo de dinamismo y evitando roces fuertes de la cuerda."),
+        ],
+        "relacionadas": ["escalada-grados-conversion", "tiempo-escalada-via-ferrata", "calorias-escalada-rocodromo"],
+    },
 ]
