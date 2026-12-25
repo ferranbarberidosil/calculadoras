@@ -4823,4 +4823,153 @@ return r;
         ],
         "relacionadas": ["coste-por-pagina-impresora", "consumo-aparatos-en-espera", "consumo-ordenador", "consumo-impresora-3d"],
     },
+    {
+        "slug": "consumo-monitor-anual",
+        "titulo": "Calculadora de consumo de un monitor",
+        "titulo_seo": "Cuánta luz gasta un monitor de ordenador al año según las pulgadas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año un monitor de ordenador según las pulgadas, la resolución, el brillo y las horas de uso al día.",
+        "palabras": ["cuanto consume un monitor", "consumo monitor 27 pulgadas", "cuanta luz gasta un monitor", "vatios monitor ordenador", "consumo monitor al año", "consumo monitor 24 pulgadas"],
+        "intro": "Elige el tamaño del monitor o pon los vatios de la etiqueta energética, el brillo al que lo usas y las horas al día que está encendido. El resto del tiempo cuenta como apagado en espera.",
+        "campos": [
+            {"id": "t", "etiqueta": "Monitor", "tipo": "opciones", "valor": "24",
+             "opciones": [("16", "22 a 24 pulgadas Full HD (unos 16 W)"), ("24", "27 pulgadas QHD (unos 24 W)"), ("35", "27 a 28 pulgadas 4K (unos 35 W)"), ("40", "32 pulgadas 4K o ultrapanorámico de 34 pulgadas (unos 40 W)"), ("55", "Gaming de alta frecuencia o 49 pulgadas (unos 55 W)"), ("propio", "Mis propios vatios")]},
+            {"id": "w", "etiqueta": "Vatios del monitor", "valor": 24, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"t": {"16": None, "24": None, "35": None, "40": None, "55": None, "propio": "Vatios del monitor (etiqueta energética)"}}},
+            {"id": "b", "etiqueta": "Brillo al que lo usas", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "h", "etiqueta": "Horas al día encendido", "valor": 8, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "d", "etiqueta": "Días de uso a la semana", "valor": 5, "paso": 1, "min": 0, "max": 7},
+            {"id": "we", "etiqueta": "Consumo en espera", "valor": 0.3, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w0 = v.t === "propio" ? v.w : Number(v.t);
+if (!(w0 > 0)) return "Pon los vatios del monitor.";
+if (!(v.b >= 0) || v.b > 100) return "Pon el brillo, entre 0 y 100 %.";
+if (!(v.h >= 0) || v.h > 24) return "Pon las horas al día, entre 0 y 24.";
+var dias = Math.min(7, Math.max(0, v.d || 0)) * 365 / 7;
+var w = w0 * (0.4 + 0.6 * v.b / 100);
+var hOn = v.h * dias, hEsp = 8760 - hOn;
+var kOn = w * hOn / 1000, kEsp = (v.we || 0) * hEsp / 1000, k = kOn + kEsp;
+if (!(k > 0)) return "Pon las horas de uso o el consumo en espera.";
+var r = [["Consumo al año (kWh)", k, "num"], ["Encendido (kWh al año)", kOn, "num"], ["En espera (kWh al año)", kEsp, "num"],
+         ["Potencia media con ese brillo (W)", w, "num"], ["Horas encendido al año", hOn, "int"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un monitor gasta sobre todo en la retroiluminación, así que su consumo depende del tamaño, la resolución y el brillo. La etiqueta energética da el consumo con la imagen de prueba y el brillo de fábrica; con el brillo al mínimo baja a algo menos de la mitad y al máximo sube bastante.</p>
+<code class="formula">potencia con tu brillo = vatios × (0,4 + 0,6 × brillo ÷ 100)<br>kWh al año = potencia × horas al día × días al año ÷ 1.000 + espera × horas apagado ÷ 1.000</code>
+<p>Los vatios de cada tamaño son valores medios de monitores LED actuales: unos 16 W uno de 24 pulgadas Full HD, 24 W uno de 27 pulgadas QHD, 35 W uno de 27 a 28 pulgadas 4K, 40 W uno de 32 pulgadas 4K o de 34 ultrapanorámico y 55 W uno de gaming grande. Los días por semana se pasan a días al año (5 días son unos 261 al año).</p>
+<h2>Ejemplo</h2>
+<p>Un monitor de 27 pulgadas QHD al 50 % de brillo gasta 24 × (0,4 + 0,3) = 16,8 W. Encendido 8 horas, 5 días a la semana (2.086 horas al año), son 35 kWh; en espera a 0,3 W el resto de horas, 2 kWh más. En total, <strong>unos 37 kWh al año</strong>, unos 5,55 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un monitor gasta poco comparado con el ordenador, sobre todo si es de gaming. Bajar el brillo, que en interiores suele bastar con un 30 a 50 %, y que se apague solo cuando no lo usas es lo que más ahorra. Para saber el consumo exacto, mira la etiqueta energética del monitor o mídelo con un medidor de enchufe.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume un monitor de 27 pulgadas?", "Un 27 pulgadas QHD gasta de 18 a 30 W según el brillo; usado 8 horas al día entre semana, unos 35 a 45 kWh al año, de 5 a 7 €."),
+            ("¿Gasta mucho un monitor 4K?", "Algo más que uno Full HD del mismo tamaño: de 30 a 45 W. La diferencia al año suele ser de 3 a 6 €."),
+            ("¿Cuánto gasta un monitor apagado?", "En espera, menos de 0,5 W: unos 3 a 4 kWh al año si está siempre enchufado, menos de 1 €."),
+        ],
+        "relacionadas": ["consumo-ordenador", "consumo-televisor-pulgadas", "consumo-aparatos-en-espera", "consumo-consola-anual"],
+    },
+    {
+        "slug": "consumo-cargador-movil-anual",
+        "titulo": "Calculadora de consumo al cargar el móvil",
+        "titulo_seo": "Cuánta luz gasta cargar el móvil, la tableta o el reloj al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año cargar el móvil, la tableta, el reloj o el portátil según la batería que gastas cada día.",
+        "palabras": ["cuanto gasta cargar el movil", "consumo cargar movil al año", "cuanta luz gasta un cargador", "cargador enchufado sin movil consumo", "coste cargar movil", "cuanto cuesta cargar una tablet"],
+        "intro": "Elige el aparato, cuánta batería gastas al día y cuántos aparatos iguales cargas. Si dejas el cargador enchufado sin nada, pon las horas que pasa así.",
+        "campos": [
+            {"id": "t", "etiqueta": "Aparato", "tipo": "opciones", "valor": "18",
+             "opciones": [("18", "Móvil (batería de unos 18 Wh, 4.700 mAh)"), ("30", "Tableta (unos 30 Wh)"), ("1.2", "Reloj inteligente (unos 1,2 Wh)"), ("2", "Auriculares inalámbricos con su caja (unos 2 Wh)"), ("55", "Portátil (unos 55 Wh)"), ("propio", "Otra batería")]},
+            {"id": "wh", "etiqueta": "Capacidad de la batería", "valor": 18, "paso": "any", "min": 0, "unidad": "Wh",
+             "segun": {"t": {"18": None, "30": None, "1.2": None, "2": None, "55": None, "propio": "Capacidad de la batería (Wh)"}},
+             "ayuda": "Si viene en mAh: Wh = mAh × 3,85 ÷ 1.000."},
+            {"id": "pc", "etiqueta": "Batería que gastas al día", "valor": 80, "paso": "any", "min": 0, "unidad": "%",
+             "ayuda": "Si lo cargas entero cada día, 100 %; si una vez cada dos días, 50 %."},
+            {"id": "n", "etiqueta": "Aparatos iguales", "valor": 1, "paso": 1, "min": 1},
+            {"id": "hv", "etiqueta": "Horas al día con el cargador enchufado sin cargar", "valor": 12, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var wh = v.t === "propio" ? v.wh : Number(v.t);
+if (!(wh > 0)) return "Pon la capacidad de la batería.";
+if (!(v.pc >= 0)) return "Pon la batería que gastas al día.";
+if (!(v.hv >= 0) || v.hv > 24) return "Pon las horas sin cargar, entre 0 y 24.";
+var n = v.n >= 1 ? Math.round(v.n) : 1;
+var kc = wh * v.pc / 100 / 0.8 * 365 / 1000 * n, kv = 0.1 * v.hv * 365 / 1000 * n, k = kc + kv;
+if (!(k > 0)) return "Pon la batería que gastas al día.";
+var r = [["Consumo al año (kWh)", k, "num"], ["Cargando (kWh al año)", kc, "num"], ["Cargador enchufado sin nada (kWh al año)", kv, "num"],
+         ["Energía de la red por carga diaria (Wh)", wh * v.pc / 100 / 0.8, "num"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste por cada carga completa", wh / 0.8 / 1000 * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La energía que se gasta es la que entra en la batería más lo que se pierde en el cargador y en el propio aparato, que se calienta un poco: con un cargador moderno se aprovecha alrededor del 80 %. A eso se suma lo poco que gasta el cargador enchufado sin nada, que en los cargadores actuales es de 0,1 W o menos.</p>
+<code class="formula">Wh de la red al día = capacidad (Wh) × % gastado ÷ 100 ÷ 0,8<br>kWh al año = Wh al día × 365 ÷ 1.000 + 0,1 W × horas sin cargar × 365 ÷ 1.000</code>
+<p>Si la batería viene en mAh, se pasa a Wh multiplicando por el voltaje de la batería (unos 3,85 V en los móviles) y dividiendo entre 1.000: 4.700 mAh son unos 18 Wh.</p>
+<h2>Ejemplo</h2>
+<p>Un móvil de 18 Wh del que gastas el 80 % cada día necesita 18 × 0,8 ÷ 0,8 = 18 Wh de la red al día, 6,6 kWh al año. El cargador enchufado sin nada 12 horas al día suma 0,4 kWh. En total, <strong>unos 7 kWh al año</strong>, poco más de 1 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cargar el móvil es de lo más barato de la casa: una carga completa cuesta menos de medio céntimo. Lo que más alarga la vida de la batería no es ahorrar luz, sino no tenerla siempre al 100 % ni dejarla llegar a 0 y no cargarla al sol o con calor. La carga inalámbrica pierde algo más de energía, del 20 al 40 % más que con cable.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta cargar el móvil un año?", "Cargándolo entero cada día, entre 1 y 1,50 € al año a 0,15 €/kWh: unos 7 a 9 kWh."),
+            ("¿Gasta luz el cargador enchufado sin el móvil?", "Muy poca: los cargadores actuales gastan 0,1 W o menos sin nada conectado, menos de 1 kWh al año."),
+            ("¿Cuánto cuesta cargar una tableta o un portátil?", "Una carga completa de una tableta de 30 Wh cuesta medio céntimo y la de un portátil de 55 Wh, un céntimo."),
+        ],
+        "relacionadas": ["ciclos-carga-bateria-vida", "consumo-aparatos-en-espera", "consumo-ordenador", "consumo-router-wifi-anual"],
+    },
+    {
+        "slug": "consumo-altavoz-inteligente-anual",
+        "titulo": "Calculadora de consumo de un altavoz inteligente",
+        "titulo_seo": "Cuánta luz gasta un altavoz inteligente o asistente de voz al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gastan al año los altavoces inteligentes y asistentes de voz siempre enchufados, en espera y con música.",
+        "palabras": ["cuanto consume un altavoz inteligente", "consumo alexa al año", "cuanta luz gasta un echo dot", "consumo google nest al año", "asistente de voz consumo", "altavoz inteligente siempre enchufado"],
+        "intro": "Elige el tipo de altavoz, cuántos tienes iguales y cuántas horas al día suenan con música o radio. El resto del tiempo están escuchando en espera.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de altavoz", "tipo": "opciones", "valor": "p",
+             "opciones": [("p", "Pequeño (tipo Echo Dot o Nest Mini): 1,5 W en espera, 3 W con música"), ("m", "Mediano (tipo Echo o Nest Audio): 2,5 W en espera, 6 W con música"), ("s", "Con pantalla (tipo Echo Show o Nest Hub): 4 W en espera, 8 W con música"), ("g", "Grande o barra de sonido inteligente: 4 W en espera, 15 W con música"), ("propio", "Mis propios vatios")]},
+            {"id": "we", "etiqueta": "Vatios en espera", "valor": 2, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"t": {"p": None, "m": None, "s": None, "g": None, "propio": "Vatios en espera"}}},
+            {"id": "wm", "etiqueta": "Vatios con música", "valor": 5, "paso": "any", "min": 0, "unidad": "W",
+             "segun": {"t": {"p": None, "m": None, "s": None, "g": None, "propio": "Vatios con música"}}},
+            {"id": "n", "etiqueta": "Altavoces iguales", "valor": 1, "paso": 1, "min": 1},
+            {"id": "hm", "etiqueta": "Horas al día con música o radio", "valor": 2, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var d = {p: [1.5, 3], m: [2.5, 6], s: [4, 8], g: [4, 15]}[v.t];
+if (v.t === "propio") d = [v.we, v.wm];
+if (!d || !(d[0] >= 0) || !(d[1] >= 0) || !(d[0] + d[1] > 0)) return "Pon los vatios del altavoz.";
+if (!(v.hm >= 0) || v.hm > 24) return "Pon las horas con música, entre 0 y 24.";
+var n = v.n >= 1 ? Math.round(v.n) : 1;
+var ke = d[0] * (24 - v.hm) * 365 / 1000 * n, km = d[1] * v.hm * 365 / 1000 * n, k = ke + km;
+var r = [["Consumo al año (kWh)", k, "num"], ["En espera (kWh al año)", ke, "num"], ["Con música (kWh al año)", km, "num"],
+         ["Parte del gasto en espera", k > 0 ? ke / k * 100 : 0, "pct"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un altavoz inteligente está siempre encendido escuchando la palabra de activación, así que gasta todo el día aunque no lo uses. Cuando suena música gasta más, según el volumen y el tamaño del altavoz.</p>
+<code class="formula">kWh al año = [vatios en espera × (24 − horas con música) + vatios con música × horas con música] × 365 ÷ 1.000 × altavoces</code>
+<p>Los vatios son valores medios medidos en altavoces de las marcas más vendidas: los pequeños gastan de 1 a 2 W en espera y unos 3 W con música a volumen normal; los medianos, de 2 a 3 W en espera; los que tienen pantalla, de 3 a 5 W, porque la pantalla se queda encendida con el reloj o las fotos. A todo volumen el consumo con música puede doblarse.</p>
+<h2>Ejemplo</h2>
+<p>Un altavoz pequeño con 2 horas de música al día: 1,5 × 22 × 365 ÷ 1.000 = 12 kWh en espera y 3 × 2 × 365 ÷ 1.000 = 2,2 kWh con música. En total, <strong>unos 14 kWh al año</strong>, poco más de 2 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Casi todo el gasto es la espera: aunque es poco por aparato, varios altavoces y pantallas en casa suman de 10 a 20 € al año. En los que tienen pantalla, programar que se apague por la noche o usar el modo sin luz ahorra casi la mitad. Para saber el consumo real, mídelo con un medidor de enchufe.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un Echo Dot o un Nest Mini?", "De 1 a 2 W en espera: unos 13 a 16 kWh al año con un poco de música, unos 2 € a 0,15 €/kWh."),
+            ("¿Gasta mucho un altavoz con pantalla?", "Más que uno sin pantalla: de 3 a 5 W todo el día, unos 30 a 45 kWh al año, de 5 a 7 €."),
+            ("¿Merece la pena desenchufar el altavoz inteligente?", "Ahorra poco, de 2 a 6 € al año por aparato, y deja de responder; mejor programar el apagado de la pantalla por la noche."),
+        ],
+        "relacionadas": ["consumo-aparatos-en-espera", "consumo-router-wifi-anual", "consumo-camaras-vigilancia-anual", "consumo-standby"],
+    },
 ]

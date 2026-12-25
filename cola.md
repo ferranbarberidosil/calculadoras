@@ -22,19 +22,25 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
-- [ ] consumo-monitor-anual — consumo y coste al año de un monitor de ordenador según las pulgadas, el brillo y las horas de uso (tecnologia-e-informatica)
-- [ ] consumo-cargador-movil-anual — cuánta luz gasta cargar el móvil, la tableta o el reloj cada día al año (tecnologia-e-informatica)
-- [ ] consumo-altavoz-inteligente-anual — consumo al año de los altavoces inteligentes y los asistentes de voz siempre enchufados (tecnologia-e-informatica)
-- [ ] distancia-horizonte-altura — hasta dónde se ve el horizonte según la altura a la que estás (ciencia)
-- [ ] tiempo-vaciado-deposito — cuánto tarda en vaciarse un depósito o una piscina por un agujero o un grifo del fondo (ley de Torricelli) (ciencia)
-- [ ] calorias-paintball-airsoft — calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
+- [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] calorias-snorkel-buceo — calorías haciendo snorkel o buceo con botella según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] calorias-pesca-caza — calorías pescando desde la orilla, en barca o cazando a pie según el peso y las horas (deporte-y-entrenamiento)
 - [ ] produccion-higo-chumbo-kilos — kilos de higos chumbos por chumbera y por hectárea (jardin-y-campo)
 - [ ] produccion-frambuesa-arandano-kilos — kilos de frambuesas o arándanos por planta y por hectárea según la edad (jardin-y-campo)
+- [ ] produccion-vid-uva-kilos — kilos de uva por cepa y por hectárea según el sistema de cultivo, el riego y la edad de la viña (jardin-y-campo)
+- [ ] calorias-jardineria-huerto — calorías cavando, quitando hierbas, segando el césped o trabajando en el huerto (deporte-y-entrenamiento)
+- [ ] calorias-limpiar-casa — calorías limpiando la casa: barrer, fregar, aspirar, planchar o limpiar cristales (deporte-y-entrenamiento)
+- [ ] cantidad-pizzas-personas — cuántas pizzas pedir o hacer según las personas, el apetito y el tamaño (cocina-y-recetas)
+- [ ] consumo-luces-navidad — cuánta luz gastan las luces de Navidad LED o de bombillas en toda la temporada (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] consumo-monitor-anual — publicada el 2026-12-25
+- [x] consumo-cargador-movil-anual — publicada el 2026-12-25
+- [x] consumo-altavoz-inteligente-anual — publicada el 2026-12-25
+- [x] distancia-horizonte-altura — publicada el 2026-12-25
+- [x] tiempo-vaciado-deposito — publicada el 2026-12-25
+- [x] frecuencia-notas-musicales — publicada el 2026-12-25
 - [x] cantidad-canelones-personas — publicada el 2026-12-25
 - [x] cantidad-lasana-personas — publicada el 2026-12-25
 - [x] cantidad-migas-personas — publicada el 2026-12-25

@@ -4405,4 +4405,147 @@ return r;
         ],
         "relacionadas": ["punto-de-rocio", "humedad-relativa-absoluta", "presion-atmosferica-altitud"],
     },
+    {
+        "slug": "distancia-horizonte-altura",
+        "titulo": "Calculadora de distancia al horizonte",
+        "titulo_seo": "Hasta dónde se ve el horizonte según la altura a la que estás",
+        "categoria": "ciencia",
+        "descripcion": "Calcula a cuántos kilómetros está el horizonte según la altura de tus ojos y desde qué distancia se ve la cima de una montaña, un faro o un barco.",
+        "palabras": ["distancia al horizonte", "hasta donde se ve el horizonte", "a que distancia esta el horizonte en el mar", "cuantos km se ven desde una montaña", "curvatura de la tierra distancia", "horizonte visible altura"],
+        "intro": "Pon la altura de tus ojos sobre el mar o sobre el terreno llano (tu estatura en la playa, o la de la montaña o el edificio donde estás). Si quieres saber desde dónde se ve algo alto, pon también su altura.",
+        "campos": [
+            {"id": "h", "etiqueta": "Altura de tus ojos", "valor": 1.7, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ho", "etiqueta": "Altura del objeto que quieres ver (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "m",
+             "ayuda": "Por ejemplo, un faro de 50 m o una montaña de 1.000 m sobre el mar."},
+            {"id": "rf", "etiqueta": "Refracción del aire", "tipo": "opciones", "valor": "1.1667",
+             "opciones": [("1.1667", "Con la refracción normal del aire (lo que se ve de verdad)"), ("1", "Sin refracción (solo la geometría)")]},
+        ],
+        "calculo": r"""
+if (!(v.h >= 0)) return "Pon la altura de tus ojos.";
+var ho = v.ho > 0 ? v.ho : 0;
+if (!(v.h > 0) && !(ho > 0)) return "Pon la altura de tus ojos o la del objeto.";
+var R = 6371000 * Number(v.rf);
+function d(x) { return Math.sqrt(2 * R * x + x * x) / 1000; }
+var dh = d(v.h);
+var r = [["Distancia al horizonte (km)", dh, "num"], ["Distancia al horizonte (millas náuticas)", dh / 1.852, "num"]];
+if (ho > 0) {
+  r.push(["Distancia máxima a la que se ve la cima del objeto (km)", dh + d(ho), "num"]);
+  r.push(["Distancia del objeto a su propio horizonte (km)", d(ho), "num"]);
+}
+r.push(["Bajada del horizonte bajo la horizontal (grados)", Math.acos(R / (R + v.h)) * 180 / Math.PI, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Como la Tierra es redonda, desde una altura <em>h</em> la línea de vista toca la superficie en un punto: el horizonte. Por el teorema de Pitágoras, con el radio de la Tierra <em>R</em> (6.371 km):</p>
+<code class="formula">distancia = √(2 × R × h + h²) ≈ 3,57 × √h (km, con h en metros)</code>
+<p>El aire desvía un poco la luz hacia abajo (refracción), y eso deja ver algo más lejos. Lo habitual es contarlo como si la Tierra tuviera un radio 7/6 mayor, y la fórmula queda en unos <strong>3,86 × √h</strong>. Para saber desde dónde se ve la cima de algo alto, se suman los dos horizontes: el tuyo y el del objeto.</p>
+<h2>Ejemplo</h2>
+<p>De pie en la orilla, con los ojos a 1,7 m: √(2 × 6.371.000 × 7/6 × 1,7) ≈ 5.030 m, así que <strong>el horizonte está a unos 5 km</strong> (4,65 km sin contar la refracción). La luz de un faro de 50 m de altura se ve desde unos 27,3 + 5 = 32,3 km.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El horizonte se aleja con la raíz de la altura: para verlo el doble de lejos hay que subir cuatro veces más. Desde una montaña de 1.000 m sobre el mar está a unos 120 km. Es la distancia en un día claro y sobre mar o llano; la bruma, el calor o las montañas de en medio la acortan, y en días de inversión térmica la refracción puede dejar ver costas mucho más lejanas de lo normal.</p>
+""",
+        "faq": [
+            ("¿A qué distancia está el horizonte en la playa?", "Para una persona de pie en la orilla, a unos 4,5 a 5 km."),
+            ("¿Hasta dónde se ve desde una montaña de 1.000 metros?", "El horizonte del mar está a unos 113 km sin refracción y unos 122 km con la refracción normal del aire."),
+            ("¿Por qué los barcos desaparecen por abajo?", "Porque la curvatura de la Tierra tapa primero el casco y luego la vela o el puente: se ven hundirse en el horizonte al alejarse."),
+        ],
+        "relacionadas": ["presion-atmosferica-altitud", "distancia-rayo-trueno", "ley-de-snell", "pitagoras"],
+    },
+    {
+        "slug": "tiempo-vaciado-deposito",
+        "titulo": "Calculadora del tiempo de vaciado de un depósito",
+        "titulo_seo": "Cuánto tarda en vaciarse un depósito o una piscina por un agujero (Torricelli)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto tarda en vaciarse un depósito, un bidón o una piscina por un agujero o un grifo del fondo con la ley de Torricelli, y el caudal de salida.",
+        "palabras": ["tiempo de vaciado de un deposito", "ley de torricelli", "cuanto tarda en vaciarse un deposito", "velocidad de salida torricelli", "vaciado de tanque formula", "cuanto tarda en vaciarse una piscina"],
+        "intro": "Elige la forma del depósito y pon sus medidas, la altura del agua, el diámetro del agujero o del grifo y hasta qué altura quieres vaciarlo (0 para vaciarlo entero). La salida tiene que estar en el fondo y el depósito, abierto por arriba.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma del depósito", "tipo": "opciones", "valor": "c", "opciones": [("c", "Cilíndrico vertical (redondo)"), ("r", "Rectangular o piscina de paredes rectas")]},
+            {"id": "a", "etiqueta": "Diámetro del depósito", "valor": 1, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"f": {"c": "Diámetro del depósito", "r": "Largo"}}},
+            {"id": "b", "etiqueta": "Ancho", "valor": 1, "paso": "any", "min": 0, "unidad": "m", "segun": {"f": {"c": None, "r": "Ancho"}}},
+            {"id": "h1", "etiqueta": "Altura del agua al empezar", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "h2", "etiqueta": "Altura del agua al terminar", "valor": 0, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "d", "etiqueta": "Diámetro del agujero o de la salida", "valor": 20, "paso": "any", "min": 0, "unidad": "mm"},
+            {"id": "cd", "etiqueta": "Tipo de salida", "tipo": "opciones", "valor": "0.61",
+             "opciones": [("0.61", "Agujero en una pared fina"), ("0.82", "Tubo corto o grifo de paso total"), ("0.95", "Salida redondeada o abocinada")]},
+        ],
+        "calculo": r"""
+var A = v.f === "c" ? Math.PI * v.a * v.a / 4 : v.a * v.b;
+if (!(A > 0)) return "Pon las medidas del depósito.";
+if (!(v.h1 > 0)) return "Pon la altura del agua al empezar.";
+var h2 = v.h2 > 0 ? v.h2 : 0;
+if (h2 >= v.h1) return "La altura final tiene que ser menor que la del principio.";
+if (!(v.d > 0)) return "Pon el diámetro del agujero.";
+var g = 9.81, cd = Number(v.cd), s = Math.PI * Math.pow(v.d / 1000, 2) / 4;
+if (s >= A) return "El agujero no puede ser mayor que el depósito.";
+var t = A / (cd * s) * Math.sqrt(2 / g) * (Math.sqrt(v.h1) - Math.sqrt(h2));
+var hh = Math.floor(t / 3600), mm = Math.round((t - hh * 3600) / 60);
+if (mm === 60) { hh++; mm = 0; }
+return [["Tiempo de vaciado (minutos)", t / 60, "num"], ["Tiempo de vaciado", (hh > 0 ? hh + " h " : "") + mm + " min", "texto"],
+        ["Litros que salen", A * (v.h1 - h2) * 1000, "int"], ["Caudal al empezar (l/s)", cd * s * Math.sqrt(2 * g * v.h1) * 1000, "num"],
+        ["Velocidad del chorro al empezar (m/s)", Math.sqrt(2 * g * v.h1), "num"], ["Caudal medio (l/min)", A * (v.h1 - h2) * 1000 / (t / 60), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La <strong>ley de Torricelli</strong> dice que el agua sale por un agujero del fondo a la misma velocidad que tendría cayendo libremente desde la altura de la superficie: v = √(2 × g × h). Como al vaciarse la altura baja, el chorro va perdiendo fuerza y el tiempo se obtiene integrando:</p>
+<code class="formula">caudal = Cd × área del agujero × √(2 × g × h)<br>tiempo = área del depósito ÷ (Cd × área del agujero) × √(2 ÷ g) × (√h inicial − √h final)</code>
+<p>El coeficiente de descarga <em>Cd</em> tiene en cuenta que el chorro se estrecha al salir y que hay rozamiento: unos 0,61 para un agujero en una chapa fina, unos 0,82 para un tubo corto y hasta 0,95 para una salida redondeada. Se toma g = 9,81 m/s².</p>
+<h2>Ejemplo</h2>
+<p>Un depósito redondo de 1 m de diámetro con 1 m de agua (785 litros) y un agujero de 20 mm en el fondo: 0,785 ÷ (0,61 × 0,000314) × 0,4515 × 1 ≈ 1.850 s, <strong>unos 31 minutos</strong>. Al empezar salen 0,85 litros por segundo, y al final casi nada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La segunda mitad de la altura tarda más que la primera, porque el agua sale con menos presión: bajar de 1 m a 0,5 m lleva el 29 % del tiempo y el último medio metro, el 71 %. Con un agujero del doble de diámetro tarda cuatro veces menos. Si la salida tiene una manguera o una tubería larga, el rozamiento la frena y tardará más; si el depósito está cerrado arriba sin respiradero, puede no vaciarse.</p>
+""",
+        "faq": [
+            ("¿Qué dice la ley de Torricelli?", "Que la velocidad de salida del agua por un agujero es √(2 × g × h), la misma que la de un cuerpo que cae desde la altura h."),
+            ("¿Por qué el depósito se vacía cada vez más despacio?", "Porque el caudal depende de la raíz de la altura del agua: cuanto menos agua queda, menos presión empuja el chorro."),
+            ("¿Cuánto tarda en vaciarse una piscina?", "Por el desagüe del fondo, horas: una piscina de 8 × 4 m con 1,5 m de agua y una salida de 50 mm en pared fina tarda unas 4 horas, y bastante más si el agua tiene que recorrer una tubería larga."),
+        ],
+        "relacionadas": ["ecuacion-bernoulli", "presion-hidrostatica", "ley-de-poiseuille-caudal", "caida-libre"],
+    },
+    {
+        "slug": "frecuencia-notas-musicales",
+        "titulo": "Calculadora de la frecuencia de las notas musicales",
+        "titulo_seo": "Frecuencia en hercios de cada nota musical (La 440 Hz) y su longitud de onda",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la frecuencia en Hz de cualquier nota musical y octava con la afinación temperada (La4 = 440 Hz u otra), su número MIDI y su longitud de onda.",
+        "palabras": ["frecuencia de las notas musicales", "frecuencia do central", "la 440 hz", "hercios de cada nota", "tabla frecuencias notas piano", "afinacion 432 hz"],
+        "intro": "Elige la nota y la octava (el Do central del piano es el Do4) y la frecuencia de referencia del La4, que normalmente es 440 Hz.",
+        "campos": [
+            {"id": "n", "etiqueta": "Nota", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Do (C)"), ("1", "Do# / Re♭ (C#)"), ("2", "Re (D)"), ("3", "Re# / Mi♭ (D#)"), ("4", "Mi (E)"), ("5", "Fa (F)"), ("6", "Fa# / Sol♭ (F#)"), ("7", "Sol (G)"), ("8", "Sol# / La♭ (G#)"), ("9", "La (A)"), ("10", "La# / Si♭ (A#)"), ("11", "Si (B)")]},
+            {"id": "o", "etiqueta": "Octava", "valor": 4, "paso": 1, "min": 0, "max": 9, "ayuda": "El piano va del La0 al Do8; el Do central es el Do4."},
+            {"id": "ref", "etiqueta": "Frecuencia del La4", "valor": 440, "paso": "any", "min": 0, "unidad": "Hz"},
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 20, "paso": "any", "unidad": "°C", "ayuda": "Para la longitud de onda del sonido."},
+        ],
+        "calculo": r"""
+var s = Number(v.n), o = Math.round(v.o);
+if (!(s >= 0 && s <= 11)) return "Elige la nota.";
+if (!(o >= 0 && o <= 9)) return "Pon una octava entre 0 y 9.";
+if (!(v.ref > 0)) return "Pon la frecuencia del La4.";
+if (!(v.t > -273.15)) return "Pon la temperatura del aire.";
+var m = 12 * (o + 1) + s, f = v.ref * Math.pow(2, (m - 69) / 12), c = 331.3 * Math.sqrt(1 + v.t / 273.15);
+var nom = ["Do", "Do#", "Re", "Re#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si"][s];
+return [["Frecuencia (Hz)", f, "num"], ["Nota", nom + o, "texto"], ["Número MIDI", m, "int"], ["Semitonos desde el La4", m - 69, "int"],
+        ["Longitud de onda en el aire (m)", c / f, "num"], ["Periodo (milisegundos)", 1000 / f, "num"],
+        ["Misma nota una octava más alta (Hz)", f * 2, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En la afinación temperada, la que usan el piano y casi toda la música occidental, la octava se divide en 12 semitonos iguales: cada semitono multiplica la frecuencia por la raíz duodécima de 2 (≈ 1,0595), y cada octava la dobla. Todo se mide desde el La4, que por la norma internacional ISO 16 se afina a 440 Hz.</p>
+<code class="formula">número MIDI = 12 × (octava + 1) + semitono de la nota (Do = 0 … Si = 11)<br>frecuencia = La4 × 2<sup>(MIDI − 69) ÷ 12</sup><br>longitud de onda = velocidad del sonido ÷ frecuencia</code>
+<p>La velocidad del sonido en el aire se calcula con la temperatura: 331,3 × √(1 + T ÷ 273,15) m/s, unos 343 m/s a 20 °C.</p>
+<h2>Ejemplo</h2>
+<p>El Do central (Do4) está 9 semitonos por debajo del La4: 440 × 2<sup>−9/12</sup> = <strong>261,63 Hz</strong>. Su número MIDI es 60 y su onda mide en el aire 343,2 ÷ 261,63 ≈ 1,31 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Algunas orquestas afinan el La a 442 o 443 Hz para que suene más brillante, y hay quien prefiere 432 Hz; cambia el La de referencia y verás cómo se mueven todas las notas. La afinación temperada es un acuerdo: las quintas y las terceras quedan ligeramente distintas de las proporciones exactas (3/2, 5/4), pero permite tocar igual en todas las tonalidades.</p>
+""",
+        "faq": [
+            ("¿Qué frecuencia tiene el Do central?", "El Do4 tiene 261,63 Hz con el La a 440 Hz."),
+            ("¿Por qué el La se afina a 440 Hz?", "Es el acuerdo internacional para que los instrumentos suenen juntos; lo recoge la norma ISO 16."),
+            ("¿Cuántos hercios hay entre una octava y la siguiente?", "Cada octava dobla la frecuencia: el La4 tiene 440 Hz y el La5, 880 Hz."),
+        ],
+        "relacionadas": ["frecuencia-longitud-onda", "velocidad-sonido-temperatura", "ondas-estacionarias-cuerda", "nivel-sonoro-distancia"],
+    },
 ]

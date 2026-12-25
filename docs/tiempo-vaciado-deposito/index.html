@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto tarda en vaciarse un depósito o una piscina por un agujero (Torricelli) | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto tarda en vaciarse un depósito, un bidón o una piscina por un agujero o un grifo del fondo con la ley de Torricelli, y el caudal de salida.">
+<link rel="canonical" href="https://todocalcula.es/tiempo-vaciado-deposito/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuánto tarda en vaciarse un depósito o una piscina por un agujero (Torricelli) | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto tarda en vaciarse un depósito, un bidón o una piscina por un agujero o un grifo del fondo con la ley de Torricelli, y el caudal de salida.">
+<meta property="og:url" content="https://todocalcula.es/tiempo-vaciado-deposito/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del tiempo de vaciado de un depósito", "url": "https://todocalcula.es/tiempo-vaciado-deposito/", "description": "Calcula cuánto tarda en vaciarse un depósito, un bidón o una piscina por un agujero o un grifo del fondo con la ley de Torricelli, y el caudal de salida.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué dice la ley de Torricelli?", "acceptedAnswer": {"@type": "Answer", "text": "Que la velocidad de salida del agua por un agujero es √(2 × g × h), la misma que la de un cuerpo que cae desde la altura h."}}, {"@type": "Question", "name": "¿Por qué el depósito se vacía cada vez más despacio?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el caudal depende de la raíz de la altura del agua: cuanto menos agua queda, menos presión empuja el chorro."}}, {"@type": "Question", "name": "¿Cuánto tarda en vaciarse una piscina?", "acceptedAnswer": {"@type": "Answer", "text": "Por el desagüe del fondo, horas: una piscina de 8 × 4 m con 1,5 m de agua y una salida de 50 mm en pared fina tarda unas 4 horas, y bastante más si el agua tiene que recorrer una tubería larga."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del tiempo de vaciado de un depósito", "item": "https://todocalcula.es/tiempo-vaciado-deposito/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Calculadora del tiempo de vaciado de un depósito</span></nav>
+  <h1>Calculadora del tiempo de vaciado de un depósito</h1>
+  <p class="intro">Elige la forma del depósito y pon sus medidas, la altura del agua, el diámetro del agujero o del grifo y hasta qué altura quieres vaciarlo (0 para vaciarlo entero). La salida tiene que estar en el fondo y el depósito, abierto por arriba.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="f"><span class="et">Forma del depósito</span><select id="f" name="f"><option value="c" selected>Cilíndrico vertical (redondo)</option><option value="r">Rectangular o piscina de paredes rectas</option></select></label><label class="campo" for="a" data-segun="{&quot;f&quot;: {&quot;c&quot;: &quot;Diámetro del depósito&quot;, &quot;r&quot;: &quot;Largo&quot;}}"><span class="et">Diámetro del depósito</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="1"><span>m</span></div></label><label class="campo" for="b" data-segun="{&quot;f&quot;: {&quot;c&quot;: null, &quot;r&quot;: &quot;Ancho&quot;}}"><span class="et">Ancho</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="1"><span>m</span></div></label><label class="campo" for="h1"><span class="et">Altura del agua al empezar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h1" name="h1" value="1"><span>m</span></div></label><label class="campo" for="h2"><span class="et">Altura del agua al terminar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h2" name="h2" value="0"><span>m</span></div></label><label class="campo" for="d"><span class="et">Diámetro del agujero o de la salida</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="20"><span>mm</span></div></label><label class="campo" for="cd"><span class="et">Tipo de salida</span><select id="cd" name="cd"><option value="0.61" selected>Agujero en una pared fina</option><option value="0.82">Tubo corto o grifo de paso total</option><option value="0.95">Salida redondeada o abocinada</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La <strong>ley de Torricelli</strong> dice que el agua sale por un agujero del fondo a la misma velocidad que tendría cayendo libremente desde la altura de la superficie: v = √(2 × g × h). Como al vaciarse la altura baja, el chorro va perdiendo fuerza y el tiempo se obtiene integrando:</p>
+<code class="formula">caudal = Cd × área del agujero × √(2 × g × h)<br>tiempo = área del depósito ÷ (Cd × área del agujero) × √(2 ÷ g) × (√h inicial − √h final)</code>
+<p>El coeficiente de descarga <em>Cd</em> tiene en cuenta que el chorro se estrecha al salir y que hay rozamiento: unos 0,61 para un agujero en una chapa fina, unos 0,82 para un tubo corto y hasta 0,95 para una salida redondeada. Se toma g = 9,81 m/s².</p>
+<h2>Ejemplo</h2>
+<p>Un depósito redondo de 1 m de diámetro con 1 m de agua (785 litros) y un agujero de 20 mm en el fondo: 0,785 ÷ (0,61 × 0,000314) × 0,4515 × 1 ≈ 1.850 s, <strong>unos 31 minutos</strong>. Al empezar salen 0,85 litros por segundo, y al final casi nada.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La segunda mitad de la altura tarda más que la primera, porque el agua sale con menos presión: bajar de 1 m a 0,5 m lleva el 29 % del tiempo y el último medio metro, el 71 %. Con un agujero del doble de diámetro tarda cuatro veces menos. Si la salida tiene una manguera o una tubería larga, el rozamiento la frena y tardará más; si el depósito está cerrado arriba sin respiradero, puede no vaciarse.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué dice la ley de Torricelli?</summary><p>Que la velocidad de salida del agua por un agujero es √(2 × g × h), la misma que la de un cuerpo que cae desde la altura h.</p></details><details><summary>¿Por qué el depósito se vacía cada vez más despacio?</summary><p>Porque el caudal depende de la raíz de la altura del agua: cuanto menos agua queda, menos presión empuja el chorro.</p></details><details><summary>¿Cuánto tarda en vaciarse una piscina?</summary><p>Por el desagüe del fondo, horas: una piscina de 8 × 4 m con 1,5 m de agua y una salida de 50 mm en pared fina tarda unas 4 horas, y bastante más si el agua tiene que recorrer una tubería larga.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../ecuacion-bernoulli/"><strong>Calculadora de la ecuación de Bernoulli en una tubería</strong><span>Calcula la velocidad y la presión de un fluido en otro punto de una tubería cuando cambia el diámetro o la altura, con la ecuación de Bernoulli.</span></a><a class="tarjeta" href="../presion-hidrostatica/"><strong>Calculadora de presión hidrostática</strong><span>Calcula la presión a una profundidad en agua dulce, agua de mar u otro líquido (P = ρ · g · h), relativa y absoluta, en bar y atmósferas.</span></a><a class="tarjeta" href="../ley-de-poiseuille-caudal/"><strong>Calculadora de la ley de Poiseuille: caudal por un tubo</strong><span>Calcula el caudal de agua, sangre, aceite o aire por un tubo según su radio, su longitud, la diferencia de presión y la viscosidad (ley de Poiseuille).</span></a><a class="tarjeta" href="../caida-libre/"><strong>Caída libre: tiempo y velocidad de caída</strong><span>Calcula cuánto tarda un objeto en caer desde una altura y a qué velocidad llega al suelo, o qué distancia recorre en un tiempo, en la Tierra, la Luna o Marte.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "f", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "h1", "tipo": "numero"}, {"id": "h2", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "cd", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var A = v.f === "c" ? Math.PI * v.a * v.a / 4 : v.a * v.b;
+if (!(A > 0)) return "Pon las medidas del depósito.";
+if (!(v.h1 > 0)) return "Pon la altura del agua al empezar.";
+var h2 = v.h2 > 0 ? v.h2 : 0;
+if (h2 >= v.h1) return "La altura final tiene que ser menor que la del principio.";
+if (!(v.d > 0)) return "Pon el diámetro del agujero.";
+var g = 9.81, cd = Number(v.cd), s = Math.PI * Math.pow(v.d / 1000, 2) / 4;
+if (s >= A) return "El agujero no puede ser mayor que el depósito.";
+var t = A / (cd * s) * Math.sqrt(2 / g) * (Math.sqrt(v.h1) - Math.sqrt(h2));
+var hh = Math.floor(t / 3600), mm = Math.round((t - hh * 3600) / 60);
+if (mm === 60) { hh++; mm = 0; }
+return [["Tiempo de vaciado (minutos)", t / 60, "num"], ["Tiempo de vaciado", (hh > 0 ? hh + " h " : "") + mm + " min", "texto"],
+        ["Litros que salen", A * (v.h1 - h2) * 1000, "int"], ["Caudal al empezar (l/s)", cd * s * Math.sqrt(2 * g * v.h1) * 1000, "num"],
+        ["Velocidad del chorro al empezar (m/s)", Math.sqrt(2 * g * v.h1), "num"], ["Caudal medio (l/min)", A * (v.h1 - h2) * 1000 / (t / 60), "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
