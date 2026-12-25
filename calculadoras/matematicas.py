@@ -6388,4 +6388,57 @@ return [["Segmento b' (el que falta)", d, "num"], ["Razón de proporcionalidad (
         ],
         "relacionadas": ["regla-de-tres", "resolver-triangulo", "escala-planos", "numero-aureo-proporcion"],
     },
+    {
+        "slug": "media-cuadratica-rms",
+        "titulo": "Calculadora de la media cuadrática (valor eficaz o RMS)",
+        "titulo_seo": "Media cuadrática o valor eficaz (RMS) de una lista de números",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la media cuadrática o valor eficaz (RMS) de una lista de números y compárala con la media aritmética. También el valor eficaz de una onda senoidal.",
+        "palabras": ["media cuadratica", "valor eficaz rms", "root mean square", "calcular rms", "valor eficaz onda senoidal", "media cuadratica formula"],
+        "intro": "Pega tus números separados por espacios, punto y coma o saltos de línea. Si lo que quieres es el valor eficaz de una corriente o tensión senoidal, elige esa opción y pon su valor de pico.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué quieres calcular?", "tipo": "opciones", "valor": "lista", "opciones": [("lista", "La media cuadrática de una lista"), ("seno", "El valor eficaz de una onda senoidal")]},
+            {"id": "datos", "etiqueta": "Lista de números", "tipo": "texto", "valor": "1 2 3 4 5", "ejemplo": "Por ejemplo: 3 -4 5 -2", "segun": {"modo": {"lista": "Lista de números", "seno": None}}},
+            {"id": "pico", "etiqueta": "Valor de pico (amplitud)", "valor": 325, "paso": "any", "min": 0, "segun": {"modo": {"lista": None, "seno": "Valor de pico (amplitud)"}}},
+        ],
+        "calculo": r"""
+if (v.modo === "seno") {
+  if (!(v.pico > 0)) return "Pon el valor de pico.";
+  return [["Valor eficaz (RMS)", v.pico / Math.SQRT2, "num"], ["Valor de pico a pico", 2 * v.pico, "num"], ["Valor medio de media onda", 2 * v.pico / Math.PI, "num"], ["Factor de cresta (pico ÷ RMS)", Math.SQRT2, "num"]];
+}
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+if (xs.length < 1) return "Escribe al menos un número.";
+var s = 0, s2 = 0, sa = 0;
+for (var k = 0; k < xs.length; k++) { s += xs[k]; s2 += xs[k] * xs[k]; sa += Math.abs(xs[k]); }
+var N = xs.length, rms = Math.sqrt(s2 / N), m = s / N;
+return [["Media cuadrática (RMS)", rms, "num"], ["Media aritmética", m, "num"], ["Media de los valores absolutos", sa / N, "num"], ["Suma de los cuadrados", s2, "num"], ["Desviación típica de la población", Math.sqrt(Math.max(0, s2 / N - m * m)), "num"], ["Cantidad de números", N, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La media cuadrática (en inglés, <em>root mean square</em> o RMS) es la raíz cuadrada de la media de los cuadrados:</p>
+<code class="formula">RMS = √((x₁² + x₂² + … + xₙ²) ÷ n)</code>
+<p>Para una onda senoidal de amplitud (valor de pico) V<sub>p</sub>, el valor eficaz es V<sub>p</sub> ÷ √2 ≈ 0,707 × V<sub>p</sub>.</p>
+<h2>Ejemplo</h2>
+<p>Con 1, 2, 3, 4 y 5, la suma de los cuadrados es 1 + 4 + 9 + 16 + 25 = 55; dividida entre 5 da 11, y su raíz es <strong>3,32</strong>. La media aritmética es 3. La tensión de un enchufe de 230 V eficaces tiene un pico de unos 325 V: 325 ÷ √2 ≈ 229,8 V.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La media cuadrática siempre es igual o mayor que la media aritmética, y da más peso a los valores grandes. Como eleva al cuadrado, los negativos cuentan como positivos: la RMS de 3 y −3 es 3, aunque su media sea 0. En electricidad, el valor eficaz es el que produce el mismo calor que una corriente continua de ese valor.</p>
+""",
+        "faq": [
+            ("¿Para qué sirve la media cuadrática?", "Para medir el «tamaño» típico de valores que pueden ser positivos y negativos, como una señal, una vibración o los errores de una predicción (error cuadrático medio)."),
+            ("¿Por qué los 230 V del enchufe son un valor eficaz?", "Porque la tensión alterna sube y baja de +325 a −325 V. 230 V es su valor RMS, el que produce la misma potencia que 230 V de continua."),
+            ("¿Qué relación tiene con la desviación típica?", "RMS² = media² + desviación típica² (de la población). Si la media es 0, la RMS y la desviación típica coinciden."),
+        ],
+        "relacionadas": ["media-geometrica", "media-armonica", "desviacion-tipica", "media-mediana-moda"],
+    },
 ]

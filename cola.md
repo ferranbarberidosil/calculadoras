@@ -23,11 +23,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] media-cuadratica-rms — media cuadrática o valor eficaz (RMS) de una lista de números (matematicas)
-- [ ] precio-tarifa-descuento-margen — precio de tarifa para mantener el margen después de un descuento (compras-y-negocio)
-- [ ] ventas-metro-lineal-estanteria — ventas y margen por metro lineal de estantería (compras-y-negocio)
-- [ ] coste-rotura-stock — ventas y margen perdidos por quedarse sin stock (compras-y-negocio)
-- [ ] coste-piezas-rechazadas — coste de las piezas rechazadas, el reproceso y la chatarra (compras-y-negocio)
 - [ ] angulo-entre-dos-rectas — ángulo que forman dos rectas a partir de sus pendientes o ecuaciones (matematicas)
 - [ ] baricentro-triangulo — baricentro, perímetro y área de un triángulo a partir de sus vértices (matematicas)
 - [ ] desviacion-media-absoluta — desviación media absoluta de una lista de números (matematicas)
@@ -42,6 +37,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] media-cuadratica-rms — publicada el 2026-12-25
+- [x] precio-tarifa-descuento-margen — publicada el 2026-12-25
+- [x] ventas-metro-lineal-estanteria — publicada el 2026-12-25
+- [x] coste-rotura-stock — publicada el 2026-12-25
+- [x] coste-piezas-rechazadas — publicada el 2026-12-25
 - [x] area-corona-circular — publicada el 2026-12-25
 - [x] casquete-esferico — publicada el 2026-12-25
 - [x] recta-paralela-perpendicular — publicada el 2026-12-25

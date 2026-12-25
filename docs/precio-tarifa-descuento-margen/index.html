@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precio de tarifa necesario para no perder margen al hacer un descuento | TodoCalcula</title>
+<meta name="description" content="Calcula qué precio de tarifa poner para que, después de aplicar un descuento al cliente, sigas ganando el margen que quieres sobre el coste.">
+<link rel="canonical" href="https://todocalcula.es/precio-tarifa-descuento-margen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Precio de tarifa necesario para no perder margen al hacer un descuento | TodoCalcula">
+<meta property="og:description" content="Calcula qué precio de tarifa poner para que, después de aplicar un descuento al cliente, sigas ganando el margen que quieres sobre el coste.">
+<meta property="og:url" content="https://todocalcula.es/precio-tarifa-descuento-margen/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del precio de tarifa para mantener el margen con descuento", "url": "https://todocalcula.es/precio-tarifa-descuento-margen/", "description": "Calcula qué precio de tarifa poner para que, después de aplicar un descuento al cliente, sigas ganando el margen que quieres sobre el coste.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no basta con subir el 20 % para dar un 20 % de descuento?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el descuento se calcula sobre un precio mayor. 100 × 1,2 = 120, y 120 menos un 20 % son 96, no 100."}}, {"@type": "Question", "name": "¿Margen o markup?", "acceptedAnswer": {"@type": "Answer", "text": "El margen se mide sobre el precio de venta; el markup, sobre el coste. Un 40 % de margen equivale a un 66,7 % de markup."}}, {"@type": "Question", "name": "¿Sirve para descuentos a distribuidores?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: si das un descuento comercial fijo a un cliente, la tarifa calculada es la que te deja tu margen tras ese descuento."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del precio de tarifa para mantener el margen con descuento", "item": "https://todocalcula.es/precio-tarifa-descuento-margen/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora del precio de tarifa para mantener el margen con descuento</span></nav>
+  <h1>Calculadora del precio de tarifa para mantener el margen con descuento</h1>
+  <p class="intro">Pon lo que te cuesta el producto, el margen que quieres ganar y el descuento que vas a dar. Te decimos el precio de tarifa (de lista) que tienes que poner para que, tras el descuento, sigas ganando ese margen.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="c"><span class="et">Coste del producto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="60"><span>€</span></div></label><label class="campo" for="tipo"><span class="et">Cómo mides el margen</span><select id="tipo" name="tipo"><option value="venta" selected>Margen sobre el precio de venta</option><option value="coste">Recargo sobre el coste (markup)</option></select></label><label class="campo" for="m"><span class="et">Margen que quieres ganar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="40"><span>%</span></div></label><label class="campo" for="d"><span class="et">Descuento que vas a dar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="99.9" id="d" name="d" value="20"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula el precio final que necesitas cobrar para ganar tu margen, y después se «deshace» el descuento:</p>
+<code class="formula">precio final = coste ÷ (1 − margen sobre venta) &nbsp;o&nbsp; coste × (1 + markup)<br>precio de tarifa = precio final ÷ (1 − descuento)</code>
+<h2>Ejemplo</h2>
+<p>Un producto que cuesta 60 € y en el que quieres un 40 % de margen sobre la venta tiene que venderse a 60 ÷ 0,6 = 100 €. Si vas a hacer un 20 % de descuento, la tarifa tiene que ser 100 ÷ 0,8 = <strong>125 €</strong>. Si dejaras la tarifa en 100 € y descontaras el 20 %, venderías a 80 € y solo ganarías 20 € en lugar de 40 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para compensar un descuento no basta con subir el mismo porcentaje: un 20 % de descuento obliga a subir la tarifa un 25 %, y uno del 50 %, a doblarla. Esta cuenta sirve para fijar tarifas y descuentos comerciales a clientes; si anuncias rebajas al público, el precio anterior que muestres tiene que ser uno que hayas aplicado de verdad.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué no basta con subir el 20 % para dar un 20 % de descuento?</summary><p>Porque el descuento se calcula sobre un precio mayor. 100 × 1,2 = 120, y 120 menos un 20 % son 96, no 100.</p></details><details><summary>¿Margen o markup?</summary><p>El margen se mide sobre el precio de venta; el markup, sobre el coste. Un 40 % de margen equivale a un 66,7 % de markup.</p></details><details><summary>¿Sirve para descuentos a distribuidores?</summary><p>Sí: si das un descuento comercial fijo a un cliente, la tarifa calculada es la que te deja tu margen tras ese descuento.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../margen-vs-markup/"><strong>Calculadora de margen y markup (recargo)</strong><span>Convierte el margen sobre el precio de venta en recargo (markup) sobre el coste y al revés, y calcula el precio de venta a partir del coste.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a><a class="tarjeta" href="../precio-original-descuento/"><strong>Calcular el precio original antes del descuento</strong><span>Si pagaste un precio rebajado, calcula cuánto costaba antes del descuento y cuánto te has ahorrado. Admite dos descuentos seguidos.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../porcentaje/"><strong>Calculadora de porcentajes</strong><span>Calcula el porcentaje de una cantidad y qué porcentaje es un número de otro. Rápido y sin fórmulas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "c", "tipo": "numero"}, {"id": "tipo", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "d", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.c > 0)) return "Pon el coste del producto.";
+if (!(v.d >= 0 && v.d < 100)) return "El descuento tiene que estar entre 0 y 100 %.";
+var m = v.m / 100, pf;
+if (v.tipo === "coste") pf = v.c * (1 + m);
+else { if (!(m < 1)) return "El margen sobre el precio de venta tiene que ser menor que el 100 %."; pf = v.c / (1 - m); }
+var pt = pf / (1 - v.d / 100), sin = (pt - v.c) / pt * 100;
+var pfviejo = pf * (1 - v.d / 100);
+return [["Precio de tarifa (antes del descuento)", pt, "eur"], ["Precio final que paga el cliente", pf, "eur"], ["Beneficio por unidad tras el descuento", pf - v.c, "eur"], ["Subida necesaria sobre el precio sin descuento", (pt / pf - 1) * 100, "pct"], ["Margen sobre venta si no hay descuento", sin, "pct"], ["Precio final si aplicas el descuento sin subir la tarifa", pfviejo, "eur"], ["Beneficio por unidad en ese caso", pfviejo - v.c, "eur"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

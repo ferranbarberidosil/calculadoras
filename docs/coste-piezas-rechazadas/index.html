@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coste de la mala calidad: piezas rechazadas, reproceso y chatarra | TodoCalcula</title>
+<meta name="description" content="Calcula cuánto te cuestan las piezas defectuosas de una producción: reproceso, chatarra, valor recuperado y coste real por pieza buena.">
+<link rel="canonical" href="https://todocalcula.es/coste-piezas-rechazadas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coste de la mala calidad: piezas rechazadas, reproceso y chatarra | TodoCalcula">
+<meta property="og:description" content="Calcula cuánto te cuestan las piezas defectuosas de una producción: reproceso, chatarra, valor recuperado y coste real por pieza buena.">
+<meta property="og:url" content="https://todocalcula.es/coste-piezas-rechazadas/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del coste de las piezas rechazadas, el reproceso y la chatarra", "url": "https://todocalcula.es/coste-piezas-rechazadas/", "description": "Calcula cuánto te cuestan las piezas defectuosas de una producción: reproceso, chatarra, valor recuperado y coste real por pieza buena.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el coste de la no calidad?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que cuesta hacer las cosas mal: reprocesos, desechos, garantías, devoluciones e inspecciones extra. Esta calculadora mide la parte de reproceso y chatarra."}}, {"@type": "Question", "name": "¿Merece la pena reprocesar?", "acceptedAnswer": {"@type": "Answer", "text": "Si el coste de reprocesar es menor que el coste de la pieza menos su valor como chatarra, sí. En el ejemplo, 0,50 € frente a 1,80 €."}}, {"@type": "Question", "name": "¿Cómo paso el porcentaje a defectos por millón?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica el porcentaje por 10.000: un 3 % de rechazo son 30.000 defectos por millón."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del coste de las piezas rechazadas, el reproceso y la chatarra", "item": "https://todocalcula.es/coste-piezas-rechazadas/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora del coste de las piezas rechazadas, el reproceso y la chatarra</span></nav>
+  <h1>Calculadora del coste de las piezas rechazadas, el reproceso y la chatarra</h1>
+  <p class="intro">Pon cuántas piezas fabricas, qué porcentaje sale defectuoso y lo que cuesta cada una. Indica qué parte de las defectuosas se puede arreglar (reprocesar), lo que cuesta arreglar cada una y lo que te pagan por la chatarra.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="n"><span class="et">Piezas fabricadas</span><input type="number" inputmode="decimal" step="1" min="0" id="n" name="n" value="10000"></label><label class="campo" for="p"><span class="et">Piezas rechazadas</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="p" name="p" value="3"><span>%</span></div></label><label class="campo" for="c"><span class="et">Coste de fabricar una pieza</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="2"><span>€</span></div></label><label class="campo" for="q"><span class="et">Rechazadas que se pueden reprocesar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="q" name="q" value="40"><span>%</span></div></label><label class="campo" for="cr"><span class="et">Coste de reprocesar una pieza</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="cr" name="cr" value="0.5"><span>€</span></div></label><label class="campo" for="vch"><span class="et">Valor de una pieza como chatarra</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vch" name="vch" value="0.2"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>De las piezas rechazadas, unas se arreglan (reproceso) y otras se tiran. Las que se arreglan cuestan el reproceso; las que se tiran cuestan lo que costó fabricarlas menos lo que se recupera vendiéndolas como chatarra:</p>
+<code class="formula">rechazadas = fabricadas × % de rechazo<br>coste del reproceso = reprocesadas × coste de reprocesar<br>pérdida por chatarra = piezas a chatarra × (coste − valor de chatarra)<br>coste por pieza buena = (coste de fabricar todo + reproceso − chatarra recuperada) ÷ piezas buenas</code>
+<h2>Ejemplo</h2>
+<p>De 10.000 piezas a 2 € salen un 3 % defectuosas: 300. Se reprocesan 120 a 0,50 € (60 €) y 180 van a chatarra, con una pérdida de 180 × 1,80 = 324 €. La mala calidad cuesta <strong>384 €</strong> y cada una de las 9.820 piezas buenas sale a unos <strong>2,04 €</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sobrecoste por pieza buena es lo que encarecen los defectos tu producto. Compáralo con lo que costaría mejorar el proceso. Aquí se supone que las piezas reprocesadas quedan bien; si alguna vuelve a fallar, súmala a la chatarra. No incluye otros costes de la mala calidad, como las inspecciones, las devoluciones de clientes o el tiempo de máquina perdido.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el coste de la no calidad?</summary><p>Lo que cuesta hacer las cosas mal: reprocesos, desechos, garantías, devoluciones e inspecciones extra. Esta calculadora mide la parte de reproceso y chatarra.</p></details><details><summary>¿Merece la pena reprocesar?</summary><p>Si el coste de reprocesar es menor que el coste de la pieza menos su valor como chatarra, sí. En el ejemplo, 0,50 € frente a 1,80 €.</p></details><details><summary>¿Cómo paso el porcentaje a defectos por millón?</summary><p>Multiplica el porcentaje por 10.000: un 3 % de rechazo son 30.000 defectos por millón.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../defectos-por-millon-dpmo/"><strong>Calculadora de defectos por millón (DPMO) y nivel sigma</strong><span>Calcula los defectos por millón de oportunidades (DPMO), los defectos por unidad, el rendimiento del proceso y su nivel sigma.</span></a><a class="tarjeta" href="../coste-unitario-produccion/"><strong>Coste unitario de producción</strong><span>Calcula cuánto te cuesta fabricar cada unidad de un lote sumando materiales, mano de obra y costes fijos, y a qué precio venderla.</span></a><a class="tarjeta" href="../oee-eficiencia-produccion/"><strong>Calculadora de OEE (eficiencia global de los equipos)</strong><span>Calcula el OEE de una máquina o línea de producción a partir de las paradas, el tiempo de ciclo y las piezas defectuosas, con su valoración.</span></a><a class="tarjeta" href="../mermas-alimentacion/"><strong>Merma y coste real del producto aprovechable</strong><span>Calcula el porcentaje de merma y el rendimiento de un alimento, su coste real por kilo aprovechable y cuánto comprar para la cantidad que necesitas.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "n", "tipo": "numero"}, {"id": "p", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "q", "tipo": "numero"}, {"id": "cr", "tipo": "numero"}, {"id": "vch", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.n > 0) || !(v.c > 0)) return "Pon las piezas fabricadas y el coste por pieza.";
+var p = Math.min(100, Math.max(0, v.p || 0)) / 100, q = Math.min(100, Math.max(0, v.q || 0)) / 100;
+var R = v.n * p, rep = R * q, ch = R - rep, crep = rep * (v.cr || 0), pch = ch * (v.c - (v.vch || 0));
+var buenas = v.n - ch, total = v.n * v.c + crep - ch * (v.vch || 0);
+if (!(buenas > 0)) return "Con esos datos no sale ninguna pieza buena.";
+return [["Coste total de la mala calidad", crep + pch, "eur"], ["Coste del reproceso", crep, "eur"], ["Pérdida por chatarra (coste − valor recuperado)", pch, "eur"], ["Piezas rechazadas", R, "num"], ["Piezas reprocesadas", rep, "num"], ["Piezas a chatarra", ch, "num"], ["Piezas buenas al final", buenas, "num"], ["Coste real por pieza buena", total / buenas, "eur"], ["Sobrecoste por pieza buena", total / buenas - v.c, "eur"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

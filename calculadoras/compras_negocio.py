@@ -4986,4 +4986,165 @@ return r;
         ],
         "relacionadas": ["utilizacion-capacidad-produccion", "oee-eficiencia-produccion", "coste-unitario-produccion", "turnos-rotativos-horas"],
     },
+    {
+        "slug": "precio-tarifa-descuento-margen",
+        "titulo": "Calculadora del precio de tarifa para mantener el margen con descuento",
+        "titulo_seo": "Precio de tarifa necesario para no perder margen al hacer un descuento",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula qué precio de tarifa poner para que, después de aplicar un descuento al cliente, sigas ganando el margen que quieres sobre el coste.",
+        "palabras": ["precio tarifa con descuento", "precio para mantener margen", "calcular precio de lista con descuento", "precio antes del descuento margen", "margen despues de descuento", "inflar precio para descuento"],
+        "intro": "Pon lo que te cuesta el producto, el margen que quieres ganar y el descuento que vas a dar. Te decimos el precio de tarifa (de lista) que tienes que poner para que, tras el descuento, sigas ganando ese margen.",
+        "campos": [
+            {"id": "c", "etiqueta": "Coste del producto", "valor": 60, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tipo", "etiqueta": "Cómo mides el margen", "tipo": "opciones", "valor": "venta", "opciones": [("venta", "Margen sobre el precio de venta"), ("coste", "Recargo sobre el coste (markup)")]},
+            {"id": "m", "etiqueta": "Margen que quieres ganar", "valor": 40, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "d", "etiqueta": "Descuento que vas a dar", "valor": 20, "paso": "any", "min": 0, "max": 99.9, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.c > 0)) return "Pon el coste del producto.";
+if (!(v.d >= 0 && v.d < 100)) return "El descuento tiene que estar entre 0 y 100 %.";
+var m = v.m / 100, pf;
+if (v.tipo === "coste") pf = v.c * (1 + m);
+else { if (!(m < 1)) return "El margen sobre el precio de venta tiene que ser menor que el 100 %."; pf = v.c / (1 - m); }
+var pt = pf / (1 - v.d / 100), sin = (pt - v.c) / pt * 100;
+var pfviejo = pf * (1 - v.d / 100);
+return [["Precio de tarifa (antes del descuento)", pt, "eur"], ["Precio final que paga el cliente", pf, "eur"], ["Beneficio por unidad tras el descuento", pf - v.c, "eur"], ["Subida necesaria sobre el precio sin descuento", (pt / pf - 1) * 100, "pct"], ["Margen sobre venta si no hay descuento", sin, "pct"], ["Precio final si aplicas el descuento sin subir la tarifa", pfviejo, "eur"], ["Beneficio por unidad en ese caso", pfviejo - v.c, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calcula el precio final que necesitas cobrar para ganar tu margen, y después se «deshace» el descuento:</p>
+<code class="formula">precio final = coste ÷ (1 − margen sobre venta) &nbsp;o&nbsp; coste × (1 + markup)<br>precio de tarifa = precio final ÷ (1 − descuento)</code>
+<h2>Ejemplo</h2>
+<p>Un producto que cuesta 60 € y en el que quieres un 40 % de margen sobre la venta tiene que venderse a 60 ÷ 0,6 = 100 €. Si vas a hacer un 20 % de descuento, la tarifa tiene que ser 100 ÷ 0,8 = <strong>125 €</strong>. Si dejaras la tarifa en 100 € y descontaras el 20 %, venderías a 80 € y solo ganarías 20 € en lugar de 40 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para compensar un descuento no basta con subir el mismo porcentaje: un 20 % de descuento obliga a subir la tarifa un 25 %, y uno del 50 %, a doblarla. Esta cuenta sirve para fijar tarifas y descuentos comerciales a clientes; si anuncias rebajas al público, el precio anterior que muestres tiene que ser uno que hayas aplicado de verdad.</p>
+""",
+        "faq": [
+            ("¿Por qué no basta con subir el 20 % para dar un 20 % de descuento?", "Porque el descuento se calcula sobre un precio mayor. 100 × 1,2 = 120, y 120 menos un 20 % son 96, no 100."),
+            ("¿Margen o markup?", "El margen se mide sobre el precio de venta; el markup, sobre el coste. Un 40 % de margen equivale a un 66,7 % de markup."),
+            ("¿Sirve para descuentos a distribuidores?", "Sí: si das un descuento comercial fijo a un cliente, la tarifa calculada es la que te deja tu margen tras ese descuento."),
+        ],
+        "relacionadas": ["margen-vs-markup", "margen-beneficio", "descuento", "precio-original-descuento"],
+    },
+    {
+        "slug": "ventas-metro-lineal-estanteria",
+        "titulo": "Calculadora de ventas y margen por metro lineal de estantería",
+        "titulo_seo": "Ventas y margen por metro lineal de lineal o estantería en una tienda",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula las ventas y el margen por metro lineal de una estantería o sección de tu tienda y compáralos con la media de la tienda.",
+        "palabras": ["ventas por metro lineal", "metro lineal estanteria", "rentabilidad del lineal", "margen por metro lineal", "productividad del lineal", "gestion del lineal supermercado"],
+        "intro": "Pon lo que vende una sección en un periodo, su margen bruto, el largo del mueble y cuántas baldas tiene. Si quieres compararla con la tienda, añade las ventas totales y los metros lineales de toda la tienda.",
+        "campos": [
+            {"id": "ventas", "etiqueta": "Ventas de la sección en el periodo", "valor": 36000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "margen", "etiqueta": "Margen bruto de la sección", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "largo", "etiqueta": "Largo del mueble", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "baldas", "etiqueta": "Número de baldas (alturas)", "valor": 5, "paso": 1, "min": 1},
+            {"id": "vt", "etiqueta": "Ventas totales de la tienda en el mismo periodo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mt", "etiqueta": "Metros lineales de balda de toda la tienda (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+if (!(v.ventas > 0) || !(v.largo > 0)) return "Pon las ventas y el largo del mueble.";
+var b = Math.max(1, Math.round(v.baldas || 1)), ml = v.largo * b, mg = v.ventas * (v.margen || 0) / 100;
+var r = [["Ventas por metro lineal de balda", v.ventas / ml, "eur"], ["Margen por metro lineal de balda", mg / ml, "eur"], ["Ventas por metro de mueble (suelo)", v.ventas / v.largo, "eur"], ["Margen bruto total de la sección", mg, "eur"], ["Metros lineales de balda", ml, "num"]];
+if (v.vt > 0 && v.mt > 0) {
+  var pv = v.ventas / v.vt * 100, pe = ml / v.mt * 100;
+  r.push(["Peso de la sección en las ventas", pv, "pct"], ["Peso de la sección en el lineal", pe, "pct"], ["Índice de rendimiento (ventas ÷ espacio)", pv / pe, "num"], ["Ventas por metro lineal de la tienda", v.vt / v.mt, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En comercio se llama <em>lineal</em> al espacio de exposición de los productos. Un mueble de 4 m con 5 baldas tiene 4 m de lineal en el suelo, pero 20 m lineales de balda, que es la medida que suele usarse para comparar:</p>
+<code class="formula">metros lineales = largo del mueble × número de baldas<br>ventas por metro lineal = ventas ÷ metros lineales<br>índice de rendimiento = % de las ventas ÷ % del lineal</code>
+<h2>Ejemplo</h2>
+<p>Una sección que vende 36.000 € al año en un mueble de 4 m con 5 baldas vende 36.000 ÷ 20 = <strong>1.800 € por metro lineal</strong>; con un 30 % de margen, deja 540 € por metro. Si la tienda vende 600.000 € con 400 m lineales, la sección tiene el 6 % de las ventas y el 5 % del lineal: un índice de 1,2.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un índice de rendimiento mayor que 1 indica que la sección vende más de lo que le correspondería por su espacio: puede merecer más metros. Si es menor que 1, ocupa más sitio del que rinde. Compara siempre secciones con el mismo periodo, y mira el margen además de las ventas: una sección con ventas bajas pero mucho margen puede ser más rentable.</p>
+""",
+        "faq": [
+            ("¿Cuento el mueble o las baldas?", "Para comparar secciones con muebles de distinta altura, cuenta los metros de balda (largo × baldas). Para medir la superficie de la tienda, cuenta el largo en el suelo."),
+            ("¿Qué periodo uso?", "El que quieras, pero el mismo para la sección y para la tienda. Un año evita que influyan las temporadas."),
+            ("¿Qué hago si una sección tiene un índice bajo?", "Puedes reducir su espacio, cambiar los productos de sitio o revisar el surtido, y dar ese lineal a las secciones con índice mayor que 1."),
+        ],
+        "relacionadas": ["ventas-por-metro-cuadrado", "margen-bruto-operativo-neto", "rotacion-inventario", "alquiler-local-sobre-ventas"],
+    },
+    {
+        "slug": "coste-rotura-stock",
+        "titulo": "Calculadora del coste de una rotura de stock",
+        "titulo_seo": "Ventas y margen perdidos por quedarse sin stock",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula las ventas y el margen que pierdes cuando un producto se queda sin existencias, según lo que vendes al día y los clientes que esperan.",
+        "palabras": ["coste rotura de stock", "ventas perdidas por falta de stock", "rotura de stock calculo", "coste quedarse sin existencias", "stockout coste", "perdidas por falta de inventario"],
+        "intro": "Pon lo que vendes al día de ese producto, cuántos días has estado (o estarás) sin existencias, el precio y el coste. Si algunos clientes esperan o vuelven a comprar después, indica qué parte.",
+        "campos": [
+            {"id": "u", "etiqueta": "Unidades vendidas al día normalmente", "valor": 20, "paso": "any", "min": 0},
+            {"id": "dias", "etiqueta": "Días sin stock", "valor": 5, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de venta por unidad", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "c", "etiqueta": "Coste por unidad", "valor": 9, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rec", "etiqueta": "Clientes que esperan o compran más tarde", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "x", "etiqueta": "Coste extra por cliente que se pierde (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€", "ayuda": "Por ejemplo, lo que dejaría de comprarte en el futuro o el coste de un envío urgente."},
+        ],
+        "calculo": r"""
+if (!(v.u > 0) || !(v.dias > 0)) return "Pon las unidades al día y los días sin stock.";
+if (!(v.p > 0)) return "Pon el precio de venta.";
+var dem = v.u * v.dias, rec = Math.min(100, Math.max(0, v.rec || 0)) / 100, perd = dem * (1 - rec);
+var mg = perd * (v.p - (v.c || 0)), extra = perd * (v.x || 0);
+return [["Margen perdido", mg + extra, "eur"], ["Ventas perdidas", perd * v.p, "eur"], ["Unidades perdidas", perd, "num"], ["Unidades que se recuperan más tarde", dem * rec, "num"], ["Demanda total en esos días", dem, "num"], ["Margen perdido por cada día sin stock", (mg + extra) / v.dias, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Mientras no hay existencias, la demanda sigue llegando. Una parte de los clientes espera o vuelve más tarde, y el resto compra en otro sitio o se lleva otra cosa:</p>
+<code class="formula">unidades perdidas = ventas diarias × días sin stock × (1 − % que espera)<br>ventas perdidas = unidades perdidas × precio<br>margen perdido = unidades perdidas × (precio − coste) + coste extra por cliente perdido</code>
+<h2>Ejemplo</h2>
+<p>Un producto que vende 20 unidades al día pasa 5 días sin stock: la demanda es de 100 unidades. Si un 30 % de los clientes espera, se pierden 70: 70 × 15 = <strong>1.050 €</strong> en ventas y 70 × 6 = <strong>420 €</strong> de margen.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que de verdad pierdes es el margen, no las ventas: el producto que no vendes tampoco lo has comprado. Compara el margen perdido por día con lo que costaría tener más stock de seguridad o pedir antes. Si el producto es de los que hacen venir al cliente a la tienda, la pérdida real es mayor, porque además deja de comprar otras cosas: inclúyelo en el coste extra.</p>
+""",
+        "faq": [
+            ("¿Cómo sé qué porcentaje de clientes espera?", "Depende del producto: en básicos con muchas alternativas casi nadie espera; en productos exclusivos o encargos, muchos. Si no lo sabes, prueba con 0 % para ver el peor caso."),
+            ("¿Cómo evito las roturas de stock?", "Calcula un punto de pedido con stock de seguridad según lo que vendes y lo que tarda el proveedor en servir."),
+            ("¿Cuento las ventas o el margen?", "El margen. Las ventas perdidas son útiles para dar la cifra, pero el dinero que dejas de ganar es la diferencia entre precio y coste."),
+        ],
+        "relacionadas": ["punto-pedido-stock-seguridad", "rotacion-inventario", "coste-almacenamiento-inventario", "margen-contribucion"],
+    },
+    {
+        "slug": "coste-piezas-rechazadas",
+        "titulo": "Calculadora del coste de las piezas rechazadas, el reproceso y la chatarra",
+        "titulo_seo": "Coste de la mala calidad: piezas rechazadas, reproceso y chatarra",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto te cuestan las piezas defectuosas de una producción: reproceso, chatarra, valor recuperado y coste real por pieza buena.",
+        "palabras": ["coste piezas rechazadas", "coste de la no calidad", "coste reproceso", "coste chatarra produccion", "coste por pieza buena", "tasa de rechazo coste"],
+        "intro": "Pon cuántas piezas fabricas, qué porcentaje sale defectuoso y lo que cuesta cada una. Indica qué parte de las defectuosas se puede arreglar (reprocesar), lo que cuesta arreglar cada una y lo que te pagan por la chatarra.",
+        "campos": [
+            {"id": "n", "etiqueta": "Piezas fabricadas", "valor": 10000, "paso": 1, "min": 0},
+            {"id": "p", "etiqueta": "Piezas rechazadas", "valor": 3, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "c", "etiqueta": "Coste de fabricar una pieza", "valor": 2, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "q", "etiqueta": "Rechazadas que se pueden reprocesar", "valor": 40, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "cr", "etiqueta": "Coste de reprocesar una pieza", "valor": 0.5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vch", "etiqueta": "Valor de una pieza como chatarra", "valor": 0.2, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0) || !(v.c > 0)) return "Pon las piezas fabricadas y el coste por pieza.";
+var p = Math.min(100, Math.max(0, v.p || 0)) / 100, q = Math.min(100, Math.max(0, v.q || 0)) / 100;
+var R = v.n * p, rep = R * q, ch = R - rep, crep = rep * (v.cr || 0), pch = ch * (v.c - (v.vch || 0));
+var buenas = v.n - ch, total = v.n * v.c + crep - ch * (v.vch || 0);
+if (!(buenas > 0)) return "Con esos datos no sale ninguna pieza buena.";
+return [["Coste total de la mala calidad", crep + pch, "eur"], ["Coste del reproceso", crep, "eur"], ["Pérdida por chatarra (coste − valor recuperado)", pch, "eur"], ["Piezas rechazadas", R, "num"], ["Piezas reprocesadas", rep, "num"], ["Piezas a chatarra", ch, "num"], ["Piezas buenas al final", buenas, "num"], ["Coste real por pieza buena", total / buenas, "eur"], ["Sobrecoste por pieza buena", total / buenas - v.c, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>De las piezas rechazadas, unas se arreglan (reproceso) y otras se tiran. Las que se arreglan cuestan el reproceso; las que se tiran cuestan lo que costó fabricarlas menos lo que se recupera vendiéndolas como chatarra:</p>
+<code class="formula">rechazadas = fabricadas × % de rechazo<br>coste del reproceso = reprocesadas × coste de reprocesar<br>pérdida por chatarra = piezas a chatarra × (coste − valor de chatarra)<br>coste por pieza buena = (coste de fabricar todo + reproceso − chatarra recuperada) ÷ piezas buenas</code>
+<h2>Ejemplo</h2>
+<p>De 10.000 piezas a 2 € salen un 3 % defectuosas: 300. Se reprocesan 120 a 0,50 € (60 €) y 180 van a chatarra, con una pérdida de 180 × 1,80 = 324 €. La mala calidad cuesta <strong>384 €</strong> y cada una de las 9.820 piezas buenas sale a unos <strong>2,04 €</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El sobrecoste por pieza buena es lo que encarecen los defectos tu producto. Compáralo con lo que costaría mejorar el proceso. Aquí se supone que las piezas reprocesadas quedan bien; si alguna vuelve a fallar, súmala a la chatarra. No incluye otros costes de la mala calidad, como las inspecciones, las devoluciones de clientes o el tiempo de máquina perdido.</p>
+""",
+        "faq": [
+            ("¿Qué es el coste de la no calidad?", "Lo que cuesta hacer las cosas mal: reprocesos, desechos, garantías, devoluciones e inspecciones extra. Esta calculadora mide la parte de reproceso y chatarra."),
+            ("¿Merece la pena reprocesar?", "Si el coste de reprocesar es menor que el coste de la pieza menos su valor como chatarra, sí. En el ejemplo, 0,50 € frente a 1,80 €."),
+            ("¿Cómo paso el porcentaje a defectos por millón?", "Multiplica el porcentaje por 10.000: un 3 % de rechazo son 30.000 defectos por millón."),
+        ],
+        "relacionadas": ["defectos-por-millon-dpmo", "coste-unitario-produccion", "oee-eficiencia-produccion", "mermas-alimentacion"],
+    },
 ]
