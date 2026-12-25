@@ -23,16 +23,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] litros-a-barriles-petroleo — convertir litros, metros cúbicos y galones a barriles de petróleo y al revés (conversores)
-- [ ] tex-denier-hilo — convertir el grosor de un hilo entre tex, decitex, denier y número métrico (conversores)
-- [ ] grados-api-densidad — convertir grados API de un petróleo o combustible a densidad y al revés (conversores)
-- [ ] conversor-zonas-horarias — qué hora es en otra ciudad o país, con el horario de verano (conversores)
-- [ ] cantidad-pasta-por-persona — gramos de pasta, agua y sal según las personas y el tipo de plato (cocina-y-recetas)
-- [ ] cafetera-italiana-cafe-agua — gramos de café y agua para cada tamaño de cafetera italiana o moka (cocina-y-recetas)
-- [ ] cantidad-vino-por-persona — botellas de vino, cerveza y refrescos para una comida o una fiesta (cocina-y-recetas)
+- [ ] tiempo-por-vuelta-pista — tiempo por vuelta y parciales en una pista de atletismo de 400 m según el ritmo o el tiempo objetivo (deporte-y-entrenamiento)
+- [ ] valoracion-baloncesto-acb — valoración de un jugador de baloncesto (PIR) con puntos, rebotes, asistencias y fallos (deporte-y-entrenamiento)
+- [ ] tiempo-bajo-tension-series — tiempo bajo tensión de una serie y de la sesión según el tempo de cada repetición (deporte-y-entrenamiento)
+- [ ] cesped-artificial-rollos-arena — rollos de césped artificial, metros de banda de unión y kilos de arena de relleno para una superficie (jardin-y-campo)
+- [ ] tiempo-llenar-deposito-manguera — cuánto tarda en llenarse un depósito, una piscina o un bidón con una manguera según el caudal (jardin-y-campo)
+- [ ] coste-agua-riego-jardin — cuánto cuesta el agua de regar el jardín o el huerto al mes y al año según los litros y el precio del m³ (jardin-y-campo)
+- [ ] plantas-tapizantes-por-m2 — cuántas plantas tapizantes o de flor caben en un parterre según la distancia de plantación (jardin-y-campo)
+- [ ] rating-pasador-quarterback — rating de pasador de un quarterback de fútbol americano (NFL) con pases, yardas, touchdowns e intercepciones (deporte-y-entrenamiento)
+- [ ] cantidad-pan-por-persona — cuánto pan comprar para una comida, una barbacoa o una fiesta (cocina-y-recetas)
+- [ ] tabla-quesos-embutidos-personas — gramos de queso y embutido para una tabla o un aperitivo según las personas (cocina-y-recetas)
+- [ ] cuerda-saltar-longitud-altura — largo de la comba de saltar según la altura (deporte-y-entrenamiento)
+- [ ] macetas-tierra-sacos-balcon — sacos de sustrato para llenar varias jardineras de un balcón (jardin-y-campo)
+- [ ] cantidad-castanas-asar-personas — kilos de castañas para asar en un magosto o castañada (cocina-y-recetas)
 
 ## Hechas
 
+- [x] litros-a-barriles-petroleo — publicada el 2026-12-25
+- [x] tex-denier-hilo — publicada el 2026-12-25
+- [x] grados-api-densidad — publicada el 2026-12-25
+- [x] cafetera-italiana-cafe-agua — publicada el 2026-12-25
+- [x] cantidad-vino-por-persona — publicada el 2026-12-25
+- [x] cantidad-pasta-por-persona — descartada (ya existe cantidad-pasta-arroz-por-persona)
+- [x] conversor-zonas-horarias — descartada (ya existe diferencia-horaria)
 - [x] mg-dl-a-mmol-l — publicada el 2026-12-25
 - [x] dureza-agua-unidades — publicada el 2026-12-25
 - [x] numero-mach-velocidad — publicada el 2026-12-25

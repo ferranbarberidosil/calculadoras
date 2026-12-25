@@ -5032,4 +5032,112 @@ return [[v.dir === "vel" ? "Número de Mach" : "Velocidad (km/h)", v.dir === "ve
         ],
         "relacionadas": ["velocidad-sonido-temperatura", "km-h-a-nudos", "metros-por-segundo-a-km-h", "millas-nauticas-km"],
     },
+    {
+        "slug": "litros-a-barriles-petroleo",
+        "titulo": "Conversor de litros a barriles de petróleo",
+        "titulo_seo": "Litros, metros cúbicos y galones a barriles de petróleo (y al revés)",
+        "categoria": "conversores",
+        "descripcion": "Convierte litros, metros cúbicos y galones a barriles de petróleo (bbl) y barriles a litros. Un barril son 42 galones o unos 159 litros.",
+        "palabras": ["barril de petroleo litros", "cuantos litros tiene un barril", "litros a barriles", "barriles a litros", "bbl a m3", "galones a barriles", "barril brent litros"],
+        "intro": "Escribe la cantidad y elige en qué unidad está. El barril que se usa para el petróleo y sus precios (Brent, WTI) es siempre el mismo: 42 galones estadounidenses.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "bbl", "opciones": [("bbl", "Barriles de petróleo (bbl)"), ("l", "Litros"), ("m3", "Metros cúbicos (m³)"), ("gal", "Galones estadounidenses"), ("galuk", "Galones imperiales (británicos)")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (v.x === "" || !(x >= 0)) return "Escribe la cantidad que quieres convertir.";
+var L = { bbl: 158.987294928, l: 1, m3: 1000, gal: 3.785411784, galuk: 4.54609 }[v.u] || 1, l = x * L;
+return [["Barriles (bbl)", l / 158.987294928, "num"], ["Litros", l, "num"], ["Metros cúbicos (m³)", l / 1000, "num"], ["Galones estadounidenses", l / 3.785411784, "num"], ["Galones imperiales", l / 4.54609, "num"]];
+""",
+        "explicacion": """
+<h2>Equivalencias</h2>
+<p>El barril de petróleo se define como 42 galones estadounidenses, y el galón estadounidense mide exactamente 3,785411784 litros. Por eso:</p>
+<code class="formula">1 barril = 42 galones US = 158,987 litros ≈ 0,159 m³<br>1 m³ ≈ 6,29 barriles · 1.000 litros ≈ 6,29 barriles</code>
+<h2>Ejemplo</h2>
+<p>Un depósito de 10.000 litros guarda 10.000 ÷ 158,987 ≈ <strong>62,9 barriles</strong>. Al revés, un millón de barriles diarios son unos 159 millones de litros al día.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una medida de volumen, no de peso: un barril de crudo pesa entre unos 130 y 150 kg según su densidad. El galón británico (imperial) es más grande que el estadounidense, así que no los mezcles. Los bidones metálicos de 200 litros que se ven en talleres no son barriles de petróleo en este sentido.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros tiene un barril de petróleo?", "158,987 litros, que se suelen redondear a 159 litros. Son 42 galones estadounidenses."),
+            ("¿Cuántos barriles hay en un metro cúbico?", "Unos 6,29 barriles."),
+            ("¿Por qué el barril tiene 42 galones?", "Es una medida que se fijó en los primeros años de la industria petrolera de Estados Unidos, en el siglo XIX, y se sigue usando en los mercados de todo el mundo."),
+        ],
+        "relacionadas": ["litros-galones", "grados-api-densidad", "litros-a-kilos", "densidad-kg-m3-g-cm3"],
+    },
+    {
+        "slug": "tex-denier-hilo",
+        "titulo": "Conversor de tex, decitex y denier",
+        "titulo_seo": "Grosor del hilo: convertir entre tex, decitex, denier, número métrico (Nm) e inglés (Ne)",
+        "categoria": "conversores",
+        "descripcion": "Convierte el grosor (título) de un hilo o fibra entre tex, decitex (dtex), denier, número métrico Nm y número inglés de algodón Ne.",
+        "palabras": ["tex a denier", "denier a dtex", "decitex", "numero metrico hilo", "titulo del hilo", "ne algodon a tex", "grosor del hilo"],
+        "intro": "Escribe el título del hilo y elige su sistema. Tex, decitex y denier dicen cuántos gramos pesa un largo fijo (a más número, hilo más grueso); Nm y Ne dicen cuántos metros o madejas hay por peso (a más número, hilo más fino).",
+        "campos": [
+            {"id": "x", "etiqueta": "Título del hilo", "valor": 20, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Sistema", "tipo": "opciones", "valor": "tex", "opciones": [("tex", "Tex (gramos por 1.000 m)"), ("dtex", "Decitex, dtex (gramos por 10.000 m)"), ("den", "Denier (gramos por 9.000 m)"), ("nm", "Número métrico, Nm (metros por gramo)"), ("ne", "Número inglés de algodón, Ne")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x > 0)) return "Escribe un título mayor que cero.";
+var t;
+if (v.u === "dtex") t = x / 10; else if (v.u === "den") t = x / 9; else if (v.u === "nm") t = 1000 / x; else if (v.u === "ne") t = 590.5 / x; else t = x;
+return [["Tex", t, "num"], ["Decitex (dtex)", t * 10, "num"], ["Denier", t * 9, "num"], ["Número métrico (Nm)", 1000 / t, "num"], ["Número inglés de algodón (Ne)", 590.5 / t, "num"], ["Metros de hilo por cada 100 g", 100000 / t, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Todos los sistemas relacionan el largo del hilo con su peso. Pasamos todo a tex, que es el sistema internacional:</p>
+<code class="formula">tex = gramos por 1.000 m · dtex = tex × 10 · denier = tex × 9<br>Nm = 1.000 ÷ tex · Ne ≈ 590,5 ÷ tex</code>
+<p>El número inglés de algodón (Ne) cuenta cuántas madejas de 840 yardas pesan una libra, de ahí el factor 590,5.</p>
+<h2>Ejemplo</h2>
+<p>Un hilo de 20 tex pesa 20 g cada kilómetro: son 200 dtex, 180 denier, Nm 50 (50 metros por gramo) y Ne 29,5. Con 100 g de ese hilo tienes 5.000 metros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Tex, dtex y denier son sistemas directos: un número mayor es un hilo más grueso. Nm y Ne son indirectos: un número mayor es un hilo más fino. En medias, el denier indica lo tupidas que son (15 den, transparentes; 40 den o más, opacas). El grosor real también depende de la fibra, porque a igual peso una fibra más ligera ocupa más.</p>
+""",
+        "faq": [
+            ("¿Cuántos denier es un dtex?", "1 dtex son 0,9 denier, y 1 denier son unos 1,11 dtex."),
+            ("¿Qué significa un hilo Nm 2/28?", "Que tiene 2 cabos de Nm 28 retorcidos juntos. El hilo resultante es como un Nm 14: aquí escribe 14."),
+            ("¿Qué es más grueso, 30 tex o Nm 30?", "Nm 30, por poco: equivale a unos 33,3 tex, mientras que el de 30 tex tiene unos 33 metros por gramo. Recuerda que en Nm un número mayor es un hilo más fino."),
+        ],
+        "relacionadas": ["densidad-masa-volumen", "gramos-tazas-cocina", "kg-libras"],
+    },
+    {
+        "slug": "grados-api-densidad",
+        "titulo": "Conversor de grados API a densidad",
+        "titulo_seo": "Grados API del petróleo a densidad (kg/m³) y gravedad específica, y al revés",
+        "categoria": "conversores",
+        "descripcion": "Convierte los grados API de un crudo o combustible a densidad en kg/m³ y gravedad específica a 60 °F, y dice si el crudo es ligero, medio o pesado.",
+        "palabras": ["grados api", "api a densidad", "densidad a grados api", "gravedad api petroleo", "crudo ligero pesado api", "gravedad especifica petroleo", "formula grados api"],
+        "intro": "Elige qué dato tienes: los grados API, la densidad en kg/m³ o la gravedad específica (densidad relativa al agua). Todo se refiere a la temperatura estándar de 60 °F (15,6 °C).",
+        "campos": [
+            {"id": "u", "etiqueta": "Qué dato tienes", "tipo": "opciones", "valor": "api", "opciones": [("api", "Grados API"), ("rho", "Densidad en kg/m³ a 60 °F"), ("sg", "Gravedad específica (densidad relativa)")]},
+            {"id": "x", "etiqueta": "Grados API", "valor": 35, "paso": "any", "segun": {"u": {"api": "Grados API", "rho": "Densidad en kg/m³", "sg": "Gravedad específica"}}},
+        ],
+        "calculo": r"""
+var x = +v.x, sg;
+if (v.x === "" || !isFinite(x)) return "Escribe el dato que tienes.";
+if (v.u === "rho") sg = x / 999.016; else if (v.u === "sg") sg = x; else { if (x <= -131.5) return "Los grados API tienen que ser mayores que −131,5."; sg = 141.5 / (x + 131.5); }
+if (!(sg > 0)) return "La densidad tiene que ser mayor que cero.";
+var api = 141.5 / sg - 131.5, tipo;
+if (api > 31.1) tipo = "Ligero (más de 31,1 °API)"; else if (api > 22.3) tipo = "Medio (22,3 a 31,1 °API)"; else if (api >= 10) tipo = "Pesado (10 a 22,3 °API)"; else tipo = "Extrapesado (menos de 10 °API, más denso que el agua)";
+return [["Grados API", api, "num"], ["Gravedad específica a 60 °F", sg, "num"], ["Densidad (kg/m³)", sg * 999.016, "num"], ["Clasificación del crudo", tipo, "texto"], ["Peso de un barril (kg)", sg * 999.016 * 0.158987, "num"]];
+""",
+        "explicacion": """
+<h2>Fórmula</h2>
+<p>Los grados API son una escala inversa de la densidad que creó el Instituto Americano del Petróleo. Se calculan con la gravedad específica (GE), que es la densidad del líquido dividida entre la del agua, las dos a 60 °F:</p>
+<code class="formula">°API = 141,5 ÷ GE − 131,5 · GE = 141,5 ÷ (°API + 131,5)<br>densidad (kg/m³) = GE × 999,016</code>
+<p>El agua tiene exactamente 10 °API. Un líquido con más de 10 °API flota sobre el agua.</p>
+<h2>Ejemplo</h2>
+<p>Un crudo de 35 °API tiene una GE de 141,5 ÷ 166,5 = 0,850, es decir, unos <strong>849 kg/m³</strong>. Es un crudo ligero, y un barril pesa unos 135 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los límites de ligero, medio y pesado son los más usados en la industria, aunque cada país o mercado puede usar otros. Los crudos ligeros dan más gasolina y gasóleo al refinarlos y suelen valer más. Si mides la densidad a otra temperatura, primero hay que corregirla a 60 °F con las tablas de medición del petróleo, porque el líquido se dilata con el calor.</p>
+""",
+        "faq": [
+            ("¿Cuántos grados API tiene el Brent?", "El crudo Brent ronda los 38 °API, por eso se considera un crudo ligero."),
+            ("¿Qué densidad tiene el agua en grados API?", "Exactamente 10 °API: la escala se diseñó así."),
+            ("¿A más grados API, más denso?", "No, al contrario: cuantos más grados API, más ligero (menos denso) es el líquido."),
+        ],
+        "relacionadas": ["litros-a-barriles-petroleo", "densidad-kg-m3-g-cm3", "grados-brix-densidad", "litros-a-kilos"],
+    },
 ]

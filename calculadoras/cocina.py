@@ -5140,4 +5140,83 @@ return [["Fabes secas (g)", Math.round(fa / 10) * 10, "int"], ["Chorizos asturia
         ],
         "relacionadas": ["cantidad-cocido-madrileno-personas", "coccion-legumbres", "cantidad-legumbres-por-persona", "cantidad-potaje-vigilia-personas"],
     },
+    {
+        "slug": "cafetera-italiana-cafe-agua",
+        "titulo": "Café y agua para una cafetera italiana",
+        "titulo_seo": "Cuánto café y cuánta agua lleva una cafetera italiana (moka) de 1, 3, 6, 9 o 12 tazas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los gramos de café molido y los mililitros de agua para cada tamaño de cafetera italiana o moka, y cuánto café sale.",
+        "palabras": ["cafetera italiana cuanto cafe", "cuanta agua lleva una cafetera italiana", "moka gramos de cafe", "cafetera italiana 6 tazas cafe", "cafetera italiana 3 tazas agua", "proporcion cafe moka"],
+        "intro": "Elige el tamaño de tu cafetera (el número de tazas que pone el fabricante) y cómo te gusta el café. Las cantidades son orientativas: cada marca y modelo cambia un poco.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tamaño de la cafetera", "tipo": "opciones", "valor": "3", "opciones": [("1", "1 taza"), ("2", "2 tazas"), ("3", "3 tazas"), ("4", "4 tazas"), ("6", "6 tazas"), ("9", "9 tazas"), ("12", "12 tazas")]},
+            {"id": "f", "etiqueta": "Cómo te gusta", "tipo": "opciones", "valor": "n", "opciones": [("n", "Normal: el embudo lleno y enrasado"), ("s", "Más suave: el embudo sin llenar del todo")]},
+            {"id": "k", "etiqueta": "Veces que la vas a preparar", "valor": 1, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var T = { "1": [60, 7], "2": [100, 11], "3": [150, 16], "4": [200, 21], "6": [300, 30], "9": [450, 45], "12": [600, 60] }[v.t] || [150, 16];
+var k = Math.round(+v.k);
+if (!(k >= 1)) return "Pon cuántas veces vas a preparar la cafetera.";
+var c = v.f === "s" ? T[1] * 0.85 : T[1];
+return [["Agua por cafetera (ml), hasta la válvula", T[0], "int"], ["Café molido por cafetera (g)", Math.round(c), "int"], ["En cucharadas soperas rasas", "unas " + Math.round(c / 6 * 2) / 2 + " cucharadas", "texto"],
+        ["Café que sale por cafetera (ml)", Math.round(T[0] * 0.8 / 5) * 5, "int"], ["Proporción café : agua", "1 : " + (T[0] / c).toLocaleString("es-ES", { maximumFractionDigits: 1 }), "texto"],
+        ["Café molido en total (g)", Math.round(c * k), "int"], ["Agua en total (ml)", T[0] * k, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una cafetera italiana no se mide el café con báscula: el agua se pone hasta justo por debajo de la válvula de seguridad y el café llena el embudo. Aun así, conviene saber cuánto es. Para cada tamaño usamos las capacidades habituales de las mokas de aluminio:</p>
+<code class="formula">1 taza: 60 ml y 7 g · 3 tazas: 150 ml y 16 g · 6 tazas: 300 ml y 30 g<br>9 tazas: 450 ml y 45 g · 12 tazas: 600 ml y 60 g</code>
+<p>Es una proporción de 1 gramo de café por cada 9 o 10 ml de agua. Una cucharada sopera rasa de café molido pesa unos 6 g. En la cafetera se queda algo de agua, así que sale aproximadamente un 80 % del agua que pones.</p>
+<h2>Ejemplo</h2>
+<p>Una cafetera de 3 tazas lleva unos <strong>150 ml de agua y 16 g de café</strong> (unas dos cucharadas y media) y da unos 120 ml de café: tres tacitas de espresso.</p>
+<h2>Consejos</h2>
+<p>Usa un molido medio-fino, más grueso que el de espresso. No aprietes el café en el embudo: basta con enrasarlo, porque si lo prensas el agua pasa con dificultad. Si lo quieres más suave, pon algo menos de café, pero no cambies el agua: el nivel tiene que quedar bajo la válvula. Retira la cafetera del fuego en cuanto empiece a borbotear para que no se queme.</p>
+""",
+        "faq": [
+            ("¿Cuánto café lleva una cafetera italiana de 6 tazas?", "Unos 30 g de café molido, el embudo lleno y enrasado, con unos 300 ml de agua."),
+            ("¿Hasta dónde se pone el agua?", "Hasta justo por debajo de la válvula de seguridad del depósito inferior, nunca por encima."),
+            ("¿Se aprieta el café en la moka?", "No. Se llena el embudo y se enrasa con el dedo o una cuchara, sin prensarlo."),
+        ],
+        "relacionadas": ["proporcion-cafe-agua", "cafe-gramos-por-taza", "cafe-cold-brew", "cafeina-diaria"],
+    },
+    {
+        "slug": "cantidad-vino-por-persona",
+        "titulo": "Cuánto vino, cerveza y refrescos comprar para una comida o fiesta",
+        "titulo_seo": "Cuántas botellas de vino, cervezas y refrescos por persona para una comida, boda o fiesta",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las botellas de vino, las cervezas, los refrescos y el agua para una comida o fiesta según los invitados, las horas y el tipo de celebración.",
+        "palabras": ["cuanto vino por persona", "botellas de vino para una boda", "cuantas cervezas por persona fiesta", "bebida para una fiesta calcular", "vino para 20 personas", "cuantos refrescos comprar"],
+        "intro": "Pon cuántos adultos beberán alcohol, cuántos no (niños y quien no bebe), cuántas horas dura y qué tipo de celebración es. Te sale una compra con margen, redondeada hacia arriba.",
+        "campos": [
+            {"id": "a", "etiqueta": "Adultos que beberán alcohol", "valor": 10, "paso": 1, "min": 0},
+            {"id": "s", "etiqueta": "Personas que no beben alcohol (niños incluidos)", "valor": 4, "paso": 1, "min": 0},
+            {"id": "h", "etiqueta": "Duración en horas", "valor": 3, "paso": "any", "min": 1},
+            {"id": "c", "etiqueta": "Tipo de celebración", "tipo": "opciones", "valor": "com", "opciones": [("com", "Comida o cena sentados (sobre todo vino)"), ("fie", "Fiesta o cumpleaños (mitad vino, mitad cerveza)"), ("bbq", "Barbacoa o fiesta de verano (sobre todo cerveza)")]},
+        ],
+        "calculo": r"""
+var a = Math.round(+v.a) || 0, s = Math.round(+v.s) || 0, h = +v.h;
+if (a < 0 || s < 0 || a + s < 1) return "Pon cuántas personas vienen.";
+if (!(h >= 1)) return "La celebración tiene que durar al menos una hora.";
+var copas = a * (2 + (h - 1)), pv = { com: 0.8, fie: 0.5, bbq: 0.3 }[v.c] || 0.8;
+var vino = Math.ceil(copas * pv / 5), cerv = Math.ceil(copas * (1 - pv)), ref = Math.ceil(s * (1 + h) * 0.25 / 2);
+return [["Botellas de vino (75 cl)", vino, "int"], ["Cervezas (botellines o latas de 33 cl)", cerv, "int"], ["Refrescos y zumos (botellas de 2 litros)", ref, "int"],
+        ["Agua (litros, para todos)", Math.ceil((a + s) * h * 0.25), "int"], ["Bebidas con alcohol por adulto que bebe", 2 + (h - 1), "num"], ["Hielo (kg), si hace calor", Math.ceil((a + s) * 0.5), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Usamos la regla que siguen muchos organizadores de eventos: cada adulto que bebe toma unas <strong>2 bebidas la primera hora y 1 por cada hora más</strong>. Una bebida es una copa de vino de 150 ml (una botella da 5 copas) o una cerveza de 33 cl.</p>
+<code class="formula">bebidas = adultos que beben × (2 + horas − 1)<br>botellas de vino = bebidas × % de vino ÷ 5</code>
+<p>El reparto depende del tipo de celebración: en una comida sentados, un 80 % vino y un 20 % cerveza; en una fiesta, mitad y mitad; en una barbacoa, un 30 % vino y un 70 % cerveza. Para quien no bebe alcohol contamos también dos vasos de 250 ml la primera hora y uno por cada hora más, y para todos, un vaso de agua por hora.</p>
+<h2>Ejemplo</h2>
+<p>Una comida de 3 horas con 10 adultos que beben y 4 que no: 10 × 4 = 40 bebidas, de las que 32 son copas de vino (<strong>7 botellas</strong>) y 8 son cervezas. Para los 4 que no beben, 2 botellas de refresco de 2 litros (4 litros), y unos 11 litros de agua para todos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación media con un poco de margen: hay grupos que beben bastante menos. Compra en un sitio que acepte devoluciones de botellas cerradas o elige bebidas que se conserven. Ofrece siempre agua y bebidas sin alcohol, y facilita que nadie conduzca después de beber.</p>
+""",
+        "faq": [
+            ("¿Cuánto vino se calcula por persona en una boda?", "Media botella por adulto que bebe es una referencia habitual para una comida de 3 a 4 horas en la que el vino es la bebida principal."),
+            ("¿Cuántas copas salen de una botella de vino?", "Unas 5 copas de 150 ml de una botella de 75 cl, o 6 si las sirves más pequeñas."),
+            ("¿Cuántas cervezas por persona para una fiesta?", "Si es la bebida principal, unas 2 la primera hora y 1 por cada hora más por cada adulto que bebe."),
+        ],
+        "relacionadas": ["cantidad-sangria-jarra", "cantidad-hielo-fiesta", "canapes-por-persona", "cantidad-tapas-por-persona"],
+    },
 ]
