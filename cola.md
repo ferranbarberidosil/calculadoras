@@ -25,11 +25,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] potencia-anaerobica-margaria-kalamen — potencia anaeróbica en vatios con el test de escaleras de Margaria-Kalamen (deporte-y-entrenamiento)
-- [ ] pintas-a-litros — pintas, cuartos y tazas de EE. UU. y del Reino Unido a mililitros y litros (conversores)
-- [ ] grados-baume-densidad — grados Baumé a densidad relativa y al revés, para líquidos más y menos densos que el agua (conversores)
-- [ ] grados-plato-densidad-cerveza — grados Plato a densidad (OG y FG) y grado alcohólico de la cerveza casera (conversores)
-- [ ] consumo-coche-electrico-unidades — kWh/100 km, Wh/km, km/kWh, mi/kWh y MPGe del coche eléctrico (conversores)
 - [ ] horas-trabajadas-en-la-vida — cuántas horas habré trabajado en toda mi vida laboral y qué parte de mi vida es (trabajo-y-sueldo)
 - [ ] tarifa-transcripcion-audio — precio y horas de trabajo de transcribir un audio según los minutos y la tarifa (trabajo-y-sueldo)
 - [ ] llamadas-necesarias-ventas — llamadas, reuniones y propuestas necesarias para llegar al objetivo de ventas (trabajo-y-sueldo)
@@ -38,6 +33,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] potencia-anaerobica-margaria-kalamen — publicada el 2026-12-25
+- [x] pintas-a-litros — publicada el 2026-12-25
+- [x] grados-baume-densidad — publicada el 2026-12-25
+- [x] grados-plato-densidad-cerveza — publicada el 2026-12-25
+- [x] consumo-coche-electrico-unidades — publicada el 2026-12-25
 - [x] bushels-a-kilos — publicada el 2026-12-25
 - [x] bpm-a-milisegundos-delay — publicada el 2026-12-25
 - [x] tutores-tomateras-canas — publicada el 2026-12-25

@@ -5514,4 +5514,40 @@ return [["Índice de Harvard (versión corta)", i, "num"], ["Valoración", val, 
         ],
         "relacionadas": ["indice-ruffier-dickson", "frecuencia-cardiaca-recuperacion", "test-rockport", "vo2max-cooper"],
     },
+{
+        "slug": "potencia-anaerobica-margaria-kalamen",
+        "titulo": "Test de Margaria-Kalamen: potencia anaeróbica en vatios",
+        "titulo_seo": "Test de Margaria-Kalamen: calcula tu potencia anaeróbica subiendo escaleras",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la potencia anaeróbica en vatios y en vatios por kilo con el test de escaleras de Margaria-Kalamen, según tu peso, los escalones y el tiempo.",
+        "palabras": ["test de margaria kalamen", "margaria kalamen", "potencia anaerobica escaleras", "test de escaleras potencia", "calcular potencia anaerobica", "test margaria", "potencia anaerobica aláctica"],
+        "intro": "Coge carrerilla de 6 metros y sube la escalera de tres en tres escalones lo más rápido que puedas. Se cronometra el tiempo entre que pisas el escalón 3 y el escalón 9.",
+        "campos": [
+            {"id": "m", "etiqueta": "Peso corporal", "valor": 75, "paso": 0.1, "min": 1, "unidad": "kg"},
+            {"id": "e", "etiqueta": "Altura de cada escalón", "valor": 17.5, "paso": 0.1, "min": 1, "unidad": "cm"},
+            {"id": "t", "etiqueta": "Tiempo del escalón 3 al 9", "valor": 0.55, "paso": 0.01, "min": 0.01, "unidad": "segundos"},
+        ],
+        "calculo": r"""
+var m = +v.m, e = +v.e, t = +v.t;
+if (!(m > 0 && e > 0 && t > 0)) return "Pon el peso, la altura del escalón y el tiempo.";
+var h = 6 * e / 100, P = m * 9.81 * h / t;
+return [["Potencia anaeróbica (W)", P, "num"], ["Potencia por kilo (W/kg)", P / m, "num"], ["Potencia en kg·m/s", m * h / t, "num"],
+        ["Altura subida entre los escalones 3 y 9 (m)", h, "num"], ["Velocidad vertical (m/s)", h / t, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El test de Margaria-Kalamen (Margaria, 1966, modificado por Kalamen en 1968) mide la potencia anaeróbica aláctica: la que dan las piernas en un esfuerzo explosivo de pocos segundos. Tras una carrera de 6 m, se sube una escalera de tres en tres escalones y se mide el tiempo entre el escalón 3 y el 9, que suele estar entre 0,4 y 0,8 segundos. La potencia es el trabajo de subir el cuerpo esa altura dividido entre el tiempo:</p>
+<code class="formula">altura = 6 escalones × altura de cada escalón<br>potencia (W) = peso (kg) × 9,81 × altura (m) ÷ tiempo (s)</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 75 kg en una escalera de escalones de 17,5 cm sube 6 × 0,175 = 1,05 m entre el escalón 3 y el 9. Si tarda 0,55 s, su potencia es 75 × 9,81 × 1,05 ÷ 0,55 = <strong>1.405 W</strong>, es decir, 18,7 W/kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto más corto el tiempo, mayor la potencia. Los vatios por kilo permiten comparar a personas de distinto peso; los velocistas y saltadores bien entrenados sacan mucho más que la media. Para medir bien el tiempo se usan células fotoeléctricas o alfombras de contacto: con un cronómetro de mano el error puede ser de una décima, que cambia mucho el resultado. Haz varios intentos con descanso completo y quédate con el mejor. Es una prueba muy explosiva: calienta bien antes.</p>
+""",
+        "faq": [
+            ("¿Cómo se hace el test de Margaria-Kalamen?", "Se toma carrerilla de 6 metros y se sube una escalera de tres en tres escalones a la máxima velocidad. Se mide el tiempo entre el escalón 3 y el 9."),
+            ("¿Qué mide el test de Margaria-Kalamen?", "La potencia anaeróbica aláctica, la que se usa en esfuerzos explosivos de menos de 10 segundos, como un sprint o un salto."),
+            ("¿Cuánto mide un escalón en el test?", "El test original usa escalones de unos 17,5 cm, pero puedes usar cualquier escalera midiendo la altura de los escalones."),
+        ],
+        "relacionadas": ["salto-vertical-potencia", "rast-test-anaerobico", "indice-fatiga-sprint", "vatios-por-kilo"],
+    },
 ]

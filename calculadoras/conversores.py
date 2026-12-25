@@ -5337,4 +5337,179 @@ return [["Normal (ms)", ms, "num"], ["Con puntillo (ms)", ms * 1.5, "num"], ["Tr
         ],
         "relacionadas": ["frecuencia-notas-musicales", "frecuencia-longitud-onda", "decibelios-sumar", "horas-musica-por-gb"],
     },
+{
+        "slug": "pintas-a-litros",
+        "titulo": "Pintas, cuartos y tazas a mililitros y litros",
+        "titulo_seo": "Convertir pintas a litros y mililitros: pinta americana e inglesa, cuartos y tazas",
+        "categoria": "conversores",
+        "descripcion": "Convierte pintas, cuartos de galón, tazas y onzas líquidas de EE. UU. y del Reino Unido a mililitros y litros, y al revés.",
+        "palabras": ["pinta a litros", "cuantos ml tiene una pinta", "pinta inglesa ml", "pinta americana ml", "cuarto de galon a litros", "quart a litros", "pinta de cerveza ml", "pint to ml"],
+        "intro": "Escribe la cantidad y elige su unidad. Ojo: la pinta inglesa (568 ml) es más grande que la americana (473 ml).",
+        "campos": [
+            {"id": "q", "etiqueta": "Cantidad", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "ptuk", "opciones": [("ptuk", "Pintas del Reino Unido (imperiales)"), ("ptus", "Pintas de EE. UU. (líquidas)"), ("ptdry", "Pintas secas de EE. UU."), ("qtus", "Cuartos de galón de EE. UU."), ("qtuk", "Cuartos de galón del Reino Unido"), ("cup", "Tazas de EE. UU. (cup)"), ("ozus", "Onzas líquidas de EE. UU."), ("ozuk", "Onzas líquidas del Reino Unido"), ("ml", "Mililitros"), ("l", "Litros")]},
+        ],
+        "calculo": r"""
+var ML = { ptuk: 568.26125, ptus: 473.176473, ptdry: 550.6104713575, qtus: 946.352946, qtuk: 1136.5225, cup: 236.5882365, ozus: 29.5735295625, ozuk: 28.4130625, ml: 1, l: 1000 };
+var q = +v.q;
+if (!(q > 0)) return "Pon una cantidad mayor que cero.";
+var ml = q * ML[v.u];
+return [["Mililitros", ml, "num"], ["Litros", ml / 1000, "num"], ["Pintas del Reino Unido", ml / ML.ptuk, "num"], ["Pintas de EE. UU.", ml / ML.ptus, "num"],
+        ["Cuartos de galón de EE. UU.", ml / ML.qtus, "num"], ["Cuartos de galón del Reino Unido", ml / ML.qtuk, "num"], ["Tazas de EE. UU.", ml / ML.cup, "num"],
+        ["Onzas líquidas de EE. UU.", ml / ML.ozus, "num"], ["Onzas líquidas del Reino Unido", ml / ML.ozuk, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las pintas, los cuartos y las tazas son fracciones del galón, pero el galón de EE. UU. (3,785 L) y el imperial del Reino Unido (4,546 L) no miden lo mismo, así que cada unidad tiene dos tamaños. Además, la pinta americana tiene 16 onzas y la inglesa, 20.</p>
+<table><tr><th>Unidad</th><th>Mililitros</th></tr>
+<tr><td>Pinta del Reino Unido (imperial)</td><td>568,26</td></tr>
+<tr><td>Pinta líquida de EE. UU.</td><td>473,18</td></tr>
+<tr><td>Pinta seca de EE. UU. (para frutas o grano)</td><td>550,61</td></tr>
+<tr><td>Cuarto de galón de EE. UU. (quart)</td><td>946,35</td></tr>
+<tr><td>Cuarto de galón del Reino Unido</td><td>1.136,52</td></tr>
+<tr><td>Taza de EE. UU. (cup)</td><td>236,59</td></tr>
+<tr><td>Onza líquida de EE. UU. / del Reino Unido</td><td>29,57 / 28,41</td></tr></table>
+<code class="formula">mililitros = cantidad × mililitros de la unidad</code>
+<h2>Ejemplo</h2>
+<p>Una pinta de cerveza en un pub británico son <strong>568 ml</strong>, es decir, 1,2 pintas americanas. Medio litro son 0,88 pintas inglesas o 1,06 americanas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si una receta o una etiqueta viene de EE. UU., usa las medidas americanas; si viene del Reino Unido, Irlanda o Australia, las imperiales (aunque en Australia la «taza» de cocina es de 250 ml). En los bares de Estados Unidos una «pint» suele ser un vaso de 16 onzas, unos 473 ml.</p>
+""",
+        "faq": [
+            ("¿Cuántos ml tiene una pinta?", "Depende del país: la pinta inglesa o imperial tiene 568 ml y la americana, 473 ml."),
+            ("¿Una pinta es medio litro?", "Casi: la pinta inglesa es algo más (568 ml) y la americana, algo menos (473 ml)."),
+            ("¿Cuántos litros es un quart?", "Un cuarto de galón de EE. UU. son 0,946 litros, y el del Reino Unido, 1,137 litros."),
+        ],
+        "relacionadas": ["litros-galones", "onzas-gramos", "gramos-tazas-cocina", "mililitros-a-cucharadas"],
+    },
+    {
+        "slug": "grados-baume-densidad",
+        "titulo": "Grados Baumé a densidad y al revés",
+        "titulo_seo": "Convertir grados Baumé (°Bé) a densidad relativa y peso específico, y al revés",
+        "categoria": "conversores",
+        "descripcion": "Convierte grados Baumé a densidad relativa (peso específico) y al revés, para líquidos más densos que el agua (ácidos, salmueras) o menos densos.",
+        "palabras": ["grados baume", "baume a densidad", "densidad a grados baume", "convertir baume", "°be densidad", "escala baume", "baume acido sulfurico", "peso especifico baume"],
+        "intro": "Elige si el líquido es más o menos denso que el agua, qué dato tienes y escríbelo. Para la densidad, pon la relativa al agua (por ejemplo, 1,20).",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de líquido", "tipo": "opciones", "valor": "pesado", "opciones": [("pesado", "Más denso que el agua (ácidos, salmueras, jarabes)"), ("ligero", "Menos denso que el agua (amoniaco, alcoholes, aceites)")]},
+            {"id": "de", "etiqueta": "Tengo", "tipo": "opciones", "valor": "be", "opciones": [("be", "Grados Baumé (°Bé)"), ("sg", "Densidad relativa")]},
+            {"id": "x", "etiqueta": "Valor", "valor": 20, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var x = +v.x, pes = v.t === "pesado", be, sg;
+if (!(x >= 0)) return "Pon un valor válido.";
+if (v.de === "be") {
+  be = x;
+  if (pes && be >= 145) return "En esta escala los grados Baumé tienen que ser menores de 145.";
+  sg = pes ? 145 / (145 - be) : 140 / (130 + be);
+} else {
+  sg = x;
+  if (!(sg > 0)) return "Pon una densidad mayor que cero.";
+  if (pes && sg < 1) return "Esa densidad es menor que la del agua: elige «Menos denso que el agua».";
+  if (!pes && sg > 1) return "Esa densidad es mayor que la del agua: elige «Más denso que el agua».";
+  be = pes ? 145 - 145 / sg : 140 / sg - 130;
+}
+return [["Grados Baumé (°Bé)", be, "num"], ["Densidad relativa", sg, "num"], ["Densidad aproximada (kg/m³)", sg * 999.0, "num"], ["Kilos por litro", sg * 0.999, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La escala Baumé, ideada por el farmacéutico Antoine Baumé en el siglo XVIII, mide la densidad de un líquido con un areómetro. Tiene dos versiones, según el líquido sea más o menos denso que el agua. Con la escala americana (a 60 °F, unos 15,6 °C):</p>
+<code class="formula">más densos que el agua: densidad relativa = 145 ÷ (145 − °Bé)<br>menos densos que el agua: densidad relativa = 140 ÷ (130 + °Bé)</code>
+<p>En la escala para líquidos densos, el agua pura marca 0 °Bé; en la de líquidos ligeros, 10 °Bé. La densidad en kg/m³ se obtiene multiplicando por la del agua a esa temperatura (unos 999 kg/m³).</p>
+<h2>Ejemplo</h2>
+<p>Una salmuera de 20 °Bé tiene una densidad relativa de 145 ÷ 125 = <strong>1,16</strong>. El ácido sulfúrico concentrado, de 66 °Bé, llega a 145 ÷ 79 = 1,835. Un líquido ligero de 26 °Bé, como el amoniaco comercial, tiene 140 ÷ 156 = 0,897.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los grados Baumé siguen usándose en la industria química, en la fabricación de jabones, en conservas y en la elaboración del vino y el aceite. Algunos areómetros europeos antiguos usan un módulo de 144,3 en vez de 145, así que puede haber diferencias pequeñas. La densidad cambia con la temperatura: mide siempre a la temperatura de calibración del areómetro.</p>
+""",
+        "faq": [
+            ("¿Cómo paso de grados Baumé a densidad?", "Para líquidos más densos que el agua, divide 145 entre (145 menos los grados Baumé). Para líquidos más ligeros, divide 140 entre (130 más los grados)."),
+            ("¿Cuántos grados Baumé tiene el agua?", "0 °Bé en la escala de líquidos densos y 10 °Bé en la de líquidos ligeros."),
+            ("¿Qué densidad tiene el ácido sulfúrico de 66 °Bé?", "Unos 1,835 de densidad relativa, es decir, alrededor de 1,83 kg por litro."),
+        ],
+        "relacionadas": ["grados-brix-densidad", "densidad-kg-m3-g-cm3", "grados-api-densidad", "litros-a-kilos"],
+    },
+    {
+        "slug": "grados-plato-densidad-cerveza",
+        "titulo": "Grados Plato a densidad y alcohol de la cerveza",
+        "titulo_seo": "Convertir grados Plato a densidad (OG y FG) y calcular el alcohol de la cerveza casera",
+        "categoria": "conversores",
+        "descripcion": "Convierte grados Plato a densidad específica y al revés para la densidad inicial y final de la cerveza, y calcula el alcohol y la atenuación.",
+        "palabras": ["grados plato", "plato a densidad", "densidad a plato", "og fg cerveza", "calcular alcohol cerveza casera", "atenuacion cerveza", "grados plato a sg", "densidad inicial cerveza"],
+        "intro": "Elige en qué unidad mides y pon la densidad inicial (antes de fermentar) y la final. Si solo quieres convertir un valor, deja la final igual que la inicial.",
+        "campos": [
+            {"id": "u", "etiqueta": "Mis medidas están en", "tipo": "opciones", "valor": "p", "opciones": [("p", "Grados Plato (°P)"), ("sg", "Densidad específica (por ejemplo, 1,048)")]},
+            {"id": "og", "etiqueta": "Densidad inicial (OG)", "valor": 12, "paso": "any", "min": 0},
+            {"id": "fg", "etiqueta": "Densidad final (FG)", "valor": 2.5, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+function aSG(p) { return 1 + p / (258.6 - (p / 258.2) * 227.1); }
+function aP(s) { return -616.868 + 1111.14 * s - 630.272 * s * s + 135.997 * s * s * s; }
+var og = +v.og, fg = +v.fg, ogS, fgS;
+if (v.u === "p") {
+  if (!(og >= 0 && og < 40 && fg >= -5 && fg < 40)) return "Pon valores en grados Plato entre 0 y 40.";
+  ogS = aSG(og); fgS = aSG(fg);
+} else {
+  if (!(og >= 0.98 && og < 1.2 && fg >= 0.98 && fg < 1.2)) return "Pon densidades entre 0,980 y 1,200.";
+  ogS = og; fgS = fg;
+}
+if (fgS > ogS) return "La densidad final no puede ser mayor que la inicial.";
+var abv = (ogS - fgS) * 131.25, aten = ogS > 1 ? (ogS - fgS) / (ogS - 1) * 100 : 0;
+return [["Densidad inicial (SG)", ogS, "num"], ["Densidad inicial (°P)", aP(ogS), "num"], ["Densidad final (SG)", fgS, "num"], ["Densidad final (°P)", aP(fgS), "num"],
+        ["Alcohol estimado (% vol)", abv, "num"], ["Atenuación aparente (%)", aten, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los cerveceros miden el azúcar del mosto con la densidad específica (SG, como 1,048) o con grados Plato (°P), que son los gramos de extracto por cada 100 gramos de mosto. Para pasar de una a otra se usan las fórmulas habituales de la ASBC (American Society of Brewing Chemists):</p>
+<code class="formula">°P = −616,868 + 1.111,14 × SG − 630,272 × SG² + 135,997 × SG³<br>SG = 1 + °P ÷ (258,6 − 227,1 × °P ÷ 258,2)<br>alcohol (% vol) ≈ (OG − FG) × 131,25<br>atenuación aparente = (OG − FG) ÷ (OG − 1)</code>
+<h2>Ejemplo</h2>
+<p>Un mosto de 12 °P tiene una densidad de <strong>1,048</strong>. Si al final de la fermentación marca 2,5 °P (1,010), el alcohol estimado es (1,0484 − 1,0098) × 131,25 = 5,1 % vol, con una atenuación aparente del 80 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como regla rápida, 1 °P equivale a unos 4 puntos de densidad (12 °P ≈ 1,048). La fórmula del alcohol es la más usada en cerveza casera y es fiable hasta un 6-8 %; para cervezas muy fuertes da algo menos de lo real. Si mides con refractómetro, la lectura final está falseada por el alcohol: necesita una corrección propia y no sirve tal cual en esta calculadora.</p>
+""",
+        "faq": [
+            ("¿Cuánto es 12 grados Plato en densidad?", "Una densidad específica de unos 1,048."),
+            ("¿Cómo se calcula el alcohol de una cerveza casera?", "Resta la densidad final a la inicial y multiplica por 131,25. Por ejemplo, de 1,050 a 1,010 salen unos 5,25 % vol."),
+            ("¿Qué es la atenuación?", "El porcentaje del azúcar del mosto que la levadura ha fermentado. Las levaduras de cerveza suelen dejar una atenuación aparente de entre el 70 y el 85 %."),
+        ],
+        "relacionadas": ["grados-brix-densidad", "grados-proof-alcohol", "grados-baume-densidad", "densidad-kg-m3-g-cm3"],
+    },
+    {
+        "slug": "consumo-coche-electrico-unidades",
+        "titulo": "Consumo del coche eléctrico: kWh/100 km, km/kWh y MPGe",
+        "titulo_seo": "Convertir el consumo del coche eléctrico: kWh/100 km, Wh/km, km/kWh, mi/kWh y MPGe",
+        "categoria": "conversores",
+        "descripcion": "Convierte el consumo de un coche eléctrico entre kWh/100 km, Wh/km, km/kWh, millas por kWh, kWh/100 mi y MPGe, con el coste cada 100 km.",
+        "palabras": ["kwh/100km a km/kwh", "consumo coche electrico", "mpge a kwh/100km", "wh/km a kwh/100km", "millas por kwh", "convertir consumo electrico", "mi/kwh a kwh/100km"],
+        "intro": "Escribe el consumo en la unidad que te da el coche o la ficha técnica. Si pones el precio de la luz, te decimos también lo que cuesta recorrer 100 km.",
+        "campos": [
+            {"id": "x", "etiqueta": "Consumo", "valor": 17, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "k100", "opciones": [("k100", "kWh/100 km"), ("whkm", "Wh/km"), ("kmk", "km/kWh"), ("mik", "Millas por kWh (mi/kWh)"), ("k100mi", "kWh/100 millas"), ("mpge", "MPGe (millas por galón equivalente, EE. UU.)")]},
+            {"id": "p", "etiqueta": "Precio de la luz (opcional)", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var x = +v.x, p = +v.p, MI = 1.609344, e;
+if (!(x > 0)) return "Pon un consumo mayor que cero.";
+if (v.u === "k100") e = x / 100; else if (v.u === "whkm") e = x / 1000; else if (v.u === "kmk") e = 1 / x;
+else if (v.u === "mik") e = 1 / (x * MI); else if (v.u === "k100mi") e = x / 100 / MI; else e = 33.705 / x / MI;
+var r = [["kWh/100 km", e * 100, "num"], ["Wh/km", e * 1000, "num"], ["km/kWh", 1 / e, "num"], ["Millas por kWh", 1 / (e * MI), "num"],
+         ["kWh/100 millas", e * MI * 100, "num"], ["MPGe (EE. UU.)", 33.705 / (e * MI), "num"]];
+if (p > 0) r.push(["Coste cada 100 km (€)", e * 100 * p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En Europa el consumo de un coche eléctrico se da en kWh/100 km (o en Wh/km), igual que el de gasolina se da en litros a los 100 km: cuanto más bajo, mejor. Muchos coches muestran en cambio la eficiencia en km/kWh o, en EE. UU., en millas por kWh. La agencia de medio ambiente de EE. UU. (EPA) usa además el MPGe, las millas que haría con la energía de un galón de gasolina, que equivale a 33,705 kWh:</p>
+<code class="formula">Wh/km = kWh/100 km × 10 · km/kWh = 100 ÷ kWh/100 km<br>mi/kWh = km/kWh ÷ 1,609344<br>MPGe = 33,705 ÷ kWh por milla</code>
+<h2>Ejemplo</h2>
+<p>Un coche que gasta 17 kWh/100 km consume 170 Wh/km y recorre <strong>5,88 km por kWh</strong> (3,66 millas por kWh). En unidades americanas son 27,4 kWh/100 millas y 123 MPGe. Con la luz a 0,15 €/kWh, cada 100 km cuestan 2,55 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un eléctrico compacto suele gastar de 14 a 18 kWh/100 km en uso mixto; los SUV grandes, de 20 a 25. El consumo que marca el coche no incluye las pérdidas de la carga (de un 10 a un 15 % en un enchufe de casa), así que la energía que pagas es algo mayor. El frío, la autopista y la calefacción lo suben bastante.</p>
+""",
+        "faq": [
+            ("¿Cómo paso de kWh/100 km a km/kWh?", "Divide 100 entre el consumo. Por ejemplo, 20 kWh/100 km son 5 km por kWh."),
+            ("¿Qué es el MPGe?", "Es la unidad de eficiencia de la EPA de EE. UU.: las millas que recorre un coche eléctrico con 33,705 kWh, la energía de un galón de gasolina."),
+            ("¿Cuánto gasta un coche eléctrico a los 100 km?", "Entre 14 y 25 kWh según el tamaño y el uso. Con la luz a 0,15 €/kWh, de 2,1 a 3,75 € cada 100 km."),
+        ],
+        "relacionadas": ["consumo-l100km-a-kml", "mpg-a-l100km", "wh-a-mah", "kw-a-cv"],
+    },
 ]
