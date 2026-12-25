@@ -5915,4 +5915,139 @@ return [["Arena necesaria (kg)", kg, "num"], ["Volumen (m³)", m3, "num"], ["Sac
         ],
         "relacionadas": ["semillas-cesped", "abono-cesped-dosis", "tepe-cesped-rollos", "cesped-artificial-rollos-arena"],
     },
+    {
+        "slug": "evapotranspiracion-riego-hargreaves",
+        "titulo": "Evapotranspiración con Hargreaves y necesidades de riego",
+        "titulo_seo": "Calcular la ETo con Hargreaves y los litros de riego del cultivo (ETc = ETo × Kc)",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la evapotranspiración de referencia (ETo) con la fórmula de Hargreaves a partir de las temperaturas y la latitud, y los litros de riego del cultivo.",
+        "palabras": ["evapotranspiracion hargreaves", "formula de hargreaves", "calcular eto", "eto con temperaturas", "necesidades de riego cultivo", "etc eto kc", "hargreaves samani"],
+        "intro": "Si no tienes cerca una estación agroclimática, puedes estimar la ETo solo con la temperatura máxima y mínima media del mes y la latitud de tu finca. Luego pon el coeficiente del cultivo (Kc) y la superficie para saber cuánta agua necesita.",
+        "campos": [
+            {"id": "lat", "etiqueta": "Latitud de la finca", "valor": 40, "paso": "any", "min": -66, "max": 66, "unidad": "grados (sur en negativo)"},
+            {"id": "mes", "etiqueta": "Mes", "tipo": "opciones", "valor": "7", "opciones": [("1", "Enero"), ("2", "Febrero"), ("3", "Marzo"), ("4", "Abril"), ("5", "Mayo"), ("6", "Junio"), ("7", "Julio"), ("8", "Agosto"), ("9", "Septiembre"), ("10", "Octubre"), ("11", "Noviembre"), ("12", "Diciembre")]},
+            {"id": "tx", "etiqueta": "Temperatura máxima media", "valor": 33, "paso": "any", "unidad": "°C"},
+            {"id": "tn", "etiqueta": "Temperatura mínima media", "valor": 18, "paso": "any", "unidad": "°C"},
+            {"id": "kc", "etiqueta": "Coeficiente del cultivo (Kc)", "valor": 1.05, "paso": "any", "min": 0},
+            {"id": "a", "etiqueta": "Superficie regada", "valor": 100, "paso": "any", "min": 0, "unidad": "m²"},
+            {"id": "ef", "etiqueta": "Eficiencia del riego", "tipo": "opciones", "valor": "0.9", "opciones": [("0.9", "Goteo (90 %)"), ("0.75", "Aspersión (75 %)"), ("0.6", "A manta o por surcos (60 %)")]},
+        ],
+        "calculo": r"""
+var lat = +v.lat, mes = +v.mes, tx = +v.tx, tn = +v.tn, kc = +v.kc, a = +v.a, ef = +v.ef;
+if (!(Math.abs(lat) <= 66)) return "Pon una latitud entre -66 y 66 grados.";
+if (!(tx > tn)) return "La temperatura máxima tiene que ser mayor que la mínima.";
+if (!(kc >= 0 && a > 0)) return "Pon el Kc y la superficie.";
+var dias = [31,28,31,30,31,30,31,31,30,31,30,31];
+var J = 15; for (var i = 0; i < mes - 1; i++) J += dias[i];
+var phi = lat * Math.PI / 180;
+var dr = 1 + 0.033 * Math.cos(2 * Math.PI * J / 365);
+var d = 0.409 * Math.sin(2 * Math.PI * J / 365 - 1.39);
+var x = -Math.tan(phi) * Math.tan(d); x = Math.max(-1, Math.min(1, x));
+var ws = Math.acos(x);
+var Ra = 24 * 60 / Math.PI * 0.082 * dr * (ws * Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.sin(ws));
+var tm = (tx + tn) / 2;
+var eto = Math.max(0, 0.0023 * (tm + 17.8) * Math.sqrt(tx - tn) * 0.408 * Ra);
+var etc = eto * kc, bruto = etc / ef, nd = dias[mes - 1];
+return [["ETo de referencia (mm al día)", eto, "num"], ["ETc del cultivo (mm al día)", etc, "num"],
+        ["Riego necesario (litros por m² al día)", bruto, "num"], ["Riego de la superficie al día (litros)", bruto * a, "num"],
+        ["Riego de la superficie en el mes (litros)", bruto * a * nd, "num"], ["Radiación extraterrestre Ra (MJ/m² al día)", Ra, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La fórmula de Hargreaves-Samani es el método que recomienda la FAO (manual de riego y drenaje n.º 56) para estimar la evapotranspiración de referencia cuando solo se tienen temperaturas. Usa la radiación que llega a lo alto de la atmósfera (Ra), que depende de la latitud y del día del año, y la diferencia entre la máxima y la mínima, que indica lo despejado que está el cielo:</p>
+<code class="formula">ETo = 0,0023 × (Tmedia + 17,8) × √(Tmáx − Tmín) × 0,408 × Ra<br>ETc = ETo × Kc<br>riego = ETc ÷ eficiencia del sistema</code>
+<p>Ra se calcula con las fórmulas de la FAO para el día 15 de cada mes. Un milímetro de evapotranspiración equivale a un litro por metro cuadrado.</p>
+<h2>Ejemplo</h2>
+<p>A 40° de latitud en julio, con 33 °C de máxima y 18 °C de mínima, Ra es de unos 40,8 MJ/m² y la ETo sale de 0,0023 × 43,3 × √15 × 0,408 × 40,8 = <strong>6,4 mm al día</strong>. Un cultivo con Kc 1,05 gasta 6,7 mm; regado por goteo (90 %) hay que aportar unos 7,5 litros por m² al día, unos 750 litros diarios en 100 m².</p>
+<h2>Cómo interpretarlo</h2>
+<p>Hargreaves es una estimación: tiende a dar algo más de la cuenta en zonas húmedas y algo menos en zonas muy ventosas. Si tu comunidad tiene una red agroclimática (SIAR y similares), usa su ETo. Resta la lluvia útil del periodo y ajusta el Kc a la fase del cultivo: es más bajo al principio y al final del ciclo.</p>
+""",
+        "faq": [
+            ("¿Qué es la ETo?", "Es el agua que evapora y transpira un césped de referencia bien regado. Cada cultivo gasta esa cantidad multiplicada por su coeficiente Kc."),
+            ("¿Cuándo usar Hargreaves en lugar de Penman-Monteith?", "Cuando solo tienes temperaturas. Penman-Monteith es más preciso, pero necesita también la humedad, el viento y la radiación."),
+            ("¿Qué Kc tienen los cultivos más comunes?", "En plena producción, el tomate y el maíz rondan 1,05-1,2, el olivo 0,5-0,7, los cítricos 0,65-0,7 y el césped 0,8-0,95. Al principio del ciclo el Kc es más bajo."),
+        ],
+        "relacionadas": ["necesidades-riego-eto", "goteo-tiempo-riego", "riego-jardin-litros", "grados-dia-cultivo"],
+    },
+    {
+        "slug": "calibrar-pulverizador-tractor",
+        "titulo": "Calibrar un pulverizador o atomizador: caudal por boquilla",
+        "titulo_seo": "Calibrar pulverizador o atomizador: litros por minuto de cada boquilla según los l/ha",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula el caudal de cada boquilla de un pulverizador de barras o un atomizador según los litros por hectárea, la velocidad del tractor y el ancho de trabajo.",
+        "palabras": ["calibrar pulverizador", "caudal boquilla pulverizador", "calibrar atomizador", "litros por hectarea pulverizador", "formula caudal boquilla", "velocidad tractor tratamiento", "litros minuto boquilla"],
+        "intro": "Pon los litros de caldo por hectárea que quieres echar, la velocidad de avance y el ancho de trabajo (el largo de la barra o, en un atomizador, la separación entre calles). Te dice qué caudal debe dar cada boquilla.",
+        "campos": [
+            {"id": "q", "etiqueta": "Volumen de caldo", "valor": 300, "paso": "any", "min": 0, "unidad": "l/ha"},
+            {"id": "vel", "etiqueta": "Velocidad de avance", "valor": 6, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "an", "etiqueta": "Ancho de trabajo", "valor": 12, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "n", "etiqueta": "Número de boquillas abiertas", "valor": 24, "paso": 1, "min": 1},
+            {"id": "dep", "etiqueta": "Capacidad del depósito", "valor": 1000, "paso": "any", "min": 0, "unidad": "l"},
+        ],
+        "calculo": r"""
+var q = +v.q, vel = +v.vel, an = +v.an, n = +v.n, dep = +v.dep;
+if (!(q > 0 && vel > 0 && an > 0 && n >= 1)) return "Pon el volumen, la velocidad, el ancho y las boquillas.";
+var total = q * vel * an / 600, hah = vel * an / 10;
+var r = [["Caudal de cada boquilla (l/min)", total / n, "num"], ["Caudal total del equipo (l/min)", total, "num"],
+         ["Hectáreas tratadas por hora", hah, "num"]];
+if (dep > 0) { r.push(["Hectáreas por depósito", dep / q, "num"]); r.push(["Minutos para vaciar el depósito", dep / total, "num"]); }
+r.push(["Litros que debe dar cada boquilla en 1 minuto de prueba", total / n, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El caudal que sale por todas las boquillas tiene que ser igual a los litros por hectárea por la superficie que se recorre cada minuto. Con la velocidad en km/h y el ancho en metros, queda la fórmula clásica de calibración:</p>
+<code class="formula">caudal total (l/min) = l/ha × km/h × ancho (m) ÷ 600<br>caudal por boquilla = caudal total ÷ n.º de boquillas<br>hectáreas por hora = km/h × ancho ÷ 10</code>
+<p>En un pulverizador de barras el ancho es el largo de la barra (o la separación entre boquillas por el número de boquillas). En un atomizador de frutales o viña es la distancia entre filas, porque cada pasada trata una calle.</p>
+<h2>Ejemplo</h2>
+<p>Para echar 300 l/ha a 6 km/h con una barra de 12 m hacen falta 300 × 6 × 12 ÷ 600 = <strong>36 l/min</strong> en total. Con 24 boquillas, cada una debe dar 1,5 l/min. Se tratan 7,2 ha por hora y un depósito de 1.000 l da para 3,3 ha.</p>
+<h2>Cómo comprobarlo en el campo</h2>
+<p>Con el equipo parado a la presión de trabajo, pon un recipiente graduado bajo varias boquillas durante un minuto. Si una da más de un 10 % por encima o por debajo de lo previsto, cámbiala. Mide también la velocidad real: cronometra cuánto tardas en recorrer 100 m (velocidad en km/h = 360 ÷ segundos). La dosis de producto por hectárea la marca la etiqueta del fitosanitario.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula el caudal de una boquilla?", "Multiplica los litros por hectárea por la velocidad (km/h) y por la separación entre boquillas (m) y divide entre 600."),
+            ("¿Qué hago si el caudal no coincide?", "Cambia la presión dentro del rango de la boquilla, la velocidad de avance o el tamaño de las boquillas. Al cuadruplicar la presión el caudal solo se duplica."),
+            ("¿Cada cuánto hay que calibrar el pulverizador?", "Al empezar cada campaña y siempre que cambies las boquillas o el volumen de caldo. Además, los equipos deben pasar la inspección periódica obligatoria."),
+        ],
+        "relacionadas": ["dosis-fitosanitario", "horas-tractor-labrar-hectarea", "fertirrigacion-dosis-abono"],
+    },
+    {
+        "slug": "luz-diaria-plantas-dli",
+        "titulo": "Integral de luz diaria (DLI) para plantas",
+        "titulo_seo": "Calculadora de DLI: integral de luz diaria según los µmol de la lámpara y las horas",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula la integral de luz diaria (DLI, mol/m² al día) de un cultivo de interior según el PPFD de la lámpara y las horas de luz, y las horas que necesitas.",
+        "palabras": ["dli plantas", "integral de luz diaria", "calcular dli", "ppfd a dli", "mol m2 dia", "horas de luz cultivo interior", "lampara led cultivo ppfd"],
+        "intro": "Pon el PPFD que recibe la planta (µmol/m²/s, lo da el fabricante de la lámpara o un medidor) y las horas que está encendida. Elige el tipo de planta para ver si llega a lo que necesita.",
+        "campos": [
+            {"id": "p", "etiqueta": "PPFD sobre las plantas", "valor": 300, "paso": "any", "min": 0, "unidad": "µmol/m²/s"},
+            {"id": "h", "etiqueta": "Horas de luz al día", "valor": 16, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "t", "etiqueta": "Tipo de planta", "tipo": "opciones", "valor": "12-17", "opciones": [("3-6", "Plantas de interior de poca luz (3-6)"), ("6-12", "Plantas de interior de luz media y plantones (6-12)"), ("12-17", "Hortalizas de hoja y aromáticas (12-17)"), ("17-25", "Fresas y flores de temporada (17-25)"), ("20-30", "Tomates, pimientos y pepinos (20-30)")]},
+        ],
+        "calculo": r"""
+var p = +v.p, h = +v.h;
+if (!(p > 0 && h > 0 && h <= 24)) return "Pon el PPFD y unas horas de luz entre 0 y 24.";
+var dli = p * h * 0.0036, r = v.t.split("-"), lo = +r[0], hi = +r[1];
+var est = dli < lo ? "Se queda corta de luz" : (dli > hi ? "Más luz de la necesaria" : "Dentro del rango recomendado");
+return [["DLI (mol/m² al día)", dli, "num"], ["Valoración", est, "texto"],
+        ["Horas necesarias con esta lámpara para el mínimo", Math.min(24, lo / (p * 0.0036)), "horas"],
+        ["PPFD necesario con estas horas para el mínimo", lo / (h * 0.0036), "num"],
+        ["PPFD necesario con estas horas para el máximo", hi / (h * 0.0036), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El PPFD es la luz útil para la fotosíntesis que llega cada segundo a un metro cuadrado. La integral de luz diaria (DLI) suma toda esa luz a lo largo del día, y es la cifra que mejor indica si una planta crecerá bien:</p>
+<code class="formula">DLI (mol/m²/día) = PPFD (µmol/m²/s) × horas × 3.600 ÷ 1.000.000 = PPFD × horas × 0,0036</code>
+<h2>Ejemplo</h2>
+<p>Una lámpara que da 300 µmol/m²/s durante 16 horas aporta 300 × 16 × 0,0036 = <strong>17,3 mol/m² al día</strong>: suficiente para lechugas y aromáticas, pero escaso para tomates, que piden de 20 a 30. Con esas horas, los tomates necesitarían al menos 347 µmol/m²/s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los rangos son orientativos y proceden de la literatura de horticultura protegida. El PPFD baja mucho al alejar la lámpara o en los bordes de la superficie, así que mídelo a la altura de las hojas. Como referencia, el sol de verano a mediodía da unos 2.000 µmol/m²/s y un día despejado de verano llega a 50-60 mol/m², mientras que junto a una ventana de interior suelen recibirse menos de 5.</p>
+""",
+        "faq": [
+            ("¿Qué DLI necesitan las lechugas?", "Entre 12 y 17 mol/m² al día. Por debajo crecen despacio; muy por encima pueden subirse a flor antes."),
+            ("¿Es mejor más horas o más potencia?", "Para la misma DLI, más horas con menos intensidad suele ser más eficiente, pero algunas plantas florecen según las horas de luz (fotoperiodo), así que respétalo."),
+            ("¿Cómo sé el PPFD de mi lámpara?", "Los fabricantes serios publican un mapa de PPFD a distintas alturas. También se puede medir con un sensor de PAR."),
+        ],
+        "relacionadas": ["invernadero-calefaccion", "sombreo-malla-invernadero", "germinacion-semillas-siembra"],
+    },
 ]

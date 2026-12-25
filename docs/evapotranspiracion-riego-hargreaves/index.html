@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular la ETo con Hargreaves y los litros de riego del cultivo (ETc = ETo × Kc) | TodoCalcula</title>
+<meta name="description" content="Calcula la evapotranspiración de referencia (ETo) con la fórmula de Hargreaves a partir de las temperaturas y la latitud, y los litros de riego del cultivo.">
+<link rel="canonical" href="https://todocalcula.es/evapotranspiracion-riego-hargreaves/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calcular la ETo con Hargreaves y los litros de riego del cultivo (ETc = ETo × Kc) | TodoCalcula">
+<meta property="og:description" content="Calcula la evapotranspiración de referencia (ETo) con la fórmula de Hargreaves a partir de las temperaturas y la latitud, y los litros de riego del cultivo.">
+<meta property="og:url" content="https://todocalcula.es/evapotranspiracion-riego-hargreaves/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Evapotranspiración con Hargreaves y necesidades de riego", "url": "https://todocalcula.es/evapotranspiracion-riego-hargreaves/", "description": "Calcula la evapotranspiración de referencia (ETo) con la fórmula de Hargreaves a partir de las temperaturas y la latitud, y los litros de riego del cultivo.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es la ETo?", "acceptedAnswer": {"@type": "Answer", "text": "Es el agua que evapora y transpira un césped de referencia bien regado. Cada cultivo gasta esa cantidad multiplicada por su coeficiente Kc."}}, {"@type": "Question", "name": "¿Cuándo usar Hargreaves en lugar de Penman-Monteith?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando solo tienes temperaturas. Penman-Monteith es más preciso, pero necesita también la humedad, el viento y la radiación."}}, {"@type": "Question", "name": "¿Qué Kc tienen los cultivos más comunes?", "acceptedAnswer": {"@type": "Answer", "text": "En plena producción, el tomate y el maíz rondan 1,05-1,2, el olivo 0,5-0,7, los cítricos 0,65-0,7 y el césped 0,8-0,95. Al principio del ciclo el Kc es más bajo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Jardín y campo", "item": "https://todocalcula.es/categoria/jardin-y-campo/"}, {"@type": "ListItem", "position": 3, "name": "Evapotranspiración con Hargreaves y necesidades de riego", "item": "https://todocalcula.es/evapotranspiracion-riego-hargreaves/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/jardin-y-campo/">Jardín y campo</a> › <span>Evapotranspiración con Hargreaves y necesidades de riego</span></nav>
+  <h1>Evapotranspiración con Hargreaves y necesidades de riego</h1>
+  <p class="intro">Si no tienes cerca una estación agroclimática, puedes estimar la ETo solo con la temperatura máxima y mínima media del mes y la latitud de tu finca. Luego pon el coeficiente del cultivo (Kc) y la superficie para saber cuánta agua necesita.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="lat"><span class="et">Latitud de la finca</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="-66" max="66" id="lat" name="lat" value="40"><span>grados (sur en negativo)</span></div></label><label class="campo" for="mes"><span class="et">Mes</span><select id="mes" name="mes"><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7" selected>Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label><label class="campo" for="tx"><span class="et">Temperatura máxima media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tx" name="tx" value="33"><span>°C</span></div></label><label class="campo" for="tn"><span class="et">Temperatura mínima media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tn" name="tn" value="18"><span>°C</span></div></label><label class="campo" for="kc"><span class="et">Coeficiente del cultivo (Kc)</span><input type="number" inputmode="decimal" step="any" min="0" id="kc" name="kc" value="1.05"></label><label class="campo" for="a"><span class="et">Superficie regada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="100"><span>m²</span></div></label><label class="campo" for="ef"><span class="et">Eficiencia del riego</span><select id="ef" name="ef"><option value="0.9" selected>Goteo (90 %)</option><option value="0.75">Aspersión (75 %)</option><option value="0.6">A manta o por surcos (60 %)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La fórmula de Hargreaves-Samani es el método que recomienda la FAO (manual de riego y drenaje n.º 56) para estimar la evapotranspiración de referencia cuando solo se tienen temperaturas. Usa la radiación que llega a lo alto de la atmósfera (Ra), que depende de la latitud y del día del año, y la diferencia entre la máxima y la mínima, que indica lo despejado que está el cielo:</p>
+<code class="formula">ETo = 0,0023 × (Tmedia + 17,8) × √(Tmáx − Tmín) × 0,408 × Ra<br>ETc = ETo × Kc<br>riego = ETc ÷ eficiencia del sistema</code>
+<p>Ra se calcula con las fórmulas de la FAO para el día 15 de cada mes. Un milímetro de evapotranspiración equivale a un litro por metro cuadrado.</p>
+<h2>Ejemplo</h2>
+<p>A 40° de latitud en julio, con 33 °C de máxima y 18 °C de mínima, Ra es de unos 40,8 MJ/m² y la ETo sale de 0,0023 × 43,3 × √15 × 0,408 × 40,8 = <strong>6,4 mm al día</strong>. Un cultivo con Kc 1,05 gasta 6,7 mm; regado por goteo (90 %) hay que aportar unos 7,5 litros por m² al día, unos 750 litros diarios en 100 m².</p>
+<h2>Cómo interpretarlo</h2>
+<p>Hargreaves es una estimación: tiende a dar algo más de la cuenta en zonas húmedas y algo menos en zonas muy ventosas. Si tu comunidad tiene una red agroclimática (SIAR y similares), usa su ETo. Resta la lluvia útil del periodo y ajusta el Kc a la fase del cultivo: es más bajo al principio y al final del ciclo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es la ETo?</summary><p>Es el agua que evapora y transpira un césped de referencia bien regado. Cada cultivo gasta esa cantidad multiplicada por su coeficiente Kc.</p></details><details><summary>¿Cuándo usar Hargreaves en lugar de Penman-Monteith?</summary><p>Cuando solo tienes temperaturas. Penman-Monteith es más preciso, pero necesita también la humedad, el viento y la radiación.</p></details><details><summary>¿Qué Kc tienen los cultivos más comunes?</summary><p>En plena producción, el tomate y el maíz rondan 1,05-1,2, el olivo 0,5-0,7, los cítricos 0,65-0,7 y el césped 0,8-0,95. Al principio del ciclo el Kc es más bajo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../necesidades-riego-eto/"><strong>Calculadora de necesidades de riego con la ETo y el Kc del cultivo</strong><span>Calcula los litros de riego que necesita un cultivo o un jardín con la evapotranspiración de referencia (ETo), el coeficiente de cultivo (Kc) y la lluvia.</span></a><a class="tarjeta" href="../goteo-tiempo-riego/"><strong>Calculadora de tiempo de riego por goteo</strong><span>Calcula cuántos minutos regar con goteo para dar a cada planta los litros que necesita, según los goteros y su caudal, y el caudal total del sector.</span></a><a class="tarjeta" href="../riego-jardin-litros/"><strong>Calculadora de litros de riego para el jardín</strong><span>Calcula cuántos litros de riego a la semana necesita tu jardín, césped o huerto según la superficie, el clima, las plantas, el sistema de riego y la lluvia.</span></a><a class="tarjeta" href="../grados-dia-cultivo/"><strong>Calculadora de grados-día de un cultivo (integral térmica)</strong><span>Calcula los grados-día acumulados con la temperatura máxima y mínima, y cuántos días faltan para la floración, la cosecha o una plaga.</span></a><a class="tarjeta" href="../semillas-cesped/"><strong>Calculadora de semillas de césped por metro cuadrado</strong><span>Calcula cuántos kilos de semilla de césped necesitas para sembrar o resembrar un jardín según los metros cuadrados, y cuántos sacos comprar.</span></a><a class="tarjeta" href="../tierra-macetas-litros/"><strong>Calculadora de litros de sustrato para macetas y jardineras</strong><span>Calcula cuántos litros de tierra o sustrato caben en tus macetas redondas o jardineras rectangulares y cuántos sacos necesitas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "lat", "tipo": "numero"}, {"id": "mes", "tipo": "opciones"}, {"id": "tx", "tipo": "numero"}, {"id": "tn", "tipo": "numero"}, {"id": "kc", "tipo": "numero"}, {"id": "a", "tipo": "numero"}, {"id": "ef", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var lat = +v.lat, mes = +v.mes, tx = +v.tx, tn = +v.tn, kc = +v.kc, a = +v.a, ef = +v.ef;
+if (!(Math.abs(lat) <= 66)) return "Pon una latitud entre -66 y 66 grados.";
+if (!(tx > tn)) return "La temperatura máxima tiene que ser mayor que la mínima.";
+if (!(kc >= 0 && a > 0)) return "Pon el Kc y la superficie.";
+var dias = [31,28,31,30,31,30,31,31,30,31,30,31];
+var J = 15; for (var i = 0; i < mes - 1; i++) J += dias[i];
+var phi = lat * Math.PI / 180;
+var dr = 1 + 0.033 * Math.cos(2 * Math.PI * J / 365);
+var d = 0.409 * Math.sin(2 * Math.PI * J / 365 - 1.39);
+var x = -Math.tan(phi) * Math.tan(d); x = Math.max(-1, Math.min(1, x));
+var ws = Math.acos(x);
+var Ra = 24 * 60 / Math.PI * 0.082 * dr * (ws * Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.sin(ws));
+var tm = (tx + tn) / 2;
+var eto = Math.max(0, 0.0023 * (tm + 17.8) * Math.sqrt(tx - tn) * 0.408 * Ra);
+var etc = eto * kc, bruto = etc / ef, nd = dias[mes - 1];
+return [["ETo de referencia (mm al día)", eto, "num"], ["ETc del cultivo (mm al día)", etc, "num"],
+        ["Riego necesario (litros por m² al día)", bruto, "num"], ["Riego de la superficie al día (litros)", bruto * a, "num"],
+        ["Riego de la superficie en el mes (litros)", bruto * a * nd, "num"], ["Radiación extraterrestre Ra (MJ/m² al día)", Ra, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

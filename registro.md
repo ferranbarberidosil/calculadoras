@@ -296,3 +296,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Préstamos e hipotecas y Tecnología: cuánto pagas por cada euro prestado, préstamo de un socio a su empresa, móvil a plazos o al contado, cuadro de amortización de hipoteca variable con un euríbor por año y profundidad de campo e hiperfocal) | 1506 |
 | 2026-12-25 | 5 (publicadas directamente, Tecnología y Deporte: valor de exposición EV, factor de recorte del sensor, regla del 500 y NPF para estrellas, fotos y duración de un timelapse y dosis de creatina según el peso, con fuente de la NSCA y la ISSN) | 1511 |
 | 2026-12-25 | 0 (fin de la tanda: 15 publicadas en total; añadidas 7 ideas nuevas a cola.md) | 1511 |
+| 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Deporte: ETo con la fórmula de Hargreaves, calibrar un pulverizador, integral de luz diaria (DLI), test de Cooper nadando y tiempo de reacción con la regla; añadidas 9 ideas nuevas a cola.md) | 1516 |

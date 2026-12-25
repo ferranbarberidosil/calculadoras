@@ -5601,4 +5601,92 @@ return r;
         ],
         "relacionadas": ["proteina-deportistas", "hidratacion-deporte", "una-repeticion-maxima", "cafeina-diaria"],
     },
+    {
+        "slug": "test-cooper-natacion",
+        "titulo": "Test de Cooper nadando (12 minutos): tu nivel",
+        "titulo_seo": "Test de Cooper de natación de 12 minutos: nivel según la distancia, la edad y el sexo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu nivel en el test de Cooper de natación: la distancia que nadas en 12 minutos comparada con las tablas de Cooper por edad y sexo.",
+        "palabras": ["test de cooper natacion", "cooper nadando 12 minutos", "test 12 minutos natacion", "baremo cooper natacion", "tabla test cooper piscina", "prueba de natacion 12 minutos"],
+        "intro": "Nada todo lo que puedas durante 12 minutos, con el estilo que quieras y descansando si lo necesitas. Apunta la distancia total y compárala con las tablas de Kenneth Cooper.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia nadada en 12 minutos", "valor": 550, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la distancia", "tipo": "opciones", "valor": "m", "opciones": [("m", "Metros"), ("yd", "Yardas")]},
+            {"id": "e", "etiqueta": "Edad", "valor": 30, "paso": 1, "min": 13, "unidad": "años"},
+            {"id": "s", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+        ],
+        "calculo": r"""
+var d = +v.d, e = +v.e;
+if (!(d > 0)) return "Pon la distancia nadada.";
+if (!(e >= 13)) return "Las tablas de Cooper empiezan a los 13 años.";
+var yd = v.u === "yd" ? d : d / 0.9144;
+var g = e < 20 ? 0 : e < 30 ? 1 : e < 40 ? 2 : e < 50 ? 3 : e < 60 ? 4 : 5;
+// límites inferiores de Malo, Normal, Bueno y Excelente, en yardas
+var H = [[500,600,700,800],[400,500,600,700],[350,450,550,650],[300,400,500,600],[250,350,450,550],[250,300,400,500]];
+var M = [[400,500,600,700],[300,400,500,600],[250,350,450,550],[200,300,400,500],[150,250,350,450],[150,200,300,400]];
+var t = (v.s === "m" ? M : H)[g];
+var niv = ["Muy malo", "Malo", "Normal", "Bueno", "Excelente"], k = 0;
+while (k < 4 && yd >= t[k]) k++;
+var r = [["Nivel", niv[k], "texto"], ["Distancia en metros", yd * 0.9144, "num"], ["Distancia en yardas", yd, "num"],
+         ["Ritmo medio por 100 m", (720 / (yd * 0.9144) * 100 / 60).toFixed(2).replace(".", ",") + " min", "texto"]];
+if (k < 4) r.push(["Metros que faltan para el siguiente nivel", Math.max(0, t[k] * 0.9144 - yd * 0.9144), "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El test de natación de 12 minutos lo propuso Kenneth Cooper como alternativa al de carrera para medir la forma aeróbica. Las tablas originales (Cooper, <em>The Aerobics Program for Total Well-Being</em>, 1982) están en yardas, así que la calculadora pasa los metros a yardas (1 yarda = 0,9144 m) y busca tu nivel según la edad y el sexo. Por ejemplo, para un hombre de 20 a 29 años:</p>
+<ul>
+<li>Excelente: más de 700 yardas (unos 640 m)</li>
+<li>Bueno: de 600 a 699 yardas (549-639 m)</li>
+<li>Normal: de 500 a 599 yardas (457-548 m)</li>
+<li>Malo: de 400 a 499 yardas (366-456 m)</li>
+<li>Muy malo: menos de 400 yardas</li>
+</ul>
+<h2>Ejemplo</h2>
+<p>Un hombre de 30 años que nada 550 m recorre 550 ÷ 0,9144 = 601 yardas. En su grupo (30-39 años) el nivel bueno va de 550 a 649 yardas, así que su resultado es <strong>bueno</strong>, a 44 m del excelente (650 yardas, 594 m).</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado depende mucho de la técnica: un nadador con mala técnica puede estar en buena forma y sacar poca distancia. Por eso Cooper recomendaba este test sobre todo a quienes ya nadan con regularidad. Hazlo en piscina, después de calentar, y repítelo cada pocos meses para ver tu evolución.</p>
+""",
+        "faq": [
+            ("¿Cómo se hace el test de Cooper en natación?", "Se nada durante 12 minutos seguidos en piscina, con cualquier estilo y parando si hace falta. Se cuenta la distancia total."),
+            ("¿Cuántos metros son un buen resultado?", "Para un hombre de 20 a 29 años, más de 549 m es bueno y más de 640 m, excelente. Para una mujer de la misma edad, más de 457 m es bueno y más de 549 m, excelente."),
+            ("¿Sirve para calcular el VO2 máx?", "No hay una fórmula de VO2 máx tan fiable como la del test de carrera, porque la técnica influye mucho. Las tablas solo dan el nivel."),
+        ],
+        "relacionadas": ["vo2max-cooper", "ritmo-natacion", "css-natacion", "swolf-natacion"],
+    },
+    {
+        "slug": "tiempo-reaccion-regla-caida",
+        "titulo": "Tiempo de reacción con la prueba de la regla",
+        "titulo_seo": "Prueba de la regla que cae: tiempo de reacción según los centímetros",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu tiempo de reacción con la prueba de la regla que cae: pon los centímetros que ha bajado antes de atraparla y sale el tiempo en milisegundos.",
+        "palabras": ["tiempo de reaccion regla", "prueba de la regla", "test de la regla tiempo de reaccion", "ruler drop test", "calcular tiempo de reaccion", "tiempo de reaccion cm a segundos"],
+        "intro": "Otra persona sujeta una regla vertical con el cero entre tus dedos y la suelta sin avisar. Atrápala lo antes posible y apunta los centímetros que ha caído. Haz varios intentos y pon la media.",
+        "campos": [
+            {"id": "d", "etiqueta": "Distancia que ha caído la regla", "valor": 20, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+var d = +v.d;
+if (!(d > 0)) return "Pon los centímetros que ha caído la regla.";
+var t = Math.sqrt(2 * d / 100 / 9.81);
+var n = t < 0.15 ? "Muy rápido" : t < 0.2 ? "Rápido" : t < 0.25 ? "Normal" : t < 0.3 ? "Algo lento" : "Lento";
+return [["Tiempo de reacción (milisegundos)", t * 1000, "num"], ["Tiempo de reacción (segundos)", t, "num"],
+        ["Valoración orientativa", n, "texto"], ["Velocidad de la regla al atraparla (km/h)", 9.81 * t * 3.6, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La regla cae en caída libre, así que la distancia que recorre crece con el cuadrado del tiempo. Despejando el tiempo de la fórmula de la caída libre:</p>
+<code class="formula">d = ½ × g × t²  →  t = √(2 × d ÷ g), con g = 9,81 m/s² y d en metros</code>
+<h2>Ejemplo</h2>
+<p>Si atrapas la regla a los 20 cm, tu tiempo de reacción es √(2 × 0,20 ÷ 9,81) = 0,202 s, es decir, <strong>202 milisegundos</strong>. Si cae 10 cm, son 143 ms, y si cae 30 cm, 247 ms.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El tiempo de reacción a un estímulo visual de un adulto suele estar entre 0,2 y 0,25 segundos; los deportistas entrenados bajan de 0,2. La valoración es orientativa. Para que el resultado sea fiable, haz al menos cinco intentos, descarta el mejor y el peor, y que la otra persona varíe el momento en que suelta la regla para que no puedas adivinarlo. Con una regla de 30 cm no se pueden medir tiempos de más de 0,25 s.</p>
+""",
+        "faq": [
+            ("¿Cuál es un buen tiempo de reacción?", "Por debajo de 0,2 segundos (unos 20 cm en la prueba de la regla) es rápido. La media de un adulto está entre 0,2 y 0,25 s."),
+            ("¿Se puede mejorar el tiempo de reacción?", "Algo, con práctica, descanso y buena concentración. El cansancio, el sueño y el alcohol lo empeoran mucho."),
+            ("¿Por qué la regla da el tiempo?", "Porque todo objeto en caída libre recorre la misma distancia en el mismo tiempo, sin importar su peso, si se desprecia el rozamiento del aire."),
+        ],
+        "relacionadas": ["salto-vertical-potencia", "indice-fatiga-sprint", "test-course-navette"],
+    },
 ]
