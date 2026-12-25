@@ -4508,4 +4508,133 @@ return r;
         ],
         "relacionadas": ["peso-imagen-web", "profundidad-color-bits", "tasa-compresion-zip", "tiempo-carga-pagina-web"],
     },
+    {
+        "slug": "consumo-router-wifi-anual",
+        "titulo": "Calculadora de consumo del router wifi",
+        "titulo_seo": "Cuánto gasta el router wifi al año, con la ONT y los repetidores",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula cuántos kWh y cuántos euros gastan al año el router, la ONT de fibra y los repetidores o nodos mesh encendidos todo el día.",
+        "palabras": ["cuanto consume un router", "consumo router wifi al año", "cuanto gasta el router encendido", "consumo ont fibra", "consumo repetidor wifi", "apagar router por la noche ahorro"],
+        "intro": "Pon los vatios de cada aparato (vienen en la etiqueta o en el manual; si no los sabes, deja los valores típicos), cuántas horas al día están encendidos y lo que pagas por kWh en tu factura.",
+        "campos": [
+            {"id": "r", "etiqueta": "Consumo del router", "valor": 10, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "o", "etiqueta": "Consumo de la ONT de fibra (0 si va dentro del router)", "valor": 0, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "nr", "etiqueta": "Repetidores o nodos mesh", "valor": 1, "paso": 1, "min": 0},
+            {"id": "wr", "etiqueta": "Consumo de cada repetidor o nodo", "valor": 5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "h", "etiqueta": "Horas encendidos al día", "valor": 24, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.h > 0) || v.h > 24) return "Pon las horas al día, entre 0 y 24.";
+var w = (v.r || 0) + (v.o || 0) + (v.nr || 0) * (v.wr || 0);
+if (!(w > 0)) return "Pon el consumo de al menos un aparato.";
+var kwh = w * v.h * 365 / 1000, r = [["Potencia total (W)", w, "num"], ["Consumo al año (kWh)", kwh, "num"], ["Consumo al mes (kWh)", kwh / 12, "num"]];
+if (v.p > 0) {
+  r.push(["Coste al año", kwh * v.p, "eur"]);
+  r.push(["Coste al mes", kwh * v.p / 12, "eur"]);
+  if (v.h > 16) r.push(["Ahorro al año si lo apagas 8 horas por la noche", w * 8 * 365 / 1000 * v.p, "eur"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman los vatios de todos los aparatos de la red y se multiplican por las horas que están encendidos en un año. Al dividir entre 1.000 salen los kWh, que es lo que cobra la compañía eléctrica.</p>
+<code class="formula">kWh al año = (router + ONT + repetidores × vatios de cada uno) × horas al día × 365 ÷ 1.000<br>coste = kWh × precio del kWh</code>
+<p>Valores típicos: un router de fibra con wifi consume de 6 a 15 W; una ONT separada, de 4 a 6 W; un repetidor wifi, de 3 a 6 W, y un nodo mesh, de 5 a 10 W. Consumen casi lo mismo con mucho o con poco tráfico.</p>
+<h2>Ejemplo</h2>
+<p>Un router de 10 W y un repetidor de 5 W encendidos todo el día: 15 W × 24 h × 365 = <strong>131,4 kWh al año</strong>. A 0,15 €/kWh son unos 19,71 € al año, 1,64 € al mes.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El router es uno de los aparatos que más horas está encendido en casa, pero gasta poco: menos que una bombilla LED encendida todo el día en muchos casos. Apagarlo por la noche ahorra algo, aunque deja sin servicio la alarma, el teléfono fijo por fibra y los aparatos que se actualizan de madrugada. Muchos routers permiten programar el apagado solo del wifi, que es la parte que más gasta. El precio del kWh lo encuentras en tu factura: usa el precio medio con impuestos.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume un router al año?", "Un router de fibra de unos 10 W encendido todo el día gasta unos 88 kWh al año: a 0,15 €/kWh, unos 13 €."),
+            ("¿Merece la pena apagar el router por la noche?", "Ahorra poco: con 10 W y 8 horas apagado cada noche, unos 29 kWh al año, alrededor de 4 €. Puede compensar más programar el apagado del wifi."),
+            ("¿Cuánto gasta un repetidor wifi?", "Entre 3 y 6 W. Encendido todo el día, de 26 a 53 kWh al año, entre 4 y 8 € a 0,15 €/kWh."),
+        ],
+        "relacionadas": ["consumo-aparatos-en-espera", "consumo-electrodomesticos", "consumo-ordenador", "velocidad-wifi-real-estandar"],
+    },
+    {
+        "slug": "autonomia-dron-bateria",
+        "titulo": "Calculadora de autonomía de un dron",
+        "titulo_seo": "Cuántos minutos vuela un dron según la batería y el peso",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Estima los minutos de vuelo de un dron según la capacidad de la batería en mAh, su voltaje y el peso del dron, o la potencia que gasta.",
+        "palabras": ["autonomia dron", "cuanto vuela un dron", "minutos de vuelo dron bateria", "calcular tiempo de vuelo dron", "dron mah minutos", "tiempo de vuelo drone"],
+        "intro": "Pon la capacidad de la batería (mAh) y su voltaje, que vienen impresos en ella. Si no sabes cuánto consume el dron, se estima con su peso en vuelo, con la batería y la cámara puestas.",
+        "campos": [
+            {"id": "mah", "etiqueta": "Capacidad de la batería", "valor": 2590, "paso": "any", "min": 0, "unidad": "mAh"},
+            {"id": "vol", "etiqueta": "Voltaje de la batería", "valor": 7.32, "paso": "any", "min": 0, "unidad": "V"},
+            {"id": "modo", "etiqueta": "Consumo del dron", "tipo": "opciones", "valor": "peso", "opciones": [("peso", "Estimarlo con el peso del dron"), ("w", "Sé la potencia en vuelo (W)")]},
+            {"id": "g", "etiqueta": "Peso del dron en vuelo", "valor": 249, "paso": "any", "min": 0, "unidad": "g", "segun": {"modo": {"peso": "Peso del dron en vuelo", "w": None}}},
+            {"id": "w", "etiqueta": "Potencia media en vuelo", "valor": 30, "paso": "any", "min": 0, "unidad": "W", "segun": {"modo": {"peso": None, "w": "Potencia media en vuelo"}}},
+            {"id": "res", "etiqueta": "Reserva para aterrizar", "valor": 20, "paso": "any", "min": 0, "max": 90, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.mah > 0) || !(v.vol > 0)) return "Pon la capacidad y el voltaje de la batería.";
+var wh = v.mah * v.vol / 1000, p;
+if (v.modo === "w") { if (!(v.w > 0)) return "Pon la potencia en vuelo."; p = v.w; }
+else { if (!(v.g > 0)) return "Pon el peso del dron."; p = v.g / 1000 * 130; }
+var res = v.res >= 0 && v.res < 100 ? v.res : 0, t = wh / p * 60;
+return [["Tiempo de vuelo hasta agotar la batería (min)", t, "num"], ["Tiempo de vuelo dejando la reserva (min)", t * (1 - res / 100), "num"],
+        ["Con viento o vuelo rápido, unos (min)", t * (1 - res / 100) * 0.8, "num"], ["Energía de la batería (Wh)", wh, "num"], ["Potencia en vuelo (W)", p, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La energía de la batería, en vatios hora, es su capacidad por su voltaje. El tiempo de vuelo es esa energía entre la potencia que gastan los motores.</p>
+<code class="formula">energía (Wh) = mAh × voltios ÷ 1.000<br>minutos = Wh ÷ potencia (W) × 60</code>
+<p>Si no sabes la potencia, se estima en unos <strong>130 W por kilo</strong> de peso en vuelo, que es lo que gastan en vuelo estacionario los drones plegables de cámara actuales según sus baterías y autonomías publicadas. Los drones de carreras (FPV) o los de varios kilos con cargas pueden gastar bastante más: si conoces su consumo, elige «Sé la potencia».</p>
+<h2>Ejemplo</h2>
+<p>Un dron de 249 g con una batería de 2.590 mAh y 7,32 V: 2.590 × 7,32 ÷ 1.000 = 18,96 Wh. La potencia estimada es 0,249 × 130 = 32,4 W, así que vuela unos 18,96 ÷ 32,4 × 60 = <strong>35,1 minutos</strong> hasta agotar la batería, y unos 28 minutos dejando un 20 % de reserva.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los minutos que anuncian los fabricantes se miden sin viento, a velocidad constante y hasta vaciar la batería. En la práctica, el viento, el frío (que reduce la capacidad de la batería), volar rápido y subir mucho acortan el vuelo; por eso se muestra también un tiempo un 20 % menor. Aterriza siempre con reserva: la mayoría de drones fuerzan el regreso a casa cuando la batería baja de un 15 a un 25 %.</p>
+""",
+        "faq": [
+            ("¿Cuántos minutos vuela un dron?", "Un dron de juguete, de 5 a 10 minutos; uno de cámara plegable, de 25 a 45 minutos sin viento, y uno de carreras FPV, de 3 a 8 minutos."),
+            ("¿Cómo calculo los Wh de la batería de un dron?", "Multiplica los mAh por los voltios y divide entre 1.000. Una batería de 2.590 mAh y 7,32 V tiene unos 19 Wh."),
+            ("¿Por qué mi dron vuela menos de lo que dice el fabricante?", "Porque el dato oficial se mide en condiciones ideales. El viento, el frío, la velocidad y el desgaste de la batería pueden quitar un 20 o 30 % del tiempo."),
+        ],
+        "relacionadas": ["autonomia-bateria-mah", "duracion-bateria-portatil", "ciclos-carga-bateria-vida", "tiempo-carga-bateria-powerbank"],
+    },
+    {
+        "slug": "consumo-consola-anual",
+        "titulo": "Calculadora de consumo de una consola",
+        "titulo_seo": "Cuánta luz gasta una consola al año según las horas de juego",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año una PlayStation, Xbox o Nintendo Switch según las horas de juego y el consumo en reposo.",
+        "palabras": ["cuanto consume una ps5", "consumo consola al año", "cuanta luz gasta la play", "consumo xbox series x", "consumo nintendo switch", "gasto electrico consola"],
+        "intro": "Elige la consola, cuántas horas juegas al día y lo que pagas por kWh. Las horas que no juegas, la consola gasta lo que tenga en reposo o en espera.",
+        "campos": [
+            {"id": "c", "etiqueta": "Consola", "tipo": "opciones", "valor": "200",
+             "opciones": [("200", "PlayStation 5 o PS5 Slim (unos 200 W jugando)"), ("230", "PlayStation 5 Pro (unos 230 W)"), ("140", "PlayStation 4 (unos 140 W)"), ("170", "Xbox Series X (unos 170 W)"), ("75", "Xbox Series S (unos 75 W)"), ("15", "Nintendo Switch en la base (unos 15 W)"), ("propio", "Otra (pongo los vatios)")]},
+            {"id": "w", "etiqueta": "Consumo jugando", "valor": 100, "paso": "any", "min": 0, "unidad": "W", "segun": {"c": {"200": None, "230": None, "140": None, "170": None, "75": None, "15": None, "propio": "Consumo jugando"}}},
+            {"id": "h", "etiqueta": "Horas de juego al día", "valor": 2, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "e", "etiqueta": "Consumo en reposo o espera el resto del día", "valor": 1, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var w = v.c === "propio" ? v.w : Number(v.c);
+if (!(w > 0)) return "Pon el consumo de la consola jugando.";
+if (!(v.h >= 0) || v.h > 24) return "Pon las horas de juego, entre 0 y 24.";
+var kj = w * v.h * 365 / 1000, ke = (v.e || 0) * (24 - v.h) * 365 / 1000, k = kj + ke;
+var r = [["Consumo al año (kWh)", k, "num"], ["Jugando (kWh al año)", kj, "num"], ["En reposo o espera (kWh al año)", ke, "num"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); if (v.h > 0) r.push(["Coste por hora de juego", w / 1000 * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica lo que gasta la consola jugando por las horas de juego del año, y se suma lo que gasta en reposo o en espera el resto del tiempo.</p>
+<code class="formula">kWh al año = (vatios jugando × horas de juego + vatios en espera × horas restantes) × 365 ÷ 1.000</code>
+<p>Los consumos jugando son valores medios con juegos exigentes, medidos en el enchufe: una PS5 gasta unos 200 W, una PS5 Pro unos 230 W, una Xbox Series X unos 170 W, una Series S unos 75 W y una Switch en la base unos 15 W. Con juegos sencillos o viendo películas, bastante menos. En espera, la mayoría gasta de 0,5 a 2 W; en el modo de reposo con descargas y carga de mandos, de 3 a 10 W.</p>
+<h2>Ejemplo</h2>
+<p>Una PS5 con 2 horas de juego al día y 1 W en espera: 200 × 2 × 365 ÷ 1.000 = 146 kWh jugando y 1 × 22 × 365 ÷ 1.000 = 8 kWh en espera. En total, <strong>154 kWh al año</strong>: a 0,15 €/kWh, unos 23,10 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una hora de PS5 cuesta unos 3 céntimos. A eso hay que sumar la tele o el monitor, que pueden gastar otro tanto (mira la calculadora de consumo del televisor). Si dejas la consola en modo de reposo con conexión a internet todas las noches, el gasto en espera sube: si no necesitas descargas automáticas, apágala del todo.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume una PS5 en una hora?", "Unos 200 W con juegos exigentes, es decir, 0,2 kWh: unos 3 céntimos a 0,15 €/kWh."),
+            ("¿Cuánta luz gasta una consola al año?", "Con 2 horas de juego al día, una PS5 o una Xbox Series X gasta de 125 a 155 kWh al año, unos 20 €; una Switch, unos 11 kWh."),
+            ("¿Gasta mucho la consola en modo reposo?", "En reposo con conexión a internet gasta de 3 a 10 W: si se deja así todas las horas que no se juega, puede sumar de 20 a 80 kWh al año."),
+        ],
+        "relacionadas": ["consumo-televisor-pulgadas", "consumo-aparatos-en-espera", "consumo-ordenador", "tiempo-descarga-juego-consola"],
+    },
 ]

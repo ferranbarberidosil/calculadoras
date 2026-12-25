@@ -238,3 +238,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Tecnología, Ciencia y Cocina: peso de un GIF animado, fuerza del viento sobre un toldo, peso de la nieve en un tejado, fuerza de impacto de una caída y pollos asados por personas; descartada hash-md5-sha1 por repetida) | 1216 |
 | 2026-12-25 | 5 (publicadas directamente, Cocina y Deporte: pan de molde según el molde, hielo para una fiesta, pescado al horno por persona, calorías en rugby o hockey y discos para cargar la barra) | 1221 |
 | 2026-12-25 | 5 (publicadas directamente, Deporte y Jardín y campo: calorías en esquí acuático o paddle surf, producción de perales, higueras, limoneros y aguacates; añadidas 16 ideas nuevas a cola.md) | 1226 |
+| 2026-12-25 | 5 (publicadas directamente, Tecnología y Ciencia: consumo del router wifi, autonomía de un dron, consumo de una consola, presión de los neumáticos con la temperatura y lastre para bucear) | 1231 |

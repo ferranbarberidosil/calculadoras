@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuántos minutos vuela un dron según la batería y el peso | TodoCalcula</title>
+<meta name="description" content="Estima los minutos de vuelo de un dron según la capacidad de la batería en mAh, su voltaje y el peso del dron, o la potencia que gasta.">
+<link rel="canonical" href="https://todocalcula.es/autonomia-dron-bateria/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuántos minutos vuela un dron según la batería y el peso | TodoCalcula">
+<meta property="og:description" content="Estima los minutos de vuelo de un dron según la capacidad de la batería en mAh, su voltaje y el peso del dron, o la potencia que gasta.">
+<meta property="og:url" content="https://todocalcula.es/autonomia-dron-bateria/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de autonomía de un dron", "url": "https://todocalcula.es/autonomia-dron-bateria/", "description": "Estima los minutos de vuelo de un dron según la capacidad de la batería en mAh, su voltaje y el peso del dron, o la potencia que gasta.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos minutos vuela un dron?", "acceptedAnswer": {"@type": "Answer", "text": "Un dron de juguete, de 5 a 10 minutos; uno de cámara plegable, de 25 a 45 minutos sin viento, y uno de carreras FPV, de 3 a 8 minutos."}}, {"@type": "Question", "name": "¿Cómo calculo los Wh de la batería de un dron?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica los mAh por los voltios y divide entre 1.000. Una batería de 2.590 mAh y 7,32 V tiene unos 19 Wh."}}, {"@type": "Question", "name": "¿Por qué mi dron vuela menos de lo que dice el fabricante?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el dato oficial se mide en condiciones ideales. El viento, el frío, la velocidad y el desgaste de la batería pueden quitar un 20 o 30 % del tiempo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de autonomía de un dron", "item": "https://todocalcula.es/autonomia-dron-bateria/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Calculadora de autonomía de un dron</span></nav>
+  <h1>Calculadora de autonomía de un dron</h1>
+  <p class="intro">Pon la capacidad de la batería (mAh) y su voltaje, que vienen impresos en ella. Si no sabes cuánto consume el dron, se estima con su peso en vuelo, con la batería y la cámara puestas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="mah"><span class="et">Capacidad de la batería</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="mah" name="mah" value="2590"><span>mAh</span></div></label><label class="campo" for="vol"><span class="et">Voltaje de la batería</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vol" name="vol" value="7.32"><span>V</span></div></label><label class="campo" for="modo"><span class="et">Consumo del dron</span><select id="modo" name="modo"><option value="peso" selected>Estimarlo con el peso del dron</option><option value="w">Sé la potencia en vuelo (W)</option></select></label><label class="campo" for="g" data-segun="{&quot;modo&quot;: {&quot;peso&quot;: &quot;Peso del dron en vuelo&quot;, &quot;w&quot;: null}}"><span class="et">Peso del dron en vuelo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="g" name="g" value="249"><span>g</span></div></label><label class="campo" for="w" data-segun="{&quot;modo&quot;: {&quot;peso&quot;: null, &quot;w&quot;: &quot;Potencia media en vuelo&quot;}}"><span class="et">Potencia media en vuelo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="w" name="w" value="30"><span>W</span></div></label><label class="campo" for="res"><span class="et">Reserva para aterrizar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="90" id="res" name="res" value="20"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La energía de la batería, en vatios hora, es su capacidad por su voltaje. El tiempo de vuelo es esa energía entre la potencia que gastan los motores.</p>
+<code class="formula">energía (Wh) = mAh × voltios ÷ 1.000<br>minutos = Wh ÷ potencia (W) × 60</code>
+<p>Si no sabes la potencia, se estima en unos <strong>130 W por kilo</strong> de peso en vuelo, que es lo que gastan en vuelo estacionario los drones plegables de cámara actuales según sus baterías y autonomías publicadas. Los drones de carreras (FPV) o los de varios kilos con cargas pueden gastar bastante más: si conoces su consumo, elige «Sé la potencia».</p>
+<h2>Ejemplo</h2>
+<p>Un dron de 249 g con una batería de 2.590 mAh y 7,32 V: 2.590 × 7,32 ÷ 1.000 = 18,96 Wh. La potencia estimada es 0,249 × 130 = 32,4 W, así que vuela unos 18,96 ÷ 32,4 × 60 = <strong>35,1 minutos</strong> hasta agotar la batería, y unos 28 minutos dejando un 20 % de reserva.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los minutos que anuncian los fabricantes se miden sin viento, a velocidad constante y hasta vaciar la batería. En la práctica, el viento, el frío (que reduce la capacidad de la batería), volar rápido y subir mucho acortan el vuelo; por eso se muestra también un tiempo un 20 % menor. Aterriza siempre con reserva: la mayoría de drones fuerzan el regreso a casa cuando la batería baja de un 15 a un 25 %.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántos minutos vuela un dron?</summary><p>Un dron de juguete, de 5 a 10 minutos; uno de cámara plegable, de 25 a 45 minutos sin viento, y uno de carreras FPV, de 3 a 8 minutos.</p></details><details><summary>¿Cómo calculo los Wh de la batería de un dron?</summary><p>Multiplica los mAh por los voltios y divide entre 1.000. Una batería de 2.590 mAh y 7,32 V tiene unos 19 Wh.</p></details><details><summary>¿Por qué mi dron vuela menos de lo que dice el fabricante?</summary><p>Porque el dato oficial se mide en condiciones ideales. El viento, el frío, la velocidad y el desgaste de la batería pueden quitar un 20 o 30 % del tiempo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../autonomia-bateria-mah/"><strong>Calculadora de cargas de una batería externa (mAh)</strong><span>Calcula cuántas veces carga tu móvil una batería externa (power bank) según sus mAh, y su energía en Wh, teniendo en cuenta las pérdidas.</span></a><a class="tarjeta" href="../duracion-bateria-portatil/"><strong>Calculadora de horas de batería de un portátil</strong><span>Calcula cuántas horas dura la batería de un portátil según su capacidad en Wh (o mAh), su estado de salud y el consumo en vatios de lo que haces.</span></a><a class="tarjeta" href="../ciclos-carga-bateria-vida/"><strong>Cuántos años durará la batería del móvil o del portátil según los ciclos de carga</strong><span>Calcula en cuántos años la batería de tu móvil o portátil bajará al 80 % de su capacidad según los ciclos de carga y cuánto la usas al día.</span></a><a class="tarjeta" href="../tiempo-carga-bateria-powerbank/"><strong>Calculadora de batería externa: cuántas cargas da al móvil</strong><span>Calcula cuántas veces carga una batería externa tu móvil según los mAh y la tensión de las dos baterías, las pérdidas y el tiempo de cada carga.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "mah", "tipo": "numero"}, {"id": "vol", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}, {"id": "g", "tipo": "numero"}, {"id": "w", "tipo": "numero"}, {"id": "res", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.mah > 0) || !(v.vol > 0)) return "Pon la capacidad y el voltaje de la batería.";
+var wh = v.mah * v.vol / 1000, p;
+if (v.modo === "w") { if (!(v.w > 0)) return "Pon la potencia en vuelo."; p = v.w; }
+else { if (!(v.g > 0)) return "Pon el peso del dron."; p = v.g / 1000 * 130; }
+var res = v.res >= 0 && v.res < 100 ? v.res : 0, t = wh / p * 60;
+return [["Tiempo de vuelo hasta agotar la batería (min)", t, "num"], ["Tiempo de vuelo dejando la reserva (min)", t * (1 - res / 100), "num"],
+        ["Con viento o vuelo rápido, unos (min)", t * (1 - res / 100) * 0.8, "num"], ["Energía de la batería (Wh)", wh, "num"], ["Potencia en vuelo (W)", p, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

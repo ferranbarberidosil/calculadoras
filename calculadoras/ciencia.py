@@ -4224,4 +4224,91 @@ return [["Fuerza media del impacto (N)", F, "int"], ["Equivale a un peso de (kg)
         ],
         "relacionadas": ["mrua-aceleracion", "trabajo-y-potencia-fisica", "velocidad-terminal-caida", "choque-conservacion-momento"],
     },
+    {
+        "slug": "presion-neumatico-temperatura",
+        "titulo": "Calculadora de presión de los neumáticos con la temperatura",
+        "titulo_seo": "Cómo cambia la presión de las ruedas del coche con el frío y el calor",
+        "categoria": "ciencia",
+        "descripcion": "Calcula cuánto sube o baja la presión de los neumáticos al cambiar la temperatura, con la ley de Gay-Lussac, en bar y en psi.",
+        "palabras": ["presion neumaticos frio", "presion ruedas temperatura", "cuanto baja la presion de las ruedas con el frio", "presion neumaticos en caliente", "ley gay lussac neumatico", "presion ruedas invierno"],
+        "intro": "Pon la presión que marca el manómetro, la temperatura del neumático cuando la mediste y la temperatura nueva (por ejemplo, la de una mañana fría o la del neumático caliente después de conducir).",
+        "campos": [
+            {"id": "p", "etiqueta": "Presión medida (la que marca el manómetro)", "valor": 2.3, "paso": "any", "min": 0, "unidad": "bar"},
+            {"id": "t1", "etiqueta": "Temperatura del neumático al medir", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "t2", "etiqueta": "Temperatura nueva", "valor": 0, "paso": "any", "unidad": "°C"},
+        ],
+        "calculo": r"""
+if (!(v.p > 0)) return "Pon la presión medida.";
+var a1 = v.t1 + 273.15, a2 = v.t2 + 273.15;
+if (!(a1 > 0) || !(a2 > 0)) return "Las temperaturas no pueden estar por debajo del cero absoluto.";
+var pa = 1.01325, p2 = (v.p + pa) * a2 / a1 - pa, d = p2 - v.p;
+if (p2 <= 0) return "Con ese cambio de temperatura el neumático se quedaría sin presión.";
+return [["Presión nueva (bar)", p2, "num"], ["Cambio de presión (bar)", d, "num"], ["Presión nueva (psi)", p2 * 14.5038, "num"],
+        ["Cambio en porcentaje", d / v.p * 100, "pct"], ["Cambio por cada 10 °C (bar)", (v.p + pa) / a1 * 10, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El aire de la rueda ocupa casi el mismo volumen haga frío o calor, así que su presión absoluta es proporcional a su temperatura absoluta (ley de Gay-Lussac). Como el manómetro marca la presión por encima de la atmosférica, primero se le suma la presión atmosférica (1,013 bar) y al final se le resta.</p>
+<code class="formula">P₂ = (P₁ + 1,013) × (T₂ + 273,15) ÷ (T₁ + 273,15) − 1,013</code>
+<h2>Ejemplo</h2>
+<p>Una rueda a 2,3 bar medida a 20 °C, en una mañana a 0 °C: (2,3 + 1,013) × 273,15 ÷ 293,15 − 1,013 = <strong>2,07 bar</strong>. Ha bajado unos 0,23 bar, alrededor de un 10 %, sin perder nada de aire.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como regla rápida, la presión cambia unos 0,1 bar por cada 10 °C. Por eso en invierno conviene revisar las ruedas más a menudo, y nunca hay que quitar aire de un neumático caliente después de conducir: la presión que recomienda el fabricante del coche es siempre en frío, con el neumático a la temperatura del ambiente. El cálculo supone que el volumen no cambia; en la realidad la goma se estira un poco y la subida en caliente es algo menor.</p>
+""",
+        "faq": [
+            ("¿Cuánto baja la presión de las ruedas con el frío?", "Unos 0,1 bar (1,5 psi) por cada 10 °C que baja la temperatura. De 20 °C a 0 °C, una rueda a 2,3 bar pasa a unos 2,07 bar."),
+            ("¿Se mide la presión de los neumáticos en frío o en caliente?", "En frío, antes de conducir o tras recorrer menos de 3 km. En caliente la presión sube y parece que sobra aire."),
+            ("¿Hay que poner más presión en invierno?", "Hay que poner la del fabricante, pero medida en frío con la temperatura de la calle. Si inflas en un garaje caliente y luego sales al frío, la presión bajará."),
+        ],
+        "relacionadas": ["ley-gases-ideales", "presion-atmosferica-altitud", "tamano-neumatico", "presion-neumaticos-bicicleta"],
+    },
+    {
+        "slug": "lastre-plomos-buceo",
+        "titulo": "Calculadora de lastre para bucear",
+        "titulo_seo": "Cuántos kilos de plomo llevar para bucear según el peso y el neopreno",
+        "categoria": "ciencia",
+        "descripcion": "Estima los kilos de plomo para bucear según tu peso, el grosor del neopreno, la botella y si buceas en el mar o en agua dulce.",
+        "palabras": ["cuanto lastre necesito para bucear", "kilos de plomo buceo", "calcular lastre buceo", "lastre neopreno 5mm", "lastre agua dulce agua salada", "cinturon de plomos buceo"],
+        "intro": "Pon tu peso, el traje que llevas, la botella y el tipo de agua. Es un punto de partida: el lastre justo hay que comprobarlo en el agua con una prueba de flotabilidad.",
+        "campos": [
+            {"id": "pe", "etiqueta": "Tu peso", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "tr", "etiqueta": "Traje", "tipo": "opciones", "valor": "0.08",
+             "opciones": [("0.02", "Bañador o licra"), ("0.05", "Neopreno de 3 mm"), ("0.08", "Neopreno de 5 mm"), ("0.1", "Neopreno de 7 mm"), ("0.12", "Semiseco de 7 mm con capucha o chaleco")]},
+            {"id": "ag", "etiqueta": "Agua", "tipo": "opciones", "valor": "salada", "opciones": [("salada", "Salada (mar)"), ("dulce", "Dulce (lago, pantano o piscina)")]},
+            {"id": "bo", "etiqueta": "Botella", "tipo": "opciones", "valor": "0", "opciones": [("0", "Acero"), ("2", "Aluminio")]},
+        ],
+        "calculo": r"""
+if (!(v.pe > 0)) return "Pon tu peso.";
+var l = v.pe * Number(v.tr) + Number(v.bo);
+if (v.ag === "dulce") l -= 0.025 * (v.pe + 10);
+if (l < 0) l = 0;
+var r = Math.round(l * 2) / 2;
+return [["Lastre recomendado (kg)", r, "num"], ["Lastre calculado sin redondear (kg)", l, "num"],
+        ["En agua salada llevarías (kg)", Math.round((v.pe * Number(v.tr) + Number(v.bo)) * 2) / 2, "num"],
+        ["Porcentaje de tu peso", l / v.pe * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El neopreno tiene burbujas de gas que flotan, y cuanto más grueso, más flota. Por eso el lastre se estima como un porcentaje del peso del buceador según el traje, una regla habitual en los cursos de buceo:</p>
+<ul>
+<li>Bañador o licra: un 2 % del peso.</li>
+<li>Neopreno de 3 mm: un 5 %.</li>
+<li>Neopreno de 5 mm: un 8 %.</li>
+<li>Neopreno de 7 mm: un 10 %.</li>
+<li>Semiseco de 7 mm con capucha o chaleco: un 12 %.</li>
+</ul>
+<p>Una botella de aluminio flota más que una de acero cuando se va vaciando, así que se suman unos 2 kg. En agua dulce se flota menos porque es un 2,5 % menos densa que la del mar (1.000 frente a unos 1.025 kg/m³, por el principio de Arquímedes): se restan 0,025 kg por cada litro de volumen del buceador con su equipo, que se estima como su peso más 10.</p>
+<code class="formula">lastre (mar) = peso × porcentaje del traje + 2 kg si la botella es de aluminio<br>lastre (agua dulce) = lastre (mar) − 0,025 × (peso + 10)</code>
+<h2>Ejemplo</h2>
+<p>Un buceador de 75 kg con neopreno de 5 mm y botella de acero en el mar: 75 × 0,08 = <strong>6 kg</strong>. En un pantano, 6 − 0,025 × 85 = 3,9 kg, unos 4 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una primera estimación. La grasa corporal, el chaleco, la botella y la experiencia cambian mucho el lastre justo. Compruébalo en superficie: con el chaleco vacío, la botella casi vacía y aguantando el aire normal, tienes que quedarte con el agua a la altura de los ojos y hundirte al soltar el aire. Ir sobrelastrado hace que gastes más aire y que te cueste controlar la flotabilidad.</p>
+""",
+        "faq": [
+            ("¿Cuánto plomo necesito con un neopreno de 5 mm?", "Como punto de partida, un 8 % de tu peso en el mar: unos 6 kg si pesas 75 kg. Ajústalo con una prueba de flotabilidad."),
+            ("¿Se necesita más lastre en el mar o en agua dulce?", "En el mar, porque el agua salada es más densa y empuja más. En agua dulce se suelen quitar de 2 a 3 kg."),
+            ("¿Cómo sé si llevo el lastre justo?", "En superficie, con el chaleco vacío y aire normal en los pulmones, el agua te tiene que llegar a los ojos y al soltar el aire tienes que empezar a hundirte."),
+        ],
+        "relacionadas": ["empuje-arquimedes", "presion-hidrostatica", "densidad-masa-volumen", "calorias-natacion"],
+    },
 ]
