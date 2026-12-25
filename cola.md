@@ -23,14 +23,24 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] consumo-deshumidificador-anual — cuánta luz gasta un deshumidificador al año según los vatios, las horas y los litros que saca (tecnologia-e-informatica)
-- [ ] consumo-purificador-aire-anual — consumo y coste al año de un purificador de aire según la velocidad y las horas al día (tecnologia-e-informatica)
-- [ ] consumo-ventilador-anual — cuánta luz gasta un ventilador de pie, de techo o de torre en verano (tecnologia-e-informatica)
-- [ ] consumo-depuradora-piscina-anual — consumo y coste de la depuradora de la piscina según la potencia de la bomba y las horas de filtrado (tecnologia-e-informatica)
-- [ ] consumo-frigorifico-etiqueta-anual — cuánto gasta un frigorífico al año según la clase de la etiqueta energética y los litros (tecnologia-e-informatica)
+- [ ] intensidad-sonido-distancia — nivel de ruido en decibelios a otra distancia de la fuente (ciencia)
+- [ ] longitud-onda-de-broglie — longitud de onda de De Broglie de un electrón, un protón o cualquier partícula (ciencia)
+- [ ] fuerza-lorentz-carga — fuerza magnética sobre una carga en movimiento y radio de su giro (ciencia)
+- [ ] mazapan-casero-cantidades — cantidades de almendra, azúcar y huevo para hacer mazapán casero (cocina-y-recetas)
+- [ ] cantidad-fondue-raclette-personas — queso, pan y patatas para una fondue o una raclette según las personas (cocina-y-recetas)
+- [ ] cantidad-galletas-navidad — masa de galletas de mantequilla según cuántas galletas quieres hacer (cocina-y-recetas)
+- [ ] porcentaje-tiro-real-baloncesto — porcentaje de tiro real (TS%) y de tiro efectivo (eFG%) en baloncesto (deporte-y-entrenamiento)
+- [ ] expectativa-pitagorica-victorias — victorias esperadas según los puntos o goles a favor y en contra (deporte-y-entrenamiento)
+- [ ] tiempo-cortar-cesped — cuánto se tarda en segar el césped según la superficie, el ancho de corte y el paso (jardin-y-campo)
+- [ ] horas-tractor-labrar-hectarea — horas de tractor para labrar o trabajar una finca según el ancho del apero y la velocidad (jardin-y-campo)
 
 ## Hechas
 
+- [x] consumo-deshumidificador-anual — publicada el 2026-12-25
+- [x] consumo-purificador-aire-anual — publicada el 2026-12-25
+- [x] consumo-ventilador-anual — publicada el 2026-12-25
+- [x] consumo-depuradora-piscina-anual — publicada el 2026-12-25
+- [x] ahorro-cambiar-frigorifico — publicada el 2026-12-25
 - [x] magnitud-terremoto-energia — publicada el 2026-12-25
 - [x] temperatura-ebullicion-agua-altitud — publicada el 2026-12-25
 - [x] densidad-aire-temperatura-humedad — publicada el 2026-12-25

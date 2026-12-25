@@ -5173,4 +5173,228 @@ return r;
         ],
         "relacionadas": ["consumo-electrodomesticos", "consumo-aparatos-en-espera", "consumo-standby", "precio-hora-luz"],
     },
+    {
+        "slug": "consumo-deshumidificador-anual",
+        "titulo": "Calculadora de consumo de un deshumidificador",
+        "titulo_seo": "Cuánta luz gasta un deshumidificador al año y por litro de agua",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta tu deshumidificador al año según su potencia, las horas al día, los días de uso y los litros de agua que saca.",
+        "palabras": ["cuanto gasta un deshumidificador", "consumo deshumidificador", "cuanta luz gasta un deshumidificador", "deshumidificador kwh", "coste deshumidificador al mes", "deshumidificador gasta mucho"],
+        "intro": "Pon la potencia de tu deshumidificador (está en la etiqueta de la parte de atrás o en el manual), cuántas horas al día lo tienes funcionando y cuántos días al año lo usas. Si sabes cuántos litros saca al día, también te dice cuánto cuesta cada litro.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia del deshumidificador", "valor": 200, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Los de compresor suelen gastar de 150 a 300 W; los de desecante, de 300 a 650 W."},
+            {"id": "h", "etiqueta": "Horas al día funcionando", "valor": 8, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "d", "etiqueta": "Días de uso al año", "valor": 120, "paso": 1, "min": 0, "max": 366, "unidad": "días"},
+            {"id": "l", "etiqueta": "Litros de agua que saca al día (opcional)", "valor": 10, "paso": "any", "min": 0, "unidad": "L"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.w > 0)) return "Pon la potencia del deshumidificador en vatios.";
+if (!(v.h > 0) || v.h > 24) return "Pon las horas al día que funciona (de 0 a 24).";
+if (!(v.d > 0)) return "Pon los días de uso al año.";
+var kDia = v.w * v.h / 1000, k = kDia * v.d;
+var r = [["Consumo al año (kWh)", k, "num"], ["Consumo cada día de uso (kWh)", kDia, "num"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste cada día de uso", kDia * v.p, "eur"]); r.push(["Coste por hora", v.w / 1000 * v.p, "eur"]); }
+if (v.l > 0) { r.push(["Energía por litro de agua (kWh)", kDia / v.l, "num"]); r.push(["Litros al año", v.l * v.d, "num"]); if (v.p > 0) r.push(["Coste por litro de agua", kDia / v.l * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El consumo de un aparato es su potencia por el tiempo que funciona. Si pasas los vatios a kilovatios (divididos entre 1.000) y los multiplicas por las horas, salen los kWh, que es lo que te cobra la compañía de la luz.</p>
+<code class="formula">kWh al año = vatios × horas al día × días al año ÷ 1.000</code>
+<p>Si además pones los litros que saca al día, se calcula la energía que gasta para sacar cada litro de agua del aire: cuanto menos, más eficiente es el aparato y más húmeda está la habitación.</p>
+<h2>Ejemplo</h2>
+<p>Un deshumidificador de 200 W funcionando 8 horas al día durante 120 días gasta 200 × 8 × 120 ÷ 1.000 = <strong>192 kWh al año</strong>. A 0,15 €/kWh son unos 28,80 €, unos 0,24 € al día. Si saca 10 litros al día, cada litro gasta 0,16 kWh, unos 2,4 céntimos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pon las horas que el compresor está de verdad en marcha: con el higrostato a un 50 o 55 % de humedad, el aparato se para cuando llega a ese nivel y el consumo baja mucho. Los de compresor gastan menos que los de desecante cuando hace calor, pero sacan poca agua por debajo de unos 15 °C; en un trastero o una casa fría, los de desecante sacan más agua aunque gasten más. Para saber el consumo exacto del tuyo, usa un medidor de enchufe durante unos días.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un deshumidificador?", "Uno de compresor de 200 W gasta 0,2 kWh cada hora, unos 3 céntimos a 0,15 €/kWh. Usándolo 8 horas al día son unos 7 € al mes."),
+            ("¿Qué gasta más, un deshumidificador o un aire acondicionado?", "Un deshumidificador doméstico suele gastar menos que un aire acondicionado, que tiene de 2 a 5 veces más potencia, pero no enfría: el aire sale incluso un poco más caliente."),
+            ("¿Es mejor tenerlo siempre encendido?", "No hace falta: con el higrostato a un 50-55 % de humedad se para solo cuando llega a ese nivel. Por debajo del 40 % gastarías luz de más y el ambiente quedaría demasiado seco."),
+        ],
+        "relacionadas": ["punto-de-rocio", "consumo-electrodomesticos", "precio-hora-luz", "consumo-standby"],
+    },
+    {
+        "slug": "consumo-purificador-aire-anual",
+        "titulo": "Calculadora de consumo de un purificador de aire",
+        "titulo_seo": "Cuánta luz gasta un purificador de aire al año, con el filtro",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta al año un purificador de aire según la velocidad y las horas al día, y súmale lo que cuesta cambiar el filtro.",
+        "palabras": ["cuanto gasta un purificador de aire", "consumo purificador de aire", "purificador de aire luz al mes", "purificador hepa consumo", "coste filtro purificador", "purificador de aire 24 horas gasto"],
+        "intro": "Elige la velocidad a la que lo tienes normalmente y las horas al día que está encendido. Si sabes los vatios exactos a esa velocidad (vienen en el manual), ponlos; si no, se usa un valor típico. Añade el precio del filtro y cada cuánto lo cambias para ver el coste total.",
+        "campos": [
+            {"id": "vel", "etiqueta": "Velocidad a la que lo usas", "tipo": "opciones", "valor": "med",
+             "opciones": [("noc", "Modo noche (unos 3 W)"), ("baj", "Baja (unos 8 W)"), ("med", "Media (unos 20 W)"), ("alt", "Alta (unos 45 W)")]},
+            {"id": "w", "etiqueta": "Potencia exacta a esa velocidad (0 = valor típico)", "valor": 0, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "h", "etiqueta": "Horas al día encendido", "valor": 12, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "e", "etiqueta": "Consumo en espera el resto del día", "valor": 0.5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "pf", "etiqueta": "Precio del filtro de recambio", "valor": 40, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "mf", "etiqueta": "Cada cuántos meses cambias el filtro", "valor": 12, "paso": "any", "min": 0, "unidad": "meses"},
+        ],
+        "calculo": r"""
+var tip = {noc: 3, baj: 8, med: 20, alt: 45}[v.vel];
+if (!tip) return "Elige la velocidad.";
+var w = v.w > 0 ? v.w : tip;
+if (!(v.h >= 0) || v.h > 24) return "Pon las horas al día encendido (de 0 a 24).";
+var kOn = w * v.h / 1000 * 365, kEsp = (v.e || 0) * (24 - v.h) / 1000 * 365, k = kOn + kEsp;
+if (!(k > 0)) return "Pon las horas al día que está encendido.";
+var r = [["Consumo al año (kWh)", k, "num"], ["Potencia usada (W)", w, "num"], ["Funcionando (kWh al año)", kOn, "num"], ["En espera (kWh al año)", kEsp, "num"]];
+var luz = v.p > 0 ? k * v.p : 0;
+if (v.p > 0) { r.push(["Luz al año", luz, "eur"]); r.push(["Luz al mes", luz / 12, "eur"]); }
+var fil = (v.pf > 0 && v.mf > 0) ? v.pf * 12 / v.mf : 0;
+if (fil > 0) { r.push(["Filtros al año", fil, "eur"]); r.push(["Coste total al año (luz y filtros)", luz + fil, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un purificador de aire es un ventilador que empuja el aire a través de un filtro (normalmente HEPA y de carbón activo). Su consumo depende sobre todo de la velocidad: a máxima velocidad gasta varias veces más que en modo noche.</p>
+<code class="formula">kWh al año = (vatios × horas encendido + vatios en espera × horas apagado) × 365 ÷ 1.000</code>
+<p>Si no pones la potencia exacta, se usan valores típicos de un purificador doméstico mediano: unos 3 W en modo noche, 8 W a velocidad baja, 20 W a media y 45 W a alta. Los grandes, para salones de más de 50 m², pueden gastar el doble. El coste de los filtros se reparte por meses: un filtro de 40 € que se cambia cada 12 meses son 40 € al año.</p>
+<h2>Ejemplo</h2>
+<p>Un purificador a velocidad media (20 W) encendido 12 horas al día gasta 20 × 12 × 365 ÷ 1.000 = 87,6 kWh, más 2,2 kWh en espera a 0,5 W: <strong>unos 90 kWh al año</strong>, unos 13,50 € a 0,15 €/kWh. Con un filtro de 40 € al año, el total es de unos 53 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En casi todos los purificadores el filtro cuesta más que la luz. Usarlo en modo automático, que sube la velocidad solo cuando el sensor detecta partículas, ahorra luz y alarga la vida del filtro. No alargues demasiado el cambio: un filtro saturado deja pasar menos aire y limpia peor.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un purificador de aire encendido todo el día?", "A velocidad media, unos 20 W: 24 horas al día son unos 175 kWh al año, unos 26 € a 0,15 €/kWh. En modo noche, menos de 5 € al año."),
+            ("¿Se puede dejar el purificador encendido toda la noche?", "Sí, están pensados para eso. En modo noche gastan muy poco y hacen menos ruido."),
+            ("¿Cada cuánto se cambia el filtro de un purificador?", "Depende del modelo y del aire de tu casa: los fabricantes suelen indicar de 6 a 12 meses. Muchos aparatos avisan con una luz cuando toca cambiarlo."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "consumo-standby", "precio-hora-luz", "consumo-aparatos-en-espera"],
+    },
+    {
+        "slug": "consumo-ventilador-anual",
+        "titulo": "Calculadora de consumo de un ventilador",
+        "titulo_seo": "Cuánta luz gasta un ventilador de pie, de techo o de torre",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros que gasta un ventilador de pie, de techo, de torre o de sobremesa en verano según las horas al día y los días de uso.",
+        "palabras": ["cuanto gasta un ventilador", "consumo ventilador de techo", "cuanta luz gasta un ventilador de pie", "ventilador consumo al mes", "ventilador de torre consumo", "ventilador dc consumo"],
+        "intro": "Elige el tipo de ventilador o pon sus vatios (vienen en la etiqueta o en la caja), cuántas horas al día lo usas y cuántos días de verano. Se calcula lo que gasta en el verano, al mes y por hora.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de ventilador", "tipo": "opciones", "valor": "pie",
+             "opciones": [("pie", "De pie (unos 50 W)"), ("tec", "De techo con motor normal (unos 60 W)"), ("dc", "De techo con motor DC (unos 25 W)"), ("tor", "De torre (unos 40 W)"), ("mes", "De sobremesa (unos 25 W)")]},
+            {"id": "w", "etiqueta": "Potencia exacta (0 = valor típico)", "valor": 0, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Es la potencia máxima; a velocidad baja gasta bastante menos."},
+            {"id": "h", "etiqueta": "Horas al día", "valor": 8, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "d", "etiqueta": "Días de uso al año", "valor": 90, "paso": 1, "min": 0, "max": 366, "unidad": "días"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var tip = {pie: 50, tec: 60, dc: 25, tor: 40, mes: 25}[v.t];
+if (!tip) return "Elige el tipo de ventilador.";
+var w = v.w > 0 ? v.w : tip;
+if (!(v.h > 0) || v.h > 24) return "Pon las horas al día que lo usas (de 0 a 24).";
+if (!(v.d > 0)) return "Pon los días de uso al año.";
+var k = w * v.h * v.d / 1000;
+var r = [["Consumo en la temporada (kWh)", k, "num"], ["Potencia usada (W)", w, "num"], ["Consumo cada día (kWh)", w * v.h / 1000, "num"]];
+if (v.p > 0) { r.push(["Coste en la temporada", k * v.p, "eur"]); r.push(["Coste al mes (30 días)", w * v.h * 30 / 1000 * v.p, "eur"]); r.push(["Coste por hora", w / 1000 * v.p, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un ventilador solo mueve aire con un motor pequeño, así que gasta poco. El consumo es su potencia por las horas de uso:</p>
+<code class="formula">kWh = vatios × horas al día × días ÷ 1.000</code>
+<p>Si no pones los vatios, se usan valores típicos a velocidad alta: unos 50 W un ventilador de pie, 60 W uno de techo con motor de corriente alterna, 25 W uno de techo con motor DC (de corriente continua), 40 W uno de torre y 25 W uno de sobremesa. A velocidad baja, gastan aproximadamente la mitad o menos.</p>
+<h2>Ejemplo</h2>
+<p>Un ventilador de pie de 50 W, 8 horas al día durante 90 días de verano: 50 × 8 × 90 ÷ 1.000 = <strong>36 kWh</strong>. A 0,15 €/kWh son 5,40 € en todo el verano, menos de 1 céntimo por hora.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un ventilador gasta de 10 a 20 veces menos que un aire acondicionado, pero no baja la temperatura: refresca porque el aire en movimiento ayuda a evaporar el sudor. Por eso solo sirve si hay alguien en la habitación; dejarlo encendido en un cuarto vacío es gastar luz para nada. Los de techo con motor DC son los que menos gastan.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un ventilador toda la noche?", "Uno de pie de 50 W durante 8 horas gasta 0,4 kWh, unos 6 céntimos a 0,15 €/kWh."),
+            ("¿Gasta mucho un ventilador de techo?", "No: de 15 a 75 W según el motor y la velocidad. Los de motor DC son los más eficientes."),
+            ("¿Qué gasta más, un ventilador o el aire acondicionado?", "El aire acondicionado, con mucha diferencia: un equipo de 1.000 W gasta lo mismo en una hora que un ventilador de 50 W en 20 horas."),
+        ],
+        "relacionadas": ["gasto-aire-acondicionado", "consumo-electrodomesticos", "precio-hora-luz", "frigorias-aire-acondicionado"],
+    },
+    {
+        "slug": "consumo-depuradora-piscina-anual",
+        "titulo": "Calculadora de consumo de la depuradora de la piscina",
+        "titulo_seo": "Cuánta luz gasta la depuradora de la piscina y cuántas horas filtrar",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y euros que gasta la depuradora de tu piscina según la potencia de la bomba y las horas de filtrado, y cuántas veces se filtra el agua.",
+        "palabras": ["cuanto gasta la depuradora de la piscina", "consumo bomba piscina", "horas depuradora piscina", "cuanta luz gasta una depuradora", "coste depuradora piscina al mes", "renovaciones agua piscina"],
+        "intro": "Pon la potencia de la bomba (en la placa del motor), las horas de filtrado al día y los días de la temporada. Si sabes el volumen de la piscina y el caudal de la bomba, también se calcula cuántas veces se filtra toda el agua cada día.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la bomba", "valor": 750, "paso": "any", "min": 0, "unidad": "W",
+             "ayuda": "Usa la potencia absorbida (P1) de la placa. Si solo pone CV o HP, una bomba de 1 CV suele absorber unos 900 W."},
+            {"id": "h", "etiqueta": "Horas de filtrado al día", "valor": 8, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "d", "etiqueta": "Días de la temporada", "valor": 120, "paso": 1, "min": 0, "max": 366, "unidad": "días"},
+            {"id": "vol", "etiqueta": "Volumen de la piscina (opcional)", "valor": 50, "paso": "any", "min": 0, "unidad": "m³"},
+            {"id": "q", "etiqueta": "Caudal de la bomba (opcional)", "valor": 10, "paso": "any", "min": 0, "unidad": "m³/h"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.w > 0)) return "Pon la potencia de la bomba en vatios.";
+if (!(v.h > 0) || v.h > 24) return "Pon las horas de filtrado al día (de 0 a 24).";
+if (!(v.d > 0)) return "Pon los días de la temporada.";
+var kDia = v.w * v.h / 1000, k = kDia * v.d;
+var r = [["Consumo en la temporada (kWh)", k, "num"], ["Consumo cada día (kWh)", kDia, "num"]];
+if (v.p > 0) { r.push(["Coste en la temporada", k * v.p, "eur"]); r.push(["Coste al mes (30 días)", kDia * 30 * v.p, "eur"]); r.push(["Coste cada día", kDia * v.p, "eur"]); }
+if (v.vol > 0 && v.q > 0) { r.push(["Horas para filtrar toda el agua una vez", v.vol / v.q, "horas"]); r.push(["Veces que se filtra el agua al día", v.q * v.h / v.vol, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La depuradora gasta lo que consume su bomba mientras funciona:</p>
+<code class="formula">kWh = vatios de la bomba × horas al día × días ÷ 1.000</code>
+<p>Con el volumen de la piscina y el caudal de la bomba se calcula cuánto tarda en pasar toda el agua por el filtro (volumen ÷ caudal) y cuántas veces se filtra al día (caudal × horas ÷ volumen). Es la referencia para saber si filtras poco o demasiado.</p>
+<h2>Ejemplo</h2>
+<p>Una bomba de 750 W filtrando 8 horas al día durante 120 días gasta 750 × 8 × 120 ÷ 1.000 = <strong>720 kWh</strong>, unos 108 € a 0,15 €/kWh. Con una piscina de 50 m³ y una bomba de 10 m³/h, toda el agua tarda 5 horas en pasar por el filtro, así que en 8 horas se filtra 1,6 veces.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una costumbre habitual en piscinas particulares es filtrar al menos una vez todo el volumen al día, y más cuando hace mucho calor o hay muchos bañistas, pero lo que manda es que el agua esté clara y con el cloro y el pH en su sitio. Si tienes tarifa con discriminación horaria, programa el filtrado en las horas más baratas. Una bomba de velocidad variable a baja velocidad durante más horas puede gastar bastante menos que una de una velocidad.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta la depuradora de una piscina?", "Una bomba de 750 W filtrando 8 horas al día gasta 6 kWh diarios, unos 0,90 € al día y unos 27 € al mes a 0,15 €/kWh."),
+            ("¿Cuántas horas al día tiene que funcionar la depuradora?", "Las necesarias para que pase al menos una vez toda el agua por el filtro: divide el volumen de la piscina entre el caudal de la bomba. En pleno verano se suele filtrar más."),
+            ("¿Es mejor filtrar de día o de noche?", "Para el agua, mejor en las horas de más sol y calor, cuando el cloro se gasta más. Para la factura, en las horas más baratas de tu tarifa. Muchos reparten el filtrado en dos tramos."),
+        ],
+        "relacionadas": ["litros-piscina", "cloro-piscina", "consumo-electrodomesticos", "precio-hora-luz"],
+    },
+    {
+        "slug": "ahorro-cambiar-frigorifico",
+        "titulo": "¿Compensa cambiar el frigorífico? Ahorro y amortización",
+        "titulo_seo": "Cuánto ahorro si cambio un frigorífico viejo por uno nuevo",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Compara lo que gasta tu frigorífico viejo con uno nuevo según los kWh al año de la etiqueta energética y calcula el ahorro y en cuántos años se paga.",
+        "palabras": ["compensa cambiar el frigorifico", "ahorro frigorifico nuevo", "cuanto gasta un frigorifico viejo", "kwh annum frigorifico", "etiqueta energetica frigorifico consumo", "amortizar frigorifico eficiente"],
+        "intro": "Pon lo que gasta al año tu frigorífico actual (mídelo con un medidor de enchufe durante una semana y multiplica por 52) y el consumo del nuevo, que aparece en la etiqueta energética en kWh/annum. Con el precio del nuevo se calcula cuántos años tarda en pagarse con el ahorro.",
+        "campos": [
+            {"id": "a", "etiqueta": "Consumo del frigorífico actual", "valor": 450, "paso": "any", "min": 0, "unidad": "kWh/año"},
+            {"id": "n", "etiqueta": "Consumo del frigorífico nuevo (etiqueta)", "valor": 180, "paso": "any", "min": 0, "unidad": "kWh/año"},
+            {"id": "pr", "etiqueta": "Precio del frigorífico nuevo", "valor": 600, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "vida", "etiqueta": "Años que esperas que dure el nuevo", "valor": 15, "paso": "any", "min": 0, "unidad": "años"},
+        ],
+        "calculo": r"""
+if (!(v.a > 0) || !(v.n > 0)) return "Pon el consumo al año de los dos frigoríficos.";
+if (!(v.p > 0)) return "Pon el precio de la luz.";
+var ah = v.a - v.n;
+var r = [["Ahorro de energía al año (kWh)", ah, "num"], ["Gasto del actual al año", v.a * v.p, "eur"], ["Gasto del nuevo al año", v.n * v.p, "eur"], ["Ahorro al año", ah * v.p, "eur"]];
+if (ah <= 0) { r.push(["Resultado", "El nuevo gasta igual o más: no hay ahorro de luz", "texto"]); return r; }
+r.push(["Ahorro en porcentaje", ah / v.a * 100, "pct"]);
+if (v.pr > 0) r.push(["Años para pagar el frigorífico con el ahorro", v.pr / (ah * v.p), "anios"]);
+if (v.vida > 0) { r.push(["Ahorro en toda su vida", ah * v.p * v.vida, "eur"]); if (v.pr > 0) r.push(["Balance al final de su vida (ahorro − precio)", ah * v.p * v.vida - v.pr, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ahorro es la diferencia entre lo que gasta el frigorífico viejo y lo que gastará el nuevo, por el precio de la luz. Dividiendo el precio del nuevo entre ese ahorro sale el número de años que tarda en pagarse solo con lo que dejas de gastar en luz.</p>
+<code class="formula">Ahorro al año = (kWh del actual − kWh del nuevo) × precio de la luz<br>Años para amortizar = precio del nuevo ÷ ahorro al año</code>
+<p>El consumo del nuevo es el que aparece en la etiqueta energética europea en kWh/annum (kWh al año), medido en condiciones de ensayo. En casa puede variar algo según la temperatura de la cocina, las veces que abres la puerta y dónde está colocado. Para el viejo, lo más fiable es medirlo con un medidor de enchufe durante varios días completos.</p>
+<h2>Ejemplo</h2>
+<p>Un frigorífico viejo que gasta 450 kWh al año frente a uno nuevo de 180 kWh: ahorras 270 kWh, unos 40,50 € al año a 0,15 €/kWh. Si el nuevo cuesta 600 €, tarda <strong>unos 15 años</strong> en pagarse solo con el ahorro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cambiar un frigorífico que funciona bien rara vez se paga solo con el ahorro de luz, salvo que el viejo gaste muchísimo. Pero si tienes que cambiarlo de todos modos, pagar algo más por uno eficiente sí suele compensar: compara la diferencia de precio entre dos modelos con la diferencia de consumo de sus etiquetas.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un frigorífico viejo?", "Depende mucho del modelo y del estado de las gomas, pero un combi de hace 15 o 20 años puede gastar de 400 a 700 kWh al año, el doble o el triple que uno nuevo eficiente del mismo tamaño."),
+            ("¿Dónde veo lo que gasta un frigorífico nuevo?", "En la etiqueta energética, que indica el consumo en kWh al año (kWh/annum) además de la clase, de la A a la G."),
+            ("¿Compensa cambiar un frigorífico que funciona?", "Solo por la luz, casi nunca: el ahorro suele tardar más de 10 años en pagar el aparato. Compensa más elegir bien cuando toca cambiarlo."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "consumo-standby", "conservacion-nevera"],
+    },
 ]
