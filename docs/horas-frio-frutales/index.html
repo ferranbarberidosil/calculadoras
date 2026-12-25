@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de horas frío para frutales con la fórmula de Crossa-Raynaud | TodoCalcula</title>
+<meta name="description" content="Estima las horas frío (bajo 7 °C) que acumula un frutal en invierno con las temperaturas máximas y mínimas medias y la fórmula de Crossa-Raynaud.">
+<link rel="canonical" href="https://todocalcula.es/horas-frio-frutales/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de horas frío para frutales con la fórmula de Crossa-Raynaud | TodoCalcula">
+<meta property="og:description" content="Estima las horas frío (bajo 7 °C) que acumula un frutal en invierno con las temperaturas máximas y mínimas medias y la fórmula de Crossa-Raynaud.">
+<meta property="og:url" content="https://todocalcula.es/horas-frio-frutales/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Horas frío acumuladas por un frutal", "url": "https://todocalcula.es/horas-frio-frutales/", "description": "Estima las horas frío (bajo 7 °C) que acumula un frutal en invierno con las temperaturas máximas y mínimas medias y la fórmula de Crossa-Raynaud.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué son las horas frío?", "acceptedAnswer": {"@type": "Answer", "text": "Las horas que un frutal pasa por debajo de 7 °C durante el reposo invernal. Cada variedad necesita un mínimo para florecer bien."}}, {"@type": "Question", "name": "¿Qué pasa si un frutal no acumula suficientes horas frío?", "acceptedAnswer": {"@type": "Answer", "text": "Brota tarde y de forma irregular, florece mal y produce menos fruta."}}, {"@type": "Question", "name": "¿Puedo usar los datos de una estación meteorológica?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Usa las temperaturas máximas y mínimas medias de cada mes, o mejor las de cada día, de una estación cercana."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Jardín y campo", "item": "https://todocalcula.es/categoria/jardin-y-campo/"}, {"@type": "ListItem", "position": 3, "name": "Horas frío acumuladas por un frutal", "item": "https://todocalcula.es/horas-frio-frutales/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/jardin-y-campo/">Jardín y campo</a> › <span>Horas frío acumuladas por un frutal</span></nav>
+  <h1>Horas frío acumuladas por un frutal</h1>
+  <p class="intro">Pon la temperatura máxima media y la mínima media de un periodo (por ejemplo, un mes de invierno) y los días que tiene. Repite para cada mes y suma los resultados.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tmax"><span class="et">Temperatura máxima media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tmax" name="tmax" value="12"><span>°C</span></div></label><label class="campo" for="tmin"><span class="et">Temperatura mínima media</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tmin" name="tmin" value="2"><span>°C</span></div></label><label class="campo" for="dias"><span class="et">Días del periodo</span><input type="number" inputmode="decimal" step="1" min="1" id="dias" name="dias" value="31"></label><label class="campo" for="met"><span class="et">Fórmula</span><select id="met" name="met"><option value="24" selected>Crossa-Raynaud original</option><option value="36">Corregida para clima mediterráneo (× 1,5)</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Muchos frutales, como el manzano, el cerezo o el melocotonero, necesitan acumular frío en invierno para salir del reposo y florecer bien. La medida clásica son las horas frío: horas por debajo de 7 °C. Si no tienes un registro hora a hora, la fórmula de Crossa-Raynaud las estima con las temperaturas máxima y mínima, suponiendo que la temperatura sube y baja en línea recta durante el día:</p>
+<code class="formula">horas frío por día = 24 × (7 − Tmín) ÷ (Tmáx − Tmín)</code>
+<p>Si la mínima no baja de 7 °C, el día no suma horas frío, y si la máxima no pasa de 7 °C, suma las 24 horas. Como la fórmula original suele quedarse corta frente a los termógrafos, en clima mediterráneo se usa a menudo una versión corregida que multiplica por 1,5 (36 en lugar de 24), según el análisis climático del Cabildo de Tenerife (Agrocabildo).</p>
+<h2>Ejemplo</h2>
+<p>En un mes de 31 días con 12 °C de máxima media y 2 °C de mínima media: 24 × (7 − 2) ÷ (12 − 2) = 12 horas frío al día, <strong>372 horas frío en el mes</strong>. Con la fórmula corregida serían 558.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Suma las horas de los meses fríos (normalmente de noviembre a febrero) y compáralas con lo que necesita tu variedad, que lo indica el vivero: hay variedades de bajo requerimiento y otras que necesitan más de 1.000 horas. Es una estimación: con las temperaturas de cada día en lugar de medias mensuales el resultado es más preciso. Otros modelos, como el de Utah, cuentan también que el calor del día resta frío.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué son las horas frío?</summary><p>Las horas que un frutal pasa por debajo de 7 °C durante el reposo invernal. Cada variedad necesita un mínimo para florecer bien.</p></details><details><summary>¿Qué pasa si un frutal no acumula suficientes horas frío?</summary><p>Brota tarde y de forma irregular, florece mal y produce menos fruta.</p></details><details><summary>¿Puedo usar los datos de una estación meteorológica?</summary><p>Sí. Usa las temperaturas máximas y mínimas medias de cada mes, o mejor las de cada día, de una estación cercana.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../grados-dia-cultivo/"><strong>Calculadora de grados-día de un cultivo (integral térmica)</strong><span>Calcula los grados-día acumulados con la temperatura máxima y mínima, y cuántos días faltan para la floración, la cosecha o una plaga.</span></a><a class="tarjeta" href="../helada-proteccion-cultivos/"><strong>Calculadora de riesgo de helada esta noche</strong><span>Estima el riesgo de helada esta noche para tus cultivos según la temperatura y la humedad al anochecer, el cielo, el viento y la temperatura crítica.</span></a><a class="tarjeta" href="../calendario-siembra-cosecha/"><strong>Calculadora de fecha de cosecha según la siembra</strong><span>Calcula cuándo podrás cosechar tomates, lechugas, calabacines, patatas y otras hortalizas según la fecha de siembra o de trasplante.</span></a><a class="tarjeta" href="../goteo-tiempo-riego/"><strong>Calculadora de tiempo de riego por goteo</strong><span>Calcula cuántos minutos regar con goteo para dar a cada planta los litros que necesita, según los goteros y su caudal, y el caudal total del sector.</span></a><a class="tarjeta" href="../semillas-cesped/"><strong>Calculadora de semillas de césped por metro cuadrado</strong><span>Calcula cuántos kilos de semilla de césped necesitas para sembrar o resembrar un jardín según los metros cuadrados, y cuántos sacos comprar.</span></a><a class="tarjeta" href="../tierra-macetas-litros/"><strong>Calculadora de litros de sustrato para macetas y jardineras</strong><span>Calcula cuántos litros de tierra o sustrato caben en tus macetas redondas o jardineras rectangulares y cuántos sacos necesitas.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tmax", "tipo": "numero"}, {"id": "tmin", "tipo": "numero"}, {"id": "dias", "tipo": "numero"}, {"id": "met", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var M = +v.tmax, m = +v.tmin, n = Math.round(v.dias), k = +v.met;
+if (!(n >= 1)) return "Pon los días del periodo.";
+if (!(M > m)) return "La máxima media tiene que ser mayor que la mínima media.";
+var hd;
+if (m >= 7) hd = 0; else if (M <= 7) hd = 24; else hd = Math.min(24, k * (7 - m) / (M - m));
+return [["Horas frío en el periodo", hd * n, "int"], ["Horas frío por día", hd, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

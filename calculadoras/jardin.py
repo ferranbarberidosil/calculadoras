@@ -6312,7 +6312,7 @@ return r;
         "titulo": "Horas frío acumuladas por un frutal",
         "titulo_seo": "Calculadora de horas frío para frutales con la fórmula de Crossa-Raynaud",
         "categoria": "jardin-y-campo",
-        "descripcion": "Estima las horas frío (por debajo de 7 °C) que acumula un frutal en invierno a partir de las temperaturas máximas y mínimas medias, con la fórmula de Crossa-Raynaud.",
+        "descripcion": "Estima las horas frío (bajo 7 °C) que acumula un frutal en invierno con las temperaturas máximas y mínimas medias y la fórmula de Crossa-Raynaud.",
         "palabras": ["horas frio", "calcular horas frio", "horas frio frutales", "formula crossa raynaud", "horas por debajo de 7 grados", "necesidades de frio frutales", "acumulacion de frio"],
         "intro": "Pon la temperatura máxima media y la mínima media de un periodo (por ejemplo, un mes de invierno) y los días que tiene. Repite para cada mes y suma los resultados.",
         "campos": [
