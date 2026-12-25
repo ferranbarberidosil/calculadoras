@@ -5289,4 +5289,166 @@ return r;
         ],
         "relacionadas": ["mrua-aceleracion", "segunda-ley-newton", "energia-cinetica-potencial", "par-motor-nm-kgm"],
     },
+{
+        "slug": "impulso-cantidad-movimiento",
+        "titulo": "Calculadora de impulso mecánico y cantidad de movimiento",
+        "titulo_seo": "Impulso mecánico: I = F · Δt = m · Δv, con la fuerza media de un choque",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el impulso mecánico, el cambio de la cantidad de movimiento y la fuerza media de un golpe o un frenazo a partir de la masa, las velocidades y el tiempo.",
+        "palabras": ["impulso mecanico", "calculadora impulso", "teorema del impulso", "cantidad de movimiento", "fuerza media choque", "impulso fuerza por tiempo"],
+        "intro": "Pon la masa del objeto, su velocidad antes y después (con signo: negativa si cambia de sentido) y cuánto dura el contacto. Verás el impulso y la fuerza media que actúa.",
+        "campos": [
+            {"id": "m", "etiqueta": "Masa", "valor": 0.45, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "v1", "etiqueta": "Velocidad inicial", "valor": 0, "paso": "any", "unidad": "m/s"},
+            {"id": "v2", "etiqueta": "Velocidad final", "valor": 25, "paso": "any", "unidad": "m/s"},
+            {"id": "t", "etiqueta": "Duración del contacto", "valor": 8, "paso": "any", "min": 0, "unidad": "ms"},
+        ],
+        "calculo": r"""
+var m = +v.m, v1 = +v.v1, v2 = +v.v2, t = +v.t / 1000;
+if (!(m > 0)) return "Pon la masa del objeto en kilos.";
+if (!isFinite(v1) || !isFinite(v2)) return "Pon las dos velocidades en m/s.";
+var I = m * (v2 - v1);
+var res = [["Impulso (N·s)", I, "num"], ["Cantidad de movimiento inicial (kg·m/s)", m * v1, "num"], ["Cantidad de movimiento final (kg·m/s)", m * v2, "num"]];
+if (t > 0) { res.push(["Fuerza media (N)", I / t, "num"]); res.push(["Fuerza media en kilos-fuerza", I / t / 9.80665, "num"]); res.push(["Aceleración media (m/s²)", (v2 - v1) / t, "num"]); }
+return res;
+""",
+        "explicacion": """
+<h2>Qué es el impulso</h2>
+<p>El impulso es el efecto de una fuerza que actúa durante un tiempo. El teorema del impulso dice que es igual al cambio de la cantidad de movimiento (masa por velocidad) del objeto:</p>
+<code class="formula">I = F · Δt = m · v<sub>final</sub> − m · v<sub>inicial</sub><br>fuerza media = I ÷ Δt</code>
+<p>Las velocidades llevan signo: si una pelota rebota, la velocidad final es negativa y el cambio de velocidad es la suma de las dos.</p>
+<h2>Ejemplo</h2>
+<p>Un balón de fútbol de 0,45 kg, parado, sale a 25 m/s tras un contacto con el pie de 8 milésimas de segundo. El impulso es 0,45 × 25 = <strong>11,25 N·s</strong>, y la fuerza media, 11,25 ÷ 0,008 ≈ 1.406 N, como el peso de unos 143 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Para un mismo cambio de velocidad, cuanto más dura el contacto, menor es la fuerza. Por eso los airbags, los cascos, las colchonetas o doblar las rodillas al caer protegen: alargan el tiempo del frenazo y reducen la fuerza media. La fuerza máxima de un golpe real es mayor que la media.</p>
+""",
+        "faq": [
+            ("¿En qué unidades se mide el impulso?", "En newtons por segundo (N·s), que es lo mismo que kg·m/s, la unidad de la cantidad de movimiento."),
+            ("¿Qué pasa si el objeto rebota?", "Pon la velocidad final con signo negativo. Por ejemplo, una pelota que llega a 10 m/s y sale a −8 m/s cambia su velocidad en 18 m/s."),
+            ("¿Por qué la fuerza media es tan grande?", "Porque los golpes duran muy poco, milésimas de segundo. Dividir el impulso entre un tiempo tan corto da fuerzas de cientos o miles de newtons."),
+        ],
+        "relacionadas": ["choque-conservacion-momento", "segunda-ley-newton", "energia-impacto-caida-objeto", "mrua-aceleracion"],
+    },
+    {
+        "slug": "espejos-esfericos-imagen",
+        "titulo": "Calculadora de espejos cóncavos y convexos",
+        "titulo_seo": "Espejos esféricos: posición, tamaño y tipo de la imagen en un espejo cóncavo o convexo",
+        "categoria": "ciencia",
+        "descripcion": "Calcula dónde se forma la imagen en un espejo cóncavo o convexo, su tamaño y si es real o virtual, derecha o invertida, con la ecuación de los espejos.",
+        "palabras": ["espejos esfericos", "espejo concavo imagen", "espejo convexo calculadora", "ecuacion de los espejos", "aumento espejo", "distancia focal espejo radio"],
+        "intro": "Pon el tipo de espejo, su radio de curvatura (o el doble de la distancia focal), la distancia del objeto al espejo y su altura. Las distancias se miden desde el espejo.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de espejo", "tipo": "opciones", "valor": "cc", "opciones": [("cc", "Cóncavo (como el interior de una cuchara)"), ("cx", "Convexo (como un retrovisor o un espejo de garaje)")]},
+            {"id": "r", "etiqueta": "Radio de curvatura", "valor": 40, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "d", "etiqueta": "Distancia del objeto al espejo", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Altura del objeto", "valor": 5, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+var R = +v.r, d = +v.d, h = +v.h;
+if (!(R > 0)) return "Pon el radio de curvatura del espejo.";
+if (!(d > 0)) return "Pon la distancia del objeto al espejo.";
+var f = v.t === "cc" ? R / 2 : -R / 2;
+if (Math.abs(d - f) < 1e-9) return [["Imagen", "El objeto está en el foco: los rayos salen paralelos y no se forma imagen.", "texto"], ["Distancia focal (cm)", f, "num"]];
+var di = 1 / (1 / f - 1 / d), A = -di / d;
+var tipo = (di > 0 ? "Real (delante del espejo, se puede proyectar)" : "Virtual (detrás del espejo)") + ", " + (A > 0 ? "derecha" : "invertida") + " y " + (Math.abs(A) > 1 ? "más grande" : (Math.abs(A) < 1 ? "más pequeña" : "del mismo tamaño"));
+var res = [["Distancia de la imagen al espejo (cm)", Math.abs(di), "num"], ["Tipo de imagen", tipo, "texto"], ["Aumento", A, "num"], ["Distancia focal (cm)", f, "num"]];
+if (h > 0) res.push(["Altura de la imagen (cm)", Math.abs(A * h), "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>La ecuación de los espejos</h2>
+<p>En un espejo esférico, la distancia focal es la mitad del radio de curvatura. La posición de la imagen y su aumento salen de:</p>
+<code class="formula">f = R ÷ 2 (positiva en el cóncavo, negativa en el convexo)<br>1/f = 1/d<sub>objeto</sub> + 1/d<sub>imagen</sub><br>aumento = −d<sub>imagen</sub> ÷ d<sub>objeto</sub> · altura de la imagen = aumento × altura del objeto</code>
+<p>Se usa el criterio de signos habitual: una distancia de imagen positiva es una imagen real, delante del espejo; una negativa, una imagen virtual, detrás. Un aumento negativo significa imagen invertida.</p>
+<h2>Ejemplo</h2>
+<p>Un espejo cóncavo de 40 cm de radio tiene el foco a 20 cm. Un objeto de 5 cm a 30 cm del espejo da una imagen a 1 ÷ (1/20 − 1/30) = <strong>60 cm</strong>, real, invertida y del doble de tamaño (aumento −2): 10 cm de alto.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En un espejo cóncavo, si el objeto está más lejos que el foco la imagen es real e invertida; si está más cerca, virtual, derecha y aumentada, como en un espejo de maquillaje. Un espejo convexo siempre da imágenes virtuales, derechas y más pequeñas, y por eso amplía el campo de visión en retrovisores y cruces.</p>
+""",
+        "faq": [
+            ("¿Qué relación hay entre el radio y la distancia focal?", "En un espejo esférico, la distancia focal es la mitad del radio de curvatura: f = R ÷ 2."),
+            ("¿Por qué los retrovisores dicen que los objetos están más cerca de lo que parecen?", "Porque son convexos: la imagen es más pequeña que el objeto, y el cerebro la interpreta como más lejana."),
+            ("¿Qué pasa si el objeto está en el foco de un espejo cóncavo?", "Los rayos reflejados salen paralelos y no se forma imagen. Así funcionan los faros y las linternas, con la bombilla en el foco."),
+        ],
+        "relacionadas": ["lentes-distancia-focal", "ley-de-snell", "poder-resolucion-telescopio"],
+    },
+    {
+        "slug": "angulo-limite-reflexion-total",
+        "titulo": "Calculadora del ángulo límite y la reflexión total interna",
+        "titulo_seo": "Ángulo límite o crítico de la reflexión total interna entre dos medios",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el ángulo límite de la reflexión total interna entre dos medios a partir de sus índices de refracción, y si un rayo con un ángulo dado se refleja o sale.",
+        "palabras": ["angulo limite", "angulo critico reflexion total", "reflexion total interna", "angulo limite agua aire", "fibra optica angulo critico", "indice de refraccion angulo limite"],
+        "intro": "Elige los dos medios o escribe sus índices de refracción. El rayo va del medio 1 (más denso) al medio 2. Si quieres, pon el ángulo con el que llega el rayo, medido desde la normal.",
+        "campos": [
+            {"id": "n1", "etiqueta": "Índice de refracción del medio donde está el rayo", "valor": 1.333, "paso": "any", "min": 1},
+            {"id": "n2", "etiqueta": "Índice de refracción del medio al que sale", "valor": 1.0003, "paso": "any", "min": 1},
+            {"id": "a", "etiqueta": "Ángulo de incidencia (opcional)", "valor": 55, "paso": "any", "min": 0, "max": 90, "unidad": "°"},
+        ],
+        "calculo": r"""
+var n1 = +v.n1, n2 = +v.n2, a = +v.a;
+if (!(n1 >= 1 && n2 >= 1)) return "Los índices de refracción tienen que ser 1 o más.";
+if (!(n1 > n2)) return "No hay reflexión total: solo ocurre cuando la luz va de un medio con más índice a uno con menos (por ejemplo, del agua al aire).";
+var L = Math.asin(n2 / n1) * 180 / Math.PI;
+var res = [["Ángulo límite (°)", L, "num"]];
+if (a >= 0 && a <= 90) {
+  if (a > L) res.push(["Con ese ángulo", "Reflexión total: el rayo no sale y se refleja entero.", "texto"]);
+  else { var r = Math.asin(n1 / n2 * Math.sin(a * Math.PI / 180)) * 180 / Math.PI; res.push(["Con ese ángulo", "El rayo sale al otro medio (y una parte se refleja).", "texto"]); res.push(["Ángulo de refracción (°)", r, "num"]); }
+}
+res.push(["Cono de luz que puede salir (ángulo total, °)", 2 * L, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Qué es el ángulo límite</h2>
+<p>Cuando la luz pasa de un medio con más índice de refracción a otro con menos, se desvía alejándose de la normal. Si el ángulo de llegada supera un valor, el ángulo límite, la luz ya no puede salir y se refleja entera. Sale de la ley de Snell con un ángulo de refracción de 90°:</p>
+<code class="formula">sen L = n<sub>2</sub> ÷ n<sub>1</sub> (con n<sub>1</sub> &gt; n<sub>2</sub>)</code>
+<p>Índices de algunos medios: aire, 1,0003; agua, 1,333; hielo, 1,31; vidrio común, unos 1,5; núcleo de una fibra óptica, unos 1,46-1,48; diamante, 2,42.</p>
+<h2>Ejemplo</h2>
+<p>Del agua al aire, sen L = 1,0003 ÷ 1,333 = 0,7504, así que el ángulo límite es de unos <strong>48,6°</strong>. Un rayo que llega a 55° se refleja entero: por eso, buceando, la superficie del agua se ve como un espejo fuera de un cono de unos 97°, la «ventana de Snell».</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto mayor es la diferencia entre los índices, menor es el ángulo límite y más fácil es la reflexión total. Así funcionan la fibra óptica, que guía la luz rebotando dentro del núcleo, los prismas de los prismáticos y el brillo del diamante, con un ángulo límite de solo unos 24°.</p>
+""",
+        "faq": [
+            ("¿Por qué no hay reflexión total del aire al agua?", "Porque al entrar en un medio con más índice la luz se acerca a la normal y siempre puede pasar. La reflexión total solo ocurre al salir hacia un medio con menos índice."),
+            ("¿Cuál es el ángulo límite del vidrio?", "Del vidrio común (n ≈ 1,5) al aire, unos 41,8°."),
+            ("¿Qué es la ventana de Snell?", "El círculo por el que, desde debajo del agua, se ve el exterior. Fuera de él, la superficie refleja el fondo como un espejo."),
+        ],
+        "relacionadas": ["ley-de-snell", "lentes-distancia-focal", "balance-perdidas-fibra-optica"],
+    },
+    {
+        "slug": "campo-magnetico-hilo-recto",
+        "titulo": "Campo magnético de un cable recto con corriente",
+        "titulo_seo": "Campo magnético de un hilo recto: B = μ₀ · I ÷ (2π · r)",
+        "categoria": "ciencia",
+        "descripcion": "Calcula el campo magnético que crea un cable recto y largo por el que pasa corriente a una distancia dada, en teslas, microteslas y gauss.",
+        "palabras": ["campo magnetico hilo recto", "campo magnetico cable", "ley de biot savart hilo", "ley de ampere cable", "microteslas cable electrico", "campo magnetico corriente distancia"],
+        "intro": "Pon la intensidad de la corriente y la distancia al cable. La fórmula vale para un cable recto y largo comparado con la distancia; en un cable de casa con fase y neutro juntos, los campos se anulan casi del todo.",
+        "campos": [
+            {"id": "i", "etiqueta": "Intensidad de corriente", "valor": 10, "paso": "any", "min": 0, "unidad": "A"},
+            {"id": "r", "etiqueta": "Distancia al cable", "valor": 5, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+var I = +v.i, r = +v.r / 100;
+if (!(I > 0)) return "Pon la intensidad de la corriente en amperios.";
+if (!(r > 0)) return "Pon la distancia al cable.";
+var mu0 = 1.25663706212e-6, B = mu0 * I / (2 * Math.PI * r);
+return [["Campo magnético (µT)", B * 1e6, "num"], ["Campo magnético (T)", B, "num"], ["Campo magnético (gauss)", B * 1e4, "num"], ["Frente al campo magnético terrestre (unos 45 µT)", B * 1e6 / 45 * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un cable recto y largo por el que pasa una corriente crea un campo magnético en círculos a su alrededor. Su intensidad, por la ley de Ampère, disminuye con la distancia:</p>
+<code class="formula">B = μ<sub>0</sub> · I ÷ (2π · r)<br>μ<sub>0</sub> ≈ 4π · 10⁻⁷ T·m/A (permeabilidad del vacío)</code>
+<p>El sentido del campo sigue la regla de la mano derecha: con el pulgar en el sentido de la corriente, los dedos indican hacia dónde gira el campo. 1 tesla son 10.000 gauss y un millón de microteslas.</p>
+<h2>Ejemplo</h2>
+<p>Un cable con 10 A crea a 5 cm un campo de 4π·10⁻⁷ × 10 ÷ (2π × 0,05) = 4·10⁻⁵ T, es decir, <strong>40 µT</strong>, parecido al campo magnético de la Tierra en España (unos 45 µT).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Al duplicar la distancia, el campo se reduce a la mitad. En los cables de casa la ida y la vuelta de la corriente van juntas y sus campos casi se anulan, así que el campo real es mucho menor que el de un solo hilo. Con corriente alterna, el campo cambia de sentido 50 veces por segundo.</p>
+""",
+        "faq": [
+            ("¿Qué es una microtesla?", "La millonésima parte de un tesla. El campo de la Tierra mide entre 25 y 65 µT según el lugar, y un imán de nevera, unos 5.000 µT."),
+            ("¿Vale para una línea de alta tensión?", "Como aproximación, sí, sumando los campos de cada conductor. Las líneas trifásicas tienen varias fases cuyos campos se compensan en parte."),
+            ("¿Qué pasa con dos cables con corrientes opuestas?", "Sus campos se restan. Lejos de los dos, el campo total es mucho menor que el de uno solo."),
+        ],
+        "relacionadas": ["campo-magnetico-solenoide", "fuerza-lorentz-carga", "fem-inducida-faraday", "ley-de-ohm"],
+    },
 ]

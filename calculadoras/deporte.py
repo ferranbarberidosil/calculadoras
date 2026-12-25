@@ -5238,4 +5238,50 @@ return [["Probabilidad de ganar el partido", P * 100, "pct"], ["Probabilidad de 
         ],
         "relacionadas": ["calorias-padel-tenis", "velocidad-saque-radar", "probabilidad", "puntuacion-elo"],
     },
+{
+        "slug": "calorias-correr-ritmo",
+        "titulo": "Calorías quemadas corriendo según tu ritmo",
+        "titulo_seo": "Calorías al correr según el peso, el ritmo por kilómetro y los minutos (MET del Compendio 2024)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que gastas corriendo según tu peso, tu ritmo en minutos por kilómetro y el tiempo, con los MET del Compendio de Actividades Físicas de 2024.",
+        "palabras": ["calorias correr", "cuantas calorias quemo corriendo", "calorias por ritmo", "calorias correr 5 min km", "calorias 10 km corriendo", "gasto calorico running"],
+        "intro": "Pon tu peso, tu ritmo medio por kilómetro y cuántos minutos corres. Sirve para correr en llano, por asfalto o pista; con cuestas gastas algo más.",
+        "campos": [
+            {"id": "kg", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 20, "unidad": "kg"},
+            {"id": "rm", "etiqueta": "Ritmo: minutos por km", "valor": 6, "paso": 1, "min": 0},
+            {"id": "rs", "etiqueta": "Ritmo: segundos", "valor": 0, "paso": 1, "min": 0, "max": 59},
+            {"id": "t", "etiqueta": "Tiempo corriendo", "valor": 45, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var kg = +v.kg, ritmo = (+v.rm || 0) + (+v.rs || 0) / 60, t = +v.t;
+if (!(kg > 0)) return "Pon tu peso en kilos.";
+if (!(ritmo > 0)) return "Pon tu ritmo en minutos y segundos por kilómetro.";
+if (!(t > 0)) return "Pon cuántos minutos corres.";
+var kmh = 60 / ritmo, mph = kmh / 1.609344;
+// MET del Compendio 2024 (códigos 12028 a 12135), en el centro de cada intervalo de velocidad
+var tab = [[4.1, 6.5], [4.55, 7.8], [5.1, 8.5], [5.65, 9.0], [6.15, 9.3], [6.7, 10.5], [7, 11.0], [7.5, 11.8], [8, 12.0], [8.6, 12.5], [9, 13.0], [9.45, 14.8], [10, 14.8], [11, 16.8], [12, 18.5], [13, 19.8], [14, 23.0]];
+if (mph < 4.1) return "Ese ritmo es más lento que el trote más suave del Compendio (unos 9:05 min/km). Para caminar usa la calculadora de calorías quemadas.";
+if (mph > 14) return "Ese ritmo es más rápido que los valores del Compendio (unos 2:40 min/km).";
+var met = tab[tab.length - 1][1];
+for (var i = 0; i < tab.length - 1; i++) { if (mph <= tab[i + 1][0]) { var f = (mph - tab[i][0]) / (tab[i + 1][0] - tab[i][0]); met = tab[i][1] + f * (tab[i + 1][1] - tab[i][1]); break; } }
+var kcal = met * kg * t / 60, km = kmh * t / 60;
+return [["Calorías quemadas", Math.round(kcal), "int"], ["Velocidad (km/h)", kmh, "num"], ["Distancia recorrida (km)", km, "num"], ["Calorías por kilómetro", kcal / km, "num"], ["MET de ese ritmo", met, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los MET (equivalentes metabólicos) del <strong>Compendio de Actividades Físicas para adultos de 2024</strong> (Herrmann, Ainsworth y colaboradores, pacompendium.com). Un MET es aproximadamente 1 kcal por kilo de peso y hora. El ritmo se pasa a velocidad y se busca su MET en la tabla del compendio, interpolando entre los valores más cercanos:</p>
+<code class="formula">velocidad (km/h) = 60 ÷ ritmo (min/km)<br>calorías = MET × peso (kg) × horas</code>
+<p>Algunos valores del compendio: 9,3 MET a 9,7-10,1 km/h (unos 6:00 min/km), 11 MET a 11,3 km/h (5:20), 12 MET a 12,9 km/h (4:40), 13 MET a 14,5 km/h (4:08) y 14,8 MET a 16 km/h (3:45).</p>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que corre 45 minutos a 6:00 min/km va a 10 km/h, que en el compendio corresponde a unos 9,44 MET. Gasta 9,44 × 70 × 0,75 ≈ <strong>496 kcal</strong> y recorre 7,5 km, unas 66 kcal por kilómetro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una regla rápida es que correr gasta alrededor de 1 kcal por kilo de peso y kilómetro, casi sin importar la velocidad: correr más rápido quema más por minuto, pero no mucho más por kilómetro. Las calorías del MET incluyen lo que gastarías en reposo (1 MET); para saber lo que añade la carrera, resta 1 al MET. Cuestas, viento, terreno blando o calor hacen que gastes más; un pulsómetro bien configurado da una estimación personal.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman corriendo 5 km?", "Alrededor de 1 kcal por kilo y kilómetro: una persona de 70 kg gasta unas 330 a 360 kcal en 5 km, a casi cualquier ritmo."),
+            ("¿Se queman más calorías corriendo más rápido?", "Por minuto, sí; por kilómetro, casi igual. Si corres más rápido terminas antes la misma distancia y el total cambia poco."),
+            ("¿Por qué mi reloj me da otra cifra?", "Los relojes usan la frecuencia cardiaca y tus datos, y cada marca tiene su fórmula. Las diferencias del 10 al 20 % son normales."),
+        ],
+        "relacionadas": ["calorias-quemadas", "calorias-cinta-correr-inclinacion", "ritmo-carrera", "velocidad-a-ritmo"],
+    },
 ]

@@ -24,11 +24,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] calorias-correr-ritmo — calorías corriendo según el peso, el ritmo y los minutos, con el Compendio de Actividades Físicas (deporte-y-entrenamiento)
-- [ ] impulso-cantidad-movimiento — impulso mecánico y cambio de velocidad: fuerza × tiempo = masa × Δv (ciencia)
-- [ ] espejos-esfericos-imagen — posición, tamaño y tipo de la imagen en un espejo cóncavo o convexo (ciencia)
-- [ ] angulo-limite-reflexion-total — ángulo límite de la reflexión total interna entre dos medios (ciencia)
-- [ ] campo-magnetico-hilo-recto — campo magnético de un cable recto por el que pasa corriente (ciencia)
 - [ ] condensadores-serie-paralelo — capacidad equivalente de condensadores en serie y en paralelo (ciencia)
 - [ ] centro-masas-particulas — centro de masas de varias masas puntuales en el plano (ciencia)
 - [ ] velocidad-agua-tuberia-caudal — velocidad del agua en una tubería según el caudal y el diámetro (ciencia)
@@ -46,6 +41,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] campo-magnetico-hilo-recto — publicada el 2026-12-25
+- [x] angulo-limite-reflexion-total — publicada el 2026-12-25
+- [x] espejos-esfericos-imagen — publicada el 2026-12-25
+- [x] impulso-cantidad-movimiento — publicada el 2026-12-25
+- [x] calorias-correr-ritmo — publicada el 2026-12-25
 - [x] semillas-huerto-sobres — publicada el 2026-12-25
 - [x] marcador-tenis-puntos-juegos — publicada el 2026-12-25
 - [x] cantidad-castanas-asar-personas — publicada el 2026-12-25
