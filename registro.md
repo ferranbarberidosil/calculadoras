@@ -236,3 +236,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Cocina y Deporte: tapas y raciones por persona, legumbres por persona, calorías en voleibol o balonmano, hidratos y geles para una carrera y tiempo de una ruta en BTT) | 1206 |
 | 2026-12-25 | 5 (publicadas directamente, Deporte, Jardín y campo y Tecnología: calorías en aquagym, producción de melocotoneros, producción de manzanos, jarabe para colmenas y tiempo de impresión 3D; añadidas 16 ideas nuevas a cola.md) | 1211 |
 | 2026-12-25 | 5 (publicadas directamente, Tecnología, Ciencia y Cocina: peso de un GIF animado, fuerza del viento sobre un toldo, peso de la nieve en un tejado, fuerza de impacto de una caída y pollos asados por personas; descartada hash-md5-sha1 por repetida) | 1216 |
+| 2026-12-25 | 5 (publicadas directamente, Cocina y Deporte: pan de molde según el molde, hielo para una fiesta, pescado al horno por persona, calorías en rugby o hockey y discos para cargar la barra) | 1221 |

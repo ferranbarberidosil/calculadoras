@@ -4343,4 +4343,138 @@ return [["Pollos que hay que comprar", n, "int"], ["Pollo en crudo necesario (kg
         ],
         "relacionadas": ["cantidad-cordero-asado-personas", "tiempo-coccion-carne", "temperatura-interna-carne", "freidora-de-aire"],
     },
+    {
+        "slug": "masa-pan-de-molde-cantidades",
+        "titulo": "Calculadora de cantidades de pan de molde según el molde",
+        "titulo_seo": "Cuánta harina, agua, levadura y mantequilla poner en un pan de molde según el tamaño del molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la masa, la harina, el agua o la leche, la mantequilla, el azúcar, la sal y la levadura de un pan de molde según las medidas de tu molde.",
+        "palabras": ["pan de molde cantidades", "cuanta masa para un molde de pan", "pan de molde casero receta cantidades", "harina para molde de 25 cm", "pan de molde con tapa cantidad masa", "shokupan cantidad masa molde"],
+        "intro": "Mide tu molde por dentro (largo, ancho y alto) y di si lo vas a cerrar con tapa. Te salen los gramos de cada ingrediente para que la masa llene el molde sin quedarse corta ni desbordarse.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo del molde", "valor": 26, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "a", "etiqueta": "Ancho del molde", "valor": 11, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "h", "etiqueta": "Alto del molde", "valor": 8, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "tapa", "etiqueta": "Tipo de pan", "tipo": "opciones", "valor": "3.5",
+             "opciones": [("3.5", "Sin tapa: pan de molde que sube por encima del molde"), ("3.8", "Con tapa: pan de molde cuadrado")]},
+            {"id": "lev", "etiqueta": "Levadura", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadero"), ("fresca", "Levadura fresca de panadero")]},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.a > 0) || !(v.h > 0)) return "Pon el largo, el ancho y el alto del molde.";
+var vol = v.l * v.a * v.h, masa = vol / Number(v.tapa), har = masa / 1.79;
+return [["Masa total (g)", masa, "int"], ["Harina de fuerza (g)", har, "int"], ["Agua o leche (g)", har * 0.62, "int"],
+        ["Mantequilla blanda (g)", har * 0.08, "int"], ["Azúcar (g)", har * 0.06, "int"], ["Sal (g)", har * 0.02, "num"],
+        [v.lev === "seca" ? "Levadura seca (g)" : "Levadura fresca (g)", har * (v.lev === "seca" ? 0.01 : 0.03), "num"],
+        ["Volumen del molde (litros)", vol / 1000, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La masa de pan de molde crece unas tres veces y media en el horno, así que la cantidad de masa sale del volumen del molde:</p>
+<code class="formula">masa (g) = largo × ancho × alto (cm³) ÷ 3,5 sin tapa (÷ 3,8 con tapa)<br>harina = masa ÷ 1,79</code>
+<p>Con tapa se pone algo menos de masa para que no empuje la tapa y la miga quede tierna. La receta es la de un pan de molde tierno, en porcentaje sobre la harina (porcentaje del panadero): <strong>100 % de harina de fuerza, 62 % de agua o leche, 8 % de mantequilla, 6 % de azúcar, 2 % de sal y 1 % de levadura seca</strong> (o 3 % de levadura fresca). Todo suma el 179 % de la harina.</p>
+<h2>Ejemplo</h2>
+<p>Un molde de 26 × 11 × 8 cm tiene 2.288 cm³. Sin tapa lleva 2.288 ÷ 3,5 = 654 g de masa: <strong>365 g de harina</strong>, 226 g de agua o leche, 29 g de mantequilla, 22 g de azúcar, 7 g de sal y 4 g de levadura seca.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los moldes suelen ser algo más estrechos por abajo: si mides por arriba, el resultado se pasa un poco, lo que viene bien para un pan alto. Deja fermentar en el molde hasta que la masa llegue al borde (sin tapa) o a un dedo de la tapa (con tapa). Hornea a 180 °C unos 30–35 minutos sin tapa, o a 190 °C unos 35–40 minutos con tapa.</p>
+""",
+        "faq": [
+            ("¿Cuánta harina lleva un molde de pan de 25 cm?", "Un molde de unos 25 × 11 × 8 cm lleva unos 350 g de harina si es sin tapa y unos 320 g si es con tapa."),
+            ("¿Por qué mi pan de molde se desborda?", "Porque hay demasiada masa para el molde o ha fermentado de más. Ajusta la masa al volumen del molde y hornea cuando llegue al borde."),
+            ("¿Puedo usar leche en lugar de agua?", "Sí: con leche la miga sale más tierna y la corteza más dorada. Usa la misma cantidad en gramos."),
+        ],
+        "relacionadas": ["porcentaje-panadero", "hidratacion-masa-pan", "levadura-fresca-seca", "masa-pan-hamburguesa"],
+    },
+    {
+        "slug": "cantidad-hielo-fiesta",
+        "titulo": "Calculadora de hielo para una fiesta",
+        "titulo_seo": "Cuántos kilos de hielo comprar para una fiesta según los invitados y las horas",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos kilos y bolsas de hielo comprar para una fiesta según los invitados, las horas, el tipo de bebida, el calor y si también hay que enfriar las bebidas.",
+        "palabras": ["cuanto hielo para una fiesta", "kilos de hielo por persona", "hielo para 50 personas", "bolsas de hielo cuantas", "hielo para enfriar bebidas", "cubitos por persona boda"],
+        "intro": "Pon cuántos invitados vienen, cuántas horas dura la fiesta, qué se va a beber y si tienes que enfriar las bebidas con hielo en barreños o neveras.",
+        "campos": [
+            {"id": "inv", "etiqueta": "Invitados", "valor": 30, "paso": 1, "min": 0},
+            {"id": "hr", "etiqueta": "Duración de la fiesta", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "beb", "etiqueta": "Qué se bebe", "tipo": "opciones", "valor": "0.2",
+             "opciones": [("0.1", "Sobre todo cerveza, vino y refrescos (poco hielo en el vaso)"), ("0.2", "Copas, cubatas o cócteles"), ("0", "Nada con hielo en el vaso")]},
+            {"id": "enf", "etiqueta": "¿Hay que enfriar las bebidas con hielo?", "tipo": "opciones", "valor": "si",
+             "opciones": [("si", "Sí, en barreños o neveras"), ("no", "No, están en la nevera")]},
+            {"id": "cal", "etiqueta": "Calor", "tipo": "opciones", "valor": "1",
+             "opciones": [("1", "Dentro de casa o tiempo templado"), ("1.3", "Calor"), ("1.6", "Mucho calor, al aire libre en verano")]},
+        ],
+        "calculo": r"""
+if (!(v.inv > 0)) return "Pon cuántos invitados vienen.";
+if (!(v.hr > 0)) return "Pon cuántas horas dura la fiesta.";
+var c = Number(v.cal), cub = v.inv * v.hr * Number(v.beb) * c, lit = v.inv * v.hr * 0.4;
+var enf = v.enf === "si" ? lit / 3 * c : 0, tot = cub + enf;
+if (tot <= 0) return "Con esas opciones no hace falta hielo.";
+return [["Hielo en total (kg)", tot, "int"], ["Bolsas de 2 kg", Math.ceil(tot / 2), "int"], ["Cubitos para los vasos (kg)", cub, "int"],
+        ["Hielo para enfriar las bebidas (kg)", enf, "int"], ["Por invitado (kg)", tot / v.inv, "num"], ["Bebida que se calcula (litros)", lit, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman dos cosas: los cubitos que van en los vasos y el hielo que se pone en barreños o neveras para enfriar las bebidas.</p>
+<code class="formula">cubitos = invitados × horas × kg por persona y hora × calor<br>bebida = invitados × horas × 0,4 litros<br>hielo para enfriar = litros de bebida ÷ 3 × calor</code>
+<p>Con copas y cócteles se cuentan unos 200 g de cubitos por persona y hora, y con cerveza, vino y refrescos, unos 100 g. Para enfriar, 1 kg de hielo al derretirse absorbe el calor necesario para bajar unos 3 litros de bebida de 25 °C a 5 °C, con un margen para lo que se pierde. Con calor se multiplica por 1,3 o 1,6 porque el hielo se derrite antes.</p>
+<h2>Ejemplo</h2>
+<p>Una fiesta de 30 invitados durante 4 horas con copas: 30 × 4 × 0,2 = 24 kg de cubitos. Para enfriar los 48 litros de bebida hacen falta 16 kg más. En total, <strong>40 kg de hielo</strong>, es decir, 20 bolsas de 2 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es mejor que sobre a que falte: el hielo que sobra se derrite y no cuesta mucho. Guarda los cubitos en una nevera de playa cerrada y sin agua, y para enfriar usa hielo picado o en bloques con agua y un puñado de sal, que enfría las latas mucho más deprisa.</p>
+""",
+        "faq": [
+            ("¿Cuánto hielo hace falta por persona en una fiesta?", "Para una fiesta de 4 horas con copas, alrededor de 1,3 kg por persona contando el hielo para enfriar las bebidas; solo con cerveza y refrescos, cerca de 1 kg. Si las bebidas ya están frías, bastante menos."),
+            ("¿Cuántas bolsas de hielo compro para 50 personas?", "Para 50 personas y 4 horas con copas y bebidas que enfriar, unos 67 kg: unas 34 bolsas de 2 kg. Con calor, bastantes más."),
+            ("¿Cómo enfrío las bebidas más rápido?", "Mete las latas y botellas en agua con hielo y un puñado de sal: el agua toca toda la superficie y enfría mucho más que el hielo solo."),
+        ],
+        "relacionadas": ["cantidad-sangria-jarra", "canapes-por-persona", "cantidad-cava-uvas-nochevieja", "cantidad-tapas-por-persona"],
+    },
+    {
+        "slug": "cantidad-pescado-horno-personas",
+        "titulo": "Calculadora de pescado al horno por persona",
+        "titulo_seo": "Cuánto pescado por persona para hacer al horno: entero, en rodajas o en lomos",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos kilos de pescado comprar para hacer al horno según los comensales y si es pescado entero, en rodajas o en lomos, y cuánto tiempo hornearlo.",
+        "palabras": ["cuanto pescado por persona", "dorada al horno para cuantas personas", "gramos de pescado por persona", "lubina para 4 personas", "pescado entero por persona", "tiempo pescado al horno"],
+        "intro": "Pon cuántos adultos y niños comen, cómo es el pescado y si hay entrantes. Si es pescado entero, pon cuánto pesa cada pieza para saber cuántas comprar, y el grosor para saber el tiempo de horno.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 4, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 2, "paso": 1, "min": 0},
+            {"id": "tipo", "etiqueta": "Cómo es el pescado", "tipo": "opciones", "valor": "0.4",
+             "opciones": [("0.4", "Entero, con cabeza y espinas (dorada, lubina, besugo)"), ("0.25", "En rodajas o tranchas con espina (merluza, rape, corvina)"), ("0.18", "En lomos o filetes sin espina")]},
+            {"id": "ap", "etiqueta": "Comida", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.8", "Con entrantes"), ("1", "Normal: el pescado es el plato principal"), ("1.2", "El pescado es casi lo único")]},
+            {"id": "p", "etiqueta": "Peso de cada pieza (opcional)", "valor": 0.5, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "g", "etiqueta": "Grosor de la pieza en la parte más gruesa (opcional)", "valor": 4, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+if (!(v.ad >= 0) || !(v.ni >= 0) || v.ad + v.ni <= 0) return "Pon cuántas personas comen.";
+var porAd = Number(v.tipo) * Number(v.ap), kg = (v.ad + v.ni / 2) * porAd;
+var r = [["Pescado que hay que comprar (kg)", kg, "num"], ["Por adulto (g)", porAd * 1000, "int"]];
+if (v.p > 0) r.push(["Piezas que hay que comprar", Math.max(1, Math.ceil(kg / v.p - 0.05)), "int"]);
+if (v.g > 0) r.push(["Tiempo de horno a 200 °C (min)", v.g / 2.5 * 10, "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cantidad por persona depende de cuánto desperdicio tiene el pescado. Se cuentan, en crudo y por adulto:</p>
+<ul>
+<li><strong>Pescado entero</strong> con cabeza y espinas: unos 400 g, porque la cabeza, la piel y las espinas son casi la mitad del peso. Una dorada o una lubina de ración (400–500 g) es para una persona.</li>
+<li><strong>Rodajas o tranchas</strong> con espina central: unos 250 g.</li>
+<li><strong>Lomos o filetes</strong> sin espina: unos 180 g.</li>
+</ul>
+<code class="formula">kg = (adultos + niños ÷ 2) × kg por adulto × ajuste de la comida<br>tiempo de horno ≈ 10 min por cada 2,5 cm de grosor a 200 °C</code>
+<p>El tiempo de horno sigue la regla clásica de 10 minutos por cada 2,5 cm de grosor, medido en la parte más gruesa.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 adultos y 2 niños con pescado entero como plato principal: (4 + 1) × 0,4 = <strong>2 kg</strong>, es decir, 4 doradas de 500 g. Si tienen 4 cm de grosor, tardan unos 16 minutos a 200 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El pescado está hecho cuando la carne se ve opaca y se separa fácil de la espina; si llega a 63 °C en el centro, que es lo que recomienda el Departamento de Agricultura de EE. UU. (USDA-FSIS), está seguro. Pide en la pescadería que te lo limpien y te lo preparen para el horno, y si es para muchos, mejor una pieza grande que muchas pequeñas: se hace más jugosa.</p>
+""",
+        "faq": [
+            ("¿Cuánto pescado hay que comprar por persona?", "Unos 400 g por persona si es entero, 250 g si es en rodajas con espina y 180 g si son lomos limpios."),
+            ("¿Para cuántas personas es una lubina de 1 kg?", "Una lubina o una dorada de 1 kg da para 2 o 3 personas si es el plato principal."),
+            ("¿Cuánto tarda una dorada en el horno?", "Una dorada de ración, de unos 3–4 cm de grosor, tarda de 12 a 16 minutos a 200 °C. Si es más grande y gruesa, unos 20–25 minutos."),
+        ],
+        "relacionadas": ["cantidad-marisco-personas", "temperatura-interna-carne", "desalar-bacalao-tiempo", "horno-convencional-ventilador"],
+    },
 ]

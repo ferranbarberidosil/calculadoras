@@ -3950,4 +3950,89 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-natacion", "ritmo-natacion", "calorias-quemadas", "calorias-baile-zumba"],
     },
+    {
+        "slug": "calorias-rugby-hockey",
+        "titulo": "Calorías jugando al rugby o al hockey",
+        "titulo_seo": "Calorías que se queman jugando al rugby, al hockey hierba o al hockey hielo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas jugando al rugby, al rugby touch, al hockey hierba o al hockey sobre hielo según tu peso y los minutos de juego.",
+        "palabras": ["calorias rugby", "cuantas calorias se queman jugando al rugby", "calorias hockey hierba", "calorias hockey hielo", "gasto calorico partido rugby", "calorias rugby touch"],
+        "intro": "Pon tu peso, los minutos que juegas (sin contar el descanso ni el banquillo) y el deporte.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 85, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos jugando", "valor": 80, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Deporte", "tipo": "opciones", "valor": "8.3",
+             "opciones": [("8.3", "Rugby, partido de competición"), ("6.3", "Rugby touch o rugby sin placaje, sin competir"), ("7.8", "Hockey hierba"),
+                          ("8", "Hockey sobre hielo, en general"), ("10", "Hockey sobre hielo, partido de competición")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos que juegas.";
+var met = Number(v.act), kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a correr a 8 km/h durante (min)", kcal / (8.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas (Ainsworth y colaboradores, 2011): el <strong>rugby</strong> de competición vale 8,3 METs y el rugby touch sin competir, 6,3; el <strong>hockey hierba</strong>, 7,8, y el <strong>hockey sobre hielo</strong>, 8 en general y 10 en partido de competición. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Un jugador de rugby de 85 kg que juega los 80 minutos de un partido: 8,3 × 85 × 80 ÷ 60 = <strong>941 kcal</strong>. Es como correr a 8 km/h durante 80 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuenta solo los minutos en el campo o en la pista: en el hockey sobre hielo los cambios son continuos y cada jugador suele estar en pista entre 15 y 25 minutos por partido. El gasto real cambia mucho según la posición: los delanteros del rugby hacen más esfuerzos de fuerza y los tres cuartos más carreras.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman en un partido de rugby?", "Un jugador de 85 kg que juega el partido entero, 80 minutos, quema unas 940 kcal."),
+            ("¿Cuántas calorías se queman jugando al hockey hierba?", "Una persona de 70 kg quema unas 545 kcal por hora jugando al hockey hierba."),
+            ("¿Qué quema más, el rugby o el fútbol?", "Son parecidos: el fútbol de competición vale 10 METs y el rugby de competición 8,3, pero en el rugby los jugadores suelen pesar más, lo que sube las calorías totales."),
+        ],
+        "relacionadas": ["calorias-futbol-baloncesto", "calorias-voleibol-balonmano", "calorias-patinaje", "calorias-quemadas"],
+    },
+    {
+        "slug": "discos-barra-carga-peso",
+        "titulo": "Calculadora de discos para cargar la barra",
+        "titulo_seo": "Qué discos poner a cada lado de la barra para llegar a un peso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula qué discos tienes que poner a cada lado de la barra olímpica para levantar un peso concreto, según la barra, los cierres y los discos que tengas.",
+        "palabras": ["calculadora discos barra", "que discos poner en la barra", "cargar barra 100 kg", "discos por lado barra olimpica", "barra 20 kg discos", "calculadora carga barra gimnasio"],
+        "intro": "Pon el peso total que quieres levantar, lo que pesa tu barra, si usas cierres de competición y qué discos tienes. Te sale lo que va en cada lado, de mayor a menor.",
+        "campos": [
+            {"id": "obj", "etiqueta": "Peso total que quieres levantar", "valor": 100, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "barra", "etiqueta": "Barra", "tipo": "opciones", "valor": "20",
+             "opciones": [("20", "Barra olímpica de hombre (20 kg)"), ("15", "Barra olímpica de mujer (15 kg)"), ("10", "Barra técnica o corta (10 kg)"), ("7", "Barra de hierro de casa (7 kg)")]},
+            {"id": "cie", "etiqueta": "Cierres", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Cierres de muelle o de plástico (no cuentan)"), ("5", "Cierres de competición de 2,5 kg cada uno")]},
+            {"id": "set", "etiqueta": "Discos que tienes", "tipo": "opciones", "valor": "gym",
+             "opciones": [("comp", "De competición: 25, 20, 15, 10, 5, 2,5, 1,25 y 0,5 kg"), ("gym", "De gimnasio: 20, 15, 10, 5, 2,5 y 1,25 kg"), ("casa", "De casa: 10, 5, 2,5 y 1,25 kg")]},
+        ],
+        "calculo": r"""
+if (!(v.obj > 0)) return "Pon el peso total que quieres levantar.";
+var base = Number(v.barra) + Number(v.cie);
+if (v.obj < base) return "El peso es menor que la barra con los cierres (" + String(base).replace(".", ",") + " kg).";
+var D = {comp: [25, 20, 15, 10, 5, 2.5, 1.25, 0.5], gym: [20, 15, 10, 5, 2.5, 1.25], casa: [10, 5, 2.5, 1.25]}[v.set];
+var lado = (v.obj - base) / 2, resto = Math.round(lado * 1000) / 1000, usados = [], n = 0;
+for (var i = 0; i < D.length; i++) { while (resto >= D[i] - 1e-9) { usados.push(String(D[i]).replace(".", ",")); resto = Math.round((resto - D[i]) * 1000) / 1000; n++; } }
+var real = base + 2 * (lado - resto);
+var r = [["Discos en cada lado (kg)", usados.length ? usados.join(" + ") : "Ninguno: solo la barra", "texto"], ["Peso total conseguido (kg)", real, "num"],
+         ["Peso en cada lado (kg)", lado - resto, "num"], ["Discos en total", n * 2, "int"]];
+if (resto > 0) r.push(["Aviso", "Con esos discos no se llega exacto: faltan " + String(Math.round(resto * 2 * 100) / 100).replace(".", ",") + " kg en total", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al peso que quieres levantar se le resta la barra y los cierres (si son de competición, de 2,5 kg cada uno) y lo que queda se reparte a partes iguales entre los dos lados:</p>
+<code class="formula">peso por lado = (peso total − barra − cierres) ÷ 2</code>
+<p>Después se van poniendo los discos más grandes que quepan, de mayor a menor, hasta completar el peso de cada lado. Así se usa el menor número de discos y la barra queda más corta y estable.</p>
+<h2>Ejemplo</h2>
+<p>Para levantar 100 kg con una barra de 20 kg y cierres de muelle: (100 − 20) ÷ 2 = 40 kg por lado. Con discos de gimnasio son <strong>20 + 20 kg en cada lado</strong>; con discos de competición, 25 + 15 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pon siempre los discos más pesados por dentro y los más ligeros por fuera, y usa cierres para que no se muevan. Si te faltan discos pequeños, no llegarás a todos los pesos: con discos de 1,25 kg el salto mínimo es de 2,5 kg en total. Comprueba lo que pesa tu barra: no todas las de gimnasio son de 20 kg.</p>
+""",
+        "faq": [
+            ("¿Cuánto pesa la barra del gimnasio?", "La barra olímpica de hombre pesa 20 kg y la de mujer 15 kg. Las barras cortas o técnicas suelen pesar 10 kg o menos."),
+            ("¿Qué discos pongo para 60 kg?", "Con una barra de 20 kg hacen falta 20 kg por lado: un disco de 20 kg en cada lado, o uno de 15 y uno de 5."),
+            ("¿Cuentan los cierres en el peso?", "Los de muelle o plástico pesan muy poco y no se cuentan. Los de competición pesan 2,5 kg cada uno, 5 kg los dos."),
+        ],
+        "relacionadas": ["una-repeticion-maxima", "porcentajes-1rm", "puntos-dots-powerlifting", "volumen-entrenamiento"],
+    },
 ]
