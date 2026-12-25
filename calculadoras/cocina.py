@@ -5866,4 +5866,121 @@ return [["Harina de fuerza (g)", 500 * f, "int"], ["Leche tibia (ml)", 220 * f, 
         ],
         "relacionadas": ["masa-bunuelos-cantidades", "masa-churros-cantidades", "levadura-fresca-seca", "rendimiento-fritura-aceite"],
     },
+    {
+        "slug": "masa-tortillas-trigo",
+        "titulo": "Calculadora de masa de tortillas de trigo",
+        "titulo_seo": "Cantidades para tortillas de trigo caseras (para tacos, fajitas o burritos)",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, la manteca o el aceite y la sal para hacer tortillas de trigo caseras para tacos, fajitas o burritos según cuántas y su tamaño.",
+        "palabras": ["tortillas de trigo caseras", "masa tortillas de harina", "receta tortillas trigo cantidades", "tortillas para fajitas", "tortillas para burritos", "cuanta harina para tortillas", "tortillas de harina mexicanas"],
+        "intro": "Pon cuántas tortillas quieres y elige el tamaño. Para fajitas se suelen calcular 2 o 3 tortillas medianas por persona.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de tortillas", "valor": 8, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "1",
+             "opciones": [("0.55", "Pequeñas, para tacos (unos 15 cm)"), ("1", "Medianas, para fajitas (unos 20 cm)"), ("1.6", "Grandes, para burritos (unos 28 cm)")]},
+            {"id": "g", "etiqueta": "Grasa", "tipo": "opciones", "valor": "manteca",
+             "opciones": [("manteca", "Manteca de cerdo o mantequilla"), ("aceite", "Aceite (de girasol u oliva suave)")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántas tortillas quieres.";
+var f = n * Number(v.t) / 8;
+return [["Harina de trigo (g)", 300 * f, "int"], ["Agua tibia (ml)", 170 * f, "int"],
+        [v.g === "aceite" ? "Aceite (ml)" : "Manteca o mantequilla (g)", (v.g === "aceite" ? 50 : 60) * f, "int"],
+        ["Sal (g)", 6 * f, "num"], ["Levadura química, opcional (g)", 4 * f, "num"], ["Masa por tortilla (g aprox.)", 67 * Number(v.t), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para <strong>8 tortillas medianas</strong> de unos 20 cm: 300 g de harina de trigo normal, 170 ml de agua tibia, 60 g de manteca (o 50 ml de aceite), 6 g de sal y, si quieres que queden más esponjosas, 4 g de levadura química. Son unos 535 g de masa, unos 67 g por tortilla.</p>
+<code class="formula">factor = tortillas × tamaño ÷ 8<br>cada ingrediente = receta base × factor</code>
+<p>Una tortilla pequeña para tacos lleva algo más de la mitad de masa que una mediana (× 0,55) y una grande para burritos, 1,6 veces.</p>
+<h2>Ejemplo</h2>
+<p>Para 12 tortillas medianas el factor es 1,5: <strong>450 g de harina, 255 ml de agua y 90 g de manteca</strong>, con 9 g de sal.</p>
+<h2>Consejos</h2>
+<p>Mezcla la harina con la sal y la grasa hasta que parezca arena, añade el agua poco a poco y amasa 3-4 minutos hasta que quede lisa. Haz bolas, tápalas y déjalas reposar al menos 20 minutos: así se estiran sin encoger. Estíralas muy finas y cuécelas en una sartén bien caliente sin aceite, unos 30-40 segundos por cada lado. Guárdalas envueltas en un paño para que sigan blandas.</p>
+""",
+        "faq": [
+            ("¿Cuántas tortillas salen con 300 g de harina?", "Unas 8 medianas de 20 cm, unas 14 pequeñas para tacos o 5 grandes para burritos."),
+            ("¿Por qué mis tortillas quedan duras?", "Suele ser por poca grasa, poco reposo o cocerlas demasiado tiempo o a fuego bajo. Tienen que hacerse rápido en sartén muy caliente."),
+            ("¿Se pueden congelar?", "Sí. Sepáralas con papel de horno, congélalas en una bolsa y caliéntalas en la sartén sin descongelar."),
+        ],
+        "relacionadas": ["masa-empanadillas-obleas", "masa-pizza-bolas", "escalar-receta", "cantidad-guacamole-personas"],
+    },
+    {
+        "slug": "limonada-casera-cantidades",
+        "titulo": "Calculadora de limonada casera",
+        "titulo_seo": "Cuántos limones, azúcar y agua para hacer limonada casera según los litros",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos limones, cuánto azúcar y cuánta agua necesitas para hacer limonada casera según los litros o los vasos, y lo dulce que la quieres.",
+        "palabras": ["limonada casera", "receta limonada cantidades", "cuantos limones para un litro de limonada", "limonada para 10 personas", "azucar para limonada", "como hacer limonada", "limonada jarra"],
+        "intro": "Pon los litros de limonada que quieres (una jarra normal tiene 1,5 litros y un vaso, unos 250 ml) y elige lo dulce que la quieres.",
+        "campos": [
+            {"id": "l", "etiqueta": "Limonada que quieres", "valor": 1.5, "paso": "any", "min": 0, "unidad": "l"},
+            {"id": "d", "etiqueta": "Dulzor", "tipo": "opciones", "valor": "100",
+             "opciones": [("60", "Poco dulce"), ("100", "Normal"), ("140", "Dulce")]},
+            {"id": "z", "etiqueta": "Zumo que da cada limón", "valor": 40, "paso": "any", "min": 1, "unidad": "ml",
+             "ayuda": "Un limón mediano da unos 30-45 ml de zumo; uno grande y jugoso, hasta 60 ml."},
+        ],
+        "calculo": r"""
+var l = +v.l, d = +v.d, z = +v.z;
+if (!(l > 0)) return "Pon cuántos litros de limonada quieres.";
+if (!(z > 0)) return "Pon los ml de zumo que da cada limón.";
+var zumo = 150 * l, az = d * l;
+var agua = l * 1000 - zumo - az * 0.62;
+return [["Limones", Math.ceil(zumo / z), "int"], ["Zumo de limón (ml)", zumo, "int"], ["Azúcar (g)", az, "int"],
+        ["Agua fría (ml)", agua, "int"], ["Vasos de 250 ml", l * 4, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Por cada litro de limonada se usan unos <strong>150 ml de zumo de limón</strong> y, para un dulzor normal, <strong>100 g de azúcar</strong> (60 g si la quieres poco dulce y 140 g si la quieres dulce). El resto es agua. El azúcar disuelto también ocupa sitio, unos 0,62 ml por gramo, así que se descuenta del agua para que salgan justos los litros pedidos:</p>
+<code class="formula">zumo = 150 ml × litros<br>agua = litros × 1.000 − zumo − azúcar × 0,62<br>limones = zumo ÷ zumo por limón</code>
+<h2>Ejemplo</h2>
+<p>Para una jarra de 1,5 litros con dulzor normal y limones de 40 ml de zumo: 225 ml de zumo (<strong>6 limones</strong>), <strong>150 g de azúcar</strong> y unos <strong>1.180 ml de agua</strong>.</p>
+<h2>Consejos</h2>
+<p>El azúcar se disuelve mal en agua fría: disuélvelo antes en un poco de agua caliente o en el zumo, y añade luego el resto del agua fría. Si vas a servirla con mucho hielo, pon algo menos de agua, porque el hielo al derretirse la diluye. Unas rodajas de limón, hojas de menta o un poco de jengibre le dan otro toque.</p>
+""",
+        "faq": [
+            ("¿Cuántos limones hacen falta para un litro de limonada?", "Unos 4 limones medianos, que dan unos 150 ml de zumo."),
+            ("¿Cuánto azúcar lleva la limonada?", "Unos 100 g por litro para un dulzor normal. Puedes bajar a 60 g o usar edulcorante."),
+            ("¿Cuánto dura la limonada en la nevera?", "Unos 3 o 4 días bien tapada. Con el tiempo pierde frescura y puede amargar un poco."),
+        ],
+        "relacionadas": ["cantidad-sangria-jarra", "cantidad-hielo-fiesta", "azucar-almibar"],
+    },
+    {
+        "slug": "masa-pan-naan",
+        "titulo": "Calculadora de masa de pan naan",
+        "titulo_seo": "Cantidades para pan naan casero: harina, yogur, levadura y mantequilla",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el yogur, la leche, la levadura, la sal y la mantequilla para hacer pan naan casero en sartén o en horno según cuántos quieres.",
+        "palabras": ["pan naan casero", "receta naan cantidades", "masa naan", "pan naan sarten", "naan con yogur", "cuanta harina para naan", "pan indio naan"],
+        "intro": "Pon cuántos panes naan quieres. La receta es para naan de unos 20 × 12 cm, unos 95 g de masa cada uno. Se suele calcular uno por persona.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de panes naan", "valor": 6, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n);
+if (!(n >= 1)) return "Pon cuántos panes naan quieres.";
+var f = n / 6;
+return [["Harina de trigo (g)", 300 * f, "int"], ["Yogur natural (g)", 120 * f, "int"], ["Leche o agua tibia (ml)", 120 * f, "int"],
+        ["Mantequilla derretida o ghee (g)", 15 * f, "int"], [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", (v.lev === "fresca" ? 15 : 5) * f, "num"],
+        ["Sal (g)", 6 * f, "num"], ["Azúcar (g)", 5 * f, "num"], ["Mantequilla para pintar (g)", 25 * f, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La receta base da para <strong>6 panes naan</strong>: 300 g de harina de trigo, 120 g de yogur natural, 120 ml de leche o agua tibia, 15 g de mantequilla derretida o ghee, 5 g de levadura seca (o 15 g de fresca), 6 g de sal y 5 g de azúcar. Son unos 570 g de masa, unos 95 g por naan, y se pintan al final con unos 25 g de mantequilla.</p>
+<code class="formula">factor = panes ÷ 6<br>cada ingrediente = receta base × factor</code>
+<h2>Ejemplo</h2>
+<p>Para 4 personas a 2 naan cada una (8 panes), el factor es 1,33: <strong>400 g de harina, 160 g de yogur y 160 ml de leche</strong>, con 7 g de levadura seca.</p>
+<h2>Consejos</h2>
+<p>Amasa hasta que la masa esté suave (es algo pegajosa por el yogur), deja que doble su volumen en 1-2 horas y divídela en bolas. Estira cada una en forma de lágrima, de unos 5 mm de grosor. Cuécelos en una sartén de hierro muy caliente, 1-2 minutos por lado, hasta que salgan burbujas y manchas tostadas, o en el horno a la máxima temperatura sobre una piedra o bandeja precalentada. Píntalos con mantequilla, y si quieres, con ajo picado y cilantro.</p>
+""",
+        "faq": [
+            ("¿Cuántos naan salen con 300 g de harina?", "Unos 6 panes naan medianos."),
+            ("¿Se puede hacer naan sin levadura?", "Sí, con 5 g de levadura química y algo más de yogur. Quedan menos esponjosos, pero no hace falta esperar a que suba la masa."),
+            ("¿Se puede hacer naan en la sartén?", "Sí: es la forma más fácil en casa. Usa una sartén gruesa muy caliente y sin aceite."),
+        ],
+        "relacionadas": ["masa-pan-hamburguesa", "levadura-fresca-seca", "hidratacion-masa-pan", "masa-tortillas-trigo"],
+    },
 ]

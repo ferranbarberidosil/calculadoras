@@ -5872,4 +5872,93 @@ return r;
         ],
         "relacionadas": ["distancia-de-frenado", "velocidad-media", "a-que-hora-salir", "coste-viaje-coche"],
     },
+    {
+        "slug": "ahorro-reductor-caudal-ducha",
+        "titulo": "Ahorro con un reductor de caudal o una ducha eficiente",
+        "titulo_seo": "Cuánto ahorras con un reductor de caudal o una alcachofa de ducha eficiente: agua, energía y euros",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuánta agua, energía y dinero ahorras al año con un reductor de caudal o una alcachofa de ducha eficiente según los minutos y las duchas.",
+        "palabras": ["ahorro reductor de caudal", "alcachofa ducha ahorro agua", "cuanto ahorro con un reductor de caudal", "ducha eficiente ahorro", "litros por minuto ducha", "ahorrar agua caliente ducha", "perlizador ducha ahorro"],
+        "intro": "Pon el caudal de tu ducha ahora y con el reductor (puedes medirlo llenando un cubo durante 10 segundos), los minutos de cada ducha y las duchas al día en casa, y los precios del agua y de la energía con que calientas el agua.",
+        "campos": [
+            {"id": "q1", "etiqueta": "Caudal de la ducha ahora", "valor": 12, "paso": "any", "min": 0, "unidad": "l/min"},
+            {"id": "q2", "etiqueta": "Caudal con el reductor o la alcachofa nueva", "valor": 7, "paso": "any", "min": 0, "unidad": "l/min"},
+            {"id": "min", "etiqueta": "Minutos de cada ducha", "valor": 7, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "n", "etiqueta": "Duchas al día en casa", "valor": 3, "paso": "any", "min": 0},
+            {"id": "pa", "etiqueta": "Precio del agua (con saneamiento)", "valor": 2, "paso": "any", "min": 0, "unidad": "€/m³"},
+            {"id": "pe", "etiqueta": "Precio de la energía para calentar el agua", "valor": 0.1, "paso": "any", "min": 0, "unidad": "€/kWh",
+             "ayuda": "Gas natural: unos 0,06-0,10 €/kWh; electricidad: unos 0,12-0,25 €/kWh; con bomba de calor divide el precio de la luz entre 3."},
+            {"id": "ren", "etiqueta": "Rendimiento del calentador", "valor": 90, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var q1 = +v.q1, q2 = +v.q2, mi = +v.min, n = +v.n, pa = +v.pa, pe = +v.pe, ren = v.ren / 100;
+if (!(q1 > 0 && mi > 0 && n > 0)) return "Pon el caudal, los minutos y las duchas al día.";
+if (!(q2 >= 0 && q2 < q1)) return "El caudal con el reductor tiene que ser menor que el de ahora.";
+if (!(ren > 0)) return "Pon el rendimiento del calentador.";
+var litros = (q1 - q2) * mi * n * 365;
+var calientes = litros * (38 - 15) / (55 - 15);
+var kwh = litros * 4.186 * (38 - 15) / 3600 / ren;
+var eur = litros / 1000 * pa + kwh * pe;
+return [["Ahorro al año", eur, "eur"], ["Agua ahorrada al año (litros)", litros, "int"],
+        ["Energía ahorrada al año (kWh)", kwh, "int"], ["Ahorro en agua", litros / 1000 * pa, "eur"], ["Ahorro en energía", kwh * pe, "eur"],
+        ["Litros de agua caliente a 55 °C que no gastas", calientes, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El reductor reduce los litros por minuto que salen por la alcachofa. El agua que dejas de gastar es:</p>
+<code class="formula">litros al año = (caudal antes − caudal después) × minutos × duchas al día × 365</code>
+<p>Además, esa agua ya no hay que calentarla. Se supone que el agua llega fría a unos 15 °C y te duchas a unos 38 °C. Calentar un litro de agua un grado cuesta 4,186 kJ, así que:</p>
+<code class="formula">kWh = litros × 4,186 × (38 − 15) ÷ 3.600 ÷ rendimiento</code>
+<h2>Ejemplo</h2>
+<p>Pasar de 12 a 7 l/min, con 3 duchas de 7 minutos al día, ahorra 5 × 7 × 3 × 365 = <strong>38.325 litros al año</strong>. Calentarlos costaría 38.325 × 4,186 × 23 ÷ 3.600 ÷ 0,9 ≈ 1.139 kWh. Con el agua a 2 €/m³ y el gas a 0,10 €/kWh, el ahorro es de 77 € en agua y 114 € en energía: unos <strong>190 € al año</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las alcachofas antiguas suelen dar de 12 a 20 litros por minuto y las eficientes, de 6 a 9. Para medir el caudal, llena un cubo durante 10 segundos con la ducha abierta del todo y multiplica los litros por 6. Si con el reductor te duchas más tiempo, el ahorro baja. Con un termo eléctrico, el ahorro en energía suele ser lo que más se nota.</p>
+""",
+        "faq": [
+            ("¿Cuánto ahorra un reductor de caudal?", "Entre un 30 y un 50 % del agua de la ducha. En una casa de 3 personas pueden ser más de 30.000 litros al año y bastante energía para calentarla."),
+            ("¿Cómo sé el caudal de mi ducha?", "Abre la ducha del todo sobre un cubo durante 10 segundos, mide los litros y multiplica por 6 para tener los litros por minuto."),
+            ("¿Se nota menos presión con el reductor?", "Los buenos mezclan aire con el agua y el chorro se nota parecido. Con un calentador de gas antiguo, comprueba que sigue encendiéndose con el caudal reducido."),
+        ],
+        "relacionadas": ["ducha-o-banera", "consumo-agua-casa", "consumo-termo-electrico", "fuga-grifo-gotea-litros"],
+    },
+    {
+        "slug": "fuga-grifo-gotea-litros",
+        "titulo": "Agua que pierde un grifo que gotea",
+        "titulo_seo": "Cuánta agua pierde un grifo que gotea al día y al año, y cuánto cuesta",
+        "categoria": "dia-a-dia",
+        "descripcion": "Calcula cuántos litros de agua pierde un grifo que gotea al día, al mes y al año según las gotas por minuto, y cuánto te cuesta en la factura.",
+        "palabras": ["grifo que gotea litros", "cuanta agua pierde un grifo que gotea", "gotas por minuto litros", "fuga de agua grifo coste", "goteo grifo al año", "cisterna que pierde agua", "calculadora fuga agua"],
+        "intro": "Cuenta las gotas que caen en un minuto (o en 15 segundos y multiplica por 4) y pon cuántos grifos gotean y el precio del agua de tu factura.",
+        "campos": [
+            {"id": "g", "etiqueta": "Gotas por minuto", "valor": 30, "paso": "any", "min": 0},
+            {"id": "n", "etiqueta": "Grifos que gotean", "valor": 1, "paso": 1, "min": 1},
+            {"id": "ml", "etiqueta": "Volumen de cada gota", "valor": 0.25, "paso": "any", "min": 0, "unidad": "ml",
+             "ayuda": "El Servicio Geológico de Estados Unidos (USGS) calcula con 0,25 ml por gota. Si las gotas son pequeñas, baja a 0,1 ml."},
+            {"id": "p", "etiqueta": "Precio del agua (con saneamiento)", "valor": 2, "paso": "any", "min": 0, "unidad": "€/m³"},
+        ],
+        "calculo": r"""
+var g = +v.g, n = Math.round(v.n), ml = +v.ml, p = +v.p;
+if (!(g > 0 && n >= 1)) return "Pon las gotas por minuto y cuántos grifos gotean.";
+if (!(ml > 0)) return "Pon el volumen de cada gota.";
+var dia = g * ml * 60 * 24 * n / 1000, anio = dia * 365;
+return [["Litros perdidos al año", anio, "int"], ["Litros perdidos al día", dia, "num"], ["Litros perdidos al mes", dia * 30, "int"],
+        ["Coste al año", anio / 1000 * p, "eur"], ["Duchas de 60 litros que equivalen al año", anio / 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Basta con multiplicar las gotas por minuto por lo que ocupa cada gota y por los minutos del día:</p>
+<code class="formula">litros al día = gotas por minuto × ml por gota × 1.440 ÷ 1.000<br>coste al año = litros al día × 365 ÷ 1.000 × precio del m³</code>
+<p>El Servicio Geológico de Estados Unidos (USGS), en su calculadora de goteo, considera que en un galón caben 15.140 gotas: unos 0,25 ml por gota. El tamaño real depende del grifo, así que puedes cambiarlo.</p>
+<h2>Ejemplo</h2>
+<p>Un grifo que gotea 30 veces por minuto pierde 30 × 0,25 × 1.440 ÷ 1.000 = <strong>10,8 litros al día</strong>, unos <strong>3.940 litros al año</strong>. Con el agua a 2 €/m³ son unos 8 € al año por grifo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El dinero parece poco, pero el agua es mucha: lo mismo que unas 65 duchas al año. Si el grifo es de agua caliente, además pierdes la energía de calentarla. Una cisterna que pierde agua por la descarga gasta muchísimo más que un grifo que gotea: si oyes que se rellena sola, revísala. Para un goteo, casi siempre basta con cambiar la zapata, la junta o el cartucho del grifo.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua pierde un grifo que gotea?", "Con una gota por segundo, unos 21 litros al día y casi 8.000 litros al año."),
+            ("¿Cuánto cuesta un grifo que gotea?", "Poco en dinero, unos 8-16 € al año por grifo con el agua a 2 €/m³, pero puede ser más si es de agua caliente."),
+            ("¿Cómo arreglo un grifo que gotea?", "Cierra la llave de paso y cambia la zapata o la junta en los grifos de rosca, o el cartucho en los monomando."),
+        ],
+        "relacionadas": ["consumo-agua-casa", "ahorro-reductor-caudal-ducha", "ducha-o-banera"],
+    },
 ]
