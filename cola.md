@@ -26,6 +26,14 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] evapotranspiracion-riego-hargreaves — necesidades de riego de un cultivo con la evapotranspiración de Hargreaves y el coeficiente del cultivo (jardin-y-campo)
+- [ ] hipoteca-ahorro-acortar-plazo — cuántos intereses ahorras por cada año que acortas el plazo de la hipoteca (prestamos-e-hipotecas)
+- [ ] test-cooper-natacion — test de Cooper de 12 minutos nadando: distancia y nivel según la edad y el sexo (deporte-y-entrenamiento)
+- [ ] tiempo-reaccion-regla-caida — tiempo de reacción con la prueba de la regla que cae según los centímetros (deporte-y-entrenamiento)
+- [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
+- [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
+- [ ] calibrar-pulverizador-tractor — caudal por boquilla para calibrar un pulverizador o atomizador según los litros por hectárea, la velocidad y el ancho (jardin-y-campo)
+- [ ] caldo-fitosanitario-mochila — litros de caldo y producto para tratar una superficie con mochila pulverizadora según la dosis de la etiqueta (jardin-y-campo)
+- [ ] luz-diaria-plantas-dli — integral de luz diaria (DLI) de un cultivo de interior según los µmol de la lámpara y las horas (jardin-y-campo)
 
 ## Hechas
 
