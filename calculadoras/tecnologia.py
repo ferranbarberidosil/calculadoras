@@ -5397,4 +5397,226 @@ return r;
         ],
         "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "consumo-standby", "conservacion-nevera"],
     },
+    {
+        "slug": "coste-luz-por-ciclo-lavavajillas",
+        "titulo": "Cuánto cuesta cada lavado del lavavajillas",
+        "titulo_seo": "Coste de luz y agua de cada lavado del lavavajillas según la etiqueta",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula lo que cuesta cada lavado del lavavajillas en luz y agua según los kWh por 100 ciclos de la etiqueta, el programa y los lavados a la semana.",
+        "palabras": ["cuanto gasta un lavavajillas por lavado", "coste lavavajillas por ciclo", "consumo lavavajillas kwh", "lavavajillas programa eco consumo", "cuanto cuesta poner el lavavajillas", "kwh 100 ciclos lavavajillas"],
+        "intro": "Mira en la etiqueta energética de tu lavavajillas el consumo en kWh por 100 ciclos y los litros por ciclo (son los del programa eco). Elige el programa que usas normalmente y cuántas veces lo pones a la semana.",
+        "campos": [
+            {"id": "k", "etiqueta": "Consumo de la etiqueta (programa eco)", "valor": 75, "paso": "any", "min": 0, "unidad": "kWh/100 ciclos"},
+            {"id": "l", "etiqueta": "Agua por ciclo (etiqueta)", "valor": 9.5, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "pr", "etiqueta": "Programa que usas", "tipo": "opciones", "valor": "eco",
+             "opciones": [("eco", "Eco (el de la etiqueta)"), ("auto", "Automático o normal (unas 1,4 veces el eco)"), ("int", "Intensivo de 65-70 °C (unas 1,8 veces el eco)"), ("rap", "Rápido o corto (parecido al eco)")]},
+            {"id": "n", "etiqueta": "Lavados a la semana", "valor": 5, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "pa", "etiqueta": "Precio del agua (opcional)", "valor": 2, "paso": "any", "min": 0, "unidad": "€/m³"},
+        ],
+        "calculo": r"""
+if (!(v.k > 0)) return "Pon el consumo de la etiqueta en kWh por 100 ciclos.";
+if (!(v.p > 0)) return "Pon el precio de la luz.";
+var f = {eco: 1, auto: 1.4, int: 1.8, rap: 1}[v.pr] || 1;
+var kc = v.k / 100 * f, cl = kc * v.p, ca = v.pa > 0 && v.l > 0 ? v.l / 1000 * v.pa : 0;
+var r = [["Coste de cada lavado", cl + ca, "eur"], ["Luz de cada lavado (kWh)", kc, "num"], ["Coste de la luz por lavado", cl, "eur"]];
+if (ca > 0) r.push(["Coste del agua por lavado", ca, "eur"]);
+if (v.n > 0) { var la = v.n * 52; r.push(["Lavados al año", la, "int"], ["Luz al año (kWh)", kc * la, "num"], ["Coste al año (luz y agua)", (cl + ca) * la, "eur"], ["Coste al mes", (cl + ca) * la / 12, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La etiqueta energética europea de los lavavajillas (Reglamento Delegado (UE) 2019/2017, en vigor desde marzo de 2021) indica el consumo de energía en <strong>kWh por 100 ciclos</strong> del programa eco y el agua en litros por ciclo. Dividiendo entre 100 sale lo que gasta cada lavado:</p>
+<code class="formula">kWh por lavado = kWh/100 ciclos ÷ 100 × factor del programa<br>Coste = kWh × precio de la luz + litros ÷ 1.000 × precio del agua (€/m³)</code>
+<p>El programa eco lava a menos temperatura durante más tiempo y es el que menos gasta. Los factores de los otros programas son aproximados: un automático suele gastar alrededor de un 40 % más y un intensivo de 65-70 °C casi el doble. Si tu manual da el consumo de cada programa, usa ese dato en kWh × 100 con el programa eco.</p>
+<h2>Ejemplo</h2>
+<p>Un lavavajillas de 75 kWh/100 ciclos y 9,5 litros en programa eco gasta 0,75 kWh por lavado: 0,11 € de luz a 0,15 €/kWh y unos 0,02 € de agua a 2 €/m³. Con 5 lavados a la semana son <strong>unos 34 € al año</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lavar con el lavavajillas lleno suele gastar menos agua que fregar a mano la misma vajilla con el grifo abierto. La mayor parte de la energía se va en calentar el agua, así que el programa influye más que la clase energética. El precio del agua incluye en la factura el suministro, el alcantarillado y la depuración: divide el total entre los m³ consumidos para saber el tuyo.</p>
+""",
+        "faq": [
+            ("¿Cuánto cuesta poner el lavavajillas?", "En programa eco, un lavavajillas normal gasta entre 0,6 y 1 kWh por lavado: unos 0,10 a 0,15 € de luz a 0,15 €/kWh, más 1 o 2 céntimos de agua."),
+            ("¿Qué significa kWh/100 ciclos en la etiqueta?", "Es lo que gasta el lavavajillas en 100 lavados con el programa eco. Divídelo entre 100 para saber lo que gasta en cada uno."),
+            ("¿Gasta menos el programa rápido?", "No siempre: lava menos tiempo pero suele calentar más el agua. El que menos gasta es el eco, aunque dure más."),
+        ],
+        "relacionadas": ["coste-lavadora-por-lavado", "consumo-electrodomesticos", "precio-hora-luz", "consumo-agua-casa"],
+    },
+    {
+        "slug": "coste-secadora-por-ciclo",
+        "titulo": "Cuánto gasta la secadora en cada secado",
+        "titulo_seo": "Consumo y coste de la secadora por ciclo y al año según la etiqueta",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula lo que cuesta cada secado de la secadora y su gasto al año con el dato de la etiqueta energética, nueva (kWh/100 ciclos) o antigua (kWh/año).",
+        "palabras": ["cuanto gasta una secadora por ciclo", "coste secadora por secado", "consumo secadora bomba de calor", "secadora kwh al año", "cuanto cuesta poner la secadora", "secadora etiqueta energetica consumo"],
+        "intro": "Mira en la etiqueta energética de tu secadora el consumo. En la etiqueta nueva aparece en kWh por 100 ciclos; en la antigua, en kWh al año calculados para 160 secados. Elige cuál tienes y cuántos secados haces a la semana.",
+        "campos": [
+            {"id": "e", "etiqueta": "Tipo de etiqueta", "tipo": "opciones", "valor": "ant",
+             "opciones": [("nue", "Nueva (kWh/100 ciclos)"), ("ant", "Antigua (kWh/año, 160 ciclos)")]},
+            {"id": "k", "etiqueta": "Consumo de la etiqueta", "valor": 176, "paso": "any", "min": 0, "unidad": "kWh",
+             "segun": {"e": {"nue": "Consumo de la etiqueta (kWh por 100 ciclos)", "ant": "Consumo de la etiqueta (kWh al año)"}}},
+            {"id": "n", "etiqueta": "Secados a la semana", "valor": 3, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.k > 0)) return "Pon el consumo que aparece en la etiqueta.";
+if (!(v.p > 0)) return "Pon el precio de la luz.";
+var kc = v.e === "nue" ? v.k / 100 : v.k / 160;
+var r = [["Coste de cada secado", kc * v.p, "eur"], ["Luz de cada secado (kWh)", kc, "num"]];
+if (v.n > 0) { var s = v.n * 52; r.push(["Secados al año", s, "int"], ["Luz al año (kWh)", kc * s, "num"], ["Coste al año", kc * s * v.p, "eur"], ["Coste al mes", kc * s * v.p / 12, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La etiqueta energética dice cuánto gasta la secadora en condiciones de ensayo (una mezcla de cargas completas y medias con algodón). Hay dos versiones:</p>
+<ul>
+<li><strong>Etiqueta nueva</strong> (Reglamento Delegado (UE) 2023/2534, obligatoria desde el 1 de julio de 2025): el consumo aparece en kWh por 100 ciclos. Cada secado gasta ese número ÷ 100.</li>
+<li><strong>Etiqueta antigua</strong> (de A+++ a D): el consumo aparece en kWh al año calculados para 160 ciclos. Cada secado gasta ese número ÷ 160.</li>
+</ul>
+<code class="formula">Coste por secado = kWh por ciclo × precio de la luz<br>Coste al año = coste por secado × secados a la semana × 52</code>
+<h2>Ejemplo</h2>
+<p>Una secadora de bomba de calor con etiqueta antigua de 176 kWh/año gasta 176 ÷ 160 = 1,1 kWh por secado: <strong>0,165 €</strong> a 0,15 €/kWh. Con 3 secados a la semana son unos 172 kWh y 26 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las secadoras de bomba de calor gastan aproximadamente la mitad o menos que las de condensación o evacuación con resistencia. El gasto real sube si la ropa sale de la lavadora poco centrifugada o si llenas el tambor a medias. Centrifugar a más revoluciones y limpiar el filtro en cada uso reduce el consumo.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta una secadora por ciclo?", "Una de bomba de calor gasta de 1 a 2 kWh por ciclo (de 0,15 a 0,30 € a 0,15 €/kWh) y una de resistencia (condensación o evacuación) de 3 a 5 kWh."),
+            ("¿Cómo paso los kWh/año de la etiqueta antigua a cada secado?", "Divide entre 160, que son los ciclos al año que usa la etiqueta antigua. Con la etiqueta nueva, divide los kWh/100 ciclos entre 100."),
+            ("¿Compensa una secadora de bomba de calor?", "Cuesta más, pero gasta mucho menos en cada secado. Cuantas más veces la uses, antes se paga la diferencia de precio."),
+        ],
+        "relacionadas": ["coste-lavadora-por-lavado", "secado-ropa-tendedero-tiempo", "consumo-electrodomesticos", "precio-hora-luz"],
+    },
+    {
+        "slug": "consumo-termo-electrico",
+        "titulo": "Cuánta luz gasta un termo eléctrico",
+        "titulo_seo": "Consumo de un termo eléctrico al día y al año, y tiempo de calentamiento",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y el coste de calentar el agua con un termo eléctrico según los litros que gastas, la temperatura y las pérdidas, y cuánto tarda en calentar.",
+        "palabras": ["cuanto gasta un termo electrico", "consumo termo electrico al mes", "termo electrico kwh", "cuanto tarda en calentar un termo", "coste agua caliente termo", "termo 80 litros consumo"],
+        "intro": "Pon cuántos litros de agua caliente del termo gastáis al día, la temperatura a la que está programado y la del agua del grifo. Las pérdidas en espera son lo que gasta el termo para mantener el agua caliente aunque no la uses; si no las sabes, deja el valor orientativo.",
+        "campos": [
+            {"id": "l", "etiqueta": "Agua caliente del termo al día", "valor": 100, "paso": "any", "min": 0, "unidad": "litros",
+             "ayuda": "Una ducha de 8 minutos usa unos 40-50 litros de agua mezclada, de los que algo más de la mitad sale del termo a 60 °C."},
+            {"id": "tt", "etiqueta": "Temperatura del termo", "valor": 60, "paso": "any", "unidad": "°C"},
+            {"id": "tf", "etiqueta": "Temperatura del agua fría", "valor": 15, "paso": "any", "unidad": "°C"},
+            {"id": "per", "etiqueta": "Pérdidas en espera", "valor": 1, "paso": "any", "min": 0, "unidad": "kWh/día"},
+            {"id": "cap", "etiqueta": "Capacidad del termo", "valor": 80, "paso": "any", "min": 0, "unidad": "litros"},
+            {"id": "w", "etiqueta": "Potencia de la resistencia", "valor": 1500, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var dt = v.tt - v.tf;
+if (!(dt > 0)) return "La temperatura del termo tiene que ser mayor que la del agua fría.";
+if (!(v.l >= 0)) return "Pon los litros de agua caliente al día.";
+var per = v.per > 0 ? v.per : 0;
+var ka = v.l * dt * 1.163 / 1000, kd = ka + per;
+var r = [["Consumo al día (kWh)", kd, "num"], ["Para calentar el agua que usas (kWh/día)", ka, "num"], ["Consumo al año (kWh)", kd * 365, "num"]];
+if (v.p > 0) r.push(["Coste al día", kd * v.p, "eur"], ["Coste al mes (30 días)", kd * 30 * v.p, "eur"], ["Coste al año", kd * 365 * v.p, "eur"]);
+if (v.cap > 0 && v.w > 0) r.push(["Tiempo para calentar el termo entero", v.cap * dt * 1.163 / v.w, "horas"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para subir un grado la temperatura de un litro de agua hacen falta 4,186 kJ, que son <strong>1,163 Wh</strong>. Una resistencia eléctrica convierte casi toda la electricidad en calor, así que:</p>
+<code class="formula">kWh al día = litros × (temperatura del termo − temperatura del agua fría) × 1,163 ÷ 1.000 + pérdidas en espera<br>Horas para calentar = capacidad × diferencia de temperatura × 1,163 ÷ vatios</code>
+<p>Las <strong>pérdidas en espera</strong> son el calor que se escapa por el aislamiento del depósito: el termo lo repone aunque no abras el grifo. En un termo de 80 a 100 litros suelen estar entre 0,7 y 1,5 kWh al día; el dato de tu modelo viene en su ficha de producto.</p>
+<h2>Ejemplo</h2>
+<p>Una casa que gasta 100 litros del termo a 60 °C con el agua de la red a 15 °C necesita 100 × 45 × 1,163 = 5,23 kWh al día, más 1 kWh de pérdidas: <strong>6,23 kWh al día</strong>, unos 2.275 kWh y 341 € al año a 0,15 €/kWh. Un termo de 80 litros con una resistencia de 1.500 W tarda unas 3 horas y 8 minutos en calentarse entero.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El agua caliente suele ser uno de los gastos de luz más grandes de una casa con termo. Bajar la temperatura del termo reduce las pérdidas, pero por debajo de 60 °C aumenta el riesgo de legionela si el agua se queda mucho tiempo parada. Duchas más cortas, un reductor de caudal y programar el termo en las horas más baratas son las formas más efectivas de ahorrar.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un termo eléctrico al mes?", "Para una familia que use 100 litros de agua caliente al día, unos 190 kWh al mes, alrededor de 28 € a 0,15 €/kWh. Con más duchas o agua más fría en invierno, más."),
+            ("¿Cuánto tarda en calentar un termo de 80 litros?", "Con una resistencia de 1.500 W y el agua a 15 °C, unas 3 horas para llevarlo a 60 °C."),
+            ("¿Es mejor dejar el termo siempre encendido?", "Si tienes tarifa por horas, conviene programarlo para que caliente en las horas baratas. Apagarlo y encenderlo cada día solo ahorra las pérdidas en espera de las horas apagado."),
+        ],
+        "relacionadas": ["ducha-o-banera", "consumo-electrodomesticos", "precio-hora-luz", "calor-especifico"],
+    },
+    {
+        "slug": "consumo-calefactor-electrico-anual",
+        "titulo": "Cuánta luz gasta un calefactor o un radiador eléctrico",
+        "titulo_seo": "Consumo de un calefactor, radiador de aceite o convector al día y en el invierno",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y el coste de un calefactor, un radiador de aceite o un convector según la potencia, las horas y el tiempo que está encendida la resistencia.",
+        "palabras": ["cuanto gasta un calefactor", "consumo radiador de aceite", "cuanto gasta un radiador electrico al mes", "calefactor 2000w consumo", "convector consumo luz", "gasto estufa electrica"],
+        "intro": "Pon la potencia del aparato (en la placa o la caja) y las horas al día que lo tienes encendido. Con termostato, la resistencia no está siempre funcionando: indica qué parte del tiempo calienta de verdad (un 100 % si está al máximo sin parar).",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia", "valor": 2000, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "f", "etiqueta": "Parte del tiempo que calienta la resistencia", "valor": 70, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "h", "etiqueta": "Horas encendido al día", "valor": 5, "paso": "any", "min": 0, "max": 24, "unidad": "h"},
+            {"id": "d", "etiqueta": "Días de uso en el invierno", "valor": 120, "paso": 1, "min": 0, "max": 366, "unidad": "días"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+            {"id": "scop", "etiqueta": "Rendimiento de una bomba de calor para comparar (SCOP, opcional)", "valor": 3.5, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.w > 0)) return "Pon la potencia del aparato en vatios.";
+if (!(v.h > 0) || v.h > 24) return "Pon las horas al día (de 0 a 24).";
+if (!(v.f > 0) || v.f > 100) return "Pon qué parte del tiempo calienta, entre 1 y 100 %.";
+var kd = v.w / 1000 * v.h * v.f / 100, d = v.d > 0 ? v.d : 0;
+var r = [["Consumo al día (kWh)", kd, "num"]];
+if (d > 0) r.push(["Consumo en el invierno (kWh)", kd * d, "num"]);
+if (v.p > 0) { r.push(["Coste al día", kd * v.p, "eur"], ["Coste al mes (30 días)", kd * 30 * v.p, "eur"]); if (d > 0) r.push(["Coste en el invierno", kd * d * v.p, "eur"]); }
+if (v.p > 0 && v.scop > 1 && d > 0) r.push(["Mismo calor con bomba de calor (coste)", kd * d * v.p / v.scop, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un calefactor, un radiador de aceite, un convector o una estufa eléctrica convierten toda la electricidad en calor: 1 kWh de luz da 1 kWh de calor, da igual el tipo. Lo que gasta depende de la potencia y de cuánto tiempo funciona la resistencia:</p>
+<code class="formula">kWh al día = vatios ÷ 1.000 × horas × parte del tiempo que calienta</code>
+<p>Con el termostato, cuando la habitación llega a la temperatura elegida la resistencia se apaga y vuelve a encenderse al enfriarse. En una habitación bien aislada puede calentar la mitad del tiempo o menos; en una fría o con el aparato al mínimo de potencia y sin termostato, todo el tiempo.</p>
+<p>Una bomba de calor (aire acondicionado con modo calor o aerotermia) da varios kWh de calor por cada kWh de luz: es su SCOP. Por eso se compara el mismo calor dividido entre ese rendimiento.</p>
+<h2>Ejemplo</h2>
+<p>Un calefactor de 2.000 W encendido 5 horas al día que calienta el 70 % del tiempo gasta 2 × 5 × 0,7 = <strong>7 kWh al día</strong>: 1,05 € al día a 0,15 €/kWh. En un invierno de 120 días son 840 kWh y 126 €. El mismo calor con una bomba de calor de SCOP 3,5 costaría unos 36 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un radiador de aceite no gasta menos que un calefactor de la misma potencia: tarda más en calentar y guarda el calor un rato al apagarse. Lo que más reduce el gasto es calentar solo la habitación en la que estás, cerrar puertas y bajar uno o dos grados el termostato.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un calefactor de 2.000 W en una hora?", "Funcionando sin parar, 2 kWh: 0,30 € a 0,15 €/kWh. Con termostato, menos, porque la resistencia se apaga cuando la habitación está caliente."),
+            ("¿Gasta menos un radiador de aceite que un calefactor?", "No: con la misma potencia y el mismo tiempo encendida la resistencia, gastan lo mismo. El de aceite da un calor más suave y tarda más en calentar y en enfriarse."),
+            ("¿Qué calefacción eléctrica gasta menos?", "La bomba de calor, porque da de 3 a 4 kWh de calor por cada kWh de luz. Todos los aparatos de resistencia dan solo 1."),
+        ],
+        "relacionadas": ["gasto-calefaccion", "gasto-aire-acondicionado", "precio-hora-luz", "consumo-electrodomesticos"],
+    },
+    {
+        "slug": "consumo-horno-electrico-anual",
+        "titulo": "Cuánta luz gasta el horno eléctrico",
+        "titulo_seo": "Consumo y coste del horno eléctrico por uso y al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula lo que gasta el horno eléctrico en cada uso y al año según la potencia, el precalentamiento, los minutos de cocción y las veces que lo usas.",
+        "palabras": ["cuanto gasta un horno electrico", "consumo horno electrico por hora", "coste usar el horno", "horno kwh", "cuanto cuesta encender el horno una hora", "gasto luz horno"],
+        "intro": "Pon la potencia del horno (en la placa de características, suele estar entre 2.000 y 3.500 W), los minutos de precalentamiento y de cocción. Una vez caliente, el termostato enciende y apaga las resistencias: indica qué parte del tiempo calientan (sobre la mitad es lo habitual).",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia del horno", "valor": 2500, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "pre", "etiqueta": "Minutos de precalentamiento", "valor": 10, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "m", "etiqueta": "Minutos de cocción", "valor": 50, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "f", "etiqueta": "Parte del tiempo que calientan las resistencias al cocinar", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "n", "etiqueta": "Usos a la semana", "valor": 3, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.w > 0)) return "Pon la potencia del horno en vatios.";
+if (!(v.pre >= 0) || !(v.m >= 0) || !(v.pre + v.m > 0)) return "Pon los minutos de precalentamiento y de cocción.";
+if (!(v.f >= 0) || v.f > 100) return "La parte del tiempo que calientan tiene que estar entre 0 y 100 %.";
+var kw = v.w / 1000, ku = kw * v.pre / 60 + kw * v.m / 60 * v.f / 100;
+var r = [["Consumo por uso (kWh)", ku, "num"]];
+if (v.p > 0) r.push(["Coste por uso", ku * v.p, "eur"]);
+if (v.n > 0) { var u = v.n * 52; r.push(["Consumo al año (kWh)", ku * u, "num"]); if (v.p > 0) r.push(["Coste al año", ku * u * v.p, "eur"], ["Coste al mes", ku * u * v.p / 12, "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Durante el precalentamiento el horno funciona a toda potencia. Después, el termostato mantiene la temperatura encendiendo y apagando las resistencias, así que gasta solo una parte del tiempo:</p>
+<code class="formula">kWh por uso = kW × minutos de precalentamiento ÷ 60 + kW × minutos de cocción ÷ 60 × parte del tiempo que calientan</code>
+<p>La etiqueta energética de los hornos (Reglamento Delegado (UE) 65/2014) da el consumo de un ciclo de ensayo estándar en modo convencional y con ventilador, en kWh por ciclo, que sirve para comparar modelos. En casa el gasto depende de la temperatura, del tiempo y de las veces que abres la puerta.</p>
+<h2>Ejemplo</h2>
+<p>Un horno de 2.500 W con 10 minutos de precalentamiento y 50 minutos de cocción en los que calienta la mitad del tiempo gasta 2,5 × 10 ÷ 60 + 2,5 × 50 ÷ 60 × 0,5 = 0,42 + 1,04 = <strong>1,46 kWh</strong>, unos 0,22 € a 0,15 €/kWh. Usándolo 3 veces a la semana son 228 kWh y 34 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El modo con ventilador permite cocinar a unos 20 °C menos que el convencional y gasta algo menos. Precalentar solo cuando la receta lo necesita, no abrir la puerta y aprovechar para hornear varias cosas a la vez ahorra luz. Para raciones pequeñas, un microondas o una freidora de aire gastan mucho menos.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un horno eléctrico en una hora?", "Un horno de 2.500 W gasta entre 1 y 1,5 kWh en una hora de uso con precalentamiento incluido: de 0,15 a 0,23 € a 0,15 €/kWh."),
+            ("¿Gasta mucho precalentar el horno?", "Unos 10 minutos a toda potencia son 0,4 kWh en un horno de 2.500 W, unos 6 céntimos. En muchos asados y guisos al horno no hace falta."),
+            ("¿Gasta menos el horno con ventilador?", "Sí, algo menos, porque reparte mejor el calor y permite bajar la temperatura unos 20 °C respecto al modo convencional."),
+        ],
+        "relacionadas": ["horno-convencional-ventilador", "coste-cocinar-induccion-gas", "consumo-electrodomesticos", "precio-hora-luz"],
+    },
 ]

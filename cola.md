@@ -25,16 +25,26 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] cantidad-cordero-guisado-caldereta — cordero, patatas y verduras para una caldereta o un guiso según las personas (cocina-y-recetas)
 - [ ] cantidad-crema-catalana-natillas — leche, yemas, azúcar y maicena para crema catalana o natillas según las raciones (cocina-y-recetas)
-- [ ] coste-luz-por-ciclo-lavavajillas — cuánto cuesta cada lavado del lavavajillas según el programa y los kWh de la etiqueta (tecnologia-e-informatica)
-- [ ] consumo-calefactor-electrico-anual — cuánta luz gasta un calefactor, un radiador de aceite o un convector según la potencia y las horas (tecnologia-e-informatica)
-- [ ] periodo-orbital-satelite-altura — periodo y velocidad de un satélite según la altura de su órbita (ciencia)
-- [ ] presion-vapor-agua-temperatura — presión de vapor del agua según la temperatura (ecuación de Antoine) (ciencia)
 - [ ] porcentaje-paradas-portero — porcentaje de paradas y goles encajados por partido de un portero (deporte-y-entrenamiento)
-- [ ] arboles-por-hectarea-setos — plantas necesarias para un seto o una cortina cortavientos según la longitud y la separación (jardin-y-campo)
-- [ ] agua-bebida-ganado — litros de agua al día que beben vacas, ovejas, cabras y caballos según el calor (necesita fuente) (jardin-y-campo)
+- [ ] consumo-plancha-ropa-anual — cuánta luz gasta la plancha o el centro de planchado según la potencia y las horas (tecnologia-e-informatica)
+- [ ] promedio-bateo-beisbol — promedio de bateo, OBP, slugging y OPS de un bateador (deporte-y-entrenamiento)
+- [ ] efectividad-pitcher-era — efectividad (ERA), WHIP y ponches por 9 entradas de un lanzador de béisbol (deporte-y-entrenamiento)
+- [ ] rendimiento-reaccion-quimica — rendimiento teórico y porcentual de una reacción química (ciencia)
+- [ ] cantidad-torrijas-personas — pan, leche, huevos y azúcar para hacer torrijas según las personas (cocina-y-recetas)
+- [ ] flan-casero-cantidades — huevos, leche y azúcar para un flan casero según el molde o las raciones (cocina-y-recetas)
+- [ ] cantidad-fabada-asturiana-personas — fabes, compango y agua para una fabada según las personas (cocina-y-recetas)
 
 ## Hechas
 
+- [x] coste-luz-por-ciclo-lavavajillas — publicada el 2026-12-25
+- [x] consumo-calefactor-electrico-anual — publicada el 2026-12-25
+- [x] coste-secadora-por-ciclo — publicada el 2026-12-25
+- [x] consumo-termo-electrico — publicada el 2026-12-25
+- [x] consumo-horno-electrico-anual — publicada el 2026-12-25
+- [x] presion-vapor-agua-temperatura — descartada (ya existe una calculadora que lo cubre)
+- [x] arboles-por-hectarea-setos — descartada (ya existe una calculadora que lo cubre)
+- [x] agua-bebida-ganado — descartada (ya existe una calculadora que lo cubre)
+- [x] periodo-orbital-satelite-altura — descartada (ya existe una calculadora que lo cubre)
 - [x] porcentaje-tiro-real-baloncesto — publicada el 2026-12-25
 - [x] expectativa-pitagorica-victorias — publicada el 2026-12-25
 - [x] ritmo-necesario-remontar-carrera — publicada el 2026-12-25
