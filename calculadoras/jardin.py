@@ -5328,4 +5328,86 @@ return r;
         ],
         "relacionadas": ["semillas-cesped", "densidad-siembra-cultivos", "germinacion-semillas-siembra", "abono-cesped-dosis"],
     },
+    {
+        "slug": "cesped-artificial-rollos-arena",
+        "titulo": "Calculadora de césped artificial: rollos, juntas y arena",
+        "titulo_seo": "Cuántos metros de césped artificial, banda de unión y arena de sílice necesito",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los metros de césped artificial que hay que comprar según el ancho del rollo, los metros de banda de unión y los sacos de arena de relleno.",
+        "palabras": ["cuanto cesped artificial necesito", "cesped artificial rollos medidas", "arena silice cesped artificial kilos", "banda de union cesped artificial", "cesped artificial 2 o 4 metros", "calcular cesped artificial"],
+        "intro": "Mide el largo y el ancho de la zona (si es irregular, la del rectángulo que la contiene). El césped se vende en rollos de 2 o 4 metros de ancho y cortado al largo que pidas. La calculadora prueba las dos orientaciones y elige la que desperdicia menos.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo de la zona", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho de la zona", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "r", "etiqueta": "Ancho del rollo", "tipo": "opciones", "valor": "4", "opciones": [("4", "4 metros"), ("2", "2 metros")]},
+            {"id": "k", "etiqueta": "Arena de relleno que pide el fabricante", "valor": 6, "paso": "any", "min": 0, "unidad": "kg/m²"},
+            {"id": "s", "etiqueta": "Peso del saco de arena", "valor": 25, "paso": "any", "min": 1, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var l = +v.l, a = +v.a, r = +v.r || 4, k = +v.k || 0, s = +v.s || 25, m = 0.1;
+if (!(l > 0) || !(a > 0)) return "Escribe el largo y el ancho de la zona.";
+if (k < 0) return "La arena por m² no puede ser negativa.";
+var op = function (L, A) { var n = Math.ceil(A / r - 1e-9); return { n: n, L: L, A: A, m2: n * r * (L + m) }; };
+var o1 = op(l, a), o2 = op(a, l), o = o2.m2 < o1.m2 ? o2 : o1, sup = l * a;
+return [["Césped que hay que comprar (m²)", o.m2, "num"], ["Tiras de " + r + " m de ancho", o.n + " tiras de " + (o.L + m).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " m de largo", "texto"],
+        ["Superficie de la zona (m²)", sup, "num"], ["Sobrante (m²)", o.m2 - sup, "num"], ["Banda de unión (m)", (o.n - 1) * o.L, "num"],
+        ["Arena de relleno (kg)", sup * k, "num"], ["Sacos de arena", Math.ceil(sup * k / s - 1e-9), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El césped se coloca en tiras del ancho del rollo, todas con el pelo en la misma dirección. Se necesitan tantas tiras como quepan en el ancho de la zona, redondeando hacia arriba, y cada una se corta 10 cm más larga para poder ajustarla a los bordes:</p>
+<code class="formula">tiras = ancho de la zona ÷ ancho del rollo (hacia arriba)<br>m² a comprar = tiras × ancho del rollo × (largo + 0,10 m)<br>banda de unión = (tiras − 1) × largo · arena = superficie × kg/m²</code>
+<p>Se prueban las dos orientaciones (tiras a lo largo o a lo ancho) y se elige la que necesita menos césped.</p>
+<h2>Ejemplo</h2>
+<p>Una zona de 6 × 5 m con rollo de 4 m: con las tiras a lo largo hacen falta 2 tiras de 6,10 m, que son 48,8 m²; a lo ancho, también 2 tiras, pero de 5,10 m, que son <strong>40,8 m²</strong>. Se elige esa: queda 1 junta de 5 m de banda de unión, y con 6 kg/m² de arena, 180 kg, es decir, 8 sacos de 25 kg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La arena que lleva cada césped depende de la altura del pelo y del modelo; mira la ficha técnica (en céspedes decorativos suele estar entre 4 y 10 kg/m², y en los deportivos es mucho más). En zonas irregulares compra para el rectángulo que la contiene y recorta. Para pegar las juntas necesitarás también adhesivo de poliuretano para la banda; el fabricante indica cuánto rinde cada bote.</p>
+""",
+        "faq": [
+            ("¿Qué ancho de rollo me conviene?", "El que deje menos sobrante. El de 4 m tiene menos juntas, pero en zonas estrechas el de 2 m puede desperdiciar menos."),
+            ("¿Hace falta arena en el césped artificial?", "En la mayoría de modelos sí: lo mantiene en su sitio, ayuda a que el pelo quede de pie y lo protege del sol. Algunos céspedes decorativos se ponen sin relleno."),
+            ("¿Las tiras tienen que ir en la misma dirección?", "Sí. Si el pelo de dos tiras va en sentidos distintos, la junta se nota mucho."),
+        ],
+        "relacionadas": ["tepe-cesped-rollos", "semillas-cesped", "tierra-nivelar-terreno"],
+    },
+    {
+        "slug": "tiempo-llenar-deposito-manguera",
+        "titulo": "Cuánto tarda en llenarse un depósito con una manguera",
+        "titulo_seo": "Tiempo para llenar un depósito, una piscina o un bidón con una manguera según el caudal",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuánto tarda en llenarse un depósito, una piscina o un bidón con una manguera, midiendo el caudal con un cubo o con los litros por minuto.",
+        "palabras": ["cuanto tarda en llenarse una piscina con manguera", "tiempo llenar deposito agua", "caudal manguera litros por minuto", "llenar bidon 1000 litros tiempo", "medir caudal con un cubo", "tiempo de llenado deposito"],
+        "intro": "Para saber el caudal de tu manguera, cronometra cuánto tarda en llenar un cubo o una garrafa de capacidad conocida. Si ya sabes los litros por minuto, elige esa opción.",
+        "campos": [
+            {"id": "vol", "etiqueta": "Capacidad que hay que llenar", "valor": 1000, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de la capacidad", "tipo": "opciones", "valor": "l", "opciones": [("l", "Litros"), ("m3", "Metros cúbicos (m³)")]},
+            {"id": "modo", "etiqueta": "Cómo sabes el caudal", "tipo": "opciones", "valor": "cubo", "opciones": [("cubo", "He cronometrado un cubo o una garrafa"), ("lpm", "Sé los litros por minuto")]},
+            {"id": "c", "etiqueta": "Litros del cubo", "valor": 10, "paso": "any", "min": 0, "segun": {"modo": {"cubo": "Litros del cubo", "lpm": "Caudal en litros por minuto"}}},
+            {"id": "t", "etiqueta": "Segundos que tarda en llenarse el cubo", "valor": 40, "paso": "any", "min": 0, "segun": {"modo": {"cubo": "Segundos que tarda en llenarse el cubo", "lpm": None}}},
+        ],
+        "calculo": r"""
+var vol = (+v.vol || 0) * (v.u === "m3" ? 1000 : 1), c = +v.c, t = +v.t, q;
+if (!(vol > 0)) return "Escribe la capacidad que quieres llenar.";
+if (v.modo === "lpm") q = c; else { if (!(t > 0)) return "Escribe los segundos que tarda en llenarse el cubo."; q = c / t * 60; }
+if (!(q > 0)) return "El caudal tiene que ser mayor que cero.";
+var min = vol / q, h = Math.floor(min / 60), mm = Math.round(min - h * 60);
+if (mm === 60) { h++; mm = 0; }
+return [["Tiempo de llenado", (h ? h + " h " : "") + mm + " min", "texto"], ["En horas", min / 60, "num"], ["Caudal (litros por minuto)", q, "num"], ["Caudal (m³ por hora)", q * 60 / 1000, "num"], ["Litros en una hora", q * 60, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El caudal es la cantidad de agua que sale por minuto. Si un cubo de 10 litros tarda 40 segundos en llenarse, salen 10 ÷ 40 × 60 = 15 litros por minuto. El tiempo de llenado es la capacidad dividida entre ese caudal:</p>
+<code class="formula">caudal (L/min) = litros del cubo ÷ segundos × 60<br>tiempo (min) = capacidad en litros ÷ caudal</code>
+<h2>Ejemplo</h2>
+<p>Un depósito de 1.000 litros con una manguera de 15 L/min tarda 1.000 ÷ 15 ≈ 67 minutos, es decir, <strong>1 h 7 min</strong>. Una piscina de 30 m³ (30.000 litros) con el mismo caudal tardaría unas 33 horas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una manguera doméstica de 1/2" o 5/8" con buena presión suele dar entre 10 y 25 litros por minuto, pero baja si la manguera es muy larga, si abres otros grifos a la vez o si llenas un depósito más alto que el grifo. Mide el caudal con el grifo abierto igual que lo tendrás al llenar. Si llenas una piscina grande, pregunta antes a tu ayuntamiento o compañía de aguas: en algunos sitios hay restricciones o se puede pedir una cisterna.</p>
+""",
+        "faq": [
+            ("¿Cuántos litros por minuto da una manguera?", "Una manguera de jardín normal da entre 10 y 25 litros por minuto según la presión, el diámetro y el largo. Lo mejor es medirlo con un cubo."),
+            ("¿Cuánto se tarda en llenar un depósito de 1.000 litros?", "Con 15 litros por minuto, algo más de una hora. Con 10 litros por minuto, 1 h 40 min."),
+            ("¿Cómo mido el caudal sin cubo graduado?", "Usa una garrafa de 5 u 8 litros o un cubo de fregar de 10 litros, cronometra desde que abres el grifo hasta que se llena y repite un par de veces."),
+        ],
+        "relacionadas": ["deposito-agua-lluvia", "litros-deposito-cilindrico-horizontal", "litros-estanque-jardin", "pozo-agua-litros"],
+    },
 ]

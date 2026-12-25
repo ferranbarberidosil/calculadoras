@@ -23,11 +23,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] tiempo-por-vuelta-pista — tiempo por vuelta y parciales en una pista de atletismo de 400 m según el ritmo o el tiempo objetivo (deporte-y-entrenamiento)
-- [ ] valoracion-baloncesto-acb — valoración de un jugador de baloncesto (PIR) con puntos, rebotes, asistencias y fallos (deporte-y-entrenamiento)
-- [ ] tiempo-bajo-tension-series — tiempo bajo tensión de una serie y de la sesión según el tempo de cada repetición (deporte-y-entrenamiento)
-- [ ] cesped-artificial-rollos-arena — rollos de césped artificial, metros de banda de unión y kilos de arena de relleno para una superficie (jardin-y-campo)
-- [ ] tiempo-llenar-deposito-manguera — cuánto tarda en llenarse un depósito, una piscina o un bidón con una manguera según el caudal (jardin-y-campo)
 - [ ] coste-agua-riego-jardin — cuánto cuesta el agua de regar el jardín o el huerto al mes y al año según los litros y el precio del m³ (jardin-y-campo)
 - [ ] plantas-tapizantes-por-m2 — cuántas plantas tapizantes o de flor caben en un parterre según la distancia de plantación (jardin-y-campo)
 - [ ] rating-pasador-quarterback — rating de pasador de un quarterback de fútbol americano (NFL) con pases, yardas, touchdowns e intercepciones (deporte-y-entrenamiento)
@@ -39,6 +34,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] tiempo-por-vuelta-pista — publicada el 2026-12-25
+- [x] valoracion-baloncesto-acb — publicada el 2026-12-25
+- [x] tiempo-bajo-tension-series — publicada el 2026-12-25
+- [x] cesped-artificial-rollos-arena — publicada el 2026-12-25
+- [x] tiempo-llenar-deposito-manguera — publicada el 2026-12-25
 - [x] litros-a-barriles-petroleo — publicada el 2026-12-25
 - [x] tex-denier-hilo — publicada el 2026-12-25
 - [x] grados-api-densidad — publicada el 2026-12-25

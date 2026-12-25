@@ -4960,4 +4960,144 @@ return r;
         ],
         "relacionadas": ["calorias-voleibol-balonmano", "porcentaje-tiro-real-baloncesto", "porcentaje-paradas-portero"],
     },
+    {
+        "slug": "tiempo-por-vuelta-pista",
+        "titulo": "Tiempo por vuelta en una pista de atletismo",
+        "titulo_seo": "Tiempo por vuelta de 400 m y parciales según tu ritmo o tu tiempo objetivo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula en cuánto tienes que hacer cada vuelta de 400 m, cada 200 y cada 100 m de la pista para conseguir un tiempo o un ritmo por kilómetro.",
+        "palabras": ["tiempo por vuelta pista", "vuelta 400 metros ritmo", "parciales pista atletismo", "cuanto tardar por vuelta", "ritmo 400 m", "tiempo vuelta para 5 km", "series en pista ritmo"],
+        "intro": "Elige si quieres partir de un tiempo objetivo para una distancia o de un ritmo por kilómetro. La vuelta de referencia es la de la calle 1, que mide 400 m.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué sabes", "tipo": "opciones", "valor": "t", "opciones": [("t", "El tiempo objetivo para una distancia"), ("r", "El ritmo por kilómetro")]},
+            {"id": "d", "etiqueta": "Distancia", "valor": 5000, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "m", "etiqueta": "Minutos del tiempo objetivo", "valor": 20, "paso": 1, "min": 0, "segun": {"modo": {"t": "Minutos del tiempo objetivo", "r": "Minutos por kilómetro"}}},
+            {"id": "s", "etiqueta": "Segundos del tiempo objetivo", "valor": 0, "paso": "any", "min": 0, "segun": {"modo": {"t": "Segundos del tiempo objetivo", "r": "Segundos por kilómetro"}}},
+        ],
+        "calculo": r"""
+var d = +v.d, t = (+v.m || 0) * 60 + (+v.s || 0);
+if (!(d > 0)) return "Escribe la distancia en metros.";
+if (!(t > 0)) return "Escribe el tiempo o el ritmo.";
+var pk = v.modo === "r" ? t : t / d * 1000, tot = pk * d / 1000, vu = pk * 0.4;
+var fmt = function (x) { var r = Math.round(x * 10) / 10, h = Math.floor(r / 3600), mi = Math.floor((r % 3600) / 60), se = r - h * 3600 - mi * 60; var ss = (se < 10 ? "0" : "") + (Math.abs(se - Math.round(se)) < 0.05 ? String(Math.round(se)) : se.toFixed(1).replace(".", ",")); return (h ? h + ":" + String(mi).padStart(2, "0") : mi) + ":" + ss; };
+var n = Math.floor(d / 400), par = [];
+for (var i = 1; i <= Math.min(n, 30); i++) par.push(i + ".ª: " + fmt(vu * i));
+if (n > 30) par.push("…");
+return [["Tiempo por vuelta de 400 m", fmt(vu), "texto"], ["Cada 200 m", fmt(pk * 0.2), "texto"], ["Cada 100 m", fmt(pk * 0.1), "texto"], ["Ritmo por kilómetro", fmt(pk), "texto"],
+        ["Tiempo total", fmt(tot), "texto"], ["Velocidad media (km/h)", 3600 / pk, "num"], ["Vueltas a la pista", d / 400, "num"], ["Paso acumulado por vuelta", par.length ? par.join(" · ") : "La distancia es menor que una vuelta", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se saca el ritmo por kilómetro y después se reparte en tramos de la pista:</p>
+<code class="formula">ritmo (s/km) = tiempo ÷ distancia × 1.000<br>vuelta de 400 m = ritmo × 0,4 · 200 m = ritmo × 0,2 · 100 m = ritmo × 0,1</code>
+<h2>Ejemplo</h2>
+<p>Para correr 5.000 m en 20 minutos hay que ir a 4:00 min/km, que son <strong>1:36 por vuelta</strong>, 48 s cada 200 m y 24 s cada 100 m. Son 12,5 vueltas, y el paso acumulado debería marcar 3:12 en la segunda vuelta, 4:48 en la tercera, etc.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La pista mide 400 m por la calle 1. Si corres por fuera, cada calle añade unos 7,7 m por vuelta, así que en la calle 2 tardarás algo más con el mismo ritmo. Mira el reloj en cada vuelta o cada 200 m (las marcas de salida de la pista te ayudan) y corrige poco a poco, sin acelerones.</p>
+""",
+        "faq": [
+            ("¿A cuánto tengo que hacer la vuelta para bajar de 40 minutos en 10 km?", "A 1:36 por vuelta de 400 m, que es un ritmo de 4:00 min/km."),
+            ("¿Cuántas vueltas son 5 km en la pista?", "12 vueltas y media a la calle 1. En las carreras se sale 200 m antes de la línea de meta."),
+            ("¿Cuánto mide una vuelta por la calle 8?", "Unos 453 m, porque cada calle exterior añade unos 7,7 m. Por eso en las carreras de una vuelta las salidas están escalonadas."),
+        ],
+        "relacionadas": ["ritmo-carrera", "ritmo-series-entrenamiento", "vam-test-pista", "ritmo-5k-objetivo"],
+    },
+    {
+        "slug": "valoracion-baloncesto-acb",
+        "titulo": "Calculadora de valoración en baloncesto (PIR y eficiencia NBA)",
+        "titulo_seo": "Valoración de un jugador de baloncesto: PIR de la ACB y la Euroliga y eficiencia NBA",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la valoración (PIR) de un jugador de baloncesto como en la ACB y la Euroliga, y la eficiencia de la NBA, con sus estadísticas del partido.",
+        "palabras": ["valoracion baloncesto", "como se calcula la valoracion acb", "pir baloncesto", "valoracion euroliga", "eficiencia nba formula", "valoracion jugador baloncesto calcular"],
+        "intro": "Escribe la estadística del jugador en el partido (o la suma de varios partidos). Los tiros se piden como intentados y anotados para sacar los fallos.",
+        "campos": [
+            {"id": "pts", "etiqueta": "Puntos", "valor": 18, "paso": 1, "min": 0},
+            {"id": "reb", "etiqueta": "Rebotes (ofensivos y defensivos)", "valor": 7, "paso": 1, "min": 0},
+            {"id": "ast", "etiqueta": "Asistencias", "valor": 4, "paso": 1, "min": 0},
+            {"id": "rob", "etiqueta": "Robos o recuperaciones", "valor": 2, "paso": 1, "min": 0},
+            {"id": "tap", "etiqueta": "Tapones puestos", "valor": 1, "paso": 1, "min": 0},
+            {"id": "tci", "etiqueta": "Tiros de campo intentados (de 2 y de 3)", "valor": 14, "paso": 1, "min": 0},
+            {"id": "tca", "etiqueta": "Tiros de campo anotados", "valor": 7, "paso": 1, "min": 0},
+            {"id": "tli", "etiqueta": "Tiros libres intentados", "valor": 4, "paso": 1, "min": 0},
+            {"id": "tla", "etiqueta": "Tiros libres anotados", "valor": 3, "paso": 1, "min": 0},
+            {"id": "per", "etiqueta": "Pérdidas de balón", "valor": 3, "paso": 1, "min": 0},
+            {"id": "tr", "etiqueta": "Tapones recibidos", "valor": 1, "paso": 1, "min": 0},
+            {"id": "fc", "etiqueta": "Faltas personales cometidas", "valor": 3, "paso": 1, "min": 0},
+            {"id": "fr", "etiqueta": "Faltas recibidas", "valor": 4, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var k = ["pts", "reb", "ast", "rob", "tap", "tci", "tca", "tli", "tla", "per", "tr", "fc", "fr"], x = {};
+for (var i = 0; i < k.length; i++) { x[k[i]] = +v[k[i]] || 0; if (x[k[i]] < 0) return "Los datos no pueden ser negativos."; }
+if (x.tca > x.tci) return "Los tiros de campo anotados no pueden ser más que los intentados.";
+if (x.tla > x.tli) return "Los tiros libres anotados no pueden ser más que los intentados.";
+var ftc = x.tci - x.tca, ftl = x.tli - x.tla;
+var pos = x.pts + x.reb + x.ast + x.rob + x.tap + x.fr, neg = ftc + ftl + x.per + x.tr + x.fc;
+var nba = x.pts + x.reb + x.ast + x.rob + x.tap - ftc - ftl - x.per;
+var r = [["Valoración (PIR, ACB y Euroliga)", pos - neg, "int"], ["Suma a favor", pos, "int"], ["Suma en contra", neg, "int"], ["Eficiencia NBA (EFF)", nba, "int"]];
+if (x.tci > 0) r.push(["Porcentaje de tiros de campo", x.tca / x.tci * 100, "pct"]);
+if (x.tli > 0) r.push(["Porcentaje de tiros libres", x.tla / x.tli * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La valoración (en inglés, <em>Performance Index Rating</em> o PIR) que usan la Liga Endesa y la Euroliga suma lo bueno y resta lo malo:</p>
+<code class="formula">PIR = (puntos + rebotes + asistencias + robos + tapones + faltas recibidas)<br>− (tiros de campo fallados + tiros libres fallados + pérdidas + tapones recibidos + faltas cometidas)</code>
+<p>La eficiencia de la NBA es parecida, pero no cuenta las faltas ni los tapones recibidos:</p>
+<code class="formula">EFF = puntos + rebotes + asistencias + robos + tapones − tiros fallados − pérdidas</code>
+<h2>Ejemplo</h2>
+<p>Con 18 puntos, 7 rebotes, 4 asistencias, 2 robos, 1 tapón y 4 faltas recibidas suma 36 a favor. En contra: 7 tiros de campo fallados, 1 tiro libre fallado, 3 pérdidas, 1 tapón recibido y 3 faltas, 15. La valoración es <strong>21</strong>, y la eficiencia NBA, 21 también.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una valoración de más de 20 en un partido es muy buena, y por encima de 30 suele ser la mejor de la jornada. Favorece a los pívots, que cogen muchos rebotes, y no mide la defensa que no sale en la estadística. Para comparar jugadores con minutos distintos, divide la valoración entre los minutos jugados.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la valoración en la ACB?", "Se suman puntos, rebotes, asistencias, robos, tapones y faltas recibidas, y se restan los tiros fallados (de campo y libres), las pérdidas, los tapones recibidos y las faltas cometidas."),
+            ("¿Qué es una buena valoración?", "En la ACB, más de 15 por partido de media es la de un jugador importante, y más de 20, la de los mejores de la liga."),
+            ("¿Se puede tener valoración negativa?", "Sí, si los fallos, pérdidas y faltas superan a lo que suma el jugador."),
+        ],
+        "relacionadas": ["porcentaje-tiro-real-baloncesto", "expectativa-pitagorica-victorias", "clasificacion-liga-puntos"],
+    },
+    {
+        "slug": "tiempo-bajo-tension-series",
+        "titulo": "Calculadora de tiempo bajo tensión",
+        "titulo_seo": "Tiempo bajo tensión (TUT) de cada serie y de la sesión según el tempo",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el tiempo bajo tensión de una serie de musculación con el tempo de cada repetición (por ejemplo 3-1-2-0), y cuánto dura el ejercicio con los descansos.",
+        "palabras": ["tiempo bajo tension", "tut musculacion", "tempo repeticiones 3-1-2-0", "tiempo bajo tension hipertrofia", "cuanto dura una serie", "tempo entrenamiento fuerza"],
+        "intro": "Pon el tempo de cada repetición en segundos, con sus cuatro fases, el número de repeticiones y de series y el descanso. El tempo 3-1-2-0 significa 3 s bajando, 1 s de pausa abajo, 2 s subiendo y sin pausa arriba.",
+        "campos": [
+            {"id": "e", "etiqueta": "Fase excéntrica, bajando el peso (segundos)", "valor": 3, "paso": "any", "min": 0},
+            {"id": "p1", "etiqueta": "Pausa abajo (segundos)", "valor": 1, "paso": "any", "min": 0},
+            {"id": "c", "etiqueta": "Fase concéntrica, subiendo el peso (segundos)", "valor": 2, "paso": "any", "min": 0},
+            {"id": "p2", "etiqueta": "Pausa arriba (segundos)", "valor": 0, "paso": "any", "min": 0},
+            {"id": "r", "etiqueta": "Repeticiones por serie", "valor": 10, "paso": 1, "min": 1},
+            {"id": "n", "etiqueta": "Series", "valor": 4, "paso": 1, "min": 1},
+            {"id": "d", "etiqueta": "Descanso entre series (segundos)", "valor": 90, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var e = +v.e || 0, p1 = +v.p1 || 0, c = +v.c || 0, p2 = +v.p2 || 0, r = Math.round(+v.r), n = Math.round(+v.n), d = +v.d || 0;
+if (e < 0 || p1 < 0 || c < 0 || p2 < 0 || d < 0) return "Los segundos no pueden ser negativos.";
+if (!(e + p1 + c + p2 > 0)) return "Pon cuántos segundos dura cada fase de la repetición.";
+if (!(r >= 1) || !(n >= 1)) return "Pon las repeticiones y las series.";
+var rep = e + p1 + c + p2, tut = rep * r, tot = tut * n + d * (n - 1);
+var zona = tut < 20 ? "Menos de 20 s: series cortas, típicas del trabajo de fuerza máxima" : (tut <= 40 ? "De 20 a 40 s: zona habitual de fuerza e hipertrofia" : (tut <= 70 ? "De 40 a 70 s: zona que se suele recomendar para la hipertrofia" : "Más de 70 s: series largas, de resistencia muscular"));
+var fmt = function (s) { var x = Math.round(s); return Math.floor(x / 60) + " min " + (x % 60) + " s"; };
+return [["Tiempo bajo tensión por serie (s)", tut, "num"], ["Tiempo bajo tensión total (s)", tut * n, "num"], ["Duración de cada repetición (s)", rep, "num"], ["Tempo", e + "-" + p1 + "-" + c + "-" + p2, "texto"],
+        ["Duración del ejercicio con descansos", fmt(tot), "texto"], ["Orientación", zona, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El tiempo bajo tensión (en inglés, <em>time under tension</em> o TUT) es el tiempo que el músculo pasa trabajando en una serie. Se calcula con el tempo, que se escribe con cuatro números: bajada (excéntrica), pausa abajo, subida (concéntrica) y pausa arriba.</p>
+<code class="formula">TUT por serie = (excéntrica + pausa abajo + concéntrica + pausa arriba) × repeticiones<br>duración del ejercicio = TUT × series + descanso × (series − 1)</code>
+<h2>Ejemplo</h2>
+<p>Con un tempo 3-1-2-0, cada repetición dura 6 s. Diez repeticiones son <strong>60 s bajo tensión por serie</strong>, y 4 series, 240 s. Con 90 s de descanso entre series, el ejercicio dura 8 min 30 s.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las zonas son una orientación muy extendida en el entrenamiento de fuerza, no una regla fija: lo que más cuenta para ganar músculo es acercarse al fallo con un peso adecuado y entrenar con suficiente volumen. Controlar el tempo ayuda a hacer la técnica más limpia y a comparar sesiones. Si en la última serie no llegas a las repeticiones con ese tempo, baja el peso en lugar de acelerar.</p>
+""",
+        "faq": [
+            ("¿Qué significa el tempo 4-0-1-0?", "4 s bajando el peso, sin pausa abajo, 1 s subiendo y sin pausa arriba: 5 s por repetición."),
+            ("¿Cuánto tiempo bajo tensión para hipertrofia?", "Se suele recomendar entre 40 y 70 s por serie, aunque se puede ganar músculo con series más cortas o más largas si se acercan al fallo."),
+            ("¿Cuenta el descanso como tiempo bajo tensión?", "No. El descanso entre series solo sirve para saber cuánto dura el ejercicio completo."),
+        ],
+        "relacionadas": ["volumen-entrenamiento", "tiempo-recuperacion-entre-series", "una-repeticion-maxima", "porcentajes-1rm"],
+    },
 ]
