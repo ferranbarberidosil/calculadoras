@@ -25,6 +25,12 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
+- [ ] pies-tablares-madera — pies tablares (board feet) de madera a metros cúbicos y al revés, con el precio por m³ (conversores)
+- [ ] grados-oechsle-densidad — grados Oechsle del mosto a densidad, Brix y alcohol probable del vino (conversores)
+- [ ] galgas-chapa-a-milimetros — galga de chapa de acero, acero galvanizado y aluminio a milímetros (conversores)
+- [ ] tarifa-subtitulado-video — precio y horas de subtitular un vídeo según los minutos y la tarifa (trabajo-y-sueldo)
+- [ ] tarifa-locucion-por-minuto — cuánto cobrar por una locución según los minutos terminados, las horas de grabación y edición y los derechos de uso (trabajo-y-sueldo)
+- [ ] coste-curva-aprendizaje-nuevo-empleado — coste de la productividad perdida mientras un empleado nuevo aprende el puesto (trabajo-y-sueldo)
 
 ## Hechas
 
