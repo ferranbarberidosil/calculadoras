@@ -27,17 +27,24 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] test-astrand-bicicleta — VO2 máx con el test de Åstrand-Rhyming en bicicleta según la potencia y el pulso (deporte-y-entrenamiento)
-- [ ] potencia-critica-ciclismo — potencia crítica y W' a partir de dos pruebas contrarreloj de distinta duración (deporte-y-entrenamiento)
-- [ ] velocidad-critica-running — velocidad crítica y reserva anaeróbica con dos tiempos de carrera (deporte-y-entrenamiento)
-- [ ] indice-wilks-powerlifting — puntos Wilks de powerlifting según el total y el peso corporal (deporte-y-entrenamiento)
 - [ ] coste-gasoil-tractor-hectarea — litros de gasóleo y coste por hectárea de una labor según la potencia del tractor y el rendimiento (jardin-y-campo)
 - [ ] volumen-caldo-copa-trv — litros de caldo por hectárea en frutales u olivar según el volumen de copa (método TRV) (jardin-y-campo)
 - [ ] horas-frio-frutales — horas frío acumuladas por un frutal a partir de las temperaturas horarias o medias (jardin-y-campo)
-- [ ] hipoteca-diferencial-ahorro — cuánto ahorras si el banco te baja el diferencial de la hipoteca variable (prestamos-e-hipotecas)
+- [ ] agua-sal-cocer-pasta — litros de agua y gramos de sal para cocer la pasta según los gramos y las personas (cocina-y-recetas)
+- [ ] masa-gofres-cantidades — ingredientes para hacer gofres caseros según cuántos quieres (cocina-y-recetas)
+- [ ] masa-donuts-caseros — ingredientes para donuts o rosquillas caseras según las unidades (cocina-y-recetas)
+- [ ] masa-tortillas-trigo — harina, agua y grasa para tortillas de trigo según cuántas y el tamaño (cocina-y-recetas)
+- [ ] cuscus-quinoa-agua-proporcion — agua y tiempo para cocer cuscús, quinoa, bulgur o mijo según los gramos (cocina-y-recetas)
+- [ ] limonada-casera-cantidades — limones, azúcar y agua para hacer limonada casera según los litros (cocina-y-recetas)
+- [ ] masa-pan-naan — ingredientes para pan naan casero según las unidades (cocina-y-recetas)
 
 ## Hechas
 
+- [x] indice-wilks-powerlifting — publicada el 2026-12-25
+- [x] potencia-critica-ciclismo — publicada el 2026-12-25
+- [x] velocidad-critica-running — publicada el 2026-12-25
+- [x] test-astrand-bicicleta — publicada el 2026-12-25
+- [x] hipoteca-diferencial-ahorro — publicada el 2026-12-25
 - [x] riego-a-manta-tiempo — publicada el 2026-12-25
 - [x] dosis-semilla-cereal-kg-ha — publicada el 2026-12-25
 - [x] unidades-fertilizantes-kilos-abono — publicada el 2026-12-25

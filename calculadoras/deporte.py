@@ -5843,4 +5843,173 @@ return [["Factor de caída", f, "num"], ["Altura de la caída sin contar el esti
         ],
         "relacionadas": ["escalada-grados-conversion", "tiempo-escalada-via-ferrata", "calorias-escalada-rocodromo"],
     },
+    {
+        "slug": "indice-wilks-powerlifting",
+        "titulo": "Puntos Wilks de powerlifting",
+        "titulo_seo": "Calculadora Wilks: puntos Wilks de powerlifting según el total y el peso corporal",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tus puntos Wilks de powerlifting a partir del total (sentadilla, banca y peso muerto) y tu peso corporal, para hombre o mujer.",
+        "palabras": ["calculadora wilks", "puntos wilks", "coeficiente wilks", "wilks powerlifting", "formula wilks", "wilks total peso corporal", "comparar fuerza peso corporal"],
+        "intro": "Pon tu total (la suma de tu mejor sentadilla, press de banca y peso muerto), tu peso corporal y si compites en la categoría masculina o femenina.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Categoría", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "total", "etiqueta": "Total levantado (sentadilla + banca + peso muerto)", "valor": 500, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "bw", "etiqueta": "Peso corporal", "valor": 80, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var t = +v.total, x = +v.bw;
+if (!(t > 0)) return "Pon tu total en kilos.";
+if (!(x >= 30 && x <= 200)) return "Pon un peso corporal entre 30 y 200 kg.";
+var k = v.sexo === "m" ? [594.31747775582, -27.23842536447, 0.82112226871, -0.00930733913, 4.731582e-5, -9.054e-8]
+                       : [-216.0475144, 16.2606339, -0.002388645, -0.00113732, 7.01863e-6, -1.291e-8];
+var d = k[0] + k[1]*x + k[2]*x*x + k[3]*Math.pow(x,3) + k[4]*Math.pow(x,4) + k[5]*Math.pow(x,5);
+var c = 500 / d, w = t * c;
+return [["Puntos Wilks", w, "num"], ["Coeficiente Wilks", c, "num"], ["Total por kilo de peso corporal", t / x, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coeficiente Wilks lo creó Robert Wilks para comparar a levantadores de distinto peso corporal. Se multiplica el total por un coeficiente que depende del peso corporal (x, en kg) y del sexo:</p>
+<code class="formula">coeficiente = 500 ÷ (a + b·x + c·x² + d·x³ + e·x⁴ + f·x⁵)<br>puntos Wilks = total × coeficiente</code>
+<p>Para hombres: a = −216,0475144; b = 16,2606339; c = −0,002388645; d = −0,00113732; e = 7,01863·10⁻⁶; f = −1,291·10⁻⁸. Para mujeres: a = 594,31747775582; b = −27,23842536447; c = 0,82112226871; d = −0,00930733913; e = 4,731582·10⁻⁵; f = −9,054·10⁻⁸. Son los coeficientes originales, los que se usaron en las competiciones hasta 2020.</p>
+<h2>Ejemplo</h2>
+<p>Un hombre de 80 kg con un total de 500 kg tiene un coeficiente de 0,6827 y suma unos <strong>341 puntos Wilks</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como orientación, en hombres unos 300 puntos es un nivel intermedio, más de 400 es un nivel avanzado y los campeones del mundo pasan de 500-600. La Federación Internacional de Powerlifting (IPF) dejó de usar el Wilks y ahora clasifica con sus propios puntos GL; otras federaciones usan los puntos DOTS. Los resultados no se pueden comparar entre fórmulas distintas.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen Wilks?", "En hombres, unos 300 puntos es un nivel intermedio y más de 400 un nivel avanzado. En mujeres las cifras son algo más bajas."),
+            ("¿Qué diferencia hay entre Wilks y DOTS?", "Las dos corrigen el total según el peso corporal, pero con fórmulas distintas. DOTS se creó para corregir que el Wilks favorecía a algunas categorías de peso."),
+            ("¿Se puede calcular el Wilks de un solo levantamiento?", "Sí, aplicando el mismo coeficiente a ese levantamiento, pero el Wilks se pensó para el total de los tres."),
+        ],
+        "relacionadas": ["puntos-dots-powerlifting", "una-repeticion-maxima", "porcentajes-1rm", "discos-barra-carga-peso"],
+    },
+    {
+        "slug": "potencia-critica-ciclismo",
+        "titulo": "Potencia crítica y W' en ciclismo",
+        "titulo_seo": "Calculadora de potencia crítica (CP) y W' en ciclismo con dos pruebas",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu potencia crítica (CP) y tu capacidad de trabajo anaeróbico (W') en ciclismo a partir de dos pruebas a tope de distinta duración.",
+        "palabras": ["potencia critica ciclismo", "calcular potencia critica", "cp ciclismo", "w prima ciclismo", "w prime", "critical power", "test potencia critica"],
+        "intro": "Haz dos pruebas a tope de distinta duración (por ejemplo, 3 y 12 minutos) en días distintos o con buena recuperación, y pon la potencia media de cada una.",
+        "campos": [
+            {"id": "p1", "etiqueta": "Potencia media de la prueba corta", "valor": 350, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "t1", "etiqueta": "Duración de la prueba corta", "valor": 3, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "p2", "etiqueta": "Potencia media de la prueba larga", "valor": 280, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "t2", "etiqueta": "Duración de la prueba larga", "valor": 12, "paso": "any", "min": 0, "unidad": "min"},
+        ],
+        "calculo": r"""
+var p1 = +v.p1, p2 = +v.p2, t1 = v.t1 * 60, t2 = v.t2 * 60;
+if (!(p1 > 0 && p2 > 0 && t1 > 0 && t2 > 0)) return "Pon la potencia y la duración de las dos pruebas.";
+if (t2 <= t1) return "La prueba larga tiene que durar más que la corta.";
+if (p2 >= p1) return "En la prueba larga la potencia media tiene que ser menor que en la corta.";
+var cp = (p2 * t2 - p1 * t1) / (t2 - t1), wp = (p1 - cp) * t1;
+if (!(cp > 0)) return "Los datos no dan una potencia crítica válida: revisa las pruebas.";
+return [["Potencia crítica, CP (W)", cp, "num"], ["W' (kJ)", wp / 1000, "num"],
+        ["Tiempo que aguantarías a 1,2 × CP (min)", wp / (0.2 * cp) / 60, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El modelo de potencia crítica dice que el trabajo total que puedes hacer en una prueba a tope crece en línea recta con el tiempo. La pendiente de esa recta es la potencia crítica (CP), la potencia más alta que puedes mantener mucho tiempo sin agotarte rápido, y el punto de corte es W', una reserva de energía limitada que gastas cuando vas por encima de la CP. Con dos pruebas:</p>
+<code class="formula">CP = (P₂·t₂ − P₁·t₁) ÷ (t₂ − t₁)<br>W' = (P₁ − CP) × t₁</code>
+<p>con las potencias en vatios y los tiempos en segundos. Por encima de la CP, aguantas aproximadamente W' ÷ (P − CP) segundos.</p>
+<h2>Ejemplo</h2>
+<p>Con 350 W en 3 minutos y 280 W en 12 minutos: CP = (280 × 720 − 350 × 180) ÷ 540 = <strong>256,7 W</strong>, y W' = (350 − 256,7) × 180 = 16.800 J, es decir, <strong>16,8 kJ</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La CP suele quedar algo por encima del FTP, porque el FTP es la potencia de una hora y la CP se acerca más a lo que aguantas unos 30-40 minutos. Las pruebas funcionan mejor si duran entre 2 y 20 minutos y se separan bastante: con pruebas muy parecidas el resultado es poco fiable. Un W' típico está entre 10 y 25 kJ.</p>
+""",
+        "faq": [
+            ("¿Qué duraciones elijo para las pruebas?", "Lo habitual es una de 3 a 5 minutos y otra de 12 a 20 minutos, hechas a tope y con buena recuperación entre ellas."),
+            ("¿Es lo mismo la potencia crítica que el FTP?", "No del todo. Están cerca, pero la potencia crítica suele ser unos vatios mayor que el FTP."),
+            ("¿Para qué sirve el W'?", "Para saber cuánto margen tienes para ataques y cambios de ritmo por encima de la potencia crítica antes de agotarte."),
+        ],
+        "relacionadas": ["ftp-zonas-potencia", "vatios-por-kilo", "tss-ciclismo", "velocidad-critica-running"],
+    },
+    {
+        "slug": "velocidad-critica-running",
+        "titulo": "Velocidad crítica en running",
+        "titulo_seo": "Calculadora de velocidad crítica y reserva anaeróbica (D') para correr",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula tu velocidad crítica de carrera y tu reserva anaeróbica (D') con dos tiempos a tope en distancias distintas, y el ritmo por kilómetro.",
+        "palabras": ["velocidad critica running", "velocidad critica correr", "calcular velocidad critica", "critical speed", "d prima running", "ritmo umbral dos tiempos", "test velocidad critica"],
+        "intro": "Pon dos marcas recientes a tope en distancias distintas, por ejemplo 1.200 m y 3.600 m, o 1.000 m y 5.000 m.",
+        "campos": [
+            {"id": "d1", "etiqueta": "Distancia corta", "valor": 1200, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "m1", "etiqueta": "Tiempo en la distancia corta: minutos", "valor": 4, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s1", "etiqueta": "Tiempo en la distancia corta: segundos", "valor": 30, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "d2", "etiqueta": "Distancia larga", "valor": 3600, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "m2", "etiqueta": "Tiempo en la distancia larga: minutos", "valor": 15, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "s2", "etiqueta": "Tiempo en la distancia larga: segundos", "valor": 0, "paso": "any", "min": 0, "unidad": "s"},
+        ],
+        "calculo": r"""
+var d1 = +v.d1, d2 = +v.d2, t1 = v.m1 * 60 + +v.s1, t2 = v.m2 * 60 + +v.s2;
+if (!(d1 > 0 && d2 > 0 && t1 > 0 && t2 > 0)) return "Pon las dos distancias y sus tiempos.";
+if (d2 <= d1 || t2 <= t1) return "La distancia larga tiene que ser mayor y tardar más que la corta.";
+var cs = (d2 - d1) / (t2 - t1), dp = d1 - cs * t1;
+if (!(cs > 0) || dp < 0) return "Los tiempos no dan una velocidad crítica válida: revisa los datos.";
+var ritmo = 1000 / cs, mm = Math.floor(ritmo / 60), ss = Math.round(ritmo - mm * 60);
+if (ss === 60) { mm++; ss = 0; }
+return [["Velocidad crítica (km/h)", cs * 3.6, "num"], ["Ritmo a velocidad crítica (min/km)", mm + ":" + (ss < 10 ? "0" : "") + ss, "texto"],
+        ["Reserva anaeróbica, D' (m)", dp, "num"], ["Velocidad crítica (m/s)", cs, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Es el mismo modelo que la potencia crítica del ciclismo, pero con distancias: la distancia que recorres a tope crece en línea recta con el tiempo. La pendiente es la velocidad crítica (CS), el ritmo más rápido que puedes sostener mucho tiempo, y el punto de corte es D', los metros "extra" que puedes correr por encima de ese ritmo antes de agotarte.</p>
+<code class="formula">CS = (d₂ − d₁) ÷ (t₂ − t₁)<br>D' = d₁ − CS × t₁</code>
+<h2>Ejemplo</h2>
+<p>Con 1.200 m en 4:30 (270 s) y 3.600 m en 15:00 (900 s): CS = 2.400 ÷ 630 = 3,81 m/s, es decir, <strong>13,7 km/h</strong> o un ritmo de <strong>4:23 min/km</strong>. D' = 1.200 − 3,81 × 270 = <strong>171 m</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La velocidad crítica se parece al ritmo que aguantas unos 30-40 minutos y suele quedar algo por encima del umbral de lactato. Es útil para fijar ritmos de series: por debajo de la CS el esfuerzo se puede mantener mucho tiempo, y por encima gastas D'. Usa marcas de entre 2 y 20 minutos, hechas a tope y recientes; con distancias muy parecidas el resultado es poco fiable.</p>
+""",
+        "faq": [
+            ("¿Qué distancias uso para calcular la velocidad crítica?", "Dos marcas a tope de entre 2 y 20 minutos, bastante distintas: por ejemplo 1.200 y 3.600 m, o 1.000 y 5.000 m."),
+            ("¿Es lo mismo que el ritmo umbral?", "Se parecen mucho. La velocidad crítica suele ser un poco más rápida que el umbral de lactato."),
+            ("¿Qué es un D' normal?", "En corredores suele estar entre 100 y 300 metros. Los velocistas y mediofondistas suelen tener más."),
+        ],
+        "relacionadas": ["vdot-daniels", "ritmo-series-entrenamiento", "vam-test-pista", "potencia-critica-ciclismo"],
+    },
+    {
+        "slug": "test-astrand-bicicleta",
+        "titulo": "Test de Åstrand-Rhyming en bicicleta",
+        "titulo_seo": "Calculadora del test de Åstrand-Rhyming: VO2 máx en cicloergómetro según la potencia y el pulso",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Estima tu VO2 máx con el test de Åstrand-Rhyming en bicicleta estática a partir de la potencia, el pulso estable, el peso, el sexo y la edad.",
+        "palabras": ["test astrand", "astrand rhyming", "test astrand bicicleta", "vo2 max cicloergometro", "test submaximo bicicleta", "calcular vo2max bicicleta", "nomograma astrand"],
+        "intro": "Pedalea 6 minutos a una carga constante que te lleve el pulso a entre 125 y 170 pulsaciones por minuto, y pon el pulso medio de los minutos 5 y 6.",
+        "campos": [
+            {"id": "sexo", "etiqueta": "Sexo", "tipo": "opciones", "valor": "h", "opciones": [("h", "Hombre"), ("m", "Mujer")]},
+            {"id": "w", "etiqueta": "Potencia de pedaleo", "valor": 150, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "fc", "etiqueta": "Pulso estable al final (minutos 5 y 6)", "valor": 140, "paso": 1, "min": 0, "unidad": "ppm"},
+            {"id": "kg", "etiqueta": "Peso corporal", "valor": 75, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "edad", "etiqueta": "Edad", "valor": 35, "paso": 1, "min": 15, "max": 69, "unidad": "años"},
+        ],
+        "calculo": r"""
+var w = +v.w, fc = +v.fc, kg = +v.kg, e = +v.edad;
+if (!(w > 0 && kg > 0)) return "Pon la potencia y tu peso.";
+if (!(fc >= 120 && fc <= 175)) return "El test solo vale con un pulso estable de entre 125 y 170 ppm: ajusta la carga y repítelo.";
+if (!(e >= 15 && e <= 69)) return "Las correcciones por edad del test van de 15 a 69 años.";
+var kgm = w * 6.12;
+var vo2 = v.sexo === "m" ? (0.00193 * kgm + 0.326) / (0.769 * fc - 56.1) * 100 : (0.00212 * kgm + 0.299) / (0.769 * fc - 48.5) * 100;
+var ed = [15, 25, 35, 40, 45, 50, 55, 60, 65], fa = [1.10, 1.00, 0.87, 0.83, 0.78, 0.75, 0.71, 0.68, 0.65], f = 0.65;
+if (e <= 15) f = 1.10; else for (var i = 0; i < ed.length - 1; i++) if (e <= ed[i + 1]) { f = fa[i] + (fa[i + 1] - fa[i]) * (e - ed[i]) / (ed[i + 1] - ed[i]); break; }
+var l = vo2 * f;
+return [["VO2 máx estimado (ml/kg/min)", l * 1000 / kg, "num"], ["VO2 máx absoluto (l/min)", l, "num"],
+        ["Factor de corrección por la edad", f, "num"], ["VO2 máx sin corregir por la edad (l/min)", vo2, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El test de Åstrand-Rhyming (1954) es una prueba submáxima: no hace falta llegar al agotamiento. Se basa en que, a una carga dada, quien tiene más capacidad aeróbica sube menos el pulso. Se pedalea 6 minutos a una carga constante, a 50 rpm en el test original, y se usa el pulso estable del final. Esta calculadora usa las ecuaciones de Buono y colaboradores (1989) que reproducen el nomograma de Åstrand, con la carga en kgm/min (vatios × 6,12):</p>
+<code class="formula">Hombres: VO2 máx (l/min) = (0,00212 × carga + 0,299) ÷ (0,769 × FC − 48,5) × 100<br>Mujeres: VO2 máx (l/min) = (0,00193 × carga + 0,326) ÷ (0,769 × FC − 56,1) × 100</code>
+<p>Después se multiplica por el factor de corrección por edad de Åstrand: 1,10 a los 15 años, 1,00 a los 25, 0,87 a los 35, 0,83 a los 40, 0,78 a los 45, 0,75 a los 50, 0,71 a los 55, 0,68 a los 60 y 0,65 a los 65, interpolando entre ellos.</p>
+<h2>Ejemplo</h2>
+<p>Un hombre de 35 años y 75 kg que pedalea a 150 W (918 kgm/min) con un pulso de 140 ppm: (0,00212 × 918 + 0,299) ÷ (0,769 × 140 − 48,5) × 100 = 3,79 l/min. Por la edad, × 0,87 = 3,30 l/min, que con 75 kg son <strong>44 ml/kg/min</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: el error típico ronda el 10-15 %, sobre todo porque el pulso máximo varía mucho entre personas de la misma edad. No sirve si tomas medicamentos que cambian el pulso, como los betabloqueantes. Elige una carga que te lleve el pulso a entre 125 y 170 ppm; como orientación, 50-100 W para personas poco entrenadas y 100-200 W para personas activas.</p>
+""",
+        "faq": [
+            ("¿Qué carga pongo en el test de Åstrand?", "Una que te suba el pulso a entre 125 y 170 ppm a los 5-6 minutos. Si no llegas a 125, repítelo otro día con más carga."),
+            ("¿Es fiable el test de Åstrand?", "Da una buena orientación, pero puede errar un 10-15 % porque supone un pulso máximo según la edad."),
+            ("¿Puedo hacerlo en una bici de spinning?", "Solo si mide la potencia en vatios de forma fiable, como un cicloergómetro o un rodillo inteligente."),
+        ],
+        "relacionadas": ["vo2max-cooper", "test-rockport", "zonas-frecuencia-cardiaca", "indice-harvard-step-test"],
+    },
 ]

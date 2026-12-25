@@ -6322,4 +6322,49 @@ return [["Cuota actual", q0, "eur"], ["Cuota acortando " + k + (k === 1 ? " año
         ],
         "relacionadas": ["cuota-hipoteca-por-plazo", "amortizacion-anticipada", "ampliar-plazo-hipoteca", "pagar-mas-cada-mes-hipoteca"],
     },
+    {
+        "slug": "hipoteca-diferencial-ahorro",
+        "titulo": "Ahorro al bajar el diferencial de la hipoteca",
+        "titulo_seo": "Calculadora: cuánto ahorras si te bajan el diferencial de la hipoteca variable",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto baja la cuota y cuántos intereses te ahorras si el banco te rebaja el diferencial de la hipoteca variable sobre el euríbor.",
+        "palabras": ["bajar diferencial hipoteca", "rebajar diferencial hipoteca", "ahorro diferencial hipoteca", "diferencial euribor", "negociar diferencial hipoteca", "cuanto ahorro bajando diferencial"],
+        "intro": "Pon lo que te queda por pagar, los años que faltan, el euríbor que te aplican y el diferencial actual y el nuevo. El cálculo supone que el euríbor no cambia.",
+        "campos": [
+            {"id": "c", "etiqueta": "Capital pendiente", "valor": 150000, "paso": 1000, "min": 0, "unidad": "€"},
+            {"id": "a", "etiqueta": "Años que quedan", "valor": 20, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "eur", "etiqueta": "Euríbor aplicado", "valor": 2.2, "paso": 0.01, "unidad": "%"},
+            {"id": "d1", "etiqueta": "Diferencial actual", "valor": 1, "paso": 0.01, "min": 0, "unidad": "%"},
+            {"id": "d2", "etiqueta": "Diferencial nuevo", "valor": 0.6, "paso": 0.01, "min": 0, "unidad": "%"},
+            {"id": "g", "etiqueta": "Gastos del cambio (novación, comisión…)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var c = +v.c, n = Math.round(v.a * 12), g = +v.g || 0;
+if (!(c > 0 && n > 0)) return "Pon el capital pendiente y los años que quedan.";
+function cuota(t) { var i = t / 1200; return i === 0 ? c / n : c * i / (1 - Math.pow(1 + i, -n)); }
+var t1 = +v.eur + +v.d1, t2 = +v.eur + +v.d2;
+if (t1 < 0) t1 = 0; if (t2 < 0) t2 = 0;
+var q1 = cuota(t1), q2 = cuota(t2), ah = (q1 - q2) * n;
+var res = [["Ahorro en la cuota mensual", q1 - q2, "eur"], ["Intereses que te ahorras en total", ah, "eur"],
+           ["Cuota actual", q1, "eur"], ["Cuota con el nuevo diferencial", q2, "eur"]];
+if (g > 0) res.push(["Ahorro neto descontando los gastos", ah - g, "eur"], ["Meses para recuperar los gastos", q1 > q2 ? g / (q1 - q2) : 0, "meses"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una hipoteca variable el tipo de interés es el euríbor más un diferencial fijo. Si el banco baja el diferencial, baja el tipo y con él la cuota. La calculadora halla la cuota con el sistema francés, con el tipo actual y con el nuevo, para el capital y los meses que quedan:</p>
+<code class="formula">cuota = C × i ÷ (1 − (1 + i)⁻ⁿ), con i = (euríbor + diferencial) ÷ 12 ÷ 100<br>ahorro total = (cuota actual − cuota nueva) × n</code>
+<p>Se supone que el euríbor se queda igual durante toda la hipoteca, porque nadie sabe cómo irá. Si sube o baja, cambia el ahorro en euros, pero la rebaja del diferencial siempre juega a tu favor.</p>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € pendientes a 20 años, euríbor del 2,2 % y un diferencial que baja del 1 % al 0,6 %, el tipo pasa del 3,2 % al 2,8 %. La cuota baja de 846,99 € a 816,96 €: unos <strong>30 € al mes</strong> y unos <strong>7.200 € en total</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>A veces el banco pide algo a cambio, como contratar seguros o domiciliar la nómina, o cobra la novación. Pon esos gastos para ver el ahorro neto, y suma el coste anual de los productos que te pidan. Si otro banco te ofrece mejores condiciones, compara también con una subrogación.</p>
+""",
+        "faq": [
+            ("¿Cuánto ahorro por cada 0,1 % de diferencial?", "Depende del capital y el plazo. Con 150.000 € a 20 años, cada 0,1 % menos son unos 7-8 € al mes y unos 1.800 € en total."),
+            ("¿Puedo pedir al banco que me baje el diferencial?", "Sí, se puede negociar, sobre todo si tienes una oferta de otro banco. El cambio se formaliza con una novación."),
+            ("¿Y si el euríbor cambia?", "El ahorro en euros cambia un poco, porque la cuota se recalcula en cada revisión, pero la rebaja del diferencial sigue ahorrándote dinero."),
+        ],
+        "relacionadas": ["novacion-hipoteca-ahorro", "euribor-revision-hipoteca", "cambiar-hipoteca-de-banco", "hipoteca-bonificada-compensa"],
+    },
 ]
