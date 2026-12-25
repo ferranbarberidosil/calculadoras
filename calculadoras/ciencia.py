@@ -4311,4 +4311,49 @@ return [["Lastre recomendado (kg)", r, "num"], ["Lastre calculado sin redondear 
         ],
         "relacionadas": ["empuje-arquimedes", "presion-hidrostatica", "densidad-masa-volumen", "calorias-natacion"],
     },
+    {
+        "slug": "secado-ropa-tendedero-tiempo",
+        "titulo": "Calculadora de tiempo de secado de la ropa tendida",
+        "titulo_seo": "Cuánto tarda en secarse la ropa en el tendedero según el tiempo que hace",
+        "categoria": "ciencia",
+        "descripcion": "Estima cuántas horas tarda en secarse la ropa tendida según la temperatura, la humedad, el viento, el sol, el tejido y el centrifugado.",
+        "palabras": ["cuanto tarda en secarse la ropa", "tiempo secado ropa tendida", "secar ropa con humedad", "secar ropa en invierno", "ropa tendida dentro de casa", "cuanto tarda en secar una toalla"],
+        "intro": "Pon la temperatura y la humedad del aire (las da cualquier app del tiempo), dónde tiendes, el viento, el tipo de ropa y las revoluciones del centrifugado de la lavadora.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del aire", "valor": 20, "paso": "any", "min": -10, "max": 45, "unidad": "°C"},
+            {"id": "hr", "etiqueta": "Humedad relativa", "valor": 60, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "lu", "etiqueta": "Dónde se tiende", "tipo": "opciones", "valor": "1", "opciones": [("1", "Fuera, a la sombra"), ("0.7", "Fuera, al sol"), ("1.3", "Dentro de casa")]},
+            {"id": "vi", "etiqueta": "Viento", "tipo": "opciones", "valor": "0.7", "opciones": [("1", "En calma"), ("0.7", "Brisa suave"), ("0.5", "Viento moderado")], "segun": {"lu": {"1": "Viento", "0.7": "Viento", "1.3": None}}},
+            {"id": "te", "etiqueta": "Tipo de ropa", "tipo": "opciones", "valor": "1", "opciones": [("0.5", "Fina o sintética (camisas, deporte, lencería)"), ("1", "Algodón normal (camisetas, sábanas)"), ("1.8", "Gruesa (toallas, vaqueros, sudaderas)")]},
+            {"id": "ce", "etiqueta": "Centrifugado", "tipo": "opciones", "valor": "1", "opciones": [("1.8", "Escurrida a mano"), ("1.2", "800 rpm"), ("1", "1.000 rpm"), ("0.88", "1.200 rpm"), ("0.78", "1.400 rpm o más")]},
+        ],
+        "calculo": r"""
+if (!(v.t >= -10 && v.t <= 45)) return "Pon una temperatura entre -10 y 45 °C.";
+if (!(v.hr >= 0 && v.hr <= 100)) return "Pon una humedad entre 0 y 100 %.";
+var es = 0.6108 * Math.exp(17.27 * v.t / (v.t + 237.3)), d = es * (1 - v.hr / 100);
+if (d < 0.05) return "Con tanta humedad el aire está casi saturado y la ropa apenas se seca: tiéndela en otro sitio o usa la secadora.";
+var vi = v.lu === "1.3" ? 1 : Number(v.vi);
+var h = 4 * Number(v.te) * Number(v.ce) * Number(v.lu) * vi * 0.935 / d;
+var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh++; mm = 0; }
+var r = [["Tiempo de secado estimado (horas)", h, "num"], ["En horas y minutos", hh + " h " + mm + " min", "texto"], ["Déficit de presión de vapor (kPa)", d, "num"]];
+if (v.t <= 0) r.push(["Aviso", "Bajo cero el agua de la ropa puede congelarse; aun así se seca poco a poco", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La ropa se seca porque el agua se evapora, y la evaporación depende sobre todo de cuánta agua más puede admitir el aire: el <strong>déficit de presión de vapor</strong>. Es la presión de vapor de saturación a esa temperatura (fórmula de Tetens) por la parte de aire que no está saturada.</p>
+<code class="formula">presión de saturación (kPa) = 0,6108 × e^(17,27 × T ÷ (T + 237,3))<br>déficit = presión de saturación × (1 − humedad ÷ 100)<br>horas = 4 × tejido × centrifugado × lugar × viento × 0,935 ÷ déficit</code>
+<p>Se toma como referencia una colada de algodón centrifugada a 1.000 rpm, a la sombra, sin viento, a 20 °C y con un 60 % de humedad (déficit de 0,935 kPa): unas 4 horas. Los demás factores lo alargan o lo acortan: la ropa fina tarda la mitad y la gruesa casi el doble; el sol directo calienta la tela y la seca un 30 % antes; la brisa renueva el aire húmedo que rodea la ropa, y dentro de casa, con el aire quieto, se tarda más.</p>
+<h2>Ejemplo</h2>
+<p>Camisetas de algodón a 1.000 rpm, tendidas fuera a la sombra con brisa suave, a 20 °C y 60 % de humedad: 4 × 1 × 1 × 1 × 0,7 × 0,935 ÷ 0,935 = <strong>2,8 horas</strong>, unas 2 horas y 48 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: cada prenda y cada tendedero son distintos. Pero muestra bien lo que más importa: un día de invierno a 10 °C y 80 % de humedad, el aire admite unas cuatro veces menos agua que uno templado, y la ropa puede tardar más de un día en secarse. Tender con espacio entre las prendas, darles la vuelta y centrifugar a más revoluciones acorta mucho el secado. Si tiendes dentro de casa, ventila o usa un deshumidificador para que la humedad no se quede en las paredes.</p>
+""",
+        "faq": [
+            ("¿Cuánto tarda en secarse la ropa tendida?", "En un día templado y con algo de brisa, de 2 a 4 horas la ropa normal de algodón. En invierno, con frío y humedad, puede tardar más de un día."),
+            ("¿Por qué la ropa no se seca cuando hay humedad?", "Porque el aire ya lleva casi toda el agua que puede admitir. Con humedades por encima del 90 % la evaporación es muy lenta aunque no llueva."),
+            ("¿Se seca la ropa con frío?", "Sí, pero despacio: el aire frío admite muy poca agua. Con sol, viento y humedad baja se puede secar incluso a pocos grados."),
+        ],
+        "relacionadas": ["humedad-relativa-absoluta", "presion-vapor-agua-temperatura", "consumo-electrodomesticos", "secado-lena-tiempo"],
+    },
 ]

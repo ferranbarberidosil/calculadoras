@@ -21,11 +21,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] permisos-retribuidos-dias — (sin fuente: el BOE y la Guía Laboral del Ministerio no se pudieron consultar el 2026-12-23) días de permiso retribuido por boda, fallecimiento, hospitalización o mudanza (necesita fuente: Estatuto de los Trabajadores) (trabajo-y-sueldo)
 - [ ] coste-horas-extra-empresa — (aplazada el 2026-12-23: la cotización de las horas extra combina tipos propios y bases de desempleo, FOGASA y formación; el BOE no se pudo consultar) cuánto le cuesta a la empresa pagar horas extra, con la cotización (necesita fuente de la Seguridad Social) (trabajo-y-sueldo)
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
-- [ ] secado-ropa-tendedero-tiempo — cuánto tarda en secarse la ropa tendida según la temperatura, la humedad y el viento (ciencia)
-- [ ] cantidad-ensaladilla-rusa-personas — patatas, huevos, atún y mayonesa para una ensaladilla rusa según los comensales (cocina-y-recetas)
-- [ ] cantidad-chocolate-churros-personas — litros de chocolate a la taza y churros para una chocolatada según las personas (cocina-y-recetas)
-- [ ] cantidad-sushi-personas — piezas de sushi, arroz y pescado por persona para una cena (cocina-y-recetas)
-- [ ] calorias-petanca-bolos — calorías jugando a la petanca, a los bolos o al billar según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] calorias-cama-elastica-trampolin — calorías saltando en cama elástica o en un trampolín según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] produccion-ciruelo-kilos — kilos de ciruelas por árbol y por hectárea según la edad (jardin-y-campo)
 - [ ] produccion-albaricoquero-kilos — kilos de albaricoques por árbol y por hectárea según la edad (jardin-y-campo)
@@ -35,11 +30,16 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
-- [x] lastre-plomos-buceo — publicada el 2026-12-25
-- [x] presion-neumatico-temperatura — publicada el 2026-12-25
-- [x] consumo-consola-anual — publicada el 2026-12-25
-- [x] autonomia-dron-bateria — publicada el 2026-12-25
+- [x] secado-ropa-tendedero-tiempo — publicada el 2026-12-25
+- [x] cantidad-ensaladilla-rusa-personas — publicada el 2026-12-25
+- [x] cantidad-chocolate-churros-personas — publicada el 2026-12-25
+- [x] cantidad-sushi-personas — publicada el 2026-12-25
+- [x] calorias-petanca-bolos — publicada el 2026-12-25
 - [x] consumo-router-wifi-anual — publicada el 2026-12-25
+- [x] autonomia-dron-bateria — publicada el 2026-12-25
+- [x] consumo-consola-anual — publicada el 2026-12-25
+- [x] presion-neumatico-temperatura — publicada el 2026-12-25
+- [x] lastre-plomos-buceo — publicada el 2026-12-25
 - [x] calorias-esqui-acuatico-wakeboard — publicada el 2026-12-25
 - [x] produccion-peral-kilos — publicada el 2026-12-25
 - [x] produccion-higuera-higos-kilos — publicada el 2026-12-25

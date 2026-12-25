@@ -4072,4 +4072,41 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-surf", "calorias-remo-kayak", "calorias-natacion", "calorias-esqui"],
     },
+    {
+        "slug": "calorias-petanca-bolos",
+        "titulo": "Calorías jugando a la petanca, los bolos, el billar o los dardos",
+        "titulo_seo": "Calorías que se queman jugando a la petanca, a los bolos, al billar o a los dardos",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas jugando a la petanca, a los bolos en una bolera, al billar o a los dardos según tu peso y los minutos de juego.",
+        "palabras": ["calorias petanca", "calorias jugando a los bolos", "cuantas calorias se queman en la bolera", "calorias billar", "calorias dardos", "petanca ejercicio mayores"],
+        "intro": "Pon tu peso, los minutos que dura la partida y el juego.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de juego", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Juego", "tipo": "opciones", "valor": "3.3",
+             "opciones": [("3.3", "Petanca o bochas, al aire libre"), ("3.8", "Bolos en una bolera"), ("2.5", "Billar"), ("2.51", "Dardos")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de juego.";
+var met = Math.round(Number(v.act) * 10) / 10, kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.3 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos, en su actualización de 2024: la <strong>petanca</strong> y las bochas al aire libre valen 3,3 METs; los <strong>bolos</strong> en una bolera, 3,8; el <strong>billar</strong>, 2,5, y los <strong>dardos</strong>, 2,5. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que juega una hora a la petanca: 3,3 × 70 × 1 = <strong>231 kcal</strong>. Una hora de bolos le supone 266 kcal, y una de billar, 175 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Son juegos de intensidad ligera o moderada: no sustituyen a un entrenamiento, pero suman movimiento, sobre todo en personas mayores o que pasan mucho tiempo sentadas. El cálculo cuenta el tiempo de la partida; en la petanca y los bolos incluye las esperas normales entre tiradas, y si se pasa más rato parado charlando, el gasto real es menor. Caminar a buscar las bolas, agacharse y estar de pie es lo que más suma.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman jugando a la petanca?", "Una persona de 70 kg quema unas 230 kcal por hora de partida, parecido a caminar despacio."),
+            ("¿Jugar a los bolos quema calorías?", "Sí: una partida de una hora en la bolera gasta unas 266 kcal en una persona de 70 kg."),
+            ("¿Cuántas calorías se queman jugando al billar?", "Unas 175 kcal por hora en una persona de 70 kg, porque se está de pie y se camina alrededor de la mesa."),
+        ],
+        "relacionadas": ["calorias-golf-campo", "calorias-tenis-mesa-badminton", "calorias-quemadas", "calorias-caminar-pendiente"],
+    },
 ]

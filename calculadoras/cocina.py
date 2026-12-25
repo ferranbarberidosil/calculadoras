@@ -4477,4 +4477,142 @@ return r;
         ],
         "relacionadas": ["cantidad-marisco-personas", "temperatura-interna-carne", "desalar-bacalao-tiempo", "horno-convencional-ventilador"],
     },
+    {
+        "slug": "cantidad-ensaladilla-rusa-personas",
+        "titulo": "Calculadora de ensaladilla rusa por personas",
+        "titulo_seo": "Cuántas patatas, huevos, atún y mayonesa para una ensaladilla rusa según los comensales",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las patatas, zanahorias, huevos, latas de atún, guisantes, aceitunas y mayonesa para una ensaladilla rusa según las personas.",
+        "palabras": ["ensaladilla rusa para 10 personas", "cantidades ensaladilla rusa", "cuantas patatas para ensaladilla", "ensaladilla rusa por persona", "ingredientes ensaladilla rusa", "mayonesa para ensaladilla"],
+        "intro": "Pon cuántas personas sois y si la ensaladilla es un primer plato o una tapa para picar con otras cosas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "ra", "etiqueta": "Cómo se sirve", "tipo": "opciones", "valor": "1", "opciones": [("1", "Primer plato o plato único de verano"), ("0.4", "Tapa o aperitivo con más cosas")]},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas personas sois.";
+var f = v.n * Number(v.ra), may = f * 60;
+return [["Patatas (kg)", f * 0.2, "num"], ["Zanahorias (g)", f * 30, "int"], ["Huevos cocidos", Math.ceil(f * 0.75), "int"],
+        ["Atún escurrido (g)", f * 30, "int"], ["Latas de atún de unos 52 g escurrido", Math.ceil(f * 30 / 52), "int"],
+        ["Guisantes cocidos (g)", f * 20, "int"], ["Aceitunas (g)", f * 15, "int"], ["Mayonesa (g)", may, "int"],
+        ["Para mayonesa casera: huevos", Math.ceil(may / 250), "int"], ["Para mayonesa casera: aceite (ml)", may * 0.8, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica una ración de cada ingrediente por las personas. Como primer plato se cuentan por persona:</p>
+<ul>
+<li>200 g de patata (pesada cruda y con piel).</li>
+<li>30 g de zanahoria y 20 g de guisantes cocidos.</li>
+<li>Tres cuartos de huevo cocido, redondeando hacia arriba.</li>
+<li>30 g de atún escurrido y 15 g de aceitunas.</li>
+<li>60 g de mayonesa.</li>
+</ul>
+<p>Como tapa, con más cosas para picar, se cuenta un 40 % de esa ración. Para la mayonesa casera, 1 huevo da para unos 250 g de mayonesa con 200 ml de aceite.</p>
+<code class="formula">ingrediente = personas × ración por persona × (1 si es primer plato o 0,4 si es tapa)</code>
+<h2>Ejemplo</h2>
+<p>Para 6 personas como primer plato: <strong>1,2 kg de patatas</strong>, 180 g de zanahoria, 5 huevos, 180 g de atún (4 latas pequeñas), 120 g de guisantes, 90 g de aceitunas y 360 g de mayonesa, que en casa se hacen con 2 huevos y unos 290 ml de aceite.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las cantidades son para una ensaladilla clásica, con bastante patata. Si os gusta más cremosa, añade mayonesa poco a poco hasta el punto que queráis. Cuece la patata con piel para que no se empape de agua y deja que se enfríe antes de mezclar. La mayonesa casera lleva huevo crudo: guarda la ensaladilla en la nevera, consúmela en el día y no la dejes al sol en las comidas de verano.</p>
+""",
+        "faq": [
+            ("¿Cuántas patatas hacen falta para una ensaladilla rusa para 10 personas?", "Unos 2 kg de patatas como primer plato, o unos 800 g si es una tapa con más cosas para picar."),
+            ("¿Cuánta mayonesa lleva una ensaladilla por persona?", "Unos 60 g por ración de primer plato: para 6 personas, unos 360 g, un bote mediano."),
+            ("¿Cuánto dura la ensaladilla rusa en la nevera?", "Con mayonesa casera, mejor consumirla en el día. Con mayonesa comercial, uno o dos días en la nevera bien tapada."),
+        ],
+        "relacionadas": ["cantidad-alioli-mayonesa", "tiempo-coccion-huevos", "tortilla-patatas-cantidades", "cantidad-tapas-por-persona"],
+    },
+    {
+        "slug": "cantidad-chocolate-churros-personas",
+        "titulo": "Calculadora de chocolate con churros por personas",
+        "titulo_seo": "Cuánto chocolate a la taza y cuántos churros hacen falta para una chocolatada",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula los litros de chocolate a la taza, la leche, el chocolate y la maicena, y los churros o porras para una chocolatada según las personas.",
+        "palabras": ["chocolate con churros para 20 personas", "cuantos churros por persona", "chocolatada cantidades", "chocolate a la taza litros por persona", "cuantos litros de chocolate para una fiesta", "porras por persona"],
+        "intro": "Pon cuántas personas vienen, el tamaño de las tazas, cuántas tazas toma cada uno y si habrá churros finos, porras o de los dos.",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 10, "paso": 1, "min": 1},
+            {"id": "ta", "etiqueta": "Tamaño de la taza", "tipo": "opciones", "valor": "0.2", "opciones": [("0.15", "Pequeña (150 ml)"), ("0.2", "Normal (200 ml)"), ("0.25", "Grande o tazón (250 ml)")]},
+            {"id": "nt", "etiqueta": "Tazas por persona", "valor": 1, "paso": "any", "min": 0},
+            {"id": "ch", "etiqueta": "Qué se come", "tipo": "opciones", "valor": "finos", "opciones": [("finos", "Churros finos (5 por persona)"), ("porras", "Porras (2 por persona)"), ("mixto", "De los dos (3 churros y 1 porra por persona)"), ("ninguno", "Solo chocolate")]},
+            {"id": "ap", "etiqueta": "Apetito", "tipo": "opciones", "valor": "1", "opciones": [("0.7", "Merienda ligera"), ("1", "Normal"), ("1.4", "Mucho apetito o desayuno fuerte")], "segun": {"ch": {"finos": "Apetito", "porras": "Apetito", "mixto": "Apetito", "ninguno": None}}},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas personas vienen.";
+if (!(v.nt >= 0)) return "Pon las tazas por persona.";
+var l = v.n * Number(v.ta) * v.nt, r = [];
+if (l > 0) {
+  r.push(["Chocolate a la taza (litros)", l, "num"]); r.push(["Leche (litros)", l * 1.05, "num"]);
+  r.push(["Chocolate negro para fundir (g)", l * 200, "int"]); r.push(["Maicena para espesar (g)", l * 20, "int"]); r.push(["Azúcar, al gusto (g)", l * 50, "int"]);
+}
+var a = Number(v.ap), cf = 0, po = 0;
+if (v.ch === "finos") cf = Math.ceil(v.n * 5 * a);
+if (v.ch === "porras") po = Math.ceil(v.n * 2 * a);
+if (v.ch === "mixto") { cf = Math.ceil(v.n * 3 * a); po = Math.ceil(v.n * a); }
+if (cf > 0) r.push(["Churros finos", cf, "int"]);
+if (po > 0) r.push(["Porras", po, "int"]);
+if (cf + po > 0) { var kg = (cf * 25 + po * 60) / 1000; r.push(["Peso de churros y porras (kg)", kg, "num"]); r.push(["Harina para hacerlos en casa (g)", kg * 450, "int"]); }
+if (r.length === 0) return "Con esas opciones no hay nada que preparar.";
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El chocolate es el número de personas por las tazas que toma cada una y por el tamaño de la taza. Para un chocolate a la taza espeso hecho en casa se cuentan, por cada litro: un poco más de un litro de leche (parte se evapora al hervir), 200 g de chocolate negro, 20 g de maicena y unos 50 g de azúcar si el chocolate no es muy dulce.</p>
+<code class="formula">litros de chocolate = personas × tazas por persona × tamaño de la taza<br>churros = personas × churros por persona × apetito</code>
+<p>Con apetito normal se cuentan 5 churros finos o 2 porras por persona. Un churro fino pesa unos 25 g y una porra unos 60 g. Para hacerlos en casa, la harina es más o menos el 45 % del peso de los churros fritos, porque la masa lleva agua y absorbe algo de aceite.</p>
+<h2>Ejemplo</h2>
+<p>10 personas con una taza normal cada una y churros finos: <strong>2 litros de chocolate</strong>, con 2,1 litros de leche, 400 g de chocolate negro y 40 g de maicena, y 50 churros, que pesan 1,25 kg y llevan unos 563 g de harina.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si usas una tableta de chocolate a la taza, sigue las proporciones del paquete, que ya lleva el espesante. Para una chocolatada popular, mejor pedir los churros a una churrería y calcular un poco más por si repiten. El chocolate se mantiene caliente en una olla al baño maría o en un termo grande.</p>
+""",
+        "faq": [
+            ("¿Cuántos churros se calculan por persona?", "Unos 5 churros finos o 2 porras por persona para una merienda normal; para un desayuno fuerte, 7 churros o 3 porras."),
+            ("¿Cuánto chocolate hace falta para 20 personas?", "Con una taza de 200 ml por persona, 4 litros de chocolate: unos 4,2 litros de leche y 800 g de chocolate negro."),
+            ("¿Cuánta maicena lleva el chocolate a la taza?", "Unos 20 g por litro, disueltos en un poco de leche fría antes de añadirlos. Con más maicena queda más espeso."),
+        ],
+        "relacionadas": ["masa-churros-cantidades", "templar-chocolate", "cantidad-arroz-con-leche", "escalar-receta"],
+    },
+    {
+        "slug": "cantidad-sushi-personas",
+        "titulo": "Calculadora de sushi por personas",
+        "titulo_seo": "Cuántas piezas de sushi, arroz y pescado por persona para una cena",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula las piezas de sushi, el arroz crudo, el pescado, las hojas de alga nori y el vinagre de arroz para una cena según las personas.",
+        "palabras": ["cuantas piezas de sushi por persona", "sushi para 4 personas cantidades", "cuanto arroz para sushi por persona", "pescado para sushi por persona", "hojas de nori cuantas", "hacer sushi en casa cantidades"],
+        "intro": "Pon cuántas personas cenan, si el sushi es el plato principal o un entrante y qué parte serán nigiris (bolitas de arroz con el pescado encima); el resto se calcula como makis (rollos con alga).",
+        "campos": [
+            {"id": "n", "etiqueta": "Personas", "valor": 4, "paso": 1, "min": 1},
+            {"id": "ra", "etiqueta": "Cómo se sirve", "tipo": "opciones", "valor": "12", "opciones": [("6", "Entrante (6 piezas por persona)"), ("12", "Cena normal (12 piezas)"), ("18", "Mucho apetito (18 piezas)")]},
+            {"id": "pn", "etiqueta": "Parte de nigiris", "valor": 30, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon cuántas personas cenan.";
+if (!(v.pn >= 0 && v.pn <= 100)) return "Pon la parte de nigiris entre 0 y 100 %.";
+var t = v.n * Number(v.ra), ni = Math.round(t * v.pn / 100), ma = t - ni;
+var ac = ni * 15 + ma * 18, cr = ac / 2.2, pe = ni * 12 + ma * 6;
+return [["Piezas en total", t, "int"], ["Nigiris", ni, "int"], ["Piezas de maki", ma, "int"],
+        ["Arroz para sushi crudo (g)", cr, "int"], ["Arroz ya cocido (g)", ac, "int"], ["Pescado limpio (g)", pe, "int"],
+        ["Pescado a comprar, con un 15 % de merma (g)", pe / 0.85, "int"], ["Hojas de alga nori", Math.ceil(ma / 12), "int"],
+        ["Vinagre de arroz sazonado (ml)", cr * 0.15, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Primero se calculan las piezas: unas 12 por persona en una cena, 6 como entrante y 18 con mucho apetito. Después se reparten entre nigiris y makis y se cuenta lo que lleva cada pieza:</p>
+<ul>
+<li>Un nigiri: unos 15 g de arroz cocido y 12 g de pescado.</li>
+<li>Una pieza de maki: unos 18 g de arroz cocido y 6 g de pescado (el resto es verdura, aguacate o queso).</li>
+<li>Una hoja de nori da para unas 12 piezas de maki, en dos rollos finos.</li>
+</ul>
+<code class="formula">arroz crudo = arroz cocido ÷ 2,2<br>vinagre sazonado = 15 ml por cada 100 g de arroz crudo</code>
+<h2>Ejemplo</h2>
+<p>Para 4 personas, cena normal, con un 30 % de nigiris: 48 piezas, 14 nigiris y 34 piezas de maki. Hacen falta 822 g de arroz cocido, es decir, <strong>374 g de arroz crudo</strong>, 372 g de pescado limpio (unos 438 g comprados), 3 hojas de nori y unos 56 ml de vinagre sazonado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Usa arroz de grano corto para sushi y lávalo hasta que el agua salga clara. El pescado que se come crudo tiene que haberse congelado antes para evitar el anisakis: la Agencia Española de Seguridad Alimentaria (AESAN) y el Ministerio de Consumo recomiendan congelarlo al menos 5 días en un congelador doméstico de tres estrellas o más, a −20 °C, si no lo compras ya congelado. El salmón y el atún son los más habituales; las gambas y el surimi se usan cocidos.</p>
+""",
+        "faq": [
+            ("¿Cuántas piezas de sushi se calculan por persona?", "Unas 12 piezas si es la cena principal, 6 si es un entrante y de 15 a 18 si sois de mucho comer."),
+            ("¿Cuánto arroz de sushi por persona?", "Para 12 piezas, unos 200 g de arroz cocido, que son unos 90 o 95 g de arroz crudo."),
+            ("¿Hay que congelar el pescado para hacer sushi?", "Sí, si no viene ya congelado. La AESAN recomienda congelarlo al menos 5 días a −20 °C para eliminar el anisakis."),
+        ],
+        "relacionadas": ["arroz-agua-proporcion", "cantidad-pasta-arroz-por-persona", "cantidad-pescado-horno-personas", "escalar-receta"],
+    },
 ]

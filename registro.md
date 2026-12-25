@@ -239,3 +239,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Cocina y Deporte: pan de molde según el molde, hielo para una fiesta, pescado al horno por persona, calorías en rugby o hockey y discos para cargar la barra) | 1221 |
 | 2026-12-25 | 5 (publicadas directamente, Deporte y Jardín y campo: calorías en esquí acuático o paddle surf, producción de perales, higueras, limoneros y aguacates; añadidas 16 ideas nuevas a cola.md) | 1226 |
 | 2026-12-25 | 5 (publicadas directamente, Tecnología y Ciencia: consumo del router wifi, autonomía de un dron, consumo de una consola, presión de los neumáticos con la temperatura y lastre para bucear) | 1231 |
+| 2026-12-25 | 5 (publicadas directamente, Ciencia, Cocina y Deporte: secado de la ropa tendida, ensaladilla rusa por personas, chocolate con churros por personas, sushi por personas y calorías en petanca, bolos, billar o dardos) | 1236 |
