@@ -23,16 +23,16 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] angulo-entre-planos — ángulo entre dos planos o entre una recta y un plano (matematicas)
-- [ ] ocupacion-camion-peso-volumen — porcentaje de carga de un camión o furgoneta por peso y por volumen (compras-y-negocio)
-- [ ] huecos-palet-almacen — cuántos huecos de palet caben en las estanterías de un almacén (compras-y-negocio)
-- [ ] prevision-demanda-suavizado-exponencial — previsión de ventas con suavizado exponencial (compras-y-negocio)
-- [ ] coste-gestion-pedido-compra — cuánto cuesta tramitar cada pedido de compra (compras-y-negocio)
 - [ ] ahorro-negociacion-compras — ahorro conseguido en compras frente al precio anterior o al presupuesto (compras-y-negocio)
 - [ ] rappel-proveedor-tramos — rappel o descuento por volumen de compras anual por tramos (compras-y-negocio)
 
 ## Hechas
 
+- [x] angulo-entre-planos — publicada el 2026-12-25
+- [x] ocupacion-camion-peso-volumen — publicada el 2026-12-25
+- [x] huecos-palet-almacen — publicada el 2026-12-25
+- [x] prevision-demanda-suavizado-exponencial — publicada el 2026-12-25
+- [x] coste-gestion-pedido-compra — publicada el 2026-12-25
 - [x] tronco-piramide-volumen — publicada el 2026-12-25
 - [x] elipsoide-volumen-superficie — publicada el 2026-12-25
 - [x] distancia-punto-plano — publicada el 2026-12-25

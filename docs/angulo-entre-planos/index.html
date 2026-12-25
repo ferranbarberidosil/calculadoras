@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ángulo entre dos planos y ángulo entre una recta y un plano en el espacio | TodoCalcula</title>
+<meta name="description" content="Calcula el ángulo entre dos planos con sus vectores normales, o entre una recta y un plano, y dice si son paralelos o perpendiculares.">
+<link rel="canonical" href="https://todocalcula.es/angulo-entre-planos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ángulo entre dos planos y ángulo entre una recta y un plano en el espacio | TodoCalcula">
+<meta property="og:description" content="Calcula el ángulo entre dos planos con sus vectores normales, o entre una recta y un plano, y dice si son paralelos o perpendiculares.">
+<meta property="og:url" content="https://todocalcula.es/angulo-entre-planos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del ángulo entre dos planos o entre una recta y un plano", "url": "https://todocalcula.es/angulo-entre-planos/", "description": "Calcula el ángulo entre dos planos con sus vectores normales, o entre una recta y un plano, y dice si son paralelos o perpendiculares.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no me pide el término D?", "acceptedAnswer": {"@type": "Answer", "text": "Porque D solo desplaza el plano en paralelo; el ángulo depende únicamente de su orientación, que la da el vector normal (A, B, C)."}}, {"@type": "Question", "name": "¿Cómo saco el vector director de una recta?", "acceptedAnswer": {"@type": "Answer", "text": "Si la tienes en forma continua (x − x₀)/u₁ = (y − y₀)/u₂ = (z − z₀)/u₃, es (u₁, u₂, u₃). Si tienes dos puntos, réstalos."}}, {"@type": "Question", "name": "¿Qué significa un ángulo de 0° entre recta y plano?", "acceptedAnswer": {"@type": "Answer", "text": "Que la recta es paralela al plano o está contenida en él: no lo atraviesa."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del ángulo entre dos planos o entre una recta y un plano", "item": "https://todocalcula.es/angulo-entre-planos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del ángulo entre dos planos o entre una recta y un plano</span></nav>
+  <h1>Calculadora del ángulo entre dos planos o entre una recta y un plano</h1>
+  <p class="intro">Elige qué quieres comparar. De cada plano Ax + By + Cz + D = 0 solo hacen falta A, B y C (su vector normal); de la recta, su vector director.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Qué quieres calcular</span><select id="modo" name="modo"><option value="pp" selected>Ángulo entre dos planos</option><option value="rp">Ángulo entre una recta y un plano</option></select></label><label class="campo" for="a1" data-segun="{&quot;modo&quot;: {&quot;pp&quot;: &quot;A del primer plano&quot;, &quot;rp&quot;: &quot;Componente x del vector director de la recta&quot;}}"><span class="et">A del primer plano</span><input type="number" inputmode="decimal" step="any" id="a1" name="a1" value="1"></label><label class="campo" for="b1" data-segun="{&quot;modo&quot;: {&quot;pp&quot;: &quot;B del primer plano&quot;, &quot;rp&quot;: &quot;Componente y del vector director de la recta&quot;}}"><span class="et">B del primer plano</span><input type="number" inputmode="decimal" step="any" id="b1" name="b1" value="1"></label><label class="campo" for="c1" data-segun="{&quot;modo&quot;: {&quot;pp&quot;: &quot;C del primer plano&quot;, &quot;rp&quot;: &quot;Componente z del vector director de la recta&quot;}}"><span class="et">C del primer plano</span><input type="number" inputmode="decimal" step="any" id="c1" name="c1" value="1"></label><label class="campo" for="a2" data-segun="{&quot;modo&quot;: {&quot;pp&quot;: &quot;A del segundo plano&quot;, &quot;rp&quot;: &quot;A del plano&quot;}}"><span class="et">A del segundo plano</span><input type="number" inputmode="decimal" step="any" id="a2" name="a2" value="2"></label><label class="campo" for="b2" data-segun="{&quot;modo&quot;: {&quot;pp&quot;: &quot;B del segundo plano&quot;, &quot;rp&quot;: &quot;B del plano&quot;}}"><span class="et">B del segundo plano</span><input type="number" inputmode="decimal" step="any" id="b2" name="b2" value="-1"></label><label class="campo" for="c2" data-segun="{&quot;modo&quot;: {&quot;pp&quot;: &quot;C del segundo plano&quot;, &quot;rp&quot;: &quot;C del plano&quot;}}"><span class="et">C del segundo plano</span><input type="number" inputmode="decimal" step="any" id="c2" name="c2" value="1"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El ángulo entre dos planos es el ángulo agudo que forman sus vectores normales n₁ = (A₁, B₁, C₁) y n₂ = (A₂, B₂, C₂). Se saca del producto escalar:</p>
+<code class="formula">cos α = |n₁ · n₂| ÷ (|n₁| × |n₂|)</code>
+<p>Entre una recta de vector director u y un plano de normal n, el ángulo es el complementario del que forman u y n, así que se usa el seno:</p>
+<code class="formula">sen α = |u · n| ÷ (|u| × |n|)</code>
+<p>Si el producto escalar es 0, los planos son perpendiculares (o la recta es paralela al plano). Si los vectores son proporcionales, los planos son paralelos (o la recta es perpendicular al plano).</p>
+<h2>Ejemplo</h2>
+<p>Para los planos x + y + z = 0 y 2x − y + z = 5: n₁ · n₂ = 2 − 1 + 1 = 2, |n₁| = √3 y |n₂| = √6. Entonces cos α = 2 ÷ √18 ≈ 0,4714 y α ≈ <strong>61,87°</strong>. Para la recta de dirección (1, 2, 2) y el plano x + y + z = 0: sen α = 5 ÷ (3 × √3) ≈ 0,9623, así que α ≈ <strong>74,21°</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado siempre está entre 0° y 90°, porque se toma el ángulo agudo. El término D de los planos no influye en el ángulo: solo mueve el plano sin girarlo. Si tienes la recta como dos puntos, su vector director es la resta de uno menos el otro.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué no me pide el término D?</summary><p>Porque D solo desplaza el plano en paralelo; el ángulo depende únicamente de su orientación, que la da el vector normal (A, B, C).</p></details><details><summary>¿Cómo saco el vector director de una recta?</summary><p>Si la tienes en forma continua (x − x₀)/u₁ = (y − y₀)/u₂ = (z − z₀)/u₃, es (u₁, u₂, u₃). Si tienes dos puntos, réstalos.</p></details><details><summary>¿Qué significa un ángulo de 0° entre recta y plano?</summary><p>Que la recta es paralela al plano o está contenida en él: no lo atraviesa.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../angulo-entre-dos-rectas/"><strong>Calculadora del ángulo entre dos rectas</strong><span>Calcula el ángulo que forman dos rectas en grados y radianes a partir de sus pendientes o de sus ecuaciones generales, y si son paralelas o perpendiculares.</span></a><a class="tarjeta" href="../producto-escalar-vectores/"><strong>Producto escalar, módulo y ángulo entre dos vectores</strong><span>Calcula el producto escalar de dos vectores en 2D o 3D, sus módulos, el ángulo que forman y el producto vectorial, y si son perpendiculares o paralelos.</span></a><a class="tarjeta" href="../distancia-punto-plano/"><strong>Calculadora de la distancia de un punto a un plano</strong><span>Calcula la distancia de un punto a un plano Ax + By + Cz + D = 0, el pie de la perpendicular y a qué lado del plano está el punto.</span></a><a class="tarjeta" href="../ecuacion-plano-tres-puntos/"><strong>Ecuación del plano que pasa por tres puntos</strong><span>Calcula la ecuación general del plano que pasa por tres puntos, su vector normal, las ecuaciones paramétricas y la distancia al origen.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "a1", "tipo": "numero"}, {"id": "b1", "tipo": "numero"}, {"id": "c1", "tipo": "numero"}, {"id": "a2", "tipo": "numero"}, {"id": "b2", "tipo": "numero"}, {"id": "c2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var p = [+v.a1 || 0, +v.b1 || 0, +v.c1 || 0], q = [+v.a2 || 0, +v.b2 || 0, +v.c2 || 0];
+var m1 = Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]), m2 = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]);
+var rp = v.modo === "rp";
+if (!(m1 > 0)) return rp ? "El vector director de la recta no puede ser (0, 0, 0)." : "A, B y C del primer plano no pueden ser 0 a la vez.";
+if (!(m2 > 0)) return "A, B y C del " + (rp ? "plano" : "segundo plano") + " no pueden ser 0 a la vez.";
+var pe = p[0] * q[0] + p[1] * q[1] + p[2] * q[2], k = Math.min(1, Math.abs(pe) / (m1 * m2));
+var ang = (rp ? Math.asin(k) : Math.acos(k)) * 180 / Math.PI;
+var cx = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], par = Math.sqrt(cx[0] * cx[0] + cx[1] * cx[1] + cx[2] * cx[2]) < 1e-9 * m1 * m2, perp = Math.abs(pe) < 1e-9 * m1 * m2;
+var pos;
+if (rp) pos = perp ? "La recta es paralela al plano (o está contenida en él)" : (par ? "La recta es perpendicular al plano" : "La recta corta al plano de forma oblicua");
+else pos = par ? "Los planos son paralelos (o el mismo plano)" : (perp ? "Los planos son perpendiculares" : "Los planos se cortan de forma oblicua");
+var g = Math.floor(ang + 1e-9), mi = Math.floor((ang - g) * 60 + 1e-9), s = Math.round(((ang - g) * 60 - mi) * 60);
+if (s === 60) { s = 0; mi++; } if (mi === 60) { mi = 0; g++; }
+return [["Ángulo (grados)", ang, "num"], ["Ángulo en grados, minutos y segundos", g + "° " + mi + "′ " + s + "″", "texto"], ["Ángulo (radianes)", ang * Math.PI / 180, "num"], ["Posición", pos, "texto"], ["Producto escalar de los vectores", pe, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

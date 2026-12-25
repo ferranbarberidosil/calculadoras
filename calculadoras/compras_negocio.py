@@ -5553,4 +5553,194 @@ return [["Precio medio ponderado", I / Q, "eur"], ["Cantidad total comprada", Q,
         ],
         "relacionadas": ["valoracion-inventario-fifo-pmp", "media-ponderada", "margen-beneficio", "coste-total-compra-proveedor"],
     },
+    {
+        "slug": "ocupacion-camion-peso-volumen",
+        "titulo": "Calculadora de la ocupación de un camión o furgoneta por peso y volumen",
+        "titulo_seo": "Porcentaje de carga de un camión o furgoneta por peso, por volumen y por palets",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula qué porcentaje de un camión o furgoneta ocupa tu carga por peso, por volumen y por palets, cuál de los tres te limita y cuánto margen queda.",
+        "palabras": ["ocupacion camion", "porcentaje de carga camion", "capacidad de carga furgoneta", "carga util y volumen", "aprovechamiento camion", "cuanto cabe en un camion"],
+        "intro": "Pon la carga útil y el volumen útil del vehículo (están en su ficha técnica) y el peso y el volumen de lo que vas a cargar. Si va paletizado, añade las plazas de palet.",
+        "campos": [
+            {"id": "cu", "etiqueta": "Carga útil máxima del vehículo", "valor": 24000, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "vu", "etiqueta": "Volumen útil de la caja", "valor": 90, "paso": "any", "min": 0, "unidad": "m³"},
+            {"id": "pc", "etiqueta": "Peso de la mercancía", "valor": 15000, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "vc", "etiqueta": "Volumen de la mercancía", "valor": 70, "paso": "any", "min": 0, "unidad": "m³"},
+            {"id": "pl", "etiqueta": "Plazas de palet del vehículo (opcional)", "valor": 33, "paso": 1, "min": 0},
+            {"id": "pa", "etiqueta": "Palets que cargas (opcional)", "valor": 26, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var cu = +v.cu, vu = +v.vu, pc = +v.pc || 0, vc = +v.vc || 0, pl = +v.pl || 0, pa = +v.pa || 0;
+if (!(cu > 0) || !(vu > 0)) return "Pon la carga útil y el volumen útil del vehículo.";
+if (!(pc > 0) && !(vc > 0)) return "Pon el peso o el volumen de la mercancía.";
+var op = pc / cu * 100, ov = vc / vu * 100, r = [["Ocupación por peso", op, "pct"], ["Ocupación por volumen", ov, "pct"]];
+var lim = [["el peso", op, "Te limita"], ["el volumen", ov, "Te limita"]], opl = 0;
+if (pl > 0) { opl = pa / pl * 100; r.push(["Ocupación por plazas de palet", opl, "pct"]); lim.push(["las plazas de palet", opl, "Te limitan"]); }
+lim.sort(function (x, y) { return y[1] - x[1]; });
+var ex = lim.filter(function (x) { return x[1] > 100 + 1e-9; });
+r.push(["Lo que te limita", ex.length ? "No cabe: se pasa por " + ex.map(function (x) { return x[0]; }).join(" y ") : lim[0][2] + " " + lim[0][0] + " (" + lim[0][1].toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " %)", "texto"]);
+r.push([pc > cu ? "Peso que sobra (kg)" : "Peso que aún podrías cargar (kg)", Math.abs(cu - pc), "num"], [vc > vu ? "Volumen que sobra (m³)" : "Volumen que aún queda libre (m³)", Math.abs(vu - vc), "num"]);
+if (pl > 0) r.push([pa > pl ? "Palets que no caben" : "Plazas de palet libres", Math.abs(pl - pa), "int"]);
+if (pc > 0 && vc > 0) r.push(["Densidad de tu carga (kg/m³)", pc / vc, "num"], ["Densidad que llenaría el vehículo a la vez por peso y volumen (kg/m³)", cu / vu, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un vehículo se llena por lo primero que se agote: el peso, el volumen o el suelo (las plazas de palet). Cada ocupación es lo que cargas dividido entre lo que admite:</p>
+<code class="formula">ocupación por peso = peso de la carga ÷ carga útil × 100<br>ocupación por volumen = volumen de la carga ÷ volumen útil × 100<br>ocupación por palets = palets cargados ÷ plazas de palet × 100</code>
+<p>La más alta es la que limita. Comparar la densidad de la carga (kg por m³) con la del vehículo (carga útil ÷ volumen útil) dice de antemano qué se acabará antes: si tu carga es más densa, el peso; si es más ligera, el volumen.</p>
+<h2>Ejemplo</h2>
+<p>Un tráiler con 24.000 kg de carga útil, 90 m³ y 33 plazas de palet lleva 15.000 kg que ocupan 70 m³ en 26 palets. Va al <strong>62,5 %</strong> por peso, al <strong>77,8 %</strong> por volumen y al 78,8 % por palets: lo que limita son las plazas de palet. Su carga pesa unos 214 kg/m³, menos que los 267 kg/m³ que llenarían el tráiler a la vez por peso y por volumen, así que el espacio se acaba antes que el peso.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La carga útil es lo que puedes llevar sin pasar la masa máxima autorizada (MMA menos la tara del vehículo), y la tienes en su ficha técnica o en el permiso de circulación. Si pasas del 100 % en peso, la carga no es legal aunque quepa. Si te sobra peso y te falta espacio, apilar mejor los palets o elegir un vehículo de más volumen te ahorra viajes.</p>
+""",
+        "faq": [
+            ("¿Dónde veo la carga útil de mi furgoneta?", "En la ficha técnica: es la masa máxima autorizada menos la tara (el peso en vacío). Recuerda que el conductor y el combustible también cuentan."),
+            ("¿Qué volumen tiene un tráiler normal?", "Una caja de 13,6 m de largo, unos 2,45 m de ancho y 2,7 m de alto ronda los 90 m³ y lleva 33 europalets en el suelo. Mira siempre las medidas de tu vehículo."),
+            ("¿Qué pasa si voy al 100 % por volumen y al 50 % por peso?", "Que el vehículo está lleno aunque podría pesar más. Con cargas ligeras, lo que se paga es el espacio, y muchas agencias cobran por peso volumétrico."),
+        ],
+        "relacionadas": ["cajas-palet-contenedor", "coste-transporte-por-palet", "peso-volumetrico", "utilizacion-capacidad-produccion"],
+    },
+    {
+        "slug": "huecos-palet-almacen",
+        "titulo": "Calculadora de huecos de palet en las estanterías de un almacén",
+        "titulo_seo": "Cuántos huecos de palet caben en las estanterías de un almacén (rack convencional)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántos huecos de palet caben en un almacén con estanterías convencionales según el largo de las filas, el ancho de los vanos y las alturas.",
+        "palabras": ["huecos de palet almacen", "capacidad almacen palets", "cuantos palets caben en un almacen", "estanteria paletizacion convencional", "vanos estanteria palets", "posiciones de palet"],
+        "intro": "Pon el largo de cada fila de estanterías, cuántas filas (caras) hay, el ancho de los vanos y cuántos palets van en cada uno. Las alturas las puedes poner directamente o calcularlas con la altura libre de la nave.",
+        "campos": [
+            {"id": "L", "etiqueta": "Largo disponible de cada fila de estanterías", "valor": 30, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "nf", "etiqueta": "Número de filas de estanterías (caras)", "valor": 4, "paso": 1, "min": 0},
+            {"id": "va", "etiqueta": "Ancho libre de cada vano (entre puntales)", "valor": 2.7, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pu", "etiqueta": "Ancho de cada puntal", "valor": 0.1, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pv", "etiqueta": "Palets en cada vano y nivel", "valor": 3, "paso": 1, "min": 0},
+            {"id": "modo", "etiqueta": "Niveles de altura", "tipo": "opciones", "valor": "n", "opciones": [("n", "Sé cuántos niveles hay (contando el suelo)"), ("h", "Calcularlos con la altura libre de la nave")]},
+            {"id": "ni", "etiqueta": "Niveles de altura, contando el suelo", "valor": 4, "paso": 1, "min": 0, "segun": {"modo": {"n": "Niveles de altura, contando el suelo", "h": "Altura libre útil de la nave, en metros"}}},
+            {"id": "hp", "etiqueta": "Altura del palet cargado", "valor": 1.5, "paso": "any", "min": 0, "unidad": "m", "segun": {"modo": {"n": None, "h": "Altura del palet cargado"}}},
+            {"id": "ho", "etiqueta": "Palets que tienes que guardar (opcional)", "valor": 400, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var L = +v.L, nf = Math.floor(+v.nf || 0), va = +v.va, pu = +v.pu || 0, pv = Math.floor(+v.pv || 0), ho = +v.ho || 0, ni;
+if (!(L > 0) || !(nf > 0) || !(va > 0) || !(pv > 0)) return "Pon el largo de las filas, el número de filas, el ancho del vano y los palets por vano.";
+if (v.modo === "h") { var H = +v.ni, hp = +v.hp; if (!(H > 0) || !(hp > 0)) return "Pon la altura libre de la nave y la del palet cargado."; ni = Math.floor(H / (hp + 0.25)); }
+else ni = Math.floor(+v.ni || 0);
+if (!(ni > 0)) return v.modo === "h" ? "Con esa altura no cabe ni un nivel de palets." : "Pon al menos 1 nivel (el del suelo).";
+var nv = Math.floor((L - pu) / (va + pu) + 1e-9);
+if (!(nv > 0)) return "En ese largo no cabe ni un vano completo.";
+var porFila = nv * pv * ni, tot = porFila * nf;
+var r = [["Huecos de palet en total", tot, "int"], ["Huecos por fila", porFila, "int"], ["Vanos por fila", nv, "int"], ["Niveles de altura", ni, "int"], ["Largo que ocupa cada fila (m)", nv * (va + pu) + pu, "num"], ["Largo sobrante en cada fila (m)", L - (nv * (va + pu) + pu), "num"]];
+if (ho > 0) r.push(["Ocupación con tus palets", ho / tot * 100, "pct"], [ho > tot ? "Huecos que te faltan" : "Huecos libres", Math.abs(tot - ho), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una estantería convencional para palets, cada fila se divide en vanos separados por puntales (los perfiles verticales). Los vanos que caben en una fila son:</p>
+<code class="formula">vanos por fila = parte entera de ((largo − ancho de puntal) ÷ (ancho del vano + ancho de puntal))</code>
+<p>Los huecos de palet salen de multiplicar los vanos por los palets de cada vano, por los niveles de altura (contando el suelo) y por las filas. Si calculas los niveles con la altura libre de la nave, reservamos 25 cm por nivel para la viga y la holgura que necesita la carretilla:</p>
+<code class="formula">niveles = parte entera de (altura libre ÷ (altura del palet + 0,25 m))</code>
+<h2>Ejemplo</h2>
+<p>Con 4 filas de 30 m, vanos de 2,7 m, puntales de 10 cm, 3 europalets por vano y 4 niveles: caben (30 − 0,1) ÷ 2,8 ≈ 10,7, es decir, <strong>10 vanos</strong> por fila, y 10 × 3 × 4 = 120 huecos por fila. En total, <strong>480 huecos de palet</strong>. Con 400 palets que guardar, el almacén estaría al 83,3 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación para planificar: el número exacto lo da el proyecto del fabricante, que tiene en cuenta el peso por nivel, los rociadores, los pasillos de seguridad y la normativa. Un vano de 2,7 m suele llevar 3 europalets por el lado de 80 cm, o 2 palets americanos. Para la anchura de los pasillos, la referencia es la carretilla que uses.</p>
+""",
+        "faq": [
+            ("¿Qué es un vano de estantería?", "El hueco entre dos puntales, donde se apoyan las vigas. Su ancho libre decide cuántos palets caben por nivel."),
+            ("¿Cuenta el suelo como nivel?", "Sí: los palets que van apoyados en el suelo, debajo de la primera viga, son el primer nivel."),
+            ("¿Qué ocupación es razonable?", "Por encima del 85-90 % cuesta encontrar huecos y mover la mercancía. Muchas empresas planifican para trabajar alrededor del 80-85 %."),
+        ],
+        "relacionadas": ["cajas-palet-contenedor", "productividad-picking-almacen", "coste-almacenamiento-inventario", "ocupacion-camion-peso-volumen"],
+    },
+    {
+        "slug": "prevision-demanda-suavizado-exponencial",
+        "titulo": "Calculadora de previsión de ventas con suavizado exponencial",
+        "titulo_seo": "Previsión de la demanda con suavizado exponencial simple (alfa), con error MAD y MAPE",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula la previsión de ventas o de demanda del próximo periodo con suavizado exponencial simple y mide su error con el MAD y el MAPE.",
+        "palabras": ["suavizado exponencial", "prevision de la demanda", "prevision de ventas", "suavizado exponencial simple alfa", "pronostico de ventas", "error mad mape"],
+        "intro": "Escribe las ventas de cada periodo (meses, semanas…), de la más antigua a la más reciente, y elige el factor de suavizado alfa, entre 0 y 1.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Ventas de cada periodo, de la más antigua a la más reciente", "tipo": "texto", "valor": "120 130 125 140 150", "ejemplo": "Por ejemplo: 120 130 125 140 150"},
+            {"id": "al", "etiqueta": "Factor de suavizado (alfa)", "valor": 0.3, "paso": "any", "min": 0, "max": 1},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), x = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var n = Number(t.replace(",", "."));
+  if (!isFinite(n)) return "No entiendo «" + t + "». Escribe solo números separados por espacios.";
+  x.push(n);
+}
+if (x.length < 2) return "Escribe al menos 2 periodos de ventas.";
+var a = +v.al;
+if (!(a > 0) || a > 1) return "Alfa tiene que estar entre 0 y 1 (por ejemplo, 0,3).";
+var F = [x[0]], sa = 0, sp = 0, np = 0;
+for (var k = 1; k < x.length; k++) { F.push(a * x[k - 1] + (1 - a) * F[k - 1]); var e = x[k] - F[k]; sa += Math.abs(e); if (x[k] !== 0) { sp += Math.abs(e / x[k]); np++; } }
+var sig = a * x[x.length - 1] + (1 - a) * F[F.length - 1], fm = function (q) { return (Math.round(q * 100) / 100).toLocaleString("es-ES", { maximumFractionDigits: 2 }); };
+var r = [["Previsión para el próximo periodo", sig, "num"], ["Error medio absoluto (MAD)", sa / (x.length - 1), "num"]];
+if (np) r.push(["Error porcentual medio (MAPE)", sp / np * 100, "pct"]);
+r.push(["Previsiones de cada periodo", F.map(fm).join(" · ") + " → " + fm(sig), "texto"], ["Media simple de las ventas", x.reduce(function (s, q) { return s + q; }, 0) / x.length, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El suavizado exponencial simple hace cada previsión mezclando la venta real del último periodo con la previsión que se había hecho para él. El factor alfa (α) decide cuánto peso tiene lo último que ha pasado:</p>
+<code class="formula">previsión siguiente = α × venta real + (1 − α) × previsión anterior</code>
+<p>La primera previsión es la primera venta. El error medio absoluto (MAD) es la media de las diferencias, en valor absoluto, entre lo vendido y lo previsto; el MAPE es esa misma media en porcentaje de lo vendido.</p>
+<h2>Ejemplo</h2>
+<p>Con ventas de 120, 130, 125, 140 y 150 y α = 0,3, las previsiones salen 120, 120, 123, 123,6 y 128,52. La del próximo periodo es 0,3 × 150 + 0,7 × 128,52 ≈ <strong>134,96</strong>. Los errores son 10, 2, 16,4 y 21,48, así que el MAD es 49,88 ÷ 4 ≈ <strong>12,47</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un alfa alto (0,5 a 0,9) reacciona rápido a los cambios, pero también al ruido; uno bajo (0,1 a 0,3) da previsiones más estables. Prueba varios y quédate con el que dé menos MAD. Este método va bien con ventas sin tendencia ni estacionalidad marcadas: si las ventas crecen sin parar, como en el ejemplo, se queda siempre por detrás, y entonces conviene un método con tendencia, como el de Holt.</p>
+""",
+        "faq": [
+            ("¿Qué alfa pongo?", "Si no sabes, empieza con 0,2 o 0,3 y compara el MAD con otros valores. El que menos error dé con tus datos es el mejor."),
+            ("¿Cuántos datos necesito?", "Funciona desde dos, pero con menos de 8 o 10 periodos la primera previsión pesa mucho y el error es poco fiable."),
+            ("¿Qué diferencia hay con la media móvil?", "La media móvil da el mismo peso a los últimos N periodos y olvida los demás; el suavizado exponencial tiene en cuenta todos, cada vez con menos peso cuanto más antiguos."),
+        ],
+        "relacionadas": ["media-movil", "crecimiento-ventas-interanual", "punto-pedido-stock-seguridad", "regresion-lineal"],
+    },
+    {
+        "slug": "coste-gestion-pedido-compra",
+        "titulo": "Calculadora del coste de tramitar un pedido de compra",
+        "titulo_seo": "Cuánto cuesta gestionar cada pedido de compra: coste por pedido del departamento de compras",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto cuesta tramitar cada pedido de compra con el sueldo del equipo, el tiempo que dedica y los demás gastos, y su peso sobre el importe.",
+        "palabras": ["coste de un pedido de compra", "coste de emision de pedido", "coste por pedido compras", "coste de gestion de pedidos", "coste de pedido eoq", "coste del proceso de compras"],
+        "intro": "Pon cuántas personas tramitan pedidos, lo que cuesta cada una a la empresa al año y qué parte de su tiempo dedica a ello. Suma los demás gastos del proceso (programa, banco, papeles) y los pedidos que hacéis al año.",
+        "campos": [
+            {"id": "np", "etiqueta": "Personas que tramitan pedidos", "valor": 2, "paso": "any", "min": 0},
+            {"id": "cp", "etiqueta": "Coste anual de cada persona para la empresa", "valor": 32000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pt", "etiqueta": "Parte de su tiempo dedicada a los pedidos", "valor": 60, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "og", "etiqueta": "Otros gastos anuales del proceso (programa, banco, envíos…)", "valor": 6000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pa", "etiqueta": "Pedidos de compra al año", "valor": 2400, "paso": "any", "min": 0},
+            {"id": "im", "etiqueta": "Importe medio de cada pedido (opcional)", "valor": 500, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var np = +v.np || 0, cp = +v.cp || 0, pt = +v.pt || 0, og = +v.og || 0, pa = +v.pa, im = +v.im || 0;
+if (!(pa > 0)) return "Pon cuántos pedidos de compra hacéis al año.";
+if (pt > 100) return "La parte del tiempo no puede pasar del 100 %.";
+var cpers = np * cp * pt / 100, tot = cpers + og, cu = tot / pa;
+var r = [["Coste de tramitar cada pedido", cu, "eur"], ["Coste anual del proceso", tot, "eur"], ["De ello, en personal", cpers, "eur"], ["De ello, otros gastos", og, "eur"]];
+if (np > 0 && pt > 0) r.push(["Pedidos al año por persona a tiempo completo", pa / (np * pt / 100), "num"]);
+if (im > 0) r.push(["Coste de gestión sobre el importe del pedido", cu / im * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste de tramitar un pedido de compra reúne todo lo que cuesta el proceso en un año (pedir presupuestos, emitir el pedido, seguirlo, recibirlo y revisar la factura) y lo reparte entre los pedidos:</p>
+<code class="formula">coste anual = personas × coste por persona × % de tiempo + otros gastos<br>coste por pedido = coste anual ÷ pedidos al año</code>
+<p>El coste por persona es el coste para la empresa: el sueldo bruto más la cotización a la Seguridad Social que paga la empresa.</p>
+<h2>Ejemplo</h2>
+<p>Dos personas que cuestan 32.000 € cada una dedican el 60 % de su tiempo a los pedidos: 2 × 32.000 × 0,6 = 38.400 €. Con 6.000 € de otros gastos, el proceso cuesta 44.400 € al año. Con 2.400 pedidos, cada uno sale a <strong>18,50 €</strong>. Si un pedido medio es de 500 €, la gestión supone un 3,7 % de su importe.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el coste por pedido es alto frente al importe, agrupa pedidos pequeños, usa pedidos abiertos o catálogos con proveedores habituales, o automatiza la tramitación. Este coste es el «coste de pedido» que se usa en la fórmula del lote económico (EOQ) para decidir cuánto pedir cada vez.</p>
+""",
+        "faq": [
+            ("¿Qué incluyo en otros gastos?", "La parte del programa de compras o del ERP, las comisiones bancarias de los pagos, los envíos de documentos y cualquier gasto que solo exista por tramitar pedidos."),
+            ("¿Cómo sé qué parte del tiempo dedican?", "Pregunta al equipo o mide una semana normal. Una estimación razonable basta: el resultado es para tomar decisiones, no para la contabilidad."),
+            ("¿Cuánto suele costar un pedido?", "Varía mucho según la empresa y lo automatizado que esté el proceso. Lo útil es calcular el tuyo y ver cómo cambia al agrupar pedidos o automatizar."),
+        ],
+        "relacionadas": ["lote-economico-pedido-eoq", "cantidad-economica-pedido", "coste-total-compra-proveedor", "precio-servicio-coste-hora"],
+    },
 ]

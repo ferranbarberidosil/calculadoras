@@ -7169,4 +7169,56 @@ return res;
         ],
         "relacionadas": ["ecuacion-circunferencia", "distancia-punto-recta", "interseccion-dos-rectas", "ecuacion-segundo-grado"],
     },
+    {
+        "slug": "angulo-entre-planos",
+        "titulo": "Calculadora del ángulo entre dos planos o entre una recta y un plano",
+        "titulo_seo": "Ángulo entre dos planos y ángulo entre una recta y un plano en el espacio",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el ángulo entre dos planos con sus vectores normales, o entre una recta y un plano, y dice si son paralelos o perpendiculares.",
+        "palabras": ["angulo entre dos planos", "angulo entre recta y plano", "angulo entre planos formula", "planos perpendiculares", "recta paralela a un plano", "geometria en el espacio angulos"],
+        "intro": "Elige qué quieres comparar. De cada plano Ax + By + Cz + D = 0 solo hacen falta A, B y C (su vector normal); de la recta, su vector director.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "pp", "opciones": [("pp", "Ángulo entre dos planos"), ("rp", "Ángulo entre una recta y un plano")]},
+            {"id": "a1", "etiqueta": "A del primer plano", "valor": 1, "paso": "any", "segun": {"modo": {"pp": "A del primer plano", "rp": "Componente x del vector director de la recta"}}},
+            {"id": "b1", "etiqueta": "B del primer plano", "valor": 1, "paso": "any", "segun": {"modo": {"pp": "B del primer plano", "rp": "Componente y del vector director de la recta"}}},
+            {"id": "c1", "etiqueta": "C del primer plano", "valor": 1, "paso": "any", "segun": {"modo": {"pp": "C del primer plano", "rp": "Componente z del vector director de la recta"}}},
+            {"id": "a2", "etiqueta": "A del segundo plano", "valor": 2, "paso": "any", "segun": {"modo": {"pp": "A del segundo plano", "rp": "A del plano"}}},
+            {"id": "b2", "etiqueta": "B del segundo plano", "valor": -1, "paso": "any", "segun": {"modo": {"pp": "B del segundo plano", "rp": "B del plano"}}},
+            {"id": "c2", "etiqueta": "C del segundo plano", "valor": 1, "paso": "any", "segun": {"modo": {"pp": "C del segundo plano", "rp": "C del plano"}}},
+        ],
+        "calculo": r"""
+var p = [+v.a1 || 0, +v.b1 || 0, +v.c1 || 0], q = [+v.a2 || 0, +v.b2 || 0, +v.c2 || 0];
+var m1 = Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]), m2 = Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2]);
+var rp = v.modo === "rp";
+if (!(m1 > 0)) return rp ? "El vector director de la recta no puede ser (0, 0, 0)." : "A, B y C del primer plano no pueden ser 0 a la vez.";
+if (!(m2 > 0)) return "A, B y C del " + (rp ? "plano" : "segundo plano") + " no pueden ser 0 a la vez.";
+var pe = p[0] * q[0] + p[1] * q[1] + p[2] * q[2], k = Math.min(1, Math.abs(pe) / (m1 * m2));
+var ang = (rp ? Math.asin(k) : Math.acos(k)) * 180 / Math.PI;
+var cx = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], par = Math.sqrt(cx[0] * cx[0] + cx[1] * cx[1] + cx[2] * cx[2]) < 1e-9 * m1 * m2, perp = Math.abs(pe) < 1e-9 * m1 * m2;
+var pos;
+if (rp) pos = perp ? "La recta es paralela al plano (o está contenida en él)" : (par ? "La recta es perpendicular al plano" : "La recta corta al plano de forma oblicua");
+else pos = par ? "Los planos son paralelos (o el mismo plano)" : (perp ? "Los planos son perpendiculares" : "Los planos se cortan de forma oblicua");
+var g = Math.floor(ang + 1e-9), mi = Math.floor((ang - g) * 60 + 1e-9), s = Math.round(((ang - g) * 60 - mi) * 60);
+if (s === 60) { s = 0; mi++; } if (mi === 60) { mi = 0; g++; }
+return [["Ángulo (grados)", ang, "num"], ["Ángulo en grados, minutos y segundos", g + "° " + mi + "′ " + s + "″", "texto"], ["Ángulo (radianes)", ang * Math.PI / 180, "num"], ["Posición", pos, "texto"], ["Producto escalar de los vectores", pe, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ángulo entre dos planos es el ángulo agudo que forman sus vectores normales n₁ = (A₁, B₁, C₁) y n₂ = (A₂, B₂, C₂). Se saca del producto escalar:</p>
+<code class="formula">cos α = |n₁ · n₂| ÷ (|n₁| × |n₂|)</code>
+<p>Entre una recta de vector director u y un plano de normal n, el ángulo es el complementario del que forman u y n, así que se usa el seno:</p>
+<code class="formula">sen α = |u · n| ÷ (|u| × |n|)</code>
+<p>Si el producto escalar es 0, los planos son perpendiculares (o la recta es paralela al plano). Si los vectores son proporcionales, los planos son paralelos (o la recta es perpendicular al plano).</p>
+<h2>Ejemplo</h2>
+<p>Para los planos x + y + z = 0 y 2x − y + z = 5: n₁ · n₂ = 2 − 1 + 1 = 2, |n₁| = √3 y |n₂| = √6. Entonces cos α = 2 ÷ √18 ≈ 0,4714 y α ≈ <strong>61,87°</strong>. Para la recta de dirección (1, 2, 2) y el plano x + y + z = 0: sen α = 5 ÷ (3 × √3) ≈ 0,9623, así que α ≈ <strong>74,21°</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado siempre está entre 0° y 90°, porque se toma el ángulo agudo. El término D de los planos no influye en el ángulo: solo mueve el plano sin girarlo. Si tienes la recta como dos puntos, su vector director es la resta de uno menos el otro.</p>
+""",
+        "faq": [
+            ("¿Por qué no me pide el término D?", "Porque D solo desplaza el plano en paralelo; el ángulo depende únicamente de su orientación, que la da el vector normal (A, B, C)."),
+            ("¿Cómo saco el vector director de una recta?", "Si la tienes en forma continua (x − x₀)/u₁ = (y − y₀)/u₂ = (z − z₀)/u₃, es (u₁, u₂, u₃). Si tienes dos puntos, réstalos."),
+            ("¿Qué significa un ángulo de 0° entre recta y plano?", "Que la recta es paralela al plano o está contenida en él: no lo atraviesa."),
+        ],
+        "relacionadas": ["angulo-entre-dos-rectas", "producto-escalar-vectores", "distancia-punto-plano", "ecuacion-plano-tres-puntos"],
+    },
 ]
