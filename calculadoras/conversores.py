@@ -5140,4 +5140,80 @@ return [["Grados API", api, "num"], ["Gravedad específica a 60 °F", sg, "num"]
         ],
         "relacionadas": ["litros-a-barriles-petroleo", "densidad-kg-m3-g-cm3", "grados-brix-densidad", "litros-a-kilos"],
     },
+    {
+        "slug": "pulgadas-tuberia-a-milimetros",
+        "titulo": "Pulgadas de tubería a milímetros: medida real de un tubo de 1/2, 3/4 o 1 pulgada",
+        "titulo_seo": "Medidas de tubería en pulgadas a mm: diámetro exterior, DN y rosca de 1/2\", 3/4\", 1\"…",
+        "categoria": "conversores",
+        "descripcion": "Convierte la medida en pulgadas de una tubería o una rosca de gas (1/2\", 3/4\", 1\"…) a su diámetro real en milímetros, su DN y los hilos por pulgada.",
+        "palabras": ["pulgadas tuberia a mm", "1/2 pulgada tuberia mm", "3/4 pulgada en mm tuberia", "medida rosca gas", "diametro nominal dn pulgadas", "tabla tuberias pulgadas milimetros"],
+        "intro": "Elige la medida en pulgadas del tubo o de la rosca. Te dice cuánto mide de verdad por fuera, que no coincide con multiplicar por 25,4.",
+        "campos": [
+            {"id": "m", "etiqueta": "Medida en pulgadas", "tipo": "opciones", "valor": "12", "opciones": [("18", "1/8\""), ("14", "1/4\""), ("38", "3/8\""), ("12", "1/2\""), ("34", "3/4\""), ("1", "1\""), ("114", "1 1/4\""), ("112", "1 1/2\""), ("2", "2\""), ("212", "2 1/2\""), ("3", "3\""), ("4", "4\"")]},
+        ],
+        "calculo": r"""
+var t = {"18": [0.125, 6, 10.2, 2.0, 9.728, 28], "14": [0.25, 8, 13.5, 2.3, 13.157, 19], "38": [0.375, 10, 17.2, 2.3, 16.662, 19],
+         "12": [0.5, 15, 21.3, 2.6, 20.955, 14], "34": [0.75, 20, 26.9, 2.6, 26.441, 14], "1": [1, 25, 33.7, 3.2, 33.249, 11],
+         "114": [1.25, 32, 42.4, 3.2, 41.910, 11], "112": [1.5, 40, 48.3, 3.2, 47.803, 11], "2": [2, 50, 60.3, 3.6, 59.614, 11],
+         "212": [2.5, 65, 76.1, 3.6, 75.184, 11], "3": [3, 80, 88.9, 4.0, 87.884, 11], "4": [4, 100, 114.3, 4.5, 113.030, 11]}[v.m];
+if (!t) return "Elige una medida de la lista.";
+return [["Diámetro exterior del tubo de acero (mm)", t[2], "num"], ["Diámetro nominal", "DN " + t[1], "texto"],
+        ["Espesor de pared, serie media (mm)", t[3], "num"], ["Diámetro interior aproximado (mm)", t[2] - 2 * t[3], "num"],
+        ["Diámetro exterior de la rosca de gas (mm)", t[4], "num"], ["Hilos por pulgada de la rosca", t[5], "int"],
+        ["Paso de la rosca (mm)", 25.4 / t[5], "num"], ["Si multiplicaras por 25,4 (mm, no es la medida real)", t[0] * 25.4, "num"]];
+""",
+        "explicacion": """
+<h2>Por qué un tubo de 1/2 pulgada no mide 12,7 mm</h2>
+<p>Las pulgadas de las tuberías y de las roscas de gas no son una medida real: son un nombre heredado de los antiguos tubos de hierro, que se designaban por su diámetro interior aproximado. Hoy el diámetro exterior es fijo para cada medida y lo que cambia según la serie es el grosor de la pared. Por eso un tubo de 1/2" mide por fuera unos 21,3 mm.</p>
+<p>Las medidas de la tabla son las de los tubos de acero roscables de las normas ISO 65 y EN 10255 (serie media) y las roscas de gas «BSP» de las normas ISO 7 e ISO 228, que son las habituales en España y en Europa.</p>
+<code class="formula">diámetro interior ≈ diámetro exterior − 2 × espesor<br>paso de la rosca = 25,4 ÷ hilos por pulgada</code>
+<h2>Ejemplo</h2>
+<p>Una rosca de 3/4" corresponde a un tubo de acero DN 20 con <strong>26,9 mm</strong> de diámetro exterior y 2,6 mm de pared, unos 21,7 mm por dentro. Su rosca mide 26,44 mm por fuera y tiene 14 hilos por pulgada (paso de 1,81 mm).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los tubos de cobre, multicapa, PVC y polietileno se venden por su diámetro exterior en milímetros, no en pulgadas; lo que va en pulgadas son sus racores y roscas. Como referencia aproximada, una toma de 1/2" suele conectarse con cobre de 15 mm o multicapa de 16 a 20 mm. Para medir una rosca, mide el diámetro exterior de la rosca macho y compáralo con la tabla.</p>
+""",
+        "faq": [
+            ("¿Cuántos mm es una tubería de 1/2 pulgada?", "El tubo de acero de 1/2\" (DN 15) mide 21,3 mm de diámetro exterior, y la rosca de gas de 1/2\" unos 20,96 mm por fuera."),
+            ("¿Cuántos mm es 3/4 de pulgada en fontanería?", "Unos 26,9 mm de diámetro exterior en el tubo y 26,44 mm en la rosca, no 19 mm."),
+            ("¿Qué es el DN de una tubería?", "El diámetro nominal: un número sin unidades que identifica la medida, más o menos el diámetro interior en milímetros. DN 15 equivale a 1/2\" y DN 25 a 1\"."),
+        ],
+        "relacionadas": ["pulgadas-a-milimetros", "cm-pulgadas", "diametro-tuberia-riego", "velocidad-agua-tuberia-caudal"],
+    },
+    {
+        "slug": "grados-proof-alcohol",
+        "titulo": "Grados proof a porcentaje de alcohol y al revés",
+        "titulo_seo": "Proof a % vol: convierte los grados proof americanos y británicos a grados de alcohol",
+        "categoria": "conversores",
+        "descripcion": "Convierte los grados proof de una botella de whisky, ron o vodka (americanos o británicos) a porcentaje de alcohol en volumen (% vol) y al revés.",
+        "palabras": ["proof a grados", "proof alcohol", "80 proof cuantos grados", "100 proof porcentaje", "grados proof whisky", "us proof uk proof"],
+        "intro": "Elige qué dato tienes y pon el número que aparece en la etiqueta.",
+        "campos": [
+            {"id": "de", "etiqueta": "Dato que tengo", "tipo": "opciones", "valor": "us", "opciones": [("us", "Grados proof de Estados Unidos"), ("uk", "Grados proof británicos (antiguos)"), ("abv", "Porcentaje de alcohol (% vol)")]},
+            {"id": "x", "etiqueta": "Grados proof", "valor": 80, "paso": "any", "min": 0, "segun": {"de": {"us": "Grados proof", "uk": "Grados proof británicos", "abv": "Alcohol en volumen (% vol)"}}},
+        ],
+        "calculo": r"""
+var x = +v.x, abv;
+if (!(x >= 0)) return "Pon un número positivo.";
+if (v.de === "us") abv = x / 2; else if (v.de === "uk") abv = x * 4 / 7; else abv = x;
+if (abv > 100) return "Ese valor supera el 100 % de alcohol: revisa el número.";
+return [["Alcohol en volumen (% vol)", abv, "pct"], ["Grados proof de Estados Unidos", abv * 2, "num"], ["Grados proof británicos", abv * 7 / 4, "num"],
+        ["Alcohol puro en una botella de 70 cl (ml)", abv * 7, "num"], ["Gramos de alcohol en una copa de 4 cl", 40 * abv / 100 * 0.789, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El proof es una forma antigua de indicar la graduación. En Estados Unidos es simplemente el doble del porcentaje de alcohol en volumen. En el sistema británico, que ya no se usa en las etiquetas pero aparece en libros y botellas antiguas, 100 proof equivalían a unos 57,1 % vol:</p>
+<code class="formula">% vol = proof americano ÷ 2<br>% vol = proof británico × 4 ÷ 7</code>
+<p>Para los gramos de alcohol se usa la densidad del etanol, 0,789 g/ml.</p>
+<h2>Ejemplo</h2>
+<p>Un whisky de 80 proof americanos tiene <strong>40 % vol</strong>, que en el sistema británico serían 70 proof. Un ron «overproof» de 151 proof tiene 75,5 % vol.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En Europa las etiquetas indican el porcentaje en volumen (% vol), que es lo mismo que los «grados» que se usan en España. El proof sigue apareciendo en botellas para el mercado de Estados Unidos. La palabra viene de una antigua prueba: si la pólvora mojada con el licor todavía ardía, el licor estaba «probado».</p>
+""",
+        "faq": [
+            ("¿Cuántos grados tiene un licor de 80 proof?", "40 % vol, que son los 40 grados habituales del whisky, el vodka o la ginebra."),
+            ("¿Cuántos grados son 100 proof?", "En Estados Unidos, 50 % vol. En el antiguo sistema británico, unos 57,1 % vol."),
+            ("¿Es lo mismo grados que % vol?", "Sí: en España, «40 grados» quiere decir un 40 % de alcohol en volumen."),
+        ],
+        "relacionadas": ["licor-casero-graduacion", "alcohol-en-sangre", "litros-a-kilos", "dilucion-concentracion"],
+    },
 ]

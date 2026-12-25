@@ -5541,4 +5541,82 @@ return [["Huevos", hu, "num"], ["Huevos redondeando", Math.max(1, Math.round(hu)
         ],
         "relacionadas": ["bizcocho-molde-cantidades", "escalar-receta", "galletas-caseras-cantidades", "mantequilla-aceite"],
     },
+    {
+        "slug": "tarta-de-queso-molde-cantidades",
+        "titulo": "Ingredientes de la tarta de queso al horno según el tamaño del molde",
+        "titulo_seo": "Tarta de queso al horno: cantidades de queso, huevos, nata y azúcar según el molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánto queso crema, huevos, nata, azúcar y harina necesitas para una tarta de queso al horno según el diámetro o las medidas de tu molde.",
+        "palabras": ["tarta de queso cantidades molde", "tarta de queso molde 20 cm", "tarta de queso molde 26 cm", "cuanto queso para tarta de queso", "tarta de queso la viña cantidades", "tarta de queso al horno ingredientes"],
+        "intro": "Elige si tu molde es redondo o rectangular y pon sus medidas. Te dice las cantidades para una tarta de queso cremosa al horno, de unos 5 cm de alto, y un tiempo de horno orientativo.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma del molde", "tipo": "opciones", "valor": "red", "opciones": [("red", "Redondo"), ("rec", "Rectangular o cuadrado")]},
+            {"id": "d", "etiqueta": "Diámetro del molde", "valor": 24, "paso": "any", "min": 0, "unidad": "cm", "segun": {"f": {"red": "Diámetro del molde", "rec": "Largo del molde"}}},
+            {"id": "a", "etiqueta": "Ancho del molde", "valor": 20, "paso": "any", "min": 0, "unidad": "cm", "segun": {"f": {"red": None}}},
+        ],
+        "calculo": r"""
+var d = +v.d, a = +v.a, area;
+if (v.f === "rec") { if (!(d > 0 && a > 0)) return "Pon el largo y el ancho del molde."; area = d * a; }
+else { if (!(d > 0)) return "Pon el diámetro del molde."; area = Math.PI * d * d / 4; }
+var k = area / (Math.PI * 144), hu = 5 * k;
+return [["Queso crema (g)", 1000 * k, "int"], ["Huevos", hu, "num"], ["Huevos redondeando", Math.max(1, Math.round(hu)), "int"],
+        ["Nata para montar, 35 % de grasa (ml)", 400 * k, "int"], ["Azúcar (g)", 250 * k, "int"], ["Harina de trigo (g)", 15 * k, "int"],
+        ["Raciones (aprox.)", Math.max(1, Math.round(10 * k)), "int"], ["Respecto a un molde redondo de 24 cm", k, "num"],
+        ["Horno", "Precalentado a 200 °C, calor arriba y abajo; " + (k < 0.6 ? "unos 30-40 minutos" : (k < 1.3 ? "unos 45-55 minutos" : "unos 55-70 minutos")) + ", hasta que esté dorada y el centro tiemble", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se parte de una tarta de queso al horno para un molde redondo de 24 cm de diámetro y se escalan las cantidades según la superficie de tu molde, para que la tarta salga con la misma altura:</p>
+<code class="formula">factor = superficie de tu molde ÷ superficie de un molde de 24 cm (452 cm²)<br>receta base: 1 kg de queso crema, 5 huevos, 400 ml de nata para montar, 250 g de azúcar y 15 g de harina</code>
+<p>La superficie de un molde redondo es π × diámetro² ÷ 4, y la de uno rectangular, largo × ancho.</p>
+<h2>Ejemplo</h2>
+<p>Para un molde de 20 cm, el factor es 20² ÷ 24² = 0,69: <strong>694 g de queso crema</strong>, 3 o 4 huevos (3,5), 278 ml de nata, 174 g de azúcar y 10 g de harina. Para uno de 26 cm, el factor es 1,17: 1.174 g de queso y 6 huevos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Forra el molde con papel de horno arrugado que sobresalga por los bordes, porque la tarta sube mucho y luego baja. Está hecha cuando por fuera está cuajada y dorada pero el centro todavía tiembla al mover el molde: termina de cuajarse al enfriar. Déjala enfriar a temperatura ambiente y luego unas horas en la nevera antes de cortarla. Cada horno es distinto: el tiempo es orientativo.</p>
+""",
+        "faq": [
+            ("¿Cuánto queso lleva una tarta de queso de 22 cm?", "Unos 840 g de queso crema con esta receta, porque la superficie de un molde de 22 cm es el 84 % de la de uno de 24 cm."),
+            ("¿Por qué se agrieta la tarta de queso?", "Suele ser por batir demasiado y meter aire, por un horno muy fuerte o por un enfriamiento brusco. En la tarta tipo «quemada», en cambio, las grietas y el color oscuro son parte del estilo."),
+            ("¿Se puede hacer sin harina?", "Sí: la harina solo ayuda a que cuaje. Sin ella queda aún más cremosa; también puedes cambiarla por la misma cantidad de maicena."),
+        ],
+        "relacionadas": ["cambiar-molde-receta", "bizcocho-molde-cantidades", "flan-casero-cantidades", "raciones-tarta"],
+    },
+    {
+        "slug": "cantidad-guacamole-personas",
+        "titulo": "Cuántos aguacates para hacer guacamole según las personas",
+        "titulo_seo": "Guacamole para X personas: aguacates, tomate, cebolla, lima y nachos",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántos aguacates, tomate, cebolla, limas, cilantro y nachos comprar para hacer guacamole casero según las personas, como aperitivo o acompañamiento.",
+        "palabras": ["cuantos aguacates para guacamole", "guacamole para 10 personas", "guacamole cantidades", "cuanto guacamole por persona", "guacamole casero ingredientes", "nachos con guacamole personas"],
+        "intro": "Pon cuántas personas sois y cómo vais a comer el guacamole: como aperitivo con nachos o para acompañar tacos, fajitas o burritos.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas", "valor": 6, "paso": 1, "min": 1},
+            {"id": "uso", "etiqueta": "Cómo se va a comer", "tipo": "opciones", "valor": "ape", "opciones": [("ape", "Aperitivo con nachos"), ("aco", "Para acompañar tacos, fajitas o burritos"), ("mucho", "Fiesta con mucho picoteo (poco por persona)")]},
+        ],
+        "calculo": r"""
+var p = Math.round(+v.p);
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+var g = {ape: 70, aco: 50, mucho: 40}[v.uso] || 70, pulpa = p * g, ag = pulpa / 140;
+var res = [["Aguacates medianos", Math.max(1, Math.ceil(ag)), "int"], ["Pulpa de aguacate (g)", pulpa, "int"],
+           ["Tomate (g)", pulpa * 0.2, "int"], ["Cebolla (g)", pulpa * 0.1, "int"], ["Limas o limones", Math.max(1, Math.ceil(ag / 2)), "int"],
+           ["Cilantro fresco (g)", Math.max(3, pulpa * 0.02), "int"], ["Guacamole total (g, aprox.)", pulpa * 1.35, "int"]];
+if (v.uso !== "aco") res.push(["Nachos (g)", p * (v.uso === "ape" ? 40 : 25), "int"], ["Bolsas de nachos de 200 g", Math.ceil(p * (v.uso === "ape" ? 40 : 25) / 200), "int"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un aguacate mediano (tipo Hass, unos 200 g) da unos 140 g de pulpa. Se cuentan unos 70 g de pulpa por persona como aperitivo, 50 g si acompaña otro plato y 40 g en una fiesta con mucha más comida. El resto de ingredientes se calcula sobre la pulpa:</p>
+<code class="formula">aguacates = personas × gramos de pulpa ÷ 140 (redondeando hacia arriba)<br>tomate = 20 % de la pulpa · cebolla = 10 % · cilantro = 2 % · 1 lima por cada 2 aguacates</code>
+<h2>Ejemplo</h2>
+<p>Para 6 personas como aperitivo hacen falta 420 g de pulpa: <strong>3 aguacates</strong>, 84 g de tomate (medio tomate), 42 g de cebolla, 2 limas y un puñado de cilantro. Salen unos 570 g de guacamole y conviene tener 240 g de nachos (2 bolsas).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Compra los aguacates unos días antes si están duros: cuando ceden un poco al apretarlos están en su punto. El zumo de lima evita que se oscurezca enseguida; si lo preparas con antelación, cúbrelo con film en contacto con la superficie y guárdalo en la nevera. Si te gusta picante, añade medio chile jalapeño o serrano por cada 2 aguacates.</p>
+""",
+        "faq": [
+            ("¿Cuántos aguacates hacen falta para 10 personas?", "Como aperitivo, unos 5 aguacates medianos; si el guacamole acompaña tacos o fajitas, con 4 suele bastar."),
+            ("¿Cómo evitar que el guacamole se ponga negro?", "Con zumo de lima o limón y cubriéndolo con film pegado a la superficie para que no le dé el aire. Aun así, es mejor hacerlo el mismo día."),
+            ("¿Cuánta pulpa tiene un aguacate?", "Un aguacate Hass mediano de unos 200 g tiene unos 140 g de pulpa; el resto es el hueso y la piel."),
+        ],
+        "relacionadas": ["cantidad-tapas-por-persona", "canapes-por-persona", "escalar-receta"],
+    },
 ]

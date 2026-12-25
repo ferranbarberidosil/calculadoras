@@ -5586,4 +5586,50 @@ return res;
         ],
         "relacionadas": ["marco-plantacion", "germinacion-semillas-siembra", "densidad-siembra-cultivos", "calendario-siembra-cosecha"],
     },
+    {
+        "slug": "malla-antihierbas-rollos",
+        "titulo": "Cuántos rollos de malla antihierbas necesito",
+        "titulo_seo": "Malla antihierbas: rollos, metros y piquetas para cubrir una zona del jardín",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos rollos de malla o tela antihierbas, cuántas tiras y cuántas piquetas necesitas para cubrir una zona del jardín o del huerto, con el solape.",
+        "palabras": ["malla antihierbas cuantos rollos", "malla antihierbas metros", "tela antihierbas calcular", "piquetas malla antihierbas", "geotextil jardin cantidad", "solape malla antihierbas"],
+        "intro": "Pon el largo y el ancho de la zona que quieres cubrir y las medidas del rollo que vas a comprar. Las tiras se ponen a lo largo, con un solape entre ellas.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo de la zona", "valor": 10, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "a", "etiqueta": "Ancho de la zona", "valor": 6, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "w", "etiqueta": "Ancho del rollo", "valor": 1.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "r", "etiqueta": "Largo del rollo", "valor": 25, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "s", "etiqueta": "Solape entre tiras", "valor": 10, "paso": "any", "min": 0, "unidad": "cm"},
+            {"id": "sep", "etiqueta": "Separación entre piquetas", "valor": 1, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var L = +v.l, A = +v.a, w = +v.w, R = +v.r, s = (+v.s || 0) / 100, sep = +v.sep;
+if (!(L > 0 && A > 0)) return "Pon el largo y el ancho de la zona.";
+if (!(w > 0 && R > 0)) return "Pon el ancho y el largo del rollo.";
+if (!(s < w)) return "El solape tiene que ser menor que el ancho del rollo.";
+if (!(sep > 0)) return "Pon la separación entre piquetas.";
+var n = A <= w ? 1 : Math.ceil((A - s) / (w - s)), m = n * L;
+var porRollo = Math.floor(R / L), rollos = porRollo >= 1 ? Math.ceil(n / porRollo) : Math.ceil(m / R);
+var piq = Math.ceil(2 * (L + A) / sep) + (n - 1) * Math.ceil(L / sep);
+return [["Rollos", rollos, "int"], ["Tiras", n, "int"], ["Metros de malla", m, "num"], ["Superficie a cubrir (m²)", L * A, "num"],
+        ["Malla comprada (m²)", rollos * R * w, "num"], ["Piquetas o grapas", piq, "int"],
+        ["Tiras enteras que salen de cada rollo", porRollo, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La malla se extiende en tiras a lo largo de la zona. Cada tira nueva tapa el solape de la anterior, así que cada una cubre el ancho del rollo menos el solape:</p>
+<code class="formula">tiras = (ancho de la zona − solape) ÷ (ancho del rollo − solape), redondeando hacia arriba<br>rollos = tiras ÷ tiras enteras que salen de un rollo<br>piquetas = perímetro ÷ separación + una fila en cada solape</code>
+<p>Se cuentan tiras enteras de cada rollo para que no haya empalmes a lo largo; si la zona es más larga que el rollo, se calcula por metros.</p>
+<h2>Ejemplo</h2>
+<p>Para una zona de 10 × 6 m con rollos de 1,5 × 25 m y 10 cm de solape: (6 − 0,1) ÷ (1,5 − 0,1) = 4,2, así que hacen falta 5 tiras de 10 m. Cada rollo da 2 tiras enteras: <strong>3 rollos</strong>. Con piquetas cada metro, 32 en el perímetro y 40 en los solapes: 72 piquetas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Deja 10 o 20 cm de solape entre tiras (más en terrenos con pendiente o con hierbas muy invasoras como la grama) y entierra o dobla los bordes. Antes de ponerla, quita las hierbas y nivela el terreno. Si la vas a cubrir con grava o corteza, la capa protege la malla del sol y dura muchos más años.</p>
+""",
+        "faq": [
+            ("¿Cuánto solape hay que dejar en la malla antihierbas?", "Entre 10 y 20 cm entre tiras. En zonas con mucha hierba o con pendiente, mejor 20 cm."),
+            ("¿Cuántas piquetas lleva la malla antihierbas?", "Una cada metro más o menos en los bordes y a lo largo de cada solape. Con viento o en pendiente, ponlas más juntas."),
+            ("¿Qué gramaje de malla elegir?", "Para huerto y jardín se usan mallas de 90 a 130 g/m²; si va a haber paso de personas o va bajo grava, mejor de 130 g/m² o más."),
+        ],
+        "relacionadas": ["acolchado-mulching-volumen", "grava-arena-m3-toneladas", "cesped-artificial-rollos-arena", "plastico-invernadero-tunel"],
+    },
 ]
