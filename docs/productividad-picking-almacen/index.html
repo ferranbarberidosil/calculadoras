@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productividad del picking: líneas por hora, horas y personas necesarias en el almacén | TodoCalcula</title>
+<meta name="description" content="Calcula cuántas personas necesitas para preparar los pedidos del día en el almacén según las líneas por pedido y las líneas por hora, y el coste por pedido.">
+<link rel="canonical" href="https://todocalcula.es/productividad-picking-almacen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Productividad del picking: líneas por hora, horas y personas necesarias en el almacén | TodoCalcula">
+<meta property="og:description" content="Calcula cuántas personas necesitas para preparar los pedidos del día en el almacén según las líneas por pedido y las líneas por hora, y el coste por pedido.">
+<meta property="og:url" content="https://todocalcula.es/productividad-picking-almacen/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de personas necesarias para el picking del almacén", "url": "https://todocalcula.es/productividad-picking-almacen/", "description": "Calcula cuántas personas necesitas para preparar los pedidos del día en el almacén según las líneas por pedido y las líneas por hora, y el coste por pedido.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas líneas por hora es normal?", "acceptedAnswer": {"@type": "Answer", "text": "Varía mucho: desde unas pocas decenas en almacenes con grandes distancias o productos voluminosos hasta varios cientos con sistemas automáticos. Lo mejor es medir la tuya."}}, {"@type": "Question", "name": "¿Qué es el tiempo productivo?", "acceptedAnswer": {"@type": "Answer", "text": "La parte de la jornada que se dedica de verdad a preparar pedidos. Las pausas, los desplazamientos sin carga, las esperas y otras tareas lo reducen."}}, {"@type": "Question", "name": "¿Por qué cuento líneas y no unidades?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la mayor parte del tiempo se va en llegar a cada ubicación. Coger 1 o 5 unidades del mismo hueco cuesta casi lo mismo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de personas necesarias para el picking del almacén", "item": "https://todocalcula.es/productividad-picking-almacen/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora de personas necesarias para el picking del almacén</span></nav>
+  <h1>Calculadora de personas necesarias para el picking del almacén</h1>
+  <p class="intro">Pon cuántos pedidos preparas al día, cuántas líneas (referencias distintas) tiene de media cada pedido y cuántas líneas prepara una persona en una hora. Ajusta la jornada, el tiempo realmente productivo y el coste por hora.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ped"><span class="et">Pedidos al día</span><input type="number" inputmode="decimal" step="any" min="0" id="ped" name="ped" value="400"></label><label class="campo" for="lin"><span class="et">Líneas por pedido (media)</span><input type="number" inputmode="decimal" step="any" min="0" id="lin" name="lin" value="3.5"></label><label class="campo" for="lph"><span class="et">Líneas que prepara una persona por hora</span><input type="number" inputmode="decimal" step="any" min="0" id="lph" name="lph" value="80"></label><label class="campo" for="h"><span class="et">Horas de la jornada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="8"><span>h</span></div></label><label class="campo" for="ef"><span class="et">Tiempo productivo de la jornada</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="1" max="100" id="ef" name="ef" value="85"><span>%</span></div><small>Lo que queda tras pausas, reuniones, esperas y otras tareas.</small></label><label class="campo" for="ch"><span class="et">Coste de una hora de trabajo (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="ch" name="ch" value="18"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>En un almacén, una <em>línea</em> es cada referencia distinta de un pedido: un pedido con 3 productos distintos tiene 3 líneas, aunque lleve varias unidades de cada uno. La productividad se mide en líneas por hora:</p>
+<code class="formula">líneas al día = pedidos × líneas por pedido<br>horas necesarias = líneas ÷ líneas por hora ÷ % de tiempo productivo<br>personas = horas necesarias ÷ horas de la jornada (redondeando hacia arriba)</code>
+<h2>Ejemplo</h2>
+<p>400 pedidos con 3,5 líneas de media son 1.400 líneas. A 80 líneas por hora hacen falta 17,5 horas de picking; con un 85 % de tiempo productivo, unas 20,6 horas de trabajo. Con jornadas de 8 horas salen 2,57 personas, es decir, <strong>3 personas</strong>. A 18 € la hora, la preparación cuesta 3 × 8 × 18 ÷ 400 = <strong>1,08 € por pedido</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La productividad depende mucho de cómo esté organizado el almacén: las distancias, si se prepara por pedido o por oleadas y si hay ayudas como lectores o carros. Mide la tuya con unos días de datos reales. La ocupación con personas enteras indica cuánta capacidad sobra: si está muy por debajo del 100 %, ese tiempo puede dedicarse a reponer, ubicar o recibir mercancía. Si tienes picos, haz el cálculo con los pedidos del día más fuerte.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cuántas líneas por hora es normal?</summary><p>Varía mucho: desde unas pocas decenas en almacenes con grandes distancias o productos voluminosos hasta varios cientos con sistemas automáticos. Lo mejor es medir la tuya.</p></details><details><summary>¿Qué es el tiempo productivo?</summary><p>La parte de la jornada que se dedica de verdad a preparar pedidos. Las pausas, los desplazamientos sin carga, las esperas y otras tareas lo reducen.</p></details><details><summary>¿Por qué cuento líneas y no unidades?</summary><p>Porque la mayor parte del tiempo se va en llegar a cada ubicación. Coger 1 o 5 unidades del mismo hueco cuesta casi lo mismo.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../capacidad-equipo-horas/"><strong>Capacidad de un equipo en horas</strong><span>Calcula las horas reales que tiene tu equipo en un mes o un sprint, descontando ausencias, reuniones y tiempo que no se dedica al proyecto.</span></a><a class="tarjeta" href="../productividad-por-hora/"><strong>Productividad por hora y por empleado</strong><span>Calcula la productividad de un negocio o equipo: ventas o unidades por hora trabajada y por empleado, y lo que genera cada euro de coste de personal.</span></a><a class="tarjeta" href="../cajas-palet-contenedor/"><strong>Calculadora de cajas por palet y palets por camión</strong><span>Calcula cuántas cajas caben en un europalet o un palet americano, por capa y en total, el peso del palet y cuántas cajas lleva un camión o contenedor.</span></a><a class="tarjeta" href="../coste-hora-real-empleado/"><strong>Coste por hora real de un empleado</strong><span>Calcula cuánto le cuesta a la empresa cada hora trabajada de verdad por un empleado, descontando vacaciones, festivos, ausencias y formación.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ped", "tipo": "numero"}, {"id": "lin", "tipo": "numero"}, {"id": "lph", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "ef", "tipo": "numero"}, {"id": "ch", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+if (!(v.ped > 0) || !(v.lin > 0) || !(v.lph > 0)) return "Pon los pedidos, las líneas por pedido y las líneas por hora.";
+if (!(v.h > 0)) return "Pon las horas de la jornada.";
+var ef = Math.min(100, Math.max(1, v.ef || 100)) / 100, L = v.ped * v.lin, hp = L / v.lph, hpag = hp / ef;
+var per = hpag / v.h, perE = Math.ceil(per - 1e-9);
+var r = [["Personas necesarias", perE, "int"], ["Personas (cálculo exacto)", per, "num"], ["Líneas que preparar al día", L, "num"], ["Horas de picking necesarias", hp, "num"], ["Horas de trabajo con el tiempo no productivo", hpag, "num"], ["Pedidos por persona y hora", v.lph / v.lin * ef, "num"], ["Ocupación del equipo con personas enteras", per / perE * 100, "pct"]];
+if (v.ch > 0) r.push(["Coste de preparación por pedido", perE * v.h * v.ch / v.ped, "eur"], ["Coste por línea", perE * v.h * v.ch / L, "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

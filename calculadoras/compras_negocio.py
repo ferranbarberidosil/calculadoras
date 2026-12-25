@@ -5147,4 +5147,85 @@ return [["Coste total de la mala calidad", crep + pch, "eur"], ["Coste del repro
         ],
         "relacionadas": ["defectos-por-millon-dpmo", "coste-unitario-produccion", "oee-eficiencia-produccion", "mermas-alimentacion"],
     },
+    {
+        "slug": "lote-economico-pedido-eoq",
+        "titulo": "Calculadora del lote económico de pedido (EOQ)",
+        "titulo_seo": "Lote económico de pedido (EOQ o fórmula de Wilson): cuántas unidades pedir",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el lote económico de pedido (EOQ), cuántos pedidos hacer al año, cada cuántos días y el coste anual de pedir y almacenar.",
+        "palabras": ["lote economico de pedido", "eoq calculadora", "formula de wilson", "cantidad optima de pedido", "cuanto pedir al proveedor", "economic order quantity"],
+        "intro": "Pon las unidades que vendes o consumes al año, lo que te cuesta hacer cada pedido (transporte, gestión) y lo que cuesta tener una unidad almacenada un año, en euros o como porcentaje de su precio.",
+        "campos": [
+            {"id": "D", "etiqueta": "Demanda anual", "valor": 12000, "paso": "any", "min": 0, "unidad": "unidades"},
+            {"id": "S", "etiqueta": "Coste de hacer un pedido", "valor": 50, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "modo", "etiqueta": "Coste de almacenar", "tipo": "opciones", "valor": "eur", "opciones": [("eur", "En euros por unidad y año"), ("pct", "Como % del precio de la unidad")]},
+            {"id": "H", "etiqueta": "Coste de almacenar una unidad un año", "valor": 3, "paso": "any", "min": 0, "unidad": "€", "segun": {"modo": {"eur": "Coste de almacenar una unidad un año", "pct": None}}},
+            {"id": "precio", "etiqueta": "Precio de compra de una unidad", "valor": 15, "paso": "any", "min": 0, "unidad": "€", "segun": {"modo": {"eur": None, "pct": "Precio de compra de una unidad"}}},
+            {"id": "i", "etiqueta": "Coste anual de almacenar sobre el precio", "valor": 20, "paso": "any", "min": 0, "unidad": "%", "segun": {"modo": {"eur": None, "pct": "Coste anual de almacenar sobre el precio"}}},
+        ],
+        "calculo": r"""
+if (!(v.D > 0) || !(v.S > 0)) return "Pon la demanda anual y el coste de cada pedido.";
+var H = v.modo === "pct" ? (v.precio || 0) * (v.i || 0) / 100 : v.H;
+if (!(H > 0)) return "Pon el coste de almacenar (mayor que 0).";
+var Q = Math.sqrt(2 * v.D * v.S / H), n = v.D / Q, cp = n * v.S, ca = Q / 2 * H;
+return [["Lote económico (unidades por pedido)", Q, "num"], ["Pedidos al año", n, "num"], ["Días entre pedidos", 365 / n, "num"], ["Coste anual de hacer pedidos", cp, "eur"], ["Coste anual de almacenar", ca, "eur"], ["Coste total anual (pedir + almacenar)", cp + ca, "eur"], ["Stock medio", Q / 2, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Pedir mucho de una vez ahorra en pedidos pero llena el almacén; pedir poco cada vez hace lo contrario. El lote económico (fórmula de Wilson) es la cantidad que hace mínima la suma de los dos costes:</p>
+<code class="formula">EOQ = √(2 · D · S ÷ H)<br>pedidos al año = D ÷ EOQ · coste total = (D ÷ Q) · S + (Q ÷ 2) · H</code>
+<p>D es la demanda anual, S el coste de cada pedido y H el coste de almacenar una unidad durante un año (espacio, seguro, dinero inmovilizado, mermas). Si lo tienes como porcentaje, H = precio × porcentaje.</p>
+<h2>Ejemplo</h2>
+<p>Con 12.000 unidades al año, 50 € por pedido y 3 € por unidad y año: EOQ = √(2 × 12.000 × 50 ÷ 3) = √400.000 ≈ <strong>632 unidades</strong>. Son unos 19 pedidos al año, uno cada 19 días, y el coste anual de pedir y almacenar es de unos 1.897 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En el lote económico, el coste de pedir y el de almacenar son iguales. El coste total cambia poco cerca del óptimo, así que puedes redondear al tamaño de caja o palé más cercano sin perder casi nada. La fórmula supone una demanda constante y que el pedido llega entero; no tiene en cuenta descuentos por volumen ni el stock de seguridad, que se calcula aparte.</p>
+""",
+        "faq": [
+            ("¿Qué incluye el coste de hacer un pedido?", "Todo lo que cuesta cada pedido aunque sea pequeño: transporte fijo, tiempo de gestión, recepción y control en el almacén."),
+            ("¿Qué porcentaje uso para el coste de almacenar?", "Suele estar entre el 15 % y el 30 % del valor del producto al año, sumando el coste del dinero, el espacio, el seguro y las mermas. Usa tus propios datos si los tienes."),
+            ("¿Y si el proveedor me hace descuento por cantidad?", "Calcula el coste total (compra + pedir + almacenar) con el lote económico y con la cantidad del descuento, y quédate con el menor."),
+        ],
+        "relacionadas": ["punto-pedido-stock-seguridad", "coste-almacenamiento-inventario", "rotacion-inventario", "descuento-por-volumen"],
+    },
+    {
+        "slug": "productividad-picking-almacen",
+        "titulo": "Calculadora de personas necesarias para el picking del almacén",
+        "titulo_seo": "Productividad del picking: líneas por hora, horas y personas necesarias en el almacén",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuántas personas necesitas para preparar los pedidos del día en el almacén según las líneas por pedido y las líneas por hora, y el coste por pedido.",
+        "palabras": ["productividad picking", "lineas por hora picking", "personas necesarias almacen", "preparacion de pedidos calculo", "coste picking por pedido", "productividad almacen"],
+        "intro": "Pon cuántos pedidos preparas al día, cuántas líneas (referencias distintas) tiene de media cada pedido y cuántas líneas prepara una persona en una hora. Ajusta la jornada, el tiempo realmente productivo y el coste por hora.",
+        "campos": [
+            {"id": "ped", "etiqueta": "Pedidos al día", "valor": 400, "paso": "any", "min": 0},
+            {"id": "lin", "etiqueta": "Líneas por pedido (media)", "valor": 3.5, "paso": "any", "min": 0},
+            {"id": "lph", "etiqueta": "Líneas que prepara una persona por hora", "valor": 80, "paso": "any", "min": 0},
+            {"id": "h", "etiqueta": "Horas de la jornada", "valor": 8, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "ef", "etiqueta": "Tiempo productivo de la jornada", "valor": 85, "paso": "any", "min": 1, "max": 100, "unidad": "%", "ayuda": "Lo que queda tras pausas, reuniones, esperas y otras tareas."},
+            {"id": "ch", "etiqueta": "Coste de una hora de trabajo (opcional)", "valor": 18, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.ped > 0) || !(v.lin > 0) || !(v.lph > 0)) return "Pon los pedidos, las líneas por pedido y las líneas por hora.";
+if (!(v.h > 0)) return "Pon las horas de la jornada.";
+var ef = Math.min(100, Math.max(1, v.ef || 100)) / 100, L = v.ped * v.lin, hp = L / v.lph, hpag = hp / ef;
+var per = hpag / v.h, perE = Math.ceil(per - 1e-9);
+var r = [["Personas necesarias", perE, "int"], ["Personas (cálculo exacto)", per, "num"], ["Líneas que preparar al día", L, "num"], ["Horas de picking necesarias", hp, "num"], ["Horas de trabajo con el tiempo no productivo", hpag, "num"], ["Pedidos por persona y hora", v.lph / v.lin * ef, "num"], ["Ocupación del equipo con personas enteras", per / perE * 100, "pct"]];
+if (v.ch > 0) r.push(["Coste de preparación por pedido", perE * v.h * v.ch / v.ped, "eur"], ["Coste por línea", perE * v.h * v.ch / L, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En un almacén, una <em>línea</em> es cada referencia distinta de un pedido: un pedido con 3 productos distintos tiene 3 líneas, aunque lleve varias unidades de cada uno. La productividad se mide en líneas por hora:</p>
+<code class="formula">líneas al día = pedidos × líneas por pedido<br>horas necesarias = líneas ÷ líneas por hora ÷ % de tiempo productivo<br>personas = horas necesarias ÷ horas de la jornada (redondeando hacia arriba)</code>
+<h2>Ejemplo</h2>
+<p>400 pedidos con 3,5 líneas de media son 1.400 líneas. A 80 líneas por hora hacen falta 17,5 horas de picking; con un 85 % de tiempo productivo, unas 20,6 horas de trabajo. Con jornadas de 8 horas salen 2,57 personas, es decir, <strong>3 personas</strong>. A 18 € la hora, la preparación cuesta 3 × 8 × 18 ÷ 400 = <strong>1,08 € por pedido</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La productividad depende mucho de cómo esté organizado el almacén: las distancias, si se prepara por pedido o por oleadas y si hay ayudas como lectores o carros. Mide la tuya con unos días de datos reales. La ocupación con personas enteras indica cuánta capacidad sobra: si está muy por debajo del 100 %, ese tiempo puede dedicarse a reponer, ubicar o recibir mercancía. Si tienes picos, haz el cálculo con los pedidos del día más fuerte.</p>
+""",
+        "faq": [
+            ("¿Cuántas líneas por hora es normal?", "Varía mucho: desde unas pocas decenas en almacenes con grandes distancias o productos voluminosos hasta varios cientos con sistemas automáticos. Lo mejor es medir la tuya."),
+            ("¿Qué es el tiempo productivo?", "La parte de la jornada que se dedica de verdad a preparar pedidos. Las pausas, los desplazamientos sin carga, las esperas y otras tareas lo reducen."),
+            ("¿Por qué cuento líneas y no unidades?", "Porque la mayor parte del tiempo se va en llegar a cada ubicación. Coger 1 o 5 unidades del mismo hueco cuesta casi lo mismo."),
+        ],
+        "relacionadas": ["capacidad-equipo-horas", "productividad-por-hora", "cajas-palet-contenedor", "coste-hora-real-empleado"],
+    },
 ]

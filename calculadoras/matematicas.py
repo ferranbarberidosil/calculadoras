@@ -6441,4 +6441,141 @@ return [["Media cuadrática (RMS)", rms, "num"], ["Media aritmética", m, "num"]
         ],
         "relacionadas": ["media-geometrica", "media-armonica", "desviacion-tipica", "media-mediana-moda"],
     },
+    {
+        "slug": "angulo-entre-dos-rectas",
+        "titulo": "Calculadora del ángulo entre dos rectas",
+        "titulo_seo": "Ángulo que forman dos rectas a partir de sus pendientes o ecuaciones",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el ángulo que forman dos rectas en grados y radianes a partir de sus pendientes o de sus ecuaciones generales, y si son paralelas o perpendiculares.",
+        "palabras": ["angulo entre dos rectas", "angulo que forman dos rectas", "angulo entre rectas pendientes", "formula angulo dos rectas", "rectas perpendiculares pendiente", "angulo entre rectas ecuacion general"],
+        "intro": "Elige si conoces las pendientes de las dos rectas (y = mx + n) o sus ecuaciones generales (Ax + By + C = 0), y pon los números. Te damos el ángulo agudo que forman y su suplementario.",
+        "campos": [
+            {"id": "modo", "etiqueta": "¿Qué conoces?", "tipo": "opciones", "valor": "m", "opciones": [("m", "Las pendientes"), ("g", "Las ecuaciones generales")]},
+            {"id": "m1", "etiqueta": "Pendiente de la primera recta", "valor": 2, "paso": "any", "segun": {"modo": {"m": "Pendiente de la primera recta", "g": None}}},
+            {"id": "m2", "etiqueta": "Pendiente de la segunda recta", "valor": 0.5, "paso": "any", "segun": {"modo": {"m": "Pendiente de la segunda recta", "g": None}}},
+            {"id": "A1", "etiqueta": "A de la primera recta", "valor": 2, "paso": "any", "segun": {"modo": {"m": None, "g": "A de la primera recta"}}},
+            {"id": "B1", "etiqueta": "B de la primera recta", "valor": -1, "paso": "any", "segun": {"modo": {"m": None, "g": "B de la primera recta"}}},
+            {"id": "A2", "etiqueta": "A de la segunda recta", "valor": 1, "paso": "any", "segun": {"modo": {"m": None, "g": "A de la segunda recta"}}},
+            {"id": "B2", "etiqueta": "B de la segunda recta", "valor": -2, "paso": "any", "segun": {"modo": {"m": None, "g": "B de la segunda recta"}}},
+        ],
+        "calculo": r"""
+var a1, b1, a2, b2;
+if (v.modo === "g") { a1 = +v.A1 || 0; b1 = +v.B1 || 0; a2 = +v.A2 || 0; b2 = +v.B2 || 0; }
+else { a1 = +v.m1 || 0; b1 = -1; a2 = +v.m2 || 0; b2 = -1; }
+var n1 = Math.sqrt(a1 * a1 + b1 * b1), n2 = Math.sqrt(a2 * a2 + b2 * b2);
+if (n1 === 0 || n2 === 0) return "En cada recta, A y B no pueden ser 0 a la vez.";
+var c = Math.min(1, Math.abs(a1 * a2 + b1 * b2) / (n1 * n2)), th = Math.acos(c) * 180 / Math.PI;
+if (th < 1e-9) th = 0;
+var tipo = th < 1e-7 ? "Paralelas (o la misma recta)" : Math.abs(th - 90) < 1e-7 ? "Perpendiculares" : "Secantes (se cortan)";
+return [["Ángulo agudo entre las rectas", th, "num"], ["Ángulo suplementario (obtuso)", 180 - th, "num"], ["Ángulo en radianes", th * Math.PI / 180, "num"], ["Posición", tipo, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con las pendientes m₁ y m₂ de las dos rectas, la tangente del ángulo agudo que forman es:</p>
+<code class="formula">tan θ = | (m₂ − m₁) ÷ (1 + m₁ · m₂) |</code>
+<p>Con las ecuaciones generales A₁x + B₁y + C₁ = 0 y A₂x + B₂y + C₂ = 0 se usa el coseno, que también sirve para rectas verticales:</p>
+<code class="formula">cos θ = | A₁·A₂ + B₁·B₂ | ÷ ( √(A₁² + B₁²) · √(A₂² + B₂²) )</code>
+<h2>Ejemplo</h2>
+<p>Las rectas y = 2x + 1 e y = 0,5x − 3 tienen pendientes 2 y 0,5: tan θ = |−1,5 ÷ 2| = 0,75, así que forman un ángulo de <strong>36,87°</strong> (y su suplementario, 143,13°).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Dos rectas que se cortan forman dos ángulos que suman 180°; por convenio se da el agudo. Si las pendientes son iguales, las rectas son paralelas (0°). Si su producto es −1 (1 + m₁·m₂ = 0), son perpendiculares (90°). El término C no influye en el ángulo, por eso no se pide.</p>
+""",
+        "faq": [
+            ("¿Cómo sé si dos rectas son perpendiculares?", "Si el producto de sus pendientes es −1, o si A₁·A₂ + B₁·B₂ = 0 en las ecuaciones generales."),
+            ("¿Y si una de las rectas es vertical?", "No tiene pendiente, así que usa la opción de ecuaciones generales: una recta vertical es x = k, es decir, A = 1 y B = 0."),
+            ("¿Por qué salen dos ángulos?", "Al cortarse, dos rectas forman dos pares de ángulos iguales, uno agudo y otro obtuso, que suman 180°."),
+        ],
+        "relacionadas": ["ecuacion-de-la-recta", "recta-paralela-perpendicular", "interseccion-dos-rectas", "pendiente-porcentaje-grados"],
+    },
+    {
+        "slug": "baricentro-triangulo",
+        "titulo": "Calculadora del baricentro, el área y el perímetro de un triángulo por sus vértices",
+        "titulo_seo": "Baricentro (centroide), área y perímetro de un triángulo con las coordenadas de sus vértices",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el baricentro o centroide de un triángulo, su área, sus lados y su perímetro a partir de las coordenadas de sus tres vértices.",
+        "palabras": ["baricentro de un triangulo", "centroide triangulo coordenadas", "area triangulo por vertices", "perimetro triangulo coordenadas", "baricentro formula", "centro de gravedad triangulo"],
+        "intro": "Pon las coordenadas (x, y) de los tres vértices del triángulo. Te damos el baricentro, que es el punto donde se cortan las medianas, además del área, los lados y el perímetro.",
+        "campos": [
+            {"id": "x1", "etiqueta": "x del vértice A", "valor": 0, "paso": "any"},
+            {"id": "y1", "etiqueta": "y del vértice A", "valor": 0, "paso": "any"},
+            {"id": "x2", "etiqueta": "x del vértice B", "valor": 6, "paso": "any"},
+            {"id": "y2", "etiqueta": "y del vértice B", "valor": 0, "paso": "any"},
+            {"id": "x3", "etiqueta": "x del vértice C", "valor": 3, "paso": "any"},
+            {"id": "y3", "etiqueta": "y del vértice C", "valor": 6, "paso": "any"},
+        ],
+        "calculo": r"""
+var x1 = +v.x1 || 0, y1 = +v.y1 || 0, x2 = +v.x2 || 0, y2 = +v.y2 || 0, x3 = +v.x3 || 0, y3 = +v.y3 || 0;
+var A = Math.abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / 2;
+var d = function (a, b, c, e) { return Math.sqrt((c - a) * (c - a) + (e - b) * (e - b)); };
+var ab = d(x1, y1, x2, y2), bc = d(x2, y2, x3, y3), ca = d(x3, y3, x1, y1);
+if (A < 1e-12) return "Los tres puntos están en línea recta: no forman un triángulo.";
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+return [["Baricentro G", "(" + f((x1 + x2 + x3) / 3) + ", " + f((y1 + y2 + y3) / 3) + ")", "texto"], ["Área", A, "num"], ["Perímetro", ab + bc + ca, "num"], ["Lado AB", ab, "num"], ["Lado BC", bc, "num"], ["Lado CA", ca, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El baricentro es la media de las coordenadas de los vértices. El área se obtiene con la fórmula del determinante (o de la «lazada») y cada lado, con la distancia entre dos puntos:</p>
+<code class="formula">G = ((x₁ + x₂ + x₃) ÷ 3, (y₁ + y₂ + y₃) ÷ 3)<br>área = |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| ÷ 2<br>lado AB = √((x₂ − x₁)² + (y₂ − y₁)²)</code>
+<h2>Ejemplo</h2>
+<p>Con A(0, 0), B(6, 0) y C(3, 6), el baricentro es G = (9 ÷ 3, 6 ÷ 3) = <strong>(3, 2)</strong>. El área es |0 + 6 × 6 + 0| ÷ 2 = 18; los lados miden 6 y √45 ≈ 6,71 (dos veces), y el perímetro, unos 19,42.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El baricentro está siempre dentro del triángulo, a dos tercios de cada vértice sobre su mediana. Es el centro de gravedad de una placa triangular de grosor uniforme: si la apoyas en ese punto, queda en equilibrio. Las unidades del área son las de las coordenadas al cuadrado.</p>
+""",
+        "faq": [
+            ("¿Qué es una mediana de un triángulo?", "El segmento que une un vértice con el punto medio del lado opuesto. Las tres medianas se cortan en el baricentro."),
+            ("¿Es lo mismo baricentro que circuncentro?", "No. El circuncentro es el centro de la circunferencia que pasa por los tres vértices, y solo coincide con el baricentro en un triángulo equilátero."),
+            ("¿Por qué me sale que no es un triángulo?", "Porque los tres puntos están alineados: el área es 0."),
+        ],
+        "relacionadas": ["area-poligono-coordenadas", "distancia-entre-dos-puntos", "resolver-triangulo", "circunferencia-tres-puntos"],
+    },
+    {
+        "slug": "desviacion-media-absoluta",
+        "titulo": "Calculadora de la desviación media absoluta",
+        "titulo_seo": "Desviación media absoluta respecto a la media y a la mediana (y MAD)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la desviación media absoluta de una lista de números respecto a la media y a la mediana, y la mediana de las desviaciones absolutas (MAD).",
+        "palabras": ["desviacion media", "desviacion media absoluta", "desviacion absoluta media formula", "mad estadistica", "desviacion media respecto a la mediana", "calcular desviacion media"],
+        "intro": "Pega tus números separados por espacios, punto y coma o saltos de línea. Te damos cuánto se separan de media de la media y de la mediana.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Lista de números", "tipo": "texto", "valor": "2 4 4 4 5 5 7 9", "ejemplo": "Por ejemplo: 10 12 9 15 11"},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+if (xs.length < 2) return "Escribe al menos 2 números.";
+var med = function (a) { var s = a.slice().sort(function (p, q) { return p - q; }), k = s.length; return k % 2 ? s[(k - 1) / 2] : (s[k / 2 - 1] + s[k / 2]) / 2; };
+var N = xs.length, m = 0;
+for (var k = 0; k < N; k++) m += xs[k];
+m /= N;
+var me = med(xs), dm = 0, dme = 0, ab = [];
+for (var k2 = 0; k2 < N; k2++) { dm += Math.abs(xs[k2] - m); dme += Math.abs(xs[k2] - me); ab.push(Math.abs(xs[k2] - me)); }
+return [["Desviación media respecto a la media", dm / N, "num"], ["Desviación media respecto a la mediana", dme / N, "num"], ["Mediana de las desviaciones absolutas (MAD)", med(ab), "num"], ["Media", m, "num"], ["Mediana", me, "num"], ["Cantidad de números", N, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se mide cuánto se aleja cada dato del centro, sin tener en cuenta el signo, y se hace la media de esas distancias:</p>
+<code class="formula">desviación media = (|x₁ − x̄| + |x₂ − x̄| + … + |xₙ − x̄|) ÷ n</code>
+<p>Lo mismo se puede hacer respecto a la mediana. La MAD (<em>median absolute deviation</em>) es todavía más resistente a los valores extremos: es la mediana de las distancias a la mediana.</p>
+<h2>Ejemplo</h2>
+<p>Con 2, 4, 4, 4, 5, 5, 7 y 9, la media es 5. Las distancias a 5 son 3, 1, 1, 1, 0, 0, 2 y 4, que suman 12: la desviación media es 12 ÷ 8 = <strong>1,5</strong>. La mediana es 4,5 y la MAD sale 0,5.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La desviación media dice cuánto se separan los datos del centro «de media», en las mismas unidades que los datos. Es más fácil de explicar que la desviación típica y le afectan menos los valores extremos, aunque la desviación típica es la que más se usa en estadística. La desviación media respecto a la mediana es siempre la menor posible.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay con la desviación típica?", "La desviación típica eleva las distancias al cuadrado antes de promediar, así que da más peso a los datos alejados. Suele salir algo mayor que la desviación media."),
+            ("¿Por qué se usa el valor absoluto?", "Porque, sin él, las distancias por encima y por debajo de la media se anulan y la suma siempre daría 0."),
+            ("¿Para qué sirve la MAD?", "Para medir la dispersión cuando hay valores atípicos, y para detectarlos: un dato que está a más de unas 3 MAD de la mediana suele considerarse raro."),
+        ],
+        "relacionadas": ["desviacion-tipica", "media-mediana-moda", "coeficiente-variacion", "media-recortada"],
+    },
 ]

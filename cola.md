@@ -23,20 +23,19 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] angulo-entre-dos-rectas — ángulo que forman dos rectas a partir de sus pendientes o ecuaciones (matematicas)
-- [ ] baricentro-triangulo — baricentro, perímetro y área de un triángulo a partir de sus vértices (matematicas)
-- [ ] desviacion-media-absoluta — desviación media absoluta de una lista de números (matematicas)
-- [ ] lote-economico-pedido-eoq — lote económico de pedido (EOQ): cuántas unidades pedir cada vez (compras-y-negocio)
-- [ ] cuota-de-mercado — cuota de mercado de una empresa en ventas o unidades (compras-y-negocio)
 - [ ] mediatriz-segmento — ecuación de la mediatriz del segmento entre dos puntos (matematicas)
 - [ ] punto-simetrico — punto simétrico respecto de otro punto o de una recta (matematicas)
 - [ ] area-superficie-cilindro — área lateral, área total y volumen de un cilindro (matematicas)
 - [ ] coste-inventario-obsoleto — pérdida por stock obsoleto y provisión necesaria (compras-y-negocio)
-- [ ] productividad-picking-almacen — líneas preparadas por hora y personas necesarias en el almacén (compras-y-negocio)
 - [ ] coste-transporte-por-palet — coste de transporte por palet, por kilo y por unidad (compras-y-negocio)
 
 ## Hechas
 
+- [x] angulo-entre-dos-rectas — publicada el 2026-12-25
+- [x] baricentro-triangulo — publicada el 2026-12-25
+- [x] desviacion-media-absoluta — publicada el 2026-12-25
+- [x] lote-economico-pedido-eoq — publicada el 2026-12-25
+- [x] productividad-picking-almacen — publicada el 2026-12-25
 - [x] media-cuadratica-rms — publicada el 2026-12-25
 - [x] precio-tarifa-descuento-margen — publicada el 2026-12-25
 - [x] ventas-metro-lineal-estanteria — publicada el 2026-12-25

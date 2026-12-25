@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desviación media absoluta respecto a la media y a la mediana (y MAD) | TodoCalcula</title>
+<meta name="description" content="Calcula la desviación media absoluta de una lista de números respecto a la media y a la mediana, y la mediana de las desviaciones absolutas (MAD).">
+<link rel="canonical" href="https://todocalcula.es/desviacion-media-absoluta/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Desviación media absoluta respecto a la media y a la mediana (y MAD) | TodoCalcula">
+<meta property="og:description" content="Calcula la desviación media absoluta de una lista de números respecto a la media y a la mediana, y la mediana de las desviaciones absolutas (MAD).">
+<meta property="og:url" content="https://todocalcula.es/desviacion-media-absoluta/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la desviación media absoluta", "url": "https://todocalcula.es/desviacion-media-absoluta/", "description": "Calcula la desviación media absoluta de una lista de números respecto a la media y a la mediana, y la mediana de las desviaciones absolutas (MAD).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay con la desviación típica?", "acceptedAnswer": {"@type": "Answer", "text": "La desviación típica eleva las distancias al cuadrado antes de promediar, así que da más peso a los datos alejados. Suele salir algo mayor que la desviación media."}}, {"@type": "Question", "name": "¿Por qué se usa el valor absoluto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque, sin él, las distancias por encima y por debajo de la media se anulan y la suma siempre daría 0."}}, {"@type": "Question", "name": "¿Para qué sirve la MAD?", "acceptedAnswer": {"@type": "Answer", "text": "Para medir la dispersión cuando hay valores atípicos, y para detectarlos: un dato que está a más de unas 3 MAD de la mediana suele considerarse raro."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la desviación media absoluta", "item": "https://todocalcula.es/desviacion-media-absoluta/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de la desviación media absoluta</span></nav>
+  <h1>Calculadora de la desviación media absoluta</h1>
+  <p class="intro">Pega tus números separados por espacios, punto y coma o saltos de línea. Te damos cuánto se separan de media de la media y de la mediana.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="datos"><span class="et">Lista de números</span><input type="text" autocomplete="off" id="datos" name="datos" value="2 4 4 4 5 5 7 9" placeholder="Por ejemplo: 10 12 9 15 11"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Se mide cuánto se aleja cada dato del centro, sin tener en cuenta el signo, y se hace la media de esas distancias:</p>
+<code class="formula">desviación media = (|x₁ − x̄| + |x₂ − x̄| + … + |xₙ − x̄|) ÷ n</code>
+<p>Lo mismo se puede hacer respecto a la mediana. La MAD (<em>median absolute deviation</em>) es todavía más resistente a los valores extremos: es la mediana de las distancias a la mediana.</p>
+<h2>Ejemplo</h2>
+<p>Con 2, 4, 4, 4, 5, 5, 7 y 9, la media es 5. Las distancias a 5 son 3, 1, 1, 1, 0, 0, 2 y 4, que suman 12: la desviación media es 12 ÷ 8 = <strong>1,5</strong>. La mediana es 4,5 y la MAD sale 0,5.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La desviación media dice cuánto se separan los datos del centro «de media», en las mismas unidades que los datos. Es más fácil de explicar que la desviación típica y le afectan menos los valores extremos, aunque la desviación típica es la que más se usa en estadística. La desviación media respecto a la mediana es siempre la menor posible.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay con la desviación típica?</summary><p>La desviación típica eleva las distancias al cuadrado antes de promediar, así que da más peso a los datos alejados. Suele salir algo mayor que la desviación media.</p></details><details><summary>¿Por qué se usa el valor absoluto?</summary><p>Porque, sin él, las distancias por encima y por debajo de la media se anulan y la suma siempre daría 0.</p></details><details><summary>¿Para qué sirve la MAD?</summary><p>Para medir la dispersión cuando hay valores atípicos, y para detectarlos: un dato que está a más de unas 3 MAD de la mediana suele considerarse raro.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../desviacion-tipica/"><strong>Calculadora de desviación típica y varianza</strong><span>Calcula la desviación típica o estándar y la varianza de una lista de datos, de población y de muestra, con el coeficiente de variación.</span></a><a class="tarjeta" href="../media-mediana-moda/"><strong>Calculadora de media, mediana y moda</strong><span>Calcula la media, la mediana, la moda, el rango y la desviación típica de una lista de números. Pega los datos y listo.</span></a><a class="tarjeta" href="../coeficiente-variacion/"><strong>Calculadora del coeficiente de variación</strong><span>Calcula el coeficiente de variación (CV) de una lista de datos, con la media y la desviación típica, y compara la dispersión de dos grupos.</span></a><a class="tarjeta" href="../media-recortada/"><strong>Calculadora de la media recortada (media truncada)</strong><span>Calcula la media recortada de una lista de números quitando un porcentaje de valores por cada extremo, y compárala con la media y la mediana.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "datos", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "");
+  if (t === "") continue;
+  var partes = (t.match(/,/g) || []).length > 1 ? t.split(",") : [t.replace(",", ".")];
+  for (var j = 0; j < partes.length; j++) {
+    if (partes[j] === "") continue;
+    var n = Number(partes[j].replace(",", "."));
+    if (!isFinite(n)) return "No entiendo «" + partes[j] + "». Escribe solo números separados por espacios.";
+    xs.push(n);
+  }
+}
+if (xs.length < 2) return "Escribe al menos 2 números.";
+var med = function (a) { var s = a.slice().sort(function (p, q) { return p - q; }), k = s.length; return k % 2 ? s[(k - 1) / 2] : (s[k / 2 - 1] + s[k / 2]) / 2; };
+var N = xs.length, m = 0;
+for (var k = 0; k < N; k++) m += xs[k];
+m /= N;
+var me = med(xs), dm = 0, dme = 0, ab = [];
+for (var k2 = 0; k2 < N; k2++) { dm += Math.abs(xs[k2] - m); dme += Math.abs(xs[k2] - me); ab.push(Math.abs(xs[k2] - me)); }
+return [["Desviación media respecto a la media", dm / N, "num"], ["Desviación media respecto a la mediana", dme / N, "num"], ["Mediana de las desviaciones absolutas (MAD)", med(ab), "num"], ["Media", m, "num"], ["Mediana", me, "num"], ["Cantidad de números", N, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
