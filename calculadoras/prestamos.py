@@ -5851,4 +5851,107 @@ return [
         ],
         "relacionadas": ["financiar-compra-a-plazos", "financiacion-sin-intereses-tae", "tarjeta-credito-pago-aplazado", "retraso-cuota-prestamo"],
     },
+    {
+        "slug": "interes-flat-a-tae",
+        "titulo": "Interés flat o sobre el capital inicial: convertirlo a TIN y TAE",
+        "titulo_seo": "Interés flat a TAE: cuánto cuesta de verdad un préstamo con interés plano",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Convierte el interés flat (plano, sobre el capital inicial) de un préstamo en su TIN y su TAE reales, con la cuota, los intereses y la comisión.",
+        "palabras": ["interes flat", "interes flat a tae", "tasa flat prestamo", "interes plano prestamo", "interes sobre capital inicial", "tasa flat vs tasa efectiva"],
+        "intro": "Algunas financieras, tiendas y préstamos entre particulares calculan los intereses sobre todo el capital inicial durante todo el plazo, aunque cada mes debas menos. Pon el importe, el interés flat anual y el plazo y verás cuánto es en realidad.",
+        "campos": [
+            {"id": "c", "etiqueta": "Importe del préstamo", "valor": 10000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "f", "etiqueta": "Interés flat anual", "valor": 5, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "m", "etiqueta": "Plazo", "valor": 36, "paso": 1, "min": 1, "unidad": "meses"},
+            {"id": "com", "etiqueta": "Comisión de apertura (se descuenta al recibir el dinero)", "valor": 0, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var c = +v.c, f = +v.f / 100, n = Math.round(+v.m), com = +v.com / 100;
+if (!(c > 0)) return "Pon el importe del préstamo.";
+if (!(f >= 0)) return "El interés no puede ser negativo.";
+if (!(n >= 1)) return "Pon el plazo en meses.";
+if (!(com >= 0 && com < 1)) return "La comisión tiene que estar entre 0 y 100 %.";
+var interes = c * f * n / 12, cuota = (c + interes) / n, neto = c * (1 - com);
+function va(i) { return i === 0 ? cuota * n : cuota * (1 - Math.pow(1 + i, -n)) / i; }
+function tasa(p) { if (cuota * n <= p) return 0; var lo = 0, hi = 1; for (var k = 0; k < 200; k++) { var mid = (lo + hi) / 2; if (va(mid) > p) lo = mid; else hi = mid; } return (lo + hi) / 2; }
+var i = tasa(c), ic = tasa(neto);
+return [["Cuota mensual", cuota, "eur"], ["Intereses totales", interes, "eur"], ["Total a pagar", cuota * n, "eur"],
+        ["TIN real equivalente", i * 12 * 100, "pct"], ["TAE (sin comisión)", (Math.pow(1 + i, 12) - 1) * 100, "pct"],
+        ["TAE con la comisión", (Math.pow(1 + ic, 12) - 1) * 100, "pct"], ["Veces que el TIN supera el interés flat", f > 0 ? i * 12 / f : 0, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con un interés flat (también llamado plano o sobre el capital inicial), los intereses se calculan siempre sobre todo el importe prestado, durante todo el plazo, y se reparten en cuotas iguales:</p>
+<code class="formula">intereses = importe × interés flat × años<br>cuota = (importe + intereses) ÷ número de cuotas</code>
+<p>Pero cada mes devuelves parte del capital, así que en realidad pagas intereses por dinero que ya no debes. Para saber el coste real se busca el tipo de interés mensual <em>i</em> que iguala lo que recibes con el valor actual de las cuotas (el método de un préstamo francés normal):</p>
+<code class="formula">importe recibido = cuota × [1 − (1 + i)<sup>−n</sup>] ÷ i<br>TIN = i × 12 · TAE = (1 + i)<sup>12</sup> − 1</code>
+<h2>Ejemplo</h2>
+<p>10.000 € a un 5 % flat durante 36 meses suponen 1.500 € de intereses y una cuota de 319,44 €. Con esa cuota, un préstamo normal tendría un <strong>TIN del 9,31 %</strong> y una <strong>TAE del 9,72 %</strong>: casi el doble de lo que parecía.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como regla rápida, el TIN real de un préstamo flat es casi el doble del interés flat anunciado, y se acerca más al doble cuanto más largo es el plazo. Para comparar con otros préstamos, fíjate siempre en la TAE, que en España las entidades tienen que indicar en las ofertas de crédito al consumo. Si te ofrecen un interés "sobre el capital inicial", pide la TAE por escrito.</p>
+""",
+        "faq": [
+            ("¿Qué es el interés flat?", "Un interés que se calcula sobre el capital inicial durante todo el préstamo, aunque la deuda vaya bajando. Por eso parece más barato de lo que es."),
+            ("¿Cómo paso un interés flat a TAE?", "Calcula la cuota (importe más intereses flat, dividido entre las cuotas) y busca el tipo que hace que esas cuotas equivalgan al importe recibido; esta calculadora lo hace por ti."),
+            ("¿Un 5 % flat es mucho?", "Equivale a una TAE de cerca del 10 % a 3 años, que es un interés alto para un préstamo personal con buen perfil."),
+        ],
+        "relacionadas": ["tae", "tae-prestamo-comisiones", "coste-efectivo-prestamo-tir", "comparar-prestamos"],
+    },
+    {
+        "slug": "financiar-placas-solares-cuota",
+        "titulo": "Financiar placas solares: cuota del préstamo frente al ahorro en la factura",
+        "titulo_seo": "¿Compensa financiar las placas solares? Cuota frente a ahorro en la luz",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Compara la cuota de un préstamo para placas solares con el ahorro en la factura de la luz: cuánto pagas o ganas cada mes y cuándo se recuperan.",
+        "palabras": ["financiar placas solares", "prestamo placas solares", "cuota placas solares", "compensa financiar placas solares", "placas solares a plazos", "autoconsumo financiado"],
+        "intro": "Pon lo que cuesta la instalación, las ayudas y lo que pagas al contado, las condiciones del préstamo y cuánto calculas ahorrar al año en la luz (te lo dice el instalador o la calculadora de placas solares).",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio de la instalación", "valor": 6000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "sub", "etiqueta": "Ayudas o subvenciones que recibes", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "e", "etiqueta": "Lo que pagas al contado", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tin", "etiqueta": "Interés del préstamo (TIN)", "valor": 6, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "a", "etiqueta": "Plazo del préstamo", "valor": 7, "paso": 1, "min": 1, "max": 30, "unidad": "años"},
+            {"id": "ah", "etiqueta": "Ahorro en la factura el primer año", "valor": 900, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "g", "etiqueta": "Subida anual del precio de la luz", "valor": 2, "paso": "any", "unidad": "%"},
+            {"id": "mt", "etiqueta": "Mantenimiento al año", "valor": 50, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "vida", "etiqueta": "Años de vida de las placas", "valor": 25, "paso": 1, "min": 1, "max": 40, "unidad": "años"},
+        ],
+        "calculo": r"""
+var p = +v.p, sub = +v.sub, e = +v.e, r = +v.tin / 1200, A = Math.round(+v.a), n = A * 12, ah = +v.ah, g = +v.g / 100, mt = +v.mt, vida = Math.round(+v.vida);
+if (!(p > 0)) return "Pon el precio de la instalación.";
+if (!(sub >= 0 && e >= 0)) return "Las ayudas y lo que pagas al contado no pueden ser negativos.";
+if (!(r >= 0)) return "El interés no puede ser negativo.";
+if (!(A >= 1 && vida >= 1)) return "Pon el plazo y los años de vida.";
+var cap = Math.max(0, p - sub - e);
+var cuota = cap === 0 ? 0 : (r === 0 ? cap / n : cap * r / (1 - Math.pow(1 + r, -n)));
+var acum = -e, rec = 0, total = 0;
+for (var y = 1; y <= vida; y++) {
+  var neto = ah * Math.pow(1 + g, y - 1) - mt - (y <= A ? cuota * 12 : 0);
+  acum += neto; total += ah * Math.pow(1 + g, y - 1);
+  if (!rec && acum >= 0) rec = y;
+}
+var mes1 = (ah - mt) / 12 - cuota;
+return [["Cuota mensual del préstamo", cuota, "eur"], ["Ahorro mensual en la luz (primer año, menos mantenimiento)", (ah - mt) / 12, "eur"],
+        [mes1 >= 0 ? "Te sobra cada mes mientras pagas el préstamo" : "Pones de tu bolsillo cada mes mientras pagas el préstamo", Math.abs(mes1), "eur"],
+        ["Importe financiado", cap, "eur"], ["Intereses del préstamo", cuota * n - cap, "eur"],
+        ["Año en que el ahorro acumulado supera lo pagado", rec ? rec + "º año" : "No se recupera en la vida de las placas", "texto"],
+        ["Ganancia neta en " + vida + " años", acum, "eur0"], ["Ahorro total en la luz en " + vida + " años", total, "eur0"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la cuota del préstamo con el sistema francés (cuota fija) sobre lo que no cubren las ayudas ni lo que pagas al contado:</p>
+<code class="formula">importe financiado = precio − ayudas − pago al contado<br>cuota = importe × i ÷ [1 − (1 + i)<sup>−meses</sup>], con i = TIN ÷ 12</code>
+<p>Cada año se suma el ahorro en la factura, que sube con el precio de la luz, y se resta el mantenimiento y, mientras dura el préstamo, las cuotas. El año de recuperación es el primero en que lo ahorrado ya supera todo lo pagado, incluido el pago al contado.</p>
+<h2>Ejemplo</h2>
+<p>Una instalación de 6.000 € financiada entera a un 6 % en 7 años tiene una cuota de <strong>87,65 €</strong> al mes. Si ahorra 900 € al año en la luz (75 € al mes) y el mantenimiento cuesta 50 € al año, durante el préstamo pones unos 16,82 € al mes de tu bolsillo. Al acabar el préstamo todo el ahorro es para ti: con una subida de la luz del 2 % anual, el ahorro acumulado supera lo pagado en el 9º año y en 25 años ganas unos 20.200 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el ahorro mensual cubre la cuota, la instalación se paga sola desde el primer mes. Si no, puedes alargar el plazo (pagarás más intereses) o aportar algo al contado. El ahorro real depende de cuánta energía consumas mientras producen las placas y de lo que te compensen por los excedentes, así que pide al instalador un estudio con tu consumo. Las ayudas y deducciones fiscales cambian según la comunidad y el año: compruébalas en la web oficial de tu comunidad autónoma antes de contar con ellas.</p>
+""",
+        "faq": [
+            ("¿Compensa pedir un préstamo para poner placas solares?", "Compensa si el ahorro en la factura cubre la mayor parte de la cuota y el interés no es muy alto. Con el ejemplo de esta página, durante el préstamo se ponen unos 17 € al mes y después todo es ahorro."),
+            ("¿A cuántos años se suelen financiar las placas solares?", "Lo habitual es entre 5 y 10 años. A más plazo, la cuota es más baja pero se pagan más intereses."),
+            ("¿Cuántos años duran las placas solares?", "Los paneles suelen tener garantía de producción de 25 años o más; el inversor suele durar menos, unos 10-15 años, y puede que haya que cambiarlo una vez."),
+        ],
+        "relacionadas": ["coste-placas-solares", "prestamo-personal", "prestamo-reforma-o-ampliar-hipoteca", "tae"],
+    },
 ]

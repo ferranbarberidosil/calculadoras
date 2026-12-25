@@ -24,11 +24,15 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
-- [ ] sobrecarga-progresiva-pesas — plan de subida de peso semana a semana en un ejercicio del gimnasio (deporte-y-entrenamiento)
-- [ ] frecuencia-cardiaca-recuperacion — cuánto baja el pulso en el primer minuto tras el esfuerzo y qué indica (deporte-y-entrenamiento)
-- [ ] cinta-correr-equivalencia-aire-libre — inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
+- [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 
 ## Hechas
+
+- [x] sobrecarga-progresiva-pesas — publicada el 2026-12-25
+- [x] frecuencia-cardiaca-recuperacion — publicada el 2026-12-25
+- [x] indice-ruffier-dickson — publicada el 2026-12-25
+- [x] interes-flat-a-tae — publicada el 2026-12-25
+- [x] financiar-placas-solares-cuota — publicada el 2026-12-25
 
 - [x] cantidad-patatas-bravas-personas — publicada el 2026-12-25
 - [x] cantidad-hummus-garbanzos — publicada el 2026-12-25

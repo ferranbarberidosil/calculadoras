@@ -5284,4 +5284,146 @@ return [["Calorías quemadas", Math.round(kcal), "int"], ["Velocidad (km/h)", km
         ],
         "relacionadas": ["calorias-quemadas", "calorias-cinta-correr-inclinacion", "ritmo-carrera", "velocidad-a-ritmo"],
     },
+    {
+        "slug": "sobrecarga-progresiva-pesas",
+        "titulo": "Plan de sobrecarga progresiva para el gimnasio",
+        "titulo_seo": "Sobrecarga progresiva: cuánto peso subir cada semana en un ejercicio",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Crea un plan de subida de peso semana a semana en un ejercicio del gimnasio, en kilos o en porcentaje, con semanas de descarga y redondeo a los discos.",
+        "palabras": ["sobrecarga progresiva", "cuanto peso subir cada semana", "plan progresion pesas", "progresion lineal gimnasio", "semana de descarga", "subir peso press banca sentadilla"],
+        "intro": "Pon el peso con el que trabajas ahora, cuánto quieres subir cada semana, cuántas semanas dura el plan y cada cuánto haces una semana de descarga. Te da el peso de cada semana, redondeado a lo que puedes cargar con tus discos.",
+        "campos": [
+            {"id": "w", "etiqueta": "Peso actual en el ejercicio", "valor": 60, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "t", "etiqueta": "Cómo subir", "tipo": "opciones", "valor": "kg", "opciones": [("kg", "Kilos fijos cada semana"), ("pct", "Porcentaje cada semana")]},
+            {"id": "inc", "etiqueta": "Kilos a subir cada semana", "valor": 2.5, "paso": "any", "min": 0, "unidad": "kg", "segun": {"t": {"kg": "Kilos a subir cada semana", "pct": "Porcentaje a subir cada semana"}}},
+            {"id": "s", "etiqueta": "Semanas del plan", "valor": 8, "paso": 1, "min": 1, "max": 52},
+            {"id": "n", "etiqueta": "Semana de descarga cada (0 = sin descarga)", "valor": 4, "paso": 1, "min": 0, "unidad": "semanas"},
+            {"id": "r", "etiqueta": "Redondear a múltiplos de (0 = sin redondeo)", "valor": 2.5, "paso": "any", "min": 0, "unidad": "kg"},
+        ],
+        "calculo": r"""
+var w0 = +v.w, inc = +v.inc, S = Math.round(+v.s), N = Math.round(+v.n), r = +v.r;
+if (!(w0 > 0)) return "Pon el peso con el que trabajas ahora.";
+if (!(inc >= 0)) return "La subida no puede ser negativa.";
+if (!(S >= 1 && S <= 52)) return "El plan tiene que durar entre 1 y 52 semanas.";
+if (N === 1) return "La descarga no puede ser todas las semanas: pon 0 o un número mayor que 1.";
+function red(x) { return r > 0 ? Math.round(x / r) * r : Math.round(x * 10) / 10; }
+var c = 0, prev = w0, plan = [], fin = w0, desc = 0;
+for (var k = 1; k <= S; k++) {
+  var x;
+  if (k === 1) x = red(w0);
+  else if (N > 1 && k % N === 0) { x = red(prev * 0.9); desc++; plan.push("S" + k + ": " + x.toLocaleString("es-ES") + " kg (descarga)"); continue; }
+  else { c++; x = red(v.t === "pct" ? w0 * Math.pow(1 + inc / 100, c) : w0 + inc * c); }
+  prev = x; fin = x; plan.push("S" + k + ": " + x.toLocaleString("es-ES") + " kg");
+}
+var pctSem = v.t === "pct" ? inc : inc / w0 * 100;
+var res = [["Peso en la última semana de carga", fin, "num"], ["Subida total (kg)", fin - red(w0), "num"],
+           ["Subida total (%)", (fin / red(w0) - 1) * 100, "pct"], ["Semanas de descarga", desc, "int"], ["Plan", plan.join(" · "), "texto"]];
+if (pctSem > 10) res.push(["Aviso", "Subir más de un 10 % cada semana es mucho: es difícil de mantener y aumenta el riesgo de lesión.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La sobrecarga progresiva consiste en aumentar poco a poco la exigencia del entrenamiento para que el cuerpo siga adaptándose. La forma más sencilla es la progresión lineal: subir el peso cada semana manteniendo las series y las repeticiones.</p>
+<code class="formula">en kilos: peso de la semana = peso inicial + subida × semanas de carga<br>en porcentaje: peso de la semana = peso inicial × (1 + subida)^semanas de carga<br>semana de descarga: 90 % del peso de la semana anterior</code>
+<p>Las semanas de descarga no cuentan como semanas de subida: después de una, se retoma la progresión donde se dejó. Cada peso se redondea al múltiplo que puedes cargar (con discos de 1,25 kg por lado, de 2,5 en 2,5 kg).</p>
+<h2>Ejemplo</h2>
+<p>Empezando con 60 kg, subiendo 2,5 kg por semana durante 8 semanas y con descarga cada 4: S1 60, S2 62,5, S3 65, S4 57,5 (descarga: el 90 % de 65, redondeado), S5 67,5, S6 70, S7 72,5 y S8 65 (descarga). Se llega a <strong>72,5 kg</strong>, un 20,8 % más.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El Colegio Americano de Medicina del Deporte (ACSM) recomienda subir la carga entre un 2 y un 10 % cuando ya puedes hacer una o dos repeticiones más de las previstas con buena técnica. Si una semana no completas las repeticiones, repite ese peso en lugar de subir. La progresión lineal funciona muy bien al principio, pero con los años cada vez cuesta más subir: entonces conviene progresar también en repeticiones, series o con planes ondulantes.</p>
+""",
+        "faq": [
+            ("¿Cuánto peso hay que subir cada semana?", "Para la mayoría, entre 1 y 2,5 kg en ejercicios de tren superior y entre 2,5 y 5 kg en sentadilla o peso muerto al principio, siempre que la técnica se mantenga."),
+            ("¿Qué es una semana de descarga?", "Una semana en la que se baja la carga o el volumen (por ejemplo, al 90 % o con menos series) para recuperarse antes de seguir subiendo."),
+            ("¿Qué hago si me estanco?", "Repite el peso una o dos semanas; si sigues sin avanzar, baja un 10 % y vuelve a subir, o cambia el rango de repeticiones."),
+        ],
+        "relacionadas": ["una-repeticion-maxima", "porcentajes-1rm", "volumen-entrenamiento", "discos-barra-carga-peso"],
+    },
+    {
+        "slug": "frecuencia-cardiaca-recuperacion",
+        "titulo": "Frecuencia cardíaca de recuperación tras el ejercicio",
+        "titulo_seo": "Frecuencia cardíaca de recuperación: cuánto baja el pulso en 1 minuto y qué indica",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula cuánto baja tu pulso en el primer minuto (y en el segundo) tras un esfuerzo intenso, y qué indica sobre tu forma física y tu recuperación.",
+        "palabras": ["frecuencia cardiaca de recuperacion", "recuperacion cardiaca 1 minuto", "cuanto debe bajar el pulso despues del ejercicio", "heart rate recovery", "pulso de recuperacion normal", "test recuperacion cardiaca"],
+        "intro": "Haz un esfuerzo intenso de varios minutos y mide el pulso justo al terminar y otra vez un minuto después (y, si quieres, a los dos minutos). Indica si en ese tiempo seguiste andando suave o te paraste del todo.",
+        "campos": [
+            {"id": "f0", "etiqueta": "Pulso al terminar el esfuerzo", "valor": 170, "paso": 1, "min": 0, "unidad": "lpm"},
+            {"id": "f1", "etiqueta": "Pulso 1 minuto después", "valor": 145, "paso": 1, "min": 0, "unidad": "lpm"},
+            {"id": "f2", "etiqueta": "Pulso 2 minutos después (0 = no lo medí)", "valor": 0, "paso": 1, "min": 0, "unidad": "lpm"},
+            {"id": "m", "etiqueta": "Durante la recuperación", "tipo": "opciones", "valor": "act", "opciones": [("act", "Seguí andando suave"), ("par", "Me paré del todo (de pie, sentado o tumbado)")]},
+        ],
+        "calculo": r"""
+var f0 = +v.f0, f1 = +v.f1, f2 = +v.f2;
+if (!(f0 > 0 && f1 > 0)) return "Pon el pulso al terminar y un minuto después.";
+if (f1 > f0) return "El pulso de un minuto después no puede ser mayor que el del final del esfuerzo.";
+var d1 = f0 - f1, lim = v.m === "par" ? 18 : 12, nivel;
+if (d1 <= lim) nivel = "Baja: por debajo de " + (lim + 1) + " lpm. Si te pasa a menudo y no es por cansancio o calor, coméntalo con tu médico";
+else if (d1 < 25) nivel = "Normal";
+else if (d1 < 35) nivel = "Buena: típica de personas en forma";
+else nivel = "Muy buena: típica de deportistas entrenados";
+var res = [["Recuperación en 1 minuto (lpm)", d1, "int"], ["Valoración", nivel, "texto"], ["Bajada en el primer minuto (%)", d1 / f0 * 100, "pct"]];
+if (f2 > 0) {
+  if (f2 > f1) res.push(["Aviso", "El pulso a los 2 minutos no puede ser mayor que al minuto.", "texto"]);
+  else { var d2 = f0 - f2; res.push(["Recuperación en 2 minutos (lpm)", d2, "int"], ["Valoración a los 2 minutos", d2 <= 22 ? "Baja (22 lpm o menos)" : "Normal o buena (más de 22 lpm)", "texto"]); }
+}
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La frecuencia cardíaca de recuperación es lo que baja el pulso después de parar un esfuerzo. Depende sobre todo de lo rápido que se reactiva el sistema nervioso parasimpático, que frena el corazón, y mejora con el entrenamiento aeróbico.</p>
+<code class="formula">recuperación en 1 minuto = pulso al terminar − pulso 1 minuto después<br>recuperación en 2 minutos = pulso al terminar − pulso 2 minutos después</code>
+<p>En el estudio de Cole y colaboradores (New England Journal of Medicine, 1999), una bajada de 12 latidos o menos en el primer minuto, con recuperación andando suave, se asoció con más riesgo cardiovascular. Si te paras del todo el pulso baja más rápido y se suele usar como límite 18 lpm; a los 2 minutos se considera baja una recuperación de 22 lpm o menos. Las franjas de "buena" y "muy buena" son orientativas.</p>
+<h2>Ejemplo</h2>
+<p>Si terminas una serie intensa a 170 lpm y al minuto, andando, estás a 145, la recuperación es de <strong>25 lpm</strong> (un 14,7 %): una recuperación buena.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Compárate sobre todo contigo mismo: si con el mismo esfuerzo tu recuperación mejora con las semanas, tu forma física está mejorando; si empeora de golpe, puede ser cansancio acumulado, falta de sueño, deshidratación o el inicio de una enfermedad. Mide siempre de la misma forma, tras un esfuerzo parecido. Este cálculo no sirve para diagnosticar nada: si tienes síntomas como dolor en el pecho, mareo o palpitaciones, consulta con un médico.</p>
+""",
+        "faq": [
+            ("¿Cuánto debe bajar el pulso en un minuto después del ejercicio?", "Más de 12 latidos si sigues andando suave (más de 18 si te paras del todo). En personas en forma suele bajar 25 latidos o más."),
+            ("¿Cómo se mide la frecuencia cardíaca de recuperación?", "Tras un esfuerzo intenso de varios minutos, mide el pulso justo al parar y otra vez al minuto exacto, con un pulsómetro o contando los latidos de 15 segundos y multiplicando por 4."),
+            ("¿Se puede mejorar la recuperación cardíaca?", "Sí: con entrenamiento aeróbico regular, buen descanso e hidratación suele mejorar en pocas semanas."),
+        ],
+        "relacionadas": ["zonas-frecuencia-cardiaca", "test-rockport", "vo2max-cooper"],
+    },
+    {
+        "slug": "indice-ruffier-dickson",
+        "titulo": "Test de Ruffier-Dickson: índice de resistencia cardíaca",
+        "titulo_seo": "Test de Ruffier-Dickson: calcula el índice de Ruffier y de Dickson con 30 sentadillas",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el índice de Ruffier y el de Dickson con tu pulso en reposo, tras 30 sentadillas y al minuto de recuperación, con su valoración.",
+        "palabras": ["test de ruffier", "indice de ruffier", "test ruffier dickson", "calcular indice de ruffier", "prueba de ruffier sentadillas", "indice de dickson"],
+        "intro": "Mide el pulso en reposo (P0). Haz 30 sentadillas completas en 45 segundos y mide el pulso justo al terminar (P1). Descansa sentado y vuelve a medirlo al minuto (P2).",
+        "campos": [
+            {"id": "p0", "etiqueta": "Pulso en reposo (P0)", "valor": 70, "paso": 1, "min": 0, "unidad": "lpm"},
+            {"id": "p1", "etiqueta": "Pulso al terminar las 30 sentadillas (P1)", "valor": 120, "paso": 1, "min": 0, "unidad": "lpm"},
+            {"id": "p2", "etiqueta": "Pulso al minuto de recuperación (P2)", "valor": 80, "paso": 1, "min": 0, "unidad": "lpm"},
+        ],
+        "calculo": r"""
+var p0 = +v.p0, p1 = +v.p1, p2 = +v.p2;
+if (!(p0 > 0 && p1 > 0 && p2 > 0)) return "Pon los tres pulsos.";
+if (p1 < p0) return "El pulso tras las sentadillas debería ser mayor que en reposo: revisa los datos.";
+var ir = (p0 + p1 + p2 - 200) / 10, id = ((p1 - 70) + 2 * (p2 - p0)) / 10, a, b;
+a = ir < 0 ? "Excelente" : ir < 5 ? "Muy buena" : ir < 10 ? "Buena" : ir < 15 ? "Media" : "Insuficiente";
+b = id < 0 ? "Excelente" : id < 2 ? "Muy buena" : id < 4 ? "Buena" : id < 6 ? "Media" : id < 8 ? "Débil" : id < 10 ? "Muy débil" : "Mala";
+return [["Índice de Ruffier", ir, "num"], ["Valoración (Ruffier)", a, "texto"], ["Índice de Dickson", id, "num"], ["Valoración (Dickson)", b, "texto"],
+        ["Subida del pulso con el esfuerzo (lpm)", p1 - p0, "int"], ["Bajada en el minuto de recuperación (lpm)", p1 - p2, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El test de Ruffier-Dickson mide cómo responde el corazón a un esfuerzo corto y cómo se recupera. Se usa mucho en educación física y en reconocimientos deportivos porque solo hace falta un reloj. Con los tres pulsos se calculan dos índices:</p>
+<code class="formula">índice de Ruffier = (P0 + P1 + P2 − 200) ÷ 10<br>índice de Dickson = [(P1 − 70) + 2 × (P2 − P0)] ÷ 10</code>
+<p>El de Dickson da más peso a la recuperación: cuanto más se acerca P2 al pulso de reposo, mejor sale.</p>
+<table><tr><th>Índice de Ruffier</th><th>Valoración</th></tr><tr><td>Menos de 0</td><td>Excelente</td></tr><tr><td>0 a 5</td><td>Muy buena</td></tr><tr><td>5 a 10</td><td>Buena</td></tr><tr><td>10 a 15</td><td>Media</td></tr><tr><td>Más de 15</td><td>Insuficiente</td></tr></table>
+<h2>Ejemplo</h2>
+<p>Con 70 lpm en reposo, 120 tras las sentadillas y 80 al minuto, el índice de Ruffier es (70 + 120 + 80 − 200) ÷ 10 = <strong>7</strong>, una adaptación buena. El de Dickson es [(120 − 70) + 2 × (80 − 70)] ÷ 10 = <strong>7</strong>, débil, porque al minuto el pulso aún está 10 latidos por encima del de reposo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una prueba orientativa de la forma física, no un diagnóstico. Para que sirva para compararte, hazla siempre igual: sentadillas completas al ritmo de una cada 1,5 segundos, pulso en reposo medido tras unos minutos tumbado o sentado y el mismo momento del día. Si notas dolor en el pecho, mareo o falta de aire anormal, para y consulta con un médico.</p>
+""",
+        "faq": [
+            ("¿Cómo se hace el test de Ruffier?", "Se mide el pulso en reposo, se hacen 30 sentadillas en 45 segundos, se mide el pulso al terminar y otra vez al minuto, en reposo."),
+            ("¿Qué es un buen índice de Ruffier?", "Por debajo de 5 se considera muy bueno y por debajo de 0, excelente. Entre 10 y 15 es una adaptación media al esfuerzo."),
+            ("¿En qué se diferencia el índice de Dickson?", "En que tiene más en cuenta cuánto tarda el pulso en volver al de reposo, así que penaliza más una recuperación lenta."),
+        ],
+        "relacionadas": ["frecuencia-cardiaca-recuperacion", "test-rockport", "vo2max-cooper", "zonas-frecuencia-cardiaca"],
+    },
 ]
