@@ -5025,4 +5025,93 @@ return r;
         ],
         "relacionadas": ["reactivo-limitante", "gramos-a-moles", "masa-molar", "molaridad-disolucion"],
     },
+    {
+        "slug": "pureza-reactivo-riqueza",
+        "titulo": "Calculadora de reactivo según la riqueza o pureza",
+        "titulo_seo": "Cuánto reactivo comercial pesar o medir según su riqueza (pureza) y densidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula los gramos o mililitros de reactivo comercial que necesitas según su riqueza o pureza (% en masa) y su densidad, para tener una masa de sustancia pura.",
+        "palabras": ["riqueza de un reactivo", "pureza reactivo calculo", "gramos de reactivo impuro", "hcl 37 por ciento cuantos ml", "riqueza y densidad quimica", "masa de reactivo comercial"],
+        "intro": "Pon la masa de sustancia pura que necesitas (o los moles y la masa molar), la riqueza que indica la etiqueta del bote en % en masa y, si es un líquido, su densidad. Te dice cuánto producto comercial pesar o medir.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Lo que necesito", "tipo": "opciones", "valor": "masa",
+             "opciones": [("masa", "Una masa de sustancia pura"), ("moles", "Un número de moles")]},
+            {"id": "m", "etiqueta": "Masa de sustancia pura", "valor": 10, "paso": "any", "min": 0, "unidad": "g",
+             "segun": {"modo": {"moles": None}}},
+            {"id": "n", "etiqueta": "Moles de sustancia pura", "valor": 0.5, "paso": "any", "min": 0, "unidad": "mol",
+             "segun": {"modo": {"masa": None}}},
+            {"id": "M", "etiqueta": "Masa molar de la sustancia", "valor": 36.46, "paso": "any", "min": 0, "unidad": "g/mol",
+             "segun": {"modo": {"masa": None}}},
+            {"id": "w", "etiqueta": "Riqueza o pureza (% en masa)", "valor": 37, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "d", "etiqueta": "Densidad del producto (si es líquido; si no, déjalo en 0)", "valor": 1.19, "paso": "any", "min": 0, "unidad": "g/mL"},
+        ],
+        "calculo": r"""
+var m = v.m;
+if (v.modo == "moles") { if (!(v.n > 0) || !(v.M > 0)) return "Pon los moles y la masa molar."; m = v.n * v.M; }
+if (!(m > 0)) return "Pon la masa de sustancia pura que necesitas.";
+if (!(v.w > 0) || v.w > 100) return "Pon la riqueza entre 0 y 100 %.";
+var mc = m / (v.w / 100);
+var r = [["Masa de producto comercial (g)", mc, "num"]];
+if (v.d > 0) r.unshift(["Volumen de producto comercial (mL)", mc / v.d, "num"]);
+r.push(["Sustancia pura (g)", m, "num"], ["Impurezas o agua que acompañan (g)", mc - m, "num"]);
+if (v.d > 0 && v.modo == "moles") r.push(["Molaridad del producto comercial (mol/L)", v.w / 100 * v.d * 1000 / v.M, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los reactivos comerciales no son puros: el ácido clorhídrico concentrado es una disolución con un 37 % en masa de HCl, y muchos sólidos traen un 95 o un 99 % de pureza. La riqueza indica cuántos gramos de sustancia pura hay en cada 100 g de producto:</p>
+<code class="formula">masa de producto = masa pura ÷ (riqueza ÷ 100)<br>volumen de producto = masa de producto ÷ densidad</code>
+<p>Si partes de moles, la masa pura es moles × masa molar. Con la densidad también se obtiene la molaridad del producto concentrado: riqueza × densidad × 1.000 ÷ masa molar.</p>
+<h2>Ejemplo</h2>
+<p>Para tener 10 g de HCl puro con un ácido del 37 % y densidad 1,19 g/mL hacen falta 10 ÷ 0,37 = <strong>27,03 g</strong> de ácido comercial, que son 27,03 ÷ 1,19 = <strong>22,71 mL</strong>. Ese ácido tiene una molaridad de 0,37 × 1,19 × 1.000 ÷ 36,46 ≈ 12,1 mol/L.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Usa siempre la riqueza y la densidad de la etiqueta de tu bote, porque cambian de un fabricante a otro. Si después vas a diluir el reactivo, añade siempre el ácido sobre el agua, nunca al revés, y trabaja con guantes, gafas y en la vitrina.</p>
+""",
+        "faq": [
+            ("¿Qué significa que un reactivo tiene una riqueza del 37 %?", "Que en cada 100 g del producto hay 37 g de la sustancia y el resto es agua u otras sustancias. Es un porcentaje en masa."),
+            ("¿Cuántos mL de HCl del 37 % necesito para 1 mol?", "1 mol son 36,46 g de HCl puro, que con un 37 % de riqueza son 98,5 g de ácido comercial; con densidad 1,19 g/mL, unos 82,8 mL."),
+            ("¿Riqueza y pureza son lo mismo?", "En la práctica sí: las dos indican el porcentaje en masa de la sustancia que te interesa dentro del producto."),
+        ],
+        "relacionadas": ["molaridad-disolucion", "dilucion-concentracion", "reactivo-limitante", "rendimiento-reaccion-quimica"],
+    },
+    {
+        "slug": "velocidad-olas-periodo",
+        "titulo": "Calculadora de la longitud y la velocidad de las olas según el periodo",
+        "titulo_seo": "Longitud de onda y velocidad de las olas según el periodo y la profundidad",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la longitud de onda, la velocidad y la velocidad de grupo de las olas del mar a partir de su periodo y la profundidad del agua.",
+        "palabras": ["velocidad de las olas", "longitud de onda olas periodo", "periodo de las olas surf", "velocidad ola profundidad", "relacion de dispersion olas", "a que velocidad viajan las olas"],
+        "intro": "Pon el periodo de las olas, los segundos que pasan entre dos crestas (lo dan las previsiones de surf y las boyas de Puertos del Estado), y la profundidad del agua donde quieres saberlo. Para mar abierto, pon una profundidad grande, por ejemplo 1.000 m.",
+        "campos": [
+            {"id": "T", "etiqueta": "Periodo de las olas", "valor": 10, "paso": "any", "min": 0, "unidad": "s"},
+            {"id": "h", "etiqueta": "Profundidad del agua", "valor": 1000, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+if (!(v.T > 0)) return "Pon el periodo de las olas en segundos.";
+if (!(v.h > 0)) return "Pon la profundidad del agua en metros.";
+var g = 9.81, w = 2 * Math.PI / v.T, lo = 0, hi = 1;
+while (g * hi * Math.tanh(hi * v.h) < w * w) hi *= 2;
+for (var i = 0; i < 200; i++) { var k = (lo + hi) / 2; if (g * k * Math.tanh(k * v.h) < w * w) lo = k; else hi = k; }
+var k = (lo + hi) / 2, L = 2 * Math.PI / k, c = L / v.T, kh = k * v.h;
+var n = kh > 20 ? 0.5 : 0.5 * (1 + 2 * kh / Math.sinh(2 * kh));
+var tipo = v.h / L >= 0.5 ? "Aguas profundas (el fondo no afecta)" : (v.h / L <= 0.05 ? "Aguas someras (el fondo manda)" : "Aguas intermedias");
+return [["Longitud de onda (m)", L, "num"], ["Velocidad de la ola (m/s)", c, "num"], ["Velocidad de la ola (km/h)", c * 3.6, "num"], ["Velocidad de grupo, a la que viaja la energía (km/h)", c * n * 3.6, "num"], ["Longitud en mar abierto (m)", g * v.T * v.T / (2 * Math.PI), "num"], ["Tipo de agua", tipo, "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La teoría lineal de ondas relaciona el periodo T, la longitud de onda L y la profundidad h con la relación de dispersión, que la calculadora resuelve numéricamente:</p>
+<code class="formula">ω² = g · k · tanh(k · h), con ω = 2π ÷ T y k = 2π ÷ L<br>velocidad c = L ÷ T</code>
+<p>En aguas profundas (profundidad mayor que media longitud de onda), la fórmula se simplifica a L = g · T² ÷ 2π ≈ 1,56 · T², y en aguas someras a c = √(g · h). La energía de un tren de olas viaja a la velocidad de grupo, que en mar abierto es la mitad de la velocidad de cada ola.</p>
+<h2>Ejemplo</h2>
+<p>Un mar de fondo de 10 segundos en mar abierto tiene una longitud de onda de 9,81 × 100 ÷ 2π = <strong>156,1 m</strong> y cada ola avanza a 15,6 m/s (56,2 km/h). El grupo de olas, y por tanto el aviso de que llega el swell, viaja a unos 28 km/h.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuanto mayor es el periodo, más largas y rápidas son las olas y más energía traen desde lejos: un swell de 14 s rompe con mucha más fuerza que un mar de viento de 6 s de la misma altura. Al llegar a la costa las olas frenan, se acortan y crecen hasta romper. Es un modelo ideal: no tiene en cuenta corrientes, viento ni olas muy altas.</p>
+""",
+        "faq": [
+            ("¿Qué es el periodo de las olas?", "Los segundos que pasan entre el paso de dos crestas seguidas por un mismo punto. Un periodo largo indica mar de fondo que viene de lejos."),
+            ("¿A qué velocidad viajan las olas?", "En mar abierto, a unos 1,56 m/s por cada segundo de periodo: una ola de 10 s avanza a unos 56 km/h. Cerca de la costa, más despacio."),
+            ("¿Por qué las olas frenan al llegar a la playa?", "Porque cuando la profundidad es menor que media longitud de onda el fondo frena el movimiento del agua; en aguas muy someras la velocidad solo depende de la profundidad, √(g·h)."),
+        ],
+        "relacionadas": ["frecuencia-longitud-onda", "ondas-estacionarias-cuerda", "efecto-doppler", "movimiento-armonico-simple"],
+    },
 ]

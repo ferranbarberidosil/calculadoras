@@ -4762,4 +4762,40 @@ return [
         ],
         "relacionadas": ["densidad-kg-m3-g-cm3", "bar-psi", "grados-brix-densidad"],
     },
+    {
+        "slug": "quilates-a-gramos",
+        "titulo": "Conversor de quilates a gramos (piedras preciosas)",
+        "titulo_seo": "Quilates a gramos y gramos a quilates: peso de diamantes y piedras preciosas",
+        "categoria": "conversores",
+        "descripcion": "Convierte quilates métricos a gramos, miligramos y puntos, y al revés, para el peso de diamantes, perlas y otras piedras preciosas.",
+        "palabras": ["quilates a gramos", "cuanto pesa un quilate", "gramos a quilates", "quilate diamante peso", "puntos diamante quilate", "1 quilate cuantos gramos"],
+        "intro": "Elige qué tienes y pon la cantidad. Este quilate es el de peso de las piedras preciosas (ct); no tiene nada que ver con los quilates de pureza del oro (24k, 18k…).",
+        "campos": [
+            {"id": "de", "etiqueta": "Lo que tengo", "tipo": "opciones", "valor": "ct",
+             "opciones": [("ct", "Quilates (ct)"), ("g", "Gramos"), ("mg", "Miligramos"), ("pt", "Puntos")]},
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1.5, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Pon la cantidad que quieres convertir.";
+var f = {ct: 1, g: 5, mg: 0.005, pt: 0.01}[v.de];
+if (!f) return "Elige la unidad que tienes.";
+var ct = v.x * f;
+return [["Quilates (ct)", ct, "num"], ["Gramos", ct * 0.2, "num"], ["Miligramos", ct * 200, "num"], ["Puntos", ct * 100, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El quilate métrico (ct), que se usa en todo el mundo para pesar diamantes y piedras preciosas desde principios del siglo XX, equivale exactamente a 200 miligramos. Cada quilate se divide en 100 puntos:</p>
+<code class="formula">1 ct = 0,2 g = 200 mg = 100 puntos<br>gramos = quilates × 0,2 · quilates = gramos × 5</code>
+<h2>Ejemplo</h2>
+<p>Un diamante de 1,5 ct pesa 1,5 × 0,2 = <strong>0,3 g</strong> (300 mg). Un brillante de «25 puntos» es un cuarto de quilate: 0,25 ct, 50 mg.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El quilate mide peso, no tamaño: dos piedras del mismo peso pueden verse distintas según su talla y su densidad (un rubí es más denso que un diamante y se ve algo más pequeño con el mismo peso). Los quilates del oro son otra cosa: indican la pureza en veinticuatroavos, y el oro de 18k tiene 18 partes de oro de cada 24.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos tiene un quilate?", "Un quilate métrico de piedras preciosas pesa 0,2 gramos, es decir, 200 miligramos."),
+            ("¿Qué son los puntos de un diamante?", "La centésima parte de un quilate: un diamante de 50 puntos pesa 0,5 ct, 0,1 g."),
+            ("¿Es lo mismo el quilate del diamante que el del oro?", "No. En piedras preciosas el quilate es una unidad de peso; en el oro indica la pureza (24k es oro puro)."),
+        ],
+        "relacionadas": ["valor-oro-gramos", "onzas-troy-a-gramos", "kg-libras", "onzas-gramos"],
+    },
 ]

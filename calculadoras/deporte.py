@@ -4914,4 +4914,50 @@ return r;
         ],
         "relacionadas": ["promedio-bateo-beisbol", "expectativa-pitagorica-victorias", "velocidad-saque-radar", "clasificacion-liga-puntos"],
     },
+    {
+        "slug": "porcentaje-saque-voleibol",
+        "titulo": "Estadísticas de un jugador de voleibol: saque, recepción y ataque",
+        "titulo_seo": "Porcentaje de saque, recepción positiva y eficacia en ataque en voleibol",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el porcentaje de saques dentro, aces, recepción positiva y la eficacia en ataque de un jugador de voleibol con sus acciones de un partido.",
+        "palabras": ["estadisticas voleibol", "porcentaje de saque voleibol", "eficacia ataque voleibol", "recepcion positiva voleibol", "hitting percentage voleibol", "como calcular estadisticas de voleibol"],
+        "intro": "Apunta las acciones de un partido o de la temporada: saques, recepciones y ataques, con los puntos directos y los errores de cada uno. Deja a cero lo que no hayas contado.",
+        "campos": [
+            {"id": "s", "etiqueta": "Saques totales", "valor": 20, "paso": 1, "min": 0},
+            {"id": "sa", "etiqueta": "Aces (puntos directos de saque)", "valor": 3, "paso": 1, "min": 0},
+            {"id": "se", "etiqueta": "Errores de saque", "valor": 2, "paso": 1, "min": 0},
+            {"id": "r", "etiqueta": "Recepciones totales", "valor": 25, "paso": 1, "min": 0},
+            {"id": "rp", "etiqueta": "Recepciones positivas (buenas o perfectas)", "valor": 15, "paso": 1, "min": 0},
+            {"id": "re", "etiqueta": "Errores de recepción", "valor": 2, "paso": 1, "min": 0},
+            {"id": "a", "etiqueta": "Ataques totales", "valor": 30, "paso": 1, "min": 0},
+            {"id": "ap", "etiqueta": "Puntos de ataque", "valor": 14, "paso": 1, "min": 0},
+            {"id": "ae", "etiqueta": "Errores de ataque (fuera, red o bloqueados)", "valor": 4, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.s > 0) && !(v.r > 0) && !(v.a > 0)) return "Pon los saques, las recepciones o los ataques del jugador.";
+if (v.sa + v.se > v.s || v.rp + v.re > v.r || v.ap + v.ae > v.a) return "Los puntos y los errores no pueden sumar más que las acciones totales.";
+var r = [];
+if (v.a > 0) r.push(["Eficacia en ataque", (v.ap - v.ae) / v.a * 100, "pct"], ["Porcentaje de puntos en ataque", v.ap / v.a * 100, "pct"]);
+if (v.s > 0) r.push(["Saques dentro", (v.s - v.se) / v.s * 100, "pct"], ["Porcentaje de aces", v.sa / v.s * 100, "pct"], ["Errores de saque", v.se / v.s * 100, "pct"]);
+if (v.r > 0) r.push(["Recepción positiva", v.rp / v.r * 100, "pct"], ["Errores de recepción", v.re / v.r * 100, "pct"]);
+r.push(["Puntos directos (aces + ataque)", (v.s > 0 ? v.sa : 0) + (v.a > 0 ? v.ap : 0), "int"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La estadística más usada en voleibol es la <strong>eficacia en ataque</strong> (en inglés, <em>hitting percentage</em>), que resta los errores a los puntos para premiar al atacante que no regala puntos:</p>
+<code class="formula">Eficacia en ataque = (puntos − errores) ÷ ataques totales × 100<br>Saques dentro = (saques − errores) ÷ saques × 100<br>Recepción positiva = recepciones buenas o perfectas ÷ recepciones × 100</code>
+<p>Los ataques bloqueados por el rival cuentan como errores del atacante. Las acciones que siguen en juego (un ataque defendido) no suman ni restan, pero sí cuentan en el total.</p>
+<h2>Ejemplo</h2>
+<p>Un jugador con 14 puntos y 4 errores en 30 ataques tiene una eficacia de (14 − 4) ÷ 30 = <strong>33,3 %</strong>. Con 20 saques, 3 aces y 2 errores, mete dentro el 90 % y hace ace en el 15 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>De forma orientativa, una eficacia en ataque por encima del 30 % es muy buena en categorías altas y por debajo del 10 % es floja. En saque se busca un equilibrio: sacar fuerte da más aces, pero también más errores. Compara siempre al jugador con su puesto: un central suele tener más eficacia que un receptor.</p>
+""",
+        "faq": [
+            ("¿Qué es una buena eficacia en ataque en voleibol?", "Como orientación, más del 30 % es muy buena, entre el 20 y el 30 % es buena y por debajo del 10 % conviene mejorar. Depende mucho del nivel y del puesto."),
+            ("¿Un ataque bloqueado cuenta como error?", "Sí. En la estadística de ataque, el bloqueo que da punto al rival se cuenta como error del atacante."),
+            ("¿Qué es una recepción positiva?", "La que deja el balón en condiciones para que el colocador pueda elegir entre varios atacantes. Se suelen sumar las recepciones perfectas y las buenas."),
+        ],
+        "relacionadas": ["calorias-voleibol-balonmano", "porcentaje-tiro-real-baloncesto", "porcentaje-paradas-portero"],
+    },
 ]

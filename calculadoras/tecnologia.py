@@ -5659,4 +5659,45 @@ return r;
         ],
         "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "consumo-secador-pelo-anual", "coste-lavadora-por-lavado"],
     },
+    {
+        "slug": "consumo-congelador-arcon-anual",
+        "titulo": "Cuánta luz gasta un congelador o un arcón",
+        "titulo_seo": "Consumo de un congelador o arcón congelador al año según la etiqueta y la temperatura",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y el coste anual de un congelador o un arcón a partir de la etiqueta energética y la temperatura del sitio donde está.",
+        "palabras": ["cuanto gasta un congelador", "consumo arcon congelador", "cuanta luz gasta un arcon", "consumo congelador al año", "congelador en el garaje consumo", "kwh congelador etiqueta"],
+        "intro": "Pon el consumo anual que indica la etiqueta energética (en kWh/año, también en la ficha del producto de la base de datos europea EPREL) y la temperatura media del sitio donde está el aparato: una cocina, un trastero o un garaje.",
+        "campos": [
+            {"id": "e", "etiqueta": "Consumo de la etiqueta energética", "valor": 230, "paso": "any", "min": 0, "unidad": "kWh/año"},
+            {"id": "t", "etiqueta": "Temperatura media de la habitación", "valor": 28, "paso": "any", "unidad": "°C"},
+            {"id": "s", "etiqueta": "Aumento del consumo por cada grado más de calor", "valor": 4, "paso": "any", "min": 0, "max": 15, "unidad": "%"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.e > 0)) return "Pon el consumo anual de la etiqueta en kWh/año.";
+if (!(v.s >= 0) || v.s > 15) return "Pon el aumento por grado entre 0 y 15 %.";
+var f = 1 + v.s / 100 * (v.t - 24);
+if (f < 0.3) f = 0.3;
+var ka = v.e * f;
+var r = [["Consumo estimado al año (kWh)", ka, "num"], ["Consumo al día (kWh)", ka / 365, "num"], ["Diferencia con la etiqueta", (f - 1) * 100, "pct"]];
+if (v.p > 0) r.push(["Coste al mes", ka * v.p / 12, "eur"], ["Coste al año", ka * v.p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En la Unión Europea, el consumo de la etiqueta de frigoríficos y congeladores se mide según el Reglamento Delegado (UE) 2019/2016: el aparato se ensaya con la habitación a 16 °C y a 32 °C, y el consumo diario es la media de los dos ensayos. Por eso la cifra de la etiqueta corresponde a una habitación de unos 24 °C de media.</p>
+<p>Cuanto más calor hace alrededor, más trabaja el compresor. La calculadora corrige la etiqueta con un porcentaje por grado (un 4 % por defecto, un valor orientativo que puedes cambiar):</p>
+<code class="formula">kWh al año = kWh de la etiqueta × (1 + aumento por grado × (temperatura − 24))</code>
+<h2>Ejemplo</h2>
+<p>Un arcón con 230 kWh/año en la etiqueta, en un garaje a 28 °C de media: 230 × (1 + 0,04 × 4) = <strong>266,8 kWh al año</strong>, unos 40 € a 0,15 €/kWh. En un trastero fresco a 18 °C gastaría unos 175 kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación: abrir la tapa a menudo, meter comida caliente, la escarcha acumulada o tener el aparato pegado a la pared o al sol hacen que gaste más. Comprueba también la clase climática de la etiqueta (SN, N, ST o T): un aparato de clase N o SN puede no funcionar bien en un garaje muy caluroso o muy frío.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta un arcón congelador al año?", "Uno moderno de 200 a 300 litros gasta entre 150 y 300 kWh al año según la etiqueta: de 22 a 45 € a 0,15 €/kWh. Uno viejo puede gastar el doble."),
+            ("¿Gasta más un congelador en el garaje?", "En verano sí, porque el compresor trabaja más con calor. En invierno, en un garaje frío gasta menos, pero si baja de la temperatura mínima de su clase climática puede funcionar mal."),
+            ("¿Gasta menos un arcón que un congelador vertical?", "Suele gastar algo menos, porque al abrir la tapa el aire frío, que pesa más, se queda dentro."),
+        ],
+        "relacionadas": ["ahorro-cambiar-frigorifico", "consumo-electrodomesticos", "precio-hora-luz", "consumo-aparatos-en-espera"],
+    },
 ]

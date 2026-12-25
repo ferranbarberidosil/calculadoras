@@ -23,12 +23,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] consumo-congelador-arcon-anual — cuánta luz gasta un congelador o un arcón según la etiqueta y la temperatura de la habitación (tecnologia-e-informatica)
-- [ ] porcentaje-saque-voleibol — porcentaje de saques, recepción y ataque de un jugador de voleibol (deporte-y-entrenamiento)
-- [ ] pureza-reactivo-riqueza — masa de reactivo puro según la riqueza o pureza del producto comercial (ciencia)
+- [ ] pulgadas-cubicas-a-cc — cilindrada de un motor en pulgadas cúbicas (CID) a centímetros cúbicos y litros (conversores)
+- [ ] litros-estanque-jardin — litros de agua de un estanque de jardín rectangular, redondo u ovalado (jardin-y-campo)
+- [ ] velocidad-maxima-curva-peralte — velocidad máxima en una curva según el radio, el peralte y el rozamiento (ciencia)
+- [ ] profundidad-maxima-nitrox — profundidad máxima operativa (MOD) de una mezcla nitrox según el oxígeno (ciencia)
+- [ ] coste-total-propiedad — coste total de tener un equipo o una máquina durante su vida útil, por año y por uso (compras-y-negocio)
+- [ ] potencia-aerogenerador-viento — potencia y energía de un aerogenerador según el viento y el diámetro del rotor (ciencia)
+- [ ] numero-aspersores-jardin — cuántos aspersores hacen falta para regar una superficie según el alcance (jardin-y-campo)
+- [ ] presion-riego-deposito-elevado — presión del agua por gravedad según la altura del depósito (jardin-y-campo)
+- [ ] alquilar-o-comprar-maquina — a partir de cuántos días de uso compensa comprar una máquina en vez de alquilarla (compras-y-negocio)
+- [ ] m3-gas-a-kwh — convertir los m³ de gas natural de la factura a kWh con el factor de conversión (conversores)
+- [ ] coste-energia-motor-electrico — coste de la luz de un motor eléctrico según la potencia, el rendimiento y las horas (compras-y-negocio)
+- [ ] semillas-pradera-mezcla — kilos de cada semilla para sembrar una pradera o un prado con una mezcla de especies (jardin-y-campo)
+- [ ] aceleracion-0-100-coche — aceleración media y fuerza g de un coche según el tiempo de 0 a 100 km/h (ciencia)
+- [ ] pies-cubicos-a-litros — pies cúbicos a litros y m³, y CFM a litros por minuto para compresores (conversores)
+- [ ] velocidad-corte-rpm — revoluciones del taladro o del torno según la velocidad de corte y el diámetro (tecnologia-e-informatica)
 
 ## Hechas
 
+- [x] consumo-congelador-arcon-anual — publicada el 2026-12-25
+- [x] porcentaje-saque-voleibol — publicada el 2026-12-25
+- [x] pureza-reactivo-riqueza — publicada el 2026-12-25
+- [x] velocidad-olas-periodo — publicada el 2026-12-25
+- [x] quilates-a-gramos — publicada el 2026-12-25
 - [x] cantidad-cordero-guisado-caldereta — publicada el 2026-12-25
 - [x] cantidad-crema-catalana-natillas — publicada el 2026-12-25
 - [x] cantidad-torrijas-personas — publicada el 2026-12-25
