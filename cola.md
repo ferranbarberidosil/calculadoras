@@ -23,11 +23,21 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] ahorro-negociacion-compras — ahorro conseguido en compras frente al precio anterior o al presupuesto (compras-y-negocio)
-- [ ] rappel-proveedor-tramos — rappel o descuento por volumen de compras anual por tramos (compras-y-negocio)
+- [ ] litros-a-barriles-petroleo — convertir litros, metros cúbicos y galones a barriles de petróleo y al revés (conversores)
+- [ ] tex-denier-hilo — convertir el grosor de un hilo entre tex, decitex, denier y número métrico (conversores)
+- [ ] grados-api-densidad — convertir grados API de un petróleo o combustible a densidad y al revés (conversores)
+- [ ] conversor-zonas-horarias — qué hora es en otra ciudad o país, con el horario de verano (conversores)
+- [ ] cantidad-pasta-por-persona — gramos de pasta, agua y sal según las personas y el tipo de plato (cocina-y-recetas)
+- [ ] cafetera-italiana-cafe-agua — gramos de café y agua para cada tamaño de cafetera italiana o moka (cocina-y-recetas)
+- [ ] cantidad-vino-por-persona — botellas de vino, cerveza y refrescos para una comida o una fiesta (cocina-y-recetas)
 
 ## Hechas
 
+- [x] mg-dl-a-mmol-l — publicada el 2026-12-25
+- [x] dureza-agua-unidades — publicada el 2026-12-25
+- [x] numero-mach-velocidad — publicada el 2026-12-25
+- [x] ahorro-negociacion-compras — publicada el 2026-12-25
+- [x] rappel-proveedor-tramos — publicada el 2026-12-25
 - [x] angulo-entre-planos — publicada el 2026-12-25
 - [x] ocupacion-camion-peso-volumen — publicada el 2026-12-25
 - [x] huecos-palet-almacen — publicada el 2026-12-25

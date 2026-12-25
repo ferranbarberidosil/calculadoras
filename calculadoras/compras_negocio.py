@@ -5743,4 +5743,102 @@ return r;
         ],
         "relacionadas": ["lote-economico-pedido-eoq", "cantidad-economica-pedido", "coste-total-compra-proveedor", "precio-servicio-coste-hora"],
     },
+    {
+        "slug": "ahorro-negociacion-compras",
+        "titulo": "Calculadora del ahorro conseguido en compras",
+        "titulo_seo": "Ahorro en compras: cuánto ahorras al negociar frente al precio anterior o al presupuesto",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el ahorro de una negociación de compras frente al precio anterior o al presupuesto: por unidad, en porcentaje, al año y frente a lo que costó negociar.",
+        "palabras": ["ahorro en compras", "calcular ahorro negociacion", "porcentaje de ahorro compras", "saving compras", "ahorro frente al presupuesto", "kpi departamento de compras"],
+        "intro": "Pon el precio de referencia (lo que pagabas antes o lo que decía el presupuesto), el precio que has conseguido y cuántas unidades compras al año. Si quieres, añade lo que costó negociar.",
+        "campos": [
+            {"id": "pr", "etiqueta": "Precio de referencia por unidad (anterior o presupuestado)", "valor": 12.5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pn", "etiqueta": "Precio conseguido por unidad", "valor": 11.8, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "q", "etiqueta": "Unidades que compras al año", "valor": 10000, "paso": "any", "min": 0},
+            {"id": "an", "etiqueta": "Años que dura el acuerdo", "valor": 1, "paso": "any", "min": 0},
+            {"id": "cn", "etiqueta": "Coste de negociar (horas, viajes, licitación; opcional)", "valor": 1500, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var pr = +v.pr, pn = +v.pn, q = +v.q, an = +v.an || 1, cn = +v.cn || 0;
+if (!(pr > 0) || !(pn >= 0) || !(q > 0)) return "Pon el precio de referencia, el conseguido y las unidades al año.";
+var du = pr - pn, aa = du * q, tot = aa * an;
+var r = [[du >= 0 ? "Ahorro por unidad" : "Sobrecoste por unidad", Math.abs(du), "eur"], [du >= 0 ? "Porcentaje de ahorro" : "Porcentaje de subida", Math.abs(du) / pr * 100, "pct"], [du >= 0 ? "Ahorro al año" : "Sobrecoste al año", Math.abs(aa), "eur"]];
+if (an !== 1) r.push([du >= 0 ? "Ahorro en todo el acuerdo" : "Sobrecoste en todo el acuerdo", Math.abs(tot), "eur"]);
+r.push(["Gasto anual al precio de referencia", pr * q, "eur"], ["Gasto anual al precio conseguido", pn * q, "eur"]);
+if (cn > 0 && du > 0) r.push(["Ahorro neto descontando lo que costó negociar", tot - cn, "eur"], ["Rentabilidad de la negociación (ROI)", (tot - cn) / cn * 100, "pct"], ["Unidades compradas para recuperar lo que costó negociar", cn / du, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ahorro en compras compara lo que pagas ahora con un precio de referencia: el que pagabas antes o el que tenías presupuestado. Se calcula por unidad y se multiplica por lo que compras:</p>
+<code class="formula">ahorro por unidad = precio de referencia − precio conseguido<br>% de ahorro = ahorro por unidad ÷ precio de referencia × 100<br>ahorro anual = ahorro por unidad × unidades al año</code>
+<p>Si la negociación tuvo un coste (horas del equipo, viajes, una licitación), la rentabilidad es (ahorro − coste) ÷ coste × 100.</p>
+<h2>Ejemplo</h2>
+<p>Pagabas 12,50 € por unidad y consigues 11,80 €, con 10.000 unidades al año. Ahorras 0,70 € por unidad, un <strong>5,6 %</strong>, y <strong>7.000 € al año</strong>. Si negociar costó 1.500 €, el ahorro neto es de 5.500 € y la rentabilidad, del 366,7 %: lo recuperas con las primeras 2.143 unidades.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Elige bien la referencia: frente al precio anterior mides el ahorro real; frente a la primera oferta del proveedor, el ahorro suele parecer mayor de lo que es. Si el proveedor nuevo tiene peores plazos, más devoluciones o un transporte más caro, compara mejor el coste total de compra y no solo el precio.</p>
+""",
+        "faq": [
+            ("¿Qué precio de referencia uso?", "El que pagabas por lo mismo antes de negociar. Si es un producto nuevo, el del presupuesto o la media de las ofertas recibidas."),
+            ("¿Cuenta como ahorro evitar una subida?", "Muchas empresas lo cuentan aparte, como «coste evitado»: pon como referencia el precio con la subida que pedía el proveedor y lo verás."),
+            ("¿Y si el precio conseguido es mayor?", "La calculadora te muestra el sobrecoste por unidad, el porcentaje de subida y lo que supone al año."),
+        ],
+        "relacionadas": ["coste-total-compra-proveedor", "precio-medio-ponderado-compras", "coste-gestion-pedido-compra", "variacion-porcentual"],
+    },
+    {
+        "slug": "rappel-proveedor-tramos",
+        "titulo": "Calculadora del rappel por volumen de compras por tramos",
+        "titulo_seo": "Rappel de un proveedor por tramos de compras anuales: cuánto te devuelve y cuánto te falta",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el rappel que te paga un proveedor por tus compras anuales con una escala por tramos, y cuánto te falta comprar para llegar al siguiente.",
+        "palabras": ["rappel por volumen", "calcular rappel", "rappel por tramos", "rappel proveedor", "descuento por volumen anual", "rappel sobre compras"],
+        "intro": "Escribe la escala de rappel del proveedor como «desde importe: porcentaje», separando los tramos con punto y coma, y lo que llevas comprado (o prevés comprar) en el año.",
+        "campos": [
+            {"id": "tr", "etiqueta": "Escala de rappel (desde importe: % de rappel)", "tipo": "texto", "valor": "0: 0; 50000: 1; 100000: 2; 200000: 3,5", "ejemplo": "Por ejemplo: 0: 0; 50000: 1; 100000: 2"},
+            {"id": "c", "etiqueta": "Compras del año (sin IVA)", "valor": 120000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "modo", "etiqueta": "Cómo se aplica el porcentaje", "tipo": "opciones", "valor": "todo", "opciones": [("todo", "Sobre todas las compras, al % del tramo alcanzado"), ("esc", "Escalonado: cada tramo a su porcentaje")]},
+        ],
+        "calculo": r"""
+var c = +v.c, partes = String(v.tr || "").split(";"), t = [];
+if (!(c >= 0)) return "Pon las compras del año.";
+for (var i = 0; i < partes.length; i++) {
+  var p = partes[i].trim(); if (!p) continue;
+  var m = p.split(":"); if (m.length !== 2) return "No entiendo «" + p + "». Escribe cada tramo como «desde importe: porcentaje».";
+  var d = Number(m[0].trim().replace(/\./g, "").replace(",", ".")), x = Number(m[1].trim().replace("%", "").replace(",", "."));
+  if (!isFinite(d) || !isFinite(x) || d < 0 || x < 0) return "No entiendo «" + p + "». Usa números: por ejemplo, 50000: 1,5.";
+  t.push([d, x]);
+}
+if (!t.length) return "Escribe al menos un tramo.";
+t.sort(function (a, b) { return a[0] - b[0]; });
+if (t[0][0] > 0) t.unshift([0, 0]);
+var rap = function (q) {
+  var k = 0; for (var j = 0; j < t.length; j++) if (q >= t[j][0]) k = j;
+  if (v.modo !== "esc") return [q * t[k][1] / 100, k];
+  var s = 0; for (var j2 = 0; j2 <= k; j2++) { var hasta = j2 < k ? t[j2 + 1][0] : q; s += (hasta - t[j2][0]) * t[j2][1] / 100; }
+  return [s, k];
+};
+var R = rap(c), k = R[1], r = [["Rappel que te corresponde", R[0], "eur"], ["Rappel sobre tus compras", c > 0 ? R[0] / c * 100 : 0, "pct"], ["Tramo alcanzado", "Desde " + t[k][0].toLocaleString("es-ES") + " €: " + t[k][1].toLocaleString("es-ES") + " %", "texto"], ["Coste neto de tus compras", c - R[0], "eur"]];
+if (k + 1 < t.length) {
+  var sig = t[k + 1][0], Rs = rap(sig)[0];
+  r.push(["Te falta comprar para el siguiente tramo", sig - c, "eur"], ["Rappel si llegas al siguiente tramo", Rs, "eur"], ["Rappel extra por llegar", Rs - R[0], "eur"], ["Rappel extra por cada euro de más que compres", sig - c > 0 ? (Rs - R[0]) / (sig - c) * 100 : 0, "pct"]);
+} else r.push(["Siguiente tramo", "Ya estás en el tramo más alto", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El rappel es un descuento que el proveedor paga al final del periodo (normalmente el año) según el volumen total que le has comprado. Hay dos formas habituales de aplicarlo:</p>
+<code class="formula">sobre todo: rappel = compras × % del tramo alcanzado<br>escalonado: rappel = Σ (parte de las compras dentro de cada tramo × % de ese tramo)</code>
+<p>Con la primera forma, al pasar de tramo el porcentaje nuevo se aplica a todo lo comprado, así que cerca del límite compensa comprar un poco más. Con la escalonada, cada parte se queda con su porcentaje.</p>
+<h2>Ejemplo</h2>
+<p>Con la escala 0 %, 1 % desde 50.000 €, 2 % desde 100.000 € y 3,5 % desde 200.000 €, y 120.000 € comprados, el rappel sobre todo es 120.000 × 2 % = <strong>2.400 €</strong>. En escalonado sería 50.000 × 1 % + 20.000 × 2 % = 900 €. Para llegar al 3,5 % te faltan 80.000 €, que subirían el rappel a 7.000 € (sobre todo).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Antes de adelantar compras para llegar al siguiente tramo, compara el rappel extra con lo que cuesta tener ese stock de más (almacén, financiación, riesgo de que se quede obsoleto). Revisa en el contrato si el rappel se calcula sobre compras con o sin IVA, si descuenta las devoluciones y cuándo se paga. Usamos los importes que escribes, sin IVA.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre rappel y descuento?", "El descuento se aplica en cada factura; el rappel se calcula al final del periodo, con el total comprado, y se paga en un abono o una factura aparte."),
+            ("¿Cómo escribo la escala?", "Cada tramo como «desde importe: porcentaje», separados por punto y coma. Por ejemplo: 0: 0; 50000: 1; 100000: 2."),
+            ("¿Cómo se contabiliza el rappel?", "En el Plan General Contable es un menor importe de las compras (cuenta 609, rappels por compras). Si tienes dudas, consúltalo con tu asesoría."),
+        ],
+        "relacionadas": ["descuento-por-volumen", "coste-total-compra-proveedor", "ahorro-negociacion-compras", "descuento-pronto-pago"],
+    },
 ]

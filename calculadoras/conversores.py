@@ -4916,4 +4916,120 @@ return [["Litros por minuto", l, "num"], ["CFM (pies cúbicos por minuto)", l / 
         ],
         "relacionadas": ["metros-cubicos-litros", "pulgadas-cubicas-a-cc", "litros-por-minuto-caudal", "litros-galones"],
     },
+    {
+        "slug": "mg-dl-a-mmol-l",
+        "titulo": "Conversor de mg/dL a mmol/L (glucosa, colesterol y más)",
+        "titulo_seo": "Pasar de mg/dL a mmol/L y al revés: glucosa, colesterol, triglicéridos, urea y creatinina",
+        "categoria": "conversores",
+        "descripcion": "Convierte resultados de análisis de mg/dL a mmol/L (o µmol/L) y al revés: glucosa, colesterol, triglicéridos, urea, creatinina, ácido úrico y calcio.",
+        "palabras": ["mg/dl a mmol/l", "mmol/l a mg/dl", "convertir glucosa mmol a mg", "colesterol mmol/l a mg/dl", "creatinina umol/l a mg/dl", "trigliceridos mmol a mg"],
+        "intro": "Elige qué sustancia es, en qué unidad está el valor que tienes y escríbelo. Cada sustancia tiene su propio factor, porque depende de su masa molecular.",
+        "campos": [
+            {"id": "s", "etiqueta": "Sustancia", "tipo": "opciones", "valor": "glu", "opciones": [("glu", "Glucosa"), ("col", "Colesterol (total, HDL o LDL)"), ("tg", "Triglicéridos"), ("ure", "Urea"), ("bun", "Nitrógeno ureico (BUN)"), ("cre", "Creatinina"), ("uri", "Ácido úrico"), ("ca", "Calcio")]},
+            {"id": "dir", "etiqueta": "El valor que tienes está en", "tipo": "opciones", "valor": "mg", "opciones": [("mg", "mg/dL"), ("mol", "mmol/L (µmol/L para creatinina y ácido úrico)")]},
+            {"id": "x", "etiqueta": "Valor", "valor": 100, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var F = { glu: [18.016, "Glucosa", "mmol/L"], col: [38.67, "Colesterol", "mmol/L"], tg: [88.57, "Triglicéridos", "mmol/L"], ure: [6.006, "Urea", "mmol/L"], bun: [2.801, "Nitrógeno ureico", "mmol/L"], cre: [0.01131, "Creatinina", "µmol/L"], uri: [0.01681, "Ácido úrico", "µmol/L"], ca: [4.008, "Calcio", "mmol/L"] }[v.s] || [18.016, "Glucosa", "mmol/L"];
+var x = +v.x;
+if (!(x >= 0) || v.x === "") return "Escribe el valor del análisis.";
+var mg = v.dir === "mol" ? x * F[0] : x, mo = v.dir === "mol" ? x : x / F[0];
+return [[v.dir === "mol" ? "En mg/dL" : "En " + F[2], v.dir === "mol" ? mg : mo, "num"], [F[1] + " en mg/dL", mg, "num"], [F[1] + " en " + F[2], mo, "num"], ["Factor usado", "1 " + F[2] + " = " + F[0].toLocaleString("es-ES", { maximumFractionDigits: 5 }) + " mg/dL", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los mg/dL miden la masa de una sustancia en cada decilitro de sangre; los mmol/L, el número de moléculas (en milimoles) en cada litro. Para pasar de uno a otro se usa la masa molecular de la sustancia, por eso cada una tiene su factor:</p>
+<code class="formula">mmol/L = mg/dL ÷ factor &nbsp;&nbsp; mg/dL = mmol/L × factor</code>
+<p>Factores: glucosa 18,016; colesterol 38,67; triglicéridos 88,57; urea 6,006; nitrógeno ureico 2,801; calcio 4,008. La creatinina y el ácido úrico se dan en µmol/L: 1 mg/dL de creatinina son 88,4 µmol/L y 1 mg/dL de ácido úrico, 59,48 µmol/L.</p>
+<h2>Ejemplo</h2>
+<p>Una glucosa de 100 mg/dL son 100 ÷ 18,016 ≈ <strong>5,55 mmol/L</strong>. Un colesterol total de 5,2 mmol/L son 5,2 × 38,67 ≈ <strong>201 mg/dL</strong>. Una creatinina de 1 mg/dL son unos 88,4 µmol/L.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Esta herramienta solo cambia de unidad: no interpreta si un valor es normal. Los intervalos de referencia dependen del laboratorio, de la edad y de la situación de cada persona, y vienen en tu informe. Si tienes dudas sobre un resultado, consúltalas con tu médico o tu farmacéutico.</p>
+""",
+        "faq": [
+            ("¿Por qué el factor de la glucosa es 18?", "Porque la masa molecular de la glucosa es de unos 180 g/mol: 1 mmol/L son 180 mg/L, es decir, 18 mg/dL."),
+            ("¿Sirve el mismo factor para el HDL y el LDL?", "Sí: todos son colesterol, así que se usa el mismo factor, 38,67."),
+            ("¿La hemoglobina glicosilada (HbA1c) se convierte igual?", "No: la HbA1c se expresa en % o en mmol/mol, y la conversión entre ellas es otra fórmula distinta."),
+        ],
+        "relacionadas": ["molaridad-disolucion", "gramos-a-moles", "ppm-a-mg-l", "dilucion-concentracion"],
+    },
+    {
+        "slug": "dureza-agua-unidades",
+        "titulo": "Conversor de unidades de dureza del agua",
+        "titulo_seo": "Dureza del agua: pasar entre grados franceses, grados alemanes, ppm de CaCO₃ y mmol/L",
+        "categoria": "conversores",
+        "descripcion": "Convierte la dureza del agua entre grados franceses (°fH), alemanes (°dH), ingleses, mg/L de CaCO₃ y mmol/L, y dice si el agua es blanda o dura.",
+        "palabras": ["dureza del agua", "grados franceses a alemanes", "dureza agua ppm caco3", "°fH a °dH", "agua blanda o dura", "dureza agua mmol/l", "grados hidrotimetricos"],
+        "intro": "Escribe la dureza que tienes (de la factura del agua, de un análisis o de unas tiras reactivas) y elige su unidad. Muchos lavavajillas y descalcificadores piden los grados alemanes o franceses.",
+        "campos": [
+            {"id": "x", "etiqueta": "Dureza", "valor": 25, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad", "tipo": "opciones", "valor": "fh", "opciones": [("fh", "Grados franceses (°fH)"), ("dh", "Grados alemanes (°dH)"), ("eh", "Grados ingleses (°e, Clark)"), ("ppm", "mg/L o ppm de CaCO₃"), ("mmol", "mmol/L (de calcio y magnesio)")]},
+        ],
+        "calculo": r"""
+var k = { fh: 10, dh: 17.848, eh: 14.254, ppm: 1, mmol: 100.09 }[v.u] || 10, x = +v.x;
+if (!(x >= 0) || v.x === "") return "Escribe la dureza del agua.";
+var c = x * k, tipo;
+if (c < 60) tipo = "Blanda (menos de 60 mg/L de CaCO₃)";
+else if (c < 120) tipo = "Moderadamente dura (60 a 120 mg/L)";
+else if (c < 180) tipo = "Dura (120 a 180 mg/L)";
+else tipo = "Muy dura (más de 180 mg/L)";
+return [["Tipo de agua", tipo, "texto"], ["Grados franceses (°fH)", c / 10, "num"], ["Grados alemanes (°dH)", c / 17.848, "num"], ["Grados ingleses (°e)", c / 14.254, "num"], ["mg/L (ppm) de CaCO₃", c, "num"], ["mmol/L", c / 100.09, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La dureza mide el calcio y el magnesio disueltos en el agua, y todas las unidades la expresan como si fuera carbonato cálcico (CaCO₃). Para convertir, se pasa todo a mg/L de CaCO₃:</p>
+<code class="formula">1 °fH = 10 mg/L de CaCO₃<br>1 °dH = 17,848 mg/L de CaCO₃ (10 mg/L de óxido de calcio)<br>1 °e = 14,254 mg/L de CaCO₃<br>1 mmol/L = 100,09 mg/L de CaCO₃</code>
+<p>Así, 1 °dH ≈ 1,785 °fH y 1 °fH ≈ 0,56 °dH.</p>
+<h2>Ejemplo</h2>
+<p>Un agua de 25 °fH tiene 250 mg/L de CaCO₃, que son 250 ÷ 17,848 ≈ <strong>14 °dH</strong>, 17,5 °e o 2,5 mmol/L. Con más de 180 mg/L se considera <strong>muy dura</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La clasificación (blanda, moderadamente dura, dura y muy dura) sigue la escala más usada en mg/L de CaCO₃. El agua dura no es mala para la salud, pero deja cal en grifos, calderas y electrodomésticos. Ajusta el descalcificador del lavavajillas con la tabla de su manual, en la unidad que pida. Tu compañía de aguas publica la dureza de la red de tu municipio.</p>
+""",
+        "faq": [
+            ("¿Qué son los grados hidrotimétricos?", "Es otro nombre de los grados franceses (°fH o °HF), los más usados en España en las facturas y análisis de agua."),
+            ("¿Qué dureza pido en el lavavajillas?", "Mira su manual: suele pedir °dH o °fH y tiene una tabla con el nivel de sal regenerante para cada dureza."),
+            ("¿ppm y mg/L son lo mismo?", "En el agua, sí: un litro pesa casi un kilo, así que 1 mg/L es prácticamente 1 parte por millón."),
+        ],
+        "relacionadas": ["ppm-a-mg-l", "molaridad-disolucion", "dilucion-concentracion", "litros-a-kilos"],
+    },
+    {
+        "slug": "numero-mach-velocidad",
+        "titulo": "Conversor de número de Mach a km/h",
+        "titulo_seo": "Número de Mach a km/h, m/s y nudos según la temperatura o la altitud",
+        "categoria": "conversores",
+        "descripcion": "Convierte el número de Mach a km/h, m/s y nudos, o una velocidad a Mach, según la temperatura del aire o la altitud en la atmósfera estándar.",
+        "palabras": ["mach a km/h", "numero de mach", "cuanto es mach 1", "velocidad mach", "km/h a mach", "mach 2 en km/h", "velocidad supersonica"],
+        "intro": "Elige si quieres pasar de Mach a velocidad o al revés. Como la velocidad del sonido depende de la temperatura, pon la temperatura del aire o la altitud de vuelo.",
+        "campos": [
+            {"id": "dir", "etiqueta": "Qué quieres convertir", "tipo": "opciones", "valor": "mach", "opciones": [("mach", "Número de Mach a velocidad"), ("vel", "Velocidad en km/h a número de Mach")]},
+            {"id": "x", "etiqueta": "Número de Mach", "valor": 1, "paso": "any", "min": 0, "segun": {"dir": {"mach": "Número de Mach", "vel": "Velocidad en km/h"}}},
+            {"id": "modo", "etiqueta": "Condiciones del aire", "tipo": "opciones", "valor": "alt", "opciones": [("alt", "Altitud (atmósfera estándar)"), ("temp", "Temperatura del aire")]},
+            {"id": "c", "etiqueta": "Altitud en metros", "valor": 0, "paso": "any", "segun": {"modo": {"alt": "Altitud en metros", "temp": "Temperatura del aire en °C"}}},
+        ],
+        "calculo": r"""
+var x = +v.x, c = +v.c || 0, T;
+if (!(x >= 0) || v.x === "") return "Escribe el valor que quieres convertir.";
+if (v.modo === "temp") { T = c; if (T <= -273.15) return "La temperatura tiene que ser mayor que el cero absoluto (−273,15 °C)."; }
+else { if (c < -500 || c > 20000) return "Para la atmósfera estándar, pon una altitud entre −500 y 20.000 m."; T = c <= 11000 ? 15 - 0.0065 * c : -56.5; }
+var a = Math.sqrt(1.4 * 287.05 * (T + 273.15)), ms = v.dir === "vel" ? x / 3.6 : x * a, M = ms / a;
+var reg = M < 0.8 ? "Subsónico" : (M < 1.2 ? "Transónico" : (M < 5 ? "Supersónico" : "Hipersónico"));
+return [[v.dir === "vel" ? "Número de Mach" : "Velocidad (km/h)", v.dir === "vel" ? M : ms * 3.6, "num"], ["Velocidad (m/s)", ms, "num"], ["Velocidad (nudos)", ms * 3.6 / 1.852, "num"], ["Régimen", reg, "texto"], ["Velocidad del sonido en esas condiciones (km/h)", a * 3.6, "num"], ["Temperatura del aire usada (°C)", T, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El número de Mach es la velocidad dividida entre la velocidad del sonido en el aire que rodea al objeto. La velocidad del sonido depende solo de la temperatura del aire:</p>
+<code class="formula">a = √(1,4 × 287,05 × T) &nbsp;(en m/s, con T en kelvin)<br>velocidad = Mach × a</code>
+<p>Si das la altitud, usamos la atmósfera estándar internacional: 15 °C al nivel del mar, la temperatura baja 6,5 °C por cada 1.000 m hasta los 11.000 m, y por encima se mantiene en −56,5 °C hasta los 20.000 m.</p>
+<h2>Ejemplo</h2>
+<p>Al nivel del mar (15 °C), el sonido va a unos 340,3 m/s, así que Mach 1 son unos <strong>1.225 km/h</strong>. A 11.000 m, donde un avión de línea vuela a unos −56,5 °C, el sonido va a 295 m/s y Mach 1 son unos <strong>1.062 km/h</strong>: un avión a Mach 0,85 va allí a unos 903 km/h.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Por debajo de Mach 0,8 el vuelo es subsónico; entre 0,8 y 1,2, transónico; hasta Mach 5, supersónico, y por encima, hipersónico. La atmósfera real cambia con el tiempo que haga: si conoces la temperatura del aire, el resultado es más preciso con esa opción.</p>
+""",
+        "faq": [
+            ("¿Cuántos km/h es Mach 1?", "Unos 1.225 km/h al nivel del mar con 15 °C, pero menos en altura, porque el aire está más frío: a 11.000 m son unos 1.062 km/h."),
+            ("¿Por qué el Mach depende de la altura?", "Porque el sonido viaja más despacio en el aire frío, y en la atmósfera la temperatura baja al subir hasta unos 11 km."),
+            ("¿Influye la presión del aire?", "Casi nada: en un gas ideal la velocidad del sonido depende de la temperatura, no de la presión."),
+        ],
+        "relacionadas": ["velocidad-sonido-temperatura", "km-h-a-nudos", "metros-por-segundo-a-km-h", "millas-nauticas-km"],
+    },
 ]

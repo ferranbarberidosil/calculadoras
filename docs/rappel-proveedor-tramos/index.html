@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rappel de un proveedor por tramos de compras anuales: cuánto te devuelve y cuánto te falta | TodoCalcula</title>
+<meta name="description" content="Calcula el rappel que te paga un proveedor por tus compras anuales con una escala por tramos, y cuánto te falta comprar para llegar al siguiente.">
+<link rel="canonical" href="https://todocalcula.es/rappel-proveedor-tramos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rappel de un proveedor por tramos de compras anuales: cuánto te devuelve y cuánto te falta | TodoCalcula">
+<meta property="og:description" content="Calcula el rappel que te paga un proveedor por tus compras anuales con una escala por tramos, y cuánto te falta comprar para llegar al siguiente.">
+<meta property="og:url" content="https://todocalcula.es/rappel-proveedor-tramos/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del rappel por volumen de compras por tramos", "url": "https://todocalcula.es/rappel-proveedor-tramos/", "description": "Calcula el rappel que te paga un proveedor por tus compras anuales con una escala por tramos, y cuánto te falta comprar para llegar al siguiente.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre rappel y descuento?", "acceptedAnswer": {"@type": "Answer", "text": "El descuento se aplica en cada factura; el rappel se calcula al final del periodo, con el total comprado, y se paga en un abono o una factura aparte."}}, {"@type": "Question", "name": "¿Cómo escribo la escala?", "acceptedAnswer": {"@type": "Answer", "text": "Cada tramo como «desde importe: porcentaje», separados por punto y coma. Por ejemplo: 0: 0; 50000: 1; 100000: 2."}}, {"@type": "Question", "name": "¿Cómo se contabiliza el rappel?", "acceptedAnswer": {"@type": "Answer", "text": "En el Plan General Contable es un menor importe de las compras (cuenta 609, rappels por compras). Si tienes dudas, consúltalo con tu asesoría."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del rappel por volumen de compras por tramos", "item": "https://todocalcula.es/rappel-proveedor-tramos/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora del rappel por volumen de compras por tramos</span></nav>
+  <h1>Calculadora del rappel por volumen de compras por tramos</h1>
+  <p class="intro">Escribe la escala de rappel del proveedor como «desde importe: porcentaje», separando los tramos con punto y coma, y lo que llevas comprado (o prevés comprar) en el año.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tr"><span class="et">Escala de rappel (desde importe: % de rappel)</span><input type="text" autocomplete="off" id="tr" name="tr" value="0: 0; 50000: 1; 100000: 2; 200000: 3,5" placeholder="Por ejemplo: 0: 0; 50000: 1; 100000: 2"></label><label class="campo" for="c"><span class="et">Compras del año (sin IVA)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="120000"><span>€</span></div></label><label class="campo" for="modo"><span class="et">Cómo se aplica el porcentaje</span><select id="modo" name="modo"><option value="todo" selected>Sobre todas las compras, al % del tramo alcanzado</option><option value="esc">Escalonado: cada tramo a su porcentaje</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El rappel es un descuento que el proveedor paga al final del periodo (normalmente el año) según el volumen total que le has comprado. Hay dos formas habituales de aplicarlo:</p>
+<code class="formula">sobre todo: rappel = compras × % del tramo alcanzado<br>escalonado: rappel = Σ (parte de las compras dentro de cada tramo × % de ese tramo)</code>
+<p>Con la primera forma, al pasar de tramo el porcentaje nuevo se aplica a todo lo comprado, así que cerca del límite compensa comprar un poco más. Con la escalonada, cada parte se queda con su porcentaje.</p>
+<h2>Ejemplo</h2>
+<p>Con la escala 0 %, 1 % desde 50.000 €, 2 % desde 100.000 € y 3,5 % desde 200.000 €, y 120.000 € comprados, el rappel sobre todo es 120.000 × 2 % = <strong>2.400 €</strong>. En escalonado sería 50.000 × 1 % + 20.000 × 2 % = 900 €. Para llegar al 3,5 % te faltan 80.000 €, que subirían el rappel a 7.000 € (sobre todo).</p>
+<h2>Cómo interpretarlo</h2>
+<p>Antes de adelantar compras para llegar al siguiente tramo, compara el rappel extra con lo que cuesta tener ese stock de más (almacén, financiación, riesgo de que se quede obsoleto). Revisa en el contrato si el rappel se calcula sobre compras con o sin IVA, si descuenta las devoluciones y cuándo se paga. Usamos los importes que escribes, sin IVA.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre rappel y descuento?</summary><p>El descuento se aplica en cada factura; el rappel se calcula al final del periodo, con el total comprado, y se paga en un abono o una factura aparte.</p></details><details><summary>¿Cómo escribo la escala?</summary><p>Cada tramo como «desde importe: porcentaje», separados por punto y coma. Por ejemplo: 0: 0; 50000: 1; 100000: 2.</p></details><details><summary>¿Cómo se contabiliza el rappel?</summary><p>En el Plan General Contable es un menor importe de las compras (cuenta 609, rappels por compras). Si tienes dudas, consúltalo con tu asesoría.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../descuento-por-volumen/"><strong>Descuento por volumen: precio por tramos de cantidad</strong><span>Calcula el total y el precio medio por unidad de un pedido con precios por tramos de cantidad, y cuánto costaría llegar al siguiente tramo.</span></a><a class="tarjeta" href="../coste-total-compra-proveedor/"><strong>Calculadora del coste total de compra para comparar proveedores</strong><span>Compara dos proveedores por el coste real de cada unidad buena: precio, descuento, transporte y otros gastos, piezas defectuosas y plazo de pago.</span></a><a class="tarjeta" href="../ahorro-negociacion-compras/"><strong>Calculadora del ahorro conseguido en compras</strong><span>Calcula el ahorro de una negociación de compras frente al precio anterior o al presupuesto: por unidad, en porcentaje, al año y frente a lo que costó negociar.</span></a><a class="tarjeta" href="../descuento-pronto-pago/"><strong>Descuento por pronto pago</strong><span>Calcula cuánto ahorras con un descuento por pronto pago y qué interés anual equivale, para saber si te conviene pagar antes o financiarte.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tr", "tipo": "texto"}, {"id": "c", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var c = +v.c, partes = String(v.tr || "").split(";"), t = [];
+if (!(c >= 0)) return "Pon las compras del año.";
+for (var i = 0; i < partes.length; i++) {
+  var p = partes[i].trim(); if (!p) continue;
+  var m = p.split(":"); if (m.length !== 2) return "No entiendo «" + p + "». Escribe cada tramo como «desde importe: porcentaje».";
+  var d = Number(m[0].trim().replace(/\./g, "").replace(",", ".")), x = Number(m[1].trim().replace("%", "").replace(",", "."));
+  if (!isFinite(d) || !isFinite(x) || d < 0 || x < 0) return "No entiendo «" + p + "». Usa números: por ejemplo, 50000: 1,5.";
+  t.push([d, x]);
+}
+if (!t.length) return "Escribe al menos un tramo.";
+t.sort(function (a, b) { return a[0] - b[0]; });
+if (t[0][0] > 0) t.unshift([0, 0]);
+var rap = function (q) {
+  var k = 0; for (var j = 0; j < t.length; j++) if (q >= t[j][0]) k = j;
+  if (v.modo !== "esc") return [q * t[k][1] / 100, k];
+  var s = 0; for (var j2 = 0; j2 <= k; j2++) { var hasta = j2 < k ? t[j2 + 1][0] : q; s += (hasta - t[j2][0]) * t[j2][1] / 100; }
+  return [s, k];
+};
+var R = rap(c), k = R[1], r = [["Rappel que te corresponde", R[0], "eur"], ["Rappel sobre tus compras", c > 0 ? R[0] / c * 100 : 0, "pct"], ["Tramo alcanzado", "Desde " + t[k][0].toLocaleString("es-ES") + " €: " + t[k][1].toLocaleString("es-ES") + " %", "texto"], ["Coste neto de tus compras", c - R[0], "eur"]];
+if (k + 1 < t.length) {
+  var sig = t[k + 1][0], Rs = rap(sig)[0];
+  r.push(["Te falta comprar para el siguiente tramo", sig - c, "eur"], ["Rappel si llegas al siguiente tramo", Rs, "eur"], ["Rappel extra por llegar", Rs - R[0], "eur"], ["Rappel extra por cada euro de más que compres", sig - c > 0 ? (Rs - R[0]) / (sig - c) * 100 : 0, "pct"]);
+} else r.push(["Siguiente tramo", "Ya estás en el tramo más alto", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
