@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área de un cuadrilátero irregular con los cuatro lados y un ángulo o una diagonal | TodoCalcula</title>
+<meta name="description" content="Calcula el área de un cuadrilátero irregular con sus cuatro lados y una diagonal o un ángulo, y el área máxima posible con esos lados.">
+<link rel="canonical" href="https://todocalcula.es/area-cuadrilatero-cuatro-lados/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Área de un cuadrilátero irregular con los cuatro lados y un ángulo o una diagonal | TodoCalcula">
+<meta property="og:description" content="Calcula el área de un cuadrilátero irregular con sus cuatro lados y una diagonal o un ángulo, y el área máxima posible con esos lados.">
+<meta property="og:url" content="https://todocalcula.es/area-cuadrilatero-cuatro-lados/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del área de un cuadrilátero con sus cuatro lados", "url": "https://todocalcula.es/area-cuadrilatero-cuatro-lados/", "description": "Calcula el área de un cuadrilátero irregular con sus cuatro lados y una diagonal o un ángulo, y el área máxima posible con esos lados.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no basta con los cuatro lados?", "acceptedAnswer": {"@type": "Answer", "text": "Porque un cuadrilátero no es rígido: con los mismos lados puede ser un rectángulo o un rombo casi plano, con áreas muy distintas."}}, {"@type": "Question", "name": "¿Sirve multiplicar las medias de los lados opuestos?", "acceptedAnswer": {"@type": "Answer", "text": "Es la fórmula antigua de los agrimensores, (a + c) ÷ 2 × (b + d) ÷ 2. Solo es exacta para rectángulos y siempre da de más en los demás casos."}}, {"@type": "Question", "name": "¿Y si el terreno tiene más de cuatro lados?", "acceptedAnswer": {"@type": "Answer", "text": "Divídelo en triángulos con diagonales o usa las coordenadas de los vértices con la fórmula del área de un polígono."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del área de un cuadrilátero con sus cuatro lados", "item": "https://todocalcula.es/area-cuadrilatero-cuatro-lados/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del área de un cuadrilátero con sus cuatro lados</span></nav>
+  <h1>Calculadora del área de un cuadrilátero con sus cuatro lados</h1>
+  <p class="intro">Mide los cuatro lados en orden, dando la vuelta: AB, BC, CD y DA. Con solo los lados el área no queda fijada, así que añade la diagonal AC o el ángulo en B. Te damos también el área máxima que podría tener.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Dato extra que tienes</span><select id="modo" name="modo"><option value="ang" selected>El ángulo en el vértice B</option><option value="diag">La diagonal AC</option><option value="max">Ninguno: dame el área máxima</option></select></label><label class="campo" for="a"><span class="et">Lado AB</span><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="5"></label><label class="campo" for="b"><span class="et">Lado BC</span><input type="number" inputmode="decimal" step="any" min="0" id="b" name="b" value="6"></label><label class="campo" for="c"><span class="et">Lado CD</span><input type="number" inputmode="decimal" step="any" min="0" id="c" name="c" value="7"></label><label class="campo" for="d"><span class="et">Lado DA</span><input type="number" inputmode="decimal" step="any" min="0" id="d" name="d" value="8"></label><label class="campo" for="x" data-segun="{&quot;modo&quot;: {&quot;ang&quot;: &quot;Ángulo en B (entre AB y BC)&quot;, &quot;diag&quot;: &quot;Diagonal AC&quot;, &quot;max&quot;: null}}"><span class="et">Ángulo en B (entre AB y BC)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="90"><span>°</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Con los cuatro lados no basta: un cuadrilátero se puede «aplastar» sin cambiar sus lados, y el área cambia. Por eso hace falta un dato más. La diagonal AC lo divide en dos triángulos, ABC (lados AB, BC y AC) y ACD (lados CD, DA y AC), y el área de cada uno se calcula con la fórmula de Herón:</p>
+<code class="formula">área de un triángulo = √(s·(s − x)·(s − y)·(s − z)), con s = (x + y + z) ÷ 2</code>
+<p>Si tienes el ángulo en B, la diagonal sale del teorema del coseno: AC = √(AB² + BC² − 2·AB·BC·cos B). Sin ningún dato más, la fórmula de Brahmagupta da el área máxima, la del cuadrilátero que se puede inscribir en una circunferencia:</p>
+<code class="formula">área máxima = √((s − a)·(s − b)·(s − c)·(s − d)), con s = semiperímetro</code>
+<h2>Ejemplo</h2>
+<p>Con lados 5, 6, 7 y 8 y un ángulo recto en B, la diagonal AC es √(25 + 36) ≈ 7,81. El triángulo ABC mide 5 × 6 ÷ 2 = 15 y el ACD, con lados 7, 8 y 7,81, unos 24,80: en total, <strong>39,80</strong>. El área máxima con esos lados sería √(8 × 7 × 6 × 5) ≈ 40,99.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se supone que el cuadrilátero es convexo, es decir, que B y D quedan a lados distintos de la diagonal AC. Para medir un terreno, la diagonal es más fácil de medir con precisión que un ángulo. Las unidades del área son las de los lados al cuadrado: con metros, m².</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué no basta con los cuatro lados?</summary><p>Porque un cuadrilátero no es rígido: con los mismos lados puede ser un rectángulo o un rombo casi plano, con áreas muy distintas.</p></details><details><summary>¿Sirve multiplicar las medias de los lados opuestos?</summary><p>Es la fórmula antigua de los agrimensores, (a + c) ÷ 2 × (b + d) ÷ 2. Solo es exacta para rectángulos y siempre da de más en los demás casos.</p></details><details><summary>¿Y si el terreno tiene más de cuatro lados?</summary><p>Divídelo en triángulos con diagonales o usa las coordenadas de los vértices con la fórmula del área de un polígono.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../area-terreno-irregular/"><strong>Calculadora del área de un terreno de cuatro lados</strong><span>Calcula la superficie de un terreno, una parcela o una habitación con cuatro lados distintos a partir de las medidas de los lados y una diagonal.</span></a><a class="tarjeta" href="../area-poligono-coordenadas/"><strong>Área de un polígono a partir de las coordenadas</strong><span>Calcula el área, el perímetro y el centroide de un polígono a partir de las coordenadas de sus vértices con la fórmula del área de Gauss.</span></a><a class="tarjeta" href="../resolver-triangulo/"><strong>Calculadora para resolver triángulos: lados, ángulos y área</strong><span>Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.</span></a><a class="tarjeta" href="../area-trapecio-rombo/"><strong>Área y perímetro de un trapecio, un rombo o un romboide</strong><span>Calcula el área y el perímetro de un trapecio (con sus bases y su altura), un rombo (con sus diagonales) o un romboide.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "a", "tipo": "numero"}, {"id": "b", "tipo": "numero"}, {"id": "c", "tipo": "numero"}, {"id": "d", "tipo": "numero"}, {"id": "x", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var a = +v.a, b = +v.b, c = +v.c, d = +v.d;
+if (!(a > 0) || !(b > 0) || !(c > 0) || !(d > 0)) return "Pon los cuatro lados, mayores que 0.";
+var m = Math.max(a, b, c, d);
+if (m >= a + b + c + d - m) return "Con esos lados no se puede cerrar un cuadrilátero: el lado mayor tiene que ser menor que la suma de los otros tres.";
+var s = (a + b + c + d) / 2, Amax = Math.sqrt((s - a) * (s - b) * (s - c) * (s - d));
+var her = function (x, y, z) { var t = (x + y + z) / 2, q = t * (t - x) * (t - y) * (t - z); return q < 0 ? NaN : Math.sqrt(Math.max(0, q)); };
+var r = [];
+if (v.modo !== "max") {
+  var p;
+  if (v.modo === "diag") p = +v.x;
+  else { if (!(v.x > 0 && v.x < 180)) return "El ángulo tiene que estar entre 0° y 180°."; p = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(v.x * Math.PI / 180)); }
+  if (!(p > 0)) return "Pon la diagonal, mayor que 0.";
+  if (p >= a + b || p <= Math.abs(a - b) || p >= c + d || p <= Math.abs(c - d)) return "Con esa diagonal (o ese ángulo) no se pueden formar los dos triángulos ABC y ACD.";
+  var t1 = her(a, b, p), t2 = her(c, d, p);
+  r.push(["Área del cuadrilátero", t1 + t2, "num"], ["Área del triángulo ABC", t1, "num"], ["Área del triángulo ACD", t2, "num"], ["Diagonal AC", p, "num"]);
+}
+r.push(["Área máxima con esos lados (inscrito en una circunferencia)", Amax, "num"], ["Perímetro", 2 * s, "num"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

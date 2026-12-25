@@ -5228,4 +5228,89 @@ return r;
         ],
         "relacionadas": ["capacidad-equipo-horas", "productividad-por-hora", "cajas-palet-contenedor", "coste-hora-real-empleado"],
     },
+    {
+        "slug": "coste-inventario-obsoleto",
+        "titulo": "Calculadora de la pérdida por stock obsoleto",
+        "titulo_seo": "Stock obsoleto: pérdida, valor neto realizable y provisión necesaria",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula cuánto pierdes con el stock obsoleto o de lenta rotación, su valor neto realizable y si te sale mejor liquidarlo ahora o seguir guardándolo.",
+        "palabras": ["stock obsoleto", "inventario obsoleto calculo", "provision stock obsoleto", "deterioro existencias", "valor neto realizable inventario", "liquidar stock"],
+        "intro": "Pon cuánto te costó el stock que no se vende, por cuánto podrías venderlo ahora (como saldo, a un liquidador o a otro canal) y los gastos de hacerlo. Si tienes la opción de esperar, añade cuánto te cuesta guardarlo y por cuánto esperas venderlo más adelante.",
+        "campos": [
+            {"id": "c", "etiqueta": "Coste del stock obsoleto", "valor": 20000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pv", "etiqueta": "Lo que pagarían por él ahora, sobre su coste", "valor": 30, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "g", "etiqueta": "Gastos de venderlo o retirarlo", "valor": 1000, "paso": "any", "min": 0, "unidad": "€", "ayuda": "Transporte, comisiones, reetiquetado o destrucción."},
+            {"id": "ca", "etiqueta": "Coste anual de tenerlo almacenado", "valor": 20, "paso": "any", "min": 0, "unidad": "%", "ayuda": "Espacio, seguros, manipulación y deterioro, sobre su coste. Suele estar entre el 15 % y el 30 %."},
+            {"id": "m", "etiqueta": "Meses que esperarías para venderlo mejor", "valor": 12, "paso": "any", "min": 0, "unidad": "meses"},
+            {"id": "pf", "etiqueta": "Lo que pagarían por él entonces, sobre su coste", "valor": 40, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+if (!(v.c > 0)) return "Pon el coste del stock obsoleto.";
+var c = +v.c, g = +v.g || 0, vnr = c * (+v.pv || 0) / 100 - g, perd = c - vnr;
+var guard = c * (+v.ca || 0) / 100 * (+v.m || 0) / 12, vnrF = c * (+v.pf || 0) / 100 - g - guard;
+var r = [["Pérdida si lo liquidas ahora", perd, "eur"], ["Valor neto realizable (lo que recuperas)", vnr, "eur"], ["Pérdida sobre el coste", perd / c * 100, "pct"], ["Deterioro que registrar en contabilidad", Math.min(c, Math.max(0, perd)), "eur"]];
+if (v.m > 0) {
+  r.push(["Coste de guardarlo " + (+v.m).toLocaleString("es-ES") + " meses más", guard, "eur"], ["Lo que recuperarías esperando, ya descontado el almacenaje", vnrF, "eur"]);
+  r.push(["Qué conviene", vnrF > vnr ? "Esperar: recuperas " + (vnrF - vnr).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " € más" : "Liquidarlo ahora: esperar te costaría " + (vnr - vnrF).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " € más", "texto"]);
+}
+if (vnr < 0) r.push(["Aviso", "Los gastos superan lo que te pagarían: deshacerte del stock te cuesta dinero además de su valor.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El stock obsoleto vale lo que puedes sacar por él, no lo que te costó. Ese importe, descontados los gastos de venderlo, es el <em>valor neto realizable</em>:</p>
+<code class="formula">valor neto realizable = coste × % que te pagarían − gastos de venta<br>pérdida = coste − valor neto realizable</code>
+<p>Si piensas esperar a una temporada mejor, a lo que recuperarías más adelante hay que restarle lo que cuesta tenerlo guardado: coste × % de almacenaje anual × meses ÷ 12.</p>
+<h2>Ejemplo</h2>
+<p>Tienes 20.000 € de stock que hoy un liquidador te paga al 30 %, con 1.000 € de gastos: recuperas 5.000 € y pierdes <strong>15.000 €</strong> (el 75 %). Si esperas 12 meses podrías venderlo al 40 %, pero guardarlo cuesta 20.000 × 20 % = 4.000 €: recuperarías 8.000 − 1.000 − 4.000 = 3.000 €, así que <strong>conviene liquidarlo ahora</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Lo que pagaste por el stock ya está gastado: la decisión solo depende de lo que puedes recuperar a partir de hoy. En contabilidad, cuando el valor neto realizable de las existencias es menor que su coste, se registra un deterioro por la diferencia; consulta con tu asesor cómo aplicarlo en tu caso. Para que no se repita, revisa las referencias que llevan meses sin venderse y ajusta las compras.</p>
+""",
+        "faq": [
+            ("¿Cuándo se considera obsoleto un stock?", "Cuando ya no se puede vender a su precio normal: productos de temporadas pasadas, modelos sustituidos, caducados o sin movimiento durante muchos meses. Cada empresa fija su criterio, por ejemplo más de 12 meses sin ventas."),
+            ("¿Qué puedo hacer con el stock obsoleto?", "Venderlo con descuento o en lotes, a outlets o liquidadores, devolverlo al proveedor si lo acepta, usarlo como regalo promocional, donarlo o, como último recurso, reciclarlo o destruirlo."),
+            ("¿Por qué no me conviene esperar si luego se vende más caro?", "Porque guardarlo también cuesta dinero y los productos suelen seguir perdiendo valor. Si el almacenaje se come la mejora del precio, sale mejor liquidar."),
+        ],
+        "relacionadas": ["coste-almacenamiento-inventario", "rotacion-inventario", "valoracion-inventario-fifo-pmp", "coste-financiar-stock"],
+    },
+    {
+        "slug": "coste-transporte-por-palet",
+        "titulo": "Calculadora del coste de transporte por palet, por kilo y por unidad",
+        "titulo_seo": "Coste del transporte por palet, por kilo y por unidad de producto",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Reparte el precio de un envío o un camión entre sus palets, kilos y unidades, y calcula cuánto pesa el transporte sobre el valor de la mercancía.",
+        "palabras": ["coste transporte por palet", "precio por palet", "coste transporte por unidad", "coste por kilo transportado", "repercutir transporte en el precio", "coste logistico por unidad"],
+        "intro": "Pon lo que pagas por el envío y cuántos palets van, con su peso y sus unidades. Si sabes el valor de cada unidad, te decimos qué porcentaje se lleva el transporte.",
+        "campos": [
+            {"id": "ct", "etiqueta": "Precio del envío o del camión", "valor": 900, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "rc", "etiqueta": "Recargos (combustible, peajes…)", "valor": 0, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "np", "etiqueta": "Palets que van en el envío", "valor": 26, "paso": "any", "min": 0},
+            {"id": "kg", "etiqueta": "Peso de cada palet", "valor": 500, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "up", "etiqueta": "Unidades de producto por palet", "valor": 240, "paso": "any", "min": 0},
+            {"id": "vu", "etiqueta": "Valor de cada unidad (opcional)", "valor": 5, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+if (!(v.ct > 0) || !(v.np > 0)) return "Pon el precio del envío y los palets que lleva.";
+var T = v.ct * (1 + (+v.rc || 0) / 100), pp = T / v.np;
+var r = [["Coste por palet", pp, "eur"], ["Coste total con recargos", T, "eur"]];
+if (v.kg > 0) r.push(["Coste por kilo", pp / v.kg, "eur"], ["Coste por tonelada", pp / v.kg * 1000, "eur"], ["Peso total del envío", v.np * v.kg, "num"]);
+if (v.up > 0) { r.push(["Coste por unidad de producto", pp / v.up, "eur"], ["Unidades en el envío", v.np * v.up, "num"]); if (v.vu > 0) r.push(["Peso del transporte sobre el valor de la mercancía", pp / v.up / v.vu * 100, "pct"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio total del envío, con sus recargos, se reparte entre lo que transporta:</p>
+<code class="formula">coste por palet = precio con recargos ÷ número de palets<br>coste por kilo = coste por palet ÷ kilos por palet<br>coste por unidad = coste por palet ÷ unidades por palet</code>
+<h2>Ejemplo</h2>
+<p>Un camión completo cuesta 900 € y lleva 26 palets de 500 kg con 240 unidades cada uno. Cada palet sale a 900 ÷ 26 ≈ <strong>34,62 €</strong>, el kilo a unos 0,07 € y cada unidad a 34,62 ÷ 240 ≈ <strong>0,14 €</strong>. Si una unidad vale 5 €, el transporte supone un 2,9 % de su valor.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El coste por unidad es lo que tienes que sumar al precio de compra para conocer el coste real del producto puesto en tu almacén, y para fijar bien el precio de venta. Un camión medio lleno reparte el mismo precio entre menos palets: llenarlo, agrupar pedidos o mejorar cómo se apila cada palet baja el coste por unidad. Si la agencia cobra por peso o por volumen, compara las dos formas de cálculo con sus tarifas.</p>
+""",
+        "faq": [
+            ("¿Cuántos palets caben en un camión?", "En un tráiler estándar de 13,6 m caben unos 33 europalets (120 × 80 cm) en una sola altura, o unos 26 palets americanos (120 × 100 cm). Depende de la carga y del peso permitido."),
+            ("¿Cómo repercuto el transporte si los productos pesan distinto?", "Reparte por kilos o por volumen en lugar de por unidades: a cada producto le toca la parte proporcional de lo que ocupa o pesa."),
+            ("¿Qué porcentaje de transporte es normal?", "Depende del sector: en productos pesados y baratos puede superar el 10 % del valor, y en productos pequeños y caros, menos del 1 %."),
+        ],
+        "relacionadas": ["cajas-palet-contenedor", "productividad-picking-almacen", "coste-almacenamiento-inventario", "margen-beneficio"],
+    },
 ]

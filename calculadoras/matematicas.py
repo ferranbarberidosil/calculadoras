@@ -6812,4 +6812,133 @@ return [["Área total", d[0] * a * a, "num"], ["Volumen", d[1] * a * a * a, "num
         ],
         "relacionadas": ["volumen", "area-superficie-prisma-piramide", "volumen-cono-esfera", "poligono-regular-area"],
     },
+    {
+        "slug": "volumen-ortoedro-diagonal",
+        "titulo": "Calculadora del volumen, el área y la diagonal de un ortoedro",
+        "titulo_seo": "Ortoedro (caja rectangular): volumen, área total y diagonal",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el volumen, el área total, la diagonal del espacio y las diagonales de las caras de un ortoedro o caja rectangular a partir de sus tres aristas.",
+        "palabras": ["ortoedro", "volumen ortoedro", "area ortoedro", "diagonal ortoedro", "diagonal de una caja", "paralelepipedo rectangular"],
+        "intro": "Pon el largo, el ancho y el alto de la caja, en la misma unidad. Te damos el volumen, la superficie y la diagonal más larga, la que va de una esquina a la opuesta.",
+        "campos": [
+            {"id": "l", "etiqueta": "Largo", "valor": 4, "paso": "any", "min": 0},
+            {"id": "w", "etiqueta": "Ancho", "valor": 3, "paso": "any", "min": 0},
+            {"id": "h", "etiqueta": "Alto", "valor": 12, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("mm", "Milímetros"), ("cm", "Centímetros"), ("m", "Metros")]},
+        ],
+        "calculo": r"""
+if (!(v.l > 0) || !(v.w > 0) || !(v.h > 0)) return "Pon las tres medidas, mayores que 0.";
+var l = +v.l, w = +v.w, h = +v.h, u = v.u || "cm", V = l * w * h;
+var lit = { mm: 1e-6, cm: 1e-3, m: 1000 }[u] || 1e-3;
+return [["Diagonal del ortoedro (" + u + ")", Math.sqrt(l * l + w * w + h * h), "num"], ["Volumen (" + u + "³)", V, "num"], ["Capacidad en litros", V * lit, "num"], ["Área total (" + u + "²)", 2 * (l * w + l * h + w * h), "num"], ["Diagonal de la base, largo × ancho (" + u + ")", Math.sqrt(l * l + w * w), "num"], ["Diagonal de la cara largo × alto (" + u + ")", Math.sqrt(l * l + h * h), "num"], ["Diagonal de la cara ancho × alto (" + u + ")", Math.sqrt(w * w + h * h), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un ortoedro es una caja con seis caras rectangulares, como un ladrillo o una caja de zapatos. Con el largo <em>l</em>, el ancho <em>a</em> y el alto <em>h</em>:</p>
+<code class="formula">volumen = l · a · h<br>área total = 2·(l·a + l·h + a·h)<br>diagonal = √(l² + a² + h²)</code>
+<p>La diagonal sale de aplicar dos veces el teorema de Pitágoras: primero en la base (√(l² + a²)) y luego con la altura.</p>
+<h2>Ejemplo</h2>
+<p>Una caja de 4 × 3 × 12 cm tiene un volumen de <strong>144 cm³</strong> y un área total de 2 × (12 + 48 + 36) = <strong>192 cm²</strong>. La diagonal de la base es √(16 + 9) = 5 cm y la del ortoedro, √(16 + 9 + 144) = <strong>13 cm</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La diagonal es el objeto recto más largo que cabe dentro de la caja: una varilla de 13 cm entra justa en una caja de 4 × 3 × 12 cm, aunque ninguna arista mida tanto. El área total es el cartón o el material que necesitas para forrarla entera. Un litro son 1.000 cm³.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre ortoedro y prisma?", "Un ortoedro es un prisma recto cuya base es un rectángulo. Si las tres aristas son iguales, es un cubo."),
+            ("¿Cabe un objeto largo en una caja más corta?", "Sí, si no supera la diagonal del ortoedro y es lo bastante fino: se coloca de una esquina de abajo a la opuesta de arriba."),
+            ("¿Cuál es la diagonal de un cubo?", "La arista por √3, unas 1,732 veces la arista."),
+        ],
+        "relacionadas": ["volumen", "area-superficie-prisma-piramide", "pitagoras", "cajas-palet-contenedor"],
+    },
+    {
+        "slug": "toro-volumen-superficie",
+        "titulo": "Calculadora del volumen y la superficie de un toro",
+        "titulo_seo": "Volumen y área de un toro (forma de donut o rosquilla)",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el volumen y la superficie de un toro, la forma de un donut o un flotador, con los radios o con los diámetros exterior e interior.",
+        "palabras": ["volumen toro", "area toro", "superficie toro geometria", "volumen donut", "volumen rosquilla", "formula toro"],
+        "intro": "Puedes dar los dos radios del toro o medir el diámetro exterior y el del agujero, que suele ser más fácil con un objeto real.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Qué medidas tienes", "tipo": "opciones", "valor": "radios", "opciones": [("radios", "Radio mayor y radio del tubo"), ("diam", "Diámetro exterior y diámetro del agujero")]},
+            {"id": "a", "etiqueta": "Radio mayor (del centro al centro del tubo)", "valor": 10, "paso": "any", "min": 0, "segun": {"modo": {"radios": "Radio mayor (del centro al centro del tubo)", "diam": "Diámetro exterior"}}},
+            {"id": "b", "etiqueta": "Radio del tubo", "valor": 3, "paso": "any", "min": 0, "segun": {"modo": {"radios": "Radio del tubo", "diam": "Diámetro del agujero"}}},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("mm", "Milímetros"), ("cm", "Centímetros"), ("m", "Metros")]},
+        ],
+        "calculo": r"""
+var a = +v.a || 0, b = +v.b || 0, R, r, u = v.u || "cm";
+if (v.modo === "diam") { if (!(a > 0) || !(b >= 0) || b >= a) return "El diámetro exterior tiene que ser mayor que el del agujero."; R = (a + b) / 4; r = (a - b) / 4; }
+else { if (!(a > 0) || !(b > 0)) return "Pon los dos radios, mayores que 0."; if (b > a) return "El radio del tubo no puede ser mayor que el radio mayor: el toro se cortaría a sí mismo."; R = a; r = b; }
+var lit = { mm: 1e-6, cm: 1e-3, m: 1000 }[u] || 1e-3, V = 2 * Math.PI * Math.PI * R * r * r;
+return [["Volumen (" + u + "³)", V, "num"], ["Superficie (" + u + "²)", 4 * Math.PI * Math.PI * R * r, "num"], ["Capacidad en litros", V * lit, "num"], ["Radio mayor (" + u + ")", R, "num"], ["Radio del tubo (" + u + ")", r, "num"], ["Diámetro exterior (" + u + ")", 2 * (R + r), "num"], ["Diámetro del agujero (" + u + ")", 2 * (R - r), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Un toro se forma al girar un círculo de radio <em>r</em> (el tubo) alrededor de un eje que está a una distancia <em>R</em> de su centro (el radio mayor). Por el teorema de Pappus, el volumen es el área del círculo por la longitud de la vuelta que da su centro, y la superficie, el perímetro del círculo por esa misma vuelta:</p>
+<code class="formula">volumen = π·r² × 2·π·R = 2·π²·R·r²<br>superficie = 2·π·r × 2·π·R = 4·π²·R·r</code>
+<p>Con los diámetros exterior D y del agujero d: R = (D + d) ÷ 4 y r = (D − d) ÷ 4.</p>
+<h2>Ejemplo</h2>
+<p>Con R = 10 cm y r = 3 cm, el volumen es 2 × π² × 10 × 9 ≈ <strong>1.776,5 cm³</strong> (casi 1,8 litros) y la superficie, 4 × π² × 10 × 3 ≈ <strong>1.184,4 cm²</strong>. Su diámetro exterior es 26 cm y el agujero mide 14 cm.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El volumen sirve para saber cuánto aire cabe en un flotador o cuánta masa lleva una rosquilla; la superficie, para el material de una cámara de neumático o el glaseado de un donut. Las fórmulas valen para un tubo de sección circular; si está aplastado, el resultado es aproximado.</p>
+""",
+        "faq": [
+            ("¿Qué es el radio mayor de un toro?", "La distancia del centro del agujero al centro del tubo, no al borde exterior."),
+            ("¿Cómo mido un flotador o un neumático?", "Mide el diámetro de fuera a fuera y el del agujero, y elige la opción de diámetros."),
+            ("¿Qué pasa si el radio del tubo es igual al radio mayor?", "El agujero desaparece: es un toro de cuerno, que se toca en el centro. Las fórmulas siguen valiendo."),
+        ],
+        "relacionadas": ["volumen-cono-esfera", "area-corona-circular", "area-superficie-cilindro", "volumen"],
+    },
+    {
+        "slug": "area-cuadrilatero-cuatro-lados",
+        "titulo": "Calculadora del área de un cuadrilátero con sus cuatro lados",
+        "titulo_seo": "Área de un cuadrilátero irregular con los cuatro lados y un ángulo o una diagonal",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área de un cuadrilátero irregular con sus cuatro lados y una diagonal o un ángulo, y el área máxima posible con esos lados.",
+        "palabras": ["area cuadrilatero irregular", "area cuadrilatero cuatro lados", "area de un terreno de cuatro lados", "formula de brahmagupta", "area cuadrilatero con diagonal", "area trapezoide"],
+        "intro": "Mide los cuatro lados en orden, dando la vuelta: AB, BC, CD y DA. Con solo los lados el área no queda fijada, así que añade la diagonal AC o el ángulo en B. Te damos también el área máxima que podría tener.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Dato extra que tienes", "tipo": "opciones", "valor": "ang", "opciones": [("ang", "El ángulo en el vértice B"), ("diag", "La diagonal AC"), ("max", "Ninguno: dame el área máxima")]},
+            {"id": "a", "etiqueta": "Lado AB", "valor": 5, "paso": "any", "min": 0},
+            {"id": "b", "etiqueta": "Lado BC", "valor": 6, "paso": "any", "min": 0},
+            {"id": "c", "etiqueta": "Lado CD", "valor": 7, "paso": "any", "min": 0},
+            {"id": "d", "etiqueta": "Lado DA", "valor": 8, "paso": "any", "min": 0},
+            {"id": "x", "etiqueta": "Ángulo en B (entre AB y BC)", "valor": 90, "paso": "any", "min": 0, "unidad": "°", "segun": {"modo": {"ang": "Ángulo en B (entre AB y BC)", "diag": "Diagonal AC", "max": None}}},
+        ],
+        "calculo": r"""
+var a = +v.a, b = +v.b, c = +v.c, d = +v.d;
+if (!(a > 0) || !(b > 0) || !(c > 0) || !(d > 0)) return "Pon los cuatro lados, mayores que 0.";
+var m = Math.max(a, b, c, d);
+if (m >= a + b + c + d - m) return "Con esos lados no se puede cerrar un cuadrilátero: el lado mayor tiene que ser menor que la suma de los otros tres.";
+var s = (a + b + c + d) / 2, Amax = Math.sqrt((s - a) * (s - b) * (s - c) * (s - d));
+var her = function (x, y, z) { var t = (x + y + z) / 2, q = t * (t - x) * (t - y) * (t - z); return q < 0 ? NaN : Math.sqrt(Math.max(0, q)); };
+var r = [];
+if (v.modo !== "max") {
+  var p;
+  if (v.modo === "diag") p = +v.x;
+  else { if (!(v.x > 0 && v.x < 180)) return "El ángulo tiene que estar entre 0° y 180°."; p = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(v.x * Math.PI / 180)); }
+  if (!(p > 0)) return "Pon la diagonal, mayor que 0.";
+  if (p >= a + b || p <= Math.abs(a - b) || p >= c + d || p <= Math.abs(c - d)) return "Con esa diagonal (o ese ángulo) no se pueden formar los dos triángulos ABC y ACD.";
+  var t1 = her(a, b, p), t2 = her(c, d, p);
+  r.push(["Área del cuadrilátero", t1 + t2, "num"], ["Área del triángulo ABC", t1, "num"], ["Área del triángulo ACD", t2, "num"], ["Diagonal AC", p, "num"]);
+}
+r.push(["Área máxima con esos lados (inscrito en una circunferencia)", Amax, "num"], ["Perímetro", 2 * s, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Con los cuatro lados no basta: un cuadrilátero se puede «aplastar» sin cambiar sus lados, y el área cambia. Por eso hace falta un dato más. La diagonal AC lo divide en dos triángulos, ABC (lados AB, BC y AC) y ACD (lados CD, DA y AC), y el área de cada uno se calcula con la fórmula de Herón:</p>
+<code class="formula">área de un triángulo = √(s·(s − x)·(s − y)·(s − z)), con s = (x + y + z) ÷ 2</code>
+<p>Si tienes el ángulo en B, la diagonal sale del teorema del coseno: AC = √(AB² + BC² − 2·AB·BC·cos B). Sin ningún dato más, la fórmula de Brahmagupta da el área máxima, la del cuadrilátero que se puede inscribir en una circunferencia:</p>
+<code class="formula">área máxima = √((s − a)·(s − b)·(s − c)·(s − d)), con s = semiperímetro</code>
+<h2>Ejemplo</h2>
+<p>Con lados 5, 6, 7 y 8 y un ángulo recto en B, la diagonal AC es √(25 + 36) ≈ 7,81. El triángulo ABC mide 5 × 6 ÷ 2 = 15 y el ACD, con lados 7, 8 y 7,81, unos 24,80: en total, <strong>39,80</strong>. El área máxima con esos lados sería √(8 × 7 × 6 × 5) ≈ 40,99.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se supone que el cuadrilátero es convexo, es decir, que B y D quedan a lados distintos de la diagonal AC. Para medir un terreno, la diagonal es más fácil de medir con precisión que un ángulo. Las unidades del área son las de los lados al cuadrado: con metros, m².</p>
+""",
+        "faq": [
+            ("¿Por qué no basta con los cuatro lados?", "Porque un cuadrilátero no es rígido: con los mismos lados puede ser un rectángulo o un rombo casi plano, con áreas muy distintas."),
+            ("¿Sirve multiplicar las medias de los lados opuestos?", "Es la fórmula antigua de los agrimensores, (a + c) ÷ 2 × (b + d) ÷ 2. Solo es exacta para rectángulos y siempre da de más en los demás casos."),
+            ("¿Y si el terreno tiene más de cuatro lados?", "Divídelo en triángulos con diagonales o usa las coordenadas de los vértices con la fórmula del área de un polígono."),
+        ],
+        "relacionadas": ["area-terreno-irregular", "area-poligono-coordenadas", "resolver-triangulo", "area-trapecio-rombo"],
+    },
 ]
