@@ -5961,4 +5961,50 @@ return [["Litros perdidos al año", anio, "int"], ["Litros perdidos al día", di
         ],
         "relacionadas": ["consumo-agua-casa", "ahorro-reductor-caudal-ducha", "ducha-o-banera"],
     },
+{
+        "slug": "coste-lavar-coche-casa-o-lavadero",
+        "titulo": "Cuánto cuesta lavar el coche: en casa, en túnel o en lavadero a presión",
+        "titulo_seo": "Coste de lavar el coche al año: en casa con cubo o manguera, en un túnel o en un lavadero a presión",
+        "categoria": "dia-a-dia",
+        "descripcion": "Compara cuánto te cuesta al año lavar el coche en casa, en un túnel de lavado o en un lavadero a presión, según tus precios y cuántas veces lo lavas.",
+        "palabras": ["cuanto cuesta lavar el coche", "lavar coche en casa o lavadero", "precio tunel de lavado", "coste lavado coche al año", "litros agua lavar coche", "lavadero a presion precio", "lavar el coche con cubo"],
+        "intro": "Pon cuántas veces lavas el coche al año y lo que te cuesta cada opción donde vives. Los precios que vienen puestos son solo orientativos: cámbialos por los tuyos.",
+        "campos": [
+            {"id": "n", "etiqueta": "Lavados al año", "valor": 24, "paso": 1, "min": 1},
+            {"id": "met", "etiqueta": "Cómo lo lavas en casa", "tipo": "opciones", "valor": "cubo",
+             "opciones": [("cubo", "Con cubos y esponja (unos 40 litros)"), ("mang", "Con manguera (unos 150 litros)")]},
+            {"id": "pa", "etiqueta": "Precio del agua (con alcantarillado y depuración)", "valor": 2.5, "paso": "any", "min": 0, "unidad": "€/m³"},
+            {"id": "prod", "etiqueta": "Champú, ceras y bayetas por lavado en casa", "valor": 2, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "tun", "etiqueta": "Precio del túnel de lavado", "valor": 8, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pres", "etiqueta": "Gasto en el lavadero a presión por lavado", "valor": 4, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var n = +v.n, pa = +v.pa, prod = +v.prod, tun = +v.tun, pres = +v.pres;
+if (!(n > 0)) return "Pon cuántas veces lavas el coche al año.";
+if (!(pa >= 0 && prod >= 0 && tun >= 0 && pres >= 0)) return "Los precios no pueden ser negativos.";
+var litros = v.met === "mang" ? 150 : 40;
+var casa = litros / 1000 * pa + prod;
+var op = [["en casa", casa * n], ["en el túnel", tun * n], ["en el lavadero a presión", pres * n]];
+op.sort(function (a, b) { return a[1] - b[1]; });
+return [["En casa, al año", casa * n, "eur"], ["En el túnel de lavado, al año", tun * n, "eur"],
+        ["En el lavadero a presión, al año", pres * n, "eur"], ["Lo más barato", "Lavarlo " + op[0][0], "texto"],
+        ["Ahorro frente a la opción más cara, al año", op[2][1] - op[0][1], "eur"],
+        ["Agua que gastas en casa al año (litros)", litros * n, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El lavado en casa cuesta el agua más los productos. Con cubos y esponja se gastan unos 40 litros por lavado; con la manguera abierta, unos 150 litros o más. El túnel y el lavadero a presión cuestan lo que pagas cada vez (en el lavadero, la suma de las fichas o los minutos que usas).</p>
+<code class="formula">casa = litros ÷ 1.000 × precio del agua (€/m³) + productos<br>coste al año = coste por lavado × lavados al año</code>
+<h2>Ejemplo</h2>
+<p>Con 24 lavados al año a cubo, agua a 2,5 €/m³ y 2 € de productos: 0,10 € de agua + 2 € = 2,10 € por lavado, <strong>50,40 € al año</strong>. En un túnel de 8 € serían 192 € y en un lavadero a presión de 4 €, 96 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El agua casi nunca es lo que más pesa: el coste en casa depende sobre todo de los productos. Ten en cuenta también el tiempo y que en muchos municipios está prohibido lavar el coche en la calle o en zonas comunes, porque el agua con jabón y aceite va al alcantarillado de lluvia; consulta la ordenanza de tu ayuntamiento. Los lavaderos tratan o recogen esa agua.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua se gasta al lavar el coche en casa?", "Con cubos, unos 40 litros; con la manguera abierta, de 150 a 300 litros según el tiempo."),
+            ("¿Es más barato lavar el coche en casa?", "Normalmente sí, porque el agua cuesta muy poco; lo que más se paga son los productos. Pero no siempre está permitido, depende de tu municipio."),
+            ("¿Cada cuánto conviene lavar el coche?", "Cada 2 a 4 semanas es lo habitual, y antes si tiene sal de la carretera, resina o excrementos de pájaros, que dañan la pintura."),
+        ],
+        "relacionadas": ["coste-coche-al-ano", "coste-por-kilometro-coche", "consumo-agua-casa"],
+    },
 ]

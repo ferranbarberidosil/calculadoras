@@ -27,11 +27,6 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] coste-lavar-coche-casa-o-lavadero — coste de lavar el coche en casa, en un túnel o en un lavadero a presión al año (dia-a-dia)
-- [ ] ganancias-paseador-perros — cuánto gana un paseador de perros al mes según los paseos y la tarifa (trabajo-y-sueldo)
-- [ ] ingresos-entrenador-personal — ingresos de un entrenador personal según los clientes, las sesiones y los gastos (trabajo-y-sueldo)
-- [ ] tarifa-community-manager — tarifa mensual de un community manager según las redes y las publicaciones (trabajo-y-sueldo)
-- [ ] medidas-antiguas-castellanas — varas, pies, pulgadas, leguas y brazas castellanas a metros (conversores)
 - [ ] arrobas-a-kilos — arrobas, quintales, libras y onzas castellanas a kilos (conversores)
 - [ ] masa-bagels — ingredientes para bagels caseros según las unidades (cocina-y-recetas)
 - [ ] masa-brioche — ingredientes para un brioche casero según el molde o los bollos (cocina-y-recetas)
@@ -40,6 +35,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] coste-lavar-coche-casa-o-lavadero — publicada el 2026-12-25
+- [x] ganancias-paseador-perros — publicada el 2026-12-25
+- [x] ingresos-entrenador-personal — publicada el 2026-12-25
+- [x] tarifa-community-manager — publicada el 2026-12-25
+- [x] medidas-antiguas-castellanas — publicada el 2026-12-25
 - [x] masa-pan-pita — publicada el 2026-12-25
 - [x] masa-bao-al-vapor — publicada el 2026-12-25
 - [x] cantidad-palomitas-maiz — publicada el 2026-12-25

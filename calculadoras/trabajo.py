@@ -5770,4 +5770,130 @@ return [["Coste total de la curva de aprendizaje", total, "eur"], ["Productivida
         ],
         "relacionadas": ["coste-rotacion-empleado", "coste-por-contratacion", "coste-empleado", "productividad-por-hora"],
     },
+{
+        "slug": "ganancias-paseador-perros",
+        "titulo": "Cuánto gana un paseador de perros",
+        "titulo_seo": "Calculadora de ganancias de un paseador de perros al mes y por hora",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas al mes paseando perros según los paseos al día, los perros por paseo, la tarifa y tus gastos, y cuánto te queda por hora.",
+        "palabras": ["cuanto gana un paseador de perros", "paseador de perros ganancias", "precio paseo perro", "trabajar paseando perros", "tarifa paseador perros", "dog walker sueldo", "cuanto cobrar por pasear perros"],
+        "intro": "Pon cuántos paseos haces al día, cuántos perros llevas en cada uno, lo que cobras por perro y paseo y tus gastos al mes. El resultado es antes de impuestos y, si eres autónomo, antes de la cuota.",
+        "campos": [
+            {"id": "pd", "etiqueta": "Paseos al día", "valor": 4, "paso": 1, "min": 1},
+            {"id": "pp", "etiqueta": "Perros por paseo", "valor": 2, "paso": 1, "min": 1},
+            {"id": "t", "etiqueta": "Tarifa por perro y paseo", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "dur", "etiqueta": "Duración de cada paseo con los desplazamientos", "valor": 75, "paso": "any", "min": 1, "unidad": "minutos"},
+            {"id": "dm", "etiqueta": "Días que trabajas al mes", "valor": 21, "paso": 1, "min": 1, "max": 31},
+            {"id": "g", "etiqueta": "Gastos al mes (seguro, transporte, correas, bolsas…)", "valor": 80, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var pd = +v.pd, pp = +v.pp, t = +v.t, dur = +v.dur, dm = +v.dm, g = +v.g;
+if (!(pd > 0 && pp > 0 && dm > 0 && dur > 0)) return "Pon los paseos, los perros, la duración y los días que trabajas.";
+if (!(t >= 0 && g >= 0)) return "La tarifa y los gastos no pueden ser negativos.";
+var ing = pd * pp * t * dm, horas = pd * dur / 60 * dm, neto = ing - g;
+return [["Ingresos al mes", ing, "eur"], ["Te queda al mes tras los gastos", neto, "eur"],
+        ["Horas de trabajo al mes", horas, "num"], ["Ganancia por hora", neto / horas, "eur"],
+        ["Ingresos por día de trabajo", pd * pp * t, "eur"], ["Te queda al año (12 meses)", neto * 12, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cada paseo genera la tarifa por perro multiplicada por los perros que llevas. Se suman los paseos de todos los días del mes y se restan los gastos. La ganancia por hora tiene en cuenta el tiempo de cada paseo con los desplazamientos para recoger y devolver a los perros, que también es trabajo.</p>
+<code class="formula">ingresos al mes = paseos al día × perros por paseo × tarifa × días<br>horas = paseos al día × duración ÷ 60 × días<br>ganancia por hora = (ingresos − gastos) ÷ horas</code>
+<h2>Ejemplo</h2>
+<p>Con 4 paseos al día de 2 perros a 10 € y 21 días al mes: 4 × 2 × 10 × 21 = <strong>1.680 € al mes</strong>. Menos 80 € de gastos, quedan 1.600 €. Son 4 × 75 ÷ 60 × 21 = 105 horas, unos <strong>15,24 € por hora</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado es antes de impuestos. Si lo haces de forma habitual, tienes que darte de alta como autónomo y tributar en el IRPF, así que resta la cuota y los impuestos para saber lo que te queda de verdad. Llevar más perros a la vez sube mucho los ingresos, pero conviene no pasar de 3 o 4 por paseo y revisar si tu municipio pone un límite o pide algún permiso. Un seguro de responsabilidad civil es casi imprescindible.</p>
+""",
+        "faq": [
+            ("¿Cuánto se cobra por pasear un perro?", "Depende mucho de la ciudad. Usa la tarifa que pidan los paseadores de tu zona; el paseo individual suele costar más que el de grupo."),
+            ("¿Cuántos perros puede pasear un paseador a la vez?", "Por seguridad, lo habitual es no pasar de 3 o 4 perros. Algunos municipios ponen un límite en sus ordenanzas."),
+            ("¿Hace falta ser autónomo para pasear perros?", "Si es una actividad habitual con la que ganas dinero, sí, y además debes declarar los ingresos en el IRPF."),
+        ],
+        "relacionadas": ["tarifa-freelance", "sueldo-por-hora", "coste-mascota-al-ano", "precio-hora-canguro"],
+    },
+    {
+        "slug": "ingresos-entrenador-personal",
+        "titulo": "Cuánto gana un entrenador personal",
+        "titulo_seo": "Calculadora de ingresos de un entrenador personal según clientes, sesiones y gastos",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas al mes como entrenador personal según tus clientes, sus sesiones a la semana, tu tarifa y tus gastos fijos, y cuánto te queda por hora.",
+        "palabras": ["cuanto gana un entrenador personal", "ingresos entrenador personal", "precio sesion entrenador personal", "tarifa entrenador personal", "sueldo personal trainer", "cuantos clientes necesita un entrenador"],
+        "intro": "Pon cuántos clientes tienes, cuántas sesiones hace cada uno a la semana, lo que cobras por sesión y tus gastos al mes (alquiler de sala o cuota del gimnasio, seguro, material…). El resultado es antes de impuestos.",
+        "campos": [
+            {"id": "c", "etiqueta": "Clientes", "valor": 12, "paso": 1, "min": 1},
+            {"id": "s", "etiqueta": "Sesiones por cliente a la semana", "valor": 2, "paso": "any", "min": 0.25},
+            {"id": "t", "etiqueta": "Tarifa por sesión", "valor": 35, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "h", "etiqueta": "Horas por sesión con preparación y desplazamiento", "valor": 1.25, "paso": "any", "min": 0.1, "unidad": "horas"},
+            {"id": "sem", "etiqueta": "Semanas que trabajas al año", "valor": 46, "paso": 1, "min": 1, "max": 52},
+            {"id": "g", "etiqueta": "Gastos fijos al mes", "valor": 300, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var c = +v.c, s = +v.s, t = +v.t, h = +v.h, sem = +v.sem, g = +v.g;
+if (!(c > 0 && s > 0 && h > 0 && sem > 0)) return "Pon los clientes, las sesiones, las horas y las semanas.";
+if (!(t >= 0 && g >= 0)) return "La tarifa y los gastos no pueden ser negativos.";
+var ses = c * s * sem / 12, ing = ses * t, neto = ing - g, horas = ses * h;
+return [["Ingresos al mes (media del año)", ing, "eur"], ["Te queda al mes tras los gastos", neto, "eur"],
+        ["Sesiones al mes", ses, "num"], ["Horas de trabajo a la semana", c * s * h, "num"],
+        ["Ganancia por hora", neto / horas, "eur"], ["Te queda al año", neto * 12, "eur"],
+        ["Clientes para cubrir los gastos", g / (s * sem / 12 * t), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las sesiones de un año son los clientes por sus sesiones semanales por las semanas que trabajas (descontando vacaciones y semanas flojas). Se reparten en 12 meses para tener una media mensual, se multiplican por la tarifa y se restan los gastos fijos.</p>
+<code class="formula">sesiones al mes = clientes × sesiones a la semana × semanas al año ÷ 12<br>ingresos = sesiones al mes × tarifa<br>ganancia por hora = (ingresos − gastos) ÷ (sesiones × horas por sesión)</code>
+<h2>Ejemplo</h2>
+<p>Con 12 clientes a 2 sesiones semanales, 46 semanas y 35 € por sesión: 12 × 2 × 46 ÷ 12 = 92 sesiones al mes, <strong>3.220 € al mes</strong>. Menos 300 € de gastos quedan 2.920 €. Con 1,25 horas por sesión son 115 horas al mes, unos <strong>25,39 € por hora</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado es antes del IRPF y de la cuota de autónomo, que tienes que restar si trabajas por tu cuenta. Las cancelaciones y los clientes que se van hacen que los ingresos reales sean algo menores: usa un número de semanas prudente. Si trabajas para un gimnasio que se queda una parte de la tarifa, pon como tarifa lo que cobras tú.</p>
+""",
+        "faq": [
+            ("¿Cuántos clientes necesita un entrenador personal para vivir de ello?", "Depende de la tarifa y los gastos. Con la calculadora puedes probar cuántos clientes necesitas para llegar al sueldo que buscas."),
+            ("¿Cuánto se cobra por una sesión de entrenamiento personal?", "Varía mucho según la ciudad, la experiencia y si es a domicilio. Los bonos de varias sesiones suelen salir más baratos por sesión."),
+            ("¿Las sesiones en grupo dan más dinero?", "Sí: entrenar a 2 o 3 personas a la vez a una tarifa algo menor por persona sube los ingresos por hora."),
+        ],
+        "relacionadas": ["tarifa-freelance", "clientes-necesarios-freelance", "horas-facturables-ocupacion", "cuota-autonomo"],
+    },
+    {
+        "slug": "tarifa-community-manager",
+        "titulo": "Calculadora de tarifa de community manager",
+        "titulo_seo": "Cuánto cobrar como community manager al mes según las redes y las publicaciones",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto cobrar al mes a un cliente como community manager según las redes, las publicaciones, el tiempo de cada una y tu precio por hora.",
+        "palabras": ["cuanto cobra un community manager", "tarifa community manager", "precio gestion redes sociales", "presupuesto redes sociales mes", "cuanto cobrar por llevar redes sociales", "precio por publicacion instagram"],
+        "intro": "Pon cuántas redes llevas, cuántas publicaciones haces al mes en cada una, el tiempo que te lleva cada publicación y el tiempo de gestión (responder mensajes, informes, reuniones). Con tu precio por hora sale la tarifa mensual.",
+        "campos": [
+            {"id": "r", "etiqueta": "Redes sociales que gestionas", "valor": 3, "paso": 1, "min": 1},
+            {"id": "p", "etiqueta": "Publicaciones al mes en cada red", "valor": 12, "paso": 1, "min": 0},
+            {"id": "m", "etiqueta": "Tiempo por publicación (idea, diseño, texto y programación)", "valor": 45, "paso": "any", "min": 0, "unidad": "minutos"},
+            {"id": "gh", "etiqueta": "Horas de gestión al mes por red (mensajes, comentarios, informes)", "valor": 4, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "f", "etiqueta": "Horas fijas al mes con el cliente (reuniones, estrategia)", "valor": 3, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "ph", "etiqueta": "Tu precio por hora", "valor": 25, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var r = +v.r, p = +v.p, m = +v.m, gh = +v.gh, f = +v.f, ph = +v.ph;
+if (!(r > 0)) return "Pon cuántas redes gestionas.";
+if (!(p >= 0 && m >= 0 && gh >= 0 && f >= 0 && ph >= 0)) return "Los valores no pueden ser negativos.";
+var hp = r * p * m / 60, horas = hp + r * gh + f, tar = horas * ph, pubs = r * p;
+var res = [["Tarifa mensual", tar, "eur"], ["Horas de trabajo al mes", horas, "num"],
+        ["Horas en crear publicaciones", hp, "num"], ["Publicaciones al mes", pubs, "int"]];
+if (pubs > 0) res.push(["Precio por publicación (con la gestión)", tar / pubs, "eur"]);
+res.push(["Clientes así para 140 horas al mes", 140 / horas, "num"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La tarifa sale del tiempo real que dedicas a cada cliente. Se suman tres partes: el tiempo de crear las publicaciones, la gestión de cada red (responder mensajes y comentarios, revisar estadísticas, preparar el informe) y las horas fijas de reuniones y estrategia. El total se multiplica por tu precio por hora.</p>
+<code class="formula">horas = redes × publicaciones × minutos ÷ 60 + redes × horas de gestión + horas fijas<br>tarifa mensual = horas × precio por hora</code>
+<h2>Ejemplo</h2>
+<p>Con 3 redes, 12 publicaciones en cada una a 45 minutos, 4 horas de gestión por red y 3 horas fijas: 27 + 12 + 3 = 42 horas. A 25 € la hora, <strong>1.050 € al mes</strong>, unos 29 € por publicación.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las 140 horas al mes son una jornada completa orientativa de trabajo facturable; sirven para ver cuántos clientes como este puedes llevar. Si el cliente pide fotos o vídeos propios, anuncios pagados o atención los fines de semana, súmalo aparte. El precio por hora tiene que cubrir tus impuestos, la cuota de autónomo, las herramientas y las horas que no puedes facturar: si no lo tienes claro, calcúlalo con la calculadora de tarifa de freelance.</p>
+""",
+        "faq": [
+            ("¿Cuánto cobra un community manager por red social?", "Depende de las publicaciones y de la gestión. Con 12 publicaciones al mes por red, cada red suele llevar entre 10 y 15 horas al mes."),
+            ("¿Cuánto tiempo lleva una publicación en redes?", "Entre 20 minutos para una publicación sencilla con imagen y más de 1 hora para un vídeo corto editado o un carrusel."),
+            ("¿Es mejor cobrar por hora o una cuota mensual?", "Al cliente le suele gustar una cuota mensual cerrada. Calcúlala por horas, como aquí, y deja claro qué incluye."),
+        ],
+        "relacionadas": ["tarifa-freelance", "presupuesto-proyecto-freelance", "horas-facturables-ocupacion", "clientes-necesarios-freelance"],
+    },
 ]

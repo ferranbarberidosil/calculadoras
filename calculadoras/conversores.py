@@ -5638,4 +5638,45 @@ return [["Espesor (mm)", mm, "num"], ["Espesor (pulgadas)", pul, "num"], ["Peso 
         ],
         "relacionadas": ["pulgadas-a-milimetros", "awg-a-mm2", "cm-pulgadas", "pulgadas-tuberia-a-milimetros"],
     },
+{
+        "slug": "medidas-antiguas-castellanas",
+        "titulo": "Medidas antiguas castellanas a metros: varas, pies, leguas y brazas",
+        "titulo_seo": "Conversor de medidas antiguas de longitud: vara castellana, pie, pulgada, palmo, legua y braza a metros",
+        "categoria": "conversores",
+        "descripcion": "Pasa varas castellanas, pies, pulgadas, palmos, pasos, brazas y leguas a metros y kilómetros, y entre ellas, con las equivalencias oficiales de 1852.",
+        "palabras": ["vara castellana en metros", "cuanto mide una vara", "legua en km", "braza en metros", "pie castellano metros", "medidas antiguas españolas", "palmo en cm", "cuantos metros tiene una legua"],
+        "intro": "Elige la medida antigua y pon la cantidad. Se usa la vara de Burgos o castellana, la medida oficial en Castilla hasta que llegó el sistema métrico, y sus divisiones. En otras regiones y en América había varas algo distintas.",
+        "campos": [
+            {"id": "x", "etiqueta": "Cantidad", "valor": 1, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Medida", "tipo": "opciones", "valor": "vara",
+             "opciones": [("vara", "Vara castellana"), ("pie", "Pie castellano"), ("pulg", "Pulgada castellana"), ("palmo", "Palmo"),
+                          ("paso", "Paso (5 pies)"), ("braza", "Braza (2 varas)"), ("legua", "Legua legal (20.000 pies)")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x >= 0)) return "Pon una cantidad positiva.";
+var vara = 0.835905;
+var m = {vara: vara, pie: vara / 3, pulg: vara / 36, palmo: vara / 4, paso: vara * 5 / 3, braza: vara * 2, legua: vara / 3 * 20000};
+var f = m[v.u]; if (!f) return "Elige una medida.";
+var met = x * f;
+return [["Metros", met, "num"], ["Centímetros", met * 100, "num"], ["Kilómetros", met / 1000, "num"],
+        ["Varas castellanas", met / vara, "num"], ["Pies castellanos", met / m.pie, "num"],
+        ["Brazas", met / m.braza, "num"], ["Leguas", met / m.legua, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La base es la <strong>vara castellana o de Burgos, de 0,835905 metros</strong>, según las tablas oficiales de equivalencias con el sistema métrico publicadas en España en 1852, tras la ley de pesas y medidas de 1849. Las demás medidas son fracciones o múltiplos de la vara:</p>
+<code class="formula">1 vara = 3 pies = 4 palmos = 36 pulgadas = 0,835905 m<br>1 pie = 0,278635 m · 1 pulgada = 2,322 cm · 1 palmo = 20,9 cm<br>1 paso = 5 pies = 1,393 m · 1 braza = 2 varas = 1,672 m<br>1 legua = 20.000 pies = 5.572,7 m</code>
+<h2>Ejemplo</h2>
+<p>Una finca de 100 varas de fondo mide 100 × 0,835905 = <strong>83,59 metros</strong>. Un camino de 3 leguas son unos <strong>16,7 km</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Estas son las medidas de Castilla, que se usan para leer escrituras, planos y textos antiguos. Otros reinos y provincias tenían las suyas: la vara de Aragón (unos 0,772 m), la de Valencia (0,906 m) o la cana catalana (1,555 m), y en América muchas varas locales, como la mexicana, de unos 0,838 m. A lo largo de la historia se usaron otras leguas, más largas o más cortas. Si el documento es de otra región, comprueba qué medida se usaba allí.</p>
+""",
+        "faq": [
+            ("¿Cuánto mide una vara castellana?", "0,835905 metros, unos 83,6 cm."),
+            ("¿Cuántos kilómetros tiene una legua?", "La legua legal castellana de 20.000 pies mide 5.572,7 metros, unos 5,6 km."),
+            ("¿Cuánto mide una braza?", "Una braza son 2 varas castellanas, unos 1,67 metros. Se usaba sobre todo para medir profundidades en el mar."),
+        ],
+        "relacionadas": ["fanegas-a-hectareas", "yardas-a-metros", "pulgadas-a-milimetros", "km-millas"],
+    },
 ]
