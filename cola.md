@@ -32,11 +32,11 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] calibrar-pulverizador-tractor — caudal por boquilla para calibrar un pulverizador o atomizador según los litros por hectárea, la velocidad y el ancho (jardin-y-campo)
-- [ ] caldo-fitosanitario-mochila — litros de caldo y producto para tratar una superficie con mochila pulverizadora según la dosis de la etiqueta (jardin-y-campo)
 - [ ] luz-diaria-plantas-dli — integral de luz diaria (DLI) de un cultivo de interior según los µmol de la lámpara y las horas (jardin-y-campo)
 
 ## Hechas
 
+- [x] caldo-fitosanitario-mochila — descartada (repetida: ya existe dosis-fitosanitario)
 - [x] exposicion-fotografica-ev — publicada el 2026-12-25
 - [x] factor-recorte-sensor-focal — publicada el 2026-12-25
 - [x] regla-500-fotografia-estrellas — publicada el 2026-12-25
