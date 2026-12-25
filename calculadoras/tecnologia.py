@@ -6234,7 +6234,7 @@ return r;
         "titulo": "Factor de recorte: focal y diafragma equivalentes en full frame",
         "titulo_seo": "Calculadora del factor de recorte del sensor: focal equivalente, diafragma equivalente y ángulo de visión",
         "categoria": "tecnologia-e-informatica",
-        "descripcion": "Calcula la focal equivalente en fotograma completo de un objetivo en un sensor APS-C, Micro Cuatro Tercios o de móvil, el diafragma equivalente y el ángulo de visión.",
+        "descripcion": "Calcula la focal equivalente en full frame de un objetivo en un sensor APS-C, Micro Cuatro Tercios o de móvil, el diafragma equivalente y el ángulo de visión.",
         "palabras": ["factor de recorte", "focal equivalente", "crop factor", "focal equivalente aps-c", "equivalencia full frame", "diafragma equivalente", "angulo de vision objetivo"],
         "intro": "Pon la focal real del objetivo, su diafragma y el sensor de la cámara. Verás a qué focal de una cámara de fotograma completo (35 mm) equivale y con qué diafragma tendrías la misma profundidad de campo.",
         "campos": [

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del factor de recorte del sensor: focal equivalente, diafragma equivalente y ángulo de visión | TodoCalcula</title>
+<meta name="description" content="Calcula la focal equivalente en full frame de un objetivo en un sensor APS-C, Micro Cuatro Tercios o de móvil, el diafragma equivalente y el ángulo de visión.">
+<link rel="canonical" href="https://todocalcula.es/factor-recorte-sensor-focal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del factor de recorte del sensor: focal equivalente, diafragma equivalente y ángulo de visión | TodoCalcula">
+<meta property="og:description" content="Calcula la focal equivalente en full frame de un objetivo en un sensor APS-C, Micro Cuatro Tercios o de móvil, el diafragma equivalente y el ángulo de visión.">
+<meta property="og:url" content="https://todocalcula.es/factor-recorte-sensor-focal/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Factor de recorte: focal y diafragma equivalentes en full frame", "url": "https://todocalcula.es/factor-recorte-sensor-focal/", "description": "Calcula la focal equivalente en full frame de un objetivo en un sensor APS-C, Micro Cuatro Tercios o de móvil, el diafragma equivalente y el ángulo de visión.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Un objetivo de 50 mm se convierte en un 75 mm en APS-C?", "acceptedAnswer": {"@type": "Answer", "text": "No cambia su focal, que es una propiedad del objetivo, sino el encuadre: en APS-C ves lo mismo que verías con un 75 mm en una cámara de fotograma completo."}}, {"@type": "Question", "name": "¿El diafragma equivalente cambia la exposición?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo sirve para comparar la profundidad de campo y el desenfoque. Para la exposición, f/1,8 es f/1,8 en cualquier cámara."}}, {"@type": "Question", "name": "¿Cuál es el factor de recorte de mi móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del sensor de cada cámara. Si el fabricante da la focal real y la equivalente, divide la equivalente entre la real. Suele estar entre 3 y 7."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Tecnología e informática", "item": "https://todocalcula.es/categoria/tecnologia-e-informatica/"}, {"@type": "ListItem", "position": 3, "name": "Factor de recorte: focal y diafragma equivalentes en full frame", "item": "https://todocalcula.es/factor-recorte-sensor-focal/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a> › <span>Factor de recorte: focal y diafragma equivalentes en full frame</span></nav>
+  <h1>Factor de recorte: focal y diafragma equivalentes en full frame</h1>
+  <p class="intro">Pon la focal real del objetivo, su diafragma y el sensor de la cámara. Verás a qué focal de una cámara de fotograma completo (35 mm) equivale y con qué diafragma tendrías la misma profundidad de campo.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="f"><span class="et">Focal real del objetivo</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="f" name="f" value="35"><span>mm</span></div></label><label class="campo" for="n"><span class="et">Diafragma (número f)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0.5" id="n" name="n" value="1.8"><span>f/</span></div></label><label class="campo" for="k"><span class="et">Sensor de la cámara</span><select id="k" name="k"><option value="1">Fotograma completo (factor 1)</option><option value="1.5" selected>APS-C (factor 1,5: Nikon, Sony, Fujifilm)</option><option value="1.6">APS-C de Canon (factor 1,6)</option><option value="2">Micro Cuatro Tercios (factor 2)</option><option value="2.7">Sensor de 1 pulgada (factor 2,7)</option><option value="0.79">Formato medio 44 × 33 mm (factor 0,79)</option><option value="otro">Otro factor</option></select></label><label class="campo" for="ko" data-segun="{&quot;k&quot;: {&quot;1&quot;: null, &quot;1.5&quot;: null, &quot;1.6&quot;: null, &quot;2&quot;: null, &quot;2.7&quot;: null, &quot;0.79&quot;: null, &quot;otro&quot;: &quot;Factor de recorte&quot;}}"><span class="et">Factor de recorte</span><input type="number" inputmode="decimal" step="any" min="0.1" id="ko" name="ko" value="5.6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Un sensor más pequeño que el fotograma completo (36 × 24 mm) solo recoge la parte central de la imagen del objetivo, como si recortaras la foto. El factor de recorte es cuántas veces es más pequeña su diagonal. Para saber qué encuadre da un objetivo, se multiplica su focal por ese factor. Si quieres la misma profundidad de campo con el mismo encuadre, multiplica también el número f:</p>
+<code class="formula">focal equivalente = focal real × factor de recorte<br>diafragma equivalente = número f × factor de recorte<br>ángulo de visión = 2 · arctan(dimensión del sensor ÷ (2 · focal))</code>
+<h2>Ejemplo</h2>
+<p>Un 35 mm f/1,8 en una cámara APS-C de factor 1,5 encuadra como un <strong>52,5 mm</strong> en fotograma completo, casi un 50 mm normal. Su profundidad de campo es como la de un 52,5 mm a f/2,7. El ángulo de visión en diagonal es de 44,8 grados.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El factor de recorte no cambia la exposición: f/1,8 deja pasar la misma luz por unidad de superficie en cualquier sensor, así que la velocidad y el ISO son los mismos. Lo que cambia es el encuadre y la profundidad de campo. Por eso los móviles, con sensores muy pequeños, anuncian focales equivalentes de 24 o 26 mm aunque su focal real sea de unos pocos milímetros.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Un objetivo de 50 mm se convierte en un 75 mm en APS-C?</summary><p>No cambia su focal, que es una propiedad del objetivo, sino el encuadre: en APS-C ves lo mismo que verías con un 75 mm en una cámara de fotograma completo.</p></details><details><summary>¿El diafragma equivalente cambia la exposición?</summary><p>No. Solo sirve para comparar la profundidad de campo y el desenfoque. Para la exposición, f/1,8 es f/1,8 en cualquier cámara.</p></details><details><summary>¿Cuál es el factor de recorte de mi móvil?</summary><p>Depende del sensor de cada cámara. Si el fabricante da la focal real y la equivalente, divide la equivalente entre la real. Suele estar entre 3 y 7.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../profundidad-de-campo-fotografia/"><strong>Profundidad de campo y distancia hiperfocal</strong><span>Calcula la profundidad de campo de una foto, desde dónde y hasta dónde sale nítida, y la distancia hiperfocal según la focal, el diafragma y el sensor.</span></a><a class="tarjeta" href="../lentes-distancia-focal/"><strong>Calculadora de lentes delgadas: imagen y aumento</strong><span>Calcula dónde se forma la imagen de una lente convergente o divergente, su aumento, su tamaño y si es real o virtual, con la ecuación de las lentes delgadas.</span></a><a class="tarjeta" href="../tamano-foto-raw-camara/"><strong>Calculadora de tamaño de fotos RAW y JPEG y fotos por tarjeta</strong><span>Calcula cuántos MB ocupa cada foto RAW o JPEG de tu cámara según los megapíxeles y el formato, y cuántas fotos caben en una tarjeta SD o CFexpress.</span></a><a class="tarjeta" href="../exposicion-fotografica-ev/"><strong>Valor de exposición (EV) y combinaciones equivalentes</strong><span>Calcula el valor de exposición (EV) de una foto a partir del diafragma, la velocidad y el ISO, y las velocidades equivalentes con otros diafragmas.</span></a><a class="tarjeta" href="../calculadora-subredes-ip/"><strong>Calculadora de subredes IP (máscara, rango y hosts)</strong><span>Calcula la máscara de red, la dirección de red, el broadcast, el rango de IP útiles y el número de hosts de una subred IPv4 a partir de la IP y el prefijo.</span></a><a class="tarjeta" href="../espacio-fotos-movil/"><strong>¿Cuántas fotos y vídeos caben en mi móvil?</strong><span>Calcula cuántas fotos o cuántos minutos de vídeo en 1080p o 4K caben en el espacio libre de tu móvil, tarjeta o pendrive.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "f", "tipo": "numero"}, {"id": "n", "tipo": "numero"}, {"id": "k", "tipo": "opciones"}, {"id": "ko", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var f = +v.f, N = +v.n, k = v.k === "otro" ? +v.ko : +v.k;
+if (!(f > 0)) return "Pon la focal real del objetivo.";
+if (!(N > 0)) return "Pon el diafragma.";
+if (!(k > 0)) return "Pon el factor de recorte del sensor.";
+var fe = f * k, ang = function (d) { return 2 * Math.atan(d / (2 * f)) * 180 / Math.PI; };
+var diag = 43.27 / k, ancho = 36 / k, alto = 24 / k;
+return [["Focal equivalente en fotograma completo (mm)", fe, "num"],
+        ["Diafragma equivalente para la profundidad de campo", "f/" + (N * k).toLocaleString("es-ES", { maximumFractionDigits: 1 }), "texto"],
+        ["Ángulo de visión en diagonal (grados)", ang(diag), "num"],
+        ["Ángulo de visión horizontal (grados)", ang(ancho), "num"],
+        ["Ángulo de visión vertical (grados)", ang(alto), "num"],
+        ["Diagonal del sensor (mm)", diag, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
