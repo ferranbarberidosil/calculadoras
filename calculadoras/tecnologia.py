@@ -4728,4 +4728,99 @@ return r;
         ],
         "relacionadas": ["consumo-router-wifi-anual", "consumo-aparatos-en-espera", "consumo-ordenador", "consumo-proyector-anual"],
     },
+    {
+        "slug": "consumo-acuario-anual",
+        "titulo": "Calculadora de consumo de un acuario",
+        "titulo_seo": "Cuánta luz gasta un acuario al año: calentador, filtro y luz",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Estima los kWh y los euros que gasta al año un acuario o pecera tropical según los litros, la temperatura del agua y de la casa, el filtro y la luz.",
+        "palabras": ["cuanto consume un acuario", "consumo pecera al año", "cuanta luz gasta un acuario", "consumo calentador acuario", "gasto electrico acuario tropical", "cuantos vatios calentador acuario"],
+        "intro": "Pon los litros del acuario, la temperatura a la que mantienes el agua y la media de la casa, los vatios del filtro y de la luz y las horas de luz al día. Si es de agua fría, pon la misma temperatura en el agua y en la casa.",
+        "campos": [
+            {"id": "l", "etiqueta": "Litros del acuario", "valor": 100, "paso": "any", "min": 0, "unidad": "l"},
+            {"id": "ta", "etiqueta": "Temperatura del agua", "valor": 25, "paso": "any", "unidad": "°C"},
+            {"id": "tc", "etiqueta": "Temperatura media de la casa a lo largo del año", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "tapa", "etiqueta": "Tapa", "tipo": "opciones", "valor": "1", "opciones": [("1", "Con tapa"), ("1.4", "Sin tapa (pierde más calor al evaporarse el agua)")]},
+            {"id": "wc", "etiqueta": "Potencia del calentador", "valor": 100, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "wf", "etiqueta": "Consumo del filtro y la bomba de aire", "valor": 5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "wl", "etiqueta": "Consumo de la luz", "valor": 15, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "hl", "etiqueta": "Horas de luz al día", "valor": 8, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return "Pon los litros del acuario.";
+if (!(v.hl >= 0) || v.hl > 24) return "Pon las horas de luz, entre 0 y 24.";
+var dt = Math.max(0, v.ta - v.tc), wcal = 0.28 * Math.pow(v.l, 2 / 3) * dt * Number(v.tapa);
+var kc = wcal * 8.76, kf = (v.wf || 0) * 8.76, kl = (v.wl || 0) * v.hl * 0.365, k = kc + kf + kl;
+if (!(k > 0)) return "Pon el consumo del filtro o de la luz, o una temperatura del agua mayor que la de la casa.";
+var r = [["Consumo al año (kWh)", k, "num"], ["Calentador (kWh al año)", kc, "num"], ["Filtro y bomba (kWh al año)", kf, "num"], ["Luz (kWh al año)", kl, "num"],
+         ["Potencia media del calentador (W)", wcal, "num"]];
+if (v.p > 0) { r.push(["Coste al año", k * v.p, "eur"]); r.push(["Coste al mes", k * v.p / 12, "eur"]); }
+if (v.wc > 0 && wcal > v.wc * 0.8) r.push(["Aviso", "El calentador va muy justo: necesita uno más potente o tapar el acuario", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El filtro y la bomba de aire funcionan todo el día y la luz las horas que tengas puestas. El calentador no está siempre encendido: se enciende para reponer el calor que el agua pierde por el cristal y por la superficie, y eso depende de la diferencia entre la temperatura del agua y la de la casa y del tamaño del acuario.</p>
+<code class="formula">potencia media del calentador (W) ≈ 0,28 × litros<sup>2/3</sup> × (temperatura del agua − temperatura de la casa) × tapa<br>kWh al año = (calentador + filtro) × 8.760 ÷ 1.000 + luz × horas de luz × 365 ÷ 1.000</code>
+<p>El coeficiente 0,28 es una estimación de las pérdidas por el cristal de un acuario con tapa; sin tapa, la evaporación hace perder alrededor de un 40 % más. La potencia del calentador que marca la caja (lo normal es 1 W por litro) es la máxima, no lo que gasta de media.</p>
+<h2>Ejemplo</h2>
+<p>Un acuario de 100 litros con tapa, agua a 25 °C en una casa a 20 °C: el calentador gasta de media 0,28 × 21,5 × 5 ≈ 30 W, unos 264 kWh al año. El filtro de 5 W suma 43,8 kWh y la luz de 15 W durante 8 horas, otros 43,8 kWh. En total, <strong>unos 352 kWh al año</strong>, unos 52,80 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En un acuario tropical el calentador suele ser la mitad o más del gasto, sobre todo en invierno. Ponerle tapa, no tenerlo junto a una ventana o una corriente y bajar un grado la temperatura (si los peces lo permiten) ahorra bastante. Es una estimación: para saber el consumo real, mide el enchufe con un medidor de consumo durante unos días.</p>
+""",
+        "faq": [
+            ("¿Cuánta luz gasta un acuario de 100 litros?", "Un acuario tropical de 100 litros con tapa gasta de 250 a 400 kWh al año según la temperatura de la casa: de 40 a 60 € a 0,15 €/kWh."),
+            ("¿Cuánto consume el calentador de un acuario?", "Mucho menos que su potencia: un calentador de 100 W en un acuario de 100 litros está encendido una parte del tiempo y gasta de media de 20 a 40 W."),
+            ("¿Qué potencia de calentador necesita mi acuario?", "Lo habitual es 1 W por litro; en casas frías o acuarios sin tapa, hasta 1,5 W por litro."),
+        ],
+        "relacionadas": ["consumo-aparatos-en-espera", "consumo-router-wifi-anual", "consumo-camaras-vigilancia-anual", "consumo-ordenador"],
+    },
+    {
+        "slug": "consumo-impresora-laser-tinta",
+        "titulo": "Calculadora de consumo de una impresora",
+        "titulo_seo": "Cuánta luz gasta una impresora láser o de tinta según las páginas",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y los euros de luz que gasta al año una impresora láser o de tinta según las páginas al mes, los trabajos y las horas en reposo.",
+        "palabras": ["cuanto consume una impresora", "consumo impresora laser", "consumo impresora de tinta", "cuanta luz gasta una impresora", "impresora encendida todo el dia consumo", "consumo impresora en reposo"],
+        "intro": "Elige el tipo de impresora, cuántas páginas imprimes al mes y cuántas veces mandas a imprimir (cada vez que la impresora se despierta). Pon también lo que gasta en reposo y cuántas horas al día está enchufada.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tipo de impresora", "tipo": "opciones", "valor": "lh",
+             "opciones": [("lh", "Láser de casa (unos 450 W imprimiendo, 20 páginas por minuto)"), ("lo", "Láser de oficina (unos 650 W, 35 páginas por minuto)"), ("ti", "De tinta o multifunción de casa (unos 15 W, 8 páginas por minuto)")]},
+            {"id": "pg", "etiqueta": "Páginas al mes", "valor": 200, "paso": 1, "min": 0},
+            {"id": "tr", "etiqueta": "Trabajos de impresión al mes", "valor": 20, "paso": 1, "min": 0},
+            {"id": "wr", "etiqueta": "Consumo en reposo", "valor": 1.5, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "hr", "etiqueta": "Horas al día enchufada en reposo", "valor": 24, "paso": "any", "min": 0, "max": 24, "unidad": "horas"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+var d = {lh: [450, 20, 2.5], lo: [650, 35, 3.5], ti: [15, 8, 0.2]}[v.t];
+if (!d) return "Elige el tipo de impresora.";
+if (!(v.pg >= 0) || !(v.tr >= 0)) return "Pon las páginas y los trabajos al mes.";
+if (!(v.hr >= 0) || v.hr > 24) return "Pon las horas en reposo, entre 0 y 24.";
+var whImp = v.pg / d[1] / 60 * d[0], whCal = v.tr * d[2];
+var ki = (whImp + whCal) * 12 / 1000, kr = (v.wr || 0) * v.hr * 365 / 1000, k = ki + kr;
+if (!(k > 0)) return "Pon las páginas al mes o el consumo en reposo.";
+var r = [["Consumo al año (kWh)", k, "num"], ["Imprimiendo y calentando (kWh al año)", ki, "num"], ["En reposo (kWh al año)", kr, "num"],
+         ["Parte del gasto en reposo", kr / k * 100, "pct"]];
+if (v.p > 0) { r.push(["Coste de la luz al año", k * v.p, "eur"]); if (v.pg > 0) r.push(["Luz por cada 1.000 páginas impresas", ki * v.p * 1000 / (v.pg * 12), "eur"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El gasto tiene tres partes: lo que gasta imprimiendo, lo que gasta al despertarse y calentar el fusor cada vez que mandas un trabajo (solo importa en las láser) y lo que gasta en reposo el resto del tiempo.</p>
+<code class="formula">Wh al mes imprimiendo = páginas ÷ páginas por minuto ÷ 60 × vatios imprimiendo<br>Wh al mes calentando = trabajos × Wh por calentamiento<br>kWh al año = (imprimiendo + calentando) × 12 ÷ 1.000 + vatios en reposo × horas × 365 ÷ 1.000</code>
+<p>Se usan valores medios: una láser de casa gasta unos 450 W imprimiendo a 20 páginas por minuto y unos 2,5 Wh en cada calentamiento; una de oficina, 650 W a 35 páginas por minuto y 3,5 Wh; una de tinta, unos 15 W a 8 páginas por minuto y casi nada al arrancar. En reposo, la mayoría gasta de 1 a 3 W; en el modo de espera profunda, menos de 1 W. Si tu impresora marca otros datos en la etiqueta o en el manual, el resultado cambia en proporción.</p>
+<h2>Ejemplo</h2>
+<p>Una láser de casa con 200 páginas y 20 trabajos al mes: 200 ÷ 20 ÷ 60 × 450 = 75 Wh imprimiendo y 20 × 2,5 = 50 Wh calentando, 1,5 kWh al año. Enchufada todo el día en reposo a 1,5 W suma 1,5 × 24 × 365 ÷ 1.000 = 13,1 kWh. En total, <strong>14,6 kWh al año</strong>, unos 2,20 € a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En casa, una impresora gasta muy poca luz imprimiendo: casi todo el consumo es el tiempo que pasa enchufada en reposo. Lo que de verdad cuesta es el tóner o la tinta y el papel (mira la calculadora del coste por página). Apagarla cuando no la usas ahorra un poco, pero las de tinta limpian los cabezales al encenderse y gastan tinta, así que muchas veces compensa dejarlas en reposo.</p>
+""",
+        "faq": [
+            ("¿Cuánto consume una impresora láser?", "Imprimiendo, de 300 a 700 W durante unos segundos; en casa, con 200 páginas al mes y en reposo el resto del día, unos 15 kWh al año, poco más de 2 €."),
+            ("¿Gasta más una impresora láser o una de tinta?", "La láser gasta mucha más potencia al imprimir, pero en casa la diferencia al año es de 1 o 2 €. La de tinta gasta más en cartuchos por página."),
+            ("¿Gasta mucho una impresora encendida todo el día?", "En reposo gasta de 1 a 3 W, de 9 a 26 kWh al año si está siempre enchufada: de 1,30 a 4 € a 0,15 €/kWh."),
+        ],
+        "relacionadas": ["coste-por-pagina-impresora", "consumo-aparatos-en-espera", "consumo-ordenador", "consumo-impresora-3d"],
+    },
 ]

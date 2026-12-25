@@ -4767,4 +4767,60 @@ return r;
         ],
         "relacionadas": ["produccion-caqui-kilos", "marco-plantacion", "riego-arboles-frutales", "helada-proteccion-cultivos"],
     },
+    {
+        "slug": "produccion-membrillero-kilos",
+        "titulo": "Calculadora de producción de membrilleros",
+        "titulo_seo": "Cuántos kilos de membrillos da un membrillero y una hectárea según la edad",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Estima los kilos y el número de membrillos por árbol y por hectárea según la edad de los membrilleros y el marco de plantación, y lo que vale la cosecha.",
+        "palabras": ["cuantos kilos da un membrillero", "produccion membrillero por arbol", "kilos de membrillo por hectarea", "membrilleros por hectarea", "rendimiento membrillo", "membrillero cuando da fruto"],
+        "intro": "Pon cuántos membrilleros tienes, su edad y el marco de plantación (la distancia entre filas y entre árboles). Si sabes lo que dan tus árboles, elige «Mis propios kilos».",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de árboles", "valor": 500, "paso": 1, "min": 0},
+            {"id": "e", "etiqueta": "Edad", "tipo": "opciones", "valor": "45", "opciones": [("8", "3 a 4 años (unos 8 kg por árbol)"), ("20", "5 a 6 años (unos 20 kg)"), ("35", "7 a 9 años (unos 35 kg)"), ("45", "Adultos, más de 9 años (unos 45 kg)"), ("propio", "Mis propios kilos por árbol")]},
+            {"id": "kp", "etiqueta": "Kilos por árbol", "valor": 45, "paso": "any", "min": 0, "unidad": "kg", "segun": {"e": {"8": None, "20": None, "35": None, "45": None, "propio": "Kilos por árbol"}}},
+            {"id": "mf", "etiqueta": "Distancia entre filas", "valor": 5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "ma", "etiqueta": "Distancia entre árboles de la fila", "valor": 4, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "pr", "etiqueta": "Precio en el campo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "€/kg"},
+        ],
+        "calculo": r"""
+if (!(v.n > 0)) return "Pon el número de árboles.";
+var kg = v.e === "propio" ? v.kp : Number(v.e);
+if (!(kg > 0)) return "Pon los kilos por árbol.";
+var tot = v.n * kg;
+var r = [["Cosecha total (kg)", tot, "int"], ["Cosecha total (toneladas)", tot / 1000, "num"], ["Kilos por árbol", kg, "num"],
+         ["Membrillos aproximados (de unos 300 g)", tot / 0.3, "int"]];
+if (v.mf > 0 && v.ma > 0) {
+  var ha = v.n * v.mf * v.ma / 10000;
+  r.push(["Superficie de la plantación (ha)", ha, "num"]);
+  r.push(["Árboles por hectárea", 10000 / (v.mf * v.ma), "int"]);
+  r.push(["Producción por hectárea (kg/ha)", tot / ha, "int"]);
+  if (v.pr > 0) r.push(["Valor por hectárea", tot / ha * v.pr, "eur0"]);
+}
+if (v.pr > 0) r.push(["Valor de la cosecha", tot * v.pr, "eur0"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cosecha es el número de árboles por los kilos que da cada uno, que dependen sobre todo de la edad. Como referencia para membrilleros en regadío y bien cuidados:</p>
+<ul>
+<li>De 3 a 4 años: unos 8 kg por árbol, las primeras cosechas.</li>
+<li>De 5 a 6 años: unos 20 kg.</li>
+<li>De 7 a 9 años: unos 35 kg.</li>
+<li>Adultos de más de 9 años: unos 45 kg.</li>
+</ul>
+<code class="formula">cosecha = árboles × kg por árbol<br>superficie (ha) = árboles × distancia entre filas × distancia entre árboles ÷ 10.000</code>
+<p>El número de membrillos se calcula con un peso medio de 300 g por pieza.</p>
+<h2>Ejemplo</h2>
+<p>500 membrilleros adultos a 5 × 4 m: 500 × 45 = <strong>22.500 kg</strong> de membrillos en 1 hectárea, unos 75.000 membrillos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El membrillero es rústico y aguanta suelos pesados y frío, pero el moteado y la monilia pueden estropear mucha fruta en los años lluviosos. Para hacer dulce de membrillo se cuenta más o menos el mismo peso de azúcar que de pulpa, y de 1 kg de membrillos salen unos 700 g de pulpa. Si sabes lo que dan tus árboles, usa tus propios kilos.</p>
+""",
+        "faq": [
+            ("¿Cuántos kilos da un membrillero?", "Un membrillero adulto bien cuidado da de 30 a 60 kg al año, unas 100 a 200 piezas."),
+            ("¿Cuántos años tarda un membrillero en dar fruto?", "Da los primeros membrillos al tercer o cuarto año y llega a plena producción hacia los 8 o 10 años."),
+            ("¿Cuántos kilos de membrillos da una hectárea?", "Una plantación adulta bien llevada da de 15.000 a 30.000 kg por hectárea."),
+        ],
+        "relacionadas": ["produccion-manzano-kilos", "marco-plantacion", "riego-arboles-frutales", "produccion-nispero-kilos"],
+    },
 ]

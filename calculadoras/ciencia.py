@@ -4356,4 +4356,53 @@ return r;
         ],
         "relacionadas": ["humedad-relativa-absoluta", "presion-vapor-agua-temperatura", "consumo-electrodomesticos", "secado-lena-tiempo"],
     },
+    {
+        "slug": "altura-base-nubes",
+        "titulo": "Calculadora de la altura de la base de las nubes",
+        "titulo_seo": "Altura de la base de las nubes con la temperatura y el punto de rocío",
+        "categoria": "ciencia",
+        "descripcion": "Calcula a qué altura se forman las nubes de convección (cúmulos) a partir de la temperatura y el punto de rocío o la humedad relativa en el suelo.",
+        "palabras": ["altura base nubes", "a que altura estan las nubes", "calcular altura nubes punto de rocio", "formula de espy", "techo de nubes calculo", "nivel de condensacion por ascenso"],
+        "intro": "Pon la temperatura del aire en el suelo y el punto de rocío. Si no sabes el punto de rocío, elige la humedad relativa y se calcula. Si quieres la altura sobre el nivel del mar, pon también la altitud del lugar.",
+        "campos": [
+            {"id": "t", "etiqueta": "Temperatura del aire en el suelo", "valor": 20, "paso": "any", "unidad": "°C"},
+            {"id": "m", "etiqueta": "Dato de humedad", "tipo": "opciones", "valor": "td", "opciones": [("td", "Sé el punto de rocío"), ("hr", "Sé la humedad relativa")]},
+            {"id": "td", "etiqueta": "Punto de rocío", "valor": 12, "paso": "any", "unidad": "°C", "segun": {"m": {"td": "Punto de rocío", "hr": None}}},
+            {"id": "hr", "etiqueta": "Humedad relativa", "valor": 60, "paso": "any", "min": 1, "max": 100, "unidad": "%", "segun": {"m": {"td": None, "hr": "Humedad relativa"}}},
+            {"id": "alt", "etiqueta": "Altitud del lugar sobre el nivel del mar (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var td = v.td;
+if (v.m === "hr") {
+  if (!(v.hr > 0 && v.hr <= 100)) return "Pon una humedad relativa entre 1 y 100 %.";
+  var g = Math.log(v.hr / 100) + 17.62 * v.t / (243.12 + v.t);
+  td = 243.12 * g / (17.62 - g);
+}
+if (!isFinite(td)) return "Pon el punto de rocío.";
+if (td > v.t) return "El punto de rocío no puede ser mayor que la temperatura.";
+var h = 125 * (v.t - td);
+var r = [["Altura de la base de las nubes sobre el suelo (m)", h, "int"], ["En pies (ft)", h * 3.28084, "int"],
+         ["Diferencia entre temperatura y punto de rocío (°C)", v.t - td, "num"], ["Temperatura en la base de la nube (°C)", v.t - 9.8 * h / 1000, "num"]];
+if (v.m === "hr") r.push(["Punto de rocío calculado (°C)", td, "num"]);
+if (v.alt > 0) r.push(["Altura sobre el nivel del mar (m)", h + v.alt, "int"]);
+if (h < 100) r.push(["Aviso", "Con tan poca diferencia lo normal es niebla o nubes muy bajas", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Cuando el sol calienta el suelo, el aire sube y se enfría unos 9,8 °C por cada kilómetro, mientras que su punto de rocío baja solo unos 1,8 °C por kilómetro. Las dos temperaturas se acercan unos 8 °C por kilómetro, y donde se igualan el vapor se condensa y empieza la nube. De ahí sale la fórmula de Espy:</p>
+<code class="formula">altura de la base (m) ≈ 125 × (temperatura − punto de rocío)</code>
+<p>Si pones la humedad relativa, el punto de rocío se calcula con la fórmula de Magnus (a = 17,62 y b = 243,12 °C). La temperatura en la base es la del suelo menos 9,8 °C por kilómetro de subida.</p>
+<h2>Ejemplo</h2>
+<p>Con 20 °C y un punto de rocío de 12 °C: 125 × (20 − 12) = <strong>1.000 m</strong> sobre el suelo, unos 3.280 pies. En la base de la nube el aire está a unos 10,2 °C.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La fórmula sirve para las nubes que se forman por el aire que sube desde el suelo, como los cúmulos de las tardes de primavera y verano, y funciona mejor con el aire bien mezclado de las horas centrales del día. No vale para las nubes de un frente ni para las capas altas que llegan con otro aire. Los pilotos de vuelo libre y de avioneta la usan para estimar el techo de las térmicas; para volar, consulta siempre los partes oficiales de meteorología aeronáutica.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la altura de las nubes?", "Se resta el punto de rocío a la temperatura y se multiplica por 125: con 25 °C y un punto de rocío de 13 °C, la base de los cúmulos está a unos 1.500 m."),
+            ("¿Por qué se multiplica por 125?", "Porque al subir, el aire se enfría unos 9,8 °C por kilómetro y el punto de rocío baja unos 1,8 °C: se acercan 8 °C por kilómetro, es decir, 1 °C cada 125 m."),
+            ("¿A qué altura están las nubes normalmente?", "Los cúmulos de buen tiempo suelen tener la base entre 500 y 2.000 m sobre el suelo; las nubes altas, como los cirros, están por encima de 6.000 m."),
+        ],
+        "relacionadas": ["punto-de-rocio", "humedad-relativa-absoluta", "presion-atmosferica-altitud"],
+    },
 ]

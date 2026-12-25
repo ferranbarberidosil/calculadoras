@@ -4146,4 +4146,41 @@ return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met *
         ],
         "relacionadas": ["calorias-saltar-comba", "calorias-crossfit-hiit", "calorias-baile-zumba", "calorias-quemadas"],
     },
+    {
+        "slug": "calorias-frisbee-ultimate",
+        "titulo": "Calorías jugando al frisbee o al ultimate",
+        "titulo_seo": "Calorías que se queman jugando al frisbee, al ultimate o al disc golf",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula las calorías que quemas lanzando un frisbee, jugando un partido de ultimate o una ronda de disc golf según tu peso y los minutos.",
+        "palabras": ["calorias frisbee", "calorias ultimate frisbee", "cuantas calorias se queman jugando al ultimate", "calorias disc golf", "frisbee ejercicio", "ultimate frisbee calorias por hora"],
+        "intro": "Pon tu peso, los minutos que juegas y la modalidad.",
+        "campos": [
+            {"id": "peso", "etiqueta": "Tu peso", "valor": 70, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "min", "etiqueta": "Minutos de juego", "valor": 60, "paso": "any", "min": 0, "unidad": "min"},
+            {"id": "act", "etiqueta": "Modalidad", "tipo": "opciones", "valor": "8",
+             "opciones": [("8", "Ultimate: partido con carreras"), ("3", "Lanzarse el frisbee en la playa o el parque"), ("3.8", "Disc golf: recorrido lanzando a las cestas")]},
+        ],
+        "calculo": r"""
+if (!(v.peso > 0)) return "Pon tu peso.";
+if (!(v.min > 0)) return "Pon los minutos de juego.";
+var met = Number(v.act), kcal = met * v.peso * v.min / 60;
+return [["Calorías (kcal)", kcal, "int"], ["Calorías por hora (kcal/h)", met * v.peso, "int"], ["Intensidad (METs)", met, "num"],
+        ["Equivale a caminar a paso ligero durante (min)", kcal / (4.8 * v.peso) * 60, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se usan los METs del Compendio de Actividades Físicas para adultos, en su actualización de 2024: un partido de <strong>ultimate</strong> vale 8,0 METs; <strong>lanzarse el frisbee</strong> de forma tranquila, 3,0, y el <strong>disc golf</strong>, 3,8. Caminar a paso ligero (de 5,6 a 6,3 km/h) vale 4,8. Un MET es el gasto en reposo, más o menos 1 kcal por kilo de peso y hora.</p>
+<code class="formula">kcal ≈ METs × peso (kg) × horas</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 70 kg que juega una hora de ultimate: 8 × 70 × 1 = <strong>560 kcal</strong>, lo mismo que unos 100 minutos caminando a paso ligero. Una hora lanzándose el frisbee en la playa le supone 210 kcal, y una ronda de disc golf de una hora, 266 kcal.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El ultimate es un deporte de carreras cortas y cambios de ritmo, parecido al fútbol, y gasta casi tanto como correr. Cuenta solo el tiempo en juego: si en un partido pasas parte del rato en el banquillo, pon solo los minutos en el campo. Lanzarse el frisbee en la arena cuesta algo más que en la hierba.</p>
+""",
+        "faq": [
+            ("¿Cuántas calorías se queman jugando al ultimate frisbee?", "Una persona de 70 kg quema unas 560 kcal por hora de partido, parecido a jugar al fútbol."),
+            ("¿Jugar al frisbee quema calorías?", "Lanzarse el frisbee de forma tranquila quema unas 210 kcal por hora en una persona de 70 kg, como un paseo a buen ritmo."),
+            ("¿Cuántas calorías se queman jugando al disc golf?", "Unas 266 kcal por hora en una persona de 70 kg, porque se camina por el recorrido y se lanza."),
+        ],
+        "relacionadas": ["calorias-futbol-baloncesto", "calorias-golf-campo", "calorias-petanca-bolos", "calorias-quemadas"],
+    },
 ]

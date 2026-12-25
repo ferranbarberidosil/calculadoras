@@ -242,3 +242,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Ciencia, Cocina y Deporte: secado de la ropa tendida, ensaladilla rusa por personas, chocolate con churros por personas, sushi por personas y calorías en petanca, bolos, billar o dardos) | 1236 |
 | 2026-12-25 | 5 (publicadas directamente, Deporte y Jardín y campo: calorías en cama elástica o trampolín, producción de ciruelos, albaricoqueros, granados y kiwis; añadidas 16 ideas nuevas a cola.md) | 1241 |
 | 2026-12-25 | 5 (publicadas directamente, Jardín y campo y Tecnología: producción de caquis, mandarinos y nísperos, consumo de un proyector y de las cámaras de vigilancia) | 1246 |
+| 2026-12-25 | 5 (publicadas directamente, Tecnología, Ciencia, Deporte y Jardín y campo: consumo de un acuario y de una impresora, altura de la base de las nubes, calorías jugando al frisbee o al ultimate y producción de membrilleros) | 1251 |
