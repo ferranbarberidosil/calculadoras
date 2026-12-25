@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuerza de arrastre aerodinámico: resistencia del aire y potencia de un coche, una bici o una moto | TodoCalcula</title>
+<meta name="description" content="Calcula la resistencia del aire que frena a un coche, un ciclista o una moto según la velocidad, el Cx y el área frontal, y la potencia que se lleva.">
+<link rel="canonical" href="https://todocalcula.es/fuerza-arrastre-aerodinamico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fuerza de arrastre aerodinámico: resistencia del aire y potencia de un coche, una bici o una moto | TodoCalcula">
+<meta property="og:description" content="Calcula la resistencia del aire que frena a un coche, un ciclista o una moto según la velocidad, el Cx y el área frontal, y la potencia que se lleva.">
+<meta property="og:url" content="https://todocalcula.es/fuerza-arrastre-aerodinamico/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Resistencia del aire y potencia según la velocidad", "url": "https://todocalcula.es/fuerza-arrastre-aerodinamico/", "description": "Calcula la resistencia del aire que frena a un coche, un ciclista o una moto según la velocidad, el Cx y el área frontal, y la potencia que se lleva.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el Cx de un coche?", "acceptedAnswer": {"@type": "Answer", "text": "El coeficiente aerodinámico: indica lo bien que corta el aire su forma, sin contar el tamaño. Los turismos modernos tienen entre 0,25 y 0,35."}}, {"@type": "Question", "name": "¿Por qué gasta tanto más el coche a 130 que a 100?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la potencia que se lleva el aire crece con el cubo de la velocidad: a 130 km/h hace falta 2,2 veces más potencia que a 100 solo para el aire."}}, {"@type": "Question", "name": "¿Cuánto influye el viento?", "acceptedAnswer": {"@type": "Answer", "text": "Mucho: con 20 km/h de viento en contra a 100 km/h, el aire te frena como si fueras a 120. Con viento a favor pasa al revés."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ciencia", "item": "https://todocalcula.es/categoria/ciencia/"}, {"@type": "ListItem", "position": 3, "name": "Resistencia del aire y potencia según la velocidad", "item": "https://todocalcula.es/fuerza-arrastre-aerodinamico/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ciencia/">Ciencia</a> › <span>Resistencia del aire y potencia según la velocidad</span></nav>
+  <h1>Resistencia del aire y potencia según la velocidad</h1>
+  <p class="intro">Elige un vehículo para tener valores de referencia o pon tu coeficiente aerodinámico (Cx o Cd) y tu área frontal. El viento en contra se suma a la velocidad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Vehículo</span><select id="tipo" name="tipo"><option value="coche" selected>Turismo (Cd 0,30 · 2,2 m²)</option><option value="suv">SUV o furgoneta (Cd 0,38 · 2,8 m²)</option><option value="bici">Ciclista en carretera (CdA 0,32 m²)</option><option value="moto">Moto con piloto (Cd 0,6 · 0,8 m²)</option><option value="otro">Otro: pongo yo los datos</option></select></label><label class="campo" for="cd" data-segun="{&quot;tipo&quot;: {&quot;coche&quot;: null, &quot;suv&quot;: null, &quot;bici&quot;: null, &quot;moto&quot;: null, &quot;otro&quot;: &quot;Coeficiente aerodinámico (Cd o Cx)&quot;}}"><span class="et">Coeficiente aerodinámico (Cd o Cx)</span><input type="number" inputmode="decimal" step="any" min="0" id="cd" name="cd" value="0.3"></label><label class="campo" for="a" data-segun="{&quot;tipo&quot;: {&quot;coche&quot;: null, &quot;suv&quot;: null, &quot;bici&quot;: null, &quot;moto&quot;: null, &quot;otro&quot;: &quot;Área frontal&quot;}}"><span class="et">Área frontal</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="a" name="a" value="2.2"><span>m²</span></div></label><label class="campo" for="vel"><span class="et">Velocidad</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="vel" name="vel" value="120"><span>km/h</span></div></label><label class="campo" for="vi"><span class="et">Viento en contra (negativo si es a favor)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="vi" name="vi" value="0"><span>km/h</span></div></label><label class="campo" for="rho"><span class="et">Densidad del aire</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="rho" name="rho" value="1.225"><span>kg/m³</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>La ecuación del arrastre</h2>
+<p>La resistencia del aire crece con el cuadrado de la velocidad respecto al aire, y la potencia necesaria para vencerla, con el cubo:</p>
+<code class="formula">F = ½ · ρ · v<sub>aire</sub>² · C<sub>d</sub> · A<br>P = F · v<sub>suelo</sub></code>
+<p>ρ es la densidad del aire (1,225 kg/m³ al nivel del mar y a 15 °C), C<sub>d</sub> el coeficiente aerodinámico (el Cx de las fichas técnicas), A el área frontal y v la velocidad en m/s. Los valores de referencia de cada vehículo son típicos; los de tu modelo pueden variar.</p>
+<h2>Ejemplo</h2>
+<p>Un turismo con Cd = 0,30 y 2,2 m² a 120 km/h (33,3 m/s): F = 0,5 × 1,225 × 33,3² × 0,30 × 2,2 = <strong>449 N</strong>, que piden unos 15 kW (20 CV) solo para apartar el aire. A 100 km/h serían 312 N y 8,7 kW.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pasar de 100 a 120 km/h aumenta la resistencia un 44 % y la potencia un 73 %: por eso el consumo sube tanto en autovía. A esa fuerza hay que sumar la rodadura de los neumáticos, las pendientes y las pérdidas del motor. Para un ciclista, el aire es casi toda la resistencia por encima de 25 km/h: agacharse o ir a rueda puede ahorrar entre un 20 % y un 40 % del esfuerzo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el Cx de un coche?</summary><p>El coeficiente aerodinámico: indica lo bien que corta el aire su forma, sin contar el tamaño. Los turismos modernos tienen entre 0,25 y 0,35.</p></details><details><summary>¿Por qué gasta tanto más el coche a 130 que a 100?</summary><p>Porque la potencia que se lleva el aire crece con el cubo de la velocidad: a 130 km/h hace falta 2,2 veces más potencia que a 100 solo para el aire.</p></details><details><summary>¿Cuánto influye el viento?</summary><p>Mucho: con 20 km/h de viento en contra a 100 km/h, el aire te frena como si fueras a 120. Con viento a favor pasa al revés.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../velocidad-terminal-caida/"><strong>Calculadora de velocidad terminal en caída libre</strong><span>Calcula la velocidad terminal de un objeto que cae en el aire según su masa, su forma y su área, con la altitud, y cuánto tarda en alcanzarla.</span></a><a class="tarjeta" href="../trabajo-y-potencia-fisica/"><strong>Calculadora de trabajo y potencia (física)</strong><span>Calcula el trabajo que hace una fuerza (W = F · d · cos θ) y la potencia desarrollada en vatios y caballos de vapor.</span></a><a class="tarjeta" href="../segunda-ley-newton/"><strong>Calculadora de la segunda ley de Newton (F = m · a)</strong><span>Calcula la fuerza, la masa o la aceleración con la segunda ley de Newton, F = m · a. Resultado en newtons y en kilopondios.</span></a><a class="tarjeta" href="../densidad-aire-temperatura-humedad/"><strong>Calculadora de densidad del aire según la temperatura y la humedad</strong><span>Calcula la densidad del aire en kg/m³ según la temperatura, la presión y la humedad relativa, y cuánto cambia respecto al aire estándar a 15 °C.</span></a><a class="tarjeta" href="../movimiento-rectilineo-uniforme/"><strong>Calculadora de movimiento rectilíneo uniforme (MRU)</strong><span>Calcula la velocidad, la distancia o el tiempo de un movimiento rectilíneo uniforme (MRU) con la fórmula v = d / t, en m/s y km/h.</span></a><a class="tarjeta" href="../mrua-aceleracion/"><strong>Calculadora de MRUA: velocidad final, distancia y aceleración</strong><span>Resuelve un MRUA: calcula la velocidad final, la distancia recorrida, la aceleración o el tiempo con las ecuaciones del movimiento acelerado.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "cd", "tipo": "numero"}, {"id": "a", "tipo": "numero"}, {"id": "vel", "tipo": "numero"}, {"id": "vi", "tipo": "numero"}, {"id": "rho", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var pre = {coche: [0.30, 2.2], suv: [0.38, 2.8], bici: [1, 0.32], moto: [0.6, 0.8]}[v.tipo];
+var cd = pre ? pre[0] : +v.cd, A = pre ? pre[1] : +v.a, rho = +v.rho, vs = v.vel / 3.6, va = vs + (+v.vi || 0) / 3.6;
+if (!(cd > 0 && A > 0)) return "Pon el coeficiente aerodinámico y el área frontal.";
+if (!(rho > 0)) return "Pon la densidad del aire (1,225 kg/m³ al nivel del mar y a 15 °C).";
+if (!(vs >= 0)) return "Pon la velocidad.";
+var F = 0.5 * rho * va * va * cd * A * (va < 0 ? -1 : 1), P = F * vs;
+return [["Fuerza de arrastre (N)", F, "num"], ["Equivale a un peso de (kg)", F / 9.80665, "num"], ["Potencia para vencerla (kW)", P / 1000, "num"], ["Potencia para vencerla (vatios)", P, "int"],
+        ["Potencia para vencerla (CV)", P / 735.5, "num"], ["CdA, coeficiente por área (m²)", cd * A, "num"],
+        ["Energía por cada 100 km (kWh)", vs > 0 ? F * 100000 / 3.6e6 : 0, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

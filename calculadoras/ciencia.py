@@ -5865,4 +5865,134 @@ return res;
         ],
         "relacionadas": ["ley-de-snell", "energia-foton", "angulo-limite-reflexion-total"],
     },
+{
+        "slug": "ley-de-hubble-distancia",
+        "titulo": "Ley de Hubble: distancia y velocidad de una galaxia",
+        "titulo_seo": "Ley de Hubble-Lemaître: velocidad de alejamiento, distancia y corrimiento al rojo de una galaxia",
+        "categoria": "ciencia",
+        "descripcion": "Calcula a qué velocidad se aleja una galaxia según su distancia, o la distancia a partir de la velocidad o del corrimiento al rojo, con la ley de Hubble.",
+        "palabras": ["ley de hubble", "constante de hubble", "velocidad de recesion galaxia", "distancia galaxia corrimiento al rojo", "hubble lemaitre", "redshift distancia", "edad del universo hubble"],
+        "intro": "Elige qué dato tienes: la distancia, la velocidad de alejamiento o el corrimiento al rojo (z). Puedes cambiar la constante de Hubble: los valores medidos hoy están entre 67 y 73 km/s por megaparsec.",
+        "campos": [
+            {"id": "q", "etiqueta": "Qué dato tengo", "tipo": "opciones", "valor": "d", "opciones": [("d", "La distancia"), ("v", "La velocidad de alejamiento"), ("z", "El corrimiento al rojo (z)")]},
+            {"id": "x", "etiqueta": "Distancia", "valor": 100, "paso": "any", "min": 0, "segun": {"q": {"d": "Distancia", "v": "Velocidad de alejamiento (km/s)", "z": "Corrimiento al rojo (z)"}}},
+            {"id": "ud", "etiqueta": "Unidad de la distancia", "tipo": "opciones", "valor": "mpc", "opciones": [("mpc", "megaparsecs (Mpc)"), ("mal", "millones de años luz")]},
+            {"id": "h", "etiqueta": "Constante de Hubble (H₀)", "valor": 70, "paso": "any", "min": 0, "unidad": "km/s/Mpc"},
+        ],
+        "calculo": r"""
+var H = +v.h, x = +v.x, c = 299792.458, k = 3.26156, d, vel;
+if (!(H > 0)) return "Pon la constante de Hubble (por ejemplo, 70).";
+if (!(x > 0)) return "Pon un valor mayor que cero.";
+if (v.q === "d") { d = v.ud === "mal" ? x / k : x; vel = H * d; }
+else if (v.q === "v") { vel = x; d = vel / H; }
+else { if (x > 0.1) return "Con z mayor que 0,1 la ley de Hubble simple ya no sirve: hace falta un modelo cosmológico completo."; vel = c * x; d = vel / H; }
+var res = [["Velocidad de alejamiento (km/s)", vel, "num"], ["Distancia (megaparsecs)", d, "num"], ["Distancia (millones de años luz)", d * k, "num"],
+           ["Corrimiento al rojo aproximado (z)", vel / c, "num"], ["Tiempo de Hubble 1/H₀ (miles de millones de años)", 977.79 / H, "num"]];
+if (vel / c > 0.1) res.push(["Aviso", "A esta distancia la ley lineal pierde precisión: tómalo como una aproximación.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>La ley de Hubble-Lemaître</h2>
+<p>El universo se expande, y por eso las galaxias lejanas se alejan de nosotros más deprisa cuanto más lejos están. Para galaxias no demasiado lejanas:</p>
+<code class="formula">v = H₀ · d &nbsp;·&nbsp; z ≈ v ÷ c<br>1/H₀ (miles de millones de años) ≈ 977,8 ÷ H₀</code>
+<p>con H₀ en km/s por megaparsec (1 Mpc = 3,26 millones de años luz) y c = 299.792 km/s. La misión Planck midió H₀ = 67,4 km/s/Mpc con el fondo cósmico de microondas, y las medidas con supernovas y cefeidas dan unos 73: la diferencia, llamada «tensión de Hubble», sigue abierta.</p>
+<h2>Ejemplo</h2>
+<p>Una galaxia a 100 Mpc (326 millones de años luz), con H₀ = 70, se aleja a 70 × 100 = <strong>7.000 km/s</strong>, con un corrimiento al rojo de z ≈ 0,023. El tiempo de Hubble sale de unos 14.000 millones de años.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El tiempo de Hubble da una idea de la edad del universo (la estimada es de unos 13.800 millones de años). La relación lineal funciona bien hasta z ≈ 0,1. Las galaxias muy cercanas, como Andrómeda, se mueven por la gravedad de su entorno y no siguen la ley: Andrómeda, de hecho, se acerca.</p>
+""",
+        "faq": [
+            ("¿Cuánto vale la constante de Hubble?", "Entre 67 y 73 km/s por megaparsec, según el método. Las medidas del fondo cósmico dan unos 67,4 y las de supernovas, unos 73."),
+            ("¿Las galaxias van más rápido que la luz?", "Las muy lejanas se alejan más rápido que la luz, y no rompe la relatividad: es el espacio el que se estira, no las galaxias las que viajan por él."),
+            ("¿Qué es el corrimiento al rojo?", "El estiramiento de la luz de una galaxia que se aleja: sus líneas espectrales aparecen a longitudes de onda más largas. z = 0,1 significa que se han estirado un 10 %."),
+        ],
+        "relacionadas": ["efecto-doppler", "anos-luz-a-km", "magnitud-aparente-absoluta-estrella", "tiempo-luz-llegar-planetas"],
+    },
+    {
+        "slug": "fuerza-arrastre-aerodinamico",
+        "titulo": "Resistencia del aire y potencia según la velocidad",
+        "titulo_seo": "Fuerza de arrastre aerodinámico: resistencia del aire y potencia de un coche, una bici o una moto",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la resistencia del aire que frena a un coche, un ciclista o una moto según la velocidad, el Cx y el área frontal, y la potencia que se lleva.",
+        "palabras": ["resistencia del aire", "fuerza de arrastre", "coeficiente aerodinamico cx", "potencia resistencia aerodinamica", "drag formula", "resistencia aire coche velocidad"],
+        "intro": "Elige un vehículo para tener valores de referencia o pon tu coeficiente aerodinámico (Cx o Cd) y tu área frontal. El viento en contra se suma a la velocidad.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Vehículo", "tipo": "opciones", "valor": "coche", "opciones": [("coche", "Turismo (Cd 0,30 · 2,2 m²)"), ("suv", "SUV o furgoneta (Cd 0,38 · 2,8 m²)"), ("bici", "Ciclista en carretera (CdA 0,32 m²)"), ("moto", "Moto con piloto (Cd 0,6 · 0,8 m²)"), ("otro", "Otro: pongo yo los datos")]},
+            {"id": "cd", "etiqueta": "Coeficiente aerodinámico (Cd o Cx)", "valor": 0.30, "paso": "any", "min": 0, "segun": {"tipo": {"coche": None, "suv": None, "bici": None, "moto": None, "otro": "Coeficiente aerodinámico (Cd o Cx)"}}},
+            {"id": "a", "etiqueta": "Área frontal", "valor": 2.2, "paso": "any", "min": 0, "unidad": "m²", "segun": {"tipo": {"coche": None, "suv": None, "bici": None, "moto": None, "otro": "Área frontal"}}},
+            {"id": "vel", "etiqueta": "Velocidad", "valor": 120, "paso": "any", "min": 0, "unidad": "km/h"},
+            {"id": "vi", "etiqueta": "Viento en contra (negativo si es a favor)", "valor": 0, "paso": "any", "unidad": "km/h"},
+            {"id": "rho", "etiqueta": "Densidad del aire", "valor": 1.225, "paso": "any", "min": 0, "unidad": "kg/m³"},
+        ],
+        "calculo": r"""
+var pre = {coche: [0.30, 2.2], suv: [0.38, 2.8], bici: [1, 0.32], moto: [0.6, 0.8]}[v.tipo];
+var cd = pre ? pre[0] : +v.cd, A = pre ? pre[1] : +v.a, rho = +v.rho, vs = v.vel / 3.6, va = vs + (+v.vi || 0) / 3.6;
+if (!(cd > 0 && A > 0)) return "Pon el coeficiente aerodinámico y el área frontal.";
+if (!(rho > 0)) return "Pon la densidad del aire (1,225 kg/m³ al nivel del mar y a 15 °C).";
+if (!(vs >= 0)) return "Pon la velocidad.";
+var F = 0.5 * rho * va * va * cd * A * (va < 0 ? -1 : 1), P = F * vs;
+return [["Fuerza de arrastre (N)", F, "num"], ["Equivale a un peso de (kg)", F / 9.80665, "num"], ["Potencia para vencerla (kW)", P / 1000, "num"], ["Potencia para vencerla (vatios)", P, "int"],
+        ["Potencia para vencerla (CV)", P / 735.5, "num"], ["CdA, coeficiente por área (m²)", cd * A, "num"],
+        ["Energía por cada 100 km (kWh)", vs > 0 ? F * 100000 / 3.6e6 : 0, "num"]];
+""",
+        "explicacion": """
+<h2>La ecuación del arrastre</h2>
+<p>La resistencia del aire crece con el cuadrado de la velocidad respecto al aire, y la potencia necesaria para vencerla, con el cubo:</p>
+<code class="formula">F = ½ · ρ · v<sub>aire</sub>² · C<sub>d</sub> · A<br>P = F · v<sub>suelo</sub></code>
+<p>ρ es la densidad del aire (1,225 kg/m³ al nivel del mar y a 15 °C), C<sub>d</sub> el coeficiente aerodinámico (el Cx de las fichas técnicas), A el área frontal y v la velocidad en m/s. Los valores de referencia de cada vehículo son típicos; los de tu modelo pueden variar.</p>
+<h2>Ejemplo</h2>
+<p>Un turismo con Cd = 0,30 y 2,2 m² a 120 km/h (33,3 m/s): F = 0,5 × 1,225 × 33,3² × 0,30 × 2,2 = <strong>449 N</strong>, que piden unos 15 kW (20 CV) solo para apartar el aire. A 100 km/h serían 312 N y 8,7 kW.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Pasar de 100 a 120 km/h aumenta la resistencia un 44 % y la potencia un 73 %: por eso el consumo sube tanto en autovía. A esa fuerza hay que sumar la rodadura de los neumáticos, las pendientes y las pérdidas del motor. Para un ciclista, el aire es casi toda la resistencia por encima de 25 km/h: agacharse o ir a rueda puede ahorrar entre un 20 % y un 40 % del esfuerzo.</p>
+""",
+        "faq": [
+            ("¿Qué es el Cx de un coche?", "El coeficiente aerodinámico: indica lo bien que corta el aire su forma, sin contar el tamaño. Los turismos modernos tienen entre 0,25 y 0,35."),
+            ("¿Por qué gasta tanto más el coche a 130 que a 100?", "Porque la potencia que se lleva el aire crece con el cubo de la velocidad: a 130 km/h hace falta 2,2 veces más potencia que a 100 solo para el aire."),
+            ("¿Cuánto influye el viento?", "Mucho: con 20 km/h de viento en contra a 100 km/h, el aire te frena como si fueras a 120. Con viento a favor pasa al revés."),
+        ],
+        "relacionadas": ["velocidad-terminal-caida", "trabajo-y-potencia-fisica", "segunda-ley-newton", "densidad-aire-temperatura-humedad"],
+    },
+{
+        "slug": "ley-de-la-palanca",
+        "titulo": "Ley de la palanca: fuerza necesaria y peso que levantas",
+        "titulo_seo": "Ley de la palanca: calcula la fuerza, el peso o los brazos de una palanca",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la fuerza necesaria para levantar un peso con una palanca, o el peso que puedes mover, según la distancia de cada uno al punto de apoyo.",
+        "palabras": ["ley de la palanca", "calcular palanca", "fuerza palanca brazo", "ventaja mecanica palanca", "palanca primer segundo tercer grado", "potencia resistencia palanca"],
+        "intro": "Pon las distancias desde el punto de apoyo (el fulcro) hasta donde está el peso y hasta donde empujas. Elige si quieres saber la fuerza necesaria o el peso que puedes mover.",
+        "campos": [
+            {"id": "q", "etiqueta": "Qué quieres calcular", "tipo": "opciones", "valor": "f", "opciones": [("f", "La fuerza que tengo que hacer"), ("r", "El peso que puedo levantar")]},
+            {"id": "x", "etiqueta": "Peso que quieres levantar", "valor": 100, "paso": "any", "min": 0, "unidad": "kg", "segun": {"q": {"f": "Peso que quieres levantar", "r": "Fuerza que puedes hacer (en kilos)"}}},
+            {"id": "br", "etiqueta": "Distancia del peso al punto de apoyo", "valor": 0.5, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "bp", "etiqueta": "Distancia de donde empujas al punto de apoyo", "valor": 2, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+var x = +v.x, br = +v.br, bp = +v.bp, g = 9.80665;
+if (!(x > 0)) return v.q === "f" ? "Pon el peso que quieres levantar." : "Pon la fuerza que puedes hacer.";
+if (!(br > 0 && bp > 0)) return "Pon las dos distancias al punto de apoyo.";
+var vm = bp / br, res;
+if (v.q === "f") res = [["Fuerza necesaria (kg)", x / vm, "num"], ["Fuerza necesaria (newtons)", x / vm * g, "num"]];
+else res = [["Peso que puedes levantar (kg)", x * vm, "num"], ["Peso que puedes levantar (newtons)", x * vm * g, "num"]];
+res.push(["Ventaja mecánica", vm, "num"]);
+res.push(["Cuánto recorre tu mano por cada cm que sube el peso (cm)", vm, "num"]);
+res.push(["Resultado", vm > 1 ? "La palanca te ayuda: haces menos fuerza que el peso" : (vm < 1 ? "La palanca no te ahorra fuerza: ganas recorrido y velocidad" : "Haces la misma fuerza que el peso"), "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>La ley de la palanca</h2>
+<p>Una palanca está en equilibrio cuando la fuerza por su distancia al punto de apoyo es igual en los dos lados. Es lo que ya enunció Arquímedes:</p>
+<code class="formula">potencia × brazo de potencia = resistencia × brazo de resistencia<br>ventaja mecánica = brazo de potencia ÷ brazo de resistencia</code>
+<p>La fórmula sirve para los tres tipos de palanca: de primer grado, con el apoyo en medio (un balancín, unas tijeras); de segundo grado, con el peso en medio (una carretilla, un cascanueces), y de tercer grado, con la fuerza en medio (unas pinzas, el antebrazo). Las distancias se miden siempre desde el punto de apoyo.</p>
+<h2>Ejemplo</h2>
+<p>Para levantar una piedra de 100 kg que está a 0,5 m del apoyo empujando a 2 m, la ventaja mecánica es 2 ÷ 0,5 = 4 y basta con hacer <strong>25 kg de fuerza</strong>, unos 245 newtons. A cambio, tu mano baja 4 cm por cada centímetro que sube la piedra.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El cálculo supone una barra rígida, sin peso y sin rozamiento en el apoyo; con una barra pesada, su propio peso también cuenta. Las palancas de tercer grado tienen siempre ventaja menor que 1: hacen más fuerza de la que mueven, pero ganan velocidad y precisión.</p>
+""",
+        "faq": [
+            ("¿Cómo hago menos fuerza con una palanca?", "Acercando el punto de apoyo al peso o empujando más lejos del apoyo. Cuanto más largo sea tu brazo frente al del peso, menos fuerza haces."),
+            ("¿Qué tipo de palanca es una carretilla?", "De segundo grado: la rueda es el punto de apoyo, la carga va en medio y tú empujas desde el extremo. Por eso siempre ahorra fuerza."),
+            ("¿Se ahorra trabajo con una palanca?", "No. Se ahorra fuerza, pero hay que mover la mano una distancia mayor: la fuerza por el recorrido es la misma en los dos lados."),
+        ],
+        "relacionadas": ["momento-de-fuerza", "poleas-polipasto-fuerza", "plano-inclinado-rozamiento", "newton-a-kilogramos"],
+    },
 ]

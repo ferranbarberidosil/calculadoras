@@ -5335,4 +5335,87 @@ return res;
         ],
         "relacionadas": ["cantidad-comida-fiesta", "produccion-castano-castanas", "cantidad-chocolate-churros-personas", "cantidad-vino-por-persona"],
     },
+{
+        "slug": "cantidad-albondigas-personas",
+        "titulo": "Cuántas albóndigas hacer por persona",
+        "titulo_seo": "Albóndigas por persona: cuánta carne picada comprar y cuántas albóndigas salen",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuánta carne picada comprar para hacer albóndigas según las personas, si son plato principal o tapa, y cuántas salen con el huevo, el pan y la salsa.",
+        "palabras": ["albondigas por persona", "cuanta carne para albondigas", "cantidad albondigas personas", "carne picada por persona albondigas", "albondigas en salsa cantidades", "cuantas albondigas salen de un kilo"],
+        "intro": "Pon cuántos adultos y niños vais a comer, si las albóndigas son el plato principal o una tapa y de qué tamaño las vas a hacer.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 4, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 0, "paso": 1, "min": 0},
+            {"id": "pl", "etiqueta": "Cómo se sirven", "tipo": "opciones", "valor": "pri", "opciones": [("pri", "Plato principal"), ("tapa", "Tapa o entrante")]},
+            {"id": "t", "etiqueta": "Peso de cada albóndiga cruda", "valor": 30, "paso": "any", "min": 5, "unidad": "g", "ayuda": "30 g es una albóndiga del tamaño de una nuez grande."},
+        ],
+        "calculo": r"""
+var ad = Math.max(0, +v.ad || 0), ni = Math.max(0, +v.ni || 0), t = +v.t;
+if (!(ad + ni > 0)) return "Pon cuántas personas vais a comer.";
+if (!(t > 0)) return "Pon el peso de cada albóndiga.";
+var pp = v.pl === "pri" ? 150 : 60, carne = (ad + ni * 0.6) * pp, r = carne / 500;
+var masa = carne + r * (55 + 40 + 50), n = Math.round(masa / t);
+return [["Carne picada (g)", Math.ceil(carne / 50) * 50, "int"], ["Albóndigas que salen", n, "int"], ["Albóndigas por adulto", n / (ad + ni * 0.6), "num"],
+        ["Huevos", Math.max(1, Math.round(r)), "int"], ["Pan del día anterior o miga (g)", r * 40, "int"], ["Leche para remojar el pan (ml)", r * 50, "int"],
+        ["Dientes de ajo", Math.max(1, Math.round(r)), "int"], ["Para la salsa: cebollas medianas", Math.max(1, Math.round(r)), "int"],
+        ["Para la salsa: zanahorias", Math.max(1, Math.round(r)), "int"], ["Para la salsa: vino blanco (ml)", r * 100, "int"], ["Para la salsa: caldo (ml)", r * 300, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se cuentan unos 150 g de carne picada por adulto si las albóndigas son el plato principal y unos 60 g si son una tapa. Un niño come más o menos el 60 % de un adulto. La receta se escala a partir de una base casera para 500 g de carne:</p>
+<code class="formula">carne = (adultos + 0,6 × niños) × 150 g (o 60 g en tapa)<br>por cada 500 g de carne: 1 huevo, 40 g de pan, 50 ml de leche, 1 ajo y perejil<br>salsa: 1 cebolla, 1 zanahoria, 100 ml de vino blanco y 300 ml de caldo</code>
+<p>El número de albóndigas sale de dividir el peso de toda la masa (carne, huevo, pan y leche) entre el peso de cada una.</p>
+<h2>Ejemplo</h2>
+<p>Para 4 adultos como plato principal hacen falta 600 g de carne, 1 huevo, 48 g de pan y 60 ml de leche. La masa pesa unos 775 g y salen <strong>unas 26 albóndigas</strong> de 30 g: 6 o 7 por persona.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si acompañas con patatas fritas, arroz o pan para mojar, basta con la cantidad calculada; si van solas, añade un 20 %. La mezcla más habitual es mitad ternera y mitad cerdo, que queda más jugosa que solo ternera. Las albóndigas aguantan bien en la nevera 2 o 3 días y se pueden congelar ya hechas en su salsa.</p>
+""",
+        "faq": [
+            ("¿Cuántas albóndigas salen de un kilo de carne?", "Con huevo, pan y leche, unas 43 albóndigas de 30 g, o unas 32 de 40 g."),
+            ("¿Cuántas albóndigas por persona?", "Como plato principal, de 6 a 8 medianas por adulto. Como tapa, 2 o 3."),
+            ("¿Qué carne es mejor para albóndigas?", "Una mezcla de ternera y cerdo, más o menos a partes iguales. El cerdo aporta grasa y las hace más tiernas."),
+        ],
+        "relacionadas": ["cantidad-croquetas-bechamel", "cantidad-comida-fiesta", "cantidad-carne-barbacoa-personas"],
+    },
+    {
+        "slug": "cantidad-hamburguesas-personas",
+        "titulo": "Cuántas hamburguesas hacer para una comida o barbacoa",
+        "titulo_seo": "Hamburguesas por persona: carne, panes y queso para una barbacoa o una fiesta",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula cuántas hamburguesas, cuánta carne picada, panes, queso, tomate, lechuga y cebolla comprar para una barbacoa o una comida según las personas.",
+        "palabras": ["hamburguesas por persona", "cuanta carne para hamburguesas", "hamburguesas barbacoa cantidad", "cuantos panes de hamburguesa comprar", "carne picada hamburguesas kilos", "fiesta hamburguesas cantidades"],
+        "intro": "Pon cuántos adultos y niños vienen, cuántas hamburguesas calculas por persona y el peso de cada una en crudo.",
+        "campos": [
+            {"id": "ad", "etiqueta": "Adultos", "valor": 8, "paso": 1, "min": 0},
+            {"id": "ni", "etiqueta": "Niños", "valor": 4, "paso": 1, "min": 0},
+            {"id": "ha", "etiqueta": "Hamburguesas por adulto", "valor": 1.5, "paso": "any", "min": 0, "ayuda": "1 si hay más comida; 2 si son lo único."},
+            {"id": "hn", "etiqueta": "Hamburguesas por niño", "valor": 1, "paso": "any", "min": 0},
+            {"id": "p", "etiqueta": "Peso de cada hamburguesa en crudo", "valor": 150, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+var ad = Math.max(0, +v.ad || 0), ni = Math.max(0, +v.ni || 0), p = +v.p;
+if (!(ad + ni > 0)) return "Pon cuántas personas vienen.";
+if (!(p > 0)) return "Pon el peso de cada hamburguesa.";
+var n = Math.ceil(ad * (+v.ha || 0) + ni * (+v.hn || 0));
+if (!(n > 0)) return "Pon cuántas hamburguesas calculas por persona.";
+return [["Hamburguesas", n, "int"], ["Carne picada (kg)", n * p / 1000, "num"], ["Peso de cada una ya hecha (g, aprox.)", p * 0.75, "int"],
+        ["Panes de hamburguesa", n, "int"], ["Paquetes de 4 panes", Math.ceil(n / 4), "int"], ["Lonchas de queso", n, "int"],
+        ["Tomates (unas 6 rodajas cada uno)", Math.ceil(n / 6), "int"], ["Cebollas", Math.ceil(n / 8), "int"], ["Lechugas", Math.ceil(n / 10), "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se multiplica el número de personas por las hamburguesas que calculas para cada una, y eso por el peso en crudo. Los acompañamientos se cuentan por hamburguesa: un pan y una loncha de queso cada una, un tomate da unas 6 rodajas, una cebolla da para unas 8 y una lechuga para unas 10.</p>
+<code class="formula">hamburguesas = adultos × por adulto + niños × por niño (redondeando hacia arriba)<br>carne = hamburguesas × peso en crudo</code>
+<h2>Ejemplo</h2>
+<p>Para 8 adultos a hamburguesa y media y 4 niños a una, hacen falta 12 + 4 = <strong>16 hamburguesas</strong> de 150 g: 2,4 kg de carne picada, 16 panes (4 paquetes de 4), 16 lonchas de queso, 3 tomates, 2 cebollas y 2 lechugas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La carne pierde alrededor de una cuarta parte de su peso al hacerse, así que una de 150 g en crudo queda en unos 110 g. Para niños pequeños se pueden hacer de 80 a 100 g. Una buena carne para hamburguesas lleva un 15 a 20 % de grasa: la muy magra queda seca. Hazlas un poco más anchas que el pan, porque encogen al cocinarse.</p>
+""",
+        "faq": [
+            ("¿Cuántos gramos de carne por hamburguesa?", "Entre 120 y 180 g en crudo para un adulto; 150 g es el tamaño más habitual. Para niños, de 80 a 100 g."),
+            ("¿Cuántas hamburguesas salen de un kilo de carne?", "Unas 6 de 150 g, o 8 de 125 g."),
+            ("¿Cuántas hamburguesas por persona en una barbacoa?", "Si también hay salchichas u otra carne, una por adulto. Si son lo principal, entre 1,5 y 2."),
+        ],
+        "relacionadas": ["cantidad-carne-barbacoa-personas", "masa-pan-hamburguesa", "cantidad-comida-fiesta", "cantidad-albondigas-personas"],
+    },
 ]
