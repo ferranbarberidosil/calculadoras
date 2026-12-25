@@ -5313,4 +5313,244 @@ return r;
         ],
         "relacionadas": ["cajas-palet-contenedor", "productividad-picking-almacen", "coste-almacenamiento-inventario", "margen-beneficio"],
     },
+    {
+        "slug": "clasificacion-abc-inventario",
+        "titulo": "Calculadora de la clasificación ABC del inventario",
+        "titulo_seo": "Análisis ABC del inventario con la regla del 80/20 (Pareto)",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Clasifica tus referencias en A, B y C según su valor anual con la regla de Pareto y dice qué parte del valor y de las referencias es de cada clase.",
+        "palabras": ["clasificacion abc inventario", "analisis abc", "metodo abc inventarios", "pareto inventario 80 20", "clasificacion abc excel", "abc de existencias"],
+        "intro": "Escribe el valor anual de cada referencia (unidades vendidas o consumidas al año por su coste), separados por espacios o saltos de línea y sin puntos de miles. Te decimos cuáles son A, B y C.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Valor anual de cada referencia (€)", "tipo": "texto", "valor": "50000 30000 8000 5000 3000 1500 1000 700 500 300", "ejemplo": "Por ejemplo: 12000 800 4500 300 25000"},
+            {"id": "ta", "etiqueta": "Límite de la clase A (valor acumulado)", "valor": 80, "paso": "any", "min": 1, "max": 99, "unidad": "%"},
+            {"id": "tb", "etiqueta": "Límite de la clase B (valor acumulado)", "valor": 95, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").trim().split(/[\s;]+/), xs = [];
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/,$/, "").replace(/€/g, "");
+  if (t === "") continue;
+  var n = Number(t.replace(",", "."));
+  if (!isFinite(n) || n < 0) return "No entiendo «" + trozos[i] + "». Escribe solo números positivos separados por espacios, sin puntos de miles.";
+  xs.push(n);
+}
+if (xs.length < 3) return "Escribe al menos 3 referencias.";
+var ta = +v.ta || 80, tb = +v.tb || 95;
+if (tb <= ta) return "El límite de la clase B tiene que ser mayor que el de la A.";
+var tot = 0; for (var k = 0; k < xs.length; k++) tot += xs[k];
+if (!(tot > 0)) return "La suma de los valores tiene que ser mayor que 0.";
+var idx = xs.map(function (x, j) { return j; }).sort(function (p, q) { return xs[q] - xs[p]; });
+var acum = 0, cl = { A: [], B: [], C: [] }, val = { A: 0, B: 0, C: 0 };
+for (var m = 0; m < idx.length; m++) {
+  var j = idx[m], antes = acum / tot * 100; acum += xs[j];
+  var c = (m === 0 || antes < ta - 1e-9) ? "A" : (antes < tb - 1e-9 ? "B" : "C");
+  cl[c].push(j + 1); val[c] += xs[j];
+}
+var N = xs.length, lista = function (a) { return a.length ? a.slice().sort(function (p, q) { return p - q; }).join(", ") : "ninguna"; };
+return [["Referencias A", cl.A.length + " (" + (cl.A.length / N * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % de las referencias, " + (val.A / tot * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % del valor)", "texto"], ["Referencias B", cl.B.length + " (" + (cl.B.length / N * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % de las referencias, " + (val.B / tot * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % del valor)", "texto"], ["Referencias C", cl.C.length + " (" + (cl.C.length / N * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % de las referencias, " + (val.C / tot * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " % del valor)", "texto"], ["Posiciones de tu lista que son A", lista(cl.A), "texto"], ["Posiciones de tu lista que son B", lista(cl.B), "texto"], ["Posiciones de tu lista que son C", lista(cl.C), "texto"], ["Valor anual total", tot, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El análisis ABC aplica el principio de Pareto: unas pocas referencias concentran casi todo el valor del inventario. Se ordenan de mayor a menor valor anual y se va sumando el porcentaje acumulado:</p>
+<code class="formula">valor anual = unidades al año × coste por unidad<br>clase A: hasta llegar al 80 % del valor acumulado<br>clase B: del 80 % al 95 %<br>clase C: el 5 % restante</code>
+<p>La referencia que cruza un límite se queda en la clase de arriba. Puedes cambiar los límites: también es habitual usar 70 % y 90 %.</p>
+<h2>Ejemplo</h2>
+<p>Con 10 referencias que suman 100.000 € al año, las dos primeras (50.000 € y 30.000 €) ya hacen el 80 %: son <strong>clase A</strong>, el 20 % de las referencias con el 80 % del valor. Las tres siguientes (8.000, 5.000 y 3.000 €) llevan el acumulado al 96 %: son <strong>clase B</strong>. Las cinco últimas, que suman solo el 4 %, son <strong>clase C</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las referencias A merecen el máximo cuidado: recuentos frecuentes, previsiones afinadas, poco stock de seguridad y buena negociación con el proveedor. Las C se pueden gestionar de forma sencilla, con pedidos más grandes y menos frecuentes. Las posiciones se refieren al orden en el que has escrito los valores, para que puedas localizar cada referencia en tu lista.</p>
+""",
+        "faq": [
+            ("¿Qué valor uso para cada referencia?", "Lo normal es el consumo o las ventas anuales en unidades multiplicados por el coste unitario. También puedes clasificar por margen o por número de pedidos, según lo que quieras controlar."),
+            ("¿Cada cuánto conviene repetir el análisis ABC?", "Al menos una vez al año, o cada trimestre si tus ventas cambian mucho por temporada."),
+            ("¿Siempre sale el 80/20 exacto?", "No. Es una tendencia: en muchos negocios un 15-25 % de las referencias suma el 75-85 % del valor, pero depende de cada catálogo."),
+        ],
+        "relacionadas": ["rotacion-inventario", "punto-pedido-stock-seguridad", "lote-economico-pedido-eoq", "coste-almacenamiento-inventario"],
+    },
+    {
+        "slug": "dias-cobertura-stock",
+        "titulo": "Calculadora de los días de cobertura del stock",
+        "titulo_seo": "Días de cobertura del stock: para cuántos días tienes y cuándo pedir",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula para cuántos días te llega el stock según tus ventas, qué día se acabaría y cuándo tienes que hacer el próximo pedido.",
+        "palabras": ["dias de cobertura stock", "cobertura de inventario", "dias de stock", "cuanto me dura el stock", "cobertura de existencias formula", "cuando hacer pedido"],
+        "intro": "Pon el stock que tienes, lo que vendes en un periodo y, si quieres, lo que tienes pedido, el plazo de entrega de tu proveedor y el stock de seguridad que quieres mantener.",
+        "campos": [
+            {"id": "s", "etiqueta": "Stock disponible ahora", "valor": 1200, "paso": "any", "min": 0, "unidad": "uds"},
+            {"id": "pc", "etiqueta": "Unidades pedidas que están en camino", "valor": 0, "paso": "any", "min": 0, "unidad": "uds"},
+            {"id": "vt", "etiqueta": "Ventas en el periodo", "valor": 900, "paso": "any", "min": 0, "unidad": "uds"},
+            {"id": "per", "etiqueta": "Periodo de esas ventas", "tipo": "opciones", "valor": "30", "opciones": [("1", "Un día"), ("7", "Una semana"), ("30", "Un mes (30 días)"), ("365", "Un año")]},
+            {"id": "lt", "etiqueta": "Plazo de entrega del proveedor", "valor": 15, "paso": "any", "min": 0, "unidad": "días"},
+            {"id": "ss", "etiqueta": "Stock de seguridad que quieres tener", "valor": 150, "paso": "any", "min": 0, "unidad": "uds"},
+            {"id": "f", "etiqueta": "Fecha de hoy", "tipo": "fecha", "valor": "hoy"},
+        ],
+        "calculo": r"""
+if (!(v.vt > 0)) return "Pon cuántas unidades vendes en el periodo.";
+var d = v.vt / (+v.per || 30), s = +v.s || 0, pc = +v.pc || 0, lt = +v.lt || 0, ss = +v.ss || 0;
+var cob = s / d, cobT = (s + pc) / d, pp = d * lt + ss, hasta = (s + pc - pp) / d;
+var f0 = new Date(String(v.f || "") + "T12:00:00"); if (isNaN(f0)) f0 = new Date();
+var fd = function (n) { var x = new Date(f0.getTime() + Math.floor(n) * 864e5); return x.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }); };
+var r = [["Días de cobertura con el stock actual", cob, "dias"], ["Fecha en que se agotaría", fd(cob), "texto"], ["Ventas medias al día", d, "num"], ["Punto de pedido (stock al que hay que pedir)", pp, "num"]];
+if (pc > 0) r.splice(1, 0, ["Días de cobertura contando lo que está en camino", cobT, "dias"]);
+if (hasta <= 0) r.push(["Cuándo pedir", "Ya: estás por debajo del punto de pedido", "texto"]);
+else r.push(["Días que quedan para tener que pedir", hasta, "dias"], ["Fecha del próximo pedido", fd(hasta), "texto"]);
+if (cob < lt) r.push(["Aviso", "El stock se acaba antes de que llegue un pedido nuevo: si no tienes nada en camino, te quedarás sin existencias.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los días de cobertura dicen cuánto tiempo puedes seguir vendiendo con el stock que tienes si las ventas siguen al ritmo de siempre:</p>
+<code class="formula">ventas diarias = ventas del periodo ÷ días del periodo<br>días de cobertura = stock ÷ ventas diarias<br>punto de pedido = ventas diarias × plazo de entrega + stock de seguridad</code>
+<p>Lo que ya está pedido y en camino se suma al stock para saber cuándo tendrás que hacer el siguiente pedido.</p>
+<h2>Ejemplo</h2>
+<p>Tienes 1.200 unidades y vendes 900 al mes, 30 al día: te llega para <strong>40 días</strong>. Si el proveedor tarda 15 días y quieres 150 unidades de seguridad, tienes que pedir cuando te queden 30 × 15 + 150 = 600 unidades, es decir, dentro de (1.200 − 600) ÷ 30 = <strong>20 días</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una cobertura muy alta significa dinero parado en el almacén; una muy baja, riesgo de rotura de stock. Lo ideal depende de tu plazo de reposición y de cada cuánto pides. Si tus ventas cambian por temporada, usa las del mismo periodo del año pasado o las previstas, no la media anual.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay con la rotación de inventario?", "Son dos caras de lo mismo: la rotación dice cuántas veces vendes el stock al año y la cobertura, cuántos días te dura. 365 ÷ rotación da los días de cobertura medios."),
+            ("¿Cuenta los días que cierro?", "El cálculo usa días naturales. Si solo vendes de lunes a viernes, pon las ventas de una semana y tendrás una media por día natural, que ya tiene en cuenta los días cerrados."),
+            ("¿Cuántos días de cobertura son razonables?", "Depende del producto y del proveedor: lo justo para cubrir el plazo de entrega, el tiempo entre pedidos y un margen de seguridad."),
+        ],
+        "relacionadas": ["punto-pedido-stock-seguridad", "rotacion-inventario", "coste-rotura-stock", "clasificacion-abc-inventario"],
+    },
+    {
+        "slug": "nivel-servicio-pedidos-otif",
+        "titulo": "Calculadora del OTIF y el fill rate",
+        "titulo_seo": "OTIF y fill rate: pedidos entregados a tiempo y completos",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el OTIF (pedidos entregados a tiempo y completos), la puntualidad, los pedidos completos y el fill rate por líneas y por unidades.",
+        "palabras": ["otif", "otif formula", "on time in full", "fill rate", "nivel de servicio pedidos", "indicador entregas a tiempo"],
+        "intro": "Pon los pedidos de un periodo y cuántos llegaron a tiempo, cuántos completos y cuántos cumplieron las dos cosas. Si los tienes, añade las líneas y las unidades pedidas y servidas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Pedidos entregados en el periodo", "valor": 500, "paso": "any", "min": 0},
+            {"id": "ot", "etiqueta": "Pedidos entregados a tiempo", "valor": 460, "paso": "any", "min": 0},
+            {"id": "inf", "etiqueta": "Pedidos entregados completos", "valor": 470, "paso": "any", "min": 0},
+            {"id": "otif", "etiqueta": "Pedidos a tiempo y completos a la vez", "valor": 440, "paso": "any", "min": 0},
+            {"id": "lp", "etiqueta": "Líneas pedidas (opcional)", "valor": 2000, "paso": "any", "min": 0},
+            {"id": "ls", "etiqueta": "Líneas servidas completas (opcional)", "valor": 1950, "paso": "any", "min": 0},
+            {"id": "up", "etiqueta": "Unidades pedidas (opcional)", "valor": 10000, "paso": "any", "min": 0},
+            {"id": "us", "etiqueta": "Unidades servidas (opcional)", "valor": 9800, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+var n = +v.n, ot = +v.ot || 0, inf = +v.inf || 0, oi = +v.otif || 0;
+if (!(n > 0)) return "Pon cuántos pedidos se entregaron en el periodo.";
+if (ot > n || inf > n) return "Los pedidos a tiempo y los completos no pueden ser más que el total.";
+if (oi > Math.min(ot, inf)) return "Los pedidos a tiempo y completos no pueden ser más que los a tiempo ni que los completos.";
+if (oi < ot + inf - n - 1e-9) return "Faltan pedidos a tiempo y completos: con esas cifras tendrían que ser al menos " + (ot + inf - n) + ".";
+var r = [["OTIF (a tiempo y completos)", oi / n * 100, "pct"], ["Puntualidad (a tiempo)", ot / n * 100, "pct"], ["Pedidos completos (in full)", inf / n * 100, "pct"], ["Pedidos con algún fallo", n - oi, "int"]];
+if (v.lp > 0) { if (v.ls > v.lp) return "Las líneas servidas no pueden ser más que las pedidas."; r.push(["Fill rate por líneas", v.ls / v.lp * 100, "pct"]); }
+if (v.up > 0) { if (v.us > v.up) return "Las unidades servidas no pueden ser más que las pedidas."; r.push(["Fill rate por unidades", v.us / v.up * 100, "pct"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El OTIF (<em>on time in full</em>) mide el porcentaje de pedidos que llegan al cliente en la fecha acordada y con todo lo que pidió. Un pedido que llega a tiempo pero incompleto, o completo pero tarde, no cuenta:</p>
+<code class="formula">OTIF = pedidos a tiempo y completos ÷ pedidos entregados × 100<br>fill rate = líneas (o unidades) servidas ÷ líneas (o unidades) pedidas × 100</code>
+<p>El fill rate es más suave: mide qué parte de lo pedido se sirvió, aunque el pedido no llegara completo.</p>
+<h2>Ejemplo</h2>
+<p>De 500 pedidos, 460 llegaron a tiempo (92 %) y 470 completos (94 %), pero solo 440 cumplieron las dos cosas: el OTIF es 440 ÷ 500 = <strong>88 %</strong>. Se sirvieron 1.950 de 2.000 líneas, un fill rate del <strong>97,5 %</strong>, y 9.800 de 10.000 unidades, un 98 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El OTIF siempre es menor o igual que la puntualidad y que el porcentaje de pedidos completos, porque exige las dos. Muchas empresas y grandes clientes piden un OTIF del 95 % o más a sus proveedores. Para mejorarlo, mira cuál de los dos falla más: si es la puntualidad, revisa los plazos de preparación y transporte; si son los pedidos incompletos, el stock y las previsiones.</p>
+""",
+        "faq": [
+            ("¿Qué cuenta como «a tiempo»?", "Lo que hayas acordado con el cliente: el día exacto, una ventana de horas o un margen de un día. Usa siempre el mismo criterio para poder comparar."),
+            ("¿Por qué el OTIF sale más bajo que los otros indicadores?", "Porque un pedido solo cuenta si cumple las dos condiciones a la vez. Los fallos de puntualidad y de cantidad se acumulan."),
+            ("¿Qué diferencia hay entre fill rate por líneas y por unidades?", "Por líneas, una referencia servida a medias cuenta como fallo entera; por unidades, solo cuentan las unidades que faltaron. El de unidades suele salir más alto."),
+        ],
+        "relacionadas": ["coste-rotura-stock", "dias-cobertura-stock", "defectos-por-millon-dpmo", "productividad-picking-almacen"],
+    },
+    {
+        "slug": "coste-total-compra-proveedor",
+        "titulo": "Calculadora del coste total de compra para comparar proveedores",
+        "titulo_seo": "Comparar proveedores por el coste total: precio, transporte, defectos y plazo de pago",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Compara dos proveedores por el coste real de cada unidad buena: precio, descuento, transporte y otros gastos, piezas defectuosas y plazo de pago.",
+        "palabras": ["comparar proveedores", "coste total de compra", "coste total de adquisicion", "tco proveedor", "comparativa ofertas proveedores", "precio real proveedor"],
+        "intro": "El proveedor más barato no siempre es el que menos cuesta. Pon las condiciones de dos proveedores para un mismo pedido y te decimos cuánto te sale de verdad cada unidad que puedes usar o vender.",
+        "campos": [
+            {"id": "q", "etiqueta": "Unidades por pedido", "valor": 1000, "paso": "any", "min": 0},
+            {"id": "tf", "etiqueta": "Coste anual de tu dinero (financiación)", "valor": 6, "paso": "any", "min": 0, "unidad": "%", "ayuda": "El interés de tu póliza de crédito o lo que te rinde el dinero. Sirve para valorar el plazo de pago."},
+            {"id": "pa", "etiqueta": "Proveedor 1: precio por unidad", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "da", "etiqueta": "Proveedor 1: descuento", "valor": 0, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "ga", "etiqueta": "Proveedor 1: transporte y otros gastos por pedido", "valor": 300, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ea", "etiqueta": "Proveedor 1: unidades defectuosas", "valor": 2, "paso": "any", "min": 0, "max": 99, "unidad": "%"},
+            {"id": "ka", "etiqueta": "Proveedor 1: plazo de pago", "valor": 30, "paso": "any", "min": 0, "unidad": "días"},
+            {"id": "pb", "etiqueta": "Proveedor 2: precio por unidad", "valor": 9.5, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "db", "etiqueta": "Proveedor 2: descuento", "valor": 0, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "gb", "etiqueta": "Proveedor 2: transporte y otros gastos por pedido", "valor": 600, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "eb", "etiqueta": "Proveedor 2: unidades defectuosas", "valor": 4, "paso": "any", "min": 0, "max": 99, "unidad": "%"},
+            {"id": "kb", "etiqueta": "Proveedor 2: plazo de pago", "valor": 0, "paso": "any", "min": 0, "unidad": "días"},
+        ],
+        "calculo": r"""
+var q = +v.q, tf = (+v.tf || 0) / 100;
+if (!(q > 0)) return "Pon las unidades por pedido.";
+if (!(v.pa > 0) || !(v.pb > 0)) return "Pon el precio por unidad de los dos proveedores.";
+var calc = function (p, d, g, e, k) {
+  var pn = p * (1 - Math.min(100, d || 0) / 100), fin = pn * tf * (k || 0) / 365, cu = pn + (g || 0) / q - fin, e1 = Math.min(99, e || 0) / 100;
+  return { pn: pn, fin: fin, cu: cu, cb: cu / (1 - e1), tot: cu * q };
+};
+var A = calc(+v.pa, +v.da, +v.ga, +v.ea, +v.ka), B = calc(+v.pb, +v.db, +v.gb, +v.eb, +v.kb);
+var dif = Math.abs(A.cb - B.cb), mejor = A.cb < B.cb - 1e-9 ? "El proveedor 1" : (B.cb < A.cb - 1e-9 ? "El proveedor 2" : "Los dos cuestan lo mismo");
+return [["Proveedor 1: coste real por unidad buena", A.cb, "eur"], ["Proveedor 2: coste real por unidad buena", B.cb, "eur"], ["Sale más barato", mejor === "Los dos cuestan lo mismo" ? mejor : mejor + ", por " + dif.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " € por unidad buena", "texto"], ["Diferencia por cada " + q.toLocaleString("es-ES") + " unidades buenas", dif * q, "eur"], ["Proveedor 1: coste total del pedido", A.tot, "eur"], ["Proveedor 2: coste total del pedido", B.tot, "eur"], ["Proveedor 1: ahorro financiero por el plazo de pago, por unidad", A.fin, "eur"], ["Proveedor 2: ahorro financiero por el plazo de pago, por unidad", B.fin, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para cada proveedor se suman el precio con descuento y los gastos del pedido repartidos por unidad, y se resta lo que ganas por pagar más tarde. Después se reparte entre las unidades que salen buenas:</p>
+<code class="formula">precio neto = precio × (1 − descuento)<br>ahorro por plazo = precio neto × coste del dinero × días de plazo ÷ 365<br>coste por unidad = precio neto + gastos del pedido ÷ unidades − ahorro por plazo<br>coste por unidad buena = coste por unidad ÷ (1 − % defectuosas)</code>
+<h2>Ejemplo</h2>
+<p>El proveedor 1 vende a 10 € con 300 € de transporte por pedido de 1.000 unidades, un 2 % de defectos y pago a 30 días. Con un coste del dinero del 6 %, el plazo vale 10 × 6 % × 30 ÷ 365 ≈ 0,05 € por unidad: 10 + 0,30 − 0,05 = 10,25 €, que entre el 98 % de piezas buenas da <strong>10,46 €</strong>. El proveedor 2 cobra 9,50 €, pero con 600 € de transporte, un 4 % de defectos y pago al contado: 10,10 ÷ 0,96 = <strong>10,52 €</strong>. El más barato en precio acaba siendo el más caro.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Se supone que las piezas defectuosas no se recuperan: si el proveedor te las cambia o abona, pon un porcentaje menor. Hay costes difíciles de medir que también cuentan, como los retrasos, la calidad del servicio o depender de un solo proveedor: úsalos para desempatar cuando la diferencia sea pequeña.</p>
+""",
+        "faq": [
+            ("¿Qué gastos meto en «transporte y otros gastos»?", "Todo lo que pagas por pedido además del producto: portes, aduanas, seguros, inspecciones de calidad o el coste de gestionar el pedido."),
+            ("¿Por qué el plazo de pago abarata la compra?", "Porque mientras no pagas puedes usar ese dinero o evitar pedirlo prestado. Si pagas 30 días más tarde, te ahorras los intereses de esos 30 días."),
+            ("¿Qué coste del dinero pongo?", "El interés de tu financiación, como una póliza de crédito. Si no te endeudas, lo que te rendiría ese dinero en un depósito."),
+        ],
+        "relacionadas": ["coste-transporte-por-palet", "coste-confirming-proveedor", "descuento-pronto-pago", "lote-economico-pedido-eoq"],
+    },
+    {
+        "slug": "precio-medio-ponderado-compras",
+        "titulo": "Calculadora del precio medio ponderado de compra",
+        "titulo_seo": "Precio medio ponderado de varias compras a distintos precios",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el precio medio de compra cuando compras un mismo producto en varias partidas a distintos precios, ponderado por las cantidades.",
+        "palabras": ["precio medio ponderado", "precio medio de compra", "precio medio ponderado formula", "coste medio ponderado", "precio medio compras", "pmp compras"],
+        "intro": "Escribe cada compra como cantidad × precio, separadas por punto y coma o en líneas distintas. Por ejemplo: 100 x 2,50; 250 x 2,30. Te damos el precio medio que has pagado de verdad.",
+        "campos": [
+            {"id": "datos", "etiqueta": "Compras (cantidad x precio)", "tipo": "texto", "valor": "100 x 2,50; 250 x 2,30; 50 x 2,80", "ejemplo": "Por ejemplo: 100 x 2,50; 250 x 2,30"},
+        ],
+        "calculo": r"""
+var trozos = String(v.datos || "").split(/[;\n]+/), Q = 0, I = 0, ps = [], mn = Infinity, mx = -Infinity;
+var num = function (t) { return Number(t.replace(",", ".")); };
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/€/g, "").trim();
+  if (t === "") continue;
+  var m = t.match(/^(\d+(?:[.,]\d+)?)\s*(?:[x×*]|\s)\s*(\d+(?:[.,]\d+)?)$/i);
+  if (!m) return "No entiendo «" + t + "». Escribe cada compra como cantidad x precio, por ejemplo 100 x 2,50.";
+  var q = num(m[1]), p = num(m[2]);
+  if (!(q > 0)) return "La cantidad de «" + t + "» tiene que ser mayor que 0.";
+  Q += q; I += q * p; ps.push(p); mn = Math.min(mn, p); mx = Math.max(mx, p);
+}
+if (ps.length < 1) return "Escribe al menos una compra.";
+var ms = 0; for (var k = 0; k < ps.length; k++) ms += ps[k];
+return [["Precio medio ponderado", I / Q, "eur"], ["Cantidad total comprada", Q, "num"], ["Importe total pagado", I, "eur"], ["Media simple de los precios (sin ponderar)", ms / ps.length, "eur"], ["Precio más bajo", mn, "eur"], ["Precio más alto", mx, "eur"], ["Número de compras", ps.length, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El precio medio ponderado tiene en cuenta cuánto compraste a cada precio. Se divide todo lo que has pagado entre todas las unidades que has comprado:</p>
+<code class="formula">precio medio ponderado = (q₁·p₁ + q₂·p₂ + … + qₙ·pₙ) ÷ (q₁ + q₂ + … + qₙ)</code>
+<h2>Ejemplo</h2>
+<p>Compras 100 unidades a 2,50 €, 250 a 2,30 € y 50 a 2,80 €. Has pagado 250 + 575 + 140 = 965 € por 400 unidades: el precio medio ponderado es 965 ÷ 400 = <strong>2,41 €</strong>. La media simple de los tres precios sería 2,53 €, pero no refleja que la mayor parte se compró a 2,30 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Este es el coste medio que debes usar para calcular el margen de tus ventas o el valor del stock con el método del precio medio. Si tus precios de compra suben, compáralo con el de la última compra: tu stock vale menos de lo que costaría reponerlo. Escribe los números sin puntos de miles; la coma sirve como decimal.</p>
+""",
+        "faq": [
+            ("¿Por qué no sirve la media normal de los precios?", "Porque trata igual una compra de 10 unidades que una de 1.000. La ponderada da a cada precio el peso de las unidades que compraste a ese precio."),
+            ("¿Incluyo el transporte en el precio?", "Sí, si quieres el coste real: suma a cada compra su parte de transporte y otros gastos antes de calcular la media."),
+            ("¿Sirve también para acciones o criptomonedas?", "Sí, la fórmula es la misma: cantidad comprada y precio de cada compra. Ten en cuenta las comisiones si quieres el precio medio real."),
+        ],
+        "relacionadas": ["valoracion-inventario-fifo-pmp", "media-ponderada", "margen-beneficio", "coste-total-compra-proveedor"],
+    },
 ]

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precio medio ponderado de varias compras a distintos precios | TodoCalcula</title>
+<meta name="description" content="Calcula el precio medio de compra cuando compras un mismo producto en varias partidas a distintos precios, ponderado por las cantidades.">
+<link rel="canonical" href="https://todocalcula.es/precio-medio-ponderado-compras/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Precio medio ponderado de varias compras a distintos precios | TodoCalcula">
+<meta property="og:description" content="Calcula el precio medio de compra cuando compras un mismo producto en varias partidas a distintos precios, ponderado por las cantidades.">
+<meta property="og:url" content="https://todocalcula.es/precio-medio-ponderado-compras/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del precio medio ponderado de compra", "url": "https://todocalcula.es/precio-medio-ponderado-compras/", "description": "Calcula el precio medio de compra cuando compras un mismo producto en varias partidas a distintos precios, ponderado por las cantidades.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué no sirve la media normal de los precios?", "acceptedAnswer": {"@type": "Answer", "text": "Porque trata igual una compra de 10 unidades que una de 1.000. La ponderada da a cada precio el peso de las unidades que compraste a ese precio."}}, {"@type": "Question", "name": "¿Incluyo el transporte en el precio?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si quieres el coste real: suma a cada compra su parte de transporte y otros gastos antes de calcular la media."}}, {"@type": "Question", "name": "¿Sirve también para acciones o criptomonedas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, la fórmula es la misma: cantidad comprada y precio de cada compra. Ten en cuenta las comisiones si quieres el precio medio real."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del precio medio ponderado de compra", "item": "https://todocalcula.es/precio-medio-ponderado-compras/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora del precio medio ponderado de compra</span></nav>
+  <h1>Calculadora del precio medio ponderado de compra</h1>
+  <p class="intro">Escribe cada compra como cantidad × precio, separadas por punto y coma o en líneas distintas. Por ejemplo: 100 x 2,50; 250 x 2,30. Te damos el precio medio que has pagado de verdad.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="datos"><span class="et">Compras (cantidad x precio)</span><input type="text" autocomplete="off" id="datos" name="datos" value="100 x 2,50; 250 x 2,30; 50 x 2,80" placeholder="Por ejemplo: 100 x 2,50; 250 x 2,30"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El precio medio ponderado tiene en cuenta cuánto compraste a cada precio. Se divide todo lo que has pagado entre todas las unidades que has comprado:</p>
+<code class="formula">precio medio ponderado = (q₁·p₁ + q₂·p₂ + … + qₙ·pₙ) ÷ (q₁ + q₂ + … + qₙ)</code>
+<h2>Ejemplo</h2>
+<p>Compras 100 unidades a 2,50 €, 250 a 2,30 € y 50 a 2,80 €. Has pagado 250 + 575 + 140 = 965 € por 400 unidades: el precio medio ponderado es 965 ÷ 400 = <strong>2,41 €</strong>. La media simple de los tres precios sería 2,53 €, pero no refleja que la mayor parte se compró a 2,30 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Este es el coste medio que debes usar para calcular el margen de tus ventas o el valor del stock con el método del precio medio. Si tus precios de compra suben, compáralo con el de la última compra: tu stock vale menos de lo que costaría reponerlo. Escribe los números sin puntos de miles; la coma sirve como decimal.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Por qué no sirve la media normal de los precios?</summary><p>Porque trata igual una compra de 10 unidades que una de 1.000. La ponderada da a cada precio el peso de las unidades que compraste a ese precio.</p></details><details><summary>¿Incluyo el transporte en el precio?</summary><p>Sí, si quieres el coste real: suma a cada compra su parte de transporte y otros gastos antes de calcular la media.</p></details><details><summary>¿Sirve también para acciones o criptomonedas?</summary><p>Sí, la fórmula es la misma: cantidad comprada y precio de cada compra. Ten en cuenta las comisiones si quieres el precio medio real.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../valoracion-inventario-fifo-pmp/"><strong>Valoración de existencias: FIFO y precio medio ponderado</strong><span>Calcula el coste de las ventas y el valor de las existencias finales con el método FIFO y con el precio medio ponderado, a partir de tus compras.</span></a><a class="tarjeta" href="../media-ponderada/"><strong>Calculadora de media ponderada</strong><span>Calcula la media ponderada de notas, precios o cualquier valor con sus pesos en porcentaje, créditos o unidades, paso a paso.</span></a><a class="tarjeta" href="../margen-beneficio/"><strong>Calculadora de margen de beneficio</strong><span>Calcula el margen de beneficio y el markup a partir del coste y el precio de venta, o el precio para lograr un margen.</span></a><a class="tarjeta" href="../coste-total-compra-proveedor/"><strong>Calculadora del coste total de compra para comparar proveedores</strong><span>Compara dos proveedores por el coste real de cada unidad buena: precio, descuento, transporte y otros gastos, piezas defectuosas y plazo de pago.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "datos", "tipo": "texto"}]};
+window.CALC.calcular = function (v) {
+var trozos = String(v.datos || "").split(/[;\n]+/), Q = 0, I = 0, ps = [], mn = Infinity, mx = -Infinity;
+var num = function (t) { return Number(t.replace(",", ".")); };
+for (var i = 0; i < trozos.length; i++) {
+  var t = trozos[i].replace(/€/g, "").trim();
+  if (t === "") continue;
+  var m = t.match(/^(\d+(?:[.,]\d+)?)\s*(?:[x×*]|\s)\s*(\d+(?:[.,]\d+)?)$/i);
+  if (!m) return "No entiendo «" + t + "». Escribe cada compra como cantidad x precio, por ejemplo 100 x 2,50.";
+  var q = num(m[1]), p = num(m[2]);
+  if (!(q > 0)) return "La cantidad de «" + t + "» tiene que ser mayor que 0.";
+  Q += q; I += q * p; ps.push(p); mn = Math.min(mn, p); mx = Math.max(mx, p);
+}
+if (ps.length < 1) return "Escribe al menos una compra.";
+var ms = 0; for (var k = 0; k < ps.length; k++) ms += ps[k];
+return [["Precio medio ponderado", I / Q, "eur"], ["Cantidad total comprada", Q, "num"], ["Importe total pagado", I, "eur"], ["Media simple de los precios (sin ponderar)", ms / ps.length, "eur"], ["Precio más bajo", mn, "eur"], ["Precio más alto", mx, "eur"], ["Número de compras", ps.length, "int"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

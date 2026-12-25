@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTIF y fill rate: pedidos entregados a tiempo y completos | TodoCalcula</title>
+<meta name="description" content="Calcula el OTIF (pedidos entregados a tiempo y completos), la puntualidad, los pedidos completos y el fill rate por líneas y por unidades.">
+<link rel="canonical" href="https://todocalcula.es/nivel-servicio-pedidos-otif/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OTIF y fill rate: pedidos entregados a tiempo y completos | TodoCalcula">
+<meta property="og:description" content="Calcula el OTIF (pedidos entregados a tiempo y completos), la puntualidad, los pedidos completos y el fill rate por líneas y por unidades.">
+<meta property="og:url" content="https://todocalcula.es/nivel-servicio-pedidos-otif/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del OTIF y el fill rate", "url": "https://todocalcula.es/nivel-servicio-pedidos-otif/", "description": "Calcula el OTIF (pedidos entregados a tiempo y completos), la puntualidad, los pedidos completos y el fill rate por líneas y por unidades.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué cuenta como «a tiempo»?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que hayas acordado con el cliente: el día exacto, una ventana de horas o un margen de un día. Usa siempre el mismo criterio para poder comparar."}}, {"@type": "Question", "name": "¿Por qué el OTIF sale más bajo que los otros indicadores?", "acceptedAnswer": {"@type": "Answer", "text": "Porque un pedido solo cuenta si cumple las dos condiciones a la vez. Los fallos de puntualidad y de cantidad se acumulan."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre fill rate por líneas y por unidades?", "acceptedAnswer": {"@type": "Answer", "text": "Por líneas, una referencia servida a medias cuenta como fallo entera; por unidades, solo cuentan las unidades que faltaron. El de unidades suele salir más alto."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Compras y negocio", "item": "https://todocalcula.es/categoria/compras-y-negocio/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del OTIF y el fill rate", "item": "https://todocalcula.es/nivel-servicio-pedidos-otif/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/compras-y-negocio/">Compras y negocio</a> › <span>Calculadora del OTIF y el fill rate</span></nav>
+  <h1>Calculadora del OTIF y el fill rate</h1>
+  <p class="intro">Pon los pedidos de un periodo y cuántos llegaron a tiempo, cuántos completos y cuántos cumplieron las dos cosas. Si los tienes, añade las líneas y las unidades pedidas y servidas.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="n"><span class="et">Pedidos entregados en el periodo</span><input type="number" inputmode="decimal" step="any" min="0" id="n" name="n" value="500"></label><label class="campo" for="ot"><span class="et">Pedidos entregados a tiempo</span><input type="number" inputmode="decimal" step="any" min="0" id="ot" name="ot" value="460"></label><label class="campo" for="inf"><span class="et">Pedidos entregados completos</span><input type="number" inputmode="decimal" step="any" min="0" id="inf" name="inf" value="470"></label><label class="campo" for="otif"><span class="et">Pedidos a tiempo y completos a la vez</span><input type="number" inputmode="decimal" step="any" min="0" id="otif" name="otif" value="440"></label><label class="campo" for="lp"><span class="et">Líneas pedidas (opcional)</span><input type="number" inputmode="decimal" step="any" min="0" id="lp" name="lp" value="2000"></label><label class="campo" for="ls"><span class="et">Líneas servidas completas (opcional)</span><input type="number" inputmode="decimal" step="any" min="0" id="ls" name="ls" value="1950"></label><label class="campo" for="up"><span class="et">Unidades pedidas (opcional)</span><input type="number" inputmode="decimal" step="any" min="0" id="up" name="up" value="10000"></label><label class="campo" for="us"><span class="et">Unidades servidas (opcional)</span><input type="number" inputmode="decimal" step="any" min="0" id="us" name="us" value="9800"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El OTIF (<em>on time in full</em>) mide el porcentaje de pedidos que llegan al cliente en la fecha acordada y con todo lo que pidió. Un pedido que llega a tiempo pero incompleto, o completo pero tarde, no cuenta:</p>
+<code class="formula">OTIF = pedidos a tiempo y completos ÷ pedidos entregados × 100<br>fill rate = líneas (o unidades) servidas ÷ líneas (o unidades) pedidas × 100</code>
+<p>El fill rate es más suave: mide qué parte de lo pedido se sirvió, aunque el pedido no llegara completo.</p>
+<h2>Ejemplo</h2>
+<p>De 500 pedidos, 460 llegaron a tiempo (92 %) y 470 completos (94 %), pero solo 440 cumplieron las dos cosas: el OTIF es 440 ÷ 500 = <strong>88 %</strong>. Se sirvieron 1.950 de 2.000 líneas, un fill rate del <strong>97,5 %</strong>, y 9.800 de 10.000 unidades, un 98 %.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El OTIF siempre es menor o igual que la puntualidad y que el porcentaje de pedidos completos, porque exige las dos. Muchas empresas y grandes clientes piden un OTIF del 95 % o más a sus proveedores. Para mejorarlo, mira cuál de los dos falla más: si es la puntualidad, revisa los plazos de preparación y transporte; si son los pedidos incompletos, el stock y las previsiones.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué cuenta como «a tiempo»?</summary><p>Lo que hayas acordado con el cliente: el día exacto, una ventana de horas o un margen de un día. Usa siempre el mismo criterio para poder comparar.</p></details><details><summary>¿Por qué el OTIF sale más bajo que los otros indicadores?</summary><p>Porque un pedido solo cuenta si cumple las dos condiciones a la vez. Los fallos de puntualidad y de cantidad se acumulan.</p></details><details><summary>¿Qué diferencia hay entre fill rate por líneas y por unidades?</summary><p>Por líneas, una referencia servida a medias cuenta como fallo entera; por unidades, solo cuentan las unidades que faltaron. El de unidades suele salir más alto.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../coste-rotura-stock/"><strong>Calculadora del coste de una rotura de stock</strong><span>Calcula las ventas y el margen que pierdes cuando un producto se queda sin existencias, según lo que vendes al día y los clientes que esperan.</span></a><a class="tarjeta" href="../dias-cobertura-stock/"><strong>Calculadora de los días de cobertura del stock</strong><span>Calcula para cuántos días te llega el stock según tus ventas, qué día se acabaría y cuándo tienes que hacer el próximo pedido.</span></a><a class="tarjeta" href="../defectos-por-millon-dpmo/"><strong>Calculadora de defectos por millón (DPMO) y nivel sigma</strong><span>Calcula los defectos por millón de oportunidades (DPMO), los defectos por unidad, el rendimiento del proceso y su nivel sigma.</span></a><a class="tarjeta" href="../productividad-picking-almacen/"><strong>Calculadora de personas necesarias para el picking del almacén</strong><span>Calcula cuántas personas necesitas para preparar los pedidos del día en el almacén según las líneas por pedido y las líneas por hora, y el coste por pedido.</span></a><a class="tarjeta" href="../iva/"><strong>Calculadora de IVA</strong><span>Añade o quita el IVA de un precio al instante. Funciona con el 21 %, 10 %, 4 % o cualquier otro tipo de IVA.</span></a><a class="tarjeta" href="../descuento/"><strong>Calculadora de descuentos</strong><span>Calcula el precio final con descuento y cuánto te ahorras. También para descuentos dobles como un 20 % más un 10 % extra.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "n", "tipo": "numero"}, {"id": "ot", "tipo": "numero"}, {"id": "inf", "tipo": "numero"}, {"id": "otif", "tipo": "numero"}, {"id": "lp", "tipo": "numero"}, {"id": "ls", "tipo": "numero"}, {"id": "up", "tipo": "numero"}, {"id": "us", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var n = +v.n, ot = +v.ot || 0, inf = +v.inf || 0, oi = +v.otif || 0;
+if (!(n > 0)) return "Pon cuántos pedidos se entregaron en el periodo.";
+if (ot > n || inf > n) return "Los pedidos a tiempo y los completos no pueden ser más que el total.";
+if (oi > Math.min(ot, inf)) return "Los pedidos a tiempo y completos no pueden ser más que los a tiempo ni que los completos.";
+if (oi < ot + inf - n - 1e-9) return "Faltan pedidos a tiempo y completos: con esas cifras tendrían que ser al menos " + (ot + inf - n) + ".";
+var r = [["OTIF (a tiempo y completos)", oi / n * 100, "pct"], ["Puntualidad (a tiempo)", ot / n * 100, "pct"], ["Pedidos completos (in full)", inf / n * 100, "pct"], ["Pedidos con algún fallo", n - oi, "int"]];
+if (v.lp > 0) { if (v.ls > v.lp) return "Las líneas servidas no pueden ser más que las pedidas."; r.push(["Fill rate por líneas", v.ls / v.lp * 100, "pct"]); }
+if (v.up > 0) { if (v.us > v.up) return "Las unidades servidas no pueden ser más que las pedidas."; r.push(["Fill rate por unidades", v.us / v.up * 100, "pct"]); }
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
