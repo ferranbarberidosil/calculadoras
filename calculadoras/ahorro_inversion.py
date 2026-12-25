@@ -6407,4 +6407,228 @@ return r;
         ],
         "relacionadas": ["tamano-posicion-trading", "ratio-riesgo-beneficio", "valor-esperado-escenarios", "maximo-drawdown"],
     },
+    {
+        "slug": "ratio-precio-ventas",
+        "titulo": "Ratio precio/ventas (P/S) de una acción",
+        "titulo_seo": "Calculadora del ratio precio/ventas (P/S): capitalización sobre facturación",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ratio precio/ventas (P/S) de una empresa: su capitalización entre la facturación anual, las ventas por acción y el PER que implica su margen.",
+        "palabras": ["ratio precio ventas", "price to sales", "ratio p/s", "capitalizacion sobre ventas", "precio sobre ventas accion", "ps ratio", "valorar empresa por ventas"],
+        "intro": "Pon el precio de la acción, cuántas acciones tiene la empresa y lo que factura al año. Si conoces su margen neto, verás también el PER que implica ese ratio.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la acción", "valor": 25, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "acc", "etiqueta": "Número de acciones", "valor": 400, "paso": "any", "min": 0, "unidad": "millones"},
+            {"id": "ven", "etiqueta": "Ventas anuales (últimos 12 meses)", "valor": 5000, "paso": "any", "min": 0, "unidad": "millones de €"},
+            {"id": "mar", "etiqueta": "Margen neto (opcional)", "valor": 10, "paso": "any", "unidad": "%"},
+        ],
+        "calculo": r"""
+var p = +v.precio, n = +v.acc, s = +v.ven, m = +v.mar || 0;
+if (!(p > 0) || !(n > 0)) return "Pon el precio de la acción y el número de acciones.";
+if (!(s > 0)) return "Pon las ventas anuales de la empresa.";
+var cap = p * n, ps = cap / s;
+var r = [["Ratio precio/ventas (P/S)", ps, "num"],
+         ["Capitalización bursátil (millones de €)", cap, "num"],
+         ["Ventas por acción", s / n, "eur"],
+         ["Rentabilidad de las ventas (ventas ÷ capitalización)", s / cap * 100, "pct"]];
+if (m > 0) r.push(["PER implícito con ese margen", ps / (m / 100), "num"]);
+else if (m < 0) r.push(["PER implícito", "Con un margen negativo la empresa pierde dinero y no hay PER", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ratio precio/ventas (en inglés, <em>price to sales</em> o P/S) compara lo que vale la empresa en bolsa con lo que factura en un año. Se puede calcular con la empresa entera o por acción, y sale lo mismo:</p>
+<code class="formula">capitalización = precio × número de acciones<br>P/S = capitalización ÷ ventas anuales = precio ÷ ventas por acción<br>PER implícito = P/S ÷ margen neto</code>
+<h2>Ejemplo</h2>
+<p>Una acción a 25 € con 400 millones de acciones capitaliza 10.000 millones. Si la empresa factura 5.000 millones al año, su P/S es <strong>2</strong>: el mercado paga 2 € por cada euro de ventas. Con un margen neto del 10 %, gana 500 millones, así que su PER es 10.000 ÷ 500 = 20, que coincide con 2 ÷ 0,10.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El P/S es útil para empresas que todavía no ganan dinero o cuyo beneficio cambia mucho de un año a otro, porque las ventas son más estables. Su punto débil es que no mira la rentabilidad: un P/S de 2 es caro para un supermercado con un margen del 3 % (PER de 67) y barato para una empresa de software con un margen del 25 % (PER de 8). Compáralo siempre con empresas del mismo sector y junto al margen.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ratio precio/ventas?", "Depende del sector. En distribución o fabricación, con márgenes bajos, son normales valores por debajo de 1. En tecnología o farmacia, con márgenes altos, se ven P/S de 5 o más."),
+            ("¿Qué ventas uso?", "Las de los últimos doce meses (la suma de los cuatro últimos trimestres) o las previstas para el año en curso. Usa siempre el mismo criterio al comparar empresas."),
+            ("¿Por qué se usa el P/S en empresas con pérdidas?", "Porque si el beneficio es negativo el PER no sirve. El P/S permite al menos comparar cuánto se paga por cada euro que factura la empresa."),
+        ],
+        "relacionadas": ["per-acciones", "ev-ebitda-valoracion", "precio-valor-contable", "ratio-peg-acciones"],
+    },
+    {
+        "slug": "flujo-caja-libre-acciones",
+        "titulo": "Flujo de caja libre por acción y FCF yield",
+        "titulo_seo": "Calculadora del flujo de caja libre (FCF) por acción y la rentabilidad del flujo de caja",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el flujo de caja libre de una empresa, el flujo por acción, la rentabilidad del flujo de caja (FCF yield) y el precio sobre el flujo de caja libre.",
+        "palabras": ["flujo de caja libre por accion", "fcf yield", "free cash flow", "rentabilidad flujo de caja", "precio flujo de caja libre", "p/fcf", "flujo de caja libre empresa"],
+        "intro": "Pon el flujo de caja de las operaciones y las inversiones en inmovilizado (capex) del último año, el número de acciones y el precio. Los datos están en el estado de flujos de efectivo de las cuentas anuales.",
+        "campos": [
+            {"id": "fco", "etiqueta": "Flujo de caja de las operaciones", "valor": 1200, "paso": "any", "unidad": "millones de €"},
+            {"id": "capex", "etiqueta": "Inversiones en inmovilizado (capex)", "valor": 400, "paso": "any", "min": 0, "unidad": "millones de €"},
+            {"id": "acc", "etiqueta": "Número de acciones", "valor": 200, "paso": "any", "min": 0, "unidad": "millones"},
+            {"id": "precio", "etiqueta": "Precio de la acción", "valor": 50, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var fco = +v.fco, cx = Math.abs(+v.capex || 0), n = +v.acc, p = +v.precio;
+if (!isFinite(fco)) return "Pon el flujo de caja de las operaciones.";
+if (!(n > 0) || !(p > 0)) return "Pon el número de acciones y el precio de la acción.";
+var fcf = fco - cx, cap = p * n, porAcc = fcf / n;
+var r = [["Rentabilidad del flujo de caja libre (FCF yield)", fcf / cap * 100, "pct"],
+         ["Flujo de caja libre (millones de €)", fcf, "num"],
+         ["Flujo de caja libre por acción", porAcc, "eur"],
+         ["Capitalización bursátil (millones de €)", cap, "num"]];
+if (fcf > 0) r.push(["Precio sobre flujo de caja libre (P/FCF)", cap / fcf, "num"]);
+else r.push(["Aviso", "El flujo de caja libre es negativo: la empresa invierte más de lo que genera", "texto"]);
+if (fco > 0) r.push(["Parte del flujo operativo que se va en capex", cx / fco * 100, "pct"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El flujo de caja libre (<em>free cash flow</em>, FCF) es el dinero que le queda a la empresa después de pagar su actividad y las inversiones necesarias para mantenerla y crecer. Es lo que puede repartir en dividendos, usar para recomprar acciones o para pagar deuda:</p>
+<code class="formula">flujo de caja libre = flujo de caja de las operaciones − capex<br>FCF por acción = flujo de caja libre ÷ número de acciones<br>FCF yield = flujo de caja libre ÷ capitalización · P/FCF = capitalización ÷ flujo de caja libre</code>
+<h2>Ejemplo</h2>
+<p>Una empresa genera 1.200 millones con sus operaciones e invierte 400 millones en inmovilizado: su flujo de caja libre es 800 millones. Con 200 millones de acciones, son 4 € por acción. A 50 € la acción capitaliza 10.000 millones, así que su FCF yield es del <strong>8 %</strong> y su P/FCF, de 12,5.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El FCF yield es como la rentabilidad que tendrías si la empresa te diera todo el dinero que genera. Muchos inversores lo prefieren al PER porque el flujo de caja es más difícil de maquillar que el beneficio contable. Un FCF yield alto puede indicar una acción barata, pero mira varios años: un año puede salir alto porque la empresa ha recortado inversiones o ha cobrado algo extraordinario.</p>
+""",
+        "faq": [
+            ("¿Dónde encuentro el flujo de caja de las operaciones y el capex?", "En el estado de flujos de efectivo de las cuentas anuales o de los resultados trimestrales. El capex suele aparecer como «pagos por inversiones en inmovilizado material e intangible»."),
+            ("¿Qué es un buen FCF yield?", "Como orientación, por encima del 5 % suele considerarse atractivo y por debajo del 2 % indica que el mercado espera mucho crecimiento. Compáralo con el de empresas parecidas y con el tipo de interés de la deuda pública."),
+            ("¿Qué diferencia hay entre el FCF yield y la rentabilidad por dividendo?", "El dividendo es la parte del dinero que la empresa decide repartir. El flujo de caja libre es todo lo que podría repartir; si es mucho mayor que el dividendo, el dividendo está bien cubierto."),
+        ],
+        "relacionadas": ["valoracion-dcf", "per-acciones", "payout-ratio-dividendos", "ev-ebitda-valoracion"],
+    },
+    {
+        "slug": "ratio-cobertura-intereses",
+        "titulo": "Ratio de cobertura de intereses de una empresa",
+        "titulo_seo": "Calculadora del ratio de cobertura de intereses: cuántas veces el EBIT paga la deuda",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula cuántas veces cubre el EBIT (o el EBITDA) los intereses de la deuda de una empresa y cuánto podría caer el beneficio antes de no poder pagarlos.",
+        "palabras": ["ratio cobertura intereses", "interest coverage ratio", "cobertura de intereses ebit", "ebit entre intereses", "ebitda gastos financieros", "solvencia empresa intereses"],
+        "intro": "Pon el resultado de explotación (EBIT) y los gastos por intereses del mismo año, que están en la cuenta de pérdidas y ganancias. El EBITDA es opcional.",
+        "campos": [
+            {"id": "ebit", "etiqueta": "Resultado de explotación (EBIT)", "valor": 600, "paso": "any", "unidad": "miles de €"},
+            {"id": "int", "etiqueta": "Gastos por intereses", "valor": 120, "paso": "any", "min": 0, "unidad": "miles de €"},
+            {"id": "ebitda", "etiqueta": "EBITDA (opcional)", "valor": 800, "paso": "any", "unidad": "miles de €"},
+        ],
+        "calculo": r"""
+var e = +v.ebit, i = Math.abs(+v.int || 0), d = +v.ebitda || 0;
+if (!isFinite(e)) return "Pon el resultado de explotación (EBIT).";
+if (!(i > 0)) return "Pon los gastos por intereses. Si la empresa no paga intereses, no tiene deuda que cubrir.";
+var c = e / i, lect;
+if (c < 1) lect = "El EBIT no llega para pagar los intereses: riesgo alto";
+else if (c < 1.5) lect = "Cobertura muy justa: una caída pequeña del beneficio la deja sin margen";
+else if (c < 3) lect = "Cobertura ajustada";
+else if (c < 8) lect = "Cobertura holgada";
+else lect = "Cobertura muy holgada: la deuda pesa poco";
+var r = [["Cobertura de intereses (EBIT ÷ intereses)", c, "num"], ["Lectura", lect, "texto"]];
+if (e > 0) r.push(["Caída del EBIT que aguanta antes de no cubrir los intereses", Math.max(0, (1 - i / e) * 100), "pct"]);
+if (d) r.push(["Cobertura con el EBITDA", d / i, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ratio de cobertura de intereses mide cuántas veces el beneficio de la actividad paga los intereses de la deuda. Se usa el resultado de explotación (EBIT), que es el beneficio antes de intereses e impuestos. También se calcula con el EBITDA, que no resta las amortizaciones y da un resultado más alto:</p>
+<code class="formula">cobertura = EBIT ÷ gastos por intereses<br>caída que aguanta = 1 − intereses ÷ EBIT</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con un EBIT de 600.000 € y 120.000 € de intereses tiene una cobertura de <strong>5</strong>: gana cinco veces lo que paga de intereses. Su beneficio de explotación podría caer un 80 % antes de no llegar para pagarlos. Con un EBITDA de 800.000 €, la cobertura sería de 6,67.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los bancos y las agencias de calificación lo usan para medir la solvencia. Como orientación general, por debajo de 1,5 la empresa tiene poco margen y por encima de 3 se considera cómoda; en sectores muy estables (electricidad, autopistas) se aceptan coberturas más bajas que en sectores cíclicos. Míralo junto con la deuda sobre EBITDA y la evolución de varios años: si los tipos de interés suben, la cobertura baja aunque el negocio vaya igual.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ratio de cobertura de intereses?", "Por encima de 3 suele considerarse sano, y por encima de 8, muy holgado. Por debajo de 1,5 es una señal de alerta, y por debajo de 1 la empresa no genera bastante con su actividad para pagar los intereses."),
+            ("¿Uso el EBIT o el EBITDA?", "El EBIT es más prudente porque descuenta el desgaste de los activos. El EBITDA se acerca más al dinero que genera la empresa y se usa mucho en préstamos bancarios. Lo mejor es mirar los dos."),
+            ("¿Dónde encuentro los gastos por intereses?", "En la cuenta de pérdidas y ganancias, en el apartado de gastos financieros. Si la empresa tiene también ingresos financieros, el ratio se puede calcular con los gastos financieros netos."),
+        ],
+        "relacionadas": ["ratio-cobertura-deuda-dscr", "deuda-ebitda-empresa", "roe-roa-rentabilidad", "ev-ebitda-valoracion"],
+    },
+    {
+        "slug": "roic-rentabilidad-capital",
+        "titulo": "ROIC: rentabilidad sobre el capital invertido",
+        "titulo_seo": "Calculadora del ROIC: rentabilidad sobre el capital invertido y valor creado frente al WACC",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el ROIC de una empresa: el beneficio operativo después de impuestos sobre el capital invertido, y si crea valor frente a su coste de capital (WACC).",
+        "palabras": ["roic", "rentabilidad capital invertido", "return on invested capital", "calcular roic", "nopat capital invertido", "roic wacc", "creacion de valor empresa"],
+        "intro": "Pon el resultado de explotación (EBIT), el tipo del impuesto de sociedades que paga la empresa y su balance: patrimonio neto, deuda financiera y caja. El WACC es opcional.",
+        "campos": [
+            {"id": "ebit", "etiqueta": "Resultado de explotación (EBIT)", "valor": 1000, "paso": "any", "unidad": "miles de €"},
+            {"id": "t", "etiqueta": "Tipo efectivo del impuesto de sociedades", "valor": 25, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "pn", "etiqueta": "Patrimonio neto", "valor": 3000, "paso": "any", "unidad": "miles de €"},
+            {"id": "deuda", "etiqueta": "Deuda financiera", "valor": 2500, "paso": "any", "min": 0, "unidad": "miles de €"},
+            {"id": "caja", "etiqueta": "Caja y equivalentes", "valor": 500, "paso": "any", "min": 0, "unidad": "miles de €"},
+            {"id": "wacc", "etiqueta": "Coste medio del capital, WACC (opcional)", "valor": 8, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var e = +v.ebit, t = (+v.t || 0) / 100, cap = (+v.pn || 0) + (+v.deuda || 0) - (+v.caja || 0), w = (+v.wacc || 0) / 100;
+if (!isFinite(e)) return "Pon el resultado de explotación (EBIT).";
+if (t < 0 || t >= 1) return "Pon un tipo impositivo entre 0 y 100 %.";
+if (!(cap > 0)) return "El capital invertido (patrimonio neto + deuda − caja) tiene que ser positivo.";
+var nopat = e * (1 - t), roic = nopat / cap;
+var r = [["ROIC", roic * 100, "pct"],
+         ["Beneficio operativo después de impuestos, NOPAT (miles de €)", nopat, "num"],
+         ["Capital invertido (miles de €)", cap, "num"]];
+if (w > 0) {
+  r.push(["Diferencia ROIC − WACC", (roic - w) * 100, "pct"]);
+  r.push(["Valor económico creado al año, EVA (miles de €)", (roic - w) * cap, "num"]);
+  r.push(["Lectura", roic > w ? "La empresa gana más de lo que le cuesta su capital: crea valor" : "La empresa gana menos de lo que le cuesta su capital: destruye valor", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El ROIC (<em>return on invested capital</em>) mide cuánto gana una empresa con todo el dinero que tiene invertido en el negocio, venga de los accionistas o de los bancos. Se usa el beneficio operativo después de impuestos (NOPAT), que no depende de cómo se financia la empresa:</p>
+<code class="formula">NOPAT = EBIT × (1 − tipo impositivo)<br>capital invertido = patrimonio neto + deuda financiera − caja<br>ROIC = NOPAT ÷ capital invertido<br>valor creado (EVA) = (ROIC − WACC) × capital invertido</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con un EBIT de 1.000.000 € y un impuesto del 25 % tiene un NOPAT de 750.000 €. Con 3.000.000 € de patrimonio neto, 2.500.000 € de deuda y 500.000 € de caja, su capital invertido es de 5.000.000 € y su ROIC, del <strong>15 %</strong>. Si su coste de capital es del 8 %, crea 7 puntos de valor: 350.000 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una empresa solo crea valor para sus dueños si su ROIC supera el coste de su capital (WACC). Un ROIC alto y estable durante muchos años suele indicar una ventaja competitiva: una marca, una patente o una posición difícil de copiar. A diferencia del ROE, no se infla al endeudarse más. Usa el capital medio del año (la media del balance inicial y el final) si ha cambiado mucho.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ROIC?", "El que supera de forma estable el coste del capital, que en empresas cotizadas suele estar entre el 7 % y el 10 %. Un ROIC por encima del 15 % durante años es propio de empresas de mucha calidad."),
+            ("¿Qué diferencia hay entre el ROIC y el ROE?", "El ROE mide el beneficio sobre el dinero de los accionistas y sube al endeudarse. El ROIC mide la rentabilidad del negocio sobre todo el capital, con deuda incluida, así que compara mejor empresas con distinta financiación."),
+            ("¿Qué tipo impositivo uso?", "El tipo efectivo que paga la empresa: el impuesto sobre beneficios dividido entre el beneficio antes de impuestos, que sale de su cuenta de resultados."),
+        ],
+        "relacionadas": ["roe-roa-rentabilidad", "rentabilidad-exigida-capm", "valoracion-dcf", "ev-ebitda-valoracion"],
+    },
+    {
+        "slug": "rentabilidad-reits-socimi",
+        "titulo": "Rentabilidad de una socimi o REIT: dividendo, FFO y descuento sobre NAV",
+        "titulo_seo": "Calculadora de socimis y REIT: rentabilidad por dividendo, P/FFO y descuento sobre el valor de los activos",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula la rentabilidad por dividendo de una socimi o REIT, su precio sobre FFO, el payout y el descuento o la prima sobre el valor de sus activos (NAV).",
+        "palabras": ["rentabilidad socimi", "reit rentabilidad", "ffo reit", "p/ffo", "descuento nav socimi", "valor neto activos reit", "invertir en socimis", "affo"],
+        "intro": "Pon el precio de la acción, el dividendo anual, el FFO por acción y el valor neto de los activos (NAV o EPRA NTA) por acción. Estos datos salen en los informes de resultados de la socimi o del REIT.",
+        "campos": [
+            {"id": "precio", "etiqueta": "Precio de la acción", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "div", "etiqueta": "Dividendo anual por acción", "valor": 0.45, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "ffo", "etiqueta": "FFO por acción (anual)", "valor": 0.6, "paso": "any", "unidad": "€"},
+            {"id": "nav", "etiqueta": "Valor neto de los activos (NAV) por acción", "valor": 13, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var p = +v.precio, d = +v.div || 0, f = +v.ffo || 0, nav = +v.nav || 0;
+if (!(p > 0)) return "Pon el precio de la acción.";
+var r = [["Rentabilidad por dividendo", d / p * 100, "pct"]];
+if (f > 0) {
+  r.push(["Precio sobre FFO (P/FFO)", p / f, "num"]);
+  r.push(["Rentabilidad del FFO", f / p * 100, "pct"]);
+  r.push(["Dividendo sobre el FFO (payout)", d / f * 100, "pct"]);
+} else if (v.ffo !== "" && f <= 0) r.push(["Aviso", "Con un FFO nulo o negativo, el dividendo no sale del negocio recurrente", "texto"]);
+if (nav > 0) {
+  var dif = (p / nav - 1) * 100;
+  r.push([dif < 0 ? "Descuento sobre el NAV" : "Prima sobre el NAV", Math.abs(dif), "pct"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Las socimis (en España) y los REIT (en otros países) son sociedades que invierten en inmuebles para alquilarlos y reparten buena parte de lo que ganan. Su beneficio contable no sirve mucho para valorarlas, porque incluye amortizaciones y revalorizaciones de los inmuebles. Por eso se usan el FFO (<em>funds from operations</em>), que es el beneficio recurrente del alquiler, y el NAV, el valor de los inmuebles menos la deuda:</p>
+<code class="formula">rentabilidad por dividendo = dividendo ÷ precio<br>P/FFO = precio ÷ FFO por acción · payout = dividendo ÷ FFO<br>descuento o prima = precio ÷ NAV − 1</code>
+<h2>Ejemplo</h2>
+<p>Una socimi cotiza a 10 €, paga 0,45 € de dividendo y tiene un FFO de 0,60 € y un NAV de 13 € por acción. Su rentabilidad por dividendo es del <strong>4,5 %</strong>, su P/FFO de 16,67 y reparte el 75 % de su FFO. Cotiza un 23,08 % por debajo del valor de sus activos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Un P/FFO bajo y un descuento grande sobre el NAV pueden indicar una oportunidad, pero también que el mercado duda de las valoraciones de los inmuebles o teme por su deuda. Si el payout sobre el FFO pasa del 100 %, el dividendo no sale del negocio y puede recortarse. Compara con socimis del mismo tipo de inmueble (oficinas, logística, residencial) y mira el endeudamiento (LTV). La fiscalidad de los dividendos depende de tu país de residencia.</p>
+""",
+        "faq": [
+            ("¿Qué es el FFO de un REIT?", "Es el beneficio neto sin las amortizaciones de los inmuebles ni las ganancias o pérdidas por venderlos o revalorizarlos. Se acerca al dinero que genera el alquiler. El AFFO resta además las inversiones para mantener los edificios."),
+            ("¿Por qué una socimi cotiza con descuento sobre el NAV?", "Porque el mercado cree que los inmuebles valen menos de lo que dicen las tasaciones, porque los tipos de interés han subido o porque la acción tiene poca liquidez. Los descuentos grandes suelen darse cuando suben los tipos."),
+            ("¿Qué NAV uso?", "Las socimis y REIT europeos publican el EPRA NTA (valor neto de los activos tangibles) por acción, que es la medida más usada para comparar."),
+        ],
+        "relacionadas": ["dividendos", "rentabilidad-alquiler", "precio-valor-contable", "yield-on-cost"],
+    },
 ]

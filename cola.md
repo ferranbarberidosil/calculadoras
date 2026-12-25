@@ -25,24 +25,31 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] ratio-precio-ventas — ratio precio/ventas (P/S) y capitalización sobre facturación de una empresa (ahorro-e-inversion)
-- [ ] flujo-caja-libre-acciones — flujo de caja libre por acción y rentabilidad del flujo de caja (FCF yield) (ahorro-e-inversion)
-- [ ] ratio-cobertura-intereses — ratio de cobertura de intereses: cuántas veces el EBIT paga los intereses de la deuda (ahorro-e-inversion)
-- [ ] roic-rentabilidad-capital — ROIC: rentabilidad sobre el capital invertido de una empresa (ahorro-e-inversion)
-- [ ] punto-muerto-opciones — precio de equilibrio de una opción call o put con la prima pagada (ahorro-e-inversion)
-- [ ] margen-seguridad-graham — margen de seguridad entre el valor intrínseco estimado y la cotización (ahorro-e-inversion)
-- [ ] valor-futuro-con-inflacion — cuánto necesitaré en el futuro para comprar lo mismo que hoy con una inflación dada (ahorro-e-inversion)
-- [ ] rentabilidad-reits-socimi — rentabilidad de una socimi o REIT con dividendo, FFO y descuento sobre el valor de los activos (ahorro-e-inversion)
-- [ ] hipoteca-cuota-tras-carencia — cuota de la hipoteca o el préstamo al terminar un periodo de carencia de capital (prestamos-e-hipotecas)
-- [ ] interes-tarjeta-diario — intereses de una tarjeta de crédito por los días que se tarda en pagar (prestamos-e-hipotecas)
 - [ ] prestamo-coste-por-euro — cuánto pagas por cada euro prestado en total según el tipo y el plazo (prestamos-e-hipotecas)
 - [ ] prestamo-aportacion-socios — préstamo de un socio a su empresa: cuota, intereses y calendario (prestamos-e-hipotecas)
 - [ ] coste-financiar-movil-plazos — cuánto pagas de más al comprar el móvil a plazos con la operadora frente a pagarlo al contado (prestamos-e-hipotecas)
 - [ ] tabla-amortizacion-hipoteca-variable — cuadro de amortización de una hipoteca variable con un euríbor distinto cada año (prestamos-e-hipotecas)
-- [ ] coste-anual-fondo-indexado — cuánto pagas al año en comisiones de un fondo indexado o un ETF según lo invertido (ahorro-e-inversion)
+- [ ] profundidad-de-campo-fotografia — profundidad de campo y distancia hiperfocal según el objetivo, el diafragma y el sensor (tecnologia-e-informatica)
+- [ ] exposicion-fotografica-ev — valor de exposición (EV) y combinaciones equivalentes de diafragma, velocidad e ISO (tecnologia-e-informatica)
+- [ ] factor-recorte-sensor-focal — focal y diafragma equivalentes en full frame según el factor de recorte del sensor (tecnologia-e-informatica)
+- [ ] regla-500-fotografia-estrellas — tiempo máximo de exposición para fotografiar estrellas sin que salgan movidas (regla del 500 y NPF) (tecnologia-e-informatica)
+- [ ] timelapse-fotos-duracion — fotos, intervalo y duración de un timelapse, y espacio que ocupa (tecnologia-e-informatica)
+- [ ] creatina-dosis-peso — dosis de creatina de carga y de mantenimiento según el peso (deporte-y-entrenamiento)
+- [ ] evapotranspiracion-riego-hargreaves — necesidades de riego de un cultivo con la evapotranspiración de Hargreaves y el coeficiente del cultivo (jardin-y-campo)
 
 ## Hechas
 
+- [x] ratio-precio-ventas — publicada el 2026-12-25
+- [x] flujo-caja-libre-acciones — publicada el 2026-12-25
+- [x] ratio-cobertura-intereses — publicada el 2026-12-25
+- [x] roic-rentabilidad-capital — publicada el 2026-12-25
+- [x] rentabilidad-reits-socimi — publicada el 2026-12-25
+- [x] valor-futuro-con-inflacion — descartada (repetida: ya la cubre inflacion)
+- [x] hipoteca-cuota-tras-carencia — descartada (repetida: ya la cubre hipoteca-carencia)
+- [x] margen-seguridad-graham — descartada (repetida: valor-intrinseco-graham ya da el margen de seguridad)
+- [x] punto-muerto-opciones — descartada (repetida: opciones-call-put ya da el punto muerto)
+- [x] coste-anual-fondo-indexado — descartada (repetida: la cubren comisiones-fondos-inversion y coste-broker-anual)
+- [x] interes-tarjeta-diario — descartada (repetida: la cubre intereses-prestamo-por-dias)
 - [x] ev-ebitda-valoracion — publicada el 2026-12-25
 - [x] ratio-peg-acciones — publicada el 2026-12-25
 - [x] criterio-de-kelly — publicada el 2026-12-25

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del ROIC: rentabilidad sobre el capital invertido y valor creado frente al WACC | TodoCalcula</title>
+<meta name="description" content="Calcula el ROIC de una empresa: el beneficio operativo después de impuestos sobre el capital invertido, y si crea valor frente a su coste de capital (WACC).">
+<link rel="canonical" href="https://todocalcula.es/roic-rentabilidad-capital/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del ROIC: rentabilidad sobre el capital invertido y valor creado frente al WACC | TodoCalcula">
+<meta property="og:description" content="Calcula el ROIC de una empresa: el beneficio operativo después de impuestos sobre el capital invertido, y si crea valor frente a su coste de capital (WACC).">
+<meta property="og:url" content="https://todocalcula.es/roic-rentabilidad-capital/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ROIC: rentabilidad sobre el capital invertido", "url": "https://todocalcula.es/roic-rentabilidad-capital/", "description": "Calcula el ROIC de una empresa: el beneficio operativo después de impuestos sobre el capital invertido, y si crea valor frente a su coste de capital (WACC).", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es un buen ROIC?", "acceptedAnswer": {"@type": "Answer", "text": "El que supera de forma estable el coste del capital, que en empresas cotizadas suele estar entre el 7 % y el 10 %. Un ROIC por encima del 15 % durante años es propio de empresas de mucha calidad."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre el ROIC y el ROE?", "acceptedAnswer": {"@type": "Answer", "text": "El ROE mide el beneficio sobre el dinero de los accionistas y sube al endeudarse. El ROIC mide la rentabilidad del negocio sobre todo el capital, con deuda incluida, así que compara mejor empresas con distinta financiación."}}, {"@type": "Question", "name": "¿Qué tipo impositivo uso?", "acceptedAnswer": {"@type": "Answer", "text": "El tipo efectivo que paga la empresa: el impuesto sobre beneficios dividido entre el beneficio antes de impuestos, que sale de su cuenta de resultados."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "ROIC: rentabilidad sobre el capital invertido", "item": "https://todocalcula.es/roic-rentabilidad-capital/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>ROIC: rentabilidad sobre el capital invertido</span></nav>
+  <h1>ROIC: rentabilidad sobre el capital invertido</h1>
+  <p class="intro">Pon el resultado de explotación (EBIT), el tipo del impuesto de sociedades que paga la empresa y su balance: patrimonio neto, deuda financiera y caja. El WACC es opcional.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ebit"><span class="et">Resultado de explotación (EBIT)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="ebit" name="ebit" value="1000"><span>miles de €</span></div></label><label class="campo" for="t"><span class="et">Tipo efectivo del impuesto de sociedades</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="t" name="t" value="25"><span>%</span></div></label><label class="campo" for="pn"><span class="et">Patrimonio neto</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="pn" name="pn" value="3000"><span>miles de €</span></div></label><label class="campo" for="deuda"><span class="et">Deuda financiera</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="deuda" name="deuda" value="2500"><span>miles de €</span></div></label><label class="campo" for="caja"><span class="et">Caja y equivalentes</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="caja" name="caja" value="500"><span>miles de €</span></div></label><label class="campo" for="wacc"><span class="et">Coste medio del capital, WACC (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="wacc" name="wacc" value="8"><span>%</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El ROIC (<em>return on invested capital</em>) mide cuánto gana una empresa con todo el dinero que tiene invertido en el negocio, venga de los accionistas o de los bancos. Se usa el beneficio operativo después de impuestos (NOPAT), que no depende de cómo se financia la empresa:</p>
+<code class="formula">NOPAT = EBIT × (1 − tipo impositivo)<br>capital invertido = patrimonio neto + deuda financiera − caja<br>ROIC = NOPAT ÷ capital invertido<br>valor creado (EVA) = (ROIC − WACC) × capital invertido</code>
+<h2>Ejemplo</h2>
+<p>Una empresa con un EBIT de 1.000.000 € y un impuesto del 25 % tiene un NOPAT de 750.000 €. Con 3.000.000 € de patrimonio neto, 2.500.000 € de deuda y 500.000 € de caja, su capital invertido es de 5.000.000 € y su ROIC, del <strong>15 %</strong>. Si su coste de capital es del 8 %, crea 7 puntos de valor: 350.000 € al año.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Una empresa solo crea valor para sus dueños si su ROIC supera el coste de su capital (WACC). Un ROIC alto y estable durante muchos años suele indicar una ventaja competitiva: una marca, una patente o una posición difícil de copiar. A diferencia del ROE, no se infla al endeudarse más. Usa el capital medio del año (la media del balance inicial y el final) si ha cambiado mucho.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es un buen ROIC?</summary><p>El que supera de forma estable el coste del capital, que en empresas cotizadas suele estar entre el 7 % y el 10 %. Un ROIC por encima del 15 % durante años es propio de empresas de mucha calidad.</p></details><details><summary>¿Qué diferencia hay entre el ROIC y el ROE?</summary><p>El ROE mide el beneficio sobre el dinero de los accionistas y sube al endeudarse. El ROIC mide la rentabilidad del negocio sobre todo el capital, con deuda incluida, así que compara mejor empresas con distinta financiación.</p></details><details><summary>¿Qué tipo impositivo uso?</summary><p>El tipo efectivo que paga la empresa: el impuesto sobre beneficios dividido entre el beneficio antes de impuestos, que sale de su cuenta de resultados.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../roe-roa-rentabilidad/"><strong>ROE y ROA: rentabilidad financiera y económica</strong><span>Calcula el ROE (rentabilidad financiera) y el ROA (rentabilidad económica) de una empresa a partir del beneficio, el activo y el patrimonio neto.</span></a><a class="tarjeta" href="../rentabilidad-exigida-capm/"><strong>Rentabilidad exigida a una acción con el modelo CAPM</strong><span>Calcula con el modelo CAPM la rentabilidad que se debería exigir a una acción según su beta, el tipo sin riesgo y la prima de mercado, y su valor teórico.</span></a><a class="tarjeta" href="../valoracion-dcf/"><strong>Valoración de una empresa por descuento de flujos (DCF)</strong><span>Calcula el valor de una empresa o de una acción descontando sus flujos de caja libres futuros y un valor terminal con crecimiento perpetuo.</span></a><a class="tarjeta" href="../ev-ebitda-valoracion/"><strong>Valor de empresa (EV) y múltiplo EV/EBITDA</strong><span>Calcula el valor de empresa (EV) con la capitalización, la deuda y la caja, el múltiplo EV/EBITDA y el precio por acción que saldría con otro múltiplo.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ebit", "tipo": "numero"}, {"id": "t", "tipo": "numero"}, {"id": "pn", "tipo": "numero"}, {"id": "deuda", "tipo": "numero"}, {"id": "caja", "tipo": "numero"}, {"id": "wacc", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var e = +v.ebit, t = (+v.t || 0) / 100, cap = (+v.pn || 0) + (+v.deuda || 0) - (+v.caja || 0), w = (+v.wacc || 0) / 100;
+if (!isFinite(e)) return "Pon el resultado de explotación (EBIT).";
+if (t < 0 || t >= 1) return "Pon un tipo impositivo entre 0 y 100 %.";
+if (!(cap > 0)) return "El capital invertido (patrimonio neto + deuda − caja) tiene que ser positivo.";
+var nopat = e * (1 - t), roic = nopat / cap;
+var r = [["ROIC", roic * 100, "pct"],
+         ["Beneficio operativo después de impuestos, NOPAT (miles de €)", nopat, "num"],
+         ["Capital invertido (miles de €)", cap, "num"]];
+if (w > 0) {
+  r.push(["Diferencia ROIC − WACC", (roic - w) * 100, "pct"]);
+  r.push(["Valor económico creado al año, EVA (miles de €)", (roic - w) * cap, "num"]);
+  r.push(["Lectura", roic > w ? "La empresa gana más de lo que le cuesta su capital: crea valor" : "La empresa gana menos de lo que le cuesta su capital: destruye valor", "texto"]);
+}
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
