@@ -25,13 +25,12 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-
 - [ ] bushels-a-kilos — bushels a kilos y toneladas según el cereal (trigo, maíz, soja, cebada, avena), con los pesos estándar del USDA (conversores)
 - [ ] bpm-a-milisegundos-delay — tempo en BPM a milisegundos para el delay y la reverb, con notas con puntillo y tresillos (conversores)
 - [ ] tutores-tomateras-canas — cañas, estacas y metros de cuerda para entutorar las tomateras de un bancal (jardin-y-campo)
 - [ ] recebo-arena-cesped — kilos o sacos de arena para recebar el césped según los metros y el grosor (jardin-y-campo)
 - [ ] indice-harvard-step-test — índice de forma física del test del escalón de Harvard (deporte-y-entrenamiento)
-- [ ] potencia-anaerobica-margaria-kalamen — potencia anaerobica en vatios con el test de escaleras de Margaria-Kalamen (deporte-y-entrenamiento)
+- [ ] potencia-anaerobica-margaria-kalamen — potencia anaeróbica en vatios con el test de escaleras de Margaria-Kalamen (deporte-y-entrenamiento)
 
 ## Hechas
 
