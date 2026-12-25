@@ -5954,4 +5954,47 @@ return [["Cuota mensual del préstamo", cuota, "eur"], ["Ahorro mensual en la lu
         ],
         "relacionadas": ["coste-placas-solares", "prestamo-personal", "prestamo-reforma-o-ampliar-hipoteca", "tae"],
     },
+    {
+        "slug": "hipoteca-aportacion-desigual-pareja",
+        "titulo": "Porcentaje de propiedad de un piso si cada uno aporta distinto",
+        "titulo_seo": "Comprar un piso en pareja aportando distinto: porcentaje de cada uno y compensación",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula qué porcentaje del piso corresponde a cada uno si la entrada y la hipoteca no se pagan a medias, y cuánto compensar para quedar al 50 %.",
+        "palabras": ["comprar piso en pareja aportando distinto", "porcentaje propiedad vivienda pareja", "uno pone mas entrada que otro", "hipoteca a medias entrada desigual", "proindiviso porcentaje aportacion", "compensar entrada pareja"],
+        "intro": "Pon lo que aporta cada uno al comprar (entrada y gastos), el importe de la hipoteca y qué parte de las cuotas pagará cada uno. Te dice el porcentaje de la vivienda que corresponde a lo que pone cada uno.",
+        "campos": [
+            {"id": "a", "etiqueta": "Aportación inicial de la persona 1 (entrada y gastos)", "valor": 40000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "b", "etiqueta": "Aportación inicial de la persona 2 (entrada y gastos)", "valor": 10000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "h", "etiqueta": "Importe de la hipoteca", "valor": 200000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "pa", "etiqueta": "Parte de la hipoteca que paga la persona 1", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var a = +v.a, b = +v.b, h = +v.h, pa = +v.pa / 100;
+if (!(a >= 0 && b >= 0 && h >= 0)) return "Las cantidades no pueden ser negativas.";
+if (!(pa >= 0 && pa <= 1)) return "La parte de la hipoteca tiene que estar entre 0 y 100 %.";
+var t = a + b + h;
+if (!(t > 0)) return "Pon las aportaciones o la hipoteca.";
+var A = a + h * pa, B = b + h * (1 - pa), comp = Math.abs(A - B) / 2;
+return [["Propiedad de la persona 1", A / t * 100, "pct"], ["Propiedad de la persona 2", B / t * 100, "pct"],
+        ["Total que pone la persona 1 (con su parte de hipoteca)", A, "eur"], ["Total que pone la persona 2 (con su parte de hipoteca)", B, "eur"],
+        ["Para quedar al 50 %, " + (A >= B ? "la persona 2 compensa a la 1 con" : "la persona 1 compensa a la 2 con"), comp, "eur"],
+        ["O bien, " + (A >= B ? "la persona 2" : "la persona 1") + " paga esta parte de la hipoteca para quedar al 50 %", h > 0 ? Math.min(100, Math.max(0, ((t / 2) - (A >= B ? b : a)) / h * 100)) : 0, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Lo que pone cada uno es su aportación inicial más la parte de la hipoteca que se compromete a pagar. El porcentaje de propiedad que corresponde a cada uno es su parte del total:</p>
+<code class="formula">total de cada uno = aportación inicial + hipoteca × parte que paga<br>propiedad = total de cada uno ÷ (aportaciones + hipoteca)<br>compensación para quedar al 50 % = diferencia entre los dos totales ÷ 2</code>
+<p>La última línea dice qué parte de la hipoteca tendría que pagar quien ha aportado menos para que, al final, los dos hayan puesto lo mismo.</p>
+<h2>Ejemplo</h2>
+<p>Si una persona aporta 40.000 € y la otra 10.000 €, y la hipoteca de 200.000 € se paga a medias, la primera pone 140.000 € y la segunda 110.000 €: <strong>56 % y 44 %</strong>. Para quedar al 50 %, la segunda tendría que compensar a la primera con 15.000 €, o pagar el 57,5 % de la hipoteca.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El porcentaje de cada uno se hace constar en la escritura de compraventa, y es lo que cuenta si un día se vende el piso o la pareja se separa. Si los porcentajes no coinciden con lo que ha puesto cada uno, la diferencia puede considerarse una donación entre ellos, con sus consecuencias fiscales según la comunidad. Por eso conviene hablarlo antes de firmar y preguntar al notario cómo reflejarlo, sobre todo en parejas no casadas o en régimen de separación de bienes. Esta calculadora no sustituye el asesoramiento de un notario o un abogado.</p>
+""",
+        "faq": [
+            ("¿Se puede comprar un piso al 60 % y 40 %?", "Sí. En la escritura se puede poner cualquier porcentaje de propiedad para cada comprador; lo habitual es que refleje lo que aporta cada uno."),
+            ("¿Qué pasa si uno pone más entrada y la escritura es al 50 %?", "Quien aportó menos recibe más de lo que puso. Se puede compensar pagando más parte de la hipoteca o dejarlo firmado en un documento privado o ante notario."),
+            ("¿El banco tiene en cuenta los porcentajes de propiedad?", "Normalmente no: si los dos firman la hipoteca, los dos responden de toda la deuda ante el banco, sea cual sea su porcentaje del piso."),
+        ],
+        "relacionadas": ["cuota-hipoteca-segun-sueldo-pareja", "comprar-parte-piso-expareja", "entrada-hipoteca-cuanto-aportar", "ahorro-en-pareja"],
+    },
 ]

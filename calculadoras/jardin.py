@@ -5725,4 +5725,102 @@ return res;
         ],
         "relacionadas": ["riego-arboles-frutales", "goteo-tiempo-riego", "necesidades-riego-eto", "diametro-tuberia-riego"],
     },
+    {
+        "slug": "huerto-metros-familia",
+        "titulo": "Cuántos metros de huerto necesito para mi familia",
+        "titulo_seo": "Cuántos metros cuadrados de huerto hacen falta para una familia",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula cuántos metros cuadrados de huerto necesitas para cubrir la verdura que come tu familia, según las personas, el consumo y la producción por m².",
+        "palabras": ["cuantos metros de huerto para una familia", "huerto autosuficiente metros", "tamaño huerto familiar", "metros cuadrados huerto por persona", "huerto para 4 personas", "cuanto produce un metro cuadrado de huerto"],
+        "intro": "Pon cuántas personas sois, cuánta verdura y hortaliza coméis a la semana por persona, qué parte quieres que salga del huerto y cómo de productivo será.",
+        "campos": [
+            {"id": "p", "etiqueta": "Personas en casa", "valor": 4, "paso": 1, "min": 1},
+            {"id": "kg", "etiqueta": "Verdura y hortaliza por persona a la semana", "valor": 1.5, "paso": "any", "min": 0, "unidad": "kg"},
+            {"id": "pc", "etiqueta": "Parte que quieres sacar del huerto", "valor": 50, "paso": "any", "min": 1, "max": 100, "unidad": "%"},
+            {"id": "r", "etiqueta": "Producción del huerto", "tipo": "opciones", "valor": "4",
+             "opciones": [("2", "Baja: primer año o pocos cuidados (2 kg/m² al año)"), ("4", "Media: huerto bien llevado (4 kg/m² al año)"), ("6", "Alta: varias cosechas al año y mucho cuidado (6 kg/m² al año)")]},
+            {"id": "pas", "etiqueta": "Espacio extra para pasillos y caminos", "valor": 25, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+        ],
+        "calculo": r"""
+var p = Math.round(+v.p), kg = +v.kg, pc = +v.pc / 100, r = parseFloat(v.r), pas = +v.pas / 100;
+if (!(p >= 1)) return "Pon cuántas personas sois.";
+if (!(kg > 0)) return "Pon la verdura que coméis por persona a la semana.";
+if (!(pc > 0 && pc <= 1)) return "La parte del huerto tiene que estar entre 1 y 100 %.";
+if (!(pas >= 0)) return "El espacio de pasillos no puede ser negativo.";
+var anual = p * kg * 52 * pc, cult = anual / r, tot = cult * (1 + pas);
+return [["Superficie total de huerto (m²)", tot, "int"], ["Superficie de cultivo (m²)", cult, "int"],
+        ["Verdura que tiene que dar al año (kg)", anual, "int"], ["Metros de huerto por persona", tot / p, "num"],
+        ["Equivale a bancales de 1,2 × 3 m", Math.ceil(cult / 3.6), "int"], ["Verdura a la semana para toda la casa (kg)", anual / 52, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se calcula la verdura que tiene que dar el huerto en un año y se divide entre lo que produce cada metro cuadrado. Después se añade el espacio de pasillos y caminos para poder moverse entre los cultivos:</p>
+<code class="formula">verdura al año = personas × kg por semana × 52 × parte del huerto<br>superficie de cultivo = verdura al año ÷ producción por m²<br>superficie total = superficie de cultivo × (1 + pasillos)</code>
+<p>La producción por metro cuadrado es una media de todo el huerto a lo largo del año: los tomates, calabacines o pepinos dan mucho más, y las cebollas, ajos, habas o coles, menos. Por eso se usa un valor medio de 2 a 6 kg/m² al año según los cuidados y las cosechas que se encadenen.</p>
+<h2>Ejemplo</h2>
+<p>Una familia de 4 personas que come 1,5 kg de verdura por persona a la semana necesita 312 kg al año. Si quiere sacar la mitad del huerto (156 kg) con una producción media de 4 kg/m², necesita <strong>39 m² de cultivo</strong> y, con un 25 % de pasillos, unos <strong>49 m²</strong> en total: unos 11 bancales de 1,2 × 3 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es una estimación orientativa: en zonas con inviernos suaves se puede cultivar casi todo el año y producir más; en zonas frías la temporada es corta. Para cubrir de verdad todo lo que coméis, cuenta también con que algunas cosechas se concentran en pocas semanas y habrá que conservarlas (en bote, congeladas o secas). Si empiezas, mejor un huerto pequeño bien cuidado que uno grande que no puedas atender.</p>
+""",
+        "faq": [
+            ("¿Cuántos metros de huerto necesita una familia de 4?", "Para cubrir la mitad de la verdura, unos 50 m² con una producción media; para cubrirla casi toda, unos 100 m², y más si incluís patatas, que ocupan mucho."),
+            ("¿Cuánto produce un metro cuadrado de huerto?", "De media, entre 2 y 6 kg de verdura al año según el clima, los cuidados y cuántas cosechas se encadenen; un metro de tomateras bien llevadas puede dar 5-10 kg en una sola temporada."),
+            ("¿Cuánto tiempo hay que dedicar a un huerto de 50 m²?", "Como orientación, unas 3 a 5 horas a la semana en primavera y verano, entre riego, siembra, escardas y cosecha, y bastante menos en invierno."),
+        ],
+        "relacionadas": ["produccion-huerto", "densidad-siembra-cultivos", "plantas-jardinera-separacion", "rotacion-cultivos-huerto"],
+    },
+    {
+        "slug": "rotacion-cultivos-huerto",
+        "titulo": "Plan de rotación de cultivos del huerto por bancales",
+        "titulo_seo": "Rotación de cultivos en el huerto: qué plantar en cada bancal cada año",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Crea un plan de rotación de cultivos para tu huerto: qué grupo (fruto, hoja, raíz o legumbre) plantar en cada bancal cada año, en una rotación de 4 años.",
+        "palabras": ["rotacion de cultivos huerto", "rotacion de cultivos 4 años", "que plantar despues de tomates", "plan rotacion bancales", "rotacion cultivos fruto hoja raiz legumbre", "asociacion y rotacion huerto"],
+        "intro": "Pon cuántos bancales o zonas tiene tu huerto y el año en que empiezas. Te dice qué grupo de cultivos poner en cada uno cada año para que ninguno repita familia en el mismo sitio hasta pasados 4 años.",
+        "campos": [
+            {"id": "b", "etiqueta": "Número de bancales o zonas", "valor": 4, "paso": 1, "min": 1, "max": 12},
+            {"id": "y", "etiqueta": "Año en que empiezas", "valor": 2027, "paso": 1, "min": 2000, "max": 2100},
+            {"id": "n", "etiqueta": "Años a planificar", "valor": 4, "paso": 1, "min": 1, "max": 8},
+            {"id": "i", "etiqueta": "Qué hay ahora en el bancal 1", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Nada o no lo sé (empieza por fruto)"), ("1", "Fruto: tomates, pimientos, calabacines…"), ("2", "Hoja: lechugas, coles, acelgas…"), ("3", "Raíz y bulbo: zanahorias, cebollas, ajos…"), ("4", "Legumbres: habas, guisantes, judías…")]},
+        ],
+        "calculo": r"""
+var b = Math.round(+v.b), y0 = Math.round(+v.y), n = Math.round(+v.n), ini = parseInt(v.i, 10) || 0;
+if (!(b >= 1 && b <= 12)) return "Pon entre 1 y 12 bancales.";
+if (!(n >= 1 && n <= 8)) return "Planifica entre 1 y 8 años.";
+if (!(y0 >= 2000)) return "Pon el año en que empiezas.";
+var g = ["Fruto (con estiércol o compost)", "Hoja", "Raíz y bulbo", "Legumbres"], gc = ["Fruto", "Hoja", "Raíz", "Legumbres"];
+var res = [];
+for (var a = 0; a < n; a++) {
+  var t = [];
+  for (var k = 0; k < b; k++) t.push("B" + (k + 1) + ": " + gc[(ini + a + k) % 4]);
+  res.push(["Año " + (y0 + a), t.join(" · "), "texto"]);
+}
+res.push(["Grupo del bancal 1 el primer año", g[ini % 4], "texto"]);
+if (b < 4) res.push(["Aviso", "Con menos de 4 bancales no caben los 4 grupos cada año: cada grupo volverá a su sitio cada 4 años, pero no tendrás los cuatro grupos a la vez.", "texto"]);
+return res;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La rotación de cultivos consiste en no repetir la misma familia de plantas en el mismo sitio año tras año. Se agrupan los cultivos en cuatro grupos según lo que piden al suelo y cada año cada bancal pasa al grupo siguiente:</p>
+<code class="formula">Fruto → Hoja → Raíz y bulbo → Legumbres → Fruto…</code>
+<ul>
+<li><strong>Fruto</strong> (tomate, pimiento, berenjena, calabacín, pepino, melón): son los más exigentes; se ponen tras abonar con estiércol o compost.</li>
+<li><strong>Hoja</strong> (lechuga, col, acelga, espinaca, brócoli): aprovechan el abono que queda.</li>
+<li><strong>Raíz y bulbo</strong> (zanahoria, remolacha, rábano, cebolla, ajo, puerro): piden poco y no les gusta el abono fresco.</li>
+<li><strong>Legumbres</strong> (habas, guisantes, judías, garbanzos): fijan nitrógeno del aire y dejan el suelo preparado para volver a empezar.</li>
+</ul>
+<p>Los bancales empiezan desfasados, así que si tienes 4 o más, cada año hay de todo en el huerto.</p>
+<h2>Ejemplo</h2>
+<p>Con 4 bancales empezando en 2027: en 2027, B1 fruto, B2 hoja, B3 raíz y B4 legumbres. En 2028, B1 hoja, B2 raíz, B3 legumbres y B4 fruto, y así hasta volver al principio en 2031.</p>
+<h2>Cómo interpretarlo</h2>
+<p>La rotación ayuda a que no se agoten siempre los mismos nutrientes y a que no se acumulen las plagas y enfermedades propias de cada familia. Las patatas van con el grupo de fruto (son de la misma familia que el tomate) y no deben ir detrás de él. Las plantas que duran varios años, como fresas, espárragos o aromáticas, conviene ponerlas en una zona aparte fuera de la rotación.</p>
+""",
+        "faq": [
+            ("¿Qué plantar después de los tomates?", "Cultivos de hoja como lechugas, coles o acelgas, que aprovechan el abono que queda. Evita poner patatas, pimientos o berenjenas, que son de la misma familia."),
+            ("¿Cada cuánto se rota el huerto?", "Cada año (o cada temporada principal). Con una rotación de 4 grupos, un mismo grupo vuelve al mismo bancal cada 4 años."),
+            ("¿Dónde van las patatas en la rotación?", "Con los cultivos de fruto, porque son solanáceas como el tomate, aunque se cosechen bajo tierra."),
+        ],
+        "relacionadas": ["huerto-metros-familia", "calendario-siembra-cosecha", "densidad-siembra-cultivos", "estiercol-dosis"],
+    },
 ]

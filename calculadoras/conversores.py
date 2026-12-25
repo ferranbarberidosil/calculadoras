@@ -5216,4 +5216,44 @@ return [["Alcohol en volumen (% vol)", abv, "pct"], ["Grados proof de Estados Un
         ],
         "relacionadas": ["licor-casero-graduacion", "alcohol-en-sangre", "litros-a-kilos", "dilucion-concentracion"],
     },
+    {
+        "slug": "puntos-tipograficos-a-milimetros",
+        "titulo": "Conversor de puntos tipográficos a milímetros y píxeles",
+        "titulo_seo": "Puntos tipográficos (pt) a milímetros, píxeles, picas y cíceros",
+        "categoria": "conversores",
+        "descripcion": "Convierte puntos tipográficos (pt) a milímetros, centímetros, pulgadas, píxeles, picas y puntos Didot, para saber cuánto mide de verdad un tamaño de letra.",
+        "palabras": ["puntos a milimetros", "pt a mm", "cuanto mide una letra de 12 puntos", "puntos tipograficos", "pt a px", "punto didot", "picas a mm"],
+        "intro": "Pon una medida y la unidad en la que está. Es útil para saber cuánto mide un cuerpo de letra de 12 pt, ajustar un diseño para imprimir o pasar tamaños de Word a una web.",
+        "campos": [
+            {"id": "x", "etiqueta": "Medida", "valor": 12, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Está en", "tipo": "opciones", "valor": "pt",
+             "opciones": [("pt", "Puntos tipográficos (pt, DTP)"), ("mm", "Milímetros"), ("px", "Píxeles (a 96 ppp, CSS)"), ("pc", "Picas"), ("dd", "Puntos Didot"), ("cc", "Cíceros"), ("in", "Pulgadas")]},
+        ],
+        "calculo": r"""
+var x = +v.x;
+if (!(x >= 0)) return "Pon una medida positiva.";
+var mm = {pt: 25.4 / 72, mm: 1, px: 25.4 / 96, pc: 25.4 / 6, dd: 0.376, cc: 0.376 * 12, "in": 25.4}[v.u];
+if (!mm) return "Elige la unidad.";
+var m = x * mm;
+return [["Milímetros", m, "num"], ["Puntos tipográficos (pt)", m * 72 / 25.4, "num"], ["Píxeles (96 ppp)", m * 96 / 25.4, "num"],
+        ["Centímetros", m / 10, "num"], ["Pulgadas", m / 25.4, "num"], ["Picas", m * 6 / 25.4, "num"],
+        ["Puntos Didot", m / 0.376, "num"], ["Cíceros", m / (0.376 * 12), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El punto tipográfico que usan hoy Word, InDesign, los PDF y las webs es el punto DTP o PostScript, que mide exactamente 1/72 de pulgada. Como una pulgada son 25,4 mm:</p>
+<code class="formula">1 pt = 25,4 ÷ 72 = 0,3528 mm<br>1 pica = 12 pt = 4,233 mm · 1 px (CSS) = 1/96 de pulgada = 0,75 pt<br>1 punto Didot ≈ 0,376 mm · 1 cícero = 12 puntos Didot ≈ 4,51 mm</code>
+<p>El punto Didot es el sistema tradicional de la imprenta europea; aún se ve en libros antiguos de tipografía.</p>
+<h2>Ejemplo</h2>
+<p>Un cuerpo de 12 pt mide 12 × 0,3528 = <strong>4,23 mm</strong>, que son 16 píxeles en pantalla (a 96 ppp) o 1 pica.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El tamaño en puntos de una letra no es la altura de sus mayúsculas: es la altura del "cuerpo", el bloque que incluye las partes que suben (como en la h) y las que bajan (como en la p), más un pequeño margen. Por eso, con el mismo tamaño en puntos, unas fuentes parecen más grandes que otras. Las mayúsculas suelen medir entre el 65 y el 75 % del cuerpo: en una letra de 12 pt, unos 3 mm.</p>
+""",
+        "faq": [
+            ("¿Cuánto mide una letra de 12 puntos?", "El cuerpo mide 4,23 mm. Las mayúsculas, según la fuente, unos 3 mm, y las minúsculas como la x, unos 2 mm."),
+            ("¿Cuántos píxeles son 12 pt?", "16 píxeles en CSS, que trabaja a 96 píxeles por pulgada: 1 pt son 1,333 px."),
+            ("¿Qué es una pica?", "Una unidad de 12 puntos (1/6 de pulgada, 4,233 mm) que se usa en diseño gráfico para medir columnas y márgenes."),
+        ],
+        "relacionadas": ["pixeles-a-centimetros", "pulgadas-a-milimetros", "cm-pulgadas", "tamanos-papel-din"],
+    },
 ]

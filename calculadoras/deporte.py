@@ -5426,4 +5426,45 @@ return [["Índice de Ruffier", ir, "num"], ["Valoración (Ruffier)", a, "texto"]
         ],
         "relacionadas": ["frecuencia-cardiaca-recuperacion", "test-rockport", "vo2max-cooper", "zonas-frecuencia-cardiaca"],
     },
+    {
+        "slug": "test-course-navette",
+        "titulo": "Test de Course Navette: VO2 máx según el palier alcanzado",
+        "titulo_seo": "Course Navette: calcula tu VO2 máx con el palier y la edad (test de Léger)",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el VO2 máx estimado con el test de Course Navette (Léger, 20 m) según el último palier completado y la edad, con la velocidad y la distancia recorrida.",
+        "palabras": ["course navette", "test course navette vo2max", "calcular vo2 max course navette", "test de leger", "test de la bip", "course navette palier", "test 20 metros ida y vuelta"],
+        "intro": "Pon el último palier (minuto) que completaste en el test de ida y vuelta de 20 m y tu edad. Si llegaste a la mitad de un palier, puedes poner medio (por ejemplo, 7,5).",
+        "campos": [
+            {"id": "pal", "etiqueta": "Último palier completado", "valor": 7, "paso": 0.5, "min": 0, "max": 21},
+            {"id": "e", "etiqueta": "Edad", "valor": 16, "paso": 1, "min": 6, "max": 99, "unidad": "años"},
+        ],
+        "calculo": r"""
+var pal = +v.pal, e = Math.round(+v.e);
+if (!(pal >= 1 && pal <= 21)) return "Pon un palier entre 1 y 21.";
+if (!(e >= 6)) return "El test está validado a partir de los 6 años.";
+var vel = 8 + 0.5 * pal, vo2 = e >= 18 ? -24.4 + 6 * vel : 31.025 + 3.238 * vel - 3.248 * e + 0.1536 * vel * e;
+var dist = 0, full = Math.floor(pal);
+for (var k = 1; k <= full; k++) dist += (8 + 0.5 * k) * 1000 / 60;
+dist += (pal - full) * (8 + 0.5 * (full + 1)) * 1000 / 60;
+return [["VO2 máx estimado (ml/kg/min)", vo2, "num"], ["Velocidad del último palier (km/h)", vel, "num"],
+        ["Distancia recorrida aproximada (m)", Math.round(dist / 20) * 20, "int"], ["Idas y vueltas de 20 m (aprox.)", Math.round(dist / 20), "int"],
+        ["Duración de la prueba (minutos)", pal, "num"],
+        ["Fórmula usada", e >= 18 ? "Léger (1988) para adultos" : "Léger (1988) para niños y adolescentes de 6 a 17 años", "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En el test de Course Navette se corre de ida y vuelta entre dos líneas separadas 20 m, siguiendo unos pitidos que marcan el ritmo. Se empieza a 8,5 km/h y la velocidad sube 0,5 km/h cada minuto (cada palier), hasta que no se llega a la línea a tiempo. Con la velocidad del último palier se estima el consumo máximo de oxígeno con las ecuaciones de Léger y colaboradores (1988):</p>
+<code class="formula">velocidad (km/h) = 8 + 0,5 × palier<br>de 6 a 17 años: VO2 máx = 31,025 + 3,238 × V − 3,248 × edad + 0,1536 × V × edad<br>adultos: VO2 máx = 6 × V − 24,4</code>
+<h2>Ejemplo</h2>
+<p>Una persona de 16 años que completa el palier 7 llega a 11,5 km/h. Su VO2 máx estimado es 31,025 + 3,238 × 11,5 − 3,248 × 16 + 0,1536 × 11,5 × 16 = <strong>44,6 ml/kg/min</strong>. Un adulto que llega al palier 9 (12,5 km/h) tendría 6 × 12,5 − 24,4 = 50,6 ml/kg/min.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El VO2 máx indica la capacidad aeróbica: cuanto más alto, mejor resistencia. Es una estimación: el resultado real depende también de la técnica en los giros, la motivación y el calzado. Para comparar tus progresos, haz el test siempre en el mismo sitio y con la misma grabación. Los baremos de notas de educación física cambian según el centro y la comunidad: consulta los de tu profesor.</p>
+""",
+        "faq": [
+            ("¿Cuánto dura cada palier de la Course Navette?", "Un minuto. En cada palier la velocidad sube 0,5 km/h, así que hay que hacer más idas y vueltas en el mismo tiempo."),
+            ("¿Qué es un buen resultado en la Course Navette?", "Depende mucho de la edad y el sexo, así que lo mejor es mirar el VO2 máx o el baremo de tu centro. Como orientación muy general, en adolescentes llegar al palier 8-10 suele ser un buen nivel."),
+            ("¿Es lo mismo la Course Navette que el test de la bip?", "Sí: es el mismo test de 20 m de ida y vuelta con pitidos, también llamado test de Léger o beep test."),
+        ],
+        "relacionadas": ["vo2max-cooper", "test-rockport", "indice-ruffier-dickson", "vam-test-pista"],
+    },
 ]
