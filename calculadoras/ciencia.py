@@ -4984,4 +4984,45 @@ return r;
         ],
         "relacionadas": ["campo-magnetico-solenoide", "fuerza-centripeta", "ley-coulomb", "campo-electrico-carga-puntual"],
     },
+    {
+        "slug": "rendimiento-reaccion-quimica",
+        "titulo": "Calculadora de rendimiento de una reacción química",
+        "titulo_seo": "Rendimiento teórico y porcentaje de rendimiento de una reacción química",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la masa teórica de producto de una reacción química por estequiometría y el porcentaje de rendimiento a partir de la masa obtenida de verdad.",
+        "palabras": ["rendimiento de una reaccion", "porcentaje de rendimiento quimica", "rendimiento teorico calculo", "como calcular el rendimiento de una reaccion", "rendimiento real y teorico", "estequiometria rendimiento"],
+        "intro": "Pon la masa del reactivo limitante (el que se acaba primero) y su masa molar, los coeficientes de la ecuación ajustada para ese reactivo y para el producto, la masa molar del producto y los gramos de producto que has obtenido de verdad.",
+        "campos": [
+            {"id": "mr", "etiqueta": "Masa del reactivo limitante", "valor": 10, "paso": "any", "min": 0, "unidad": "g"},
+            {"id": "Mr", "etiqueta": "Masa molar del reactivo", "valor": 100.09, "paso": "any", "min": 0, "unidad": "g/mol"},
+            {"id": "a", "etiqueta": "Coeficiente del reactivo en la ecuación ajustada", "valor": 1, "paso": "any", "min": 0},
+            {"id": "b", "etiqueta": "Coeficiente del producto en la ecuación ajustada", "valor": 1, "paso": "any", "min": 0},
+            {"id": "Mp", "etiqueta": "Masa molar del producto", "valor": 56.08, "paso": "any", "min": 0, "unidad": "g/mol"},
+            {"id": "real", "etiqueta": "Masa de producto obtenida (rendimiento real)", "valor": 5, "paso": "any", "min": 0, "unidad": "g"},
+        ],
+        "calculo": r"""
+if (!(v.mr > 0) || !(v.Mr > 0)) return "Pon la masa y la masa molar del reactivo limitante.";
+if (!(v.a > 0) || !(v.b > 0)) return "Pon los coeficientes de la ecuación ajustada.";
+if (!(v.Mp > 0)) return "Pon la masa molar del producto.";
+var nr = v.mr / v.Mr, np = nr * v.b / v.a, teo = np * v.Mp;
+var r = [["Rendimiento teórico (g de producto)", teo, "num"], ["Moles de reactivo", nr, "num"], ["Moles de producto teóricos", np, "num"]];
+if (v.real > 0) { r.unshift(["Porcentaje de rendimiento", v.real / teo * 100, "pct"]); r.push(["Producto que falta respecto al teórico (g)", teo - v.real, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>rendimiento teórico</strong> es la masa de producto que se obtendría si todo el reactivo limitante reaccionara sin pérdidas. Se calcula con la estequiometría de la ecuación ajustada:</p>
+<code class="formula">moles de reactivo = masa ÷ masa molar<br>moles de producto = moles de reactivo × coeficiente del producto ÷ coeficiente del reactivo<br>rendimiento teórico = moles de producto × masa molar del producto<br>% de rendimiento = masa obtenida ÷ rendimiento teórico × 100</code>
+<h2>Ejemplo</h2>
+<p>Al calentar 10 g de carbonato de calcio (CaCO₃, 100,09 g/mol) se descompone en óxido de calcio (CaO, 56,08 g/mol) y CO₂: CaCO₃ → CaO + CO₂, con coeficientes 1 y 1. Los moles de CaCO₃ son 10 ÷ 100,09 = 0,0999 mol, así que el rendimiento teórico es 0,0999 × 56,08 = <strong>5,60 g de CaO</strong>. Si se obtienen 5,0 g, el rendimiento es 5,0 ÷ 5,60 = <strong>89,2 %</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El rendimiento real casi siempre es menor que el teórico: reacciones que no llegan al final, reacciones secundarias, pérdidas al filtrar o al pasar de un recipiente a otro. Un rendimiento por encima del 100 % suele indicar que el producto está húmedo o impuro. Si no sabes qué reactivo es el limitante, calcúlalo primero con la calculadora de reactivo limitante.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula el porcentaje de rendimiento?", "Dividiendo la masa de producto que has obtenido entre el rendimiento teórico y multiplicando por 100."),
+            ("¿Qué es el rendimiento teórico?", "La cantidad máxima de producto que se puede obtener con el reactivo limitante según la ecuación ajustada, si reaccionara todo sin pérdidas."),
+            ("¿Por qué el rendimiento puede salir más del 100 %?", "Porque el producto pesado tiene agua o impurezas, o porque se ha usado mal el reactivo limitante en el cálculo. En una reacción real no puede obtenerse más producto del teórico."),
+        ],
+        "relacionadas": ["reactivo-limitante", "gramos-a-moles", "masa-molar", "molaridad-disolucion"],
+    },
 ]

@@ -25,17 +25,20 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] cantidad-cordero-guisado-caldereta — cordero, patatas y verduras para una caldereta o un guiso según las personas (cocina-y-recetas)
 - [ ] cantidad-crema-catalana-natillas — leche, yemas, azúcar y maicena para crema catalana o natillas según las raciones (cocina-y-recetas)
-- [ ] porcentaje-paradas-portero — porcentaje de paradas y goles encajados por partido de un portero (deporte-y-entrenamiento)
-- [ ] consumo-plancha-ropa-anual — cuánta luz gasta la plancha o el centro de planchado según la potencia y las horas (tecnologia-e-informatica)
-- [ ] promedio-bateo-beisbol — promedio de bateo, OBP, slugging y OPS de un bateador (deporte-y-entrenamiento)
-- [ ] efectividad-pitcher-era — efectividad (ERA), WHIP y ponches por 9 entradas de un lanzador de béisbol (deporte-y-entrenamiento)
-- [ ] rendimiento-reaccion-quimica — rendimiento teórico y porcentual de una reacción química (ciencia)
 - [ ] cantidad-torrijas-personas — pan, leche, huevos y azúcar para hacer torrijas según las personas (cocina-y-recetas)
 - [ ] flan-casero-cantidades — huevos, leche y azúcar para un flan casero según el molde o las raciones (cocina-y-recetas)
 - [ ] cantidad-fabada-asturiana-personas — fabes, compango y agua para una fabada según las personas (cocina-y-recetas)
+- [ ] consumo-congelador-arcon-anual — cuánta luz gasta un congelador o un arcón según la etiqueta y la temperatura de la habitación (tecnologia-e-informatica)
+- [ ] porcentaje-saque-voleibol — porcentaje de saques, recepción y ataque de un jugador de voleibol (deporte-y-entrenamiento)
+- [ ] pureza-reactivo-riqueza — masa de reactivo puro según la riqueza o pureza del producto comercial (ciencia)
 
 ## Hechas
 
+- [x] consumo-plancha-ropa-anual — publicada el 2026-12-25
+- [x] porcentaje-paradas-portero — publicada el 2026-12-25
+- [x] promedio-bateo-beisbol — publicada el 2026-12-25
+- [x] efectividad-pitcher-era — publicada el 2026-12-25
+- [x] rendimiento-reaccion-quimica — publicada el 2026-12-25
 - [x] coste-luz-por-ciclo-lavavajillas — publicada el 2026-12-25
 - [x] consumo-calefactor-electrico-anual — publicada el 2026-12-25
 - [x] coste-secadora-por-ciclo — publicada el 2026-12-25

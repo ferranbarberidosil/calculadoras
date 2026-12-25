@@ -4781,4 +4781,137 @@ return r;
         ],
         "relacionadas": ["ritmo-carrera", "velocidad-a-ritmo", "ritmo-10k-objetivo", "ritmo-series-entrenamiento"],
     },
+    {
+        "slug": "porcentaje-paradas-portero",
+        "titulo": "Calculadora de porcentaje de paradas de un portero",
+        "titulo_seo": "Porcentaje de paradas, goles encajados por partido y minutos por gol de un portero",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el porcentaje de paradas de un portero de fútbol, balonmano o hockey, los goles que encaja por partido y cada cuántos minutos le marcan.",
+        "palabras": ["porcentaje de paradas portero", "como se calcula el porcentaje de paradas", "goles encajados por partido", "estadisticas portero", "media goles encajados", "zamora calculo"],
+        "intro": "Pon los tiros a puerta que ha recibido el portero (los que iban entre los tres palos, parados o gol), los goles encajados y los partidos. Con los minutos jugados se calcula también cada cuántos minutos le marcan.",
+        "campos": [
+            {"id": "t", "etiqueta": "Tiros a puerta recibidos", "valor": 120, "paso": 1, "min": 0},
+            {"id": "g", "etiqueta": "Goles encajados", "valor": 30, "paso": 1, "min": 0},
+            {"id": "pj", "etiqueta": "Partidos jugados", "valor": 25, "paso": 1, "min": 0},
+            {"id": "min", "etiqueta": "Minutos jugados (opcional)", "valor": 2250, "paso": 1, "min": 0, "unidad": "min"},
+            {"id": "dur", "etiqueta": "Duración de un partido", "valor": 90, "paso": "any", "min": 0, "unidad": "min",
+             "ayuda": "90 en fútbol, 60 en balonmano y hockey hielo, 40 en fútbol sala."},
+        ],
+        "calculo": r"""
+if (!(v.t > 0)) return "Pon los tiros a puerta recibidos.";
+if (!(v.g >= 0)) return "Pon los goles encajados.";
+if (v.g > v.t) return "Los goles no pueden ser más que los tiros a puerta.";
+var p = v.t - v.g;
+var r = [["Porcentaje de paradas", p / v.t * 100, "pct"], ["Paradas", p, "int"]];
+if (v.g > 0) r.push(["Tiros necesarios para marcarle un gol", v.t / v.g, "num"]);
+if (v.pj > 0) r.push(["Goles encajados por partido", v.g / v.pj, "num"], ["Paradas por partido", p / v.pj, "num"]);
+if (v.min > 0) { if (v.g > 0) r.push(["Minutos por gol encajado", v.min / v.g, "num"]); if (v.dur > 0) r.push(["Goles encajados por partido completo (según minutos)", v.g * v.dur / v.min, "num"]); }
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una parada es un tiro a puerta que no acaba en gol. Por eso las paradas son los tiros a puerta recibidos menos los goles:</p>
+<code class="formula">% de paradas = (tiros a puerta − goles) ÷ tiros a puerta × 100<br>Goles por partido = goles ÷ partidos<br>Goles por partido completo = goles × duración de un partido ÷ minutos jugados</code>
+<p>El promedio por minutos es más justo que el de partidos cuando el portero ha jugado partidos incompletos. El trofeo Zamora de LaLiga, en cambio, usa los goles por partido, contando solo a los porteros que han jugado un mínimo de partidos de al menos 60 minutos.</p>
+<h2>Ejemplo</h2>
+<p>Un portero que ha recibido 120 tiros a puerta y ha encajado 30 goles en 25 partidos (2.250 minutos) ha hecho 90 paradas: un <strong>75 % de paradas</strong>, 1,2 goles por partido y un gol encajado cada 75 minutos.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En las grandes ligas de fútbol, un porcentaje de paradas por encima del 70 % es bueno y por encima del 75 % muy bueno. En balonmano los porcentajes son mucho más bajos: un 35 % ya es un buen dato. Los goles encajados dependen también de la defensa del equipo, así que el porcentaje de paradas mide mejor el trabajo del portero.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula el porcentaje de paradas?", "Se restan los goles a los tiros a puerta recibidos para tener las paradas y se dividen entre los tiros a puerta. Con 120 tiros y 30 goles: 90 ÷ 120 = 75 %."),
+            ("¿Cuenta un tiro fuera como parada?", "No. Solo cuentan los tiros a puerta, los que irían dentro de la portería si el portero no los parase."),
+            ("¿Qué es un buen porcentaje de paradas?", "En fútbol profesional, más de un 70 %. En balonmano, alrededor de un 30-35 % ya es bueno, porque los tiros son desde muy cerca."),
+        ],
+        "relacionadas": ["clasificacion-liga-puntos", "expectativa-pitagorica-victorias", "porcentaje-tiro-real-baloncesto", "calorias-futbol-baloncesto"],
+    },
+    {
+        "slug": "promedio-bateo-beisbol",
+        "titulo": "Calculadora de promedio de bateo, OBP, slugging y OPS",
+        "titulo_seo": "Promedio de bateo (AVG), porcentaje de embasado (OBP), slugging (SLG) y OPS",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula el promedio de bateo (AVG), el porcentaje de embasado (OBP), el slugging (SLG) y el OPS de un bateador de béisbol o sóftbol.",
+        "palabras": ["promedio de bateo", "como se calcula el promedio de bateo", "ops beisbol", "obp beisbol", "slugging calculo", "porcentaje de embasado"],
+        "intro": "Pon las estadísticas del bateador: turnos al bate (sin contar bases por bolas, golpeados ni elevados de sacrificio), hits y cuántos de ellos fueron dobles, triples y jonrones, bases por bolas, golpeados por lanzamiento y elevados de sacrificio.",
+        "campos": [
+            {"id": "ab", "etiqueta": "Turnos al bate (VB)", "valor": 500, "paso": 1, "min": 0},
+            {"id": "h", "etiqueta": "Hits (H)", "valor": 150, "paso": 1, "min": 0},
+            {"id": "d2", "etiqueta": "Dobles (2B)", "valor": 30, "paso": 1, "min": 0},
+            {"id": "d3", "etiqueta": "Triples (3B)", "valor": 3, "paso": 1, "min": 0},
+            {"id": "hr", "etiqueta": "Jonrones (HR)", "valor": 25, "paso": 1, "min": 0},
+            {"id": "bb", "etiqueta": "Bases por bolas (BB)", "valor": 60, "paso": 1, "min": 0},
+            {"id": "hbp", "etiqueta": "Golpeado por lanzamiento (GP)", "valor": 5, "paso": 1, "min": 0},
+            {"id": "sf", "etiqueta": "Elevados de sacrificio (SF)", "valor": 5, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.ab > 0)) return "Pon los turnos al bate.";
+var h = v.h || 0, d2 = v.d2 || 0, d3 = v.d3 || 0, hr = v.hr || 0, bb = v.bb || 0, hbp = v.hbp || 0, sf = v.sf || 0;
+if (h > v.ab) return "Los hits no pueden ser más que los turnos al bate.";
+var s = h - d2 - d3 - hr;
+if (s < 0) return "Los dobles, triples y jonrones no pueden sumar más que los hits.";
+var tb = s + 2 * d2 + 3 * d3 + 4 * hr, avg = h / v.ab, slg = tb / v.ab, obp = (h + bb + hbp) / (v.ab + bb + hbp + sf);
+function f(x) { var t = x.toFixed(3); return t.charAt(0) === "0" ? t.slice(1) : t; }
+return [["Promedio de bateo (AVG)", f(avg), "texto"], ["Porcentaje de embasado (OBP)", f(obp), "texto"], ["Slugging (SLG)", f(slg), "texto"], ["OPS (OBP + SLG)", f(obp + slg), "texto"],
+        ["Bases totales", tb, "int"], ["Sencillos", s, "int"], ["Poder aislado (ISO = SLG − AVG)", f(slg - avg), "texto"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">AVG = hits ÷ turnos al bate<br>OBP = (hits + bases por bolas + golpeados) ÷ (turnos al bate + bases por bolas + golpeados + elevados de sacrificio)<br>SLG = bases totales ÷ turnos al bate<br>OPS = OBP + SLG</code>
+<p>Las <strong>bases totales</strong> cuentan cada hit por las bases que gana el bateador: 1 por sencillo, 2 por doble, 3 por triple y 4 por jonrón. El slugging mide la potencia y el OBP la capacidad de llegar a base de cualquier forma. El OPS junta las dos cosas en un solo número. Por costumbre, estos promedios se escriben con tres decimales y sin el cero delante (.300).</p>
+<h2>Ejemplo</h2>
+<p>Un bateador con 150 hits en 500 turnos (30 dobles, 3 triples y 25 jonrones), 60 bases por bolas, 5 golpeados y 5 elevados de sacrificio tiene un promedio de <strong>.300</strong>. Sus bases totales son 92 + 60 + 9 + 100 = 261, así que su slugging es .522. Su OBP es 215 ÷ 570 = .377 y su OPS, <strong>.899</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En las Grandes Ligas, un promedio de .300 se considera excelente y uno por debajo de .230 flojo. Un OPS por encima de .900 es de un bateador de élite, alrededor de .730 es la media habitual y por debajo de .650 es bajo. El OBP suele valorarse más que el promedio, porque las bases por bolas también evitan outs.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula el promedio de bateo?", "Dividiendo los hits entre los turnos al bate. Con 150 hits en 500 turnos, el promedio es 150 ÷ 500 = .300."),
+            ("¿Las bases por bolas cuentan como turno al bate?", "No. Las bases por bolas, los golpeados, los toques y elevados de sacrificio y las interferencias no cuentan como turno al bate, así que no bajan el promedio."),
+            ("¿Qué es el OPS?", "La suma del porcentaje de embasado (OBP) y el slugging (SLG). Resume en un número lo bien que se embasa un bateador y la potencia de sus hits."),
+        ],
+        "relacionadas": ["efectividad-pitcher-era", "expectativa-pitagorica-victorias", "porcentaje-tiro-real-baloncesto", "clasificacion-liga-puntos"],
+    },
+    {
+        "slug": "efectividad-pitcher-era",
+        "titulo": "Calculadora de efectividad (ERA) y WHIP de un lanzador",
+        "titulo_seo": "Efectividad (ERA), WHIP y ponches por 9 entradas de un pitcher de béisbol",
+        "categoria": "deporte-y-entrenamiento",
+        "descripcion": "Calcula la efectividad (ERA), el WHIP, los ponches y bases por bolas por 9 entradas de un lanzador de béisbol a partir de sus estadísticas.",
+        "palabras": ["efectividad pitcher", "como se calcula la efectividad en beisbol", "era beisbol calculo", "whip beisbol", "ponches por 9 entradas", "estadisticas lanzador"],
+        "intro": "Pon las entradas lanzadas (las completas y los outs de la última entrada incompleta: en las estadísticas, 180.1 son 180 entradas y 1 out), las carreras limpias, los hits, las bases por bolas y los ponches.",
+        "campos": [
+            {"id": "ip", "etiqueta": "Entradas completas lanzadas", "valor": 180, "paso": 1, "min": 0},
+            {"id": "o", "etiqueta": "Outs de la entrada incompleta", "tipo": "opciones", "valor": "0",
+             "opciones": [("0", "Ninguno (.0)"), ("1", "1 out (.1)"), ("2", "2 outs (.2)")]},
+            {"id": "er", "etiqueta": "Carreras limpias permitidas", "valor": 60, "paso": 1, "min": 0},
+            {"id": "h", "etiqueta": "Hits permitidos", "valor": 160, "paso": 1, "min": 0},
+            {"id": "bb", "etiqueta": "Bases por bolas", "valor": 50, "paso": 1, "min": 0},
+            {"id": "k", "etiqueta": "Ponches", "valor": 190, "paso": 1, "min": 0},
+        ],
+        "calculo": r"""
+var ip = (v.ip || 0) + (parseInt(v.o, 10) || 0) / 3;
+if (!(ip > 0)) return "Pon las entradas lanzadas.";
+var er = v.er || 0, h = v.h || 0, bb = v.bb || 0, k = v.k || 0;
+var r = [["Efectividad (ERA)", 9 * er / ip, "num"], ["WHIP (embasados por entrada)", (h + bb) / ip, "num"],
+         ["Ponches por 9 entradas (K/9)", 9 * k / ip, "num"], ["Bases por bolas por 9 entradas (BB/9)", 9 * bb / ip, "num"], ["Hits por 9 entradas (H/9)", 9 * h / ip, "num"]];
+if (bb > 0) r.push(["Ponches por cada base por bolas (K/BB)", k / bb, "num"]);
+r.push(["Entradas en decimal", ip, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<code class="formula">ERA = 9 × carreras limpias ÷ entradas lanzadas<br>WHIP = (hits + bases por bolas) ÷ entradas lanzadas<br>K/9 = 9 × ponches ÷ entradas lanzadas</code>
+<p>La <strong>efectividad</strong> (ERA) son las carreras limpias que permite el lanzador cada 9 entradas, un partido completo. Las carreras limpias no incluyen las que llegan por errores de la defensa. El <strong>WHIP</strong> cuenta cuántos bateadores deja embasarse por hits o bases por bolas en cada entrada.</p>
+<p>Ojo con las entradas: en las estadísticas, «180.1» no es 180,1 sino 180 entradas y 1 out, es decir, 180 y un tercio. Por eso la calculadora pide los outs aparte y los convierte en tercios.</p>
+<h2>Ejemplo</h2>
+<p>Un lanzador con 180 entradas, 60 carreras limpias, 160 hits, 50 bases por bolas y 190 ponches tiene una efectividad de 9 × 60 ÷ 180 = <strong>3,00</strong>, un WHIP de 210 ÷ 180 = 1,17 y 9,5 ponches por cada 9 entradas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>En las Grandes Ligas, una efectividad por debajo de 3,00 es excelente y alrededor de 4,00 es la media habitual. Un WHIP por debajo de 1,10 es de élite y por encima de 1,40 es flojo. Con pocas entradas (un relevista o el inicio de la temporada) los números cambian mucho de un partido a otro.</p>
+""",
+        "faq": [
+            ("¿Cómo se calcula la efectividad de un pitcher?", "Multiplicando las carreras limpias por 9 y dividiendo entre las entradas lanzadas. Con 60 carreras limpias en 180 entradas, la efectividad es 3,00."),
+            ("¿Qué significa 6.2 entradas lanzadas?", "6 entradas completas y 2 outs, es decir, 6 entradas y dos tercios (6,67 en decimal), no 6,2."),
+            ("¿Qué es el WHIP?", "Los hits más las bases por bolas que permite un lanzador por cada entrada. Cuanto más bajo, menos corredores deja llegar a base."),
+        ],
+        "relacionadas": ["promedio-bateo-beisbol", "expectativa-pitagorica-victorias", "velocidad-saque-radar", "clasificacion-liga-puntos"],
+    },
 ]

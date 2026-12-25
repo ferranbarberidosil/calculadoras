@@ -5619,4 +5619,44 @@ return r;
         ],
         "relacionadas": ["horno-convencional-ventilador", "coste-cocinar-induccion-gas", "consumo-electrodomesticos", "precio-hora-luz"],
     },
+    {
+        "slug": "consumo-plancha-ropa-anual",
+        "titulo": "Cuánta luz gasta la plancha",
+        "titulo_seo": "Consumo de la plancha de ropa o del centro de planchado por hora y al año",
+        "categoria": "tecnologia-e-informatica",
+        "descripcion": "Calcula los kWh y el coste de planchar con una plancha de vapor o un centro de planchado según la potencia, las horas a la semana y el termostato.",
+        "palabras": ["cuanto gasta una plancha", "consumo plancha de ropa", "cuanto gasta planchar una hora", "centro de planchado consumo", "plancha 2400w consumo", "gasto luz planchar"],
+        "intro": "Pon la potencia de la plancha (en la base o la caja, suele estar entre 2.000 y 3.000 W) y las horas que planchas a la semana. El termostato apaga la resistencia cuando la suela llega a la temperatura: indica qué parte del tiempo calienta de verdad.",
+        "campos": [
+            {"id": "w", "etiqueta": "Potencia de la plancha", "valor": 2200, "paso": "any", "min": 0, "unidad": "W"},
+            {"id": "f", "etiqueta": "Parte del tiempo que calienta la resistencia", "valor": 50, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "h", "etiqueta": "Horas de planchado a la semana", "valor": 2, "paso": "any", "min": 0, "unidad": "h"},
+            {"id": "p", "etiqueta": "Precio de la luz", "valor": 0.15, "paso": "any", "min": 0, "unidad": "€/kWh"},
+        ],
+        "calculo": r"""
+if (!(v.w > 0)) return "Pon la potencia de la plancha en vatios.";
+if (!(v.f > 0) || v.f > 100) return "Pon qué parte del tiempo calienta, entre 1 y 100 %.";
+if (!(v.h > 0)) return "Pon las horas que planchas a la semana.";
+var kh = v.w / 1000 * v.f / 100, ks = kh * v.h, ka = ks * 52;
+var r = [["Consumo al año (kWh)", ka, "num"], ["Consumo por hora de planchado (kWh)", kh, "num"], ["Consumo a la semana (kWh)", ks, "num"]];
+if (v.p > 0) r.push(["Coste por hora", kh * v.p, "eur"], ["Coste al mes", ka * v.p / 12, "eur"], ["Coste al año", ka * v.p, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La plancha calienta la suela con una resistencia. Al principio funciona a toda potencia y, cuando llega a la temperatura elegida, el termostato la va encendiendo y apagando (es la luz que se enciende y se apaga). Por eso gasta menos que su potencia máxima:</p>
+<code class="formula">kWh por hora = vatios ÷ 1.000 × parte del tiempo que calienta<br>kWh al año = kWh por hora × horas a la semana × 52</code>
+<p>Con mucho vapor, la plancha calienta más tiempo porque convertir el agua en vapor también gasta energía. En un centro de planchado con calderín, la caldera funciona además mientras está encendido aunque no estés planchando.</p>
+<h2>Ejemplo</h2>
+<p>Una plancha de 2.200 W que calienta la mitad del tiempo gasta 1,1 kWh por hora de planchado. Con 2 horas a la semana son 114 kWh al año, <strong>unos 17 €</strong> a 0,15 €/kWh.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Planchar gasta poco comparado con la calefacción o el agua caliente, pero se puede ahorrar planchando toda la ropa de una vez (el calentamiento inicial se repite menos), empezando por las prendas que necesitan menos temperatura y apagándola unos minutos antes de acabar para aprovechar el calor de la suela.</p>
+""",
+        "faq": [
+            ("¿Cuánto gasta una plancha en una hora?", "Una plancha de 2.200 W gasta entre 1 y 1,5 kWh por hora según el vapor y la temperatura: de 0,15 a 0,23 € a 0,15 €/kWh."),
+            ("¿Gasta más un centro de planchado que una plancha?", "Suele tener más potencia y su caldera calienta todo el rato que está encendido, pero plancha más rápido. Por hora gasta algo más; por prenda puede quedar parecido."),
+            ("¿Cómo gastar menos al planchar?", "Planchar todo de una vez, ordenar las prendas de menos a más temperatura, no usar más vapor del necesario y apagar la plancha un poco antes de terminar."),
+        ],
+        "relacionadas": ["consumo-electrodomesticos", "precio-hora-luz", "consumo-secador-pelo-anual", "coste-lavadora-por-lavado"],
+    },
 ]
