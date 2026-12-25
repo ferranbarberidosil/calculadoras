@@ -5114,4 +5114,93 @@ return [["Longitud de onda (m)", L, "num"], ["Velocidad de la ola (m/s)", c, "nu
         ],
         "relacionadas": ["frecuencia-longitud-onda", "ondas-estacionarias-cuerda", "efecto-doppler", "movimiento-armonico-simple"],
     },
+    {
+        "slug": "velocidad-maxima-curva-peralte",
+        "titulo": "Calculadora de velocidad máxima en una curva con peralte",
+        "titulo_seo": "Velocidad máxima en una curva según el radio, el peralte y el rozamiento",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la velocidad máxima a la que se puede tomar una curva sin derrapar según su radio, el peralte y el coeficiente de rozamiento entre ruedas y suelo.",
+        "palabras": ["velocidad maxima curva peralte", "curva peraltada fisica", "velocidad maxima en una curva", "peralte y rozamiento formula", "velocidad curva sin rozamiento", "fuerza centripeta curva coche"],
+        "intro": "Pon el radio de la curva, su peralte (la inclinación hacia el interior, en % o en grados) y el coeficiente de rozamiento: unos 0,7 en asfalto seco, 0,4 mojado y 0,1 con hielo. Es un ejercicio de física: en carretera manda siempre la señal de velocidad.",
+        "campos": [
+            {"id": "r", "etiqueta": "Radio de la curva", "valor": 100, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "u", "etiqueta": "Unidad del peralte", "tipo": "opciones", "valor": "pct",
+             "opciones": [("pct", "Porcentaje (%)"), ("deg", "Grados (°)")]},
+            {"id": "p", "etiqueta": "Peralte", "valor": 6, "paso": "any", "min": 0,
+             "segun": {"u": {"pct": "Peralte (%)", "deg": "Peralte (°)"}}},
+            {"id": "mu", "etiqueta": "Coeficiente de rozamiento", "valor": 0.7, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.r > 0)) return "Pon el radio de la curva en metros.";
+if (!(v.p >= 0)) return "Pon el peralte (0 si la curva es plana).";
+if (!(v.mu >= 0)) return "Pon el coeficiente de rozamiento.";
+var t = v.u == "deg" ? Math.tan(v.p * Math.PI / 180) : v.p / 100;
+if (v.u == "deg" && v.p >= 90) return "El peralte en grados tiene que ser menor de 90.";
+var g = 9.81, d = 1 - v.mu * t, v0 = Math.sqrt(v.r * g * t);
+var r = [];
+if (d <= 0) r.push(["Velocidad máxima", "Sin límite teórico: con este peralte y rozamiento no derrapa hacia fuera", "texto"]);
+else { var vm = Math.sqrt(v.r * g * (t + v.mu) / d); r.push(["Velocidad máxima (km/h)", vm * 3.6, "num"], ["Velocidad máxima (m/s)", vm, "num"]); }
+r.push(["Velocidad ideal sin necesidad de rozamiento (km/h)", v0 * 3.6, "num"], ["Ángulo del peralte (°)", Math.atan(t) * 180 / Math.PI, "num"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Para girar, el coche necesita una fuerza centrípeta m·v²/r hacia el centro de la curva. La ponen la inclinación del peralte (una parte de la fuerza normal) y el rozamiento de los neumáticos. Igualando fuerzas a la velocidad límite, con θ el ángulo del peralte y μ el coeficiente de rozamiento:</p>
+<code class="formula">v máx = √( r · g · (tan θ + μ) ÷ (1 − μ · tan θ) )<br>v ideal sin rozamiento = √( r · g · tan θ )</code>
+<p>Un peralte del 6 % significa que la calzada sube 6 cm por cada metro en horizontal: tan θ = 0,06, unos 3,4°.</p>
+<h2>Ejemplo</h2>
+<p>Curva de 100 m de radio, peralte del 6 % y asfalto seco (μ = 0,7): v máx = √(100 × 9,81 × 0,76 ÷ 0,958) = 27,9 m/s, <strong>unos 100 km/h</strong>. Con el asfalto mojado (μ = 0,4) baja a unos 77 km/h, y con hielo (μ = 0,1) a unos 45 km/h.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Es el límite físico ideal: el agarre real depende de los neumáticos, la carga, los baches y la frenada, y el margen de seguridad debe ser amplio. Por eso las curvas se señalizan con velocidades muy inferiores. La «velocidad ideal» es aquella a la que el peralte basta por sí solo para girar, como en los velódromos y los circuitos ovalados.</p>
+""",
+        "faq": [
+            ("¿Qué es el peralte de una curva?", "La inclinación de la calzada hacia el interior de la curva. Ayuda a girar porque parte del peso empuja el vehículo hacia el centro."),
+            ("¿Por qué la lluvia reduce tanto la velocidad máxima en una curva?", "Porque el coeficiente de rozamiento baja de unos 0,7 a unos 0,4 y la velocidad máxima depende de su raíz cuadrada: se pierde casi una cuarta parte."),
+            ("¿Influye la masa del coche?", "En el modelo ideal no: la masa aparece en todas las fuerzas y se simplifica. En la realidad, un vehículo cargado frena y agarra algo peor."),
+        ],
+        "relacionadas": ["fuerza-centripeta", "plano-inclinado-rozamiento", "distancia-de-frenado", "segunda-ley-newton"],
+    },
+    {
+        "slug": "profundidad-maxima-nitrox",
+        "titulo": "Calculadora de profundidad máxima con nitrox (MOD)",
+        "titulo_seo": "Profundidad máxima operativa (MOD) del nitrox, mejor mezcla y profundidad equivalente",
+        "categoria": "ciencia",
+        "descripcion": "Calcula la profundidad máxima operativa (MOD) de una mezcla nitrox, la mejor mezcla para una profundidad y la profundidad equivalente de aire (EAD).",
+        "palabras": ["profundidad maxima nitrox", "mod nitrox calculo", "nitrox 32 profundidad maxima", "mejor mezcla nitrox", "presion parcial oxigeno buceo", "profundidad equivalente aire ead"],
+        "intro": "Pon el porcentaje de oxígeno de la mezcla (21 % el aire, 32 % el EAN32) y la presión parcial de oxígeno máxima que quieres respetar: 1,4 bar es el límite de trabajo habitual y 1,6 bar el de contingencia. Para la mejor mezcla y la EAD, pon también la profundidad prevista. Bucear con nitrox exige formación específica.",
+        "campos": [
+            {"id": "o", "etiqueta": "Oxígeno en la mezcla", "valor": 32, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "pp", "etiqueta": "Presión parcial de oxígeno máxima", "valor": 1.4, "paso": "any", "min": 0, "unidad": "bar"},
+            {"id": "d", "etiqueta": "Profundidad prevista de la inmersión", "valor": 25, "paso": "any", "min": 0, "unidad": "m"},
+        ],
+        "calculo": r"""
+if (!(v.o > 0) || v.o > 100) return "Pon el oxígeno de la mezcla entre 1 y 100 %.";
+if (!(v.pp > 0)) return "Pon la presión parcial de oxígeno máxima, por ejemplo 1,4 bar.";
+var f = v.o / 100, mod = 10 * (v.pp / f - 1);
+var r = [["Profundidad máxima operativa (m)", mod > 0 ? mod : 0, "num"], ["Profundidad máxima con 1,6 bar de contingencia (m)", Math.max(0, 10 * (1.6 / f - 1)), "num"]];
+if (v.d > 0) {
+  var P = v.d / 10 + 1;
+  r.push(["Mejor mezcla para esa profundidad (% de O₂)", Math.min(100, v.pp / P * 100), "pct"], ["Presión parcial de O₂ a esa profundidad (bar)", f * P, "num"]);
+  if (f < 1) r.push(["Profundidad equivalente de aire, EAD (m)", Math.max(0, (v.d + 10) * (1 - f) / 0.79 - 10), "num"]);
+  if (v.d > mod) r.push(["Aviso", "La profundidad prevista supera la máxima de la mezcla", "texto"]);
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Al bajar, la presión aumenta 1 bar por cada 10 m de agua de mar, y la presión parcial del oxígeno que respiras crece con ella. Por encima de cierto valor el oxígeno puede ser tóxico para el sistema nervioso, así que cada mezcla tiene una profundidad máxima:</p>
+<code class="formula">MOD = 10 × (pO₂ máxima ÷ fracción de O₂ − 1)<br>mejor mezcla = pO₂ máxima ÷ (profundidad ÷ 10 + 1)<br>EAD = (profundidad + 10) × (1 − fracción de O₂) ÷ 0,79 − 10</code>
+<p>La EAD es la profundidad a la que el aire tendría el mismo nitrógeno que tu mezcla. Se usa con las tablas de aire para calcular la descompresión y es la ventaja del nitrox: menos nitrógeno, más tiempo sin paradas.</p>
+<h2>Ejemplo</h2>
+<p>Con EAN32 y 1,4 bar: MOD = 10 × (1,4 ÷ 0,32 − 1) = <strong>33,75 m</strong> (40 m con 1,6 bar). A 25 m la mejor mezcla sería 1,4 ÷ 3,5 = 40 % de oxígeno, y con EAN32 la profundidad equivalente de aire es (25 + 10) × 0,68 ÷ 0,79 − 10 = 20,1 m.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Usa la fórmula de 10 m por bar, la de agua salada; en agua dulce la profundidad real sería algo mayor, pero es más prudente no aprovecharla. Analiza siempre tu botella antes de bucear, márcala con su MOD y respeta los límites de tu certificación y de tu ordenador. Esta calculadora sirve para estudiar y planificar, no sustituye la formación.</p>
+""",
+        "faq": [
+            ("¿Cuál es la profundidad máxima con nitrox 32?", "Con una presión parcial de oxígeno de 1,4 bar, 33,75 m (en la práctica se redondea a 33 m). Con 1,6 bar de contingencia, 40 m."),
+            ("¿Y con aire normal?", "El aire tiene un 21 % de oxígeno: con 1,4 bar su límite por oxígeno está en 56,7 m, muy por debajo de lo que limita la narcosis del nitrógeno."),
+            ("¿Por qué 1,4 bar de presión parcial?", "Es el límite de trabajo que recomiendan la mayoría de agencias de buceo recreativo; 1,6 bar se reserva para la parte de la inmersión con poco esfuerzo, como una parada."),
+        ],
+        "relacionadas": ["lastre-plomos-buceo", "presion-hidrostatica", "ley-de-dalton-presiones-parciales", "ley-de-henry-solubilidad"],
+    },
 ]

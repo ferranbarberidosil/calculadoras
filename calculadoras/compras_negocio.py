@@ -4674,4 +4674,47 @@ return r;
         ],
         "relacionadas": ["rentabilidad-airbnb", "utilizacion-capacidad-produccion", "ticket-medio", "break-even-restaurante"],
     },
+    {
+        "slug": "coste-total-propiedad",
+        "titulo": "Calculadora del coste total de propiedad (TCO)",
+        "titulo_seo": "Coste total de propiedad (TCO) de una máquina o un equipo: por año y por uso",
+        "categoria": "compras-y-negocio",
+        "descripcion": "Calcula el coste total de tener una máquina, un ordenador o un vehículo durante su vida útil, con compra, mantenimiento, energía y valor de reventa.",
+        "palabras": ["coste total de propiedad", "tco calculo", "total cost of ownership", "coste real de una maquina", "coste por uso equipo", "comparar coste total dos equipos"],
+        "intro": "Pon lo que cuesta el equipo, los años que lo vas a usar, lo que esperas sacar al venderlo y los gastos de cada año. Sirve para comparar dos opciones: a veces la más barata al comprar es la más cara al final.",
+        "campos": [
+            {"id": "c", "etiqueta": "Precio de compra e instalación", "valor": 1200, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "n", "etiqueta": "Años de uso", "valor": 5, "paso": "any", "min": 0, "unidad": "años"},
+            {"id": "res", "etiqueta": "Valor de reventa al final", "valor": 200, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "m", "etiqueta": "Mantenimiento y reparaciones al año", "valor": 80, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "e", "etiqueta": "Energía, combustible y consumibles al año", "valor": 60, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "o", "etiqueta": "Otros gastos al año (seguro, licencias…)", "valor": 0, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "u", "etiqueta": "Usos, horas o kilómetros al año (opcional)", "valor": 250, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.c > 0)) return "Pon el precio de compra.";
+if (!(v.n > 0)) return "Pon los años que vas a usar el equipo.";
+var res = v.res > 0 ? v.res : 0, an = (v.m > 0 ? v.m : 0) + (v.e > 0 ? v.e : 0) + (v.o > 0 ? v.o : 0);
+var tco = v.c - res + an * v.n;
+var r = [["Coste total de propiedad", tco, "eur"], ["Coste por año", tco / v.n, "eur"], ["Coste por mes", tco / v.n / 12, "eur"], ["Pérdida de valor (compra − reventa)", v.c - res, "eur"], ["Gastos de uso en todos los años", an * v.n, "eur"], ["Parte del total que es la compra", (v.c - res) / tco * 100, "pct"]];
+if (v.u > 0) r.splice(3, 0, ["Coste por uso, hora o km", tco / (v.u * v.n), "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El coste total de propiedad (en inglés, <em>total cost of ownership</em> o TCO) suma todo lo que pagas por tener un bien mientras lo usas, no solo el precio de compra:</p>
+<code class="formula">TCO = precio de compra − valor de reventa + años × (mantenimiento + energía + otros gastos anuales)<br>coste por uso = TCO ÷ (usos al año × años)</code>
+<p>Es un cálculo sencillo, sin inflación ni intereses. Si vas a financiar la compra, suma también los intereses del préstamo al precio.</p>
+<h2>Ejemplo</h2>
+<p>Una máquina de 1.200 € que se usa 5 años, se revende por 200 € y gasta 80 € de mantenimiento y 60 € de energía al año cuesta 1.200 − 200 + 5 × 140 = <strong>1.700 €</strong>: 340 € al año. Con 250 usos al año, cada uso sale a 1,36 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Haz el cálculo con cada opción que dudes y compara el coste por año o por uso. Un equipo más caro pero más eficiente, más duradero o que se revende mejor suele salir a cuenta cuando se usa mucho. Si el resultado por uso es alto, puede compensar más alquilar o contratar el servicio.</p>
+""",
+        "faq": [
+            ("¿Qué incluye el coste total de propiedad?", "La compra y la instalación, el mantenimiento, las reparaciones, la energía o el combustible, los consumibles, los seguros y licencias, y se resta lo que recuperas al venderlo."),
+            ("¿Para qué sirve el TCO?", "Para comparar opciones por lo que cuestan de verdad durante toda su vida, y no solo por el precio de la etiqueta."),
+            ("¿Cómo estimo el valor de reventa?", "Mira lo que se paga en el mercado de segunda mano por equipos parecidos con los años que tendrá el tuyo. Si no lo vas a vender, pon 0."),
+        ],
+        "relacionadas": ["coste-unitario-produccion", "precio-hora-maquina", "periodo-recuperacion-payback", "coste-por-uso"],
+    },
 ]

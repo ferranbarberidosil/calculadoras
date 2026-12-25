@@ -5147,4 +5147,50 @@ return r;
         ],
         "relacionadas": ["hectareas-metros", "rendimiento-cosecha-hectarea", "densidad-siembra-cultivos", "purin-dosis-hectarea"],
     },
+    {
+        "slug": "litros-estanque-jardin",
+        "titulo": "Calculadora de litros de un estanque de jardín",
+        "titulo_seo": "Cuántos litros tiene un estanque de jardín y qué lámina impermeable necesita",
+        "categoria": "jardin-y-campo",
+        "descripcion": "Calcula los litros de agua de un estanque de jardín rectangular, redondo u ovalado y las medidas de la lámina impermeable (EPDM o PVC) que hay que comprar.",
+        "palabras": ["litros estanque jardin", "cuantos litros tiene mi estanque", "volumen estanque", "medidas lamina estanque", "lamina epdm estanque calcular", "estanque peces litros"],
+        "intro": "Elige la forma del estanque y pon el largo, el ancho (o el diámetro) y la profundidad media: si tiene escalones o el fondo es inclinado, usa una media aproximada. Pon también cuánto quieres que sobresalga la lámina por el borde para fijarla.",
+        "campos": [
+            {"id": "f", "etiqueta": "Forma", "tipo": "opciones", "valor": "rect",
+             "opciones": [("rect", "Rectangular"), ("ovalo", "Ovalada"), ("circ", "Redonda")]},
+            {"id": "l", "etiqueta": "Largo", "valor": 3, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"f": {"circ": "Diámetro"}}},
+            {"id": "a", "etiqueta": "Ancho", "valor": 2, "paso": "any", "min": 0, "unidad": "m",
+             "segun": {"f": {"circ": None}}},
+            {"id": "p", "etiqueta": "Profundidad media", "valor": 0.8, "paso": "any", "min": 0, "unidad": "m"},
+            {"id": "b", "etiqueta": "Margen de lámina en el borde, a cada lado", "valor": 30, "paso": "any", "min": 0, "unidad": "cm"},
+        ],
+        "calculo": r"""
+if (!(v.l > 0)) return v.f == "circ" ? "Pon el diámetro del estanque." : "Pon el largo del estanque.";
+var a = v.f == "circ" ? v.l : v.a;
+if (!(a > 0)) return "Pon el ancho del estanque.";
+if (!(v.p > 0)) return "Pon la profundidad media.";
+var s = v.f == "rect" ? v.l * a : Math.PI / 4 * v.l * a;
+var m3 = s * v.p, b = (v.b > 0 ? v.b : 0) / 100;
+var ll = v.l + 2 * v.p + 2 * b, la = a + 2 * v.p + 2 * b;
+return [["Litros de agua", m3 * 1000, "num"], ["Volumen (m³)", m3, "num"], ["Superficie del agua (m²)", s, "num"], ["Largo de la lámina (m)", ll, "num"], ["Ancho de la lámina (m)", la, "num"], ["Lámina necesaria (m²)", ll * la, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El volumen es la superficie del agua por la profundidad media. Una forma ovalada se calcula como una elipse y una redonda como un círculo:</p>
+<code class="formula">rectangular: largo × ancho × profundidad<br>ovalada o redonda: π ÷ 4 × largo × ancho × profundidad<br>litros = m³ × 1.000</code>
+<p>La lámina tiene que cubrir el fondo y subir por las paredes, así que a cada medida se le suma dos veces la profundidad máxima y el margen que queda enterrado o bajo las piedras del borde:</p>
+<code class="formula">largo de lámina = largo + 2 × profundidad + 2 × margen</code>
+<h2>Ejemplo</h2>
+<p>Un estanque rectangular de 3 × 2 m y 0,8 m de profundidad media tiene 3 × 2 × 0,8 = 4,8 m³, <strong>4.800 litros</strong>. Con 30 cm de margen, la lámina debe medir 5,2 × 4,2 m, unos 21,8 m².</p>
+<h2>Cómo interpretarlo</h2>
+<p>Con los litros puedes elegir la bomba y el filtro (suelen recomendarse para mover todo el volumen cada una o dos horas si hay peces) y calcular la dosis de los tratamientos para el agua. Si el fondo tiene escalones o zonas más hondas, en la lámina usa la profundidad máxima y no la media, y compra un poco de más: es mejor recortar que quedarse corto.</p>
+""",
+        "faq": [
+            ("¿Cómo sé cuántos litros tiene mi estanque?", "Multiplica la superficie por la profundidad media en metros y por 1.000. Otra forma es leer el contador del agua antes y después de llenarlo."),
+            ("¿Qué tamaño de lámina necesito para mi estanque?", "Largo y ancho más dos veces la profundidad máxima y unos 30 cm de margen por cada lado para fijarla al borde."),
+            ("¿Cuánta profundidad necesita un estanque con peces?", "Como orientación, al menos 60 a 80 cm en alguna zona para que los peces resistan el calor del verano y las heladas del invierno."),
+        ],
+        "relacionadas": ["estanque-bomba-caudal", "litros-piscina", "deposito-agua-lluvia", "metros-cubicos-litros"],
+    },
 ]

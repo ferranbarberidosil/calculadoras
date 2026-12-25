@@ -4798,4 +4798,38 @@ return [["Quilates (ct)", ct, "num"], ["Gramos", ct * 0.2, "num"], ["Miligramos"
         ],
         "relacionadas": ["valor-oro-gramos", "onzas-troy-a-gramos", "kg-libras", "onzas-gramos"],
     },
+    {
+        "slug": "pulgadas-cubicas-a-cc",
+        "titulo": "Conversor de pulgadas cúbicas a centímetros cúbicos (cilindrada)",
+        "titulo_seo": "Pulgadas cúbicas (CID) a cc y litros: cilindrada de motores americanos",
+        "categoria": "conversores",
+        "descripcion": "Convierte la cilindrada de un motor de pulgadas cúbicas (CID) a centímetros cúbicos y litros, y al revés. Por ejemplo, un V8 de 350 pulgadas cúbicas.",
+        "palabras": ["pulgadas cubicas a cc", "cid a litros", "350 pulgadas cubicas a litros", "cilindrada pulgadas cubicas", "cc a pulgadas cubicas", "cubic inches a cc"],
+        "intro": "Elige la unidad que tienes y pon la cilindrada. Los motores americanos clásicos se anuncian en pulgadas cúbicas (CID o «cubic inches»), como el V8 «350» o el «427».",
+        "campos": [
+            {"id": "de", "etiqueta": "Lo que tengo", "tipo": "opciones", "valor": "ci",
+             "opciones": [("ci", "Pulgadas cúbicas (CID)"), ("cc", "Centímetros cúbicos (cc)"), ("l", "Litros")]},
+            {"id": "x", "etiqueta": "Cilindrada", "valor": 350, "paso": "any", "min": 0},
+        ],
+        "calculo": r"""
+if (!(v.x > 0)) return "Pon la cilindrada que quieres convertir.";
+var k = 16.387064, cc = v.de == "ci" ? v.x * k : (v.de == "l" ? v.x * 1000 : v.x);
+return [["Centímetros cúbicos (cc)", cc, "num"], ["Litros", cc / 1000, "num"], ["Pulgadas cúbicas (CID)", cc / k, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Una pulgada mide exactamente 2,54 cm, así que una pulgada cúbica es 2,54³ = 16,387064 cm³. Un centímetro cúbico es un mililitro, y 1.000 cc son un litro:</p>
+<code class="formula">cc = pulgadas cúbicas × 16,387064<br>pulgadas cúbicas = cc ÷ 16,387064 · litros = cc ÷ 1.000</code>
+<h2>Ejemplo</h2>
+<p>El V8 «small block» de 350 pulgadas cúbicas tiene 350 × 16,387 = <strong>5.735,5 cc</strong>, y por eso se conoce como 5.7. Un motor de 2.000 cc son 122 pulgadas cúbicas.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Los fabricantes redondean: un motor anunciado como 5.7 o 5.0 puede tener algún centímetro cúbico más o menos. Para la ficha técnica o la documentación del vehículo usa siempre la cilindrada exacta en cm³ que figura en ella.</p>
+""",
+        "faq": [
+            ("¿Cuántos cc tiene una pulgada cúbica?", "16,387 centímetros cúbicos exactos (16,387064)."),
+            ("¿Cuántos litros son 350 pulgadas cúbicas?", "5,74 litros, que se redondean a 5.7."),
+            ("¿Qué significa CID?", "«Cubic Inch Displacement», la cilindrada en pulgadas cúbicas, usada sobre todo por los fabricantes estadounidenses."),
+        ],
+        "relacionadas": ["kw-a-cv", "par-motor-nm-kgm", "cm-pulgadas", "metros-cubicos-litros"],
+    },
 ]
