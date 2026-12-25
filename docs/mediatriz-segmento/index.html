@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediatriz de un segmento: ecuación a partir de dos puntos | TodoCalcula</title>
+<meta name="description" content="Calcula la ecuación de la mediatriz del segmento que une dos puntos, en forma general y explícita, con el punto medio y la pendiente.">
+<link rel="canonical" href="https://todocalcula.es/mediatriz-segmento/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mediatriz de un segmento: ecuación a partir de dos puntos | TodoCalcula">
+<meta property="og:description" content="Calcula la ecuación de la mediatriz del segmento que une dos puntos, en forma general y explícita, con el punto medio y la pendiente.">
+<meta property="og:url" content="https://todocalcula.es/mediatriz-segmento/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de la mediatriz de un segmento", "url": "https://todocalcula.es/mediatriz-segmento/", "description": "Calcula la ecuación de la mediatriz del segmento que une dos puntos, en forma general y explícita, con el punto medio y la pendiente.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué diferencia hay entre mediatriz y mediana?", "acceptedAnswer": {"@type": "Answer", "text": "La mediatriz es una recta perpendicular a un segmento por su punto medio. La mediana de un triángulo une un vértice con el punto medio del lado opuesto y no tiene por qué ser perpendicular."}}, {"@type": "Question", "name": "¿Por qué la ecuación no sale simplificada?", "acceptedAnswer": {"@type": "Answer", "text": "Se puede dividir entera por cualquier número y sigue siendo la misma recta: 4x + 4y − 28 = 0 es igual que x + y − 7 = 0."}}, {"@type": "Question", "name": "¿Para qué sirve la mediatriz?", "acceptedAnswer": {"@type": "Answer", "text": "Para encontrar puntos que estén a la misma distancia de otros dos, como el centro de una circunferencia que pasa por tres puntos."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de la mediatriz de un segmento", "item": "https://todocalcula.es/mediatriz-segmento/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora de la mediatriz de un segmento</span></nav>
+  <h1>Calculadora de la mediatriz de un segmento</h1>
+  <p class="intro">Escribe las coordenadas de los dos extremos del segmento. Te damos la recta que lo corta por la mitad y en ángulo recto.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="x1"><span class="et">Coordenada x del primer punto</span><input type="number" inputmode="decimal" step="any" id="x1" name="x1" value="1"></label><label class="campo" for="y1"><span class="et">Coordenada y del primer punto</span><input type="number" inputmode="decimal" step="any" id="y1" name="y1" value="2"></label><label class="campo" for="x2"><span class="et">Coordenada x del segundo punto</span><input type="number" inputmode="decimal" step="any" id="x2" name="x2" value="5"></label><label class="campo" for="y2"><span class="et">Coordenada y del segundo punto</span><input type="number" inputmode="decimal" step="any" id="y2" name="y2" value="6"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La mediatriz de un segmento es la recta perpendicular que pasa por su punto medio. También es el conjunto de puntos que están a la misma distancia de los dos extremos A(x₁, y₁) y B(x₂, y₂). Si igualas esas dos distancias y simplificas, sale:</p>
+<code class="formula">(x₂ − x₁)·x + (y₂ − y₁)·y − [(x₂² − x₁²) + (y₂² − y₁²)] ÷ 2 = 0</code>
+<p>El punto medio es ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2) y la pendiente de la mediatriz es la del segmento invertida y cambiada de signo.</p>
+<h2>Ejemplo</h2>
+<p>Entre A(1, 2) y B(5, 6): 4x + 4y − [(25 − 1) + (36 − 4)] ÷ 2 = 0, es decir, 4x + 4y − 28 = 0, o <strong>y = −x + 7</strong>. El punto medio (3, 4) cumple la ecuación: 3 + 4 = 7.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cualquier punto de la mediatriz está igual de lejos de A que de B. Por eso las mediatrices de los tres lados de un triángulo se cortan en el circuncentro, el centro de la circunferencia que pasa por los tres vértices. Si el segmento es horizontal, la mediatriz es vertical, y al revés.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué diferencia hay entre mediatriz y mediana?</summary><p>La mediatriz es una recta perpendicular a un segmento por su punto medio. La mediana de un triángulo une un vértice con el punto medio del lado opuesto y no tiene por qué ser perpendicular.</p></details><details><summary>¿Por qué la ecuación no sale simplificada?</summary><p>Se puede dividir entera por cualquier número y sigue siendo la misma recta: 4x + 4y − 28 = 0 es igual que x + y − 7 = 0.</p></details><details><summary>¿Para qué sirve la mediatriz?</summary><p>Para encontrar puntos que estén a la misma distancia de otros dos, como el centro de una circunferencia que pasa por tres puntos.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../recta-paralela-perpendicular/"><strong>Calculadora de la recta paralela y perpendicular por un punto</strong><span>Calcula la ecuación de la recta paralela y de la perpendicular a una recta dada que pasan por un punto, en forma general y explícita.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../ecuacion-de-la-recta/"><strong>Ecuación de la recta que pasa por dos puntos</strong><span>Calcula la ecuación de la recta que pasa por dos puntos: pendiente, ordenada en el origen, forma explícita y general, y ángulo.</span></a><a class="tarjeta" href="../circunferencia-tres-puntos/"><strong>Ecuación de la circunferencia que pasa por tres puntos</strong><span>Calcula el centro, el radio y la ecuación (reducida y general) de la circunferencia que pasa por tres puntos del plano.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "x1", "tipo": "numero"}, {"id": "y1", "tipo": "numero"}, {"id": "x2", "tipo": "numero"}, {"id": "y2", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x1 = +v.x1 || 0, y1 = +v.y1 || 0, x2 = +v.x2 || 0, y2 = +v.y2 || 0;
+if (x1 === x2 && y1 === y2) return "Los dos puntos son el mismo: no hay segmento.";
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var gen = function (a, b, c) {
+  if (a < 0 || (a === 0 && b < 0)) { a = -a; b = -b; c = -c; }
+  var s = "", t = function (k, l) { if (Math.abs(k) < 1e-12) return; var abs = Math.abs(k); s += (s ? (k < 0 ? " − " : " + ") : (k < 0 ? "−" : "")) + (l && Math.abs(abs - 1) < 1e-12 ? "" : f(abs)) + l; };
+  t(a, "x"); t(b, "y"); t(c, ""); return s + " = 0";
+};
+var a = x2 - x1, b = y2 - y1, c = -((x2 * x2 - x1 * x1) + (y2 * y2 - y1 * y1)) / 2;
+var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ex;
+if (Math.abs(b) < 1e-12) ex = "x = " + f(mx).replace("-", "−") + " (recta vertical)";
+else {
+  var m = -a / b, n = -c / b; ex = "y = ";
+  if (Math.abs(m) > 1e-12) ex += (Math.abs(m - 1) < 1e-12 ? "" : Math.abs(m + 1) < 1e-12 ? "−" : f(m).replace("-", "−")) + "x";
+  if (Math.abs(n) > 1e-12 || Math.abs(m) <= 1e-12) ex += (Math.abs(m) > 1e-12 ? (n < 0 ? " − " : " + ") + f(Math.abs(n)) : f(n).replace("-", "−"));
+}
+return [["Mediatriz (forma general)", gen(a, b, c), "texto"], ["Mediatriz (forma explícita)", ex, "texto"], ["Punto medio del segmento", "(" + f(mx).replace("-", "−") + "; " + f(my).replace("-", "−") + ")", "texto"], ["Pendiente de la mediatriz", Math.abs(b) < 1e-12 ? "No tiene (vertical)" : f(-a / b).replace("-", "−"), "texto"], ["Longitud del segmento", Math.sqrt(a * a + b * b), "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

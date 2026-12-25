@@ -23,13 +23,8 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] coste-importacion-producto — (aplazada el 2026-12-23: la UE está cambiando la exención de aranceles de los envíos de menos de 150 € y el arancel depende de cada partida del TARIC; mejor en una tanda dedicada) coste final de importar un producto con flete, arancel e IVA de importación (necesita fuente: TARIC y Agencia Tributaria) (compras-y-negocio)
 - [ ] tiempo-hielo-derretirse — (aplazada el 2026-12-25: el tiempo depende mucho de la forma, el viento y la superficie donde está; falta un modelo fiable) cuánto tarda en derretirse un bloque o una bolsa de hielo según la temperatura (ciencia)
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
-- [ ] mediatriz-segmento — ecuación de la mediatriz del segmento entre dos puntos (matematicas)
-- [ ] punto-simetrico — punto simétrico respecto de otro punto o de una recta (matematicas)
-- [ ] area-superficie-cilindro — área lateral, área total y volumen de un cilindro (matematicas)
 - [ ] coste-inventario-obsoleto — pérdida por stock obsoleto y provisión necesaria (compras-y-negocio)
 - [ ] coste-transporte-por-palet — coste de transporte por palet, por kilo y por unidad (compras-y-negocio)
-- [ ] circuncentro-incentro-triangulo — circuncentro, incentro y radios de las circunferencias inscrita y circunscrita de un triángulo (matematicas)
-- [ ] poliedros-regulares — área y volumen del tetraedro, octaedro, dodecaedro e icosaedro regulares (matematicas)
 - [ ] volumen-ortoedro-diagonal — volumen, área y diagonal de un ortoedro (caja rectangular) (matematicas)
 - [ ] toro-volumen-superficie — volumen y superficie de un toro (donut) (matematicas)
 - [ ] area-cuadrilatero-cuatro-lados — área de un cuadrilátero con sus cuatro lados y un ángulo o diagonal (matematicas)
@@ -41,6 +36,11 @@ Formato: `- [ ] slug — idea (categoría)`
 
 ## Hechas
 
+- [x] mediatriz-segmento — publicada el 2026-12-25
+- [x] punto-simetrico — publicada el 2026-12-25
+- [x] area-superficie-cilindro — publicada el 2026-12-25
+- [x] circuncentro-incentro-triangulo — publicada el 2026-12-25
+- [x] poliedros-regulares — publicada el 2026-12-25
 - [x] angulo-entre-dos-rectas — publicada el 2026-12-25
 - [x] baricentro-triangulo — publicada el 2026-12-25
 - [x] desviacion-media-absoluta — publicada el 2026-12-25

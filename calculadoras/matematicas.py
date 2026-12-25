@@ -6578,4 +6578,238 @@ return [["Desviación media respecto a la media", dm / N, "num"], ["Desviación 
         ],
         "relacionadas": ["desviacion-tipica", "media-mediana-moda", "coeficiente-variacion", "media-recortada"],
     },
+    {
+        "slug": "mediatriz-segmento",
+        "titulo": "Calculadora de la mediatriz de un segmento",
+        "titulo_seo": "Mediatriz de un segmento: ecuación a partir de dos puntos",
+        "categoria": "matematicas",
+        "descripcion": "Calcula la ecuación de la mediatriz del segmento que une dos puntos, en forma general y explícita, con el punto medio y la pendiente.",
+        "palabras": ["mediatriz", "mediatriz de un segmento", "ecuacion de la mediatriz", "calcular mediatriz dos puntos", "mediatriz formula", "recta mediatriz"],
+        "intro": "Escribe las coordenadas de los dos extremos del segmento. Te damos la recta que lo corta por la mitad y en ángulo recto.",
+        "campos": [
+            {"id": "x1", "etiqueta": "Coordenada x del primer punto", "valor": 1, "paso": "any"},
+            {"id": "y1", "etiqueta": "Coordenada y del primer punto", "valor": 2, "paso": "any"},
+            {"id": "x2", "etiqueta": "Coordenada x del segundo punto", "valor": 5, "paso": "any"},
+            {"id": "y2", "etiqueta": "Coordenada y del segundo punto", "valor": 6, "paso": "any"},
+        ],
+        "calculo": r"""
+var x1 = +v.x1 || 0, y1 = +v.y1 || 0, x2 = +v.x2 || 0, y2 = +v.y2 || 0;
+if (x1 === x2 && y1 === y2) return "Los dos puntos son el mismo: no hay segmento.";
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var gen = function (a, b, c) {
+  if (a < 0 || (a === 0 && b < 0)) { a = -a; b = -b; c = -c; }
+  var s = "", t = function (k, l) { if (Math.abs(k) < 1e-12) return; var abs = Math.abs(k); s += (s ? (k < 0 ? " − " : " + ") : (k < 0 ? "−" : "")) + (l && Math.abs(abs - 1) < 1e-12 ? "" : f(abs)) + l; };
+  t(a, "x"); t(b, "y"); t(c, ""); return s + " = 0";
+};
+var a = x2 - x1, b = y2 - y1, c = -((x2 * x2 - x1 * x1) + (y2 * y2 - y1 * y1)) / 2;
+var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ex;
+if (Math.abs(b) < 1e-12) ex = "x = " + f(mx).replace("-", "−") + " (recta vertical)";
+else {
+  var m = -a / b, n = -c / b; ex = "y = ";
+  if (Math.abs(m) > 1e-12) ex += (Math.abs(m - 1) < 1e-12 ? "" : Math.abs(m + 1) < 1e-12 ? "−" : f(m).replace("-", "−")) + "x";
+  if (Math.abs(n) > 1e-12 || Math.abs(m) <= 1e-12) ex += (Math.abs(m) > 1e-12 ? (n < 0 ? " − " : " + ") + f(Math.abs(n)) : f(n).replace("-", "−"));
+}
+return [["Mediatriz (forma general)", gen(a, b, c), "texto"], ["Mediatriz (forma explícita)", ex, "texto"], ["Punto medio del segmento", "(" + f(mx).replace("-", "−") + "; " + f(my).replace("-", "−") + ")", "texto"], ["Pendiente de la mediatriz", Math.abs(b) < 1e-12 ? "No tiene (vertical)" : f(-a / b).replace("-", "−"), "texto"], ["Longitud del segmento", Math.sqrt(a * a + b * b), "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La mediatriz de un segmento es la recta perpendicular que pasa por su punto medio. También es el conjunto de puntos que están a la misma distancia de los dos extremos A(x₁, y₁) y B(x₂, y₂). Si igualas esas dos distancias y simplificas, sale:</p>
+<code class="formula">(x₂ − x₁)·x + (y₂ − y₁)·y − [(x₂² − x₁²) + (y₂² − y₁²)] ÷ 2 = 0</code>
+<p>El punto medio es ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2) y la pendiente de la mediatriz es la del segmento invertida y cambiada de signo.</p>
+<h2>Ejemplo</h2>
+<p>Entre A(1, 2) y B(5, 6): 4x + 4y − [(25 − 1) + (36 − 4)] ÷ 2 = 0, es decir, 4x + 4y − 28 = 0, o <strong>y = −x + 7</strong>. El punto medio (3, 4) cumple la ecuación: 3 + 4 = 7.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cualquier punto de la mediatriz está igual de lejos de A que de B. Por eso las mediatrices de los tres lados de un triángulo se cortan en el circuncentro, el centro de la circunferencia que pasa por los tres vértices. Si el segmento es horizontal, la mediatriz es vertical, y al revés.</p>
+""",
+        "faq": [
+            ("¿Qué diferencia hay entre mediatriz y mediana?", "La mediatriz es una recta perpendicular a un segmento por su punto medio. La mediana de un triángulo une un vértice con el punto medio del lado opuesto y no tiene por qué ser perpendicular."),
+            ("¿Por qué la ecuación no sale simplificada?", "Se puede dividir entera por cualquier número y sigue siendo la misma recta: 4x + 4y − 28 = 0 es igual que x + y − 7 = 0."),
+            ("¿Para qué sirve la mediatriz?", "Para encontrar puntos que estén a la misma distancia de otros dos, como el centro de una circunferencia que pasa por tres puntos."),
+        ],
+        "relacionadas": ["recta-paralela-perpendicular", "distancia-entre-dos-puntos", "ecuacion-de-la-recta", "circunferencia-tres-puntos"],
+    },
+    {
+        "slug": "punto-simetrico",
+        "titulo": "Calculadora del punto simétrico",
+        "titulo_seo": "Punto simétrico respecto de otro punto o de una recta",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el punto simétrico de un punto respecto de otro punto (centro de simetría) o respecto de una recta Ax + By + C = 0.",
+        "palabras": ["punto simetrico", "simetrico de un punto respecto a una recta", "simetrico respecto a un punto", "simetria axial punto", "simetria central", "reflejar punto en una recta"],
+        "intro": "Elige si la simetría es respecto de un punto (central) o de una recta (axial), y escribe las coordenadas del punto que quieres reflejar.",
+        "campos": [
+            {"id": "modo", "etiqueta": "Simétrico respecto de", "tipo": "opciones", "valor": "recta", "opciones": [("recta", "Una recta (simetría axial)"), ("punto", "Un punto (simetría central)")]},
+            {"id": "x0", "etiqueta": "Coordenada x del punto que reflejas", "valor": 3, "paso": "any"},
+            {"id": "y0", "etiqueta": "Coordenada y del punto que reflejas", "valor": 1, "paso": "any"},
+            {"id": "A", "etiqueta": "Coeficiente de x de la recta (A)", "valor": 1, "paso": "any", "segun": {"modo": {"recta": "Coeficiente de x de la recta (A)", "punto": "Coordenada x del centro de simetría"}}},
+            {"id": "B", "etiqueta": "Coeficiente de y de la recta (B)", "valor": -1, "paso": "any", "segun": {"modo": {"recta": "Coeficiente de y de la recta (B)", "punto": "Coordenada y del centro de simetría"}}},
+            {"id": "C", "etiqueta": "Término independiente de la recta (C)", "valor": 0, "paso": "any", "segun": {"modo": {"recta": "Término independiente de la recta (C)", "punto": None}}},
+        ],
+        "calculo": r"""
+var x0 = +v.x0 || 0, y0 = +v.y0 || 0, A = +v.A || 0, B = +v.B || 0, C = +v.C || 0;
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var p = function (x, y) { return "(" + f(x).replace("-", "−") + "; " + f(y).replace("-", "−") + ")"; };
+var sx, sy, mx, my;
+if (v.modo === "punto") { mx = A; my = B; sx = 2 * A - x0; sy = 2 * B - y0; }
+else {
+  if (A === 0 && B === 0) return "A y B no pueden ser 0 a la vez: no sería una recta.";
+  var d = (A * x0 + B * y0 + C) / (A * A + B * B);
+  sx = x0 - 2 * A * d; sy = y0 - 2 * B * d; mx = x0 - A * d; my = y0 - B * d;
+}
+var dist = Math.sqrt((sx - x0) * (sx - x0) + (sy - y0) * (sy - y0));
+var r = [["Punto simétrico", p(sx, sy), "texto"], ["Coordenada x del simétrico", sx, "num"], ["Coordenada y del simétrico", sy, "num"], [v.modo === "punto" ? "Centro de simetría (punto medio)" : "Pie de la perpendicular en la recta (punto medio)", p(mx, my), "texto"], ["Distancia entre el punto y su simétrico", dist, "num"]];
+if (dist < 1e-9) r.push(["Aviso", v.modo === "punto" ? "El punto es el propio centro: es su mismo simétrico." : "El punto está sobre la recta: es su mismo simétrico.", "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p><strong>Respecto de un punto M(a, b).</strong> M tiene que quedar justo en el medio del punto P(x₀, y₀) y su simétrico P′, así que:</p>
+<code class="formula">P′ = (2a − x₀, 2b − y₀)</code>
+<p><strong>Respecto de una recta Ax + By + C = 0.</strong> P′ está al otro lado de la recta, a la misma distancia y sobre la perpendicular que pasa por P:</p>
+<code class="formula">d = (A·x₀ + B·y₀ + C) ÷ (A² + B²)<br>P′ = (x₀ − 2·A·d, y₀ − 2·B·d)</code>
+<p>El punto medio entre P y P′ es el pie de la perpendicular, (x₀ − A·d, y₀ − B·d), que está sobre la recta.</p>
+<h2>Ejemplo</h2>
+<p>El simétrico de P(3, 1) respecto de la recta y = x (es decir, x − y = 0): d = (3 − 1) ÷ 2 = 1, así que P′ = (3 − 2, 1 + 2) = <strong>(1, 3)</strong>. Reflejar en la recta y = x intercambia las coordenadas. Respecto del punto (2, 2), el simétrico de (3, 1) sería (4 − 3, 4 − 1) = (1, 3).</p>
+<h2>Cómo interpretarlo</h2>
+<p>La simetría axial es como un espejo colocado sobre la recta; la central equivale a girar el punto 180° alrededor del centro. La distancia entre el punto y su simétrico es el doble de la distancia del punto a la recta o al centro.</p>
+""",
+        "faq": [
+            ("¿Cómo escribo la recta y = mx + n?", "Pásala a la forma general: mx − y + n = 0. Así A = m, B = −1 y C = n. Por ejemplo, y = 2x + 1 es A = 2, B = −1 y C = 1."),
+            ("¿Y si la recta es el eje X o el eje Y?", "El eje X es y = 0 (A = 0, B = 1, C = 0) y el simétrico de (x, y) es (x, −y). El eje Y es x = 0 (A = 1, B = 0, C = 0) y el simétrico es (−x, y)."),
+            ("¿Qué es el simétrico respecto del origen?", "Es la simetría central con centro en (0, 0): el simétrico de (x, y) es (−x, −y)."),
+        ],
+        "relacionadas": ["distancia-punto-recta", "recta-paralela-perpendicular", "distancia-entre-dos-puntos", "mediatriz-segmento"],
+    },
+    {
+        "slug": "area-superficie-cilindro",
+        "titulo": "Calculadora del área y el volumen de un cilindro",
+        "titulo_seo": "Área lateral, área total y volumen de un cilindro",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área lateral, el área de las bases, el área total y el volumen de un cilindro a partir del radio o el diámetro y la altura.",
+        "palabras": ["area de un cilindro", "area lateral cilindro", "area total cilindro", "superficie cilindro", "volumen cilindro", "formula area cilindro"],
+        "intro": "Pon el radio o el diámetro de la base y la altura del cilindro, en la misma unidad. Te damos las áreas y el volumen, también en litros.",
+        "campos": [
+            {"id": "tipo", "etiqueta": "Medida de la base que tienes", "tipo": "opciones", "valor": "r", "opciones": [("r", "Radio"), ("d", "Diámetro")]},
+            {"id": "m", "etiqueta": "Radio de la base", "valor": 5, "paso": "any", "min": 0, "segun": {"tipo": {"r": "Radio de la base", "d": "Diámetro de la base"}}},
+            {"id": "h", "etiqueta": "Altura", "valor": 10, "paso": "any", "min": 0},
+            {"id": "u", "etiqueta": "Unidad de las medidas", "tipo": "opciones", "valor": "cm", "opciones": [("mm", "Milímetros"), ("cm", "Centímetros"), ("m", "Metros")]},
+        ],
+        "calculo": r"""
+if (!(v.m > 0) || !(v.h > 0)) return "Pon la medida de la base y la altura, mayores que 0.";
+var r = v.tipo === "d" ? v.m / 2 : v.m, h = +v.h, u = v.u || "cm";
+var lit = { mm: 1e-6, cm: 1e-3, m: 1000 }[u] || 1e-3;
+var V = Math.PI * r * r * h;
+return [["Área total (" + u + "²)", 2 * Math.PI * r * (r + h), "num"], ["Área lateral (" + u + "²)", 2 * Math.PI * r * h, "num"], ["Área de una base (" + u + "²)", Math.PI * r * r, "num"], ["Volumen (" + u + "³)", V, "num"], ["Capacidad en litros", V * lit, "num"], ["Perímetro de la base (" + u + ")", 2 * Math.PI * r, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Si desenrollas un cilindro, la cara lateral es un rectángulo cuya base es el perímetro de la circunferencia (2πr) y cuya altura es la del cilindro. Las dos tapas son círculos:</p>
+<code class="formula">área lateral = 2·π·r·h<br>área de una base = π·r²<br>área total = 2·π·r·(r + h)<br>volumen = π·r²·h</code>
+<h2>Ejemplo</h2>
+<p>Un cilindro de 5 cm de radio y 10 cm de altura tiene un área lateral de 2 × π × 5 × 10 ≈ 314,16 cm², cada base mide π × 25 ≈ 78,54 cm² y el área total es <strong>471,24 cm²</strong>. El volumen es π × 25 × 10 ≈ <strong>785,40 cm³</strong>, unos 0,79 litros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El área lateral es lo que necesitas para forrar una lata sin las tapas (una etiqueta, por ejemplo); el área total, para fabricarla entera. El volumen dice cuánto cabe dentro. Un litro son 1.000 cm³ y un metro cúbico son 1.000 litros.</p>
+""",
+        "faq": [
+            ("¿Qué es el área lateral de un cilindro?", "La superficie de la pared curva, sin contar las dos tapas circulares."),
+            ("¿Y si el cilindro está abierto por arriba?", "Suma el área lateral y una sola base: 2πrh + πr². Es el caso de un vaso o de un depósito abierto."),
+            ("¿Cómo saco el radio si solo tengo el perímetro?", "Divide el perímetro entre 2π (unos 6,283). Por ejemplo, con 31,4 cm de perímetro el radio es 5 cm."),
+        ],
+        "relacionadas": ["volumen", "volumen-cono-esfera", "area-superficie-prisma-piramide", "area-figuras"],
+    },
+    {
+        "slug": "circuncentro-incentro-triangulo",
+        "titulo": "Calculadora del circuncentro, el incentro y el ortocentro de un triángulo",
+        "titulo_seo": "Circuncentro, incentro, ortocentro y radios de un triángulo por sus vértices",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el circuncentro, el incentro y el ortocentro de un triángulo por sus vértices, y los radios de las circunferencias inscrita y circunscrita.",
+        "palabras": ["circuncentro", "incentro", "ortocentro", "radio circunferencia circunscrita", "radio circunferencia inscrita", "puntos notables triangulo"],
+        "intro": "Escribe las coordenadas de los tres vértices del triángulo. Te damos sus puntos notables y los radios de las circunferencias que pasan por los vértices y que tocan los lados.",
+        "campos": [
+            {"id": "ax", "etiqueta": "Vértice A: coordenada x", "valor": 0, "paso": "any"},
+            {"id": "ay", "etiqueta": "Vértice A: coordenada y", "valor": 0, "paso": "any"},
+            {"id": "bx", "etiqueta": "Vértice B: coordenada x", "valor": 4, "paso": "any"},
+            {"id": "by", "etiqueta": "Vértice B: coordenada y", "valor": 0, "paso": "any"},
+            {"id": "cx", "etiqueta": "Vértice C: coordenada x", "valor": 0, "paso": "any"},
+            {"id": "cy", "etiqueta": "Vértice C: coordenada y", "valor": 3, "paso": "any"},
+        ],
+        "calculo": r"""
+var ax = +v.ax || 0, ay = +v.ay || 0, bx = +v.bx || 0, by = +v.by || 0, cx = +v.cx || 0, cy = +v.cy || 0;
+var D = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+var S = Math.abs(D) / 4;
+if (S < 1e-12) return "Los tres puntos están alineados: no forman un triángulo.";
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var p = function (x, y) { return "(" + f(x).replace("-", "−") + "; " + f(y).replace("-", "−") + ")"; };
+var A2 = ax * ax + ay * ay, B2 = bx * bx + by * by, C2 = cx * cx + cy * cy;
+var ux = (A2 * (by - cy) + B2 * (cy - ay) + C2 * (ay - by)) / D, uy = (A2 * (cx - bx) + B2 * (ax - cx) + C2 * (bx - ax)) / D;
+var dd = function (x1, y1, x2, y2) { return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)); };
+var a = dd(bx, by, cx, cy), b = dd(cx, cy, ax, ay), c = dd(ax, ay, bx, by), P = a + b + c;
+var ix = (a * ax + b * bx + c * cx) / P, iy = (a * ay + b * by + c * cy) / P;
+var hx = ax + bx + cx - 2 * ux, hy = ay + by + cy - 2 * uy;
+var l = [a, b, c].sort(function (m, n) { return m - n; }), q = l[2] * l[2] - l[0] * l[0] - l[1] * l[1], tipo;
+if (Math.abs(q) < 1e-9 * l[2] * l[2]) tipo = "Rectángulo: el circuncentro está en el punto medio de la hipotenusa";
+else if (q > 0) tipo = "Obtusángulo: el circuncentro y el ortocentro quedan fuera del triángulo";
+else tipo = "Acutángulo: los tres puntos quedan dentro del triángulo";
+return [["Circuncentro", p(ux, uy), "texto"], ["Radio de la circunferencia circunscrita (R)", a * b * c / (4 * S), "num"], ["Incentro", p(ix, iy), "texto"], ["Radio de la circunferencia inscrita (r)", 2 * S / P, "num"], ["Ortocentro", p(hx, hy), "texto"], ["Baricentro", p((ax + bx + cx) / 3, (ay + by + cy) / 3), "texto"], ["Tipo de triángulo", tipo, "texto"], ["Área", S, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El <strong>circuncentro</strong> O es el punto donde se cortan las mediatrices de los lados; está a la misma distancia de los tres vértices, y esa distancia es el radio de la circunferencia circunscrita:</p>
+<code class="formula">R = a·b·c ÷ (4 · área)</code>
+<p>El <strong>incentro</strong> I es el punto donde se cortan las bisectrices; está a la misma distancia de los tres lados. Es la media de los vértices ponderada por la longitud del lado opuesto a cada uno:</p>
+<code class="formula">I = (a·A + b·B + c·C) ÷ (a + b + c)<br>r = área ÷ semiperímetro</code>
+<p>El <strong>ortocentro</strong> H, donde se cortan las alturas, se obtiene con la recta de Euler: H = A + B + C − 2·O.</p>
+<h2>Ejemplo</h2>
+<p>Con A(0, 0), B(4, 0) y C(0, 3), los lados miden a = 5, b = 3 y c = 4 y el área es 6. El circuncentro es (2; 1,5), el punto medio de la hipotenusa, y R = 5 × 3 × 4 ÷ 24 = <strong>2,5</strong>. El incentro es ((5·0 + 3·4 + 4·0) ÷ 12, (5·0 + 3·0 + 4·3) ÷ 12) = (1, 1) y r = 6 ÷ 6 = <strong>1</strong>. El ortocentro es el vértice del ángulo recto, (0, 0).</p>
+<h2>Cómo interpretarlo</h2>
+<p>El incentro siempre queda dentro del triángulo. El circuncentro y el ortocentro quedan dentro solo si todos los ángulos son agudos; en un triángulo rectángulo el ortocentro es el vértice del ángulo recto. El circuncentro, el baricentro y el ortocentro están siempre en una misma recta, la recta de Euler.</p>
+""",
+        "faq": [
+            ("¿Para qué sirve el circuncentro?", "Para encontrar el punto que está a la misma distancia de tres lugares, por ejemplo dónde poner algo que dé servicio por igual a tres pueblos."),
+            ("¿Para qué sirve el incentro?", "Es el centro del círculo más grande que cabe dentro del triángulo, útil para recortar o encajar piezas redondas."),
+            ("¿Por qué el circuncentro sale fuera del triángulo?", "Porque el triángulo tiene un ángulo obtuso, de más de 90°. Es normal."),
+        ],
+        "relacionadas": ["baricentro-triangulo", "circunferencia-tres-puntos", "resolver-triangulo", "mediatriz-segmento"],
+    },
+    {
+        "slug": "poliedros-regulares",
+        "titulo": "Calculadora del área y el volumen de los poliedros regulares",
+        "titulo_seo": "Área y volumen del tetraedro, cubo, octaedro, dodecaedro e icosaedro",
+        "categoria": "matematicas",
+        "descripcion": "Calcula el área, el volumen y los radios de los cinco poliedros regulares (tetraedro, cubo, octaedro, dodecaedro e icosaedro) a partir de la arista.",
+        "palabras": ["area tetraedro", "volumen tetraedro", "volumen octaedro", "volumen dodecaedro", "volumen icosaedro", "poliedros regulares formulas", "solidos platonicos"],
+        "intro": "Elige el poliedro y escribe cuánto mide su arista (el lado de cada cara). Te damos el área, el volumen y los radios de las esferas inscrita y circunscrita.",
+        "campos": [
+            {"id": "pol", "etiqueta": "Poliedro", "tipo": "opciones", "valor": "tetra", "opciones": [("tetra", "Tetraedro (4 triángulos)"), ("cubo", "Cubo o hexaedro (6 cuadrados)"), ("octa", "Octaedro (8 triángulos)"), ("dodeca", "Dodecaedro (12 pentágonos)"), ("icosa", "Icosaedro (20 triángulos)")]},
+            {"id": "a", "etiqueta": "Arista", "valor": 2, "paso": "any", "min": 0, "ayuda": "La longitud de un lado de cualquiera de sus caras."},
+        ],
+        "calculo": r"""
+if (!(v.a > 0)) return "Pon la longitud de la arista, mayor que 0.";
+var a = +v.a, s3 = Math.sqrt(3), s5 = Math.sqrt(5);
+var d = {
+  tetra: [s3, 1 / (6 * Math.SQRT2), Math.sqrt(6) / 4, Math.sqrt(6) / 12, 4, 6, 4, "triángulos equiláteros"],
+  cubo: [6, 1, s3 / 2, 0.5, 6, 12, 8, "cuadrados"],
+  octa: [2 * s3, Math.SQRT2 / 3, 1 / Math.SQRT2, Math.sqrt(6) / 6, 8, 12, 6, "triángulos equiláteros"],
+  dodeca: [3 * Math.sqrt(25 + 10 * s5), (15 + 7 * s5) / 4, s3 * (1 + s5) / 4, Math.sqrt((25 + 11 * s5) / 10) / 2, 12, 30, 20, "pentágonos regulares"],
+  icosa: [5 * s3, 5 * (3 + s5) / 12, Math.sqrt(10 + 2 * s5) / 4, s3 * (3 + s5) / 12, 20, 30, 12, "triángulos equiláteros"]
+}[v.pol] || null;
+if (!d) return "Elige un poliedro.";
+return [["Área total", d[0] * a * a, "num"], ["Volumen", d[1] * a * a * a, "num"], ["Radio de la esfera circunscrita", d[2] * a, "num"], ["Radio de la esfera inscrita", d[3] * a, "num"], ["Área de una cara", d[0] * a * a / d[4], "num"], ["Caras", d[4] + " " + d[7], "texto"], ["Aristas", d[5], "int"], ["Vértices", d[6], "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los poliedros regulares (o sólidos platónicos) tienen todas las caras iguales y regulares, y en cada vértice se juntan las mismas caras. Solo hay cinco. Con la arista <em>a</em>:</p>
+<code class="formula">tetraedro: área = √3·a², volumen = a³ ÷ (6√2)<br>cubo: área = 6·a², volumen = a³<br>octaedro: área = 2√3·a², volumen = √2·a³ ÷ 3<br>dodecaedro: área = 3·√(25 + 10√5)·a², volumen = (15 + 7√5)·a³ ÷ 4<br>icosaedro: área = 5√3·a², volumen = 5·(3 + √5)·a³ ÷ 12</code>
+<p>La esfera circunscrita pasa por todos los vértices y la inscrita toca el centro de todas las caras.</p>
+<h2>Ejemplo</h2>
+<p>Un tetraedro de 2 cm de arista tiene un área de √3 × 4 ≈ <strong>6,93 cm²</strong> (cuatro triángulos de 1,73 cm²) y un volumen de 8 ÷ (6 × 1,414) ≈ <strong>0,94 cm³</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Las unidades del área son las de la arista al cuadrado y las del volumen, al cubo. Para cualquier poliedro convexo se cumple la fórmula de Euler: caras + vértices − aristas = 2. Los dados de rol de 4, 6, 8, 12 y 20 caras tienen precisamente estas formas.</p>
+""",
+        "faq": [
+            ("¿Por qué solo hay cinco poliedros regulares?", "Porque en cada vértice tienen que juntarse al menos tres caras y sus ángulos deben sumar menos de 360°. Eso solo se consigue con 3, 4 o 5 triángulos, 3 cuadrados o 3 pentágonos."),
+            ("¿Cuál tiene más volumen con la misma arista?", "El dodecaedro: con arista 1 mide unos 7,66, frente a 2,18 del icosaedro y 1 del cubo."),
+            ("¿Qué es la esfera circunscrita?", "La esfera más pequeña que contiene el poliedro, que pasa por todos sus vértices."),
+        ],
+        "relacionadas": ["volumen", "area-superficie-prisma-piramide", "volumen-cono-esfera", "poligono-regular-area"],
+    },
 ]

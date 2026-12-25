@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuncentro, incentro, ortocentro y radios de un triángulo por sus vértices | TodoCalcula</title>
+<meta name="description" content="Calcula el circuncentro, el incentro y el ortocentro de un triángulo por sus vértices, y los radios de las circunferencias inscrita y circunscrita.">
+<link rel="canonical" href="https://todocalcula.es/circuncentro-incentro-triangulo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Circuncentro, incentro, ortocentro y radios de un triángulo por sus vértices | TodoCalcula">
+<meta property="og:description" content="Calcula el circuncentro, el incentro y el ortocentro de un triángulo por sus vértices, y los radios de las circunferencias inscrita y circunscrita.">
+<meta property="og:url" content="https://todocalcula.es/circuncentro-incentro-triangulo/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del circuncentro, el incentro y el ortocentro de un triángulo", "url": "https://todocalcula.es/circuncentro-incentro-triangulo/", "description": "Calcula el circuncentro, el incentro y el ortocentro de un triángulo por sus vértices, y los radios de las circunferencias inscrita y circunscrita.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Para qué sirve el circuncentro?", "acceptedAnswer": {"@type": "Answer", "text": "Para encontrar el punto que está a la misma distancia de tres lugares, por ejemplo dónde poner algo que dé servicio por igual a tres pueblos."}}, {"@type": "Question", "name": "¿Para qué sirve el incentro?", "acceptedAnswer": {"@type": "Answer", "text": "Es el centro del círculo más grande que cabe dentro del triángulo, útil para recortar o encajar piezas redondas."}}, {"@type": "Question", "name": "¿Por qué el circuncentro sale fuera del triángulo?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el triángulo tiene un ángulo obtuso, de más de 90°. Es normal."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del circuncentro, el incentro y el ortocentro de un triángulo", "item": "https://todocalcula.es/circuncentro-incentro-triangulo/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del circuncentro, el incentro y el ortocentro de un triángulo</span></nav>
+  <h1>Calculadora del circuncentro, el incentro y el ortocentro de un triángulo</h1>
+  <p class="intro">Escribe las coordenadas de los tres vértices del triángulo. Te damos sus puntos notables y los radios de las circunferencias que pasan por los vértices y que tocan los lados.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="ax"><span class="et">Vértice A: coordenada x</span><input type="number" inputmode="decimal" step="any" id="ax" name="ax" value="0"></label><label class="campo" for="ay"><span class="et">Vértice A: coordenada y</span><input type="number" inputmode="decimal" step="any" id="ay" name="ay" value="0"></label><label class="campo" for="bx"><span class="et">Vértice B: coordenada x</span><input type="number" inputmode="decimal" step="any" id="bx" name="bx" value="4"></label><label class="campo" for="by"><span class="et">Vértice B: coordenada y</span><input type="number" inputmode="decimal" step="any" id="by" name="by" value="0"></label><label class="campo" for="cx"><span class="et">Vértice C: coordenada x</span><input type="number" inputmode="decimal" step="any" id="cx" name="cx" value="0"></label><label class="campo" for="cy"><span class="et">Vértice C: coordenada y</span><input type="number" inputmode="decimal" step="any" id="cy" name="cy" value="3"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El <strong>circuncentro</strong> O es el punto donde se cortan las mediatrices de los lados; está a la misma distancia de los tres vértices, y esa distancia es el radio de la circunferencia circunscrita:</p>
+<code class="formula">R = a·b·c ÷ (4 · área)</code>
+<p>El <strong>incentro</strong> I es el punto donde se cortan las bisectrices; está a la misma distancia de los tres lados. Es la media de los vértices ponderada por la longitud del lado opuesto a cada uno:</p>
+<code class="formula">I = (a·A + b·B + c·C) ÷ (a + b + c)<br>r = área ÷ semiperímetro</code>
+<p>El <strong>ortocentro</strong> H, donde se cortan las alturas, se obtiene con la recta de Euler: H = A + B + C − 2·O.</p>
+<h2>Ejemplo</h2>
+<p>Con A(0, 0), B(4, 0) y C(0, 3), los lados miden a = 5, b = 3 y c = 4 y el área es 6. El circuncentro es (2; 1,5), el punto medio de la hipotenusa, y R = 5 × 3 × 4 ÷ 24 = <strong>2,5</strong>. El incentro es ((5·0 + 3·4 + 4·0) ÷ 12, (5·0 + 3·0 + 4·3) ÷ 12) = (1, 1) y r = 6 ÷ 6 = <strong>1</strong>. El ortocentro es el vértice del ángulo recto, (0, 0).</p>
+<h2>Cómo interpretarlo</h2>
+<p>El incentro siempre queda dentro del triángulo. El circuncentro y el ortocentro quedan dentro solo si todos los ángulos son agudos; en un triángulo rectángulo el ortocentro es el vértice del ángulo recto. El circuncentro, el baricentro y el ortocentro están siempre en una misma recta, la recta de Euler.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Para qué sirve el circuncentro?</summary><p>Para encontrar el punto que está a la misma distancia de tres lugares, por ejemplo dónde poner algo que dé servicio por igual a tres pueblos.</p></details><details><summary>¿Para qué sirve el incentro?</summary><p>Es el centro del círculo más grande que cabe dentro del triángulo, útil para recortar o encajar piezas redondas.</p></details><details><summary>¿Por qué el circuncentro sale fuera del triángulo?</summary><p>Porque el triángulo tiene un ángulo obtuso, de más de 90°. Es normal.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../baricentro-triangulo/"><strong>Calculadora del baricentro, el área y el perímetro de un triángulo por sus vértices</strong><span>Calcula el baricentro o centroide de un triángulo, su área, sus lados y su perímetro a partir de las coordenadas de sus tres vértices.</span></a><a class="tarjeta" href="../circunferencia-tres-puntos/"><strong>Ecuación de la circunferencia que pasa por tres puntos</strong><span>Calcula el centro, el radio y la ecuación (reducida y general) de la circunferencia que pasa por tres puntos del plano.</span></a><a class="tarjeta" href="../resolver-triangulo/"><strong>Calculadora para resolver triángulos: lados, ángulos y área</strong><span>Resuelve cualquier triángulo a partir de tres lados, dos lados y el ángulo que forman, o un lado y dos ángulos: lados, ángulos, área y perímetro.</span></a><a class="tarjeta" href="../mediatriz-segmento/"><strong>Calculadora de la mediatriz de un segmento</strong><span>Calcula la ecuación de la mediatriz del segmento que une dos puntos, en forma general y explícita, con el punto medio y la pendiente.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "ax", "tipo": "numero"}, {"id": "ay", "tipo": "numero"}, {"id": "bx", "tipo": "numero"}, {"id": "by", "tipo": "numero"}, {"id": "cx", "tipo": "numero"}, {"id": "cy", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var ax = +v.ax || 0, ay = +v.ay || 0, bx = +v.bx || 0, by = +v.by || 0, cx = +v.cx || 0, cy = +v.cy || 0;
+var D = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+var S = Math.abs(D) / 4;
+if (S < 1e-12) return "Los tres puntos están alineados: no forman un triángulo.";
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var p = function (x, y) { return "(" + f(x).replace("-", "−") + "; " + f(y).replace("-", "−") + ")"; };
+var A2 = ax * ax + ay * ay, B2 = bx * bx + by * by, C2 = cx * cx + cy * cy;
+var ux = (A2 * (by - cy) + B2 * (cy - ay) + C2 * (ay - by)) / D, uy = (A2 * (cx - bx) + B2 * (ax - cx) + C2 * (bx - ax)) / D;
+var dd = function (x1, y1, x2, y2) { return Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)); };
+var a = dd(bx, by, cx, cy), b = dd(cx, cy, ax, ay), c = dd(ax, ay, bx, by), P = a + b + c;
+var ix = (a * ax + b * bx + c * cx) / P, iy = (a * ay + b * by + c * cy) / P;
+var hx = ax + bx + cx - 2 * ux, hy = ay + by + cy - 2 * uy;
+var l = [a, b, c].sort(function (m, n) { return m - n; }), q = l[2] * l[2] - l[0] * l[0] - l[1] * l[1], tipo;
+if (Math.abs(q) < 1e-9 * l[2] * l[2]) tipo = "Rectángulo: el circuncentro está en el punto medio de la hipotenusa";
+else if (q > 0) tipo = "Obtusángulo: el circuncentro y el ortocentro quedan fuera del triángulo";
+else tipo = "Acutángulo: los tres puntos quedan dentro del triángulo";
+return [["Circuncentro", p(ux, uy), "texto"], ["Radio de la circunferencia circunscrita (R)", a * b * c / (4 * S), "num"], ["Incentro", p(ix, iy), "texto"], ["Radio de la circunferencia inscrita (r)", 2 * S / P, "num"], ["Ortocentro", p(hx, hy), "texto"], ["Baricentro", p((ax + bx + cx) / 3, (ay + by + cy) / 3), "texto"], ["Tipo de triángulo", tipo, "texto"], ["Área", S, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punto simétrico respecto de otro punto o de una recta | TodoCalcula</title>
+<meta name="description" content="Calcula el punto simétrico de un punto respecto de otro punto (centro de simetría) o respecto de una recta Ax + By + C = 0.">
+<link rel="canonical" href="https://todocalcula.es/punto-simetrico/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Punto simétrico respecto de otro punto o de una recta | TodoCalcula">
+<meta property="og:description" content="Calcula el punto simétrico de un punto respecto de otro punto (centro de simetría) o respecto de una recta Ax + By + C = 0.">
+<meta property="og:url" content="https://todocalcula.es/punto-simetrico/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del punto simétrico", "url": "https://todocalcula.es/punto-simetrico/", "description": "Calcula el punto simétrico de un punto respecto de otro punto (centro de simetría) o respecto de una recta Ax + By + C = 0.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo escribo la recta y = mx + n?", "acceptedAnswer": {"@type": "Answer", "text": "Pásala a la forma general: mx − y + n = 0. Así A = m, B = −1 y C = n. Por ejemplo, y = 2x + 1 es A = 2, B = −1 y C = 1."}}, {"@type": "Question", "name": "¿Y si la recta es el eje X o el eje Y?", "acceptedAnswer": {"@type": "Answer", "text": "El eje X es y = 0 (A = 0, B = 1, C = 0) y el simétrico de (x, y) es (x, −y). El eje Y es x = 0 (A = 1, B = 0, C = 0) y el simétrico es (−x, y)."}}, {"@type": "Question", "name": "¿Qué es el simétrico respecto del origen?", "acceptedAnswer": {"@type": "Answer", "text": "Es la simetría central con centro en (0, 0): el simétrico de (x, y) es (−x, −y)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del punto simétrico", "item": "https://todocalcula.es/punto-simetrico/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del punto simétrico</span></nav>
+  <h1>Calculadora del punto simétrico</h1>
+  <p class="intro">Elige si la simetría es respecto de un punto (central) o de una recta (axial), y escribe las coordenadas del punto que quieres reflejar.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="modo"><span class="et">Simétrico respecto de</span><select id="modo" name="modo"><option value="recta" selected>Una recta (simetría axial)</option><option value="punto">Un punto (simetría central)</option></select></label><label class="campo" for="x0"><span class="et">Coordenada x del punto que reflejas</span><input type="number" inputmode="decimal" step="any" id="x0" name="x0" value="3"></label><label class="campo" for="y0"><span class="et">Coordenada y del punto que reflejas</span><input type="number" inputmode="decimal" step="any" id="y0" name="y0" value="1"></label><label class="campo" for="A" data-segun="{&quot;modo&quot;: {&quot;recta&quot;: &quot;Coeficiente de x de la recta (A)&quot;, &quot;punto&quot;: &quot;Coordenada x del centro de simetría&quot;}}"><span class="et">Coeficiente de x de la recta (A)</span><input type="number" inputmode="decimal" step="any" id="A" name="A" value="1"></label><label class="campo" for="B" data-segun="{&quot;modo&quot;: {&quot;recta&quot;: &quot;Coeficiente de y de la recta (B)&quot;, &quot;punto&quot;: &quot;Coordenada y del centro de simetría&quot;}}"><span class="et">Coeficiente de y de la recta (B)</span><input type="number" inputmode="decimal" step="any" id="B" name="B" value="-1"></label><label class="campo" for="C" data-segun="{&quot;modo&quot;: {&quot;recta&quot;: &quot;Término independiente de la recta (C)&quot;, &quot;punto&quot;: null}}"><span class="et">Término independiente de la recta (C)</span><input type="number" inputmode="decimal" step="any" id="C" name="C" value="0"></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p><strong>Respecto de un punto M(a, b).</strong> M tiene que quedar justo en el medio del punto P(x₀, y₀) y su simétrico P′, así que:</p>
+<code class="formula">P′ = (2a − x₀, 2b − y₀)</code>
+<p><strong>Respecto de una recta Ax + By + C = 0.</strong> P′ está al otro lado de la recta, a la misma distancia y sobre la perpendicular que pasa por P:</p>
+<code class="formula">d = (A·x₀ + B·y₀ + C) ÷ (A² + B²)<br>P′ = (x₀ − 2·A·d, y₀ − 2·B·d)</code>
+<p>El punto medio entre P y P′ es el pie de la perpendicular, (x₀ − A·d, y₀ − B·d), que está sobre la recta.</p>
+<h2>Ejemplo</h2>
+<p>El simétrico de P(3, 1) respecto de la recta y = x (es decir, x − y = 0): d = (3 − 1) ÷ 2 = 1, así que P′ = (3 − 2, 1 + 2) = <strong>(1, 3)</strong>. Reflejar en la recta y = x intercambia las coordenadas. Respecto del punto (2, 2), el simétrico de (3, 1) sería (4 − 3, 4 − 1) = (1, 3).</p>
+<h2>Cómo interpretarlo</h2>
+<p>La simetría axial es como un espejo colocado sobre la recta; la central equivale a girar el punto 180° alrededor del centro. La distancia entre el punto y su simétrico es el doble de la distancia del punto a la recta o al centro.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo escribo la recta y = mx + n?</summary><p>Pásala a la forma general: mx − y + n = 0. Así A = m, B = −1 y C = n. Por ejemplo, y = 2x + 1 es A = 2, B = −1 y C = 1.</p></details><details><summary>¿Y si la recta es el eje X o el eje Y?</summary><p>El eje X es y = 0 (A = 0, B = 1, C = 0) y el simétrico de (x, y) es (x, −y). El eje Y es x = 0 (A = 1, B = 0, C = 0) y el simétrico es (−x, y).</p></details><details><summary>¿Qué es el simétrico respecto del origen?</summary><p>Es la simetría central con centro en (0, 0): el simétrico de (x, y) es (−x, −y).</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../distancia-punto-recta/"><strong>Calculadora de la distancia de un punto a una recta</strong><span>Calcula la distancia de un punto a una recta dada en forma general (Ax + By + C = 0) o explícita (y = mx + n), y el punto más cercano.</span></a><a class="tarjeta" href="../recta-paralela-perpendicular/"><strong>Calculadora de la recta paralela y perpendicular por un punto</strong><span>Calcula la ecuación de la recta paralela y de la perpendicular a una recta dada que pasan por un punto, en forma general y explícita.</span></a><a class="tarjeta" href="../distancia-entre-dos-puntos/"><strong>Distancia entre dos puntos y punto medio</strong><span>Calcula la distancia entre dos puntos del plano, el punto medio del segmento, la pendiente y la ecuación de la recta que pasa por ellos.</span></a><a class="tarjeta" href="../mediatriz-segmento/"><strong>Calculadora de la mediatriz de un segmento</strong><span>Calcula la ecuación de la mediatriz del segmento que une dos puntos, en forma general y explícita, con el punto medio y la pendiente.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "modo", "tipo": "opciones"}, {"id": "x0", "tipo": "numero"}, {"id": "y0", "tipo": "numero"}, {"id": "A", "tipo": "numero"}, {"id": "B", "tipo": "numero"}, {"id": "C", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var x0 = +v.x0 || 0, y0 = +v.y0 || 0, A = +v.A || 0, B = +v.B || 0, C = +v.C || 0;
+var f = function (x) { return (Math.round(x * 1e4) / 1e4).toLocaleString("es-ES", { maximumFractionDigits: 4 }); };
+var p = function (x, y) { return "(" + f(x).replace("-", "−") + "; " + f(y).replace("-", "−") + ")"; };
+var sx, sy, mx, my;
+if (v.modo === "punto") { mx = A; my = B; sx = 2 * A - x0; sy = 2 * B - y0; }
+else {
+  if (A === 0 && B === 0) return "A y B no pueden ser 0 a la vez: no sería una recta.";
+  var d = (A * x0 + B * y0 + C) / (A * A + B * B);
+  sx = x0 - 2 * A * d; sy = y0 - 2 * B * d; mx = x0 - A * d; my = y0 - B * d;
+}
+var dist = Math.sqrt((sx - x0) * (sx - x0) + (sy - y0) * (sy - y0));
+var r = [["Punto simétrico", p(sx, sy), "texto"], ["Coordenada x del simétrico", sx, "num"], ["Coordenada y del simétrico", sy, "num"], [v.modo === "punto" ? "Centro de simetría (punto medio)" : "Pie de la perpendicular en la recta (punto medio)", p(mx, my), "texto"], ["Distancia entre el punto y su simétrico", dist, "num"]];
+if (dist < 1e-9) r.push(["Aviso", v.modo === "punto" ? "El punto es el propio centro: es su mismo simétrico." : "El punto está sobre la recta: es su mismo simétrico.", "texto"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

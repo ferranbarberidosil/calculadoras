@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área lateral, área total y volumen de un cilindro | TodoCalcula</title>
+<meta name="description" content="Calcula el área lateral, el área de las bases, el área total y el volumen de un cilindro a partir del radio o el diámetro y la altura.">
+<link rel="canonical" href="https://todocalcula.es/area-superficie-cilindro/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Área lateral, área total y volumen de un cilindro | TodoCalcula">
+<meta property="og:description" content="Calcula el área lateral, el área de las bases, el área total y el volumen de un cilindro a partir del radio o el diámetro y la altura.">
+<meta property="og:url" content="https://todocalcula.es/area-superficie-cilindro/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora del área y el volumen de un cilindro", "url": "https://todocalcula.es/area-superficie-cilindro/", "description": "Calcula el área lateral, el área de las bases, el área total y el volumen de un cilindro a partir del radio o el diámetro y la altura.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el área lateral de un cilindro?", "acceptedAnswer": {"@type": "Answer", "text": "La superficie de la pared curva, sin contar las dos tapas circulares."}}, {"@type": "Question", "name": "¿Y si el cilindro está abierto por arriba?", "acceptedAnswer": {"@type": "Answer", "text": "Suma el área lateral y una sola base: 2πrh + πr². Es el caso de un vaso o de un depósito abierto."}}, {"@type": "Question", "name": "¿Cómo saco el radio si solo tengo el perímetro?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el perímetro entre 2π (unos 6,283). Por ejemplo, con 31,4 cm de perímetro el radio es 5 cm."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Matemáticas", "item": "https://todocalcula.es/categoria/matematicas/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora del área y el volumen de un cilindro", "item": "https://todocalcula.es/area-superficie-cilindro/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/matematicas/">Matemáticas</a> › <span>Calculadora del área y el volumen de un cilindro</span></nav>
+  <h1>Calculadora del área y el volumen de un cilindro</h1>
+  <p class="intro">Pon el radio o el diámetro de la base y la altura del cilindro, en la misma unidad. Te damos las áreas y el volumen, también en litros.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tipo"><span class="et">Medida de la base que tienes</span><select id="tipo" name="tipo"><option value="r" selected>Radio</option><option value="d">Diámetro</option></select></label><label class="campo" for="m" data-segun="{&quot;tipo&quot;: {&quot;r&quot;: &quot;Radio de la base&quot;, &quot;d&quot;: &quot;Diámetro de la base&quot;}}"><span class="et">Radio de la base</span><input type="number" inputmode="decimal" step="any" min="0" id="m" name="m" value="5"></label><label class="campo" for="h"><span class="et">Altura</span><input type="number" inputmode="decimal" step="any" min="0" id="h" name="h" value="10"></label><label class="campo" for="u"><span class="et">Unidad de las medidas</span><select id="u" name="u"><option value="mm">Milímetros</option><option value="cm" selected>Centímetros</option><option value="m">Metros</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>Si desenrollas un cilindro, la cara lateral es un rectángulo cuya base es el perímetro de la circunferencia (2πr) y cuya altura es la del cilindro. Las dos tapas son círculos:</p>
+<code class="formula">área lateral = 2·π·r·h<br>área de una base = π·r²<br>área total = 2·π·r·(r + h)<br>volumen = π·r²·h</code>
+<h2>Ejemplo</h2>
+<p>Un cilindro de 5 cm de radio y 10 cm de altura tiene un área lateral de 2 × π × 5 × 10 ≈ 314,16 cm², cada base mide π × 25 ≈ 78,54 cm² y el área total es <strong>471,24 cm²</strong>. El volumen es π × 25 × 10 ≈ <strong>785,40 cm³</strong>, unos 0,79 litros.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El área lateral es lo que necesitas para forrar una lata sin las tapas (una etiqueta, por ejemplo); el área total, para fabricarla entera. El volumen dice cuánto cabe dentro. Un litro son 1.000 cm³ y un metro cúbico son 1.000 litros.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el área lateral de un cilindro?</summary><p>La superficie de la pared curva, sin contar las dos tapas circulares.</p></details><details><summary>¿Y si el cilindro está abierto por arriba?</summary><p>Suma el área lateral y una sola base: 2πrh + πr². Es el caso de un vaso o de un depósito abierto.</p></details><details><summary>¿Cómo saco el radio si solo tengo el perímetro?</summary><p>Divide el perímetro entre 2π (unos 6,283). Por ejemplo, con 31,4 cm de perímetro el radio es 5 cm.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../volumen/"><strong>Calculadora de volumen</strong><span>Calcula el volumen de un cubo, prisma, cilindro, esfera o cono, y conviértelo a litros si mides en centímetros.</span></a><a class="tarjeta" href="../volumen-cono-esfera/"><strong>Volumen y área de un cono, una esfera, una pirámide o un tronco de cono</strong><span>Calcula el volumen, el área lateral y el área total de una esfera, un cono, una pirámide de base rectangular o un tronco de cono.</span></a><a class="tarjeta" href="../area-superficie-prisma-piramide/"><strong>Calculadora del área y el volumen de un prisma o una pirámide</strong><span>Calcula el área de la base, el área lateral, el área total y el volumen de un prisma o una pirámide regular de cualquier número de lados.</span></a><a class="tarjeta" href="../area-figuras/"><strong>Calculadora de áreas y perímetros</strong><span>Calcula el área y el perímetro de un círculo, cuadrado, rectángulo o triángulo. Útil también para calcular metros cuadrados.</span></a><a class="tarjeta" href="../regla-de-tres/"><strong>Calculadora de regla de tres</strong><span>Resuelve una regla de tres simple directa o inversa al instante. Pon tres números y obtén el cuarto con la explicación.</span></a><a class="tarjeta" href="../fracciones/"><strong>Calculadora de fracciones</strong><span>Suma, resta, multiplica y divide fracciones. El resultado sale simplificado, como número mixto y en decimal.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tipo", "tipo": "opciones"}, {"id": "m", "tipo": "numero"}, {"id": "h", "tipo": "numero"}, {"id": "u", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+if (!(v.m > 0) || !(v.h > 0)) return "Pon la medida de la base y la altura, mayores que 0.";
+var r = v.tipo === "d" ? v.m / 2 : v.m, h = +v.h, u = v.u || "cm";
+var lit = { mm: 1e-6, cm: 1e-3, m: 1000 }[u] || 1e-3;
+var V = Math.PI * r * r * h;
+return [["Área total (" + u + "²)", 2 * Math.PI * r * (r + h), "num"], ["Área lateral (" + u + "²)", 2 * Math.PI * r * h, "num"], ["Área de una base (" + u + "²)", Math.PI * r * r, "num"], ["Volumen (" + u + "³)", V, "num"], ["Capacidad en litros", V * lit, "num"], ["Perímetro de la base (" + u + ")", 2 * Math.PI * r, "num"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
