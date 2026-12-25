@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de TAE a TIN: tipo nominal según la frecuencia de pago | TodoCalcula</title>
+<meta name="description" content="Convierte una TAE en el TIN equivalente según cada cuánto se pagan o cobran los intereses, y el interés de cada periodo, sin contar comisiones.">
+<link rel="canonical" href="https://todocalcula.es/tae-a-tin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de TAE a TIN: tipo nominal según la frecuencia de pago | TodoCalcula">
+<meta property="og:description" content="Convierte una TAE en el TIN equivalente según cada cuánto se pagan o cobran los intereses, y el interés de cada periodo, sin contar comisiones.">
+<meta property="og:url" content="https://todocalcula.es/tae-a-tin/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Pasar la TAE a TIN", "url": "https://todocalcula.es/tae-a-tin/", "description": "Convierte una TAE en el TIN equivalente según cada cuánto se pagan o cobran los intereses, y el interés de cada periodo, sin contar comisiones.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se pasa de TAE a TIN?", "acceptedAnswer": {"@type": "Answer", "text": "Saca la raíz de (1 + TAE) con índice igual al número de pagos del año, resta 1 y multiplica por ese número de pagos. La calculadora lo hace por ti."}}, {"@type": "Question", "name": "¿Por qué el TIN es menor que la TAE?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la TAE tiene en cuenta que los intereses de cada periodo se acumulan con los siguientes, y además puede incluir comisiones."}}, {"@type": "Question", "name": "¿Qué TIN corresponde a una TAE del 2 % mensual?", "acceptedAnswer": {"@type": "Answer", "text": "Un TIN de un 1,98 %."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Préstamos e hipotecas", "item": "https://todocalcula.es/categoria/prestamos-e-hipotecas/"}, {"@type": "ListItem", "position": 3, "name": "Pasar la TAE a TIN", "item": "https://todocalcula.es/tae-a-tin/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a> › <span>Pasar la TAE a TIN</span></nav>
+  <h1>Pasar la TAE a TIN</h1>
+  <p class="intro">Pon la TAE y cada cuánto se liquidan los intereses. Te decimos el TIN que corresponde a esa TAE si no hay comisiones.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="tae"><span class="et">TAE</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" id="tae" name="tae" value="3"><span>%</span></div></label><label class="campo" for="f"><span class="et">Frecuencia de liquidación</span><select id="f" name="f"><option value="12" selected>Mensual</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1">Anual</option><option value="365">Diaria</option></select></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>La TAE incluye el efecto de cobrar o pagar intereses varias veces al año (y, en las ofertas oficiales, también las comisiones). Si quitamos las comisiones, se puede deshacer el cálculo: se saca el interés de cada periodo con la raíz de la TAE y se multiplica por el número de periodos del año:</p>
+<code class="formula">interés por periodo = (1 + TAE)<sup>1/f</sup> − 1<br>TIN = interés por periodo × f<br>f = liquidaciones al año (12 si es mensual)</code>
+<h2>Ejemplo</h2>
+<p>Una TAE del 3 % con liquidación mensual equivale a un interés del 0,2466 % al mes y a un TIN del <strong>2,96 %</strong>. Con liquidación anual, TIN y TAE coinciden.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el TIN que te da esta calculadora es menor que el que pone en la oferta, la diferencia se debe a las comisiones o a otros gastos que la TAE incluye. Para comparar préstamos o cuentas, la TAE es la referencia, porque recoge el coste o el rendimiento total; el TIN es el que se usa para calcular las cuotas o los intereses de cada periodo.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Cómo se pasa de TAE a TIN?</summary><p>Saca la raíz de (1 + TAE) con índice igual al número de pagos del año, resta 1 y multiplica por ese número de pagos. La calculadora lo hace por ti.</p></details><details><summary>¿Por qué el TIN es menor que la TAE?</summary><p>Porque la TAE tiene en cuenta que los intereses de cada periodo se acumulan con los siguientes, y además puede incluir comisiones.</p></details><details><summary>¿Qué TIN corresponde a una TAE del 2 % mensual?</summary><p>Un TIN de un 1,98 %.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tae/"><strong>Calculadora de TAE a partir del TIN</strong><span>Convierte el TIN a TAE según la frecuencia de pago o liquidación de intereses. Compara préstamos y cuentas fácilmente.</span></a><a class="tarjeta" href="../interes-equivalente-periodos/"><strong>Convertir un interés mensual, trimestral, anual o diario</strong><span>Convierte un tipo de interés mensual, diario, trimestral, semestral o anual en su equivalente en los demás periodos, con interés compuesto o simple.</span></a><a class="tarjeta" href="../interes-anual-a-mensual/"><strong>Conversor de interés anual a mensual (TIN, TAE y tipo mensual)</strong><span>Convierte un tipo de interés anual (TIN o TAE) en mensual, trimestral, semestral o diario, y al revés, con el interés nominal y el efectivo.</span></a><a class="tarjeta" href="../tae-prestamo-comisiones/"><strong>TAE de un préstamo con comisiones</strong><span>Calcula la TAE real de un préstamo a partir del TIN, la comisión de apertura, los gastos iniciales y los gastos mensuales, como el seguro.</span></a><a class="tarjeta" href="../hipoteca/"><strong>Calculadora de hipoteca</strong><span>Calcula la cuota mensual de tu hipoteca, los intereses totales y lo que pagarás en total según importe, tipo de interés y plazo.</span></a><a class="tarjeta" href="../cuanta-hipoteca-puedo-pagar/"><strong>Calculadora de cuánta hipoteca puedo pagar</strong><span>Calcula el precio máximo de vivienda y la hipoteca que te puedes permitir según tus ingresos, deudas y ahorro.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "tae", "tipo": "numero"}, {"id": "f", "tipo": "opciones"}]};
+window.CALC.calcular = function (v) {
+var tae = +v.tae / 100, f = +v.f;
+if (!(tae > -1)) return "Pon una TAE válida.";
+var ip = Math.pow(1 + tae, 1 / f) - 1, tin = ip * f;
+return [["TIN", tin * 100, "pct"], ["Interés de cada periodo", ip * 100, "pct"], ["Diferencia con la TAE", (tae - tin) * 100, "pct"]];
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -6276,4 +6276,135 @@ return r;
         ],
         "relacionadas": ["per-acciones", "valor-intrinseco-graham", "rentabilidad-total-accion", "valoracion-dcf"],
     },
+{
+        "slug": "ev-ebitda-valoracion",
+        "titulo": "Valor de empresa (EV) y múltiplo EV/EBITDA",
+        "titulo_seo": "Calcular el valor de empresa (EV) y el múltiplo EV/EBITDA, con el precio por acción según un múltiplo",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el valor de empresa (EV) con la capitalización, la deuda y la caja, el múltiplo EV/EBITDA y el precio por acción que saldría con otro múltiplo.",
+        "palabras": ["ev/ebitda", "enterprise value", "valor de empresa", "calcular ev ebitda", "multiplo ebitda", "valorar empresa por ebitda", "deuda neta y capitalizacion", "valor empresa formula"],
+        "intro": "Pon la capitalización bursátil, la deuda financiera, la caja y el EBITDA anual, todo en millones. Si pones un múltiplo objetivo y el número de acciones, te decimos el precio por acción que saldría.",
+        "campos": [
+            {"id": "cap", "etiqueta": "Capitalización bursátil", "valor": 600, "paso": "any", "min": 0, "unidad": "millones de €"},
+            {"id": "deu", "etiqueta": "Deuda financiera", "valor": 300, "paso": "any", "min": 0, "unidad": "millones de €"},
+            {"id": "caja", "etiqueta": "Caja y equivalentes", "valor": 100, "paso": "any", "min": 0, "unidad": "millones de €"},
+            {"id": "min", "etiqueta": "Intereses minoritarios (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "millones de €"},
+            {"id": "e", "etiqueta": "EBITDA anual", "valor": 100, "paso": "any", "unidad": "millones de €"},
+            {"id": "mo", "etiqueta": "Múltiplo EV/EBITDA objetivo (opcional)", "valor": 10, "paso": "any", "min": 0},
+            {"id": "acc", "etiqueta": "Número de acciones (opcional)", "valor": 50, "paso": "any", "min": 0, "unidad": "millones"},
+        ],
+        "calculo": r"""
+var cap = +v.cap, deu = +v.deu || 0, caja = +v.caja || 0, mi = +v.min || 0, e = +v.e, mo = +v.mo || 0, acc = +v.acc || 0;
+if (!(cap > 0)) return "Pon la capitalización bursátil.";
+var dn = deu - caja, ev = cap + dn + mi, r = [["Valor de empresa (EV, millones)", ev, "num"], ["Deuda neta (millones)", dn, "num"]];
+if (!(e > 0)) { r.push(["Aviso", "Con un EBITDA negativo o nulo el múltiplo EV/EBITDA no tiene sentido", "texto"]); return r; }
+r.push(["Múltiplo EV/EBITDA", ev / e, "num"]);
+if (mo > 0) {
+  var capo = mo * e - dn - mi;
+  r.push(["Capitalización con el múltiplo objetivo (millones)", capo, "num"]);
+  r.push(["Subida o bajada respecto a la cotización", (capo / cap - 1) * 100, "pct"]);
+  if (acc > 0) { r.push(["Precio por acción actual", cap / acc, "eur"]); r.push(["Precio por acción con el múltiplo objetivo", capo / acc, "eur"]); }
+}
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El valor de empresa (EV, enterprise value) es lo que costaría comprar la empresa entera: sus acciones y también su deuda, menos la caja que trae dentro. Al dividirlo entre el EBITDA (el resultado antes de intereses, impuestos, amortizaciones y depreciaciones) sale un múltiplo que permite comparar empresas con distinta deuda:</p>
+<code class="formula">deuda neta = deuda financiera − caja<br>EV = capitalización + deuda neta + minoritarios<br>múltiplo = EV ÷ EBITDA<br>capitalización con un múltiplo = múltiplo × EBITDA − deuda neta − minoritarios</code>
+<h2>Ejemplo</h2>
+<p>Una empresa que vale 600 millones en bolsa, con 300 millones de deuda y 100 de caja, tiene un EV de 600 + 200 = 800 millones. Con un EBITDA de 100 millones, cotiza a <strong>8 veces EBITDA</strong>. Si empresas parecidas cotizan a 10 veces, su EV sería de 1.000 millones y su capitalización, de 800: un 33 % más, 16 € por acción en lugar de 12 €.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El múltiplo EV/EBITDA solo tiene sentido comparado con empresas del mismo sector y con el histórico de la propia empresa: los sectores que crecen mucho o tienen márgenes altos cotizan a múltiplos mayores. Un múltiplo bajo puede indicar que la empresa está barata o que el mercado espera que su EBITDA baje. El EBITDA no tiene en cuenta las inversiones que necesita el negocio, así que conviene mirarlo junto al flujo de caja libre.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen múltiplo EV/EBITDA?", "Depende del sector y del crecimiento. Muchas empresas maduras cotizan entre 6 y 12 veces EBITDA, pero lo importante es compararlo con empresas parecidas."),
+            ("¿Por qué se suma la deuda y se resta la caja?", "Porque quien compra la empresa entera asume su deuda, pero también se queda con su caja, que puede usar para pagar parte de esa deuda."),
+            ("¿Qué diferencia hay entre EV/EBITDA y PER?", "El PER compara la capitalización con el beneficio neto, que depende de la deuda y los impuestos; el EV/EBITDA compara el valor de todo el negocio con su resultado operativo, y sirve mejor para empresas con distinta deuda."),
+        ],
+        "relacionadas": ["per-acciones", "valoracion-dcf", "precio-valor-contable", "valor-intrinseco-graham"],
+    },
+    {
+        "slug": "ratio-peg-acciones",
+        "titulo": "Ratio PEG de una acción (PER entre crecimiento)",
+        "titulo_seo": "Calcular el ratio PEG de una acción: PER dividido entre el crecimiento del beneficio",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula el PER y el ratio PEG de una acción con su precio, el beneficio por acción y el crecimiento esperado, y el PEGY si reparte dividendo.",
+        "palabras": ["ratio peg", "peg ratio", "calcular peg", "per entre crecimiento", "pegy", "peg acciones", "per y crecimiento beneficio", "peter lynch peg"],
+        "intro": "Pon la cotización, el beneficio por acción (BPA) y el crecimiento anual del beneficio que esperas para los próximos años. Si reparte dividendo, añade la rentabilidad por dividendo.",
+        "campos": [
+            {"id": "p", "etiqueta": "Precio de la acción", "valor": 30, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "bpa", "etiqueta": "Beneficio por acción (BPA)", "valor": 1.5, "paso": "any", "unidad": "€"},
+            {"id": "g", "etiqueta": "Crecimiento anual esperado del beneficio", "valor": 15, "paso": "any", "unidad": "%"},
+            {"id": "dy", "etiqueta": "Rentabilidad por dividendo (opcional)", "valor": 0, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var p = +v.p, bpa = +v.bpa, g = +v.g, dy = +v.dy || 0;
+if (!(p > 0)) return "Pon el precio de la acción.";
+if (!(bpa > 0)) return "Con un beneficio por acción negativo o nulo, el PER y el PEG no tienen sentido.";
+if (!(g > 0)) return "El PEG solo tiene sentido con un crecimiento esperado mayor que cero.";
+var per = p / bpa, peg = per / g, r = [["Ratio PEG", peg, "num"], ["PER", per, "num"]];
+if (dy > 0) r.push(["Ratio PEGY (con dividendo)", per / (g + dy), "num"]);
+r.push(["Lectura", peg < 1 ? "PEG por debajo de 1: el PER es bajo para el crecimiento esperado" : (peg <= 2 ? "PEG entre 1 y 2: precio razonable o algo exigente para ese crecimiento" : "PEG por encima de 2: el precio descuenta mucho crecimiento"), "texto"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El PER dice cuántos años de beneficio actual paga el mercado por una acción, pero no tiene en cuenta si ese beneficio va a crecer. El ratio PEG, popularizado por el gestor Peter Lynch, divide el PER entre el crecimiento anual esperado del beneficio (en puntos porcentuales), para comparar empresas que crecen a ritmos distintos. El PEGY suma también la rentabilidad por dividendo:</p>
+<code class="formula">PER = precio ÷ beneficio por acción<br>PEG = PER ÷ crecimiento anual esperado (%)<br>PEGY = PER ÷ (crecimiento + rentabilidad por dividendo)</code>
+<h2>Ejemplo</h2>
+<p>Una acción a 30 € con un beneficio por acción de 1,50 € tiene un PER de 20. Si se espera que su beneficio crezca un 15 % al año, su PEG es 20 ÷ 15 = <strong>1,33</strong>. Si además paga un 2 % de dividendo, el PEGY es 20 ÷ 17 = 1,18.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Como regla clásica, un PEG por debajo de 1 sugiere que la acción no está cara para lo que crece, y uno muy por encima de 1, que el precio ya descuenta mucho crecimiento. El punto débil es el dato del crecimiento: es una previsión, y si no se cumple, el PEG engaña. Usa previsiones prudentes (por ejemplo, la media de los analistas para los próximos 3 a 5 años) y compáralo con empresas del mismo sector.</p>
+""",
+        "faq": [
+            ("¿Qué es un buen ratio PEG?", "Por la regla de Peter Lynch, un PEG de 1 o menos se considera atractivo. Por encima de 2 suele indicar que la acción es cara para su crecimiento."),
+            ("¿Qué crecimiento uso para el PEG?", "El crecimiento anual esperado del beneficio por acción para los próximos años, en porcentaje. Si usas el pasado, ten en cuenta que puede no repetirse."),
+            ("¿Sirve el PEG para empresas que no crecen?", "No: con un crecimiento cero o negativo el ratio no tiene sentido. En ese caso es mejor mirar el PER, la rentabilidad por dividendo o el flujo de caja."),
+        ],
+        "relacionadas": ["per-acciones", "valor-intrinseco-graham", "precio-valor-contable", "valoracion-gordon-dividendos"],
+    },
+    {
+        "slug": "criterio-de-kelly",
+        "titulo": "Criterio de Kelly: cuánto arriesgar en cada operación",
+        "titulo_seo": "Calculadora del criterio de Kelly: qué parte del capital arriesgar según la probabilidad y la ganancia",
+        "categoria": "ahorro-e-inversion",
+        "descripcion": "Calcula con el criterio de Kelly qué parte del capital arriesgar en una operación según la probabilidad de acertar y lo que ganas, con medio Kelly.",
+        "palabras": ["criterio de kelly", "formula de kelly", "kelly criterion", "cuanto arriesgar por operacion", "gestion del capital kelly", "medio kelly", "kelly trading", "kelly apuestas"],
+        "intro": "Pon la probabilidad de acertar y lo que ganas por cada euro arriesgado si aciertas (o la cuota decimal). Elige si quieres usar el Kelly completo o una fracción, que es lo prudente.",
+        "campos": [
+            {"id": "p", "etiqueta": "Probabilidad de acertar", "valor": 60, "paso": "any", "min": 0, "max": 100, "unidad": "%"},
+            {"id": "modo", "etiqueta": "Cómo das la ganancia", "tipo": "opciones", "valor": "r", "opciones": [("r", "Ganancia neta por cada euro arriesgado"), ("c", "Cuota decimal (por ejemplo, 2,10)")]},
+            {"id": "x", "etiqueta": "Ganancia neta por cada euro arriesgado", "valor": 1, "paso": "any", "min": 0, "segun": {"modo": {"r": "Ganancia neta por cada euro arriesgado", "c": "Cuota decimal"}}},
+            {"id": "fr", "etiqueta": "Fracción de Kelly", "tipo": "opciones", "valor": 0.5, "opciones": [(1, "Kelly completo"), (0.5, "Medio Kelly"), (0.25, "Un cuarto de Kelly")]},
+            {"id": "cap", "etiqueta": "Capital disponible (opcional)", "valor": 1000, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var p = +v.p / 100, q = 1 - p, x = +v.x, fr = +v.fr, cap = +v.cap || 0;
+if (!(p > 0 && p < 1)) return "Pon una probabilidad entre 0 y 100 %, sin llegar a los extremos.";
+var b = v.modo === "c" ? x - 1 : x;
+if (!(b > 0)) return v.modo === "c" ? "La cuota decimal tiene que ser mayor que 1." : "Pon una ganancia mayor que cero.";
+var k = p - q / b, ev = p * b - q;
+var r = [["Ganancia esperada por cada euro arriesgado", ev, "eur"]];
+if (k <= 0) { r.unshift(["Parte del capital a arriesgar", 0, "pct"]); r.push(["Resultado", "La ventaja es nula o negativa: Kelly dice que no arriesgues nada", "texto"]); return r; }
+r.unshift(["Parte del capital a arriesgar", k * fr * 100, "pct"]);
+r.push(["Kelly completo", k * 100, "pct"]);
+if (cap > 0) r.push(["Importe a arriesgar", cap * k * fr, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>El criterio de Kelly, publicado por el matemático John L. Kelly en 1956, da la parte del capital que hay que arriesgar en cada operación para que el capital crezca lo más rápido posible a largo plazo, si conoces de verdad tu probabilidad de acertar y lo que ganas cuando aciertas. Si la ventaja es nula o negativa, la fórmula dice que no arriesgues nada:</p>
+<code class="formula">Kelly = p − (1 − p) ÷ b<br>p = probabilidad de acertar · b = ganancia neta por cada euro arriesgado (cuota decimal − 1)<br>ganancia esperada = p × b − (1 − p)</code>
+<h2>Ejemplo</h2>
+<p>Con un 60 % de probabilidad de acertar y una ganancia de 1 € por cada euro arriesgado, Kelly es 0,6 − 0,4 ÷ 1 = 20 %. Con medio Kelly arriesgarías el <strong>10 %</strong> del capital: 100 € de 1.000 €. La ganancia esperada es de 0,20 € por cada euro arriesgado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El Kelly completo es muy agresivo: provoca caídas grandes del capital y, si sobrestimas tu probabilidad de acertar, acabas arriesgando demasiado. Por eso casi todo el mundo usa medio Kelly o un cuarto, que crecen algo más despacio pero con mucho menos riesgo. La fórmula supone que pierdes todo lo arriesgado cuando fallas; en trading, si usas stop loss, el «euro arriesgado» es lo que pierdes al saltar el stop. En las apuestas, las cuotas de las casas suelen dejar una ventaja negativa al jugador: si el juego deja de ser un entretenimiento, pide ayuda.</p>
+""",
+        "faq": [
+            ("¿Qué es el medio Kelly?", "Arriesgar la mitad de lo que dice la fórmula de Kelly. Se consigue cerca de tres cuartas partes del crecimiento con mucha menos volatilidad, y protege de errores al estimar la probabilidad."),
+            ("¿Qué pasa si el Kelly sale negativo?", "Que la operación no tiene ventaja: a la larga perderías dinero, así que lo correcto es no arriesgar nada."),
+            ("¿Sirve el criterio de Kelly para invertir en bolsa?", "Sirve como orientación para el tamaño de cada operación, pero en bolsa es difícil conocer la probabilidad real de acertar. Por eso se usa una fracción pequeña."),
+        ],
+        "relacionadas": ["tamano-posicion-trading", "ratio-riesgo-beneficio", "valor-esperado-escenarios", "maximo-drawdown"],
+    },
 ]

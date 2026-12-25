@@ -25,14 +25,29 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] calorias-paintball-airsoft — (sin fuente: el 2026-12-25 el Compendio de Actividades Físicas de 2024 no tiene el paintball ni el airsoft) calorías jugando al paintball o al airsoft según el peso y los minutos (deporte-y-entrenamiento)
 - [ ] tiempo-secado-pintura-capas — (aplazada el 2026-12-25: el tiempo de repintado depende de cada pintura y lo da el fabricante; falta un modelo fiable de temperatura y humedad) cuánto esperar entre capas de pintura según la temperatura y la humedad (dia-a-dia)
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
-- [ ] ev-ebitda-valoracion — valor de empresa (EV) y múltiplo EV/EBITDA para valorar una empresa (ahorro-e-inversion)
-- [ ] ratio-peg-acciones — ratio PEG: PER dividido entre el crecimiento del beneficio (ahorro-e-inversion)
-- [ ] criterio-de-kelly — criterio de Kelly: qué parte del capital apostar o invertir según la probabilidad y la ganancia (ahorro-e-inversion)
-- [ ] amortizar-para-bajar-cuota — cuánto tengo que amortizar de la hipoteca para que la cuota baje a una cifra (prestamos-e-hipotecas)
-- [ ] tae-a-tin — pasar la TAE a TIN según la frecuencia de pago (prestamos-e-hipotecas)
+- [ ] ratio-precio-ventas — ratio precio/ventas (P/S) y capitalización sobre facturación de una empresa (ahorro-e-inversion)
+- [ ] flujo-caja-libre-acciones — flujo de caja libre por acción y rentabilidad del flujo de caja (FCF yield) (ahorro-e-inversion)
+- [ ] ratio-cobertura-intereses — ratio de cobertura de intereses: cuántas veces el EBIT paga los intereses de la deuda (ahorro-e-inversion)
+- [ ] roic-rentabilidad-capital — ROIC: rentabilidad sobre el capital invertido de una empresa (ahorro-e-inversion)
+- [ ] punto-muerto-opciones — precio de equilibrio de una opción call o put con la prima pagada (ahorro-e-inversion)
+- [ ] margen-seguridad-graham — margen de seguridad entre el valor intrínseco estimado y la cotización (ahorro-e-inversion)
+- [ ] valor-futuro-con-inflacion — cuánto necesitaré en el futuro para comprar lo mismo que hoy con una inflación dada (ahorro-e-inversion)
+- [ ] rentabilidad-reits-socimi — rentabilidad de una socimi o REIT con dividendo, FFO y descuento sobre el valor de los activos (ahorro-e-inversion)
+- [ ] hipoteca-cuota-tras-carencia — cuota de la hipoteca o el préstamo al terminar un periodo de carencia de capital (prestamos-e-hipotecas)
+- [ ] interes-tarjeta-diario — intereses de una tarjeta de crédito por los días que se tarda en pagar (prestamos-e-hipotecas)
+- [ ] prestamo-coste-por-euro — cuánto pagas por cada euro prestado en total según el tipo y el plazo (prestamos-e-hipotecas)
+- [ ] prestamo-aportacion-socios — préstamo de un socio a su empresa: cuota, intereses y calendario (prestamos-e-hipotecas)
+- [ ] coste-financiar-movil-plazos — cuánto pagas de más al comprar el móvil a plazos con la operadora frente a pagarlo al contado (prestamos-e-hipotecas)
+- [ ] tabla-amortizacion-hipoteca-variable — cuadro de amortización de una hipoteca variable con un euríbor distinto cada año (prestamos-e-hipotecas)
+- [ ] coste-anual-fondo-indexado — cuánto pagas al año en comisiones de un fondo indexado o un ETF según lo invertido (ahorro-e-inversion)
 
 ## Hechas
 
+- [x] ev-ebitda-valoracion — publicada el 2026-12-25
+- [x] ratio-peg-acciones — publicada el 2026-12-25
+- [x] criterio-de-kelly — publicada el 2026-12-25
+- [x] amortizar-para-bajar-cuota — publicada el 2026-12-25
+- [x] tae-a-tin — publicada el 2026-12-25
 - [x] coste-curva-aprendizaje-nuevo-empleado — publicada el 2026-12-25
 - [x] ratio-treynor — publicada el 2026-12-25
 - [x] alfa-de-jensen — publicada el 2026-12-25

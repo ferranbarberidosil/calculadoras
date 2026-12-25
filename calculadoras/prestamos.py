@@ -5997,4 +5997,80 @@ return [["Propiedad de la persona 1", A / t * 100, "pct"], ["Propiedad de la per
         ],
         "relacionadas": ["cuota-hipoteca-segun-sueldo-pareja", "comprar-parte-piso-expareja", "entrada-hipoteca-cuanto-aportar", "ahorro-en-pareja"],
     },
+{
+        "slug": "amortizar-para-bajar-cuota",
+        "titulo": "Cuánto amortizar para que la cuota de la hipoteca baje a una cifra",
+        "titulo_seo": "Cuánto tengo que amortizar de la hipoteca para que la cuota baje a lo que quiero",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Calcula cuánto dinero tienes que adelantar de tu hipoteca o préstamo para que la cuota mensual baje a la cifra que quieres, sin cambiar el plazo.",
+        "palabras": ["cuanto amortizar para bajar cuota", "amortizar hipoteca reducir cuota", "bajar cuota hipoteca", "amortizacion parcial reducir cuota", "cuanto tengo que pagar para bajar la cuota", "nueva cuota tras amortizar"],
+        "intro": "Pon lo que te queda por pagar, el tipo de interés, los años que faltan y la cuota a la que quieres bajar. Si tu banco cobra comisión por amortizar, añade el porcentaje que figura en tu contrato.",
+        "campos": [
+            {"id": "c", "etiqueta": "Capital pendiente", "valor": 150000, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "i", "etiqueta": "Tipo de interés anual", "valor": 3, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "a", "etiqueta": "Años que quedan", "valor": 25, "paso": "any", "min": 0.5, "unidad": "años"},
+            {"id": "obj", "etiqueta": "Cuota mensual que quieres pagar", "valor": 600, "paso": "any", "min": 0, "unidad": "€/mes"},
+            {"id": "com", "etiqueta": "Comisión por amortización anticipada (de tu contrato)", "valor": 0, "paso": "any", "min": 0, "unidad": "%"},
+        ],
+        "calculo": r"""
+var c = +v.c, i = +v.i / 1200, n = Math.round(+v.a * 12), obj = +v.obj, com = +v.com || 0;
+if (!(c > 0 && n > 0)) return "Pon el capital pendiente y los años que quedan.";
+var fac = i > 0 ? (1 - Math.pow(1 + i, -n)) / i : n;
+var cuota = c / fac;
+if (!(obj > 0)) return "Pon la cuota que quieres pagar.";
+if (obj >= cuota) return "Tu cuota actual ya es de " + cuota.toFixed(2).replace(".", ",") + " €, igual o menor que la que buscas.";
+var c2 = obj * fac, am = c - c2, ahorro = (cuota - obj) * n - am, cm = am * com / 100;
+return [["Dinero que tienes que amortizar", am, "eur"], ["Cuota actual", cuota, "eur"], ["Nueva cuota", obj, "eur"], ["Capital pendiente después", c2, "eur"],
+        ["Intereses que te ahorras", ahorro, "eur"], ["Comisión por amortizar", cm, "eur"], ["Ahorro neto", ahorro - cm, "eur"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En una hipoteca de cuota fija (sistema francés), la cuota depende del capital pendiente, del interés y de los meses que quedan. Si mantienes el plazo y quieres una cuota concreta, basta con calcular qué capital pendiente corresponde a esa cuota; la diferencia con lo que debes ahora es lo que tienes que amortizar:</p>
+<code class="formula">factor = (1 − (1 + i)<sup>−n</sup>) ÷ i, con i = interés anual ÷ 12 y n = meses que quedan<br>cuota actual = capital pendiente ÷ factor<br>capital necesario = cuota deseada × factor<br>a amortizar = capital pendiente − capital necesario</code>
+<h2>Ejemplo</h2>
+<p>Con 150.000 € pendientes al 3 % y 25 años por delante, la cuota es de 711,32 €. Para bajarla a 600 € tienes que dejar el capital en 126.526 €, es decir, amortizar <strong>23.474 €</strong>. Te ahorras unos 9.921 € de intereses en lo que queda de hipoteca.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Reducir la cuota da alivio cada mes, pero reducir el plazo ahorra más intereses con el mismo dinero; compara las dos opciones antes de decidir. La comisión por amortizar es la que figura en tu contrato (en muchas hipotecas es un porcentaje pequeño del capital amortizado o no la hay). En una hipoteca variable, el cálculo vale con el tipo actual: la cuota cambiará en cada revisión.</p>
+""",
+        "faq": [
+            ("¿Cuánto tengo que amortizar para bajar la cuota 100 €?", "Depende del interés y del plazo. Con un 3 % y 25 años por delante, cada 100 € menos de cuota requieren amortizar unos 21.089 €."),
+            ("¿Es mejor reducir cuota o plazo?", "Reducir plazo ahorra más intereses; reducir cuota te deja más dinero libre cada mes. Si la cuota no te ahoga, reducir plazo suele salir más rentable."),
+            ("¿El banco me cobra por amortizar?", "Puede cobrar la comisión por amortización anticipada que diga tu contrato. Mírala en la escritura o en la FEIN de tu hipoteca."),
+        ],
+        "relacionadas": ["amortizacion-anticipada", "comision-amortizacion-anticipada", "cuanto-me-queda-de-hipoteca", "pagar-mas-cada-mes-hipoteca"],
+    },
+    {
+        "slug": "tae-a-tin",
+        "titulo": "Pasar la TAE a TIN",
+        "titulo_seo": "Calculadora de TAE a TIN: tipo nominal según la frecuencia de pago",
+        "categoria": "prestamos-e-hipotecas",
+        "descripcion": "Convierte una TAE en el TIN equivalente según cada cuánto se pagan o cobran los intereses, y el interés de cada periodo, sin contar comisiones.",
+        "palabras": ["tae a tin", "pasar tae a tin", "convertir tae en tin", "tin a partir de la tae", "calcular tin", "tin mensual desde tae", "tipo nominal desde tae"],
+        "intro": "Pon la TAE y cada cuánto se liquidan los intereses. Te decimos el TIN que corresponde a esa TAE si no hay comisiones.",
+        "campos": [
+            {"id": "tae", "etiqueta": "TAE", "valor": 3, "paso": "any", "unidad": "%"},
+            {"id": "f", "etiqueta": "Frecuencia de liquidación", "tipo": "opciones", "valor": 12, "opciones": [(12, "Mensual"), (4, "Trimestral"), (2, "Semestral"), (1, "Anual"), (365, "Diaria")]},
+        ],
+        "calculo": r"""
+var tae = +v.tae / 100, f = +v.f;
+if (!(tae > -1)) return "Pon una TAE válida.";
+var ip = Math.pow(1 + tae, 1 / f) - 1, tin = ip * f;
+return [["TIN", tin * 100, "pct"], ["Interés de cada periodo", ip * 100, "pct"], ["Diferencia con la TAE", (tae - tin) * 100, "pct"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La TAE incluye el efecto de cobrar o pagar intereses varias veces al año (y, en las ofertas oficiales, también las comisiones). Si quitamos las comisiones, se puede deshacer el cálculo: se saca el interés de cada periodo con la raíz de la TAE y se multiplica por el número de periodos del año:</p>
+<code class="formula">interés por periodo = (1 + TAE)<sup>1/f</sup> − 1<br>TIN = interés por periodo × f<br>f = liquidaciones al año (12 si es mensual)</code>
+<h2>Ejemplo</h2>
+<p>Una TAE del 3 % con liquidación mensual equivale a un interés del 0,2466 % al mes y a un TIN del <strong>2,96 %</strong>. Con liquidación anual, TIN y TAE coinciden.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Si el TIN que te da esta calculadora es menor que el que pone en la oferta, la diferencia se debe a las comisiones o a otros gastos que la TAE incluye. Para comparar préstamos o cuentas, la TAE es la referencia, porque recoge el coste o el rendimiento total; el TIN es el que se usa para calcular las cuotas o los intereses de cada periodo.</p>
+""",
+        "faq": [
+            ("¿Cómo se pasa de TAE a TIN?", "Saca la raíz de (1 + TAE) con índice igual al número de pagos del año, resta 1 y multiplica por ese número de pagos. La calculadora lo hace por ti."),
+            ("¿Por qué el TIN es menor que la TAE?", "Porque la TAE tiene en cuenta que los intereses de cada periodo se acumulan con los siguientes, y además puede incluir comisiones."),
+            ("¿Qué TIN corresponde a una TAE del 2 % mensual?", "Un TIN de un 1,98 %."),
+        ],
+        "relacionadas": ["tae", "interes-equivalente-periodos", "interes-anual-a-mensual", "tae-prestamo-comisiones"],
+    },
 ]

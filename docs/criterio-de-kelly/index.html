@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora del criterio de Kelly: qué parte del capital arriesgar según la probabilidad y la ganancia | TodoCalcula</title>
+<meta name="description" content="Calcula con el criterio de Kelly qué parte del capital arriesgar en una operación según la probabilidad de acertar y lo que ganas, con medio Kelly.">
+<link rel="canonical" href="https://todocalcula.es/criterio-de-kelly/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del criterio de Kelly: qué parte del capital arriesgar según la probabilidad y la ganancia | TodoCalcula">
+<meta property="og:description" content="Calcula con el criterio de Kelly qué parte del capital arriesgar en una operación según la probabilidad de acertar y lo que ganas, con medio Kelly.">
+<meta property="og:url" content="https://todocalcula.es/criterio-de-kelly/">
+<meta property="og:site_name" content="TodoCalcula">
+<meta property="og:locale" content="es_ES">
+<meta name="google-site-verification" content="Dv6xvDxVQlCAI9dudIEacAI39-YhVdl2e_jHFaYptcU">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilos.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Criterio de Kelly: cuánto arriesgar en cada operación", "url": "https://todocalcula.es/criterio-de-kelly/", "description": "Calcula con el criterio de Kelly qué parte del capital arriesgar en una operación según la probabilidad de acertar y lo que ganas, con medio Kelly.", "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera", "inLanguage": "es", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el medio Kelly?", "acceptedAnswer": {"@type": "Answer", "text": "Arriesgar la mitad de lo que dice la fórmula de Kelly. Se consigue cerca de tres cuartas partes del crecimiento con mucha menos volatilidad, y protege de errores al estimar la probabilidad."}}, {"@type": "Question", "name": "¿Qué pasa si el Kelly sale negativo?", "acceptedAnswer": {"@type": "Answer", "text": "Que la operación no tiene ventaja: a la larga perderías dinero, así que lo correcto es no arriesgar nada."}}, {"@type": "Question", "name": "¿Sirve el criterio de Kelly para invertir en bolsa?", "acceptedAnswer": {"@type": "Answer", "text": "Sirve como orientación para el tamaño de cada operación, pero en bolsa es difícil conocer la probabilidad real de acertar. Por eso se usa una fracción pequeña."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TodoCalcula", "item": "https://todocalcula.es/"}, {"@type": "ListItem", "position": 2, "name": "Ahorro e inversión", "item": "https://todocalcula.es/categoria/ahorro-e-inversion/"}, {"@type": "ListItem", "position": 3, "name": "Criterio de Kelly: cuánto arriesgar en cada operación", "item": "https://todocalcula.es/criterio-de-kelly/"}]}]}</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5716834931644496" crossorigin="anonymous"></script>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PST27B33"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2L1GVHGWY6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2L1GVHGWY6');
+</script>
+</head>
+<body>
+<header class="cab">
+  <div class="cab-in">
+    <a class="logo" href="../"><span class="logo-ico">=</span>TodoCalcula</a>
+    <nav class="menu"><a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a><a href="../categoria/prestamos-e-hipotecas/">Préstamos e hipotecas</a><a href="../categoria/trabajo-y-sueldo/">Trabajo y sueldo</a><a href="../categoria/compras-y-negocio/">Compras y negocio</a><a href="../categoria/dia-a-dia/">Día a día</a><a href="../categoria/matematicas/">Matemáticas</a><a href="../categoria/conversores/">Conversores</a><a href="../categoria/ciencia/">Ciencia</a><a href="../categoria/tecnologia-e-informatica/">Tecnología e informática</a><a href="../categoria/cocina-y-recetas/">Cocina y recetas</a><a href="../categoria/deporte-y-entrenamiento/">Deporte y entrenamiento</a><a href="../categoria/jardin-y-campo/">Jardín y campo</a></nav>
+  </div>
+</header>
+<main class="contenedor">
+  <nav class="migas"><a href="../">Inicio</a> › <a href="../categoria/ahorro-e-inversion/">Ahorro e inversión</a> › <span>Criterio de Kelly: cuánto arriesgar en cada operación</span></nav>
+  <h1>Criterio de Kelly: cuánto arriesgar en cada operación</h1>
+  <p class="intro">Pon la probabilidad de acertar y lo que ganas por cada euro arriesgado si aciertas (o la cuota decimal). Elige si quieres usar el Kelly completo o una fracción, que es lo prudente.</p>
+  <section class="calc">
+    <form class="campos" id="form" onsubmit="return false"><label class="campo" for="p"><span class="et">Probabilidad de acertar</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" max="100" id="p" name="p" value="60"><span>%</span></div></label><label class="campo" for="modo"><span class="et">Cómo das la ganancia</span><select id="modo" name="modo"><option value="r" selected>Ganancia neta por cada euro arriesgado</option><option value="c">Cuota decimal (por ejemplo, 2,10)</option></select></label><label class="campo" for="x" data-segun="{&quot;modo&quot;: {&quot;r&quot;: &quot;Ganancia neta por cada euro arriesgado&quot;, &quot;c&quot;: &quot;Cuota decimal&quot;}}"><span class="et">Ganancia neta por cada euro arriesgado</span><input type="number" inputmode="decimal" step="any" min="0" id="x" name="x" value="1"></label><label class="campo" for="fr"><span class="et">Fracción de Kelly</span><select id="fr" name="fr"><option value="1">Kelly completo</option><option value="0.5" selected>Medio Kelly</option><option value="0.25">Un cuarto de Kelly</option></select></label><label class="campo" for="cap"><span class="et">Capital disponible (opcional)</span><div class="con-unidad"><input type="number" inputmode="decimal" step="any" min="0" id="cap" name="cap" value="1000"><span>€</span></div></label></form>
+    <div class="resultados" id="resultados" aria-live="polite"></div>
+  </section>
+  <article class="texto">
+    
+<h2>Cómo se calcula</h2>
+<p>El criterio de Kelly, publicado por el matemático John L. Kelly en 1956, da la parte del capital que hay que arriesgar en cada operación para que el capital crezca lo más rápido posible a largo plazo, si conoces de verdad tu probabilidad de acertar y lo que ganas cuando aciertas. Si la ventaja es nula o negativa, la fórmula dice que no arriesgues nada:</p>
+<code class="formula">Kelly = p − (1 − p) ÷ b<br>p = probabilidad de acertar · b = ganancia neta por cada euro arriesgado (cuota decimal − 1)<br>ganancia esperada = p × b − (1 − p)</code>
+<h2>Ejemplo</h2>
+<p>Con un 60 % de probabilidad de acertar y una ganancia de 1 € por cada euro arriesgado, Kelly es 0,6 − 0,4 ÷ 1 = 20 %. Con medio Kelly arriesgarías el <strong>10 %</strong> del capital: 100 € de 1.000 €. La ganancia esperada es de 0,20 € por cada euro arriesgado.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El Kelly completo es muy agresivo: provoca caídas grandes del capital y, si sobrestimas tu probabilidad de acertar, acabas arriesgando demasiado. Por eso casi todo el mundo usa medio Kelly o un cuarto, que crecen algo más despacio pero con mucho menos riesgo. La fórmula supone que pierdes todo lo arriesgado cuando fallas; en trading, si usas stop loss, el «euro arriesgado» es lo que pierdes al saltar el stop. En las apuestas, las cuotas de las casas suelen dejar una ventaja negativa al jugador: si el juego deja de ser un entretenimiento, pide ayuda.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq"><details><summary>¿Qué es el medio Kelly?</summary><p>Arriesgar la mitad de lo que dice la fórmula de Kelly. Se consigue cerca de tres cuartas partes del crecimiento con mucha menos volatilidad, y protege de errores al estimar la probabilidad.</p></details><details><summary>¿Qué pasa si el Kelly sale negativo?</summary><p>Que la operación no tiene ventaja: a la larga perderías dinero, así que lo correcto es no arriesgar nada.</p></details><details><summary>¿Sirve el criterio de Kelly para invertir en bolsa?</summary><p>Sirve como orientación para el tamaño de cada operación, pero en bolsa es difícil conocer la probabilidad real de acertar. Por eso se usa una fracción pequeña.</p></details></div>
+  </article>
+  <section class="relacionadas">
+    <h2>Otras calculadoras que te pueden servir</h2>
+    <div class="rejilla"><a class="tarjeta" href="../tamano-posicion-trading/"><strong>Tamaño de posición según el riesgo (trading)</strong><span>Calcula cuántas acciones o unidades comprar para no arriesgar más de un porcentaje de tu cuenta, según el precio de entrada y el stop loss.</span></a><a class="tarjeta" href="../ratio-riesgo-beneficio/"><strong>Ratio riesgo/beneficio de una operación</strong><span>Calcula el ratio riesgo/beneficio de una operación con entrada, stop loss y objetivo, el porcentaje de aciertos que necesitas y la esperanza matemática.</span></a><a class="tarjeta" href="../valor-esperado-escenarios/"><strong>Rentabilidad esperada con escenarios</strong><span>Calcula la rentabilidad esperada de una inversión a partir de varios escenarios con su probabilidad, la ganancia esperada en euros y el riesgo.</span></a><a class="tarjeta" href="../maximo-drawdown/"><strong>Máximo drawdown: la mayor caída de una inversión</strong><span>Calcula el máximo drawdown (la mayor caída desde un máximo) de una cartera, un fondo o una acción y cuánto tiene que subir para recuperarse.</span></a><a class="tarjeta" href="../interes-compuesto/"><strong>Calculadora de interés compuesto</strong><span>Calcula cuánto crecerá tu dinero con interés compuesto y aportaciones mensuales. Ve el capital final, lo aportado y los intereses.</span></a><a class="tarjeta" href="../interes-simple/"><strong>Calculadora de interés simple</strong><span>Calcula los intereses de un capital con interés simple a partir del tipo anual y el tiempo. Fácil, gratis y al instante.</span></a></div>
+  </section>
+</main>
+<script>window.CALC = {"campos": [{"id": "p", "tipo": "numero"}, {"id": "modo", "tipo": "opciones"}, {"id": "x", "tipo": "numero"}, {"id": "fr", "tipo": "opciones"}, {"id": "cap", "tipo": "numero"}]};
+window.CALC.calcular = function (v) {
+var p = +v.p / 100, q = 1 - p, x = +v.x, fr = +v.fr, cap = +v.cap || 0;
+if (!(p > 0 && p < 1)) return "Pon una probabilidad entre 0 y 100 %, sin llegar a los extremos.";
+var b = v.modo === "c" ? x - 1 : x;
+if (!(b > 0)) return v.modo === "c" ? "La cuota decimal tiene que ser mayor que 1." : "Pon una ganancia mayor que cero.";
+var k = p - q / b, ev = p * b - q;
+var r = [["Ganancia esperada por cada euro arriesgado", ev, "eur"]];
+if (k <= 0) { r.unshift(["Parte del capital a arriesgar", 0, "pct"]); r.push(["Resultado", "La ventaja es nula o negativa: Kelly dice que no arriesgues nada", "texto"]); return r; }
+r.unshift(["Parte del capital a arriesgar", k * fr * 100, "pct"]);
+r.push(["Kelly completo", k * 100, "pct"]);
+if (cap > 0) r.push(["Importe a arriesgar", cap * k * fr, "eur"]);
+return r;
+};</script>
+<script src="../assets/app.js"></script>
+<footer class="pie">
+  <div class="pie-in">
+    <p><strong>TodoCalcula</strong> · Calculadoras gratis online.</p>
+    <p class="nota">Los resultados son orientativos y no sustituyen el consejo de un profesional. Comprueba siempre los datos importantes con la fuente oficial o con tu entidad.</p>
+    <p class="nota">© 2026 TodoCalcula</p>
+  </div>
+</footer>
+</body>
+</html>
