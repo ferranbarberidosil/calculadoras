@@ -309,3 +309,4 @@
 | 2026-12-25 | 5 (publicadas directamente, Cocina y Conversores: arrobas y pesos antiguos castellanos a kilos, masa de bagels, brioche, arepas y pretzels; añadidas 10 ideas nuevas a cola.md) | 1556 |
 | 2026-12-25 | 0 (fin de la tanda: 15 publicadas en total; descartadas 3 ideas repetidas y añadidas 19 ideas nuevas a cola.md) | 1556 |
 | 2026-12-26 | 5 (publicadas directamente, Conversores y Cocina: azumbres, cántaras y cuartillos a litros, fanegas y celemines de grano a litros y kilos, masa de chapatis, bollos de pan de leche y pan de cristal casero) | 1561 |
+| 2026-12-26 | 5 (publicadas directamente, Cocina y Trabajo y sueldo: ensaimadas caseras, panettone según el molde, pan de centeno según el porcentaje, ganancias de un cuidador de mascotas a domicilio y cuota de mantenimiento web) | 1566 |

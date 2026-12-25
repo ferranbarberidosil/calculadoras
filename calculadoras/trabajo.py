@@ -5896,4 +5896,93 @@ return res;
         ],
         "relacionadas": ["tarifa-freelance", "presupuesto-proyecto-freelance", "horas-facturables-ocupacion", "clientes-necesarios-freelance"],
     },
+    {
+        "slug": "ganancias-cuidador-mascotas-domicilio",
+        "titulo": "Cuánto gana un cuidador de mascotas a domicilio",
+        "titulo_seo": "Calculadora de ganancias de un cuidador de mascotas a domicilio (pet sitter) al mes",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula cuánto ganas al mes cuidando mascotas a domicilio según las visitas, la tarifa, las noches en casa del cliente y tus gastos.",
+        "palabras": ["cuanto gana un cuidador de mascotas", "pet sitter ganancias", "tarifa cuidador de gatos a domicilio", "cuidar mascotas a domicilio precio", "cuanto cobrar por cuidar un gato", "pet sitting sueldo", "cuidador de perros a domicilio"],
+        "intro": "Pon cuántas visitas haces al día, lo que cobras por visita, lo que duran con el desplazamiento, las noches que duermes en casa de clientes y tus gastos. El resultado es antes de impuestos y, si eres autónomo, antes de la cuota.",
+        "campos": [
+            {"id": "vd", "etiqueta": "Visitas al día", "valor": 5, "paso": 1, "min": 0},
+            {"id": "t", "etiqueta": "Tarifa por visita", "valor": 15, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "dur", "etiqueta": "Duración de cada visita con el desplazamiento", "valor": 50, "paso": "any", "min": 1, "unidad": "minutos"},
+            {"id": "dm", "etiqueta": "Días que trabajas al mes", "valor": 22, "paso": 1, "min": 1, "max": 31},
+            {"id": "nn", "etiqueta": "Noches al mes en casa de clientes", "valor": 4, "paso": 1, "min": 0, "max": 31},
+            {"id": "tn", "etiqueta": "Tarifa por noche", "valor": 40, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "g", "etiqueta": "Gastos al mes (seguro, transporte, material…)", "valor": 120, "paso": "any", "min": 0, "unidad": "€"},
+        ],
+        "calculo": r"""
+var vd = +v.vd, t = +v.t, dur = +v.dur, dm = +v.dm, nn = +v.nn, tn = +v.tn, g = +v.g;
+if (!(vd >= 0 && dm > 0 && dur > 0 && nn >= 0)) return "Pon las visitas, la duración, los días y las noches.";
+if (!(t >= 0 && tn >= 0 && g >= 0)) return "Las tarifas y los gastos no pueden ser negativos.";
+if (vd === 0 && nn === 0) return "Pon al menos una visita al día o una noche al mes.";
+var iv = vd * t * dm, inn = nn * tn, ing = iv + inn, neto = ing - g, horas = vd * dur / 60 * dm;
+var r = [["Ingresos al mes", ing, "eur"], ["Te queda al mes tras los gastos", neto, "eur"],
+         ["Ingresos por visitas", iv, "eur"], ["Ingresos por noches", inn, "eur"], ["Horas de visitas al mes", horas, "num"]];
+if (horas > 0) r.push(["Ganancia por hora de visita (con su parte de gastos)", (iv - g * (ing > 0 ? iv / ing : 0)) / horas, "eur"]);
+r.push(["Te queda al año (12 meses)", neto * 12, "eur"]);
+return r;
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Se suman las visitas de todos los días del mes y las noches que pasas en casa de clientes, y se restan los gastos. Para la ganancia por hora se cuentan solo las visitas, con el tiempo de ir y volver, y se les resta la parte de los gastos que les corresponde según lo que facturan; las noches se dejan aparte porque no son horas de trabajo continuo.</p>
+<code class="formula">ingresos = visitas al día × tarifa × días + noches × tarifa por noche<br>horas = visitas al día × duración ÷ 60 × días<br>ganancia por hora = (ingresos de visitas − su parte de gastos) ÷ horas</code>
+<h2>Ejemplo</h2>
+<p>Con 5 visitas al día a 15 € durante 22 días y 4 noches a 40 €: 1.650 + 160 = <strong>1.810 € al mes</strong>, y 1.690 € tras 120 € de gastos. Las visitas son 5 × 50 ÷ 60 × 22 = 91,7 horas; con su parte de gastos (109 €), salen unos <strong>16,81 € por hora</strong>.</p>
+<h2>Cómo interpretarlo</h2>
+<p>El resultado es antes de impuestos. Si lo haces de forma habitual, tienes que darte de alta como autónomo y declarar los ingresos en el IRPF, así que resta la cuota y los impuestos para saber lo que te queda. Agrupa las visitas por barrios: el desplazamiento es lo que más baja la ganancia por hora. Un seguro de responsabilidad civil y un contrato sencillo con cada cliente (llaves, alimentación, veterinario de urgencia) te ahorran problemas.</p>
+""",
+        "faq": [
+            ("¿Cuánto se cobra por cuidar un gato a domicilio?", "Depende de la ciudad y de la duración de la visita. Mira las tarifas de los cuidadores de tu zona y ajusta la tuya según el tiempo que dedicas y el desplazamiento."),
+            ("¿Cuántas visitas puede hacer un cuidador al día?", "Depende de las distancias. Con visitas de media hora y clientes cercanos se pueden hacer 6-8 al día; si hay que cruzar la ciudad, bastantes menos."),
+            ("¿Hace falta ser autónomo para cuidar mascotas?", "Si es una actividad habitual con la que ganas dinero, sí, y además debes declarar los ingresos en el IRPF."),
+        ],
+        "relacionadas": ["ganancias-paseador-perros", "tarifa-freelance", "coste-mascota-al-ano", "sueldo-por-hora"],
+    },
+    {
+        "slug": "tarifa-mantenimiento-web",
+        "titulo": "Cuánto cobrar por el mantenimiento de una web al mes",
+        "titulo_seo": "Calculadora de la cuota mensual de mantenimiento web: horas, herramientas y hosting",
+        "categoria": "trabajo-y-sueldo",
+        "descripcion": "Calcula la cuota mensual que cobrar por mantener una web según las horas que le dedicas, tu tarifa, el coste de las herramientas y el hosting.",
+        "palabras": ["cuanto cobrar mantenimiento web", "precio mantenimiento web mensual", "cuota mantenimiento wordpress", "tarifa mantenimiento pagina web", "mantenimiento web precio", "plan de mantenimiento web"],
+        "intro": "Pon las horas al mes que dedicas a cada web (actualizaciones, copias, revisiones y pequeños cambios), tu tarifa por hora y lo que pagas por herramientas y hosting. Te da la cuota que cubre todo con el margen que elijas.",
+        "campos": [
+            {"id": "h", "etiqueta": "Horas al mes por web", "valor": 3, "paso": "any", "min": 0, "unidad": "horas"},
+            {"id": "t", "etiqueta": "Tu tarifa por hora", "valor": 35, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "her", "etiqueta": "Herramientas por web al mes (licencias, copias, seguridad…)", "valor": 8, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "hos", "etiqueta": "Hosting y dominio por web al mes (0 si los paga el cliente)", "valor": 10, "paso": "any", "min": 0, "unidad": "€"},
+            {"id": "m", "etiqueta": "Margen sobre herramientas y hosting", "valor": 20, "paso": "any", "min": 0, "unidad": "%"},
+            {"id": "n", "etiqueta": "Número de webs que mantienes", "valor": 10, "paso": 1, "min": 1},
+        ],
+        "calculo": r"""
+var h = +v.h, t = +v.t, her = +v.her, hos = +v.hos, m = +v.m / 100, n = Math.round(v.n);
+if (!(h >= 0 && t >= 0 && her >= 0 && hos >= 0 && m >= 0)) return "Los valores no pueden ser negativos.";
+if (!(n >= 1)) return "Pon cuántas webs mantienes.";
+var cost = her + hos, cuota = h * t + cost * (1 + m);
+if (!(cuota > 0)) return "Pon las horas, la tarifa o algún coste.";
+return [["Cuota mensual por web (sin IVA)", cuota, "eur"], ["Cuota mensual con IVA del 21 %", cuota * 1.21, "eur"],
+        ["Cuota anual por web (sin IVA)", cuota * 12, "eur"], ["Parte por tu trabajo", h * t, "eur"],
+        ["Parte por herramientas y hosting", cost * (1 + m), "eur"],
+        ["Facturación al mes con todas las webs", cuota * n, "eur"], ["Te queda al mes tras pagar herramientas y hosting", (cuota - cost) * n, "eur"],
+        ["Horas al mes con todas las webs", h * n, "num"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La cuota tiene que pagar tu tiempo y lo que te cuesta cada web. El tiempo se cobra a tu tarifa por hora; las herramientas (licencias de plugins o temas, copias de seguridad externas, monitorización, seguridad) y el hosting se repercuten con un margen por gestionarlos y adelantar el pago.</p>
+<code class="formula">cuota = horas × tarifa + (herramientas + hosting) × (1 + margen)<br>con IVA = cuota × 1,21</code>
+<h2>Ejemplo</h2>
+<p>Con 3 horas al mes a 35 €, 8 € de herramientas y 10 € de hosting con un 20 % de margen: 105 + 18 × 1,2 = <strong>126,60 € al mes</strong> por web, 153,19 € con IVA. Con 10 webs facturas 1.266 € al mes por 30 horas de trabajo.</p>
+<h2>Cómo interpretarlo</h2>
+<p>Cuenta bien las horas reales: actualizar, comprobar que nada se ha roto, revisar las copias, responder dudas y pequeños cambios. Conviene dejar claro en el contrato qué incluye la cuota y cobrar aparte los cambios grandes o las horas que pasen del límite. El IVA general en España es del 21 % (artículo 90 de la Ley 37/1992 del IVA y cuadro de tipos de IVA de 2026 de la Agencia Tributaria); si el cliente es una empresa, además, como autónomo normalmente aplicas la retención del IRPF en la factura.</p>
+""",
+        "faq": [
+            ("¿Qué incluye un mantenimiento web?", "Lo habitual: actualizaciones del gestor, plugins y temas, copias de seguridad, seguridad y vigilancia de caídas, revisión de que todo funciona y un número de horas para pequeños cambios."),
+            ("¿Es mejor cobrar el mantenimiento al mes o al año?", "Al mes da ingresos estables; al año cobras por adelantado y puedes ofrecer un pequeño descuento, por ejemplo un mes gratis."),
+            ("¿Cuántas horas al mes necesita una web?", "Una web pequeña y estable, 1-3 horas; una tienda online o una web con muchos plugins, bastantes más."),
+        ],
+        "relacionadas": ["tarifa-freelance", "presupuesto-proyecto-freelance", "tarifa-community-manager", "clientes-necesarios-freelance"],
+    },
 ]

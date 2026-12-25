@@ -6471,4 +6471,128 @@ return [["Harina de fuerza (g)", H, "int"], ["Agua fría (ml)", H * h, "int"], [
         ],
         "relacionadas": ["hidratacion-masa-pan", "masa-pan-chapata", "fermentacion-masa-tiempo", "masa-focaccia-bandeja"],
     },
+    {
+        "slug": "masa-ensaimada",
+        "titulo": "Calculadora de masa de ensaimadas caseras",
+        "titulo_seo": "Ingredientes para ensaimadas caseras según el tamaño y las unidades",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, el agua, los huevos, el azúcar, la levadura y la manteca (saïm) para hacer ensaimadas caseras según cuántas y de qué tamaño.",
+        "palabras": ["ensaimada receta", "ensaimadas caseras", "ensaimada mallorquina cantidades", "masa ensaimada", "como hacer ensaimadas", "saim ensaimada", "ensaimada grande receta"],
+        "intro": "Pon cuántas ensaimadas quieres y de qué tamaño. La ensaimada es el dulce típico de Mallorca: una masa fina untada con manteca de cerdo (saïm), enrollada en espiral y espolvoreada con azúcar glas.",
+        "campos": [
+            {"id": "n", "etiqueta": "Número de ensaimadas", "valor": 8, "paso": 1, "min": 1},
+            {"id": "p", "etiqueta": "Tamaño", "tipo": "opciones", "valor": "70",
+             "opciones": [("70", "Individuales (70 g de masa)"), ("250", "Medianas, para 3-4 personas (250 g)"), ("500", "Grandes, para 6-8 personas (500 g)")]},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "fresca",
+             "opciones": [("fresca", "Levadura fresca de panadería"), ("seca", "Levadura seca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), p = +v.p;
+if (!(n >= 1)) return "Pon cuántas ensaimadas quieres.";
+if (!(p > 0)) return "Elige el tamaño.";
+var M = n * p, H = M / 1.825, lv = v.lev === "seca" ? 0.015 : 0.045;
+return [["Harina de fuerza (g)", H, "int"], ["Agua tibia (ml)", H * 0.4, "int"], ["Huevos (unidades)", H * 0.2 / 50, "num"],
+        ["Azúcar (g)", H * 0.2, "int"], [v.lev === "seca" ? "Levadura seca (g)" : "Levadura fresca (g)", H * lv, "num"],
+        ["Sal (g)", H * 0.01, "num"], ["Manteca de cerdo (saïm) para untar (g)", H * 0.25, "int"],
+        ["Azúcar glas para espolvorear (g)", M * 0.05, "int"], ["Masa total (g)", M, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>Los ingredientes se dan en porcentaje sobre la harina: por cada 100 g de harina de fuerza, <strong>40 ml de agua, 20 g de huevo, 20 g de azúcar</strong>, 1 g de sal y 4,5 g de levadura fresca (o 1,5 g de seca). Cada 100 g de harina dan unos 182 g de masa. Aparte, para untar la masa estirada hacen falta unos 25 g de manteca de cerdo por cada 100 g de harina.</p>
+<code class="formula">masa total = ensaimadas × peso de cada una<br>harina = masa total ÷ 1,825<br>saïm = harina × 0,25 · azúcar glas = masa × 0,05</code>
+<h2>Ejemplo</h2>
+<p>Para 8 ensaimadas individuales hacen falta 560 g de masa: <strong>307 g de harina, 123 ml de agua, algo más de 1 huevo y 61 g de azúcar</strong>, con 14 g de levadura fresca, 3 g de sal y 77 g de saïm para untar.</p>
+<h2>Consejos</h2>
+<p>Amasa hasta que la masa quede fina y elástica, haz bolas y déjalas reposar tapadas. Unta la mesa y las manos con manteca y estira cada bola hasta que quede casi transparente; úntala con saïm blando, enróllala como un cordón, déjala reposar y enróllala en espiral, dejando espacio entre vuelta y vuelta. Lo más importante es la fermentación final: tiene que triplicar su volumen, lo que en casa puede tardar de 8 a 12 horas. Hornea a 180 °C unos 12-15 minutos las pequeñas y 20-25 las grandes, y espolvorea con azúcar glas cuando estén frías.</p>
+""",
+        "faq": [
+            ("¿Se puede hacer ensaimada con mantequilla en vez de manteca?", "Se puede, pero el resultado es distinto: más parecido a un bollo hojaldrado. La ensaimada tradicional y la de la IGP Ensaïmada de Mallorca se hacen con saïm, manteca de cerdo."),
+            ("¿Por qué mi ensaimada no sube?", "Casi siempre por falta de tiempo o de calor en la última fermentación. Necesita varias horas en un sitio templado, sin corrientes."),
+            ("¿Cuánto dura una ensaimada casera?", "Está mejor el mismo día o el siguiente, guardada en una caja o bolsa grande para que no se aplaste."),
+        ],
+        "relacionadas": ["masa-brioche", "masa-croissant-hojaldre", "levadura-fresca-seca", "roscon-de-reyes-masa"],
+    },
+    {
+        "slug": "masa-panettone",
+        "titulo": "Calculadora de masa de panettone casero según el molde",
+        "titulo_seo": "Ingredientes para un panettone casero según el tamaño del molde",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina, los huevos, las yemas, la mantequilla, el azúcar, la levadura y la fruta para hacer un panettone casero según el molde.",
+        "palabras": ["panettone casero", "panettone receta cantidades", "masa panettone", "panettone molde 500 g", "panettone 1 kg receta", "panetone casero", "pan dulce navidad"],
+        "intro": "Elige el molde de papel y cuántos panettones quieres. Los moldes se venden por el peso del panettone ya horneado (500 g, 750 g, 1 kg). Es una versión casera con levadura de panadería; el tradicional se hace con masa madre.",
+        "campos": [
+            {"id": "m", "etiqueta": "Molde", "tipo": "opciones", "valor": "750",
+             "opciones": [("100", "Mini (100 g)"), ("500", "500 g"), ("750", "750 g"), ("1000", "1 kg")]},
+            {"id": "n", "etiqueta": "Número de panettones", "valor": 1, "paso": 1, "min": 1},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var n = Math.round(v.n), mo = +v.m;
+if (!(n >= 1)) return "Pon cuántos panettones quieres.";
+if (!(mo > 0)) return "Elige el molde.";
+var lv = v.lev === "fresca" ? 0.06 : 0.02;
+var M = n * mo * 1.1, H = M / 2.608;
+return [["Harina de fuerza (g)", H, "int"], ["Leche (ml)", H * 0.2, "int"], ["Huevos enteros (unidades)", H * 0.2 / 50, "num"],
+        ["Yemas (unidades)", H * 0.2 / 18, "num"], ["Azúcar (g)", H * 0.25, "int"], ["Mantequilla (g)", H * 0.3, "int"],
+        ["Miel (g)", H * 0.03, "int"], [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", H * lv, "num"],
+        ["Sal (g)", H * 0.008, "num"], ["Pasas (g)", H * 0.25, "int"], ["Naranja y limón confitados (g)", H * 0.15, "int"],
+        ["Masa en cada molde (g)", mo * 1.1, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>En cada molde se pone un 10 % más de masa que el peso que indica, porque el panettone pierde agua al hornearse. Los ingredientes van en porcentaje sobre la harina: por cada 100 g de harina de fuerza, <strong>20 ml de leche, 20 g de huevo entero, 20 g de yema, 25 g de azúcar y 30 g de mantequilla</strong>, con 3 g de miel, 0,8 g de sal y 2 g de levadura seca (o 6 g de fresca), y 40 g de fruta: 25 g de pasas y 15 g de cítricos confitados.</p>
+<code class="formula">masa = molde × 1,1 × panettones<br>harina = masa ÷ 2,608<br>cada ingrediente = harina × su porcentaje</code>
+<h2>Ejemplo</h2>
+<p>Para un panettone de 750 g hacen falta 825 g de masa: <strong>316 g de harina, 63 ml de leche, algo más de 1 huevo y 3 o 4 yemas, 79 g de azúcar y 95 g de mantequilla</strong>, con 79 g de pasas y 47 g de fruta confitada.</p>
+<h2>Consejos</h2>
+<p>Usa una harina de mucha fuerza (W 350 o más). Amasa la harina con la leche, los huevos, las yemas y la levadura, añade el azúcar poco a poco y, cuando la masa esté elástica, la mantequilla blanda en varias veces. Aromatiza con vainilla y ralladura de naranja y limón, y añade la fruta al final, a mano. Deja doblar la masa, bolea, mete en el molde y deja que suba hasta casi el borde. Hornea a 170 °C (unos 30 minutos el de 500 g y 45-50 el de 1 kg, hasta 92-94 °C en el centro) y, nada más sacarlo, cuélgalo boca abajo atravesado con dos brochetas hasta que se enfríe, para que no se hunda.</p>
+""",
+        "faq": [
+            ("¿Por qué el panettone se cuelga boca abajo?", "Porque su miga es tan tierna y rica en grasa que, recién horneado, se hundiría por su propio peso. Colgado boca abajo se enfría sin perder altura."),
+            ("¿Cuánta masa lleva un molde de panettone de 1 kg?", "Unos 1.100 g de masa: un 10 % más que el peso del molde, porque se pierde agua en el horno."),
+            ("¿Se puede hacer panettone sin masa madre?", "Sí, con levadura de panadería como en esta receta. Sale bueno, aunque menos aromático y se seca antes que el tradicional de masa madre."),
+        ],
+        "relacionadas": ["masa-brioche", "roscon-de-reyes-masa", "levadura-fresca-seca", "fermentacion-masa-tiempo"],
+    },
+    {
+        "slug": "masa-pan-centeno",
+        "titulo": "Calculadora de pan de centeno según el porcentaje de centeno",
+        "titulo_seo": "Ingredientes para pan de centeno casero: harina, agua y levadura según el % de centeno",
+        "categoria": "cocina-y-recetas",
+        "descripcion": "Calcula la harina de centeno y de trigo, el agua, la sal y la levadura para hacer pan de centeno según el peso del pan y el porcentaje de centeno.",
+        "palabras": ["pan de centeno receta", "pan de centeno casero", "hidratacion pan centeno", "pan centeno 50 %", "pan 100 % centeno", "harina de centeno cantidades", "pan de centeno y trigo"],
+        "intro": "Pon cuánto quieres que pese la masa y qué parte de la harina es de centeno. Cuanto más centeno, más agua admite la masa y más denso y sabroso queda el pan.",
+        "campos": [
+            {"id": "p", "etiqueta": "Peso total de la masa", "valor": 900, "paso": "any", "min": 100, "unidad": "g"},
+            {"id": "c", "etiqueta": "Porcentaje de centeno en la harina", "valor": 50, "paso": 5, "min": 0, "max": 100, "unidad": "%"},
+            {"id": "lev", "etiqueta": "Levadura que usas", "tipo": "opciones", "valor": "seca",
+             "opciones": [("seca", "Levadura seca de panadería"), ("fresca", "Levadura fresca de panadería")]},
+        ],
+        "calculo": r"""
+var p = +v.p, c = +v.c / 100;
+if (!(p > 0)) return "Pon el peso de la masa.";
+if (!(c >= 0 && c <= 1)) return "El porcentaje de centeno tiene que estar entre 0 y 100.";
+var h = 0.65 + 0.15 * c, lv = v.lev === "fresca" ? 0.03 : 0.01;
+var H = p / (1 + h + 0.02 + lv);
+return [["Harina de centeno (g)", H * c, "int"], ["Harina de trigo (g)", H * (1 - c), "int"], ["Agua (ml)", H * h, "int"],
+        ["Hidratación", h * 100, "pct"], ["Sal (g)", H * 0.02, "num"],
+        [v.lev === "fresca" ? "Levadura fresca (g)" : "Levadura seca (g)", H * lv, "num"], ["Peso aproximado del pan horneado (g)", p * 0.85, "int"]];
+""",
+        "explicacion": """
+<h2>Cómo se calcula</h2>
+<p>La harina de centeno absorbe mucha más agua que la de trigo. Por eso la hidratación sube con el porcentaje de centeno: se parte del <strong>65 % para un pan solo de trigo y se llega al 80 % para un pan 100 % de centeno</strong>. Se añade un 2 % de sal y un 1 % de levadura seca (o un 3 % de fresca) sobre el total de harina.</p>
+<code class="formula">hidratación = 65 % + 15 % × proporción de centeno<br>harina total = masa ÷ (1 + hidratación + 0,02 + levadura)<br>centeno = harina total × % de centeno</code>
+<h2>Ejemplo</h2>
+<p>Para 900 g de masa al 50 % de centeno con levadura seca, la hidratación es del 72,5 %: <strong>257 g de harina de centeno, 257 g de harina de trigo y 372 ml de agua</strong>, con 10 g de sal y 5 g de levadura seca. El pan horneado pesará unos 765 g.</p>
+<h2>Consejos</h2>
+<p>El centeno casi no forma gluten: a partir del 50-60 % la masa es pegajosa, no se amasa como la de trigo y conviene hornearla en molde, con las manos o la espátula mojadas. Los panes con mucho centeno quedan mejor con masa madre, porque su acidez mejora la miga. Hornea a 230 °C los primeros 10 minutos y a 200 °C el resto (unos 40-50 minutos para un pan de 900 g) y espera al menos unas horas antes de cortarlo: la miga de centeno termina de asentarse al enfriarse.</p>
+""",
+        "faq": [
+            ("¿Cuánta agua lleva el pan de centeno?", "Más que el de trigo: entre el 70 y el 80 % del peso de la harina según cuánto centeno lleve. La harina de centeno integral admite aún más."),
+            ("¿Se puede hacer pan 100 % centeno con levadura?", "Sí, pero queda mejor con masa madre. Con levadura, hornéalo en molde y déjalo reposar un día antes de cortarlo."),
+            ("¿Por qué mi pan de centeno sale pegajoso por dentro?", "Suele ser por falta de horno o por cortarlo demasiado pronto. El pan de centeno necesita enfriarse por completo."),
+        ],
+        "relacionadas": ["hidratacion-masa-pan", "masa-madre-proporciones", "masa-pan-de-molde-cantidades", "levadura-fresca-seca"],
+    },
 ]

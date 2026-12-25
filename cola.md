@@ -27,14 +27,14 @@ Formato: `- [ ] slug — idea (categoría)`
 - [ ] cinta-correr-equivalencia-aire-libre — (aplazada el 2026-12-25: el estudio de Jones y Doust de 1996 solo da el 1 % de inclinación entre 10,5 y 18 km/h; falta un modelo fiable para otros ritmos) inclinación de la cinta para que cueste como correr al aire libre según el ritmo (deporte-y-entrenamiento)
 - [ ] test-sentadillas-1-minuto — test de sentadillas en un minuto: nivel según la edad y el sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
 - [ ] fuerza-agarre-dinamometro — fuerza de agarre con dinamómetro frente a los valores de referencia por edad y sexo (necesita fuente de las tablas) (deporte-y-entrenamiento)
-- [ ] masa-ensaimada — ingredientes para ensaimadas caseras según el tamaño y las unidades (cocina-y-recetas)
-- [ ] masa-panettone — ingredientes para un panettone casero según el molde (cocina-y-recetas)
-- [ ] masa-pan-centeno — ingredientes para pan de centeno según el porcentaje de centeno (cocina-y-recetas)
-- [ ] ganancias-cuidador-mascotas-domicilio — cuánto gana un cuidador de mascotas a domicilio según las visitas y la tarifa (trabajo-y-sueldo)
-- [ ] tarifa-mantenimiento-web — cuánto cobrar al mes por mantener una web según las horas y las tareas (trabajo-y-sueldo)
 
 ## Hechas
 
+- [x] masa-ensaimada — publicada el 2026-12-26
+- [x] masa-panettone — publicada el 2026-12-26
+- [x] masa-pan-centeno — publicada el 2026-12-26
+- [x] ganancias-cuidador-mascotas-domicilio — publicada el 2026-12-26
+- [x] tarifa-mantenimiento-web — publicada el 2026-12-26
 - [x] azumbres-cantaras-a-litros — publicada el 2026-12-26
 - [x] celemines-fanegas-grano-a-litros — publicada el 2026-12-26
 - [x] masa-pan-chapati — publicada el 2026-12-26
